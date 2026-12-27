@@ -33,7 +33,8 @@ const VIEWS = [
     root: '#journal-view',
     files: ['chronicle.json', 'history.json'],
     built: '.j-thread-card',
-    own: /\d+ lab · \d+ chip|\d+ B3 chip · \d+ E3 lab|\d+ Dual B3\+E3|[\d,]+ Lean modules · [\d,]+ theorems · [\d.]+%⊤|(?<=^\.vk-(goal-val|bar-svg) .*)\/ [\d,]+$|(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-eb-tot-lbl|\.eb-cell-\w+( aria-label)?|\.v) \| ).*/g,
+    // It counts the rows of the index and of its filters itself; the text of a commit link is a hash.
+    own: /(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-kpi-row|\.j-area-n|\.j-front-v|\.j-eb-tot-lbl|\.eb-cell-\w+(-\w+)?( aria-label)?|\.eb-cell-count|\.j-count|\.j-prov-link) \| ).*/g,
   },
   {
     hash: 'graph',
@@ -347,7 +348,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
     await press('#tab-lab');
     await pressTabs('#lab-view');
     for (const selector of [
-      '#ctrl-verify-all', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '[data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
+      '#ctrl-verify-all', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '[data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
       '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '#hud-expand', '#hud-cell-pillars', '#pillars-close', '.vrow',
     ]) await press(selector);
     await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);

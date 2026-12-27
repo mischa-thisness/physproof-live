@@ -31,7 +31,7 @@ const CELL_SEL = [
   ['soc-stage', KIND_SOC_STAGE, '.soc-stage-num'], ['ghud-row', KIND_GRAPH_HUD, '.ghud-k'],
   ['ghud-shape-btn', KIND_GRAPH_SHAPE, '.ghud-shape-lbl'], ['insp-kv', KIND_KV, '.insp-k'],
   ['md-kpi', KIND_KV, '.k'], ['md-contract-row', KIND_KV, '.md-ck'],
-  ['md-bar-box', KIND_KV, '.md-bar-lbl span'], ['jh-leg-item', KIND_KV, '.jh-leg-lbl'],
+  ['md-bar-box', KIND_KV, '.md-bar-lbl span'],
   ['tel-arch-kv', KIND_KV, '.k'], ['bad-econ-kv', KIND_KV, '.k'],
   ['eng-kv-cell', KIND_KV, '.eng-kv-k'], ['eng-stat-box', KIND_KV, 'span:first-child'],
   ['rig-spec-cell', KIND_KV, '.rig-spec-k'], ['soc-land-kv', KIND_KV, '.k'],
@@ -43,8 +43,8 @@ const CLS_ACT = [
   ['build-inst-tab', 'colab.tab'],
   ['build-inst-summary', 'colab.summary'], ['build-target-chip', 'colab.target'],
   ['prof-chip', 'colab.prof'], ['k-verify-btn', 'verify.cpu'], ['rv-thm-link', 'thm.source'],
-  ['ag-pop-meta', 'ag.meta_strip'], ['j-mig-pill', 'journal.mig'], ['eb-mig-arrow', 'journal.mig'],
-  ['j-mod-chip', 'journal.mod_chip'], ['j-delta-chip', 'journal.delta_chip'], ['j-audit-summary', 'journal.audit'],
+  ['ag-pop-meta', 'ag.meta_strip'],
+  ['j-mod-chip', 'journal.mod_chip'],
   ['j-prov-link', 'journal.prov'], ['g-why-sum', 'graph.why'], ['g-why-chip', 'graph.why_chip'],
   ['md-bridge-card', 'dossier.bridge'], ['md-e3-card', 'dossier.e3_witness'],
 ];
@@ -205,7 +205,7 @@ function resolveElement(w, el) {
   if (cl.contains('badge') && (r = queryWasm(w, KIND_BADGE, el.textContent, el.closest?.('#rv-superopt') ? 1 : 0))) return r;
 
   if (
-    ((el.tagName === 'BUTTON' || el.tagName === 'A') && el.closest?.('.md-actions,.g-mod-actions,.j-cell-acts,.j-ms-hdr-r,.j-thread-acts,.ctrl-proof-btns,.lv-hdr-r,.lv-toolbar,.lv-lint-bar,.bad-pareto-row,.md-frontier-row,.md-v3-cf-acts,.md-v3-gloss-row,.eng-btn-row,.eng-preset-bar')) ||
+    ((el.tagName === 'BUTTON' || el.tagName === 'A') && el.closest?.('.md-actions,.g-mod-actions,.j-cell-acts,.j-thread-acts,.ctrl-proof-btns,.lv-hdr-r,.lv-toolbar,.lv-lint-bar,.bad-pareto-row,.md-frontier-row,.md-v3-cf-acts,.md-v3-gloss-row,.eng-btn-row,.eng-preset-bar')) ||
     (el.tagName === 'BUTTON' && cl.contains('btn-verify'))
   ) {
     if ((r = queryWasm(w, KIND_ACTION, el.textContent, 1))) return r;

@@ -34,13 +34,6 @@ const VIEW_META = {
       ['tel-archive', 'ARCHIVE'], ['tel-inspector', 'INSPECTOR'], ['tel-stream', 'TELEMETRY LOG'], ['tel-wasm', 'WASM ENGINE'],
     ],
   },
-  journal: {
-    vid: 3, viewId: 'journal-view', barSel: '#journal-view .journal-bar', gridSel: '#journal-view .j-shell',
-    items: [
-      ['j-eb', '#journal-eb-matrix'], ['j-history', '#journal-history'],
-      ['j-threads', '#journal-threads'], ['j-milestones', '#journal-milestones'], ['j-areas', '#journal-areas'],
-    ],
-  },
   control: {
     vid: 4, viewId: 'control-view', barSel: '#control-view .ctrl-toolbar', gridSel: '#control-view .ctrl-grid',
     pSel: '#control-view .ctrl-left', sSel: '#control-view .ctrl-right',

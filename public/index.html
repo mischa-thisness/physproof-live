@@ -1212,116 +1212,99 @@ LIMIT 50</pre>
     <!-- Lazy-Loaded Epistemic Chronicle, Newcomer Overview, Auto-Dispatches, Frontier, E x B Matrix, History Curves & L6->L0 Threads (#journal) -->
     <section id="journal-view" class="journal-view" hidden aria-label="Epistemic Chronicle, E by B Frontier Matrix and Vertical Proof Threads">
       <div class="journal-bar">
-        <div id="journal-anchors" class="flag-group g-seg" role="navigation" aria-label="Journal sections">
-          <button class="fbtn active" type="button" data-j-jump="journal-brief">OVERVIEW</button>
-          <button class="fbtn" type="button" data-j-jump="journal-dispatches">DISPATCHES</button>
-          <button class="fbtn" type="button" data-j-jump="journal-expeditions">EXPEDITIONS</button>
-          <button class="fbtn" type="button" data-j-jump="journal-frontier">NEXT WINS</button>
-          <button class="fbtn" type="button" data-j-jump="journal-threads">L6 → L0 THREADS</button>
-          <button class="fbtn" type="button" data-j-jump="journal-eb-matrix">E × B MATRIX</button>
-          <button class="fbtn" type="button" data-j-jump="journal-history">HISTORY CURVES</button>
-          <button class="fbtn" type="button" data-j-jump="journal-milestones">MILESTONES</button>
-          <button class="fbtn" type="button" data-j-jump="journal-catches">AUDIT CATCHES</button>
+        <div id="journal-anchors" class="flag-group g-seg" data-ctrl="seg" role="navigation" aria-label="Journal sections">
+          <button class="fbtn active" type="button" data-j-jump="journal-milestones">LOG</button>
+          <button class="fbtn" type="button" data-j-jump="journal-history">METRICS</button>
+          <button class="fbtn" type="button" data-j-jump="journal-eb-matrix">E × B</button>
+          <button class="fbtn" type="button" data-j-jump="journal-catches">AUDIT</button>
+          <button class="fbtn" type="button" data-j-jump="journal-expeditions">OPEN WORK</button>
+          <button class="fbtn" type="button" data-j-jump="journal-threads">L6 → L0</button>
           <button class="fbtn" type="button" data-j-jump="journal-areas">AREAS</button>
         </div>
-        <span id="journal-status" class="pill pill-muted">LOADING CHRONICLE…</span>
+        <span id="journal-status" class="lab-t">LOADING CHRONICLE…</span>
       </div>
 
       <div class="j-shell">
-        <section id="journal-brief" class="j-sec j-sec-wide" aria-label="Journal KPI Strip">
+        <section id="journal-brief" class="j-sec" aria-label="Journal KPI Strip">
           <div id="journal-brief-host" class="j-brief-host"></div>
         </section>
 
-        <section id="journal-dispatches" class="j-sec j-sec-wide" aria-label="Auto-Checkpoint and Live Field Dispatches">
-          <div class="tel-sec-hdr">
-            <span>RECENT FIELD DISPATCHES &amp; AUTO-CHECKPOINTS <small>(CI threshold checkpoints + live session [DISPATCH] check-ins)</small></span>
-            <span class="tel-hdr-actions">
-              <button id="journal-dispatches-toggle" class="btn btn-xs" type="button" hidden>ALL</button>
-              <span id="journal-dispatches-pill" class="pill c-live">AUTO-JOURNAL</span>
-            </span>
+        <section id="journal-milestones" class="j-sec" aria-label="Compiler-Verified Epistemic Milestones">
+          <div class="tel-sec-hdr" data-tip-key="journal.s.log">
+            <span>LOG</span>
+            <a class="btn btn-xs" href="/chronicle.json" target="_blank" rel="noopener">CHRONICLE.JSON ↗</a>
           </div>
-          <div id="journal-dispatches-host" class="j-dispatches-host"></div>
+          <div id="journal-dispatches" class="j-chips" role="group" aria-label="Filter the log by class"></div>
+          <div id="journal-milestones-host"></div>
         </section>
 
-        <section id="journal-expeditions" class="j-sec j-sec-wide" aria-label="Open Expeditions, Waves, Side Quests and Council Revisits">
-          <div class="tel-sec-hdr">
-            <span>OPEN EXPEDITIONS, WAVES &amp; SIDE QUESTS <small>(synced 1:1 with GitHub Project #3 Grand Roadmap · resumable across sessions)</small></span>
+        <section id="journal-history" class="j-sec j-off" aria-label="Auto-Appended Longitudinal Epistemic Health Curves">
+          <div class="tel-sec-hdr" data-tip-key="journal.s.history">
+            <span>METRICS × UTC</span>
+            <a class="btn btn-xs" href="/history.json" target="_blank" rel="noopener">HISTORY.JSON ↗</a>
+          </div>
+          <div id="journal-history-host"></div>
+        </section>
+
+        <section id="journal-eb-matrix" class="j-sec j-off" aria-label="4 by 5 E by B Verification Frontier Matrix">
+          <div class="tel-sec-hdr" data-tip-key="journal.eb_guide">
+            <span>E × B · MODULES</span>
+            <span id="journal-eb-milestones" class="tel-hdr-actions"></span>
+          </div>
+          <div class="j-eb-layout">
+            <div id="journal-eb-host"></div>
+            <div id="journal-eb-detail" class="pn" aria-live="polite"></div>
+          </div>
+          <div id="journal-eb-guide"></div>
+        </section>
+
+        <section id="journal-catches" class="j-sec j-off" aria-label="Adversarial Audit Catches">
+          <div class="tel-sec-hdr" data-tip-key="journal.s.audit">
+            <span>ADVERSARIAL AUDIT</span>
+          </div>
+          <div id="journal-catches-host" class="j-catches-host"></div>
+        </section>
+
+        <section id="journal-expeditions" class="j-sec j-off" aria-label="Open Expeditions, Waves, Side Quests and Council Revisits">
+          <div class="tel-sec-hdr" data-tip-key="journal.s.open">
+            <span>OPEN EXPEDITIONS</span>
             <span class="tel-hdr-actions">
-              <div id="journal-exp-filters" class="flag-group g-seg" role="group" aria-label="Filter open expeditions">
+              <span id="journal-exp-filters" class="flag-group g-seg" data-ctrl="seg" role="group" aria-label="Filter open expeditions">
                 <button class="fbtn active" type="button" data-exp-filter="all">ALL</button>
                 <button class="fbtn" type="button" data-exp-filter="active">IN FLIGHT</button>
                 <button class="fbtn" type="button" data-exp-filter="next">NEXT</button>
                 <button class="fbtn" type="button" data-exp-filter="gated">GATED</button>
                 <button class="fbtn" type="button" data-exp-filter="council">COUNCIL</button>
-              </div>
-              <span id="journal-expeditions-pill" class="pill c-live">OPEN QUESTS</span>
+              </span>
+              <span id="journal-expeditions-pill" class="lab-t"></span>
               <a class="btn btn-xs" href="https://github.com/users/mischa-thisness/projects/3" target="_blank" rel="noopener">PROJECT #3 ↗</a>
             </span>
           </div>
-          <div id="journal-expeditions-host" class="j-exp-host"></div>
+          <div id="journal-expeditions-host"></div>
         </section>
 
-        <section id="journal-frontier" class="j-sec j-sec-wide" aria-label="Next Breakthroughs and Highest-Leverage Frontier">
-          <div class="tel-sec-hdr">
-            <span>NEXT BREAKTHROUGHS · HIGHEST-LEVERAGE FRONTIER <small>(live from <span id="j-frontier-mod-cnt">live</span>-module corpus · biggest unblocks, one-step-from-Crown candidates &amp; deepest pure towers)</small></span>
-            <span id="journal-frontier-pill" class="pill c-pure">LIVE FRONTIER</span>
+        <section id="journal-frontier" class="j-sec j-off" aria-label="Next Breakthroughs and Highest-Leverage Frontier">
+          <div class="tel-sec-hdr" data-tip-key="journal.s.frontier">
+            <span>FRONTIER · <span id="j-frontier-mod-cnt">live</span> MODULES</span>
+            <span id="journal-frontier-pill" class="lab-t"></span>
           </div>
-          <div id="journal-frontier-host" class="j-frontier-host"></div>
+          <div id="journal-frontier-host"></div>
         </section>
 
-        <section id="journal-threads" class="j-sec j-sec-wide" aria-label="Vertical Full-Stack Proof Thread Cards L6 Physics to L0 Silicon">
-          <div class="tel-sec-hdr">
-            <span>VERTICAL FULL-STACK PROOF THREADS (L6 PHYSICS → L0 SILICON) <small>(end-to-end proofs connecting physics theorems to Lean models of a chip · 1-click CPU verify)</small></span>
-            <span id="journal-threads-pill" class="pill c-pure">PROOF THREADS</span>
+        <section id="journal-threads" class="j-sec j-off" aria-label="Vertical Full-Stack Proof Thread Cards L6 Physics to L0 Silicon">
+          <div class="tel-sec-hdr" data-tip-key="journal.s.threads">
+            <span>L6 PHYSICS → L0 SILICON</span>
+            <span id="journal-threads-pill" class="lab-t"></span>
           </div>
-          <div id="journal-threads-host" class="j-threads-host"></div>
+          <div id="journal-threads-host"></div>
         </section>
 
-        <section id="journal-eb-matrix" class="j-sec" aria-label="4 by 5 E by B Verification Frontier Matrix">
-          <div class="tel-sec-hdr">
-            <span>4 × 5 E × B VERIFICATION FRONTIER MATRIX <small>(how close each theorem is to real lab data [E0→E3] and to a model of the hardware [B0→B3])</small></span>
-            <span class="tel-hdr-actions">
-              <span class="j-ms-prefix">MIGRATION SNAPSHOT:</span>
-              <div id="journal-eb-milestones" class="flag-group g-seg" role="group" aria-label="Select milestone migration vectors"></div>
-            </span>
+        <section id="journal-areas" class="j-sec j-off" aria-label="Area Epistemic Coverage Breakdown">
+          <div class="tel-sec-hdr" data-tip-key="journal.s.areas">
+            <span>AREAS</span>
+            <span id="journal-areas-pill" class="lab-t"></span>
           </div>
-          <div class="j-eb-layout">
-            <div id="journal-eb-host" class="j-eb-host"></div>
-            <div id="journal-eb-guide" class="j-eb-guide"></div>
-          </div>
-          <div id="journal-eb-detail" class="j-eb-detail" aria-live="polite"></div>
-        </section>
-
-        <section id="journal-history" class="j-sec" aria-label="Auto-Appended Longitudinal Epistemic Health Curves">
-          <div class="tel-sec-hdr">
-            <span>LONGITUDINAL EPISTEMIC HEALTH CURVES <small>(auto-logged on every PhysProof commit · proof rigor climbing while debt &amp; shortcuts fall)</small></span>
-            <a class="btn btn-xs" href="/history.json" target="_blank" rel="noopener">HISTORY.JSON ↗</a>
-          </div>
-          <div id="journal-history-host" class="j-history-host"></div>
-        </section>
-
-        <section id="journal-catches" class="j-sec j-sec-wide" aria-label="Adversarial Audit Hall of Fame">
-          <div class="tel-sec-hdr">
-            <span>ADVERSARIAL AUDIT HALL OF FAME <small>(shortcuts &amp; subtle loopholes caught and rejected before merge — proof the verifier never fakes green)</small></span>
-            <span id="journal-catches-pill" class="pill c-sorry">EPISTEMIC IMMUNITY</span>
-          </div>
-          <div id="journal-catches-host" class="j-catches-host"></div>
-        </section>
-
-        <section id="journal-milestones" class="j-sec j-sec-wide" aria-label="Compiler-Verified Epistemic Milestones">
-          <div class="tel-sec-hdr">
-            <span>COMPILER-VERIFIED CAMPAIGN CHAPTERS <small>(major curated phases · 3-repo signed commits · Gate 13–14 verified against live corpus)</small></span>
-            <a class="btn btn-xs" href="/chronicle.json" target="_blank" rel="noopener">CHRONICLE.JSON ↗</a>
-          </div>
-          <div id="journal-milestones-host" class="j-milestones-host"></div>
-        </section>
-
-        <section id="journal-areas" class="j-sec j-sec-wide" aria-label="Area Epistemic Coverage Breakdown">
-          <div class="tel-sec-hdr">
-            <span>AREA EPISTEMIC COVERAGE BREAKDOWN <small>(click any physics domain to filter the live module index)</small></span>
-            <span id="journal-areas-pill" class="pill pill-muted">LIVE CORPUS</span>
-          </div>
-          <div id="journal-areas-host" class="j-areas-host"></div>
+          <div id="journal-areas-host"></div>
         </section>
       </div>
     </section>

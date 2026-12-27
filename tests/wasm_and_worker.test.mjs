@@ -2503,6 +2503,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   const socDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'soc.json'), 'utf8'));
   const metaDoc = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
   const journalSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
+  const journalCssSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
@@ -2635,11 +2636,11 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
     'app.js must lazily load chronicle/history/journal with shared mount promises and route #journal and #control cleanly'
   );
   assert.ok(
-    cssSrc.includes('.eb-cell-crown') &&
-      cssSrc.includes('.eb-mig-arrow') &&
-      cssSrc.includes('.j-threads-grid') &&
+    journalCssSrc.includes('.eb-cell-crown') &&
+      journalCssSrc.includes('.eb-cell-g.is-to') &&
+      journalCssSrc.includes('.j-threads-grid') &&
       cssSrc.includes('.graph-delta-bar'),
-    'app.css must style E×B crown, migration vectors, vertical threads, and #graph DELTA bar'
+    'journal.css must style E×B crown, migration marks and vertical threads, app.css the #graph DELTA bar'
   );
 });
 
@@ -6053,7 +6054,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   assert.ok(dr97Ms && dr97Ms.adversarial_audit_catches.length === 4 && Array.isArray(dr97Ms.links) && dr97Ms.links.length >= 4);
   assert.ok(appJs.includes("startsWith('#journal/')") && appJs.includes("startsWith('#verify/')"));
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
-  assert.ok(journalJs.includes('j-ms-links') && workerSrc.includes('announced_milestone'));
+  assert.ok(journalJs.includes('linkButtons(m.links)') && workerSrc.includes('announced_milestone'));
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'emit_session_dispatch.py')));
 });
 

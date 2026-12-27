@@ -1,5 +1,5 @@
-// PhysProof Live — Lazy-Loaded Epistemic Chronicle (#journal), 4x5 E x B Verification Frontier Matrix,
-// Auto-Appended Epistemic Health Curves (/history.json) & Vertical L6 -> L0 Full-Stack Proof Threads.
+// PhysProof Live: the journal (#journal). One dated log of /chronicle.json, the metrics of /history.json over time,
+// the E x B matrix, the audit catches, open work, L6 -> L0 proof threads and areas. Loaded when first opened.
 // Strict bare-metal OLED #000000 · Zero frameworks · Zero inline style= attributes (strict CSP).
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -95,21 +95,20 @@ const B_LABELS = {
   B3: 'B3 · SILICON',
 };
 
-const DEBT_SERIES = [
-  { key: 'live_axioms', label: 'Project Axioms', cls: 'jh-s-ax', dotCls: 'jh-d-ax' },
-  { key: 'vendored_axioms', label: 'Vendored Axioms', cls: 'jh-s-coral', dotCls: 'jh-d-coral' },
-  { key: 'native_decide', label: 'native_decide (!ND)', cls: 'jh-s-sorry', dotCls: 'jh-d-sorry' },
-  { key: 'unused_physics_hyp', label: 'unusedPhysicsHyp', cls: 'jh-s-pillar', dotCls: 'jh-d-pillar' },
-  { key: 'val_404_dois', label: 'Validation 404 DOIs', cls: 'jh-s-live', dotCls: 'jh-d-live' },
-];
-
-const GROUNDING_SERIES = [
-  { key: 'wasm_proofs', label: 'Wasm Proofs', cls: 'jh-s-live', dotCls: 'jh-d-live' },
-  { key: 'e3_modules', label: 'E3 Modules', cls: 'jh-s-pure', dotCls: 'jh-d-pure' },
-  { key: 'e3_witnesses', label: 'E3 Witnesses', cls: 'jh-s-teal', dotCls: 'jh-d-teal' },
-  { key: 'b3_edges', label: 'B3 Silicon Edges', cls: 'jh-s-gold', dotCls: 'jh-d-gold' },
-  { key: 'whole_headlines', label: 'whole Headlines', cls: 'jh-s-crown', dotCls: 'jh-d-crown' },
-  { key: 'deep_dossiers', label: 'Deep Dossiers', cls: 'jh-s-pillar', dotCls: 'jh-d-pillar' },
+/** The metrics of a snapshot: key, column name, unit, and whether up (1) or down (-1) is better. */
+const METRICS = [
+  ['live_axioms', 'AXIOMS', 'axiom decls, project', -1],
+  ['whole_headlines', 'WHOLE', 'headlines, scope = whole', 1],
+  ['e3_modules', 'E3', 'modules', 1],
+  ['e3_witnesses', 'E3 LINKS', 'theorem ↔ datum', 1],
+  ['b3_edges', 'B3', 'modules', 1],
+  ['dual_b3_e3', 'B3∧E3', 'modules', 1],
+  ['wasm_proofs', 'WASM', 'nanoda_lib closures', 1],
+  ['deep_dossiers', 'DOSSIERS', 'modules', 1],
+  ['unused_physics_hyp', 'UNUSED HYP', 'linter hits, allow-listed', -1],
+  ['native_decide', 'native_decide', 'uses', -1],
+  ['vendored_axioms', 'VENDORED AX', 'axiom decls, vendored', -1],
+  ['val_404_dois', '404 DOI', 'dead DOIs, Validation', -1],
 ];
 
 let _receiptModPromise = null;
@@ -184,14 +183,8 @@ function fmtNum(n) {
   return Number(n).toLocaleString('en-US');
 }
 
-function heatLevelClass(count, isCrown) {
-  if (isCrown && count > 0) return 'eb-cell eb-cell-crown';
-  if (!(count > 0)) return 'eb-cell eb-lv-0';
-  if (count <= 3) return 'eb-cell eb-lv-1';
-  if (count <= 20) return 'eb-cell eb-lv-2';
-  if (count <= 150) return 'eb-cell eb-lv-3';
-  return 'eb-cell eb-lv-4';
-}
+/** Shade of a matrix cell: one step for each power of ten. */
+const heatOf = (count) => (count > 0 ? Math.min(4, 1 + Math.floor(Math.log10(count))) : 0);
 
 const GENERIC_MOD_DESC_RE = /^(?:Vendored\s+)?[A-Za-z0-9_ ()-]+\s+Lean 4 module\s+\(/;
 const FLAG_PURE = 1;
@@ -367,13 +360,6 @@ function parseLiveDispatchLine(ev) {
   };
 }
 
-function migrationToneClass(mig) {
-  if (mig.to_e === 'E3' && mig.to_b === 'B3') return 'eb-mig-dual';
-  if (mig.to_b === 'B3' && mig.from_b !== 'B3') return 'eb-mig-b3';
-  if (mig.to_e === 'E3' && mig.from_e !== 'E3') return 'eb-mig-e3';
-  return 'eb-mig-cyan';
-}
-
 /**
  * Compute live deterministic 4x5 (E0..E3) x (B0..B3) matrix coordinates across all corpus modules,
  * merging compiled chronicle.eb_matrix with live /soc.json B3 edges and loaded rows.
@@ -504,9 +490,31 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = [], wasmRef = n
   return { counts, rowTotals, colTotals, cellMods, dualMods, totalModules, e3Total, b3Total };
 }
 
+const signed = (n) => `${n > 0 ? '+' : '−'}${fmtNum(Math.abs(n))}`;
+const toneOf = (delta, better) => (!delta ? 'j-dim' : delta * better > 0 ? 'c-pure' : 'c-sorry');
+
+/** One item for each metric that a snapshot changed. */
+function deltaItems(deltas, metrics) {
+  return METRICS.filter(([key]) => Number.isFinite(deltas?.[key]) && deltas[key] !== 0).map(([key, name, , better]) => {
+    const item = domEl('span', `j-delta ${toneOf(deltas[key], better)}`, `${name} ${signed(deltas[key])}`);
+    item.dataset.tipKey = `journal.m.${key}`;
+    if (Number.isFinite(metrics?.[key])) item.dataset.tipLive = `${name} = ${fmtNum(metrics[key])}`;
+    return item;
+  });
+}
+
+const DAY = 864e5;
+/** Round values from 0 up to the peak, with at most five steps. */
+function valueTicks(peak) {
+  const raw = Math.max(1, peak) / 5;
+  const unit = 10 ** Math.floor(Math.log10(raw));
+  const step = Math.max(1, [1, 2, 5, 10].map((k) => k * unit).find((k) => k >= raw));
+  return Array.from({ length: Math.floor(peak / step) + 1 }, (_, i) => i * step);
+}
+
 /**
- * Render strict-CSP inline SVG multi-series Epistemic Health Curves (Trust Debt Burn-Down +
- * Physical & Empirical Grounding Climb) with interactive hover crosshairs.
+ * One step chart for each metric of /history.json: value over UTC time, from zero, with the three largest steps marked.
+ * All charts share one cursor.
  */
 export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {}) {
   if (!containerEl) return;
@@ -516,297 +524,277 @@ export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {
     containerEl.replaceChildren(domEl('div', 'j-empty', why));
     return;
   }
-
+  const n = points.length;
+  const times = points.map((p) => Date.parse(p.date_utc));
+  const [t0, t1] = [times[0], Math.max(times[n - 1], times[0] + DAY)];
   const w = getSyncJournalWasm(wasm);
-  const hasCurveWasm = Boolean(
-    w &&
-    typeof w.exports.normalize_curve_points === 'function' &&
-    typeof w.exports.scratch_ptr === 'function' &&
-    typeof w.exports.scratch_out_ptr === 'function' &&
-    points.length <= 2048
-  );
+  const inWasm = w && typeof w.exports.normalize_curve_points === 'function' && n <= 2048;
 
-  const grid = domEl('div', 'jh-grid');
+  const PAD = { l: 44, r: 10, t: 18, b: 20 };
+  const H = 148;
+  const plotH = H - PAD.t - PAD.b;
+  const charts = [];
 
-  function buildPanel({ title, subtitle, badge, badgeCls, series, tipKey }) {
-    const card = domEl('div', 'jh-card');
-    const hdr = domEl('div', 'jh-card-hdr');
-    if (tipKey) hdr.dataset.tipKey = tipKey;
-    const left = domEl('div', 'jh-card-title-wrap');
-    left.append(domEl('span', 'jh-card-title', title), domEl('span', 'jh-card-sub', subtitle));
-    hdr.append(left, domEl('span', `pill ${badgeCls}`, badge));
-
-    const readout = domEl('div', 'jh-readout');
-    readout.dataset.tipKey = 'journal.curve_readout';
-    const svgWrap = domEl('div', 'jh-svg-wrap');
-    const legend = domEl('div', 'jh-legend');
-
-    const W = 580;
-    const H = 212;
-    const padL = 36;
-    const padR = 22;
-    const padT = 18;
-    const padB = 44;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const n = points.length;
-    const xFor = (idx) => (n <= 1 ? padL + plotW * 0.5 : padL + (plotW * idx) / (n - 1));
-
-    const svg = svgEl('svg', {
-      class: 'jh-svg',
-      viewBox: `0 0 ${W} ${H}`,
-      role: 'img',
-      'aria-label': title,
-    });
-
-    // Horizontal subtle OLED gridlines (0%, 50%, 100% of each series peak)
-    for (const [frac, lbl] of [[0, '0%'], [0.5, '50%'], [1, '100%']]) {
-      const gy = (padT + plotH * (1 - frac)).toFixed(1);
-      svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, class: 'jh-gridline' }));
-      const yt = svgEl('text', { x: padL - 6, y: Number(gy) + 3, 'text-anchor': 'end', class: 'jh-axis-lbl' });
-      yt.textContent = lbl;
-      svg.appendChild(yt);
-    }
-
-    // X-axis milestone labels (angled cleanly to prevent overlap across dense histories)
-    const labelStep = n > 10 ? Math.ceil(n / 8) : 1;
-    for (let i = 0; i < n; i++) {
-      const x = xFor(i).toFixed(1);
-      svg.appendChild(svgEl('line', { x1: x, y1: padT, x2: x, y2: padT + plotH, class: 'jh-vtick' }));
-      if (i % labelStep === 0 || i === n - 1) {
-        const ly = padT + plotH + 14;
-        const xt = svgEl('text', {
-          x,
-          y: ly,
-          'text-anchor': n > 5 ? 'end' : 'middle',
-          transform: n > 5 ? `rotate(-26 ${x} ${ly})` : null,
-          class: 'jh-axis-lbl',
-        });
-        xt.textContent = String(points[i].label || points[i].id || `#${i + 1}`).slice(0, 14);
-        svg.appendChild(xt);
-      }
-    }
-
-    // Series polylines & delta-sized dots (normalized in Rust Wasm `normalize_curve_points` when loaded)
-    const dotsByIndex = Array.from({ length: n }, () => []);
-    const seriesNodes = new Map(); // key -> SVGElement[]
-    const valsPtr = hasCurveWasm ? w.exports.scratch_ptr() : 0;
-    const outPtr = hasCurveWasm ? w.exports.scratch_out_ptr() : 0;
-    const valsF32 = hasCurveWasm ? new Float32Array(w.memory.buffer, valsPtr, n) : null;
-    const outF32 = hasCurveWasm ? new Float32Array(w.memory.buffer, outPtr, n * 2) : null;
-
-    for (const s of series) {
-      const sEls = [];
-      seriesNodes.set(s.key, sEls);
-      // Compute per-point step deltas so dot diameter encodes change magnitude (#21)
-      let maxAbsDelta = 1;
-      const stepDeltas = new Array(n).fill(0);
-      let prevKnown = null;
-      for (let i = 0; i < n; i++) {
-        const v = points[i].metrics?.[s.key];
-        if (typeof v === 'number' && Number.isFinite(v)) {
-          if (prevKnown !== null) {
-            const d = Math.abs(v - prevKnown);
-            stepDeltas[i] = d;
-            if (d > maxAbsDelta) maxAbsDelta = d;
-          }
-          prevKnown = v;
-        }
-      }
-      const segs = [];
-      let curSeg = [];
-      if (hasCurveWasm) {
-        for (let i = 0; i < n; i++) {
-          const v = points[i].metrics?.[s.key];
-          valsF32[i] = typeof v === 'number' && Number.isFinite(v) ? v : -1.0;
-        }
-        w.exports.normalize_curve_points(valsPtr, n, plotW, plotH, padL, padT, outPtr);
-        for (let i = 0; i < n; i++) {
-          const px = outF32[i * 2];
-          const py = outF32[i * 2 + 1];
-          if (py >= 0) {
-            curSeg.push([px, py, i]);
-          } else if (curSeg.length) {
-            segs.push(curSeg);
-            curSeg = [];
-          }
-        }
-      } else {
-        let mx = 1;
-        for (const pt of points) {
-          const v = pt.metrics?.[s.key];
-          if (typeof v === 'number' && v > mx) mx = v;
-        }
-        for (let i = 0; i < n; i++) {
-          const v = points[i].metrics?.[s.key];
-          if (typeof v === 'number') {
-            const frac = Math.max(0, Math.min(1, v / mx));
-            curSeg.push([xFor(i), padT + plotH * (1 - frac), i]);
-          } else if (curSeg.length) {
-            segs.push(curSeg);
-            curSeg = [];
-          }
-        }
-      }
-      if (curSeg.length) segs.push(curSeg);
-
-      for (const seg of segs) {
-        if (seg.length >= 2) {
-          const d = seg.map(([x, y], k) => `${k === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-          const pathNode = svgEl('path', { d, class: `jh-line ${s.cls}` });
-          svg.appendChild(pathNode);
-          sEls.push(pathNode);
-        }
-        for (const [x, y, idx] of seg) {
-          const baseR = +(2.5 + Math.sqrt(stepDeltas[idx] / maxAbsDelta) * 3.1).toFixed(2);
-          const dot = svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: baseR, class: `jh-dot ${s.dotCls}` });
-          dot.dataset.baseR = String(baseR);
-          svg.appendChild(dot);
-          dotsByIndex[idx].push(dot);
-          sEls.push(dot);
-        }
-      }
-    }
-
-    // Vertical interactive crosshair line
-    const crosshair = svgEl('line', {
-      x1: xFor(n - 1).toFixed(1),
-      y1: padT,
-      x2: xFor(n - 1).toFixed(1),
-      y2: padT + plotH,
-      class: 'jh-crosshair',
-    });
-    svg.appendChild(crosshair);
-
-    let isolatedKey = null;
-    const legBtns = new Map();
-    function applySeriesIsolation() {
-      for (const [k, els] of seriesNodes.entries()) {
-        const dim = isolatedKey !== null && isolatedKey !== k;
-        for (const elNode of els) elNode.classList.toggle('is-dim', dim);
-      }
-      for (const [k, b] of legBtns.entries()) {
-        b.classList.toggle('is-isolated', isolatedKey === k);
-        b.classList.toggle('is-dim', isolatedKey !== null && isolatedKey !== k);
-      }
-    }
-
-    // Interactive column hit bands (strict CSP: zero inline styles)
-    let activeIdx = n - 1;
-    function selectPoint(idx) {
-      activeIdx = Math.max(0, Math.min(n - 1, idx));
-      const pt = points[activeIdx];
-      const prevPt = activeIdx > 0 ? points[activeIdx - 1] : null;
-      const cx = xFor(activeIdx).toFixed(1);
-      crosshair.setAttribute('x1', cx);
-      crosshair.setAttribute('x2', cx);
-      for (let i = 0; i < n; i++) {
-        for (const dot of dotsByIndex[i]) {
-          const br = parseFloat(dot.dataset.baseR || '3.0');
-          dot.setAttribute('r', (i === activeIdx ? br + 1.5 : br).toFixed(2));
-        }
-      }
-      const shaShort = String(pt.physproof_sha || '').slice(0, 8);
-      const sysShort = pt.system_sha ? ` · sys ${String(pt.system_sha).slice(0, 7)}` : '';
-      const hdrSpan = domEl('span', 'jh-ro-head', `${pt.label} · ${fmtShortDate(pt.date_utc)} · ${shaShort}${sysShort}`);
-      const valsWrap = domEl('span', 'jh-ro-vals');
-      for (const s of series) {
-        const v = pt.metrics?.[s.key];
-        const pv = prevPt?.metrics?.[s.key];
-        let deltaStr = '';
-        if (typeof v === 'number' && typeof pv === 'number' && v !== pv) {
-          deltaStr = ` (${v > pv ? '+' : ''}${fmtNum(v - pv)})`;
-        }
-        const chip = domEl('span', `jh-ro-chip ${s.cls}`);
-        chip.textContent = `${s.label}: ${fmtNum(v)}${deltaStr}`;
-        valsWrap.appendChild(chip);
-      }
-      readout.replaceChildren(hdrSpan, valsWrap);
-    }
-
-    const colW = n > 1 ? plotW / (n - 1) : plotW;
-    for (let i = 0; i < n; i++) {
-      const rx = Math.max(padL, xFor(i) - colW * 0.5);
-      const rw = i === 0 || i === n - 1 ? colW * 0.5 : colW;
-      const hit = svgEl('rect', {
-        x: rx.toFixed(1),
-        y: padT,
-        width: Math.max(12, rw).toFixed(1),
-        height: plotH + 28,
-        class: 'jh-hit',
-        tabindex: '0',
-        role: 'button',
-        'data-tip-key': 'journal.curve_point',
-        'aria-label': `Inspect ${points[i].label} metrics`,
-      });
-      hit.addEventListener('pointerenter', () => selectPoint(i));
-      hit.addEventListener('focus', () => selectPoint(i));
-      hit.addEventListener('click', () => selectPoint(i));
-      svg.appendChild(hit);
-    }
-
-    // Clickable Series legend (click to isolate a single curve cleanly, #21)
-    for (const s of series) {
-      let firstVal = null;
-      let lastVal = null;
-      for (const pt of points) {
-        const v = pt.metrics?.[s.key];
-        if (typeof v === 'number') {
-          if (firstVal === null) firstVal = v;
-          lastVal = v;
-        }
-      }
-      const item = domEl('button', 'jh-leg-item');
-      item.type = 'button';
-      const sw = domEl('span', `jh-leg-swatch ${s.dotCls}`);
-      const lbl = domEl('span', 'jh-leg-lbl', s.label);
-      const traj = domEl('span', 'jh-leg-traj', `${fmtNum(firstVal)} → ${fmtNum(lastVal)}`);
-      item.append(sw, lbl, traj);
-      item.addEventListener('click', () => {
-        isolatedKey = isolatedKey === s.key ? null : s.key;
-        applySeriesIsolation();
-      });
-      legBtns.set(s.key, item);
-      legend.appendChild(item);
-    }
-
-    selectPoint(n - 1);
-    svgWrap.appendChild(svg);
-    card.append(hdr, readout, svgWrap, legend);
-    return card;
+  /** Heights of a series in the plot; undefined where the snapshot has no value. */
+  function heights(key, peak) {
+    const values = points.map((p) => p.metrics?.[key]);
+    if (!inWasm) return values.map((v) => (Number.isFinite(v) ? PAD.t + plotH * (1 - v / peak) : undefined));
+    const src = w.exports.scratch_ptr();
+    const dst = w.exports.scratch_out_ptr();
+    new Float32Array(w.memory.buffer, src, n).set(values.map((v) => (Number.isFinite(v) ? v : -1)));
+    w.exports.normalize_curve_points(src, n, 1, plotH, 0, PAD.t, dst);
+    const out = new Float32Array(w.memory.buffer, dst, n * 2);
+    return values.map((v, i) => (Number.isFinite(v) ? out[i * 2 + 1] : undefined));
   }
 
-  grid.append(
-    buildPanel({
-      title: 'TRUST DEBT BURN-DOWN',
-      subtitle: 'Normalized % of peak · hover any milestone for exact commit counts',
-      badge: '↓ RATCHET',
-      badgeCls: 'c-pure',
-      series: DEBT_SERIES,
-      tipKey: 'journal.curve_debt',
-    }),
-    buildPanel({
-      title: 'PHYSICAL & EMPIRICAL GROUNDING CLIMB',
-      subtitle: 'Normalized % of peak · E3 kernel discharge, B3 silicon & whole headlines',
-      badge: '↑ FRONTIER',
-      badgeCls: 'c-live',
-      series: GROUNDING_SERIES,
-      tipKey: 'journal.curve_grounding',
-    })
-  );
+  function draw(chart, width) {
+    const { key, better, svg } = chart;
+    const plotW = width - PAD.l - PAD.r;
+    const x = (t) => PAD.l + (plotW * (t - t0)) / (t1 - t0);
+    const values = points.map((p) => p.metrics?.[key]);
+    const peak = Math.max(1, ...values.filter(Number.isFinite));
+    const ys = heights(key, peak);
+    const base = PAD.t + plotH;
+    svg.setAttribute('viewBox', `0 0 ${width} ${H}`);
+    const nodes = [];
+    const text = (attrs, value) => {
+      const node = svgEl('text', { class: 'jh-lbl', ...attrs });
+      node.textContent = value;
+      nodes.push(node);
+    };
+    for (const v of valueTicks(peak)) {
+      const y = PAD.t + plotH * (1 - v / peak);
+      nodes.push(svgEl('line', { x1: PAD.l, x2: width - PAD.r, y1: y, y2: y, class: v ? 'jh-grid-l' : 'jh-axis' }));
+      text({ x: PAD.l - 6, y: y + 4, 'text-anchor': 'end' }, fmtNum(v));
+    }
+    const days = Math.ceil((t1 - t0) / DAY);
+    const every = Math.max(1, Math.ceil(days / Math.max(2, Math.floor(plotW / 62))));
+    for (let t = Math.ceil(t0 / DAY) * DAY; t <= t1; t += every * DAY) {
+      nodes.push(svgEl('line', { x1: x(t), x2: x(t), y1: base, y2: base + 4, class: 'jh-axis' }));
+      text({ x: x(t), y: H - 4, 'text-anchor': x(t) > width - 30 ? 'end' : 'middle' }, new Date(t).toISOString().slice(5, 10));
+    }
+    let d = '';
+    let known = -1;
+    const steps = [];
+    for (let i = 0; i < n; i++) {
+      if (ys[i] === undefined) continue;
+      const px = x(times[i]).toFixed(1);
+      d += known < 0 ? `M${px},${ys[i].toFixed(1)}` : `H${px}V${ys[i].toFixed(1)}`;
+      if (known >= 0 && values[i] !== values[known]) steps.push({ i, delta: values[i] - values[known] });
+      known = i;
+    }
+    if (known >= 0) d += `H${x(t1).toFixed(1)}`;
+    const marked = [];
+    for (const step of steps.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))) {
+      const px = x(times[step.i]);
+      if (marked.length === 3) break;
+      if (marked.some((m) => Math.abs(m - px) < 58)) continue;
+      marked.push(px);
+      nodes.push(svgEl('line', { x1: px, x2: px, y1: PAD.t - 2, y2: base, class: 'jh-step-l' }));
+      text({ x: px, y: 11, 'text-anchor': px > width - 34 ? 'end' : px < 60 ? 'start' : 'middle', class: `jh-lbl ${step.delta * better > 0 ? 'jh-good' : 'jh-bad'}` }, signed(step.delta));
+    }
+    nodes.push(svgEl('path', { d, class: 'jh-line' }));
+    chart.cursor = svgEl('line', { y1: PAD.t, y2: base, class: 'jh-cursor' });
+    chart.dot = svgEl('circle', { r: 3, class: 'jh-dot' });
+    nodes.push(chart.cursor, chart.dot);
+    svg.replaceChildren(...nodes);
+    Object.assign(chart, { x, ys, width });
+    point(chart);
+  }
 
-  containerEl.replaceChildren(grid);
+  let active = n - 1;
+  const bar = domEl('div', 'jh-bar');
+  const range = domEl('input', 'jh-range');
+  Object.assign(range, { type: 'range', min: '0', max: String(n - 1), value: String(active) });
+  range.setAttribute('aria-label', 'Snapshot');
+  range.dataset.tipKey = 'journal.curve_point';
+  const readout = domEl('output', 'jh-readout');
+  readout.dataset.tipKey = 'journal.curve_readout';
+  bar.append(range, readout);
+
+  function point(chart) {
+    const now = points[active].metrics?.[chart.key];
+    const before = points.slice(0, active).findLast((p) => Number.isFinite(p.metrics?.[chart.key]))?.metrics[chart.key];
+    const delta = Number.isFinite(now) && Number.isFinite(before) ? now - before : 0;
+    chart.value.textContent = fig(now);
+    chart.change.textContent = delta ? signed(delta) : '';
+    chart.change.className = toneOf(delta, chart.better);
+    if (!chart.x) return;
+    const px = chart.x(times[active]);
+    chart.cursor.setAttribute('x1', px);
+    chart.cursor.setAttribute('x2', px);
+    chart.dot.setAttribute('cx', px);
+    chart.dot.setAttribute('cy', chart.ys[active] ?? -9);
+  }
+  function select(index) {
+    active = Math.max(0, Math.min(n - 1, index));
+    const p = points[active];
+    range.value = String(active);
+    const sha = String(p.physproof_sha || MISSING).slice(0, 7);
+    range.setAttribute('aria-valuetext', `${p.label}, ${fmtShortDate(p.date_utc)}`);
+    readout.replaceChildren(
+      domEl('span', 'j-hi', `${active + 1} / ${n}`),
+      domEl('span', '', fmtShortDate(p.date_utc)),
+      domEl('span', 'c-neon', sha),
+      domEl('span', '', p.label)
+    );
+    charts.forEach(point);
+  }
+  range.addEventListener('input', () => select(Number(range.value)));
+
+  const grid = domEl('div', 'jh-grid');
+  const resize = typeof ResizeObserver === 'function'
+    ? new ResizeObserver((entries) => {
+      for (const { target, contentRect } of entries) {
+        const chart = charts.find((c) => c.svg === target);
+        const width = Math.round(contentRect.width);
+        if (chart && width > 0 && width !== chart.width) draw(chart, width);
+      }
+    })
+    : null;
+  for (const [key, name, unit, better] of METRICS) {
+    const known = points.map((p) => p.metrics?.[key]).filter(Number.isFinite);
+    if (!known.length) continue;
+    const figure = domEl('figure', 'pn jh-fig');
+    const cap = domEl('figcaption', 'jh-cap');
+    cap.dataset.tipKey = `journal.m.${key}`;
+    const chart = { key, better, value: domEl('span', 'j-hi'), change: domEl('span') };
+    cap.append(domEl('span', 'j-hi', name), domEl('span', 'lab-t', unit), domEl('span', 'jh-span', `${fmtNum(known[0])} → ${fmtNum(known.at(-1))}`), chart.value, chart.change);
+    chart.svg = svgEl('svg', { class: 'jh-svg', role: 'img', 'aria-label': `${name}, ${unit}: ${known[0]} to ${known.at(-1)}` });
+    chart.svg.addEventListener('pointermove', (ev) => {
+      const at = ev.clientX - chart.svg.getBoundingClientRect().left;
+      let best = 0;
+      for (let i = 1; i < n; i++) if (Math.abs(chart.x(times[i]) - at) <= Math.abs(chart.x(times[best]) - at)) best = i;
+      if (best !== active) select(best);
+    });
+    figure.append(cap, chart.svg);
+    grid.append(figure);
+    charts.push(chart);
+    draw(chart, 460);
+    resize?.observe(chart.svg);
+  }
+  select(n - 1);
+  containerEl.replaceChildren(bar, grid);
 }
 
-// An entry can also record something that had already reached main.
-const catchTally = (list, label) => {
-  const late = list.filter((c) => c.caught_before_merge === false).length;
-  return `${list.length - late} ${label}${late ? ` · ${late} FOUND ON MAIN` : ''}`;
+/** An entry can also record something that had already reached main. */
+const onMain = (c) => c.caught_before_merge === false;
+const SEVERITIES = ['critical', 'high', 'medium', 'low'];
+const SEV_TONE = { critical: 'c-ax', high: 'c-sorry', medium: 'j-hi', low: 'j-dim' };
+
+const FIX_RE = /repeated|bands-that|wrong|corrected|false|weak-theorems|restated|checked-against|repeats/;
+const RTL_RE = /processor|silicon|qtest|bare-metal|4-package/;
+/** Sorts an entry by its wording first, then by what it changed. */
+export function classOf(m) {
+  const text = `${m.title} ${m.id}`.toLowerCase();
+  if (FIX_RE.test(text)) return 'FIX';
+  if (RTL_RE.test(text)) return 'RTL';
+  const proved = m.deltas?.whole_headlines > 0 || m.deltas?.live_axioms < 0 || m.pp_tags?.length || m.touched_modules?.added?.length;
+  return proved ? 'PROOF' : 'TOOL';
+}
+const CLASS_TONE = { PROOF: 'c-pure', RTL: 'c-live', FIX: 'c-sorry', TOOL: 'c-pillar', CI: 'j-dim', LIVE: 'c-neon' };
+
+const button = (cls, text, onClick, tipKey) => {
+  const b = domEl('button', cls, text);
+  b.type = 'button';
+  if (tipKey) b.dataset.tipKey = tipKey;
+  if (onClick) b.addEventListener('click', onClick);
+  return b;
 };
 
-/**
- * Mount the lazy-loaded Epistemic Chronicle (#journal) cockpit.
- */
+/** A table that opens a row in place: `cells` are the columns, `detail` builds the full-width row below. */
+function openableRow({ id, cls = '', label, cells, detail, open = false }) {
+  const row = domEl('tr', `j-row ${cls}`.trim());
+  if (id) row.id = id;
+  const toggle = button('j-open', null, null);
+  toggle.append(domEl('span', 'j-hi', label));
+  let more = null;
+  const set = (on) => {
+    toggle.setAttribute('aria-expanded', String(on));
+    row.classList.toggle('is-open', on);
+    if (on && !more) {
+      more = domEl('tr', 'j-row-x');
+      const td = domEl('td');
+      td.colSpan = cells.length;
+      td.append(detail());
+      more.append(td);
+    }
+    if (on) row.after(more);
+    else more?.remove();
+  };
+  for (const cell of cells) {
+    const td = domEl('td', cell.cls || '');
+    td.classList.toggle('j-nil', cell.nodes?.[0] === '·');
+    if (cell.main) td.append(toggle);
+    td.append(...(cell.nodes || []));
+    row.append(td);
+  }
+  row.addEventListener('click', (ev) => {
+    if (ev.target?.closest?.('a, button:not(.j-open)') || String(globalThis.getSelection?.() || '')) return;
+    set(!row.classList.contains('is-open'));
+  });
+  return { row, set, open };
+}
+
+function table(cls, columns, rows) {
+  const t = domEl('table', `t-t ${cls}`);
+  const tr = domEl('tr');
+  for (const [name, colCls, tipKey] of columns) {
+    const th = domEl('th', colCls, name);
+    th.scope = 'col';
+    if (tipKey) th.dataset.tipKey = tipKey;
+    tr.append(th);
+  }
+  const head = domEl('thead');
+  head.append(tr);
+  const body = domEl('tbody');
+  for (const r of rows) {
+    body.append(r.row || r);
+    if (r.open) r.set(true);
+  }
+  t.append(head, body);
+  return t;
+}
+
+const facts = (pairs) => {
+  const dl = domEl('dl', 'j-facts');
+  for (const [name, value] of pairs) {
+    if (!value || (Array.isArray(value) && !value.length)) continue;
+    const dd = domEl('dd');
+    dd.append(...(Array.isArray(value) ? value : [value]));
+    dl.append(domEl('dt', '', name), dd);
+  }
+  return dl;
+};
+
+/** Chips of which one is on. */
+function picker(host, options, current, onPick) {
+  host.replaceChildren(...options.map(([key, name, count, tipKey]) => {
+    const b = button('btn', name, () => onPick(key), tipKey);
+    b.dataset.ctrl = 'chip';
+    b.setAttribute('aria-pressed', String(key === current));
+    if (count !== null) b.append(domEl('span', 'j-count', count));
+    return b;
+  }));
+}
+
+const GITHUB = 'https://github.com/mischa-thisness/';
+const link = (cls, text, href, tipKey) => {
+  const a = domEl('a', cls, text);
+  a.href = href;
+  if (href.startsWith('http')) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+  if (tipKey) a.dataset.tipKey = tipKey;
+  return a;
+};
+const commit = (repo, sha) => link('j-prov-link', `${sha.slice(0, 7)}`, `${GITHUB}${repo}/commit/${sha}`);
+
+/** The part of the view in which each section is shown. */
+const PANE_OF = { 'journal-brief': 'journal-milestones', 'journal-dispatches': 'journal-milestones', 'journal-frontier': 'journal-expeditions' };
+
+/** Mounts the journal into #journal-view. */
 export async function mountJournalView(rootEl, opts = {}) {
   ensureJournalCss();
   const {
@@ -825,29 +813,10 @@ export async function mountJournalView(rootEl, opts = {}) {
     onVerifyProof = null,
   } = opts;
 
-  const statusEl = rootEl.querySelector('#journal-status');
+  const $ = (id) => rootEl.querySelector(`#journal-${id}`);
+  const statusEl = $('status');
   const shellEl = rootEl.querySelector('.j-shell');
-  const briefHostEl = rootEl.querySelector('#journal-brief-host');
-  const dispatchesHostEl = rootEl.querySelector('#journal-dispatches-host');
-  const dispatchesPillEl = rootEl.querySelector('#journal-dispatches-pill');
-  const expeditionsHostEl = rootEl.querySelector('#journal-expeditions-host');
-  const expeditionsPillEl = rootEl.querySelector('#journal-expeditions-pill');
-  const expFiltersEl = rootEl.querySelector('#journal-exp-filters');
-  const frontierHostEl = rootEl.querySelector('#journal-frontier-host');
-  const frontierPillEl = rootEl.querySelector('#journal-frontier-pill');
-  const catchesHostEl = rootEl.querySelector('#journal-catches-host');
-  const catchesPillEl = rootEl.querySelector('#journal-catches-pill');
-  const ebHostEl = rootEl.querySelector('#journal-eb-host');
-  const ebGuideEl = rootEl.querySelector('#journal-eb-guide');
-  const ebDetailEl = rootEl.querySelector('#journal-eb-detail');
-  const ebSwEl = rootEl.querySelector('#journal-eb-milestones');
-  const historyHostEl = rootEl.querySelector('#journal-history-host');
-  const threadsHostEl = rootEl.querySelector('#journal-threads-host');
-  const milestonesHostEl = rootEl.querySelector('#journal-milestones-host');
-  const areasHostEl = rootEl.querySelector('#journal-areas-host');
-  const areasPillEl = rootEl.querySelector('#journal-areas-pill');
-  const threadsPillEl = rootEl.querySelector('#journal-threads-pill');
-
+  const logHostEl = $('milestones-host');
   if (statusEl) statusEl.textContent = 'LOADING CHRONICLE…';
 
   const fetchJson = (primary, fallback) =>
@@ -856,48 +825,50 @@ export async function mountJournalView(rootEl, opts = {}) {
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
 
-  const [chronicleDoc, firstHistory, firstSoc, firstMeta, journalWasm, vizKit] = await Promise.all([
+  const [chronicleDoc, firstHistory, firstSoc, firstMeta, journalWasm] = await Promise.all([
     chroniclePromise || fetchJson('/chronicle.json', '/data/chronicle.json'),
     historyPromise || fetchJson('/history.json', '/data/history.json'),
     socDocPromise || fetchJson('/soc.json', '/data/soc.json'),
     fetchJson('/meta.json', '/data/meta.json'),
     ensureJournalWasm(wasm),
-    import(assetUrl('./viz_kit.js')).catch(() => null),
   ]);
   let historyDoc = firstHistory;
   let socDoc = firstSoc;
   let metaDoc = firstMeta;
 
-  if (vizKit) {
-    const hdrIcons = [
-      ['#journal-dispatches', 'dispatch'],
-      ['#journal-expeditions', 'expedition'],
-      ['#journal-frontier', 'frontier'],
-      ['#journal-threads', 'thread'],
-      ['#journal-eb-matrix', 'matrix'],
-      ['#journal-history', 'history'],
-      ['#journal-catches', 'audit'],
-      ['#journal-milestones', 'milestone'],
-      ['#journal-areas', 'areas'],
-    ];
-    for (const [sel, icon] of hdrIcons) {
-      vizKit.decorateHeader(rootEl.querySelector(`${sel} > .tel-sec-hdr`), icon);
+  // ── Parts ────────────────────────────────────────────────────────────────────────────────
+  const anchorBar = $('anchors');
+  function showPart(secId) {
+    const pane = PANE_OF[secId] || secId;
+    for (const sec of shellEl?.children || []) sec.classList.toggle('j-off', (PANE_OF[sec.id] || sec.id) !== pane);
+    for (const b of anchorBar?.querySelectorAll('[data-j-jump]') || []) {
+      const on = b.dataset.jJump === pane;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
     }
   }
+  function jumpToSection(secId) {
+    showPart(secId);
+    if (PANE_OF[secId]) rootEl.querySelector(`#${secId}`)?.scrollIntoView({ block: 'start' });
+    else if (shellEl) shellEl.scrollTop = 0;
+  }
+  showPart('journal-milestones');
+  anchorBar?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-j-jump]');
+    if (btn) jumpToSection(btn.dataset.jJump);
+  });
 
   if (!chronicleDoc || !Array.isArray(chronicleDoc.milestones)) {
     if (statusEl) statusEl.textContent = 'CHRONICLE UNAVAILABLE';
-    if (milestonesHostEl) {
-      milestonesHostEl.replaceChildren(domEl('div', 'j-empty', 'Failed to load /chronicle.json.'));
-    }
+    logHostEl?.replaceChildren(domEl('div', 'j-empty', 'Failed to load /chronicle.json.'));
     return null;
   }
 
   const milestones = chronicleDoc.milestones;
   const openExpeditions = Array.isArray(chronicleDoc.open_expeditions) ? chronicleDoc.open_expeditions : null;
   const threads = Array.isArray(chronicleDoc.vertical_threads) ? chronicleDoc.vertical_threads : null;
-  let activeMilestoneId = milestones[0]?.id || '';
-  let activeExpFilter = 'all';
+  const catches = milestones.flatMap((m) => (m.adversarial_audit_catches || []).map((c) => ({ ...c, entry: m })));
+  const headM = chronicleDoc.head?.metrics || milestones[0]?.metrics || {};
   let selectedCellKey = 'E3:B3';
   let ebData = computeLiveEbMatrix(chronicleDoc, socDoc, rows, journalWasm);
   let liveDispatches = null; // until the live log has been read
@@ -908,1468 +879,729 @@ export async function mountJournalView(rootEl, opts = {}) {
     const { physproof, system } = metaDoc?.trust_surface ?? {};
     return sumOf([physproof, system?.scanned ? system : undefined], (part) => part?.forbidden_total);
   };
-  /** One metric over the snapshots of /history.json. */
-  const seriesOf = (key) =>
-    (Array.isArray(historyDoc?.points) ? historyDoc.points : []).map((p) => p?.metrics?.[key]).filter(Number.isFinite);
 
-  // Floating jump-to-top button inside #journal-view when scrolled down
   if (shellEl && !rootEl.querySelector('.j-top-fab')) {
-    const topFab = domEl('button', 'j-top-fab', '↑ TOP');
-    topFab.type = 'button';
-    topFab.dataset.tipKey = 'journal.top_fab';
-    topFab.setAttribute('aria-label', 'Jump back to top of Journal');
-    topFab.addEventListener('click', () => {
+    const topFab = button('j-top-fab', '↑ TOP', () => {
       const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
-      if (typeof shellEl.scrollTo === 'function') {
-        shellEl.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-      } else {
-        shellEl.scrollTop = 0;
-      }
-    });
-    shellEl.addEventListener('scroll', () => {
-      topFab.classList.toggle('is-shown', shellEl.scrollTop > 180);
-    }, { passive: true });
+      shellEl.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    }, 'journal.top_fab');
+    topFab.setAttribute('aria-label', 'Jump back to top of Journal');
+    shellEl.addEventListener('scroll', () => topFab.classList.toggle('is-shown', shellEl.scrollTop > 600), { passive: true });
     rootEl.appendChild(topFab);
+  }
+
+  const openLean = (mod) => (onOpenSource ? onOpenSource(mod) : onOpenModuleDossier?.(mod));
+  /** A module by its last name; `open` is what a click does. */
+  function modLink(mod, open = openLean, text = leafMod(mod)) {
+    const b = button('j-mod-chip', text, () => open?.(mod));
+    b.dataset.leanMod = mod;
+    return b;
+  }
+  /** The first modules of a list, and a button for the others. */
+  function modList(mods, open, limit = 24) {
+    const nodes = mods.slice(0, limit).map((mod) => modLink(mod, open));
+    if (mods.length > limit) {
+      nodes.push(button('j-more', `+${fmtNum(mods.length - limit)}`, (ev) => {
+        ev.currentTarget.replaceWith(...mods.slice(limit).map((mod) => modLink(mod, open)));
+      }, 'journal.more_chips'));
+    }
+    return nodes;
   }
 
   function makeLinkButton(lk) {
     const k = String(lk.kind);
-    const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : k === 'engine' ? '⚡ ' : '⚙ ';
-    const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
-    btn.type = 'button';
-    btn.dataset.tipKey = 'journal.ms_link';
+    const btn = button('btn', `${k === 'article' ? '⊢' : k === 'verify' ? '✓' : '→'} ${lk.label}`, null, 'journal.ms_link');
     if (k === 'article' && lk.repo) {
       btn.dataset.docRepo = lk.repo;
       btn.dataset.docPath = lk.target;
     } else {
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
+      btn.addEventListener('click', () => {
         if (k === 'verify') onVerifyProof?.(lk.target);
         else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
         else if (k === 'os') onOpenRiscv?.();
-        else if (k === 'engine') { location.hash = '#engine'; }
-        else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
+        else if (k === 'engine') location.hash = '#engine';
+        else if (k === 'lab') location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`;
       });
     }
     return btn;
   }
+  const linkButtons = (links) => (links || []).filter((lk) => lk?.kind && lk?.target).map(makeLinkButton);
 
-  function jumpToSection(secId) {
-    const tgt = rootEl.querySelector(`#${secId}`);
-    if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    const anchorBarEl = rootEl.querySelector('#journal-anchors');
-    if (anchorBarEl) {
-      for (const b of anchorBarEl.querySelectorAll('[data-j-jump]')) {
-        b.classList.toggle('active', b.dataset.jJump === secId);
-      }
+  // ── Head line ────────────────────────────────────────────────────────────────────────────
+  function renderBrief(activeRows = rows) {
+    const newest = milestones[0] || {};
+    if (statusEl) {
+      statusEl.textContent = [
+        `HEAD ${String(chronicleDoc.head?.physproof_sha || newest.commits?.physproof || MISSING).slice(0, 7)}`,
+        String(newest.toolchain || '').replace('leanprover/lean4:', 'Lean '),
+        `rev ${newest.worker_rev || MISSING}`,
+      ].join(' · ');
     }
+    const host = $('brief-host');
+    if (!host) return;
+    const project = { modules: 0, pure: 0, closed: 0, theorems: 0, sorrys: 0 };
+    for (let i = 0; i < (activeRows?.length || 0); i++) {
+      const r = activeRows[i];
+      if (!r?.path || r.vendored) continue;
+      project.modules++;
+      if (r.flags & FLAG_PURE) project.pure++;
+      if (r.flags & FLAG_TRANS_PURE) project.closed++;
+      project.theorems += r.theorems || 0;
+      project.sorrys += r.sorrys || 0;
+    }
+    const first = historyDoc?.points?.[0];
+    const strip = domEl('div', 'j-brief-kpis');
+    const add = (name, value, tipKey, delta = null, better = 1, cls = 'j-kpi-v') => {
+      const item = domEl('span', 'j-kpi');
+      item.dataset.tipKey = tipKey;
+      item.append(domEl('span', 'lab-t', name), domEl('span', cls, value));
+      if (delta) item.append(domEl('span', `j-kpi-d ${toneOf(delta, better)}`, signed(delta)));
+      strip.append(item);
+    };
+    if (project.modules) {
+      const share = (part) => fig(percentOf(part, project.modules), fixed(1, '%'));
+      add('MODULES', fmtNum(project.modules), 'journal.k.modules', null, 1, 'j-kpi-row');
+      add('THEOREMS', fmtNum(project.theorems), 'journal.k.theorems', null, 1, 'j-kpi-row');
+      add('PURE', share(project.pure), 'journal.k.pure', null, 1, 'j-kpi-row');
+      add('PURE ⊤', share(project.closed), 'journal.k.closed', null, 1, 'j-kpi-row');
+      add('SORRY', fmtNum(project.sorrys), 'journal.k.sorry', null, 1, 'j-kpi-row');
+    }
+    add('ESCAPE HATCHES', fig(escapeHatches()), 'journal.k.hatches');
+    if (first) strip.append(domEl('span', 'lab-t', `Δ since ${String(first.date_utc).slice(0, 10)}`));
+    for (const [key, name, , better] of METRICS) {
+      const start = historyDoc?.points?.find((p) => Number.isFinite(p.metrics?.[key]))?.metrics[key];
+      add(name, fig(headM[key]), `journal.m.${key}`, Number.isFinite(start) ? headM[key] - start : null, better);
+    }
+    const parts = [strip];
+    const scope = Object.entries(metaDoc?.scope_counts || {}).filter(([, count]) => count > 0);
+    if (scope.length) {
+      const line = domEl('div', 'j-brief-kpis');
+      line.dataset.tipKey = 'journal.k.scope';
+      line.append(domEl('span', 'lab-t', `SCOPE ${fig(sumOf(scope, ([, count]) => count))}`));
+      for (const [name, count] of scope) {
+        const item = domEl('span', 'j-kpi');
+        item.append(domEl('span', 'lab-t', name), domEl('span', 'j-kpi-v', fmtNum(count)));
+        line.append(item);
+      }
+      parts.push(line);
+    }
+    host.replaceChildren(...parts);
   }
 
-  const headM = chronicleDoc.head?.metrics || milestones[0]?.metrics || {};
-  function renderStatus() {
-    if (threadsPillEl) threadsPillEl.textContent = `${fig(threads?.length)} THREADS · ${fig(escapeHatches())} ESCAPE HATCHES`;
-    if (!statusEl) return;
-    const shaShort = String(chronicleDoc.head?.physproof_sha || milestones[0]?.commits?.physproof || MISSING).slice(0, 8);
-    statusEl.textContent = `HEAD ${shaShort} · ${fig(headM.dual_b3_e3)} DUAL B3+E3 · ${fig(headM.e3_modules)} E3 · ${fig(headM.b3_edges)} B3 · ${fig(escapeHatches())} ESCAPE HATCHES`;
+  // ── Log ──────────────────────────────────────────────────────────────────────────────────
+  let logFilter = 'ENTRIES';
+  const openEntries = new Set();
+  let logRows = new Map();
+
+  function receiptSpec(m) {
+    const audit = verdict(m.audit_verdict?.status);
+    return {
+      tier: 'milestone',
+      badge: `${m.short_label || m.id} · ${audit}`,
+      title: m.title || m.id,
+      subtitle: `${String(m.date_utc || '').slice(0, 10)} · ${m.toolchain || 'Lean 4'} · Worker v${m.worker_rev || ''}`,
+      rows: [
+        ['WASM PROOFS', `${fig(m.metrics?.wasm_proofs)} verified in browser`],
+        ['LIVE AXIOMS / ND', `${fig(m.metrics?.live_axioms)} axioms · ${fig(m.metrics?.native_decide)} native_decide`],
+        ['E3 / B3 GROUNDING', `${fig(m.metrics?.e3_modules)} E3 mods · ${fig(m.metrics?.b3_edges)} B3 edges`],
+        ['HEADLINE / DOSSIER', `${fig(m.metrics?.whole_headlines)} headlines · ${fig(m.metrics?.e3_witnesses)} witnesses`],
+      ],
+      footer: `PhysProof ${String(m.commits?.physproof || '').slice(0, 10)} · System ${String(m.commits?.physproof_system || '').slice(0, 10)}`,
+      url: `https://physproof.thisness.us/#journal/${m.id}`,
+      filename: `physproof-milestone-${m.id}`,
+    };
   }
 
-  // Quick anchor navigation strip inside #journal
-  const anchorBar = rootEl.querySelector('#journal-anchors');
-  if (anchorBar && !anchorBar.dataset.wired) {
-    anchorBar.dataset.wired = '1';
-    anchorBar.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-j-jump]');
-      if (btn) jumpToSection(btn.dataset.jJump);
+  function entryDetail(m) {
+    const box = domEl('div', 'j-x');
+    const touched = m.touched_modules || {};
+    const audit = verdict(m.audit_verdict?.status);
+    const metrics = domEl('div', 'j-x-metrics');
+    for (const [key, name, , better] of METRICS) {
+      if (!Number.isFinite(m.metrics?.[key])) continue;
+      const item = domEl('span', 'j-kpi');
+      item.dataset.tipKey = `journal.m.${key}`;
+      item.append(domEl('span', 'lab-t', name), domEl('span', 'j-x-v', fmtNum(m.metrics[key])));
+      if (m.deltas?.[key]) item.append(domEl('span', `j-delta ${toneOf(m.deltas[key], better)}`, signed(m.deltas[key])));
+      metrics.append(item);
+    }
+    const commits = [['physproof', 'PhysProof'], ['physproof_system', 'physproof-system'], ['physproof_live', 'physproof-live']]
+      .filter(([key]) => m.commits?.[key])
+      .flatMap(([key, repo]) => [domEl('span', 'j-dim', repo), commit(repo, m.commits[key])]);
+    const acts = domEl('div', 'j-acts');
+    if (onViewDeltaInGraph) acts.append(button('btn', 'Δ IN GRAPH', () => onViewDeltaInGraph(m.id, chronicleDoc), 'journal.x.graph'));
+    if (m.eb_migrations?.length) {
+      acts.append(button('btn', `E × B MIGRATIONS ${m.eb_migrations.length}`, () => {
+        migrationId = m.id;
+        renderMigrations();
+        jumpToSection('journal-eb-matrix');
+      }, 'journal.ms_switch'));
+    }
+    acts.append(...linkButtons(m.links));
+    const copy = (text, tipKey, fn) => {
+      const b = button('btn', text, () => {
+        loadReceiptCardMod().then((mod) => mod[fn](receiptSpec(m), b)).catch(() => {});
+      }, tipKey);
+      return b;
+    };
+    acts.append(copy('COPY SVG', 'journal.copy_svg', 'copyReceiptSvg'), copy('COPY MD', 'journal.copy_md', 'copyReceiptMarkdown'));
+    acts.append(link('btn', '#', `#journal/${m.id}`, 'journal.x.link'));
+
+    box.append(
+      facts([
+        ['RECORD', m.summary],
+        ['LEAN', m.audit_verdict?.lean_audit],
+        ['#print axioms', m.audit_verdict?.print_axioms],
+        ['VERDICT', [domEl('span', audit === 'PASS' ? 'c-pure' : 'c-sorry', audit), document.createTextNode(` · ${fig(m.audit_verdict?.escape_hatches)} escape hatches · ${m.toolchain.replace('leanprover/lean4:', 'Lean ')} · ${m.short_label}`)]],
+        ['COMMITS', commits],
+        ['METRICS', [metrics]],
+        [`B3∧E3 ${touched.dual_b3_e3?.length}`, modList(touched.dual_b3_e3 || [])],
+        [`ADDED ${touched.added?.length}`, modList(touched.added || [])],
+        [`B3 ↑ ${touched.b3_promoted?.length}`, modList(touched.b3_promoted || [])],
+        [`E3 ↑ ${touched.e3_promoted?.length}`, modList(touched.e3_promoted || [])],
+        [`CHANGED ${touched.refactored_or_repaired?.length}`, modList(touched.refactored_or_repaired || [])],
+        [`GATES ${touched.root_gates?.length}`, modList(touched.root_gates || [])],
+        ['PILLARS', (m.pp_tags || []).join(' ')],
+        ['RTL', (m.rtl_blocks || []).map((blk) => button('j-mod-chip', blk, () => onOpenSiliconBlock?.(blk)))],
+      ]),
+      acts
+    );
+    const own = catches.filter((c) => c.entry === m);
+    if (own.length) box.append(catchTable(own, false));
+    return box;
+  }
+
+  function dispatchDetail(d) {
+    const box = domEl('div', 'j-x');
+    box.append(facts([
+      ['RECORD', d.summary],
+      ['PHYSICS', d.physics],
+      ['TRIGGER', String(d.trigger || '').replace(/_/g, ' ')],
+      ['DELTA', d.isLive ? d.delta : ''],
+      ['MODULE', d.module ? [modLink(d.module)] : null],
+      ['COMMIT', d.physproof_sha ? [commit('PhysProof', d.physproof_sha)] : null],
+    ]));
+    return box;
+  }
+
+  const LOG_COLS = [
+    ['UTC', 'j-c-utc', 'journal.c.utc'], ['REV', 'j-c-rev', 'journal.c.rev'], ['SHA', 'j-c-sha', 'journal.c.sha'],
+    ['CLASS', 'j-c-class', 'journal.c.class'], ['ENTRY', 'j-c-main', 'journal.c.entry'], ['Δ METRICS', 'j-c-delta', 'journal.c.delta'],
+    ['MOD', 'j-c-n r', 'journal.c.mod'], ['AUD', 'j-c-n r', 'journal.c.aud'],
+  ];
+  const when = (iso) => {
+    const time = domEl('time', '', fmtShortDate(iso).replace('Z', ''));
+    if (iso) time.dateTime = iso;
+    return time;
+  };
+
+  function entryRow(m) {
+    const cls = classOf(m);
+    const { added = [], refactored_or_repaired: changed = [] } = m.touched_modules || {};
+    const found = m.adversarial_audit_catches || [];
+    const late = found.filter(onMain).length;
+    const names = [...(m.pp_tags || []), ...added.map(leafMod), ...(m.rtl_blocks || [])];
+    const ident = names.length ? [domEl('span', 'j-ident', `${names.slice(0, 4).join(' · ')}${names.length > 4 ? ` · +${names.length - 4}` : ''}`)] : [];
+    const r = openableRow({
+      id: `j-ms-${m.id}`,
+      label: m.title,
+      open: openEntries.has(m.id),
+      detail: () => entryDetail(m),
+      cells: [
+        { cls: 'j-c-utc', nodes: [when(m.date_utc)] },
+        { cls: 'j-c-rev', nodes: [m.worker_rev || MISSING] },
+        { cls: 'j-c-sha', nodes: m.commits?.physproof ? [commit('PhysProof', m.commits.physproof)] : [MISSING] },
+        { cls: `j-c-class ${CLASS_TONE[cls]}`, nodes: [cls] },
+        { cls: 'j-c-main', main: true, nodes: ident },
+        { cls: 'j-c-delta', nodes: deltaItems(m.deltas, m.metrics) },
+        { cls: 'j-c-n r', nodes: [[added.length && `+${added.length}`, changed.length && `~${changed.length}`].filter(Boolean).join(' ') || '·'] },
+        { cls: `j-c-n j-aud-n r${late ? ' c-sorry' : ''}`, nodes: [found.length ? String(found.length) : '·'] },
+      ],
+    });
+    r.row.dataset.msId = m.id;
+    const { set } = r;
+    r.set = (on) => {
+      openEntries[on ? 'add' : 'delete'](m.id);
+      set(on);
+    };
+    return { ...r, date: m.date_utc, cls, id: m.id };
+  }
+
+  function dispatchRow(d) {
+    const cls = d.isLive ? 'LIVE' : 'CI';
+    return {
+      ...openableRow({
+        cls: 'is-dispatch',
+        label: d.title || 'Dispatch',
+        detail: () => dispatchDetail(d),
+        cells: [
+          { cls: 'j-c-utc', nodes: [when(d.date_utc)] },
+          { cls: 'j-c-rev', nodes: ['·'] },
+          { cls: 'j-c-sha', nodes: d.physproof_sha ? [commit('PhysProof', d.physproof_sha)] : ['·'] },
+          { cls: `j-c-class ${CLASS_TONE[cls]}`, nodes: [cls] },
+          { cls: 'j-c-main', main: true },
+          { cls: 'j-c-delta', nodes: d.isLive ? (d.delta ? [d.delta] : []) : deltaItems(d.deltas, d.metrics) },
+          { cls: 'j-c-n r', nodes: ['·'] },
+          { cls: 'j-c-n r', nodes: ['·'] },
+        ],
+      }),
+      date: d.date_utc,
+      cls,
+    };
+  }
+
+  function renderLog() {
+    if (!logHostEl) return;
+    const entries = milestones.map(entryRow);
+    const ci = autoDispatches.map(dispatchRow);
+    const live = (liveDispatches || []).map(dispatchRow);
+    const all = [...entries, ...ci, ...live].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const count = (cls) => String(all.filter((r) => r.cls === cls).length);
+    const dispatches = $('dispatches');
+    if (dispatches) {
+      picker(dispatches, [
+        ['ENTRIES', 'ENTRIES', String(entries.length), 'journal.f.entries'],
+        ...['PROOF', 'RTL', 'FIX', 'TOOL', 'CI'].map((c) => [c, c, count(c), `journal.f.${c.toLowerCase()}`]),
+        ['LIVE', 'LIVE', liveDispatches ? count('LIVE') : MISSING, 'journal.f.live'],
+        ['ALL', 'ALL', String(all.length), 'journal.f.all'],
+      ], logFilter, (key) => {
+        logFilter = key;
+        renderLog();
+      });
+    }
+    const shown = logFilter === 'ALL' ? all : logFilter === 'ENTRIES' ? entries : all.filter((r) => r.cls === logFilter);
+    logRows = new Map(shown.filter((r) => r.id).map((r) => [r.id, r]));
+    logHostEl.replaceChildren(shown.length ? table('j-log', LOG_COLS, shown) : domEl('div', 'j-empty', 'No entry of this class.'));
+  }
+
+  function openEntry(msId) {
+    if (!milestones.some((m) => m.id === msId)) return;
+    showPart('journal-milestones');
+    if (!logRows.has(msId)) {
+      logFilter = 'ENTRIES';
+      renderLog();
+    }
+    const entry = logRows.get(msId);
+    entry.set(true);
+    entry.row.scrollIntoView({ block: 'start' });
+  }
+
+  // ── Audit ────────────────────────────────────────────────────────────────────────────────
+  function catchRow(c, withEntry) {
+    const late = onMain(c);
+    return openableRow({
+      label: c.title || c.id,
+      detail: () => {
+        const box = domEl('div', 'j-x');
+        box.append(facts([
+          ['REJECTED', [domEl('span', 'c-sorry', c.rejected_shortcut)]],
+          ['FIX', c.kernel_fix],
+          ['ENTRY', withEntry ? [button('j-mod-chip', c.entry.title, () => openEntry(c.entry.id), 'journal.ms_phase')] : null],
+        ]));
+        return box;
+      },
+      cells: [
+        ...(withEntry ? [{ cls: 'j-a-date', nodes: [String(c.entry.date_utc).slice(0, 10)] }] : []),
+        { cls: 'j-a-id', nodes: [c.id] },
+        { cls: `j-a-sev ${SEV_TONE[c.severity] || ''}`, nodes: [String(c.severity || MISSING)] },
+        { cls: `j-a-stage ${late ? 'c-sorry' : 'c-pure'}`, nodes: [late ? 'main' : 'pre-merge'] },
+        { cls: 'j-c-main', main: true },
+        { cls: 'j-a-mod', nodes: c.module ? [modLink(c.module, openLean, c.module.replace(/^PhysProof\./, ''))] : [] },
+      ],
     });
   }
-
-  function activeMilestone() {
-    return milestones.find((m) => m.id === activeMilestoneId) || milestones[0];
+  function catchTable(list, withEntry) {
+    return table('j-aud', [
+      ...(withEntry ? [['DATE', 'j-a-date', 'journal.a.date']] : []),
+      ['ID', 'j-a-id', 'journal.a.id'], ['SEV', 'j-a-sev', 'journal.a.sev'], ['STAGE', 'j-a-stage', 'journal.a.stage'],
+      ['CATCH', 'j-c-main', 'journal.a.catch'], ['MODULE', 'j-a-mod', 'journal.a.module'],
+    ], list.map((c) => catchRow(c, withEntry)));
   }
 
+  let auditFilter = 'all';
+  let auditQuery = '';
+  function renderAudit() {
+    const host = $('catches-host');
+    if (!host) return;
+    const matches = (c, key) => key === 'all' || (key === 'main' ? onMain(c) : c.severity === key);
+    const chips = domEl('div', 'j-chips');
+    const search = domEl('input', 'sel j-search');
+    Object.assign(search, { type: 'search', placeholder: 'id, module, text', value: auditQuery });
+    search.setAttribute('aria-label', 'Search the audit catches');
+    search.dataset.tipKey = 'journal.a.search';
+    const shownEl = domEl('output', 'lab-t');
+    const listEl = domEl('div');
+    const bar = domEl('div', 'j-tools');
+    bar.append(chips, search, shownEl);
+
+    const sums = domEl('table', 'j-sev');
+    const headRow = domEl('tr');
+    headRow.append(...['STAGE', ...SEVERITIES, 'Σ'].map((name) => domEl('th', '', name)));
+    sums.append(headRow);
+    for (const [name, late] of [['pre-merge', false], ['main', true]]) {
+      const tr = domEl('tr');
+      const own = catches.filter((c) => onMain(c) === late);
+      tr.append(domEl('th', late ? 'c-sorry' : 'c-pure', name));
+      for (const sev of SEVERITIES) tr.append(domEl('td', '', fmtNum(own.filter((c) => c.severity === sev).length)));
+      tr.append(domEl('td', 'j-hi', fmtNum(own.length)));
+      sums.append(tr);
+    }
+
+    const list = () => {
+      picker(chips, [
+        ['all', 'ALL', String(catches.length), 'journal.a.all'],
+        ['main', 'ON MAIN', String(catches.filter(onMain).length), 'journal.a.main'],
+        ...SEVERITIES.map((s) => [s, s.toUpperCase(), String(catches.filter((c) => c.severity === s).length), `journal.a.${s}`]),
+      ], auditFilter, (key) => {
+        auditFilter = key;
+        list();
+        chips.querySelector('[aria-pressed="true"]')?.focus();
+      });
+      const q = auditQuery.trim().toLowerCase();
+      const found = catches.filter((c) => matches(c, auditFilter)
+        && (!q || `${c.id} ${c.title} ${c.module} ${c.rejected_shortcut} ${c.kernel_fix}`.toLowerCase().includes(q)));
+      shownEl.textContent = `${found.length} / ${catches.length}`;
+      listEl.replaceChildren(found.length ? catchTable(found, true) : domEl('div', 'j-empty', 'No catch matches.'));
+    };
+    search.addEventListener('input', () => {
+      auditQuery = search.value;
+      list();
+    });
+    list();
+    host.replaceChildren(sums, bar, listEl);
+  }
+
+  // ── E × B ────────────────────────────────────────────────────────────────────────────────
+  const migrated = milestones.filter((m) => m.eb_migrations?.length);
+  let migrationId = migrated[0]?.id;
+
   function renderCellDetail() {
-    if (!ebDetailEl) return;
+    const host = $('eb-detail');
+    if (!host) return;
     const [e, b] = selectedCellKey.split(':');
-    const mods = ebData.cellMods[selectedCellKey] || [];
-    const cnt = ebData.counts[e]?.[b];
-    const isCrown = e === 'E3' && b === 'B3';
-
-    const hdr = domEl('div', 'j-cell-hdr');
-    const left = domEl('div', 'j-cell-title-wrap');
-    const cellPill = domEl('span', isCrown ? 'pill j-pill-crown' : 'pill c-live', `${e} × ${b}`);
-    cellPill.dataset.tipKey = 'journal.cell_hdr';
-    left.append(
-      cellPill,
-      domEl(
-        'span',
-        'j-cell-desc',
-        isCrown
-          ? `DOUBLE-GROUNDED CROWN · ${fig(cnt)} modules proved down to silicon RTL AND empirical lab witnesses`
-          : `${E_LABELS[e] || e} × ${B_LABELS[b] || b} · ${fmtNum(cnt)} modules`
-      )
-    );
-
+    const mods = ebData.cellMods?.[selectedCellKey] || [];
+    const count = ebData.counts[e]?.[b];
+    const title = domEl('span', 'j-hi', `${e} × ${b}`);
+    title.dataset.tipKey = 'journal.cell_hdr';
     const acts = domEl('div', 'j-cell-acts');
-    if (cnt > 0 && onFilterIndexModules) {
-      const idxBtn = domEl('button', 'btn btn-xs', `FILTER IN #INDEX (${fmtNum(cnt)})`);
-      idxBtn.type = 'button';
-      idxBtn.addEventListener('click', () => onFilterIndexModules(mods, `${e} × ${b}`));
-      acts.appendChild(idxBtn);
+    if (count > 0 && mods.length) {
+      if (onFilterIndexModules) acts.append(button('btn', 'FILTER IN #INDEX', () => onFilterIndexModules(mods, `${e} × ${b}`)));
+      if (onIsolateGraphModules) acts.append(button('btn', 'ISOLATE IN #GRAPH', () => onIsolateGraphModules(mods, `${e} × ${b} (${count})`)));
     }
-    if (cnt > 0 && onIsolateGraphModules) {
-      const grBtn = domEl('button', 'btn btn-xs btn-verify', `ISOLATE IN #GRAPH (${fmtNum(cnt)})`);
-      grBtn.type = 'button';
-      grBtn.addEventListener('click', () => onIsolateGraphModules(mods, `${e} × ${b} (${cnt})`));
-      acts.appendChild(grBtn);
-    }
-    hdr.append(left, acts);
-
-    const chips = domEl('div', 'j-mod-chips');
-    if (mods.length === 0) {
-      chips.appendChild(domEl('span', 'j-muted', `${fig(cnt)} modules currently in this verification cell.`));
-    } else {
-      const limit = 18;
-      for (const m of mods.slice(0, limit)) {
-        const chip = domEl('button', isCrown ? 'j-mod-chip j-chip-crown' : 'j-mod-chip', shortMod(m));
-        chip.type = 'button';
-        chip.dataset.leanMod = m;
-        chip.addEventListener('click', () => onOpenModuleDossier?.(m));
-        chips.appendChild(chip);
-      }
-      if (mods.length > limit) {
-        chips.appendChild(domEl('span', 'j-muted', `+${fmtNum(mods.length - limit)} more (use FILTER IN #INDEX or ISOLATE IN #GRAPH)`));
-      }
-    }
-
-    ebDetailEl.replaceChildren(hdr, chips);
+    const hdr = domEl('div', 'j-tools');
+    hdr.append(title, domEl('span', 'eb-cell-count', `${fmtNum(count)} modules`), acts);
+    const chips = domEl('div', 'j-mods');
+    chips.append(...modList(mods, onOpenModuleDossier, 60));
+    host.replaceChildren(hdr, chips);
   }
 
   function renderEbMatrix() {
-    if (!ebHostEl) return;
-    const ms = activeMilestone();
-    const migs = ms?.eb_migrations || [];
-
-    // Sync milestone selector buttons above matrix
-    if (ebSwEl) {
-      const frag = document.createDocumentFragment();
-      for (const m of milestones) {
-        const b = domEl('button', m.id === activeMilestoneId ? 'fbtn active' : 'fbtn', m.short_label);
-        b.type = 'button';
-        b.dataset.msId = m.id;
-        b.dataset.tipKey = 'journal.ms_switch';
-        b.dataset.tipLive = `${m.short_label}: ${m.title}`;
-        b.addEventListener('click', () => setActiveMilestone(m.id, false));
-        frag.appendChild(b);
-      }
-      ebSwEl.replaceChildren(frag);
-    }
-
-    const W = 760;
-    const H = 316;
-    const padL = 128;
-    const padR = 78;
-    const padT = 30;
-    const padB = 42;
-    const cols = B_COLS_LEFT_RIGHT.length;
-    const rowsN = E_ROWS_TOP_DOWN.length;
-    const gap = 6;
-    const cellW = (W - padL - padR - gap * (cols - 1)) / cols;
-    const cellH = (H - padT - padB - gap * (rowsN - 1)) / rowsN;
-
-    const cellRect = (e, b) => {
-      const ri = E_ROWS_TOP_DOWN.indexOf(e);
-      const ci = B_COLS_LEFT_RIGHT.indexOf(b);
-      const x = padL + ci * (cellW + gap);
-      const y = padT + ri * (cellH + gap);
-      return { x, y, cx: x + cellW * 0.5, cy: y + cellH * 0.5 };
-    };
-
-    const svg = svgEl('svg', {
-      class: 'j-eb-svg',
-      viewBox: `0 0 ${W} ${H}`,
-      role: 'img',
-      'aria-label': '4 by 5 E times B Verification Frontier Matrix',
-    });
-
-    // Arrowhead markers per semantic migration tone
-    const defs = svgEl('defs');
-    for (const [id, cls] of [
-      ['eb-arr-dual', 'eb-arr-fill-dual'],
-      ['eb-arr-b3', 'eb-arr-fill-b3'],
-      ['eb-arr-e3', 'eb-arr-fill-e3'],
-      ['eb-arr-cyan', 'eb-arr-fill-cyan'],
-    ]) {
-      const mk = svgEl('marker', {
-        id,
-        viewBox: '0 0 10 10',
-        refX: '8',
-        refY: '5',
-        markerWidth: '6',
-        markerHeight: '6',
-        orient: 'auto-start-reverse',
-      });
-      mk.appendChild(svgEl('path', { d: 'M 0 1 L 9 5 L 0 9 z', class: cls }));
-      defs.appendChild(mk);
-    }
-    svg.appendChild(defs);
-
-    // Axis corner title
-    const axisTop = svgEl('text', { x: padL + (cols * cellW + (cols - 1) * gap) * 0.5, y: 15, 'text-anchor': 'middle', class: 'j-eb-axis-title' });
-    axisTop.textContent = 'HARDWARE / ISA BRIDGE GROUNDING (B0 → B3) · CLICK ANY CELL TO DRILL DOWN';
-    svg.appendChild(axisTop);
-
-    // Row labels (E3 top -> E0 bottom) + Row Totals on right
-    for (let ri = 0; ri < rowsN; ri++) {
-      const e = E_ROWS_TOP_DOWN[ri];
-      const yMid = padT + ri * (cellH + gap) + cellH * 0.5;
-      const rl = svgEl('text', {
-        x: padL - 10,
-        y: (yMid + 3).toFixed(1),
-        'text-anchor': 'end',
-        class: e === 'E3' ? 'j-eb-row-lbl j-eb-lbl-e3' : 'j-eb-row-lbl',
-      });
-      rl.textContent = E_LABELS[e];
-      svg.appendChild(rl);
-
-      const rt = svgEl('text', {
-        x: W - padR + 10,
-        y: (yMid + 3).toFixed(1),
-        'text-anchor': 'start',
-        class: e === 'E3' ? 'j-eb-tot-lbl j-eb-lbl-e3' : 'j-eb-tot-lbl',
-      });
-      rt.textContent = `Σ ${fmtNum(ebData.rowTotals[e])}`;
-      svg.appendChild(rt);
-    }
-
-    // Column labels + totals along bottom
-    for (let ci = 0; ci < cols; ci++) {
-      const b = B_COLS_LEFT_RIGHT[ci];
-      const xMid = padL + ci * (cellW + gap) + cellW * 0.5;
-      const cl = svgEl('text', {
-        x: xMid.toFixed(1),
-        y: (H - 22).toFixed(1),
-        'text-anchor': 'middle',
-        class: b === 'B3' ? 'j-eb-col-lbl j-eb-lbl-b3' : 'j-eb-col-lbl',
-      });
-      cl.textContent = B_LABELS[b];
-      svg.appendChild(cl);
-
-      const ct = svgEl('text', {
-        x: xMid.toFixed(1),
-        y: (H - 7).toFixed(1),
-        'text-anchor': 'middle',
-        class: b === 'B3' ? 'j-eb-tot-lbl j-eb-lbl-b3' : 'j-eb-tot-lbl',
-      });
-      ct.textContent = `Σ ${fmtNum(ebData.colTotals[b])}`;
-      svg.appendChild(ct);
-    }
-
-    // 4x5 Matrix Cells
+    const host = $('eb-host');
+    if (!host) return;
+    const grid = domEl('div', 'j-eb');
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', '4 by 5 E times B Verification Frontier Matrix');
+    grid.append(domEl('span', 'j-eb-tot-lbl', 'E ↑  B →'));
+    for (const b of B_COLS_LEFT_RIGHT) grid.append(domEl('span', 'j-eb-col-lbl', B_LABELS[b]));
+    grid.append(domEl('span', 'j-eb-tot-lbl j-eb-sum', 'Σ'));
     for (const e of E_ROWS_TOP_DOWN) {
+      grid.append(domEl('span', 'j-eb-row-lbl', E_LABELS[e]));
       for (const b of B_COLS_LEFT_RIGHT) {
         const key = `${e}:${b}`;
-        const cnt = ebData.counts[e]?.[b];
-        const isCrown = e === 'E3' && b === 'B3';
-        const isSel = selectedCellKey === key;
-        const pos = cellRect(e, b);
-        const g = svgEl('g', {
-          class: `eb-cell-g${isSel ? ' is-selected' : ''}`,
-          role: 'button',
-          tabindex: '0',
-          'data-cell': key,
-          'aria-label': `Cell ${e} by ${b}: ${fig(cnt)} modules`,
-        });
-
-        g.appendChild(svgEl('rect', {
-          x: pos.x.toFixed(1),
-          y: pos.y.toFixed(1),
-          width: cellW.toFixed(1),
-          height: cellH.toFixed(1),
-          rx: 2,
-          class: heatLevelClass(cnt, isCrown),
-        }));
-
-        if (isCrown) {
-          g.appendChild(svgEl('rect', {
-            x: (pos.x + 2.5).toFixed(1),
-            y: (pos.y + 2.5).toFixed(1),
-            width: (cellW - 5).toFixed(1),
-            height: (cellH - 5).toFixed(1),
-            rx: 1,
-            class: 'eb-crown-inner',
-          }));
-        }
-
-        const numTxt = svgEl('text', {
-          x: pos.cx.toFixed(1),
-          y: (pos.cy + (isCrown ? 1 : 3)).toFixed(1),
-          'text-anchor': 'middle',
-          class: isCrown ? 'eb-cell-num eb-num-crown' : cnt > 0 ? 'eb-cell-num' : 'eb-cell-num eb-num-zero',
-        });
-        numTxt.textContent = fmtNum(cnt);
-        g.appendChild(numTxt);
-
-        const subTxt = svgEl('text', {
-          x: pos.cx.toFixed(1),
-          y: (pos.y + cellH - 8).toFixed(1),
-          'text-anchor': 'middle',
-          class: isCrown ? 'eb-cell-sub eb-sub-crown' : 'eb-cell-sub',
-        });
-        subTxt.textContent = isCrown ? 'DUAL B3+E3' : `${e}×${b}`;
-        g.appendChild(subTxt);
-
-        const onPick = () => {
+        const count = ebData.counts[e]?.[b];
+        const cell = button(`eb-cell-g eb-lv-${heatOf(count)}${key === 'E3:B3' ? ' eb-cell-crown' : ''}`, fmtNum(count), () => {
           selectedCellKey = key;
-          renderEbMatrix();
+          for (const other of grid.querySelectorAll('.eb-cell-g')) other.setAttribute('aria-pressed', String(other === cell));
           renderCellDetail();
-        };
-        g.addEventListener('click', onPick);
-        g.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            onPick();
-          }
         });
-        svg.appendChild(g);
+        cell.dataset.cell = key;
+        cell.setAttribute('aria-pressed', String(key === selectedCellKey));
+        cell.setAttribute('aria-label', `Cell ${e} by ${b}: ${fig(count)} modules`);
+        grid.append(cell);
       }
+      grid.append(domEl('span', 'j-eb-tot-lbl j-eb-sum', fmtNum(ebData.rowTotals[e])));
     }
-
-    // Active milestone migration vector arrows
-    const migCallout = domEl('div', 'j-eb-mig-callout');
-    const migList = domEl('div', 'j-eb-mig-pills');
-    const arrowNodes = [];
-
-    if (migs.length === 0) {
-      migCallout.textContent = `${ms.short_label}: structural / trust-surface milestone (${fig(ms.eb_migrations?.length)} E×B cell coordinate migrations; select Phase 4, Phase 3, Phase 1.5, or Metadata v2 to inspect migration vectors).`;
-    } else {
-      migCallout.textContent = `${ms.short_label} Migration Vectors (${migs.length}): hover any arrow or pill to trace exact (E, B) promotions.`;
-      // Pre-count overlapping (from->to) pairs so Rust Wasm Bezier router fans arrows cleanly around cell labels
-      const pairTotals = new Map();
-      for (const mig of migs) {
-        const pKey = `${mig.from_e}:${mig.from_b}->${mig.to_e}:${mig.to_b}`;
-        pairTotals.set(pKey, (pairTotals.get(pKey) || 0) + 1);
-      }
-      const hasBezierWasm = Boolean(
-        journalWasm &&
-        typeof journalWasm.exports.compute_eb_bezier === 'function' &&
-        typeof journalWasm.exports.scratch_out_ptr === 'function'
-      );
-      const bezOutPtr = hasBezierWasm ? journalWasm.exports.scratch_out_ptr() : 0;
-      const bezOut = hasBezierWasm ? new Float32Array(journalWasm.memory.buffer, bezOutPtr, 6) : null;
-
-      const pairCount = new Map();
-      for (let i = 0; i < migs.length; i++) {
-        const mig = migs[i];
-        const pKey = `${mig.from_e}:${mig.from_b}->${mig.to_e}:${mig.to_b}`;
-        const slot = pairCount.get(pKey) || 0;
-        pairCount.set(pKey, slot + 1);
-        const groupTotal = pairTotals.get(pKey) || 1;
-
-        const p0 = cellRect(mig.from_e, mig.from_b);
-        const p1 = cellRect(mig.to_e, mig.to_b);
-        let sx; let sy; let mx; let my; let ex; let ey;
-        if (hasBezierWasm) {
-          journalWasm.exports.compute_eb_bezier(p0.cx, p0.cy, p1.cx, p1.cy, slot, groupTotal, bezOutPtr);
-          sx = bezOut[0];
-          sy = bezOut[1];
-          mx = bezOut[2];
-          my = bezOut[3];
-          ex = bezOut[4];
-          ey = bezOut[5];
-        } else {
-          // Perimeter-gutter Bezier fallback identical to physproof.wasm::compute_eb_bezier
-          const dx = p1.cx - p0.cx;
-          const dy = p1.cy - p0.cy;
-          const fan = slot - 0.5 * (groupTotal - 1);
-          if (Math.abs(dy) < 4) {
-            const dirX = dx >= 0 ? 1 : -1;
-            sx = p0.cx + dirX * 28 + fan * 6;
-            sy = p0.cy - 20;
-            ex = p1.cx - dirX * 28 + fan * 6;
-            ey = p1.cy - 20;
-            mx = (sx + ex) * 0.5;
-            my = Math.max(21, p0.cy - 34 - slot * 8);
-          } else if (Math.abs(dx) < 4) {
-            const dirY = dy >= 0 ? 1 : -1;
-            const side = p0.cx > 560 ? -1 : 1;
-            sx = p0.cx + side * (37 + fan * 5);
-            sy = p0.cy + dirY * 19;
-            ex = p1.cx + side * (37 + fan * 5);
-            ey = p1.cy - dirY * 19;
-            mx = sx + side * (18 + slot * 9);
-            my = (sy + ey) * 0.5;
-          } else {
-            const len = Math.max(1, Math.hypot(dx, dy));
-            let nx = -dy / len;
-            let ny = dx / len;
-            if (ny > 0) { nx = -nx; ny = -ny; }
-            const dirX = dx >= 0 ? 1 : -1;
-            const dirY = dy >= 0 ? 1 : -1;
-            sx = p0.cx + dirX * 38 + nx * (fan * 8);
-            sy = p0.cy + dirY * 18 + ny * (fan * 8);
-            ex = p1.cx - dirX * 40 + nx * (fan * 8);
-            ey = p1.cy - 16 + ny * (fan * 5);
-            const bend = 28 + slot * 13;
-            mx = (sx + ex) * 0.5 + nx * bend;
-            my = Math.max(21, (sy + ey) * 0.5 + ny * bend);
-          }
-        }
-
-        const toneCls = migrationToneClass(mig);
-        const mkId =
-          toneCls === 'eb-mig-dual'
-            ? 'eb-arr-dual'
-            : toneCls === 'eb-mig-b3'
-              ? 'eb-arr-b3'
-              : toneCls === 'eb-mig-e3'
-                ? 'eb-arr-e3'
-                : 'eb-arr-cyan';
-
-        const pathEl = svgEl('path', {
-          d: `M${sx.toFixed(1)},${sy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`,
-          class: `eb-mig-arrow ${toneCls}`,
-          'marker-end': `url(#${mkId})`,
-        });
-        svg.appendChild(pathEl);
-        arrowNodes.push(pathEl);
-
-        const pill = domEl(
-          'button',
-          `j-mig-pill ${toneCls}`,
-          `${leafMod(mig.module)} (${mig.from_e},${mig.from_b})→(${mig.to_e},${mig.to_b})`
-        );
-        pill.type = 'button';
-        const showHover = () => {
-          migCallout.textContent = `${mig.module}: (${mig.from_e}, ${mig.from_b}) → (${mig.to_e}, ${mig.to_b}) — ${mig.note}`;
-          for (let k = 0; k < arrowNodes.length; k++) {
-            arrowNodes[k].classList.toggle('is-hot', k === i);
-            arrowNodes[k].classList.toggle('is-dim', k !== i);
-          }
-        };
-        const clearHover = () => {
-          for (const a of arrowNodes) {
-            a.classList.remove('is-hot', 'is-dim');
-          }
-        };
-        pill.addEventListener('pointerenter', showHover);
-        pill.addEventListener('focus', showHover);
-        pill.addEventListener('pointerleave', clearHover);
-        pill.addEventListener('blur', clearHover);
-        pill.addEventListener('click', () => onOpenModuleDossier?.(mig.module));
-        pathEl.addEventListener('pointerenter', showHover);
-        pathEl.addEventListener('pointerleave', clearHover);
-        pathEl.addEventListener('click', () => onOpenModuleDossier?.(mig.module));
-        migList.appendChild(pill);
-      }
-    }
-
-    ebHostEl.replaceChildren(svg, migCallout, migList);
-
-    // Side Guide beside E x B Matrix (fills empty whitespace with clear axis reference + live snapshot KPIs, #18)
-    if (ebGuideEl) {
-      ebGuideEl.dataset.tipKey = 'journal.eb_guide';
-      const gFrag = document.createDocumentFragment();
-      gFrag.appendChild(domEl('div', 'j-guide-hdr', 'VERIFICATION AXIS GUIDE'));
-      const kpiRow = domEl('div', 'j-guide-kpis');
-      const addKpi = (k, v, cls) => {
-        const b = domEl('div', 'j-guide-kpi');
-        b.dataset.tipKey = 'journal.guide_kpi';
-        b.append(domEl('span', 'k', k), domEl('span', `v ${cls}`, v));
-        kpiRow.appendChild(b);
-      };
-      addKpi('DUAL B3+E3', fmtNum(ebData.dualMods?.length), 'j-d-crown');
-      addKpi('E3 KERNEL', fmtNum(ebData.e3Total), 'c-pure');
-      addKpi('B3 SILICON', fmtNum(ebData.b3Total), 'c-sorry');
-      addKpi('TOTAL MODS', fmtNum(ebData.totalModules), '');
-      gFrag.appendChild(kpiRow);
-
-      const addAxisBlock = (heading, items) => {
-        const sec = domEl('div', 'j-guide-sec');
-        sec.appendChild(domEl('div', 'j-guide-sec-t', heading));
-        for (const [code, desc] of items) {
-          const r = domEl('div', 'j-guide-row');
-          r.append(domEl('span', 'j-guide-code', code), domEl('span', 'j-guide-desc', desc));
-          sec.appendChild(r);
-        }
-        gFrag.appendChild(sec);
-      };
-      addAxisBlock('VERTICAL · EMPIRICAL LAB GROUNDING (E0 → E3)', [
-        ['E0', 'Pure math / physics theorem (no lab data link yet)'],
-        ['E1', 'Numerical benchmark or analytic simulation check'],
-        ['E2', 'Cross-referenced literature / experimental DOI'],
-        ['E3', 'Exact experimental witness discharged in Lean 4 kernel'],
-      ]);
-      addAxisBlock('HORIZONTAL · SILICON BRIDGE (B0 → B3)', [
-        ['B0', 'Abstract theory (not yet mapped to hardware)'],
-        ['B1–B2b', 'Candidate → sketched → synthesis-ready ISA/RTL bridge'],
-        ['B3', 'Proved down to PhysProof-SoC Verilog / FPGA / SKY130 die'],
-      ]);
-      if (ms?.title) {
-        const snap = domEl('div', 'j-guide-snap');
-        snap.append(
-          domEl('span', 'j-guide-snap-k', `ACTIVE SNAPSHOT · ${ms.short_label}`),
-          domEl('span', 'j-guide-snap-v', ms.title)
-        );
-        gFrag.appendChild(snap);
-      }
-      ebGuideEl.replaceChildren(gFrag);
-    }
+    grid.append(domEl('span', 'j-eb-tot-lbl', 'Σ'));
+    for (const b of B_COLS_LEFT_RIGHT) grid.append(domEl('span', 'j-eb-tot-lbl j-eb-sum', fmtNum(ebData.colTotals[b])));
+    grid.append(domEl('span', 'j-eb-tot-lbl j-eb-sum j-hi', fmtNum(ebData.totalModules)));
+    host.replaceChildren(grid);
   }
 
+  /** The modules that an entry moved between cells; pointing at one marks both cells. */
+  function renderMigrations() {
+    const picks = $('eb-milestones');
+    const host = $('eb-guide');
+    if (!host) return;
+    if (picks && migrated.length) {
+      const select = domEl('select', 'sel');
+      select.setAttribute('aria-label', 'Entry with E × B migrations');
+      select.dataset.tipKey = 'journal.ms_switch';
+      for (const m of migrated) {
+        const option = domEl('option', '', `${m.date_utc.slice(0, 10)} · ${m.short_label} (${m.eb_migrations.length})`);
+        option.value = m.id;
+        option.selected = m.id === migrationId;
+        select.append(option);
+      }
+      select.addEventListener('change', () => {
+        migrationId = select.value;
+        renderMigrations();
+      });
+      picks.replaceChildren(select);
+    }
+    const migs = milestones.find((m) => m.id === migrationId)?.eb_migrations || [];
+    const mark = (mig) => {
+      for (const cell of $('eb-host')?.querySelectorAll('.eb-cell-g') || []) {
+        cell.classList.toggle('is-from', Boolean(mig) && cell.dataset.cell === `${mig.from_e}:${mig.from_b}`);
+        cell.classList.toggle('is-to', Boolean(mig) && cell.dataset.cell === `${mig.to_e}:${mig.to_b}`);
+      }
+    };
+    const list = migs.map((mig) => {
+      const tr = domEl('tr', 'j-mig');
+      const cells = [
+        ['j-a-mod', modLink(mig.module, onOpenModuleDossier)],
+        ['j-mig-c', `${mig.from_e}×${mig.from_b}`],
+        [`j-mig-c ${mig.to_e > mig.from_e || mig.to_b > mig.from_b ? 'c-pure' : 'c-sorry'}`, `${mig.to_e}×${mig.to_b}`],
+        ['j-c-main', mig.note || ''],
+      ];
+      for (const [cls, content] of cells) {
+        const td = domEl('td', cls);
+        td.append(content);
+        tr.append(td);
+      }
+      tr.addEventListener('pointerenter', () => mark(mig));
+      tr.addEventListener('focusin', () => mark(mig));
+      tr.addEventListener('pointerleave', () => mark(null));
+      tr.addEventListener('focusout', () => mark(null));
+      return tr;
+    });
+    host.replaceChildren(list.length
+      ? table('j-migs', [['MODULE', 'j-a-mod', 'journal.a.module'], ['FROM', 'j-mig-c', 'journal.g.from'], ['TO', 'j-mig-c', 'journal.g.to'], ['NOTE', 'j-c-main', 'journal.g.note']], list)
+      : domEl('div', 'j-empty', 'No migrations in this entry.'));
+  }
+
+  // ── Threads ──────────────────────────────────────────────────────────────────────────────
   function renderVerticalThreads() {
-    if (!threadsHostEl) return;
+    const host = $('threads-host');
+    const pill = $('threads-pill');
+    if (pill) pill.textContent = `${fig(threads?.length)} THREADS · ${fig(escapeHatches())} ESCAPE HATCHES`;
+    if (!host) return;
     if (!threads) {
-      threadsHostEl.replaceChildren(domEl('div', 'j-empty', 'No proof threads in /chronicle.json.'));
+      host.replaceChildren(domEl('div', 'j-empty', 'No proof threads in /chronicle.json.'));
       return;
     }
     const grid = domEl('div', 'j-threads-grid');
     for (const th of threads) {
-      const card = domEl('article', th.dual_grounded ? 'j-thread-card is-dual' : 'j-thread-card');
-      const top = domEl('div', 'j-thread-hdr');
-      const badges = domEl('div', 'j-thread-badges');
-      badges.append(
-        domEl('span', 'pill pill-muted', `BRIDGE ${plain(th.bridge_num)}`),
-        domEl('span', 'pill c-pillar', th.pp_tag),
-        domEl('span', th.dual_grounded ? 'pill j-pill-crown' : 'pill j-pill-b3', th.tier_badge)
-      );
-      top.append(badges, domEl('h3', 'j-thread-title', th.title));
-
+      const card = domEl('article', 'pn j-thread-card');
+      const top = domEl('div', 'j-thread-badges');
+      const tier = domEl('span', th.dual_grounded ? 'c-pure' : 'c-live', th.tier_badge);
+      top.append(domEl('span', 'j-dim', `BRIDGE ${plain(th.bridge_num)}`), domEl('span', 'c-pillar', th.pp_tag), tier);
       const spine = domEl('div', 'j-thread-spine');
       for (const ly of th.layers || []) {
-        const row = domEl('button', 'j-thread-layer');
-        row.type = 'button';
-        if (ly.jump_kind === 'module' && ly.jump_target) row.dataset.leanMod = ly.jump_target;
-        else if (ly.jump_kind === 'verify' && ly.jump_target) row.dataset.leanDecl = ly.jump_target;
-        row.append(
-          domEl('span', 'j-layer-tag', ly.layer),
-          (() => {
-            const body = domEl('span', 'j-layer-body');
-            body.append(domEl('span', 'j-layer-lbl', ly.label), domEl('span', 'j-layer-det', ly.detail));
-            return body;
-          })()
-        );
-        row.addEventListener('click', () => {
+        const row = button('j-thread-layer', null, () => {
           if (ly.jump_kind === 'module' && ly.jump_target) onOpenModuleDossier?.(ly.jump_target);
           else if (ly.jump_kind === 'soc' && ly.jump_target) onOpenSiliconBlock?.(ly.jump_target);
           else if (ly.jump_kind === 'verify' && ly.jump_target) onVerifyProof?.(ly.jump_target);
           else if (ly.jump_kind === 'riscv') onOpenRiscv?.();
         });
-        spine.appendChild(row);
+        if (ly.jump_kind === 'module' && ly.jump_target) row.dataset.leanMod = ly.jump_target;
+        else if (ly.jump_kind === 'verify' && ly.jump_target) row.dataset.leanDecl = ly.jump_target;
+        row.append(domEl('span', 'j-layer-tag', ly.layer), domEl('span', 'j-layer-lbl', ly.label), domEl('span', 'j-layer-det', ly.detail));
+        spine.append(row);
       }
-
       const acts = domEl('div', 'j-thread-acts');
-      const modBtn = domEl('button', 'btn btn-xs', 'MODULE DOSSIER');
-      modBtn.type = 'button';
-      modBtn.title = `Open ${th.bridge_module} in Module Dossier`;
-      modBtn.addEventListener('click', () => onOpenModuleDossier?.(th.bridge_module));
-
-      const socBtn = domEl('button', 'btn btn-xs', `#SOC · ${th.rtl_block}`);
-      socBtn.type = 'button';
-      socBtn.title = `Focus ${th.rtl_block} in Silicon Observatory (#soc)`;
-      socBtn.addEventListener('click', () => onOpenSiliconBlock?.(th.rtl_block));
-
-      const verBtn = domEl('button', 'btn btn-xs btn-verify', 'VERIFY');
-      verBtn.type = 'button';
-      verBtn.title = `Verify ${th.proof_key} on your CPU via nanoda_lib 0.4.33 Wasm`;
-      verBtn.addEventListener('click', () => onVerifyProof?.(th.proof_key));
-
-      acts.append(modBtn, socBtn, verBtn);
-      card.append(top, spine, acts);
-      grid.appendChild(card);
-    }
-    threadsHostEl.replaceChildren(grid);
-  }
-
-  function renderMilestones() {
-    if (!milestonesHostEl) return;
-    const frag = document.createDocumentFragment();
-    milestones.forEach((m, idx) => {
-      const audit = verdict(m.audit_verdict?.status);
-      const isActive = m.id === activeMilestoneId;
-      const card = domEl('article', isActive ? 'j-ms-card is-active' : 'j-ms-card');
-      card.id = `j-ms-${m.id}`;
-      card.dataset.msId = m.id;
-
-      // Header
-      const hdr = domEl('div', 'j-ms-hdr');
-      const hLeft = domEl('div', 'j-ms-hdr-l');
-      const tagRow = domEl('div', 'j-ms-tags');
-      const phasePill = domEl('span', isActive ? 'pill c-live' : 'pill pill-muted', m.short_label.toUpperCase());
-      phasePill.dataset.tipKey = 'journal.ms_phase';
-      tagRow.append(
-        phasePill,
-        ...(idx === 0 ? [domEl('span', 'pill j-pill-crown', audit === 'PASS' ? 'LATEST VERIFIED HEAD' : 'LATEST HEAD')] : []),
-        domEl(
-          'span',
-          `pill ${audit === 'PASS' ? 'c-pure' : 'c-sorry'}`,
-          `${audit === 'PASS' ? '✓ ' : ''}${audit} · ${fig(m.audit_verdict?.escape_hatches)} ESCAPE HATCHES`
-        ),
-        domEl('span', 'j-ms-date', fmtShortDate(m.date_utc))
-      );
-      hLeft.append(tagRow, domEl('h3', 'j-ms-title', m.title));
-
-      const hRight = domEl('div', 'j-ms-hdr-r');
-      const vecBtn = domEl('button', isActive ? 'btn btn-xs active' : 'btn btn-xs', isActive ? 'E×B VECTORS ON' : 'SHOW E×B VECTORS');
-      vecBtn.type = 'button';
-      vecBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        setActiveMilestone(m.id, false);
-        rootEl.querySelector('#journal-eb-matrix')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-
-      const deltaBtn = domEl('button', 'btn btn-xs btn-verify', '⌖ VIEW DELTA IN #GRAPH');
-      deltaBtn.type = 'button';
-      deltaBtn.title = `Open ${m.short_label} structural DELTA overlay in #graph`;
-      deltaBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        onViewDeltaInGraph?.(m.id, chronicleDoc);
-      });
-      hRight.append(vecBtn, deltaBtn);
-      hdr.append(hLeft, hRight);
-
-      // Summary + 3-repo signed provenance strip
-      const summary = domEl('p', 'j-ms-summary', m.summary);
-      const prov = domEl('div', 'j-ms-prov');
-      const addProvLink = (label, repo, sha) => {
-        if (!sha) return;
-        const a = domEl('a', 'j-prov-link', `${label} ${sha.slice(0, 8)} ↗`);
-        a.href = `https://github.com/mischa-thisness/${repo}/commit/${sha}`;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        prov.appendChild(a);
+      const act = (text, title, onClick, cls = 'btn') => {
+        const b = button(cls, text, onClick);
+        b.title = title;
+        acts.append(b);
       };
-      addProvLink('PhysProof', 'PhysProof', m.commits?.physproof);
-      addProvLink('physproof-system', 'physproof-system', m.commits?.physproof_system);
-      addProvLink('physproof-live', 'physproof-live', m.commits?.physproof_live);
-      const pm1 = domEl('span', 'j-prov-meta', m.toolchain.replace('leanprover/lean4:', 'Lean '));
-      const pm2 = domEl('span', 'j-prov-meta', `Worker ${m.worker_rev}`);
-      const pm3 = domEl('span', 'j-prov-meta', m.audit_verdict?.print_axioms || '');
-      pm1.dataset.tipKey = 'journal.prov_meta';
-      pm2.dataset.tipKey = 'journal.prov_meta';
-      pm3.dataset.tipKey = 'journal.prov_meta';
-      prov.append(pm1, pm2, pm3);
-
-      // Delta badges strip
-      const deltaWrap = domEl('div', 'j-ms-deltas');
-      const deltaSpecs = [
-        ['dual_b3_e3', 'Dual B3+E3', true, 'j-d-crown'],
-        ['b3_edges', 'B3 Edges', true, 'j-d-b3'],
-        ['e3_modules', 'E3 Mods', true, 'j-d-e3'],
-        ['e3_witnesses', 'E3 Witnesses', true, 'j-d-e3'],
-        ['whole_headlines', 'whole Headlines', true, 'j-d-pure'],
-        ['deep_dossiers', 'Deep Dossiers', true, 'j-d-live'],
-        ['wasm_proofs', 'Wasm Proofs', true, 'j-d-live'],
-        ['live_axioms', 'Project Axioms', false, 'j-d-pure'],
-        ['vendored_axioms', 'Vendored Axioms', false, 'j-d-pure'],
-        ['native_decide', 'native_decide', false, 'j-d-pure'],
-        ['unused_physics_hyp', 'unusedPhysHyp', false, 'j-d-pure'],
-        ['val_404_dois', 'Val 404 DOIs', false, 'j-d-pure'],
-      ];
-      for (const [k, lbl, positiveGood, cls] of deltaSpecs) {
-        const d = m.deltas?.[k];
-        const cur = m.metrics?.[k];
-        if (typeof d !== 'number' || d === 0) continue;
-        const good = positiveGood ? d > 0 : d < 0;
-        const sign = d > 0 ? `+${fmtNum(d)}` : fmtNum(d);
-        const chip = domEl('span', `j-delta-chip ${good ? cls : 'j-d-warn'}`);
-        chip.textContent = `${sign} ${lbl} (${fmtNum(cur)})`;
-        deltaWrap.appendChild(chip);
-      }
-
-      // Touched modules, PP-XXXX tags, RTL blocks (capped cleanly so cards stay scannable, #20)
-      const touchedWrap = domEl('div', 'j-ms-touched');
-      const allChipNodes = [];
-      const addGroup = (badge, cls, list) => {
-        for (const mod of list || []) {
-          const btn = domEl('button', `j-mod-chip ${cls}`);
-          btn.type = 'button';
-          btn.dataset.leanMod = mod;
-          btn.append(domEl('span', 'j-chip-tag', badge), document.createTextNode(leafMod(mod)));
-          btn.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            if (onOpenSource) onOpenSource(mod);
-            else onOpenModuleDossier?.(mod);
-          });
-          allChipNodes.push(btn);
-        }
-      };
-      addGroup('B3+E3', 'j-chip-crown', m.touched_modules?.dual_b3_e3);
-      addGroup('+NEW', 'j-chip-cyan', m.touched_modules?.added);
-      addGroup('B3', 'j-chip-b3', m.touched_modules?.b3_promoted);
-      addGroup('E3', 'j-chip-e3', m.touched_modules?.e3_promoted);
-      addGroup('FIX', 'j-chip-fix', m.touched_modules?.refactored_or_repaired);
-      addGroup('GATE', 'j-chip-gate', m.touched_modules?.root_gates);
-
-      for (const tag of m.pp_tags || []) {
-        allChipNodes.push(domEl('span', 'pill c-pillar', tag));
-      }
-      for (const blk of m.rtl_blocks || []) {
-        const bBtn = domEl('button', 'j-mod-chip j-chip-b3', `RTL · ${blk}`);
-        bBtn.type = 'button';
-        bBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          onOpenSiliconBlock?.(blk);
-        });
-        allChipNodes.push(bBtn);
-      }
-
-      const MAX_INLINE_CHIPS = 8;
-      if (allChipNodes.length <= MAX_INLINE_CHIPS) {
-        for (const ch of allChipNodes) touchedWrap.appendChild(ch);
-      } else {
-        for (const ch of allChipNodes.slice(0, MAX_INLINE_CHIPS)) touchedWrap.appendChild(ch);
-        const hiddenWrap = domEl('span', 'j-ms-touched-more');
-        hiddenWrap.hidden = true;
-        for (const ch of allChipNodes.slice(MAX_INLINE_CHIPS)) hiddenWrap.appendChild(ch);
-        const moreBtn = domEl('button', 'btn btn-xs j-more-chips-btn', `+${allChipNodes.length - MAX_INLINE_CHIPS} MORE MODULES`);
-        moreBtn.type = 'button';
-        moreBtn.dataset.tipKey = 'journal.more_chips';
-        moreBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          const show = hiddenWrap.hidden;
-          hiddenWrap.hidden = !show;
-          moreBtn.textContent = show ? 'SHOW LESS' : `+${allChipNodes.length - MAX_INLINE_CHIPS} MORE MODULES`;
-        });
-        touchedWrap.append(moreBtn, hiddenWrap);
-      }
-
-      // Collapsible Adversarial Audit Catches
-      const catches = m.adversarial_audit_catches || [];
-      let auditBox = null;
-      if (catches.length > 0) {
-        auditBox = domEl('details', 'j-audit-details');
-        if (idx === 0 || activeMilestoneId === m.id) auditBox.open = true;
-        const sum = domEl('summary', 'j-audit-summary');
-        sum.append(
-          domEl('span', 'c-sorry', `⚑ ADVERSARIAL AUDIT CATCHES (${catchTally(catches, 'CAUGHT & FIXED BEFORE MERGE')})`),
-          domEl('span', 'j-muted', 'click to expand/collapse')
-        );
-        const list = domEl('div', 'j-audit-list');
-        for (const ac of catches) {
-          const item = domEl('div', 'j-audit-item');
-          const ah = domEl('div', 'j-audit-item-hdr');
-          const sevCls = ac.severity === 'critical' ? 'c-ax' : ac.severity === 'high' ? 'c-sorry' : 'c-live';
-          ah.append(
-            domEl('span', `pill ${sevCls}`, `${ac.id} · ${String(ac.severity || MISSING).toUpperCase()}`),
-            domEl('span', 'j-audit-title', ac.title)
-          );
-          const rej = domEl('div', 'j-audit-row');
-          rej.append(domEl('span', 'j-audit-k c-ax', 'REJECTED SHORTCUT: '), domEl('span', 'j-audit-v', ac.rejected_shortcut));
-          const fix = domEl('div', 'j-audit-row');
-          fix.append(domEl('span', 'j-audit-k c-pure', 'KERNEL FIX: '), domEl('span', 'j-audit-v', ac.kernel_fix));
-          item.append(ah, rej, fix);
-          list.appendChild(item);
-        }
-        auditBox.append(sum, list);
-      }
-
-      card.addEventListener('click', (ev) => {
-        if (ev.target?.closest?.('[data-doc-repo]')) return;
-        if (activeMilestoneId !== m.id) setActiveMilestone(m.id, false);
-      });
-
-      const linksRow = domEl('div', 'j-ms-links');
-      if (Array.isArray(m.links) && m.links.length > 0) {
-        for (const lk of m.links) {
-          if (!lk?.kind || !lk?.target) continue;
-          linksRow.appendChild(makeLinkButton(lk));
-        }
-      }
-      const msReceiptSpec = () => ({
-        tier: 'milestone',
-        badge: `${m.short_label || m.id} · ${audit}`,
-        title: m.title || m.id,
-        subtitle: `${String(m.date_utc || '').slice(0, 10)} · ${m.toolchain || 'Lean 4'} · Worker v${m.worker_rev || ''}`,
-        rows: [
-          ['WASM PROOFS', `${fig(m.metrics?.wasm_proofs)} verified in browser`],
-          ['LIVE AXIOMS / ND', `${fig(m.metrics?.live_axioms)} axioms · ${fig(m.metrics?.native_decide)} native_decide`],
-          ['E3 / B3 GROUNDING', `${fig(m.metrics?.e3_modules)} E3 mods · ${fig(m.metrics?.b3_edges)} B3 edges`],
-          ['HEADLINE / DOSSIER', `${fig(m.metrics?.whole_headlines)} headlines · ${fig(m.metrics?.e3_witnesses)} witnesses`],
-        ],
-        footer: `PhysProof ${String(m.commits?.physproof || '').slice(0, 10)} · System ${String(m.commits?.physproof_system || '').slice(0, 10)}`,
-        url: `https://physproof.thisness.us/#journal/${m.id}`,
-        filename: `physproof-milestone-${m.id}`,
-      });
-      const svgBtn = domEl('button', 'btn btn-xs j-ms-link', 'COPY RECEIPT SVG');
-      svgBtn.type = 'button';
-      svgBtn.dataset.tipKey = 'journal.copy_svg';
-      svgBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        loadReceiptCardMod().then((mod) => mod.copyReceiptSvg(msReceiptSpec(), svgBtn)).catch(() => {});
-      });
-      const mdBtn = domEl('button', 'btn btn-xs j-ms-link', 'COPY MD');
-      mdBtn.type = 'button';
-      mdBtn.dataset.tipKey = 'journal.copy_md';
-      mdBtn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        loadReceiptCardMod().then((mod) => mod.copyReceiptMarkdown(msReceiptSpec(), mdBtn)).catch(() => {});
-      });
-      linksRow.append(svgBtn, mdBtn);
-
-      card.append(hdr, summary);
-      card.appendChild(linksRow);
-      card.append(prov, deltaWrap, touchedWrap);
-      if (auditBox) card.appendChild(auditBox);
-      frag.appendChild(card);
-    });
-    milestonesHostEl.replaceChildren(frag);
-  }
-
-  function setActiveMilestone(msId, scrollCard = false) {
-    if (!milestones.some((m) => m.id === msId)) return;
-    activeMilestoneId = msId;
-    renderEbMatrix();
-    renderMilestones();
-    if (scrollCard) {
-      rootEl.querySelector(`#j-ms-${msId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      act('MODULE DOSSIER', `Open ${th.bridge_module} in Module Dossier`, () => onOpenModuleDossier?.(th.bridge_module));
+      act(`#SOC · ${th.rtl_block}`, `Focus ${th.rtl_block} in Silicon Observatory (#soc)`, () => onOpenSiliconBlock?.(th.rtl_block));
+      act('VERIFY', `Verify ${th.proof_key} on your CPU via nanoda_lib 0.4.33 Wasm`, () => onVerifyProof?.(th.proof_key), 'btn btn-verify');
+      card.append(top, domEl('h3', 'j-thread-title', th.title), spine, acts);
+      grid.append(card);
     }
+    host.replaceChildren(grid);
   }
 
+  // ── Areas ────────────────────────────────────────────────────────────────────────────────
   function renderAreaCoverage(activeRows = rows) {
-    if (!areasHostEl) return;
+    const host = $('areas-host');
+    if (!host) return;
     const byArea = new Map();
     for (let i = 0; i < (activeRows?.length || 0); i++) {
       const r = activeRows[i];
       if (!r?.path) continue;
-      const aName = r.area || '(Root)';
-      let st = byArea.get(aName);
-      if (!st) {
-        st = { name: aName, total: 0, pure: 0, sorrys: 0, theorems: 0, loc: 0, maxDepth: 0, paths: [] };
-        byArea.set(aName, st);
-      }
-      st.total++;
-      if ((r.flags & 16) !== 0) st.pure++;
+      const name = r.area || '(Root)';
+      if (!byArea.has(name)) byArea.set(name, { name, pure: 0, sorrys: 0, theorems: 0, loc: 0, depth: 0, paths: [] });
+      const st = byArea.get(name);
+      if (r.flags & FLAG_TRANS_PURE) st.pure++;
       st.sorrys += r.sorrys || 0;
       st.theorems += r.theorems || 0;
       st.loc += r.loc || 0;
-      if ((r.depth || 0) > st.maxDepth) st.maxDepth = r.depth;
+      st.depth = Math.max(st.depth, r.depth || 0);
       st.paths.push(r.path);
     }
-    const list = [...byArea.values()].sort((a, b) => b.total - a.total);
-    if (areasPillEl) areasPillEl.textContent = `${fig(list.length || undefined)} AREAS · ${fig(activeRows?.length || undefined)} MODULES`;
-    const wrap = domEl('div', 'j-areas-grid');
-    for (const st of list) {
-      const pct = st.total > 0 ? Math.round((100 * st.pure) / st.total) : 0;
-      const card = domEl('button', 'j-area-card');
-      card.type = 'button';
-      card.dataset.tipKey = 'journal.area_card';
-      card.dataset.tipLive = `${st.name} (${st.total} modules · ${pct}% pure)`;
-      const top = domEl('div', 'j-area-top');
-      top.append(domEl('span', 'j-area-name', st.name), domEl('span', pct === 100 ? 'c-pure' : pct >= 75 ? 'c-live' : 'c-sorry', `${pct}% pure`));
-      const metaRow = domEl('div', 'j-area-meta', `${fmtNum(st.total)} mod · ${fmtNum(st.theorems)} thm · ${fmtNum(st.loc)} LOC · max L${st.maxDepth}${st.sorrys ? ` · ${st.sorrys} sorry` : ''}`);
-      const prog = domEl('progress', pct === 100 ? 'j-area-prog is-pure' : 'j-area-prog');
-      prog.max = 100;
-      prog.value = pct;
-      card.append(top, metaRow, prog);
-      card.addEventListener('click', () => onFilterIndexModules?.(st.paths, st.name));
-      wrap.appendChild(card);
-    }
-    areasHostEl.replaceChildren(wrap);
+    const list = [...byArea.values()].sort((a, b) => b.paths.length - a.paths.length);
+    const pill = $('areas-pill');
+    if (pill) pill.textContent = `${fig(list.length || undefined)} AREAS · ${fig(activeRows?.length || undefined)} MODULES`;
+    const body = list.map((st) => {
+      const pct = Math.round((100 * st.pure) / st.paths.length);
+      const tr = domEl('tr');
+      const name = domEl('td', 'j-c-main');
+      const open = button('j-mod-chip', st.name, () => onFilterIndexModules?.(st.paths, st.name), 'journal.area_card');
+      name.append(open);
+      tr.append(name);
+      const bar = domEl('progress', `j-area-prog${pct === 100 ? ' is-pure' : ''}`);
+      bar.max = 100;
+      bar.value = pct;
+      bar.setAttribute('aria-label', `${st.name}: share of transitively pure modules`);
+      const share = domEl('td', 'j-r-bar');
+      share.append(bar);
+      tr.append(
+        domEl('td', 'j-area-n r', fmtNum(st.paths.length)), domEl('td', 'j-area-n r', fmtNum(st.theorems)), domEl('td', 'j-area-n r', fmtNum(st.loc)),
+        domEl('td', 'j-area-n r', `L${st.depth}`), domEl('td', `j-area-n r${st.sorrys ? ' c-sorry' : ' j-dim'}`, fmtNum(st.sorrys)),
+        domEl('td', `j-area-n r ${pct === 100 ? 'c-pure' : ''}`, `${pct}%`), share
+      );
+      return tr;
+    });
+    host.replaceChildren(table('j-areas', [
+      ['AREA', 'j-c-main', 'journal.r.area'], ['MOD', 'r', 'journal.k.modules'], ['THM', 'r', 'journal.k.theorems'], ['LOC', 'r', 'journal.r.loc'],
+      ['DEPTH', 'r', 'journal.r.depth'], ['SORRY', 'r', 'journal.k.sorry'], ['PURE ⊤', 'r', 'journal.k.closed'], ['', 'j-r-bar'],
+    ], body));
   }
 
-  function renderBrief(activeRows = rows) {
-    if (!briefHostEl) return;
-    let projMods = 0;
-    let pureMods = 0;
-    let transPureMods = 0;
-    let totalThms = 0;
-    let totalSorrys = 0;
-    for (let i = 0; i < (activeRows?.length || 0); i++) {
-      const r = activeRows[i];
-      if (!r?.path || r.vendored) continue;
-      projMods++;
-      if ((r.flags & FLAG_PURE) !== 0) pureMods++;
-      if ((r.flags & FLAG_TRANS_PURE) !== 0) transPureMods++;
-      totalThms += r.theorems || 0;
-      totalSorrys += r.sorrys || 0;
-    }
-    const purePct = projMods > 0 ? ((100 * pureMods) / projMods).toFixed(1) : '—';
-    const transPct = projMods > 0 ? ((100 * transPureMods) / projMods).toFixed(1) : '—';
-    const catches = milestones.flatMap((m) => m.adversarial_audit_catches || []);
-
-    const kpis = domEl('div', 'j-brief-kpis');
-    const addKpi = (k, v, cls, sub, tipKey) => {
-      const b = domEl('div', 'j-bkpi');
-      b.dataset.tipKey = tipKey;
-      b.append(domEl('span', 'j-bkpi-k', k), domEl('span', `j-bkpi-v ${cls}`, v), domEl('span', 'j-bkpi-sub', sub));
-      kpis.appendChild(b);
-    };
-    addKpi(
-      'VERIFIED PHYSICS',
-      projMods > 0 ? `${purePct}% pure` : `${fmtNum(ebData.totalModules)} mods`,
-      'c-pure',
-      projMods > 0
-        ? `${fmtNum(projMods)} Lean modules · ${fmtNum(totalThms)} theorems · ${transPct}%⊤ transitive`
-        : 'Computer-checked Lean 4 physics modules',
-      'journal.kpi.physics'
-    );
-    addKpi(
-      'REALITY ANCHORS',
-      `${fmtNum(headM.e3_modules ?? ebData.e3Total)} lab · ${fmtNum(headM.b3_edges ?? ebData.b3Total)} chip`,
-      'j-d-crown',
-      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods?.length)} Dual B3+E3 crowns · ${fig(headM.wasm_proofs)} nanoda_lib Wasm proofs`,
-      'journal.kpi.anchors'
-    );
-    addKpi(
-      'OPEN PROOF DEBT',
-      `${fig(projMods > 0 ? totalSorrys : undefined)} sorry · ${fig(headM.live_axioms)} ax`,
-      'c-sorry',
-      `${fig(escapeHatches())} forbidden escape hatches · ${catchTally(catches, 'shortcuts caught pre-merge')}`,
-      'journal.kpi.debt'
-    );
-    addKpi(
-      'JOURNAL CADENCE',
-      `${fig(historyDoc?.points?.length)} snapshots · ${milestones.length} phases`,
-      'c-live',
-      `${autoDispatches.length} CI auto-checkpoints · ${fig(liveDispatches?.length)} live dispatches`,
-      'journal.kpi.cadence'
-    );
-
-    const briefNodes = [kpis];
-    if (vizKit) {
-      // Each goal compares the head with the first snapshot in the history.
-      const goalOf = (key) => {
-        const now = headM[key];
-        const [first] = seriesOf(key);
-        return { now, first, retired: percentOf(first - now, first) };
-      };
-      const step = ({ first, now }) => `${fig(first)}→${fig(now)}`;
-      const change = ({ first, now }) => fig(now - first, (n) => (n > 0 ? `+${fmtNum(n)}` : fmtNum(n)));
-      const nd = goalOf('native_decide');
-      const unused = goalOf('unused_physics_hyp');
-      const axioms = goalOf('live_axioms');
-      const dossiers = goalOf('deep_dossiers');
-      const proofs = goalOf('wasm_proofs');
-      const dual = goalOf('dual_b3_e3');
-      const b3 = headM.b3_edges ?? ebData.b3Total;
-      const goals = [
-        {
-          icon: 'audit',
-          label: 'ZERO NATIVE_DECIDE',
-          valueText: `${fig(nd.now)} / ${fig(nd.first)}`,
-          subText: `${nd.now === 0 ? '100% discharged' : `${fig(nd.now)} left`} · ${fig(escapeHatches())} hooks`,
-          deltaText: step(nd),
-          pct: nd.retired,
-          tone: nd.now === 0 ? 'pure' : 'sorry',
-          sparkValues: seriesOf('native_decide'),
-          tipKey: 'journal.kpi.debt',
-        },
-        {
-          icon: 'goal',
-          label: 'UNUSED PHYS HYPS → 0',
-          valueText: `${fig(unused.now)} left`,
-          subText: `${fig(unused.retired, fixed(1, '%'))} retired from ${fig(unused.first)}`,
-          deltaText: change(unused),
-          pct: unused.retired,
-          tone: unused.now <= 10 ? 'pure' : 'sorry',
-          sparkValues: seriesOf('unused_physics_hyp'),
-          tipKey: 'journal.kpi.debt',
-        },
-        {
-          icon: 'frontier',
-          label: 'LIVE AXIOM BURNDOWN',
-          valueText: `${fig(axioms.now)} live`,
-          subText: `${fig(axioms.first - axioms.now)} retired · ${fig(headM.vendored_axioms)} vendored`,
-          deltaText: fig(-axioms.retired, fixed(1, '%')),
-          pct: axioms.retired,
-          tone: 'live',
-          sparkValues: seriesOf('live_axioms'),
-          tipKey: 'journal.kpi.debt',
-        },
-        {
-          icon: 'journal',
-          label: 'DEEP DOSSIER v3',
-          valueText: `${fig(dossiers.now)} / ${fig(ebData.totalModules)}`,
-          subText: `${fig(percentOf(dossiers.now, ebData.totalModules), fixed(1, '%'))} corpus coverage`,
-          deltaText: step(dossiers),
-          pct: percentOf(dossiers.now, ebData.totalModules),
-          tone: 'pure',
-          sparkValues: seriesOf('deep_dossiers'),
-          tipKey: 'journal.kpi.physics',
-        },
-        {
-          icon: 'verify',
-          label: 'NANODA WASM PROOFS',
-          valueText: `${fig(proofs.now)} live`,
-          subText: `${fig(proofs.now / proofs.first, fixed(2, '×'))} growth from ${fig(proofs.first)}`,
-          deltaText: change(proofs),
-          tone: 'neon',
-          sparkValues: seriesOf('wasm_proofs'),
-          tipKey: 'journal.kpi.anchors',
-        },
-        {
-          icon: 'soc',
-          label: 'DUAL B3+E3 CROWNS',
-          valueText: `${fig(dual.now)} dual`,
-          subText: `${fig(b3)} B3 chip · ${fig(headM.e3_modules ?? ebData.e3Total)} E3 lab`,
-          deltaText: step(dual),
-          pct: percentOf(dual.now, b3),
-          tone: 'pillar',
-          sparkValues: seriesOf('dual_b3_e3'),
-          tipKey: 'journal.kpi.anchors',
-        },
-      ];
-      briefNodes.push(vizKit.buildGoalStrip(goals));
-
-      const sc = metaDoc?.scope_counts;
-      if (sc && typeof sc === 'object') {
-        const segs = [
-          { key: 'whole', label: 'Whole Theorem', value: sc.whole, tone: 'pure' },
-          { key: 'more_general', label: 'More General', value: sc.more_general, tone: 'neon' },
-          { key: 'clauses', label: 'Named Clauses', value: sc.clauses, tone: 'live' },
-          { key: 'special_case', label: 'Special Case', value: sc.special_case, tone: 'pillar' },
-          { key: 'conditional_on', label: 'Conditional', value: sc.conditional_on, tone: 'sorry' },
-          { key: 'toy_model', label: 'Toy Model', value: sc.toy_model, tone: 'ax' },
-        ].filter((s) => s.value !== 0);
-        const totalSc = sumOf(segs, (s) => s.value);
-        if (totalSc !== 0) {
-          briefNodes.push(
-            vizKit.buildStackedBar({
-              title: 'HONEST SCOPE LEDGER GRADUATION (ZERO OVERCLAIMING)',
-              icon: 'council',
-              rightBadge: `${fig(totalSc)} GRADED CLAIMS`,
-              rightTone: 'pure',
-              segments: segs,
-              compact: true,
-            })
-          );
-        }
-      }
-    }
-
-    briefHostEl.replaceChildren(...briefNodes);
-  }
-
-  let showAllDispatches = false;
-  function renderDispatches() {
-    if (!dispatchesHostEl) return;
-    const merged = [...(liveDispatches || []), ...autoDispatches];
-    if (dispatchesPillEl) {
-      dispatchesPillEl.textContent = `${fig(liveDispatches?.length)} LIVE · ${autoDispatches.length} AUTO-CI`;
-    }
-    const togBtn = rootEl.querySelector('#journal-dispatches-toggle');
-    if (togBtn) {
-      togBtn.hidden = merged.length <= 4;
-      togBtn.textContent = showAllDispatches ? 'LATEST 4' : `ALL ${merged.length}`;
-      if (!togBtn.dataset.wired) {
-        togBtn.dataset.wired = '1';
-        togBtn.addEventListener('click', () => {
-          showAllDispatches = !showAllDispatches;
-          renderDispatches();
-        });
-      }
-    }
-    const grid = domEl('div', 'j-disp-list');
-    if (!merged.length) {
-      grid.appendChild(domEl('div', 'j-empty', 'No post-milestone auto-dispatches or live dispatches recorded yet.'));
-    } else {
-      const slice = showAllDispatches ? merged.slice(0, 12) : merged.slice(0, 4);
-      for (const d of slice) {
-        const cls = d.isLive
-          ? 'j-disp-card is-live-dp'
-          : (d.severity === 'milestone_jump' || d.severity === 'threshold_hit')
-            ? 'j-disp-card is-jump'
-            : 'j-disp-card';
-        const card = domEl('article', cls);
-        const hdr = domEl('div', 'j-disp-hdr');
-        const dpType = domEl('span', d.isLive ? 'pill c-pillar' : 'pill c-live', d.isLive ? 'LIVE DISPATCH' : 'AUTO-CHECKPOINT');
-        dpType.dataset.tipKey = 'journal.disp_type';
-        const dpTrig = domEl('span', d.severity === 'threshold_hit' || d.severity === 'milestone_jump' ? 'pill c-pure' : 'pill pill-muted', String(d.trigger || 'sync').replace(/_/g, ' ').toUpperCase());
-        dpTrig.dataset.tipKey = 'journal.disp_trigger';
-        hdr.append(dpType, dpTrig, domEl('span', 'j-disp-date', fmtShortDate(d.date_utc)));
-        card.append(hdr, domEl('h3', 'j-disp-title', d.title || 'Field Dispatch'));
-        if (d.summary) card.appendChild(domEl('p', 'j-disp-sum', d.summary));
-        if (d.physics) {
-          const ph = domEl('div', 'j-disp-phys');
-          ph.append(domEl('strong', '', 'PHYSICS'), document.createTextNode(d.physics));
-          card.appendChild(ph);
-        }
-        const foot = domEl('div', 'j-disp-foot');
-        if (d.isLive && d.delta) {
-          foot.appendChild(domEl('span', 'j-delta-chip j-d-pure', d.delta));
-        }
-        if (d.isLive && d.module) {
-          const mb = domEl('button', 'j-mod-chip j-chip-cyan', leafMod(d.module));
-          mb.type = 'button';
-          mb.dataset.leanMod = d.module;
-          mb.addEventListener('click', () => (onOpenSource ? onOpenSource(d.module) : onOpenModuleDossier?.(d.module)));
-          foot.appendChild(mb);
-        }
-        if (!d.isLive && d.deltas) {
-          for (const [mk, lbl, posGood] of AUTO_DP_META) {
-            const dv = d.deltas[mk];
-            if (typeof dv !== 'number' || dv === 0) continue;
-            const good = posGood ? dv > 0 : dv < 0;
-            const sign = dv > 0 ? `+${fmtNum(dv)}` : fmtNum(dv);
-            foot.appendChild(domEl('span', `j-delta-chip ${good ? 'j-d-pure' : 'j-d-warn'}`, `${sign} ${lbl}`));
-          }
-        }
-        if (d.physproof_sha) {
-          const a = domEl('a', 'j-prov-link', `PhysProof ${d.physproof_sha.slice(0, 7)} ↗`);
-          a.href = `https://github.com/mischa-thisness/PhysProof/commit/${d.physproof_sha}`;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          foot.appendChild(a);
-        }
-        if (foot.childNodes.length) card.appendChild(foot);
-        grid.appendChild(card);
-      }
-    }
-    dispatchesHostEl.replaceChildren(grid);
-  }
-
+  // ── Open work ────────────────────────────────────────────────────────────────────────────
   function renderFrontier(activeRows = rows) {
-    if (!frontierHostEl) return;
+    const host = $('frontier-host');
+    if (!host) return;
     const modCntEl = rootEl.querySelector('#j-frontier-mod-cnt');
     if (modCntEl && Array.isArray(activeRows) && activeRows.length) {
-      const projCnt = activeRows.filter((r) => !r?.vendored).length;
-      modCntEl.textContent = fmtNum(projCnt || activeRows.length);
+      modCntEl.textContent = fmtNum(activeRows.filter((r) => !r?.vendored).length || activeRows.length);
     }
     const ft = computeFrontierTargets(activeRows, ebData);
-    if (frontierPillEl) {
+    const pill = $('frontier-pill');
+    if (pill) {
       const known = (list) => fig(activeRows?.length ? list.length : undefined);
-      frontierPillEl.textContent = `${known(ft.topSorrys)} UNBLOCKS · ${ft.nearCrowns.length} NEAR-CROWN · ${known(ft.deepPure)} KEYSTONES`;
+      pill.textContent = `${known(ft.topSorrys)} UNBLOCKS · ${ft.nearCrowns.length} NEAR-CROWN · ${known(ft.deepPure)} KEYSTONES`;
     }
+    const col = (title, tipKey, columns, items, cellsOf) => {
+      const box = domEl('div', 'pn j-front-col');
+      const hdr = domEl('span', 'lab-t', title);
+      hdr.dataset.tipKey = tipKey;
+      const body = items.map((it) => {
+        const tr = domEl('tr');
+        const main = domEl('td', 'j-c-main');
+        main.append(modLink(it.path, onOpenModuleDossier, shortMod(it.path)));
+        if (it.desc) main.append(domEl('span', 'j-front-desc', it.desc));
+        tr.append(main, ...cellsOf(it).map(([cls, text]) => domEl('td', `r j-front-v ${cls}`, text)));
+        return tr;
+      });
+      box.append(hdr, body.length ? table('j-front', [['MODULE', 'j-c-main', 'journal.a.module'], ...columns], body) : domEl('div', 'j-empty', 'No targets in current snapshot.'));
+      return box;
+    };
     const grid = domEl('div', 'j-front-grid');
-
-    const makeCol = (title, badgeTxt, badgeCls, subtitle, items, renderRow) => {
-      const col = domEl('div', 'j-front-col');
-      const hdr = domEl('div', 'j-front-hdr');
-      const fBadge = domEl('span', `pill ${badgeCls}`, badgeTxt);
-      fBadge.dataset.tipKey = 'journal.frontier_badge';
-      hdr.append(domEl('span', 'j-front-title', title), fBadge);
-      col.append(hdr, domEl('div', 'j-front-sub', subtitle));
-      const list = domEl('div', 'j-front-list');
-      if (!items.length) {
-        list.appendChild(domEl('div', 'j-front-row', 'No targets in current snapshot.'));
-      } else {
-        for (const it of items) list.appendChild(renderRow(it));
-      }
-      col.appendChild(list);
-      return col;
-    };
-
-    const mkModRow = (modPath, badges, descTxt) => {
-      const r = domEl('div', 'j-front-row');
-      const top = domEl('div', 'j-front-row-top');
-      const btn = domEl('button', 'j-front-mod', shortMod(modPath));
-      btn.type = 'button';
-      btn.dataset.leanMod = modPath;
-      btn.addEventListener('click', () => onOpenModuleDossier?.(modPath));
-      const bWrap = domEl('span', 'j-front-badges');
-      for (const [txt, cls] of badges) {
-        const bp = domEl('span', `pill ${cls}`, txt);
-        bp.dataset.tipKey = 'journal.frontier_chip';
-        bWrap.appendChild(bp);
-      }
-      top.append(btn, bWrap);
-      r.appendChild(top);
-      if (descTxt) r.appendChild(domEl('div', 'j-front-desc', descTxt));
-      const acts = domEl('div', 'j-front-acts');
-      const sBtn = domEl('button', 'btn btn-xs', 'SOURCE');
-      sBtn.type = 'button';
-      sBtn.dataset.tipKey = 'journal.front_source';
-      sBtn.addEventListener('click', () => (onOpenSource ? onOpenSource(modPath) : onOpenModuleDossier?.(modPath)));
-      const dBtn = domEl('button', 'btn btn-xs', 'DOSSIER');
-      dBtn.type = 'button';
-      dBtn.dataset.tipKey = 'journal.front_dossier';
-      dBtn.addEventListener('click', () => onOpenModuleDossier?.(modPath));
-      acts.append(sBtn, dBtn);
-      r.appendChild(acts);
-      return r;
-    };
-
     grid.append(
-      makeCol(
-        'HIGHEST-LEVERAGE OPEN SORRYS',
-        'UNBLOCK IMPACT',
-        'c-sorry',
-        'Non-permanent open proof holes whose closure unblocks the largest downstream physics subtrees.',
-        ft.topSorrys,
-        (m) => mkModRow(m.path, [[`↓${fig(m.blast)}`, 'c-live'], [`${m.sorrys} sorry`, 'c-sorry']], m.desc)
-      ),
-      makeCol(
-        'ONE STEP FROM DUAL CROWN',
-        'NEAR E3×B3',
-        'j-pill-crown',
-        'Modules already proved to lab data (E3) or chip gates (B3) — one bridge away from full dual grounding.',
-        ft.nearCrowns,
-        (c) => mkModRow(c.path, [[c.cell, 'c-pillar'], [c.nextStep, 'c-pure']], c.desc)
-      ),
-      makeCol(
-        'TALLEST PURE PROOF TOWERS',
-        '100% VERIFIED',
-        'c-pure',
-        'Deepest dependency chains in PhysProof standing today with zero sorrys and zero custom axioms.',
-        ft.deepPure,
-        (m) => mkModRow(m.path, [[`L${fig(m.depth)}`, 'c-pure'], [`${fig(m.theorems)} thm`, 'pill-muted']], m.desc)
-      )
+      col('OPEN SORRY · MAX BLAST RADIUS', 'journal.n.sorry', [['BLAST', 'r', 'journal.r.blast'], ['SORRY', 'r', 'journal.k.sorry']], ft.topSorrys,
+        (m) => [['', fig(m.blast)], ['c-sorry', fig(m.sorrys)]]),
+      col('ONE EDGE FROM B3∧E3', 'journal.n.crown', [['CELL', 'r', 'journal.cell_hdr'], ['OPEN', 'r', 'journal.n.step']], ft.nearCrowns,
+        (c) => [['', c.cell.replaceAll(' ', '')], ['c-sorry', c.nextStep.replace(/^Needs /, '')]]),
+      col('PURE ⊤ · MAX DEPTH', 'journal.n.tower', [['DEPTH', 'r', 'journal.r.depth'], ['THM', 'r', 'journal.k.theorems']], ft.deepPure,
+        (m) => [['c-pure', `L${fig(m.depth)}`], ['', fig(m.theorems)]])
     );
-    frontierHostEl.replaceChildren(grid);
+    host.replaceChildren(grid);
   }
 
-  function renderAuditHall() {
-    if (!catchesHostEl) return;
-    const all = [];
-    for (const m of milestones) {
-      for (const ac of m.adversarial_audit_catches || []) {
-        all.push({ ...ac, phase: m.short_label, date_utc: m.date_utc });
-      }
-    }
-    if (catchesPillEl) catchesPillEl.textContent = catchTally(all, 'SHORTCUTS CAUGHT BEFORE MERGE');
-    const grid = domEl('div', 'j-catches-grid');
-    for (const ac of all) {
-      const card = domEl('article', 'j-catch-card');
-      const hdr = domEl('div', 'j-catch-hdr');
-      const sevCls = ac.severity === 'critical' ? 'c-ax' : ac.severity === 'high' ? 'c-sorry' : 'c-live';
-      const phPill = domEl('span', 'pill pill-muted', ac.phase);
-      phPill.dataset.tipKey = 'journal.ms_phase';
-      hdr.append(
-        domEl('span', `pill ${sevCls}`, `${ac.id} · ${String(ac.severity || MISSING).toUpperCase()}`),
-        phPill
-      );
-      if (ac.module) {
-        const mb = domEl('button', 'j-mod-chip j-chip-fix', leafMod(ac.module));
-        mb.type = 'button';
-        mb.dataset.leanMod = ac.module;
-        mb.addEventListener('click', () => (onOpenSource ? onOpenSource(ac.module) : onOpenModuleDossier?.(ac.module)));
-        hdr.appendChild(mb);
-      }
-      const cols = domEl('div', 'j-catch-cols');
-      const rej = domEl('div', 'j-catch-box is-rej');
-      rej.append(domEl('span', 'j-catch-lbl c-ax', 'REJECTED SHORTCUT'), document.createTextNode(ac.rejected_shortcut || ''));
-      const fix = domEl('div', 'j-catch-box is-fix');
-      fix.append(domEl('span', 'j-catch-lbl c-pure', 'REAL KERNEL PROOF'), document.createTextNode(ac.kernel_fix || ''));
-      cols.append(rej, fix);
-      card.append(hdr, domEl('h3', 'j-catch-title', ac.title || ac.id), cols);
-      grid.appendChild(card);
-    }
-    catchesHostEl.replaceChildren(grid);
-  }
-
+  let expFilter = 'all';
+  const STATUS = { active: ['in flight', 'c-live'], next: ['next', 'c-pure'], gated: ['gated', 'c-sorry'], planned: ['planned', 'j-dim'], council: ['council', 'c-pillar'] };
   function renderExpeditions() {
-    if (!expeditionsHostEl) return;
+    const host = $('expeditions-host');
+    if (!host) return;
+    const pill = $('expeditions-pill');
     if (!openExpeditions) {
-      if (expeditionsPillEl) expeditionsPillEl.textContent = `${MISSING} OPEN`;
-      expeditionsHostEl.replaceChildren(domEl('div', 'j-empty', 'No expeditions in /chronicle.json.'));
+      if (pill) pill.textContent = `${MISSING} OPEN`;
+      host.replaceChildren(domEl('div', 'j-empty', 'No expeditions in /chronicle.json.'));
       return;
     }
-    const activeCnt = openExpeditions.filter((e) => e.status === 'active').length;
-    const nextCnt = openExpeditions.filter((e) => e.status === 'next').length;
-    const gatedCnt = openExpeditions.filter((e) => e.status === 'gated' || e.status === 'council').length;
-    if (expeditionsPillEl) {
-      expeditionsPillEl.textContent = `${openExpeditions.length} OPEN · ${activeCnt} IN FLIGHT · ${nextCnt} NEXT · ${gatedCnt} GATED`;
+    const matches = (e, key) => key === 'all' || e.status === key || (key === 'gated' && e.status === 'planned');
+    if (pill) pill.textContent = `${openExpeditions.length} OPEN`;
+    for (const b of $('exp-filters')?.querySelectorAll('[data-exp-filter]') || []) {
+      const on = b.dataset.expFilter === expFilter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
     }
-    const filtered = openExpeditions.filter((e) => {
-      if (activeExpFilter === 'all') return true;
-      if (activeExpFilter === 'gated') return e.status === 'gated' || e.status === 'planned';
-      return e.status === activeExpFilter;
-    });
-    const grid = domEl('div', 'j-exp-grid');
-    if (!filtered.length) {
-      grid.appendChild(domEl('div', 'j-empty', 'No open expeditions match this filter.'));
-    } else {
-      const statusMeta = {
-        active: ['IN FLIGHT', 'c-live', 'expedition'],
-        next: ['READY · NEXT', 'c-pure', 'frontier'],
-        gated: ['GATED', 'c-sorry', 'lab-crypto'],
-        planned: ['PLANNED', 'pill-muted', 'clock'],
-        council: ['COUNCIL REVISIT', 'c-pillar', 'council'],
-      };
-      const kindLbl = {
-        expedition: 'EXPEDITION',
-        wave: 'WAVE',
-        side_quest: 'SIDE QUEST',
-        milestone: 'MILESTONE',
-        council_revisit: 'COUNCIL',
-      };
-      for (const ex of filtered) {
-        const card = domEl('article', `j-exp-card is-${ex.status || 'planned'}`);
-        const hdr = domEl('div', 'j-exp-hdr');
-        const [sTxt, sCls, sIco] = statusMeta[ex.status] || ['OPEN', 'pill-muted', 'expedition'];
-        const stPill = domEl('span', `pill ${sCls}`);
-        if (vizKit) stPill.appendChild(vizKit.createObsIcon(sIco, 'vk-tile-ico'));
-        stPill.appendChild(document.createTextNode(sTxt));
-        stPill.dataset.tipKey = 'journal.exp_status';
-        const kdPill = domEl('span', 'pill pill-muted', kindLbl[ex.kind] || 'QUEST');
-        kdPill.dataset.tipKey = 'journal.exp_kind';
-        const wvPill = domEl('span', 'pill pill-muted', ex.wave || '');
-        wvPill.dataset.tipKey = 'journal.exp_wave';
-        hdr.append(stPill, kdPill, wvPill);
-        if (ex.issue && ex.issue.includes('#')) {
-          const [iRepo, iNum] = ex.issue.split('#');
-          const a = domEl('a', 'j-exp-issue', `${ex.issue} ↗`);
-          a.href = `https://github.com/mischa-thisness/${iRepo}/issues/${iNum}`;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.dataset.tipKey = 'journal.exp_issue';
-          hdr.appendChild(a);
-        }
-        const progInfo = estimateExpeditionProgress(ex);
-        const progRow = domEl('div', 'j-exp-prog-row');
-        progRow.dataset.tipKey = 'journal.exp_progress';
-        const progBar = domEl('progress', `j-area-prog${progInfo.pct >= 80 ? ' is-pure' : ''}`);
-        progBar.max = 100;
-        progBar.value = progInfo.pct ?? 0;
-        progBar.setAttribute('aria-label', `${ex.title || ex.id} completion ${progInfo.label}`);
-        const progMeta = domEl('div', 'j-exp-prog-meta');
-        progMeta.append(
-          domEl('span', 'j-exp-prog-k', 'PROGRESS'),
-          domEl('span', progInfo.pct >= 80 ? 'c-pure' : 'c-live', progInfo.label)
-        );
-        progRow.append(progMeta);
-        if (progInfo.pct !== undefined) progRow.append(progBar);
-        const doneRow = domEl('div', 'j-exp-row is-done');
-        doneRow.append(domEl('span', 'j-exp-k c-pure', 'SHIPPED'), document.createTextNode(ex.done || ''));
-        const remRow = domEl('div', 'j-exp-row is-rem');
-        remRow.append(domEl('span', 'j-exp-k c-sorry', 'OPEN'), document.createTextNode(ex.remaining || ''));
-        card.append(hdr, domEl('h3', 'j-exp-title', ex.title || ex.id), domEl('p', 'j-exp-sum', ex.summary || ''), progRow, doneRow, remRow);
-        if (Array.isArray(ex.links) && ex.links.length > 0) {
-          const linksRow = domEl('div', 'j-ms-links');
-          for (const lk of ex.links) {
-            if (!lk?.kind || !lk?.target) continue;
-            linksRow.appendChild(makeLinkButton(lk));
+    const list = openExpeditions.filter((e) => matches(e, expFilter)).map((ex) => {
+      const [status, tone] = STATUS[ex.status] || [ex.status || 'open', ''];
+      const progress = estimateExpeditionProgress(ex);
+      const [repo, issue] = String(ex.issue || '').split('#');
+      // Without recorded steps the figure is read from the notes, so it gets no bar, and open work is never at 100%.
+      const recorded = Number.isFinite(ex.progress_pct) || Number.isFinite(ex.total_steps);
+      const bar = domEl('progress', 'j-area-prog');
+      bar.max = 100;
+      bar.value = progress.pct ?? 0;
+      bar.setAttribute('aria-label', `${ex.title || ex.id} completion ${progress.label}`);
+      return openableRow({
+        label: ex.title || ex.id,
+        detail: () => {
+          const box = domEl('div', 'j-x');
+          box.append(facts([['RECORD', ex.summary], ['SHIPPED', ex.done], ['OPEN', ex.remaining]]));
+          const links = linkButtons(ex.links);
+          if (links.length) {
+            const acts = domEl('div', 'j-acts');
+            acts.append(...links);
+            box.append(acts);
           }
-          if (linksRow.childNodes.length) card.appendChild(linksRow);
-        }
-        grid.appendChild(card);
-      }
-    }
-    const expNodes = [];
-    if (vizKit && openExpeditions.length) {
-      const councilCnt = openExpeditions.filter((e) => e.status === 'council').length;
-      const pureGatedCnt = openExpeditions.filter((e) => e.status === 'gated' || e.status === 'planned').length;
-      expNodes.push(
-        vizKit.buildStackedBar({
-          title: 'EXPEDITION PORTFOLIO DISTRIBUTION (CLICK SEGMENT TO FILTER)',
-          icon: 'expedition',
-          rightBadge: `${openExpeditions.length} TRACKED`,
-          rightTone: 'live',
-          compact: true,
-          segments: [
-            { key: 'active', label: 'In Flight', value: activeCnt, tone: 'live', active: activeExpFilter === 'active' },
-            { key: 'next', label: 'Ready · Next', value: nextCnt, tone: 'pure', active: activeExpFilter === 'next' },
-            { key: 'gated', label: 'Gated / Planned', value: pureGatedCnt, tone: 'sorry', active: activeExpFilter === 'gated' },
-            { key: 'council', label: 'Council Revisit', value: councilCnt, tone: 'pillar', active: activeExpFilter === 'council' },
-          ],
-          onSelect: (seg) => {
-            activeExpFilter = activeExpFilter === seg.key ? 'all' : seg.key;
-            if (expFiltersEl) {
-              for (const b of expFiltersEl.querySelectorAll('button[data-exp-filter]')) {
-                b.classList.toggle('active', b.dataset.expFilter === activeExpFilter);
-              }
-            }
-            renderExpeditions();
-          },
-        })
-      );
-    }
-    expNodes.push(grid);
-    expeditionsHostEl.replaceChildren(...expNodes);
-  }
-
-  if (expFiltersEl) {
-    expFiltersEl.addEventListener('click', (ev) => {
-      const btn = ev.target?.closest?.('button[data-exp-filter]');
-      if (!btn) return;
-      activeExpFilter = btn.dataset.expFilter || 'all';
-      for (const b of expFiltersEl.querySelectorAll('button[data-exp-filter]')) {
-        b.classList.toggle('active', b === btn);
-      }
-      renderExpeditions();
-    });
-  }
-
-  // Milestone Velocity & Step-Delta Waterfall below the normalized health curves
-  function renderHistory() {
-    renderHistoryCurves(historyHostEl, historyDoc, { wasm: journalWasm });
-    if (!vizKit || !historyHostEl || !(historyDoc?.points?.length >= 2)) return;
-    const deltaHost = domEl('div', 'j-delta-waterfall');
-    const DELTA_METRICS = [
-      { key: 'wasm_proofs', label: '+Δ WASM', title: 'Browser nanoda_lib Wasm Closures', downIsGood: false },
-      { key: 'e3_witnesses', label: '+Δ E3 WIT', title: 'E3 Empirical Witnesses', downIsGood: false },
-      { key: 'live_axioms', label: 'Δ AXIOMS', title: 'Live Custom Axioms (negative = retired)', downIsGood: true },
-      { key: 'unused_physics_hyp', label: 'Δ UNUSED HYP', title: 'Unused Physics Hypotheses (negative = retired)', downIsGood: true },
-      { key: 'deep_dossiers', label: '+Δ DOSSIERS', title: 'Deep Module Dossiers', downIsGood: false },
-    ];
-    let activeDeltaKey = 'wasm_proofs';
-    const renderDeltaWaterfall = () => {
-      const mCfg = DELTA_METRICS.find((m) => m.key === activeDeltaKey) || DELTA_METRICS[0];
-      const pts = historyDoc.points;
-      const bars = [];
-      let prev = null;
-      for (let i = 0; i < pts.length; i++) {
-        const cur = pts[i]?.metrics?.[mCfg.key];
-        const d = typeof cur === 'number' && typeof prev === 'number' ? cur - prev : undefined;
-        if (typeof cur === 'number') prev = cur;
-        if (i === 0) continue;
-        const isGood = mCfg.downIsGood ? d < 0 : d > 0;
-        const isBad = mCfg.downIsGood ? d > 0 : d < 0;
-        bars.push({
-          label: String(pts[i].label || pts[i].id || `#${i}`).slice(0, 10),
-          fullLabel: `${pts[i].label || pts[i].id} (${String(pts[i].date_utc || '').slice(0, 10)})`,
-          value: d,
-          readoutVal: `${d > 0 ? '+' : ''}${fmtNum(d)} (now ${cur ?? '—'})`,
-          detail: mCfg.title,
-          tone: isGood ? 'pure' : isBad ? 'ax' : 'muted',
-          highlight: Boolean(d),
-        });
-      }
-      const chart = vizKit.buildBarHistogram({
-        title: 'SNAPSHOT STEP-DELTA WATERFALL (VELOCITY PER COMMIT)',
-        icon: 'velocity',
-        subtitle: `${pts.length} logged snapshots · hover or focus any bar to inspect exact per-milestone change`,
-        tabs: DELTA_METRICS.map((m) => ({ key: m.key, label: m.label })),
-        activeTabKey: activeDeltaKey,
-        onTabChange: (k) => {
-          activeDeltaKey = k;
-          renderDeltaWaterfall();
+          return box;
         },
-        items: bars,
-        signed: true,
-        height: 126,
-        formatVal: (v) => fmtNum(Math.round(v)),
+        cells: [
+          { cls: `j-e-st ${tone}`, nodes: [status] },
+          { cls: 'j-e-kind', nodes: [String(ex.kind || '').replace(/_/g, ' ')] },
+          { cls: 'j-e-wave', nodes: [ex.wave || '·'] },
+          { cls: 'j-c-main', main: true },
+          { cls: 'j-e-prog', nodes: recorded ? [domEl('span', '', progress.label), bar] : [`≈ ${progress.label.replace(' (100%)', '')}`] },
+          { cls: 'j-e-issue', nodes: issue ? [link('j-prov-link', ex.issue, `${GITHUB}${repo}/issues/${issue}`, 'journal.exp_issue')] : ['·'] },
+        ],
       });
-      deltaHost.replaceChildren(chart);
-    };
-    renderDeltaWaterfall();
-    historyHostEl.appendChild(deltaHost);
+    });
+    host.replaceChildren(list.length
+      ? table('j-exp', [
+        ['STATUS', 'j-e-st', 'journal.exp_status'], ['KIND', 'j-e-kind', 'journal.exp_kind'], ['WAVE', 'j-e-wave', 'journal.exp_wave'],
+        ['EXPEDITION', 'j-c-main', 'journal.e.title'], ['PROGRESS', 'j-e-prog', 'journal.exp_progress'], ['ISSUE', 'j-e-issue', 'journal.exp_issue'],
+      ], list)
+      : domEl('div', 'j-empty', 'No open expeditions match this filter.'));
   }
+  $('exp-filters')?.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-exp-filter]');
+    if (!btn) return;
+    expFilter = btn.dataset.expFilter;
+    renderExpeditions();
+  });
 
   /** Everything that takes a figure from the matrix, the history or the trust audit. */
   function renderFigures(activeRows = rows) {
-    renderStatus();
     renderBrief(activeRows);
     renderFrontier(activeRows);
     renderEbMatrix();
     renderCellDetail();
+    renderVerticalThreads();
   }
 
   renderFigures();
-  renderDispatches();
+  renderMigrations();
+  renderLog();
   renderExpeditions();
-  renderHistory();
-  renderVerticalThreads();
-  renderAuditHall();
-  renderMilestones();
+  renderHistoryCurves($('history-host'), historyDoc, { wasm: journalWasm });
+  renderAudit();
   renderAreaCoverage(rows);
 
-  // Best-effort background pull of any live [DISPATCH] checkpoint cards from the forever live log
+  // The newest [DISPATCH] lines of the live log join the table once they arrive.
   if (typeof fetch === 'function') {
     fetch('/?log=live&room=main&kind=dispatch&limit=12')
       .then((r) => (r.ok ? r.json() : null))
       .then((doc) => {
-        const evs = Array.isArray(doc?.events) ? doc.events : [];
-        const parsed = [];
-        for (let i = evs.length - 1; i >= 0; i--) {
-          const dp = parseLiveDispatchLine(evs[i]);
-          if (dp) parsed.push(dp);
-          if (parsed.length >= 4) break;
-        }
         if (!doc) return;
-        liveDispatches = parsed;
-        renderDispatches();
-        renderBrief(rows);
+        const evs = Array.isArray(doc.events) ? doc.events : [];
+        liveDispatches = evs.map(parseLiveDispatchLine).filter(Boolean).reverse();
+        renderLog();
       })
       .catch(() => {});
   }
@@ -2385,8 +1617,8 @@ export async function mountJournalView(rootEl, opts = {}) {
     ebData = computeLiveEbMatrix(chronicleDoc, socDoc, rows, journalWasm);
     autoDispatches = deriveAutoDispatches(chronicleDoc, historyDoc);
     renderFigures();
-    renderDispatches();
-    renderHistory();
+    renderLog();
+    renderHistoryCurves($('history-host'), historyDoc, { wasm: journalWasm });
   }
   window.addEventListener('ppl:view-change', (ev) => {
     if (ev.detail?.view === 'journal') reloadMissing();
@@ -2395,7 +1627,7 @@ export async function mountJournalView(rootEl, opts = {}) {
   return {
     chronicleDoc,
     focusMilestone(msId = milestones[0]?.id) {
-      if (msId) setActiveMilestone(msId, true);
+      if (msId) openEntry(msId);
     },
     focusSection(sectionId) {
       jumpToSection(sectionId);

@@ -150,7 +150,7 @@ test('Docs Archive: 100% bidirectional on-disk existence, GitHub icon click safe
   assert.equal(classifyBacktickIdentifier('lakefile.toml', 'system'), null, 'Multi-package physproof-system has no root lakefile.toml and must not link');
   assert.equal(classifyBacktickIdentifier('lakefile.toml', 'live'), null, 'physproof-live has no lakefile.toml and must not link');
   const journalSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
-  assert.ok(journalSrc.includes("if (ev.target?.closest?.('[data-doc-repo]')) return;"), 'journal.js must not re-render cards when clicking article doc buttons');
+  assert.ok(journalSrc.includes("if (ev.target?.closest?.('a, button:not(.j-open)')"), 'journal.js must not open or close a row when clicking article doc buttons');
   assert.equal(
     classifyBacktickIdentifier('PhysProofISA.ItsCrypto.wcMac61')?.href,
     'ppl-src::PhysProofISA.ItsCrypto#decl=wcMac61',

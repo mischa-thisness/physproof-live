@@ -1680,7 +1680,7 @@ function switchView(mode, subTab = null) {
     renderPool(false);
   }
   syncLiveConnections(); syncNavState();
-  if (isRiscv || isSoc || isTel || mode === 'journal' || isControl) ensureFramesLoaded(mode);
+  if (isRiscv || isSoc || isTel || isControl) ensureFramesLoaded(mode);
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: mode } }));
 }
 function openTabView(targetMode, toggleToIndex = true) {
