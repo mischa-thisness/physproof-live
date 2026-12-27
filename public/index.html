@@ -317,6 +317,7 @@
 
       <div id="live-machines" class="live-machines" hidden aria-label="Machines at work on PhysProof"></div>
 
+      <div class="live-ctl">
       <div id="live-filter-bar" class="live-filter-bar" role="toolbar" aria-label="Filter the live feed">
         <div id="live-filters" class="live-filters" role="group" aria-label="Kind of event">
           <button class="fbtn active" data-lf-cat="all" type="button" aria-pressed="true">ALL</button>
@@ -333,9 +334,10 @@
 
       <div id="live-search-bar" class="live-search-bar" role="search" hidden>
         <label class="sr-only" for="live-search">Search the live feed</label>
-        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search the entries, or every line under RAW" />
+        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="module, tag, run, is:error …" />
         <button id="live-jump-end" class="btn btn-xs btn-nav-round" type="button">↑ Newest</button>
         <button id="live-jump-start" class="btn btn-xs btn-nav-round" type="button">↓ First</button>
+      </div>
       </div>
 
       <div id="live-streams" class="live-streams" data-mode="main" data-cols="1">
