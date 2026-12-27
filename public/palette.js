@@ -15,10 +15,10 @@ export function createCommandPalette(actions) {
     ['VIEWS', '1 · Corpus Index (PPL3 Table)', '1', () => actions.switchView('index')],
     ['VIEWS', '2 · WebGPU Proof Graph', '2 / G', () => actions.switchView('graph')],
     ['VIEWS', '3 · Epistemic Chronicle (#journal)', '3 / J', () => actions.switchView('journal')],
-    ['VIEWS', '4 · Formally Modelled RISC-V OS Emulator', '4 / O', () => actions.switchView('riscv')],
-    ['VIEWS', '5 · PhysProof-SoC Silicon Observatory', '5 / S', () => actions.switchView('soc')],
-    ['VIEWS', '6 · Symplectic & Neural Control Lab', '6 / C', () => actions.switchView('control')],
-    ['VIEWS', '7 · Track 3 E4 Experimental Lab', '7 / E', () => actions.switchView('lab')],
+    ['VIEWS', '4 · Track 3 E4 Experimental Lab', '4 / E', () => actions.switchView('lab')],
+    ['VIEWS', '5 · Symplectic & Neural Control Lab', '5 / C', () => actions.switchView('control')],
+    ['VIEWS', '6 · Formally Modelled RISC-V OS Emulator', '6 / O', () => actions.switchView('riscv')],
+    ['VIEWS', '7 · PhysProof-SoC Silicon Observatory', '7 / S', () => actions.switchView('soc')],
     ['VIEWS', 'π · The π Lab (BBP, Bailey–Crandall & Borel Normality)', '#lab/pi', () => actions.switchView('lab', 'pi')],
     ['VIEWS', 'Q · Empirical Quest (4-Wave Expedition & room=lab)', '#lab/quest', () => actions.switchView('lab', 'quest')],
     ['VIEWS', 'ζ · Zeta, Quantum Chaos & Entanglement Lab (DPP & SLOCC)', '#lab/zeta', () => actions.switchView('lab', 'zeta')],
@@ -28,9 +28,9 @@ export function createCommandPalette(actions) {
     ['VIEWS', `Ω · Omnibus Validation Ledger (${COUNTS.predictions} Pred · ${COUNTS.refutations} Ref · ${COUNTS.bands} Bands)`, '#lab/omnibus', () => actions.switchView('lab', 'omnibus')],
     ['VIEWS', '8 · Toggle Parallel Live Feeds Drawer', '8 / L', () => actions.toggleLive()],
     ['VIEWS', '9 · Edge, Browser & Colab Telemetry', '9 / T', () => actions.switchView('telemetry')],
-    ['VIEWS', 'N · Autonomous Engine Observatory', 'N', () => actions.switchView('engine')],
+    ['VIEWS', '0 · Autonomous Engine Observatory', '0 / N', () => actions.switchView('engine')],
     ['GLOBAL', `Verify ${COUNTS.proofs_total} Proofs in Browser (nanoda_lib)`, 'V', () => actions.toggleVerify()],
-    ['GLOBAL', '8-Layer Stack & Trust Surface Map', '0', () => actions.toggleStack()],
+    ['GLOBAL', '8-Layer Stack & Trust Surface Map', 'B', () => actions.toggleStack()],
     ['GLOBAL', 'Read-Only Remote MCP & Agent Hub', 'A', () => actions.toggleAgents()],
     ['GLOBAL', 'Build Provenance, Toolchain & Copy Build', '', () => actions.toggleProv()],
     ['GLOBAL', 'Docs Hub: Archive Frame, Dates, Recency Sort & TRUST.md', 'Docs', () => actions.openDocs?.()],
@@ -113,17 +113,21 @@ export function createCommandPalette(actions) {
     const frag = document.createDocumentFragment();
     for (let i = 0; i < renderedItems.length; i++) {
       const it = renderedItems[i];
+      if (it[0] !== renderedItems[i - 1]?.[0]) {
+        const g = document.createElement('div'); g.className = 'pal-grp'; g.textContent = it[0];
+        frag.appendChild(g);
+      }
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = i === activeIdx ? 'stack-row stack-row-accent' : 'stack-row';
-      const g = document.createElement('span'); g.className = 'stack-l'; g.textContent = it[0];
+      btn.className = i === activeIdx ? 'stack-row is-active' : 'stack-row';
       const n = document.createElement('span'); n.className = 'stack-n'; n.textContent = it[1];
-      const k = document.createElement('span'); k.className = 'stack-d'; k.textContent = it[2];
-      btn.append(g, n, k);
+      const k = document.createElement('kbd'); k.textContent = it[2]; k.hidden = !it[2];
+      btn.append(n, k);
       btn.addEventListener('click', () => { close(); it[3](); });
       frag.appendChild(btn);
     }
     listEl.replaceChildren(frag);
+    listEl.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
   }
 
   function open() { ensureDom(); loadHybrid(); root.hidden = false; inputEl.value = ''; activeIdx = 0; render(); inputEl.focus(); }

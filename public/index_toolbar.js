@@ -493,11 +493,11 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
       svg.appendChild(svgNode('rect', { x: (i * slotW + 2).toFixed(1), y: H - 1 - bh, width: (slotW - 4).toFixed(1), height: bh, class: cls }));
     });
     svg.appendChild(svgNode('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    mountHudViz(el, 'hud-viz-axioms', svg, `${guardPct}% guarded${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
+    mountHudViz(el, 'hud-viz-axioms', svg, `${guardPct}% guarded · ${stdOnly} std${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
   }
   const thmPct = Math.round((100 * meta?.stats?.total_theorems) / meta?.stats?.total_decls);
   mountHudViz(el, 'hud-viz-decls', mkBars(0, 16, 1.4, false, (i) => (i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar')), `${Number.isFinite(thmPct) ? thmPct : '—'}% theorems · med ${medLoc} LOC`);
-  mountHudViz(el, 'hud-viz-pillars', mkBars(18, 12, 1.6, true, () => 'hsvg-bar-pillar'), `depth med L${medDepth} · p90 L${p90Depth}`);
+  mountHudViz(el, 'hud-viz-pillars', mkBars(18, 12, 1.6, true, () => 'hsvg-bar-pillar'), `depth L${meta?.stats?.max_depth ?? '—'} · med ${medDepth} · p90 ${p90Depth}`);
   renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast, meta });
 }
 

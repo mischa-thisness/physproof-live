@@ -42,42 +42,45 @@
           <span class="brand-caret" aria-hidden="true">▾</span>
         </button>
         <button id="head-sha" class="pill pill-muted pill-link hide-watch" data-ctrl="readout" type="button" title="HEAD commit — open latest Milestone Card in #journal">…</button>
-        <button id="stack-toggle" class="btn btn-stack-left hide-sm" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (0)">
+        <button id="stack-toggle" class="btn btn-stack-left hide-sm" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (B)">
           <svg class="nav-ico" aria-hidden="true"><use href="#nav-stack"/></svg>
           <span>STACK</span>
         </button>
         <span id="brand-tagline" class="brand-tagline hide-md"><span class="bt-triad">Physics · Computation · Information</span><span class="bt-desc"> — Machine-checked physics, OS &amp; silicon in Lean 4</span></span>
       </div>
       <div class="hdr-actions">
-        <nav class="mode-group" role="tablist" aria-label="App view">
-          <div class="nav-grp" aria-label="Corpus">
-            <button id="tab-index" class="btn mode-btn active" data-ctrl="tab" type="button" role="tab" aria-selected="true" title="Module Index (1)"><svg class="nav-ico" aria-hidden="true"><use href="#nav-index"/></svg><span>INDEX</span></button>
-            <button id="tab-graph" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="WebGPU Full-Corpus Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)"><svg class="nav-ico" aria-hidden="true"><use href="#nav-graph"/></svg><span>GRAPH</span></button>
-            <button id="tab-journal" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Epistemic Chronicle, 4×5 E×B Verification Frontier Matrix &amp; L6→L0 Proof Threads (3 / J)"><svg class="nav-ico" aria-hidden="true"><use href="#nav-journal"/></svg><span>JOURNAL</span></button>
+        <nav class="mode-group" aria-label="App view">
+          <div class="nav-grp">
+            <span class="lab-t" data-tip-key="nav.corpus">CORPUS</span>
+            <div class="nav-tabs" role="tablist" aria-label="Corpus">
+              <button id="tab-index" class="btn mode-btn active" data-ctrl="tab" type="button" role="tab" aria-selected="true" title="Module Index (1)"><i class="nav-k" aria-hidden="true">1</i><span>INDEX</span></button>
+              <button id="tab-graph" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="WebGPU Full-Corpus Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)"><i class="nav-k" aria-hidden="true">2</i><span>GRAPH</span></button>
+              <button id="tab-journal" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Epistemic Chronicle, 4×5 E×B Verification Frontier Matrix &amp; L6→L0 Proof Threads (3 / J)"><i class="nav-k" aria-hidden="true">3</i><span>JOURNAL</span></button>
+            </div>
           </div>
-          <div class="nav-grp" aria-label="Systems">
-            <button id="tab-riscv" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Verified Firmware &amp; Stage-3 Microkernel (physproof-system/os) — RV64GC Wasm Emulator (4 / O / R)"><svg class="nav-ico" aria-hidden="true"><use href="#nav-os"/></svg><span>OS</span></button>
-            <button id="tab-soc" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Formally Modelled Silicon Observatory: Custom PhysProof-SoC RTL + Consolidated Bare-Metal Commercial Silicon (physproof-system/metal) (5 / S)"><svg class="nav-ico" aria-hidden="true"><use href="#nav-soc"/></svg><span>SILICON</span></button>
-            <button id="tab-lab" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Experimental Verification Labs (Hensen 2015 E4 Raw-Data, Landauer Calorimeter, ITS Crypto, Spectral) (7 / E)"><svg class="nav-ico" aria-hidden="true"><use href="#nav-lab"/></svg><span>LAB</span></button>
+          <div class="nav-grp">
+            <span class="lab-t" data-tip-key="nav.machines">MACHINES</span>
+            <div class="nav-tabs" role="tablist" aria-label="Machines">
+              <button id="tab-lab" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Experimental Verification Labs (Hensen 2015 E4 Raw-Data, Landauer Calorimeter, ITS Crypto, Spectral) (4 / E)"><i class="nav-k" aria-hidden="true">4</i><span>LAB</span></button>
+              <button id="tab-control" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Offline-First 240Hz Symplectic Mechanics &amp; Control Lab (control.wasm Canvas2D + nanoda_lib) (5 / C)"><i class="nav-k" aria-hidden="true">5</i><span>CONTROL</span></button>
+              <button id="tab-riscv" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Verified Firmware &amp; Stage-3 Microkernel (physproof-system/os) — RV64GC Wasm Emulator (6 / O / R)"><i class="nav-k" aria-hidden="true">6</i><span>OS</span></button>
+              <button id="tab-soc" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Formally Modelled Silicon Observatory: Custom PhysProof-SoC RTL + Consolidated Bare-Metal Commercial Silicon (physproof-system/metal) (7 / S)"><i class="nav-k" aria-hidden="true">7</i><span>SILICON</span></button>
+            </div>
           </div>
-          <div class="nav-grp" aria-label="Observatory &amp; Control">
-            <button id="tab-telemetry" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Colab Build Rig, Wasm Engine, Edge &amp; Browser Telemetry (9 / T)">
-              <svg class="nav-ico" aria-hidden="true"><use href="#nav-telemetry"/></svg>
-              <span>TELEMETRY</span>
-            </button>
-            <button id="tab-engine" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Autonomous Engine Observatory: Split PPLE v1, MAP-Elites &amp; Epistemic Trust Tiers (N)">
-              <svg class="nav-ico" aria-hidden="true"><use href="#nav-engine"/></svg>
-              <span>ENGINE</span>
-            </button>
-            <button id="tab-control" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Offline-First 240Hz Symplectic Mechanics &amp; Control Lab (control.wasm Canvas2D + nanoda_lib) (6 / C)"><svg class="nav-ico" aria-hidden="true"><use href="#nav-control"/></svg><span>CONTROL</span></button>
+          <div class="nav-grp">
+            <span class="lab-t" data-tip-key="nav.operations">OPERATIONS</span>
+            <div class="nav-tabs" role="tablist" aria-label="Operations">
+              <button id="tab-telemetry" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Colab Build Rig, Wasm Engine, Edge &amp; Browser Telemetry (9 / T)"><i class="nav-k" aria-hidden="true">9</i><span>TELEMETRY</span></button>
+              <button id="tab-engine" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Autonomous Engine Observatory: Split PPLE v1, MAP-Elites &amp; Epistemic Trust Tiers (0 / N)"><i class="nav-k" aria-hidden="true">0</i><span>ENGINE</span></button>
+            </div>
           </div>
         </nav>
         <button id="live-toggle" class="btn btn-live" data-ctrl="cta-live" type="button" aria-pressed="false" title="Live Verification Feed Drawer: Physics, OS &amp; Silicon (8 / L)">
-          <span id="live-dot" class="dot" aria-hidden="true"></span>
+          <i class="nav-k" aria-hidden="true">8</i><span id="live-dot" class="dot" aria-hidden="true"></span>
           <span id="live-label">LIVE</span>
         </button>
         <button id="verify-toggle" class="btn btn-verify" data-ctrl="cta" type="button" aria-pressed="false" title="Verify Exported Physics, E4 Raw-Data, Symplectic, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
-          <svg class="nav-ico" aria-hidden="true"><use href="#ig-kern"/></svg>
+          <i class="nav-k" aria-hidden="true">V</i>
           <span>VERIFY KERNEL</span>
         </button>
       </div>
@@ -97,7 +100,6 @@
           <span class="hud-main">
             <span class="k">KERNEL PURITY</span>
             <span class="v c-pure" id="stat-pure">—</span>
-            <span class="hud-bar" aria-hidden="true"><i class="hb-pure" id="hb-pure"></i><i class="hb-taint" id="hb-taint"></i></span>
             <span class="s" id="stat-pure-sub">local / transitive ⊤</span>
           </span>
           <span class="hud-viz" id="hud-viz-pure" aria-hidden="true"></span>
@@ -126,7 +128,7 @@
           </span>
           <span class="hud-viz" id="hud-viz-decls" aria-hidden="true"></span>
         </button>
-        <button class="hud-cell hud-btn hide-sm" id="hud-cell-pillars" data-hud-act="filter" type="button" aria-expanded="false" aria-controls="pillars-pop" title="Inspect 9 GUT-PCI pillars, honest scope grades &amp; filter jumps">
+        <button class="hud-cell hud-btn" id="hud-cell-pillars" data-hud-act="filter" type="button" aria-expanded="false" aria-controls="pillars-pop" title="Inspect 9 GUT-PCI pillars, honest scope grades &amp; filter jumps">
           <span class="hud-main">
             <span class="k">DEPTH &amp; PILLARS</span>
             <span class="v c-pillar" id="stat-pillars">—</span>
@@ -1421,26 +1423,24 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span class="ftr-keys" data-tip-key="ftr.keys"><span class="ftr-k-core"><kbd>/</kbd> filter · <kbd>⌘K</kbd> cmd · <kbd>1–9</kbd> views</span><span class="ftr-k-ext"> · <kbd>]</kbd> fold · <kbd>V</kbd> verify</span><button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
+    <span class="ftr-keys" data-tip-key="ftr.keys"><span class="ftr-k-core"><kbd>/</kbd> filter · <kbd>⌘K</kbd> cmd · <kbd>0–9</kbd> views</span><span class="ftr-k-ext"> · <kbd>]</kbd> fold · <kbd>V</kbd> verify</span><button id="shortcuts-btn" class="btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
     <div class="ftr-right" aria-label="Repositories, Specs and Build Command">
       <span class="ftr-grp">
         <a id="repo-link" class="ftr-link" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof ↗</a>
         <a class="ftr-link" href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system ↗</a>
         <a class="ftr-link" href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">Source (live) ↗</a>
         <a class="ftr-link hide-md" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" data-doc-repo="physproof" data-doc-path="TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
-        <button id="footer-docs-btn" class="ftr-link ftr-link-btn hide-md" data-docs-panel="auto" type="button" aria-expanded="false">Docs</button>
+        <button id="footer-docs-btn" class="ftr-link hide-md" data-docs-panel="auto" type="button" aria-expanded="false">Docs</button>
         <a id="glossary-link" class="ftr-link hide-md" href="#glossary" title="Open interactive Formal Verification, Lean 4, Physics, OS &amp; Silicon Glossary">Glossary</a>
       </span>
-      <span class="ftr-sep hide-md" aria-hidden="true">│</span>
       <span class="ftr-grp hide-md">
         <a class="ftr-link" href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>
         <a class="ftr-link" href="/llms-full.txt" target="_blank" rel="noopener">llms-full</a>
         <a class="ftr-link" href="/ai.txt" target="_blank" rel="noopener">ai.txt</a>
         <a class="ftr-link" href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
       </span>
-      <span class="ftr-sep hide-sm" aria-hidden="true">│</span>
-      <button id="agents-toggle" class="ftr-build-btn ftr-mcp-btn hide-sm" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">MCP</button>
-      <button id="copy-agent-prompt" class="ftr-build-btn ftr-prompt-btn hide-sm" type="button" title="Copy universal AI agent prompt for full zero-auth access to PhysProof Live (MCP, source proxy, manifests, live feeds &amp; telemetry)">
+      <button id="agents-toggle" class="btn ftr-mcp-btn hide-sm" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">MCP</button>
+      <button id="copy-agent-prompt" class="btn hide-sm" type="button" title="Copy universal AI agent prompt for full zero-auth access to PhysProof Live (MCP, source proxy, manifests, live feeds &amp; telemetry)">
         <code id="agent-prompt-lbl">Agent Prompt</code>
       </button>
     </div>
@@ -1491,9 +1491,9 @@ LIMIT 50</pre>
       <div class="ag-pop-row">
         <span class="ag-pop-k" data-tip-key="ag.k">REMOTE MCP</span>
         <code class="ag-pop-code" data-tip-key="ag.code">https://mcp.physproof.thisness.us/</code>
-        <button id="ag-test-mcp" class="btn btn-xs btn-agents" type="button">▶ TEST LIVE</button>
+        <button id="ag-test-mcp" class="btn btn-xs" type="button">▶ TEST LIVE</button>
         <button id="ag-copy-mcp-url" class="btn btn-xs" type="button">COPY URL</button>
-        <button id="ag-copy-mcp-json" class="btn btn-xs btn-verify" type="button">COPY MCP JSON</button>
+        <button id="ag-copy-mcp-json" class="btn btn-xs" type="button">COPY MCP JSON</button>
       </div>
       <div class="ag-pop-row">
         <span class="ag-pop-k" data-tip-key="ag.k">MARKDOWN</span>
@@ -1550,7 +1550,7 @@ LIMIT 50</pre>
     <div class="ag-pop-live">
       <div class="ag-pop-live-hdr" data-tip-key="ag.live_hdr">
         <span id="ag-pop-live-summary">LIVE AGENT TELEMETRY · loading…</span>
-        <button id="ag-pop-open-tel" class="btn btn-xs btn-verify" type="button">OPEN AGENT RADAR IN #TELEMETRY ↗</button>
+        <button id="ag-pop-open-tel" class="btn btn-xs" type="button">OPEN AGENT RADAR IN #TELEMETRY ↗</button>
       </div>
       <div id="ag-pop-live-chips" class="radar-chips"></div>
     </div>
@@ -1563,15 +1563,15 @@ LIMIT 50</pre>
     </div>
     <div class="stack-rows">
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-telemetry"/></svg>Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY · Agent/Bot Radar ↗</span></button>
-      <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ig-kern"/></svg>Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 23 tools · 20 res · Markdown · /.well-known ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ig-kern"/></svg>Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 23 tools · 20 res · Markdown · /.well-known ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ag-physics"/></svg>Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0) ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ig-guard"/></svg>Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">146</span> proofs) · Aeneas · rustc TV ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-os"/></svg>Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-engine"/></svg>RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS) ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-soc"/></svg>Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · RTL + CMOS mutants ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc-die"><span class="stack-l">L1</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-stack"/></svg>Physical Silicon Layout &amp; Photomasks</span><span class="stack-d">SKY130A OpenPDK · LibreLane · layout of a demo tile ↗</span></button>
-      <button class="stack-row stack-row-tcb" type="button" data-stack-jump="lab"><span class="stack-l">L0</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-lab"/></svg>Material Science, Device Physics &amp; Lab Reality</span><span class="stack-d">Physical TCB (SOC-008) · Landauer k_B T ln 2 · E4 empirical labs ↗</span></button>
-      <button id="stack-threads-jump" class="stack-row stack-row-accent" type="button" data-stack-jump="journal-threads"><span class="stack-l">L6→L0</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-journal"/></svg>Vertical Full-Stack Proof Threads (PP-0027 · PP-0028 · PP-0029)</span><span class="stack-d">Landauer · SourceCoding MAC61 · BusyBeaver RV64 · Open in #journal ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="lab"><span class="stack-l">L0</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-lab"/></svg>Material Science, Device Physics &amp; Lab Reality</span><span class="stack-d">Physical TCB (SOC-008) · Landauer k_B T ln 2 · E4 empirical labs ↗</span></button>
+      <button id="stack-threads-jump" class="stack-row" type="button" data-stack-jump="journal-threads"><span class="stack-l">L6→L0</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-journal"/></svg>Vertical Full-Stack Proof Threads (PP-0027 · PP-0028 · PP-0029)</span><span class="stack-d">Landauer · SourceCoding MAC61 · BusyBeaver RV64 · Open in #journal ↗</span></button>
     </div>
     <div id="stack-trust-card" class="stack-trust" aria-label="Live Trust Surface and Escape-Hatch Ratchet">
       <div class="st-hdr" data-tip-key="stack.trust_hdr">
@@ -1606,32 +1606,33 @@ LIMIT 50</pre>
     </div>
     <div class="sp-grid">
       <div class="sp-sec">
-        <div class="sp-title" data-tip-key="shortcuts.sec">VIEWS &amp; DRAWERS (1–9, N)</div>
-        <div class="sp-row"><kbd>1</kbd><span>Corpus · Module Index</span></div>
-        <div class="sp-row"><kbd>2</kbd> / <kbd>G</kbd><span>Corpus · WebGPU Proof Graph</span></div>
-        <div class="sp-row"><kbd>3</kbd> / <kbd>J</kbd><span>Corpus · Epistemic Chronicle</span></div>
-        <div class="sp-row"><kbd>4</kbd> / <kbd>O</kbd> / <kbd>R</kbd><span>Systems · Firmware &amp; OS (RV64GC)</span></div>
-        <div class="sp-row"><kbd>5</kbd> / <kbd>S</kbd><span>Systems · Silicon Observatory (SoC)</span></div>
-        <div class="sp-row"><kbd>7</kbd> / <kbd>E</kbd><span>Systems · Track 3 E4 Raw-Data Lab</span></div>
-        <div class="sp-row"><kbd>9</kbd> / <kbd>T</kbd><span>Observatory · Edge &amp; Colab Telemetry</span></div>
-        <div class="sp-row"><kbd>N</kbd><span>Observatory · Autonomous Engine (PPLE v1)</span></div>
-        <div class="sp-row"><kbd>6</kbd> / <kbd>C</kbd><span>Control · Symplectic &amp; Neural Control Lab</span></div>
-        <div class="sp-row"><kbd>8</kbd> / <kbd>L</kbd><span>Observatory · Parallel Live Feeds</span></div>
-        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier</span></div>
-        <div class="sp-row"><kbd>A</kbd> / <kbd>0</kbd><span>Remote MCP Hub / 8-Layer Stack</span></div>
+        <div class="sp-title" data-tip-key="shortcuts.sec">VIEWS &amp; DRAWERS (0–9)</div>
+        <div class="sp-row"><span><kbd>1</kbd></span><span>Corpus · Module Index</span></div>
+        <div class="sp-row"><span><kbd>2</kbd> <kbd>G</kbd></span><span>Corpus · WebGPU Proof Graph</span></div>
+        <div class="sp-row"><span><kbd>3</kbd> <kbd>J</kbd></span><span>Corpus · Epistemic Chronicle</span></div>
+        <div class="sp-row"><span><kbd>4</kbd> <kbd>E</kbd></span><span>Machines · Track 3 E4 Raw-Data Lab</span></div>
+        <div class="sp-row"><span><kbd>5</kbd> <kbd>C</kbd></span><span>Machines · Symplectic &amp; Neural Control Lab</span></div>
+        <div class="sp-row"><span><kbd>6</kbd> <kbd>O</kbd> <kbd>R</kbd></span><span>Machines · Firmware &amp; OS (RV64GC)</span></div>
+        <div class="sp-row"><span><kbd>7</kbd> <kbd>S</kbd></span><span>Machines · Silicon Observatory (SoC)</span></div>
+        <div class="sp-row"><span><kbd>8</kbd> <kbd>L</kbd></span><span>Operations · Parallel Live Feeds</span></div>
+        <div class="sp-row"><span><kbd>9</kbd> <kbd>T</kbd></span><span>Operations · Edge &amp; Colab Telemetry</span></div>
+        <div class="sp-row"><span><kbd>0</kbd> <kbd>N</kbd></span><span>Operations · Autonomous Engine (PPLE v1)</span></div>
+        <div class="sp-row"><span><kbd>V</kbd></span><span>In-Browser Kernel Verifier</span></div>
+        <div class="sp-row"><span><kbd>B</kbd></span><span>8-Layer Stack</span></div>
+        <div class="sp-row"><span><kbd>A</kbd></span><span>Remote MCP Hub</span></div>
       </div>
       <div class="sp-sec">
         <div class="sp-title" data-tip-key="shortcuts.sec">FRAMES, NAVIGATION &amp; SEARCH</div>
-        <div class="sp-row"><kbd>/</kbd> / <kbd>⌘K</kbd><span>Filter search / Command Palette</span></div>
-        <div class="sp-row"><kbd>Shift+F</kbd><span>Focus / Maximize active frame</span></div>
-        <div class="sp-row"><kbd>]</kbd><span>Toggle secondary column fold</span></div>
-        <div class="sp-row"><kbd>Shift+H</kbd><span>Toggle compact / expanded HUD</span></div>
-        <div class="sp-row"><kbd>↑</kbd><kbd>↓</kbd><span>Move index cursor</span></div>
-        <div class="sp-row"><kbd>Space</kbd><span>Open module dossier / Graph play</span></div>
-        <div class="sp-row"><kbd>Enter</kbd><span>Open dossier / Lean 4 source viewer</span></div>
-        <div class="sp-row"><kbd>F</kbd><span>Toggle Graph live camera follow</span></div>
-        <div class="sp-row"><kbd>Esc</kbd><span>Unwind popover → maximize → drawer</span></div>
-        <div class="sp-row"><kbd>?</kbd><span>Toggle this shortcut card</span></div>
+        <div class="sp-row"><span><kbd>/</kbd> <kbd>⌘K</kbd></span><span>Filter search / Command Palette</span></div>
+        <div class="sp-row"><span><kbd>Shift+F</kbd></span><span>Focus / Maximize active frame</span></div>
+        <div class="sp-row"><span><kbd>]</kbd></span><span>Toggle secondary column fold</span></div>
+        <div class="sp-row"><span><kbd>Shift+H</kbd></span><span>Toggle compact / expanded HUD</span></div>
+        <div class="sp-row"><span><kbd>↑</kbd><kbd>↓</kbd></span><span>Move index cursor</span></div>
+        <div class="sp-row"><span><kbd>Space</kbd></span><span>Open module dossier / Graph play</span></div>
+        <div class="sp-row"><span><kbd>Enter</kbd></span><span>Open dossier / Lean 4 source viewer</span></div>
+        <div class="sp-row"><span><kbd>F</kbd></span><span>Toggle Graph live camera follow</span></div>
+        <div class="sp-row"><span><kbd>Esc</kbd></span><span>Unwind popover → maximize → drawer</span></div>
+        <div class="sp-row"><span><kbd>?</kbd></span><span>Toggle this shortcut card</span></div>
       </div>
     </div>
     <div class="sp-pref">
