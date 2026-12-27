@@ -4,13 +4,13 @@
     {
       "name": "physproof:TRUST.md",
       "digest": {
-        "sha256": "796fe29114d5f3d1125b725d92b04641e810b87028c9c70ea272286b966d2072"
+        "sha256": "3f766d281a5d22ed8e61a46f0c97428f295ef8a1e256c4102134d639abd088ea"
       }
     },
     {
       "name": "physproof:formalization.yaml",
       "digest": {
-        "sha256": "3efefd262ed9b9e1859227457da72a8473af5e29e3743476ceb6ec6dfdf35365"
+        "sha256": "512dfdab5aa157ab1b75fa5979db9c5fb2785aa57b6c9727105c65f9a4c2aba6"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "cac92215526e042660b10b9550e0a73e341ab9d15559854450b344db57b2b4f0"
+        "sha256": "4e1cb284b9820e4cac174af96f89d24e566dc45f60981ecf9930893487f9a272"
       }
     }
   ],
@@ -64,22 +64,22 @@
         "council_authority": "CNL-20261220-3702",
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-        "physproof_sha": "14e207be0d15c297ee5f72fcd08ba22d1d04ff67",
-        "system_sha": "c6d328975abadedabcbec203c563f55ad07be1d2",
-        "forge_sha": "c4e7ad62888e032841670a35aec1a031d983c34a",
-        "live_sha": "990107ae387d6f61ee97d7ab8094073b163454ae"
+        "physproof_sha": "ebddd9989b53157e9e1cf3fe6e5105c85e26eff4",
+        "system_sha": "da22511af9552639d8e1af96f4a0f6e7938b63ac",
+        "forge_sha": "db62fe7a144ada52fd9899be7848ed04c6fe5e99",
+        "live_sha": "6d20347ee664a14405d1fbb4275e61f003b34b87"
       },
       "resolvedDependencies": [
         {
           "uri": "pkg:physproof/physproof:TRUST.md",
           "digest": {
-            "sha256": "796fe29114d5f3d1125b725d92b04641e810b87028c9c70ea272286b966d2072"
+            "sha256": "3f766d281a5d22ed8e61a46f0c97428f295ef8a1e256c4102134d639abd088ea"
           }
         },
         {
           "uri": "pkg:physproof/physproof:formalization.yaml",
           "digest": {
-            "sha256": "3efefd262ed9b9e1859227457da72a8473af5e29e3743476ceb6ec6dfdf35365"
+            "sha256": "512dfdab5aa157ab1b75fa5979db9c5fb2785aa57b6c9727105c65f9a4c2aba6"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "cac92215526e042660b10b9550e0a73e341ab9d15559854450b344db57b2b4f0"
+            "sha256": "4e1cb284b9820e4cac174af96f89d24e566dc45f60981ecf9930893487f9a272"
           }
         }
       ]
@@ -131,8 +131,8 @@
         "id": "https://physproof.thisness.us/scripts/extract_physproof/v1"
       },
       "metadata": {
-        "invocationId": "epistemic-14e207be0d15",
-        "finishedOn": "2026-12-26T09:36:33Z"
+        "invocationId": "epistemic-ebddd9989b53",
+        "finishedOn": "2026-12-26T15:37:28Z"
       }
     },
     "epistemic": {
@@ -230,22 +230,22 @@
       "trust_contracts_summary": {
         "physproof": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "796fe29114d5f3d1125b725d92b04641e810b87028c9c70ea272286b966d2072",
+          "trust_md_sha256": "3f766d281a5d22ed8e61a46f0c97428f295ef8a1e256c4102134d639abd088ea",
           "ratchets_count": 9,
           "contract_pins": {
             "pinned_sha": "a3418d307259403f0cf826dbaf59ae32a127101e",
             "toolchain": "leanprover/lean4:v4.37.0",
             "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
             "lean_files": "1849",
-            "audited_decls": "71790",
+            "audited_decls": "72091",
             "unused_physics_hyp": "4",
             "forbidden_escape_hatches": "0",
             "native_decide_hits": "0",
             "native_decide_files": "0",
             "bv_decide_hits": "0",
             "root_linters": "10",
-            "live_project_axioms": "59",
-            "retired_axioms": "64",
+            "live_project_axioms": "44",
+            "retired_axioms": "79",
             "permanent_sorry_modules": "12",
             "quantum_info_cleanroom_files": "19",
             "physproof_closures": "97"

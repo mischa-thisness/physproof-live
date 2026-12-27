@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth",
   "fingerprints": {
-    "decl_sig_sha256": "85cdacf3f470f36dfed373746f962c9b32f77bd306b3b08ad022c178d18b7314",
+    "decl_sig_sha256": "a6b851d52f298f5cfec780c3331ace02e9db02e3b1f2bb4ec9bd51da531a15da",
     "axiom_closure_sha256": "8415c9480cbade2f97fd58404c6fbb60ebd80e74e406c60ef6ffbc5f60034fea",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes finite labeled causal-set one-step poset extensions and CSG axiom structures while axiomatizing Rideout-Sorkin.",
+    "plain_thesis": "Grows a finite causal set by one element and states early versions of the growth rules.",
     "formal_envelope": "Proves LabeledCauset nonemptiness and one-step partial-order extension over downward-closed precursor sets (csg_preserves_causet).",
     "proof_engine": "Finite index casting across Fin, induction, and decidable order checks."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 1 custom placeholder axiom (RideoutSorkinClassificationHolds.placeholder) over an opaque Prop; labeledCauset_nonempty."
+    "audit_notes": "No custom axiom. The placeholder for the classification of Rideout and Sorkin is gone; the classification is proved in `SequentialGrowthClassification`."
   },
   "literature": {
     "bib_keys": [
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Constructively proves one-step poset extension above downward-closed subsets on Fin size while axiomatizing Rideout-Sorkin.",
+    "hypothesis_delta": "Its growth rules have no sum rule and no order independence, and its Bell condition differs from the one of the 2000 paper.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Finite partial-order extension over Fin.",
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Classical sequential growth builds a finite labeled causal set one element at a time.",
-    "paper_vs_kernel_trap": "rideoutSorkinClassification is an uninterpreted opaque Prop axiom rather than the coupling-constant theorem, TransitionRule omits probability.",
+    "paper_vs_kernel_trap": "`ClassicalSequentialGrowth` is weaker than the rules of Rideout and Sorkin. Their rules, and the theorem about them, are in `SequentialGrowthClassification`.",
     "key_equation_ascii": "j <= i and i in S -> j in S  ==>  C' = C union {x_n} is a LabeledCauset",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -113,7 +113,7 @@
       "intro",
       "decide"
     ],
-    "anti_goodhart_lesson": "Prove partial-order preservation constructively in csg_preserves_causet while separating axiomatized classification claims.",
+    "anti_goodhart_lesson": "A placeholder axiom with the name of a theorem says nothing. State the theorem, then prove it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -128,5 +128,5 @@
       }
     ]
   },
-  "open_next_step": "Prove the Rideout-Sorkin ratio factorization from BellCausality and GeneralCovariance."
+  "open_next_step": "Replace the rules here by those of `SequentialGrowthClassification`."
 }

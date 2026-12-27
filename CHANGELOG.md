@@ -5,6 +5,18 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.82] - 2026-12-26
+
+### Added
+- **Pages for Ten New Modules (`dossiers/`, `public/data/`):** the causal order fixes Minkowski space (Alexandrov and Zeeman), light rays from the causal order, growth laws of causal sets, spin network functions, volume and dual triangulations, gluing of spinfoams, a non-commutative field theory on Minkowski space, the constraint of quantum gravity for self-adjoint operators, and Newton's law from Verlinde's postulates.
+- **Journal Entry (`chronicle/milestones.json`):** the new theorems, and the open statements that were wrong or empty.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `ebddd998`. 44 axioms are left, 15 fewer than before, and 33 open proofs instead of 40.
+
+### Fixed
+- **Texts That the New Theorems Make Outdated (`dossiers/`, `public/glossary_data.js`):** 22 pages named placeholders and open proofs that no longer exist. The pages on the infinite-volume limit and on reconstruction now say that the structure they use has one member, the trivial theory. The page on the lattice limit is new, because its old theorem said almost nothing.
+
 ## [0.19.81] - 2026-12-26
 
 ### Added

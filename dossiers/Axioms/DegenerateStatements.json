@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Lists the nine project axioms whose statements as typed admit.",
+    "plain_thesis": "Lists the six project axioms whose statements, as typed, are too weak to say what their names say.",
     "formal_envelope": "Checks 2 kernel declarations in DegenerateStatements.",
     "proof_engine": "Verified via Lean 4 kernel (exact, simp)."
   },

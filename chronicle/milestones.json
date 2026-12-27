@@ -25,6 +25,105 @@
   },
   "milestones": [
     {
+      "id": "causal-order-fixes-spacetime",
+      "short_label": "Cause and effect draw the map",
+      "date_utc": "2026-12-26T23:23:14Z",
+      "title": "Cause and effect draw the map of flat spacetime",
+      "summary": "Suppose you know for every pair of events only whether the first could have influenced the second. That is enough to rebuild flat spacetime with its three space dimensions, up to its scale and the choice of a starting point, a direction and a steady speed. Alexandrov and Zeeman found this theorem, and Lean now has a proof. With one space dimension it fails, and an example shows how. Other new results: the laws by which a causal set can grow at random are given by one list of couplings; spin network functions don't depend on the choice of directions at each point; the volume operator of one vertex is Hermitian; gluing two labelled foams multiplies their amplitudes like matrices; Newton's law follows from Verlinde's four postulates, which stay assumptions; a uniform gap on the lattice gives the same decay in the continuum, if the limit exists. That is an assumption, so it is no proof of the Yang-Mills mass gap. The update also clears away weak spots. 15 axioms are gone, most of them placeholders without content, and 44 are left. Seven open statements were wrong or said almost nothing, so they were withdrawn, not proved. Three definitions had made every quantum field theory on flat spacetime commutative; they are corrected, and an example shows that the new ones don't.",
+      "commits": {
+        "physproof": "ebddd9989b53157e9e1cf3fe6e5105c85e26eff4",
+        "physproof_system": "da22511af9552639d8e1af96f4a0f6e7938b63ac",
+        "physproof_live": "6d20347ee664a14405d1fbb4275e61f003b34b87"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.82",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build from scratch on stock Lean v4.37.0: 72,091 declarations plus 60,603 generated ones, and no linter error. Agents that had not written the proofs read the statements before the final build, and their corrections are in. No person outside the project has reviewed the statements.",
+        "escape_hatches": 0,
+        "print_axioms": "The new theorems use propext, Classical.choice and Quot.sound at most, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 142,
+        "deep_dossiers": 1926,
+        "live_axioms": 44,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 10,
+        "live_axioms": -15,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.SequentialGrowthClassification",
+          "PhysProof.Foundations.Pregeometry.SpinNetworkDualTriangulation",
+          "PhysProof.Foundations.Pregeometry.SpinNetworkFunction",
+          "PhysProof.Foundations.Pregeometry.SpinNetworkVolume",
+          "PhysProof.Foundations.Pregeometry.SpinfoamGluing",
+          "PhysProof.Physics.QFT.Axioms.LCQFTLightRay",
+          "PhysProof.Physics.QFT.Axioms.MinkowskiCausalRigidity",
+          "PhysProof.Physics.QFT.Axioms.MinkowskiLightRay",
+          "PhysProof.Physics.Quantum.VerlindeEntropicForce",
+          "PhysProof.Physics.Quantum.WheelerDeWittEvolution"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.Metatheory.Soundness",
+          "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth",
+          "PhysProof.Foundations.Pregeometry.SpinNetwork",
+          "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+          "PhysProof.Geometry.FiberBundle.Connection",
+          "PhysProof.Geometry.FiberBundle.Curvature",
+          "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+          "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+          "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
+          "PhysProof.Physics.QFT.Axioms.CausalMixin",
+          "PhysProof.Physics.QFT.Axioms.LCQFT",
+          "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
+          "PhysProof.Physics.QFT.Axioms.Reconstruction",
+          "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+          "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+          "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+          "PhysProof.Physics.QFT.Constructive.WickRotation",
+          "PhysProof.Physics.Quantum.JacobsonDerivation",
+          "PhysProof.Physics.Quantum.WheelerDeWitt"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Cause and effect draw the map of spacetime.",
+        "text": "Know only which event could have influenced which, and you can rebuild flat spacetime up to its scale. Lean now has a proof of this theorem of Alexandrov and Zeeman."
+      }
+    },
+    {
       "id": "six-parked-projects-landed",
       "short_label": "Noise undone, and 13 more results",
       "date_utc": "2026-12-26T16:54:00Z",
