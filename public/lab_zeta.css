@@ -88,7 +88,7 @@
 .zt-pcell-sub{fill:var(--ink-2);font-size:var(--fs-s)}
 .zt-pcell-off-txt{fill:var(--ink-3);font-size:var(--fs)}
 .zt-atlas-obs{color:var(--ax)}
-.zt-atlas-foot{color:var(--ink-1)}
+.zt-atlas-foot .zt-pill{max-width:100%;overflow-wrap:anywhere}
 
 @container (max-width:1100px){
 .zt-bench-grid{grid-template-columns:minmax(0,1fr)}

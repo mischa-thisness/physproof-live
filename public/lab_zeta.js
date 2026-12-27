@@ -658,7 +658,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     domEl(
       'div',
       'zt-formula',
-      'Slater projection DPP on 1D ring: R₂^(N)(0, r/N) = 1 − [sin(πr) / (N sin(πr/N))]² → 1 − sinc²(πr) ≈ (π²/3)r² as r → 0. Clean-room 1D free-fermion physics consuming IteratedTensor.inner_antiTensor_antiTensor_eq_factorial_det (zero cue_/montgomery_ mislabeling).'
+      'R₂^(N)(0, r/N) = 1 − [sin(πr) / (N sin(πr/N))]² → 1 − sinc²(πr) ≈ (π²/3)r², r → 0 · IteratedTensor.inner_antiTensor_antiTensor_eq_factorial_det'
     ),
     'lab.zeta.dpp_formula'
   );
@@ -829,7 +829,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     domEl(
       'div',
       'zt-formula',
-      'Procrustean local filter A_φ = diag(sin φ, cos φ)/max maps |ψ_θ⟩ = cos θ|00⟩ + sin θ|11⟩ at φ = θ to exact Bell state |Φ+⟩ (S_vN = ln 2 = 1.000 bit) while preserving discrete Schmidt rank ≤ 2. Contrast with trace-preserving Schur–Hadamard CPTPMap Φ_C(ρ) = C ⊙ ρ where S_vN is non-decreasing and mutual information strictly obeys DPI.'
+      'A_φ = diag(sin φ, cos φ)/max · |ψ_θ⟩ = cos θ|00⟩ + sin θ|11⟩ → |Φ+⟩ at φ = θ, S_vN = ln 2 · Schmidt rank ≤ 2 preserved · Φ_C(ρ) = C ⊙ ρ: S_vN non-decreasing, I(A:B) obeys DPI'
     ),
     'lab.zeta.slocc_formula'
   );
