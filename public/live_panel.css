@@ -48,7 +48,7 @@
 /* One bar: kinds on the left, search on the right */
 .live-ctl{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--gap);padding:4px var(--gap);border-bottom:1px solid var(--rule-hi)}
 #live-pane .live-filter-bar{display:flex;flex:0 1 auto;flex-wrap:nowrap;align-items:center;gap:var(--gap);min-width:0;padding:0;border:0;background:none}
-#live-pane .live-search-bar{flex:1 1 280px;gap:4px;min-width:0;padding:0;border:0;background:none}
+#live-pane .live-search-bar{display:flex;align-items:center;flex:1 1 280px;gap:4px;min-width:0;padding:0;border:0;background:none}
 #live-pane .live-search-bar[hidden]{display:none}
 #live-pane .log-search-in{height:var(--ctrl-h);box-sizing:border-box}
 /* With only the visits open, the machines and filters of the other rooms say nothing about them. */
@@ -84,7 +84,7 @@
 :is(.is-built,.is-checked,.is-fixed,.is-breakthrough) > .ls-tag{color:var(--pure)}
 .is-failed > .ls-tag{color:var(--ax)}
 :is(.is-stopped,.is-action,.is-gap) > .ls-tag{color:var(--sorry)}
-.ls-ref{min-width:0;margin:0;padding:0;border:0;background:none;color:var(--ink-1);font:inherit;text-align:left;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ls-ref{min-width:0;margin:0;padding:0;border:0;background:none;color:var(--ink-1);font:inherit;text-align:left;text-decoration:none;overflow-wrap:anywhere}
 :is(a,button).ls-ref{color:var(--live);cursor:pointer}
 :is(a,button).ls-ref:hover{text-decoration:underline}
 .ls-text{min-width:0;color:var(--ink-1);overflow-wrap:anywhere}
@@ -96,7 +96,7 @@
 .ls-extra p{margin:0;max-width:96ch}
 .ls-row .ev-mdl-logo{margin-top:1px}
 .ls-empty{margin:0;padding:12px var(--gap);font-size:var(--fs-s);color:var(--ink-2)}
-@container stories (max-width:719px){
+@container stories (max-width:899px){
 .live-stories > *{--ls-grid:5ch 12ch minmax(0,1fr) 6ch 7ch 18px}
 .is-visits > *{--ls-grid:5ch 12ch minmax(0,1fr)}
 .ls-c-result{display:none}
