@@ -20,7 +20,9 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.Bridge.TubeFamily.not_coincident"
+    ],
     "audit_notes": "The proof uses standard axioms only. Fermions are not covered."
   },
   "literature": {

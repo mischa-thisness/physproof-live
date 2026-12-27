@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Four commuting unitary groups have one joint spectral measure on momentum space.",
+    "plain_thesis": "Four commuting unitary groups, such as the space-time translations of a quantum theory, have one joint spectral measure on momentum space.",
     "formal_envelope": "Strongly continuous, pairwise commuting one-parameter unitary groups in the four space-time directions on a complex Hilbert space.",
     "proof_engine": "Multiplies the four one-parameter spectral measures and locates the support by testing with Fourier transforms of bump functions."
   },
@@ -25,6 +25,7 @@
   },
   "literature": {
     "bib_keys": [
+      "GlimmJaffe1987",
       "StreaterWightman1964"
     ],
     "lineage": {

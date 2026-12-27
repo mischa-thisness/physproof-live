@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only (propext, Classical.choice, Quot.sound); checked again with nanoda. It replaces the axiom `os_reconstruction_family_axiom` with the same statement. Four blind audits found no fatal objection. The analytic core is ported from the public project OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors (Apache-2.0)."
+    "audit_notes": "Standard axioms only (propext, Classical.choice, Quot.sound); checked again with nanoda. It replaces the former reconstruction axiom, whose statement `os_reconstruction_family` keeps. Four blind audits found no fatal objection. The analytic core is ported from the public project OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors (Apache-2.0)."
   },
   "literature": {
     "bib_keys": [

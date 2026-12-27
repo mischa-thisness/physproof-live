@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. `os_reconstruction_family` has the statement of the former axiom `os_reconstruction_family_axiom`. The analytic core is ported from OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors (Apache-2.0)."
+    "audit_notes": "Standard axioms only. `os_reconstruction_family` has the statement of the axiom it replaces, word for word. The analytic core is ported from OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and other contributors (Apache-2.0)."
   },
   "literature": {
     "bib_keys": [
