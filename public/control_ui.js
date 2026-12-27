@@ -245,21 +245,21 @@ function equations(sysId, cert) {
   if (sysId === 2) {
     const P = cert?.quad_lyap;
     return [
-      ['ctrl.eq.map', 'x = q − 1 · F(x) = 2x + 3x² + x³ · v½ = γvₖ + ½h(uₖ − F(xₖ)) · xₖ₊₁ = xₖ + h·v½ · vₖ₊₁ = γv½ + ½h(uₖ − F(xₖ₊₁))'],
+      ['ctrl.eq.map', 'x = q − 1 · F(x) = 2x + 3x² + x³ · v* = γvₖ + ½h(uₖ − F(xₖ)) · xₖ₊₁ = xₖ + h·v* · vₖ₊₁ = γv* + ½h(uₖ − F(xₖ₊₁))'],
       ['ctrl.eq.u', 'uₖ = clamp(W₂·ReLU(W₁[xₖ, vₖ]ᵀ + b₁) + b₂, ±4)'],
       ['ctrl.eq.v', `V(x,v) = ${real(P?.p11)}·x² + ${real(2 * P?.p12)}·xv + ${real(P?.p22)}·v²`],
-      ['ctrl.eq.units', `m·q̈ = αq − βq³ + u · [x] = √(α/β) · [t] = √(m/α) · [v] = α/√(βm) · [u] = √(α³/β) · [V] = 1 · h = ${dyadic(cert?.params?.h)} [t] · γ = ${dyadic(cert?.params?.gamma)}`],
+      ['ctrl.eq.units', `m·d²q/dt² = αq − βq³ + u · [x] = √(α/β) · [t] = √(m/α) · [v] = α/√(βm) · [u] = √(α³/β) · [V] = 1 · h = ${dyadic(cert?.params?.h)} [t] · γ = ${dyadic(cert?.params?.gamma)}`],
     ];
   }
   const force = sysId === 1 ? (q) => `−ω²${q}` : (q) => `(${q} − ${q}³)`;
   const kick = (q) => (sysId === 1 ? `− ½hω²${q}` : `+ ½h${force(q)}`);
   return [
-    ['ctrl.eq.ham', sysId === 1 ? 'H = ½p² + ½ω²q² · q̇ = p · ṗ = −ω²q' : 'H = ½p² − ½q² + ¼q⁴ · q̇ = p · ṗ = q − q³'],
-    ['ctrl.eq.verlet', `p½ = pₖ ${kick('qₖ')} · qₖ₊₁ = qₖ + h·p½ · pₖ₊₁ = p½ ${kick('qₖ₊₁')}`],
+    ['ctrl.eq.ham', sysId === 1 ? 'H = ½p² + ½ω²q² · dq/dt = p · dp/dt = −ω²q' : 'H = ½p² − ½q² + ¼q⁴ · dq/dt = p · dp/dt = q − q³'],
+    ['ctrl.eq.verlet', `p* = pₖ ${kick('qₖ')} · qₖ₊₁ = qₖ + h·p* · pₖ₊₁ = p* ${kick('qₖ₊₁')}`],
     ['ctrl.eq.shadow', sysId === 1 ? 'H̃ = ½p² + ½ω²(1 − ¼h²ω²)q²' : 'H̃₂ = H + (h²/12)·V″(q)·p² − (h²/24)·V′(q)²'],
     ['ctrl.eq.units', sysId === 1
       ? 'ω = 1 · [q] = ℓ · [t] = 1/ω₀ · [p] = mω₀ℓ · [H] = mω₀²ℓ²'
-      : 'm·q̈ = αq − βq³ · [q] = √(α/β) · [t] = √(m/α) · [p] = α√(m/β) · [H] = α²/β'],
+      : 'm·d²q/dt² = αq − βq³ · [q] = √(α/β) · [t] = √(m/α) · [p] = α√(m/β) · [H] = α²/β'],
   ];
 }
 
@@ -508,7 +508,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   const syncCtrlProofMeter = () => {
     if (!proofCntEl) return;
     const doneCnt = CONTROL_PROOFS.filter((p) => proofCardUi.get(p.key)?.btn?.classList?.contains('is-done')).length;
-    proofCntEl.textContent = `${doneCnt} / ${CONTROL_PROOFS.length} checked here`;
+    proofCntEl.textContent = `${doneCnt} / ${CONTROL_PROOFS.length}`;
     proofCntEl.classList.toggle('c-pure', doneCnt > 0);
   };
 
@@ -1151,7 +1151,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
 
       label(ctx, 'Ω₀.₅  V ≤ 1/2', toX(-0.18), toY(1.0) - 4, '#34d399', w);
       label(ctx, 'V ≤ 1/64', toX(0.1), toY(0.12), '#38bdf8', w);
-      label(ctx, 'D', toX(0.75) + 4, toY(1.0) + textPx, INK_2, w);
+      label(ctx, 'D', toX(0.75) + 4, toY(-1.0), INK_2, w);
       if (files.cert?.sample_box) label(ctx, 'spot leaf', toX(files.cert.sample_box.x.lo / Q_SCALE), toY(files.cert.sample_box.v.hi / Q_SCALE) - 4, '#fbbf24', w);
       axisNumbers(ctx, w, h, toX, toY, proj, ['x [√(α/β)]', 'v [α/√(βm)]']);
 
@@ -1360,8 +1360,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
 
     if (sysId === 2) {
       // V falls by decades, so its axis is log10; u has its own linear strip below.
-      const LOG_HI = 1;
-      const LOG_LO = -5;
+      const LOG_HI = 2;
+      const LOG_LO = -8;
       const hV = Math.floor(ph * 0.66);
       const uTop = padT + hV + textPx + 8;
       const hU = Math.max(20, padT + ph - uTop);
@@ -1381,7 +1381,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       for (let e = LOG_LO; e <= LOG_HI; e++) {
         const y = toYV(10 ** e);
         rule(y, '#1f2735');
-        if (hV > 6 * textPx || e % 2 !== 0) label(oscCtx, String(e).replace('-', '−'), 4, y + textPx * 0.35, INK_2, w);
+        if (e % 2 === 0) label(oscCtx, String(e).replace('-', '−'), 4, y + textPx * 0.35, INK_2, w);
       }
       for (const u of [-U_MAX, 0, U_MAX]) {
         rule(toYU(u), '#1f2735');
@@ -1440,11 +1440,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     oscCtx.lineTo(w - padR, y0);
     oscCtx.stroke();
 
-    oscCtx.fillStyle = '#64748b';
-    oscCtx.font = canvasFont();
-    oscCtx.fillText(`+${fmtSci(yMax)}`, 4, padT + 8);
-    oscCtx.fillText('0.0', 24, y0 + 3);
-    oscCtx.fillText(`-${fmtSci(yMax)}`, 4, padT + ph - 2);
+    label(oscCtx, `+${fmtSci(yMax)}`, 4, toY(yMax) + textPx * 0.35, INK_2, w);
+    label(oscCtx, '0', 4, y0 + textPx * 0.35, INK_2, w);
+    label(oscCtx, `−${fmtSci(yMax)}`, 4, toY(-yMax) + textPx * 0.35, INK_2, w);
 
     for (const id of [2, 1, 4, 3, 0]) {
       if (!en.has(id)) continue;
@@ -1485,11 +1483,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       oscCtx.setLineDash([]);
     }
 
-    oscCtx.fillStyle = '#94a3b8';
-    oscCtx.font = canvasFont();
-    const shadowLbl = sysId === 1 ? 'ΔH̃_HO(t) [EXACT INVARIANT]' : 'ΔH̃₂(t) [2ND-ORDER BCH SHADOW]';
-    oscCtx.fillText(`SOLID: ΔH(t) = H(t) − H₀   |   DASHED WHITE: ${shadowLbl}`, padL + 4, 12);
-    oscCtx.fillText(`window: last ${win} steps (dt = ${hStep.toFixed(2)})`, w - 196, h - 5);
+    const eUnit = sysId === 1 ? '[mω₀²ℓ²]' : '[α²/β]';
+    label(oscCtx, `— ΔH = H(t) − H₀ ${eUnit}   ┄ ${sysId === 1 ? 'ΔH̃' : 'ΔH̃₂'}`, padL, textPx + 1, INK_1, w);
+    drawTimeAxis(sysId === 1 ? '[1/ω₀]' : '[√(m/α)]');
   }
 
   // Persistent <tr>/<td> cell references built once per mode — zero replaceChildren() on 240Hz rAF!
