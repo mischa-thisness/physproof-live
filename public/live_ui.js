@@ -7383,6 +7383,8 @@ export function createLiveUi(ctx) {
           revealedIdx++;
         }
       }
+      // Several at once is the start of the panel, which begins at its first room.
+      if (revealedIdx > 1) newlyOpenedCol = null;
     }
     if (liveNdjsonTopEl) {
       const firstRoom = [...activeRooms][0] || 'main';

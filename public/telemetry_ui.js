@@ -2185,6 +2185,11 @@ export function createTelemetryUi(ctx) {
     }
     const ws = new WebSocket(rootWsUrl('telemetry'));
     telWs = ws;
+    // Hidden until it is known whether there are figures: full and empty have different heights, and nothing seen may move.
+    if (!lastTelSnapshot && telemetryViewEl && !telemetryViewEl.dataset.snapshot) {
+      telemetryViewEl.dataset.snapshot = 'wait';
+      setTimeout(() => { if (telemetryViewEl.dataset.snapshot === 'wait') telemetryViewEl.dataset.snapshot = 'late'; }, 1500);
+    }
     let pingTimer = null;
 
     ws.addEventListener('open', () => {
@@ -2234,6 +2239,13 @@ export function createTelemetryUi(ctx) {
           telTablesDirty = true;
           telEventsDirty = true;
         }
+        // The build is drawn a frame or more later, and it is above the tables.
+        const shownBy = performance.now() + 1000;
+        const show = () => {
+          if (msg.build && document.querySelector('#build-analytics-strip .tel-empty') && performance.now() < shownBy) requestAnimationFrame(show);
+          else if (telemetryViewEl) telemetryViewEl.dataset.snapshot = 'here';
+        };
+        show();
         if (telHasMoreSessions) {
           setTimeout(() => hydrateAllTelemetryHistory(0), 40);
         } else {
@@ -2272,6 +2284,7 @@ export function createTelemetryUi(ctx) {
     ws.addEventListener('close', () => {
       if (pingTimer) clearInterval(pingTimer);
       if (telWs === ws) telWs = null;
+      if (!lastTelSnapshot && telemetryViewEl) telemetryViewEl.dataset.snapshot = 'none';
       if (telDotEl) telDotEl.className = 'dot';
       if (ctx.getCurrentMode() === 'telemetry') {
         if (telWsStateEl) telWsStateEl.textContent = 'RECONNECTING';

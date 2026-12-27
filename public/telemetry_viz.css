@@ -16,6 +16,17 @@
 .tel-view .tel-grid{grid-template-columns:minmax(0,1fr) minmax(320px,360px);flex:1 0 auto;height:0;min-height:max(360px,60dvh)}
 .tel-view .tel-sec-hdr{background:var(--s0)}
 .tel-view .tel-sec-hdr > span:first-child{min-width:0}
+.tel-view[data-snapshot="wait"] > :not(.tel-scope-bar,.tel-cohort-bar){visibility:hidden}
+/* Without a snapshot no room is kept for what is not there */
+.tel-view[data-snapshot="none"] .hud.tel-hud .hud-viz{min-height:0}
+.tel-view[data-snapshot="none"] .hud-viz:empty,.tel-view[data-snapshot="none"] #t-agents-sub,.tel-view[data-snapshot="none"] #radar-mix-bar,.tel-view[data-snapshot="none"] .radar-recent-wrap{display:none}
+.tel-view[data-snapshot="none"] .build-panel:has(.tel-empty){min-height:0}
+.tel-view[data-snapshot="none"] .build-panel:has(.tel-empty) .build-inst-summary{display:none}
+.tel-view[data-snapshot="none"] .tel-inspector:not(:has(.insp-kv)){flex:0 0 auto;min-height:0;padding-block:0}
+.tel-view[data-snapshot="none"] :is(#breakdowns,.tel-cards):empty{display:none}
+#telemetry-view .radar-recent-wrap .tel-tbl{min-width:900px}
+#telemetry-view .radar-recent-wrap th:nth-child(2){width:18%}
+#telemetry-view .radar-recent-wrap th:nth-child(3){width:13%}
 .tel-empty{margin:0;padding:var(--gap) 0;color:var(--ink-2)}
 .tel-agent-radar{flex:0 0 auto;contain:layout style}
 .tel-agent-radar.pp-frame[data-folded="true"]{min-height:0}
@@ -241,7 +252,7 @@ button .bad-par-lbl{color:var(--live)}
 @container (max-width:1524px){.tcd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (max-width:1180px){.bsc-top{flex-direction:column;align-items:stretch;gap:4px}.bsc-right{justify-content:space-between;flex-wrap:wrap}}
 @container (max-width:1100px){.tel-view .rsa-q{display:none}.bad-grid,.build-analytics-strip{grid-template-columns:minmax(0,1fr)}}
-@container (max-width:1020px){#tel-colab-hero .tel-sec-hdr{flex-direction:column;align-items:stretch;gap:4px}#tel-colab-hero .tel-sec-hdr .tel-hdr-actions{justify-content:flex-start;flex-wrap:wrap}}
+@container (max-width:1020px){#tel-colab-hero .tel-sec-hdr{flex-direction:column;align-items:stretch;gap:4px}#tel-colab-hero .tel-sec-hdr .tel-hdr-actions{justify-content:flex-start;flex-wrap:wrap}#tel-colab-hero .tel-sec-hdr > span:first-child{white-space:normal}}
 @container (max-width:960px){
   .tel-view .tel-colab-hero,.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;overflow:visible;flex:0 0 auto}
   .tel-view .tel-grid{display:flex;flex-direction:column;flex:0 0 auto;height:auto;min-height:0;overflow:visible}
@@ -256,6 +267,15 @@ button .bad-par-lbl{color:var(--live)}
 @container (max-width:680px){.tel-view .rsa-mid{display:none}}
 @container (max-width:560px){
   .hud.tel-hud{grid-template-columns:minmax(0,1fr)}
+  .tel-view[data-snapshot="none"] .hud.tel-hud{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tel-view[data-snapshot="none"] .hud.tel-hud .hud-cell{display:block}
+  .tel-view[data-snapshot="none"] .hud.tel-hud .hud-main{flex-direction:row;justify-content:space-between}
+  .tel-view[data-snapshot="none"] .hud.tel-hud .hud-engine{grid-column:1/-1}
+  /* The name and the button share a line, the choices have the next one */
+  .tel-scope-left,.tel-cohort-left{display:contents}
+  .tel-scope-bar .flag-group,.tel-cohort-bar .flag-group{order:2;flex:1 0 100%}
+  .tel-scope-bar .flag-group .fbtn,.tel-cohort-bar .flag-group .fbtn{flex:1 1 auto;padding-inline:4px}
+  #tel-bot-badge{flex:1 1 0;min-width:0}
   .hud.tel-hud .hud-cell{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--gap);border-right:0;padding-block:5px}
   .hud.tel-hud .hud-main{flex-direction:column;justify-content:flex-start;gap:2px}
   .hud.tel-hud .hud-val-line{flex-wrap:wrap}
@@ -265,7 +285,17 @@ button .bad-par-lbl{color:var(--live)}
   .bad-pareto-row{grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) 88px}
 }
 }
-/* Outside the layers, because the shared table rules are */
+/* Outside the layers, because the shared rules are. A count that does not fit beside its title goes under it. */
+.tel-view .pp-frame > .tel-sec-hdr{flex-wrap:wrap}
+.tel-view .pp-frame > .tel-sec-hdr > span:first-child{flex:1 0 auto;max-width:calc(100% - 56px)}
+.tel-view .pp-frame > .tel-sec-hdr > .f-hdr-right{order:1}
+.tel-view .pp-frame > .tel-sec-hdr > :is(.pill,.tel-hdr-actions){order:2;max-width:100%}
+.tel-view .pp-frame > .tel-sec-hdr .vk-hdr-title{white-space:normal}
+.tel-ev-hdr .vk-hdr-title{flex-wrap:wrap;gap:0 6px}
+.tel-ev-hdr > span:first-child{white-space:normal}
+.tel-right .pp-frame > .tel-sec-hdr > .pill{margin-left:16px}
+.tel-view[data-snapshot="none"] :is(#ev-count,#insp-sid,#radar-mix-pill){display:none}
+#telemetry-view[data-snapshot="none"] .tel-tbl-wrap:not(.build-mod-wrap){min-height:0}
 html:not(.mode-tv) .hud.tel-hud .hud-main .v{font-size:var(--fs)}
 .build-res .build-note,.build-res .build-unit{color:var(--ink-2)}
 .build-res{white-space:nowrap}

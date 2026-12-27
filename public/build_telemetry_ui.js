@@ -1460,7 +1460,7 @@ export function createBuildTelemetryDeck(d) {
       svg.setAttribute('aria-label', `Outcome and duration timeline for last ${fleet.timeline.length} compute runs`);
       const maxDur = Math.max(10, ...fleet.timeline.map((x) => x.elapsedS || 0));
       const slotW = W / fleet.timeline.length;
-      const barW = Math.max(4, slotW - 3);
+      const barW = Math.min(40, Math.max(4, slotW - 3));
       const curId = getSelectedBuildRunId() || build.run_id;
       for (let i = 0; i < fleet.timeline.length; i++) {
         const item = fleet.timeline[i];
@@ -1468,7 +1468,7 @@ export function createBuildTelemetryDeck(d) {
         const norm = Math.log1p(item.elapsedS || 0) / Math.log1p(maxDur);
         const bh = Math.max(6, Math.round(norm * (H - 8)));
         const rect = document.createElementNS(SVG_NS, 'rect');
-        rect.setAttribute('x', (i * slotW + 1.5).toFixed(1));
+        rect.setAttribute('x', ((i / (fleet.timeline.length - 1)) * (W - barW)).toFixed(1));
         rect.setAttribute('y', String(H - bh));
         rect.setAttribute('width', barW.toFixed(1));
         rect.setAttribute('height', String(bh));

@@ -430,6 +430,11 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
   #live-pane .live-streams[data-cols="2"][data-has-tel="1"]{grid-template-columns:minmax(350px,1fr) minmax(260px,310px)}
   #live-pane .live-streams[data-cols="3"]{grid-template-columns:repeat(3,minmax(350px,1fr))}
   #live-pane .live-streams[data-cols="3"][data-has-tel="1"]{grid-template-columns:repeat(2,minmax(350px,1fr)) minmax(260px,305px)}
+  /* The first room has the long rows */
+  #live-pane .live-streams[data-cols="2"]:has(> #live-col-main:not([hidden])){grid-template-columns:minmax(350px,1.6fr) minmax(350px,1fr)}
+  #live-pane .live-streams[data-cols="2"][data-has-tel="1"]:has(> #live-col-main:not([hidden])){grid-template-columns:minmax(350px,1fr) minmax(260px,310px)}
+  #live-pane .live-streams[data-cols="3"]:has(> #live-col-main:not([hidden])){grid-template-columns:minmax(350px,1.6fr) repeat(2,minmax(350px,1fr))}
+  #live-pane .live-streams[data-cols="3"][data-has-tel="1"]:has(> #live-col-main:not([hidden])){grid-template-columns:minmax(350px,1.6fr) minmax(350px,1fr) minmax(260px,305px)}
   #live-pane .live-streams[data-cols="4"],#live-pane.is-quad .live-streams[data-cols="4"]{grid-template-columns:repeat(4,minmax(340px,1fr))}
   #live-pane .live-streams[data-cols="4"][data-has-tel="1"],#live-pane.is-quad .live-streams[data-cols="4"][data-has-tel="1"]{grid-template-columns:repeat(3,minmax(340px,1fr)) minmax(250px,295px)}
   #live-pane .live-streams[data-cols="5"],#live-pane.is-quad .live-streams[data-cols="5"]{grid-template-columns:repeat(5,minmax(340px,1fr))}
