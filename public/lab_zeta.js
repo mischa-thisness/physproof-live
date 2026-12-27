@@ -81,7 +81,7 @@ function buildTable(label, heads) {
 /** Charts are drawn at the width of their box, so their labels are never scaled. */
 const drawnBoxes = new WeakMap();
 const chartSizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((entries) => {
-  for (const { target } of entries) drawnBoxes.get(target)?.();
+  requestAnimationFrame(() => { for (const { target } of entries) drawnBoxes.get(target)?.(); });
 });
 
 /** Title with its value, legend of [color class, text], chart. */
@@ -807,7 +807,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       [`Fin 3×Fin 2 PRIME CUTOFF (C=${res.cutoffC})`, res.primeSeparable ? `SEPARABLE (rank=1 · I(A:B) = 0.0000 bits)` : `ENTANGLED (rank=2 · I(A:B) = ${res.miPrimeBits.toFixed(4)} bits)`, res.primeSeparable ? 'c-pure' : 'c-pillar', 'lab.zeta.slocc_prime_kv'],
     ]);
 
-    plot(slBox1, 'S_vN(ρ\'_A) AGAINST FILTER φ', `${res.elapsedMs.toFixed(2)} ms`, 'lab-t', [['c-neon', '― S_vN(ρ\'_A), bits'], ['c-pillar', '┄ S_vN(ρ_A)'], ['c-sorry', '┄ p_succ(φ)'], ['c-pure', '● φ = θ, ln 2']], (w) => buildSloccCurveSvg(res, w));
+    plot(slBox1, 'S_vN(ρ\'_A) AGAINST FILTER φ', `${res.elapsedMs.toFixed(2)} ms`, 'c-live', [['c-neon', '― S_vN(ρ\'_A), bits'], ['c-pillar', '┄ S_vN(ρ_A)'], ['c-sorry', '┄ p_succ(φ)'], ['c-pure', '● φ = θ, ln 2']], (w) => buildSloccCurveSvg(res, w));
     plot(slBox2, 'STATE ON 2^a·3^b ≤ C', `C = ${res.cutoffC}`, 'c-live', [[res.primeSeparable ? 'c-pure' : 'c-pillar', res.primeSeparable ? 'rank 1 · I(A:B) = 0' : `rank 2 · I(A:B) = ${res.miPrimeBits.toFixed(3)} bits`], ['lab-t', `${res.activeCount}/6 active · det ρ_B = ${res.primeDet.toFixed(4)} · β = ${res.beta.toFixed(2)}`]], (w) => buildPrimeBoxSvg(res, w));
   }
   thSl.addEventListener('input', () => updateSlocc());
@@ -901,7 +901,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       const sm = zetaStatusMeta(st.status);
       const head = tip(domEl('div', 'zt-group-hdr'), 'lab.zeta.stages');
       const sId = domEl('div', 'zt-col');
-      sId.append(domEl('span', 'zt-title', `STAGE ${st.num ?? '—'}`), domEl('span', sm.pillCls, sm.label));
+      sId.append(domEl('span', 'zt-title zt-stage-num', `STAGE ${st.num ?? '—'}`), domEl('span', sm.pillCls, sm.label));
       const sText = domEl('div', 'zt-col');
       sText.append(domEl('h3', 'zt-title', `${String(st.title || '').replace(/^Stage \d+ · /, '')} · ${st.owner || ''}`), domEl('p', 'zt-text', st.summary || ''));
       head.append(sId, sText);

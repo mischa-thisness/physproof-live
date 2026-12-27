@@ -79,7 +79,7 @@ function buildTable(label, heads) {
 /** Charts are drawn at the width of their box, so their labels are never scaled. */
 const drawnBoxes = new WeakMap();
 const chartSizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((entries) => {
-  for (const { target } of entries) drawnBoxes.get(target)?.();
+  requestAnimationFrame(() => { for (const { target } of entries) drawnBoxes.get(target)?.(); });
 });
 
 /** Title with its value, legend of [color class, text], chart. */
@@ -896,7 +896,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     const rungKey = rung.num === 1 ? 'lab.pi.rung1' : rung.num === 2 ? 'lab.pi.rung2' : 'lab.pi.rung3';
     const head = tip(domEl('div', 'pi-group-hdr'), rungKey);
     const rId = domEl('div', 'pi-col');
-    rId.append(domEl('span', 'pi-title', `RUNG ${fig(rung.num)}`), tip(domEl('span', rMeta.pillCls, rMeta.label), piStatusTipKey(rMeta.key)));
+    rId.append(domEl('span', 'pi-title pi-rung-num', `RUNG ${fig(rung.num)}`), tip(domEl('span', rMeta.pillCls, rMeta.label), piStatusTipKey(rMeta.key)));
     const rText = domEl('div', 'pi-col');
     rText.append(domEl('h3', 'pi-title', `${String(rung.title || '').replace(/^Rung \d+ · /, '')} · ${rung.owner_lane || ''}`), domEl('p', 'pi-text', rung.summary));
     head.append(rId, rText);
