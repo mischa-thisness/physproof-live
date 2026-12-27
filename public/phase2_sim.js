@@ -298,7 +298,7 @@ const SYS_ORDER = ['quadrotor6d', 'acrobot_hybrid4d', 'toffoli3q6d', 'lindblad2q
 
 const DISTURBANCE_META = {
   quadrotor6d: {
-    btn: '💨 INJECT WIND GUST',
+    btn: 'INJECT WIND GUST',
     kick: (s) => [s[0] + 0.045, s[1] - 0.035, s[2] + 0.055, s[3] + 0.14, s[4] - 0.12, s[5] + 0.22],
   },
   acrobot_hybrid4d: {
@@ -306,11 +306,11 @@ const DISTURBANCE_META = {
     kick: (s) => [s[0] + 0.014, s[1] - 0.022, s[2] + 0.028, s[3] - 0.032],
   },
   toffoli3q6d: {
-    btn: '⚡ INJECT 3-QUBIT PHASE KICK',
+    btn: 'INJECT 3-QUBIT PHASE KICK',
     kick: (s) => [s[0] + 0.026, s[1] - 0.024, s[2] - 0.022, s[3] + 0.025, s[4] + 0.024, s[5] - 0.022],
   },
   lindblad2q4d: {
-    btn: '⚡ INJECT DEPHASING NOISE',
+    btn: 'INJECT DEPHASING NOISE',
     kick: (s) => [s[0] + 0.065, s[1] - 0.055, s[2] - 0.06, s[3] + 0.05],
   },
   symplectic4d: {

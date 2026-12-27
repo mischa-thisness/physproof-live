@@ -19,13 +19,14 @@
 .ctrl-weights,
 .ctrl-cert{border-top:0;padding:var(--pad) 0 var(--sec);align-content:start}
 #control-view .pp-frame{border-bottom:0;padding-bottom:var(--pad)}
+#control-view .pp-frame[data-folded="true"]{padding-bottom:0}
 .ctrl-phase-wrap{width:100%;height:clamp(300px,46vh,520px);position:relative;contain:layout style}
 .ctrl-osc-wrap{width:100%;height:clamp(300px,46vh,520px);contain:layout style}
 .ctrl-phase-canvas,
 .ctrl-osc-canvas{width:100%;height:100%;display:block}
 .ctrl-phase-canvas{cursor:crosshair}
 .ctrl-swatch{width:8px;height:8px;border-radius:1px}
-.ctrl-traces{gap:4px;margin-left:auto}
+.ctrl-traces{flex-basis:100%}
 #ctrl-proof-cnt{white-space:nowrap}
 .ctrl-row-dim{opacity:.45}
 .ctrl-verify-banner{font-size:var(--fs-s);line-height:var(--lh);overflow-wrap:anywhere}
@@ -43,7 +44,7 @@
 .ctrl-w-bar{display:block;height:2px;margin-left:auto;background:var(--ink-1)}
 .ctrl-w-bar.is-neg{background:var(--ink-3)}
 /* One line of the list: tag, theorem, note and declaration, button. */
-.ctrl-proof-card{display:grid;grid-template-columns:18ch minmax(0,1fr) auto;gap:0 var(--pad);padding:var(--gap) 0;border-bottom:1px solid var(--rule-lo);font-size:var(--fs-s);line-height:var(--lh)}
+.ctrl-proof-card{display:grid;align-content:start;grid-template-columns:18ch minmax(0,1fr) auto;gap:0 var(--pad);padding:var(--gap) 0;border-bottom:1px solid var(--rule-lo);font-size:var(--fs-s);line-height:var(--lh)}
 .ctrl-proof-top,
 .ctrl-proof-foot{display:contents}
 .ctrl-proof-title{color:var(--ink-0);font-size:var(--fs);grid-column:2;grid-row:1}
@@ -72,6 +73,9 @@
   [data-frame="ctrl-ledger"]{grid-area:5/2}
   [data-frame="ctrl-mlp"]{grid-area:6/1/7/-1}
 }
+@container (min-width:1600px){
+  .ctrl-traces{flex-basis:auto;margin-left:auto}
+}
 @container (min-width:1900px){
   .ctrl-grid:has(.pp-frame){grid-template-columns:repeat(3,minmax(0,1fr))}
   .ctrl-weights{grid-area:2/3}
@@ -93,12 +97,11 @@
 }
 @layer responsive{
 @container (max-width:767px){
-  .ctrl-traces{margin-left:0}
   .ctrl-toolbar{position:static}
   .ctrl-toolbar,.ctrl-eqs{padding-inline:var(--pad)}
   .ctrl-grid{padding-inline:var(--pad)}
   #ctrl-sys-select{width:100%}
-  #ctrl-status{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  #ctrl-status{max-width:100%;white-space:normal}
   .ctrl-w :is(th,td){padding-left:3px;letter-spacing:-.02em}
 }
 }

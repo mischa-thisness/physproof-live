@@ -17,7 +17,6 @@
 
 .soc-metal-workbench { flex: 0 0 auto; border-top: 1px solid var(--rule-hi); display: flex; flex-direction: column; gap: var(--sec); padding-bottom: var(--sec); }
 .soc-metal-workbench > :not(.tel-sec-hdr) { margin-inline: var(--pad); }
-.soc-metal-workbench > .soc-crates { width: calc(100% - 2 * var(--pad)); }
 
 .soc-view .tel-sec-hdr { font-weight: 400; }
 .soc-bar .flag-group { flex: 0 0 auto; }
@@ -35,6 +34,7 @@
 .soc-stage-sub { color: var(--ink-2); }
 
 #soc-view .soc-hud-strip { background: none; display: flex; flex-wrap: wrap; gap: 0 var(--pad); padding: 4px var(--pad); }
+#soc-status { display: block; max-width: none; min-width: 0; line-height: calc(var(--pill-h) - 4px); }
 #soc-view .soc-hud-cell { padding: 0; border-right: 0; white-space: normal; }
 .soc-block-inspector { flex: 0 0 auto; min-height: 112px; border-bottom: 1px solid var(--rule-hi); padding: var(--pad); font-size: var(--fs-s); line-height: var(--lh); overflow-wrap: anywhere; }
 .soc-wave-info { padding: 4px var(--pad); border-top: 1px solid var(--rule-lo); font-size: var(--fs-s); line-height: var(--lh); min-height: calc(2 * var(--lh) * var(--fs-s) + 8px); color: var(--ink-1); overflow-wrap: anywhere; }
@@ -48,7 +48,6 @@
 
 /* Tables: mutants, ECP5, scope ledger, crates, ISAs. */
 .soc-mutants, .soc-ecp5-wrap, .soc-ledger-wrap { flex: 0 0 auto; padding: 0 var(--pad) var(--gap); max-height: none; overflow: visible; }
-#soc-view .t-t :is(th, td):last-child { padding-right: 0; }
 .soc-mutant-id { color: var(--ink-0); width: 15ch; overflow-wrap: anywhere; }
 .soc-mutant-why { color: var(--ink-1); overflow-wrap: anywhere; }
 .soc-mutant-diag, .soc-muted-td { color: var(--ink-2); }
@@ -118,6 +117,7 @@
 @container (max-width: 640px) {
   .soc-view .tel-sec-hdr > span:first-child { white-space: normal; }
   /* Both repeat what the bar above shows: the pressed buttons and the status line. */
+  #soc-hud-landauer { white-space: normal; }
   #soc-stage-mode-pill, #soc-view .soc-hud-cell:has(#soc-hud-backend) { display: none; }
   /* The canvas is in sight first; the stages follow the cockpit. */
   .soc-conveyor { order: 1; grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -129,6 +129,18 @@
   .soc-chain-hdr { display: none; }
   .soc-chain-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+}
+@layer responsive {
+@media (min-width: 768px) {
+@container (max-width: 1240px) {
+  .soc-bar,
+  .soc-bar .graph-bar-primary { flex-wrap: wrap; overflow: visible; }
+}
+}
+}
+/* Outside the layers, because the shared .t-t rules of app.css are too. */
+#soc-view .t-t :is(th, td):last-child { padding-right: 0; }
+.soc-metal-workbench > .soc-crates { width: calc(100% - 2 * var(--pad)); }
 @media (max-width: 767px) {
   .soc-mutant-id { width: auto; }
   #soc-view .soc-mutant-tbl tr { grid-template-columns: minmax(0, 1fr) auto auto; }
@@ -142,13 +154,4 @@
   #soc-ledger-body td:nth-child(3) { grid-column: span 2; }
   #soc-ledger-body td:nth-child(2) { grid-column: span 2; }
   .soc-isas td { grid-column: span 2; }
-}
-}
-@layer responsive {
-@media (min-width: 768px) {
-@container (max-width: 1240px) {
-  .soc-bar,
-  .soc-bar .graph-bar-primary { flex-wrap: wrap; overflow: visible; }
-}
-}
 }
