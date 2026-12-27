@@ -3487,7 +3487,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         appendTierGroups(tbody, sorted, Object.keys(EP_COLS).length, (ep) => {
           const tr = el('tr', state.selectedEpochId === ep.epochId ? 'selected' : '');
 
-          const tdTarget = el('td', 'eng-target-td');
+          const tdTarget = el('td', 'eng-wrap-td');
           const resolvedMod = resolveEngineTargetModule(ep.target);
           if (resolvedMod.startsWith('PhysProof.') && typeof opts.onOpenInIndex === 'function') {
             const targetRow = el('div', 'eng-cell-acts');
@@ -3495,7 +3495,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             linkBtn.dataset.leanMod = resolvedMod;
             targetRow.append(linkBtn);
             if (typeof opts.onOpenSource === 'function') {
-              targetRow.append(makeBtn('LEAN', 'btn btn-xs', () => opts.onOpenSource(resolvedMod), 'eng.btn.source'));
+              targetRow.append(makeBtn('LEAN', 'eng-link', () => opts.onOpenSource(resolvedMod), 'eng.btn.source'));
             }
             tdTarget.append(targetRow);
           } else {
@@ -3513,7 +3513,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             el('td', 'r eng-mono', ep.cuConsumed.toFixed(4)),
             cell(hashBtn(ep.commitOrPinSha256, 16, 'eng.th.commit')),
             cell(hashBtn(ep.prevEpisodeSha256, 16, 'eng.th.prev')),
-            cell(makeBtn(`E${ep.epochId}`, 'btn btn-xs', () => loadEpochShard(ep.epochId), 'eng.ep.nodes'), 'r')
+            cell(makeBtn(`E${ep.epochId}`, 'eng-link', () => loadEpochShard(ep.epochId), 'eng.ep.nodes'), 'r')
           );
           return tr;
         });
@@ -3574,9 +3574,6 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
 
     rootEl.append(zone('CLASS A · KERNEL', 'eng-b-a', 'eng.zone.a'));
-    // 2B. Live 5-Stage Epistemic Gate Stepper & In-Flight room=engine Stream
-    rootEl.append(buildLiveGateStepperCard());
-
     // 2C. Vertical Proof Ray & 1-Click Full-Stack CPU Verifier
     if (state.verticalRayMod?.buildVerticalProofRayCard) {
       rootEl.append(
@@ -3612,11 +3609,12 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       );
     }
 
-    // 3. Verified Metal Progress & Zero-OS Crate Stack
-    rootEl.append(buildVerifiedMetalProgressCard());
-
-    // 4. Interactive Pure-CIC_0 Proved Function Workbench (PhysProofSoC.Lrat0)
+    // 3. Interactive Pure-CIC_0 Proved Function Workbench (PhysProofSoC.Lrat0)
     rootEl.append(buildProvedFunctionWorkbenchCard());
+
+    // 4. Panels that hold proved and tested parts side by side, each marked by its own tier
+    rootEl.append(zone('GATES + METAL · MIXED TIERS', '', 'eng.zone.metal'));
+    rootEl.append(buildLiveGateStepperCard(), buildVerifiedMetalProgressCard());
 
     // 4A. Strictly Lazy PP-0260 Deterministic Neural Compute & <2,500-SLOC PCC Gate Workbench
     rootEl.append(neuralGateHost);
