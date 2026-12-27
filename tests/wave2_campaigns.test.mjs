@@ -51,7 +51,7 @@ const WAVE2_CLOSURES = [
   },
 ];
 
-test('Wave 2 Gate G3 Wasm Closures Manifest (6 < 64 MiB closures registered, 84.63 MiB combined excluded)', () => {
+test('Wave 2 Closures Manifest (6 closures registered below 64 MiB raw, combined NIST closure not registered, every proof below 20 MiB gz)', () => {
   const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
   assert.ok(Array.isArray(proofsDoc.proofs) && proofsDoc.proofs.length >= 71, `Expected >=71 proofs, got ${proofsDoc.proofs?.length}`);
 
@@ -63,49 +63,60 @@ test('Wave 2 Gate G3 Wasm Closures Manifest (6 < 64 MiB closures registered, 84.
     assert.equal(p.url, exp.url, `URL mismatch for ${exp.key}`);
     assert.equal(p.gz_bytes, exp.gz_bytes, `gz_bytes mismatch for ${exp.key}`);
     assert.equal(p.raw_bytes, exp.raw_bytes, `raw_bytes mismatch for ${exp.key}`);
-    assert.ok(p.raw_bytes < MAX_WASM_CLOSURE_BYTES, `${exp.key} raw_bytes must stay < 64 MiB Wasm cap`);
+    assert.ok(p.raw_bytes < MAX_WASM_CLOSURE_BYTES, `${exp.key} raw_bytes must stay < 64 MiB`);
   }
 
-  // Strictly exclude the 84.63 MiB combined closure (> 64 MiB Gate G3 ceiling)
+  // The combined NIST closure stays out; its parts are registered above. The 64 MiB limit is only for these six Wave 2
+  // closures, other registered proofs are larger. What holds for every proof is the limit on the compressed file.
   for (const p of proofsDoc.proofs) {
     assert.ok(!/nist_combined/i.test(String(p.key || '')) && !/nist_combined/i.test(String(p.decl || '')),
-      `Oversized 84.63 MiB nist_combined closure must NOT be registered in proofs.json: ${p.key}`);
+      `The nist_combined closure must NOT be registered in proofs.json: ${p.key}`);
     assert.ok(Number(p.gz_bytes || 0) <= 20 * 1024 * 1024, `Proof ${p.key} exceeds 20 MiB browser gz cap`);
   }
 });
 
-test('Wave 2 Anti-Theater Campaign State Machine (C1/C3a E4, C5 E3.5, C3b G1-Human Gated, C2/C4 Planned W3)', async () => {
+test('Wave 2 Anti-Theater Campaign State Machine (achieved, gated and planned records; released campaigns are off-kernel)', async () => {
   const { campaignTierMeta } = await import('../public/lab_v2.js');
 
-  // Achieved Wave 2 campaigns with real run_receipt + VERIFIED status
-  const c1 = campaignTierMeta({ id: 'C1', wave: 'W2', etier: 4, achieved_etier: 4, status: 'VERIFIED', run_receipt: 'sha256:abc123' });
-  assert.equal(c1.achieved, true);
-  assert.equal(c1.gated, false);
-  assert.ok(c1.label.includes('E4') && c1.label.includes('COUNTS IN KERNEL'));
+  // Released campaigns: C3b waits for a person, the others are verified at etier=5, which does not count in the kernel
+  const { campaigns } = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'lab-campaigns.json'), 'utf8'));
+  assert.deepEqual(campaigns.map((c) => c.id).sort(), ['C1', 'C2', 'C3a', 'C3b', 'C4', 'C5']);
+  for (const c of campaigns) {
+    const meta = campaignTierMeta(c);
+    assert.equal(meta.achieved, c.id !== 'C3b', c.id);
+    assert.equal(meta.gated, c.id === 'C3b', c.id);
+    if (meta.achieved) assert.ok(meta.label.includes('E3.5') && meta.label.includes('OFF-KERNEL'), `${c.id}: ${meta.label}`);
+  }
 
-  const c5 = campaignTierMeta({ id: 'C5', wave: 'W2', etier: 5, achieved_etier: 5, status: 'VERIFIED', run_receipt: 'sha256:def456' });
-  assert.equal(c5.achieved, true);
-  assert.equal(c5.gated, false);
-  assert.ok(c5.label.includes('E3.5') && c5.label.includes('OFF-KERNEL'));
+  // Made-up records for each state, not the released campaigns
+  const e4 = campaignTierMeta({ id: 'made_up_e4', wave: 'W2', etier: 4, achieved_etier: 4, status: 'VERIFIED', run_receipt: 'sha256:abc123' });
+  assert.equal(e4.achieved, true);
+  assert.equal(e4.gated, false);
+  assert.ok(e4.label.includes('E4') && e4.label.includes('COUNTS IN KERNEL'));
 
-  // G1-Human Gated C3b (0 Turnstile bypass)
-  const c3b = campaignTierMeta({ id: 'C3b', wave: 'W2', etier: 5, achieved_etier: null, status: 'gated_g1_human', run_receipt: null });
-  assert.equal(c3b.achieved, false);
-  assert.equal(c3b.gated, true);
-  assert.ok(c3b.label.includes('G1-HUMAN GATED') && c3b.label.includes('0 Turnstile bypass'));
-  assert.ok(c3b.cardCls.includes('is-gated'));
+  const e35 = campaignTierMeta({ id: 'made_up_e35', wave: 'W2', etier: 5, achieved_etier: 5, status: 'VERIFIED', run_receipt: 'sha256:def456' });
+  assert.equal(e35.achieved, true);
+  assert.equal(e35.gated, false);
+  assert.ok(e35.label.includes('E3.5') && e35.label.includes('OFF-KERNEL'));
 
-  // Planned Wave 3 campaigns
-  const c2 = campaignTierMeta({ id: 'C2', wave: 'W3', etier: 5, achieved_etier: null, status: 'planned_w3', run_receipt: null });
-  assert.equal(c2.achieved, false);
-  assert.equal(c2.gated, false);
-  assert.ok(c2.label.includes('TARGET etier=5') && c2.label.includes('PLANNED W3'));
+  // Gated by a person (0 Turnstile bypass)
+  const gated = campaignTierMeta({ id: 'made_up_gated', wave: 'W2', etier: 5, achieved_etier: null, status: 'gated_g1_human', run_receipt: null });
+  assert.equal(gated.achieved, false);
+  assert.equal(gated.gated, true);
+  assert.ok(gated.label.includes('G1-HUMAN GATED') && gated.label.includes('0 Turnstile bypass'));
+  assert.ok(gated.cardCls.includes('is-gated'));
+
+  // Planned
+  const planned = campaignTierMeta({ id: 'made_up_planned', wave: 'W3', etier: 5, achieved_etier: null, status: 'planned_w3', run_receipt: null });
+  assert.equal(planned.achieved, false);
+  assert.equal(planned.gated, false);
+  assert.ok(planned.label.includes('TARGET etier=5') && planned.label.includes('PLANNED W3'));
 
   // Anti-theater negative controls: VERIFIED without receipt must NEVER render as achieved
-  const fakeNoReceipt = campaignTierMeta({ id: 'C1', wave: 'W2', etier: 4, achieved_etier: 4, status: 'VERIFIED', run_receipt: null, attestation_receipt: null });
+  const fakeNoReceipt = campaignTierMeta({ id: 'made_up_no_receipt', wave: 'W2', etier: 4, achieved_etier: 4, status: 'VERIFIED', run_receipt: null, attestation_receipt: null });
   assert.equal(fakeNoReceipt.achieved, false, 'Campaign without receipt must NEVER claim achieved tier');
 
-  const fakeUnverifiedWithReceipt = campaignTierMeta({ id: 'C2', wave: 'W3', etier: 5, achieved_etier: null, status: 'planned_w3', run_receipt: 'sha256:tmp' });
+  const fakeUnverifiedWithReceipt = campaignTierMeta({ id: 'made_up_unverified', wave: 'W3', etier: 5, achieved_etier: null, status: 'planned_w3', run_receipt: 'sha256:tmp' });
   assert.equal(fakeUnverifiedWithReceipt.achieved, false, 'Planned campaign with null achieved_etier must NEVER claim achieved tier');
 });
 

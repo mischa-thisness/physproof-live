@@ -1208,8 +1208,9 @@ pub unsafe extern "C" fn quantiles(count: u32) -> u32 {
             return 0;
         }
         let k50 = clean / 2;
-        let k95 = ((clean - 1) * 95) / 100;
-        let k99 = ((clean - 1) * 99) / 100;
+        // All three ranks round up, so that p95 and p99 are never below p50.
+        let k95 = ((clean - 1) * 95 + 99) / 100;
+        let k99 = ((clean - 1) * 99 + 99) / 100;
         let p50 = select_kth_f64(arr, 0, clean - 1, k50);
         let p95 = if k95 == k50 { p50 } else { select_kth_f64(arr, k50, clean - 1, k95) };
         let p99 = if k99 == k95 { p95 } else { select_kth_f64(arr, k95, clean - 1, k99) };

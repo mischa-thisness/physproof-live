@@ -75,6 +75,10 @@ jobs:
       - name: Generate Cloudflare Worker binding types
         run: npm run types
 
+      - name: Test the Rust code around the proof checker
+        if: matrix.part == 'verify:rest'
+        run: cargo test --manifest-path crates/physproof-kernel/Cargo.toml
+
       - name: Build Rust no_std SIMD128 Wasm & run this part of the verification gate
         env:
           PART: ${{ matrix.part }}
@@ -233,8 +237,9 @@ jobs:
         run: |
           mkdir -p _fresh
           if [ -n "$SYNC_URL" ]; then
-            curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/history.json?nocache=1" -o _fresh/live-history.json || rm -f _fresh/live-history.json
-            # The token gets the stored list. Without it, the site may answer with a copy from its cache.
+            # The sync must stop if this fails: a history built without the live one would replace it and lose its sync points.
+            # The token gets the stored files. Without it, the site may answer with copies from its cache.
+            curl -fsSL --retry 3 -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/history.json?nocache=1" -o _fresh/live-history.json
             curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/proofs.json?nocache=1" -o _fresh/live-proofs.json
           fi
 
@@ -372,7 +377,7 @@ jobs:
           mkdir _closures
           keys=$(node -p "JSON.parse(fs.readFileSync('public/data/proofs.json')).proofs.map((p) => p.key).filter((k) => /^(leanos|soc)_/.test(k)).join('\n')")
           for key in $keys; do
-            curl -fsSL -o "_closures/$key.ndjson.gz" "https://github.com/mischa-thisness/physproof-system/releases/download/${LEAN_OS_TAG:-v0.6.0}/$key.ndjson.gz"
+            curl -fsSL -o "_closures/$key.ndjson.gz" "https://github.com/mischa-thisness/physproof-system/releases/download/${LEAN_OS_TAG:-v0.7.0}/$key.ndjson.gz"
           done
 
       - name: Check every closure with kernel.wasm, then publish them and the list to R2

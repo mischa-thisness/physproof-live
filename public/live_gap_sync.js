@@ -27,6 +27,22 @@ export function shouldMarkTelemetryHydratedAll(msg, ch, evs) {
   return minSeq > 0 && minSeq <= firstSrv;
 }
 
+const GAP_RETRY_MAX_MS = 60_000;
+
+/** Waits, but no longer than until `signal` aborts. */
+function pause(ms, signal) {
+  return new Promise((resolve) => {
+    if (signal.aborted) { resolve(); return; }
+    const done = () => {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    signal.addEventListener('abort', done);
+  });
+}
+
 export function startForwardGapFill(ch, hooks) {
   if (ch.gapAfterSeq <= 0 || !ch.wantConnected) return null;
   abortForwardGapFill(ch);
@@ -34,6 +50,7 @@ export function startForwardGapFill(ch, hooks) {
   ch.gapAbort = ctrl;
   const { signal } = ctrl;
   hooks.updateHistoryFooter();
+  let retryMs = hooks.gapRetryMs ?? 1000;
 
   const run = (async () => {
     try {
@@ -41,10 +58,15 @@ export function startForwardGapFill(ch, hooks) {
       while (ch.wantConnected && !signal.aborted && ch.gapAfterSeq > 0) {
         const cursor = ch.gapAfterSeq;
         const url = `/?log=live&room=${encodeURIComponent(hooks.room)}&after_seq=${cursor}&limit=1000`;
-        const res = await fetch(url, { signal });
-        if (!res.ok || signal.aborted) break;
-        const page = await res.json();
+        const page = await fetch(url, { signal }).then((res) => (res.ok ? res.json() : null)).catch(() => null);
         if (signal.aborted) break;
+        if (!page) {
+          // The socket may stay healthy for hours, so the page is asked for again, each time after a longer wait.
+          await pause(retryMs, signal);
+          retryMs = Math.min(retryMs * 2, GAP_RETRY_MAX_MS);
+          continue;
+        }
+        retryMs = hooks.gapRetryMs ?? 1000;
         if (page.first_seq) ch.firstServerSeq = page.first_seq;
         if (page.total_events) ch.totalServerEvents = page.total_events;
         const evs = Array.isArray(page.events) ? page.events : [];
@@ -68,7 +90,7 @@ export function startForwardGapFill(ch, hooks) {
         await new Promise((r) => setTimeout(r, 8));
       }
     } catch (_) {
-      // Preserve ch.gapAfterSeq on abort or transient failure so reconnect resumes from gap start.
+      // Preserve ch.gapAfterSeq so reconnect resumes from gap start.
     } finally {
       if (ch.gapAbort === ctrl) ch.gapAbort = null;
       hooks.updateHistoryFooter();

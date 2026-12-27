@@ -44,10 +44,11 @@ noncomputable section
 def a : Nat := 1
 end
 def b : Nat := 2
+def _root_.c : Nat := 3
 end Demo
 """
-lean = ["Demo.a", "Demo.a.match_1", "Demo.b"]
-parsed = [row[0] for row in mv2.extract_lean_decl_sigs_from_source(src)]
+lean = ["Demo.a", "Demo.a.match_1", "Demo.b", "c"]
+parsed = mv2.lean_decl_names(src)
 print(json.dumps({
     "parsed": parsed,
     "unchanged": mv2.merge_decl_names(lean, parsed, unchanged=True),
@@ -55,10 +56,10 @@ print(json.dumps({
     "new_module": mv2.merge_decl_names([], parsed, unchanged=True),
 }))
 `);
-  assert.deepEqual(out.parsed, ['Demo.a', 'b'], 'the parser drops the namespace after `noncomputable section`');
-  assert.deepEqual(out.unchanged, ['Demo.a', 'Demo.a.match_1', 'Demo.b'], 'a current Lean list stays as it is');
-  assert.deepEqual(out.changed, ['Demo.a', 'Demo.a.match_1', 'Demo.b', 'b']);
-  assert.deepEqual(out.new_module, ['Demo.a', 'b']);
+  assert.deepEqual(out.parsed, ['Demo._root_.c', 'Demo.a', 'Demo.b'], 'the `end` of a `noncomputable section` leaves the namespace open');
+  assert.deepEqual(out.unchanged, ['Demo.a', 'Demo.a.match_1', 'Demo.b', 'c'], 'a current Lean list stays as it is');
+  assert.deepEqual(out.changed, ['Demo.a', 'Demo.a.match_1', 'Demo.b', 'c', 'Demo._root_.c']);
+  assert.deepEqual(out.new_module, ['Demo._root_.c', 'Demo.a', 'Demo.b']);
 });
 
 test('an empty axiom list is a measurement, and a missing one is not', () => {

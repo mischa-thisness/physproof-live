@@ -155,7 +155,7 @@ export function buildVerticalProofRayCard({
   const runBtn = el(
     'button',
     'btn btn-xs btn-verify',
-    run.status === 'running' ? 'VERIFYING ON YOUR CPU…' : '⚡ VERIFY ENTIRE VERTICAL CHAIN ON MY CPU',
+    run.status === 'running' ? 'VERIFYING ON YOUR CPU…' : 'VERIFY ENTIRE VERTICAL CHAIN ON MY CPU',
     'eng.ray.run'
   );
   runBtn.type = 'button';

@@ -1,6 +1,6 @@
 #![no_std]
 
-//! Bare-metal `#![no_std]` WebAssembly RISC-V `rv64gc` (RV64I + M + Zicsr + PMP + Sv39 + NS16550A UART)
+//! Bare-metal `#![no_std]` WebAssembly RISC-V RV64IM (+ Zicsr + PMP + Sv39 + NS16550A UART, no A, F, D or C)
 //! emulator executing the byte-identical Lean 4 `bv_decide`-verified `lean-os` reset-vector ROMs
 //! directly in the browser.
 //!
@@ -1240,7 +1240,7 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
 }
 
 // ============================================================================
-// Bare-Metal #![no_std] RV64GC Instruction Disassembler & PMP Range Decoder
+// Bare-Metal #![no_std] RV64IM Instruction Disassembler & PMP Range Decoder
 // (Moves 100% of ISA bit-decoding out of JS into riscv.wasm)
 // ============================================================================
 
@@ -1372,7 +1372,7 @@ pub extern "C" fn disasm_ptr() -> *const u8 {
     core::ptr::addr_of!(DISASM_BUF) as *const u8
 }
 
-/// Disassemble a 32-bit RV64GC instruction word into `DISASM_BUF` and return ASCII byte length.
+/// Disassemble a 32-bit RV64IM instruction word into `DISASM_BUF` and return ASCII byte length.
 #[no_mangle]
 pub extern "C" fn disassemble(w: u32) -> u32 {
     let mut out = BufWriter::new();

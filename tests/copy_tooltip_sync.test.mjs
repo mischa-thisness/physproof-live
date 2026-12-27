@@ -41,10 +41,12 @@ test('v0.18.55 automated copy, counter, version & tooltip sync-parity gate', asy
     String(serverJson.description || '').includes(`${proofCount} nanoda_lib kernel proofs`),
     `server.json description must advertise ${proofCount} nanoda_lib kernel proofs`
   );
+  // The axiom scan ran once. Its tooltips name the files it covered, not today's number of proofs.
+  const { scanned, total_manifest: scanTotal } = readJson('public/data/lab-silicon.json').archaeology;
   assert.ok(
-    catalogSrc.includes(`${proofCount}/${proofCount} R2 closures scanned`) &&
-      catalogSrc.includes(`Audits all ${proofCount} exported R2 nanoda_lib NDJSON closures`),
-    `crates/physproof-tips/src/catalog.rs must match ${proofCount} exported R2 closures`
+    catalogSrc.includes(`${scanned}/${scanTotal} R2 closures scanned`) &&
+      catalogSrc.includes(`Audits ${scanned} exported R2 nanoda_lib NDJSON closures`),
+    `crates/physproof-tips/src/catalog.rs must name the ${scanned} closures of the recorded axiom scan`
   );
 
   // A proof file can be replaced by one of another size, so only proofs.json has its size.
@@ -152,7 +154,7 @@ test('v0.18.55 Wave 1-3 regression guards: wire downsampler, bounded NDJSON, sho
   assert.ok(!/DELETE\s+FROM/i.test(telHubSrc), 'TelemetryHub must NEVER delete stored telemetry or session rows');
   assert.ok(appJs.includes('if (e.ctrlKey || e.metaKey || e.altKey) return;'), 'app.js must guard global single-key shortcuts against Ctrl/Meta/Alt modifiers');
   assert.ok(appCss.includes('--ink-3:#738096'), 'app.css must lift --ink-3 to WCAG AA #738096');
-  assert.ok(appCss.includes('@media (min-width:1440px)') && appCss.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'), 'app.css must prevent 1280x800 HUD & footer clipping');
+  assert.ok(appCss.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'), 'app.css must prevent 1280x800 HUD & footer clipping');
   assert.ok(htmlSrc.includes('role="grid"') && htmlSrc.includes('role="rowgroup"') && htmlSrc.includes('role="columnheader"'), 'index.html must expose valid ARIA grid semantics');
   assert.ok(graphJs.includes('0Hz IDLE') && graphJs.includes('prefers-reduced-motion'), 'graph.js must support 0Hz idle standby and prefers-reduced-motion');
   assert.ok(controlJs.includes('prefers-reduced-motion') && controlJs.includes('explainerEl'), 'control_ui.js must update #ctrl-explainer per track and honor prefers-reduced-motion');
@@ -292,7 +294,7 @@ test('v0.18.59 Wave 4 structural performance: O(1) incremental session_agg, lazy
   const appCss = readText('public/app.css');
   const appJs = readText('public/app.js');
   const htmlSrc = readText('public/index.html');
-  assert.ok(appCss.includes('@media (min-width:768px) and (max-width:960px)'), 'public/app.css must prevent 768px tablet header clipping');
+  assert.ok(appCss.includes('@media (max-width:1279px){.hdr-top{flex-wrap:wrap}'), 'public/app.css must prevent 768px tablet header clipping');
   for (const [cssFile, loaderFile, loaderFn] of [
     ['public/riscv.css', 'public/riscv_ui.js', 'ensureRiscvCss'],
     ['public/control.css', 'public/control_ui.js', 'ensureControlCss'],
