@@ -964,23 +964,16 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   sanctuary.className = 'lv-md-sanctuary';
   if (isTrustDoc) sanctuary.dataset.trustGuide = trustGuideMode;
 
-  // 1. 32px 1-line Doc Metadata Header + optional PLAIN GUIDE toggle (TRUST.md) + CONCEPTS: SUBTLE | OFF toggle
+  // 1. Switches: PLAIN GUIDE (TRUST.md only) and CONCEPTS. The path and the length stand in the viewer's own bars.
   const metaStrip = document.createElement('div');
   metaStrip.className = 'lv-md-meta-strip';
-  const metaL = document.createElement('span');
-  metaL.className = 'lv-md-meta-info';
-  metaL.dataset.tipKey = 'lv.md.meta';
-  const repoLbl = opts.repoLabel || opts.repo || 'physproof';
-  const pathLbl = opts.relPath || 'document.md';
-  metaL.textContent = `${repoLbl}/${pathLbl} · ~${analysis?.readMins || 1}m · ${(analysis?.words || 0).toLocaleString()}w`;
-
   const metaActs = document.createElement('span');
   metaActs.className = 'lv-md-meta-acts';
 
   if (isTrustDoc) {
     const guideBtn = document.createElement('button');
     guideBtn.type = 'button';
-    guideBtn.className = `lv-md-concept-toggle lv-trust-guide-toggle${trustGuideMode === 'off' ? ' is-off' : ''}`;
+    guideBtn.className = `btn btn-xs lv-md-concept-toggle lv-trust-guide-toggle${trustGuideMode === 'off' ? ' is-off' : ''}`;
     guideBtn.textContent = `PLAIN GUIDE: ${trustGuideMode === 'off' ? 'OFF' : 'ON'}`;
     guideBtn.dataset.tip = TRUST_HUD_TIPS.guide_toggle.body;
     guideBtn.dataset.tipTitle = TRUST_HUD_TIPS.guide_toggle.title;
@@ -995,7 +988,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
 
   const conceptBtn = document.createElement('button');
   conceptBtn.type = 'button';
-  conceptBtn.className = `lv-md-concept-toggle${conceptsMode === 'off' ? ' is-off' : ''}`;
+  conceptBtn.className = `btn btn-xs lv-md-concept-toggle${conceptsMode === 'off' ? ' is-off' : ''}`;
   conceptBtn.textContent = `CONCEPTS: ${conceptsMode === 'off' ? 'OFF' : 'SUBTLE'}`;
   conceptBtn.dataset.tipKey = 'lv.md.concepts_toggle';
   conceptBtn.setAttribute('aria-pressed', conceptsMode !== 'off' ? 'true' : 'false');
@@ -1003,7 +996,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
     conceptBtn.addEventListener('click', () => opts.onToggleConcepts(conceptsMode === 'off' ? 'subtle' : 'off'));
   }
   metaActs.appendChild(conceptBtn);
-  metaStrip.append(metaL, metaActs);
+  metaStrip.appendChild(metaActs);
   sanctuary.appendChild(metaStrip);
 
   // 2. 32px Self-Verifying TRUST.md "Contract vs Reality" HUD (0 Hz static, provenance-badged)
