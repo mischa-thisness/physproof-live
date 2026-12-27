@@ -87,12 +87,6 @@ const ICON_SPECS = Object.freeze({
   archive: [
     ['path', { d: 'M1.9 2.6h10.2v2.5H1.9zM2.9 5.1v6.4h8.2V5.1M5.4 8h3.2' }],
   ],
-  all: [
-    ['rect', { x: '2', y: '2', width: '4', height: '4', rx: '0.6' }],
-    ['rect', { x: '8', y: '2', width: '4', height: '4', rx: '0.6' }],
-    ['rect', { x: '2', y: '8', width: '4', height: '4', rx: '0.6' }],
-    ['rect', { x: '8', y: '8', width: '4', height: '4', rx: '0.6' }],
-  ],
   glossary: [
     ['path', { d: 'M7 3.3c-1.3-1-3.3-1.1-4.8-.5v8.3c1.5-.6 3.5-.5 4.8.5 1.3-1 3.3-1.1 4.8-.5V2.8c-1.5-.6-3.5-.5-4.8.5zM7 3.3v8.3' }],
   ],
@@ -119,7 +113,7 @@ function makeIcon(name, cls = 'docs-ico') {
   svg.setAttribute('stroke-linecap', 'round');
   svg.setAttribute('stroke-linejoin', 'round');
   svg.setAttribute('aria-hidden', 'true');
-  const spec = ICON_SPECS[name] || ICON_SPECS.all;
+  const spec = ICON_SPECS[name] || ICON_SPECS.archive;
   for (const [tag, attrs] of spec) {
     const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
@@ -358,7 +352,7 @@ function buildDocRow(doc) {
   type.append(makeIcon(doc.doc_type), document.createTextNode(tMeta.label));
 
   const when = el('span', 'docs-c-when');
-  const date = el('time', '', doc.living ? `Rev ${formatDocDate(doc.date)}` : formatDocDate(doc.date));
+  const date = el('time', '', formatDocDate(doc.date));
   date.setAttribute('datetime', doc.date);
   when.append(date, el('span', 'docs-recency', doc.living ? 'Living' : formatRelativeRecency(doc.date)));
 
@@ -375,7 +369,8 @@ function buildDocRow(doc) {
 
   const src = el('span', 'docs-c-src');
   src.append(el('span', 'docs-pop-repo', repoInfo.short));
-  if (doc.words) src.append(el('span', 'docs-words', `${formatWords(doc.words)}${doc.read_min ? ` · ${doc.read_min} min` : ''}`));
+  if (doc.words) src.append(el('span', 'docs-words', formatWords(doc.words)));
+  if (doc.read_min) src.lastChild.append(el('span', 'docs-min', ` · ${doc.read_min} min`));
 
   const gh = el('span', 'docs-gh-ico');
   gh.dataset.openGithub = '1';
@@ -530,7 +525,8 @@ function buildFrameShell() {
       updateDocsFrame();
     });
     const cnt = el('span', 'docs-cnt');
-    b.append(makeIcon(tid), document.createTextNode(DOC_TYPES[tid]?.label ?? 'All'), cnt);
+    if (tid !== 'all') b.append(makeIcon(tid));
+    b.append(document.createTextNode(DOC_TYPES[tid]?.label ?? 'All'), cnt);
     typeBtns.set(tid, { b, cnt });
     typesEl.appendChild(b);
   }

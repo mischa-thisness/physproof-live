@@ -2602,7 +2602,7 @@ define_pool![
     ("\x03", "\x00", "docs.col_type", "Type", "COLUMN \u{00B7} CLICK TO SORT",
       "One of 8 types: council, research, blueprint, receipt, launch, audit, trust, archive.\x1eWhat kind of text it is: a decision, a study, a plan or the record of a test."),
     ("\x03", "\x00", "docs.col_date", "Date", "COLUMN \u{00B7} CLICK TO SORT",
-      "Date of the document and its age in days, counted from today. Rev and Living mark a document that is revised in place. A second click reverses the order.\x1eWhen it was written. Older plans may have been replaced since."),
+      "Date of the document and its age in days, counted from today. Living marks a document that is revised in place; its date is the last revision. A second click reverses the order.\x1eWhen it was written. Older plans may have been replaced since."),
     ("\x03", "\x00", "docs.col_title", "Title", "COLUMN",
       "Title and the first two lines of the summary. The rollover has the whole summary and the path of the file.\x1eWhat the document is about. Click to read it."),
     ("\x03", "\x00", "docs.col_verdict", "Verdict and ledger id", "COLUMN",
