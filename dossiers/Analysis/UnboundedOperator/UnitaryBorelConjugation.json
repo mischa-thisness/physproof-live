@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Thm. VIII.13",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.13",
         "role": "Equivalence of strong spectral-projection commutation and unitary group commutation"
       },
       "direct_formalized_source": {

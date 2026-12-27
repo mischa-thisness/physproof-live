@@ -43,9 +43,9 @@
     },
     "hypothesis_delta": "The formulas are written down. They are not derived here from the Schrodinger equation.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",
-      "physlib_physlean": "No matching result known to us.",
+      "physlib_physlean": "Has the Bohr levels with the Rydberg formula, and derives the spring levels.",
       "coq_rocq": "No matching result known to us.",
       "isabelle_afp": "No matching result known to us.",
       "other_lean": "No matching result known to us."

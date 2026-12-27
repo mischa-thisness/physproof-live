@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "PageWootters1983",
       "Moreva2014",
       "NielsenChuang2010"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 2",
+        "bib_key": "PageWootters1983",
+        "ref": "Evolution without evolution",
         "role": "Relational quantum conditioning framing"
       },
       "direct_formalized_source": {

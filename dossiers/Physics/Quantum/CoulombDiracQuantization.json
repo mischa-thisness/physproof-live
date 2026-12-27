@@ -34,7 +34,7 @@
       "origin": {
         "bib_key": "Kato1976",
         "ref": "Perturbation theory for linear operators",
-        "role": "Bound states of an electron near a nucleus."
+        "role": "Perturbation theory, also for the Dirac operator with a Coulomb field."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -156,7 +156,7 @@
   },
   "pedagogy": {
     "physical_picture": "A guitar string only rings at notes that fit its length. An electron near a nucleus only settles at energies where its wave ends properly. The formula lists those energies, with relativity included.",
-    "paper_vs_kernel_trap": "The formula depends on the square of the angular number, so it gives the 2S and 2P levels with equal spin the same energy. Real hydrogen separates them by about 1 GHz.",
+    "paper_vs_kernel_trap": "The formula depends on the square of the angular number, so it gives the 2S and 2P levels with equal total angular momentum j the same energy. Real hydrogen separates them by about 1 GHz.",
     "key_equation_ascii": "E = d / sqrt(d^2 + a^2),  d = N + sqrt(k^2 - a^2)",
     "glossary_anchors": [
       "empirical-omnibus"
@@ -206,5 +206,5 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Prove that a finite wave function forces a polynomial solution.",
-  "history": "Sommerfeld found the formula in 1916 with orbits. Dirac, Darwin and Gordon got it from a wave equation in 1928. Lamb and Retherford measured the 2S-2P gap in 1947."
+  "history": "Sommerfeld found the formula in 1916 with orbits. Darwin and Gordon derived it exactly from the Dirac equation in 1928. Lamb and Retherford measured the 2S-2P gap in 1947."
 }

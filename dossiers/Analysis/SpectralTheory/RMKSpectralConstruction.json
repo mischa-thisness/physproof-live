@@ -25,12 +25,12 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Conway1990"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Ch. VII, Thm. VII.3",
         "role": "Riesz-Markov passage from continuous functional calculus to projection-valued spectral measures."
       },

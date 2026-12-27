@@ -26,12 +26,13 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "ReedSimon1980",
       "Haag1996"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Thm. VIII.13 & Sec. VIII.5",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.13 & Sec. VIII.5",
         "role": "Distinction between core commutation of unbounded operators and strong commutation of their."
       },
       "direct_formalized_source": {

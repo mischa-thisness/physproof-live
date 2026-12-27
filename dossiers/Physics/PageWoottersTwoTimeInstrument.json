@@ -25,18 +25,18 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "PageWootters1983",
       "Moreva2014"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 3 (Relational qua)",
-        "role": "Conceptual origin of extracting multi-time."
+        "bib_key": "PageWootters1983",
+        "ref": "Evolution without evolution",
+        "role": "Conceptual origin of time read off a clock inside a static state."
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Appendix / arXiv:1310.4691v1 Eqs. 7–13 (Sequential two)",
+        "bib_key": "Moreva2014",
+        "ref": "arXiv:1310.4691v1, Appendix, Eqs. 7-13 (two-time scheme)",
         "role": "Direct equation-by-equation specification of initial projection, product birefringent evolution, final detector readout."
       },
       "modern_refinements": []

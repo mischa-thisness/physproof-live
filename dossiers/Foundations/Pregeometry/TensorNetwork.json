@@ -39,18 +39,18 @@
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
         "ref": "HaPPYPerfectTensor.NoQubitCodes, Cor. 5.2",
-        "role": "Lean 4 formalization of no SU(2)-invariant perfect qubit codes for n."
+        "role": "Lean 4 formalization of no SU(2)-invariant perfect qubit codes for n >= 3."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Re-exports the representation-theoretic proof of no SU(2)-invariant 2n-qubit perfect tensor codes alongside combinatorial TensorNetwork and MERA records.",
+    "hypothesis_delta": "Re-exports the representation-theoretic proof of no SU(2)-invariant perfect tensor codes on n >= 3 qubits alongside combinatorial TensorNetwork and MERA records.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses TauCeti SU(2) continuous unitary.",
       "physlib_physlean": "No HaPPY holographic tensor-network codes.",
       "coq_rocq": "None",
       "isabelle_afp": "None",
-      "other_lean": "Bridges DeepMind HaPPYPerfectTensor.NoQubitCodes directly into."
+      "other_lean": "Reuses DeepMind's NoQubitCodes. TNLean (arXiv:2607.07857) covers matrix product states, and its registry page lists area laws; no min-cut bound known to us."
     }
   },
   "empirical": {
@@ -87,9 +87,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "At least six tensor legs (2n with n >= 3)",
+      "hypothesis_label": "At least three tensor legs (n >= 3)",
       "formal_binder": "(hn : 3 ≤ n)",
-      "what_breaks_if_dropped": "Here n indexes the total number of qubit legs.",
+      "what_breaks_if_dropped": "Here n is the number of qubit legs. For n = 2 the singlet is an invariant perfect tensor.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

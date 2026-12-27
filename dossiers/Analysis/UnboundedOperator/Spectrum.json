@@ -25,12 +25,12 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Ch. VIII.1-VIII.2",
         "role": "Resolvent set, closed-graph bounded inverse, first resolvent identity, and three-part spectrum."
       },

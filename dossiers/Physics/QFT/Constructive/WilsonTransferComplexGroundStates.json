@@ -32,7 +32,7 @@
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "ReedSimon1975"
+      "ReedSimon1978"
     ],
     "lineage": {
       "origin": {
@@ -41,8 +41,8 @@
         "role": "Gauge-invariant Euclidean lattice transfer operator and vacuum uniqueness."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II / IV, Positivity-improving operators",
+        "bib_key": "ReedSimon1978",
+        "ref": "Vol. IV, Ch. XIII, Positivity-improving operators",
         "role": "Perron-Frobenius-Jentzsch uniqueness and Hilbert-Schmidt spectral properties."
       },
       "modern_refinements": []

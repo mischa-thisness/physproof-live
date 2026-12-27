@@ -28,13 +28,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Ch. VII.2-VIII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII.2-VIII.3",
         "role": "Projection-valued measures, Born-rule spectral measures, and functional calculus foundations."
       },
       "direct_formalized_source": {

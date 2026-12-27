@@ -25,31 +25,30 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
       "PageWootters1983",
       "Moreva2014"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. on quantum geometrodynamics and superspace",
-        "role": "Conceptual origin of timeless Wheeler-DeWitt geometrodynamic constraints"
+        "bib_key": "PageWootters1983",
+        "ref": "Phys. Rev. D 27, 2885",
+        "role": "Evolution seen as correlation with a clock inside a stationary state"
       },
       "direct_formalized_source": {
         "bib_key": "Moreva2014",
-        "ref": "Sec. I, timeless constraint H|Psi> = 0 vs relational ti",
-        "role": "Motivates contrasting timeless constraint equations against Stone unitary evolution"
+        "ref": "Eq. (1) and the constraint H|Psi> = 0 before it",
+        "role": "Conditioned on the clock, the rest follows the Schrodinger equation"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Truncates infinite-dimensional 3-metric superspace to a 1D scale-factor polynomial and quarantines unproved.",
+    "hypothesis_delta": "Replaces the infinite-dimensional space of 3-metrics by one scale factor. The clock theorem covers only finite dimension.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses elementary real ring arithmetic.",
+      "mathlib4": "Mathlib supplies matrix exponentials and Kronecker products. We know of no matching result there.",
       "physlib_physlean": "No Wheeler-DeWitt module in PhysLean.",
-      "coq_rocq": "No Wheeler-DeWitt formalization in Coq.",
-      "isabelle_afp": "No quantum cosmology formalization in.",
-      "other_lean": "Relational-time placeholder is superseded by."
+      "coq_rocq": "No full Wheeler-DeWitt formalization in Coq is known to us.",
+      "isabelle_afp": "No quantum cosmology entry in the AFP is known to us.",
+      "other_lean": "No other Lean proof of the Page-Wootters mechanism with complex matrices is known to us."
     }
   },
   "empirical": {
@@ -60,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Homogeneous isotropic 1D FLRW minisuperspace classical potential polynomial in scale.",
+      "validity_envelope": "A finite clock and system without interaction, and the potential of a homogeneous isotropic universe with one scale factor.",
       "where_idealization_breaks": [
-        "Freezing inhomogeneous graviton modes in minisuperspace violates full diffeomorphism."
+        "Minisuperspace leaves out the inhomogeneous modes, which is hard to justify from the full theory."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -107,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WheelerDeWitt.flat_potential_eq",
-    "informal_claim": "When spatial curvature equals zero, the 1D FLRW minisuperspace Wheeler-DeWitt potential.",
+    "informal_claim": "When spatial curvature is zero, the minisuperspace potential equals -(Lambda / 3) a^4.",
     "key_tactic_idioms": [
       "simp",
       "have",

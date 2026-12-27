@@ -105,7 +105,7 @@
     "si_dimensions": "1 (dimensionless single-shot bitstring)",
     "codata_or_pdg_anchor": "CODATA 2022 exact Planck constant h.",
     "characteristic_lab_scale": "f_01 ~ 4.5-5.5 GHz microwave transmons at T",
-    "breakdown_scale": "Thermal occupation k_B T comparable to h",
+    "breakdown_scale": "Thermal energy k_B T comparable to h f_01",
     "falsification_protocol": {
       "observable_inequality": "Dual-SDP feasible objective lb_dual(p_obs).",
       "apparatus_class": "Superconducting transmon (IBM Heron)",

@@ -27,13 +27,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. II",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. II",
         "role": "Metric non-expansiveness of distance functions on Hilbert spaces"
       },
       "direct_formalized_source": {

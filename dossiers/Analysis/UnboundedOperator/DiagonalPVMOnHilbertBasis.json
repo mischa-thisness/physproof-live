@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Projection-valued measures and Born measurem",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII-VIII, Projection-valued measures",
         "role": "Mathematical foundation of sharp quantum energy-window measurement"
       },
       "direct_formalized_source": {

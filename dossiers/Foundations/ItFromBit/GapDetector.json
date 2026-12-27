@@ -26,7 +26,7 @@
   "literature": {
     "bib_keys": [
       "CubittPerezGarciaWolf2015",
-      "Wheeler1990"
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
@@ -35,9 +35,9 @@
         "role": "Physical motivation of the spectral-gap decision problem"
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 1",
-        "role": "It-from-bit toy model encoding discrete spectral gap questions as binary/byte streams"
+        "bib_key": "PhysProof2026",
+        "ref": "ItFromBit.GapDetector",
+        "role": "Toy model that encodes a finite spectral gap question as a byte stream"
       },
       "modern_refinements": []
     },

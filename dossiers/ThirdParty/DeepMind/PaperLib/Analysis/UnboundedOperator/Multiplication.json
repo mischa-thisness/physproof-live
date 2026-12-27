@@ -34,12 +34,13 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "ReedSimon1980",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Sec. VIII.3 & X.1",
+        "ref": "Vol. I, Sec. VIII.3 & Vol. II, Sec. X.1",
         "role": "Classical L2 multiplication operator domain, adjoint, and self-adjointness theory"
       },
       "direct_formalized_source": {

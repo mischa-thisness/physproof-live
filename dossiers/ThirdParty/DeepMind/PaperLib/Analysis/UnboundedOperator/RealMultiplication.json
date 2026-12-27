@@ -30,13 +30,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Sec. VII.2 & VIII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VII.2 & VIII.3",
         "role": "Spectral measures, cyclic vectors, and Lebesgue spectral subspaces of real multiplication operators"
       },
       "direct_formalized_source": {

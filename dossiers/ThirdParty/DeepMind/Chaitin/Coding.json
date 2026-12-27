@@ -30,14 +30,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Minsky1961",
+      "Godel1931",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Minsky1961",
-        "ref": "Ann. Math. 74, 437 (1961)",
-        "role": "Arithmetization of tagged symbolic syntax and machine configurations"
+        "bib_key": "Godel1931",
+        "ref": "Monatsh. Math. Phys. 38 (1931)",
+        "role": "Numbers as codes for formulas; this coding follows Guard's notes of 1963"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",

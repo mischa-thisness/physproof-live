@@ -34,7 +34,7 @@
       "origin": {
         "bib_key": "Kato1976",
         "ref": "Perturbation theory for linear operators",
-        "role": "Bound states of an electron near a nucleus."
+        "role": "Background: self-adjointness of the Dirac operator with a Coulomb field."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -133,7 +133,7 @@
     "glossary_anchors": [
       "gate0-anti-goodhart"
     ],
-    "try_it": "The solutions start like r to the power g - 1 with g = sqrt(1 - a^2) and a = 1/137.036. Then a^2 = 5.33e-5 and g = 0.999973. The power is slightly negative, so the wave has a faint spike at the nucleus."
+    "try_it": "Three of the four solutions (not 6P3/2) start like r to the power g - 1 with g = sqrt(1 - a^2) and a = 1/137.036. Then a^2 = 5.33e-5 and g = 0.999973. The power is slightly negative, so the wave has a faint spike at the nucleus."
   },
   "counterfactuals": [
     {

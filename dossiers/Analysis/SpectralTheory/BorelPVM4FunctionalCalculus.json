@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I/II, Ch. VII–VIII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII–VIII",
         "role": "Joint spectral functional calculus for commuting self-adjoint generators."
       },
       "direct_formalized_source": {

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Grows a finite causal set by one element and states early versions of the growth rules.",
-    "formal_envelope": "Proves LabeledCauset nonemptiness and one-step partial-order extension over downward-closed precursor sets (csg_preserves_causet).",
+    "formal_envelope": "Proves LabeledCauset nonemptiness and a one-step extension that keeps the old order (csg_preserves_causet). Its statement does not fix the past of the new element.",
     "proof_engine": "Finite index casting across Fin, induction, and decidable order checks."
   },
   "epistemic_audit": {
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Classical Markovian birth-by-birth growth of finite naturally labeled causal sets.",
+      "validity_envelope": "Finite partial orders on Fin n. The labels need not follow the order, and weights need not sum to 1.",
       "where_idealization_breaks": [
         "Classical transition probabilities omit quantum interference between causal-set histories."
       ],
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Downward-closed precursor set",
       "formal_binder": "(hdown : ∀ i j, i ∈ S → C.order j i → j ∈ S)",
-      "what_breaks_if_dropped": "If S contains i without an ancestor j satisfying C.order j.",
+      "what_breaks_if_dropped": "The order built in the proof is no longer transitive. The statement itself still holds, by an unrelated new element.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.csg_preserves_causet",
-    "informal_claim": "Adjoining a new element above any downward-closed precursor set S.",
+    "informal_claim": "Every finite causal set extends by one element with its old order unchanged.",
     "key_tactic_idioms": [
       "simp",
       "induction",

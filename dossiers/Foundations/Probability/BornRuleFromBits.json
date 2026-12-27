@@ -130,7 +130,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Assumed computable Born-probability measure",
-      "formal_binder": "(h_born : ∀ i, μ.prob (encode i) = Complex.no)",
+      "formal_binder": "(h_born : ∀ i, μ.prob (encode i) = Complex.normSq (amplitudes i))",
       "what_breaks_if_dropped": "The bound from algorithmic probability has nothing to start from, since these probabilities are an assumption.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

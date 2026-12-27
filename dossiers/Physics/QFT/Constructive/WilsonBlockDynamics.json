@@ -28,12 +28,13 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "ReedSimon1980",
       "OsterwalderSeiler1978"
     ],
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII-X",
+        "ref": "Vol. I, Ch. VIII & Vol. II, Ch. IX-X",
         "role": "Self-adjoint positive contractions and Hilbert-space quadratic forms"
       },
       "direct_formalized_source": {

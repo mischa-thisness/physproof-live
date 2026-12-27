@@ -25,16 +25,17 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990"
+      "Landauer1961",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Information, Physics, ",
-        "role": "Conceptual motivation grouping thermodynamic erasure."
+        "bib_key": "Landauer1961",
+        "ref": "Irreversibility and Heat Generation in the Computing Process",
+        "role": "Heat cost of erasing a bit, one corner of the triangle."
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
+        "bib_key": "PhysProof2026",
         "ref": "Foundations.InformationThermodynamics.ThermoTriangle",
         "role": "Structural Triangle and Tetrahedron record synthesis over four PhysProof Validation suites"
       },

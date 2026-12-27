@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Embeds any countable real set, including all Riemann zeta zero imaginary parts.",
-    "formal_envelope": "Pure-kernel point-spectrum superset theorems on separable DiagH for arbitrary countable real subsets.",
+    "formal_envelope": "Pure-kernel point-spectrum superset theorems on the separable Hilbert space DiagH for arbitrary countable real subsets.",
     "proof_engine": "Surjects N onto S with empty-set fallback and applies diagOpMax."
   },
   "epistemic_audit": {
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Ch. VIII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII",
         "role": "Unbounded self-adjoint multiplication operators and point spectra"
       },
       "direct_formalized_source": {

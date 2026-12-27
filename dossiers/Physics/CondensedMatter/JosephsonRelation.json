@@ -91,7 +91,7 @@
         "bib_key": "TaylorWitt1989",
         "citation_key": "doi:10.1088/0026-1394/26/1/004",
         "year": 1989,
-        "method_apparatus": "A review of national voltage standards.",
+        "method_apparatus": "A recommended value from all relevant data up to June 1988.",
         "measured_value": "483597.9 GHz/V",
         "error_budget": {
           "stat_1sigma": "0.2 GHz/V",

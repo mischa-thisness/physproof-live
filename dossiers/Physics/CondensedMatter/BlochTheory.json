@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1978",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. IV/II, Periodic Schrodinger operators and Floquet-",
+        "bib_key": "ReedSimon1978",
+        "ref": "Vol. IV, Ch. XIII, Periodic Schrodinger operators",
         "role": "Mathematical formulation of Bloch fibers and energy bands over reciprocal space"
       },
       "direct_formalized_source": {

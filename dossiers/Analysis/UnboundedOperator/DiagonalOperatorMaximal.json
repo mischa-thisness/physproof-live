@@ -27,13 +27,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. VIII/II, Multiplication operator form of the spect",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.4, multiplication operator form",
         "role": "Canonical model for every self-adjoint operator on a separable Hilbert space"
       },
       "direct_formalized_source": {

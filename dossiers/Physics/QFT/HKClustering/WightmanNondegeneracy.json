@@ -26,7 +26,7 @@
   "literature": {
     "bib_keys": [
       "BisognanoWichmann1975",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -35,8 +35,8 @@
         "role": "Relativistic spectrum condition in the forward light cone"
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Sec. VIII.5",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VIII.5",
         "role": "Joint spectral measures of commuting self-adjoint momentum generators"
       },
       "modern_refinements": []

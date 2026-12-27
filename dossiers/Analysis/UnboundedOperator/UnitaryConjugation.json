@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Sec. VIII.1-VIII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VIII.1-VIII.3",
         "role": "Unitary equivalence preserves self-adjointness and spectral properties"
       },
       "direct_formalized_source": {

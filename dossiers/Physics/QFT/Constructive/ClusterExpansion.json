@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Local theorems set pressure to sum |activity p| and polymerDistance to 1.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Finset sums and Real.exp.",
       "physlib_physlean": "none",
       "coq_rocq": "none",

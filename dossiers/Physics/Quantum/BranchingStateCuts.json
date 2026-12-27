@@ -107,14 +107,14 @@
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "method_apparatus": "Six photons whose polarizations act as qubits: one is the system and five are its environment.",
         "measured_value": "0.703",
         "error_budget": {
           "stat_1sigma": "0.004",
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "Below the bound 0.905 for this target, so this value alone does not prove entanglement",
+        "agreement_sigma": "Below the bound 0.905 for this target, so this value alone does not prove that all six are entangled",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true

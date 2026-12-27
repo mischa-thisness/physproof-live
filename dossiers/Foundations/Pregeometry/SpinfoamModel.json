@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 1",
-        "role": "Discrete pregeometric quantum spacetime histories"
+        "ref": "\"Four No's\": no space, no time",
+        "role": "Idea that space and time are not basic"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite combinatorial 2-complexes with natural-number spin and intertwiner labels.",
+      "validity_envelope": "Finite combinatorial 2-complexes with natural-number spin labels on the faces.",
       "where_idealization_breaks": [
         "SL(2,C) unitary representation integrals for EPRL vertex amplitudes."
       ],

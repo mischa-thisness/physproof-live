@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-26T13:31:32Z",
+  "generated_at_utc": "2026-12-27T01:04:36Z",
   "sources": {
-    "references_bib_sha256": "ff68b97e4dc0ea0698978b09a1d9fb84cabc019d7652d3d6e2d520afd5de956f",
+    "references_bib_sha256": "da6f575ecb3eaa5911a29dcf421d12cb542eff870a9d8b126bbfb17270a75d36",
     "tag_registry_sha256": "512bb15cf843e104157eee16f326921a98adf5f97832e5bf797fc1b3b5b6429f",
     "validation_dois_sha256": "b29f1a991e39b71746e99c46ad05d7a8a93ea2df61fd314ab649a98de720fb51",
     "validation_doi_count": 196,
-    "references_bib_count": 422,
-    "total_canonical_entries": 612
+    "references_bib_count": 428,
+    "total_canonical_entries": 618
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -83,6 +83,7 @@
     "Carroll2023": "doi:10.1007/s10701-023-00726-6",
     "CarrollDiachenkoDulani2026": "arxiv:2605.30405",
     "Casini2008": "doi:10.1088/0264-9381/25/20/205021",
+    "Chaitin1974": "doi:10.1145/321832.321839",
     "Chalmers1995": "manual:Chalmers1995",
     "Champernowne1933": "doi:10.1112/jlms/s1-8.4.254",
     "Chandra2024StochYM3D": "doi:10.1007/s00222-024-01264-2",
@@ -120,6 +121,7 @@
     "DayaBay2012": "doi:10.1103/physrevlett.108.171803",
     "DeGrey2018ChromaticPlane": "arxiv:1804.02385",
     "DeMouraUllrich2021": "doi:10.1007/978-3-030-79876-5_37",
+    "DeWitt1967": "doi:10.1103/physrev.160.1113",
     "DeaverFairbank1961": "doi:10.1103/physrevlett.7.43",
     "DeepMindFormalPapers2026": "manual:DeepMindFormalPapers2026",
     "Defenu2023LongRangeRMP": "doi:10.1103/revmodphys.95.035002",
@@ -170,7 +172,9 @@
     "Gross2006": "doi:10.1063/1.2393152",
     "GrossVitells2010": "doi:10.1140/epjc/s10052-010-1470-8",
     "GrossWilczek1973": "doi:10.1103/physrevlett.30.1343",
+    "Grover1997": "doi:10.1103/physrevlett.79.325",
     "GuhaErkmenShapiro2008": "doi:10.1109/ita.2008.4601037",
+    "Gurnee2026": "arxiv:2607.15495",
     "Haag1996": "doi:10.1007/978-3-642-61458-3",
     "HairerLubichWanner2006": "doi:10.1007/3-540-30666-8",
     "Haldane1983": "doi:10.1103/physrevlett.51.605",
@@ -266,6 +270,7 @@
     "MarsdenWest2001DiscreteMechanics": "doi:10.1017/s096249290100006x",
     "MartinLof1966": "doi:10.1016/s0019-9958(66)80018-9",
     "Masanes2011DerivationQM": "doi:10.1088/1367-2630/13/6/063001",
+    "MassarPopescu1995": "doi:10.1103/physrevlett.74.1259",
     "Mathlib4": "manual:Mathlib4",
     "Matiyasevich1974": "doi:10.1007/bf01091549",
     "Matveev2013": "doi:10.1103/physrevlett.110.230801",
@@ -337,6 +342,7 @@
     "Ringer2019": "doi:10.1561/2500000045",
     "Rokhlin1949": "manual:Rokhlin1949",
     "Rosengren2025": "doi:10.1007/s11139-025-01080-z",
+    "RovelliSmolin1995": "doi:10.1016/0550-3213(95)00150-q",
     "SahaSinha2024": "doi:10.1103/physrevlett.132.221601",
     "Schmidhuber2009": "arxiv:0812.4360",
     "Schmudgen2012": "doi:10.1007/978-94-007-4753-1",
@@ -2349,6 +2355,40 @@
           "Nikhil Srivastava",
           "Rachel Ward",
           "Lauren Williams"
+        ],
+        "year": 2026,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2607.15495": {
+      "canonical_key": "arxiv:2607.15495",
+      "kind": "arxiv",
+      "identifier": "2607.15495",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Gurnee2026"
+      ],
+      "files": [],
+      "source_sha256": "506ab38ee0fdc16f1b698e2ea25f75f3e1acdb3079463b034be45b0ddb5c48a6",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T01:04:36Z",
+      "resolved": {
+        "title": "Verbalizable Representations Form a Global Workspace in Language Models",
+        "authors": [
+          "Wes Gurnee",
+          "Nicholas Sofroniew",
+          "Adam Pearce",
+          "Mateusz Piotrowski",
+          "Isaac Kauvar",
+          "Runjin Chen",
+          "Anna Soligo",
+          "Paul Bogdan"
         ],
         "year": 2026,
         "container": "arXiv"
@@ -5825,6 +5865,34 @@
           "Polchinski, Joseph"
         ],
         "year": 1988,
+        "container": "Nuclear Physics B"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1016/0550-3213(95)00150-q": {
+      "canonical_key": "doi:10.1016/0550-3213(95)00150-q",
+      "kind": "doi",
+      "identifier": "10.1016/0550-3213(95)00150-q",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "RovelliSmolin1995"
+      ],
+      "files": [],
+      "source_sha256": "16bf5efa4b207fe0c6ea1e131d9ae49a4b3be1add3da3e07032593dd58357a23",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T01:04:36Z",
+      "resolved": {
+        "title": "Discreteness of area and volume in quantum gravity",
+        "authors": [
+          "Rovelli, Carlo",
+          "Smolin, Lee"
+        ],
+        "year": 1995,
         "container": "Nuclear Physics B"
       },
       "semantic_match": true,
@@ -9816,6 +9884,33 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrev.160.1113": {
+      "canonical_key": "doi:10.1103/physrev.160.1113",
+      "kind": "doi",
+      "identifier": "10.1103/physrev.160.1113",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DeWitt1967"
+      ],
+      "files": [],
+      "source_sha256": "617758be2fc00d31221ccc7e5fb9da5c98110d4dfab5b1f4053f40f5f35131ea",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T01:04:36Z",
+      "resolved": {
+        "title": "Quantum Theory of Gravity. I. The Canonical Theory",
+        "authors": [
+          "DeWitt, Bryce S."
+        ],
+        "year": 1967,
+        "container": "Physical Review"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrev.96.191": {
       "canonical_key": "doi:10.1103/physrev.96.191",
       "kind": "doi",
@@ -12896,6 +12991,34 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1103/physrevlett.74.1259": {
+      "canonical_key": "doi:10.1103/physrevlett.74.1259",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.74.1259",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "MassarPopescu1995"
+      ],
+      "files": [],
+      "source_sha256": "0b027443b63b174131b79b3d624780fff2a39fab783512fb5018ddc66862c547",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T01:04:36Z",
+      "resolved": {
+        "title": "Optimal Extraction of Information from Finite Quantum Ensembles",
+        "authors": [
+          "Massar, S.",
+          "Popescu, S."
+        ],
+        "year": 1995,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.75.1260": {
       "canonical_key": "doi:10.1103/physrevlett.75.1260",
       "kind": "doi",
@@ -13006,6 +13129,33 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1103/physrevlett.79.325": {
+      "canonical_key": "doi:10.1103/physrevlett.79.325",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.79.325",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Grover1997"
+      ],
+      "files": [],
+      "source_sha256": "a1ca0160735999340c956d48e0cc89343474c7b4e8c0d2ae3aa56290ccab7862",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T01:04:36Z",
+      "resolved": {
+        "title": "Quantum Mechanics Helps in Searching for a Needle in a Haystack",
+        "authors": [
+          "Grover, Lov K."
+        ],
+        "year": 1997,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1103/physrevlett.81.5039": {
       "canonical_key": "doi:10.1103/physrevlett.81.5039",
@@ -14953,6 +15103,33 @@
           "Sturgis, H. E."
         ],
         "year": 1963,
+        "container": "Journal of the ACM"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1145/321832.321839": {
+      "canonical_key": "doi:10.1145/321832.321839",
+      "kind": "doi",
+      "identifier": "10.1145/321832.321839",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Chaitin1974"
+      ],
+      "files": [],
+      "source_sha256": "c4b17d6cac3ca2c0b44348dfc3cea99bddbb8cb8f75b8512802a78da308cc708",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T01:04:36Z",
+      "resolved": {
+        "title": "Information-Theoretic Limitations of Formal Systems",
+        "authors": [
+          "Chaitin, Gregory J."
+        ],
+        "year": 1974,
         "container": "Journal of the ACM"
       },
       "semantic_match": true,
@@ -17416,15 +17593,15 @@
         "DeepMindFormalPapers2026"
       ],
       "files": [],
-      "source_sha256": "c5aa8e94f8815987d8b64dcc7e0dd060bf912af73e92e542fa4da16ec98482c2",
+      "source_sha256": "9e900fcb6f5ed0c42c42439280edf0608d55c2ef8823a965d39da96ca368f922",
       "status": "manual_primary_source",
       "retracted": false,
       "provider": "manual_exemption",
-      "checked_at_utc": "2026-12-25T16:45:11Z",
+      "checked_at_utc": "2026-12-27T01:04:36Z",
       "resolved": {
-        "title": "Formal Papers and Formal Conjectures in Lean 4",
+        "title": "Formal Papers: A Shared Lean 4 Library and Formalized Paper Corpus",
         "authors": [
-          "Google DeepMind"
+          "The Formal Papers Authors"
         ],
         "year": 2026,
         "container": "https://github.com/google-deepmind/formal-papers"

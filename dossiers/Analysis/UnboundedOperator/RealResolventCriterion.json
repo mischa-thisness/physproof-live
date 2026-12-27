@@ -26,12 +26,13 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Thm. X.1 / Ch. VIII.2",
+        "ref": "Vol. I, Sec. VIII.2 & Vol. II, Thm. X.1",
         "role": "Basic criterion for self-adjointness and deficiency-index collapse on real resolvent points."
       },
       "direct_formalized_source": {

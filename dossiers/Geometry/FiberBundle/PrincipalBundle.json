@@ -45,7 +45,7 @@
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has fiber and vector bundles, but no principal ones.",
-      "physlib_physlean": "Has gauge representations only.",
+      "physlib_physlean": "Its PhyslibAlpha part has principal bundles since December 2026.",
       "coq_rocq": "Covers fiber spaces in part.",
       "isabelle_afp": "Has manifolds, but no principal bundles.",
       "other_lean": "Used by Connection."

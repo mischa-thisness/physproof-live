@@ -26,7 +26,7 @@
   "literature": {
     "bib_keys": [
       "Takesaki1970",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -35,8 +35,8 @@
         "role": "Modular unitary flow and log-modular Hamiltonian from cyclic separating vectors"
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Thm. VIII.8",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.8",
         "role": "Stone bijection between strongly continuous unitary groups and self-adjoint generators"
       },
       "modern_refinements": []

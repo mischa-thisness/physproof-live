@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The axioms are those of `SchwingerHierarchy`: real Schwinger functions with invariance under time reflection as an extra clause.",
+    "hypothesis_delta": "The axioms are those of `SchwingerHierarchy`, with real Schwinger functions. The reality condition of the 1973 axioms then becomes invariance under time reflection.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not surveyed.",

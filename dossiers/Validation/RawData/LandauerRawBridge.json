@@ -26,7 +26,8 @@
   "literature": {
     "bib_keys": [
       "Berut2012",
-      "Jun2014"
+      "Jun2014",
+      "ReebWolf2014"
     ],
     "lineage": {
       "origin": {
@@ -35,7 +36,7 @@
         "role": "The first measurement of the limit."
       },
       "direct_formalized_source": {
-        "bib_key": "Jun2014",
+        "bib_key": "ReebWolf2014",
         "ref": "New J. Phys. 16, 103011 + LandauerRawTrajectoryCert",
         "role": "The proved bound for a finite heat bath, set beside the published value."
       },
@@ -103,7 +104,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Second-law compliance of asymptotic mean erasure",
-      "formal_binder": "H fairCoin < (jun2014Asymptotic.wMean1e6 : ℝ)",
+      "formal_binder": "H fairCoin < (jun2014Asymptotic.wMean1e6 : ℝ) / 1000000",
       "what_breaks_if_dropped": "The sub-Landauer mutant `mutantSubLandauerAsymptotic`.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -122,7 +123,7 @@
     "si_dimensions": "energy in units of kT",
     "codata_or_pdg_anchor": "Exact Boltzmann constant, k = 1.380649e-23 J/K",
     "characteristic_lab_scale": "One small bead at room temperature",
-    "breakdown_scale": "Erasure times shorter than the bead's relaxation time",
+    "breakdown_scale": "Erasure times near the time of diffusion between the wells, about 15 s",
     "falsification_protocol": {
       "observable_inequality": "average work >= kT ln 2",
       "apparatus_class": "Optical or feedback trap",

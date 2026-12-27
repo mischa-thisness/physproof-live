@@ -30,7 +30,7 @@
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -39,8 +39,8 @@
         "role": "Defines the physical single-step lattice gauge transfer matrix via the positive operator."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, continuous functional calculus and positive op",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VII.1, continuous functional calculus",
         "role": "Transfers top simple eigenvectors and orthogonal subspace norm bounds from a positive."
       },
       "modern_refinements": []

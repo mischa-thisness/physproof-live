@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII.1",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII.1",
         "role": "Densely defined unbounded Hilbert operators, graphs, closures, and cores"
       },
       "direct_formalized_source": {

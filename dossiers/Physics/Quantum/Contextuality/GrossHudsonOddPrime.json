@@ -74,7 +74,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The Wigner function describes a quantum state like a probability distribution over position and momentum. Only stabilizer states never go negative.",
+    "physical_picture": "The Wigner function describes a quantum state like a probability distribution over position and momentum. Among pure states, only stabilizer states never go negative.",
     "paper_vs_kernel_trap": "The equivalence is about pure states. Mixed states aren't covered.",
     "key_equation_ascii": "W_psi >= 0  <->  psi is a stabilizer state",
     "glossary_anchors": [

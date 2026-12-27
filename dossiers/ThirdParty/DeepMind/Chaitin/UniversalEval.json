@@ -37,7 +37,7 @@
       "origin": {
         "bib_key": "Minsky1961",
         "ref": "Ann. Math. 74 (1961)",
-        "role": "Universal step-indexed machine simulation inside arithmetic"
+        "role": "Background on universal machines; this interpreter is a Landin CK machine (Sec. 7.2)"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "If light is a wave whose brightness may vary, clicks come at random or in bunches. The number g2 is then at least 1. A lower value proves single photons.",
+    "plain_thesis": "If light is a wave whose brightness may vary, clicks come at random or in bunches. The number g2 is then at least 1. A lower value rules out such a wave.",
     "formal_envelope": "Any finite mixture of brightness values, with random independent clicks at each value.",
     "proof_engine": "The averages are infinite sums that are shown to converge, and g2 is 1 plus a variance over a square."
   },

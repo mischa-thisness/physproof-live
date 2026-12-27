@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Irreversible step function",
       "formal_binder": "f not injective",
-      "what_breaks_if_dropped": "For an injective map the statement would need no history.",
+      "what_breaks_if_dropped": "Nothing: the theorem holds for every f. A bijective step is itself a permutation and needs no history.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.BennettReversibility.andShiftMachine_not_injective",
       "witness_module": "PhysProof.Foundations.BennettReversibility"

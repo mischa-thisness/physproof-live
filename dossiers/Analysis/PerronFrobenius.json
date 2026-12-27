@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves via Rayleigh maximization that nonzero compact positive self-adjoint real operators attain their norm as an eigenvalue.",
-    "formal_envelope": "Proves ||T|| eigenvalue attainment on complete real inner-product spaces.",
+    "formal_envelope": "Proves ||T|| eigenvalue attainment on complete real inner-product spaces, a tool for transfer operators in lattice gauge theory.",
     "proof_engine": "Extracts a compactly convergent Rayleigh-maximizing unit sequence."
   },
   "epistemic_audit": {
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "OsterwalderSeiler1978"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Ch. VI",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VI",
         "role": "Compact self-adjoint operators attain ||T|| as an eigenvalue via Rayleigh maximization"
       },
       "direct_formalized_source": {

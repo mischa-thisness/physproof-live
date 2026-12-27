@@ -26,7 +26,7 @@
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -35,8 +35,8 @@
         "role": "Finite-volume lattice transfer compactness prior to thermodynamic limits."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Compact integral operators",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VI.5-VI.6, Compact integral operators",
         "role": "Continuous kernels on compact probability spaces induce compact L2 operators."
       },
       "modern_refinements": []

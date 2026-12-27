@@ -27,7 +27,8 @@
     "bib_keys": [
       "Landauer1961",
       "Jun2014",
-      "ReebWolf2014"
+      "ReebWolf2014",
+      "Aurell2011OptimalLandauer"
     ],
     "lineage": {
       "origin": {
@@ -36,9 +37,9 @@
         "role": "Quasistatic k_B T ln 2 bit-erasure heat floor"
       },
       "direct_formalized_source": {
-        "bib_key": "Jun2014",
-        "ref": "PRL 113, 190601 (finite-time 1/tau excess work) & Aurel",
-        "role": "Overdamped finite-time excess dissipation W_2^2 / (mu * tau) and double-well transport."
+        "bib_key": "Aurell2011OptimalLandauer",
+        "ref": "PRL 106, 250601, Eq. (23), quadratic transport cost",
+        "role": "Least dissipated work in finite time as a squared transport distance over mobility times duration."
       },
       "modern_refinements": []
     },
@@ -76,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Erasing a double-well bit separated by distance L in finite time τ forces half the probability mass.",
+    "physical_picture": "Erasing a double-well bit separated by distance L in finite time τ forces half the probability mass to move a distance L.",
     "paper_vs_kernel_trap": "Quasistatic k_B T ln 2 requires zero shift or infinite duration; finite tau adds transportExcessWork.",
     "key_equation_ascii": "let P : OverdampedErasureProtocol",
     "glossary_anchors": [
@@ -105,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.WassersteinLandauerBridge.stationary_zero_transport_recovers_exact_quasistatic",
-    "informal_claim": "Every OverdampedErasureProtocol obeys finiteTimeLandauerFloor >= k_B T ln 2 + W_2^2 / (mu tau).",
+    "informal_claim": "With zero transport distance the defined floor k_B T ln 2 + W_2^2 / (mu tau) equals k_B T ln 2.",
     "key_tactic_idioms": [
       "have",
       "exact",

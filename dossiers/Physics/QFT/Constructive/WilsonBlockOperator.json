@@ -27,13 +27,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Balaban1984"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I: Functional Analysis",
         "role": "Self-adjoint Hilbert-space projections and orthogonal complements"
       },
       "direct_formalized_source": {

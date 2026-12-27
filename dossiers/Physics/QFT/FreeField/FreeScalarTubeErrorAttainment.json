@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. II.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. II.3",
         "role": "Hilbert-space closest-point projection and closedness characterization for convex subsets"
       },
       "direct_formalized_source": {

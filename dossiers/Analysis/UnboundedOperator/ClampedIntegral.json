@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, unbounded spectral theorem",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VIII.5-VIII.6, unbounded spectral theorem",
         "role": "Functional calculus for unbounded self-adjoint generators"
       },
       "direct_formalized_source": {

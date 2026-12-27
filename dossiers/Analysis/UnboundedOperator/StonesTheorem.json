@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel proof of Stone's theorem linking self-adjoint operators to strongly continuous unitary groups.",
+    "plain_thesis": "Pure-kernel proof of Stone's theorem, a basis of mathematical physics, linking self-adjoint operators to strongly continuous unitary groups.",
     "formal_envelope": "Covers every complex Hilbert space and unbounded self-adjoint operators.",
     "proof_engine": "Integrates exp(i t s) against the spectral measure and gets the operator back as the generator."
   },
@@ -25,8 +25,7 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1980",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -35,7 +34,7 @@
         "role": "Textbook form of the theorem that Stone announced in 1930 and proved in 1932."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Ch. VIII.3-VIII.4 (The spectral theorem; Stone's theorem)",
         "role": "Blueprint for the spectral measure and the group exp(i t A)."
       },

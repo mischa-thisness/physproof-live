@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "OsterwalderSchrader1973",
         "ref": "Commun. Math. Phys. 31 (1973), Sec. 3-4",
-        "role": "Axioms for Euclidean correlations, and the way back to Wightman fields."
+        "role": "Axioms for Euclidean correlations. The way back to Wightman fields was repaired in part II (1975)."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Takes zero correlations in place of a path integral.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Uses Mathlib EuclideanSpace and Measure.",
       "physlib_physlean": "Has classical Yang-Mills fields only.",
       "coq_rocq": "No Osterwalder-Schrader reconstruction.",
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Repeat this for the free scalar field, whose two-point function is not zero."
+  "open_next_step": "Move this page to the axioms on Schwartz functions, which the free scalar field meets. `OSTheory` allows only zero correlations."
 }

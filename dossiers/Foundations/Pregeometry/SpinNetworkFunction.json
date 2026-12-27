@@ -33,8 +33,8 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Pregeometry",
-        "role": "Discrete building blocks of geometry"
+        "ref": "The four no's: no space, no time",
+        "role": "General idea only. Spin networks are due to Penrose."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

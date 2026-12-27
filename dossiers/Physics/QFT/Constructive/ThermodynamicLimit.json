@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves convergence of Schwinger families under an exponential bound. The OS structure used has one member, the trivial theory, so no theory with correlations is covered.",
-    "formal_envelope": "Assumes uniform exponential step bounds across all test functions.",
+    "plain_thesis": "Proves convergence of Schwinger families under an exponential bound. The OS structure used has one member, the trivial theory. A ported part treats quantum spin systems.",
+    "formal_envelope": "Assumes exponential step bounds. The constant is uniform in some theorems and depends on the test function in others.",
     "proof_engine": "Geometric-series Cauchy completeness in R, pointwise functional limits."
   },
   "epistemic_audit": {
@@ -44,9 +44,9 @@
     },
     "hypothesis_delta": "One bound for all test functions makes the Schwinger functions the same at every volume: `volumeIndependent_infiniteVolumeLimit`.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Provides Cauchy completeness of R.",
-      "physlib_physlean": "Lacks constructive infinite-volume limit theorems.",
+      "physlib_physlean": "Has limit states of quantum lattice systems, but none for Schwinger functions.",
       "coq_rocq": "No infinite-volume Schwinger functional Cauchy.",
       "isabelle_afp": "No Osterwalder-Schrader Schwinger thermodynamic-limit formalization.",
       "other_lean": "Bridges PhysProof constructive Schwinger families."
@@ -77,8 +77,8 @@
   },
   "pedagogy": {
     "physical_picture": "Enlarging box size L suppresses boundary terms via geometric_cauchy_bound until Schwinger limits stabilize.",
-    "paper_vs_kernel_trap": "The structure `OSTheory` has one member, the trivial theory: `OSTheory_eq_trivial`. So every limit statement here concerns that theory only, whatever the bound.",
-    "key_equation_ascii": "|S_L(f) - S_{L+1}(f)| <= C * exp(-m*L) (m > 0)  ==>  |S_L(f) - S_inf(f)| <= (C / (1))",
+    "paper_vs_kernel_trap": "The structure `OSTheory` has one member, the trivial theory: `OSTheory_eq_trivial`. So every statement here that assumes an `OSTheory` concerns that theory only, whatever the bound.",
+    "key_equation_ascii": "|S_L(f) - S_{L+1}(f)| <= C * exp(-m*L) (m > 0)  ==>  |S_L(f) - S_inf(f)| <= C * exp(-m*L) / (1 - exp(-m))",
     "glossary_anchors": [
       "assert-pure-kernel",
       "aqft-wightman",

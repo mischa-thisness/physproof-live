@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "Gurnee2026",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 1",
-        "role": "Discrete symbolic projection from high-dimensional state spaces"
+        "bib_key": "Gurnee2026",
+        "ref": "Definition of the J-space, and Sec. A.8",
+        "role": "Defines the J-space as the sparse nonnegative combinations of a family of vectors"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

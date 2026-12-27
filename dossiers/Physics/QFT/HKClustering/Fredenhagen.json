@@ -26,12 +26,13 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "ReedSimon1980",
       "HastingsKoma2006"
     ],
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII-IX, Spectral PVM calculus",
+        "ref": "Vol. I, Ch. VIII & Vol. II, Ch. IX, Spectral PVM calculus",
         "role": "Unbounded self-adjoint spectral projection and semigroup analytic continuation foundations"
       },
       "direct_formalized_source": {

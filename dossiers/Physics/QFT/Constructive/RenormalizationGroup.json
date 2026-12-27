@@ -26,6 +26,7 @@
   "literature": {
     "bib_keys": [
       "Balaban1984",
+      "Balaban1988",
       "PDG2024"
     ],
     "lineage": {
@@ -35,8 +36,8 @@
         "role": "Foundational multi-scale block-spin RG framework for 4D."
       },
       "direct_formalized_source": {
-        "bib_key": "Balaban1984",
-        "ref": "Commun. Math. Phys. 119 (1988) 243-285, inductive effec",
+        "bib_key": "Balaban1988",
+        "ref": "Commun. Math. Phys. 119 (1988) 243-285",
         "role": "Direct inspiration for CouplingRecursion with perturbative C_sf * g^2 and exponentially small."
       },
       "modern_refinements": []

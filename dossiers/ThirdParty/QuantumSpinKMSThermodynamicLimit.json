@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "When local interactions between gapped lattice spins are sufficiently weak relative to the on-site.",
-    "paper_vs_kernel_trap": "Rather than quoting Banach-Alaoglu existence, cor_thermodynamic_limit establishes explicit Filter.atTop convergence of finite-volume Gibbs functionals.",
+    "paper_vs_kernel_trap": "The paper takes limits along increasing exhausting sequences; cor_thermodynamic_limit proves Filter.atTop convergence over all finite regions.",
     "key_equation_ascii": "omega_Lambda^beta --> omega_{Z^D}^beta (KMS_beta),  |omega(A B) - omega(A) omega(B)| ",
     "glossary_anchors": [
       "aqft-wightman",

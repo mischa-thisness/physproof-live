@@ -32,12 +32,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Haag1996",
-        "ref": "Ch. II.1, Poincare covariance and Einstein causality",
+        "ref": "Ch. II.1 for the postulates, Ch. III.3 for the net",
         "role": "Defines Minkowski region nets and causal covariance axioms"
       },
       "direct_formalized_source": {
         "bib_key": "BrunettiFredenhagenVerch2003",
-        "ref": "Sec. 2.1-2.3, causal embeddings and locally covariant f",
+        "ref": "Sec. 2.2 and Sec. 2.4 with Prop. 2.3, nets from a functor",
         "role": "Architecture for attaching causal structure to globally hyperbolic objects"
       },
       "modern_refinements": []
@@ -49,7 +49,7 @@
       "physlib_physlean": "PhysLean covers Lorentz matrices without.",
       "coq_rocq": "No locally covariant QFT causal-symmetry.",
       "isabelle_afp": "Isabelle AFP lacks functorial AQFT.",
-      "other_lean": "Bridges abstract CausalStructure preorders with."
+      "other_lean": "hilbert6 has Haag-Kastler nets as axioms, but does not derive them from a locally covariant theory."
     }
   },
   "empirical": {
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Translations and orthochronous Lorentz maps carry light cones onto light cones, preserving SpacelikeSeparatedRegions via IsCausalSymmetry.",
     "paper_vs_kernel_trap": "Because spacelike separation negates causal precedence, forward monotone maps fail to preserve it; IsCausalSymmetry enforces reflection through an inverse.",
-    "key_equation_ascii": "IsCausalSymmetry g -> SpacelikeSeparatedRegions O1 O2 -> SpacelikeSeparatedRegions (g)",
+    "key_equation_ascii": "g causal symmetry, O1 and O2 spacelike separated  =>  g(O1) and g(O2) spacelike separated",
     "glossary_anchors": [
       "aqft-wightman",
       "assert-pure-kernel",
@@ -118,5 +118,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Restrict the regions to connected, relatively compact ones, as Haag and Kastler do."
+  "open_next_step": "Restrict the regions to bounded ones, as Haag and Kastler do."
 }

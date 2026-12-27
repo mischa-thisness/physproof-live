@@ -30,13 +30,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I & II, Sec. VIII.3-VIII.5",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VIII.3-VIII.5",
         "role": "Unbounded self-adjoint Borel PVM spectral theorem and Stone's theorem"
       },
       "direct_formalized_source": {

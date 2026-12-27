@@ -39,7 +39,7 @@
       "origin": {
         "bib_key": "Minsky1961",
         "ref": "Ann. Math. 74 (1961)",
-        "role": "Foundational recursive arithmetic and formal system representations"
+        "role": "Background only; the system T is due to Church and Guard, after Skolem's arithmetic"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",

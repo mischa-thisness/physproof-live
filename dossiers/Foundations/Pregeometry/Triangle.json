@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "BenincasaDowker2010",
-        "ref": "Eq. (3)",
-        "role": "Minimal 2D causal-set chain action benchmark"
+        "ref": "Eq. (13)",
+        "role": "2D causal-set action, evaluated here on one element"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "canonicalTriangle puts three smallest values from discrete quantum gravity side by side: action 1, spin label 1 and an area gap of 5.17 Planck areas.",
+    "physical_picture": "canonicalTriangle puts three numbers from discrete quantum gravity side by side: the action 1 of one element, the smallest nonzero spin label 1 and an area gap of 5.17 Planck areas.",
     "paper_vs_kernel_trap": "Despite field names referencing causal sets, spin networks, and LQC bounces, canonicalTriangle stores imported rational constants without deriving their dynamics.",
     "key_equation_ascii": "(canonicalTriangle.causal_set_side.value : ℝ) ≥ 1 ∧ (canonicalTriangle.spin_network_side.value : ℝ) ≥ 1 ∧ (canonicalTriangle.lqc_bounce_side.value : ℝ) ≥ 1",
     "glossary_anchors": [

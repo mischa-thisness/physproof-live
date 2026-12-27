@@ -26,7 +26,7 @@
   "literature": {
     "bib_keys": [
       "Bennett1973",
-      "Wheeler1990"
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
@@ -35,9 +35,9 @@
         "role": "Microstate information conservation under logically reversible transitions"
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 2",
-        "role": "Discrete lattice computational substrate and reversible microstate conservation"
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.CellularAutomata",
+        "role": "Discrete lattice model and reversible microstate conservation"
       },
       "modern_refinements": []
     },

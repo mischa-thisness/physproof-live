@@ -30,13 +30,13 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "Deutsch2013",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Information, Physics, Quantum (Counterfactual informati)",
+        "bib_key": "Deutsch2013",
+        "ref": "Constructor Theory (Synthese 190)",
         "role": "Foundational lineage reframing physical law around allowed vs impossible state transformations"
       },
       "direct_formalized_source": {

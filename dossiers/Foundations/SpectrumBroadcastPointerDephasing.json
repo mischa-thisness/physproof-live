@@ -55,7 +55,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Coherence left between the pointer states, in bits. A perfect shared record has 0.",
+    "observable": "Coherence left in the system alone, in bits. It isn't the gap of system and environment together.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
@@ -72,14 +72,14 @@
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "method_apparatus": "Six photons, with the polarization of one as the system and of five as its environment.",
         "measured_value": "0.001",
         "error_budget": {
           "stat_1sigma": "0.004",
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "0.25 errors from 0, and far from 1 bit",
+        "agreement_sigma": "0.25 errors from 0, for the system photon alone",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
@@ -89,14 +89,14 @@
         "bib_key": "Chen2019",
         "citation_key": "doi:10.1016/j.scib.2019.03.032",
         "year": 2019,
-        "method_apparatus": "Six photons whose polarizations and paths act as one system and its environment.",
+        "method_apparatus": "Six photons, with the polarization of one as the system and of five as its environment.",
         "measured_value": "0.020",
         "error_budget": {
           "stat_1sigma": "0.006",
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "3.3 errors above 0, and far from 1 bit",
+        "agreement_sigma": "3.3 errors above 0, for the system photon alone",
         "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
@@ -123,7 +123,7 @@
     "paper_vs_kernel_trap": "Papers divide by the weight of each pointer state. The proof also covers pointer states with weight zero, where that division makes no sense.",
     "key_equation_ascii": "gap(rho) = S(dephased rho) - S(rho),  shared record requires gap = 0",
     "glossary_anchors": [],
-    "try_it": "Take an equal superposition of two pointer states. Dephasing turns it into a fair coin, so the entropy goes from 0 to 1 bit and the gap is 1 bit. The laboratory found 0.001 +- 0.004 bit."
+    "try_it": "Take an equal superposition of two pointer states. Dephasing turns it into a fair coin, so the entropy goes from 0 to 1 bit and the gap is 1 bit. For the system photon alone, the laboratory found 0.001 +- 0.004 bit. The six photons together were still coherent."
   },
   "counterfactuals": [
     {

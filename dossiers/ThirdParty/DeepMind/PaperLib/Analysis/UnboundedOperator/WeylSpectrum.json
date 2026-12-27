@@ -36,13 +36,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Ch. VII-VIII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII-VIII",
         "role": "Point, continuous, and Weyl spectral criteria"
       },
       "direct_formalized_source": {
