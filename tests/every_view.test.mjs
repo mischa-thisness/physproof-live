@@ -61,7 +61,6 @@ const VIEWS = [
     root: '.lab-ym-panel',
     files: ['lab-ym.json'],
     built: '.ym-cert-card',
-    own: /(?<=^\.ym-claim-code \| ).*|(?<=^\.ym-note \| ).*|(?<=^\.ym-list \| ).*|(?<=^\.ym-sub \| ).*|(?<=^\.ym-title \| ).*|(?<=^\.ym-badge \| ).*/g,
   },
   { hash: 'lab/sweep', root: '.lab-sweep-panel', files: ['lab-sweep.json'], built: '.lsw-canary-row', tabs: '.lsw-btp-btn' },
   {

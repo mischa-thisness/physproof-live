@@ -185,6 +185,7 @@ export function createKernelVerifier({
   const expandedKeys = new Set();
   let batchRunning = false;
   let batchCancel = false;
+  let drawerRun = null; // the latest check started from this drawer
   const cardByKey = new Map();
   const btnByKey = new Map();
   const rightByKey = new Map();
@@ -299,7 +300,16 @@ export function createKernelVerifier({
         if (batchCancel) break;
         verifyAllBtn.textContent = `STOP (${i + 1}/${targets.length})`;
         try {
-          const res = await verifyProof(targets[i]);
+          let res = await verifyProof(targets[i]);
+          while (res?.superseded && !batchCancel) {
+            // The visitor clicked another card: let that check finish, then check this one again.
+            let run;
+            do {
+              run = drawerRun;
+              await run;
+            } while (run !== drawerRun);
+            if (!batchCancel) res = await verifyProof(targets[i]);
+          }
           if (res?.ok) {
             okCount++;
             totalDecls = add(totalDecls, res.decls);
@@ -358,7 +368,7 @@ export function createKernelVerifier({
         const all = manifest.proofs;
         const doneN = verifiedStats.size;
         const pct = Math.round((doneN / Math.max(1, all.length)) * 100);
-        const sysN = all.filter((p) => String(p.tier || '').includes('PhysProofSoC') || String(p.tier || '').includes('PhysProof OS') || String(p.tier || '').includes('PhysProof ISA') || String(p.tier || '').includes('PhysProof-SoC') || String(p.tier || '').includes('PhysProof System') || String(p.key || '').startsWith('soc_') || String(p.key || '').startsWith('os_') || String(p.key || '').startsWith('stage0_')).length;
+        const sysN = all.filter((p) => proofDomain(p) !== 'physproof').length;
         const ppN = Math.max(0, all.length - sysN);
         const cic0N = all.filter((p) => p.zero_axioms === true).length;
         const buckets = [
@@ -730,7 +740,7 @@ export function createKernelVerifier({
     progBox.append(progHead, progTxt);
     renderResult([progBox]);
 
-    return new Promise((resolve) => {
+    drawerRun = new Promise((resolve) => {
       // Only supersede earlier drawer requests; preserve concurrent #control shared verifications
       for (const [oldId, oldEntry] of pendingReqs.entries()) {
         if (oldId !== myId && oldEntry.owner === 'drawer') {
@@ -912,6 +922,7 @@ export function createKernelVerifier({
 
       w.postMessage({ id: myId, url: item.url, targetDecl: item.decl });
     });
+    return drawerRun;
   }
 
   function setKeyFilter(keys, label = '') {

@@ -736,7 +736,6 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
-          { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
           { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Unbundle Post-Fleet Vacuity Purge (PR 1: 6 Stubs) From Tripartite A-M-B Classical-Mediator BMV & CP-Generator OSSWD Prototypes (PR 2)', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
           { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Time-Boxed W0-W5 Pivot, FiniteGNSBridge Leaf Isolation, Cycle-Free BennettReversibility & Exact-Meta CC0 Cone Firewall', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness, VMA Sharding & Detached Replay', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
@@ -761,6 +760,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
           { kind: 'DR', tag: 'DR-20261225-82A6', title: 'PhysProof Exhibits v2: 13 Curated Interactive AMOLED Exhibits, Topology D Architecture, Pure-CIC_0 Companion Closures & 9-Pillar GUT-PCI Pedagogy (104 Primary Sources)', repo: 'physproof', path: 'docs/research/DR-20261225-82A6_physproof_interactive_exhibits_v2.md' },
           { kind: 'DR', tag: 'YM · PP-0254..0256', title: 'Constructive 4D Yang-Mills Area Law, Gauge-Invariant FMS Higgs, 3D Singer-Gribov Obstruction & Pure-CIC_0 Dual-Wasm Certificates (DR-20261223-49DF)', repo: 'physproof', path: 'docs/research/2026-12-23_constructive_ym_fms_gribov_expedition.md' },
           { kind: 'DR', tag: 'DR-20261223-49DF', title: 'PhysProof 12-Hour Flagship Expedition: 4-Repo Epistemic Audit & Primary Literature Synthesis (97/100)', repo: 'physproof', path: 'docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md' },
@@ -1380,8 +1380,11 @@ export function getRecencyBucket(isoDate, refIso = LATEST_DOC_DATE, living = fal
   const d = diffDaysIso(isoDate, refIso);
   if (d <= 2) return { key: 'latest', label: 'LATEST · LAST 48 HOURS', desc: 'Newest Council rulings, dossiers & launch waves' };
   if (d <= 7) return { key: 'week', label: 'PAST 7 DAYS', desc: 'Recent campaigns, blueprints & empirical receipts' };
-  if (String(isoDate || '').startsWith('2026-12')) return { key: 'dec', label: 'EARLIER IN DEC 2026', desc: 'Foundational December 2026 charters, audits & studies' };
-  return { key: 'earlier', label: 'NOV 2026 & EARLIER', desc: 'Early project strategy & historical provenance' };
+  // 'dec' is the rest of the newest document's month, 'earlier' is everything before that month.
+  const [year, month] = String(refIso).split('-').map(Number);
+  if (String(isoDate || '').startsWith(String(refIso).slice(0, 7))) return { key: 'dec', label: `EARLIER IN ${MONTHS_SHORT[month - 1].toUpperCase()} ${year}`, desc: 'Charters, audits & studies from earlier in the month' };
+  const before = month === 1 ? `DEC ${year - 1}` : `${MONTHS_SHORT[month - 2].toUpperCase()} ${year}`;
+  return { key: 'earlier', label: `${before} & EARLIER`, desc: 'Early project strategy & historical provenance' };
 }
 
 export function sortDocs(list, mode = 'newest') {
@@ -1432,12 +1435,14 @@ const DOC_LOOKUP = new Map();
 const DOC_BY_TAG = new Map();
 const DOC_BY_PATH = new Map();
 const DOC_BY_BASE = new Map();
+const ROOT_DOC_NAMES = new Set(['readme.md', 'changelog.md', 'notice.md']);
 
 for (const item of ALL_DOCS) {
   const pathLow = item.path.toLowerCase();
   const baseLow = (item.path.split('/').pop() || '').toLowerCase();
   DOC_LOOKUP.set(`${item.repo}:${pathLow}`, item);
-  if (baseLow && !DOC_LOOKUP.has(`${item.repo}:${baseLow}`)) {
+  // A bare name of a file that also stands at the root of the repo means that root file: see rootDoc().
+  if (baseLow && !ROOT_DOC_NAMES.has(baseLow) && !DOC_LOOKUP.has(`${item.repo}:${baseLow}`)) {
     DOC_LOOKUP.set(`${item.repo}:${baseLow}`, item);
   }
   if (item.tag && /^(?:CNL|DR)-\d{8}-[A-Z0-9]+$/i.test(item.tag)) {
@@ -1447,6 +1452,7 @@ for (const item of ALL_DOCS) {
   if (baseLow && !DOC_BY_BASE.has(baseLow)) DOC_BY_BASE.set(baseLow, item);
 }
 
+/** The short id of one of the four repos, or '' for a name that is none of them. */
 function normalizeCtxRepo(ctxRepo) {
   const k = String(ctxRepo || 'physproof').trim().toLowerCase();
   if (REPO_SLUG[k]) return k;
@@ -1454,7 +1460,24 @@ function normalizeCtxRepo(ctxRepo) {
   if (k === 'physproof-live') return 'live';
   if (k === 'physproof-forge') return 'forge';
   if (k === 'metal' || k === 'verified-metal') return 'system';
-  return 'physproof';
+  return '';
+}
+
+/** README.md, CHANGELOG.md or NOTICE.md at the root of a repo. The catalog lists only PhysProof's NOTICE.md. */
+function rootDoc(repo, low) {
+  const listed = DOC_LOOKUP.get(`${repo}:${low}`);
+  if (listed) return listed;
+  if (low === 'readme.md') {
+    return { kind: 'INDEX', tag: 'README', title: `${REPO_SLUG[repo]} README`, repo, path: 'README.md' };
+  }
+  if (low === 'changelog.md') {
+    return { kind: 'INDEX', tag: 'CHANGELOG', title: `${REPO_SLUG[repo]} Changelog`, repo, path: 'CHANGELOG.md' };
+  }
+  // physproof-forge has no NOTICE.md of its own.
+  if (low === 'notice.md' && repo !== 'forge') {
+    return { kind: 'TRUST', tag: 'NOTICE.md', title: `${REPO_SLUG[repo]} Notice`, repo, path: 'NOTICE.md' };
+  }
+  return null;
 }
 
 export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
@@ -1465,15 +1488,16 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
   const colonM = /^([a-z0-9_-]+):(.+)$/i.exec(s);
   if (colonM) {
     const r = normalizeCtxRepo(colonM[1]);
+    if (!r) return null;
     const pLow = colonM[2].trim().replace(/^\/+/, '').toLowerCase();
-    const hit = DOC_LOOKUP.get(`${r}:${pLow}`);
+    const hit = DOC_LOOKUP.get(`${r}:${pLow}`) || rootDoc(r, pLow);
     if (hit) return hit;
   }
   const slashRepoM = /^(PhysProof|physproof-system|physproof-live|physproof-forge)\/(.+)$/i.exec(s);
   if (slashRepoM) {
     const r = normalizeCtxRepo(slashRepoM[1]);
     const pLow = slashRepoM[2].trim().replace(/^\/+/, '').toLowerCase();
-    const hit = DOC_LOOKUP.get(`${r}:${pLow}`);
+    const hit = DOC_LOOKUP.get(`${r}:${pLow}`) || rootDoc(r, pLow);
     if (hit) return hit;
   }
 
@@ -1482,19 +1506,13 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
 
   const low = s.toLowerCase();
   const repo = normalizeCtxRepo(ctxRepo);
+  if (!repo) return null;
 
   // Repo-qualified contextual resolution first (fixes TRUST.md & README.md shadowing!)
   if (DOC_LOOKUP.has(`${repo}:${low}`)) return DOC_LOOKUP.get(`${repo}:${low}`);
 
-  if (low === 'readme.md') {
-    return { kind: 'INDEX', tag: 'README', title: `${REPO_SLUG[repo] || 'PhysProof'} README`, repo, path: 'README.md' };
-  }
-  if (low === 'changelog.md') {
-    return { kind: 'INDEX', tag: 'CHANGELOG', title: `${REPO_SLUG[repo] || 'PhysProof'} Changelog`, repo, path: 'CHANGELOG.md' };
-  }
-  if (low === 'notice.md') {
-    return DOC_LOOKUP.get('physproof:notice.md');
-  }
+  const root = rootDoc(repo, low);
+  if (root) return root;
   if (low === 'formalization.yaml') {
     return { kind: 'SPEC', tag: 'YAML', title: 'Corpus Metadata Manifest', repo: 'physproof', path: 'formalization.yaml' };
   }
@@ -1507,10 +1525,12 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
 export function searchDocsCatalog({ q = '', repo = '', kind = '', docType = '', panel = '', sort = '', limit = 50 } = {}) {
   const qTokens = String(q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const rFilter = repo ? normalizeCtxRepo(repo) : '';
-  const kFilter = String(kind || '').trim().toUpperCase();
+  if (repo && !rFilter) return [];
+  // The tools call the index documents 'idx'.
+  const kFilter = String(kind || '').trim().toUpperCase().replace(/^IDX$/, 'INDEX');
   const dtFilter = String(docType || '').trim().toLowerCase();
   const pFilter = String(panel || '').trim().toLowerCase();
-  const maxN = Math.max(1, Math.min(200, Number(limit) || 50));
+  const maxN = Math.max(1, Number(limit) || 50);
 
   const out = [];
   for (const doc of ALL_DOCS) {

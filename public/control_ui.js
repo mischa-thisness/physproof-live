@@ -427,11 +427,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
             const txt = String(e.text || '');
             if (!txt) continue;
             if (t5bStripEl) {
-              const isVerified = txt.includes('KERNEL VERIFIED') && !txt.includes('UNVERIFIED');
-              t5bStripEl.className = isVerified ? 'ctrl-verify-banner c-pure' : 'ctrl-verify-banner c-sorry';
-              t5bStripEl.textContent = isVerified
-                ? `KERNEL VERIFIED · ${txt.slice(0, 140)}`
-                : `UNVERIFIED / CANDIDATE · ${txt.slice(0, 140)}`;
+              // Words in the feed are not a check, whatever they say, so they never turn the banner green
+              t5bStripEl.className = 'ctrl-verify-banner c-sorry';
+              t5bStripEl.textContent = `UNVERIFIED / CANDIDATE · ${txt.slice(0, 140)}`;
             }
           }
         } catch (_) {}
@@ -814,12 +812,12 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
           '. Click anywhere inside the phase portrait to drop a new initial state and compare the verified controller (green) against tampered weights (amber) and an uncontrolled passive system (red).'
         );
       } else {
-        const sysName = sysId === 1 ? 'nonlinear simple pendulum' : '1D harmonic oscillator';
+        const sysName = sysId === 1 ? '1D harmonic oscillator' : 'double-well Duffing oscillator';
         explainerEl.append(
           lead,
           `A Track 5A symplectic geometry benchmark on a ${sysName} inside bare-metal `,
           code,
-          '. Click anywhere inside the phase portrait to launch a new (q, p) state and compare exact-area Störmer-Verlet and Symplectic Euler (bounded shadow Hamiltonian H̃₂) against Explicit Euler blowup and RK4 energy drift.'
+          '. Click anywhere inside the phase portrait to launch a new (q, p) state and compare exact-area Störmer-Verlet (bounded shadow Hamiltonian H̃₂) against Explicit Euler blowup and RK4 energy drift.'
         );
       }
     }
@@ -1488,6 +1486,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
 
   let basinBarWrap = null;
   let lastBasinPct = -1;
+  let lastBasinV = '';
   if (vizKit && t5bStripEl?.parentElement) {
     basinBarWrap = document.createElement('div');
     basinBarWrap.className = 'ctrl-basin-gauge';
@@ -1504,14 +1503,17 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     if (vizKit && basinBarWrap) {
       if (is5B) {
         basinBarWrap.hidden = false;
-        const vCur = Math.max(1e-6, Math.abs(statsView[16]));
+        const vCur = Math.max(1e-6, Math.abs(statsView[12 + 2]));
         // Log-proximity from Ω_0.5 boundary (0.5) down into certified trap V <= 1/64 (0.015625)
         const logHi = Math.log10(0.5);
         const logLo = Math.log10(1 / 64);
         const pct = Math.max(4, Math.min(100, Math.round(((logHi - Math.log10(Math.min(0.5, vCur))) / (logHi - logLo)) * 100)));
-        if (Math.abs(pct - lastBasinPct) >= 2 || force) {
+        const inTrap = vCur <= 1 / 64;
+        // Once V is near or in the trap, pct stays at 100, so V's leading digit decides as well
+        const vKey = `${inTrap}${vCur.toExponential(0)}`;
+        if (Math.abs(pct - lastBasinPct) >= 2 || vKey !== lastBasinV || force) {
           lastBasinPct = pct;
-          const inTrap = vCur <= 1 / 64;
+          lastBasinV = vKey;
           basinBarWrap.replaceChildren(
             vizKit.buildGoalStrip([
               {

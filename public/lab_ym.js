@@ -61,6 +61,7 @@ export const YM_LEAN_CLAIMS = Object.freeze([
 export function creutzRowsFromManifest(manifest, group = 'su2', pair = '2x2') {
   const src = group === 'su3' ? manifest?.su3_4d : manifest?.su2_4d;
   const rows = Array.isArray(src?.beta_scan) ? src.beta_scan : [];
+  const scKey = group === 'su3' ? 'analytic_sigma_sc_log_beta_over_18' : 'analytic_sigma_sc_log_beta_over_4';
   const out = [];
   for (const row of rows) {
     if (!has(row?.beta)) continue;
@@ -73,9 +74,7 @@ export function creutzRowsFromManifest(manifest, group = 'su2', pair = '2x2') {
       err: entry.valid && has(entry.err) ? Number(entry.err) : null,
       w11: has(wl['1x1']?.mean) ? Number(wl['1x1'].mean) : null,
       w22: has(wl['2x2']?.mean) ? Number(wl['2x2'].mean) : null,
-      sigmaSc: has(row.analytic_sigma_sc_log_beta_over_4)
-        ? Number(row.analytic_sigma_sc_log_beta_over_4)
-        : null,
+      sigmaSc: has(row[scKey]) ? Number(row[scKey]) : null,
       sigmaDf: has(row.analytic_sigma_df) ? Number(row.analytic_sigma_df) : null,
       unitarityErr: has(row.max_unitarity_err) ? Number(row.max_unitarity_err) : null,
     });
@@ -146,6 +145,10 @@ export function summarizeYmManifest(manifest) {
     gribovSliceCount: slices.length,
     areaClosureReady: Boolean(area && has(area.raw_bytes) && area.raw_bytes > 0),
     gribovClosureReady: Boolean(gribov && has(gribov.raw_bytes) && gribov.raw_bytes > 0),
+    // Unknown as long as a closure doesn't say whether it uses axioms.
+    cic0Ready: [area, gribov].every((c) => !c || typeof c.zero_axioms === 'boolean') && (area || gribov)
+      ? [area, gribov].filter((c) => c?.zero_axioms).length
+      : null,
     retiredCount: has(manifest.wave1_axioms_retired?.retired_count)
       ? Number(manifest.wave1_axioms_retired.retired_count)
       : null,
@@ -299,7 +302,7 @@ function buildCreutzSvg(rows, group, pair, mutantMode, empiricalMutants) {
   yAxisTitle.textContent = `chi(${pair}) / sigma(beta)`;
   svg.appendChild(yAxisTitle);
 
-  // Strong-coupling analytic curve -log(beta/4) (SU2) when provided in manifest
+  // Strong-coupling analytic curve -log(beta/4) (SU2) or -log(beta/18) (SU3) when provided in manifest
   const scPts = rows.filter((r) => has(r.sigmaSc) && r.sigmaSc <= yMax && r.sigmaSc >= yMin);
   if (scPts.length >= 2) {
     const d = scPts.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.beta).toFixed(1)},${yOf(r.sigmaSc).toFixed(1)}`).join(' ');
@@ -504,7 +507,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   const areaLegend = el('div', 'ym-legend');
   for (const [cls, txt] of [
     ['ym-swatch-mc', 'FP64 Monte Carlo chi(R,T)'],
-    ['ym-swatch-sc', 'Strong-coupling -log(beta/4)'],
+    ['ym-swatch-sc', ''],
     ['ym-swatch-df', 'Durhuus-Frohlich kernel bound (PP-0254)'],
     ['ym-swatch-mut', 'Mutant falsification control'],
   ]) {
@@ -512,6 +515,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     it.append(el('span', `ym-swatch ${cls}`), document.createTextNode(txt));
     areaLegend.appendChild(it);
   }
+  const scLegend = areaLegend.children[1].lastChild;
   areaSvgWrap.append(areaSvgHost, areaLegend);
 
   const areaSide = el('div', 'ym-side');
@@ -544,6 +548,8 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   cArea.append(hArea, areaControls, areaStage, areaTblWrap);
 
   function renderAreaSection() {
+    const scDivisor = activeGroup === 'su3' ? 18 : 4;
+    scLegend.data = `Strong-coupling -log(beta/${scDivisor})`;
     btnSu2.classList.toggle('active', activeGroup === 'su2');
     btnSu3.classList.toggle('active', activeGroup === 'su3');
     btnPair22.classList.toggle('active', activePair === '2x2');
@@ -622,7 +628,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     const tbl = el('table', 'ym-tbl');
     const thead = document.createElement('thead');
     const htr = document.createElement('tr');
-    for (const h of ['beta', 'W(1,1)', 'W(2,2)', `chi(${activePair})`, 'SC -log(b/4)', 'DF sigma(b)', 'max |1-|U||']) {
+    for (const h of ['beta', 'W(1,1)', 'W(2,2)', `chi(${activePair})`, `SC -log(b/${scDivisor})`, 'DF sigma(b)', 'max |1-|U||']) {
       htr.appendChild(el('th', '', h));
     }
     thead.appendChild(htr);
@@ -850,6 +856,8 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     return list.find((c) => c.key === selectedClosureKey) || list[0] || null;
   }
 
+  const axiomsOf = (c) => (c.zero_axioms === true ? '0 axioms' : c.zero_axioms === false ? 'uses axioms' : `${MISSING} axioms`);
+
   function renderCertCards() {
     certGrid.replaceChildren();
     if (!manifestState.ok) {
@@ -871,7 +879,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
       const kbGz = has(c.gz_bytes) ? `${(c.gz_bytes / 1024).toFixed(1)} KiB gz` : MISSING;
       btn.append(
         el('div', 'ym-cert-card-h', `${c.key} · ${c.decl || MISSING}`),
-        el('div', 'ym-cert-card-m', `${kbRaw} (${kbGz}) · ${plain(c.decls_checked)} decls · 0 axioms`),
+        el('div', 'ym-cert-card-m', `${kbRaw} (${kbGz}) · ${plain(c.decls_checked)} decls · ${axiomsOf(c)}`),
         el('div', 'ym-cert-card-m', `kernel.wasm ${fig(c.kernel_wasm_ms, fixed(1, ' ms'))} · noetheron.wasm ${fig(c.noetheron_wasm_ms, fixed(1, ' ms'))} · .mmb ${plain(c.mmb_bytes)} B`)
       );
       btn.addEventListener('click', () => {
@@ -1069,8 +1077,8 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     renderCertCards();
     if (manifestState.ok) {
       const s = summarizeYmManifest(manifestState.data);
-      verifyStatusBadge.className = 'ym-badge is-pass';
-      verifyStatusBadge.textContent = '2 CIC_0 CERTS READY';
+      verifyStatusBadge.className = `ym-badge ${s.cic0Ready === 2 ? 'is-pass' : 'is-warn'}`;
+      verifyStatusBadge.textContent = `${plain(s.cic0Ready)} CIC_0 CERT${s.cic0Ready === 1 ? '' : 'S'} READY`;
       verifyConsole.className = 'ym-console';
       verifyConsole.textContent = [
         `MANIFEST LOADED : ${manifestState.url} (schema=${s.schema || MISSING}, pool=${s.pool || MISSING}, accel=${s.accelerator || MISSING})`,

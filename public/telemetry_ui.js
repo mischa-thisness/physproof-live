@@ -173,6 +173,12 @@ export function createTelemetryUi(ctx) {
   let firstTelTs = 0;
   let firstTelSeq = 0;
   let earliestTelSeqLoaded = 0;
+  let latestTelSeqLoaded = 0;
+  // Events missed while the view was away: loaded up to telGapAfterSeq, and again from telGapEndSeq on. 0 = no gap.
+  let telGapAfterSeq = 0;
+  let telGapEndSeq = 0;
+  let telGapRun = 0;
+  let telSessionOffset = 0; // how many of the most recent sessions are loaded without a hole
   let telLogStore = null;
   let telLogLoading = false;
   let uiWasmExp = null;
@@ -204,6 +210,8 @@ export function createTelemetryUi(ctx) {
   let archiveLoaded = false;
   let lastTelSnapshot = null;
   let agentsPopLoaded = false;
+  let inspectedSid = null;
+  const openBreakouts = new Set(); // opened in the inspector, which is drawn again with every visitor event
   const telFreshAt = new Map();
   const sessionFreshAt = new Map();
   const SESS_OVERSCAN = 6;
@@ -534,6 +542,7 @@ export function createTelemetryUi(ctx) {
     if (!ev) return false;
     const seq = Number(ev.seq) || 0;
     if (seq > 0 && (earliestTelSeqLoaded === 0 || seq < earliestTelSeqLoaded)) earliestTelSeqLoaded = seq;
+    if (seq > latestTelSeqLoaded) latestTelSeqLoaded = seq;
     if (ev.ts > 0 && (firstTelTs === 0 || ev.ts < firstTelTs)) firstTelTs = ev.ts;
     const searchStr = telEventSearchText(ev, seq);
     if (telLogStore) {
@@ -554,6 +563,7 @@ export function createTelemetryUi(ctx) {
         if (!ev) continue;
         const seq = Number(ev.seq) || 0;
         if (seq > 0 && (earliestTelSeqLoaded === 0 || seq < earliestTelSeqLoaded)) earliestTelSeqLoaded = seq;
+        if (seq > latestTelSeqLoaded) latestTelSeqLoaded = seq;
         if (ev.ts > 0 && (firstTelTs === 0 || ev.ts < firstTelTs)) firstTelTs = ev.ts;
         items.push({
           seq,
@@ -614,14 +624,15 @@ export function createTelemetryUi(ctx) {
       try {
         await ensureTelLogStore();
         if (needSessions) {
-          let sOffset = sessionsMap.size;
           while (ctx.getCurrentMode() === 'telemetry' && !signal.aborted) {
-            const r = await fetch(`/?log=sessions&limit=500&offset=${sOffset}`, { signal });
+            const offset = telSessionOffset;
+            const r = await fetch(`/?log=sessions&limit=500&offset=${offset}`, { signal });
             if (!r.ok) break;
             const page = await r.json();
             if (!Array.isArray(page.sessions)) break;
             for (const s of page.sessions) sessionsMap.set(s.sid, s);
-            sOffset += page.sessions.length;
+            if (telSessionOffset !== offset) continue; // a new snapshot came in between and starts the list again
+            telSessionOffset += page.sessions.length;
             if (!page.has_more || !page.sessions.length) {
               telSessionsHydrated = true;
               telHasMoreSessions = false;
@@ -677,6 +688,28 @@ export function createTelemetryUi(ctx) {
     })();
     telHydratePromise = run;
     return run;
+  }
+
+  // Loads the events between the newest one that was loaded before the view was away and the snapshot after it.
+  async function fillTelEventGap() {
+    const run = ++telGapRun; // a newer snapshot replaces the run before it, which may hang on a lost connection
+    try {
+      await ensureTelLogStore();
+      while (run === telGapRun && telGapAfterSeq > 0 && ctx.getCurrentMode() === 'telemetry') {
+        const cursor = telGapAfterSeq;
+        const r = await fetch(`/?log=telemetry&after_seq=${cursor}&limit=1000`);
+        if (!r.ok) break;
+        const page = await r.json();
+        if (run !== telGapRun || !Array.isArray(page.events)) break;
+        let last = cursor;
+        for (const e of page.events) last = Math.max(last, Number(e?.seq) || 0);
+        if (ingestTelBatch(page.events) > 0) scheduleTelEventsRender();
+        telGapAfterSeq = page.has_more_after && last > cursor && last + 1 < telGapEndSeq ? last : 0;
+        if (telGapAfterSeq > 0) await new Promise((res) => setTimeout(res, 16));
+      }
+    } catch (_) {
+      // telGapAfterSeq stays, so the next snapshot continues from there.
+    }
   }
 
   function calcHistEdges(vals, edges, positiveOnly = true) {
@@ -1805,6 +1838,10 @@ export function createTelemetryUi(ctx) {
 
   function renderInspector(session) {
     if (!session) return;
+    if (session.sid !== inspectedSid) {
+      inspectedSid = session.sid;
+      openBreakouts.clear();
+    }
     inspSidEl.textContent = `sid:${session.sid} (${plain(session.event_count)} ev)`;
     const c = session.detail?.client || {};
     const e = session.detail?.edge || {};
@@ -1976,7 +2013,8 @@ export function createTelemetryUi(ctx) {
             chip.textContent = `${cnt}/${lastCohortAgg.total} · ${pct}%`;
             breakoutEl = document.createElement('div');
             breakoutEl.className = 'insp-agg-breakout';
-            breakoutEl.hidden = true;
+            breakoutEl.hidden = !openBreakouts.has(k);
+            chip.classList.toggle('is-open', !breakoutEl.hidden);
             for (const [bLbl, bCnt] of bucket.pairs.slice(0, 8)) {
               const br = document.createElement('div');
               br.className = `insp-agg-row${bLbl === aggSpec.key ? ' is-self' : ''}`;
@@ -1987,6 +2025,8 @@ export function createTelemetryUi(ctx) {
             }
             chip.addEventListener('click', () => {
               breakoutEl.hidden = !breakoutEl.hidden;
+              if (breakoutEl.hidden) openBreakouts.delete(k);
+              else openBreakouts.add(k);
               chip.classList.toggle('is-open', !breakoutEl.hidden);
             });
             ev.appendChild(chip);
@@ -2143,7 +2183,11 @@ export function createTelemetryUi(ctx) {
           agent_breakdowns: msg.agent_breakdowns || null,
           bot_breakdowns: msg.bot_breakdowns || null,
         };
-        for (const s of msg.sessions || []) sessionsMap.set(s.sid, s);
+        const snapSessions = msg.sessions || [];
+        // The first page may end before the sessions that were loaded earlier, unless one of them is in it unchanged.
+        const joins = snapSessions.some((s) => sessionsMap.get(s.sid)?.last_seen === s.last_seen);
+        telSessionOffset = joins ? Math.max(telSessionOffset, snapSessions.length) : snapSessions.length;
+        for (const s of snapSessions) sessionsMap.set(s.sid, s);
         for (const s of msg.recent_agents || []) sessionsMap.set(s.sid, s);
         if (msg.totals?.first_event_ts) firstTelTs = msg.totals.first_event_ts;
         if (msg.totals?.first_event_seq) firstTelSeq = msg.totals.first_event_seq;
@@ -2152,7 +2196,14 @@ export function createTelemetryUi(ctx) {
         telSessionsHydrated = !telHasMoreSessions;
         telHydratedAll = msg.has_more_events === false;
         const snapEvents = Array.isArray(msg.events) ? msg.events : [];
+        const newestBefore = latestTelSeqLoaded;
+        const snapFirstSeq = snapEvents.reduce((min, e) => (Number(e?.seq) > 0 ? Math.min(min, Number(e.seq)) : min), Infinity);
         ingestTelBatch(snapEvents);
+        if (newestBefore > 0 && Number.isFinite(snapFirstSeq) && snapFirstSeq > newestBefore + 1) {
+          telGapEndSeq = snapFirstSeq;
+          if (telGapAfterSeq <= 0) telGapAfterSeq = newestBefore;
+        }
+        fillTelEventGap();
         if (!telDidInitialGlow && snapEvents.length) {
           telDidInitialGlow = true;
           stampFreshBatch(telFreshAt, snapEvents, (e) => (Number(e?.seq) > 0 ? Number(e.seq) : null), true);
@@ -2325,7 +2376,7 @@ export function createTelemetryUi(ctx) {
       telArchiveStatsEl.replaceChildren(frag);
     } catch (_) {
       archiveLoaded = false;
-      telArchiveStatsEl.textContent = 'Forever append-only DO SQLite + immutable R2 CRC32 NDJSON archive active. Click EVENTS NDJSON, SESSIONS NDJSON, or R2 ARCHIVE above to inspect or download.';
+      telArchiveStatsEl.textContent = 'The archive summary could not be loaded. Click EVENTS NDJSON, SESSIONS NDJSON, or R2 ARCHIVE above to inspect or download.';
     }
   }
 
@@ -2343,11 +2394,11 @@ export function createTelemetryUi(ctx) {
       ['ui.wasm', 'Lazy (UI)', '6-tier modular frames solver, command palette ranker & E4 heralding'],
       ['log.wasm', 'Lazy (Live/Tel)', 'Zero-alloc forever log FTS, noise folding & quantile/sparkline math'],
       ['graph.wasm', 'Lazy (#graph)', 'O(V+E) 5-layout DAG solver, blast cone BFS & spatial picking'],
-      ['riscv.wasm', 'Lazy (#os)', 'Cycle-accurate RV64GC + 8-PMP + Sv39 MMU emulator'],
+      ['riscv.wasm', 'Lazy (#os)', 'RV64IM + 8-PMP + Sv39 MMU emulator'],
       ['soc.wasm', 'Lazy (#soc)', '4-phase RTL simulator, Vault CE firewall & Landauer CSRs'],
       ['stage0_lrat.wasm', 'Lazy (#soc)', 'Zero-dep RUP+Delete LRAT SAT proof checker matching pure-CIC0 Lrat0'],
-      ['metal-smt.wasm', 'Lazy (#soc)', 'QF_BV CDCL bit-vector solver & stage0-lrat-check VMP1 enclave prover'],
-      ['metal-trace.wasm', 'Lazy (#soc)', 'Trace2FSM .vmt -> .hcd bare-metal hardware FSM trace verifier'],
+      ['metal-smt.wasm', 'Lazy (#soc)', 'QF_BV CDCL bit-vector solver & stage0-lrat-check on built-in example limits'],
+      ['metal-trace.wasm', 'Lazy (#soc)', 'Trace2FSM rules on a scripted .vmt trace, not one from hardware'],
       ['noetheron.wasm', 'Lazy (#soc)', 'Noetheron .bdag/.edag structural proof-DAG validator & mutant gate'],
       ['control.wasm', 'Lazy (#control)', 'Q4.11 ReLU MLP ZOH & symplectic integrators'],
       ['tips.wasm', 'Lazy (Hover)', globalThis.__pplTipsCount ? `${fmtNum(globalThis.__pplTipsCount)}-entry dual-layer technical + intuitive rollover catalog` : 'Dual-layer technical + intuitive rollover catalog'],

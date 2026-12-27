@@ -17,6 +17,9 @@ const size = (mb) => fig(mb, (n) => (n >= 1024 ? `${(n / 1024).toFixed(2)} GB` :
 const totalRunsOf = (build) => (build?.total_runs > 0 ? Math.max(build.total_runs, build.recent_runs?.length ?? 0) : undefined);
 const duration = (ms) => (ms > 0 ? (ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${Math.round(ms)}ms`) : MISSING);
 
+/** Whether a line of the compiler reports an error. A count of zero, as in "3 passed; 0 failed", does not. */
+export const isErrorLine = (txt) => /\berror\b|failed|timeout/i.test(txt.replace(/(?<![\d.,])0 (failed|errors?|timeouts?)\b/gi, ''));
+
 export function createBuildTelemetryDeck(d) {
   const {
     ctx,
@@ -487,7 +490,8 @@ export function createBuildTelemetryDeck(d) {
     }
     const nowMs = performance.now();
     if (!fromHistorySelect) {
-      for (const { m } of decorated) {
+      // Every module, also those that the filter hides, or they would glow as new once it is off
+      for (const m of rawMods) {
         const mk = `${runKey}:${m.module}`;
         const sig = `${m.status}:${m.elapsed_ms || 0}:${m.ts || m.id || 0}`;
         const prevSig = seenBuildModKeys.get(mk);
@@ -684,6 +688,20 @@ export function createBuildTelemetryDeck(d) {
       bindTelScrub(buildSparkCpuEl, cpuSeriesList, 100, '100%', spCpuValEl, cpuTxt, scrubText((s) => `CPU ${fig(s.cpu_pct, fixed(1, '%'))} · load ${fig(s.load1, fixed(2))}`));
       bindTelScrub(buildSparkRamEl, ramSeriesList, ram.cap, ramTop, spRamValEl, ramTxt, scrubText((s) => `RAM ${fig(s.ram_used_gb, fixed(2))}/${fig(ram.cap, fixed(1))} GB`));
       bindTelScrub(buildSparkIoEl, ioSeriesList, 0, ioTop, spIoValEl, ioTxt, scrubText((s) => `disk ${fig(diskRate(s), fixed(1))} · net ${fig(netRate(s), fixed(1))} MB/s`));
+    } else {
+      // A run without samples must not keep the charts and figures of the run shown before it
+      for (const [canvas, valEl, axisEl] of [
+        [buildSparkCpuEl, spCpuValEl, spCpuAxisEl],
+        [buildSparkRamEl, spRamValEl, spRamAxisEl],
+        [buildSparkIoEl, spIoValEl, spIoAxisEl],
+      ]) {
+        if (canvas) canvas._telScrub = null;
+        drawSparkline(canvas, [], 0);
+        valEl.textContent = MISSING;
+        valEl.title = '';
+        renderSparkTimeAxis(axisEl, null);
+        if (axisEl) delete axisEl.dataset.tipLive;
+      }
     }
 
     if (buildAnalyticsStripEl) {
@@ -1616,7 +1634,7 @@ export function createBuildTelemetryDeck(d) {
         tsEl.textContent = ev.ts ? fmtLiveClockOnly(ev.ts) : '—';
         const tag = document.createElement('span');
         const txt = String(ev.text || '').replace(/\s+/g, ' ').trim();
-        const isErr = /\berror\b|failed|timeout/i.test(txt);
+        const isErr = isErrorLine(txt);
         const isBuilt = /\bBuilt\b|✓|verified/i.test(txt);
         tag.className = isErr ? 'btr-tag c-ax' : isBuilt ? 'btr-tag c-pure' : 'btr-tag c-live';
         tag.textContent = isErr ? 'ERR' : isBuilt ? 'BUILT' : (ev.kind || 'LEAN').toUpperCase().slice(0, 5);
@@ -1862,8 +1880,8 @@ export function createBuildTelemetryDeck(d) {
     invalidateStackSig() {
       lastBuildStackRenderSig = '';
     },
-    setFetchError(runId) {
-      if (buildRunBadgeEl) buildRunBadgeEl.textContent = `${runId} · FETCH ERR (offline?)`;
+    setFetchError(runId, why = 'offline?') {
+      if (buildRunBadgeEl) buildRunBadgeEl.textContent = `${runId} · FETCH ERR (${why})`;
     },
   };
 }

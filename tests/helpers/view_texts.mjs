@@ -46,7 +46,8 @@ export const numbersOf = (line) =>
   figuresOf(line)
     .map((figure) => Math.abs(Number(figure.replaceAll(',', '').replace('−', '-'))))
     .filter(Number.isFinite);
-const wordingOf = (line) => line.replace(FIGURE, '#');
+// The place keeps its digits: `#core-1` and `#core-2` are two elements.
+const wordingOf = (line) => `${placeOf(line)} | ${textOf(line).replace(FIGURE, '#')}`;
 
 /**
  * The lines with a figure that the reference does not show at the same place: in a line with the same wording or, if

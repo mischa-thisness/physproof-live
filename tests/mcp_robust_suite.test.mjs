@@ -251,7 +251,8 @@ test('physproof_live_feed: atomic lab snapshot, server-side filters, room="all" 
   assert.equal(allSc.room, 'all');
   assert.equal(allSc.rooms.length, 6);
   assert.equal(allSc.events.length, 4); // 1 main + 1 lean-os + 2 lab
-  assert.ok(allSc.events[0].ts <= allSc.events[allSc.events.length - 1].ts, 'merged events must be timestamp-sorted');
+  const times = allSc.events.map((ev) => ev.ts);
+  assert.deepEqual(times, times.toSorted((a, b) => a - b), 'merged events must be timestamp-sorted');
 
   // 4. Invalid room returns isError=true instead of silent fallback
   const { json: badRoom } = await mcpPost(env, {

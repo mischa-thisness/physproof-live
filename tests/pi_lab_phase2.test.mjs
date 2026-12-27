@@ -14,7 +14,7 @@ function countBarrierSpikes(N) {
   return c;
 }
 
-test('Phase 2 #lab/pi: ui.wasm::pi_counter_barrier_run matches HypothesisABarrier.lean verbatim (< 12 KB ui.wasm)', async () => {
+test('Phase 2 #lab/pi: ui.wasm::pi_counter_barrier_run matches HypothesisABarrier.lean verbatim (ui.wasm < 16,384 B)', async () => {
   const { runCounterBarrierVisualizer } = await import('../public/lab_pi.js');
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
   assert.ok(uiBytes.length < 16384, `public/ui.wasm ${uiBytes.length} B must stay < 16384 B`);

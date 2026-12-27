@@ -391,7 +391,7 @@ fn resolve_rv_pmp(raw: &[u8], flags: u32) -> u32 {
 
         let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(body_ptr, DYN_BODY_CAP));
         if is_off {
-            bw.push_str("Disabled Physical Memory Protection slot (A=OFF); matches no physical address range. Hardware evaluates entries lowest-index first (pmp0 before pmp7).\x1eAn unlatched padlock sitting idle on the memory firewall: right now it imposes no rule, so access falls through to active lower-numbered walls.");
+            bw.push_str("Disabled Physical Memory Protection slot (A=OFF); matches no physical address range. Hardware evaluates entries lowest-index first (pmp0 before pmp7).\x1eAn unlatched padlock sitting idle on the memory firewall: right now it imposes no rule, so the check moves on to the active higher-numbered entries.");
         } else {
             bw.push_str("Enforces hardware R/W/X permissions on this physical address window on the CPU bus before any fetch, load, or store completes. ");
             bw.push_str(if locked {
@@ -578,6 +578,29 @@ const BADGE_RULES: &[u8] = pack_rules![
     ("P", "SILICON \u{00B7}", "SILICON_LINK"),
 ];
 
+/// Whether every sorry count in the badge is zero and every axiom count is zero or counts standard axioms only.
+fn is_clean_audit(norm: &[u8]) -> bool {
+    let is_none = |t: &[u8]| bytes_eq(t, b"0") || bytes_eq(t, b"NO") || bytes_eq(t, b"ZERO");
+    let (mut before, mut prev): (&[u8], &[u8]) = (b"", b"");
+    let mut at = 0usize;
+    while at < norm.len() {
+        let end = find_byte_simd(norm, at, b' ').min(norm.len());
+        let tok = &norm[at..end];
+        let dirty = if starts_with(tok, b"SORRY") {
+            !is_none(prev)
+        } else if starts_with(tok, b"AX") {
+            !(is_none(prev) || bytes_eq(prev, b"STD") || (bytes_eq(prev, b"CUSTOM") && is_none(before)))
+        } else {
+            false
+        };
+        if dirty { return false; }
+        before = prev;
+        prev = tok;
+        at = end + 1;
+    }
+    true
+}
+
 fn resolve_badge(norm: &[u8], flags: u32) -> u32 {
     if flags == 1 {
         if bytes_eq(norm, b"PROVED") {
@@ -590,13 +613,39 @@ fn resolve_badge(norm: &[u8], flags: u32) -> u32 {
     if is_pp_tag(norm) {
         return find_exact(KIND_KEY, b"row.badge.pp");
     }
+    // The metal panel uses E0 and E1 for something else than the empirical tiers.
+    if (starts_with(norm, b"E0 ") || starts_with(norm, b"E1 ")) && contains(norm, b"TCB") {
+        return if contains(norm, b"NON-TCB") {
+            set_dyn_str(
+                "Metal Stratum E0 \u{00B7} Outside the Trusted Base",
+                "METAL STRATUM",
+                "Quarantined prototype code in metal/experimental. It is not part of the trusted computing base and has no hardware isolation yet.\x1eAn experiment kept apart from the trusted code: no security claim rests on it. This E0 is not an empirical tier.",
+                TONE_SORRY,
+            )
+        } else {
+            set_dyn_str(
+                "Metal Stratum E1 \u{00B7} Trusted Computing Base",
+                "METAL STRATUM",
+                "Code in metal/tcb, the trusted computing base of the metal stack: the proof checkers and the RV64GC monitor, which uses hardware Physical Memory Protection.\x1eThis is code you have to trust, because the guarantees of the metal stack rest on it. This E1 is not an empirical tier.",
+                TONE_PURE,
+            )
+        };
+    }
     if (norm.len() >= 3 && norm[0] == b'E' && norm[1] >= b'0' && norm[1] <= b'4' && norm[2] == b' ')
         || contains(norm, b"CANDIDATE BRIDGE")
     {
         return resolve_eb_cell(norm, 1);
     }
     if contains(norm, b"SORRY") && contains(norm, b"AX") {
-        return find_exact(KIND_BADGE, b"AXIOM_AUDIT");
+        if is_clean_audit(norm) {
+            return find_exact(KIND_BADGE, b"AXIOM_AUDIT");
+        }
+        return set_dyn_str(
+            "Axiom & Proof Completeness Audit",
+            "READ THE COUNTS",
+            "Counts the unfinished steps (sorry) and the axioms this proof rests on. It is complete only with zero sorry and with no axioms beyond Lean\u{2019}s standard ones (propext, Classical.choice, Quot.sound), which the badge marks as std. A dash means that the value was not recorded.\x1eThis badge is not a clean result: it reports an open step, an extra axiom or a missing value.",
+            TONE_SORRY,
+        );
     }
     if starts_with(norm, b"E3.5") {
         return find_exact(KIND_KEY, b"graph.badge_e35");

@@ -83,6 +83,16 @@ const fmtSigned = (v, digits = 4) => fig(v, (n) => `${n >= 0 ? '+' : ''}${n.toFi
 const prefersReducedMotion = () => Boolean(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
 const isMobileGuard = () => Boolean(typeof window !== 'undefined' && window.matchMedia?.('(max-width: 767px)')?.matches);
 
+// The pipeline stage that each RTL mutant breaks, by its number in /exhibits.json: 1 fetch and decode,
+// 2 ALU and MAC, 3 vault and PMP. Read off the flaw that each mutant file describes.
+const RTL_FAULT_STAGE = Object.freeze({
+  '01': 3, '02': 3, '03': 3, '04': 3, '05': 2, '06': 1, '07': 3, '08': 3,
+  '09': 1, 10: 2, 11: 2, 12: 2, 13: 2, 14: 2, 15: 2,
+});
+
+/** Returns the faulty stage of an RTL mutant (1 to 3), or null if it isn't known. */
+export const rtlFaultStage = (mutant) => RTL_FAULT_STAGE[mutant?.num] ?? null;
+
 export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKernelDrawer, switchView, onSlugChange } = {}) {
   const pop = host;
   let payload = null;
@@ -549,10 +559,12 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
           el('span', cur?.killed_by_lean ? 'pill c-pure' : 'pill', cur ? (cur.killed_by_lean ? 'REJECTED BY KERNEL' : 'NO VERDICT') : MISSING)
         );
         const pipe = el('div', 'exh-pipe-row');
+        const faultStage = rtlFaultStage(cur);
+        const stage = (n, k, fault) => [k, faultStage === null ? 'NOT RECORDED' : faultStage === n ? fault : 'NOMINAL', faultStage === n];
         const stages = [
-          ['1 · FETCH / DEC', cur?.title?.toLowerCase().includes('custom0') ? 'CUSTOM0 TRAP' : 'OK (RV64)', cur?.title?.toLowerCase().includes('custom0')],
-          ['2 · ALU / MAC', /mac|mul|q411|sat|round|split/i.test(cur?.title || '') ? 'FAULT INJECTED' : 'NOMINAL', /mac|mul|q411|sat|round|split/i.test(cur?.title || '')],
-          ['3 · VAULT / PMP', /pmp|vault|sv39|mmode|lock|read/i.test(cur?.title || '') ? 'ISOLATION BREACH' : 'NOMINAL', /pmp|vault|sv39|mmode|lock|read/i.test(cur?.title || '')],
+          stage(1, '1 · FETCH / DEC', 'FAULT INJECTED'),
+          stage(2, '2 · ALU / MAC', 'FAULT INJECTED'),
+          stage(3, '3 · VAULT / PMP', 'ISOLATION BREACH'),
           ['4 · LEAN GATE', cur?.killed_by_lean ? 'REJECTED' : 'NO VERDICT', false],
         ];
         for (const [k, v, isFault] of stages) {
@@ -1393,6 +1405,8 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
           stop3d = startBoundedAnim((f, instant) => {
             if (instant || f > 240) {
               drawOct(angle);
+              playing3d = false;
+              playBtn.textContent = 'PLAY ROTATION';
               return false; // settles cleanly to 0 Hz after full orbit
             }
             angle += 0.025;
@@ -1429,7 +1443,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
 
     const banner = el('div', 'exh-banner');
     banner.append(
-      el('p', 'exh-banner-lead', `Exact bit-weight telescoping proves ${d.identity_formula || MISSING}. Shrink scratchpad capacity S below the write trace and overwriting forces irreversible bit erasures and Landauer heat.`),
+      el('p', 'exh-banner-lead', `Exact bit-weight telescoping proves ${d.identity_formula || MISSING}. The sliders show the worst case, in which every write flips all ${plain(d.word_bits)} bits of its word: past the capacity S, that forces irreversible bit erasures and Landauer heat.`),
       el('span', 'pill c-live', d.lower_bound_formula || MISSING)
     );
 
@@ -1454,13 +1468,15 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const update = () => {
       const hasData = has(d.word_bits, d.default_temp_k);
       const capacityBits = wordsS * wBits;
-      // Full-word toggle budget per write epoch (average half-word = 32 bit toggles + worst-case 64)
+      // Worst case, not a bound for every trace: each write flips all bits of its word.
       const toggles = epochsT * wBits;
       const minErasures = Math.max(0, Math.ceil((toggles - capacityBits) / 2));
+      // What traceWordChanges_telescoping gives when each write changes one word and nothing more is known.
+      const provedFloor = Math.max(0, Math.ceil((epochsT - capacityBits) / 2));
       const heat = computeLandauerHeat(minErasures, tempK);
       sLbl.textContent = hasData ? `Scratchpad S = ${wordsS} words (${capacityBits} bits)` : 'Scratchpad S';
-      tLbl.textContent = hasData ? `Write trace T = ${epochsT} epochs (${toggles} bit toggles)` : 'Write trace T';
-      wallPill.textContent = !hasData ? MISSING : minErasures > 0 ? `FORCED ERASURES ≥ ${minErasures}` : 'FITS IN SCRATCHPAD (0 FORCED)';
+      tLbl.textContent = hasData ? `Write trace T = ${epochsT} epochs (at most ${toggles} bit toggles)` : 'Write trace T';
+      wallPill.textContent = !hasData ? MISSING : minErasures > 0 ? `WORST CASE: ERASURES ≥ ${minErasures}` : 'FITS IN SCRATCHPAD (0 FORCED)';
       wallPill.className = `pill ${!hasData ? '' : minErasures > 0 ? 'c-sorry' : 'c-pure'}`.trim();
 
       const ctx = canvas.getContext('2d');
@@ -1484,13 +1500,14 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         }
         ctx.font = '600 11px "Google Sans Code", monospace';
         ctx.fillStyle = '#cbd5e1';
-        ctx.fillText(`Bit toggles (${toggles}) − Capacity S·w (${capacityBits}) ⇒ 2·Erasures ≥ ${Math.max(0, toggles - capacityBits)}`, 20, 114);
+        ctx.fillText(`Worst case: bit toggles (${toggles}) − Capacity S·w (${capacityBits}) ⇒ 2·Erasures ≥ ${Math.max(0, toggles - capacityBits)}`, 20, 114);
       }
 
       fillKv(kv, [
         ['SCRATCHPAD CAPACITY', hasData ? `${capacityBits} bits` : MISSING, 'c-live', `${wordsS} × ${plain(d.word_bits)}-bit words`],
-        ['FORCED ERASURE FLOOR', hasData ? `≥ ${minErasures} bits` : MISSING, minErasures > 0 ? 'c-sorry' : 'c-pure', 'from traceWordChanges_telescoping'],
-        ['MIN LANDAUER HEAT', hasData ? `${heat.totalZj.toFixed(3)} zJ` : MISSING, 'c-pure', `at T = ${plain(d.default_temp_k)} K`],
+        ['WORST-CASE ERASURES', hasData ? `≥ ${minErasures} bits` : MISSING, minErasures > 0 ? 'c-sorry' : '', `if every write flips all ${plain(d.word_bits)} bits`],
+        ['PROVED FLOOR', hasData ? `≥ ${provedFloor} bits` : MISSING, 'c-pure', 'traceWordChanges_telescoping, one word per write'],
+        ['WORST-CASE LANDAUER HEAT', hasData ? `≥ ${heat.totalZj.toFixed(3)} zJ` : MISSING, '', `at T = ${plain(d.default_temp_k)} K`],
         ['CIC_0 CLOSURE SIZE', `${fig(d.cell_probe_gz_bytes)} B gz`, 'c-live', `MDL bridge ${fig(d.mdl_gz_bytes)} B gz`],
       ]);
     };
@@ -1762,19 +1779,19 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     // Layer A: Interactive 2D Lyapunov perturbation pad
     const ctrlSec = el('div', 'exh-sec');
     const ctrlHdr = el('div', 'exh-sec-hdr');
-    const ctrlPill = el('span', 'pill c-pure', '');
+    const ctrlPill = el('span', 'pill', '');
     ctrlHdr.append(el('span', '', 'LAYER A · CLICK INSIDE THE LYAPUNOV ELLIPSE TO DROP A PERTURBED STATE'), ctrlPill);
 
     const ctrlModes = el('div', 'exh-chip-row');
-    const canvas = makeCanvas(640, 168, 'exh-canvas exh-canvas-click', 'Interactive Q4.11 Lyapunov sublevel set and trajectory drop pad');
+    const canvas = makeCanvas(640, 168, 'exh-canvas exh-canvas-click', 'Interactive sketch of a Lyapunov sublevel set and a trajectory, not a simulation of the controller');
 
     let stopTraj = () => {};
     const runDrop = () => {
       stopTraj();
       ctrlModes.textContent = '';
       for (const [mid, mlbl] of [
-        ['crown', `ACTIVE Q4.11 CROWN (ρ=${d.rho_label || '31/32'})`],
-        ['u0', 'DEAD-STICK u = 0 (UNSTABLE)'],
+        ['crown', 'ACTIVE Q4.11 CROWN (SKETCH)'],
+        ['u0', 'DEAD-STICK u = 0 (SKETCH)'],
         ['tamper', '1-LSB BIAS TAMPER (SKETCH)'],
       ]) {
         const b = mkButton(`exh-chip${ctrlMode === mid ? ' is-active' : ''}`, mlbl, () => { ctrlMode = mid; runDrop(); });
@@ -1794,8 +1811,8 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
           pts.push([x * 1.03 + 0.14 * v + 0.03, v * 1.03 - 0.18 * x + 0.02]);
         }
       }
-      ctrlPill.textContent = ctrlMode === 'crown' ? 'V(x\') <= (31/32) V(x) CONTRACTING' : ctrlMode === 'u0' ? 'DRAWING: NO CONTROL' : 'DRAWING: TAMPERED CONTROLLER';
-      ctrlPill.className = `pill ${ctrlMode === 'crown' ? 'c-pure' : 'c-sorry'}`;
+      ctrlPill.textContent = ctrlMode === 'crown' ? 'DRAWING: ACTIVE CONTROLLER' : ctrlMode === 'u0' ? 'DRAWING: NO CONTROL' : 'DRAWING: TAMPERED CONTROLLER';
+      ctrlPill.className = 'pill';
 
       const drawStep = (k) => {
         const ctx = canvas.getContext('2d');
@@ -2002,7 +2019,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         ['PROXY countProxy(x)', hasS ? `+${proxy.toFixed(2)}` : MISSING, 'c-live', 'monotonically rising'],
         ['TRUE regimeValue(x)', hasS ? `${val >= 0 ? '+' : ''}${val.toFixed(2)}` : MISSING, val >= 0 ? 'c-pure' : 'c-sorry', 'peaks at x = 1.00'],
         ['PROTECTED SORRYS', `${plain(d.permanent_sorry_modules)} modules`, 'c-live', 'PermanentSorryRegistry.lean'],
-        ['GATE-0 MUTANTS', `${plain(d.guard_mutants_defined)} / ${plain(d.guard_mutants_defined)}`, 'c-pure', 'guards/guard_mutation.py'],
+        ['GATE-0 MUTANTS', `${plain(d.guard_mutants_defined)} defined`, 'c-live', 'guards/guard_mutation.py'],
       ]);
     };
     sl.addEventListener('input', () => { pressureX = Number(sl.value); updateGh(); });
@@ -2012,7 +2029,9 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     // 6-Exploit Adversarial Console
     const expSec = el('div', 'exh-sec');
     const expHdr = el('div', 'exh-sec-hdr');
-    expHdr.append(el('span', '', `${plain(exploits.length)}-EXPLOIT ATTACK CONSOLE (CLICK ANY ATTACK TO FIRE IT AGAINST THE FIREWALL)`), el('span', exploits.length ? 'pill c-pure' : 'pill', exploits.length ? 'ALL GATES GUARDED' : 'NO VERDICT'));
+    const notRejected = exploits.filter((ep) => ep.outcome !== 'REJECTED').length;
+    const allRejected = exploits.length > 0 && notRejected === 0;
+    expHdr.append(el('span', '', `${plain(exploits.length)}-EXPLOIT ATTACK CONSOLE (CLICK ANY ATTACK TO FIRE IT AGAINST THE FIREWALL)`), el('span', allRejected ? 'pill c-pure' : exploits.length ? 'pill c-ax' : 'pill', allRejected ? 'ALL GATES GUARDED' : exploits.length ? `${notRejected} NOT REJECTED` : 'NO VERDICT'));
     const expGrid = el('div', 'exh-exploit-grid');
     const expDetail = el('div', 'exh-record-card');
 
@@ -2106,7 +2125,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     ensureExhibitsCss(assetUrl);
     pop.classList.add('exh-panel');
     activeSlug = resolveSlug(slug);
-    render();
+    if (!payload) render(); // the loading note; the exhibit itself is drawn once, below
     try {
       await ensureLoaded();
       const matched = activeSlug

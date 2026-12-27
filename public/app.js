@@ -55,7 +55,7 @@ const PRESET_HEADERS = {
   wide: [
     H_MOD, H_LOC, H_THMD, H_THMP, H_DEP, H_IO, H_BLAST, H_STAT,
     { label: 'TRUST', sort: 5, cls: 'c-w', tip: TIP_TRUST },
-    { label: 'SCOPE', sort: 11, cls: 'c-w', tip: TIP_SCOPE },
+    { label: 'SCOPE', sort: -1, cls: 'c-w', tip: TIP_SCOPE },
     { label: 'CHURN', sort: 10, num: true, cls: 'c-w', tip: TIP_CHURN },
     { label: 'FLAGS', sort: 11, cls: 'c-w', tip: TIP_FLAGS },
     { label: 'AGE', sort: 4, num: true, cls: 'c-w', tip: 'Days since last Git commit touching this module' },
@@ -66,7 +66,7 @@ const PRESET_HEADERS = {
   audit: [
     H_MOD, H_THMP, H_DEP, H_BLAST,
     { label: 'TRUST', sort: 5, tip: TIP_TRUST },
-    { label: 'SCOPE', sort: 11, tip: TIP_SCOPE },
+    { label: 'SCOPE', sort: -1, tip: TIP_SCOPE },
     { label: 'CHURN', sort: 10, num: true, tip: TIP_CHURN },
     { label: 'FLAGS', sort: 11, cls: 'hide-md', tip: TIP_FLAGS },
     H_DESC,
@@ -133,7 +133,7 @@ function openPillars(tog = false) {
   (pilP ||= import(`./pillars_popover.js${new URL(import.meta.url).search}`).then((m) => (pilC = m.createPillarsPop({
     pop: el('pillars-pop'), btn: el('hud-cell-pillars'), assetUrl, ensureTagsManifestLoaded, ensureProofsManifestLoaded,
     filterIndexByModuleSet, applyAuditPreset, ensureKernelDrawer, getMeta: () => meta,
-  })))).then((c) => c?.open());
+  }))).catch((e) => { pilP = null; throw e; })).then((c) => c?.open());
 }
 
 let wasmInstance = null, wasmMemory = null, queryView = null, outU32 = null, activeIds = new Uint32Array(8192), rows = [], pathToRowId = new Map(), meta = null;
@@ -357,11 +357,12 @@ function openModuleDossierByPath(modPath) {
   else { setCustomModuleFilter(null); qInput.value = modPath; runSearch(true); }
 }
 
-function filterIndexByModuleSet(paths, label) {
-  reqFlags = forbidFlags = 0; scopeFilter = areaFilter = -1; liveOnlyFilter = false;
+function resetAllFilters(paths, label) {
+  reqFlags = forbidFlags = 0; scopeFilter = areaFilter = -1; liveOnlyFilter = vendorOnlyMode = false; soloVendorKey = '';
   areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(paths, label);
-  switchView('index'); syncFilterUi(); syncLiveConnections(); runSearch(true);
+  syncVendorUi(); syncFilterUi(); syncLiveConnections(); runSearch(true);
 }
+function filterIndexByModuleSet(paths, label) { switchView('index'); resetAllFilters(paths, label); }
 
 async function openGraphDelta(milestoneId, chronicleDoc = null) {
   switchView('graph'); await ensureGraphMounted();
@@ -407,7 +408,7 @@ async function openLeanViewer(modPath, opts = {}) {
       openModuleDossier, closeModuleDossier, getCurrentMode: () => currentMode,
       getModDossierEl: () => modDossierEl, getOpenDossierId: () => openDossierId,
       flyToGraphModule, ensureKernelDrawer, switchView, getProofMap: () => proofMap,
-    })));
+    }))).catch((e) => { leanViewerP = null; throw e; });
     await leanViewerP;
   }
   leanViewer?.open(modPath, opts);
@@ -888,7 +889,7 @@ function ensureVendorLoaded(reset = true) {
       vendorIdx = vi;
       if (activeIds.length < rows.length + vi.count + 256) activeIds = new Uint32Array(rows.length + vi.count + 256);
       syncVendorUi();
-      if (vendorOn && wasmInstance) runSearch(reset);
+      if (wasmInstance) runSearch(reset); // refills activeIds, also with the vendors off
       return vi;
     })
     .catch(() => { vendorOn = false; vendorLoadP = null; syncVendorUi(); return null; });
@@ -968,7 +969,7 @@ function runSearch(resetScroll = true) {
   let hits = skipCore ? 0 : wasmInstance.exports.parse_and_search_v4(written, effCoreArea, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
   const hvTail = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 504, 2);
   const wasmTier = skipCore ? 0 : hvTail[0];
-  let parsedLiveOnly = skipCore ? /\bis:live\b/i.test(effQuery) : hvTail[1] !== 0;
+  let parsedLiveOnly = skipCore ? /(^|\s)is:(live|built|colab)(\s|$)/i.test(effQuery) : hvTail[1] !== 0;
   if (parsedLiveOnly !== liveQueryOnly) {
     liveQueryOnly = parsedLiveOnly;
     if (liveQueryOnly) autoLiveCols = true;
@@ -1222,10 +1223,7 @@ function populateHeader(edgeInfo) {
 let logWasmModPromise = null;
 let sharedSparkWasm = null;
 function loadLogWasmFactory() {
-  if (!logWasmModPromise) {
-    logWasmModPromise = import(assetUrl('/log_wasm.js'));
-  }
-  return logWasmModPromise;
+  return (logWasmModPromise ||= import(assetUrl('/log_wasm.js')).catch((e) => { logWasmModPromise = null; throw e; }));
 }
 
 const FRESH_GLOW_MS = 2600;
@@ -1762,12 +1760,6 @@ function wireEvents() {
     runSearch(true);
   });
 
-  const resetAllFilters = () => {
-    reqFlags = forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false; areaFilter = -1;
-    soloVendorKey = ''; vendorOnlyMode = false;
-    areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(null);
-    syncVendorUi(); syncFilterUi(); syncLiveConnections(); runSearch(true);
-  };
   onClick(indexActiveClearBtn, () => {
     reqFlags = forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false;
     syncFilterUi(); syncLiveConnections(); runSearch(true);
@@ -1876,7 +1868,7 @@ function wireEvents() {
     onClick(agentsToggleBtn, (e) => { e.stopPropagation(); closePops('ag'); setAgentsOpen(agentsPop.hidden); });
     onClick(agentsCloseBtn, () => setAgentsOpen(false, true));
     onClick(agPopOpenTelBtn, () => { setAgentsOpen(false); ensureTelemetryUiLoaded().then((ui) => { ui?.setCohort('agents', true); switchView('telemetry'); }); });
-    const wireCopyBtn = (b, t) => b?.addEventListener('click', async () => { const o = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'COPIED ✓'; setTimeout(() => (b.textContent = o), 1100); } catch (_) {} });
+    const wireCopyBtn = (b, t) => b?.addEventListener('click', async () => { const o = b.textContent; b.textContent = (await copyText(t)) ? 'COPIED ✓' : 'COPY ERR'; setTimeout(() => (b.textContent = o), 1100); });
     wireCopyBtn(agCopyMcpUrlBtn, 'https://mcp.physproof.thisness.us/');
     wireCopyBtn(agCopyMcpJsonBtn, JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2));
     wireCopyBtn(agCopyMdCurlBtn, 'curl -H "Accept: text/markdown" https://physproof.thisness.us/');
@@ -2015,7 +2007,7 @@ function wireEvents() {
       if (target) { e.preventDefault(); switchView(currentMode === target ? 'index' : target); return; }
     }
     if (!inInput && e.key.toLowerCase() === 'v') { e.preventDefault(); ensureKernelDrawer(); return; }
-    if (currentMode !== 'index') return;
+    if (currentMode !== 'index' || activeTag === 'SELECT') return;
     if (e.key === 'ArrowDown') { e.preventDefault(); setCursor(activeCursor + 1); return; }
     if (e.key === 'ArrowUp' || (!inInput && e.key === 'k')) { e.preventDefault(); setCursor(activeCursor - 1); return; }
     if (e.key === 'PageDown') { e.preventDefault(); setCursor(activeCursor + Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2)); return; }

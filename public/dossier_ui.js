@@ -199,16 +199,17 @@ export function createDossierUi(ctx) {
         proof_engine: String(doc.summary[2] || ''),
       };
     }
-    const spdxLic = kt?.spdx?.license || 'CC0-1.0';
+    const spdxLic = kt?.spdx?.license || '';
     if (Array.isArray(doc.literature) && doc.literature.length >= 4) {
-      const bks = Array.isArray(doc.literature[0]) && doc.literature[0].length ? doc.literature[0] : ['PhysProof2026'];
-      const orig = Array.isArray(doc.literature[1]) ? doc.literature[1] : [bks[0], 'Sec. 1', 'Foundational origin'];
-      const src = Array.isArray(doc.literature[4]) ? doc.literature[4] : [bks[bks.length - 1], modPath.split('.').pop(), 'Direct Lean 4 formalization'];
+      // A row without any entry is left out, and an empty cell says so: neither may read as a citation.
+      const cited = (r) => (Array.isArray(r) && r.some(Boolean)
+        ? { bib_key: String(r[0] || 'not recorded'), ref: String(r[1] || 'not recorded'), role: String(r[2] || 'not recorded') }
+        : null);
       doc.literature = {
         lineage: {
-          origin: { bib_key: String(orig[0] || bks[0]), ref: String(orig[1] || 'Sec. 1'), role: String(orig[2] || 'Foundational origin') },
-          direct_formalized_source: { bib_key: String(src[0]), ref: String(src[1]), role: String(src[2]) },
-          modern_refinements: (Array.isArray(doc.literature[5]) ? doc.literature[5] : []).map((r) => ({ bib_key: String(r[0]), ref: String(r[1]), role: String(r[2]) })),
+          origin: cited(doc.literature[1]),
+          direct_formalized_source: cited(doc.literature[4]),
+          modern_refinements: (Array.isArray(doc.literature[5]) ? doc.literature[5] : []).map(cited),
         },
         ecosystem_parity: {
           // The compact form has the class only. An empty cell must not read as a search that found nothing.
@@ -292,7 +293,7 @@ export function createDossierUi(ctx) {
     }
     if (Array.isArray(doc.ai_rlvr) && doc.ai_rlvr.length >= 4) {
       doc.ai_rlvr = {
-        license_signal: spdxLic === 'CC0-1.0' ? 'CC0-1.0:ai-train=yes' : 'Apache-2.0:attribution-required',
+        license_signal: !spdxLic ? null : spdxLic === 'CC0-1.0' ? 'CC0-1.0:ai-train=yes' : 'Apache-2.0:attribution-required',
         headline_decl: String(doc.ai_rlvr[0] || ''),
         informal_claim: String(doc.summary?.plain_thesis || ''),
         key_tactic_idioms: Array.isArray(doc.ai_rlvr[1]) ? doc.ai_rlvr[1] : [],
@@ -856,7 +857,7 @@ export function createDossierUi(ctx) {
         z1Title.textContent = 'ZONE 1 · KERNEL TRUTH';
         const z1Sub = document.createElement('span');
         z1Sub.className = 'md-zone-sub';
-        z1Sub.textContent = `LAYER-2 COMPILER · ${kt.spdx?.license || 'CC0-1.0'}`;
+        z1Sub.textContent = `LAYER-2 COMPILER · ${kt.spdx?.license || 'licence not recorded'}`;
         z1Hdr.append(z1Title, z1Sub);
         z1.appendChild(z1Hdr);
 
@@ -1174,8 +1175,11 @@ export function createDossierUi(ctx) {
             exBtn.type = 'button';
             exBtn.className = 'md-culp-btn';
             const shortEx = String(fp.executable_check_ref).split('.').pop() || fp.executable_check_ref;
-            const e3Mod = (rd.empirical?.e3_kernel_witnesses?.[0]?.validation_module)
-              || (rd.empirical?.corpus_validation_links?.[0]?.validation_module)
+            // The compact form has the names in camelCase. The check need not be the first witness of the module.
+            const e3Of = (w) => w?.validation_module || w?.validationModule;
+            const e3Mod = e3Of(e3List.find((w) => String(w.validation_theorem || w.validationTheorem || '').split('.').pop() === shortEx))
+              || e3Of(e3List[0])
+              || e3Of(rd.empirical?.corpus_validation_links?.[0])
               || m.path;
             exBtn.dataset.leanMod = e3Mod;
             exBtn.dataset.leanDecl = shortEx;
@@ -1345,7 +1349,8 @@ export function createDossierUi(ctx) {
               });
               actWrap.appendChild(insBtn);
 
-              let wasmPr = proofMap.get(wMod) || proofMap.get(m.path) || null;
+              // Only a browser proof of the witness itself verifies the counterexample.
+              const wasmPr = cf.kernel_witness_decl && (proofMap.all || []).find((p) => p.decl === cf.kernel_witness_decl);
               if (wasmPr) {
                 const verBtn = document.createElement('button');
                 verBtn.type = 'button';
@@ -1544,7 +1549,7 @@ export function createDossierUi(ctx) {
             const licChip = document.createElement('span');
             licChip.className = `md-chip ${String(rl.license_signal || '').startsWith('CC0') ? 'is-pure' : 'is-warn'}`;
             licChip.dataset.tipKey = 'dossier.rlvr_lic';
-            licChip.textContent = rl.license_signal || 'CC0-1.0:ai-train=yes';
+            licChip.textContent = rl.license_signal || 'licence not recorded';
             const cpBtn = document.createElement('button');
             cpBtn.type = 'button';
             cpBtn.className = 'btn';
@@ -1775,8 +1780,9 @@ export function createDossierUi(ctx) {
       lean4: ['leanprover/lean4', 'LEAN 4 CORE', 'Apache-2.0', false],
       tauceti: ['TauCetiProject/TauCeti', 'UPSTREAM TAUCETI', 'Apache-2.0', false],
       nanoda: ['ammkrn/nanoda_lib', 'L5 KERNEL', 'Apache-2.0', false],
+      'openai-math': ['openai/math', 'EXTERNAL BENCHMARK', 'Apache-2.0', false],
     };
-    const [repoFull, layerShort, repoLic, isFirstParty] = EXT_REPOS[repo] || ['mischa-thisness/PhysProof', 'L6 THEORY', 'CC0-1.0', true];
+    const [repoFull, layerShort, repoLic, isFirstParty] = EXT_REPOS[repo] || [String(repo), 'EXTERNAL', 'licence not recorded', false];
     const repoSlug = repoFull.split('/').pop() || repoFull;
     const layerDesc = isSoc
       ? 'PhysProof-SoC formally modelled RTL & hardware refinement module (zero-Mathlib Lean 4)'
@@ -1826,7 +1832,7 @@ export function createDossierUi(ctx) {
       if (lint.nativeDecide.length > 0) addBadge(`! native_decide ×${lint.nativeDecide.length}`, 'c-ax');
       if (lint.escapes.length > 0) addBadge(`! ESCAPE ×${lint.escapes.length}`, 'c-ax');
     } else {
-      addBadge('SCANNING SOURCE…');
+      addBadge(analysis ? 'NO LINT FOR THIS LANGUAGE' : 'SCANNING SOURCE…');
     }
     if (matchingProofs.length > 0) addBadge('NANODA_LIB WASM VERIFIABLE', 'c-pure');
     frag.appendChild(badges);
@@ -1837,15 +1843,15 @@ export function createDossierUi(ctx) {
       ['REPO', repoSlug],
       ['LAYER', layerShort],
       ['LOC', analysis ? analysis.lines.length.toLocaleString() : '…'],
-      ['THMS / DECLS', lint ? `${lint.theorems}/${lint.decls}` : '…'],
-      ['SORRY / AXIOM', lint ? `${lint.sorrys.length} / ${lint.axioms.length}` : '…'],
-      ['GUARDS / !ND', lint ? `${lint.guards.length} / ${lint.nativeDecide.length}` : '…'],
+      ['THMS / DECLS', lint ? `${lint.theorems}/${lint.decls}` : analysis ? '—' : '…'],
+      ['SORRY / AXIOM', lint ? `${lint.sorrys.length} / ${lint.axioms.length}` : analysis ? '—' : '…'],
+      ['GUARDS / !ND', lint ? `${lint.guards.length} / ${lint.nativeDecide.length}` : analysis ? '—' : '…'],
     ];
     appendKpis(kpis, cells);
     frag.appendChild(kpis);
 
     // Assumption & Trust Contract Card
-    const tsRepo = repo === 'system' ? meta?.trust_surface?.system : meta?.trust_surface?.physproof;
+    const tsRepo = meta?.trust_surface?.[repo];
     const contractCard = document.createElement('section');
     contractCard.className = 'md-contract';
     contractCard.setAttribute('aria-label', 'Compile-Time Assumption and Trust Contract');
@@ -1861,7 +1867,8 @@ export function createDossierUi(ctx) {
     cTrustLink.target = '_blank';
     cTrustLink.rel = 'noopener';
     cTrustLink.textContent = isFirstParty ? 'TRUST.md ↗' : `${repoFull} ↗`;
-    cHdr.append(cTitle, cTrustLink);
+    cHdr.append(cTitle);
+    if (EXT_REPOS[repo]) cHdr.append(cTrustLink);
     contractCard.appendChild(cHdr);
 
     const addContractRow = (label, value, cls) => appendContractRow(contractCard, label, value, cls);
@@ -1869,7 +1876,7 @@ export function createDossierUi(ctx) {
     addContractRow(
       'AXIOMS',
       !lint
-        ? 'Scanning source declarations…'
+        ? (analysis ? 'Not checked: not a Lean file' : 'Scanning source declarations…')
         : lint.sorrys.length || lint.axioms.length
           ? `${lint.sorrys.length} sorry · ${lint.axioms.length} custom axiom`
           : 'No sorry and no axiom declared in this file',
@@ -1879,7 +1886,7 @@ export function createDossierUi(ctx) {
       'ESCAPES',
       lint
         ? `${lint.escapes.length} escape · ${lint.nativeDecide.length} native_decide in this file`
-        : 'Scanning file…',
+        : (analysis ? 'Not checked: not a Lean file' : 'Scanning file…'),
       !lint ? '' : (lint.escapes.length || lint.nativeDecide.length ? 'c-ax' : 'c-pure')
     );
     addContractRow(

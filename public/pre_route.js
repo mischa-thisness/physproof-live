@@ -57,6 +57,8 @@
       omnibus: ['lab-v2-css-link', '/lab_v2.css'],
       campaigns: ['lab-v2-css-link', '/lab_v2.css'],
       bridges: ['lab-v2-css-link', '/lab_v2.css'],
+      micro_labs: ['lab-v2-css-link', '/lab_v2.css'],
+      telemetry: ['lab-v2-css-link', '/lab_v2.css'],
     };
     const list = [...(cssByMode[mode] || [])];
     if (mode === 'lab' && subCss[labSub]) list.push(subCss[labSub]);

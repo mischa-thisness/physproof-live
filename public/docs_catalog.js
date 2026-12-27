@@ -967,6 +967,9 @@ function wireGlobalListeners() {
       closeDocsPopover(true);
       return;
     }
+    // Another field, such as the sort menu or the index search, keeps its own keys
+    const field = document.activeElement;
+    if (field !== frameDom?.searchIn && (/^(INPUT|TEXTAREA|SELECT)$/.test(field?.tagName) || field?.isContentEditable)) return;
     if (e.key === '/' && document.activeElement !== frameDom?.searchIn && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       e.stopPropagation();

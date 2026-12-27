@@ -131,7 +131,8 @@ export async function runNoetheronCheck(presetId = 'all') {
     const dtMs = performance.now() - s0;
     const digest = bytesToHex(mem.slice(digPtr, digPtr + 8));
     const flags = spec.kind === 'edag' ? ex.noetheron_last_flags() : 0;
-    const passed = spec.expect_ok ? rc === 0 : rc !== 0;
+    const expected = spec.kind === 'bdag' ? fixDoc.expected_hsig_prefix16 : fixDoc.expected_edag_prefix16;
+    const passed = spec.expect_ok ? rc === 0 && parity(digest, expected) !== 'DRIFT' : rc !== 0;
     rows.push({
       key: k,
       filename: spec.filename,
@@ -198,6 +199,7 @@ export function summarizeManifest(doc) {
   const figures = {
     subjects: doc?.subject?.length,
     advisories: ep.security_advisories?.length,
+    advisoriesClosed: ep.security_advisories?.filter((a) => /^(mitigated|fixed|closed)/.test(a.status)).length,
     nanodaPass: arena.nanoda_lib_hardened?.pass,
     nanodaTotal: arena.nanoda_lib_hardened?.total,
     nanodaUnchecked: unchecked(arena.nanoda_lib_hardened),
@@ -207,12 +209,14 @@ export function summarizeManifest(doc) {
     conLechePass: arena.con_leche_verified?.pass,
     conLecheTotal: arena.con_leche_verified?.total,
     conLecheUnchecked: unchecked(arena.con_leche_verified),
+    bvDecideRetired: noeth.bv_decide_retired?.retired_count,
     bvDecideLeft: noeth.bv_decide_retired?.remaining_bv_decide_hits,
     mutantsKilled: noeth.mutants_killed?.total_killed,
     mutantsTotal: noeth.mutants_killed?.total_mutants,
     qemuMs: noeth.rv64gc_qemu_boot?.boot_ms,
     mm0Count: co.mm0_c?.claims_verified,
     mm0Total: co.mm0_c?.total_count,
+    mm0ControlRejected: Number(co.mm0_c?.negative_control_rejected),
     mm0Ms: co.mm0_c?.verify_ms,
     cakeCount: co.cake_lpr?.verified_count,
     cakeTotal: co.cake_lpr?.total_count,
@@ -316,19 +320,19 @@ export function buildNoetheronCoAnchorPanel({
     {
       label: 'TRIPLE-CHECKER ARENA',
       val: '3 CHECKERS',
-      meta: `${arena} · ${s.advisories}/7 advisories closed · in-toto v1.2 (${s.subjects} SHA-256 subjects)`,
+      meta: `${arena} · ${s.advisoriesClosed}/${s.advisories} advisories closed · in-toto v1.2 (${s.subjects} SHA-256 subjects)`,
       cls: 'is-e1',
     },
     {
       label: 'CC0 mm0-c -DBARE + CakeML',
-      val: `${s.mm0Count}/${s.mm0Total} PASS + 1 TEST FORMULA`,
-      meta: `819-LOC C mm0-c (0 Sorry, ${s.mm0Ms} ms) · tampered controls rejected · HOL4/CakeML cake_lpr (${s.cakeMs} ms) checked the same fixed formula ${s.cakeCount} times, not the certificates`,
+      val: `${s.mm0Count}/${s.mm0Total} VERIFIED + 1 TEST FORMULA`,
+      meta: `819-LOC C mm0-c (0 Sorry, ${s.mm0Ms} ms) · tampered control ${s.mm0ControlRejected === 1 ? 'rejected' : 'NOT REJECTED'} · HOL4/CakeML cake_lpr (${s.cakeMs} ms) checked the same fixed formula ${s.cakeCount} times, not the certificates`,
       cls: 'is-e1',
     },
     {
       label: 'ETHOS 0.3.0 + CARCARA 1.2.0',
-      val: `${s.ethosCount}/${s.ethosTotal} + ${s.carcaraCount}/${s.carcaraTotal} PASS`,
-      meta: `8/8 retired bv_decide + 4/4 RFC 8439 ChaCha20-Poly1305 QF_BV (bv_decide=${s.bvDecideLeft}) · Ethos ${s.ethosCount}/${s.ethosTotal} strict 0-hole · Carcara ${s.carcaraStrict}/${s.carcaraTotal} zero-hole`,
+      val: `ETHOS ${s.ethosCount}/${s.ethosTotal} · CARCARA ${s.carcaraCount}/${s.carcaraTotal}`,
+      meta: `${s.ethosTotal} QF_BV problems: ${s.bvDecideRetired} retired bv_decide, the rest RFC 8439 ChaCha20-Poly1305 (bv_decide=${s.bvDecideLeft}) · Ethos ${s.ethosCount}/${s.ethosTotal} strict 0-hole · Carcara ${s.carcaraStrict}/${s.carcaraTotal} zero-hole`,
       cls: 'is-e1',
     },
     {

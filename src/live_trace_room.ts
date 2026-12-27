@@ -272,9 +272,9 @@ const DUP_ROOT_RE =
 const TEXT_LEAN_EXPLICIT_RE =
   /(?:\[\d+\/\d+\]\s+)?(?:Built|Building|Ran|Compiling|Checking|Verified)\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
 const TEXT_LEAN_PATH_RE =
-  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
+  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
 const BUILT_MOD_DUR_RE =
-  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
+  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
 
 export function normalizeLeanModuleName(name: string): string {
   if (typeof name !== 'string') return '';
@@ -371,6 +371,8 @@ const SCHEMA_VER = '4';
 const BUILD_STALE_MS = 10 * 60 * 1000;
 const MAX_RUN_SUMMARIES = 50;
 const MAX_INGEST_ROWS = 100;
+// SQLite in a Durable Object refuses a value over 2 MB, so a longer manifest is stored in parts (its JSON is ASCII only).
+const MANIFEST_PART_CHARS = 1_500_000;
 const ZERO_SHA256 = '0'.repeat(64);
 
 async function sha256ChainHex(prevHex: string, payload: Uint8Array): Promise<string> {
@@ -650,12 +652,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
           )
           .toArray()[0];
         if (extraMeta && extraMeta.archived_up_to_seq === 0) {
-          const mRow = this.ctx.storage.sql
-            .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
-            .toArray()[0];
-          if (mRow) {
+          const manifestText = this.readManifestJson();
+          if (manifestText) {
             try {
-              const parsedManifest = JSON.parse(mRow.v) as ArchiveManifest;
+              const parsedManifest = JSON.parse(manifestText) as ArchiveManifest;
               if (parsedManifest.archived_up_to_seq > 0) {
                 this.ctx.storage.sql.exec(
                   'UPDATE session_meta SET archived_up_to_seq = ? WHERE id = 1',
@@ -1006,6 +1006,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
       ? Math.floor(opts.since_ts)
       : 0;
     const hasFilter = Boolean(kindFilter || modPrefix || qFilter || sinceTs > 0);
+    // An empty forward page hands the caller's own cursor back, so that polling with it goes on from there.
+    const emptyNextAfter =
+      !(typeof opts.before_seq === 'number' && opts.before_seq > 0) && typeof opts.after_seq === 'number' && opts.after_seq > 0
+        ? Math.floor(opts.after_seq)
+        : 0;
 
     if (kindFilter === 'dispatch') {
       let idxState = this.ensureDispatchIndexState();
@@ -1058,9 +1063,12 @@ export class LiveTraceRoom extends DurableObject<Env> {
             : (hasMoreIndexed || !idxState.done),
           has_more_after: isForward
             ? hasMoreIndexed
-            : (lastInPage > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq),
+            : lastInPage > 0 &&
+              this.ctx.storage.sql
+                .exec<{ seq: number }>('SELECT seq FROM dispatch_events WHERE seq > ? LIMIT 1', lastInPage)
+                .toArray().length > 0,
           next_before_seq: firstInPage || (!idxState.done ? idxState.cursor : 0),
-          next_after_seq: lastInPage,
+          next_after_seq: lastInPage || emptyNextAfter,
           events,
           filtered: true,
           ...(idxState.done ? {} : { dispatch_backfilling: true }),
@@ -1089,7 +1097,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         has_more_before: !isForward && (matched.length > lim || moreInWindow || !idxState.done),
         has_more_after: isForward && (matched.length > lim || moreInWindow),
         next_before_seq: (!isForward && matched.length > lim ? firstInPage : winFirst) || (!idxState.done ? idxState.cursor : 0),
-        next_after_seq: isForward && matched.length > lim ? lastInPage : winLast,
+        next_after_seq: (isForward && matched.length > lim ? lastInPage : winLast) || emptyNextAfter,
         events,
         filtered: true,
         scanned_window: rawRows.length,
@@ -1127,7 +1135,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         has_more_before: events.length > 0 && bounds.first_seq > 0 && firstInPage > bounds.first_seq,
         has_more_after: events.length > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq,
         next_before_seq: firstInPage,
-        next_after_seq: lastInPage,
+        next_after_seq: lastInPage || emptyNextAfter,
         events,
       };
     }
@@ -1186,7 +1194,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         (matched.length > lim && isForward) ||
         (windowLastSeq > 0 && bounds.latest_seq > 0 && nextAfterSeq < bounds.latest_seq),
       next_before_seq: nextBeforeSeq,
-      next_after_seq: nextAfterSeq,
+      next_after_seq: nextAfterSeq || emptyNextAfter,
       events,
       filtered: true,
       scanned_window: rawWindow.length,
@@ -1720,14 +1728,33 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
   }
 
+  /** The stored archive manifest: the row 'manifest', and the rows 'manifest_part_…' that follow it when it is long. */
+  private readManifestJson(): string {
+    return this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest' OR k GLOB 'manifest_part_*' ORDER BY k")
+      .toArray()
+      .map((row) => row.v)
+      .join('');
+  }
+
+  private writeManifestJson(json: string): void {
+    this.ctx.storage.sql.exec("DELETE FROM archive_state WHERE k GLOB 'manifest_part_*'");
+    for (let i = 0; i === 0 || i * MANIFEST_PART_CHARS < json.length; i++) {
+      this.ctx.storage.sql.exec(
+        `INSERT INTO archive_state (k, v) VALUES (?, ?)
+         ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+        i === 0 ? 'manifest' : `manifest_part_${String(i).padStart(4, '0')}`,
+        json.slice(i * MANIFEST_PART_CHARS, (i + 1) * MANIFEST_PART_CHARS)
+      );
+    }
+  }
+
   private async runSyncArchiveToR2(
     roomName: string,
     forcePartial: boolean
   ): Promise<LiveArchiveSyncResult> {
     const safeRoom = roomName.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
-    const manifestRow = this.ctx.storage.sql
-      .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
-      .toArray()[0];
+    const manifestText = this.readManifestJson();
     let manifest: ArchiveManifest = {
       stream: `live:${safeRoom}`,
       updated_at: 0,
@@ -1735,8 +1762,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       archived_up_to_seq: 0,
       chunks: [],
     };
-    if (manifestRow) {
-      try { manifest = JSON.parse(manifestRow.v) as ArchiveManifest; } catch (_) {}
+    if (manifestText) {
+      try { manifest = JSON.parse(manifestText) as ArchiveManifest; } catch (_) {}
     }
 
     const latestSeq = this.readEventBounds().latest_seq;
@@ -1941,11 +1968,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
 
     if (written > 0 || rollupsWritten > 0 || forcePartial) {
       const manifestJson = JSON.stringify(manifest);
-      this.ctx.storage.sql.exec(
-        `INSERT INTO archive_state (k, v) VALUES ('manifest', ?)
-         ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
-        manifestJson
-      );
+      this.writeManifestJson(manifestJson);
       if (written > 0 || forcePartial) {
         this.ctx.storage.sql.exec(
           'UPDATE session_meta SET archived_up_to_seq = ? WHERE id = 1',
@@ -2052,12 +2075,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
     if (moreRuns || moreDispatches) await this.ctx.storage.setAlarm(Date.now() + 200);
     let room = this.pendingArchiveRoom;
     if (!room) {
-      const row = this.ctx.storage.sql
-        .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
-        .toArray()[0];
-      if (row) {
+      const manifestText = this.readManifestJson();
+      if (manifestText) {
         try {
-          const parsed = JSON.parse(row.v) as { stream?: string };
+          const parsed = JSON.parse(manifestText) as { stream?: string };
           if (parsed.stream && parsed.stream.startsWith('live:')) {
             room = parsed.stream.slice(5);
           }

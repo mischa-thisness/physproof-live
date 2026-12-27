@@ -274,6 +274,12 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
           `  properties=${r.propertiesChecked}/5 · vars=${r.numVars} · clauses=${r.numClauses} · decisions=${r.decisions} · conflicts=${r.conflicts}\n` +
           `  LRAT steps=${r.lratSteps} · stage0-lrat-check independent verdict=${r.lratVerified === 1 ? 'VERIFIED (empty clause □)' : 'FAILED'}\n` +
           '  scope: built-in example limits; no .pcbm file is read, and four of the five properties take their limit as an assumption';
+      } else if (st !== 1) {
+        smtOut.className = 'soc-metal-out is-cex';
+        smtOut.textContent =
+          `[NO RESULT · ${dt} ms] ${preset.label}\n` +
+          `  the solver reached its search limit, or stage0-lrat-check did not accept the proof (status ${st})\n` +
+          `  vars=${r.numVars} · clauses=${r.numClauses} · decisions=${r.decisions} · conflicts=${r.conflicts}`;
       } else {
         smtOut.className = 'soc-metal-out is-cex';
         const ruleName = SMT_RULE_NAMES[r.violatedRule] || `RULE_${r.violatedRule}`;

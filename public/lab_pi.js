@@ -952,7 +952,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const bbpHdr = tip(domEl('div', 'lab-card-hdr'), 'lab.pi.bbp_bench');
   bbpHdr.append(
     domEl('span', 'lab-card-title', 'LIVE BBP HEX & BINARY SPIGOT · ui.wasm (#![no_std] RUST)'),
-    tip(domEl('span', 'pill c-pure', 'O(log d) SPACE · <5 ms'), 'lab.pi.bbp_space')
+    tip(domEl('span', 'pill c-pure', 'O(log d) SPACE · TIME GROWS WITH d'), 'lab.pi.bbp_space')
   );
 
   const bbpCtrl = domEl('div', 'pi-ctrl-row');
@@ -1172,7 +1172,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     const pKv = domEl('div', 'lab-kv-grid');
     appendKv(pKv, [
       [`WEYL SUM |W_${res.harmonic}(N)|`, `${res.pi.weylMag.toFixed(4)} (decays ~1/√N)`, 'c-pure', 'lab.pi.bc_weyl'],
-      ['16-BIN χ²(15)', `${res.pi.chi2.toFixed(2)} (0 / 16 empty bins)`, 'c-live', 'lab.pi.bc_chi2'],
+      ['16-BIN χ²(15)', `${res.pi.chi2.toFixed(2)} (${res.pi.hist.filter((n) => n === 0).length} / 16 empty bins)`, 'c-live', 'lab.pi.bc_chi2'],
       ['HOT-SPOT k=1 (16 BINS)', `${res.pi.hotspotK1.toFixed(2)}× (ideal 1.00×)`, 'c-pure', 'lab.pi.cb_hotspot'],
       ['HOT-SPOT k=2 ([0,1/256))', `${res.pi.hotspotK2.toFixed(2)}× (Wasm ${res.elapsedMs.toFixed(2)} ms)`, 'c-live', 'lab.pi.cb_hotspot'],
     ]);
@@ -1414,7 +1414,8 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   (async () => {
     try {
       const r = await fetch('/?log=live&room=main&limit=80');
-      if (!r.ok || destroyed) return;
+      if (destroyed) return;
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const data = await r.json();
       const evs = Array.isArray(data?.events) ? data.events : [];
       const piEvs = evs.filter((e) => {
@@ -1438,10 +1439,10 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
         );
         liveList.appendChild(row);
       }
-    } catch {
+    } catch (err) {
       if (!destroyed) {
         liveList.textContent = '';
-        liveList.appendChild(domEl('div', 'lab-verify-hint', 'LiveTraceRoom offline in local static mode; append-only lab-pi.json dispatches remain fully available above.'));
+        liveList.appendChild(domEl('div', 'lab-verify-hint', `LiveTraceRoom could not be read (${err?.message || err}); append-only lab-pi.json dispatches remain fully available above.`));
       }
     }
   })();

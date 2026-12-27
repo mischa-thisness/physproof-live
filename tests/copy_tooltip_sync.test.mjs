@@ -41,10 +41,12 @@ test('v0.18.55 automated copy, counter, version & tooltip sync-parity gate', asy
     String(serverJson.description || '').includes(`${proofCount} nanoda_lib kernel proofs`),
     `server.json description must advertise ${proofCount} nanoda_lib kernel proofs`
   );
+  // The axiom scan ran once. Its tooltips name the files it covered, not today's number of proofs.
+  const { scanned, total_manifest: scanTotal } = readJson('public/data/lab-silicon.json').archaeology;
   assert.ok(
-    catalogSrc.includes(`${proofCount}/${proofCount} R2 closures scanned`) &&
-      catalogSrc.includes(`Audits all ${proofCount} exported R2 nanoda_lib NDJSON closures`),
-    `crates/physproof-tips/src/catalog.rs must match ${proofCount} exported R2 closures`
+    catalogSrc.includes(`${scanned}/${scanTotal} R2 closures scanned`) &&
+      catalogSrc.includes(`Audits ${scanned} exported R2 nanoda_lib NDJSON closures`),
+    `crates/physproof-tips/src/catalog.rs must name the ${scanned} closures of the recorded axiom scan`
   );
 
   // A proof file can be replaced by one of another size, so only proofs.json has its size.

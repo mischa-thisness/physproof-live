@@ -137,6 +137,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     onJumpView = null,
     onVerifyProof = null,
     onCountChange = null,
+    onQueryClear = null,
   } = opts;
 
   const liveMap = liveConceptCounts instanceof Map ? liveConceptCounts : new Map();
@@ -234,7 +235,10 @@ export function renderGlossaryDrawer(container, opts = {}) {
     if (!hit) return false;
     currentTermId = hit.id;
     if (activeCat !== 'all' && hit.cat !== activeCat) setActiveCategory('all', false);
-    if (query) query = '';
+    if (query) {
+      query = '';
+      onQueryClear?.();
+    }
     applyFilter(hit.id);
     if (syncHash) syncGlossaryHash(hit.id);
     return true;
@@ -742,6 +746,11 @@ export function renderGlossaryDrawer(container, opts = {}) {
       ev.preventDefault();
       setKbdFocus(kbdIdx <= 0 ? 0 : kbdIdx - 1);
       return true;
+    }
+    // Enter on a button or link inside the drawer belongs to that control, not to the marked card or a key of the page.
+    if (ev.key === 'Enter' && ev.target?.closest?.('.lv-gloss button, .lv-gloss a')) {
+      ev.stopPropagation();
+      return false;
     }
     if (ev.key === 'Enter' && kbdIdx >= 0 && visibleCards[kbdIdx]) {
       ev.preventDefault();

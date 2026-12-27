@@ -244,9 +244,9 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
   const run = params.run || {};
   if (bridgeId === 'B1') {
     const branch = params.branch === 'volkov' ? 'volkov' : 'akn';
-    const aeAkn = { id: 'ae_akn', label: 'Fan 2023 a_e (AKN19/24)', val: 137.035999166, unc: 0.000000015, cls: 'lv2-svg-bar-neon' };
-    // Volkov24 branch: Delta A_1^(10) = 0.846 x (alpha/pi)^5 shifts alpha^-1 by ~6.7e-9 -> ...1593
-    const aeVolkov = { id: 'ae_volkov', label: 'Fan 2023 a_e (Volkov24)', val: 137.0359991593, unc: 0.000000015, cls: 'lv2-svg-bar-live' };
+    const aeAkn = { id: 'ae_akn', label: 'Fan 2023 a_e (AKN19/24)', val: 137.0359991663, unc: 0.0000000155, cls: 'lv2-svg-bar-neon' };
+    // Volkov24 branch: Delta A_1^(10) = 0.846 x (alpha/pi)^5 shifts alpha^-1 by 6.8e-9 -> ...1595 (the values of AlphaFourWayBridge)
+    const aeVolkov = { id: 'ae_volkov', label: 'Fan 2023 a_e (Volkov24)', val: 137.0359991595, unc: 0.0000000155, cls: 'lv2-svg-bar-live' };
     const rb = { id: 'rb87', label: 'Morel 2020 Rb-87 recoil', val: 137.035999206, unc: 0.000000011, cls: 'lv2-svg-bar-pure' };
     const cs = { id: 'cs133', label: 'Parker 2018 Cs-133 recoil', val: 137.035999046, unc: 0.000000027, cls: 'lv2-svg-bar-crit' };
     const activeAe = branch === 'volkov' ? aeVolkov : aeAkn;
@@ -262,7 +262,7 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
       sigmaRbCs: Number(sigmaRbCs.toFixed(2)),
       sigmaAeRb: Number(sigmaAeRb.toFixed(2)),
       sigmaAeCs: Number(sigmaAeCs.toFixed(2)),
-      sigmaAknVolkov: Number(sigmaAknVolkov.toFixed(2)),
+      sigmaAknVolkov: Number(sigmaAknVolkov.toFixed(3)),
       qhePrecisionPpb: '18-24 ppb (calculable-capacitor R_K; CODATA alias quarantined)',
       hydrogenLadder: 'Meyer 2000 1S-2S + PSI Mu-MASS 2S-2P (2025 update)',
       leanModules: [
@@ -271,8 +271,8 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
         'PhysProof.Validation.CondensedMatter.CasimirQHETest',
         'PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest',
       ],
-      negativeControl: 'PLANNED negative control (W1 Lean, not yet merged): swapping the Cs-133 recoil into the Rb-87 band, or dropping the 5-loop A_2^(10) branch delta, is intended to be rejected by the kernel.',
-      provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1 etier=3 · AlphaFourWayBridge): five_loop_branch_resolves_recoil_clash_refuted proves the <0.44 sigma 5-loop shift cannot bridge the 5.49 sigma Rb-Cs clash; muonium_lamb_inconsistent_with_hydrogen_band refutes the hydrogen Lamb shift band (>4 sigma).',
+      negativeControl: 'PLANNED negative control (W1 Lean, not yet merged): swapping the Cs-133 recoil into the Rb-87 band, or dropping the 5-loop A_1^(10) branch delta, is intended to be rejected by the kernel.',
+      provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1 etier=3 · AlphaFourWayBridge): five_loop_branch_shift_small_against_recoil_gap proves the 5-loop shift is under half of the a_e uncertainty and under 1/23 of the Rb-Cs gap; five_loop_branch_resolves_recoil_clash_refuted proves no alpha fits both recoils within the summed uncertainties; muonium_lamb_inconsistent_with_hydrogen_band refutes the hydrogen Lamb shift band.',
     };
   }
   if (bridgeId === 'B2') {
@@ -1122,15 +1122,14 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       const wrap = tip(domEl('label', 'lv2-slider-wrap'), tipKey);
       const slider = domEl('input');
       Object.assign(slider, { type: 'range', min, max, step, value: state[key] });
-      slider.addEventListener('input', () => { state[key] = Number(slider.value); renderActiveBridge(); });
+      slider.addEventListener('input', () => { state[key] = Number(slider.value); renderActiveBridge(true); });
       wrap.append(domEl('span', 'lv2-slider-lbl', label), slider);
       return wrap;
     };
 
-    function renderActiveBridge() {
+    function renderActiveBridge(fromSlider = false) {
       const bMeta = fullBridges.find((b) => b.id === activeBridge) || fullBridges[0];
       const bm = bridgeTierMeta(bMeta);
-      stageHost.textContent = '';
 
       // Left column: interactive chart + sliders
       const left = domEl('div', 'lv2-bridge-stage');
@@ -1174,11 +1173,11 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         svgBox.appendChild(buildB1Svg(metrics));
         appendKv(metricGrid, [
           ['Rb-87 vs Cs-133 RECOIL SPLIT', `${metrics.sigmaRbCs} sigma (Morel 2020 vs Parker 2018)`, 'is-crit'],
-          ['AKN19/24 vs VOLKOV24 SHIFT', `${metrics.sigmaAknVolkov} sigma (dual 5-loop A_2^(10) branch)`, 'is-neon'],
+          ['AKN19/24 vs VOLKOV24 SHIFT', `${metrics.sigmaAknVolkov} sigma (dual 5-loop A_1^(10) branch)`, 'is-neon'],
           [`ACTIVE a_e (${state.b1Branch.toUpperCase()}) vs Rb / Cs`, `${metrics.sigmaAeRb} sigma vs Rb · ${metrics.sigmaAeCs} sigma vs Cs`, 'is-sorry'],
           ['QHE R_K & HYDROGEN LADDER', `${metrics.qhePrecisionPpb} · ${metrics.hydrogenLadder}`, 'is-pure'],
         ], 'lab.v2.b1_alpha');
-        eqText = 'a_e(alpha) = sum_{n=1}^{5} A_2^{(2n)} (alpha/pi)^n + a_e^{had+EW}  [dual branch: AKN19/24 vs Volkov24]';
+        eqText = 'a_e(alpha) = sum_{n=1}^{5} A_1^{(2n)} (alpha/pi)^n + a_e^{mass-dependent} + a_e^{had+EW}  [dual branch in A_1^{(10)}: AKN19/24 vs Volkov24]';
       } else if (activeBridge === 'B2') {
         metrics = computeBridgeMetrics('B2', { tauBottle: state.b2TauBottle, tauBeam: state.b2TauBeam });
         const w1 = stateSlider(`UCN Bottle tau_n: ${state.b2TauBottle.toFixed(2)} s`, 'b2TauBottle', 876, 882, 0.05, 'lab.v2.b2_ckm');
@@ -1280,7 +1279,21 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         right.appendChild(thmRow);
       }
 
-      stageHost.append(left, right);
+      if (!fromSlider) {
+        stageHost.replaceChildren(left, right);
+        return;
+      }
+      // The sliders stay in the page: taking out the one in use would end the drag and lose the keyboard focus.
+      const [oldLeft, oldRight] = stageHost.children;
+      const oldRow = oldLeft.querySelector('.lv2-ctrl-row');
+      const labels = ctrlRow.querySelectorAll('.lv2-slider-lbl');
+      oldRow.querySelectorAll('.lv2-slider-lbl').forEach((lbl, i) => { lbl.textContent = labels[i].textContent; });
+      for (const part of [...oldLeft.children]) if (part !== oldRow) part.remove();
+      const parts = [...left.children];
+      const rowAt = parts.indexOf(ctrlRow);
+      oldRow.before(...parts.slice(0, rowAt));
+      oldRow.after(...parts.slice(rowAt + 1));
+      oldRight.replaceWith(right);
     }
 
     for (const b of fullBridges) {
@@ -1465,6 +1478,9 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       const isRef = regKind === 'refutations';
       const isRaw = regKind === 'raw_discharges';
 
+      searchIn.disabled = isRaw;
+      selDom.disabled = isRaw;
+      selSort.disabled = isRaw;
       selPr.disabled = !isPred;
       selCm.disabled = !(isPred || isBand);
       selPad.disabled = !(isPred || isBand);

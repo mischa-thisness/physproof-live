@@ -709,8 +709,9 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   const bId = tip(domEl('button', 'btn btn-xs', 'IDENTITY FILTER (φ=π/4)'), 'lab.zeta.slocc_presets');
   bId.type = 'button';
   bId.addEventListener('click', () => {
+    // The slider moves in steps of 0.01, so it cannot hold pi/4: the filter gets the exact angle.
     phSl.value = (Math.PI / 4).toFixed(4);
-    updateSlocc();
+    updateSlocc(null, Math.PI / 4);
   });
   const bPeak = tip(domEl('button', 'btn btn-xs', 'SNAP φ=θ (MAX BELL)'), 'lab.zeta.slocc_presets');
   bPeak.type = 'button';
@@ -831,8 +832,9 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     const oLbl = tip(domEl('span', 'zt-atlas-lbl', 'RIGOROUS OBSTRUCTION / NO-GO'), 'lab.zeta.atlas_obstruction');
     const oTxt = tip(domEl('div', 'zt-atlas-obs', item.obstruction || ''), 'lab.zeta.atlas_obstruction');
     const foot = domEl('div', 'zt-atlas-foot');
-    const dm = zetaStatusMeta(item.tone === 'proved' ? 'PROVED & KERNEL-VERIFIED' : item.tone === 'live' ? 'IN PROGRESS' : 'QUARANTINED FRONTIER AXIOM');
-    foot.appendChild(tip(domEl('span', dm.pillCls, item.disposition || ''), item.tone === 'proved' ? 'lab.zeta.atlas_bridge' : 'lab.zeta.atlas_obstruction'));
+    const isBridge = item.tone === 'proved' || item.tone === 'pure';
+    const dm = zetaStatusMeta(isBridge ? 'PROVED & KERNEL-VERIFIED' : item.tone === 'live' ? 'IN PROGRESS' : 'QUARANTINED FRONTIER AXIOM');
+    foot.appendChild(tip(domEl('span', dm.pillCls, item.disposition || ''), isBridge ? 'lab.zeta.atlas_bridge' : 'lab.zeta.atlas_obstruction'));
     if (item.module) {
       const bSrc = leanMod(domEl('button', 'btn btn-xs', '#SOURCE'), item.module);
       bSrc.type = 'button';
@@ -1124,6 +1126,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
         fetch('/?log=live&room=main&limit=80', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
       if (destroyed) return;
+      if (!rLab && !rMain) throw new Error('neither room answered');
       const merged = [
         ...((Array.isArray(rLab?.events) ? rLab.events : []).map((e) => ({ ...e, _room: 'lab' }))),
         ...((Array.isArray(rMain?.events) ? rMain.events : []).map((e) => ({ ...e, _room: 'main' }))),
@@ -1162,6 +1165,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       }
     } catch {
       if (!destroyed) {
+        liveCountPill.textContent = 'OFFLINE · room=lab + main';
         liveList.textContent = '';
         liveList.appendChild(domEl('div', 'lab-verify-hint', 'LiveTraceRoom offline in local static mode; append-only /lab-zeta.json dispatches remain live above.'));
       }

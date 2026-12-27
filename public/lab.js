@@ -365,13 +365,14 @@ export function createCausalFirewall(initialStatus = CAUSAL_STATUS.RETROSPECTIVE
   };
 }
 
-// Synthetic 5-row self-test fixture (zero 4TU data — fabricated timestamps testing valid + out-of-window + same-chan + invMarker + exc)
-const SYNTHETIC_SELF_TEST_CSV = [
+// Synthetic 6-row self-test fixture (zero 4TU data — fabricated timestamps: 2 valid rows, then one row each for out-of-window, same-chan, invMarker and exc)
+export const SYNTHETIC_SELF_TEST_CSV = [
   '2026-01-01 00:00:00,1,1,5450000,0,5700000,1,0,0,100,100,12000,12100,0,0,0,0',
   '2026-01-01 00:00:01,1,1,5450000,1,5700000,0,1,1,100,100,12000,5000,0,0,300,0',
   '2026-01-01 00:00:02,1,1,5400000,0,5700000,1,0,1,100,100,12000,12000,0,0,0,0',
   '2026-01-01 00:00:03,1,1,5450000,0,5700000,0,1,0,100,100,12000,12000,0,0,0,0',
   '2026-01-01 00:00:04,1,1,5450000,0,5700000,1,0,1,100,100,12000,12000,0,0,100,0',
+  '2026-01-01 00:00:05,1,1,5450000,0,5700000,1,0,1,100,100,12000,12000,1,0,0,0',
 ].join('\n');
 
 function buildFig4aSvg(settings) {
@@ -543,6 +544,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     omnibus: 'omnibus',
     microlabs: 'micro_labs',
     micro_labs: 'micro_labs',
+    telemetry: 'telemetry',
   });
   const labTabBtns = new Map();
   const labPanels = new Map();
@@ -827,7 +829,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
               activeV2Lens = lensId;
               syncToolbarForTab('v2');
               if (typeof onTabChange === 'function') {
-                const slug = lensId === 'campaigns' ? 'v2' : lensId === 'micro_labs' ? 'v2' : lensId === 'telemetry' ? 'v2' : lensId;
+                const slug = lensId === 'campaigns' ? 'v2' : lensId;
                 onTabChange(slug);
               }
             },
@@ -1400,7 +1402,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const guideTxt = domEl(
     'span',
     'lab-guide-txt',
-    'Zero-server-trust design: we intentionally do NOT mirror 4TU raw rows on our CDN (CC0-1.0 vs 4TU Art. 4/9). Fetch data.zip directly from TU Delft (Step 1), then drop it below (Step 2) to verify its exact SHA-256 and reproduce all 8 Fig. 4a counts in browser RAM — or click the 5-row self-test to try ui.wasm immediately.'
+    'Zero-server-trust design: we intentionally do NOT mirror 4TU raw rows on our CDN (CC0-1.0 vs 4TU Art. 4/9). Fetch data.zip directly from TU Delft (Step 1), then drop it below (Step 2) to verify its exact SHA-256 and reproduce all 8 Fig. 4a counts in browser RAM — or click the 6-row self-test to try ui.wasm immediately.'
   );
   p3Steps.append(dlBtn, guideTxt);
   p3Guide.appendChild(p3Steps);
@@ -1423,7 +1425,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   );
 
   const dropBtns = domEl('div', 'lab-drop-btns');
-  const btnSelfTest = domEl('button', 'btn btn-xs', 'RUN SYNTHETIC 5-ROW FILTER SELF-TEST');
+  const btnSelfTest = domEl('button', 'btn btn-xs', 'RUN SYNTHETIC 6-ROW FILTER SELF-TEST');
   btnSelfTest.type = 'button';
   btnSelfTest.id = 'lab-selftest-btn';
   const btnClearDrop = tip(domEl('button', 'btn btn-xs', 'CLEAR RAM'), 'lab.bell.heralding');
@@ -1447,6 +1449,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       ['CANDIDATE → VALID', `${res.totalRows.toLocaleString('en-US')} rows → ${res.validTrials} trials`, res.matchesPublishedFig4a ? 'c-pure' : 'c-live'],
       ['FIG. 4a BIT-EXACT', res.matchesPublishedFig4a ? `8/8 COUNTS MATCH ✓ (k=${res.kWins}, S=${res.chshS.toFixed(4)})` : `k=${res.kWins}/${res.validTrials} (S=${res.chshS.toFixed(4)})`, res.matchesPublishedFig4a ? 'c-pure' : 'c-sorry'],
       ['REJECTED BREAKDOWN', `window=${res.rejectedOutOfWindow} · sameCh=${res.rejectedSameChan} · invMark=${res.rejectedInvalidMarker} · exc=${res.rejectedExcite}`, ''],
+      ['LINES NOT READABLE', res.malformedLines > 0 ? `${res.malformedLines.toLocaleString('en-US')} skipped` : '0', res.malformedLines > 0 ? 'c-sorry' : ''],
       ['IN-RAM ELAPSED', `${metaInfo.elapsedMs.toFixed(1)} ms · 0 bytes uploaded`, 'c-pure'],
     ];
     for (const [k, v, cls] of rows) {
@@ -1591,7 +1594,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const t0 = performance.now();
     const res = runHensenHeraldingFilter(SYNTHETIC_SELF_TEST_CSV, manifest.heralding_spec || DEFAULT_HERALDING_SPEC);
     renderFilterReport(res, {
-      label: 'Synthetic 5-Row Fixture (2 valid, 3 negative controls rejected)',
+      label: 'Synthetic 6-Row Fixture (expected: 2 valid, 1 rejected by each of the 4 rules)',
       sha256: '',
       isZip: false,
       elapsedMs: performance.now() - t0,

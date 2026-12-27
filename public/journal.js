@@ -1684,7 +1684,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           ['WASM PROOFS', `${fig(m.metrics?.wasm_proofs)} verified in browser`],
           ['LIVE AXIOMS / ND', `${fig(m.metrics?.live_axioms)} axioms · ${fig(m.metrics?.native_decide)} native_decide`],
           ['E3 / B3 GROUNDING', `${fig(m.metrics?.e3_modules)} E3 mods · ${fig(m.metrics?.b3_edges)} B3 edges`],
-          ['HEADLINE / DOSSIER', `${fig(m.metrics?.whole_headlines)} headlines · ${fig(m.metrics?.e3_witnesses)} witnesses`],
+          ['HEADLINE / DOSSIER', `${fig(m.metrics?.whole_headlines)} headlines · ${fig(m.metrics?.deep_dossiers)} dossiers`],
         ],
         footer: `PhysProof ${String(m.commits?.physproof || '').slice(0, 10)} · System ${String(m.commits?.physproof_system || '').slice(0, 10)}`,
         url: `https://physproof.thisness.us/#journal/${m.id}`,
@@ -1963,7 +1963,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     if (!merged.length) {
       grid.appendChild(domEl('div', 'j-empty', 'No post-milestone auto-dispatches or live dispatches recorded yet.'));
     } else {
-      const slice = showAllDispatches ? merged.slice(0, 12) : merged.slice(0, 4);
+      const slice = showAllDispatches ? merged : merged.slice(0, 4);
       for (const d of slice) {
         const cls = d.isLive
           ? 'j-disp-card is-live-dp'
@@ -2156,7 +2156,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     }
     const activeCnt = openExpeditions.filter((e) => e.status === 'active').length;
     const nextCnt = openExpeditions.filter((e) => e.status === 'next').length;
-    const gatedCnt = openExpeditions.filter((e) => e.status === 'gated' || e.status === 'council').length;
+    const gatedCnt = openExpeditions.filter((e) => e.status === 'gated' || e.status === 'planned').length;
     if (expeditionsPillEl) {
       expeditionsPillEl.textContent = `${openExpeditions.length} OPEN · ${activeCnt} IN FLIGHT · ${nextCnt} NEXT · ${gatedCnt} GATED`;
     }

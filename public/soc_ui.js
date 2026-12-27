@@ -8,7 +8,7 @@
 
 const { COUNTS } = await import(`./counts_generated.js${new URL(import.meta.url).search}`);
 
-const KB_T_LN2_ZJ_300K = 2.87108; // k_B * 300 K * ln(2) in zeptojoules (10^-21 J) per erased bit
+const KB_T_LN2_ZJ_300K = 2.87098; // k_B * 300 K * ln(2) in zeptojoules (10^-21 J) per erased bit
 const SOC_ASSET_SEARCH = new URL(import.meta.url).search;
 
 const PHASE_NAMES = ['FETCH', 'DECODE', 'EXEC', 'WB'];
@@ -309,7 +309,7 @@ function hex64(v) {
   return '0x' + (b & 0xffffffffffffffffn).toString(16).padStart(16, '0');
 }
 function hex32(v) {
-  return '0x' + ((v >>> 0) & 0xffffffff).toString(16).padStart(8, '0');
+  return '0x' + (v >>> 0).toString(16).padStart(8, '0');
 }
 function fmtBytes(n) {
   if (!Number.isFinite(n)) return '—';
@@ -774,6 +774,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   let wavePulseTime = 0;
   let lastZeroizeAt = -10;
   let lastFirewallTrapAt = -10;
+  let lastFirewallCause = 0; // mcause of that trap: 1, 5 or 7
   let lastMacPulseAt = -10;
   let liveStreamStage = '';
   let liveStreamActive = false;
@@ -1067,6 +1068,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (!silentPulse && (flags & 16) !== 0) blockPulse.set('uart0_mmio', 0.9);
       if (!silentPulse && isFirewallMcause(dv, o)) {
         lastFirewallTrapAt = nowSec;
+        lastFirewallCause = dv.getUint32(o + 24, true);
         blockPulse.set('pp_pmp_firewall', 1.0);
         blockPulse.set('pp_vault_gate', 1.0);
       }
@@ -1460,7 +1462,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const mTiles = list.map((m, idx) => ({
         code: `M${idx + 1}`,
         icon: 'mutant',
-        label: String(m.id || '').replace(/^M\d+_?/i, '').slice(0, 14) || m.id,
+        label: String(m.id || '').replace(/^Mutant\d+_?/i, '') || m.id,
         tone: m.killed_by_lean ? 'pure' : 'ax',
         title: `${m.id} · ${mutantResult(m)} (${shownMs(m.elapsed_s)})`,
       }));
@@ -2505,10 +2507,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.rect(0, vp.padTop - 2, cssW, cssH - vp.padTop - vp.padBot + 4);
         octx.clip();
 
-        octx.fillStyle = 'rgba(4, 10, 16, 0.92)';
-        octx.fillRect(vp.x, vp.y, vp.w, vp.h);
-
         if (!gpuReady) {
+          octx.fillStyle = 'rgba(4, 10, 16, 0.92)';
+          octx.fillRect(vp.x, vp.y, vp.w, vp.h);
           for (let i = 0; i < dieData.cells.length; i++) {
             const c = dieData.cells[i];
             const rx = vp.x + c.x * vp.w;
@@ -2817,7 +2818,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         } else if (n.id === 'uart0_mmio') {
           octx.fillStyle = '#34d399';
           octx.fillText(
-            ellipsize(octx, lastUartSummary ? `TX: ${lastUartSummary} · 0 U-mode leaks` : 'TX idle · M-mode MMIO only', innerW),
+            ellipsize(octx, lastUartSummary ? `TX: ${lastUartSummary}${lastUmodeLeaks === null ? '' : ` · U-mode leaks: ${lastUmodeLeaks}`}` : 'TX idle · M-mode MMIO only', innerW),
             rx + pad,
             line3Y
           );
@@ -2850,7 +2851,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (lensMode === 'firewall' && viewMode === 'block' && nowSec - lastFirewallTrapAt < 4.0) {
       const v = nodeMap.get('pp_vault_gate');
       if (v) {
-        const msg = '✖ U-MODE BLOCKED (mcause=5) · VAULT_CE=0 · RDATA=0x0';
+        // No leaks means that CE and RDATA were 0 in every U-mode cycle of the wire ring.
+        const msg = lastUmodeLeaks === 0
+          ? `✖ U-MODE BLOCKED (mcause=${lastFirewallCause}) · VAULT_CE=0 · RDATA=0x0`
+          : `✖ ACCESS FAULT (mcause=${lastFirewallCause})${lastUmodeLeaks === null ? '' : ` · U-mode leaks: ${lastUmodeLeaks}`}`;
         octx.font = '700 10px "Google Sans Code", ui-monospace, Consolas, monospace';
         const mw = octx.measureText(msg).width + 14;
         const sx = Math.min(cssW - mw - 8, Math.max(8, v.x * cssW));

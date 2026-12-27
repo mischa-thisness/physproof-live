@@ -139,8 +139,11 @@ def compute_live_head_metrics(
     lock_doc: dict[str, Any],
     meta_doc: dict[str, Any] | None = None,
     dossiers_dir: Path | None = None,
-) -> dict[str, int]:
-    """Compute live HEAD values for all 12 canonical chronicle metrics directly from artifacts."""
+) -> dict[str, int | None]:
+    """Compute live HEAD values for all 12 canonical chronicle metrics directly from artifacts.
+
+    `unused_physics_hyp` is None if the count is missing from the metadata.
+    """
     eb = compute_eb_matrix(env_doc, soc_doc, dossiers_dir)
     lock_entries: dict[str, Any] = lock_doc.get("entries") or {}
     emp_dump: dict[str, Any] = env_doc.get("empiricalDump") or {}
@@ -191,11 +194,7 @@ def compute_live_head_metrics(
         if pp_trust.get("native_decide_hits") is not None
         else (ax.get("nativeDecideAuxCount") or 0)
     )
-    unused_phys = int(
-        pp_trust.get("unused_physics_hyp")
-        if pp_trust.get("unused_physics_hyp") is not None
-        else 20
-    )
+    unused_phys = int(pp_trust["unused_physics_hyp"]) if pp_trust.get("unused_physics_hyp") is not None else None
 
     b3_edges = len(soc_doc.get("theorem_to_silicon_chain") or [])
     wasm_proofs = len(proofs_doc.get("proofs") or [])
@@ -559,7 +558,9 @@ def verify_chronicle_against_corpus(
     for k in METRIC_KEYS:
         exp_val = live_metrics[k]
         got_val = head_ms["metrics"][k]
-        if k in pos_progress_keys:
+        if exp_val is None:
+            errors.append(f"[Gate 13] metric {k} is missing in the live corpus")
+        elif k in pos_progress_keys:
             if exp_val < got_val:
                 errors.append(
                     f"[Gate 13] HEAD milestone ({head_ms['id']}) metric {k}={got_val} regressed in live corpus ({exp_val})"
@@ -665,17 +666,15 @@ def compute_auto_dispatches(points: list[dict[str, Any]]) -> list[dict[str, Any]
             sha_short = str(pt.get("physproof_sha") or pt.get("label") or "")[:7]
             if not best_title:
                 if highlights:
-                    best_title = f"Corpus checkpoint {sha_short} — metric audit update"
+                    best_title = f"Corpus checkpoint {sha_short} — metrics changed"
                 else:
-                    best_title = f"Verified corpus sync {sha_short} — 0 regressions"
+                    best_title = f"Corpus sync {sha_short}"
+            # This text is written before the gates run, so it must not say that they passed.
             if highlights:
-                summary = (
-                    f"Auto-verified PhysProof commit {sha_short} against all 14 offline gates: "
-                    f"{', '.join(highlights[:4])}."
-                )
+                summary = f"PhysProof commit {sha_short}: {', '.join(highlights[:4])}."
             else:
                 summary = (
-                    f"Auto-verified PhysProof commit {sha_short} passed all 14 offline gates with "
+                    f"PhysProof commit {sha_short} has "
                     f"{int(metrics.get('dual_b3_e3', 0))} Dual B3+E3 crowns, {int(metrics.get('e3_modules', 0))} E3 modules, "
                     f"{int(metrics.get('b3_edges', 0))} B3 silicon edges, and {int(metrics.get('wasm_proofs', 0))} Wasm proofs."
                 )
@@ -787,19 +786,23 @@ def build_chronicle_and_history(
 
     # Load existing live history (explicit --existing-history, out_dir/history.json, and repo baseline)
     # without breaking on the first file so transient R2 fetch misses never drop historical CI checkpoints.
+    # A history that is there but can't be read stops the build: the shorter list would replace the live one.
+    if existing_history_path and not existing_history_path.is_file():
+        raise SystemExit(f"The existing history {existing_history_path} is missing.")
     repo_hist_fallback = chronicle_src_path.parent.parent / "public" / "data" / "history.json"
     for cand in (existing_history_path, out_dir / "history.json", repo_hist_fallback):
         if cand and cand.is_file():
             try:
                 old_h = json.loads(cand.read_text(encoding="utf-8-sig"))
-                if old_h.get("schema") == "ppl-history-v1" and isinstance(old_h.get("points"), list):
-                    for pt in old_h["points"]:
-                        if isinstance(pt, dict) and pt.get("physproof_sha") and isinstance(pt.get("metrics"), dict):
-                            # Keep curated milestones authoritative; preserve CI-appended commits
-                            if pt.get("source") != "milestone":
-                                upsert_point(pt, prefer_new=False)
-            except Exception:
-                pass
+            except ValueError as exc:
+                raise SystemExit(f"The existing history {cand} is not valid JSON: {exc}") from exc
+            if not isinstance(old_h, dict) or old_h.get("schema") != "ppl-history-v1" or not isinstance(old_h.get("points"), list):
+                raise SystemExit(f"The existing history {cand} is not a ppl-history-v1 file with a list of points.")
+            for pt in old_h["points"]:
+                if isinstance(pt, dict) and pt.get("physproof_sha") and isinstance(pt.get("metrics"), dict):
+                    # Keep curated milestones authoritative; preserve CI-appended commits
+                    if pt.get("source") != "milestone":
+                        upsert_point(pt, prefer_new=False)
 
     # Idempotently append live HEAD commit (deduped by physproof_sha + system_sha)
     # when CI supplies --existing-history or when live metrics advance past milestones[0].
