@@ -1365,9 +1365,15 @@ export function diffDaysIso(olderIso, newerIso) {
   return Math.round((b - a) / 86400000);
 }
 
-export function formatRelativeRecency(isoDate, refIso = LATEST_DOC_DATE) {
+/** The reader's own calendar day. Document ages count from it, so they keep growing when no new document appears. */
+export function todayIso(now = new Date()) {
+  const two = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}
+
+export function formatRelativeRecency(isoDate, refIso = todayIso()) {
   const d = diffDaysIso(isoDate, refIso);
-  if (d <= 0) return 'Latest';
+  if (d <= 0) return 'Today';
   if (d === 1) return '1d ago';
   if (d < 7) return `${d}d ago`;
   if (d < 14) return '1w ago';
@@ -1375,10 +1381,10 @@ export function formatRelativeRecency(isoDate, refIso = LATEST_DOC_DATE) {
   return `${Math.max(1, Math.floor(d / 30))}mo ago`;
 }
 
-export function getRecencyBucket(isoDate, refIso = LATEST_DOC_DATE, living = false) {
+export function getRecencyBucket(isoDate, refIso = todayIso(), living = false) {
   if (living) return { key: 'living', label: 'LIVING CONTRACTS & REPO INDEXES', desc: 'Continuously synced trust ratchets & directory guides' };
   const d = diffDaysIso(isoDate, refIso);
-  if (d <= 2) return { key: 'latest', label: 'LATEST · LAST 48 HOURS', desc: 'Newest Council rulings, dossiers & launch waves' };
+  if (d <= 1) return { key: 'latest', label: 'LATEST · LAST 48 HOURS', desc: 'Newest Council rulings, dossiers & launch waves' };
   if (d <= 7) return { key: 'week', label: 'PAST 7 DAYS', desc: 'Recent campaigns, blueprints & empirical receipts' };
   if (String(isoDate || '').startsWith('2026-12')) return { key: 'dec', label: 'EARLIER IN DEC 2026', desc: 'Foundational December 2026 charters, audits & studies' };
   return { key: 'earlier', label: 'NOV 2026 & EARLIER', desc: 'Early project strategy & historical provenance' };
