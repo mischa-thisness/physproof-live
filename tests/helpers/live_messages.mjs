@@ -156,6 +156,7 @@ function openFromServer() {
     constructor(url) {
       super();
       const { searchParams } = new URL(url);
+      (window.__sockets ??= {})[searchParams.get('room') ?? searchParams.get('ch')] = this;
       this.open(searchParams.get('room') ?? searchParams.get('ch'));
     }
     async open(name) {

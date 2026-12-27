@@ -149,7 +149,7 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove 
   }
   for (const [day, s] of short) {
     out.push({
-      id: `s${day}`, ts: s.ts, built: s.files, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(`${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} ended early` : '')], tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
+      id: `s${day}`, ts: s.ts, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(plural(s.files, 'file'), `${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} ended early` : '')], tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
       body: `${s.ended ? `${num(s.n - s.ended)} finished, ${num(s.ended)} ended early. ` : ''}${plural(s.files, 'file')} compiled${s.n > 1 ? ' altogether' : ''}.`,
     });
   }
@@ -522,9 +522,8 @@ export function createStoryList(root, d) {
   list.setAttribute('role', 'feed');
   list.setAttribute('aria-label', 'Events, newest first');
   // It has its place from the start, or the list would jump down when the builds are counted.
-  strip.hidden = Boolean(source);
   const emptyStrip = () => fillStrip(Array(96).fill(0), 'The last 24 hours: not known yet', '');
-  if (!strip.hidden) emptyStrip();
+  emptyStrip();
   const head = node('div', 'ls-cols');
   head.append(...['time', 'kind', 'ref', 'result', 'built', 'wall', 'by'].map((name) => {
     const n = node('span', `ls-c-${name}`, name.toUpperCase());
@@ -533,8 +532,8 @@ export function createStoryList(root, d) {
   }));
   root.classList.toggle('is-visits', Boolean(source));
   // The chart stands under the title and the filters under the chart, so that it belongs to every kind of entry.
-  top.classList.toggle('is-visits', Boolean(source));
-  top.append(...(source ? [source.head] : []), strip);
+  top.append(strip);
+  if (source) root.before(source.head);
   root.append(head, list);
 
   const runs = new Map();
@@ -664,12 +663,23 @@ export function createStoryList(root, d) {
   }
 
   /** What an entry is about: a Lean module, a build target or an entry of the journal. */
+  // A name in dots may go on in the next line after each of them.
+  const withBreaks = (name) => (name || '').split(/(?<=\.)/).flatMap((part, i) => (i ? [node('wbr'), part] : [part]));
+
   function refNode(s) {
     if (source) return node('b', 'ls-ref', `${s.title} `); // a visit has no file: what happened is its subject
     if (s.module) {
-      const btn = node('button', 'ls-ref', s.module);
-      btn.type = 'button';
+      // Not a button element: that is one box, and a long name would leave the line beside the kind empty. This one breaks after a dot.
+      const btn = node('a', 'ls-ref');
+      btn.append(...withBreaks(s.module));
+      btn.role = 'button';
+      btn.tabIndex = 0;
       btn.addEventListener('click', () => openModule(s.module));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        openModule(s.module);
+      });
       btn.title = s.module;
       return btn;
     }
@@ -679,7 +689,8 @@ export function createStoryList(root, d) {
       link.title = s.entry;
       return link;
     }
-    const n = node('span', 'ls-ref', shortRef(s.ref));
+    const n = node('span', 'ls-ref');
+    n.append(...withBreaks(shortRef(s.ref)));
     if (s.ref) n.title = s.ref;
     return n;
   }
@@ -746,8 +757,11 @@ export function createStoryList(root, d) {
         text.append(box);
       }
     }
-    row.append(time, node('span', 'ls-tag', s.tag), refNode(s), text, node('span', 'ls-built', s.built ? num(s.built) : ''), node('span', 'ls-wall', s.ms ? clockText(s.ms) : ''));
+    const ref = refNode(s);
+    row.classList.toggle('has-ref', Boolean(ref.textContent));
+    // In a narrow list this is one flowing text. The logo comes first there, because it floats to the end of the first line.
     if (hasLogo) row.append(who);
+    row.append(time, node('span', 'ls-tag', s.tag), ref, node('span', 'ls-built', s.built ? num(s.built) : ''), node('span', 'ls-wall', s.ms ? clockText(s.ms) : ''), text);
     return row;
   }
 

@@ -224,19 +224,25 @@ test('The visits in Chrome: rows, filters, our own visits and the stored events'
     pick('ALL');
     window.letGo();
     await until(() => col.querySelector('.ls-row'));
-    return { rows: [...col.querySelectorAll('.ls-row')].map((n) => ['.ls-tag', '.ls-ref', '.ls-text'].map((part) => n.querySelector(part).textContent.trim()).join(' ')), top: col.querySelector('.lv-top').textContent, foot: document.getElementById('live-history-telemetry').textContent,
+    return { rows: [...col.querySelectorAll('.ls-row')].map((n) => ['.ls-tag', '.ls-ref', '.ls-text'].map((part) => n.querySelector(part).textContent.trim()).join(' ')), top: col.querySelector('.live-col-top').textContent, foot: document.getElementById('live-history-telemetry').textContent,
       others: document.getElementById('live-machines').offsetHeight };`);
   assert.deepEqual(all.rows, [
     'OURS 5 of 10 events today came from us. 2 of 4 came from our own browsers, tests and programs. They are folded into this row.\u00a0…',
     'ASKED Someone asked Claude about PhysProof. It read the front page and the short text for AI. It may have been one of us.',
   ].map((s) => (new Date(ts).getDate() === new Date().getDate() ? s : s.replace('today', 'that day'))));
   assert.match(all.foot, /^4 events since /);
-  const order = await run(`return ['.live-col-hdr', '.lv-top', '.ls-day-strip', '.live-col-bar', '.ls-list'].map((part) => [...col.querySelectorAll('*')].indexOf(col.querySelector(part)));`);
+  const order = await run(`return ['.live-col-hdr', '.ls-day-strip', '.live-col-bar', '.lv-top', '.ls-list'].map((part) => [...col.querySelectorAll('*')].indexOf(col.querySelector(part)));`);
   assert.deepEqual(order, [...order].sort((a, b) => a - b), 'title, chart, filters, rows');
   const flow = await run(`return [...col.querySelectorAll('.ls-row')].map((n) => n.querySelector('.ls-text').getBoundingClientRect().left - n.querySelector('.ls-time').getBoundingClientRect().left);`);
   assert.ok(flow.every((gap) => Math.abs(gap) < 1), `the text starts under the time, with nothing empty beside it: ${flow}`);
   assert.equal(all.others, 0, 'the machines of the other rooms are out of the way');
-  if (new Date(ts).getDate() === new Date().getDate()) assert.ok(all.top.includes('Today from outside2 events') && all.top.includes('2 people'), all.top);
+  assert.equal(all.top, '24 h2 outside · 2 ours…');
+  const chart = await run(`
+    const strip = col.querySelector('.ls-day-strip'), box = col.querySelector('.lv-top'), filters = () => col.querySelector('.live-col-bar').getBoundingClientRect().top;
+    const out = [strip.offsetHeight <= 30, box.offsetHeight, filters()];
+    strip.querySelector('.ls-more').click();
+    return [...out, box.offsetHeight > 0, filters(), box.querySelector('b').textContent];`);
+  assert.deepEqual(chart, [true, 0, chart[2], true, chart[2], 'PEOPLE 2.'], 'the chart has one row, and its details open under the filters');
 
   const ours = await run(`
     col.querySelector('.ls-row .ls-more').click();

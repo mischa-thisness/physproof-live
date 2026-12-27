@@ -81,7 +81,7 @@ test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothi
 });
 
 for (const width of [360, 390, 430]) {
-  test(`LIVE on a phone in Chrome, ${width} pixels wide: the name of a build has a line of its own`, async (t) => {
+  test(`LIVE on a phone in Chrome, ${width} pixels wide: an entry has text right beside its kind, and a long name goes on after a dot`, async (t) => {
     const target = 'PhysProof.Validation.Shards.DeepMindGates';
     const answers = JSON.parse(JSON.stringify(LIVE), (_, v) => (v?.run_id === 'run-b' ? { ...v, target } : v));
     const cdp = await openLive(t, width, 844, { answers });
@@ -89,10 +89,17 @@ for (const width of [360, 390, 430]) {
     const seen = await cdp.evalJs(`(async () => {
       const row = () => document.querySelector('#live-col-main .ls-row[data-id="rrun-b"]');
       for (let i = 0; i < 100 && !row(); i++) await new Promise((r) => setTimeout(r, 50));
-      const [ref, time, text] = ['.ls-ref', '.ls-time', '.ls-text'].map((part) => row().querySelector(part).getBoundingClientRect());
-      return { name: row().querySelector('.ls-ref').textContent, lines: Math.round(ref.height / 18), isBelowTime: ref.top >= time.bottom - 1, isAboveText: ref.bottom <= text.top + 1 };
+      // The first piece of text after the kind, wherever it is: a name, or the title of an entry without one.
+      const gaps = [...document.querySelectorAll('#live-col-main .ls-row')].map((n) => {
+        const tag = n.querySelector('.ls-tag').getBoundingClientRect();
+        const next = [...n.querySelectorAll('.ls-ref, .ls-text')].find((part) => part.getClientRects().length && part.textContent).getClientRects()[0];
+        return next.top < tag.bottom && next.left - tag.right < 12 ? '' : n.textContent.slice(0, 60);
+      });
+      const ref = row().querySelector('.ls-ref');
+      const pieces = [...ref.childNodes].filter((n) => n.nodeType === 3).map((n) => { const r = document.createRange(); r.selectNodeContents(n); return r.getClientRects().length; });
+      return { name: ref.textContent, pieces, empty: gaps.filter(Boolean), entries: gaps.length > 5 };
     })()`);
-    assert.deepEqual(seen, { name: target, lines: 1, isBelowTime: true, isAboveText: true });
+    assert.deepEqual(seen, { name: target, pieces: [1, 1, 1, 1], empty: [], entries: true });
   });
 }
 
@@ -152,3 +159,40 @@ for (const [width, height] of [[375, 812], [1280, 800]]) {
     assert.deepEqual(seen, { counts: [` | ${place}`, `${files.toLocaleString('en-US')} files | ${place}`], moves: [], pages: ['0', '50'] });
   });
 }
+
+test('LIVE in Chrome: an open page shows every new build by itself, whatever its room, also one that started while the tab was out of sight', async (t) => {
+  const cdp = await openLive(t, 1994, 1100);
+  if (!cdp) return;
+  await cdp.evalJs(openRooms(['main', 'lean-os', 'soc', 'lab']));
+  // As the server sends it: the whole record when a build starts, then only what is new.
+  const { modules } = LIVE['?message=main'].build;
+  const started = (id) => ({ ...AT_WORK(id, 'Google Colab', 3), host: { provider: 'Google Colab', compute_pool: 'U3', cpu_cores: 8 }, summary: {}, samples: [], modules: [] });
+  const send = (room, message) => cdp.evalJs(`window.__sockets['${room}'].dispatchEvent(new MessageEvent('message', { data: ${JSON.stringify(JSON.stringify({ type: 'batch', events: [], ...message }))} }))`);
+  const shown = async (want) => {
+    const at = `JSON.stringify([...document.querySelectorAll('#live-machines .lm-row.is-on')].map((row) => row.querySelector('.lm-name').textContent.replace('PhysProof.Test.', '')).sort())`;
+    for (let i = 0; i < 60 && (await cdp.evalJs(at)) !== JSON.stringify(want); i++) await new Promise((r) => setTimeout(r, 50));
+    assert.deepEqual(JSON.parse(await cdp.evalJs(at)), want);
+  };
+  await send('main', { build: started('a') });
+  await shown(['a']);
+  await send('main', { build: started('b') });
+  await shown(['a', 'b']);
+  // Two at once, and two in one room
+  await Promise.all([send('soc', { build: started('c') }), send('lab', { build: started('d') }), send('lean-os', { build: started('e') }), send('lean-os', { build: started('f') })]);
+  await shown(['a', 'b', 'c', 'd', 'e', 'f']);
+  const delta = (id, status) => ({ build_delta: { run_id: id, status, updated_at: Date.now(), finished_at: status === 'running' ? 0 : Date.now(), samples: [], modules: modules.slice(0, 2), tally: { built: 2 } } });
+  for (const [room, id] of [['main', 'a'], ['soc', 'c'], ['lean-os', 'e']]) await send(room, delta(id, 'running'));
+  const counts = `[...document.querySelectorAll('#live-machines .lm-row.is-on')].filter((row) => /\\b2 built/.test(row.textContent)).length`;
+  for (let i = 0; i < 60 && (await cdp.evalJs(counts)) !== 3; i++) await new Promise((r) => setTimeout(r, 50));
+  assert.equal(await cdp.evalJs(counts), 3, 'what is new reaches the card of its build');
+
+  const setSight = (state) => cdp.evalJs(`(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => '${state}' }); document.dispatchEvent(new Event('visibilitychange')); })()`);
+  await setSight('hidden');
+  await send('main', { build: started('g') });
+  await send('main', delta('b', 'completed'));
+  await send('main', { build: started('h') });
+  await send('soc', delta('c', 'completed'));
+  await new Promise((r) => setTimeout(r, 400));
+  await setSight('visible');
+  await shown(['a', 'd', 'e', 'f', 'g', 'h']);
+});
