@@ -6,7 +6,7 @@
 .pi-lab-root .lab-card-title,.pi-lab-root .lab-sub-hdr{font-size:var(--fs);font-weight:500;letter-spacing:0;color:var(--ink-0)}
 .pi-lab-root .lab-kv-k{letter-spacing:.02em;color:var(--ink-2)}
 .pi-lab-root .lab-kv-v{color:var(--ink-0);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;word-break:normal}
-.pi-notice-bar{display:flex;align-items:flex-start;gap:var(--sec);color:var(--ink-2)}
+.pi-notice-bar{display:flex;align-items:flex-start;gap:var(--sec);color:var(--ink-2);overflow-wrap:anywhere}
 .pi-notice-tag{margin-right:var(--gap);color:var(--ink-0)}
 .pi-sec-hdr,.pi-feed-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--gap);color:var(--ink-2)}
 .pi-sec-title{color:var(--ink-0)}
@@ -118,6 +118,7 @@
 .pi-t tr{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pi-t td.r{text-align:left}
 .pi-t td:not(:first-child)::before{content:attr(data-head) " ";color:var(--ink-2)}
+.pi-lab-root .btn{max-width:100%;height:auto;min-height:var(--ctrl-h);white-space:normal;text-align:left}
 .pi-lab-root .kv-t{grid-template-columns:minmax(0,1fr)}
 .pi-lab-root .kv-t>:nth-child(even){margin-bottom:4px}
 }

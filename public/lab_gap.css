@@ -111,6 +111,8 @@
 }
 @media (max-width:767px){
 .gp-prog{font-size:var(--fs-l)}
-.gp-claims tr{grid-template-columns:auto minmax(0,1fr)}
-.gp-claims td:nth-child(2){align-self:center}
+.gp-claims tr{display:flex;flex-wrap:wrap;align-items:center}
+.gp-claims td{max-width:100%}
+.gp-claims td:first-child{flex:0 0 100%}
+.gp-claims .btn{max-width:100%;padding-inline:6px}
 }
