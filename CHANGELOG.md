@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Rollover on the Same Card:** it still said that the processor stops at instructions it lacks and has no control registers. Both have been wrong since 0.19.79.
+- **Exhibits (`public/data/exhibits.json`):** one link into `public/lab.js` pointed at an old line since 0.19.84.
 
 ## [0.19.85] - 2026-12-27
 
