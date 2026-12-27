@@ -2239,7 +2239,13 @@ export function createTelemetryUi(ctx) {
           telTablesDirty = true;
           telEventsDirty = true;
         }
-        if (telemetryViewEl) telemetryViewEl.dataset.snapshot = 'here';
+        // The build is drawn a frame or more later, and it is above the tables.
+        const shownBy = performance.now() + 1000;
+        const show = () => {
+          if (msg.build && document.querySelector('#build-analytics-strip .tel-empty') && performance.now() < shownBy) requestAnimationFrame(show);
+          else if (telemetryViewEl) telemetryViewEl.dataset.snapshot = 'here';
+        };
+        show();
         if (telHasMoreSessions) {
           setTimeout(() => hydrateAllTelemetryHistory(0), 40);
         } else {
