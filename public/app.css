@@ -798,7 +798,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 @media (max-width: 767px){
 .controls{min-height:38px;padding:5px 8px;gap:6px}
 .mobile-filters-btn{flex:0 0 auto}
-.hud-compact{padding-inline:8px}
+.hud-compact{padding-inline:8px}.hud-compact .hud-compact-txt{white-space:nowrap}
 .vrow{padding-inline:8px}
 .controls:not(.is-mobile-filters-open) .filters{display:none}
 .controls.is-mobile-filters-open .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
