@@ -312,19 +312,19 @@ _REPO_OF: dict[str, str] = {}
 def repo_of(folder: str) -> str:
     """The name of our repository that a folder belongs to, OTHER, or nothing for a folder that says nothing, such as /tmp."""
     if folder not in _REPO_OF:
+        _REPO_OF[folder] = OTHER  # for copies that name each other as their source
         try:
-            url = run("git", "-C", folder, "remote", "get-url", "origin", timeout=10).strip()
+            urls = re.findall(r"^\S+ (.+)$", run("git", "-C", folder, "config", "--get-regexp", r"^remote\..*\.url$", timeout=10), re.M)
         except (subprocess.SubprocessError, OSError):
-            url = ""
-        found = re.match(rf"(?:https://(?:[^@/]+@)?github\.com/|(?:ssh://)?git@github\.com[:/]){OWNER}/([\w.-]+?)(\.git)?/?$", url)
+            urls = []
+        github = [re.match(rf"(?:https://(?:[^@/]+@)?github\.com/|(?:ssh://)?git@github\.com[:/]){OWNER}/([\w.-]+?)(\.git)?/?$", url) for url in urls]
+        names = [m.group(1) for m in github if m] or [repo_of(url) for url in urls if url.startswith("/")]  # or a copy of a copy
         home = str(Path.home())
-        if found and found.group(1) in REPOS:
-            _REPO_OF[folder] = found.group(1)
-        elif url:
-            _REPO_OF[folder] = OTHER
-        else:  # the folder that holds all projects is no project, and the coordination board is ours but in no repository
-            is_neutral = folder in (home, f"{home}/Projects") or not folder.startswith(f"{home}/") or "/physproof" in folder.lower()
-            _REPO_OF[folder] = "" if is_neutral else OTHER
+        if urls:
+            _REPO_OF[folder] = names[0] if names and set(names) <= set(REPOS) else OTHER
+        else:  # tools keep their files in hidden folders, and the coordination board is ours but in no repository
+            is_neutral = folder in (home, f"{home}/Projects") or not folder.startswith(f"{home}/") or folder.startswith(f"{home}/.")
+            _REPO_OF[folder] = "" if is_neutral or folder.lower().startswith(f"{home}/projects/physproof".lower()) else OTHER
     return _REPO_OF[folder]
 
 

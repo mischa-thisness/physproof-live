@@ -97,6 +97,30 @@ print(json.dumps([len(first), [e["text"] for _, e in second], watch.state["steps
   assert.deepEqual(out, [0, ['The Lean library, on a computer: 1 file read, 1 edit, 3 commands since the last note. This is a draft that nobody has reviewed yet.'], {}]);
 });
 
+test('folders: the git remotes decide, also through a copy of a copy, and a folder without any counts as another project', () => {
+  const out = runPy(`${FAKE}
+import os, subprocess
+home = pathlib.Path(tempfile.mkdtemp()).resolve()
+os.environ["HOME"] = str(home)
+w.run = lambda *c, timeout=60: subprocess.run(c, capture_output=True, text=True, timeout=timeout, check=True).stdout
+P = home / "Projects"
+def repo(name, **remotes):
+    (P / name / "sub").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", P / name], check=True)
+    for k, v in remotes.items(): subprocess.run(["git", "-C", P / name, "remote", "add", k, v], check=True)
+repo("lib", origin="git@github.com:mischa-thisness/PhysProof.git", backup="ssh://box/lib.git")
+repo("copy", local=str(P / "lib"), backup="ssh://box/copy.git")
+repo("loop", local=str(P / "loop"))
+repo("evil", origin="https://evil-github.com/mischa-thisness/PhysProof")
+repo("mixed", origin="https://github.com/mischa-thisness/PhysProof", more="https://github.com/mischa-thisness/lazy")
+repo("alone")
+for d in ("physproof-board", "notes"): (P / d).mkdir()
+(home / ".cache").mkdir()
+print(json.dumps([w.repo_of(os.path.normpath(P / d)) for d in ("lib/sub", "copy", "loop", "evil", "mixed", "alone", "physproof-board", "notes", "../.cache", "..", "")] + [w.repo_of(w.folder_of("~/Projects/lib/new/x.lean", "/")), w.repo_of("/tmp")]))`);
+  const other = 'another project';
+  assert.deepEqual(out, ['PhysProof', 'PhysProof', other, other, other, other, '', other, '', '', '', 'PhysProof', '']);
+});
+
 test('machines: only ours are counted, a change is news, and work without a report is said out loud', () => {
   const out = runPy(`${FAKE}
 from datetime import datetime
