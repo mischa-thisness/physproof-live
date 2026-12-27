@@ -1011,6 +1011,15 @@ test('journal in Chrome, on a phone: a link to one entry opens the folded part i
   };
   const height = `(document.getElementById('j-ms-${milestones[3].id}')?.getBoundingClientRect().height || 0)`;
   assert.ok(await until(`document.getElementById('journal-milestones')?.dataset.folded === 'false' && ${height} > 100`), 'the entry can be read');
+  // The view folds the parts above only after the jump. Here that is done by hand, so that it happens in every run.
+  const { id } = milestones[8];
+  const top = () => cdp.evalJs(`Math.round(document.getElementById('j-ms-${id}').getBoundingClientRect().top)`);
+  await sleep(1000);
+  for (let i = 0; i < 2; i++) {
+    await cdp.evalJs(`(location.hash = '#journal', setTimeout(() => { location.hash = '#journal/${id}'; }, 100), setTimeout(() => document.querySelector('#journal-threads > .tel-sec-hdr').click(), 200))`);
+    await sleep(1500);
+    assert.ok((await top()) > -20 && (await top()) < 400, `the entry is at the top of the screen, not at ${await top()}`);
+  }
   await cdp.evalJs(`document.querySelector('#journal-milestones > .tel-sec-hdr').click()`);
   assert.ok(await until(`document.getElementById('journal-milestones').dataset.folded === 'true' && ${height} === 0`), 'one tap folds it');
 });

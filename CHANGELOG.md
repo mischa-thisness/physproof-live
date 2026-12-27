@@ -5,6 +5,12 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Links to Journal Entries (`public/journal.js`, `tests/ui_bugs.test.mjs`):** the page ends at the entry. The parts above fold only after the jump, and on a phone the page came to rest about 3,500 pixels past it.
+- **Notes in the Live Feed (`public/live_stories.js`, `scripts/live_watch.py`):** only the first sentence of a note is its title. Commits that reach a branch by merging `main` are not counted as its own. The counts of a computer's sessions come at most every 15 minutes and are no longer called a draft.
+
 ## [0.19.85] - 2026-12-27
 
 ### Added

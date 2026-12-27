@@ -963,9 +963,27 @@ export async function mountJournalView(rootEl, opts = {}) {
     return sec;
   }
 
+  let arrival = null;
+
+  /** Goes to a part of the page. Parts above it can still fold or unfold a moment later, so it goes there again, until the reader moves. */
+  function bringToTop(node) {
+    if (!node) return;
+    arrival?.abort();
+    arrival = new AbortController();
+    const { signal } = arrival;
+    const end = () => arrival?.signal === signal && arrival.abort();
+    const go = () => !signal.aborted && node.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const folds = new MutationObserver(() => { go(); setTimeout(go, 60); }); // what comes into view gets its real height only then
+    folds.observe(rootEl, { subtree: true, attributeFilter: ['data-folded'] });
+    signal.addEventListener('abort', () => folds.disconnect());
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) window.addEventListener(type, end, { signal, passive: true });
+    setTimeout(end, 3000);
+    go();
+    setTimeout(go, 60);
+  }
+
   function jumpToSection(secId) {
-    const tgt = openSection(secId);
-    if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    bringToTop(openSection(secId));
     const anchorBarEl = rootEl.querySelector('#journal-anchors');
     if (anchorBarEl) {
       for (const b of anchorBarEl.querySelectorAll('[data-j-jump]')) {
@@ -1731,7 +1749,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     renderMilestones();
     if (scrollCard) {
       openSection('journal-milestones');
-      rootEl.querySelector(`#j-ms-${msId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      bringToTop(rootEl.querySelector(`#j-ms-${msId}`));
     }
   }
 
