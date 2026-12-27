@@ -801,7 +801,7 @@ body.has-lv-dossier #md-gh-link {
 .docs-cnt { color: var(--ink-2); font-weight: 400; }
 .docs-search-in { flex: 1 1 200px; min-width: 0; height: var(--ctrl-h); padding: 0 var(--ctrl-x); border: 1px solid var(--rule-bright); border-radius: var(--radius-ctrl); background: var(--s0); color: var(--ink-0); font: inherit; font-size: var(--fs-s); }
 .docs-search-in::placeholder { color: var(--ink-3); }
-.docs-types .btn { flex: 1 1 auto; padding: 0 var(--gap); }
+.docs-types .btn { gap: 5px; padding: 0 var(--gap); }
 .docs-types .is-zero:not([aria-pressed="true"]) { color: var(--ink-3); }
 .docs-cols,
 .docs-card { display: grid; grid-template-columns: 11ch 13ch minmax(0, 1fr) 20ch 17ch 13px; gap: 0 12px; padding: 5px var(--pad); border-bottom: 1px solid var(--rule-lo); font-size: var(--fs-s); line-height: var(--lh); }
@@ -950,7 +950,7 @@ button.docs-col:hover { color: var(--neon); }
 .lv-gloss-ring:is(.is-cic0, .is-std3, .is-b3-crown) { color: var(--pure); }
 .lv-gloss-ring.is-frontier { color: var(--sorry); }
 .lv-gloss-ring.is-banned { color: var(--ax); }
-.lv-gloss-perm { min-width: 24px; padding: 0; border: 0; background: none; color: var(--ink-3); font: inherit; }
+.lv-gloss-perm { order: -1; min-width: 16px; padding: 0; border: 0; background: none; color: var(--ink-3); font: inherit; }
 .lv-gloss-perm:hover { color: var(--neon); }
 .lv-gloss-main { min-width: 0; }
 .lv-gloss-main > * { margin: 0; }
@@ -959,7 +959,10 @@ button.docs-col:hover { color: var(--neon); }
 .lv-gloss-int { padding-left: var(--gap); border-left: 1px solid var(--rule-bright); color: var(--ink-1); }
 .lv-gloss-trap { color: var(--ink-2); }
 .lv-gloss-trap-lbl { color: var(--sorry); }
-:is(.lv-gloss-links, .lv-gloss-dag, .lv-gloss-dag-grp) { display: flex; flex-wrap: wrap; gap: 0 14px; }
+:is(.lv-gloss-refs, .lv-gloss-links, .lv-gloss-dag, .lv-gloss-dag-grp) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.lv-gloss :is(.lv-md-code-inline, code) { padding: 0; border: 0; background: none; font-size: inherit; }
+[data-viewer-kind="glossary"] .lv-lint-bar { display: none; }
+[data-viewer-kind="glossary"] .lv-search-wrap { max-width: none; }
 .lv-gloss-dag-lbl { color: var(--ink-2); }
 .lv-gloss-ref { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0; border: 0; background: none; color: var(--live); font: inherit; text-align: left; }
 .lv-gloss-dag .lv-gloss-ref { color: var(--ink-1); }

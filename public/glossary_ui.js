@@ -375,6 +375,9 @@ export function renderGlossaryDrawer(container, opts = {}) {
       main.appendChild(trapEl);
     }
 
+    const refs = document.createElement('div');
+    refs.className = 'lv-gloss-refs';
+    main.appendChild(refs);
     // Action chips (capped <= 6 visible when collapsed + overflow toggle)
     const actionChips = [];
     if (e.verifyProof) {
@@ -462,7 +465,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
         });
         links.appendChild(moreBtn);
       }
-      main.appendChild(links);
+      refs.appendChild(links);
     }
 
     // Concept DAG footer (up to 4 links each way, the rest behind +N)
@@ -473,7 +476,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
       const nGrp = buildDagGroup('NEXT', e.next, (id) => jumpToConcept(id, true), metrics);
       if (pGrp) dagEl.appendChild(pGrp);
       if (nGrp) dagEl.appendChild(nGrp);
-      main.appendChild(dagEl);
+      refs.appendChild(dagEl);
     }
 
     const rec = {
