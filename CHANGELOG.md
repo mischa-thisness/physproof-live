@@ -5,6 +5,19 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.97] - 2026-12-27
+
+### Added
+- **Pages for 160 New Modules (`dossiers/`, `public/data/`):** the 42 results `PP-0352` to `PP-0393` on causal sets, causal structure, counting of partial orders, spin foams, lattice gauge theory in two dimensions, free fields and entropy, and the modules in `GapAudit/`, which prove that 28 statements kept as open are true as written, almost all with trivial examples. Each page says what its result does not cover.
+- **Journal Entry (`chronicle/milestones.json`):** the mean layered operator of random dots and the wave equation, with the axioms that were withdrawn and the limits of the results.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `2893b01c`. 17 axioms are left of 41. Of the other 24, 23 are withdrawn and one is replaced by theorems about something narrower; none is proved. 31 open proofs are left. Nine modules score higher only because empty or badly stated statements were removed, not because of new proofs.
+- **From Information to Gravity (`public/data/lab-chain.json`):** eight theorems that the map listed as not in the library yet are in it now.
+
+### Fixed
+- **Texts That the Landing Makes Outdated (`dossiers/`, `plain/axioms.json`, `public/trust_explainers.js`):** 24 pages named renamed, removed or withdrawn statements. The text on retired axioms said that they were all proved; it now says proved, replaced or withdrawn.
+
 ## [0.19.96] - 2026-12-27
 
 ### Added

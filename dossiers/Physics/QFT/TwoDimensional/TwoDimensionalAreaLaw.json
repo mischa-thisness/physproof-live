@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.TwoDimensional.TwoDimensionalAreaLaw",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "8c44054ae8aeba946a4b5041b5d77711e8c3c3c43168557da0ddc02c6697c3e6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quarks can't be pulled apart: the energy between them grows with the distance. In a flat toy world with one space dimension this can be computed exactly, and the theorem does so.",
+    "physical_picture": "Quarks can't be pulled apart: the energy between them grows with the distance. In a flat toy world with one space dimension this can be computed exactly, and the theorem gives the value.",
     "paper_vs_kernel_trap": "In two dimensions the plaquettes decouple. In four they don't, and the method fails.",
     "key_equation_ascii": "W(C) = exp(-tension * area)",
     "glossary_anchors": [
@@ -111,7 +111,7 @@
       "simp",
       "ring"
     ],
-    "anti_goodhart_lesson": "Say in the first line which dimension a gauge theory result is for.",
+    "anti_goodhart_lesson": "Name the dimension of a gauge theory result in the first line.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

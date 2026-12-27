@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin",
   "fingerprints": {
-    "decl_sig_sha256": "8fc9e0fd752ebb8876b635a7b21a9e5e2810243a70e6014e2b4ec347799dfc85",
+    "decl_sig_sha256": "00ae174509acf243f77913136c2efc767b476cb224fe5a68a600ef3191236b2f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "135792869d78d7ea7a4a8946a99cc2b8191d7891c3084daefb713621313d96e0"
   },

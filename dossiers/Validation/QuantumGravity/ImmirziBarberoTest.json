@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.ImmirziBarberoTest",
   "fingerprints": {
-    "decl_sig_sha256": "525b93fa35e84ed7dcea422012ba6c250399c07cdfa61b999d7d32f05bb90981",
+    "decl_sig_sha256": "64fa7a78a6783a5e0c66b0381f11b9044320d99b7bc57bb855ba6c9d6350167e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a480e670f9087ee1993f084a9df6827bab80207317b80ae7854af61785af9ec5"
   },

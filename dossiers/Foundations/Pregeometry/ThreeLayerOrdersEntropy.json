@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "c23cf0e28c750b2d2c17e2fc01f39a0e5ff04d9a5327aa7916df178d0bcc6b96",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [

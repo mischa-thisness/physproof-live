@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.SpinfoamBoundaryGluing",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "a868b5965eb173d1197e4c45a24257ffddf6ae352016635775a83d542a946506",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [

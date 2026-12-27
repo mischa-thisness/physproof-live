@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonContinuumLimit",
   "fingerprints": {
-    "decl_sig_sha256": "2a7efba38d2e793a5e944db926f59514e0c1c15dc60080411891b8b2ede5319a",
+    "decl_sig_sha256": "c1fc0ad1bc3d0193e071714e41bad934c5318e379a02292174f0db335f9abf97",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

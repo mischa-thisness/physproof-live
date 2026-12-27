@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.Gravity.CovariantEntropyBoundJacobi",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "c3154d7c105af18c030265d851b839396f15c6fedbc879f3bae884a07c80c314",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -112,7 +112,7 @@
       "ring",
       "rw"
     ],
-    "anti_goodhart_lesson": "Move an assumption one level down whenever you can.",
+    "anti_goodhart_lesson": "Whenever possible, move an assumption one level down.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

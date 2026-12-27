@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.LCQFTFreeScalar.KleinGordonFunctor",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "7b3a3eeb2ecc1aa59dd386d36362339f4ffc64add22f1aa1b8cc5f577e1b1feb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -104,7 +104,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.LCQFT.FreeScalar.Minkowski2.potential_timeSlice",
-    "informal_claim": "If the smaller region contains a Cauchy surface of the larger one, both have the same algebra of the field with mass and curvature coupling.",
+    "informal_claim": "If the smaller region contains a Cauchy surface of the larger one, both have the same algebra of the field, with a mass term and a curvature term.",
     "key_tactic_idioms": [
       "rw",
       "ext",

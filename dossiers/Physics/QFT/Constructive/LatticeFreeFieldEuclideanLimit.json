@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimit",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "69d81542e11bf9f02c32bfa10adc32b9d6a3993931e9a6fe1b20f3282741818b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "For a free lattice field with mass m > 0 the two-point form loses its dependence on direction as the lattice gets finer.",
-    "formal_envelope": "Two-point form written in momentum space with continuum Fourier transforms.",
+    "formal_envelope": "Two-point form written in momentum space with the Fourier transform of the continuum.",
     "proof_engine": "Dominated convergence for the lattice energy law."
   },
   "epistemic_audit": {
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The free field only.",
+    "hypothesis_delta": "This covers only the free field.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not searched.",
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Two-point form written in momentum space with continuum Fourier transforms.",
+      "validity_envelope": "Two-point form written in momentum space with the Fourier transform of the continuum.",
       "where_idealization_breaks": [
         "The form with sums over lattice sites is in another file."
       ],

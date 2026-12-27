@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Algebra.LieGroup.DynkinRootSystems",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "784bedf2adecace4d0bd1608766648fed3e9ecb5b2b3f3c1c5eb07a5ad1316f4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -20,8 +20,10 @@
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "adversarial_guards": [
+      "PhysProof.DynkinRootSystems.two_smul_notMem_rootsE8"
+    ],
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [

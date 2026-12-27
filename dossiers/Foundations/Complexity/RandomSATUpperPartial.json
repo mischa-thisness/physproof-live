@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Complexity.RandomSATUpperPartial",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "33c7ce1d9a110c1c2fadf1af9d6a17449ae9cc5d2f9702edca16c3642839cb17",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -74,7 +74,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Ask n people yes-or-no questions with many random rules. With more than about five rules per person, almost surely no set of answers obeys them all.",
+    "physical_picture": "Ask n people yes-or-no questions with many random rules. With more than about five rules per person, almost surely no set of answers obeys every rule.",
     "paper_vs_kernel_trap": "It doesn't show that a sharp threshold exists. Simulations put it near 4.27.",
     "key_equation_ascii": "P(sat) <= (2 (7/8)^alpha)^n",
     "glossary_anchors": [

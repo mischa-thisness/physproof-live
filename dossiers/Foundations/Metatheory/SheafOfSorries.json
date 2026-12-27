@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
   "fingerprints": {
-    "decl_sig_sha256": "6631b68a2f512569741f5f8772f302acdf9d1aed032e09c21ec6ecc02ec7d5ec",
+    "decl_sig_sha256": "6580a4222fe6e8aaa5269b7140b6bd72f879518dbe5dc6f7baeb487888b86eb9",
     "axiom_closure_sha256": "e31a4ce1fcaa637883ad14f4da2402ef3020a77763c9cc683d3908458f1f22f0",
-    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {

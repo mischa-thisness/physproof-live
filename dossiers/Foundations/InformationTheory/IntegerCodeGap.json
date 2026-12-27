@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.IntegerCodeGap",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "65d17002484257cd1e5ff43c112b4a260617f0a5beccea56072bfcb6abce0ada",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -74,7 +74,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A codeword has a whole number of bits. So a perfect code is possible only if every probability is 1/2, 1/4, 1/8 and so on.",
+    "physical_picture": "A codeword has a whole number of bits. So a perfect code is possible only if every probability is 1/2, 1/4, 1/8 or a further power of one half.",
     "paper_vs_kernel_trap": "A symbol with probability 0 already makes the gap strict, because it still needs a codeword.",
     "key_equation_ascii": "L = H  <->  every p_i = 2^-k_i",
     "glossary_anchors": []

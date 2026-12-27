@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.Spectrum",
   "fingerprints": {
-    "decl_sig_sha256": "2f5f0dcc3bb5062c919149702eda8ef93682f4bb93e22a4fd3bd8f86885372ce",
+    "decl_sig_sha256": "40244fd00724dd6dbeb227889de26100645a593c61db3830e260706c5d57824d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "bcae34488655867f0f34157c1ec1f632835305764c6ebff82ad71a615f9256d6",
+    "decl_sig_sha256": "9120573c3cb0f7955fe15456abfc5410684eb5dc0a4f9324526a96e3a7e9bce1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

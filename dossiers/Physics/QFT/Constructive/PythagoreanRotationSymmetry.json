@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.PythagoreanRotationSymmetry",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "221cc6329e4d61810c5831c93c69428cec6a1ee6fbb3189d21d7573365171460",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "If the rotation from the 3-4-5 triangle is restored in the limit, all rotations are.",
+    "plain_thesis": "If the rotation from the 3-4-5 triangle is restored in the limit, so is every rotation.",
     "formal_envelope": "Lattice families that converge, are uniformly bounded and keep lattice shifts and the cube's symmetry.",
     "proof_engine": "The angle with cosine 3/5 is an irrational part of a turn."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -74,8 +74,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "On graph paper only quarter turns fit. But the triangle with sides 3, 4 and 5 gives one more special rotation. If a grid theory forgets its grid for this one turn, it forgets it for all.",
-    "paper_vs_kernel_trap": "The theorem reduces a problem; it doesn't solve it for Yang-Mills theory.",
+    "physical_picture": "On graph paper only quarter turns fit. But the triangle with sides 3, 4 and 5 gives one more special rotation. If a grid theory forgets its grid for this one turn, it forgets it for every turn.",
+    "paper_vs_kernel_trap": "The theorem reduces the symmetry of the limit to one rotation; it doesn't show that Yang-Mills theory has it as a symmetry.",
     "key_equation_ascii": "cos(theta) = 3/5 restored -> E(d)",
     "glossary_anchors": [
       "aqft-wightman"

@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.EdmondsSpinHalfLimit",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "cf591944e6fb4b7e2cf924afb747ba725337f6774de680039ad73ed901c7068e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Large spins behave like ordinary arrows. The theorem shows this for one small and five large spins: a number from quantum theory becomes the cosine of half an angle in a triangle.",
-    "paper_vs_kernel_trap": "The sign alternates, so it's part of the rescaling.",
+    "paper_vs_kernel_trap": "The sign of the 6j symbol alternates with the spin, so it's part of the rescaling.",
     "key_equation_ascii": "sqrt((2b+1)(2c+1)) {..} -> cos(theta/2)",
     "glossary_anchors": [
       "causal-set-pregeometry"

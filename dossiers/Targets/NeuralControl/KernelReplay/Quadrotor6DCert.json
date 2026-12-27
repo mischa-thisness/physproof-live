@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert",
   "fingerprints": {
-    "decl_sig_sha256": "8769210098cc6e6d66735f12fbd82c5b1dddda05675ddaf0b21f3d9e4046b8f5",
+    "decl_sig_sha256": "cdc43e7e4444293b5fbff202da8d24efb79a37b4bb7789a8118e6e4467b11595",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },

@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.TwoDimensionalSpinfoamPartition",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "2aa2ab85478fe31a83206131b8130d8e5a173bff4232db72ba8ba67b346fe400",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -20,8 +20,11 @@
     "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.TwoDimensionalSpinfoam.sphere_not_summable",
+      "PhysProof.Pregeometry.TwoDimensionalSpinfoam.torus_not_summable"
+    ],
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -110,7 +113,7 @@
       "simp",
       "ring"
     ],
-    "anti_goodhart_lesson": "Check convergence before reading a value of an infinite sum in Lean.",
+    "anti_goodhart_lesson": "Check convergence in Lean before reading the value of an infinite sum.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
   "fingerprints": {
-    "decl_sig_sha256": "c50ecde17b413783a86e4d9ae92fcf41ef17769eb14fdce9c602a831b5d58c7c",
+    "decl_sig_sha256": "6d55d5497e57e8730d980d1482a26d14f3756914804f0aeba5192a58b2a776b4",
     "axiom_closure_sha256": "0b260998ac93706652e6ac4a9ac55845416ab0e1c76eec06a7e67ac0eba7a7c5",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Hypercubic lattices break continuous rotations to discrete hypercubic symmetries while preserving exact local gauge.",
-    "paper_vs_kernel_trap": "`continuum_limit_implies_poincare` rests on an axiom without content. What is proved about the limit holds for constant matrices only.",
+    "paper_vs_kernel_trap": "`continuum_limit_implies_poincare` rests on an axiom without content. What is proved about the limit holds only for constant matrices.",
     "key_equation_ascii": "let F : Matrix (Fin N) (Fin N) ℂ",
     "glossary_anchors": [
       "custom-axiom",

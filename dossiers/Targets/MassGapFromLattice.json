@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.MassGapFromLattice",
   "fingerprints": {
-    "decl_sig_sha256": "ee4f9c630e940f8eeec9767fd0a3951795010a2fb9e5ffd82ce6b6cd77049404",
+    "decl_sig_sha256": "db8bb35ca37ce591879e94644456e5fc666593d64f4d43bf46157e10442465a9",
     "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
     "empirical_links_sha256": "d3688b4fa7cf8f226d7d394b08ad0349bc4e03b879eb77c86c54f9c1a6982892"
   },

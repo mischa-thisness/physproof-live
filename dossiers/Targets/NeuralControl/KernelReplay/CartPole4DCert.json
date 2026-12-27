@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.KernelReplay.CartPole4DCert",
   "fingerprints": {
-    "decl_sig_sha256": "9f0a25b73fd630efdbd7ee74b19954ec316b39a86c30ce82f390a93039b8b47a",
+    "decl_sig_sha256": "bc9568f45747536ac4e165be7fee210bebda3174813c4801deb22cac5204bbf6",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },

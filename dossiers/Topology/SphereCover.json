@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Topology.SphereCover",
   "fingerprints": {
-    "decl_sig_sha256": "c5b5d8d0df64ef64d8f8463d48276cb4dc9f23f8a42b36d173c114c3ad917f62",
+    "decl_sig_sha256": "d4ebb44d81b16c4783ccc2f024a8250a38728ca16cfc63b66fc7dc59b69cc8be",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

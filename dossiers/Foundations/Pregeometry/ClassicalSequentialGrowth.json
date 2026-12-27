@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth",
   "fingerprints": {
-    "decl_sig_sha256": "a6b851d52f298f5cfec780c3331ace02e9db02e3b1f2bb4ec9bd51da531a15da",
+    "decl_sig_sha256": "5f6195db7d788306470aff4bcc6ff29ae9ffa83fb536c0db02222ccca36fa713",
     "axiom_closure_sha256": "8415c9480cbade2f97fd58404c6fbb60ebd80e74e406c60ef6ffbc5f60034fea",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

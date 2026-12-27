@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.WightmanStrongLocalFree",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "465849c4d2767b70abe7c61890751d1a30231a1c336571220a32d1d6161e4580",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.WightmanStrongLocalNet.free_fieldHKTheory_not_hasMassGap"
     ],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Free field only.",
+    "hypothesis_delta": "This covers only the free field.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not searched.",

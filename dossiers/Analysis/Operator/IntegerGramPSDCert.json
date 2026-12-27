@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Operator.IntegerGramPSDCert",
   "fingerprints": {
-    "decl_sig_sha256": "2b0e3f68f17ec493d1f9d7020db0dce140c1058fdc2c897762db927b7649f283",
+    "decl_sig_sha256": "9bbc7d5ceca824f921422b19bc346aa81df533c59ece97495b161e9f2c6325a5",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

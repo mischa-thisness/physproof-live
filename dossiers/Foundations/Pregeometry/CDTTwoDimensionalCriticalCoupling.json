@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalCriticalCoupling",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "34f72c0cafe01fe6b301108da8e1c5be3ac5311a854a735cea5c454aeb595802",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "The sums over two-dimensional causal triangulations of a cylinder are finite for all times exactly if the coupling is at most 1/2.",
-    "formal_envelope": "1+1D cylinders with a marked entry loop; positive coupling.",
+    "formal_envelope": "1+1D cylinders with positive coupling and a marked entry loop.",
     "proof_engine": "Turns the sum into iterates of one Möbius map and finds its fixed points."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "1+1D cylinders with a marked entry loop; positive coupling.",
+      "validity_envelope": "1+1D cylinders with positive coupling and a marked entry loop.",
       "where_idealization_breaks": [
         "Only 1+1 dimensions, no change of topology."
       ],

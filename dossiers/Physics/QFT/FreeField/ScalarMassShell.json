@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.ScalarMassShell",
   "fingerprints": {
-    "decl_sig_sha256": "5be8aec44a07de35c166c1be3b0292d1d17b1c9e8e5877ac6ac37f6a1e4e1012",
+    "decl_sig_sha256": "6593ef775354514626c73fd7a531be0ca41b0d5a51312bffe84ae2f6baf067aa",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Gravity.PhotonSphere",
   "fingerprints": {
-    "decl_sig_sha256": "06d49f2599425fafb112b06c491b3dda8759cafee90a84a4ae7e7d3578fbb0c4",
+    "decl_sig_sha256": "5f769aa4bc0f26229f17082efb3cd7f103c96d82e974f902a8a6a53f1ddc68d4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

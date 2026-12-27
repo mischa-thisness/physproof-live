@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification",
   "fingerprints": {
-    "decl_sig_sha256": "09bcf551a7872a4107886d270daf475b6e497b41b494006ee7aa997d6b6977df",
+    "decl_sig_sha256": "0a8f4fac2bb3447ba69cf5d070d150a07558b19e1d6fa3f0ae64cf1bea511a3b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },

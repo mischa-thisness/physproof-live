@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.Shards.Wave1Gates",
   "fingerprints": {
-    "decl_sig_sha256": "fb1a53a83281d2fdc89fdd2139f363dd1b49c65b0b035af6771452d9839dfbfa",
+    "decl_sig_sha256": "cc0c5b3f74f77df7b6d902ebd9996d4232e9bb2e905aae7185a71067d56165fc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Metatheory.SheafOfSorriesFalsifier",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "677ffb6ff7539f20646c8ea5c92a522692e99dd70a6a92e445e92210ba954f93",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -20,7 +20,15 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.Metatheory.SheafOfSorries.h1_correspondence_refuted_both_directions",
+      "PhysProof.Metatheory.SheafOfSorries.h2_correspondence_refuted_both_directions",
+      "PhysProof.Metatheory.SheafOfSorries.not_h1Obstructed_of_nil",
+      "PhysProof.Metatheory.SheafOfSorries.not_h2Obstructed_of_nil",
+      "PhysProof.Metatheory.SheafOfSorries.not_kindPresent_of_nil",
+      "PhysProof.Metatheory.SheafOfSorries.singletonDAG_not_h1Obstructed",
+      "PhysProof.Metatheory.SheafOfSorries.singletonDAG_not_h2Obstructed"
+    ],
     "audit_notes": "No sorry and no project axiom in this file."
   },
   "literature": {
@@ -75,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": null,
-    "paper_vs_kernel_trap": "The classes see only which module imports which. They can't see what a module contains.",
+    "paper_vs_kernel_trap": "The classes see only which module imports which. They can't see the content of a module.",
     "key_equation_ascii": "classes depend on the import graph only",
     "glossary_anchors": [
       "import-graph",

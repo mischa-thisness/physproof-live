@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.TensorNetwork",
   "fingerprints": {
-    "decl_sig_sha256": "d756fe33b398e4e4c0eb76ecfe65b64b511d0fa259631281528a584fc1f028ca",
+    "decl_sig_sha256": "3caca2c0dd894f786290fbbfdffc8f534cd84518b8bd59976efabdb9c6e37ed5",
     "axiom_closure_sha256": "b3180e3bc4002ed185eef3308cfff55dd272f8540b4060c2ce803a0b1666f457",
     "empirical_links_sha256": "5d9743625eaad5b0ae21cb93cb6d8b0bc85c51a9dc4d39e704c8b9f286b32ecc"
   },

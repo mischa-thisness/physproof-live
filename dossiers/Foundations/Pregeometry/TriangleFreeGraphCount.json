@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.TriangleFreeGraphCount",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "379b27255fd0d1c6400e7c114caff4a85b688bf842dc4692b69fb26304af778c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At a party, no three guests all know each other. How many patterns of acquaintance are there? About as many as if the guests stood in two groups and only knew people from the other group.",
-    "paper_vs_kernel_trap": "The regularity lemma gives no useful speed of convergence.",
+    "physical_picture": "At a party, no three guests all know each other: the graph of acquaintance has no triangle. How many patterns of acquaintance are there? About as many as if the guests stood in two groups and only knew people from the other group.",
+    "paper_vs_kernel_trap": "The regularity lemma gives no useful speed of convergence for the number of triangle-free graphs.",
     "key_equation_ascii": "log2(T_n)/n^2 -> 1/4",
     "glossary_anchors": [
       "causal-set-pregeometry"

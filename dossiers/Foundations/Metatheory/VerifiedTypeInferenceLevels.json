@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Metatheory.VerifiedTypeInferenceLevels",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "a74bdf805784c51b1507d2f5859e2b438ed8dab3ab40b67ae5c3a30d72413c43",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -75,7 +75,7 @@
   },
   "pedagogy": {
     "physical_picture": null,
-    "paper_vs_kernel_trap": "Two examples show levels that it correctly tells apart; there is no general theorem for that.",
+    "paper_vs_kernel_trap": "Two examples show levels that it correctly tells apart; this has no general theorem.",
     "key_equation_ascii": "levelEq u v = true -> u = v for all values",
     "glossary_anchors": [
       "lean4"
@@ -109,7 +109,7 @@
       "decide",
       "rw"
     ],
-    "anti_goodhart_lesson": "Prove soundness for the yes and give examples for the no.",
+    "anti_goodhart_lesson": "Prove soundness for the answer yes and give examples for the answer no, clearly marked as examples.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

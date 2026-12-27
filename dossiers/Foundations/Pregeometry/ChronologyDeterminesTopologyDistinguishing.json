@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyDistinguishing",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "9fa97ee4ba1d50b3dc9460819e3d86ecfd4d635354efc77c5b93699aab2b1819",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": null,
-    "paper_vs_kernel_trap": "The conditions on neighbourhoods are checked for flat spacetime only.",
+    "paper_vs_kernel_trap": "The conditions on neighbourhoods are checked only for flat spacetime.",
     "key_equation_ascii": "gamma timelike <-> f(gamma) timelike",
     "glossary_anchors": [
       "causal-set-pregeometry"
@@ -104,7 +104,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Chronology.timelikePathIn_iff_of_distinguishing",
-    "informal_claim": "For a chronological isomorphism of distinguishing spaces, a path is continuous and timelike exactly if its image is.",
+    "informal_claim": "For a chronological isomorphism of distinguishing spaces, a path is continuous and timelike exactly if its image has both properties.",
     "key_tactic_idioms": [
       "simp",
       "rw",

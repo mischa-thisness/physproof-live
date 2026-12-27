@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BekensteinBound",
   "fingerprints": {
-    "decl_sig_sha256": "2758c1a6574944867489d082d0193c66d937f65f15b529dbf915ebfd64e0f735",
+    "decl_sig_sha256": "fcd5e8f84208fc80f90ed8e9e0cff0aa67fada7b3a380bf2308841f418ec4013",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "499feb6dd35de5e5ca21475327aaabdc7fba3ece115007154e9cfb390d235df3"
   },

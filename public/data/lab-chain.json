@@ -1,8 +1,8 @@
 {
  "date": "2026-12-27",
- "stamp": "Lean statements read at PhysProof f7d08baa and, for proofs that are not in the library yet, at 205ea5c1, 051e0730, ae86a94b and 36619ba6, 27 December 2026",
+ "stamp": "Lean statements read at PhysProof 2893b01c and, for proofs that are not in the library yet, at 205ea5c1, 051e0730, ae86a94b and 36619ba6, 27 December 2026",
  "commits": {
-  "main": "f7d08baa",
+  "main": "2893b01c",
   "new": "205ea5c1",
   "bridge": "051e0730",
   "bits": "ae86a94b",

@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.LCQFTFreeScalar.Minkowski2LCQFT",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "eb82dde3dc6c296090659424cf8569d337c135769141af19a07bf2056de498ee",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -20,8 +20,11 @@
     "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "adversarial_guards": [
+      "PhysProof.LCQFT.FreeScalar.Minkowski2.unitDiamond_not_cauchy",
+      "PhysProof.LCQFT.FreeScalar.Minkowski2.unitDiamond_not_surjective"
+    ],
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -87,7 +90,7 @@
     {
       "hypothesis_label": "Cauchy surface in the image",
       "formal_binder": "(hCauchy : IsCauchyMorphism U.toGlobHypSpacetime V.toGlobHypSpacetime ψ.toLocMorphism)",
-      "what_breaks_if_dropped": "Without it waves enter from outside, and the map isn't onto.",
+      "what_breaks_if_dropped": "Without it waves enter from outside, and the map isn't surjective.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

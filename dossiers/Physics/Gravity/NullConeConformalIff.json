@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.Gravity.NullConeConformalIff",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "b85f31121831420f6d11e390dd996016c9bd6caa929c45f302105ccda2afbeb6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Three standard axioms only."
+    "audit_notes": "Rests only on Lean's three standard axioms."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Who could have warned whom in time? If a smooth map of spacetime keeps all these answers, it can only stretch spacetime by a factor from place to place, never tilt the light cones.",
-    "paper_vs_kernel_trap": "A conformal map that reverses time keeps the light cones, but turns the order around.",
+    "paper_vs_kernel_trap": "A conformal map that reverses time keeps the light cones, but reverses the order.",
     "key_equation_ascii": "order kept <-> conformal and time-oriented",
     "glossary_anchors": [
       "causal-set-pregeometry"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Strong causality",
       "formal_binder": "hsc₁",
-      "what_breaks_if_dropped": "With closed timelike curves the order can hold no information at all.",
+      "what_breaks_if_dropped": "With closed timelike curves the order can lose all information.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
