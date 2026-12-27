@@ -2267,4 +2267,4 @@ body.has-lv-dossier #md-gh-link {
 .md-edges .r{white-space:nowrap}
 .md-pn .t-t tr > :last-child{padding-right:0}
 .md-contract{gap:4px}
-@media (max-width:767px){.md-wide tr > td{grid-column:1/-1}.md-edges tr{grid-template-columns:1fr auto auto}}
+@media (max-width:767px){.md-wide tr > td{grid-column:1/-1}.md-edges{display:table}.md-edges thead{display:table-header-group}.md-edges tbody{display:table-row-group}.md-edges tr{display:table-row}.md-edges :is(th,td){padding:4px 10px 4px 0;border-bottom:1px solid var(--rule-lo)}.md-edges .r{text-align:right}.md-edges meter{display:none}}
