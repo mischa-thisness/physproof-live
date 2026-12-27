@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "PageWoottersMechanismHolds is a theorem. One custom axiom without content remains: `HartleHawkingNoBoundaryHolds.placeholder`."
+    "audit_notes": "No sorry and no project axiom. The axiom on the no-boundary state had no content and was withdrawn. PageWoottersMechanismHolds is a theorem."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Reparameterization invariance turns FLRW minisuperspace gravity into a static zero-energy MinisuperspaceWDW constraint with deSitterPotential.",
-    "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The name about the no-boundary state still rests on an axiom without content.",
+    "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The round beginning of a model universe is in `NoBoundarySaddle`.",
     "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0)",
     "glossary_anchors": [
       "custom-axiom",
@@ -114,9 +114,9 @@
       "ring",
       "rw"
     ],
-    "anti_goodhart_lesson": "Wrapping an opaque Prop in a custom .placeholder axiom compiles.",
+    "anti_goodhart_lesson": "A name taken from a famous paper proves nothing. Read what the proposition says.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "State and prove the remaining placeholder, or remove it."
+  "open_next_step": "Add an interaction between clock and system."
 }

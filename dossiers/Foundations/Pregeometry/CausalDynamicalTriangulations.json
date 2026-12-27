@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines finite time-foliated simplicial meshes and a linear counting CDTAction while axiomatizing phase structure and spectral-dimension.",
-    "formal_envelope": "Pure-kernel proofs cover FoliatedMesh nonemptiness, distributive regrouping of CDTAction (cdtReggeLimit), and CDTAction F 0.",
+    "plain_thesis": "Defines finite triangulated spacetimes with time slices and a simple action that counts vertices and simplices.",
+    "formal_envelope": "Proved: such a mesh exists in every dimension, the action can be regrouped, and it is zero for zero couplings.",
     "proof_engine": "Linear ring identities, Finset slice counting, and omega."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 2 custom placeholder axioms (CdtPhaseStructureHolds.placeholder, CdtSpectralDimensionReductionHolds.placeholder) over uninterpreted opaque Prop constants; only foliatedMesh_nonempty."
+    "audit_notes": "No sorry and no project axiom. Two axioms, on phases and on the spectral dimension, stated nothing and were withdrawn. Both questions stay open here."
   },
   "literature": {
     "bib_keys": [
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite global-time foliated simplicial complexes with uniform edge-length Regge counting weights.",
       "where_idealization_breaks": [
-        "Path-integral phase transitions (A, B, C, de Sitter phases) are axiomatized."
+        "Phases and the continuum limit in 3+1 dimensions aren't treated."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Causal dynamical triangulations model Lorentzian pregeometry via simplicial complexes with discrete time slices whose adjacent vertices.",
-    "paper_vs_kernel_trap": "cdtPhaseStructure and cdtSpectralDimensionReduction are placeholder axioms over opaque props, and cdtReggeLimit only regroups (kappad + Delta) * numSimplices.",
+    "paper_vs_kernel_trap": "`cdtReggeLimit` is no limit. It only regroups (kappad + Delta) * numSimplices. Exact results for 1+1 dimensions are in the files named CDTTwoDimensional.",
     "key_equation_ascii": "S_CDT(F) = -kappa0 * N_0(F) + (kappad + Delta) * N_d(F)",
     "glossary_anchors": [
       "custom-axiom",
@@ -112,7 +112,7 @@
       "simp",
       "omega"
     ],
-    "anti_goodhart_lesson": "Do not mistake unfolding a linear counting definition (cdtReggeLimit) or opaque placeholder.",
+    "anti_goodhart_lesson": "A theorem with the word limit in its name may only rearrange a sum.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -127,5 +127,5 @@
       }
     ]
   },
-  "open_next_step": "Formalize the exact 1+1D CDT transfer matrix and partition function to prove."
+  "open_next_step": "Give each simplex its geometry, so that the action isn't only a count."
 }

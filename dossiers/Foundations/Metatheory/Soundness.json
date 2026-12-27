@@ -24,7 +24,7 @@
       "PhysProof.Metatheory.no_injective_venv_byte_encoder",
       "PhysProof.Metatheory.not_uniq_without_wellFormed_ctx"
     ],
-    "audit_notes": "Carries one custom axiom, `typeCheck_sound`, and no sorry. A statement on self-verification was withdrawn, because an echo program satisfied it."
+    "audit_notes": "No sorry and no project axiom. The axiom on `typeCheck` was withdrawn, not proved: that function rejects every input, so the axiom said nothing."
   },
   "literature": {
     "bib_keys": [
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure E0 type-theoretic metatheory, Cantor-pairing Godel numbering.",
       "where_idealization_breaks": [
-        "`typeCheck_sound` is still a custom axiom, and unique typing is assumed where it is used."
+        "Unique typing is assumed where it is used."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "No physics: typing lemmas over VEnv stand beside statements about simple machines that say very little.",
-    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture, and `typeCheck_sound` is an axiom.",
+    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture. A checker that really accepts terms is in `VerifiedTypeInference`.",
     "key_equation_ascii": "IsDefEq(env, n, ctx, e, e', A) -> IsDefEq(env, n, ctx ++ ctx', e, e', A)",
     "glossary_anchors": [
       "isdefeq",
@@ -120,5 +120,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove `typeCheck_sound`, and unique typing for declared environments."
+  "open_next_step": "Prove unique typing for declared environments."
 }

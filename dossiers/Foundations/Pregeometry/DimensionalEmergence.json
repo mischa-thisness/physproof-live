@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines finite causal-set ball volume and discrete spectral-dimension formulas, proves elementary positivity and 2^Q.",
-    "formal_envelope": "Pure-kernel lemmas prove graphBallSize_pos (via x in its own ball), spectralDimension_zero, spectralDimension_of_constant.",
+    "plain_thesis": "Defines the size of balls in a finite causal set and a discrete spectral dimension, with elementary facts about both.",
+    "formal_envelope": "Balls of positive radius aren't empty; the dimension is 0 for a constant return probability; Q yes-or-no questions have 2^Q answers.",
     "proof_engine": "Finset cardinality rules and elementary real algebra."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 3 custom placeholder axioms (SpontaneousDimensionalReductionHolds.placeholder, LawWithoutLawHolds.placeholder, BitCountDeterminesDimensionHolds.placeholder) over opaque Prop constants."
+    "audit_notes": "No sorry and no project axiom. Three axioms on emergent dimension stated nothing and were withdrawn. Their questions stay open here."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Pregeometric models probe effective dimension via causal-ball volume growth, random-walk return-probability decay, and binary.",
-    "paper_vs_kernel_trap": "spontaneous_dimensional_reduction, law_without_law, and bit_count_determines_dimension are opaque Prop placeholder axioms, while NegativeTwentyQuestions sets consistent to True.",
+    "paper_vs_kernel_trap": "Nothing here shows that a dimension emerges. In `NegativeTwentyQuestions` the field on consistency is just True.",
     "key_equation_ascii": "|Fin Q -> Bool| = 2^Q  and  P(t+1) = P(t) ==> d_s(P, t) = 0",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Constant return probability",
       "formal_binder": "(hconst : ∀ t, P (t + 1) = P t)",
-      "what_breaks_if_dropped": "Without hconst : forall t, P (t + 1) = P.",
+      "what_breaks_if_dropped": "If the probability changes from step to step, the discrete dimension need not be zero.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,14 +105,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.n20q_entropy_bound",
-    "informal_claim": "In any finite CausalSet, graphBallSize x r is positive whenever radius r is positive.",
+    "informal_claim": "In a finite causal set every ball of positive radius around a point contains at least that point.",
     "key_tactic_idioms": [
       "simp",
       "rw",
       "apply",
       "exact"
     ],
-    "anti_goodhart_lesson": "Separate elementary identities like n20q_entropy_bound from opaque placeholder axioms for dimensional emergence.",
+    "anti_goodhart_lesson": "Counting answers to questions is arithmetic. It says nothing on the dimension of space.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -127,5 +127,5 @@
       }
     ]
   },
-  "open_next_step": "Connect discrete dimension definitions to the zero-axiom Myrheim-Meyer dimension estimator."
+  "open_next_step": "Compute the spectral dimension of a causal set instead of a given sequence."
 }

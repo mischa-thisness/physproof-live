@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "In imaginary time a state is damped, not rotated: by `OS_contraction_property` it never grows.",
-    "paper_vs_kernel_trap": "`OS_reconstruction_unconditional` ignores the theory it is given. `OS_massGap_implies_Wightman_massGap_unconditional` does use it, but rests on the axiom.",
+    "paper_vs_kernel_trap": "`exists_nontrivial_wightmanTheory` ignores the theory it is given. `OS_massGap_implies_Wightman_massGap_unconditional` does use it.",
     "key_equation_ascii": "||T(t)f||^2 <= ||f|| ||T(2t)f||, t >= 0",
     "glossary_anchors": [
       "aqft-wightman"
@@ -118,7 +118,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.OS_reconstruction_unconditional",
+    "headline_decl": "PhysProof.exists_nontrivial_wightmanTheory",
     "informal_claim": "Some nontrivial Wightman theory exists, whatever Euclidean theory is given.",
     "key_tactic_idioms": [
       "pow",

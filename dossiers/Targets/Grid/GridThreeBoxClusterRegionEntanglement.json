@@ -107,8 +107,8 @@
     "headline_decl": "threeBoxClusterRegionNoise_mes_separable_iff",
     "informal_claim": "Applying threeBoxClusterRegionNoise A tensor CPTPMap.id to the maximally entangled two-qubit state MState.pure.",
     "key_tactic_idioms": [
-      "apply pure_product_of_lo",
-      "rw product_compose cance"
+      "apply",
+      "rw"
     ],
     "anti_goodhart_lesson": "Prove both directions of Choi-Bell separability: separability outside eligible regions.",
     "difficulty_tier": "grad_research"

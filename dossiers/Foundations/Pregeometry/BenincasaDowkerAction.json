@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The continuum limit rests on BDActionContinuumLimitHolds.placeholder, an axiom without content. The theorem bdAction_singleton is about the empty set, despite its name."
+    "audit_notes": "No sorry and no project axiom. The axiom about the continuum limit had no content and was withdrawn. The theorem bdAction_singleton is about the empty set, despite its name."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "In causal-set gravity, an alternating count of small order intervals approximates the scalar curvature of a spacetime.",
-    "paper_vs_kernel_trap": "BDActionContinuumLimitHolds is an opaque proposition that has no link to benincasaDowkerAction. No limit is proved.",
+    "paper_vs_kernel_trap": "This file proves no limit. The flat cases are in `BenincasaDowkerTwoDimensionalLimit` and `BenincasaDowkerFourDimensionalExpectation`. Curved, higher-dimensional and non-diamond cases stay open, except for the 1+1D case in `ConformallyFlatHeadline`.",
     "key_equation_ascii": "S = N - 2 N_1 + 4 N_2 - 2 N_3  (d = 2, N_k: intervals with k - 1 inner elements)",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -128,5 +128,5 @@
       }
     ]
   },
-  "open_next_step": "Discharge BDActionContinuumLimitHolds.placeholder on 2D flat Minkowski diamonds using the PoissonSpatial."
+  "open_next_step": "Prove the curved limit in 3+1 dimensions."
 }

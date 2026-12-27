@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "`HasBandGap` is another name for `HasMassGap`, so only the names connect QCD with a crystal.",
-    "paper_vs_kernel_trap": "`atoms_form_crystals_unconditional` only halves the given gap; no crystal appears in it.",
+    "paper_vs_kernel_trap": "`exists_bandGap_model_of_massGap` uses the given gap as a parameter of a small matrix model of silicon. No crystal comes out of the strong force.",
     "key_equation_ascii": "0 < Delta_qcd -> exists Delta_band, 0 < Delta_band <= Delta_qcd",
     "glossary_anchors": [
       "gate0-anti-goodhart",

@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Epstein-Glaser extends causal propagators across coincidences, though this stub uses identity extensions and zero products.",
-    "paper_vs_kernel_trap": "Paper Epstein-Glaser extends singular functionals defined only on origin-vanishing test functions, whereas typing T.",
+    "paper_vs_kernel_trap": "`distribution_extension_exists` starts from a function that is already defined at the origin, so there is nothing to extend. Epstein and Glaser start from a distribution defined only away from it.",
     "key_equation_ascii": "causallyPrecedes(x, y) => T_2(f_1 x f_2) = T_1(f_1) * T_1(f_2)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -104,14 +104,14 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "distribution_extension_exists_unconditional",
-    "informal_claim": "Every continuous linear functional already defined on full 4D Schwartz space trivially.",
+    "headline_decl": "PhysProof.distribution_extension_exists",
+    "informal_claim": "A function that is defined at every point agrees with itself away from zero.",
     "key_tactic_idioms": [
       "refine",
       "intro",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Typing distribution extensions on full Schwartz space lets the identity witness satisfy the theorem trivially.",
+    "anti_goodhart_lesson": "If the input is already defined everywhere, an extension theorem is trivial.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

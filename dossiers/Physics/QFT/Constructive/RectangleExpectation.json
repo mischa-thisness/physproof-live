@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "A rectangular Wilson loop expectation measures the gauge holonomy correlation of a static quark-antiquark pair.",
-    "paper_vs_kernel_trap": "Defining anchorCreutzRatio via total real division and logarithm compiles without positivity proofs, silently returning zero whenever Wilson.",
+    "paper_vs_kernel_trap": "`anchorW` is the same integral with a single plaquette in the action. It shows that the definitions can be used and isn't a model of the full lattice.",
     "key_equation_ascii": "W(I,J) = E_{P,beta}[(1/N) Re tr(Hol(rect(x,mu,nu,I,J)))],  |W(I,J)| <= 1,  W(1,1) = p",
     "glossary_anchors": [
       "assert-pure-kernel",

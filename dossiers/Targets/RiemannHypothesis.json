@@ -94,9 +94,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Assumed existence of a self-adjoint Berry-Keating spect",
+      "hypothesis_label": "Assumed existence of a self-adjoint Berry-Keating operator",
       "formal_binder": "(bk : BerryKeatingOperator H)",
-      "what_breaks_if_dropped": "Nothing: `berryKeatingConjecture_unconditional` reaches the same conclusion without it, with the diagonal operator.",
+      "what_breaks_if_dropped": "Nothing: `exists_operator_with_zetaZero_eigenvalues` reaches the same conclusion without it, with the diagonal operator.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Umbrella pregeometry target module contrasting six opaque placeholder-axiom conjectures and six degenerate.",
-    "formal_envelope": "Declares six opaque Prop targets discharged by custom .placeholder axioms.",
-    "proof_engine": "Cross-module witness conjunctions via refine, ring, intro."
+    "plain_thesis": "Collects small examples for Wheeler's chain from bits to geometry, gravity and matter. The chain itself isn't proved.",
+    "formal_envelope": "Each causal set embeds in a spacetime record built from itself; one gravitational example isn't zero; one spacetime has unrelated events.",
+    "proof_engine": "Gives each example directly."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "0 sorry, 6 custom placeholder axioms (PregeometryThesisHolds.placeholder, BitsToGeometryHolds.placeholder, GeometryToGravityHolds.placeholder, GravityToMatterHolds.placeholder)."
+    "audit_notes": "No sorry and no project axiom. Six axioms with names from Wheeler's program stated nothing and were withdrawn. The program stays open."
   },
   "literature": {
     "bib_keys": [
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Umbrella architectural synthesis of discrete pregeometric kinematic witnesses.",
+      "validity_envelope": "Records with an order, a volume and a number called dimension.",
       "where_idealization_breaks": [
-        "Emergence of Standard Model chiral gauge matter."
+        "A `LorentzianManifold` here isn't a smooth manifold."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Frames Wheeler's it-from-bit chain from causal bits to matter using placeholder and toy theorems.",
-    "paper_vs_kernel_trap": "Headlines invoke .placeholder axioms, while bits_to_geometry_unconditional uses zero-volume manifolds and zero bilinear forms.",
-    "key_equation_ascii": "Bits -> Geometry (CausalSet / TensorNetwork) -> Gravity (BD / Regge / CDT) -> Matter ",
+    "physical_picture": "Wheeler asked whether space, time and matter could come from yes-or-no answers. This page only gathers examples for single steps. None of them gets a spacetime from bits alone.",
+    "paper_vs_kernel_trap": "`causalSet_embeds_in_itself_as_spacetime` uses the causal set itself as the spacetime. The number 4 for its dimension is written in by hand.",
+    "key_equation_ascii": "C -> (C, <=, dim := 4, volume := 0)",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "custom-axiom",
@@ -86,9 +86,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Custom placeholder axiom for overarching pregeometry th",
-      "formal_binder": "(PregeometryThesisHolds.placeholder : PregeometryThesis)",
-      "what_breaks_if_dropped": "Removing the six custom .placeholder axioms makes pregeometry_thesis, bits_to_geometry.",
+      "hypothesis_label": "Volume counts points",
+      "formal_binder": "countingSpacetime C",
+      "what_breaks_if_dropped": "If the volume may be zero, an embedding exists that keeps the order and loses all sizes.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,17 +105,17 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.PregeometryTarget.bits_to_geometry_unconditional",
-    "informal_claim": "Every CausalSet C admits a FaithfulEmbedding into a LorentzianManifold record.",
+    "headline_decl": "PhysProof.PregeometryTarget.causalSet_embeds_in_itself_as_spacetime",
+    "informal_claim": "Every causal set embeds in a spacetime record made from the set itself.",
     "key_tactic_idioms": [
       "refine",
       "ring",
       "intro",
       "decide"
     ],
-    "anti_goodhart_lesson": "Never present opaque placeholder targets (pregeometry_thesis, bits_to_geometry).",
+    "anti_goodhart_lesson": "If the target of a map may be chosen freely, choosing the source again proves nothing.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace BitsToGeometryHolds.placeholder with a concrete pure-kernel specification bundling."
+  "open_next_step": "Ask for an embedding into Minkowski space, where it can fail."
 }

@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Pregeometry.pointSpacetime_no_spacelike_pair"
     ],
-    "audit_notes": "Contains 0 sorrys and 3 custom placeholder axioms (HauptvermutungHolds.placeholder, MalamentTheoremHolds.placeholder, KleitmanRothschildHolds.placeholder) with unused."
+    "audit_notes": "No sorry. Two project axioms remain, for the Hauptvermutung and for Malament's theorem; both have no content. A third, on the number of partial orders, was withdrawn."
   },
   "literature": {
     "bib_keys": [
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "A discrete causal set approximates a continuum spacetime only when embedded events preserve light-cone order.",
-    "paper_vs_kernel_trap": "Theorems hauptvermutung, malament_theorem, and kleitman_rothschild_statement ignore their underscore-prefixed premises and return opaque Props via custom placeholder.",
+    "paper_vs_kernel_trap": "`hauptvermutung` and `malament_theorem` ignore their premises and rest on axioms without content. The count of partial orders is a theorem in `KleitmanRothschildAsymptotics`, to leading order.",
     "key_equation_ascii": "x <= y <=> J-(f(x)) subset J-(f(y)),   |f^-1(R)| ~ Vol(R)",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -115,7 +115,7 @@
       "Constructive finite spac",
       "Contradiction refutation"
     ],
-    "anti_goodhart_lesson": "Never credit hauptvermutung, malament_theorem, or kleitman_rothschild_statement as proved theorems: each silences.",
+    "anti_goodhart_lesson": "Don't count `hauptvermutung` or `malament_theorem` as proved: each only repeats an axiom.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -130,5 +130,5 @@
       }
     ]
   },
-  "open_next_step": "Replace the opaque Malament and Kleitman-Rothschild placeholder axioms with concrete mathematical."
+  "open_next_step": "State both with real definitions. Partial results are in the files on Minkowski space and on chronology."
 }

@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes a finite set-level Cech cohomology toy model over module.",
-    "formal_envelope": "Defines ModuleDAG (with irreflexive imports), ImportLE.",
-    "proof_engine": "Proves finite H0, H1, and H2 satisfiability."
+    "plain_thesis": "Builds a small cohomology for the import graph of a library, and gives two graphs in which it isn't zero.",
+    "formal_envelope": "Finite graphs of file names without a file that imports itself. The examples are a triangle and a tetrahedron.",
+    "proof_engine": "Takes the examples from `CechSetCohomology` and picks a list of proof kinds that fits."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
-    "permanent_sorry_protected": true,
+    "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Protected permanent-sorry module (perm_sorry=True)."
+    "audit_notes": "No sorry and no project axiom. Two axioms and two open proofs were withdrawn, not proved: they only gave a name to a claim."
   },
   "literature": {
     "bib_keys": [
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure E0 set-level Cech cohomology over finite.",
+      "validity_envelope": "Set-level cohomology of finite graphs, with constant coefficients.",
       "where_idealization_breaks": [
-        "General equivalence between sorry/axiom."
+        "The cohomology sees only the graph, not the kinds of proof."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models a proof repository as a finite ModuleDAG whose import overlaps host H1CechBlocked and H2CechCornucopia obstructions.",
-    "paper_vs_kernel_trap": "Two correspondence_falsifier theorems are declared as axioms and the file also contains sorry stubs.",
+    "physical_picture": "Files that import each other can be drawn as dots and arrows. This file asks whether holes in that drawing say something about unfinished proofs. They don't.",
+    "paper_vs_kernel_trap": "`H1_cech_blocked_unconditional` says that one graph with one fitting list exists. For other lists the link fails: `SheafOfSorriesFalsifier` gives examples in both directions.",
     "key_equation_ascii": "MemDown(G.imports, m, v) <-> ImportLE(G, v, m);",
     "glossary_anchors": [
       "import-graph"
@@ -84,9 +84,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Nonempty specified-proof witness",
-      "formal_binder": "(h_specified_nonempty : ∃ m : Module, ∃ thm)",
-      "what_breaks_if_dropped": "In correspondence_falsifier_specified_to_H1.",
+      "hypothesis_label": "A chosen graph and list",
+      "formal_binder": "∃ (G : ModuleDAG) (classify : ClassifierRestriction)",
+      "what_breaks_if_dropped": "For all graphs and lists the statement is false, as shown in the file with the counterexamples.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,14 +104,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "H1_cech_blocked_unconditional",
-    "informal_claim": "Witnesses nontrivial first and second Cech cohomology on finite triangleDAG and tetrahedronDAG import graphs.",
+    "informal_claim": "There is a graph with nonzero first cohomology and a list of proof kinds for which the correspondence holds.",
     "key_tactic_idioms": [
       "refine",
       "simp"
     ],
-    "anti_goodhart_lesson": "Existential satisfiability on a three.",
+    "anti_goodhart_lesson": "An example that exists says nothing about the general rule.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Resolve or constructively refute."
+  "open_next_step": "Find coefficients that depend on the kinds of proof, or drop the idea."
 }

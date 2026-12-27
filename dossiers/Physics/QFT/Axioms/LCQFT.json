@@ -121,5 +121,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Restrict morphisms to isometric embeddings, then show that the free scalar field is such a theory."
+  "open_next_step": "Restrict morphisms to isometric embeddings. Examples with a field are in `Minkowski2LCQFT` and `KleinGordonFunctor`."
 }

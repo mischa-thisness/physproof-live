@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Casini's relative-entropy Bekenstein inequality for finite-dimensional matrix Gibbs states at beta = 2.",
-    "formal_envelope": "Mixed surface: pure-kernel proofs cover finite-dimensional matrix relative-entropy positivity against gibbsState beta.",
+    "plain_thesis": "Proves Casini's inequality between entropy and energy for finite-dimensional thermal states.",
+    "formal_envelope": "Finite matrices: the difference of entropies is at most beta times the difference of energies, with equality only for the thermal state.",
     "proof_engine": "Gibbs state relative-entropy nonnegativity, logarithm algebra, and linarith."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Mixed epistemic surface (3 custom axioms, 0 sorry): CasiniBoundHolds, casini_bekenstein_from_relative_entropy, casini_bekenstein_rindler_witness, casini_bound_negative_controls."
+    "audit_notes": "No sorry. One project axiom without content remains, for Bousso's bound. Two others, on holography and on entanglement as geometry, were withdrawn."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Nonnegativity of quantum relative entropy against a thermal Gibbs state sigma_beta yields the finite-dimensional Bekenstein bound.",
-    "paper_vs_kernel_trap": "Four traps must be distinguished: (1) casini_bekenstein_rindler_witness substitutes beta = 2 * pi * R.",
+    "paper_vs_kernel_trap": "`casini_bekenstein_rindler_witness` puts beta = 2 pi R in by hand. The matrices know nothing about a region of space.",
     "key_equation_ascii": "D(rho || sigma_{2*pi*R}) >= 0  ==>  S_vN(rho) - S_vN(sigma) <= 2 * pi * R * (<H>_rho)",
     "glossary_anchors": [
       "holographic-entropy",
@@ -106,16 +106,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.HolographicEntropy.casini_bekenstein_rindler_witness",
-    "informal_claim": "For any finite nonempty basis type d, real scale R, Hermitian Hamiltonian.",
+    "informal_claim": "For a finite system the entropy above that of the thermal state is at most 2 pi R times the extra energy.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "linarith",
       "intro"
     ],
-    "anti_goodhart_lesson": "Separate the genuinely proved finite-dimensional Gibbs relative-entropy Casini inequality (casini_bekenstein_rindler_witness).",
+    "anti_goodhart_lesson": "A physical name for a parameter isn't a derivation of it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Lift casini_bekenstein_rindler_witness from finite-dimensional density matrices to algebraic Araki relative."
+  "open_next_step": "Replace the axiom for Bousso's bound; its classical form is in `CovariantEntropyBoundSurface`."
 }

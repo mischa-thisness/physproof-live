@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 0 sorrys and 2 custom placeholder axioms (CheegerMullerSchraderHolds.placeholder and ReggeParallelsWilsonHolds.placeholder) asserting parameterless opaque Props (scope=none)."
+    "audit_notes": "No sorry. One project axiom without content remains, for the theorem of Cheeger, Müller and Schrader. The one that compared with Wilson's action was withdrawn; see `ReggeHolonomyAction`."
   },
   "literature": {
     "bib_keys": [
@@ -134,5 +134,5 @@
       }
     ]
   },
-  "open_next_step": "Couple dihedral angles to Cayley-Menger cofactor inner products of edge lengths and prove."
+  "open_next_step": "Compute the angles from the edge lengths in every dimension."
 }

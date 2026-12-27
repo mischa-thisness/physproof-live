@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Holding F, G, and either H or K lets threeBoxClusterRegionErasure be inverted exactly on all logical density matrices.",
-    "paper_vs_kernel_trap": "Rather than proving a code-agnostic Stinespring complementary-recovery theorem, the kernel proves channel_eq_id_of_pure by expanding mixed.",
+    "paper_vs_kernel_trap": "No general theorem on recovery from complements is proved. The kernel checks pure states with `cptpMap_eq_id_of_pure`, for this one code.",
     "key_equation_ascii": "Exists(D_A : CPTPMap, D_A o Erasure_A o Encode = id) <=> forall a b, rho_{A^c}(a|p>+b)",
     "glossary_anchors": [
       "holographic-entropy",

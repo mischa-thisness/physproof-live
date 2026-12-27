@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 6 custom placeholder axioms over opaque propositions without parameters, such as `BarrettCraneAmplitudeHolds.placeholder`. The seventh, for composition, is gone."
+    "audit_notes": "No sorry. Four project axioms without content remain, among them the EPRL amplitude. The ones on the Barrett-Crane amplitude and on boundaries were withdrawn."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "In loop quantum gravity, spinfoam models represent discrete spacetime histories as two-dimensional cellular complexes.",
-    "paper_vs_kernel_trap": "None of the six physics theorems says anything about a `Spinfoam`: each rests on an axiom without content. The gluing law is proved in `SpinfoamGluing`.",
+    "paper_vs_kernel_trap": "None of the four physics theorems says anything about a `Spinfoam`: each rests on an axiom without content. Real results are in the files on gluing, boundaries and the Barrett-Crane 10j symbol.",
     "key_equation_ascii": "numVertices(trivialTwoComplex) = 1,  totalSpin(sf) = sum_{f in Faces} spin(f)",
     "glossary_anchors": [
       "custom-axiom",
@@ -110,7 +110,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Count the custom axioms before claiming results on quantum gravity: here six theorems rest on them.",
+    "anti_goodhart_lesson": "Count the project axioms before you claim a result on quantum gravity: here four theorems rest on them.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -125,5 +125,5 @@
       }
     ]
   },
-  "open_next_step": "Construct the 3D Ponzano-Regge SU(2) 6j-symbol vertex amplitude using TauCeti."
+  "open_next_step": "Define the EPRL vertex amplitude."
 }

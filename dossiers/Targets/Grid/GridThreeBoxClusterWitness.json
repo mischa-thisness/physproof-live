@@ -85,12 +85,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Retention of site F=(1,2) in three-site witness region ",
+      "hypothesis_label": "Retention of site F=(1,2) in three-site witness region",
       "formal_binder": "restriction_injective : Function.Injective r",
-      "what_breaks_if_dropped": "In private lemma energy_eq_of_missing_F (binders hT : SupportedOn T).",
-      "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.GridAreaLaw.energy_eq_of_missing_F",
-      "witness_module": "PhysProof.Targets.Grid.GridThreeBoxClusterWitness"
+      "what_breaks_if_dropped": "The observable is defined on the region with all three sites. The theorem makes no claim about smaller regions.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
     }
   ],
   "unification_pci": {
