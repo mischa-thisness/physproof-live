@@ -72,7 +72,7 @@ const VIEWS = [
     tabs: '.lv2-lens-btn',
     own: /(?<=OMNIBUS LEDGER )\(.*|\d+(?= PREDICTIONS$)|(?<=^\.(lv2-exp-name|vk-leg-val|lv2-chip-btn) \| ).*|(?<=^\.lv2-svg-lbl \| )\d+$/g,
   },
-  { hash: 'verify', root: '#kernel-drawer', files: ['proofs.json'], built: '.vk-hdr-sub', own: /\d+ with a size/g },
+  { hash: 'verify', root: '#kernel-drawer', files: ['proofs.json'], built: '.k-sum', own: /\d+ with a size/g },
   { hash: 'exhibits', root: '#lab-exhibits-panel', files: ['exhibits.json'], built: '.exh-idx' },
   { hash: 'lab/exhibits', root: '#lab-exhibits-panel', files: ['exhibits.json'], built: '.exh-idx' },
   ...['almost-discovery', 'dark-energy', 'eleven-broken-chips', 'signed-byte-fix', 'price-of-forgetting', 'three-ym-traps'].map((slug) => ({

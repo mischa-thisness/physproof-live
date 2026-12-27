@@ -159,6 +159,7 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
 
 function fmtBytes(n) {
   if (!has(n)) return MISSING;
+  if (n >= 1073741824) return `${(n / 1073741824).toFixed(2)} GB`;
   if (n >= 1048576) return `${(n / 1048576).toFixed(2)} MB`;
   if (n >= 1024) return `${(n / 1024).toFixed(1)} KB`;
   return `${n} B`;
@@ -414,7 +415,6 @@ export function createKernelVerifier({
       kv.append(node('span', '', label, tipKey), v);
       return v;
     };
-    line('engine', manifest.engine || MISSING, 'kernel.sum.engine');
     line('export', manifest.exporter || MISSING, 'kernel.sum.export');
     sumValues.proved = line('proves_target', MISSING, 'kernel.sum.proved');
     line('zero_axioms', `${all.filter((p) => p.zero_axioms === true).length} / ${all.length}`, 'kernel.sum.cic0');
@@ -496,7 +496,7 @@ export function createKernelVerifier({
     for (const [k, cell] of cellByKey) {
       cell.classList.toggle('is-done', verifiedStats.has(k));
       cell.classList.toggle('is-refused', refusedByKey.has(k) && !verifiedStats.has(k));
-      cell.classList.toggle('is-active', k === activeKey);
+      cell.classList.toggle('is-active', k === activeKey && !verifiedStats.has(k));
     }
     for (const [k, { item, row, btn, decls, time }] of rowByKey) {
       const isAct = k === activeKey;
@@ -524,7 +524,7 @@ export function createKernelVerifier({
         state = ' is-refused';
         text = '✗';
       }
-      btn.className = `btn btn-xs k-verify-btn${state}`;
+      btn.className = `k-verify-btn${state}`;
       btn.textContent = text;
       btn.setAttribute('aria-label', `${done ? 'Verified, verify again' : refused ? 'Not proved, verify again' : 'Verify'}: ${item.decl}`);
     }
@@ -618,7 +618,7 @@ export function createKernelVerifier({
       const name = node('button', 'k-card-decl');
       name.type = 'button';
       const dot = item.decl.lastIndexOf('.') + 1;
-      name.append(node('span', 'k-ns', item.decl.slice(0, dot)), item.decl.slice(dot));
+      name.append(node('span', 'k-ns', item.decl.slice(0, dot)), node('span', '', item.decl.slice(dot)));
       name.addEventListener('click', () => toggleRow(key));
       nameCell.append(name);
       if (item.zero_axioms === true) nameCell.append(node('span', 'k-mark c-pure', 'CIC_0', 'kernel.pill.cic0'));
@@ -631,7 +631,7 @@ export function createKernelVerifier({
       const decls = node('td', 'r k-decls');
       const time = node('td', 'r k-time');
       const act = node('td', 'r k-act');
-      const btn = node('button', 'btn btn-xs k-verify-btn', 'VERIFY');
+      const btn = node('button', 'k-verify-btn', 'VERIFY');
       btn.type = 'button';
       if (isHeavyAuditProfile(item)) {
         btn.dataset.tipKey = 'kernel.verify.heavy';
@@ -833,13 +833,22 @@ export function createKernelVerifier({
               cert.appendChild(tier0Badge);
             }
 
+            if (r.target_type) {
+              const tyLbl = document.createElement('div');
+              tyLbl.className = 'lab-t';
+              tyLbl.dataset.tipKey = 'kernel.type_sig';
+              tyLbl.textContent = 'target_type';
+              const pre = document.createElement('pre');
+              pre.className = 'k-ty-pre';
+              pre.textContent = r.target_type;
+              cert.append(tyLbl, pre);
+            }
+
             const listed = (axioms, none) => (Array.isArray(axioms) ? axioms.join(', ') || none : 'axioms not reported');
             const coneAxiomsTxt = listed(stats.target_cone_axioms, '0 axioms');
-            const coneCls = r.zero_axioms === true
-              ? 'c-tier0'
-              : stats.target_cone_axioms?.length === 0 && stats.target_cone_quots === 0 && stats.target_cone_opaques === 0
-                ? 'c-pure'
-                : 'c-ax';
+            const coneCls = r.zero_axioms === true || (stats.target_cone_axioms?.length === 0 && stats.target_cone_quots === 0 && stats.target_cone_opaques === 0)
+              ? 'c-pure'
+              : 'c-ax';
             const kv = node('div', 'kv-t');
             const line = (k, tipKey, v, cls = '') => kv.append(node('span', '', k, tipKey), node('span', cls, String(v)));
             line('target', 'kernel.res.target', r.target_name || item.decl, r.target_found ? '' : 'c-ax');
@@ -868,17 +877,6 @@ export function createKernelVerifier({
             line('verify_ndjson / total', 'kernel.res.time', `${fmtMs(t.verifyMs)} / ${fmtMs(t.totalMs)}`, 'c-live');
             // The steps stay on the certificate, with their times.
             cert.append(steps.grid, kv);
-
-            if (r.target_type) {
-              const tyLbl = document.createElement('div');
-              tyLbl.className = 'lab-t';
-              tyLbl.dataset.tipKey = 'kernel.type_sig';
-              tyLbl.textContent = 'target_type';
-              const pre = document.createElement('pre');
-              pre.className = 'k-ty-pre';
-              pre.textContent = r.target_type;
-              cert.append(tyLbl, pre);
-            }
 
             if (proved) {
               const actRow = document.createElement('div');
