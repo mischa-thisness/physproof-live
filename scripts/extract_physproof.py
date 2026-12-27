@@ -259,6 +259,17 @@ def strip_lean_comments_preserve_strings(src: str) -> str:
     return metadata_v2.strip_lean_comments(src, keep_strings=True)
 
 
+SUMMARY_MAX_CHARS = 240  # the longest header line that AGENTS.md of PhysProof allows
+
+
+def clip_summary(text: str) -> str:
+    """Return the text on one line. A longer one ends after a whole word, with an ellipsis."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= SUMMARY_MAX_CHARS:
+        return text
+    return text[: SUMMARY_MAX_CHARS - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def extract_module_docstring(src: str) -> str:
     """Extract concise module summary directly from the first `/-! ... -/` module docstring.
 
@@ -351,11 +362,11 @@ def extract_module_docstring(src: str) -> str:
         return ""
     if len(lines) == 1:
         line = re.sub(r"^#+\s*", "", lines[0]).strip()
-        return re.sub(r"\s+", " ", line)[:180]
+        return clip_summary(line)
     for ln in lines:
         if not ln.startswith("#"):
-            return re.sub(r"\s+", " ", ln)[:180]
-    return re.sub(r"\s+", " ", lines[0].lstrip("# ").strip())[:180]
+            return clip_summary(ln)
+    return clip_summary(lines[0].lstrip("# ").strip())
 
 
 def _unescape_lean_string(raw: str) -> str:
