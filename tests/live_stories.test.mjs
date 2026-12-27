@@ -131,7 +131,11 @@ test('lines: agents at work side by side keep their own entries, and every topic
   ev(3, 'Gemini', 'Second thought.');
   ev(4, 'Claude', 'Interrupts: 7 files compile.', 'note:interrupts');
   ev(5, 'Claude', 'Open axioms: 5 of 5 files compile.', 'note:open-axioms');
-  const got = lines.stories(() => ({ desc: '' })).map((s) => [s.title, ...s.more.slice(1).flat()]);
+  ev(6, 'Claude', 'Bounds: 2 new commits. The latest: Tidy up. This is a draft.', 'note:bounds');
+  const all = lines.stories(() => ({ desc: '' }));
+  const bounds = all.find((s) => s.title.startsWith('Bounds'));
+  assert.deepEqual([bounds.title, bounds.body], ['Bounds: 2 new commits.', 'The latest: Tidy up. This is a draft.'], 'only the first sentence is the title');
+  const got = all.filter((s) => !s.title.startsWith('Bounds')).map((s) => [s.title, ...s.more.slice(1).flat()]);
   assert.deepEqual(got, [
     ['Second thought.', 'First thought.'],
     ['Open axioms: 5 of 5 files compile.', 'Open axioms: 3 of 5 files compile.'],

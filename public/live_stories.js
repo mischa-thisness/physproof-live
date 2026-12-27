@@ -419,10 +419,12 @@ export function createLineStories(room) {
     return out.map((w) => {
       const did = [w.read && plural(w.read, 'file') + ' read', w.edit && plural(w.edit, 'edit'), w.run && plural(w.run, 'command')].filter(Boolean).join(', ');
       const said = w.said.map((t) => firstSentences(t, 160)[0]).filter(Boolean);
-      const title = said.pop() || 'An agent is at work.';
+      let title = said.pop() || 'An agent is at work.';
+      let rest = '';
+      if (w.topic) [, title, rest] = /^(.*?[.!?])(?:\s+(.*))?$/.exec(w.said.at(-1)) || ['', title, ''];
       return {
         ...(said.length || title !== 'An agent is at work.' ? {} : { tech: [joined(w.read && `read ×${num(w.read)}`, w.edit && `edit ×${num(w.edit)}`, w.run && `run ×${num(w.run)}`) || 'tool calls', w.ts - w.start > MIN ? spanText(w.ts - w.start) : ''] }),
-        id: `w${w.seq}`, ts: w.ts, tag: 'WORK', model: w.model, title, body: did ? `${did}${w.ts - w.start > MIN ? ` in ${spanText(w.ts - w.start)}` : ''}.` : '',
+        id: `w${w.seq}`, ts: w.ts, tag: 'WORK', model: w.model, title, body: did ? `${did}${w.ts - w.start > MIN ? ` in ${spanText(w.ts - w.start)}` : ''}.` : rest || '',
         more: said.length ? [['Before that', '']].concat(said.slice(-6).reverse().map((t) => [t])) : [],
         isNote: Boolean(w.topic),
       };

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Builds With Many Targets in the Live Feed (`public/live_stories.js`):** the REF column names the first module and how many more there are. The title has all of them.
 - **Chip Drawing on a Phone (`public/soc_ui.js`):** the legend no longer covers the top of the first row of blocks.
+- **Notes in the Live Feed (`public/live_stories.js`, `scripts/live_watch.py`):** only the first sentence of a note is its title. Commits that reach a branch by merging `main` are not counted as its own. The counts of a computer's sessions come at most every 15 minutes and are no longer called a draft.
 
 ## [0.19.86] - 2026-12-27
 
