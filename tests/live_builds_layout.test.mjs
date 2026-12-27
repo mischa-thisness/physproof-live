@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { LIVE } from './helpers/live_messages.mjs';
-import { late, openLive, openRooms } from './helpers/live_panel.mjs';
+import { ROOMS, late, openLive, openRooms } from './helpers/live_panel.mjs';
 import { binsOfDay } from '../public/live_stories.js';
 
 /** The number of files above the list is the last thing to come: it needs the news file and the builds. */
@@ -157,6 +157,17 @@ for (const [width, height] of [[375, 812], [1280, 800]]) {
     const place = seen.counts[0].split(' | ')[1];
     assert.ok(Number(place) > 10, `the strip has its place from the start: ${place} px`);
     assert.deepEqual(seen, { counts: [` | ${place}`, `${files.toLocaleString('en-US')} files | ${place}`], moves: [], pages: ['0', '50'] });
+  });
+}
+
+for (const [width, height] of [[390, 844], [1280, 800]]) {
+  test(`LIVE in Chrome, ${width} pixels wide: the running builds show whichever single feed is open`, async (t) => {
+    const cdp = await openLive(t, width, height);
+    if (!cdp) return;
+    for (const room of ROOMS) {
+      assert.deepEqual((await cdp.evalJs(openRooms([room]))).map((r) => r.room), [room]);
+      assert.ok(await cdp.evalJs(`document.querySelector('#live-machines .lm-row.is-on')?.offsetHeight > 50`), room);
+    }
   });
 }
 
