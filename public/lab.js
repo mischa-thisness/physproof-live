@@ -997,19 +997,19 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   // Badge, title, rollover and data file of each tab.
   const TAB_HEAD = {
-    exhibits: ['INTERACTIVE EXHIBITS · 13 DISSECTORS', 'Physics, Computation, Silicon & Kernel Dissectors', 'lab.exhibits.charter', '/exhibits.json'],
+    exhibits: ['EXHIBITS · 13', 'Statement, Result, Kernel Certificate, Scope', 'lab.exhibits.charter', '/exhibits.json'],
     bell: ['E4 RAW-DATA LAB', manifest.title || 'Loophole-Free Bell Test', 'lab.bell.p_binom', '/lab.json'],
-    landauer: ['THERMODYNAMICS · LANDAUER', 'Landauer Erasure Calorimeter & PhysProof-SoC CSR merasure Ledger', 'lab.landauer.emin', '/lab.json'],
-    crypto: ['ITS CRYPTO · VERIFIED', 'Information-Theoretic Cryptography: One-Time Pad, Shamir & LHL', 'lab.crypto.tag', '/lab.json'],
+    landauer: ['THERMODYNAMICS · LANDAUER', 'Landauer Erasure Bound & SKY130 Switching Energy', 'lab.landauer.emin', '/lab.json'],
+    crypto: ['ITS CRYPTO · VERIFIED', 'MAC61, Rényi Privacy Amplification & Constant-Time Multiplier', 'lab.crypto.tag', '/lab.json'],
     spectral: ['SPECTRAL · LIEB-ROBINSON', 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering', 'lab.spectral.shadow', '/lab.json'],
     pi: ['THE π LAB · 3-RUNG', 'Equidistribution, Irrationality & the Borel Normality Barrier', 'lab.pi.charter', '/lab-pi.json'],
     quest: ['EMPIRICAL QUEST · 4-WAVE', 'Four-Wave Split-Kernel Expedition (C1–C5 · B1–B4 · room=lab)', 'lab.quest.charter', '/lab-quest.json'],
-    zeta: ['ZETA & CHAOS · CC0-1.0', '1D Fermion Slater DPP, Procrustean SLOCC & Strogatz 7-Perspective Atlas', 'lab.zeta.charter', '/lab-zeta.json'],
-    silicon: ['SILICON · CIC₀ (axioms = ∅)', 'Bit from Electron → It from Bit · SKY130 CMOS & Axiom Archaeology', 'lab.silicon.cic0_tier', '/lab-silicon.json'],
+    zeta: ['ZETA & CHAOS · CC0-1.0', 'Fermion Slater DPP, SLOCC Filter & Seven Approaches to RH', 'lab.zeta.charter', '/lab-zeta.json'],
+    silicon: ['SILICON · CIC₀ (axioms = ∅)', 'SKY130 CMOS Switching, DFF Timing & Axiom Census', 'lab.silicon.cic0_tier', '/lab-silicon.json'],
     sweep: ['GPU SWEEP · FINISHED RUN', 'Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep (U1 + U2)', 'lab.sweep.epistemic', '/lab-sweep.json'],
     gap: ['UNDECIDABILITY · PP-0253', 'Undecidability of the Spectral Gap', 'lab.gap.scope', ''],
     magic: ['QUANTUM MAGIC · CIC₀ FARKAS', 'Quantum Contextuality, Stabilizer Polytopes & Pure-CIC₀ Farkas Magic Witnesses', 'lab.magic.scope', '/lab-magic.json'],
-    ym: ['YANG-MILLS & GRIBOV · PP-0254–0256', 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon Observatory', 'lab.ym.scope', '/lab-ym.json'],
+    ym: ['YANG-MILLS & GRIBOV · PP-0254–0256', 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon', 'lab.ym.scope', '/lab-ym.json'],
     core: ['RV64IM CIRCUIT · CORE64_CORRECT', 'Gate-Level RV64IM Core: core64_correct', 'lab.core.scope', '/core64.json'],
     v2: ['EMPIRICAL LAB v2 · 5-LENS', 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger', 'lab.v2.architecture', '/lab-v2.json'],
   };
@@ -1021,6 +1021,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     tbBadge.textContent = badge;
     tbBadge.dataset.tipKey = tipKey;
     tbTitle.textContent = title;
+    tbTitle.dataset.tipKey = `lab.title.${key}`;
     for (const el of [causalPill, btnSource, btnIndex, btnGraph]) el.hidden = key !== 'bell';
     jsonLink.hidden = !file;
     const href = (key === 'v2' && V2_FILES[activeV2Lens]) || file || '/lab.json';

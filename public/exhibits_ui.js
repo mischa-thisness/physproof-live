@@ -336,11 +336,9 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
 
   function makeHeader(currentEx = null) {
     const all = Array.isArray(payload?.exhibits) ? payload.exhibits : [];
+    // The toolbar above shows the title of the list; the heading stays for screen readers.
+    if (!currentEx) return el('h2', 'sr-only', `EXHIBITS${all.length ? ` · ${all.length}` : ''}`);
     const hdr = el('div', 'exh-hdr');
-    if (!currentEx) {
-      hdr.append(tip(el('h2', 'exh-title', `EXHIBITS${all.length ? ` · ${all.length}` : ''}`), 'lab.exhibits.charter'));
-      return hdr;
-    }
     const back = mkButton('btn', `← ALL (${all.length})`, () => selectExhibit(''));
     back.id = 'exh-back';
     hdr.append(back, tip(el('h2', 'exh-title', `${currentEx.index} · ${currentEx.title}`), `exh.${currentEx.slug}`));

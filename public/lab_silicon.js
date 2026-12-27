@@ -1302,7 +1302,8 @@ function buildEnergyLadderSvg(rungs, liveEnergyFj, width = 940) {
     const x = mapLogX(rg.energy_j);
     const col = toneColors[rg.tone] || '#38e8ff';
     const above = idx % 2 === 0;
-    const stemY = above ? trackY - 18 : trackY + 18;
+    // On a phone B and D stand close together, so D goes one line lower.
+    const stemY = above ? trackY - 18 : trackY + (W < 420 && idx === 3 ? 31 : 18);
     const grp = svgEl('g', { class: 'si-ladder-rung' });
     if (rg.module) {
       const safeMod = rg.module === 'PhysProof.Foundations.InformationThermodynamics.Landauer'
@@ -1462,13 +1463,9 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   }
   heroTop.append(eyebrow, heroActs);
 
-  const heroTitle = tip(
-    domEl('h2', 'si-hero-title', 'BIT FROM ELECTRON → IT FROM BIT · THE ZERO-AXIOM CIC₀ SILICON & AXIOM ARCHAEOLOGY LAB'),
-    'lab.silicon.hero'
-  );
-  const heroSub = tip(domEl('p', 'si-hero-sub', doc.subtitle || ''), 'lab.silicon.hero');
+  const heroTitle = tip(domEl('h2', 'si-hero-title', doc.subtitle || ''), 'lab.silicon.hero');
   const noticeBar = tip(domEl('div', 'si-notice-txt', doc.epistemic_notice || ''), 'lab.silicon.epistemic_boundary');
-  hero.append(heroTop, heroTitle, heroSub, noticeBar);
+  hero.append(heroTop, heroTitle, noticeBar);
 
   const { tbl: kpiStrip, body: kpiBody } = table([], 'si-wide-rows');
   kpiStrip.setAttribute('aria-label', 'Silicon lab counts');
@@ -2221,10 +2218,10 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
 
       const dGrid = tip(domEl('div', 'si-disp-grid'), 'lab.silicon.dispatches');
       for (const [cls, k, val] of [
-        ['is-hyp', '1 · HYPOTHESIS / TARGET ON THE BENCH', dp.hypothesis],
-        ['is-cool', "2 · WHY IT'S COOL (BIT FROM ELECTRON)", dp.why_cool],
-        ['is-brk', '3 · THE BLOCKER / PHYSICAL OBSTRUCTION', dp.blocker],
-        ['is-aha', '4 · THE AHA & SOLUTION PIVOT', dp.aha_pivot],
+        ['is-hyp', '1 · HYPOTHESIS', dp.hypothesis],
+        ['is-cool', '2 · RELEVANCE', dp.why_cool],
+        ['is-brk', '3 · OBSTRUCTION', dp.blocker],
+        ['is-aha', '4 · PIVOT', dp.aha_pivot],
       ]) {
         const cell = domEl('div', `si-disp-cell ${cls}`);
         cell.append(domEl('span', 'si-disp-k', k), domEl('div', 'si-disp-v', val || '—'));
@@ -2232,7 +2229,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       }
 
       const c5 = domEl('div', 'si-disp-cell is-ev');
-      c5.append(domEl('span', 'si-disp-k', '5 · HARD KERNEL & WASM EVIDENCE'), domEl('div', 'si-disp-v', ev.summary || '—'));
+      c5.append(domEl('span', 'si-disp-k', '5 · EVIDENCE, KERNEL AND WASM'), domEl('div', 'si-disp-v', ev.summary || '—'));
       const evMeta = domEl('div', 'si-meta-row');
       if (ev.module) {
         const fullDecl = ev.decl ? `${ev.module}.${ev.decl}` : ev.module;
@@ -2262,7 +2259,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       if (evMeta.childNodes.length) c5.appendChild(evMeta);
 
       const c6 = domEl('div', 'si-disp-cell is-nxt');
-      c6.append(domEl('span', 'si-disp-k', '6 · NEXT SILICON / CIC₀ ATTACK'), domEl('div', 'si-disp-v', dp.next_attack || '—'));
+      c6.append(domEl('span', 'si-disp-k', '6 · NEXT'), domEl('div', 'si-disp-v', dp.next_attack || '—'));
       dGrid.append(c5, c6);
 
       card.append(hdr, tip(domEl('h3', 'si-disp-title', dp.title || ''), 'lab.silicon.dispatches'), dGrid);

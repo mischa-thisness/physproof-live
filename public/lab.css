@@ -109,6 +109,9 @@
 @container (max-width:600px){
   .lab-nc-grid,
   .lab-stage-item{grid-template-columns:minmax(0,1fr)}
+  .lab-toolbar[data-lab="gap"] .lab-tb-right{display:none}
+  .lab-card .pill{white-space:normal;overflow-wrap:anywhere}
+  .lab-card .lab-card-title{white-space:normal}
 }
 }
 @layer responsive{

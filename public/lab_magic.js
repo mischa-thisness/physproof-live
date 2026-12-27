@@ -428,7 +428,11 @@ function drawBlochScene(canvas, stateEval, yaw, pitch) {
     ctx.lineTo(p1.x, p1.y);
     ctx.stroke();
     ctx.fillStyle = 'rgba(185, 205, 230, 0.78)';
-    ctx.fillText(ax.lbl, p1.x + 4, p1.y + 4);
+    // Outwards from the ball, and on the side where the state vector is not.
+    const left = Math.abs(p1.x - p0.x) < 8 ? proj(stateEval.r).x >= p1.x : p1.x < p0.x;
+    ctx.textAlign = left ? 'right' : 'left';
+    ctx.fillText(ax.lbl, p1.x + (left ? -6 : 6), p1.y + 4);
+    ctx.textAlign = 'left';
   }
 
   for (let i = 0; i < octPts.length; i++) {
@@ -984,11 +988,12 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
     if (nchv !== null || qIdeal !== null || maxMeas > 0) {
       const axisMax = Math.max(nchv ?? 0, qIdeal ?? 0, maxMeas, 1) * 1.06;
       const padL = 14;
-      const padR = 406;
+      const W = Math.max(300, pmGaugeWrap.clientWidth || 420);
+      const padR = W - 14;
       const xOf = (v) => padL + Math.max(0, Math.min(1, v / axisMax)) * (padR - padL);
       const svg = svgEl('svg', {
         class: 'mg-pm-svg',
-        viewBox: '0 0 420 104',
+        viewBox: `0 0 ${W} 104`,
         role: 'img',
         'aria-label': 'Peres-Mermin empirical trapped-ion measurements versus NCHV bound and quantum ideal',
       });

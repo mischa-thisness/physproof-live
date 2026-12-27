@@ -803,13 +803,13 @@ export async function mountGapLabPanel(rootEl, hooks = {}) {
     let note;
     if (full) {
       const L = lcm(lcm(W, T + 1), 3);
-      head = `Stops after ${T} step${T === 1 ? '' : 's'}, so the pattern closes`;
+      head = `Stops after ${T} step${T === 1 ? '' : 's'} ⇒ the pattern closes`;
       text = `Period ${T + 1} × ${fmt(W)} · tiles L × L for ${fmt(L)} | L · E_k = 1 − cos(2πk/L), ΔE ≤ 2π/L = ${((2 * Math.PI) / L).toPrecision(2)} at L = ${fmt(L)} · γ(L) → 0`;
       note = W <= COLS ? `${T + 1} rows × ${W} columns` : `${T + 1} rows × ${COLS} of ${fmt(W)} columns`;
     } else if (stops) {
       const d = Math.floor(T * Math.log10(3) - Math.log10(4));
       S.huge = d;
-      head = `Stops after ${fmt(T)} steps, so the pattern does close`;
+      head = `Stops after ${fmt(T)} steps ⇒ the pattern closes`;
       text = `First tiled at L ≥ 10^${fmt(d)}${d > 41 ? ', more sites than atoms in the visible universe' : ''} · every smaller L ≥ 2: γ(L) ≥ ½`;
       note = `rows 1–${rows.length} of ${fmt(T + 1)}`;
     } else if (run.kind === 'open') {

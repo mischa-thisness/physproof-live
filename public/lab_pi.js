@@ -720,14 +720,15 @@ function buildBarrierSpikesSvg(maxSteps, W) {
     'aria-label': 'barrierOrbit iterates trapped below 1/15 with sparse spikes up to 1/16 at quadratic steps k^2+3k+3',
   });
 
-  for (const [val, lbl, cls] of [
-    [1 / 15, '1/15', 'pi-svg-bound'],
-    [1 / 16, '1/16', 'pi-svg-ref'],
-    [0, '0', 'pi-svg-grid'],
+  // The two bounds lie a few pixels apart, so their labels are spread.
+  for (const [val, lbl, cls, dy] of [
+    [1 / 15, '1/15', 'pi-svg-bound', 1],
+    [1 / 16, '1/16', 'pi-svg-ref', 9],
+    [0, '0', 'pi-svg-grid', 4],
   ]) {
     const y = mapY(val);
     svg.appendChild(svgEl('line', { x1: padL, y1: y.toFixed(1), x2: W - padR, y2: y.toFixed(1), class: cls }));
-    const t = svgEl('text', { x: padL - 4, y: (y + 4).toFixed(1), class: 'pi-svg-axis', 'text-anchor': 'end' });
+    const t = svgEl('text', { x: padL - 4, y: (y + dy).toFixed(1), class: 'pi-svg-axis', 'text-anchor': 'end' });
     t.textContent = lbl;
     svg.appendChild(t);
   }

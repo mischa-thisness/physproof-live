@@ -6,7 +6,7 @@
 :is(.si-hero-top,.si-sec-hdr,.si-verdict-row,.si-scope-hdr,.si-feed-bar){justify-content:space-between}
 :is(.si-hero-eyebrow,.si-verdict-left,.si-ax-chips,.si-meta-row){gap:2px 16px}
 .si-hero-title{margin:0;font-size:var(--fs);font-weight:400;color:var(--ink-0)}
-.si-hero-sub,.si-sec-sub,.si-disp-ts,.si-disp-seq,.si-live-ts,.si-comp-note{margin:0;color:var(--ink-2)}
+.si-sec-sub,.si-disp-ts,.si-disp-seq,.si-live-ts,.si-comp-note{margin:0;color:var(--ink-2)}
 .si-sec{display:flex;flex-direction:column;gap:var(--pad);min-width:0;border-top:1px solid var(--rule-hi);padding-top:var(--gap)}
 .si-sec-title{font-size:var(--fs);color:var(--ink-0)}
 .si-kv-k,.si-scope-hdr,.si-kpi-k,.t-t .si-kpi-k{color:var(--ink-2)}
@@ -91,5 +91,5 @@
 .si-lab-root [data-lean-mod]{cursor:pointer}
 .si-lab-root [data-lean-mod]:not(.btn,.si-kill-btn):hover{color:var(--neon)}
 @container (max-width:1100px){.si-ctrl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.si-stage-2,.si-arch-top{grid-template-columns:minmax(0,1fr)}.si-kill-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@container (max-width:640px){.si-kill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.si-ctrl-grid,.si-ctrl-grid-3,.si-disp-grid,.si-cic0-strip{grid-template-columns:minmax(0,1fr)}.si-pill{white-space:normal}.si-disp-ts{margin-left:0}.si-wide-rows tr>*,.si-comp-row>:is(.si-comp-bar,.si-act,.si-comp-ax){grid-column:1/-1}.si-comp-row>*,.si-nums td:not(:first-child){grid-column:span 2}.si-kpi-v,.si-comp-row .r{white-space:normal}.t-t .si-act{text-align:left;white-space:normal}.si-act .btn{margin:0 4px 4px 0}}
+@container (max-width:640px){.si-kill-btn{white-space:normal;line-height:1.3}.si-kill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.si-ctrl-grid,.si-ctrl-grid-3,.si-disp-grid,.si-cic0-strip{grid-template-columns:minmax(0,1fr)}.si-pill{white-space:normal}.si-disp-ts{margin-left:0}.si-wide-rows tr>*,.si-comp-row>:is(.si-comp-bar,.si-act,.si-comp-ax){grid-column:1/-1}.si-comp-row>*,.si-nums td:not(:first-child){grid-column:span 2}.si-kpi-v,.si-comp-row .r{white-space:normal}.t-t .si-act{text-align:left;white-space:normal}.si-act .btn{margin:0 4px 4px 0}}
 }
