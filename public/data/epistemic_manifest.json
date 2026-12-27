@@ -4,13 +4,13 @@
     {
       "name": "physproof:TRUST.md",
       "digest": {
-        "sha256": "b55e7f2192843ea17adb112439292bf7a2720e7769c3cc0ee112eca36ff3fb7c"
+        "sha256": "94f1832facd3d02268d657e2d5d4ada5b50e32adda69d29851926d39378fe94b"
       }
     },
     {
       "name": "physproof:formalization.yaml",
       "digest": {
-        "sha256": "be83d5f91f42b2c50a493bb081351bd0820e0ff682f9d39ec9501c76574010af"
+        "sha256": "3915128a092255f93b2cdb5bc3d26b88572456a70fd3cfcaea97f4bddfdbd9b2"
       }
     },
     {
@@ -28,13 +28,13 @@
     {
       "name": "physproof-live:TRUST.md",
       "digest": {
-        "sha256": "08615e5b5cb41ef686bc719eebe52e15659be6d78c60d600178deb42067c32cd"
+        "sha256": "9fd04fd4df8857006e4625745adc55d938001ee27eb9815776831e5464233e78"
       }
     },
     {
       "name": "physproof-live:public/data/proofs.json",
       "digest": {
-        "sha256": "ef97cae080860e99317befdbc15fe6c135043b8de3d490b049a6b200ae2f3128"
+        "sha256": "50d98c441657d7ddf587323378f6635810473fe645f8775be6014dc763c3a7af"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "8c79cb49b0877314922696f897113ce7281f5e67a4820225033610cd8c6abac0"
+        "sha256": "cd39cd0ee22e6320c75700b42f79b25258b675a5d5d260f2449e9a8276d14c22"
       }
     }
   ],
@@ -64,22 +64,22 @@
         "council_authority": "CNL-20261220-3702",
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-        "physproof_sha": "93c809c963ddcfab48e272e14e829965c69d5abb",
+        "physproof_sha": "dc45eee526b8fc27a5c08c933a345e455cac2ea5",
         "system_sha": "00565d0d7ae281a30d96ddac757b3bc01e17dfd7",
         "forge_sha": "560d8004ece1cf0a48f44963a99d389999beae2c",
-        "live_sha": "80d18dad466cef9956503529226d1d7de822932d"
+        "live_sha": "b7bab51d0028f374da783925a8e9b4fc57c8eb16"
       },
       "resolvedDependencies": [
         {
           "uri": "pkg:physproof/physproof:TRUST.md",
           "digest": {
-            "sha256": "b55e7f2192843ea17adb112439292bf7a2720e7769c3cc0ee112eca36ff3fb7c"
+            "sha256": "94f1832facd3d02268d657e2d5d4ada5b50e32adda69d29851926d39378fe94b"
           }
         },
         {
           "uri": "pkg:physproof/physproof:formalization.yaml",
           "digest": {
-            "sha256": "be83d5f91f42b2c50a493bb081351bd0820e0ff682f9d39ec9501c76574010af"
+            "sha256": "3915128a092255f93b2cdb5bc3d26b88572456a70fd3cfcaea97f4bddfdbd9b2"
           }
         },
         {
@@ -97,13 +97,13 @@
         {
           "uri": "pkg:physproof/physproof-live:TRUST.md",
           "digest": {
-            "sha256": "08615e5b5cb41ef686bc719eebe52e15659be6d78c60d600178deb42067c32cd"
+            "sha256": "9fd04fd4df8857006e4625745adc55d938001ee27eb9815776831e5464233e78"
           }
         },
         {
           "uri": "pkg:physproof/physproof-live:public/data/proofs.json",
           "digest": {
-            "sha256": "ef97cae080860e99317befdbc15fe6c135043b8de3d490b049a6b200ae2f3128"
+            "sha256": "50d98c441657d7ddf587323378f6635810473fe645f8775be6014dc763c3a7af"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "8c79cb49b0877314922696f897113ce7281f5e67a4820225033610cd8c6abac0"
+            "sha256": "cd39cd0ee22e6320c75700b42f79b25258b675a5d5d260f2449e9a8276d14c22"
           }
         }
       ]
@@ -131,8 +131,8 @@
         "id": "https://physproof.thisness.us/scripts/extract_physproof/v1"
       },
       "metadata": {
-        "invocationId": "epistemic-93c809c963dd",
-        "finishedOn": "2026-12-27T13:53:11Z"
+        "invocationId": "epistemic-dc45eee526b8",
+        "finishedOn": "2026-12-27T19:25:39Z"
       }
     },
     "epistemic": {
@@ -142,7 +142,7 @@
         "physproof": 100,
         "system": 46,
         "zero_axioms": 75,
-        "proofs_json_sha256": "ef97cae080860e99317befdbc15fe6c135043b8de3d490b049a6b200ae2f3128",
+        "proofs_json_sha256": "50d98c441657d7ddf587323378f6635810473fe645f8775be6014dc763c3a7af",
         "checked_versions": "physproof-live:public/data/proof-checks.json"
       },
       "security_advisories": [
@@ -230,20 +230,20 @@
       "trust_contracts_summary": {
         "physproof": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "b55e7f2192843ea17adb112439292bf7a2720e7769c3cc0ee112eca36ff3fb7c",
+          "trust_md_sha256": "94f1832facd3d02268d657e2d5d4ada5b50e32adda69d29851926d39378fe94b",
           "ratchets_count": 9,
           "contract_pins": {
             "pinned_sha": "a3418d307259403f0cf826dbaf59ae32a127101e",
             "toolchain": "leanprover/lean4:v4.37.0",
             "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
             "lean_files": "1849",
-            "audited_decls": "79427",
+            "audited_decls": "79440",
             "unused_physics_hyp": "4",
             "forbidden_escape_hatches": "0",
             "native_decide_hits": "0",
             "native_decide_files": "0",
             "bv_decide_hits": "0",
-            "root_linters": "10",
+            "root_linters": "11",
             "live_project_axioms": "17",
             "retired_axioms": "106",
             "permanent_sorry_modules": "11",
@@ -277,7 +277,7 @@
         },
         "live": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "08615e5b5cb41ef686bc719eebe52e15659be6d78c60d600178deb42067c32cd",
+          "trust_md_sha256": "9fd04fd4df8857006e4625745adc55d938001ee27eb9815776831e5464233e78",
           "ratchets_count": 8,
           "contract_pins": {
             "pinned_sha": "f393e846fb36b9df1fb089e802eb68a3528260b0",
@@ -287,7 +287,7 @@
             "verified_closures": "143",
             "mcp_tools": "23",
             "mcp_resources": "20",
-            "docs_indexed": "151",
+            "docs_indexed": "154",
             "glossary_terms": "222",
             "app_js_cap_bytes": "132000",
             "app_css_cap_bytes": "160000",

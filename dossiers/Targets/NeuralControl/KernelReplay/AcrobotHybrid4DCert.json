@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.KernelReplay.AcrobotHybrid4DCert",
   "fingerprints": {
-    "decl_sig_sha256": "5c1ad75a1dba017356c8610dcb9aa7db3e2db8127eb7e9087a5df0bf32125a28",
+    "decl_sig_sha256": "ac48cc5bd04dd6aaa85c484a3de88e1dd513730e1d53d8d051ebce29a6c82a23",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

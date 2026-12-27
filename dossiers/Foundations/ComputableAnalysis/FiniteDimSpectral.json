@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
   "fingerprints": {
-    "decl_sig_sha256": "a9cc8d30024af04eae4a825149fca3ff5393257f96f9819a273c349e286f9333",
+    "decl_sig_sha256": "4c7243261957f0e61b4906ca4282d5e66a626b8ea15cefa66f77a38f9442ca4a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "09c472ee54395c72580ec4e65b773ae95b6f25b6e72ce64f1808cc55553ceebd"
   },

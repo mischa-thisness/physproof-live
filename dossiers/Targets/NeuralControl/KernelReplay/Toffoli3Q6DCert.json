@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Targets.NeuralControl.KernelReplay.Toffoli3Q6DCert",
   "fingerprints": {
-    "decl_sig_sha256": "8313595ed95eaee8be74176116c6a3b255f04ec0340c72393979fd62dc549d02",
+    "decl_sig_sha256": "e1c64d75c7d6e96dbb706cf3aeb797faea8ae803f050fcd4724e94f3684bdbf2",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
   "coverage_tier": "standard",
   "provenance": {
