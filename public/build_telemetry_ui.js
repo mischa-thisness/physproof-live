@@ -17,6 +17,9 @@ const size = (mb) => fig(mb, (n) => (n >= 1024 ? `${(n / 1024).toFixed(2)} GB` :
 const totalRunsOf = (build) => (build?.total_runs > 0 ? Math.max(build.total_runs, build.recent_runs?.length ?? 0) : undefined);
 const duration = (ms) => (ms > 0 ? (ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${Math.round(ms)}ms`) : MISSING);
 
+/** Seconds with two decimals, so that a column of them lines up. */
+const seconds = (ms) => `${(ms / 1000).toFixed(2)}s`;
+
 export function createBuildTelemetryDeck(d) {
   const {
     ctx,
@@ -46,7 +49,6 @@ export function createBuildTelemetryDeck(d) {
     fmtLiveClockOnly,
     fmtCompactSpanS,
     fmtNum,
-    fmtClock,
     fmtDateClock,
     effectiveRunStatus,
     applyFreshGlow,
@@ -69,6 +71,7 @@ export function createBuildTelemetryDeck(d) {
     colabHeroHdrSpan.insertBefore(logo, colabHeroHdrSpan.firstChild);
   }
   const buildRunBadgeEl = el('build-run-badge');
+  const buildPanelEl = el('build-panel');
   const buildCompareBtn = el('build-compare-toggle');
   const buildCompareGridEl = el('build-compare-grid');
   const buildInstanceTabsEl = el('build-instance-tabs');
@@ -119,10 +122,8 @@ export function createBuildTelemetryDeck(d) {
       .sort((a, b) => (a.started_at || 0) - (b.started_at || 0) || a.run_id.localeCompare(b.run_id));
 
     if (buildInstanceTabsEl) {
-      const curRunSummary = runs.find((r) => r.run_id === curId) || null;
-      const viewingArchived = Boolean(curRunSummary && effectiveRunStatus(curRunSummary) !== 'running');
       buildInstanceTabsEl.hidden = false;
-      if (!liveRuns.length && !viewingArchived) {
+      if (!liveRuns.length) {
         const sum = document.createElement('div');
         sum.className = 'build-inst-summary';
         sum.textContent = archivedText;
@@ -131,7 +132,7 @@ export function createBuildTelemetryDeck(d) {
         const frag = document.createDocumentFragment();
         const nowMs = Date.now();
 
-        const makeTabBtn = (r, isLive) => {
+        const makeTabBtn = (r) => {
           const isActive = r.run_id === curId;
           const cached = buildSnapshotsByRunId.get(r.run_id);
           const lastSmp = cached?.samples?.length ? cached.samples[cached.samples.length - 1] : null;
@@ -149,7 +150,7 @@ export function createBuildTelemetryDeck(d) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.role = 'tab';
-          btn.className = `build-inst-tab${isActive ? ' active' : ''}${isLive ? '' : ' is-archived'}`;
+          btn.className = `build-inst-tab${isActive ? ' active' : ''}`;
           btn.dataset.runId = r.run_id;
           btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
           btn.title = `${r.run_id} · ${st.toUpperCase()} · ${mach.shortKind} ${hw}${geo ? ` · ${geo}` : ''} · target: ${r.target || 'PhysProof'}`;
@@ -157,10 +158,10 @@ export function createBuildTelemetryDeck(d) {
           const top = document.createElement('span');
           top.className = 'bit-top';
           const dot = document.createElement('span');
-          dot.className = isLive ? 'dot streaming' : 'dot';
+          dot.className = 'dot streaming';
           const idEl = document.createElement('span');
           idEl.className = 'bit-id';
-          idEl.textContent = isLive ? shortRunId(r.run_id) : `${st.toUpperCase()} · ${shortRunId(r.run_id)}`;
+          idEl.textContent = shortRunId(r.run_id);
           const hwEl = document.createElement('span');
           hwEl.className = 'bit-hw';
           const poolTag = mergedHost.compute_pool ? ` · ${mergedHost.compute_pool}` : '';
@@ -210,122 +211,10 @@ export function createBuildTelemetryDeck(d) {
           return btn;
         };
 
-        for (const r of liveRuns) frag.appendChild(makeTabBtn(r, true));
-        if (viewingArchived && curRunSummary) frag.appendChild(makeTabBtn(curRunSummary, false));
-
-        // Fill center space of Machine Header Bar with active machine hardware ribbon + State/Country SVG flags
-        const activeSnap = buildSnapshotsByRunId.get(curId) || (build?.run_id === curId ? build : null) || build;
-        const activeHost = { run_id: curId, ...(curRunSummary || {}), ...(activeSnap?.host || {}) };
-        if (Object.keys(activeHost).length > 0) {
-          const aMach = classifyMachineSpec(activeHost);
-          const aGeo = resolveZoneGeoMeta(activeHost);
-          const banner = document.createElement('div');
-          banner.className = 'build-inst-banner';
-
-          const pill = document.createElement('span');
-          pill.className = `bib-pill ${aMach.tone}`;
-          const pillTitle = activeHost.machine_type ? `${aMach.shortKind} · ${activeHost.machine_type}` : `${aMach.shortKind} · ${aMach.label}`;
-          const pillStrong = document.createElement('strong');
-          pillStrong.textContent = aMach.shortKind;
-          pill.append(
-            createTelIcon(aMach.icon, `tel-ico ${aMach.tone}`),
-            pillStrong,
-            document.createTextNode(activeHost.machine_type ? ` · ${activeHost.machine_type}` : ` · ${aMach.label}`)
-          );
-          pill.dataset.tipKey = 'colab.banner.tier';
-          pill.dataset.tipLive = `${activeHost.provider || 'Google Colab'} · ${pillTitle}`;
-          banner.appendChild(pill);
-
-          const addSep = (cls = '') => {
-            const sp = document.createElement('span');
-            sp.className = cls ? `bib-sep ${cls}` : 'bib-sep';
-            sp.textContent = '·';
-            banner.appendChild(sp);
-          };
-
-          const cpuShort = shortRigCpuModel(activeHost.cpu_model);
-          const l3m = /L3\s+([\d.]+)\s*(MiB|MB|KiB|KB)/i.exec(String(activeHost.cpu_cache || ''));
-          const l3Short = l3m ? `${Math.round(parseFloat(l3m[1]))}${l3m[2][0].toUpperCase()} L3` : '';
-          if (cpuShort || activeHost.cpu_cores) {
-            const gCpu = document.createElement('span');
-            gCpu.className = 'bib-spec-grp';
-            gCpu.dataset.tipKey = 'colab.banner.cpu';
-            gCpu.appendChild(createTelIcon('cpu', 'tel-ico-sm is-cpu'));
-            const stCpu = document.createElement('strong');
-            stCpu.textContent = cpuShort || `${activeHost.cpu_cores} vCPU`;
-            gCpu.appendChild(stCpu);
-            const cpuMeta = [
-              activeHost.cpu_cores ? `${activeHost.cpu_cores}c` : '',
-              l3Short,
-              activeHost.cpu_mhz ? `${(Number(activeHost.cpu_mhz) / 1000).toFixed(1)}GHz` : '',
-            ].filter(Boolean).join(' · ');
-            if (cpuMeta) gCpu.appendChild(document.createTextNode(` (${cpuMeta})`));
-            banner.appendChild(gCpu);
-          }
-
-          if (activeHost.ram_total_gb) {
-            addSep();
-            const gRam = document.createElement('span');
-            gRam.className = 'bib-spec-grp';
-            gRam.dataset.tipKey = 'colab.banner.ram';
-            gRam.appendChild(createTelIcon('ram', 'tel-ico-sm is-gpu'));
-            const stRam = document.createElement('strong');
-            stRam.textContent = `${Math.round(Number(activeHost.ram_total_gb))}G`;
-            gRam.append(stRam, document.createTextNode(' RAM'));
-            banner.appendChild(gRam);
-          }
-
-          if (activeHost.disk_total_gb) {
-            addSep('bib-hide-md');
-            const gDisk = document.createElement('span');
-            gDisk.className = 'bib-spec-grp bib-hide-md';
-            gDisk.dataset.tipKey = 'colab.banner.disk';
-            gDisk.appendChild(createTelIcon('disk', 'tel-ico-sm'));
-            gDisk.appendChild(document.createTextNode(
-              activeHost.disk_free_gb != null
-                ? `${Math.round(Number(activeHost.disk_free_gb))}/${Math.round(Number(activeHost.disk_total_gb))}G disk`
-                : `${Math.round(Number(activeHost.disk_total_gb))}G disk`
-            ));
-            banner.appendChild(gDisk);
-          }
-
-          const distroShort = String(activeHost.distro || '').replace(/^Ubuntu\s+/i, 'Ubuntu ').split(/\s+LTS/i)[0].trim();
-          const leanShort = String(activeHost.lean_version || '').replace(/^Lean\s*\(version\s*/i, 'Lean ').replace(/,.*$/, '').replace(/\)$/, '').trim();
-          if (distroShort || leanShort) {
-            addSep('bib-hide-md');
-            const gOs = document.createElement('span');
-            gOs.className = 'bib-spec-grp bib-hide-md';
-            gOs.dataset.tipKey = 'colab.banner.os';
-            gOs.appendChild(createTelIcon('os', 'tel-ico-sm'));
-            gOs.appendChild(document.createTextNode([distroShort, leanShort].filter(Boolean).join(' · ')));
-            banner.appendChild(gOs);
-          }
-
-          const bFlags = createGeoFlagPair(activeHost);
-          const zoneLabel = [
-            activeHost.gcp_region || activeHost.gcp_zone || (aGeo.stateName ? `${aGeo.stateName}${aGeo.country ? `, ${aGeo.country}` : ''}` : ''),
-            activeHost.edge_colo ? `CF ${activeHost.edge_colo}` : '',
-            activeHost.asn || '',
-          ].filter(Boolean).join(' · ');
-          if (bFlags || zoneLabel) {
-            addSep();
-            const gGeo = document.createElement('span');
-            gGeo.className = 'bib-spec-grp';
-            gGeo.dataset.tipKey = 'colab.banner.geo';
-            if (bFlags) gGeo.appendChild(bFlags);
-            if (zoneLabel) {
-              const zStrong = document.createElement('strong');
-              zStrong.textContent = zoneLabel;
-              gGeo.appendChild(zStrong);
-            }
-            banner.appendChild(gGeo);
-          }
-          frag.appendChild(banner);
-        }
-
+        for (const r of liveRuns) frag.appendChild(makeTabBtn(r));
         const sum = document.createElement('div');
         sum.className = 'build-inst-summary';
-        if (liveRuns.length > 0) {
+        {
           const stEl = document.createElement('strong');
           stEl.textContent = `${liveRuns.length} LIVE`;
           const cuEl = document.createElement('span');
@@ -333,8 +222,6 @@ export function createBuildTelemetryDeck(d) {
           const cuPerHr = sumOf(liveRuns, (r) => resolveCuPerHr(r, { ...r, ...buildSnapshotsByRunId.get(r.run_id)?.host }));
           cuEl.textContent = `${fig(cuPerHr, fixed(2))} CU/hr ($${fig(cuPerHr * USD_PER_CU, fixed(3))}/hr)`;
           sum.append(createTelIcon('bolt', 'tel-ico-sm is-tpu'), stEl, document.createTextNode(' · '), cuEl);
-        } else {
-          sum.append(createTelIcon('cloud', 'tel-ico-sm'), document.createTextNode(archivedText));
         }
         frag.appendChild(sum);
         const prevScrollLeft = buildInstanceTabsEl.scrollLeft || 0;
@@ -440,14 +327,11 @@ export function createBuildTelemetryDeck(d) {
       summarySpan.className = 'build-mod-summary';
       summarySpan.dataset.tipKey = 'colab.mod_summary';
       const timingNote = leanProfiledCnt > 0
-        ? `${leanProfiledCnt} Lean-profiled`
+        ? `elab / kernel: ${leanProfiledCnt} of ${rawMods.length} profiled`
         : wallTimedCnt > 0
-          ? `${wallTimedCnt} wall-timed · pass --profile for elab/kernel`
-          : 'arrival ~Δt (pass --profile for Lean elab/kernel)';
-      const graphSummary = rawTargets.length
-        ? `${rawTargets.length} requested target${rawTargets.length === 1 ? '' : 's'} → ${fmtNum(rawMods.length)} compiled (${okCnt} ok · ${failCnt} failed · ${timingNote})`
-        : `${okCnt} ok · ${failCnt} failed · ${timingNote}`;
-      summarySpan.append(createTelIcon('tree', 'tel-ico-sm'), document.createTextNode(graphSummary));
+          ? `wall: ${wallTimedCnt} of ${rawMods.length} · elab / kernel: no --profile`
+          : 'wall: arrival ~Δt · elab / kernel: no --profile';
+      summarySpan.textContent = timingNote;
       bFrag.append(pills, summarySpan);
       buildModBarEl.replaceChildren(bFrag);
     }
@@ -507,8 +391,8 @@ export function createBuildTelemetryDeck(d) {
       const td = document.createElement('td');
       td.colSpan = 8;
       td.textContent = rawMods.length
-        ? `No modules match filter "${buildModFilter}".`
-        : 'No compiled module telemetry recorded yet.';
+        ? `0 of ${rawMods.length} modules: ${buildModFilter}`
+        : `${build.run_id || 'run'}: modules[] is empty`;
       tr.appendChild(td);
       mFrag.appendChild(tr);
     } else {
@@ -548,13 +432,13 @@ export function createBuildTelemetryDeck(d) {
         const parsedWallMs = !m.elapsed_ms ? builtWallByMod.get(m.module)?.ms || 0 : 0;
         const shownWallMs = m.elapsed_ms || parsedWallMs;
         if (shownWallMs > 0) {
-          tdWall.textContent = shownWallMs >= 1000 ? `${(shownWallMs / 1000).toFixed(2)}s` : `${Math.round(shownWallMs)}ms`;
+          tdWall.textContent = seconds(shownWallMs);
           if (parsedWallMs > 0) {
             tdWall.dataset.tipKey = 'colab.mod_wall';
             tdWall.dataset.tipLive = 'Parsed from Lake Built duration in live feed';
           }
         } else if (estMs > 0) {
-          tdWall.textContent = `~${estMs >= 1000 ? `${(estMs / 1000).toFixed(1)}s` : `${Math.round(estMs)}ms`}`;
+          tdWall.textContent = `~${seconds(estMs)}`;
           tdWall.dataset.tipKey = 'colab.mod_wall';
           tdWall.dataset.tipLive = 'Arrival delta from previous module completion';
           tdWall.style.color = 'var(--ink-2)';
@@ -563,10 +447,10 @@ export function createBuildTelemetryDeck(d) {
         }
         const tdElab = document.createElement('td');
         tdElab.className = 'num';
-        tdElab.textContent = m.elab_ms ? `${m.elab_ms.toFixed(0)}ms` : '—';
+        tdElab.textContent = m.elab_ms ? seconds(m.elab_ms) : '—';
         const tdKern = document.createElement('td');
         tdKern.className = m.kernel_ms ? 'num c-pure' : 'num';
-        tdKern.textContent = m.kernel_ms ? `${m.kernel_ms.toFixed(0)}ms` : '—';
+        tdKern.textContent = m.kernel_ms ? seconds(m.kernel_ms) : '—';
         const tdHb = document.createElement('td');
         tdHb.className = 'num';
         tdHb.textContent = m.heartbeats ? fmtNum(m.heartbeats) : '—';
@@ -607,26 +491,21 @@ export function createBuildTelemetryDeck(d) {
 
     const okMods = mods.filter((m) => m.status === 'ok').length;
     const failMods = mods.filter((m) => m.status === 'failed').length;
-    const modPerMin = elapsedS > 5 && mods.length ? (mods.length / (elapsedS / 60)) : 0;
     const checkedMods = mods.filter(checkedAxioms).length;
     const customAxMods = mods.filter(isCustom).length;
 
     if (buildRunBadgeEl) {
-      const badgeParts = [
-        build.run_id,
-        effBuildStatus.toUpperCase(),
-        elapsedS > 0 ? fmtDurationS(elapsedS) : '',
-        cuPerHr === 0 ? 'LOCAL · 0 CU' : estCu > 0 ? `${estCu.toFixed(4)} CU ($${estUsd.toFixed(4)})` : '',
-      ].filter(Boolean);
-      buildRunBadgeEl.textContent = badgeParts.join(' · ');
+      buildRunBadgeEl.textContent = [effBuildStatus.toUpperCase(), elapsedS > 0 ? fmtDurationS(elapsedS) : ''].filter(Boolean).join(' · ');
+      buildRunBadgeEl.className = runBadge(effBuildStatus);
     }
 
+    buildPanelEl?.toggleAttribute('data-no-samples', !samples.length);
     if (samples.length) {
       const telAxis = computeSparkTimeAxis(samples, startMs, endMs);
       const tsAll = samples.map((x) => Number(x.ts || 0));
-      const cpuTxt = `now ${fig(last.cpu_pct, fixed(1, '%'))} · avg ${fig(cpu.avg, fixed(0, '%'))} · peak ${fig(cpu.peak, fixed(0, '%'))} · load ${fig(last.load1, fixed(2))}`;
-      const ramTxt = `now ${fig(last.ram_used_gb, fixed(2))}/${fig(ram.cap, fixed(1))} GB · peak ${fig(ram.peak, fixed(2))} GB`;
-      const ioTxt = `disk ${fig(diskRate(last), fixed(1))} · net ${fig(netRate(last), fixed(1))} · peak ${fig(io.peakMbs, fixed(1))} MB/s`;
+      const cpuTxt = `${fig(last.cpu_pct, fixed(1, ' %'))} · load ${fig(last.load1, fixed(2))}`;
+      const ramTxt = fig(last.ram_used_gb, fixed(2, ' GB'));
+      const ioTxt = `disk ${fig(diskRate(last), fixed(1))} · net ${fig(netRate(last), fixed(1))} MB/s`;
       spCpuValEl.textContent = cpuTxt;
       spCpuValEl.title = cpuTxt;
       spRamValEl.textContent = ramTxt;
@@ -687,96 +566,79 @@ export function createBuildTelemetryDeck(d) {
     }
 
     if (buildAnalyticsStripEl) {
-      const countRuns = (...states) => runs.filter((r) => states.includes(effectiveRunStatus(r))).length;
-      const runOk = countRuns(...RUN_OK);
-      const runRun = countRuns('running');
-      const runStalled = countRuns('stalled');
-      const runFail = countRuns('failed', 'error');
-      const kpis = [
-        [
-          'COMPILE VELOCITY',
-          mods.length ? `${fmtNum(mods.length)} mods (${modPerMin ? `${modPerMin.toFixed(1)}/m` : 'live'})` : 'Awaiting modules',
-          `${okMods} ok · ${failMods} failed · ${fmtDurationS(elapsedS)}`,
-          failMods > 0 ? 'c-ax' : okMods && okMods === mods.length ? 'c-pure' : '',
-          'gauge',
-        ],
-        [
-          'CPU SATURATION',
-          samples.length ? `${fig(cpu.avg, fixed(0, '%'))} avg · ${fig(cpu.satPct, fixed(0, '%'))} ≥80%` : '—',
-          samples.length ? `peak ${fig(cpu.peak, fixed(0, '%'))} · max load ${fig(load.peak, fixed(2))} / ${plain(an.cores)}c` : 'no samples',
-          'c-live',
-          'cpu',
-        ],
-        [
-          'MEMORY HEADROOM',
-          samples.length ? `peak ${fig(ram.peak, fixed(1))} / ${fig(ram.cap, fixed(0))} GB (${fig(ram.peakPct, fixed(0, '%'))})` : '—',
-          samples.length ? `avg ${fig(ram.avg, fixed(1))} GB · ${fig(ram.headroomGb, fixed(1))} GB OOM margin` : 'no samples',
-          ram.peakPct >= 85 ? 'c-sorry' : ram.peakPct < 85 ? 'c-pure' : '',
-          'ram',
-        ],
-        [
-          'DISK & NET VOLUME',
-          samples.length ? `${size(disk.totalMb)} disk` : '—',
-          samples.length ? `${fig(net.totalMb, fixed(1))} MB net · peak R${fig(disk.readPeak, fixed(1))}/W${fig(disk.writePeak, fixed(1))} MB/s` : 'no samples',
-          'c-sorry',
-          'disk',
-        ],
-        [
-          'ESTIMATED CU BURN',
-          cuPerHr === 0 ? 'LOCAL · 0 CU ($0.00)' : `${fig(estCu, fixed(4))} CU (~$${fig(estUsd, fixed(4))})`,
-          `${cuPerHr === 0 ? '0 CU/hr (local rig)' : `${plain(cuPerHr)} CU/hr`} · ${samples.length} samples (${startMs ? fmtClock(startMs) : '—'})`,
-          cuPerHr === 0 ? 'c-pure' : '',
-          'bolt',
-        ],
-        [
-          'RUN FLEET & AXIOMS',
-          runs.length
-            ? `${runs.length} runs: ${runOk} ok · ${runRun} live${runStalled ? ` · ${runStalled} stalled` : ''} · ${runFail} fail`
-            : effBuildStatus,
-          checkedMods > 0 ? `${customAxMods} of ${checkedMods} checked modules w/ custom axioms` : 'axioms not checked in this run',
-          customAxMods > 0 ? 'c-ax' : checkedMods > 0 ? 'c-pure' : '',
-          'shield',
-        ],
+      const [one, two] = [fixed(1), fixed(2)];
+      const rows = [
+        ['cpu', 'CPU', '%', fig(cpu.avg, one), fig(cpu.p50, one), fig(cpu.p90, one), fig(cpu.p99, one), fig(cpu.peak, one), '100', `${fig(cpu.satPct, fixed(0, ' %'))} of samples ≥ 80 %`],
+        ['load', 'LOAD 1M', 'runnable', '', fig(load.p50, two), fig(load.p90, two), '', fig(load.peak, two), plain(an.cores), `${fig(load.loadPerCorePeak, two)} / core at peak`],
+        ['ram', 'RAM', 'GB', fig(ram.avg, two), fig(ram.p50, two), fig(ram.p90, two), fig(ram.p99, two), fig(ram.peak, two), fig(ram.cap, two), `${fig(ram.headroomGb, two)} GB free at peak · ${fig(ram.slopeMbPerMin, (mb) => `${mb > 0 ? '+' : ''}${mb.toFixed(0)}`)} MB/min`],
+        ['disk', 'DISK R + W', 'MB/s', '', '', fig(disk.p90Mbs, one), '', fig(disk.peakMbs, one), '', `Σ ${size(disk.totalMb)} · peak R ${fig(disk.readPeak, one)} W ${fig(disk.writePeak, one)}`],
+        ['net', 'NET RX + TX', 'MB/s', '', '', fig(net.p90Mbs, one), '', fig(net.peakMbs, one), '', `Σ ${size(net.totalMb)}`],
       ];
-      if (buildKpiNodes && buildKpiNodes.length === kpis.length && buildAnalyticsStripEl.childElementCount === kpis.length && buildKpiNodes[0]?.ev?.isConnected) {
-        for (let i = 0; i < kpis.length; i++) {
-          const [, v, s, cls] = kpis[i];
-          const node = buildKpiNodes[i];
-          const nextCls = cls ? `bv ${cls}` : 'bv';
-          if (node.ev.className !== nextCls) node.ev.className = nextCls;
-          if (node.ev.textContent !== v) node.ev.textContent = v;
-          if (node.es.textContent !== s) node.es.textContent = s;
+      const eco = an.economics;
+      const facts = [
+        ['modules', 'MODULES', mods.length ? `${okMods} ok · ${failMods} failed` : MISSING],
+        ['rate', 'RATE', eco.modsPerMin > 0 ? `${eco.modsPerMin.toFixed(1)} mod/min` : MISSING],
+        ['work', 'CPU / MODULE', eco.cpuSecPerMod > 0 ? `${eco.cpuSecPerMod.toFixed(1)} core·s` : MISSING],
+        ['axioms', 'CUSTOM AXIOMS', checkedMods > 0 ? `${customAxMods} of ${checkedMods} checked` : 'not checked'],
+        ['cu', 'COMPUTE UNITS', cuPerHr === 0 ? '0 CU (local)' : `${fig(estCu, fixed(4))} CU · $${fig(estUsd, fixed(4))}`],
+        ['cu_rate', 'BURN RATE', `${plain(cuPerHr)} CU/h`],
+        ['cu_mod', 'COST / MODULE', eco.centsPerMod > 0 ? `${eco.centsPerMod.toFixed(3)} ¢` : MISSING],
+        ['samples', 'SAMPLES', `${fmtNum(samples.length)}`],
+      ];
+      const values = [...rows.flatMap((r) => r.slice(3)), ...facts.map((f) => f[2])];
+      if (buildKpiNodes?.length !== values.length || !buildKpiNodes[0].isConnected) {
+        buildKpiNodes = [];
+        const node = (tag, text, cls = '', tipKey = '') => {
+          const n = document.createElement(tag);
+          n.textContent = text;
+          if (cls) n.className = cls;
+          if (tipKey) n.dataset.tipKey = tipKey;
+          return n;
+        };
+        const value = (tag, cls) => {
+          const n = node(tag, '', cls);
+          buildKpiNodes.push(n);
+          return n;
+        };
+        const tbl = node('table', '', 't-t build-res');
+        const head = document.createElement('tr');
+        for (const [text, key] of [['RESOURCE', 'resource'], ['UNIT', 'unit'], ['AVG', 'avg'], ['P50', 'quantile'], ['P90', 'quantile'], ['P99', 'quantile'], ['PEAK', 'peak'], ['LIMIT', 'limit'], ['TOTAL / NOTE', 'note']]) {
+          const th = node('th', text, ['resource', 'unit', 'note'].includes(key) ? '' : 'r', `tel.col.${key}`);
+          th.scope = 'col';
+          head.appendChild(th);
         }
-      } else {
-        const kFrag = document.createDocumentFragment();
-        const nextNodes = [];
-        for (const [k, v, s, cls, ico] of kpis) {
-          const box = document.createElement('div');
-          box.className = 'build-kpi';
-          const ek = document.createElement('span');
-          ek.className = 'bk';
-          ek.append(createTelIcon(ico, 'tel-ico-sm'), document.createTextNode(k));
-          const ev = document.createElement('span');
-          ev.className = cls ? `bv ${cls}` : 'bv';
-          ev.textContent = v;
-          const es = document.createElement('span');
-          es.className = 'bs';
-          es.textContent = s;
-          box.append(ek, ev, es);
-          kFrag.appendChild(box);
-          nextNodes.push({ ev, es });
+        tbl.createTHead().appendChild(head);
+        const body = tbl.createTBody();
+        for (const [key, label, unit] of rows) {
+          const tr = body.insertRow();
+          const th = node('th', label, '', `tel.res.${key}`);
+          th.scope = 'row';
+          tr.append(th, node('td', unit, 'build-unit'));
+          for (const col of ['AVG', 'P50', 'P90', 'P99', 'PEAK', 'LIMIT']) {
+            const td = value('td', 'r');
+            td.dataset.col = col;
+            tr.appendChild(td);
+          }
+          tr.appendChild(value('td', 'build-note'));
         }
-        buildKpiNodes = nextNodes;
-        buildAnalyticsStripEl.replaceChildren(kFrag);
+        const kv = node('div', '', 'kv-t build-facts');
+        for (const [key, label] of facts) kv.append(node('span', label, '', `tel.run.${key}`), value('span', ''));
+        buildAnalyticsStripEl.replaceChildren(tbl, kv);
       }
+      values.forEach((text, i) => {
+        if (buildKpiNodes[i].textContent !== text) buildKpiNodes[i].textContent = text;
+      });
+      const at = rows.length * 7;
+      buildKpiNodes[2 * 7 + 4].className = ram.peakPct >= 85 ? 'r c-sorry' : 'r';
+      buildKpiNodes[at].className = failMods ? 'c-ax' : okMods && okMods === mods.length ? 'c-pure' : '';
+      buildKpiNodes[at + 3].className = customAxMods ? 'c-ax' : checkedMods ? 'c-pure' : '';
+      if (eco.tierAdvice) buildKpiNodes[at + 4].dataset.tipLive = eco.tierAdvice;
     }
 
     if (buildSpecGridEl) {
       const diskRateStr = h.disk_read_mbs || h.disk_write_mbs
         ? `R ${h.disk_read_mbs || '—'} / W ${h.disk_write_mbs || '—'} MB/s`
-        : samples.length
-          ? `peak R ${fig(disk.readPeak, fixed(1))} / W ${fig(disk.writePeak, fixed(1))} MB/s`
-          : '—';
+        : '';
       const cacheStr = sm.cache_status
         ? `${sm.cache_status} (${sm.cache_elapsed_s ?? '—'}s · ${sm.cache_mbps ?? '—'} MB/s)`
         : isRunning
@@ -818,7 +680,7 @@ export function createBuildTelemetryDeck(d) {
           ],
           [
             'DISK / FS / THROUGHPUT',
-            `${h.disk_fs || '—'} · ${plain(h.disk_free_gb)}/${h.disk_total_gb || '—'} GB free · ${diskRateStr}`,
+            `${h.disk_fs || '—'} · ${plain(h.disk_free_gb)}/${h.disk_total_gb || '—'} GB free${diskRateStr ? ` · ${diskRateStr}` : ''}`,
             'disk',
             '',
             false,
@@ -839,7 +701,7 @@ export function createBuildTelemetryDeck(d) {
           ],
           [
             'LAKE CACHE & CU RATE',
-            `${cacheStr} · ${plain(cuPerHr)} CU/hr · ${samples.length} samples`,
+            cacheStr,
             'bolt',
             'is-tpu',
             false,
@@ -870,7 +732,7 @@ export function createBuildTelemetryDeck(d) {
         tK.className = 'sk';
         tK.append(
           createTelIcon('target', 'tel-ico-sm is-cpu'),
-          document.createTextNode(`REQUESTED BUILD TARGETS (${rawTargets.length} lake build ${rawTargets.length === 1 ? 'goal' : 'goals'}) · HEAD ${headSha || '—'} · ${exitLbl}`)
+          document.createTextNode(`REQUESTED BUILD TARGETS · HEAD ${headSha || '—'} · ${exitLbl}`)
         );
         const chips = document.createElement('div');
         chips.className = 'build-target-chips';
@@ -883,12 +745,7 @@ export function createBuildTelemetryDeck(d) {
           ch.addEventListener('click', () => ctx.openLeanViewer?.(tg));
           chips.appendChild(ch);
         }
-        const explain = document.createElement('div');
-        explain.className = 'build-target-explain';
-        explain.textContent = mods.length > rawTargets.length
-          ? `Root goals passed to lake build — Lake resolves and compiles all ${fmtNum(mods.length)} transitive upstream Lean 4 dependency modules listed below (tagged ROOT vs DEP).`
-          : 'Root goals passed to lake build — Lake automatically resolves and compiles every upstream Lean 4 module they depend on (listed in the table below).';
-        tgtCell.append(tK, chips, explain);
+        tgtCell.append(tK, chips);
         frag.appendChild(tgtCell);
         buildSpecGridEl.replaceChildren(frag);
       }
@@ -908,45 +765,28 @@ export function createBuildTelemetryDeck(d) {
         lastBuildProfRenderSig = profSig;
         const pFrag = document.createDocumentFragment();
         if (top.length) {
-          const lbl = document.createElement('span');
-          lbl.textContent = 'LEAN PROFILER HOTSPOTS:';
+          const lbl = document.createElement('div');
+          lbl.className = 'lab-t';
+          lbl.dataset.tipKey = 'tel.profiler';
+          lbl.textContent = `LEAN PROFILER · TOP ${Math.min(10, top.length)} [ms]`;
           pFrag.appendChild(lbl);
+          const maxMs = Math.max(1, ...top.map((it) => Number(it.ms) || 0));
           for (const item of top.slice(0, 10)) {
-            const chip = document.createElement('span');
-            chip.className = 'prof-chip';
-            const st = document.createElement('strong');
-            st.textContent = `${Number(item.ms).toFixed(1)}ms `;
-            chip.append(st, document.createTextNode(item.item));
-            pFrag.appendChild(chip);
+            const row = document.createElement('div');
+            row.className = 'bad-pareto-row';
+            const name = document.createElement('span');
+            name.className = 'bad-par-lbl';
+            name.textContent = item.item;
+            name.title = item.item;
+            const ms = document.createElement('span');
+            ms.className = 'bad-par-val';
+            ms.textContent = (Number(item.ms) || 0).toFixed(1);
+            const bar = document.createElement('span');
+            bar.className = 'bad-par-bar';
+            bar.appendChild(makeSvgBar([{ pct: (100 * (Number(item.ms) || 0)) / maxMs, cls: 'bad-seg-sat' }], 100, 6));
+            row.append(name, bar, ms);
+            pFrag.appendChild(row);
           }
-          const histHost = document.createElement('div');
-          histHost.className = 'build-prof-hist-host';
-          pFrag.appendChild(histHost);
-          const qSearch = (() => { try { return new URL(import.meta.url).search || ''; } catch { return ''; } })();
-          import(`./viz_kit.js${qSearch}`)
-            .then((vk) => {
-              if (!vk || top.length < 2) return;
-              histHost.replaceChildren(
-                vk.buildBarHistogram({
-                  title: 'LEAN 4 ELABORATION HOTSPOT LATENCY (ms)',
-                  icon: 'velocity',
-                  subtitle: `Top ${Math.min(10, top.length)} compiler hotspots for active run`,
-                  badge: `${Number(top[0].ms).toFixed(0)}ms MAX`,
-                  badgeCls: 'c-sorry',
-                  height: 98,
-                  formatVal: (v) => `${v}ms`,
-                  items: top.slice(0, 10).map((it, idx) => ({
-                    label: String(it.item || `#${idx + 1}`).split('.').pop().slice(0, 10),
-                    fullLabel: String(it.item || ''),
-                    value: Number(it.ms || 0),
-                    readoutVal: `${Number(it.ms || 0).toFixed(1)} ms`,
-                    detail: 'Lean 4 profiler hotspot',
-                    tone: idx === 0 ? 'sorry' : 'live',
-                  })),
-                })
-              );
-            })
-            .catch(() => {});
         }
         buildProfilerTopEl.replaceChildren(pFrag);
       }
@@ -1055,9 +895,7 @@ export function createBuildTelemetryDeck(d) {
     if (!force && sig === lastBuildStackRenderSig) return;
     lastBuildStackRenderSig = sig;
 
-    const headerTitleStr = plan.liveRuns.length >= 2
-      ? `STACKED ACTIVE COMPUTE MACHINES (${plan.liveRuns.length} LIVE STREAMING IN PARALLEL)`
-      : `STACKED COMPUTE MACHINES (${plan.picked.length} FULL-WIDTH RIGS · AUTO-STACKS ALL LIVE MACHINES)`;
+    const headerTitleStr = `STACKED RUNS · ${plan.picked.length}${plan.liveRuns.length ? ` · ${plan.liveRuns.length} LIVE` : ''}`;
 
     const mkMiniSpark = (label, valCls, tipKey = '') => {
       const box = document.createElement('div');
@@ -1141,10 +979,7 @@ export function createBuildTelemetryDeck(d) {
       const tgtWrap = document.createElement('span');
       tgtWrap.className = 'bsc-targets';
       tgtWrap.dataset.tipKey = 'colab.spec.targets';
-      const diagTxt = document.createElement('span');
-      diagTxt.className = 'bsc-diag-txt';
-      diagTxt.dataset.tipKey = 'bad.diagnosis';
-      foot.append(tgtWrap, diagTxt);
+      foot.append(tgtWrap);
       card.appendChild(foot);
 
       card.addEventListener('click', () => selectBuildRun(runId));
@@ -1166,7 +1001,6 @@ export function createBuildTelemetryDeck(d) {
         spIo,
         tgtWrap,
         tgtKey: '',
-        diagTxt,
       };
     };
 
@@ -1262,8 +1096,6 @@ export function createBuildTelemetryDeck(d) {
         refs.tgtWrap.replaceChildren(createTelIcon('target', 'tel-ico-sm is-cpu'), document.createTextNode(tgtText));
         refs.tgtWrap.title = tgts.join(' + ');
       }
-      refs.diagTxt.textContent = diag.diagnosis.detail;
-      refs.diagTxt.title = diag.diagnosis.detail;
 
       // Populate time axes synchronously so .rig-spark-axis is never empty for a frame
       if (smps.length >= 2) {
@@ -1322,10 +1154,7 @@ export function createBuildTelemetryDeck(d) {
       hLeft.className = 'bfs-title';
       const hdrTitleTxt = document.createTextNode(headerTitleStr);
       hLeft.append(createTelIcon('split', 'tel-ico-sm is-cpu'), hdrTitleTxt);
-      const hRight = document.createElement('span');
-      hRight.className = 'bfs-sub';
-      hRight.textContent = 'Click any machine to inspect its full Lean modules & deep diagnostics below';
-      hdr.append(hLeft, hRight);
+      hdr.append(hLeft);
       frag.appendChild(hdr);
 
       const cards = new Map();
@@ -1414,16 +1243,14 @@ export function createBuildTelemetryDeck(d) {
     const dTitle = document.createElement('span');
     dTitle.className = 'bad-title';
     dTitle.dataset.tipKey = 'bad.diag.hdr';
-    dTitle.append(createTelIcon('gauge', 'tel-ico-sm is-cpu'), document.createTextNode('LIVE BOTTLENECK & RESOURCE DIAGNOSTICS'));
+    dTitle.append(createTelIcon('gauge', 'tel-ico-sm is-cpu'), document.createTextNode('BOTTLENECK'));
     const dBadge = document.createElement('span');
     dBadge.className = `pill ${an.diagnosis.tone}`;
     dBadge.dataset.tipKey = 'bad.diagnosis';
     dBadge.textContent = an.diagnosis.label;
     dHdr.append(dTitle, dBadge);
 
-    const dDesc = document.createElement('p');
-    dDesc.className = 'bad-desc';
-    dDesc.textContent = an.diagnosis.detail;
+    dBadge.dataset.tipLive = an.diagnosis.detail;
 
     // Phase split SVG stacked bar
     const phBox = document.createElement('div');
@@ -1431,7 +1258,7 @@ export function createBuildTelemetryDeck(d) {
     phBox.dataset.tipKey = 'bad.phase_split';
     const phTop = document.createElement('div');
     phTop.className = 'bad-sub-hdr';
-    phTop.textContent = 'EXECUTION PHASE SPLIT (500MS SAMPLE SIGNATURE)';
+    phTop.textContent = 'PHASE SPLIT [% of 500 ms samples]';
     const phSvg = makeSvgBar([
       { pct: an.phases.saturated, cls: 'bad-seg-sat' },
       { pct: an.phases.partial, cls: 'bad-seg-part' },
@@ -1455,64 +1282,7 @@ export function createBuildTelemetryDeck(d) {
     }
     phBox.append(phTop, phSvg, phLeg);
 
-    // Percentiles matrix (p50 / p90 / p99 / peak)
-    const pTbl = document.createElement('table');
-    pTbl.className = 'bad-ptbl';
-    const pThead = document.createElement('thead');
-    const pHr = document.createElement('tr');
-    for (const hTxt of ['METRIC', 'P50', 'P90', 'P99', 'PEAK / NOTE']) {
-      const th = document.createElement('th');
-      th.textContent = hTxt;
-      pHr.appendChild(th);
-    }
-    pThead.appendChild(pHr);
-    const pTbody = document.createElement('tbody');
-    const slopeStr = fig(an.ram.slopeMbPerMin, (mb) => (mb > 15 ? `+${mb.toFixed(0)} MB/m` : mb < -15 ? `${mb.toFixed(0)} MB/m` : 'stable'));
-    const pct = fixed(0, '%');
-    const gb = fixed(2, 'G');
-    const pRows = [
-      ['CPU %', fig(an.cpu.p50, pct), fig(an.cpu.p90, pct), fig(an.cpu.p99, pct), `${fig(an.cpu.peak, pct)} (${fig(an.cpu.effCoresAvg, fixed(1))}/${plain(an.cores)}c avg)`],
-      ['RAM GB', fig(an.ram.p50, gb), fig(an.ram.p90, gb), fig(an.ram.p99, gb), `${fig(an.ram.peak, gb)} (${slopeStr})`],
-      ['LOAD 1M', fig(an.load.p50, fixed(2)), fig(an.load.p90, fixed(2)), '—', `${fig(an.load.peak, fixed(2))} (${fig(an.load.loadPerCorePeak, fixed(2))}×/c)`],
-      ['DISK MB/s', '—', fig(an.disk.p90Mbs, fixed(1)), '—', `${fig(an.disk.peakMbs, fixed(1))} (${size(an.disk.totalMb)})`],
-      ['NET MB/s', '—', fig(an.net.p90Mbs, fixed(1)), '—', `${fig(an.net.peakMbs, fixed(1))} (${fig(an.net.totalMb, fixed(1))} MB)`],
-    ];
-    for (const cols of pRows) {
-      const tr = document.createElement('tr');
-      for (let i = 0; i < cols.length; i++) {
-        const td = document.createElement('td');
-        td.textContent = cols[i];
-        if (i > 0) td.className = 'num';
-        tr.appendChild(td);
-      }
-      pTbody.appendChild(tr);
-    }
-    pTbl.append(pThead, pTbody);
-
-    // Unit Economics & Tier Advisor
-    const econ = document.createElement('div');
-    econ.className = 'bad-econ';
-    const econGrid = document.createElement('div');
-    econGrid.className = 'bad-econ-row';
-    const eItems = [
-      ['YIELD', an.economics.modsPerMin > 0 ? `${an.economics.modsPerMin.toFixed(1)} mod/m (${Math.round(an.economics.modsPerHr)}/h)` : '—'],
-      ['CPU WORK / MOD', an.economics.cpuSecPerMod > 0 ? `${an.economics.cpuSecPerMod.toFixed(1)} core-s` : '—'],
-      ['COST / MOD', an.economics.centsPerMod > 0 ? `${an.economics.centsPerMod.toFixed(3)}¢ (${fig(an.economics.cuPer100Mods, fixed(3))} CU/100)` : '—'],
-    ];
-    for (const [k, v] of eItems) {
-      const box = document.createElement('div');
-      box.className = 'bad-econ-kv';
-      const ek = document.createElement('span'); ek.className = 'k'; ek.textContent = k;
-      const ev = document.createElement('span'); ev.className = 'v'; ev.textContent = v;
-      box.append(ek, ev);
-      econGrid.appendChild(box);
-    }
-    const adv = document.createElement('div');
-    adv.className = 'bad-advice';
-    adv.append(createTelIcon('shield', 'tel-ico-sm is-gpu'), document.createTextNode(an.economics.tierAdvice));
-    econ.append(econGrid, adv);
-
-    pDiag.append(dHdr, dDesc, phBox, pTbl, econ);
+    pDiag.append(dHdr, phBox);
 
     // Panel 2: Slowest Compiled Modules Pareto + Namespace Share + Live Compiler Tail
     const pMod = document.createElement('section');
@@ -1522,11 +1292,11 @@ export function createBuildTelemetryDeck(d) {
     const mTitle = document.createElement('span');
     mTitle.className = 'bad-title';
     mTitle.dataset.tipKey = 'bad.pareto.hdr';
-    mTitle.append(createTelIcon('tree', 'tel-ico-sm is-gpu'), document.createTextNode('COMPILE COST PARETO & LIVE COMPILER ACTIVITY'));
+    mTitle.append(createTelIcon('tree', 'tel-ico-sm is-gpu'), document.createTextNode('WALL TIME BY MODULE'));
     const mBadge = document.createElement('span');
     mBadge.className = 'pill pill-muted';
     mBadge.dataset.tipKey = 'bad.pareto.hdr';
-    mBadge.textContent = an.pareto.length ? `${an.pareto.length} hotspots · ${an.namespaces.length} namespaces` : 'live compiler tail';
+    mBadge.textContent = an.pareto.length ? `top ${Math.min(6, an.pareto.length)} of ${an.pareto.length}` : 'no wall times';
     mHdr.append(mTitle, mBadge);
     pMod.appendChild(mHdr);
 
@@ -1583,7 +1353,7 @@ export function createBuildTelemetryDeck(d) {
           const ch = document.createElement('span');
           ch.className = 'bad-ns-chip';
           ch.dataset.tipKey = 'bad.ns_chip';
-          ch.textContent = `${ns.ns} (${ns.count}m · ${duration(ns.totalMs)} · ${fig(ns.sharePct, fixed(0, '%'))})`;
+          ch.textContent = `${ns.ns} ${ns.count} mod · ${duration(ns.totalMs)} · ${fig(ns.sharePct, fixed(0, '%'))}`;
           nsWrap.appendChild(ch);
         }
         pMod.appendChild(nsWrap);
@@ -1596,7 +1366,7 @@ export function createBuildTelemetryDeck(d) {
     const tailHdr = document.createElement('div');
     tailHdr.className = 'bad-sub-hdr';
     tailHdr.dataset.tipKey = 'bad.tail';
-    tailHdr.textContent = 'LIVE LEAN 4 / LAKE COMPILER STREAM TAIL (MAIN ROOM)';
+    tailHdr.textContent = 'COMPILER STREAM · room=main';
     tailWrap.appendChild(tailHdr);
     const leanEvs = tailSrc
       .filter((e) => e && (e.kind === 'lean' || e.kind === 'status' || e.kind === 'tool'))
@@ -1605,7 +1375,7 @@ export function createBuildTelemetryDeck(d) {
     if (!leanEvs.length) {
       const empty = document.createElement('div');
       empty.className = 'bad-tail-empty';
-      empty.textContent = 'No recent Lean compiler trace events loaded yet.';
+      empty.textContent = '/?log=live&room=main: no lean, status or tool event';
       tailWrap.appendChild(empty);
     } else {
       for (const ev of leanEvs) {
@@ -1643,7 +1413,7 @@ export function createBuildTelemetryDeck(d) {
     fTitle.dataset.tipKey = 'bad.fleet.hdr';
     fTitle.append(
       createTelIcon('cloud', 'tel-ico-sm is-cpu'),
-      document.createTextNode(`CLOUD COMPUTE FLEET LEDGER · LAST ${fleet.total} OF ${fig(totalAllTimeRuns)} FOREVER RUNS`)
+      document.createTextNode(`RUN LEDGER · LAST ${fleet.total} OF ${fig(totalAllTimeRuns)}`)
     );
     const fMeta = document.createElement('span');
     fMeta.className = 'bad-fleet-kpis';
@@ -1719,10 +1489,30 @@ export function createBuildTelemetryDeck(d) {
         rect.addEventListener('click', () => selectBuildRun(item.run_id));
         svg.appendChild(rect);
       }
+      const plot = document.createElement('div');
+      plot.className = 'bad-timeline-plot';
+      for (const [sec, label] of [[10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h'], [36000, '10 h']]) {
+        const y = 1 - (Math.log1p(sec) / Math.log1p(maxDur)) * ((H - 8) / H);
+        if (sec > maxDur) break;
+        const tick = document.createElement('span');
+        tick.className = 'bad-timeline-tick';
+        tick.style.top = `${(100 * y).toFixed(1)}%`;
+        tick.textContent = label;
+        plot.appendChild(tick);
+      }
+      plot.appendChild(svg);
+      const ends = document.createElement('div');
+      ends.className = 'bad-timeline-ends';
+      for (const item of [fleet.timeline[0], fleet.timeline.at(-1)]) {
+        const end = document.createElement('span');
+        const at = runs.find((r) => r.run_id === item.run_id)?.started_at;
+        end.textContent = at ? fmtDateClock(at, false) : shortRunId(item.run_id);
+        ends.appendChild(end);
+      }
       const cap = document.createElement('div');
       cap.className = 'bad-timeline-cap';
-      cap.textContent = `CHRONOLOGICAL RUN TIMELINE (OLDEST → NEWEST · LOG-SCALED DURATION · CLICK ANY BAR TO INSPECT)`;
-      chartWrap.append(cap, svg);
+      cap.textContent = 'WALL TIME PER RUN [log scale]';
+      chartWrap.append(cap, plot, ends);
       pFleet.appendChild(chartWrap);
     }
 

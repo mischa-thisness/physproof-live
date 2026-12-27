@@ -26,6 +26,7 @@ const HZ_EDGES = [65, 95, 125, 175];
 const HZ_LABELS = ['≤60Hz', '75–90Hz', '120Hz', '144–165Hz', '240Hz+'];
 const HZ_TICKS = ['≤60', '75+', '120', '144', '240+'];
 const RECENCY_EDGES = [90_000, 600_000, 3_600_000, 21_600_000, 86_400_000, 604_800_000];
+const RECENCY_TICKS = ['90s', '10m', '1h', '6h', '24h', '7d', '>7d'];
 const RECENCY_LABELS = ['≤90s LIVE', '≤10m', '≤1h', '≤6h', '≤24h', '≤7d', '7d+'];
 
 /** Only Cloudflare's bot list checks who an agent is. Older records also count a signature header that nobody checked. */
@@ -96,7 +97,6 @@ export function createTelemetryUi(ctx) {
   } = ctx;
 
   ensureTelemetryVizCss(assetUrl);
-  let lastFieldBootQ = null;
 
   const telemetryViewEl = el('telemetry-view');
   const telScopeGroupEl = el('tel-scope-group');
@@ -260,15 +260,7 @@ export function createTelemetryUi(ctx) {
       telCohortAllBtn.textContent = allCount > 0 ? `ALL (${fmtNum(allCount)})` : 'ALL';
     }
     if (telBotBadgeEl) {
-      if (isHuman) {
-        telBotBadgeEl.textContent = `${fig(agentCount)} agent · ${fig(genericBotCount)} bot filtered`;
-      } else if (isAgents) {
-        telBotBadgeEl.textContent = `${fig(agentCount)} AI agent${agentCount === 1 ? '' : 's'} · ${fig(allCount)} total`;
-      } else if (isBots) {
-        telBotBadgeEl.textContent = `${fig(genericBotCount)} automated bot${genericBotCount === 1 ? '' : 's'} · ${fig(allCount)} total`;
-      } else {
-        telBotBadgeEl.textContent = `${fig(allCount)} total · ${fig(agentCount)} agent · ${fig(genericBotCount)} bot`;
-      }
+      telBotBadgeEl.textContent = `loaded ${fmtNum(sessionsMap.size)} / ${fig(allCount)}`;
       telBotBadgeEl.title = `${fig(humanCount)} human · ${fig(agentCount)} AI agent · ${fig(genericBotCount)} automated/headless bot sessions`;
     }
   }
@@ -291,10 +283,10 @@ export function createTelemetryUi(ctx) {
     if (rmB) rmB.style.width = `${bPct ?? 0}%`;
 
     if (radarMixPillEl) {
-      radarMixPillEl.textContent = `${fig(agentCount)} AI AGENT${agentCount === 1 ? '' : 'S'} · ${fig(botCount)} BOT${botCount === 1 ? '' : 'S'}`;
+      radarMixPillEl.textContent = `loaded ${fmtNum(allArr.filter((s) => getSessionActorClass(s) !== 'human').length)}`;
     }
     if (radarMixLegendEl) {
-      radarMixLegendEl.textContent = `${fig(humanCount)} human (${fig(hPct, wholePct)}) · ${fig(agentCount)} AI agents (${fig(aPct, wholePct)}) · ${fig(botCount)} bots (${fig(bPct, wholePct)})`;
+      radarMixLegendEl.textContent = `human ${fig(hPct, wholePct)} · AI agent ${fig(aPct, wholePct)} · bot ${fig(bPct, wholePct)}`;
     }
 
     const nonHuman = allArr.filter((s) => getSessionActorClass(s) !== 'human');
@@ -358,7 +350,7 @@ export function createTelemetryUi(ctx) {
         const empty = document.createElement('span');
         empty.className = 'pill pill-muted';
         empty.dataset.tipKey = 'pill.radar_empty';
-        empty.textContent = 'Listening for AI agents & bots (try curl -H "Accept: text/markdown" https://physproof.thisness.us/ or /mcp)';
+        empty.textContent = '0 agent or bot sessions in ch=telemetry';
         cFrag.appendChild(empty);
       }
       radarChipsEl.replaceChildren(cFrag);
@@ -379,10 +371,10 @@ export function createTelemetryUi(ctx) {
         td.colSpan = 7;
         td.textContent =
           effectiveCohort === 'bots'
-            ? 'No automated / headless bot sessions recorded yet.'
+            ? '0 bot sessions'
             : effectiveCohort === 'agents'
-              ? 'No AI agent sessions recorded yet.'
-              : 'No AI agent or bot sessions recorded yet.';
+              ? '0 AI agent sessions'
+              : '0 AI agent or bot sessions';
         tr.appendChild(td);
         rFrag.appendChild(tr);
       } else {
@@ -732,28 +724,37 @@ export function createTelemetryUi(ctx) {
     return { counts, valid, maxBin, minVal: lo, maxVal: hi };
   }
 
-  function mountTelViz(vizId, svg, caption, hostBtn = null, liveTip = '', labels = null) {
+  /** `axis` is a list of [label, count] under equal bins, or `{ at: [[fraction, label], …] }` for a continuous scale. */
+  function mountTelViz(vizId, svg, caption, hostBtn = null, liveTip = '', axis = null) {
     const box = el(vizId);
     if (!box) return;
-    const cap = document.createElement('span');
-    cap.className = 'hud-viz-cap';
-    cap.textContent = caption;
-    if (Array.isArray(labels) && labels.length) {
-      const wrap = document.createElement('div');
-      wrap.className = 'hud-svg-wrap';
-      const lblRow = document.createElement('div');
-      lblRow.className = 'hud-svg-lbls';
-      lblRow.setAttribute('aria-hidden', 'true');
-      for (const text of labels) {
-        const sp = document.createElement('span');
-        sp.textContent = text;
-        lblRow.appendChild(sp);
+    const nodes = [svg];
+    if (axis) {
+      const row = document.createElement('span');
+      row.className = Array.isArray(axis) ? 'hud-bins' : 'hud-scale';
+      for (const [a, b] of Array.isArray(axis) ? axis : axis.at) {
+        const cell = document.createElement('span');
+        if (Array.isArray(axis)) {
+          const n = document.createElement('b');
+          n.textContent = typeof b === 'string' ? b : fig(b);
+          cell.append(n, document.createTextNode(a));
+        } else {
+          cell.textContent = b;
+          cell.style.left = `${(100 * a).toFixed(1)}%`;
+          if (a === 0) cell.className = 'is-first';
+          else if (a === 1) cell.className = 'is-last';
+        }
+        row.appendChild(cell);
       }
-      wrap.append(svg, lblRow);
-      box.replaceChildren(wrap, cap);
-    } else {
-      box.replaceChildren(svg, cap);
+      nodes.push(row);
     }
+    if (caption) {
+      const cap = document.createElement('span');
+      cap.className = 'hud-viz-cap';
+      cap.textContent = caption;
+      nodes.push(cap);
+    }
+    box.replaceChildren(...nodes);
     if (hostBtn && liveTip) hostBtn.dataset.tipLive = liveTip;
   }
 
@@ -768,6 +769,9 @@ export function createTelemetryUi(ctx) {
     }
     return out;
   }
+
+  const timeEnds = (hist) => (hist.valid > 1 ? { at: [[0, fmtDateClock(hist.minVal, false)], [1, fmtDateClock(hist.maxVal, false)]] } : null);
+  const edgeTicks = (edges, picked) => ({ at: picked.map((i) => [(i + 1) / (edges.length + 1), String(edges[i])]) });
 
   function renderTelemetryHeaderCharts(info) {
     lastHeaderVizCtx = info;
@@ -830,10 +834,8 @@ export function createTelemetryUi(ctx) {
           svg.appendChild(svgEl('circle', { cx: (x + bw * 0.5).toFixed(1), cy: Math.max(2.2, H - 1 - bh - 2.2).toFixed(1), r: 1.8, class: 'hsvg-dot-neon' }));
         }
       }
-      const in1h = recHist.counts[0] + recHist.counts[1] + recHist.counts[2];
-      const in24h = in1h + recHist.counts[3] + recHist.counts[4];
       const tip = RECENCY_LABELS.map((l, i) => `${l}:${recHist.counts[i]}`).join(' · ');
-      mountTelViz('tel-viz-active', svg, `${in1h} ≤1h · ${in24h} ≤24h`, hudTelActiveBtn, tip);
+      mountTelViz('tel-viz-active', svg, '', hudTelActiveBtn, tip, RECENCY_TICKS.map((t, i) => [t, inBins(recHist, i)]));
     }
 
     // 2. SESSIONS — 12-bucket chronological arrival bars + area sparkline
@@ -867,7 +869,7 @@ export function createTelemetryUi(ctx) {
       const pops = new Set(arr.map((s) => s.colo).filter(Boolean)).size;
       const spanDays = sessHist.maxVal > sessHist.minVal ? Math.max(1, Math.round((sessHist.maxVal - sessHist.minVal) / 86_400_000)) : 1;
       const tip = `${arr.length} ${effectiveCohort} sessions · ${pops} CF PoPs · ${spanDays}d window · peak ${sessHist.maxBin}/bin`;
-      mountTelViz('tel-viz-sessions', svg, `${pops} PoPs · peak ${sessHist.maxBin}/bin`, hudTelSessionsBtn, tip);
+      mountTelViz('tel-viz-sessions', svg, `max ${sessHist.maxBin} / bin · ${pops} PoPs`, hudTelSessionsBtn, tip, timeEnds(sessHist));
     }
 
     // 3. AI AGENTS — top actor-mix stacked ribbon + top-6 AI agent family histogram
@@ -896,9 +898,9 @@ export function createTelemetryUi(ctx) {
         }));
       }
       const agPct = fig(percentOf(agentCount, add(humanCount, agentCount, botCount)), wholePct);
-      const topName = topA[0] ? String(topA[0][0]).replace(/\s*\([^)]*\)/, '').slice(0, 12) : 'listening';
+      const topName = topA[0] ? String(topA[0][0]).replace(/\s*\([^)]*\)/, '').slice(0, 14) : '';
       const tip = `Mix: ${fig(humanCount)} human · ${fig(agentCount)} AI agents (${agPct}) · ${fig(botCount)} bots${topA.length ? ` | Top: ${topA.slice(0, 3).map(([k, v]) => `${k} (${plain(v)})`).join(', ')}` : ''}`;
-      mountTelViz('tel-viz-agents', svg, `${agPct} agt · #1 ${topName}`, hudTelAgentsBtn, tip);
+      mountTelViz('tel-viz-agents', svg, topA[0] ? `max ${topName} ${plain(topA[0][1])}` : '', hudTelAgentsBtn, tip);
     }
 
     // 4. EVENTS — event-kind mix ribbon + 12-bin temporal burst histogram (or session event-count log histogram)
@@ -942,7 +944,7 @@ export function createTelemetryUi(ctx) {
       const activeKinds = kindSegs.filter((x) => x[0] > 0).length;
       const avgPerSess = ratioOf(totalEventsCount, totalAllSessions);
       const tip = `Kinds in window: boot ${kindCounts.boot} · vitals ${kindCounts.vitals} · gpu ${kindCounts.gpu} · resize ${kindCounts.resize} · agent ${kindCounts.agent_req} · leave ${kindCounts.leave}`;
-      mountTelViz('tel-viz-events', svg, `${fig(avgPerSess, fixed(0))}/sess · ${activeKinds} kinds`, hudTelEventsBtn, tip);
+      mountTelViz('tel-viz-events', svg, `${fig(avgPerSess, fixed(0))} / session · ${activeKinds} kinds`, hudTelEventsBtn, tip, evTs.length >= 4 ? timeEnds(evHist) : null);
     }
 
     // 5. MED TTFB — 10-bin log-scale latency histogram + p50/p95 needles
@@ -956,7 +958,7 @@ export function createTelemetryUi(ctx) {
       if (x50 > 0) svg.appendChild(svgEl('line', { x1: x50.toFixed(1), y1: 0.5, x2: x50.toFixed(1), y2: H - 1, class: 'hsvg-cursor-p50' }));
       const cap = qTtfb.p95 ? `p95 ${qTtfb.p95.toFixed(0)}ms · n=${ttfbHist.valid}` : `${ttfbHist.valid} samples`;
       const tip = qTtfb.p50 ? `p50 ${qTtfb.p50.toFixed(1)}ms · p95 ${qTtfb.p95.toFixed(1)}ms · n=${ttfbHist.valid} (log.wasm)` : 'Awaiting TTFB samples';
-      mountTelViz('tel-viz-ttfb', svg, cap, hudTelTtfbBtn, tip);
+      mountTelViz('tel-viz-ttfb', svg, cap, hudTelTtfbBtn, tip, edgeTicks(TTFB_EDGES, [0, 2, 4, 6, 8]));
     }
 
     // 6. MED BOOT — 10-bin log-scale cold-boot histogram + 20ms SLA dashed cursor + p50
@@ -971,7 +973,7 @@ export function createTelemetryUi(ctx) {
       const under20 = fig(percentOf(bootHist.counts[0] + bootHist.counts[1], bootHist.valid), wholePct);
       const cap = qBoot.p95 ? `p95 ${qBoot.p95.toFixed(0)}ms · ${under20} ≤20ms` : `${bootHist.valid} samples`;
       const tip = qBoot.p50 ? `p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms · ${under20} ≤20ms SLA (log.wasm)` : 'Awaiting cold boot samples';
-      mountTelViz('tel-viz-boot', svg, cap, hudTelBootBtn, tip);
+      mountTelViz('tel-viz-boot', svg, cap, hudTelBootBtn, tip, edgeTicks(BOOT_EDGES, [0, 2, 4, 6, 8]));
     }
 
     // 7. HTTP/3 — protocol stacked ribbon + 3 comparative columns (H3 / H2 / H1)
@@ -1002,7 +1004,7 @@ export function createTelemetryUi(ctx) {
         svg.appendChild(svgEl('rect', { x, y: H - 1 - bh, width: bw, height: bh, class: val > 0 ? cls : 'hsvg-bar-muted' }));
       }
       const tip = `HTTP/3 QUIC: ${cH3} (${fig(percentOf(cH3, cH3 + cH2 + cH1), wholePct)}) · HTTP/2: ${cH2} · HTTP/1.x: ${cH1}`;
-      mountTelViz('tel-viz-h3', svg, `H3 ${cH3} · H2 ${cH2} · H1 ${cH1}`, hudTelH3Btn, tip, ['H3', 'H2', 'H1']);
+      mountTelViz('tel-viz-h3', svg, '', hudTelH3Btn, tip, [['h3', cH3], ['h2', cH2], ['h1', cH1]].map(([t, c]) => [t, arr.length ? c : undefined]));
     }
 
     // 8. WEBGPU — 4-tier GPU capability ladder (+SG / WGPU / GL2 / NONE)
@@ -1039,7 +1041,7 @@ export function createTelemetryUi(ctx) {
         }));
       }
       const tip = `WebGPU+Subgroups: ${gSg} · WebGPU: ${gWgpu} · WebGL2: ${gGl2} · None/Edge: ${gNone}`;
-      mountTelViz('tel-viz-webgpu', svg, `${gSg} +SG · ${gWgpu} WG · ${gGl2} GL2`, hudTelWebgpuBtn, tip);
+      mountTelViz('tel-viz-webgpu', svg, '', hudTelWebgpuBtn, tip, [['+subgr', gSg], ['WebGPU', gWgpu], ['WebGL2', gGl2], ['none', gNone]].map(([t, c]) => [t, arr.length ? c : undefined]));
     }
 
     // 9. 120HZ+ — 5-tier display refresh-rate histogram
@@ -1049,7 +1051,7 @@ export function createTelemetryUi(ctx) {
       const hzCls = ['hsvg-bar-slate', 'hsvg-bar', 'hsvg-bar-live', 'hsvg-bar-live', 'hsvg-bar-neon'];
       const svg = histogramSvg(hzHist, (i) => hzCls[i], { minWidth: 7, gap: 3.5 });
       const tip = HZ_LABELS.map((l, i) => `${l}: ${inBins(hzHist, i)}`).join(' · ');
-      mountTelViz('tel-viz-hz', svg, `${inBins(hzHist, 4)} @240 · ${inBins(hzHist, 2, 3)} @120Hz`, hudTelHzBtn, tip);
+      mountTelViz('tel-viz-hz', svg, '', hudTelHzBtn, tip, HZ_TICKS.map((t, i) => [t, inBins(hzHist, i)]));
     }
 
     if (telChartsOpen) {
@@ -1073,6 +1075,31 @@ export function createTelemetryUi(ctx) {
     const { allArr, arr, ttfbHist, bootHist, hzHist, qTtfb, qBoot, protoCounts, gpuCounts, effectiveCohort } = data;
     const grid = document.createElement('div');
     grid.className = 'tcd-grid';
+    // The drawing is as wide as its column, so its text keeps the size of the page.
+    const deckW = telChartDeckEl.clientWidth || 1200;
+    const cols = deckW > 1500 ? 4 : deckW > 880 ? 2 : 1;
+    const W = Math.floor((deckW - 24 - (cols - 1) * 20) / cols);
+    const X0 = 38;
+    const H = 128;
+    const padB = 18;
+    const text = (x, y, value, cls = 'tcd-axis-txt', anchor = 'middle') => {
+      const t = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': anchor, class: cls });
+      t.textContent = value;
+      return t;
+    };
+    /** An empty plot with a count axis from 0 to `max`. */
+    const makePlot = (max, padT, x0 = X0, x1 = W, unit = 'n') => {
+      const plotH = H - padB - padT;
+      const parts = [];
+      for (const v of max > 1 ? [0, max / 2, max] : [0, max]) {
+        const y = padT + plotH * (1 - v / max);
+        parts.push(svgEl('line', { x1: x0, y1: y, x2: x1, y2: y, class: v ? 'hsvg-grid-mid' : 'hsvg-grid' }));
+        if (Number.isInteger(v)) parts.push(text(x0 - 6, y + 4, fmtNum(v), 'tcd-axis-txt', 'end'));
+      }
+      parts.push(text(x0 - 6, H - 3, unit, 'tcd-axis-txt', 'end'));
+      return parts;
+    };
+    const makeSvg = () => svgEl('svg', { class: 'tcd-svg', viewBox: `0 0 ${W} ${H}`, height: H });
 
     const makeCard = (title, statTxt, tipKey = '') => {
       const card = document.createElement('div');
@@ -1094,30 +1121,24 @@ export function createTelemetryUi(ctx) {
     };
 
     const makeLatencyDeckCard = (title, hist, labels, edges, q, colorFn, slaVal = 0, tipKey = '') => {
-      const statTxt = q.p50 ? `p50 ${q.p50.toFixed(1)}ms · p95 ${q.p95.toFixed(1)}ms` : `${hist.valid} samples`;
+      const statTxt = `${effectiveCohort.toUpperCase()} · n=${hist.valid}`;
       const { card, ro } = makeCard(title, statTxt, tipKey);
-      const W = 280;
-      const H = 104;
-      const padB = 16;
-      const padT = slaVal > 0 ? 22 : 14;
+      const padT = 18;
       const plotH = H - padB - padT;
-      const svg = svgEl('svg', { class: 'tcd-svg', viewBox: `0 0 ${W} ${H}` });
-      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH * 0.5, x2: W, y2: padT + plotH * 0.5, class: 'hsvg-grid-mid' }));
-      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH, x2: W, y2: padT + plotH, class: 'hsvg-grid' }));
+      const svg = makeSvg();
       const B = hist.counts.length;
       const maxC = Math.max(1, hist.maxBin);
-      const slotW = W / B;
+      svg.append(...makePlot(maxC, padT, X0, W, 'ms'));
+      const slotW = (W - X0) / B;
       const bw = Math.max(12, slotW - 5);
       const defaultHtml = () => {
-        ro.replaceChildren(
-          document.createTextNode(`${effectiveCohort.toUpperCase()} cohort · n=${hist.valid} · hover bars for bin breakdown`)
-        );
+        ro.replaceChildren(document.createTextNode(q.p50 ? 'solid p50 · dashed p95' : '0 measured values'));
       };
       defaultHtml();
       for (let i = 0; i < B; i++) {
         const c = hist.counts[i];
         const bh = c > 0 ? Math.max(3, Math.round((plotH * c) / maxC)) : 1.5;
-        const x = +(i * slotW + 2.5).toFixed(1);
+        const x = +(X0 + i * slotW + 2.5).toFixed(1);
         const y = +(padT + plotH - bh).toFixed(1);
         const rect = svgEl('rect', { x, y, width: bw.toFixed(1), height: bh, class: `tcd-bar ${c > 0 ? colorFn(i) : 'hsvg-bar-muted'}` });
         const pct = hist.valid > 0 ? Math.round((100 * c) / hist.valid) : 0;
@@ -1133,23 +1154,18 @@ export function createTelemetryUi(ctx) {
           vt.textContent = String(c);
           svg.appendChild(vt);
         }
-        if (i % 2 === 0 || i === B - 1) {
-          const at = svgEl('text', { x: (x + bw * 0.5).toFixed(1), y: H - 3, 'text-anchor': 'middle', class: 'tcd-axis-txt' });
-          at.textContent = labels[i].replace(/ms$/, '').split('–')[0];
-          svg.appendChild(at);
-        }
+        if (i < B - 1) svg.appendChild(text(X0 + (i + 1) * slotW, H - 3, String(edges[i])));
       }
       if (slaVal > 0) {
-        const xSla = edgePosX(slaVal, edges, W);
-        if (xSla > 0) {
+        const xSla = X0 + edgePosX(slaVal, edges, W - X0);
+        if (xSla > X0) {
           svg.appendChild(svgEl('line', { x1: xSla.toFixed(1), y1: 11, x2: xSla.toFixed(1), y2: padT + plotH, class: 'hsvg-cursor-sla' }));
-          const lt = svgEl('text', { x: (xSla + 3).toFixed(1), y: 8.5, class: 'tcd-leg-txt' });
+          const lt = svgEl('text', { x: (xSla + 3).toFixed(1), y: 10, class: 'tcd-leg-txt' });
           lt.textContent = `${slaVal}ms SLA`;
           svg.appendChild(lt);
         }
       }
-      const x50 = edgePosX(q.p50, edges, W);
-      const x95 = edgePosX(q.p95, edges, W);
+      const [x50, x95] = [q.p50, q.p95].map((v) => (v > 0 ? X0 + edgePosX(v, edges, W - X0) : 0));
       if (x95 > 0) svg.appendChild(svgEl('line', { x1: x95.toFixed(1), y1: padT, x2: x95.toFixed(1), y2: padT + plotH, class: 'hsvg-cursor-p95' }));
       if (x50 > 0) svg.appendChild(svgEl('line', { x1: x50.toFixed(1), y1: padT - 2, x2: x50.toFixed(1), y2: padT + plotH, class: 'hsvg-cursor-p50' }));
       card.append(svg, ro);
@@ -1159,7 +1175,7 @@ export function createTelemetryUi(ctx) {
     // Card 1: TTFB Latency Histogram
     grid.appendChild(
       makeLatencyDeckCard(
-        'EDGE TTFB DISTRIBUTION (LOG BINS)',
+        'EDGE TTFB [ms]',
         ttfbHist,
         TTFB_LABELS,
         TTFB_EDGES,
@@ -1173,7 +1189,7 @@ export function createTelemetryUi(ctx) {
     // Card 2: Cold Boot Latency Histogram with 20ms SLA marker
     grid.appendChild(
       makeLatencyDeckCard(
-        'WASM COLD BOOT DISTRIBUTION',
+        'FULL LOAD [ms]',
         bootHist,
         BOOT_LABELS,
         BOOT_EDGES,
@@ -1186,17 +1202,13 @@ export function createTelemetryUi(ctx) {
 
     // Card 3: Refresh Rate + GPU / HTTP/3 Capability Bars
     {
-      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `${inBins(hzHist, 4)} @240Hz · ${gpuCounts[0]} +SG`, 'tel.chart.hz');
-      const W = 280;
-      const H = 96;
-      const padB = 16;
-      const padT = 12;
+      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `${effectiveCohort.toUpperCase()} · n=${arr.length}`, 'tel.chart.hz');
+      const padT = 18;
       const plotH = H - padB - padT;
-      const svg = svgEl('svg', { class: 'tcd-svg', viewBox: `0 0 ${W} ${H}` });
-      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH, x2: W, y2: padT + plotH, class: 'hsvg-grid' }));
-      svg.appendChild(svgEl('line', { x1: 140, y1: padT - 4, x2: 140, y2: padT + plotH, class: 'hsvg-grid-mid' }));
+      const svg = makeSvg();
+      const half = Math.floor((W - X0) / 2);
       const setDefaultRo = () => {
-        ro.replaceChildren(document.createTextNode(`Left: Hz tiers (n=${hzHist.valid}) · Right: GPU & QUIC (${arr.length} sess)`));
+        ro.replaceChildren(document.createTextNode(`refresh rate n=${hzHist.valid} · GPU API · HTTP version`));
       };
       setDefaultRo();
       const leftBars = HZ_LABELS.map((lbl, i) => ({
@@ -1212,8 +1224,9 @@ export function createTelemetryUi(ctx) {
         { lbl: 'H3', full: 'HTTP/3 QUIC', val: protoCounts[0], cls: 'hsvg-bar-pure' },
         { lbl: 'H2', full: 'HTTP/2', val: protoCounts[1], cls: 'hsvg-bar-h2' },
       ];
-      const drawHalf = (bars, xOff, halfW) => {
+      const drawHalf = (bars, xOff, halfW, unit) => {
         const maxV = Math.max(1, ...bars.map((b) => b.val));
+        svg.append(...makePlot(maxV, padT, xOff, xOff + halfW, unit));
         const sw = halfW / bars.length;
         const bw = Math.max(12, sw - 6);
         bars.forEach((b, i) => {
@@ -1238,8 +1251,8 @@ export function createTelemetryUi(ctx) {
           svg.appendChild(at);
         });
       };
-      drawHalf(leftBars, 2, 132);
-      drawHalf(rightBars, 146, 132);
+      drawHalf(leftBars, X0, half - 26, 'Hz');
+      drawHalf(rightBars, X0 + half + 12, half - 12, '');
       card.append(svg, ro);
       grid.appendChild(card);
     }
@@ -1267,23 +1280,19 @@ export function createTelemetryUi(ctx) {
       for (let i = 0; i < B; i++) maxStack = Math.max(maxStack, hBins[i] + aBins[i] + bBins[i]);
       const spanDays = span >= 86_400_000 ? `${(span / 86_400_000).toFixed(1)}d` : `${Math.max(1, Math.round(span / 3_600_000))}h`;
       const { card, ro } = makeCard('SESSION ARRIVALS BY ACTOR', `${allArr.length} total · ${spanDays}`, 'tel.chart.actor');
-      const W = 280;
-      const H = 96;
-      const padB = 16;
-      const padT = 12;
+      const padT = 18;
       const plotH = H - padB - padT;
-      const svg = svgEl('svg', { class: 'tcd-svg', viewBox: `0 0 ${W} ${H}` });
-      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH * 0.5, x2: W, y2: padT + plotH * 0.5, class: 'hsvg-grid-mid' }));
-      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH, x2: W, y2: padT + plotH, class: 'hsvg-grid' }));
+      const svg = makeSvg();
+      svg.append(...makePlot(maxStack, padT, X0, W, 't'));
       const setDef = () => {
-        ro.replaceChildren(document.createTextNode('Stacked: emerald Human · cyan AI Agents · amber Bots'));
+        ro.replaceChildren(document.createTextNode('green human · cyan AI agent · amber bot'));
       };
       setDef();
-      const slotW = W / B;
+      const slotW = (W - X0) / B;
       const bw = Math.max(10, slotW - 5);
       for (let i = 0; i < B; i++) {
         const tot = hBins[i] + aBins[i] + bBins[i];
-        const x = +(i * slotW + 2.5).toFixed(1);
+        const x = +(X0 + i * slotW + 2.5).toFixed(1);
         let curY = padT + plotH;
         const segs = [
           [hBins[i], 'hsvg-bar-pure'],
@@ -1311,7 +1320,7 @@ export function createTelemetryUi(ctx) {
         }
       }
       if (minT && maxT) {
-        const l0 = svgEl('text', { x: 2, y: H - 3, class: 'tcd-axis-txt' });
+        const l0 = svgEl('text', { x: X0, y: H - 3, class: 'tcd-axis-txt' });
         l0.textContent = fmtDateClock(minT, false);
         const l1 = svgEl('text', { x: W - 2, y: H - 3, 'text-anchor': 'end', class: 'tcd-axis-txt' });
         l1.textContent = fmtDateClock(maxT, false);
@@ -1321,6 +1330,7 @@ export function createTelemetryUi(ctx) {
       grid.appendChild(card);
     }
 
+    grid.appendChild(latencyByPop(arr));
     telChartDeckEl.replaceChildren(grid);
   }
 
@@ -1456,7 +1466,12 @@ export function createTelemetryUi(ctx) {
     const n = sessionsDisplayArr.length;
     if (n === 0) {
       if (force || sessRenderStart !== 0 || sessRenderEnd !== 0) {
-        sessionsBody.replaceChildren();
+        const td = document.createElement('td');
+        td.colSpan = 9;
+        td.textContent = sessionsMap.size ? `0 of ${fmtNum(sessionsMap.size)} loaded sessions` : lastTelSnapshot ? 'ch=telemetry: 0 sessions' : 'ch=telemetry: no snapshot';
+        const tr = document.createElement('tr');
+        tr.appendChild(td);
+        sessionsBody.replaceChildren(tr);
         sessRenderStart = 0;
         sessRenderEnd = 0;
         sessRenderedVersion = sessDataVersion;
@@ -1492,6 +1507,64 @@ export function createTelemetryUi(ctx) {
     if (typeof ResizeObserver === 'function') {
       new ResizeObserver(() => scheduleSessionsWindow()).observe(sessionsWrapEl);
     }
+  }
+
+  function quantilesOf(vals) {
+    if (telLogStore) return telLogStore.quantiles(vals);
+    const c = vals.filter((v) => v > 0).sort((a, b) => a - b);
+    const p50 = c.length ? c[Math.floor(c.length / 2)] : 0;
+    const p95 = c.length ? c[Math.floor(((c.length - 1) * 95) / 100)] : 0;
+    return { p50, p95 };
+  }
+
+  /** TTFB and full load of the loaded sessions for each Cloudflare PoP, most sessions first. */
+  function latencyByPop(arr) {
+    const byPop = new Map();
+    for (const s of arr) {
+      if (!s.colo || !(s.ttfb_ms > 0 || s.cold_boot_ms > 0)) continue;
+      if (!byPop.has(s.colo)) byPop.set(s.colo, []);
+      byPop.get(s.colo).push(s);
+    }
+    const card = document.createElement('div');
+    card.className = 'tcd-card tcd-wide';
+    const h3 = document.createElement('div');
+    h3.className = 'tcd-hdr';
+    h3.textContent = 'EDGE LATENCY BY PoP [ms]';
+    h3.dataset.tipKey = 'tel.latency';
+    const tbl = document.createElement('table');
+    tbl.className = 't-t tel-lat';
+    const cell = (tag, text, cls = '', key = '') => {
+      const c = document.createElement(tag);
+      c.textContent = text;
+      if (cls) c.className = cls;
+      if (key) c.dataset.tipKey = `tel.lat.${key}`;
+      return c;
+    };
+    const head = tbl.createTHead().insertRow();
+    for (const [text, key] of [['PoP', 'pop'], ['n', 'n'], ['TTFB P50', 'ttfb'], ['TTFB P95', 'ttfb'], ['LOAD P50', 'load'], ['LOAD P95', 'load']]) {
+      head.appendChild(cell('th', text, key === 'pop' ? '' : 'r', key));
+    }
+    const body = tbl.createTBody();
+    const ms = (v) => fig(v || undefined, fixed(1));
+    for (const [pop, list] of [...byPop].sort((a, b) => b[1].length - a[1].length).slice(0, 12)) {
+      const row = body.insertRow();
+      const name = cell('td', pop);
+      const flags = createGeoFlagPair({ colo: pop, country: list[0].country });
+      if (flags) name.prepend(flags, ' ');
+      const [ttfb, load] = ['ttfb_ms', 'cold_boot_ms'].map((k) => quantilesOf(list.map((s) => Number(s[k]) || 0)));
+      row.append(name, ...[fmtNum(list.length), ms(ttfb.p50), ms(ttfb.p95), ms(load.p50), ms(load.p95)].map((t, i) => {
+        const td = cell('td', t, 'r');
+        td.dataset.col = ['n', 'TTFB P50', 'TTFB P95', 'LOAD P50', 'LOAD P95'][i];
+        return td;
+      }));
+    }
+    if (!byPop.size) {
+      const td = cell('td', 'ttfb_ms, cold_boot_ms: 0 of the loaded sessions');
+      td.colSpan = 6;
+      body.insertRow().appendChild(td);
+    }
+    card.append(h3, tbl);
+    return card;
   }
 
   function renderTelemetryTables() {
@@ -1562,19 +1635,12 @@ export function createTelemetryUi(ctx) {
       snapAgentPairs,
       effectiveCohort
     );
-    if (el('t-agents')) el('t-agents').textContent = fig(totalAgentSessions);
-    if (el('t-agents-sub')) el('t-agents-sub').textContent = `${fig(totalGenericBots)}b · ${fig(totalHumanSessions)}h`;
+    if (el('t-agents')) el('t-agents').textContent = fig(percentOf(totalAgentSessions, add(totalHumanSessions, totalAgentSessions, totalGenericBots)), wholePct);
+    if (el('t-agents-sub')) el('t-agents-sub').textContent = 'of sessions';
 
     const active = useSnapTotals ? snapCohortTotals.active_sessions : arr.filter((s) => s.live).length;
     const shownSessions = useSnapTotals ? snapCohortTotals.total_sessions : arr.length;
     const shareText = (told, test) => fig(useSnapTotals ? told : percentOf(arr.filter(test).length, arr.length), wholePct);
-    const calcQ = (vals) => {
-      if (telLogStore) return telLogStore.quantiles(vals);
-      const c = vals.filter((v) => v > 0).sort((a, b) => a - b);
-      const p50 = c.length ? c[Math.floor(c.length / 2)] : 0;
-      const p95 = c.length ? c[Math.floor(((c.length - 1) * 95) / 100)] : 0;
-      return { p50, p95 };
-    };
 
     el('t-active').textContent = fig(active);
     el('t-sessions').textContent = fig(shownSessions);
@@ -1583,11 +1649,10 @@ export function createTelemetryUi(ctx) {
 
     const qTtfb = useSnapTotals
       ? { p50: Number(snapCohortTotals.median_ttfb_ms) || 0, p95: Number(snapCohortTotals.p95_ttfb_ms) || 0 }
-      : calcQ(arr.map((s) => s.ttfb_ms));
+      : quantilesOf(arr.map((s) => s.ttfb_ms));
     const qBoot = useSnapTotals
       ? { p50: Number(snapCohortTotals.median_boot_ms) || 0, p95: Number(snapCohortTotals.p95_boot_ms) || 0 }
-      : calcQ(arr.map((s) => s.cold_boot_ms));
-    lastFieldBootQ = qBoot;
+      : quantilesOf(arr.map((s) => s.cold_boot_ms));
     el('t-ttfb').textContent = qTtfb.p50 ? `${qTtfb.p50.toFixed(1)}ms` : '—';
     el('t-ttfb').title = qTtfb.p95 ? `p50 ${fig(qTtfb.p50 || undefined, fixed(1, 'ms'))} · p95 ${qTtfb.p95.toFixed(1)}ms (log.wasm)` : '';
     el('t-boot').textContent = qBoot.p50 ? `${qBoot.p50.toFixed(1)}ms` : '—';
@@ -1771,9 +1836,11 @@ export function createTelemetryUi(ctx) {
       const h3 = document.createElement('h3');
       h3.textContent = title;
       div.appendChild(h3);
+      const sum = items.reduce((n, [, cnt]) => n + (Number(cnt) || 0), 0);
       for (const [lbl, cnt] of items) {
         const row = document.createElement('div');
         row.className = 'tel-bar-row';
+        row.style.backgroundSize = `${sum ? ((100 * (Number(cnt) || 0)) / sum).toFixed(1) : 0}% 100%`;
         const l = document.createElement('span');
         l.className = 'tel-bar-lbl';
         if (title === 'CLOUDFLARE PoPs' && typeof lbl === 'string') {
@@ -2359,12 +2426,8 @@ export function createTelemetryUi(ctx) {
     const wasmComputeLabel = st.wasmComputeMs > 0
       ? `${st.wasmComputeMs.toFixed(1)} ms (${searchTime(medUs)} search)`
       : `${searchTime(medUs)} med / ${searchTime(lastUs)} last`;
-    const fieldLoadLabel = lastFieldBootQ && lastFieldBootQ.p50 > 0
-      ? `p50 ${lastFieldBootQ.p50.toFixed(1)} ms · p95 ${lastFieldBootQ.p95.toFixed(1)} ms`
-      : (st.coldBootMs > 0 ? `${st.coldBootMs.toFixed(1)} ms (local)` : 'awaiting telemetry');
     for (const [k, v, cls] of [
       ['WASM COMPUTE TIME', wasmComputeLabel, 'c-pure'],
-      ['FULL LOAD TIME (FIELD)', fieldLoadLabel, 'c-live'],
       ['PPL3 CORPUS INDEX', `${fig(ratioOf(st.binBytes || undefined, 1024), fixed(0, ' KB'))} (${fig(st.modCount)} mod)`, ''],
       ['ACTIVE ARCHITECTURE', 'Zero-glue #![no_std] Rust Wasm · Strict CSP', 'c-pure'],
     ]) {
@@ -2398,6 +2461,14 @@ export function createTelemetryUi(ctx) {
     return null;
   }
 
+  function setChartsOpen(open) {
+    telChartsOpen = open;
+    telChartDeckEl.hidden = !open;
+    telChartsToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    telChartsToggleBtn.textContent = open ? 'HISTOGRAMS ▴' : 'HISTOGRAMS ▾';
+    if (open && lastHeaderVizCtx) renderTelemetryHeaderCharts(lastHeaderVizCtx);
+  }
+
   function setTelScope(nextScope, opts = {}) {
     const scope = nextScope === 'compute' || nextScope === 'web' ? nextScope : 'all';
     const { persist = true, syncHash = true } = opts;
@@ -2413,6 +2484,8 @@ export function createTelemetryUi(ctx) {
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
     }
+    // WEB alone has room for the charts, a phone doesn't.
+    if (scope === 'web' && window.innerWidth >= 1100 && telChartDeckEl && telChartsToggleBtn) setChartsOpen(true);
     if (telScopePillEl) {
       telScopePillEl.textContent = scope === 'compute'
         ? 'Cloud Compute Only (Colab / Lean 4)'
@@ -2551,11 +2624,7 @@ export function createTelemetryUi(ctx) {
   hudTelHzBtn?.addEventListener('click', toggleQuickFilter('hz'));
   if (telChartsToggleBtn && telChartDeckEl) {
     telChartsToggleBtn.addEventListener('click', () => {
-      telChartsOpen = !telChartsOpen;
-      telChartDeckEl.hidden = !telChartsOpen;
-      telChartsToggleBtn.setAttribute('aria-expanded', telChartsOpen ? 'true' : 'false');
-      telChartsToggleBtn.textContent = telChartsOpen ? 'HISTOGRAMS ▴' : 'HISTOGRAMS ▾';
-      if (telChartsOpen && lastHeaderVizCtx) renderTelemetryHeaderCharts(lastHeaderVizCtx);
+      setChartsOpen(!telChartsOpen);
     });
   }
   telSessionFilterPillEl?.addEventListener('click', () => {
