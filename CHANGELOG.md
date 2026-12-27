@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Interactive `#lab/regime` Finite vs. Infinite & 3D BCC `[1,1,1]` Photon-Pair Delay Lab (`crates/physproof-regime/`, `public/lab_regime.{js,css,wasm}`, `tests/lab_regime.test.mjs`):** Lazy-loaded (`+0 B` cold boot, `wasm_cores: 15 -> 16`) `#![no_std]` Rust Wasm explorer comparing finite phase-torus Dirichlet recurrence against `c₀₀(ℤ)` bilateral shift escape, and plotting exact `[1,1,1]` diagonal group velocities and Planck-2018 GRB 221009A delays (assuming grid scale `= E_Pl`) for the Bisio-D'Ariano-Perinotti (2016 Eq. 43) composite-photon pair (`2 ω_Weyl(k/2)`, `E_QG,1 = 3√3 E_Pl`, `1.58×` LHAASO along `[1,1,1]`, vanishing on coordinate planes with `~73%` of sky directions passing) versus our comparison `cos kx cos ky cos kz` formula (`E_QG,2 = 3 E_Pl`) against LHAASO 2024 and Vasileiou et al. (2013, `arXiv:1305.3463`).
+
 ### Changed
 - **One More File May Define a Command, and Is Protected (`scripts/check_lean_hygiene.py`):** `StatementCoupling.lean` in PhysProof, a checker for assumptions that a proof never uses, is on the list of files that may define commands and on the list of protected files. Mischa agreed to this exception. The other entries and all rules are unchanged.
 - **Names That Promised Too Much (`public/data/lab-chain.json`, `scripts/build_chain_line.mjs`, two pages in `dossiers/`):** the link from quantum states to probabilities names only one theorem that sounds like a derivation of the Born rule. The other one is now called `exists_normSq_le_mul_solomonoffPrior_of_born_rule`, and `born_rule_preserved` is `integral_norm_sq_eq_one_of_hasDerivAt_zero`. No statement and no status changes.

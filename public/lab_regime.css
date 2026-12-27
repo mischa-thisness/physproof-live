@@ -1,0 +1,74 @@
+/* #lab/regime: finite phase-torus recurrence vs infinite shift escape, and 3D BCC QCA delays vs GRB 221009A. Loaded only when the tab is opened. */
+@layer views{
+.rg-root{container-type:inline-size;display:flex;flex-direction:column;gap:var(--sec);min-width:0}
+.rg-root *{min-width:0}
+.rg-kind{display:flex;flex-wrap:wrap;gap:3px 20px;list-style:none;font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1)}
+.rg-kind b{font-weight:500;color:var(--neon)}
+.rg-kind b.is-warn{color:var(--sorry)}
+.rg-title{font-size:var(--fs);font-weight:500;letter-spacing:.02em;color:var(--ink-0)}
+.rg-formula{overflow-wrap:anywhere;white-space:pre-wrap}
+.rg-stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:calc(var(--gap)*3);align-items:start}
+.rg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sec) calc(var(--gap)*4);align-items:start}
+.rg-left,.rg-side{display:flex;flex-direction:column;gap:var(--gap)}
+.rg-side{gap:calc(var(--gap)*1.5)}
+.rg-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap)}
+.rg-status{min-height:calc(var(--fs-s)*2.8);font-size:var(--fs-s);line-height:var(--lh);color:var(--neon)}
+.rg-note{font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1)}
+
+.rg-svg{display:block;width:100%;height:290px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rg-svg:focus-visible{outline-offset:2px}
+.rg-circle{display:block;width:100%;height:220px}
+.rg-root svg path{fill:none}
+.rg-grid{stroke:#182130;stroke-width:1}
+.rg-axis{stroke:var(--rule-bright);stroke-width:1}
+.rg-name{fill:var(--ink-1);font-size:var(--fs-s)}
+.rg-tick{fill:var(--ink-2);font-size:var(--fs-s)}
+.rg-torus-line{stroke:var(--neon);stroke-width:1.6;stroke-linejoin:round}
+.rg-shift-line{stroke:var(--ax);stroke-width:1.6;stroke-dasharray:5 3}
+.rg-eps-line{stroke:var(--sorry);stroke-width:1.2;stroke-dasharray:3 3}
+.rg-cursor{stroke:var(--ink-0);stroke-width:1.2;stroke-opacity:.75}
+.rg-hit-dot{fill:var(--neon);stroke:none}
+.rg-weyl-line{stroke:var(--ax);stroke-width:1.8}
+.rg-weyl-asym{stroke:var(--ax);stroke-width:1;stroke-dasharray:3 3;stroke-opacity:.65}
+.rg-even-line{stroke:var(--neon);stroke-width:1.8}
+.rg-bar-limit{fill:var(--sorry);fill-opacity:.75}
+.rg-bar-fail{fill:var(--ax);fill-opacity:.82}
+.rg-bar-pass{fill:var(--neon);fill-opacity:.82}
+.rg-bar-ref{fill:#5a6a84;fill-opacity:.75}
+.rg-unit-ring{fill:none;stroke:var(--rule-bright);stroke-width:1.1}
+.rg-phasor-arm{stroke:var(--neon);stroke-width:1.5}
+.rg-phasor-start{fill:none;stroke:var(--sorry);stroke-width:1.4}
+.rg-phasor-tip{fill:var(--neon);stroke:none}
+
+.rg-legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;font-size:var(--fs-s);color:var(--ink-1)}
+.rg-legend li{display:flex;align-items:center;gap:6px}
+.rg-legend svg{flex:none;width:24px;height:10px}
+
+.rg-slider{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-s);color:var(--ink-1)}
+.rg-slider-head{display:flex;justify-content:space-between;gap:10px}
+.rg-slider-value{color:var(--ink-0)}
+.rg-slider input{width:100%;min-height:20px;margin:0;accent-color:var(--neon)}
+.rg-btn.is-active{border-color:var(--neon);color:var(--neon)}
+
+.rg-table{width:100%;border-collapse:collapse;font-size:var(--fs-s)}
+.rg-table th,.rg-table td{padding:5px 8px 5px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.rg-table th{color:var(--ink-2);font-weight:500}
+.rg-table td:last-child{text-align:right;color:var(--ink-0);font-variant-numeric:tabular-nums;padding-right:0}
+.rg-table td.is-fail{color:var(--ax)}
+.rg-table td.is-pass{color:var(--neon)}
+
+.rg-facts{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:6px 14px;font-size:var(--fs);line-height:var(--lh)}
+.rg-facts dt{color:var(--ink-2)}
+.rg-facts dd{color:var(--ink-1);overflow-wrap:anywhere}
+.rg-link{color:var(--neon)}
+
+@container (max-width:840px){
+  .rg-stage,.rg-pair{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:600px){
+  .rg-svg{height:250px}
+  .rg-facts{grid-template-columns:minmax(0,1fr);gap:1px}
+  .rg-facts dd{margin-bottom:6px}
+  .rg-slider input{min-height:30px}
+}
+}

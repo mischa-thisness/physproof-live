@@ -159,6 +159,10 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['path', { d: 'M1.8 7H12.2', 'stroke-opacity': 0.55 }],
     ['path', { d: 'M1.8 7.6L3.6 5.4L5.2 8.8L7 3L8.8 10.6L10.6 4.8L12.2 7.4' }],
   ],
+  'lab-regime': [
+    ['circle', { cx: 4.5, cy: 7, r: 2.7 }],
+    ['path', { d: 'M8.2 7H12.4M10.8 5.2L12.6 7L10.8 8.8' }],
+  ],
   goal: [
     ['circle', { cx: 7, cy: 7, r: 5.1 }],
     ['circle', { cx: 7, cy: 7, r: 2.6 }],
