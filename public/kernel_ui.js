@@ -415,6 +415,7 @@ export function createKernelVerifier({
       kv.append(node('span', '', label, tipKey), v);
       return v;
     };
+    line('engine', manifest.engine || MISSING, 'kernel.sum.engine');
     line('export', manifest.exporter || MISSING, 'kernel.sum.export');
     sumValues.proved = line('proves_target', MISSING, 'kernel.sum.proved');
     line('zero_axioms', `${all.filter((p) => p.zero_axioms === true).length} / ${all.length}`, 'kernel.sum.cic0');
@@ -620,15 +621,19 @@ export function createKernelVerifier({
       const name = node('button', 'k-card-decl');
       name.type = 'button';
       const dot = item.decl.lastIndexOf('.') + 1;
-      name.append(node('span', 'k-ns', item.decl.slice(0, dot)), node('span', '', item.decl.slice(dot)));
+      const short = node('span');
+      for (const part of item.decl.slice(dot).split(/(?<=_)/)) short.append(part, node('wbr'));
+      name.append(node('span', 'k-ns', item.decl.slice(0, dot)), short);
       name.addEventListener('click', () => toggleRow(key));
       nameCell.append(name);
-      if (item.zero_axioms === true) nameCell.append(node('span', 'k-mark c-pure', 'CIC_0', 'kernel.pill.cic0'));
+      const marks = node('span', 'k-marks');
+      if (item.zero_axioms === true) marks.append(node('span', 'c-pure', 'CIC_0', 'kernel.pill.cic0'));
       if (isHeavyAuditProfile(item)) {
-        const heavy = node('span', 'k-mark c-sorry', heavyAuditRamLabel(item) ?? 'HEAVY', 'kernel.pill.heavy');
+        const heavy = node('span', 'c-sorry', heavyAuditRamLabel(item) ?? 'HEAVY', 'kernel.pill.heavy');
         heavy.dataset.tipLive = heavyRamTip(item);
-        nameCell.append(heavy);
+        marks.append(heavy);
       }
+      if (marks.firstChild) nameCell.append(marks);
 
       const decls = node('td', 'r k-decls');
       const time = node('td', 'r k-time');

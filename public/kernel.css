@@ -22,8 +22,10 @@
 .k-card-decl{display:flex;flex-direction:column-reverse;width:100%;min-width:0;padding:0;border:0;background:none;color:var(--ink-0);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}
 .k-card-decl:hover{color:var(--neon)}
 .k-ns{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-3)}
-.k-name > div{display:flex;gap:var(--gap)}
-.k-mark{white-space:nowrap}
+.k-name > div{position:relative}
+.k-marks{position:absolute;right:0;bottom:0;display:flex;gap:var(--gap);white-space:nowrap}
+.k-name > div:has(.k-marks) .k-ns{max-width:calc(100% - 6ch)}
+.k-name > div:has(.k-marks .c-sorry) .k-ns{max-width:calc(100% - 12ch)}
 .k-table .is-rec,.k-size{color:var(--ink-2)}
 .k-decls.is-cone::after{content:"\1D9C"}
 .k-verify-btn{position:relative;padding:0;border:0;background:none;color:var(--neon);font:inherit;cursor:pointer}
@@ -62,8 +64,7 @@
 .k-heavy-guard-body{color:var(--ink-1);font-size:var(--fs-s);line-height:var(--lh);overflow-wrap:anywhere}
 .k-heavy-confirm-btn{border-color:var(--sorry);color:var(--sorry)}
 }
-@layer responsive {
-/* after the shared table rules */
+/* No layer: the shared table has none either. */
 .k-table :is(th,td){padding-right:var(--gap)}
 .k-table :is(th,td):last-child{padding-right:0}
 .k-table td{vertical-align:middle}
@@ -88,5 +89,4 @@
 .k-time::before{content:"t ";color:var(--ink-3)}
 .k-table .k-more{display:block;padding:0;border-bottom:1px solid var(--rule-lo)}
 .k-table .k-more > td{display:block;border:0;padding:var(--gap) 0}
-}
 }
