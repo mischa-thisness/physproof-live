@@ -10,6 +10,7 @@ Claude in the cloud, which runs this on a computer that reaches the site. A resu
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
@@ -46,6 +47,11 @@ def note_event(topic: str, text: str, *, model: str = "Claude", is_draft: bool =
     }
 
 
+@functools.cache
+def ingest_token() -> str:
+    return _resolve_ingest_token()  # asks 1Password, so only once for a program that posts all day
+
+
 def post(events: list[dict], *, url: str, room: str = "main") -> dict:
     # No session name, module or state of its own: a build that runs in the same room keeps its card.
     payload = streamd.scrub_obj({"events": events}, streamd.load_extra_redactions(None))
@@ -54,7 +60,7 @@ def post(events: list[dict], *, url: str, room: str = "main") -> dict:
         data=json.dumps(payload, ensure_ascii=False).encode(),
         method="POST",
         headers={
-            "Authorization": f"Bearer {_resolve_ingest_token()}",
+            "Authorization": f"Bearer {ingest_token()}",
             "Content-Type": "application/json; charset=utf-8",
             "User-Agent": "physproof-live-note/1.0",
             "X-PhysProof-Op": f"ingest&room={room}",
