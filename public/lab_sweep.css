@@ -38,21 +38,21 @@
 }
 
 .lsw-kicker {
-  font-size: 10px;
+  font-size:var(--fs-s);
   letter-spacing: 0.14em;
   color: #00f0ff;
   text-transform: uppercase;
 }
 
 .lsw-title {
-  font-size: 15px;
+  font-size:var(--fs-l);
   font-weight: 700;
   color: #f4f8ff;
   letter-spacing: 0.02em;
 }
 
 .lsw-sub {
-  font-size: 11px;
+  font-size:var(--fs-s);
   color: #8b9bb2;
   line-height: 1.45;
 }
@@ -70,7 +70,7 @@
   gap: 5px;
   padding: 3px 8px;
   border-radius: var(--radius-ctrl);
-  font-size: 10px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.07em;
   border: 1px solid #233042;
@@ -126,14 +126,14 @@
 }
 
 .lsw-pool-k {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   letter-spacing: 0.1em;
   color: #7c8da5;
   text-transform: uppercase;
 }
 
 .lsw-pool-v {
-  font-size: 13px;
+  font-size:var(--fs);
   font-weight: 700;
   color: #eef5ff;
   font-variant-numeric: tabular-nums;
@@ -145,7 +145,7 @@
 .lsw-pool-v.is-violet { color: #b57bff; }
 
 .lsw-pool-s {
-  font-size: 10px;
+  font-size:var(--fs-s);
   color: #8496ae;
   line-height: 1.35;
   min-height: 28px;
@@ -179,7 +179,7 @@
 }
 
 .lsw-replay-label {
-  font-size: 10px;
+  font-size:var(--fs-s);
   color: #9ab0c9;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
@@ -199,7 +199,7 @@
 }
 
 .lsw-notice {
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   color: #9db0c8;
   border-left: 2px solid #ffb800;
   padding: 5px 10px;
@@ -234,7 +234,7 @@
 }
 
 .lsw-inst-title {
-  font-size: 12.5px;
+  font-size:var(--fs);
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #f0f6ff;
@@ -242,7 +242,7 @@
 }
 
 .lsw-inst-sub {
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   color: #8295ae;
 }
 
@@ -279,7 +279,7 @@
 }
 
 .lsw-chart-title {
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #c5d6ea;
@@ -287,7 +287,7 @@
 }
 
 .lsw-chart-meta {
-  font-size: 10px;
+  font-size:var(--fs-s);
   color: #7d90a8;
   font-variant-numeric: tabular-nums;
 }
@@ -313,7 +313,7 @@
 }
 
 .lsw-readout {
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   color: #b7cae0;
   background: #050911;
   border: 1px solid #162233;
@@ -344,7 +344,7 @@
 }
 
 .lsw-ctrl-lbl {
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   color: #ffb800;
   font-variant-numeric: tabular-nums;
@@ -367,14 +367,14 @@
 }
 
 .lsw-mini-k {
-  font-size: 9px;
+  font-size:var(--fs-s);
   color: #778aa2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .lsw-mini-v {
-  font-size: 11.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   color: #ebf3ff;
   font-variant-numeric: tabular-nums;
@@ -405,7 +405,7 @@
   grid-template-columns: 74px 62px minmax(0, 1fr);
   gap: 8px;
   align-items: baseline;
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   padding: 4px 7px;
   border-radius: var(--radius-ctrl);
   background: #04070c;
@@ -444,13 +444,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   color: #f3dce2;
 }
 
 .lsw-canary-sub {
-  font-size: 10px;
+  font-size:var(--fs-s);
   color: #a58c96;
   line-height: 1.35;
 }
@@ -505,7 +505,7 @@
 }
 
 .lsw-btp-kicker {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -538,7 +538,7 @@
 }
 
 .lsw-drop-hint {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   color: #95abc4;
   letter-spacing: 0.04em;
 }

@@ -21,7 +21,7 @@
   }
 
   .ng-title {
-    font-size: 11px;
+    font-size:var(--fs-s);
     font-weight: 700;
     letter-spacing: 0.08em;
     color: #e2e8f0;
@@ -29,7 +29,7 @@
   }
 
   .ng-subtitle {
-    font-size: 11px;
+    font-size:var(--fs-s);
     color: #94a3b8;
     line-height: 1.5;
     margin-bottom: 12px;
@@ -54,7 +54,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    font-size: 10px;
+    font-size:var(--fs-s);
     font-weight: 700;
     letter-spacing: 0.07em;
     color: #38bdf8;
@@ -67,7 +67,7 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 10px;
-    font-size: 11px;
+    font-size:var(--fs-s);
     color: #cbd5e1;
   }
 
@@ -93,7 +93,7 @@
 
   .ng-metric-k {
     display: block;
-    font-size: 9px;
+    font-size:var(--fs-s);
     letter-spacing: 0.06em;
     color: #64748b;
     text-transform: uppercase;
@@ -102,7 +102,7 @@
 
   .ng-metric-v {
     display: block;
-    font-size: 12px;
+    font-size:var(--fs);
     font-weight: 700;
     font-family: var(--font);
     color: #e2e8f0;
@@ -126,7 +126,7 @@
     border-left: 3px solid #f59e0b;
     border-radius: var(--radius-ctrl);
     padding: 8px 10px;
-    font-size: 10px;
+    font-size:var(--fs-s);
     color: #cbd5e1;
     font-family: var(--font);
     word-break: break-all;
@@ -140,7 +140,7 @@
   }
 
   .ng-preset-btn {
-    font-size: 10px;
+    font-size:var(--fs-s);
     padding: 5px 8px;
     border-radius: var(--radius-ctrl);
     border: 1px solid #242d3d;
@@ -168,7 +168,7 @@
     border-radius: var(--radius-ctrl);
     padding: 8px 10px;
     margin-bottom: 8px;
-    font-size: 11px;
+    font-size:var(--fs-s);
     color: #fcd34d;
     line-height: 1.45;
   }
@@ -186,7 +186,7 @@
     gap: 4px;
     padding: 3px 8px;
     border-radius: var(--radius-ctrl);
-    font-size: 10px;
+    font-size:var(--fs-s);
     font-weight: 700;
     letter-spacing: 0.05em;
     font-family: var(--font);
@@ -215,7 +215,7 @@
     border: 1px solid #161d29;
     border-radius: var(--radius-ctrl);
     padding: 8px 10px;
-    font-size: 11px;
+    font-size:var(--fs-s);
     line-height: 1.5;
     color: #cbd5e1;
     font-family: var(--font);
@@ -230,7 +230,7 @@
     gap: 10px;
     padding-top: 8px;
     border-top: 1px solid #151a24;
-    font-size: 11px;
+    font-size:var(--fs-s);
     color: #94a3b8;
   }
 
@@ -249,7 +249,7 @@
   }
 
   .ng-lockstep-btn {
-    font-size: 10px;
+    font-size:var(--fs-s);
     font-weight: 700;
     letter-spacing: 0.05em;
     padding: 5px 10px;
@@ -273,7 +273,7 @@
     border-radius: var(--radius-ctrl);
     padding: 8px 10px;
     margin-bottom: 10px;
-    font-size: 10px;
+    font-size:var(--fs-s);
     line-height: 1.5;
     color: #cbd5e1;
     font-family: var(--font);
@@ -302,7 +302,7 @@
   }
 
   .ng-tab-btn {
-    font-size: 10px;
+    font-size:var(--fs-s);
     font-weight: 700;
     letter-spacing: 0.06em;
     padding: 5px 9px;
@@ -330,7 +330,7 @@
     border-radius: var(--radius-ctrl);
     padding: 8px 10px;
     margin-bottom: 8px;
-    font-size: 11px;
+    font-size:var(--fs-s);
     line-height: 1.45;
     color: #e2e8f0;
     font-family: var(--font);
@@ -375,7 +375,7 @@
   .ng-emp-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 10px;
+    font-size:var(--fs-s);
     font-family: var(--font);
     color: #cbd5e1;
   }
@@ -406,7 +406,7 @@
   }
 
   .ng-class-copy {
-    font-size: 11px;
+    font-size:var(--fs-s);
     line-height: 1.5;
     color: #cbd5e1;
     margin: 8px 0 10px;

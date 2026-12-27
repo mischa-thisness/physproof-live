@@ -58,14 +58,14 @@
 
 .soc-metal-card-name {
   font-family: var(--font);
-  font-size: var(--fs-md);
+  font-size: var(--fs);
   font-weight: 700;
   color: var(--ink-0);
 }
 
 .soc-metal-card-meta {
   font-family: var(--font);
-  font-size: 11px;
+  font-size:var(--fs-s);
   color: var(--ink-2);
 }
 
@@ -99,7 +99,7 @@
 
 .soc-metal-out {
   font-family: var(--font);
-  font-size: 11px;
+  font-size:var(--fs-s);
   line-height: 1.5;
   background: var(--s0);
   border: 1px solid var(--rule-hi);
@@ -149,7 +149,7 @@
 
 .noeth-summary-title {
   font-family: var(--font);
-  font-size: 11px;
+  font-size:var(--fs-s);
   font-weight: 700;
   color: var(--ink-0);
 }
@@ -191,14 +191,14 @@
 
 .noeth-stat-lbl {
   font-family: var(--font);
-  font-size: var(--fs-ctrl);
+  font-size: var(--fs-s);
   font-weight: 700;
   color: var(--ink-0);
 }
 
 .noeth-stat-meta {
   font-family: var(--font);
-  font-size: var(--fs-ctrl);
+  font-size: var(--fs-s);
   line-height: 1.4;
   color: var(--ink-2);
 }

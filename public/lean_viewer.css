@@ -202,7 +202,7 @@ body.has-lv-dossier #md-gh-link {
   flex: 1 1 auto;
 }
 .lv-title {
-  font-size: 11.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   color: var(--ink-0, #f1f5f9);
   min-width: 72px;
@@ -245,25 +245,25 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-search {
   width: 100%;
-  height: var(--ctrl-h-sm);
+  height: var(--ctrl-h);
   padding: 0 7px;
   background: var(--s0, #000);
   border: 1px solid var(--rule-lo, #1a2332);
   border-radius: var(--radius-ctrl);
   color: var(--ink-0, #f1f5f9);
   font: inherit;
-  font-size: 11px;
+  font-size:var(--fs-s);
 }
 .lv-search:focus { outline: none; border-color: var(--neon, #38bdf8); }
 .lv-match-cnt {
-  font-size: 10px;
+  font-size:var(--fs-s);
   color: var(--ink-3, #64748b);
   white-space: nowrap;
 }
 .lv-outline-sel {
   max-width: 240px;
   height: 22px;
-  font-size: 10.5px;
+  font-size:var(--fs-s);
 }
 
 .lv-lint-bar {
@@ -274,7 +274,7 @@ body.has-lv-dossier #md-gh-link {
   padding: 5px 10px;
   background: #03060a;
   border-bottom: 1px solid var(--rule-lo, #161d29);
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   flex-shrink: 0;
 }
 .lv-lint-chip {
@@ -288,7 +288,7 @@ body.has-lv-dossier #md-gh-link {
   background: var(--s1, #040608);
   color: var(--ink-1, #cbd5e1);
   font: inherit;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-s);
   line-height: 1.3;
   cursor: pointer;
 }
@@ -307,7 +307,7 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-loading, .lv-error {
   padding: 20px 16px;
-  font-size: 12px;
+  font-size:var(--fs);
   color: var(--ink-2, #94a3b8);
 }
 .lv-error { color: #f87171; }
@@ -321,8 +321,8 @@ body.has-lv-dossier #md-gh-link {
   border-left: 3px solid #38bdf8;
   border-radius: var(--radius-pane);
   color: #dbe4f0;
-  font-family: var(--font-math);
-  font-size: 12.5px;
+  font-family: var(--font);
+  font-size:var(--fs);
   line-height: 1.58;
 }
 .lv-doc-card.is-mod-doc {
@@ -333,14 +333,14 @@ body.has-lv-dossier #md-gh-link {
 .lv-doc-badge {
   display: inline-flex;
   align-items: center;
-  min-height: var(--pill-h-sm);
+  min-height: var(--pill-h);
   margin-bottom: 5px;
   padding: 0 5px;
   border-radius: var(--radius-ctrl);
   background: rgba(56, 189, 248, 0.14);
   color: #7dd3fc;
   font-family: var(--font);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-s);
   line-height: 14px;
   letter-spacing: 0.06em;
 }
@@ -350,7 +350,7 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-doc-h {
   margin: 4px 0 4px;
-  font-size: 13.5px;
+  font-size:var(--fs);
   font-weight: 700;
   color: #f8fafc;
 }
@@ -359,12 +359,12 @@ body.has-lv-dossier #md-gh-link {
 .lv-doc-li { margin: 2px 0; }
 .lv-doc-code {
   padding: 1px 4px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   background: #0d1522;
   border: 1px solid #1b283d;
   color: #93c5fd;
   font-family: var(--font);
-  font-size: 11px;
+  font-size:var(--fs-s);
 }
 
 /* Native zero-CDN LaTeX math typesetting */
@@ -376,15 +376,15 @@ body.has-lv-dossier #md-gh-link {
   border: 1px solid #141f30;
   border-radius: var(--radius-pane);
   text-align: center;
-  font-family: var(--font-math);
-  font-size: 14px;
+  font-family: var(--font);
+  font-size:var(--fs-l);
   color: #f1f5f9;
   overflow-x: auto;
 }
 .lv-math-inline {
-  font-family: var(--font-math);
+  font-family: var(--font);
   color: #e2f1ff;
-  font-size: 13px;
+  font-size:var(--fs);
   padding: 0 1px;
 }
 .lv-frac {
@@ -408,8 +408,8 @@ body.has-lv-dossier #md-gh-link {
 
 /* Code lines & syntax highlighting */
 .lv-code {
-  font-family: var(--font-math);
-  font-size: 12px;
+  font-family: var(--font);
+  font-size:var(--fs);
   line-height: 1.56;
   tab-size: 2;
 }
@@ -429,13 +429,13 @@ body.has-lv-dossier #md-gh-link {
   text-align: right;
   padding-right: 8px;
   color: #475569;
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   user-select: none;
   cursor: pointer;
 }
 .lv-ln:hover { color: #38bdf8; }
 .lv-gutter {
-  font-size: 10px;
+  font-size:var(--fs-s);
   text-align: center;
   user-select: none;
 }
@@ -461,7 +461,7 @@ body.has-lv-dossier #md-gh-link {
   border-radius: var(--radius-ctrl);
   color: #7dd3fc;
   font: inherit;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-s);
   line-height: 1.3;
   cursor: pointer;
 }
@@ -481,14 +481,14 @@ body.has-lv-dossier #md-gh-link {
   background: rgba(251, 191, 36, 0.22);
   color: #fde68a;
   padding: 0 3px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   font-weight: 700;
 }
 .tk-hazard {
   background: rgba(248, 113, 113, 0.24);
   color: #fecaca;
   padding: 0 3px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   font-weight: 700;
 }
 .tk-hit,
@@ -496,7 +496,7 @@ body.has-lv-dossier #md-gh-link {
   background: rgba(251, 191, 36, 0.38);
   color: #fff;
   padding: 0 2px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
 }
 
 /* =========================================================================
@@ -504,8 +504,8 @@ body.has-lv-dossier #md-gh-link {
    ========================================================================= */
 .lv-md-doc {
   box-sizing: border-box;
-  font-family: var(--font-prose);
-  font-size: 13.5px;
+  font-family: var(--font);
+  font-size:var(--fs);
   line-height: 1.68;
   color: var(--ink-1, #d8e1ec);
   word-wrap: break-word;
@@ -524,19 +524,19 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-md-doc > .lv-md-h:first-child { margin-top: 2px; }
 .lv-md-h1 {
-  font-size: 18px;
+  font-size:var(--fs-l);
   padding-bottom: 8px;
   border-bottom: 1px solid var(--rule-hi, #273244);
 }
 .lv-md-h2 {
-  font-size: var(--fs-kpi);
+  font-size: var(--fs-l);
   padding-bottom: 5px;
   border-bottom: 1px solid var(--rule-lo, #161d29);
   color: #e2f1ff;
 }
-.lv-md-h3 { font-size: var(--fs-lg); color: #bae6fd; }
-.lv-md-h4 { font-size: 13px; color: var(--ink-1, #cbd5e1); text-transform: uppercase; letter-spacing: 0.05em; }
-.lv-md-h5, .lv-md-h6 { font-size: 12.5px; color: var(--ink-2, #94a3b8); }
+.lv-md-h3 { font-size: var(--fs); color: #bae6fd; }
+.lv-md-h4 { font-size:var(--fs); color: var(--ink-1, #cbd5e1); text-transform: uppercase; letter-spacing: 0.05em; }
+.lv-md-h5, .lv-md-h6 { font-size:var(--fs); color: var(--ink-2, #94a3b8); }
 
 .lv-md-p { margin: 0 0 12px; }
 .lv-md-hr {
@@ -579,7 +579,7 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-md-pre-lang {
   font-family: var(--font);
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--ink-3, #64748b);
@@ -589,7 +589,7 @@ body.has-lv-dossier #md-gh-link {
   padding: 10px 12px;
   overflow-x: auto;
   font-family: var(--font);
-  font-size: 11.5px;
+  font-size:var(--fs-s);
   line-height: 1.55;
   color: var(--ink-1, #d8e1ec);
 }
@@ -604,7 +604,7 @@ body.has-lv-dossier #md-gh-link {
 .lv-md-tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size:var(--fs);
   line-height: 1.5;
 }
 .lv-md-tbl th {
@@ -613,7 +613,7 @@ body.has-lv-dossier #md-gh-link {
   background: var(--s1, #070b11);
   color: var(--ink-0, #f1f5f9);
   font-family: var(--font);
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.04em;
   border-bottom: 1px solid var(--rule-hi, #273244);
@@ -639,7 +639,7 @@ body.has-lv-dossier #md-gh-link {
 .lv-md-quote > :last-child { margin-bottom: 0; }
 .lv-md-alert-hdr {
   font-family: var(--font);
-  font-size: 10px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.08em;
   margin-bottom: 5px;
@@ -669,9 +669,9 @@ body.has-lv-dossier #md-gh-link {
   height: 14px;
   margin-right: 6px;
   border: 1px solid var(--rule-hi, #273244);
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   font-family: var(--font);
-  font-size: 10px;
+  font-size:var(--fs-s);
   color: var(--ink-3, #64748b);
 }
 .lv-md-chk.is-done {
@@ -816,7 +816,7 @@ body.has-lv-dossier #md-gh-link {
   flex-shrink: 0;
 }
 .docs-hdr-title {
-  font-size: 11px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--ink-0, #eef2f8);
@@ -826,12 +826,12 @@ body.has-lv-dossier #md-gh-link {
 }
 .docs-hdr-pill {
   flex: 0 0 auto;
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 600;
   letter-spacing: 0.04em;
   padding: 2px 7px;
   border: 1px solid var(--rule-hi, #1f2735);
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   background: var(--s0, #000000);
   color: var(--ink-2, #8a97ac);
   font-variant-numeric: tabular-nums;
@@ -848,7 +848,7 @@ body.has-lv-dossier #md-gh-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.05em;
   padding: 3px 8px;
@@ -893,11 +893,11 @@ body.has-lv-dossier #md-gh-link {
   background: var(--s1, #040608);
   color: var(--ink-2, #8a97ac);
   font: inherit;
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 3px 7px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -912,7 +912,7 @@ body.has-lv-dossier #md-gh-link {
   background: rgba(56, 189, 248, 0.14);
 }
 .docs-tab-cnt {
-  font-size: 9px;
+  font-size:var(--fs-s);
   font-weight: 600;
   color: var(--ink-3, #738096);
   font-variant-numeric: tabular-nums;
@@ -939,7 +939,7 @@ body.has-lv-dossier #md-gh-link {
   gap: 8px;
 }
 .docs-rail-hdr {
-  font-size: 9px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--ink-3, #738096);
@@ -961,7 +961,7 @@ body.has-lv-dossier #md-gh-link {
   width: 100%;
   padding: 6px 7px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   background: transparent;
   color: var(--ink-1, #c5cedb);
   font: inherit;
@@ -1006,13 +1006,13 @@ body.has-lv-dossier #md-gh-link {
   gap: 1px;
 }
 .docs-rail-name {
-  font-size: 11px;
+  font-size:var(--fs-s);
   font-weight: 700;
   line-height: 1.2;
   color: inherit;
 }
 .docs-rail-desc {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   line-height: 1.25;
   color: var(--ink-3, #738096);
   overflow: hidden;
@@ -1021,12 +1021,12 @@ body.has-lv-dossier #md-gh-link {
 }
 .docs-rail-cnt {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size:var(--fs-s);
   font-weight: 600;
   color: var(--ink-2, #8a97ac);
   font-variant-numeric: tabular-nums;
   padding: 1px 5px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -1037,11 +1037,11 @@ body.has-lv-dossier #md-gh-link {
   width: 100%;
   padding: 5px 7px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   background: transparent;
   color: var(--ink-1, #c5cedb);
   font: inherit;
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   text-align: left;
   cursor: pointer;
 }
@@ -1050,7 +1050,7 @@ body.has-lv-dossier #md-gh-link {
 .docs-repo-btn.is-zero { opacity: 0.42; }
 .docs-repo-layer {
   flex: 0 0 38px;
-  font-size: 9px;
+  font-size:var(--fs-s);
   font-weight: 700;
   color: var(--live, #38bdf8);
   letter-spacing: 0.03em;
@@ -1104,10 +1104,10 @@ body.has-lv-dossier #md-gh-link {
   padding: 0 26px 0 27px;
   background: var(--s0, #000000);
   border: 1px solid var(--rule-hi, #1f2735);
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   color: var(--ink-0, #eef2f8);
   font: inherit;
-  font-size: 11.5px;
+  font-size:var(--fs-s);
 }
 .docs-search-in:focus { outline: none; border-color: var(--neon, #38e8ff); }
 .docs-search-in::placeholder { color: var(--ink-3, #738096); }
@@ -1118,7 +1118,7 @@ body.has-lv-dossier #md-gh-link {
   background: transparent;
   color: var(--ink-3, #738096);
   font: inherit;
-  font-size: 11px;
+  font-size:var(--fs-s);
   padding: 2px 5px;
   cursor: pointer;
 }
@@ -1131,7 +1131,7 @@ body.has-lv-dossier #md-gh-link {
   padding: 0 6px 0 7px;
   height: 27px;
   border: 1px solid var(--rule-hi, #1f2735);
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   background: var(--s0, #000000);
 }
 .docs-sort-ico { width: 13px; height: 13px; color: var(--live, #38bdf8); flex-shrink: 0; }
@@ -1140,7 +1140,7 @@ body.has-lv-dossier #md-gh-link {
   background: transparent;
   color: var(--ink-0, #eef2f8);
   font: inherit;
-  font-size: 11px;
+  font-size:var(--fs-s);
   font-weight: 600;
   padding: 0 4px 0 0;
   height: 25px;
@@ -1152,7 +1152,7 @@ body.has-lv-dossier #md-gh-link {
 .docs-density-grp {
   display: inline-flex;
   border: 1px solid var(--rule-hi, #1f2735);
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   overflow: hidden;
   height: 27px;
 }
@@ -1162,7 +1162,7 @@ body.has-lv-dossier #md-gh-link {
   background: var(--s0, #000000);
   color: var(--ink-3, #738096);
   font: inherit;
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 0 8px;
@@ -1177,7 +1177,7 @@ body.has-lv-dossier #md-gh-link {
   padding: 0 8px;
   border-color: rgba(251, 191, 36, 0.45);
   color: #fde68a;
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -1189,7 +1189,7 @@ body.has-lv-dossier #md-gh-link {
   justify-content: space-between;
   gap: 12px;
   padding: 7px 14px;
-  font-size: 11px;
+  font-size:var(--fs-s);
   line-height: 1.4;
   color: var(--ink-2, #94a3b8);
   background: #02050a;
@@ -1211,7 +1211,7 @@ body.has-lv-dossier #md-gh-link {
 }
 .docs-ctx-r {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size:var(--fs-s);
   font-weight: 600;
   color: var(--ink-2, #8a97ac);
   font-variant-numeric: tabular-nums;
@@ -1241,7 +1241,7 @@ body.has-lv-dossier #md-gh-link {
   gap: 6px 12px;
   padding: 0 2px 5px;
   border-bottom: 1px solid var(--rule-lo, #141c28);
-  font-size: 10px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--ink-2, #8a97ac);
@@ -1254,17 +1254,17 @@ body.has-lv-dossier #md-gh-link {
 .docs-sec-ico { width: 13px; height: 13px; color: var(--live, #38bdf8); }
 
 .docs-sec-cnt {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 600;
   padding: 0 5px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   border: 1px solid var(--rule-lo, #161d29);
   background: var(--s1, #040608);
   color: var(--ink-2, #94a3b8);
   font-variant-numeric: tabular-nums;
 }
 .docs-sec-desc {
-  font-size: 10px;
+  font-size:var(--fs-s);
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--ink-3, #738096);
@@ -1328,7 +1328,7 @@ body.has-lv-dossier #md-gh-link {
   align-items: center;
   gap: 5px;
   min-height: var(--pill-h);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-s);
   line-height: 1.3;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -1352,15 +1352,15 @@ body.has-lv-dossier #md-gh-link {
 .docs-pop-title {
   flex: 1 1 auto;
   min-width: 0;
-  font-family: var(--font-prose);
-  font-size: 13px;
+  font-family: var(--font);
+  font-size:var(--fs);
   font-weight: 600;
   line-height: 1.38;
   color: var(--ink-0, #eef2f8);
   white-space: normal;
 }
 .docs-pop-item.docs-card.is-compact .docs-pop-title {
-  font-size: 12px;
+  font-size:var(--fs);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1375,15 +1375,15 @@ body.has-lv-dossier #md-gh-link {
   font-variant-numeric: tabular-nums;
 }
 .docs-date-txt {
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   font-weight: 600;
   color: var(--ink-1, #cbd5e1);
 }
 .docs-recency {
   display: inline-flex;
   align-items: center;
-  min-height: var(--pill-h-sm);
-  font-size: var(--fs-2xs);
+  min-height: var(--pill-h);
+  font-size: var(--fs-s);
   line-height: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1406,8 +1406,8 @@ body.has-lv-dossier #md-gh-link {
 
 .docs-card-summary {
   margin: 0;
-  font-family: var(--font-prose);
-  font-size: 12px;
+  font-family: var(--font);
+  font-size:var(--fs);
   line-height: 1.48;
   color: #9aa8be;
 }
@@ -1418,7 +1418,7 @@ body.has-lv-dossier #md-gh-link {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 10px;
-  font-size: 10px;
+  font-size:var(--fs-s);
 }
 .docs-meta-l,
 .docs-meta-r {
@@ -1428,11 +1428,11 @@ body.has-lv-dossier #md-gh-link {
   gap: 6px;
 }
 .docs-signal {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.03em;
   padding: 1px 6px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   border: 1px solid var(--rule-hi, #273244);
   background: #070b12;
   color: var(--ink-1, #cbd5e1);
@@ -1445,23 +1445,23 @@ body.has-lv-dossier #md-gh-link {
 
 .docs-pop-repo {
   flex: 0 0 auto;
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 600;
   padding: 1px 6px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   border: 1px solid var(--rule-lo, #1a2332);
   background: #000000;
   color: var(--ink-2, #8a97ac);
   white-space: nowrap;
 }
 .docs-read-meta {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   color: var(--ink-3, #738096);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .docs-ref-id {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   color: var(--ink-3, #64748b);
   letter-spacing: 0.03em;
   opacity: 0.85;
@@ -1472,7 +1472,7 @@ body.has-lv-dossier #md-gh-link {
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   border: 1px solid var(--rule-lo, #1a2332);
   color: var(--ink-3, #738096);
   background: #000000;
@@ -1494,7 +1494,7 @@ body.has-lv-dossier #md-gh-link {
   text-align: center;
   color: var(--ink-2, #8a97ac);
 }
-.docs-empty-title { font-size: 12px; }
+.docs-empty-title { font-size:var(--fs); }
 
 .docs-frame-ftr {
   display: flex;
@@ -1504,13 +1504,13 @@ body.has-lv-dossier #md-gh-link {
   padding: 6px 12px;
   background: var(--s1, #040608);
   border-top: 1px solid var(--rule-lo, #161d29);
-  font-size: 10px;
+  font-size:var(--fs-s);
   color: var(--ink-3, #738096);
   flex-shrink: 0;
 }
 .docs-ftr-stat { font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .docs-ftr-keys { white-space: nowrap; flex-shrink: 0; }
-.docs-ftr-keys kbd { font-size: 9.5px; padding: 0 4px; border: 1px solid var(--rule-hi, #273244); color: var(--ink-2, #94a3b8); }
+.docs-ftr-keys kbd { font-size:var(--fs-s); padding: 0 4px; border: 1px solid var(--rule-hi, #273244); color: var(--ink-2, #94a3b8); }
 
 /* Intrinsic container-query adaptation for Docs sidebar at any docked or paired width */
 @container (max-width: 860px) {
@@ -1597,7 +1597,7 @@ body.has-lv-dossier #md-gh-link {
   font: inherit;
   text-align: left; /* a button centres a name that needs two lines */
   cursor: pointer;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
 }
 .lv-imp-link:hover {
   color: #e0f2fe;
@@ -1611,11 +1611,11 @@ body.has-lv-dossier #md-gh-link {
   margin-left: 4px;
   padding: 0 4px;
   border: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   background: rgba(56, 189, 248, 0.06);
   color: #38bdf8;
   font: inherit;
-  font-size: 10px;
+  font-size:var(--fs-s);
   line-height: 1.3;
   cursor: pointer;
 }
@@ -1653,14 +1653,14 @@ body.has-lv-dossier #md-gh-link {
   background: #02050a;
 }
 .lv-gloss-motion-btn {
-  min-height: var(--pill-h-sm);
+  min-height: var(--pill-h);
   padding: 0 6px;
   border: 1px solid transparent;
   border-radius: var(--radius-ctrl);
   background: transparent;
   color: var(--ink-3, #64748b);
   font-family: var(--font);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-s);
   line-height: 14px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -1680,7 +1680,7 @@ body.has-lv-dossier #md-gh-link {
 .lv-gloss-empty {
   padding: 24px 12px;
   color: var(--ink-3, #64748b);
-  font-size: 12px;
+  font-size:var(--fs);
   text-align: center;
 }
 .lv-gloss-card {
@@ -1711,7 +1711,7 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-gloss-term {
   margin: 0;
-  font-size: 14px;
+  font-size:var(--fs-l);
   font-weight: 700;
   color: var(--ink-0, #f8fafc);
 }
@@ -1720,9 +1720,9 @@ body.has-lv-dossier #md-gh-link {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  min-height: var(--pill-h-sm);
+  min-height: var(--pill-h);
   font-family: var(--font);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-s);
   line-height: 14px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1734,7 +1734,7 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-gloss-ring.is-cic0 { border: 3px double rgba(52, 211, 153, 0.85); background: rgba(52, 211, 153, 0.10); color: #e8fcff; }
 .lv-gloss-ring.is-std3 { border-color: rgba(52, 211, 153, 0.68); color: #6ee7b7; }
-.lv-gloss-ring.is-b3-crown { border-color: rgba(250, 204, 21, 0.78); background: rgba(16, 224, 143, 0.08); color: #fde68a; border-radius: 1px; }
+.lv-gloss-ring.is-b3-crown { border-color: rgba(250, 204, 21, 0.78); background: rgba(16, 224, 143, 0.08); color: #fde68a; border-radius:var(--radius-ctrl); }
 .lv-gloss-ring.is-frontier { border-style: dashed; border-color: rgba(251, 191, 36, 0.78); color: #fde68a; }
 .lv-gloss-ring.is-empirical-c { border-color: rgba(34, 211, 238, 0.72); color: #67e8f9; }
 .lv-gloss-ring.is-banned { border-color: rgba(248, 113, 113, 0.80); background: rgba(248, 113, 113, 0.10); color: #fca5a5; text-decoration: line-through; }
@@ -1744,8 +1744,8 @@ body.has-lv-dossier #md-gh-link {
   border: 1px solid #162032;
   border-radius: var(--radius-ctrl);
   background: #02050a;
-  font-family: var(--font-math);
-  font-size: 12.5px;
+  font-family: var(--font);
+  font-size:var(--fs);
   color: #e2f1ff;
   overflow-x: auto;
 }
@@ -1754,7 +1754,7 @@ body.has-lv-dossier #md-gh-link {
   padding: 5px 8px;
   border-left: 2px solid rgba(251, 191, 36, 0.68);
   background: rgba(251, 191, 36, 0.05);
-  font-size: 11.5px;
+  font-size:var(--fs-s);
   line-height: 1.48;
   color: #fde68a;
 }
@@ -1768,9 +1768,9 @@ body.has-lv-dossier #md-gh-link {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  min-height: var(--pill-h-sm);
+  min-height: var(--pill-h);
   font-family: var(--font);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-s);
   line-height: 14px;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -1792,19 +1792,19 @@ body.has-lv-dossier #md-gh-link {
 .lv-gloss-cat.cat-observatory { border-color: rgba(148, 163, 184, 0.65); color: #cbd5e1; }
 .lv-gloss-aliases {
   font-family: var(--font);
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   color: var(--ink-3, #64748b);
   margin-bottom: 6px;
 }
 .lv-gloss-tech {
   margin: 0 0 6px;
-  font-size: 12.5px;
+  font-size:var(--fs);
   line-height: 1.55;
   color: var(--ink-1, #d8e1ec);
 }
 .lv-gloss-int {
   margin: 0 0 8px;
-  font-size: 12px;
+  font-size:var(--fs);
   line-height: 1.5;
   font-style: italic;
   color: var(--ink-2, #94a3b8);
@@ -1827,7 +1827,7 @@ body.has-lv-dossier #md-gh-link {
   background: #070c14;
   color: #cbd5e1;
   font-family: var(--font);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-s);
   line-height: 1.3;
   cursor: pointer;
 }
@@ -1848,9 +1848,9 @@ body.has-lv-dossier #md-gh-link {
 .lv-gloss-live-tag {
   display: inline-flex;
   align-items: center;
-  min-height: var(--pill-h-sm);
+  min-height: var(--pill-h);
   font-family: var(--font);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-s);
   line-height: 14px;
   font-weight: 700;
   padding: 0 5px;
@@ -1862,12 +1862,12 @@ body.has-lv-dossier #md-gh-link {
 .lv-gloss-perm {
   display: inline-flex;
   align-items: center;
-  min-height: var(--pill-h-sm);
+  min-height: var(--pill-h);
   border: 1px solid var(--rule-lo, #1a2332);
   background: #000000;
   color: var(--ink-3, #64748b);
   font-family: var(--font);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-s);
   line-height: 14px;
   padding: 0 5px;
   border-radius: var(--radius-ctrl);
@@ -1894,7 +1894,7 @@ body.has-lv-dossier #md-gh-link {
   background: transparent;
   color: var(--ink-1, #cbd5e1);
   font-family: var(--font);
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.05em;
   cursor: pointer;
@@ -1906,7 +1906,7 @@ body.has-lv-dossier #md-gh-link {
   align-items: center;
   gap: 6px;
   font-family: var(--font);
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   color: #7dd3fc;
 }
 .lv-gloss-trail-pos { white-space: nowrap; }
@@ -1933,11 +1933,11 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-gloss-trail-name {
   font-family: var(--font);
-  font-size: 11px;
+  font-size:var(--fs-s);
   font-weight: 700;
   color: #f1f5f9;
 }
-.lv-gloss-trail-sub { font-size: 11px; line-height: 1.4; color: var(--ink-2, #94a3b8); }
+.lv-gloss-trail-sub { font-size:var(--fs-s); line-height: 1.4; color: var(--ink-2, #94a3b8); }
 .lv-gloss-dag {
   display: flex;
   flex-wrap: wrap;
@@ -1949,19 +1949,19 @@ body.has-lv-dossier #md-gh-link {
 .lv-gloss-dag-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .lv-gloss-dag-lbl {
   font-family: var(--font);
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   color: var(--ink-3, #64748b);
   margin-right: 2px;
 }
 .lv-gloss-dag-chip, .lv-gloss-dag-more {
   display: inline-flex;
   align-items: center;
-  min-height: var(--pill-h-sm);
+  min-height: var(--pill-h);
   border: 1px solid #1e293b;
   background: #000000;
   color: #94a3b8;
   font-family: var(--font);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-s);
   line-height: 14px;
   padding: 0 5px;
   border-radius: var(--radius-ctrl);
@@ -1987,7 +1987,7 @@ body.has-lv-dossier #md-gh-link {
   background: #000000;
   border-bottom: 1px solid #131b27;
   font-family: var(--font);
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   color: var(--ink-3, #64748b);
 }
 .lv-md-meta-info {
@@ -2001,11 +2001,11 @@ body.has-lv-dossier #md-gh-link {
   background: #05080d;
   color: #94a3b8;
   font-family: var(--font);
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.05em;
   padding: 2px 7px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   cursor: pointer;
 }
 .lv-md-concept-toggle:hover { border-color: #38bdf8; color: #e2e8f0; }
@@ -2022,13 +2022,13 @@ body.has-lv-dossier #md-gh-link {
   background: #03070b;
   border-bottom: 1px solid #162230;
   font-family: var(--font);
-  font-size: 10.5px;
+  font-size:var(--fs-s);
 }
 .lv-trust-verdict {
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 1px 6px;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   border: 1px solid rgba(52, 211, 153, 0.5);
   background: rgba(52, 211, 153, 0.1);
   color: #6ee7b7;
@@ -2051,10 +2051,10 @@ body.has-lv-dossier #md-gh-link {
 .lv-trust-summary { color: #cbd5e1; flex: 1 1 auto; }
 .lv-trust-prov {
   color: #94a3b8;
-  font-size: 10px;
+  font-size:var(--fs-s);
   padding: 1px 6px;
   border: 1px solid #1e293b;
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   background: #000000;
 }
 
@@ -2087,7 +2087,7 @@ body.has-lv-dossier #md-gh-link {
   .lv-md-meta-strip { height: auto; min-height: 32px; flex-wrap: wrap; padding: 5px 12px; gap: 6px; }
   .lv-trust-hud { padding: 6px 12px; gap: 6px; }
   .lv-md-layout { padding: 0 12px 28px; gap: 0; }
-  .lv-md-layout .lv-md-doc { padding: 14px 0 28px; font-size: 13px; }
+  .lv-md-layout .lv-md-doc { padding: 14px 0 28px; font-size:var(--fs); }
   .lv-gloss { padding: 10px 12px 24px; }
 }
 .lv-md-toc {
@@ -2106,7 +2106,7 @@ body.has-lv-dossier #md-gh-link {
   .lv-drawer.is-maximized .lv-md-layout.has-toc .lv-md-toc { display: block; }
 }
 .lv-md-toc-hdr {
-  font-size: 9.5px;
+  font-size:var(--fs-s);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--ink-3, #64748b);
@@ -2119,13 +2119,13 @@ body.has-lv-dossier #md-gh-link {
   background: transparent;
   color: #64748b;
   font: inherit;
-  font-size: 10.5px;
+  font-size:var(--fs-s);
   line-height: 1.35;
   text-align: left;
   padding: 3px 6px;
   cursor: pointer;
 }
-.lv-md-toc-item.is-h3 { padding-left: 14px; font-size: 10px; }
+.lv-md-toc-item.is-h3 { padding-left: 14px; font-size:var(--fs-s); }
 .lv-md-toc-item:hover { color: #cbd5e1; }
 .lv-md-toc-item.is-active { border-left-color: #38bdf8; color: #e0f2fe; }
 
@@ -2134,7 +2134,7 @@ body.has-lv-dossier #md-gh-link {
   line-height: inherit;
   border: 0;
   border-bottom: 1px solid rgba(56, 189, 248, 0.45);
-  border-radius: 2px;
+  border-radius:var(--radius-ctrl);
   color: #93c5fd;
   padding: 1px 4px;
   font-family: var(--font);
@@ -2241,10 +2241,10 @@ body.has-lv-dossier #md-gh-link {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font: 600 var(--fs-sm)/1.35 var(--font);
+  font: 600 var(--fs-s)/1.35 var(--font);
   color: #cbd5e1;
 }
-.md-pci-parts { margin-top: 6px; font-size: var(--fs-sm); color: var(--ink-1); }
+.md-pci-parts { margin-top: 6px; font-size: var(--fs-s); color: var(--ink-1); }
 .md-pci-part { display: grid; grid-template-columns: 92px minmax(0, 1fr) 62px; align-items: center; gap: 8px; min-height: 16px; }
 .md-pci-lbl { color: var(--ink-2); letter-spacing: 0.04em; white-space: nowrap; }
 .md-pci-lbl sub { font-size: 0.8em; line-height: 0; }
@@ -2264,7 +2264,7 @@ body.has-lv-dossier #md-gh-link {
   border-left: 2px solid #f59e0b;
   background: rgba(245, 158, 11, 0.07);
   color: #fde68a;
-  font-size: 11.5px;
+  font-size:var(--fs-s);
   line-height: 1.45;
 }
 .md-v3-eq {
@@ -2274,7 +2274,7 @@ body.has-lv-dossier #md-gh-link {
   border-radius: var(--radius-ctrl);
   background: #020408;
   color: #7dd3fc;
-  font: 500 11px/1.4 var(--font);
+  font: 500 var(--fs-s)/1.4 var(--font);
   overflow-x: auto;
 }
 .md-v3-gloss-row {
@@ -2292,7 +2292,7 @@ body.has-lv-dossier #md-gh-link {
   border-radius: var(--radius-ctrl);
   background: rgba(56, 189, 248, 0.08);
   color: #bae6fd;
-  font: 600 var(--fs-sm)/1.3 var(--font);
+  font: 600 var(--fs-s)/1.3 var(--font);
   cursor: pointer;
 }
 .md-e3-card { overflow-wrap: anywhere; }
@@ -2313,12 +2313,12 @@ body.has-lv-dossier #md-gh-link {
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 5px 10px;
   margin-top: 5px;
-  font-size: 11px;
+  font-size:var(--fs-s);
   color: #cbd5e1;
 }
 .md-v3-si-k {
   display: block;
-  font: 700 var(--fs-xs)/1.2 var(--font);
+  font: 700 var(--fs-s)/1.2 var(--font);
   color: #6ee7b7;
   letter-spacing: 0.04em;
 }
@@ -2328,7 +2328,7 @@ body.has-lv-dossier #md-gh-link {
   border: 1px dashed rgba(148, 163, 184, 0.28);
   border-radius: var(--radius-pane);
   color: #94a3b8;
-  font-size: 11px;
+  font-size:var(--fs-s);
   line-height: 1.4;
 }
 }

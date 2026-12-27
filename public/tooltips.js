@@ -255,7 +255,7 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
   headEl.append(titleEl, tagEl);
   const bodyEl = mk('div', 'ppl-tip-body'), intWrapEl = mk('div', 'ppl-tip-int'), liveEl = mk('div', 'ppl-tip-live');
   intWrapEl.hidden = true;
-  tipEl.replaceChildren(headEl, bodyEl, intWrapEl, liveEl);
+  tipEl.replaceChildren(headEl, intWrapEl, bodyEl, liveEl); // the plain explanation first, then the technical line
   let activeTarget = null, pendingTarget = null, suppressedTarget = null, showTimer = null, lastHiddenAt = 0, focusedTrigger = null, lastClientX = -1;
   const stashedTitles = new Map();
 
