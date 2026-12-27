@@ -183,17 +183,19 @@
           <button class="fbtn" data-preset="audit" type="button" aria-pressed="false" title="Epistemic audit: theorem ratio, trust, honest scope grade, churn, PP/SCP/GAP (click again to reset)">AUDIT</button>
           <button class="fbtn" data-preset="live" type="button" aria-pressed="false" title="Live trace touches &amp; Colab/Local build timings (click again to reset)">LIVE</button>
         </div>
+        <div id="flag-group" class="flag-group hide-watch" data-ctrl="seg" role="group" aria-label="Proof status filters, combined with AND">
+          <button class="fbtn" data-flag="16" type="button" aria-pressed="false" title="100% Transitive Kernel Pure (zero sorry/axiom anywhere upstream)">PURE</button>
+          <button class="fbtn" data-flag="32" type="button" aria-pressed="false" title="Transitively tainted by upstream sorry or custom axiom">TAINTED</button>
+          <button class="fbtn" data-flag="2" type="button" aria-pressed="false" title="Direct sorry in file">SORRY</button>
+          <button class="fbtn" data-flag="4" type="button" aria-pressed="false" title="Direct custom axiom in file">AXIOM</button>
+          <button class="fbtn" data-flag="256" type="button" aria-pressed="false" title="Permanent PP-XXXX pillar modules">PP</button>
+        </div>
         <div class="more-filters-wrap hide-watch">
           <button id="more-filters-btn" class="btn" data-ctrl="chip" type="button" aria-expanded="false" aria-controls="more-filters-pop" title="Composable trust, metadata, audit presets, and scope-grade filters">+FILTERS</button>
           <div id="more-filters-pop" class="more-filters-pop" hidden role="dialog" aria-label="Advanced epistemic filters">
             <div class="mfp-sec">
               <div class="mfp-hdr" data-tip-key="mfp.hdr">COMPOSABLE AND FILTERS</div>
               <div class="mfp-chips" id="more-flag-chips">
-                <button class="btn mfp-chip" data-flag="16" type="button" aria-pressed="false" title="100% Transitive Kernel Pure (zero sorry/axiom anywhere upstream)">100% Pure</button>
-                <button class="btn mfp-chip" data-flag="32" type="button" aria-pressed="false" title="Transitively tainted by upstream sorry or custom axiom">Tainted</button>
-                <button class="btn mfp-chip" data-flag="2" type="button" aria-pressed="false" title="Direct sorry in file">Sorry</button>
-                <button class="btn mfp-chip" data-flag="4" type="button" aria-pressed="false" title="Direct custom axiom in file">Axiom</button>
-                <button class="btn mfp-chip" data-flag="256" type="button" aria-pressed="false" title="Permanent PP-XXXX pillar modules">Pillars</button>
                 <button class="btn mfp-chip" data-flag="64" type="button" aria-pressed="false" title="Has assert_pure_kernel guard">Guarded (assert_pure_kernel)</button>
                 <button class="btn mfp-chip" data-flag="128" type="button" aria-pressed="false" title="Uses native_decide (compiler trust)">native_decide (!ND)</button>
                 <button class="btn mfp-chip" data-flag="1024" type="button" aria-pressed="false" title="Permanent open-problem or FORMALIZATION GAP marker">Perm / Gap</button>
@@ -268,20 +270,20 @@
     <section id="index-pane" class="index-pane" data-preset="core" role="grid" aria-label="PhysProof Module Index">
       <div class="tbl-hdr" id="tbl-hdr" role="row">
         <span data-sort="0" data-col="0" class="th-sort" role="columnheader">MODULE</span>
-        <span data-sort="1" data-col="1" class="th-sort num" role="columnheader">LOC</span>
-        <span data-sort="8" data-col="2" class="th-sort num" role="columnheader">THM/D</span>
-        <span data-sort="7" data-col="3" class="th-sort num" role="columnheader">DEPTH</span>
-        <span data-sort="3" data-col="4" class="th-sort num" role="columnheader">IN/OUT</span>
-        <span data-sort="6" data-col="5" class="th-sort num" role="columnheader">BLAST</span>
-        <span data-sort="5" data-col="6" class="th-sort" role="columnheader">STATUS</span>
-        <span data-sort="4" data-col="7" class="th-sort num hide-md" role="columnheader">AGE·R</span>
-        <span data-sort="5" data-col="8" class="th-sort c-w" role="columnheader">TRUST</span>
-        <span data-sort="11" data-col="9" class="th-sort c-w" role="columnheader">SCOPE</span>
-        <span data-sort="10" data-col="10" class="th-sort num c-w" role="columnheader">CHURN</span>
-        <span data-sort="11" data-col="11" class="th-sort c-w" role="columnheader">FLAGS</span>
-        <span data-sort="4" data-col="12" class="th-sort num c-w" role="columnheader">AGE</span>
-        <span data-sort="13" data-col="13" class="th-sort num c-w" role="columnheader">LIVE</span>
-        <span data-col="14" class="hide-sm" role="columnheader">DESCRIPTION</span>
+        <span data-col="1" class="hide-sm" role="columnheader">DESCRIPTION</span>
+        <span data-sort="5" data-col="2" class="th-sort" role="columnheader">STATUS</span>
+        <span data-sort="6" data-col="3" class="th-sort num" role="columnheader">BLAST</span>
+        <span data-sort="7" data-col="4" class="th-sort num" role="columnheader">DEPTH</span>
+        <span data-sort="8" data-col="5" class="th-sort num" role="columnheader">THM/D</span>
+        <span data-sort="1" data-col="6" class="th-sort num" role="columnheader">LOC</span>
+        <span data-sort="3" data-col="7" class="th-sort num" role="columnheader">IN/OUT</span>
+        <span data-sort="4" data-col="8" class="th-sort num" role="columnheader">AGE·R</span>
+        <span data-sort="9" data-col="9" class="th-sort num c-w" role="columnheader">THM%</span>
+        <span data-sort="5" data-col="10" class="th-sort c-w" role="columnheader">TRUST</span>
+        <span data-sort="11" data-col="11" class="th-sort c-w" role="columnheader">SCOPE</span>
+        <span data-sort="11" data-col="12" class="th-sort c-w" role="columnheader">FLAGS</span>
+        <span data-sort="4" data-col="13" class="th-sort num c-w" role="columnheader">AGE</span>
+        <span data-sort="13" data-col="14" class="th-sort num c-w" role="columnheader">LIVE</span>
       </div>
       <div id="viewport" class="viewport" tabindex="0" role="rowgroup" aria-label="Filtered Lean modules">
         <div id="spacer" class="spacer"></div>
