@@ -1086,7 +1086,7 @@ LIMIT 50</pre>
             <button class="fbtn" data-soc-lens="landauer" type="button" aria-pressed="false" title="Live Landauer bit-erasure &amp; CMOS switching heat from merasure/mtoggle">LANDAUER</button>
           </div>
           <div class="soc-action-btns">
-            <button id="soc-attack-btn" class="btn rv-atk-btn" type="button" title="Run U-mode Vault attack in soc.wasm and prove vault_ce=0, rdata=0">VAULT ATTACK (RTL WIRES)</button>
+            <button id="soc-attack-btn" class="btn rv-atk-btn" type="button" title="Run U-mode Vault attack in soc.wasm and prove vault_ce=0, rdata=0">VAULT ATTACK</button>
             <button id="soc-zeroize-btn" class="btn btn-verify" type="button" title="Run 1-cycle Vault Zeroize + Landauer erasure wave in soc.wasm">ZEROIZE WAVE</button>
             <button id="soc-mac-btn" class="btn" type="button" title="Run constant-time F_{2^61-1} Wegman-Carter MAC61 selftest">MAC61 TEST</button>
             <button id="soc-live-toggle" class="btn btn-live" type="button" title="Open live room=soc verification feed">
@@ -1102,7 +1102,7 @@ LIMIT 50</pre>
       <div class="soc-grid">
         <div class="soc-left">
           <div class="tel-sec-hdr">
-            <span>SILICON VISUALIZER · BLOCK / CHAIN / DIE</span>
+            <span>SILICON VISUALIZER</span>
             <span id="soc-stage-mode-pill" class="pill c-live">BLOCK · PROOF LENS</span>
           </div>
           <div class="soc-viz-body">
@@ -1121,18 +1121,18 @@ LIMIT 50</pre>
           </div>
 
           <div class="tel-sec-hdr">
-            <span>SOC.WASM 240HZ CYCLE-ACCURATE LOGIC ANALYZER <small>(click any clock cycle to inspect wires)</small></span>
-            <span class="tel-hdr-actions">
-              <label class="sr-only" for="soc-rom-select">Verified SoC ROM</label>
-              <select id="soc-rom-select" class="sel sel-xs" aria-label="Select verified ROM"></select>
-              <button id="soc-step-1" class="btn btn-xs" type="button">+1 CLK</button>
-              <button id="soc-step-4" class="btn btn-xs" type="button">+4 (1 INSN)</button>
-              <button id="soc-run" class="btn btn-xs btn-verify" type="button">RUN</button>
-              <button id="soc-auto" class="btn btn-xs" type="button" aria-pressed="false">AUTO</button>
-              <button id="soc-reset" class="btn btn-xs" type="button">RESET</button>
-            </span>
+            <span>SOC.WASM LOGIC ANALYZER · 9 WIRES</span>
           </div>
           <div class="soc-wave-wrap">
+            <div class="soc-clk">
+              <label class="sr-only" for="soc-rom-select">Verified SoC ROM</label>
+              <select id="soc-rom-select" class="sel" aria-label="Select verified ROM"></select>
+              <button id="soc-step-1" class="btn" type="button">+1 CLK</button>
+              <button id="soc-step-4" class="btn" type="button">+4 (1 INSN)</button>
+              <button id="soc-run" class="btn btn-verify" type="button">RUN</button>
+              <button id="soc-auto" class="btn" type="button" aria-pressed="false">AUTO</button>
+              <button id="soc-reset" class="btn" type="button">RESET</button>
+            </div>
             <canvas id="soc-wave-canvas" class="soc-wave-canvas" height="216"></canvas>
             <div id="soc-wave-info" class="soc-wave-info">Sampling soc.wasm WireSample ring…</div>
           </div>
@@ -1140,14 +1140,14 @@ LIMIT 50</pre>
           <div class="soc-io-split">
             <div class="soc-io-box">
               <div class="tel-sec-hdr">
-                <span>UART0 · SOC.WASM (RTL) · 0x10000000</span>
+                <span>UART0 · SOC.WASM · 0x10000000</span>
                 <span id="soc-uart-meta" class="pill pill-muted">—</span>
               </div>
               <pre id="soc-uart-out" class="rv-uart soc-uart"></pre>
             </div>
             <div class="soc-io-box">
               <div class="tel-sec-hdr">
-                <span>LIVE HARDWARE REGISTERS, VAULT &amp; MAC61</span>
+                <span>HARDWARE REGISTERS · VAULT · MAC61</span>
                 <span class="pill c-pure">4-PHASE FSM</span>
               </div>
               <div id="soc-hw-regs" class="soc-hw-regs"></div>
@@ -1155,11 +1155,11 @@ LIMIT 50</pre>
           </div>
 
           <div class="tel-sec-hdr">
-            <span>COMPILE-TIME SILICON SCOPE LEDGER (ZERO OVERCLAIMING)</span>
-            <a class="mono-link" href="https://github.com/mischa-thisness/physproof-system/tree/main/silicon" target="_blank" rel="noopener">mischa-thisness/physproof-system/silicon ↗</a>
+            <span>SILICON SCOPE LEDGER</span>
+            <a class="mono-link" href="https://github.com/mischa-thisness/physproof-system/tree/main/silicon" target="_blank" rel="noopener">physproof-system/silicon ↗</a>
           </div>
           <div class="tel-tbl-wrap soc-ledger-wrap">
-            <table class="tel-tbl">
+            <table class="t-t">
               <thead>
                 <tr>
                   <th>ID</th>
@@ -1176,29 +1176,29 @@ LIMIT 50</pre>
 
         <aside class="soc-right">
           <div class="tel-sec-hdr">
-            <span>ADVERSARIAL HW MUTANT KILL-FEED (MUST FAIL LEAN 4)</span>
+            <span>HW MUTANT KILL-FEED</span>
             <span id="soc-mutant-pill" class="pill pill-muted">—</span>
           </div>
           <div id="soc-mutants" class="soc-mutants"></div>
 
           <div class="tel-sec-hdr">
-            <span>REAL YOSYS ECP5 PPA PARETO FRONTIER &amp; GATE EQUIV</span>
-            <span class="pill c-live">ULX3S-85F · LOG-LOG · REAL STAT</span>
+            <span>YOSYS ECP5 PPA · GATE EQUIV</span>
+            <span class="pill c-live">ULX3S-85F</span>
           </div>
           <div class="soc-pareto-wrap">
             <canvas id="soc-pareto-canvas" class="soc-pareto-canvas" height="212"></canvas>
             <div id="soc-pareto-tip" class="soc-pareto-tip">Hover or click any module dot to inspect exact ECP5 cells &amp; Yosys SAT proof</div>
           </div>
           <div class="tel-tbl-wrap soc-ecp5-wrap">
-            <table class="tel-tbl">
+            <table class="t-t">
               <thead>
                 <tr>
                   <th>RTL MODULE</th>
-                  <th class="num">LUT4</th>
-                  <th class="num">CCU2C</th>
-                  <th class="num">FF</th>
-                  <th class="num">DSP</th>
-                  <th class="num">CELLS</th>
+                  <th class="r">LUT4</th>
+                  <th class="r">CCU2C</th>
+                  <th class="r">FF</th>
+                  <th class="r">DSP</th>
+                  <th class="r">CELLS</th>
                   <th>YOSYS EQUIV</th>
                 </tr>
               </thead>
@@ -1207,13 +1207,13 @@ LIMIT 50</pre>
           </div>
 
           <div class="tel-sec-hdr">
-            <span>IN-BROWSER NANODA_LIB KERNEL VERIFICATION (RTL CLOSURES)</span>
+            <span>NANODA_LIB · RTL CLOSURES</span>
             <span class="pill c-pure">LEAN4EXPORT 3.1.0</span>
           </div>
           <div id="soc-rtl-proofs" class="rv-theorems soc-rtl-proofs"></div>
 
           <div class="tel-sec-hdr">
-            <span>LANDAUER THERMODYNAMIC DISSIPATION LEDGER</span>
+            <span>LANDAUER DISSIPATION</span>
             <span class="pill c-sorry" data-tip-key="soc.landauer_pill">PP-0027 · k_B T ln 2</span>
           </div>
           <div id="soc-landauer-ledger" class="soc-landauer-ledger"></div>

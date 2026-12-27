@@ -8,19 +8,19 @@ const SMT_RULE_NAMES = ['NONE', 'ARENA_BOUNDS', 'FB_MMIO_WRAP', 'CAP_MMIO_FIREWA
 const TRACE_STATE_NAMES = ['RESET', 'INIT', 'IOMMU_LOCK', 'ARMED', 'IO_ACTIVE', 'IRQ_ACK', 'FAULT'];
 
 const SMT_PRESETS = [
-  { id: 'safe', label: 'CHECK SAFE LIMITS (0x1F)', mask: 0x1f, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs btn-verify' },
-  { id: 'm1', label: 'MUTANT 1 · DROP CLAMP', mask: 0x1e, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
-  { id: 'm2', label: 'MUTANT 2 · ROGUE MMIO', mask: 0x1d, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
-  { id: 'm3', label: 'MUTANT 3 · DMA ALIAS', mask: 0x1b, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
-  { id: 'm4', label: 'MUTANT 4 · LOOP WCET', mask: 0x17, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
-  { id: 'm5', label: 'MUTANT 5 · FB WRAP', mask: 0x0f, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
+  { id: 'safe', label: 'CHECK SAFE LIMITS (0x1F)', mask: 0x1f, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn' },
+  { id: 'm1', label: 'MUTANT 1 · DROP CLAMP', mask: 0x1e, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn' },
+  { id: 'm2', label: 'MUTANT 2 · ROGUE MMIO', mask: 0x1d, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn' },
+  { id: 'm3', label: 'MUTANT 3 · DMA ALIAS', mask: 0x1b, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn' },
+  { id: 'm4', label: 'MUTANT 4 · LOOP WCET', mask: 0x17, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn' },
+  { id: 'm5', label: 'MUTANT 5 · FB WRAP', mask: 0x0f, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn' },
 ];
 
 const TRACE_PRESETS = [
-  { id: 'apple_ok', label: 'APPLE DART ADDRESSES (CLEAN)', profile: 0, fault: 0, cls: 'btn btn-xs btn-verify' },
-  { id: 'cx7_bar', label: 'CONNECTX-7 (MISSING BARRIER)', profile: 1, fault: 1, cls: 'btn btn-xs' },
-  { id: 'nvme_dma', label: 'PCIE GEN5 NVME (DMA ALIAS)', profile: 2, fault: 2, cls: 'btn btn-xs' },
-  { id: 'qcom_ok', label: 'SNAPDRAGON SMMUv3 ADDRESSES (CLEAN)', profile: 3, fault: 0, cls: 'btn btn-xs btn-verify' },
+  { id: 'apple_ok', label: 'APPLE DART ADDRESSES (CLEAN)', profile: 0, fault: 0, cls: 'btn' },
+  { id: 'cx7_bar', label: 'CONNECTX-7 (MISSING BARRIER)', profile: 1, fault: 1, cls: 'btn' },
+  { id: 'nvme_dma', label: 'PCIE GEN5 NVME (DMA ALIAS)', profile: 2, fault: 2, cls: 'btn' },
+  { id: 'qcom_ok', label: 'SNAPDRAGON SMMUv3 ADDRESSES (CLEAN)', profile: 3, fault: 0, cls: 'btn' },
 ];
 
 const METAL_CRATE_ROWS = [
@@ -187,6 +187,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
     const bytes = await res.arrayBuffer();
     const { instance } = await WebAssembly.instantiate(bytes, {});
     smtInst = instance;
+    smtSize.textContent = `${fmt(bytes.byteLength)} B`;
     return smtInst;
   }
 
@@ -196,6 +197,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
     const bytes = await res.arrayBuffer();
     const { instance } = await WebAssembly.instantiate(bytes, {});
     traceInst = instance;
+    traceSize.textContent = `${fmt(bytes.byteLength)} B`;
     return traceInst;
   }
 
@@ -204,10 +206,10 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   // Header bar
   const hdr = el('div', 'tel-sec-hdr');
   const crateText = metal ? `${metal.crates} ZERO-DEP CRATES · ` : '';
-  hdr.append(el('span', '', `BARE-METAL COMMERCIAL SILICON (physproof-system/metal · ${crateText}STAGE-0, SMT & TRACE2FSM)`));
+  hdr.append(el('span', '', `BARE-METAL COMMERCIAL SILICON · ${crateText}STAGE-0 · SMT · TRACE2FSM`));
   const hdrActs = el('span', 'tel-hdr-actions');
   if (onOpenSource) {
-    const bCnl = el('button', 'btn btn-xs btn-verify', 'CNL-20261220-BC75');
+    const bCnl = el('button', 'btn', 'CNL-20261220-BC75');
     bCnl.type = 'button';
     bCnl.addEventListener('click', () =>
       onOpenSource('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', {
@@ -215,7 +217,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
         title: 'CNL-20261220-BC75 Bare-Metal Consolidation Council',
       })
     );
-    const bDr = el('button', 'btn btn-xs', 'DR-20261220-1C48');
+    const bDr = el('button', 'btn', 'DR-20261220-1C48');
     bDr.type = 'button';
     bDr.addEventListener('click', () =>
       onOpenSource('docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md', {
@@ -226,10 +228,10 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
     hdrActs.append(bCnl, bDr);
   }
   if (onVerifyProof) {
-    const b103 = el('button', 'btn btn-xs btn-verify', 'VERIFY #103 (LRAT0)');
+    const b103 = el('button', 'btn', 'VERIFY #103 (LRAT0)');
     b103.type = 'button';
     b103.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
-    const b109 = el('button', 'btn btn-xs btn-verify', 'VERIFY #109 (RV64 TV)');
+    const b109 = el('button', 'btn', 'VERIFY #109 (RV64 TV)');
     b109.type = 'button';
     b109.addEventListener('click', () => onVerifyProof('stage0_lrat_rv64_cic0'));
     hdrActs.append(b103, b109);
@@ -239,23 +241,19 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   if (vizKit) vizKit.decorateHeader(hdr, 'soc');
   frag.append(hdr);
 
-  // 1. Figures from /metal-status.json: charts and one card per ISA
-  if (metal) {
-    if (vizKit) frag.append(buildStatusCharts(vizKit, metal));
-    frag.append(buildStrataCards(Object.values(metal.isas)));
-  } else {
-    frag.append(el('div', 'soc-metal-out is-cex', METAL_STATUS_MISSING));
-  }
+  // 1. Figures from /metal-status.json: the ISAs and the two recorded runs
+  frag.append(metal ? buildStatusFigures(metal) : el('div', 'soc-metal-out is-cex', METAL_STATUS_MISSING));
 
   // 2. Dual Interactive Bare-Metal Wasm Labs (metal-smt.wasm + metal-trace.wasm)
   const labsGrid = el('div', 'soc-metal-labs');
 
   // Left lab: metal-smt.wasm QF_BV + stage0-lrat-check
   const smtBox = el('section', 'soc-metal-lab');
+  const smtSize = el('span');
   const smtHdr = el('div', 'soc-metal-card-top');
   smtHdr.append(
-    el('span', 'soc-metal-card-name', 'IN-BROWSER METAL-SMT.WASM (QF_BV CDCL + STAGE0-LRAT-CHECK)'),
-    el('span', 'badge c-live', '31.7 KB RAW · 8.6 KB BR-11')
+    el('span', 'soc-metal-card-name', 'METAL-SMT.WASM · QF_BV CDCL + STAGE0-LRAT-CHECK'),
+    smtSize
   );
   const smtBtns = el('div', 'soc-metal-btn-row');
   const smtOut = el('pre', 'soc-metal-out', 'Initializing metal-smt.wasm (pinned to physproof-system/metal/tcb/stage0-lrat-check)…');
@@ -298,10 +296,11 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
 
   // Right lab: metal-trace.wasm Trace2FSM classifier
   const traceBox = el('section', 'soc-metal-lab');
+  const traceSize = el('span');
   const traceHdr = el('div', 'soc-metal-card-top');
   traceHdr.append(
-    el('span', 'soc-metal-card-name', 'IN-BROWSER METAL-TRACE.WASM (TRACE2FSM RULES ON A SCRIPTED TRACE)'),
-    el('span', 'badge c-live', '5.5 KB RAW · 2.1 KB BR-11')
+    el('span', 'soc-metal-card-name', 'METAL-TRACE.WASM · TRACE2FSM ON A SCRIPTED TRACE'),
+    traceSize
   );
   const traceBtns = el('div', 'soc-metal-btn-row');
   const traceOut = el('pre', 'soc-metal-out', 'Initializing metal-trace.wasm…');
@@ -363,110 +362,89 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
     })
     .catch(() => {});
 
-  // 3. 4-Way Mechanical TCB Crate Matrix (pointing directly into physproof-system/metal/)
-  const tblWrap = el('div', 'tel-tbl-wrap');
-  const tbl = el('table', 'tel-tbl');
-  const thead = el('thead');
-  const trH = el('tr');
-  for (const col of ['CONSOLIDATED CRATE PATH (physproof-system)', 'STRATUM', 'HONEST SCOPE & TCB BOUNDARY', 'SOURCE']) {
-    trH.append(el('th', '', col));
-  }
-  thead.append(trH);
-  const tbody = el('tbody');
-  for (const row of METAL_CRATE_ROWS) {
-    const tr = el('tr');
-    const tdBadge = el('td');
-    tdBadge.append(el('span', `badge ${row.badge}`, row.stratum));
-    const tdAct = el('td');
+  // 3. TCB crate table, each path opens its source
+  const crates = METAL_CRATE_ROWS.map((row) => {
+    let path = row.dir;
     if (onOpenSource) {
-      const bSrc = el('button', 'btn btn-xs', 'OPEN SOURCE');
-      bSrc.type = 'button';
-      bSrc.addEventListener('click', () => onOpenSource(row.path, { repo: 'system', title: row.path }));
-      tdAct.append(bSrc);
+      path = el('button', 'soc-t-src', row.dir);
+      path.type = 'button';
+      path.title = row.path;
+      path.addEventListener('click', () => onOpenSource(row.path, { repo: 'system', title: row.path }));
     }
-    tr.append(
-      el('td', 'eng-mono', row.dir),
-      tdBadge,
-      el('td', 'soc-wrap-td', row.role),
-      tdAct
-    );
-    tbody.append(tr);
-  }
-  tbl.append(thead, tbody);
-  tblWrap.append(tbl);
-  frag.append(tblWrap);
+    return [path, el('span', row.badge, row.stratum), row.role];
+  });
+  frag.append(buildTable('soc-crates', [['CRATE', 'metal.crate'], ['STRATUM', 'metal.stratum'], ['SCOPE · TCB BOUNDARY', 'metal.scope']], crates));
 
+  // Both default runs finish first, so the panel appears at its full height.
+  await Promise.all([runSmtPreset(SMT_PRESETS[0]), runTracePreset(TRACE_PRESETS[0])]);
   hostEl.replaceChildren(frag);
-
-  // Auto-run default safe PCBM proof + Apple Silicon clean trace once on mount (zero idle rAF)
-  runSmtPreset(SMT_PRESETS[0]);
-  runTracePreset(TRACE_PRESETS[0]);
   return Boolean(metal);
 }
 
-/** 3-ISA .pcbm wire footprint and fuzzing receipts. */
-function buildStatusCharts(vizKit, metal) {
-  const [rv64gc, aarch64, x86] = ['rv64gc', 'aarch64', 'x86_64'].map((id) => metal.isas[id].pcbmBytes);
-  const agreed = metal.smtTotal - metal.smtDisagreements;
-  const matched = metal.walks - metal.walkMismatches;
-  const share = (part, total) => (total > 0 ? (100 * part) / total : 0);
-  const row = el('div', 'vk-two-col');
-  row.append(
-    vizKit.buildBarHistogram({
-      title: '3-ISA .PCBM STAGE-0 BINARY FOOTPRINT (BYTES)',
-      icon: 'wire',
-      subtitle: 'RV64GC E1 TCB vs quarantined AArch64 / x86_64 E0 prototypes',
-      badge: '3 ISAs',
-      badgeCls: 'c-live',
-      height: 112,
-      formatVal: (v) => `${v}B`,
-      items: [
-        { label: 'RV64GC E1', fullLabel: 'RV64GC Stage-0 (E1 · TCB)', value: rv64gc, readoutVal: `${rv64gc} B · E1 Hardware PMP`, detail: 'QEMU virt hardware NAPOT PMP boot verified', tone: 'pure' },
-        { label: 'AArch64 E0', fullLabel: 'AArch64 Stage-0 (E0 · Experimental)', value: aarch64, readoutVal: `${aarch64} B · E0 Prototype`, detail: 'Quarantined in metal/experimental/ (MMU-off EL2)', tone: 'sorry' },
-        { label: 'x86_64 E0', fullLabel: 'x86_64 Stage-0 (E0 · Experimental)', value: x86, readoutVal: `${x86} B · E0 Prototype`, detail: 'Quarantined in metal/experimental/ (PVH Ring-0)', tone: 'sorry' },
-      ],
-    }),
-    vizKit.buildGoalStrip([
-      {
-        icon: 'audit',
-        label: 'QF_ABV SMT vs Z3',
-        valueText: `${fmt(agreed)} / ${fmt(metal.smtTotal)}`,
-        subText: `${fmt(metal.lratProofs)} LRAT${recordedOn(metal.smtDay)}`,
-        deltaText: `${fmt(metal.smtDisagreements)} DIS`,
-        pct: share(agreed, metal.smtTotal),
-        tone: metal.smtDisagreements ? 'sorry' : 'pure',
-      },
-      {
-        icon: 'velocity',
-        label: 'TRACE2FSM WALKS',
-        valueText: `${fmt(metal.walks)} walks`,
-        subText: `${fmt(metal.walkSteps)} steps${recordedOn(metal.walkDay)}`,
-        deltaText: `${fmt(metal.walkMismatches)} MIS`,
-        pct: share(matched, metal.walks),
-        tone: metal.walkMismatches ? 'sorry' : 'live',
-      },
-    ])
-  );
-  return row;
+/** A shared table: `columns` are [heading, rollover key], a cell is a text or a node. */
+function buildTable(cls, columns, rows) {
+  const table = el('table', `t-t ${cls}`);
+  const head = el('tr');
+  for (const [name, tipKey] of columns) {
+    const th = el('th', '', name);
+    th.dataset.tipKey = tipKey;
+    head.append(th);
+  }
+  const body = el('tbody');
+  for (const row of rows) {
+    const tr = el('tr');
+    for (const cell of row) {
+      const td = el('td');
+      td.append(cell);
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  const thead = el('thead');
+  thead.append(head);
+  table.append(thead, body);
+  return table;
 }
 
-/** One card per ISA with its maturity stratum (E1 vs E0). */
-function buildStrataCards(isas) {
-  const grid = el('div', 'soc-metal-strata');
-  for (const isa of isas) {
-    const isE1 = isa.stratum === 'E1';
-    const card = el('article', `soc-metal-card ${isE1 ? 'is-e1' : 'is-e0'}`);
-    const top = el('div', 'soc-metal-card-top');
-    top.append(
-      el('span', 'soc-metal-card-name', isa.name),
-      el('span', `badge ${isE1 ? 'c-pure' : 'c-sorry'}`, isE1 ? 'E1 · HARDWARE PMP (TCB)' : 'E0 · PROTOTYPE (NON-TCB)')
-    );
-    card.append(
-      top,
-      el('div', 'soc-metal-card-meta', `${isa.target} · ${isa.rom} · ${isa.pcbmBytes} B .pcbm · mode=${isa.mode}`),
-      el('div', 'soc-metal-card-desc', isa.isolation)
-    );
-    grid.append(card);
+/** The three ISAs with their stratum (E1 or E0), and the results of the SMT and Trace2FSM runs with their day. */
+function buildStatusFigures(metal) {
+  const isas = buildTable(
+    'soc-isas',
+    [['ISA', 'metal.isa'], ['STRATUM', 'metal.stratum'], ['TARGET', 'metal.target'], ['ROM · .pcbm', 'metal.pcbm'], ['MODE', 'metal.mode'], ['ISOLATION', 'metal.isolation']],
+    Object.values(metal.isas).map((isa) => {
+      const isE1 = isa.stratum === 'E1';
+      return [
+        isa.name,
+        el('span', isE1 ? 'c-pure' : 'c-sorry', isE1 ? 'E1 · HARDWARE PMP (TCB)' : 'E0 · PROTOTYPE (NON-TCB)'),
+        isa.target,
+        `${isa.rom} · ${isa.pcbmBytes} B .pcbm`,
+        isa.mode,
+        isa.isolation,
+      ];
+    })
+  );
+  const isaBox = el('section', 'soc-metal-lab');
+  isaBox.append(el('span', 'soc-metal-card-name', 'STAGE-0 · 3 ISAs'), isas);
+
+  const runs = el('div', 'kv-t');
+  for (const [label, value, tipKey, cls] of [
+    ['QF_ABV vs Z3', `${fmt(metal.smtTotal - metal.smtDisagreements)} / ${fmt(metal.smtTotal)}`, 'metal.smt'],
+    ['disagreements', fmt(metal.smtDisagreements), 'metal.smt', metal.smtDisagreements ? 'c-ax' : 'c-pure'],
+    ['proofs', `${fmt(metal.lratProofs)} LRAT${recordedOn(metal.smtDay)}`, 'metal.lrat'],
+    ['Trace2FSM', `${fmt(metal.walks)} walks`, 'metal.walks'],
+    ['length', `${fmt(metal.walkSteps)} steps${recordedOn(metal.walkDay)}`, 'metal.walks'],
+    ['mismatches', fmt(metal.walkMismatches), 'metal.walks', metal.walkMismatches ? 'c-ax' : 'c-pure'],
+  ]) {
+    const key = el('span', '', label);
+    key.dataset.tipKey = tipKey;
+    const val = el('span', cls, value);
+    val.dataset.tipKey = tipKey;
+    runs.append(key, val);
   }
-  return grid;
+  const runBox = el('section', 'soc-metal-lab');
+  runBox.append(el('span', 'soc-metal-card-name', 'DIFFERENTIAL RUNS'), runs);
+
+  const row = el('div', 'soc-metal-figs');
+  row.append(isaBox, runBox);
+  return row;
 }

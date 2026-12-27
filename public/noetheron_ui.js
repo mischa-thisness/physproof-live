@@ -97,11 +97,11 @@ function loadNoetheronFixtures() {
 }
 
 export const NOETHERON_PRESETS = [
-  { id: 'all', label: 'VERIFY ALL 4 (PARITY CHECK)', cls: 'btn btn-xs btn-verify' },
-  { id: 'bdag_valid', label: 'BDAG CIC_0', cls: 'btn btn-xs btn-verify' },
-  { id: 'bdag_spoof94', label: 'MUTANT #94 SPOOF', cls: 'btn btn-xs' },
-  { id: 'edag_class_a', label: 'EDAG CLASS A (Rb-Cs)', cls: 'btn btn-xs btn-verify' },
-  { id: 'edag_mutant', label: 'MUTANT CAL-OVERLAP', cls: 'btn btn-xs' },
+  { id: 'all', label: 'VERIFY ALL 4 (PARITY CHECK)', cls: 'btn' },
+  { id: 'bdag_valid', label: 'BDAG CIC_0', cls: 'btn' },
+  { id: 'bdag_spoof94', label: 'MUTANT #94 SPOOF', cls: 'btn' },
+  { id: 'edag_class_a', label: 'EDAG CLASS A (Rb-Cs)', cls: 'btn' },
+  { id: 'edag_mutant', label: 'MUTANT CAL-OVERLAP', cls: 'btn' },
 ];
 
 export async function runNoetheronCheck(presetId = 'all') {
@@ -269,10 +269,9 @@ export function buildNoetheronCoAnchorPanel({
     root.append(sum);
   } else {
     const hdr = el('div', 'soc-metal-card-top');
-    hdr.append(
-      el('span', 'soc-metal-card-name', 'IN-BROWSER NOETHERON.WASM (PLANE-1 CORE-BDAG + EXT-EDAG · PATH C-ZERO)'),
-      el('span', 'badge c-pure', `${fig(manifestDoc?.predicate?.noetheron_epistemology?.noetheron_tcb_loc?.combined_loc)} TCB LOC`)
-    );
+    hdr.append(el('span', 'soc-metal-card-name', 'NOETHERON.WASM · PLANE-1 CORE-BDAG + EXT-EDAG'));
+    const tcbLoc = manifestDoc?.predicate?.noetheron_epistemology?.noetheron_tcb_loc?.combined_loc;
+    if (tcbLoc) hdr.append(el('span', '', `${fig(tcbLoc)} TCB LOC`));
     root.append(hdr);
   }
 
@@ -311,41 +310,37 @@ export function buildNoetheronCoAnchorPanel({
     .catch(() => {});
 
   // Row 1: Triple-Checker Arena + 4 Non-Lean Co-Anchors + Epistemic Ratchets
-  const grid = el('div', 'noeth-grid');
+  const table = el('table', 't-t noeth-tbl');
+  const rows = el('tbody');
+  table.append(rows);
   const cards = [
     {
       label: 'TRIPLE-CHECKER ARENA',
       val: '3 CHECKERS',
       meta: `${arena} · ${s.advisories}/7 advisories closed · in-toto v1.2 (${s.subjects} SHA-256 subjects)`,
-      cls: 'is-e1',
     },
     {
       label: 'CC0 mm0-c -DBARE + CakeML',
       val: `${s.mm0Count}/${s.mm0Total} PASS + 1 TEST FORMULA`,
       meta: `819-LOC C mm0-c (0 Sorry, ${s.mm0Ms} ms) · tampered controls rejected · HOL4/CakeML cake_lpr (${s.cakeMs} ms) checked the same fixed formula ${s.cakeCount} times, not the certificates`,
-      cls: 'is-e1',
     },
     {
       label: 'ETHOS 0.3.0 + CARCARA 1.2.0',
       val: `${s.ethosCount}/${s.ethosTotal} + ${s.carcaraCount}/${s.carcaraTotal} PASS`,
       meta: `8/8 retired bv_decide + 4/4 RFC 8439 ChaCha20-Poly1305 QF_BV (bv_decide=${s.bvDecideLeft}) · Ethos ${s.ethosCount}/${s.ethosTotal} strict 0-hole · Carcara ${s.carcaraStrict}/${s.carcaraTotal} zero-hole`,
-      cls: 'is-e1',
     },
     {
       label: 'AUTOPHYSIS JL & PATH C-ZERO',
       val: `${s.mutantsKilled}/${s.mutantsTotal} MUTANTS`,
       meta: `${s.claimsCount} JL t:F claims · ${s.defeatersCount} AGM defeaters (${s.quarantinedCount} >3σ quarantined) · RV64GC QEMU ${s.qemuMs} ms`,
-      cls: 'is-e1',
     },
   ];
   for (const c of cards) {
-    const item = el('div', `noeth-stat ${c.cls}`);
-    const top = el('div', 'noeth-stat-top');
-    top.append(el('span', 'noeth-stat-lbl', c.label), el('span', 'badge c-pure', c.val));
-    item.append(top, el('div', 'noeth-stat-meta', c.meta));
-    grid.append(item);
+    const row = el('tr');
+    row.append(el('th', '', c.label), el('td', 'c-pure', c.val), el('td', 'noeth-stat-meta', c.meta));
+    rows.append(row);
   }
-  body.append(grid);
+  body.append(table);
 
   appendWasmChecks(body, autoRun, onOpenSource);
   return root;
@@ -381,14 +376,14 @@ function appendWasmChecks(body, autoRun, onOpenSource) {
     btnRow.append(b);
   }
 
-  const manifestLink = el('a', 'btn btn-xs', 'IN-TOTO V1.2 JSON');
+  const manifestLink = el('a', 'btn', 'IN-TOTO V1.2 JSON');
   manifestLink.href = CERTIFICATE_URL;
   manifestLink.target = '_blank';
   manifestLink.rel = 'noopener noreferrer';
   btnRow.append(manifestLink);
 
   if (onOpenSource) {
-    const bPlan = el('button', 'btn btn-xs', 'CNL-20261220-3702');
+    const bPlan = el('button', 'btn', 'CNL-20261220-3702');
     bPlan.type = 'button';
     bPlan.addEventListener('click', () =>
       onOpenSource('docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md', {
