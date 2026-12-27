@@ -2,11 +2,11 @@
 @layer views{
 .journal-view{position:relative;container-type:inline-size}
 #journal-anchors{max-width:100%;overflow-x:auto}
+#journal-anchors > .fbtn{flex:0 0 auto;white-space:nowrap}
 .j-hi{color:var(--ink-0)}
 .j-dim{color:var(--ink-2)}
 .j-empty{padding:var(--pad) 0;color:var(--ink-2);font-size:var(--fs-s)}
 .j-chips,.j-acts,.j-cell-acts,.j-thread-acts,.j-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap)}
-.j-sec .pp-frame-body{gap:var(--gap);padding-top:var(--gap)}
 
 .j-brief-host{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-s);line-height:var(--lh)}
 .j-brief-kpis{display:flex;flex-wrap:wrap;gap:0 20px}
@@ -38,6 +38,8 @@
 @media (prefers-reduced-motion:reduce){.j-top-fab{transition:none}}
 
 .j-catches-host{display:flex;flex-direction:column;gap:var(--pad)}
+#journal-eb-milestones{min-width:0;max-width:100%}
+#journal-eb-milestones .sel{max-width:100%}
 .j-search{width:220px;max-width:100%}
 .j-sev{border-collapse:collapse;align-self:flex-start;font-size:var(--fs-s);line-height:var(--lh)}
 .j-sev :is(th,td){padding:2px 20px 2px 0;font-weight:400;text-align:right;border-bottom:1px solid var(--rule-lo)}
@@ -105,7 +107,7 @@
 :is(.j-log,.j-aud,.j-exp){table-layout:fixed}
 .j-c-utc{width:136px}.j-c-rev{width:68px}.j-c-sha{width:72px}.j-c-class{width:62px}.j-c-delta{width:25%}.j-log .j-c-n{width:72px}
 .j-a-date{width:94px}.j-a-id{width:150px}.j-a-sev{width:70px}.j-a-stage{width:82px}.j-aud .j-a-mod{width:28%}
-.j-e-st{width:78px}.j-e-kind{width:110px}.j-e-wave{width:110px}.j-e-prog{width:250px}.j-e-issue{width:170px}
+.j-e-st{width:78px}.j-e-kind{width:110px}.j-e-wave{width:110px}.j-e-prog{width:210px}.j-e-issue{width:170px}
 .j-r-bar{width:26%}.j-mig-c{width:70px;white-space:nowrap}
 .t-t .j-front-v{white-space:nowrap}
 .t-t :is(.j-a-id,.j-a-mod,.j-e-issue,.j-e-wave){overflow-wrap:anywhere}
@@ -120,7 +122,8 @@
 .t-t:is(.j-log,.j-aud,.j-exp,.j-migs) tr{display:flex;flex-wrap:wrap;gap:0 14px;padding:var(--gap) 0;border-bottom:1px solid var(--rule-lo)}
 .t-t:is(.j-log,.j-aud,.j-exp,.j-migs) td{width:auto;padding:0;border:0;text-align:left}
 .t-t:is(.j-log,.j-aud,.j-exp,.j-migs) td:is(.j-c-main,.j-c-delta,:only-child){flex:1 0 100%;min-width:0}
-.t-t td.j-c-delta:empty{display:none}
+.t-t td:is(.j-c-delta:empty,.j-nil){display:none}
+.t-t td.j-aud-n::before{content:"AUD ";color:var(--ink-2)}
 .t-t tr.j-row.is-open{border-bottom:0}
 }
 @container (max-width:600px){
@@ -128,8 +131,7 @@
 .j-facts{grid-template-columns:minmax(0,1fr);gap:0}
 .j-facts dd{margin-bottom:var(--gap)}
 .j-x-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-.j-kpi{flex-wrap:wrap;white-space:normal}
 .j-eb-row-lbl,.j-eb-col-lbl,.j-eb-tot-lbl{padding:2px;overflow:hidden;white-space:nowrap}
-.j-eb-row-lbl,.j-eb-col-lbl{max-width:26px}
-.eb-cell-g{padding:0 4px;font-size:var(--fs-s)}
+.j-eb-row-lbl,.j-eb-col-lbl,.j-eb > :first-child{max-width:26px}
+.eb-cell-g{padding:0 2px;font-size:var(--fs-s)}
 }

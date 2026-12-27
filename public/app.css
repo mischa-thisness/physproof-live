@@ -944,7 +944,6 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 .journal-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap) 16px;padding:var(--gap) 14px;border-bottom:1px solid var(--rule-hi)}
 .j-shell{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:var(--gap) 14px 28px;display:flex;flex-direction:column;gap:var(--sec)}
 .j-sec{flex:0 0 auto;display:flex;flex-direction:column;gap:var(--gap)}
-.j-sec.pp-frame[data-folded="true"]{min-height:0!important;gap:0}
 }
 @layer components{
 .hdr{position:relative;z-index:35;background:var(--s1);border-bottom:1px solid var(--rule-lo)}

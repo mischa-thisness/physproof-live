@@ -724,6 +724,7 @@ function openableRow({ id, cls = '', label, cells, detail, open = false }) {
   };
   for (const cell of cells) {
     const td = domEl('td', cell.cls || '');
+    td.classList.toggle('j-nil', cell.nodes?.[0] === '·');
     if (cell.main) td.append(toggle);
     td.append(...(cell.nodes || []));
     row.append(td);
@@ -966,7 +967,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       add('SORRY', fmtNum(project.sorrys), 'journal.k.sorry', null, 1, 'j-kpi-row');
     }
     add('ESCAPE HATCHES', fig(escapeHatches()), 'journal.k.hatches');
-    if (first) strip.append(domEl('span', 'lab-t', `│ Δ since ${String(first.date_utc).slice(0, 10)}`));
+    if (first) strip.append(domEl('span', 'lab-t', `Δ since ${String(first.date_utc).slice(0, 10)}`));
     for (const [key, name, , better] of METRICS) {
       const start = historyDoc?.points?.find((p) => Number.isFinite(p.metrics?.[key]))?.metrics[key];
       add(name, fig(headM[key]), `journal.m.${key}`, Number.isFinite(start) ? headM[key] - start : null, better);
@@ -1114,7 +1115,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         { cls: 'j-c-main', main: true, nodes: [ident] },
         { cls: 'j-c-delta', nodes: deltaItems(m.deltas, m.metrics) },
         { cls: 'j-c-n r', nodes: [[added.length && `+${added.length}`, changed.length && `~${changed.length}`].filter(Boolean).join(' ') || '·'] },
-        { cls: `j-c-n r${late ? ' c-sorry' : ''}`, nodes: [found.length ? String(found.length) : '·'] },
+        { cls: `j-c-n j-aud-n r${late ? ' c-sorry' : ''}`, nodes: [found.length ? String(found.length) : '·'] },
       ],
     });
     r.row.dataset.msId = m.id;
@@ -1532,6 +1533,8 @@ export async function mountJournalView(rootEl, opts = {}) {
       const [status, tone] = STATUS[ex.status] || [ex.status || 'open', ''];
       const progress = estimateExpeditionProgress(ex);
       const [repo, issue] = String(ex.issue || '').split('#');
+      // Without recorded steps the figure is read from the notes, so it gets no bar, and open work is never at 100%.
+      const recorded = Number.isFinite(ex.progress_pct) || Number.isFinite(ex.total_steps);
       const bar = domEl('progress', 'j-area-prog');
       bar.max = 100;
       bar.value = progress.pct ?? 0;
@@ -1554,7 +1557,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           { cls: 'j-e-kind', nodes: [String(ex.kind || '').replace(/_/g, ' ')] },
           { cls: 'j-e-wave', nodes: [ex.wave || '·'] },
           { cls: 'j-c-main', main: true },
-          { cls: 'j-e-prog', nodes: [domEl('span', '', progress.label), ...(progress.pct === undefined ? [] : [bar])] },
+          { cls: 'j-e-prog', nodes: recorded ? [domEl('span', '', progress.label), bar] : [`≈ ${progress.label.replace(' (100%)', '')}`] },
           { cls: 'j-e-issue', nodes: issue ? [link('j-prov-link', ex.issue, `${GITHUB}${repo}/issues/${issue}`, 'journal.exp_issue')] : ['·'] },
         ],
       });
