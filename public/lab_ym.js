@@ -237,7 +237,7 @@ function plotFrame(W, H, label) {
     svg.appendChild(node);
   };
   const line = (x1, y1, x2, y2, attrs = {}) => svg.appendChild(svgEl('line', { x1, y1, x2, y2, stroke: 'var(--rule-lo)', 'stroke-width': 1, ...attrs }));
-  return { svg, text, line, pad: { l: 52, r: 14, t: 22, b: 40 } };
+  return { svg, text, line, pad: { l: 64, r: 14, t: 22, b: 40 } };
 }
 const pathOf = (points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 
@@ -260,7 +260,7 @@ function buildCreutzSvg(rows, group, pair, mutantMode, empiricalMutants, W = 640
     if (has(r.sigmaSc)) yCandidates.push(r.sigmaSc);
     if (has(r.sigmaDf)) yCandidates.push(r.sigmaDf);
   }
-  const yMin = mutantMode === 'rp' ? -1 : 0;
+  const yMin = Math.max(-2, Math.floor(Math.min(mutantMode === 'rp' ? -1 : 0, ...validMc.map((r) => r.chi))));
   const yMax = Math.min(8, Math.ceil(Math.max(2, ...yCandidates)));
   const xOf = (b) => pad.l + (Math.log(b / bMin) / Math.log(bMax / bMin)) * plotW;
   const yOf = (y) => pad.t + (1 - (Math.max(yMin, Math.min(yMax, y)) - yMin) / (yMax - yMin)) * plotH;
@@ -335,7 +335,7 @@ function buildHorizonSvg(slice, currentT, W = 640, H = 320) {
   text(pad.l + plotW / 2, H - 5, 't along the gauge orbit g(t)', { 'text-anchor': 'middle' });
   text(14, pad.t + plotH / 2, 'eigenvalue of M_FP · a = 1', { 'text-anchor': 'middle', transform: `rotate(-90 14 ${pad.t + plotH / 2})` });
   text(right - 4, pad.t + 14, 'Ω: λ₁ > 0', { fill: 'var(--pure)', 'text-anchor': 'end' });
-  text(pad.l + 6, bottom - 8, 'outside Ω: λ₁ < 0', { fill: 'var(--ax)' });
+  text(right - 4, yOf(0) + 16, 'outside Ω: λ₁ < 0', { fill: 'var(--ax)', 'text-anchor': 'end' });
 
   const second = pts.filter((p) => has(p.lambda2));
   if (second.length >= 2) svg.appendChild(svgEl('path', { d: pathOf(second.map((p) => [xOf(p.t), yOf(p.lambda2)])), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }));
@@ -406,7 +406,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   const areaSvgHost = el('div', '');
   const areaLegend = el('div', 'ym-legend');
   for (const [cls, txt] of [
-    ['ym-swatch-mc', 'χ(R,R), FP64 Monte Carlo ± 1 s.e.'],
+    ['ym-swatch-mc', 'χ(R,R), FP64 Monte Carlo ± err'],
     ['ym-swatch-sc', '−log(β/4), strong coupling'],
     ['ym-swatch-df', 'σ(β), proved bound; hollow: formula beyond 1/160'],
   ]) {

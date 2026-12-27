@@ -40,7 +40,7 @@
 .ym-tbl td{white-space:nowrap}
 
 .ym-cert-grid{display:flex;flex-direction:column}
-.ym-cert-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr);gap:2px 16px;padding:6px var(--pad);border-left:2px solid var(--rule-hi);border-bottom:1px solid var(--rule-lo);text-align:left;cursor:pointer;font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-2)}
+.ym-cert-card{appearance:none;border:0;background:none;font-family:inherit;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr);gap:2px 16px;padding:6px var(--pad);border-left:2px solid var(--rule-hi);border-bottom:1px solid var(--rule-lo);text-align:left;cursor:pointer;font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-2)}
 .ym-cert-card:hover{background:var(--s1)}
 .ym-cert-card.active{border-left-color:var(--neon);background:var(--s1)}
 .ym-cert-card-h{color:var(--ink-0);overflow-wrap:anywhere}
@@ -57,6 +57,15 @@
 .ym-stage{grid-template-columns:minmax(0,1fr)}
 }
 @container (max-width:720px){
+.ym-side .kv-t{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
+/* Seven numbers in a row need their heading, so this table scrolls instead of stacking. */
+.ym-tbl-wrap{overflow-x:auto}
+.ym-tbl{display:table !important}
+.ym-tbl thead{display:table-header-group !important}
+.ym-tbl tbody{display:table-row-group !important}
+.ym-tbl tr{display:table-row !important}
+.ym-tbl :is(th,td){padding:4px 12px 4px 0 !important}
+.ym-tbl .r{text-align:right !important}
 .ym-cert-card{grid-template-columns:minmax(0,1fr)}
 .ym-claim{grid-template-columns:minmax(0,1fr);justify-items:start}
 }
