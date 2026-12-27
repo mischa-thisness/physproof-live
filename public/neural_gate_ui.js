@@ -709,7 +709,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     const lsBar = el('div', 'ng-lockstep-bar');
     const lsBtn = el(
       'button',
-      `ng-lockstep-btn${state.lockstepEnabled ? ' is-active' : ''}`,
+      `btn ng-lockstep-btn${state.lockstepEnabled ? ' is-active' : ''}`,
       state.lockstepLoading
         ? 'LOADING LAZY /soc.wasm (SOC-015)…'
         : state.lockstepEnabled
@@ -777,7 +777,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     for (const p of ADVERSARIAL_PRESETS) {
       const btn = el(
         'button',
-        `ng-preset-btn${p.isAttack ? ' is-attack' : ''}${p.id === preset.id ? ' is-active' : ''}`,
+        `btn ng-preset-btn${p.isAttack ? ' is-attack' : ''}${p.id === preset.id ? ' is-active' : ''}`,
         p.label
       );
       btn.type = 'button';
@@ -871,7 +871,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       ['wire', '2 · JSON WIRE GATE'],
       ['ndjson', '3 · NDJSON KERNEL GATE'],
     ]) {
-      const tb = el('button', `ng-tab-btn${state.arenaTab === tid ? ' is-active' : ''}`, tlbl);
+      const tb = el('button', `btn ng-tab-btn${state.arenaTab === tid ? ' is-active' : ''}`, tlbl);
       tb.type = 'button';
       tb.setAttribute('data-ng-arena-tab', tid);
       tb.addEventListener('click', () => {
@@ -891,7 +891,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
         ['rogue_branch_resign', 'ROGUE BRANCH + RE-SIGN PCA1', true],
         ['dummy_cnf_resign', 'DUMMY CNF + RE-SIGN PCA1', true],
       ]) {
-        const ab = el('button', `ng-preset-btn${isAtk ? ' is-attack' : ''}`, lbl);
+        const ab = el('button', `btn ng-preset-btn${isAtk ? ' is-attack' : ''}`, lbl);
         ab.type = 'button';
         ab.setAttribute('data-ng-tamper', mode);
         ab.addEventListener('click', () => {
@@ -954,7 +954,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
         ['EMBEDDED \\u0000 NUL', '{"bundle":"safe.pcbm\\u0000/etc/passwd"}', true],
         ['ALL 3 COMBINED', '{"role":"user","role":"admin","nonce":9007199254740993,"p":"a\\u0000b"}', true],
       ]) {
-        const ab = el('button', `ng-preset-btn${isAtk ? ' is-attack' : ''}`, lbl);
+        const ab = el('button', `btn ng-preset-btn${isAtk ? ' is-attack' : ''}`, lbl);
         ab.type = 'button';
         ab.addEventListener('click', () => {
           state.wireInput = payload;
@@ -996,7 +996,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
       }
     } else {
       const actRow = el('div', 'ng-action-row');
-      const runBtn = el('button', 'ng-lockstep-btn', state.arenaKernelRunning ? 'AUDITING IN kernel.wasm…' : 'AUDIT LIVE IN kernel.wasm WORKER');
+      const runBtn = el('button', 'btn ng-lockstep-btn', state.arenaKernelRunning ? 'AUDITING IN kernel.wasm…' : 'AUDIT LIVE IN kernel.wasm WORKER');
       runBtn.type = 'button';
       runBtn.setAttribute('data-ng-tamper', 'run-ndjson');
       runBtn.addEventListener('click', () => {
@@ -1010,7 +1010,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
           render();
         });
       });
-      const resetBtn = el('button', 'ng-preset-btn is-attack', 'LOAD FORGED Nat.add := 0 NDJSON');
+      const resetBtn = el('button', 'btn ng-preset-btn is-attack', 'LOAD FORGED Nat.add := 0 NDJSON');
       resetBtn.type = 'button';
       resetBtn.addEventListener('click', () => {
         state.ndjsonInput = FORGED_NAT_ADD_ZERO_NDJSON;
@@ -1078,7 +1078,7 @@ export function mountNeuralGateWorkbench(hostEl, opts = {}) {
     } else {
       cPanel.append(el('div', 'ng-class-copy', state.empiricalDoc.controller_fixture || 'Empirical Split-K & Batch-GEMM ULP measurements.'));
       const wrap = el('div', 'ng-emp-table-wrap');
-      const tbl = el('table', 'ng-emp-table');
+      const tbl = el('table', 't-t ng-emp-table');
       const thead = document.createElement('thead');
       const hr = document.createElement('tr');
       for (const h of ['HARDWARE CLASS', 'DUFFING FP16 (K=2..8)', 'DUFFING BF16 (K=2..8)', 'BATCH B=1 vs B=256 (FP32)', '64-LANE FLIP', 'Q4.11 INT64']) {
