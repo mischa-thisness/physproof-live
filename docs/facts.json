@@ -3,7 +3,7 @@
   "measured_on_top_of": "28a91114b2ead465f29838b219fcd5d40b95b8df",
   "facts": {
     "version": {
-      "value": "0.19.90",
+      "value": "0.19.91",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['version'])\""
     },
     "browser_proofs": {

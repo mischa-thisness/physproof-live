@@ -372,6 +372,7 @@ const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
 const SCHEMA_VER = '4';
 const BUILD_STALE_MS = 10 * 60 * 1000;
 const MAX_RUN_SUMMARIES = 50;
+const MAX_RUNS_PER_PAGE = 200; // on request, in /?log=builds. The messages of a room have at most MAX_RUN_SUMMARIES.
 const MAX_INGEST_ROWS = 100;
 // SQLite in a Durable Object refuses a value over 2 MB, so a longer manifest is stored in parts (its JSON is ASCII only).
 const MANIFEST_PART_CHARS = 1_500_000;
@@ -1331,8 +1332,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
     };
   }
 
-  private readAllRunSummaries(limit = MAX_RUN_SUMMARIES, offset = 0): BuildRunSummary[] {
-    const safeLimit = Math.max(1, Math.min(MAX_RUN_SUMMARIES, Math.floor(limit) || MAX_RUN_SUMMARIES));
+  private readAllRunSummaries(limit = MAX_RUN_SUMMARIES, offset = 0, max = MAX_RUN_SUMMARIES): BuildRunSummary[] {
+    const safeLimit = Math.max(1, Math.min(max, Math.floor(limit) || MAX_RUN_SUMMARIES));
     const safeOffset = Math.max(0, Math.floor(offset) || 0);
     const rows = this.ctx.storage.sql
       .exec<BuildRunRow>(
@@ -1514,7 +1515,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     runs: BuildRunSummary[];
   }> {
     const safeOffset = Math.max(0, Math.floor(opts.offset || 0));
-    const runs = this.readAllRunSummaries(opts.limit, safeOffset);
+    const runs = this.readAllRunSummaries(opts.limit, safeOffset, MAX_RUNS_PER_PAGE);
     const metaRuns = this.ctx.storage.sql
       .exec<{ total_build_runs: number }>('SELECT total_build_runs FROM session_meta WHERE id = 1')
       .toArray()[0];
