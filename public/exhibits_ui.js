@@ -126,10 +126,10 @@ function axes(svg, W, H, { x: [x0, x1, xName], y: [y0, y1, yName], right = 14 })
   const sx = (v) => L + ((Math.max(x0, Math.min(x1, v)) - x0) / (x1 - x0)) * (R - L);
   const sy = (v) => B - ((Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0)) * (B - T);
   for (const v of ticks(x0, x1, Math.max(3, Math.min(10, Math.floor((R - L) / 72))))) {
-    svg.append(line(sx(v), T, sx(v), B, 'exh-g'), label(sx(v), B + 15, String(v), 'exh-t', 'middle'));
+    svg.append(line(sx(v), T, sx(v), B, 'exh-g'), label(sx(v), B + 15, String(v), 'exh-tick', 'middle'));
   }
   for (const v of ticks(y0, y1, Math.max(2, Math.min(6, Math.floor((B - T) / 34))))) {
-    svg.append(line(L, sy(v), R, sy(v), 'exh-g'), label(L - 7, sy(v) + 4, String(v), 'exh-t', 'end'));
+    svg.append(line(L, sy(v), R, sy(v), 'exh-g'), label(L - 7, sy(v) + 4, String(v), 'exh-tick', 'end'));
   }
   svg.append(line(L, T, L, B, 'exh-a'), line(L, sy(0), R, sy(0), 'exh-a'));
   svg.append(label(0, 13, yName, 'exh-t-hi'), label(R, H - 6, xName, 'exh-t-hi', 'end'));
@@ -642,7 +642,8 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       if (mode === 'lbu') svg.append(line(sx(0), sy(0), sx(255), sy(255), 'exh-l-live'));
       else svg.append(line(sx(0), sy(0), sx(127), sy(127), 'exh-l-live'), line(sx(128), sy(-128), sx(255), sy(-1), 'exh-l-bad'));
       const off = mode === 'lbu' || byteVal < 128 ? byteVal : byteVal - 256;
-      svg.append(dot(sx(byteVal), sy(off), 5, off < 0 ? 'exh-d-bad' : 'exh-d-live', `${off} B`), label(R, B - 6, 'below arena', 'exh-t', 'end'));
+      if (hasData) svg.append(dot(sx(byteVal), sy(off), 5, off < 0 ? 'exh-d-bad' : 'exh-d-live', `${off} B`));
+      svg.append(label(R, B - 6, 'below arena', 'exh-t', 'end'));
     });
     const update = () => {
       const signed = mode !== 'lbu';
@@ -882,7 +883,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       for (const [v, b] of presets) press(b, v === h);
       fillKv(kv, [
         ['Tr M₄(h)', fmtSigned(t, 4), bad ? 'c-ax' : 'c-pure', !ready ? '' : bad ? '|Tr| > 2: unbounded' : '|Tr| ≤ 2: bounded', 'exh.trace'],
-        ['Tr M₂(h) = 2 − h²', fmtSigned(trace(verlet, h), 4), 'c-pure', `Störmer-Verlet, h ≤ ${plain(d.verlet_window_max_h)}`, 'exh.trace'],
+        ['Tr M₂(h) = 2 − h²', fmtSigned(ready ? trace(verlet, h) : undefined, 4), 'c-pure', `Störmer-Verlet, h ≤ ${plain(d.verlet_window_max_h)}`, 'exh.trace'],
         ['w₁, w₀', `${fig(w1, fixed(6))}, ${fig(w0, fixed(6))}`, '', '2w₁ + w₀ = 1', 'exh.yoshida'],
       ]);
       traces.paint();
@@ -1035,6 +1036,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const chart = stage(260, 'Forced erasures against scratchpad size', (svg, W, H) => {
       const top = Math.max(w, floorOf(1));
       const { sx, sy } = axes(svg, W, H, { x: [0, maxS + 1, 'S / words'], y: [0, top, 'min erasures / bit'] });
+      if (!ready) return;
       const bw = Math.max(4, (sx(1) - sx(0)) * 0.6);
       for (let s = 1; s <= maxS; s++) svg.append(rect(sx(s) - bw / 2, sy(floorOf(s)), bw, sy(0) - sy(floorOf(s)), s === S ? 'exh-b-warn' : 'exh-b-dim'));
       svg.append(label(sx(S), sy(floorOf(S)) - 6, String(floorOf(S)), 'exh-t-hi', 'middle'));
@@ -1042,18 +1044,18 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const update = () => {
       const n = floorOf(S);
       const heat = computeLandauerHeat(n, T_K);
-      sL.textContent = `S = ${S} words`;
-      tL.textContent = `T = ${T} writes`;
+      sL.textContent = ready ? `S = ${S} words` : `S = ${MISSING}`;
+      tL.textContent = ready ? `T = ${T} writes` : `T = ${MISSING}`;
       now.textContent = !ready ? MISSING : n > 0 ? `erasures ≥ ${n}` : '0 forced';
       now.className = `exh-now ${!ready ? '' : n > 0 ? 'c-sorry' : 'c-pure'}`;
-      slots.replaceChildren(...Array.from({ length: S }, (_, i) => {
+      slots.replaceChildren(...Array.from({ length: ready ? S : 0 }, (_, i) => {
         const hits = Math.floor(T / S) + (i < T % S ? 1 : 0);
         const c = el('span', hits > 1 ? 'c-sorry' : '', `w${i} ×${hits}`);
         return c;
       }));
       fillKv(kv, [
-        ['S · w', ready ? `${S * w} bit` : MISSING, '', `${S} × ${plain(d.word_bits)}-bit words`, 'exh.scratch'],
-        ['traceWordChanges', ready ? `${T * w} bit` : MISSING, '', `${T} writes, every bit toggled`, 'exh.trace-t'],
+        ['S · w', ready ? `${S * w} bit` : MISSING, '', ready ? `${S} × ${w}-bit words` : '', 'exh.scratch'],
+        ['traceWordChanges', ready ? `${T * w} bit` : MISSING, '', ready ? `${T} writes, every bit toggled` : '', 'exh.trace-t'],
         ['traceBitErasures', ready ? `≥ ${n} bit` : MISSING, n > 0 ? 'c-sorry' : 'c-pure', '⌈(T·w − S·w) / 2⌉', 'exh.memory-heat-wall'],
         ['E_min', ready ? `${heat.totalZj.toFixed(3)} zJ` : MISSING, 'c-pure', `T = ${plain(d.default_temp_k)} K`, 'exh.price-of-forgetting'],
         ['IDENTITY', d.identity_formula || MISSING, '', '', 'exh.telescope'],
@@ -1104,7 +1106,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     const bars = stage(270, 'Bulk recovery for each of the eight boundary subsets', (svg, W, H) => {
       const L = 40, R = W - 8, T = 30, B = H - 52;
       const sy = (v) => B - (v / 100) * (B - T);
-      for (const v of [0, 50, 100]) svg.append(line(L, sy(v), R, sy(v), 'exh-g'), label(L - 7, sy(v) + 4, String(v), 'exh-t', 'end'));
+      for (const v of [0, 50, 100]) svg.append(line(L, sy(v), R, sy(v), 'exh-g'), label(L - 7, sy(v) + 4, String(v), 'exh-tick', 'end'));
       svg.append(label(0, 13, 'bulk recovery / %', 'exh-t-hi'), label(R, H - 6, 'kept subset A', 'exh-t-hi', 'end'));
       const step = (R - L) / Math.max(1, subsets.length);
       subsets.forEach((x, i) => {
@@ -1439,7 +1441,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
       render();
     } catch (err) {
       pop.textContent = '';
-      pop.append(makeHeader(), el('p', 'c-ax', `/exhibits.json: ${err.message || err}`));
+      pop.append(makeHeader(), el('p', 'c-ax', `/exhibits.json could not be loaded: ${err.message || err}`));
     }
   }
 

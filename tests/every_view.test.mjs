@@ -118,7 +118,7 @@ const VIEWS = [
 ];
 // The same for every view: axis labels, the frame rate, the test server's address and answers, and the labels of the
 // fullscreen buttons, which copy a heading before its figures are there.
-const OWN = /(?<=^\.(vk-y-tick|f-max-btn)( \S+)? \| ).*|\d+ FPS|https?:\/\/\S+|HTTP \d+|(?<=SYNCED )[\d:]+/g;
+const OWN = /(?<=^\.(vk-y-tick|exh-tick|f-max-btn)( \S+)? \| ).*|\d+ FPS|https?:\/\/\S+|HTTP \d+|(?<=SYNCED )[\d:]+/g;
 const VERDICT = /✓| \| (KERNEL )?(PASS|VERIFIED|PROVED|KILLED|SHIELDED|CERTIFIED|CLOSED|ACCEPTED|ADMITTED|CLEAN)( [·(✓—]|$)/;
 /** Whether a number can hardly be the same by chance: at least four digits, no year and no power of two. */
 const isTelling = (n) => String(n).replace(/\D/g, '').replace(/^0+|0+$/g, '').length > 3 && !(n >= 1900 && n < 2100) && !Number.isInteger(Math.log2(n));
