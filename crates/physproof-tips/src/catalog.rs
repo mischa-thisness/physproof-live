@@ -4612,7 +4612,7 @@ define_pool![
 macro_rules! pack_rv_abi {
     ($(($n:literal, $t:literal, $p:literal)),* $(,)?) => {
         pub const RV_ABI_POOL: &[u8] = concat!($(concat!($n, "\x1f", $t, "\x1e", $p, "\0")),*).as_bytes();
-    };,
+    };
 }
 
 pack_rv_abi![
