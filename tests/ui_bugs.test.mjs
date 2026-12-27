@@ -1088,7 +1088,7 @@ test('VERIFY KERNEL drawer in Chrome: only a file that proves its theorem gets t
   const both = await openCdpPage(chrome.cdpPort, `http://127.0.0.1:${port}/#verify`);
   const marked = await both.evalJs(`(async () => {
     const until = async (ready) => { for (let i = 0; i < 200 && !ready(); i++) await new Promise((r) => setTimeout(r, 50)); };
-    const button = (key) => document.querySelector('.k-card[data-proof-key="' + key + '"] .k-card-top button');
+    const button = (key) => document.querySelector('.k-card[data-proof-key="' + key + '"] .k-verify-btn');
     await until(() => button('good') && button('heavy'));
     button('good').click();
     button('heavy').click();

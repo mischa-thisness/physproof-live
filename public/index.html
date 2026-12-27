@@ -671,7 +671,7 @@
     <!-- Lazy-Loaded In-Browser Lean 4 Kernel Verifier Slide-Over Drawer (nanoda_lib Wasm Web Worker) -->
     <aside id="kernel-drawer" class="kernel-drawer" hidden aria-label="In-Browser Lean 4 Kernel Verifier">
       <div class="live-hdr">
-        <span id="kernel-hdr-title" class="live-title" title="Independently typecheck exported lean4export v3.1.0 proof closures directly on your CPU via upstream Rust nanoda_lib compiled to WebAssembly (dedicated Web Worker, 0 dropped 240Hz frames).">IN-BROWSER LEAN 4 KERNEL // nanoda_lib WASM</span>
+        <span id="kernel-hdr-title" class="live-title" title="Independently typecheck exported lean4export v3.1.0 proof closures directly on your CPU via upstream Rust nanoda_lib compiled to WebAssembly (dedicated Web Worker, 0 dropped 240Hz frames).">nanoda_lib // kernel.wasm</span>
         <div class="k-hdr-right">
           <span id="kernel-status" class="pill pill-muted">READY</span>
           <button id="kernel-close" class="btn btn-round" type="button" aria-label="Close verifier">✕</button>
@@ -691,15 +691,15 @@
             <option value="verified">Sort: Verified First</option>
           </select>
           <button id="kernel-collapse-all" class="btn btn-xs" type="button" title="Expand or collapse all proof cards">EXPAND ALL</button>
+          <button id="kernel-verify-all" class="btn btn-xs btn-verify" type="button" title="Sequentially typecheck all visible proof closures on your CPU">VERIFY ALL</button>
         </div>
         <div id="kernel-toolbar" class="k-toolbar">
-          <div id="kernel-domain-group" class="flag-group live-mode-group" role="group" aria-label="Filter proof closures by project">
+          <div id="kernel-domain-group" class="flag-group live-mode-group" data-ctrl="seg" role="group" aria-label="Filter proof closures by project">
             <button class="fbtn active" data-k-dom="all" type="button" aria-pressed="true">ALL</button>
             <button class="fbtn" data-k-dom="physproof" type="button" aria-pressed="false">PHYSPROOF</button>
             <button class="fbtn" data-k-dom="leanos" type="button" aria-pressed="false">OS</button>
             <button class="fbtn" data-k-dom="soc" type="button" aria-pressed="false">SILICON</button>
           </div>
-          <button id="kernel-verify-all" class="btn btn-xs btn-verify" type="button" title="Sequentially typecheck all visible proof closures on your CPU">VERIFY ALL</button>
         </div>
         <div id="kernel-list" class="k-list"></div>
       </div>
