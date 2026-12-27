@@ -6299,7 +6299,7 @@ test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B
     assert.ok(vi.count >= 9000, `Expected >= 9000 lazy vendor modules, got ${vi.count}`);
     assert.equal(vi.totalSorrys, 0);
     assert.equal(vi.totalAxioms, 0);
-    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/openai-math', 'vendor/openai-pi-exponent'],
+    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/gaussian-field', 'vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/os-reconstruction'],
       'vendor.bin must list the Mathlib and TauCeti modules PhysProof imports, not only the vendored trees');
 
     const sampleIdx = vi.idForPath('OAI.MeasureTheory.SelfSimilar.SuffixLaw');
