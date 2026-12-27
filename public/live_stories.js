@@ -492,6 +492,23 @@ function loadFiles(assetUrl) {
 
 const PAGE = 60;
 const WAIT_MS = 10_000;
+const MAX_RUN_PAGES = 10;
+
+/**
+ * Asks for one page of builds after the other, until it has every build that was at work after `since`. A page starts with
+ * the builds that changed last, so one older build on it is enough. Resolves to the offset of the next page (-1 when there
+ * is none), whether the time is covered, and whether an answer is missing.
+ */
+export async function loadRunsSince(since, { ask, offset = 0, onRuns = () => {}, maxPages = MAX_RUN_PAGES }) {
+  for (let i = 0; i < maxPages; i++) {
+    const page = await ask(offset);
+    if (!page?.runs) return { offset, isCovered: false, isMissing: true };
+    onRuns(page.runs);
+    offset = page.has_more && page.runs.length ? page.offset + page.runs.length : -1;
+    if (offset < 0 || page.runs.some((r) => r.updated_at < since)) return { offset, isCovered: true, isMissing: false };
+  }
+  return { offset, isCovered: false, isMissing: false };
+}
 
 /**
  * The list of one room. With `d.source` the entries come from there (see `createVisitSource` in live_visits.js), and the
@@ -527,6 +544,7 @@ export function createStoryList(root, d) {
   let limit = PAGE;
   let timer = 0;
   let moreRuns = 0; // offset of the next page of builds, or -1 when all are here
+  let dayState = ''; // what the builds that are here say about the last 24 hours: '' nothing yet, 'all' or 'part' of it
   let asking = false;
   let agentsAsking = false;
   let agentPages = 0;
@@ -544,12 +562,21 @@ export function createStoryList(root, d) {
   async function loadRuns() {
     if (room !== 'main' || asking || moreRuns < 0) return;
     asking = true;
-    const page = await fetch(`/?log=builds&room=main&limit=200&offset=${moreRuns}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const got = await loadRunsSince(Date.now() - DAY, {
+      ask: (offset) => fetch(`/?log=builds&room=main&limit=200&offset=${offset}`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      offset: moreRuns,
+      maxPages: dayState ? 1 : MAX_RUN_PAGES, // who scrolls down gets one page at a time
+      onRuns(page) {
+        for (const r of page) if (!(runs.get(r.run_id)?.updated_at > r.updated_at)) runs.set(r.run_id, r);
+        update();
+      },
+    });
     asking = false;
-    mark('the builds', !page?.runs);
-    if (!page?.runs) return void draw();
-    for (const r of page.runs) if (!(runs.get(r.run_id)?.updated_at > r.updated_at)) runs.set(r.run_id, r);
-    moreRuns = page.has_more && page.runs.length ? page.offset + page.runs.length : -1;
+    moreRuns = got.offset;
+    mark('the builds', got.isMissing);
+    if (got.isMissing) return void draw();
+    if (got.isCovered) dayState = 'all';
+    else dayState ||= 'part';
     update();
   }
 
@@ -611,11 +638,12 @@ export function createStoryList(root, d) {
 
   function drawStrip(nowMs) {
     if (source) return void source.drawTop(strip, nowMs);
+    if (strip.hidden || !dayState) return; // no builds in this room, or a sum of only some of them
     const bins = binsOfDay(runs.values(), nowMs);
     const sum = Math.round(bins.reduce((a, b) => a + b, 0));
-    if (strip.hidden || (!sum && !moreRuns)) return; // no builds in this room, or not known yet
-    strip.title = 'Files compiled over the last 24 hours. The files of a build are spread evenly over its time.';
-    fillStrip(bins, `${num(sum)} files compiled in the last 24 hours, by quarter of an hour`, plural(sum, 'file'));
+    const least = dayState === 'part' ? 'at least ' : '';
+    strip.title = `Files compiled over the last 24 hours. The files of a build are spread evenly over its time.${least && ' There were too many builds to load all of them.'}`;
+    fillStrip(bins, `${least}${num(sum)} files compiled in the last 24 hours, by quarter of an hour`, `${least && '≥ '}${plural(sum, 'file')}`);
   }
 
   function fillStrip(bins, label, count) {
