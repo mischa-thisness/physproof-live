@@ -1329,7 +1329,7 @@ function ensureLiveUiLoaded() {
     ensureKernelDrawer, openSiliconView, scheduleIndexLiveRefresh, syncIndexLivePresetChrome, updateColumnHeaders, runSearch, renderPool,
     getSharedSparkWasm: () => sharedSparkWasm, setSharedSparkWasm: (st) => { if (!sharedSparkWasm) sharedSparkWasm = st; },
     getCurrentMode: () => currentMode, getMeta: () => meta, getRows: () => rows, getColPreset: () => colPreset,
-    getLiveOnlyFilter: () => liveOnlyFilter, getSortMode: () => sortMode,
+    getLiveOnlyFilter: () => liveOnlyFilter, getSortMode: () => sortMode, wantsLiveColumns,
     getLatestBuild: () => latestBuild, setLatestBuild: (b) => { latestBuild = b; },
     getLatestLeanOsBuild: () => latestLeanOsBuild, setLatestLeanOsBuild: (b) => { latestLeanOsBuild = b; },
     getGraphController: () => graphController, getRiscvController: () => riscvController, getSocController: () => socController,
@@ -1347,7 +1347,7 @@ function ensureLiveUiLoaded() {
 
 function syncLiveConnections() {
   const needsAny = currentMode === 'graph' || currentMode === 'riscv' || currentMode === 'soc' || !livePaneEl.hidden
-    || (currentMode === 'index' && (colPreset === 'live' || liveOnlyFilter || sortMode === 12 || sortMode === 13));
+    || (currentMode === 'index' && (colPreset === 'live' || wantsLiveColumns()));
   if (liveUi) liveUi.syncLiveConnections();
   else if (needsAny) ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
 }
@@ -2240,7 +2240,8 @@ async function boot() {
       }
       if (dirty && currentMode === 'index') { renderPool(true); if (openDossierId >= 0) openModuleDossier(openDossierId); }
     });
-    if (liveOnlyFilter || colPreset === 'live' || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
+    // The live columns appear with the first live data, so the connection must not wait for them.
+    if (colPreset === 'live' || (autoLiveCols && !wideAuto && wantsLiveColumns()) || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
   });
 }
 boot().catch((err) => { matchCountEl.textContent = 'LOAD ERR'; console.error('physproof-live boot failed:', err); });

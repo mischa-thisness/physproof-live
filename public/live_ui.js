@@ -7304,7 +7304,7 @@ export function createLiveUi(ctx) {
     const drawerOpen = !livePaneEl.hidden;
     const indexNeedsLive =
       currentMode === 'index' &&
-      (ctx.getColPreset() === 'live' || ctx.getLiveOnlyFilter() || ctx.getSortMode() === 13);
+      (ctx.getColPreset() === 'live' || ctx.wantsLiveColumns());
     const wantMain = currentMode === 'graph' || indexNeedsLive || (drawerOpen && activeRooms.has('main'));
     const wantLeanOs = currentMode === 'riscv' || (drawerOpen && activeRooms.has('lean-os'));
     const wantSoc = currentMode === 'soc' || (drawerOpen && activeRooms.has('soc'));

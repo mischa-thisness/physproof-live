@@ -4,7 +4,7 @@
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
-const { MISSING, add, axiomText, fig, fixed, plain, ratioOf, sumOf } = await import(assetUrl('./figures.js'));
+const { MISSING, add, axiomText, fig, fixed, has, plain, ratioOf, sumOf } = await import(assetUrl('./figures.js'));
 
 /** The files behind the figures of this view. */
 const FILES = { cert: '/control-cert.json', phase2: '/data/phase2-controllers.json', proofs: '/proofs.json' };
@@ -247,7 +247,7 @@ function equations(sysId, cert) {
     return [
       ['ctrl.eq.map', 'x = q − 1 · F(x) = 2x + 3x² + x³ · v* = γvₖ + ½h(uₖ − F(xₖ)) · xₖ₊₁ = xₖ + h·v* · vₖ₊₁ = γv* + ½h(uₖ − F(xₖ₊₁))'],
       ['ctrl.eq.u', 'uₖ = clamp(W₂·ReLU(W₁[xₖ, vₖ]ᵀ + b₁) + b₂, ±4)'],
-      ['ctrl.eq.v', `V(x,v) = ${real(P?.p11)}·x² + ${real(2 * P?.p12)}·xv + ${real(P?.p22)}·v²`],
+      ['ctrl.eq.v', `V(x,v) = ${real(P?.p11)}·x² + ${real(add(P?.p12, P?.p12))}·xv + ${real(P?.p22)}·v²`],
       ['ctrl.eq.units', `m·d²q/dt² = αq − βq³ + u · [x] = √(α/β) · [t] = √(m/α) · [v] = α/√(βm) · [u] = √(α³/β) · [V] = 1 · h = ${dyadic(cert?.params?.h)} [t] · γ = ${dyadic(cert?.params?.gamma)}`],
     ];
   }
@@ -684,7 +684,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       ['ctrl.cert.p', 'P = [p₁₁ p₁₂; · p₂₂]', P ? `[${real(P.p11)} ${real(P.p12)}; · ${real(P.p22)}]` : MISSING],
       ['ctrl.mlp.zoh', 'h · γ · |u|ₘₐₓ', `${dyadic(c?.params?.h)} · ${dyadic(c?.params?.gamma)} · ${dyadic(c?.params?.u_clamp)}`],
       ['ctrl.cert.urange', 'u(Ω) · ReLU switching / off', c?.relu_activity
-        ? `[${fig(c.relu_activity.u_min, fixed(4))}, ${fig(c.relu_activity.u_max, fixed(4))}] · ${c.relu_activity.switching_neurons_in_basin} / ${c.relu_activity.always_off}` : MISSING],
+        ? `[${fig(c.relu_activity.u_min, fixed(4))}, ${fig(c.relu_activity.u_max, fixed(4))}] · ${plain(c.relu_activity.switching_neurons_in_basin)} / ${plain(c.relu_activity.always_off)}` : MISSING],
       ['ctrl.cert.tightest', 'Tightest leaf', box(c?.tightest_box)],
       ['ctrl.cert.passive', 'u ≡ 0: open leaves · max ΔV', c?.passive_baseline
         ? `${plain(c.passive_baseline.passive_open_failures)} · +${fig(c.passive_baseline.passive_worst_dv, fixed(4))}` : MISSING],
@@ -717,7 +717,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     };
     wBodyEl.replaceChildren();
     if (!layer) { row([MISSING, MISSING, MISSING, MISSING, MISSING, MISSING, MISSING]); return; }
-    const lsb = (n) => String(n / LSB).replace('-', '−');
+    const lsb = (n) => fig(n, (k) => String(k / LSB).replace('-', '−'));
     layer.weights.forEach(([wx, wv], j) => {
       const b = layer.bias[j];
       const w2 = net.out_weights[j];
@@ -726,7 +726,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const bar = document.createElement('i');
       bar.className = 'ctrl-w-bar';
       tds[6].append(num, bar);
-      weightRows.push({ wx: wx / Q_SCALE, wv: wv / Q_SCALE, b: b / Q_SCALE, w2: w2 / Q_SCALE, z: tds[5], c: num, bar, tr: tds[0].parentElement });
+      weightRows.push({ known: has(wx, wv, b, w2), wx: wx / Q_SCALE, wv: wv / Q_SCALE, b: b / Q_SCALE, w2: w2 / Q_SCALE, z: tds[5], c: num, bar, tr: tds[0].parentElement });
     });
     const out = row(['b₂', '', '', '', lsb(net.out_bias), 'u =', MISSING]);
     out[0].parentElement.className = 'ctrl-w-out';
@@ -741,10 +741,11 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     for (const w of weightRows) {
       const z = w.wx * x + w.wv * v + w.b;
       const c = w.w2 * Math.max(0, z);
-      w.z.textContent = live ? z.toFixed(3).replace('-', '−') : MISSING;
-      w.c.textContent = live ? c.toFixed(3).replace('-', '−') : MISSING;
-      w.tr.classList.toggle('is-off', live && z <= 0);
-      w.bar.style.width = live ? `${Math.min(100, Math.abs(c) * 50).toFixed(0)}%` : '0';
+      const shown = live && w.known;
+      w.z.textContent = shown ? z.toFixed(3).replace('-', '−') : MISSING;
+      w.c.textContent = shown ? c.toFixed(3).replace('-', '−') : MISSING;
+      w.tr.classList.toggle('is-off', shown && z <= 0);
+      w.bar.style.width = shown ? `${Math.min(100, Math.abs(c) * 50).toFixed(0)}%` : '0';
       w.bar.classList.toggle('is-neg', c < 0);
     }
     weightSum.textContent = live ? statsView[12 + 3].toFixed(3).replace('-', '−') : MISSING;

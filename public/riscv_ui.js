@@ -733,7 +733,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     trapRows = traps.map((t) => {
       const tr = make('tr');
       const at = make('td');
-      const go = make('button', 'rv-go rv-own', String(t.step));
+      const go = make('button', 'rv-go', String(t.step));
       go.type = 'button';
       go.setAttribute('aria-label', `Run to step ${t.step}`);
       go.addEventListener('click', () => seek(t.step));
@@ -741,9 +741,9 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       tr.append(
         at,
         make('td', '', `${names[t.from]} → M`),
-        make('td', t.mcause === 8n ? 'rv-own' : 'rv-own c-ax', formatMcause(t.mcause, t.mepc)),
-        make('td', 'rv-own', `0x${t.mepc.toString(16)}`),
-        make('td', 'rv-own', `0x${t.mtval.toString(16)}`)
+        make('td', t.mcause === 8n ? '' : 'c-ax', formatMcause(t.mcause, t.mepc)),
+        make('td', '', `0x${t.mepc.toString(16)}`),
+        make('td', '', `0x${t.mtval.toString(16)}`)
       );
       body.appendChild(tr);
       return { tr, step: t.step };
@@ -768,7 +768,8 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     ]) {
       const cell = make('div', 'rv-now-c');
       cell.dataset.tipKey = `rv.now.${key}`;
-      const dd = make('dd', 'rv-own');
+      const dd = make('dd');
+      dd.id = `rv-now-${key}`;
       if (key === 'mode') dd.append(...MODES.map(([m]) => make('span', 'rv-mode', m)));
       cell.append(make('dt', 'lab-t', label), dd);
       nowEl.appendChild(cell);
@@ -781,7 +782,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const set = (key, text, cls = '') => {
       const dd = nowCells.get(key);
       dd.textContent = text;
-      dd.className = cls ? `rv-own ${cls}` : 'rv-own';
+      dd.className = cls;
     };
     [...nowCells.get('mode').children].forEach((n, i) => n.classList.toggle('is-on', MODES[i][1] === s.privMode));
     const off = pcPa === null ? -1n : pcPa - DRAM_BASE;
@@ -1136,10 +1137,10 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const tr = make('tr');
       const bits = ['R', 'W', 'X', 'U'].map((c, i) => ((l.pte >> BigInt(i + 1)) & 1n ? c : '-')).join('');
       tr.append(
-        make('td', 'rv-own', `0x${l.va.toString(16)} +${formatSize(l.size)}`),
-        make('td', 'rv-own', `0x${l.pa.toString(16)}`),
-        make('td', 'rv-own', bits),
-        make('td', p?.mOnly ? 'rv-own c-sorry' : 'rv-own', p ? `pmp${p.idx} ${p.role} ${p.perms.replace(/\s+/g, '')}` : MISSING)
+        make('td', '', `0x${l.va.toString(16)} +${formatSize(l.size)}`),
+        make('td', '', `0x${l.pa.toString(16)}`),
+        make('td', '', bits),
+        make('td', p?.mOnly ? 'c-sorry' : '', p ? `pmp${p.idx} ${p.role} ${p.perms.replace(/\s+/g, '')}` : MISSING)
       );
       body.appendChild(tr);
     }
@@ -1166,7 +1167,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const p = regionAt(regions, pa);
       const cell = make('div', `rv-page${p ? '' : ' is-none'}${p?.mOnly ? ' is-monly' : ''}${holds(pcPa) ? ' is-pc' : ''}${holds(faultPa) ? ' is-fault' : ''}`);
       cell.append(
-        make('span', 'rv-page-a rv-own', `0x${pa.toString(16)}`),
+        make('span', 'rv-page-a', `0x${pa.toString(16)}`),
         make('span', 'rv-page-r', p?.role || MISSING),
         make('span', 'rv-page-p', p ? p.perms.replace(/\s+/g, '') : ''),
         make('span', 'rv-page-m', [holds(pcPa) && 'PC', holds(faultPa) && 'FAULT'].filter(Boolean).join(' '))
