@@ -197,7 +197,7 @@ body.has-lv-dossier #md-gh-link {
 }
 .lv-hdr { flex-wrap: nowrap; border-bottom: 1px solid var(--rule-lo); }
 .lv-toolbar { padding-bottom: 0; }
-.lv-hdr-l { display: flex; align-items: baseline; gap: var(--gap); min-width: 0; flex: 1 1 auto; }
+.lv-hdr-l { display: flex; align-items: center; gap: var(--gap); min-width: 0; flex: 1 1 auto; }
 .lv-title { display: flex; min-width: 0; flex: 0 1 auto; font-size: var(--fs-l); white-space: nowrap; }
 .lv-title > * { overflow: hidden; text-overflow: ellipsis; }
 .lv-title-p { flex: 0 1 auto; min-width: 0; color: var(--ink-2); }
@@ -220,6 +220,7 @@ body.has-lv-dossier #md-gh-link {
   font-size: var(--fs-s);
 }
 .lv-match-cnt { font-size: var(--fs-s); color: var(--ink-2); white-space: nowrap; }
+.lv-match-cnt:empty { display: none; }
 .lv-outline-sel { flex: 0 1 auto; min-width: 0; max-width: 240px; }
 
 /* Facts of the file: plain text, a color only where something is proved, open or assumed. */
@@ -348,7 +349,6 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
 }
 .lv-decl-a.is-dn { color: var(--ink-0); }
 .lv-decl-a:hover { text-decoration: underline; }
-.lv-decl-l > .lab-t:not(:first-child) { margin-left: var(--gap); }
 
 .lv-body {
   flex: 1 1 auto;
@@ -444,13 +444,14 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
 .lv-md-doc > .lv-md-h:first-child { margin-top: 0; }
 .lv-md-h1 { font-size: var(--fs-xl); }
 .lv-md-h2 { font-size: var(--fs-l); padding-top: var(--gap); border-top: 1px solid var(--rule-hi); }
+hr + .lv-md-h2 { padding-top: 0; border-top: 0; }
 .lv-md-h3 { font-size: var(--fs); }
 .lv-md-h4, .lv-md-h5, .lv-md-h6 { font-size: var(--fs); color: var(--ink-2); }
 .lv-md-p { margin: 0 0 12px; }
 .lv-md-hr { border: 0; border-top: 1px solid var(--rule-hi); margin: var(--sec) 0; }
 .lv-md-link { color: var(--neon); text-decoration: none; }
 .lv-md-link:hover { text-decoration: underline; }
-.lv-md-code-inline { font: inherit; padding: 0; color: var(--ink-0); background: var(--s3); }
+.lv-md-code-inline { font: inherit; padding: 0; color: var(--ink-0); background: var(--s2); }
 .lv-md-pre-wrap { margin: 12px 0 16px; border-top: 1px solid var(--rule-hi); background: var(--s1); }
 .lv-md-pre-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 0 12px; }
 .lv-md-pre-lang { font-size: var(--fs-s); color: var(--ink-2); }
@@ -1366,7 +1367,7 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
   :root { --viewer-w: 100vw; }
   .lv-drawer { left: 0; border-left: 0; }
   .lv-doc-card { margin-left: 14px; }
-  .lv-hdr { flex-wrap: wrap; }
+  .lv-hdr, .lv-hdr-r { flex-wrap: wrap; }
   .lv-hdr-l { flex-basis: 100%; }
 }
 /* Phones hide the footer, so the drawer reaches the bottom edge. */
@@ -1740,8 +1741,7 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
 
 /* Document reader: switches, the state of the trust contract, text, sections. */
 .lv-md-sanctuary { min-height: 100%; }
-.lv-md-meta-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap); padding: 0 var(--pad) var(--gap); }
-.lv-md-meta-info { min-width: 0; overflow-wrap: anywhere; font-size: var(--fs-s); color: var(--ink-2); }
+.lv-md-meta-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap); padding: 0 var(--pad) var(--gap); }
 .lv-md-meta-acts { display: inline-flex; flex-wrap: wrap; gap: var(--gap); }
 .lv-trust-hud { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 6px var(--pad); border-block: 1px solid var(--rule-hi); font-size: var(--fs-s); line-height: var(--lh); }
 .lv-trust-verdict { color: var(--pure); }

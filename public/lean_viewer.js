@@ -1284,9 +1284,11 @@ export function createLeanViewer(ctx = {}) {
     stmt.className = 'lv-decl-s fx-t';
     const at = d.stmt.indexOf(d.name);
     stmt.appendChild(highlightLeanLine((at >= 0 ? d.stmt.slice(at + d.name.length) : d.stmt).trim().replace(/^:\s*/, '') || '—', ''));
-    const links = document.createElement('div');
-    links.className = 'lv-decl-l';
+    const rels = [];
     for (const [lbl, key, ids, cls] of [['uses', 'lv.decl.uses', d.uses, 'is-up'], ['used by', 'lv.decl.used_by', d.usedBy, 'is-dn']]) {
+      const links = document.createElement('div');
+      links.className = 'lv-decl-l';
+      rels.push(links);
       const k = document.createElement('span');
       k.className = 'lab-t';
       k.dataset.tipKey = key;
@@ -1301,7 +1303,8 @@ export function createLeanViewer(ctx = {}) {
         links.appendChild(b);
       }
     }
-    cardEl.replaceChildren(h, stmt, links);
+    cardEl.replaceChildren(h, stmt, ...rels);
+    cardEl.scrollTop = 0;
     syncRail();
   }
 
@@ -1519,16 +1522,11 @@ export function createLeanViewer(ctx = {}) {
 
   function renderMdSummaryBar(mdAnalysis) {
     const frag = document.createDocumentFragment();
-    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.md_section') => frag.appendChild(lintChip(label, cls, line, tipKey));
+    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.md_meta') => frag.appendChild(lintChip(label, cls, line, tipKey));
     addChip(`${mdAnalysis.lines.length.toLocaleString()} lines · ${mdAnalysis.words.toLocaleString()} words · ~${mdAnalysis.readMins} min`, '', 0, 'lv.lint.md_meta');
     if (mdAnalysis.headings.length) addChip(`${mdAnalysis.headings.length} sections`, '', 0, 'lv.lint.md_meta');
     if (mdAnalysis.tables > 0) addChip(`${mdAnalysis.tables} table${mdAnalysis.tables === 1 ? '' : 's'}`, '', 0, 'lv.lint.md_meta');
     if (mdAnalysis.codeBlocks > 0) addChip(`${mdAnalysis.codeBlocks} code block${mdAnalysis.codeBlocks === 1 ? '' : 's'}`, '', 0, 'lv.lint.md_meta');
-    const topSecs = mdAnalysis.headings.filter((h) => h.level === 2).slice(0, 5);
-    for (const h of topSecs) {
-      const short = h.text.length > 26 ? `${h.text.slice(0, 25)}…` : h.text;
-      addChip(`§ ${short}`, '', h.line, 'lv.lint.md_section');
-    }
     lintBar.replaceChildren(frag);
   }
 

@@ -964,16 +964,9 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   sanctuary.className = 'lv-md-sanctuary';
   if (isTrustDoc) sanctuary.dataset.trustGuide = trustGuideMode;
 
-  // 1. 32px 1-line Doc Metadata Header + optional PLAIN GUIDE toggle (TRUST.md) + CONCEPTS: SUBTLE | OFF toggle
+  // 1. Switches: PLAIN GUIDE (TRUST.md only) and CONCEPTS. The path and the length stand in the viewer's own bars.
   const metaStrip = document.createElement('div');
   metaStrip.className = 'lv-md-meta-strip';
-  const metaL = document.createElement('span');
-  metaL.className = 'lv-md-meta-info';
-  metaL.dataset.tipKey = 'lv.md.meta';
-  const repoLbl = opts.repoLabel || opts.repo || 'physproof';
-  const pathLbl = opts.relPath || 'document.md';
-  metaL.textContent = `${repoLbl}/${pathLbl} · ~${analysis?.readMins || 1}m · ${(analysis?.words || 0).toLocaleString()}w`;
-
   const metaActs = document.createElement('span');
   metaActs.className = 'lv-md-meta-acts';
 
@@ -1003,7 +996,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
     conceptBtn.addEventListener('click', () => opts.onToggleConcepts(conceptsMode === 'off' ? 'subtle' : 'off'));
   }
   metaActs.appendChild(conceptBtn);
-  metaStrip.append(metaL, metaActs);
+  metaStrip.appendChild(metaActs);
   sanctuary.appendChild(metaStrip);
 
   // 2. 32px Self-Verifying TRUST.md "Contract vs Reality" HUD (0 Hz static, provenance-badged)
