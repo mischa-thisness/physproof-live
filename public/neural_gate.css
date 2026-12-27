@@ -48,11 +48,10 @@
 .ng-tamper-input{width:100%;min-height:76px;resize:vertical;background:var(--s1);color:var(--ink-0);border:1px solid var(--rule-bright);border-radius:var(--radius-ctrl);padding:var(--gap);font-family:var(--font);font-size:var(--fs-s);line-height:var(--lh)}
 .ng-emp-table-wrap{overflow-x:auto}
 }
-@layer utilities{
-.btn:is(.ng-preset-btn,.ng-tab-btn,.ng-lockstep-btn){height:auto;min-height:var(--ctrl-h);white-space:normal;text-align:left}
-.btn:is(.ng-preset-btn,.ng-tab-btn,.ng-lockstep-btn).is-active{border-color:var(--neon);color:var(--neon);background:var(--s1)}
-.btn.ng-preset-btn.is-attack.is-active{border-color:var(--ax);color:var(--ax)}
-}
 @layer responsive{
 @media (max-width:767px){.ng-emp-grid{grid-template-columns:minmax(0,1fr)}}
 }
+/* The shared .btn rules stand outside the layers, so changes to them do too. */
+.btn:is(.ng-preset-btn,.ng-tab-btn,.ng-lockstep-btn){height:auto;min-height:var(--ctrl-h);white-space:normal;text-align:left}
+.btn:is(.ng-preset-btn,.ng-tab-btn,.ng-lockstep-btn).is-active{border-color:var(--neon);color:var(--neon);background:var(--s1)}
+.btn.ng-preset-btn.is-attack.is-active{border-color:var(--ax);color:var(--ax)}
