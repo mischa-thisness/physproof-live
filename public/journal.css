@@ -1,7 +1,6 @@
 /* PhysProof Live: the journal, loaded when first opened. The shared parts are at the end of app.css. */
 @layer views{
 .journal-view{position:relative;container-type:inline-size}
-.j-sec.j-off{display:none}
 #journal-anchors{max-width:100%;overflow-x:auto}
 .j-hi{color:var(--ink-0)}
 .j-dim{color:var(--ink-2)}
@@ -38,6 +37,7 @@
 .j-top-fab:hover{border-color:var(--neon);color:var(--ink-0)}
 @media (prefers-reduced-motion:reduce){.j-top-fab{transition:none}}
 
+.j-catches-host{display:flex;flex-direction:column;gap:var(--pad)}
 .j-search{width:220px;max-width:100%}
 .j-sev{border-collapse:collapse;align-self:flex-start;font-size:var(--fs-s);line-height:var(--lh)}
 .j-sev :is(th,td){padding:2px 20px 2px 0;font-weight:400;text-align:right;border-bottom:1px solid var(--rule-lo)}
@@ -101,6 +101,7 @@
 .j-area-prog.is-pure::-moz-progress-bar{background:var(--pure)}
 }
 /* Outside the layer, because the shared table is too. */
+.j-sec.j-off{display:none}
 :is(.j-log,.j-aud,.j-exp){table-layout:fixed}
 .j-c-utc{width:136px}.j-c-rev{width:68px}.j-c-sha{width:72px}.j-c-class{width:62px}.j-c-delta{width:25%}.j-log .j-c-n{width:72px}
 .j-a-date{width:94px}.j-a-id{width:150px}.j-a-sev{width:70px}.j-a-stage{width:82px}.j-aud .j-a-mod{width:28%}

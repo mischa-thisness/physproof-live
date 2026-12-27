@@ -504,9 +504,9 @@ function deltaItems(deltas, metrics) {
 }
 
 const DAY = 864e5;
-/** Round values from 0 up to the peak, at most four. */
+/** Round values from 0 up to the peak, with at most five steps. */
 function valueTicks(peak) {
-  const raw = Math.max(1, peak) / 3;
+  const raw = Math.max(1, peak) / 5;
   const unit = 10 ** Math.floor(Math.log10(raw));
   const step = Math.max(1, [1, 2, 5, 10].map((k) => k * unit).find((k) => k >= raw));
   return Array.from({ length: Math.floor(peak / step) + 1 }, (_, i) => i * step);
@@ -966,11 +966,11 @@ export async function mountJournalView(rootEl, opts = {}) {
       add('SORRY', fmtNum(project.sorrys), 'journal.k.sorry', null, 1, 'j-kpi-row');
     }
     add('ESCAPE HATCHES', fig(escapeHatches()), 'journal.k.hatches');
+    if (first) strip.append(domEl('span', 'lab-t', `│ Δ since ${String(first.date_utc).slice(0, 10)}`));
     for (const [key, name, , better] of METRICS) {
       const start = historyDoc?.points?.find((p) => Number.isFinite(p.metrics?.[key]))?.metrics[key];
       add(name, fig(headM[key]), `journal.m.${key}`, Number.isFinite(start) ? headM[key] - start : null, better);
     }
-    if (first) strip.prepend(domEl('span', 'lab-t', `Δ since ${String(first.date_utc).slice(0, 10)}`));
     const parts = [strip];
     const scope = Object.entries(metaDoc?.scope_counts || {}).filter(([, count]) => count > 0);
     if (scope.length) {
@@ -989,7 +989,7 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   // ── Log ──────────────────────────────────────────────────────────────────────────────────
   let logFilter = 'ENTRIES';
-  const openEntries = new Set([milestones[0]?.id]);
+  const openEntries = new Set();
   let logRows = new Map();
 
   function receiptSpec(m) {
@@ -1359,7 +1359,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       const cells = [
         ['j-a-mod', modLink(mig.module, onOpenModuleDossier)],
         ['j-mig-c', `${mig.from_e}×${mig.from_b}`],
-        [`j-mig-c ${E_IDX[mig.to_e] > E_IDX[mig.from_e] || B_IDX[mig.to_b] > B_IDX[mig.from_b] ? 'c-pure' : 'c-sorry'}`, `${mig.to_e}×${mig.to_b}`],
+        [`j-mig-c ${mig.to_e > mig.from_e || mig.to_b > mig.from_b ? 'c-pure' : 'c-sorry'}`, `${mig.to_e}×${mig.to_b}`],
         ['j-c-main', mig.note || ''],
       ];
       for (const [cls, content] of cells) {
