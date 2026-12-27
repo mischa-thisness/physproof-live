@@ -442,9 +442,10 @@ function plotDot(svg, x, y, cls) {
 }
 
 function drawFig4a(svg, W, H, settings) {
+  const narrow = W < 460;
   const { X, Y, box } = plotAxes(svg, W, H, {
     x: [0, 4], y: [0, 70], xTicks: [], yTicks: [0, 20, 40, 60].map((v) => [v, String(v)]),
-    yTitle: 'trials', left: 30, bottom: 58,
+    yTitle: W < 330 ? 'trials, E below' : 'trials', left: 30, bottom: narrow ? 74 : 58,
   });
   if (!settings.length) {
     svgText(svg, X(2), Y(35), 'COUNTS NOT IN /lab.json', 'lab-svg-lbl', 'middle');
@@ -469,8 +470,10 @@ function drawFig4a(svg, W, H, settings) {
     svgText(svg, cx - barW / 2 - 2, box.b + 14, '=', 'lab-svg-axis', 'middle');
     svgText(svg, cx + barW / 2 + 2, box.b + 14, '≠', 'lab-svg-axis', 'middle');
     const correlation = has(st.same, st.diff) ? ratioOf(st.same - st.diff, st.total) : undefined;
-    const e = `E=${fig(correlation, (v) => `${v >= 0 ? '+' : ''}${v.toFixed(3)}`)}`;
-    svgText(svg, cx, H - 24, grpW >= 100 ? `${st.label} n=${plain(st.total)}` : `${st.label}`, 'lab-svg-lbl', 'middle');
+    const e = `${grpW < 72 ? '' : 'E='}${fig(correlation, (v) => `${v >= 0 ? '+' : ''}${v.toFixed(3)}`)}`;
+    const n = `n=${plain(st.total)}`;
+    svgText(svg, cx, H - (narrow ? 40 : 24), narrow ? st.label : `${st.label} ${n}`, 'lab-svg-lbl', 'middle');
+    if (narrow) svgText(svg, cx, H - 24, n, 'lab-svg-lbl', 'middle');
     svgText(svg, cx, H - 7, e, 'lab-svg-sub', 'middle');
   });
 }
@@ -508,7 +511,7 @@ function drawLandauer(svg, W, H, tempK) {
   plotLine(svg, curve, 'lab-ln-pure');
   plotLine(svg, [[X(0), Y(Math.log10(cmos))], [X(tempMaxK), Y(Math.log10(cmos))]], 'lab-ln-sorry');
   svgText(svg, box.l + 8, Y(Math.log10(cmos)) - 7, `SKY130 est. ${(cmos / 1000).toFixed(0)} aJ`, 'lab-svg-sorry');
-  svgText(svg, box.r, Y(Math.log10(zj(tempMaxK))) + 22, 'k_B T ln 2', 'lab-svg-pure', 'end');
+  svgText(svg, box.r, Y(Math.log10(zj(tempMaxK))) - 8, 'k_B T ln 2', 'lab-svg-pure', 'end');
   const y = Y(Math.log10(zj(tempK)));
   svg.appendChild(svgEl('line', { x1: X(tempK).toFixed(1), x2: X(tempK).toFixed(1), y1: Y(Math.log10(cmos)).toFixed(1), y2: y.toFixed(1), class: 'lab-svg-guide' }));
   plotDot(svg, X(tempK), y, 'lab-bar-win');
@@ -1013,6 +1016,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   function syncToolbarForTab(key) {
     const [badge, title, tipKey, file] = TAB_HEAD[key];
+    toolbar.dataset.lab = key;
     tbBadge.textContent = badge;
     tbBadge.dataset.tipKey = tipKey;
     tbTitle.textContent = title;

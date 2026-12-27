@@ -295,7 +295,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     if (barEl && recs.length && !barEl.querySelector('.frames-menu-btn')) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'frames-menu-btn';
+      btn.className = 'btn btn-xs frames-menu-btn';
       btn.textContent = 'FRAMES ▾';
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', 'frames-pop');

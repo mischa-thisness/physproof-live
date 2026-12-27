@@ -13,6 +13,9 @@
 .lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sec);align-items:start}
 .lab-card{border-top:1px solid var(--rule-bright);display:flex;flex-direction:column;gap:var(--pad);min-width:0}
 .lab-card > .pp-frame-body{gap:var(--pad)}
+.lab-card.pp-frame:not([data-folded="true"]){border-bottom:0}
+/* The frames menu lists the four panels of the Bell lab. */
+.lab-toolbar:not([data-lab="bell"]) .frames-menu-btn{display:none !important}
 .lab-card.lab-e4-valid{border-top-color:var(--live)}
 .lab-card.lab-sandbox-invalid{border-top-color:var(--ax)}
 .lab-card-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--gap);padding-top:var(--gap)}
@@ -31,8 +34,8 @@
 .lab-drop-out{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
 .lab-verify-hint,.lab-drop-guide,.lab-guide-txt{font-size:var(--fs-s);color:var(--ink-2);line-height:var(--lh);overflow-wrap:anywhere}
 .lab-err-msg{font-size:var(--fs-s);color:var(--ax)}
-.lab-kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 var(--sec)}
-.lab-kv-cell{border-bottom:1px solid var(--rule-lo);padding:4px 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--pad);min-width:0;font-size:var(--fs-s);line-height:var(--lh)}
+.lab-kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 var(--sec)}
+.lab-kv-cell{align-content:flex-start;border-bottom:1px solid var(--rule-lo);padding:4px 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--pad);min-width:0;font-size:var(--fs-s);line-height:var(--lh)}
 .lab-kv-k{color:var(--ink-2)}
 .lab-kv-v{color:var(--ink-0);min-width:0;margin-left:auto;text-align:right;overflow-wrap:anywhere}
 .lab-nc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap) var(--sec)}
@@ -63,6 +66,8 @@
 .lab-ln-muted{stroke:var(--ink-3)}
 .lab-bar-win{fill:var(--live)}
 .lab-sandbox-invalid .lab-bar-win{fill:var(--sorry)}
+.lab-sandbox-invalid .lab-svg-sub{fill:var(--sorry)}
+.lab-sandbox-invalid .lab-ln-live{stroke:var(--sorry)}
 .lab-bar-loss{fill:var(--rule-bright)}
 .lab-bar-pure{fill:var(--pure)}
 .lab-bar-leak{fill:var(--ax)}
