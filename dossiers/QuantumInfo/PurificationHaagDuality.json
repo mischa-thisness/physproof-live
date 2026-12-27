@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Two shared states look the same on one side. The other side can turn one into the other exactly when it has every operator that commutes with the first side's.",
-    "formal_envelope": "Finite matrices; the two sides' operators are assumed to commute; states are vectors.",
+    "formal_envelope": "Finite matrices; the two sides' operators are assumed to commute; states are vectors. That the other side has every commuting operator is called Haag duality.",
     "proof_engine": "Projections built from the vectors, and the double commutant theorem for finite matrices."
   },
   "epistemic_audit": {

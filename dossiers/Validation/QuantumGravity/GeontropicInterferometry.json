@@ -82,7 +82,16 @@
     "key_equation_ascii": "S = alpha l_p L^2 / (8 pi^2 c)",
     "glossary_anchors": []
   },
-  "counterfactuals": [],
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The predicted noise stays below the instrument's limit",
+      "formal_binder": "(hmodel : pixellonStrainPSD α E.planckLength E.lightSpeed ≤ E.strainASDBenchmark ^ 2)",
+      "what_breaks_if_dropped": "Then alpha has no upper bound. The control uses an invented limit, lower than that of any instrument here: alpha = 1/2 stays below it and alpha = 1 lies above it.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Validation.QuantumGravity.GeontropicInterferometry.invented_threshold_dual_polar_control",
+      "witness_module": "PhysProof.Validation.QuantumGravity.GeontropicInterferometry"
+    }
+  ],
   "unification_pci": {
     "physics_weight": 0.6,
     "computation_weight": 0.2,
