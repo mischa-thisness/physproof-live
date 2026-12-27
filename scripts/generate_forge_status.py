@@ -60,7 +60,9 @@ def _extract_block(text: str, marker: str) -> str:
         text,
         re.S,
     )
-    return m.group(1) if m else ""
+    if not m:
+        raise SourceMissing(f"TRUST.md has no {marker} block")
+    return m.group(1)
 
 
 def _first_docstring_line(py_file: Path) -> str:
@@ -81,7 +83,7 @@ def _first_docstring_line(py_file: Path) -> str:
 def _list_py_modules(repo: Path, subdir: str) -> list[dict[str, Any]]:
     d = repo / subdir
     if not d.is_dir():
-        return []
+        raise SourceMissing(f"{repo.name} has no folder {subdir}/")
     out: list[dict[str, Any]] = []
     for p in sorted(d.rglob("*.py")):
         if p.name == "__init__.py" or "__pycache__" in p.parts:
@@ -270,11 +272,15 @@ def build_forge_status(forge: Path, system: Path, physproof: Path, tmp: Path) ->
                 "bound": row[2],
                 "enforcing_gate": row[3],
             })
+    if not ratchets:
+        raise SourceMissing("the TRUST-RATCHETS block of TRUST.md has no readable row")
 
     pins: dict[str, str] = {}
     for row in _parse_md_table(_extract_block(trust_text, "TRUST-PINS")):
         if len(row) >= 2:
             pins[row[0]] = row[1]
+    if not pins:
+        raise SourceMissing("the TRUST-PINS block of TRUST.md has no readable row")
 
     test_files = sorted((forge / "tests").glob("test_*.py"))
     test_cases = sum(len(re.findall(r"^\s*def\s+test_", read(path), re.M)) for path in test_files)

@@ -27,7 +27,8 @@
     "bib_keys": [
       "YangMills1954",
       "CODATA2022",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Hall2015"
     ],
     "lineage": {
       "origin": {
@@ -36,7 +37,7 @@
         "role": "SU(2) isotopic spin transformations and doublet."
       },
       "direct_formalized_source": {
-        "bib_key": "YangMills1954",
+        "bib_key": "Hall2015",
         "ref": "Ch. 4, Sec. 4.2",
         "role": "Explicit SU(2) group action on degree-n homogeneous polynomials in two complex variables"
       },

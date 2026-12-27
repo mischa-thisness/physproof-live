@@ -130,7 +130,7 @@ export async function mountConeLabPanel(container, { onOpenSource } = {}) {
 
   /* Introduction and picture */
 
-  const main = card('CAUSAL ORDER FIXES MINKOWSKI SPACE');
+  const main = card('STATEMENT · FINITE SAMPLE');
   const formula = (...lines) => {
     const node = el('div', 'cn-formula');
     for (const text of lines) node.append(el('div', '', text));

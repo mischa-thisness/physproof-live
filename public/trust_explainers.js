@@ -900,11 +900,11 @@ const ROW_RULES = [
     'Cross-checking exported proof terms in BOTH Lean 4 (C++) and nanoda_lib (Rust) means a single kernel bug in either implementation cannot silently pass a bad proof.',
     'Two independent referees checking the exact same work—a bug in one won\'t fool the other.'
   )],
-  ['stratum 2 — kernel-checked certificates & external', tip(
-    'Stratum 2 — Checked Certificates & EDA Equivalence',
+  ['stratum 2 — independent non-lean', tip(
+    'Stratum 2 — Independent Co-Anchors & EDA Equivalence',
     'TCB STRATUM',
     'live',
-    'Covers kernel-checked LRAT SAT certificates, browser Wasm 3-axis gates, Yosys netlist equivalence, rustc binary parity, Verilator testbenches, and QEMU boot tests.',
+    'Covers proof certificates and exported closures checked again by programs other than Lean, Yosys netlist equivalence, rustc binary parity, and Verilator/Icarus testbenches.',
     'Bridges formal math proofs to real compiled binaries, netlists, and emulators with automated cross-checks.'
   )],
   ['stratum 2 — hardened proxy', tip(
@@ -1128,7 +1128,7 @@ export function lookupTrustKeyTip(rawText) {
   if (stripped.includes('adddeclcore') || stripped.includes('docheck := false') || stripped.includes('modifyenv')) return KEY_TIPS.get('adddeclcore');
   if (stripped.includes('implemented_by')) return KEY_TIPS.get('implemented_by');
   if (stripped.includes('csimp')) return KEY_TIPS.get('csimp');
-  if (stripped.includes('extern')) return KEY_TIPS.get('extern');
+  if (/\bextern\b/.test(stripped)) return KEY_TIPS.get('extern');
   if (stripped === 'unsafe' || stripped.startsWith('lean unsafe')) return KEY_TIPS.get('unsafe');
   if (stripped.includes('prelude') || stripped.includes('lean4#17202') || stripped.includes('mkemptyenvironment')) return KEY_TIPS.get('prelude');
   if (stripped.includes('bv_decide')) return KEY_TIPS.get('bv_decide');
@@ -1141,18 +1141,16 @@ export function lookupTrustKeyTip(rawText) {
 export function lookupTrustRowTip(firstCellText) {
   const low = String(firstCellText || '').trim().toLowerCase().replace(/\s+/g, ' ');
   if (!low) return null;
-  // Direct key/linter/escape-hatch lookup first
+  // Stratum / Zone / Comparison row rules first: their titles can contain a word that the loose key lookup knows
+  for (let i = 0; i < ROW_RULES.length; i++) {
+    if (low.includes(ROW_RULES[i][0])) return ROW_RULES[i][1];
+  }
+  // Direct key/linter/escape-hatch lookup
   const direct = lookupTrustKeyTip(low);
   if (direct) return direct;
   // Check individual backticked/slash tokens in first cell (e.g., "@[implemented_by] / implemented_by")
   const firstTok = low.split(/\s*[/·(]\s*/)[0].trim();
-  const byTok = lookupTrustKeyTip(firstTok);
-  if (byTok) return byTok;
-  // Stratum / Zone / Comparison row rules
-  for (let i = 0; i < ROW_RULES.length; i++) {
-    if (low.includes(ROW_RULES[i][0])) return ROW_RULES[i][1];
-  }
-  return null;
+  return lookupTrustKeyTip(firstTok);
 }
 
 export function lookupTrustHeaderTip(thText) {

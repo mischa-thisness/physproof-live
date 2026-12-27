@@ -317,13 +317,14 @@ test('#lab (ALL 9 Labs): exhaustive tips.wasm dual-layer tooltip parity, canvas 
     assert.ok(!EMOJI_RE.test(r.title) && !EMOJI_RE.test(r.body), `tips.wasm KIND_ID #${id} must contain zero emojis`);
   }
 
-  // 2. Every 'lab.*' key referenced across ALL 6 lab files resolves 100% in KIND_KEY (3) with rich \x1e intuition
-  const allLabFiles = ['lab.js', 'lab_pi.js', 'lab_quest.js', 'lab_zeta.js', 'lab_v2.js', 'lab_silicon.js'];
+  // 2. Every 'lab.*' key referenced in any lab file resolves 100% in KIND_KEY (3) with rich \x1e intuition
+  const allLabFiles = fs.readdirSync(path.join(ROOT, 'public')).filter((f) => /^lab(_\w+)?\.js$/.test(f));
+  const withoutChips = ['lab_core.js', 'lab_magic.js', 'lab_ym.js']; // they show no Lean module names
   const allKeys = new Set();
   const siliconKeys = new Set();
   for (const f of allLabFiles) {
     const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
-    assert.ok(src.includes('dataset.leanMod'), `public/${f} must wire data-lean-mod hover chips`);
+    if (!withoutChips.includes(f)) assert.ok(src.includes('dataset.leanMod'), `public/${f} must wire data-lean-mod hover chips`);
     assert.ok(!/\.style\.|innerHTML\s*=/.test(src), `public/${f} must keep strict CSP (0 .style., 0 innerHTML)`);
     for (const m of src.matchAll(/'(lab\.[a-z0-9_.]+)'/g)) {
       allKeys.add(m[1]);
@@ -332,7 +333,8 @@ test('#lab (ALL 9 Labs): exhaustive tips.wasm dual-layer tooltip parity, canvas 
   }
 
   assert.ok(siliconKeys.size >= 30, `Expected >=30 unique lab.silicon.* keys in public/lab_silicon.js, found ${siliconKeys.size}`);
-  assert.ok(allKeys.size >= 135, `Expected >=135 unique lab.* keys across all 6 lab files, found ${allKeys.size}`);
+  assert.ok([...allKeys].some((k) => k.startsWith('lab.sweep.')), 'public/lab_sweep.js must use its lab.sweep.* tooltip keys');
+  assert.ok(allKeys.size >= 135, `Expected >=135 unique lab.* keys across all lab files, found ${allKeys.size}`);
 
   const TIP_EMOJI_RE = /[\u{2600}-\u{2608}\u{260A}-\u{27BF}\u{1F300}-\u{1FAFF}]/u;
   for (const k of allKeys) {

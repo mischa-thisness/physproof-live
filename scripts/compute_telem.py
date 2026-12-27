@@ -82,6 +82,10 @@ ENDPOINT_REGION_MAP: dict[str, tuple[str, str, str, str]] = {
 BUILT_LINE_RE = re.compile(
     r"(?:\[\d+/\d+\]\s*)?Built\s+([A-Za-z][A-Za-z0-9_.-]*(?:\.[A-Za-z0-9_'-]+)*)(?:\s*\(([\d.]+)(ms|s)\))?"
 )
+# Lake marks a module that failed with a cross and "Building", never with "Built".
+FAILED_LINE_RE = re.compile(
+    r"✖\s*(?:\[\d+/\d+\]\s*)?(?:\(Optional\)\s+)?(?:Built|Building)\s+([A-Za-z][A-Za-z0-9_.'-]*)(?:\s*\(([\d.]+)(ms|s)\))?"
+)
 PROGRESS_LINE_RE = re.compile(r"\[(\d+)/(\d+)\]\s*(?:Built|Building|Running|Fetching|Fetched)\s+([A-Za-z0-9_.-]+)")
 
 
@@ -114,7 +118,8 @@ def decode_colab_endpoint_geo(endpoint: str) -> dict[str, str]:
 
 
 def parse_built_module_line(line: str, ts_ms: int | None = None) -> dict[str, Any] | None:
-    m = BUILT_LINE_RE.search(line)
+    failed = FAILED_LINE_RE.search(line)
+    m = failed or BUILT_LINE_RE.search(line)
     if not m:
         return None
     mod = m.group(1).strip()
@@ -124,7 +129,6 @@ def parse_built_module_line(line: str, ts_ms: int | None = None) -> dict[str, An
     if m.group(2) and m.group(3):
         val = float(m.group(2))
         elapsed_ms = val * 1000.0 if m.group(3) == "s" else val
-    is_fail = bool(re.search(r"\berror\b|failed", line, re.I))
     return {
         "ts": ts_ms or int(time.time() * 1000),
         "module": mod,
@@ -134,7 +138,7 @@ def parse_built_module_line(line: str, ts_ms: int | None = None) -> dict[str, An
         "kernel_ms": 0.0,
         "heartbeats": 0,
         "axioms": [],
-        "status": "failed" if is_fail else "ok",
+        "status": "failed" if failed else "ok",
     }
 
 
@@ -640,7 +644,7 @@ def _pp_gce(path):
 
 def _pp_probe_host():
     os.environ["PATH"] = os.path.expanduser("~/.elan/bin") + ":" + os.environ.get("PATH", "")
-    host = {"provider": "Google Colab", "runtime_tier": "CPU High-RAM", "cu_per_hr": 0.26, "accelerator": "None (CPU High-RAM)"}
+    host = {"provider": "Google Colab", "runtime_tier": "CPU Standard", "cu_per_hr": 0.11, "accelerator": "None (CPU)"}
     try:
         ci = open("/proc/cpuinfo", "r", encoding="utf-8", errors="ignore").read()
         mm = re.search(r"model name\s*:\s*(.+)", ci)
@@ -664,6 +668,8 @@ def _pp_probe_host():
     host["ram_total_gb"] = round(mem.get("MemTotal", 0) / (1024 * 1024), 2)
     host["ram_avail_gb"] = round(mem.get("MemAvailable", 0) / (1024 * 1024), 2)
     host["swap_total_gb"] = round(mem.get("SwapTotal", 0) / (1024 * 1024), 2)
+    if host["ram_total_gb"] > 20:  # a standard CPU machine has about 13 GB, a High-RAM one about 51 GB
+        host["runtime_tier"] = "CPU High-RAM"; host["cu_per_hr"] = 0.26; host["accelerator"] = "None (CPU High-RAM)"
     if shutil.which("nvidia-smi"):
         try:
             g = subprocess.check_output(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], text=True, timeout=4).strip()
@@ -789,7 +795,7 @@ def _pp_loop():
 
 _pp_thr = threading.Thread(target=_pp_loop, daemon=True)
 _pp_thr.start()
-_pp_rc = 0
+_pp_rc = 1
 try:
     _pp_src = base64.b64decode(_PP_PAYLOAD_B64).decode("utf-8")
     if _PP_MODE == "cmd":
@@ -802,8 +808,11 @@ try:
     else:
         _pp_ns = {"__name__": "__main__", "__file__": "/tmp/pp_user_script.py"}
         exec(compile(_pp_src, "/tmp/pp_user_script.py", "exec"), _pp_ns)
+        _pp_rc = 0
 except SystemExit as _se:
     _pp_rc = int(_se.code) if isinstance(_se.code, int) else (0 if _se.code is None else 1)
+except KeyboardInterrupt:
+    _pp_rc = 130  # the cell was interrupted
 except Exception:
     import traceback
     traceback.print_exc()
@@ -841,6 +850,7 @@ class BatchShipper:
         self.dry_run = dry_run
         self._lock = threading.Lock()
         self._failures = 0
+        self._retry_at = 0.0
 
     def post(self, batch: dict[str, Any]) -> bool:
         clean = streamd.scrub_obj(batch, self.extra_redactions)
@@ -856,16 +866,23 @@ class BatchShipper:
         if not self.token:
             return False
         with self._lock:
-            if self._failures >= 8:
+            # After 8 failures in a row only one post in 30 s is tried, and always the last one of a run.
+            is_last = (clean.get("build") or {}).get("status") not in (None, "running")
+            if self._failures >= 8 and not is_last and time.monotonic() < self._retry_at:
                 return False
             try:
                 streamd.post_batch(self.endpoint, self.token, clean)
+                if self._failures >= 8:
+                    print("[compute-telem] stream works again", file=sys.stderr, flush=True)
                 self._failures = 0
                 return True
             except Exception as exc:
                 self._failures += 1
+                self._retry_at = time.monotonic() + 30.0
                 if self._failures <= 2:
                     print(f"[compute-telem] stream warning ({self._failures}/8): {exc}", file=sys.stderr, flush=True)
+                elif self._failures == 8:
+                    print(f"[compute-telem] stream paused after 8 failures, next try in 30 s: {exc}", file=sys.stderr, flush=True)
                 return False
 
 
@@ -894,6 +911,10 @@ def detect_local_build_proc() -> str:
     except Exception:
         pass
     return ""
+
+
+# Final status of a run whose exit code nobody saw. The site shows it neither as a success nor as a failure.
+RESULT_UNKNOWN = "ended"
 
 
 def cmd_local_auto_burst(args: argparse.Namespace, shipper: BatchShipper) -> int:
@@ -946,7 +967,7 @@ def cmd_local_auto_burst(args: argparse.Namespace, shipper: BatchShipper) -> int
                         idle_since = now_m
                     elif now_m - idle_since >= 6.0:
                         elap = round(max(0.1, now_m - run_t0), 2)
-                        _flush_queues(shipper, active_run, args.target or f"Local {active_tool}", args.model, sample_q, mod_q, ev_q, active=False, final_status="completed", summary={"elapsed_s": elap, "exit_code": 0, "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0})
+                        _flush_queues(shipper, active_run, args.target or f"Local {active_tool}", args.model, sample_q, mod_q, ev_q, active=False, final_status=RESULT_UNKNOWN, summary={"elapsed_s": elap, "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0})
                         active_run = None
                         active_tool = ""
                         idle_since = 0.0
@@ -960,7 +981,7 @@ def cmd_local_auto_burst(args: argparse.Namespace, shipper: BatchShipper) -> int
     finally:
         if active_run:
             elap = round(max(0.1, time.monotonic() - run_t0), 2)
-            _flush_queues(shipper, active_run, args.target or f"Local {active_tool}", args.model, sample_q, mod_q, ev_q, active=False, final_status="completed", summary={"elapsed_s": elap, "exit_code": 0, "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0})
+            _flush_queues(shipper, active_run, args.target or f"Local {active_tool}", args.model, sample_q, mod_q, ev_q, active=False, final_status=RESULT_UNKNOWN, summary={"elapsed_s": elap, "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0})
         sampler.close()
     return 0
 
@@ -1028,7 +1049,7 @@ def cmd_local(args: argparse.Namespace, shipper: BatchShipper) -> int:
     t_s.start()
     t_f.start()
 
-    rc = 0
+    rc = 1 if cmd_list else 0  # a command that cannot start has failed
     try:
         if cmd_list:
             proc = subprocess.Popen(
@@ -1067,7 +1088,7 @@ def cmd_local(args: argparse.Namespace, shipper: BatchShipper) -> int:
                     break
                 time.sleep(0.5)
     except KeyboardInterrupt:
-        rc = 0
+        rc = 130 if cmd_list else 0
     finally:
         stop_ev.set()
         t_s.join(timeout=1.5)
@@ -1128,7 +1149,7 @@ def _flush_queues(
         events.append(
             {
                 "kind": "status",
-                "text": f"Local workstation run {final_status} in {elap:.2f}s · 0 CU ($0.00) · exit={((summary or {}).get('exit_code', 0))}",
+                "text": f"Local workstation run {final_status} in {elap:.2f}s · 0 CU ($0.00) · exit={(summary or {}).get('exit_code', 'unknown')}",
             }
         )
     shipper.post(
@@ -1168,10 +1189,10 @@ def _bitflux_config_dir() -> Path:
 
 
 def _resolve_pool_badge_for_email(email: str) -> str:
-    """Map a local account email to an anonymized zero-PII pool badge ('U1'|'U2'|'U3')."""
+    """Map a local account email to an anonymized zero-PII pool badge ('U1'|'U2'|'U3'), or '' if it is not known."""
     em = (email or "").strip().lower()
     if not em:
-        return "U1"
+        return ""
     for cfg_path in (
         Path.home() / ".config" / "homelab" / "ultra_accounts.json",
         _bitflux_config_dir() / "accounts.json",
@@ -1183,14 +1204,14 @@ def _resolve_pool_badge_for_email(email: str) -> str:
                 if isinstance(slots, dict):
                     for sk, meta in slots.items():
                         if isinstance(meta, dict) and str(meta.get("email") or "").strip().lower() == em:
-                            return str(meta.get("badge") or SLOT_KEY_ALIASES.get(sk, ("primary", "U1"))[1])
+                            return str(meta.get("badge") or SLOT_KEY_ALIASES.get(sk, ("", ""))[1])
             except Exception:
                 pass
-    return "U1"
+    return ""
 
 
 def _detect_default_colab_pool() -> str:
-    """Detect anonymized Ultra pool ('U1'|'U2'|'U3') currently signed into default colab-cli."""
+    """Detect anonymized Ultra pool ('U1'|'U2'|'U3') currently signed into default colab-cli, or '' if it is not known."""
     env_slot = (os.environ.get("BITFLUX_ACTIVE_COLAB_SLOT") or "").strip().lower()
     if env_slot in SLOT_KEY_ALIASES:
         return SLOT_KEY_ALIASES[env_slot][1]
@@ -1218,7 +1239,7 @@ def _detect_default_colab_pool() -> str:
                 return _resolve_pool_badge_for_email(m.group(0))
         except Exception:
             pass
-    return "U1"
+    return ""
 
 
 def _resolve_colab_slot_exec(slot_raw: str) -> tuple[str, list[str], dict[str, str]]:
@@ -1259,6 +1280,8 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
         raise SystemExit("colab-exec requires either --file <script.py> or --cmd '<shell command>'")
 
     compute_pool, extra_colab_flags, extra_env = _resolve_colab_slot_exec(getattr(args, "slot", ""))
+    if not compute_pool:
+        print("[compute-telem] cannot tell which pool this account is, so the run carries none (--slot names it)", file=sys.stderr, flush=True)
     target_label = args.target or default_target
     run_id = args.run_id or make_run_id(f"colab-{args.session}")
     b64 = base64.b64encode(payload_src.encode("utf-8")).decode("ascii")
@@ -1282,7 +1305,7 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
             "active": True,
             "active_module": target_label.split()[0],
             "model": args.model,
-            "events": [{"kind": "status", "text": f"Colab CLI exec started on session '{args.session}' ({compute_pool}) · target: {target_label}"}],
+            "events": [{"kind": "status", "text": f"Colab CLI exec started on session '{args.session}'{f' ({compute_pool})' if compute_pool else ''} · target: {target_label}"}],
             "build": {"run_id": run_id, "status": "running", "target": target_label, "host": {"provider": "Google Colab", "compute_pool": compute_pool}},
         }
     )
@@ -1373,8 +1396,12 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
             tmp_path.unlink(missing_ok=True)
         except OSError:
             pass
-        if not saw_done:
-            flush(final_status="completed" if rc == 0 else "failed", summary={"exit_code": rc})
+        if not saw_done and rc == 0:
+            pending_events.append({"kind": "status", "text": "The end of the job was not seen, so its result is not known."})
+            print("[compute-telem] colab ended without the job's last message: its result is not known", file=sys.stderr, flush=True)
+            flush(final_status=RESULT_UNKNOWN)
+        elif not saw_done:
+            flush(final_status="failed", summary={"exit_code": rc})
     return rc
 
 
@@ -1413,7 +1440,7 @@ def discover_colab_sessions(sessions_filter: list[str] | None = None, only_physp
 
     want = {s.strip().lower() for s in (sessions_filter or []) if s.strip()}
     out: list[dict[str, Any]] = []
-    seen_keys: set[str] = set()
+    seen: dict[str, dict[str, Any]] = {}
     phys_markers = ("physproof", "lean", "exp-", "rung2-", "pi-lab-")
 
     for cfg_path, pool_badge in sources:
@@ -1437,28 +1464,28 @@ def discover_colab_sessions(sessions_filter: list[str] | None = None, only_physp
                 continue
             ep = str(meta.get("endpoint") or "")
             dedupe_k = ep or f"{pool_badge}:{lname}"
-            if dedupe_k in seen_keys:
+            if dedupe_k in seen:
+                seen[dedupe_k]["compute_pool"] = seen[dedupe_k]["compute_pool"] or pool_badge
                 continue
-            seen_keys.add(dedupe_k)
             shape = str(meta.get("machine_shape") or "")
             acc = str(meta.get("accelerator") or "")
             var = str(meta.get("variant") or "")
             cu_hr, tier = resolve_colab_cu_rate(acc, var, shape)
             geo = decode_colab_endpoint_geo(ep)
-            out.append(
-                {
-                    "name": str(name),
-                    "compute_pool": pool_badge,
-                    "endpoint_prefix": ep.split("-")[2] if len(ep.split("-")) >= 3 else "",
-                    "session_id_short": str(meta.get("session_id") or "")[:8],
-                    "accelerator": acc or ("None (CPU High-RAM)" if "CPU" in tier else tier),
-                    "runtime_tier": tier,
-                    "cu_per_hr": cu_hr,
-                    "machine_type": f"colab-{name}" if not acc else f"colab-{acc.lower()}",
-                    "last_execution": meta.get("last_execution"),
-                    **geo,
-                }
-            )
+            seen[dedupe_k] = {
+                "key": dedupe_k,
+                "name": str(name),
+                "compute_pool": pool_badge,
+                "endpoint_prefix": ep.split("-")[2] if len(ep.split("-")) >= 3 else "",
+                "session_id_short": str(meta.get("session_id") or "")[:8],
+                "accelerator": acc or ({"CPU High-RAM": "None (CPU High-RAM)", "CPU Standard": "None (CPU)"}.get(tier, tier)),
+                "runtime_tier": tier,
+                "cu_per_hr": cu_hr,
+                "machine_type": f"colab-{name}" if not acc else f"colab-{acc.lower()}",
+                "last_execution": meta.get("last_execution"),
+                **geo,
+            }
+            out.append(seen[dedupe_k])
     return out
 
 
@@ -1468,20 +1495,42 @@ def tail_colab_history_lines(session_name: str, offsets: dict[str, int]) -> list
     if not hpath.is_file():
         return []
     sz = hpath.stat().st_size
-    if session_name not in offsets:
-        # Start near the tail (last 64 KB) on initial attach so recent progress shows immediately
-        offsets[session_name] = max(0, sz - 65536)
-    off = offsets[session_name]
-    if sz < off:
-        off = 0
-    if sz == off:
-        return []
     out: list[tuple[int, str]] = []
     with hpath.open("rb") as f:
+        if session_name not in offsets:
+            # Start near the tail (last 64 KB) on initial attach so recent progress shows immediately,
+            # at the start of the record that is there
+            off = max(0, sz - 65536)
+            while off > 0:
+                block = max(0, off - 65536)
+                f.seek(block)
+                cut = f.read(off - block).rfind(b"\n")
+                off = block + cut + 1
+                if cut >= 0:
+                    break
+            offsets[session_name] = off
+        off = offsets[session_name]
+        if sz < off:
+            off = 0
+        if sz == off:
+            return []
         f.seek(off)
         chunk = f.read(262144)
-        offsets[session_name] = f.tell()
-    for raw_ln in chunk.decode("utf-8", errors="replace").splitlines():
+        while b"\n" not in chunk:
+            more = f.read(262144)
+            if not more:
+                break
+            chunk += more
+    # A record is taken only when it is whole; the next read starts at the rest.
+    end = chunk.rfind(b"\n") + 1
+    try:
+        json.loads(chunk[end:])
+        end = len(chunk)  # the last record has no line break yet, but it is complete
+    except ValueError:
+        pass
+    offsets[session_name] = off + end
+    chunk = chunk[:end]
+    for raw_ln in chunk.decode("utf-8", errors="replace").split("\n"):
         if not raw_ln.strip():
             continue
         try:
@@ -1516,8 +1565,9 @@ def tail_colab_history_lines(session_name: str, offsets: dict[str, int]) -> list
 def cmd_colab_watch(args: argparse.Namespace, shipper: BatchShipper) -> int:
     sessions_filter = [s.strip() for s in (args.sessions or "").split(",") if s.strip()]
     offsets: dict[str, int] = {}
-    run_ids: dict[str, str] = {}
-    started_at: dict[str, float] = {}
+    # By endpoint, because sessions in two pools can have the same name
+    runs: dict[str, dict[str, Any]] = {}
+    warned_pool = False
     duration = float(args.duration or 0)
     deadline = time.monotonic() + duration if duration > 0 else None
 
@@ -1530,10 +1580,18 @@ def cmd_colab_watch(args: argparse.Namespace, shipper: BatchShipper) -> int:
             sessions = discover_colab_sessions(sessions_filter or None, only_physproof=args.all_physproof)
             for s in sessions:
                 name = s["name"]
-                if name not in run_ids:
-                    run_ids[name] = f"colab-watch-{re.sub(r'[^a-z0-9_-]', '', name.lower())[:14]}-{s.get('session_id_short') or secrets.token_hex(2)}"
-                    started_at[name] = time.monotonic()
-                rid = run_ids[name]
+                if s["key"] not in runs:
+                    rid = f"colab-watch-{re.sub(r'[^a-z0-9_-]', '', name.lower())[:14]}-{s.get('session_id_short') or secrets.token_hex(2)}"
+                    if any(r["rid"] == rid for r in runs.values()):
+                        rid += f"-{secrets.token_hex(2)}"
+                    runs[s["key"]] = {"rid": rid, "t0": time.monotonic(), "posted": False}
+                run = runs[s["key"]]
+                rid = run["rid"]
+                run["missed"] = 0
+                if not s["compute_pool"] and not warned_pool:
+                    warned_pool = True
+                    print("[compute-telem] cannot tell which pool the signed-in account is, so its sessions carry none", file=sys.stderr, flush=True)
+                # The history file is named after the session only: of two sessions with one name, the first gets its lines.
                 lines = tail_colab_history_lines(name, offsets)
                 mods: list[dict[str, Any]] = []
                 events: list[dict[str, Any]] = []
@@ -1547,13 +1605,13 @@ def cmd_colab_watch(args: argparse.Namespace, shipper: BatchShipper) -> int:
                         latest_stage = f"Lake [{mp.group(1)}/{mp.group(2)}] {mp.group(3)}"
                     if mi or mp or re.search(r"\berror\b|Build completed", ln, re.I):
                         events.append({"kind": "lean", "module": mi["module"] if mi else "", "text": f"[{name}] {ln[:240]}"})
-                elap = round(max(1.0, time.monotonic() - started_at[name]), 1)
+                elap = round(max(1.0, time.monotonic() - run["t0"]), 1)
                 cu_hr = float(s["cu_per_hr"])
                 cu_used = round((elap / 3600.0) * cu_hr, 6)
                 host = {
                     "provider": "Google Colab",
                     "runtime_tier": s["runtime_tier"],
-                    "compute_pool": s.get("compute_pool", "U1"),
+                    "compute_pool": s["compute_pool"],
                     # The session list names neither the processor nor the memory, so they stay out.
                     "machine_type": s["machine_type"],
                     "accelerator": s["accelerator"],
@@ -1563,13 +1621,15 @@ def cmd_colab_watch(args: argparse.Namespace, shipper: BatchShipper) -> int:
                     "country": s.get("country", ""),
                     "edge_colo": s.get("edge_colo", ""),
                 }
+                run["summary"] = {"elapsed_s": elap, "cu_per_hr": cu_hr, "cu_consumed": cu_used, "usd_consumed": round(cu_used * 0.10, 6)}
                 if mods or events or args.heartbeat:
+                    run["posted"] = True
                     bp: dict[str, Any] = {
                         "run_id": rid,
                         "status": "running",
                         "target": latest_stage or f"Colab:{name}",
                         "host": host,
-                        "summary": {"elapsed_s": elap, "cu_per_hr": cu_hr, "cu_consumed": cu_used, "usd_consumed": round(cu_used * 0.10, 6)},
+                        "summary": run["summary"],
                     }
                     if mods:
                         bp["modules"] = mods[-25:]
@@ -1581,6 +1641,24 @@ def cmd_colab_watch(args: argparse.Namespace, shipper: BatchShipper) -> int:
                             "model": args.model,
                             "events": events[-15:],
                             "build": bp,
+                        }
+                    )
+            listed = {s["key"] for s in sessions}
+            for key in [k for k in runs if k not in listed]:
+                run = runs[key]
+                run["missed"] += 1
+                if run["missed"] < 3:  # the session list can be unreadable for a moment while colab writes it
+                    continue
+                del runs[key]
+                if run["posted"]:
+                    shipper.post(
+                        {
+                            "session_id": run["rid"],
+                            "active": False,
+                            "active_module": "",
+                            "model": args.model,
+                            "events": [{"kind": "status", "text": "The Colab session is no longer listed. The result of its last job is not known."}],
+                            "build": {"run_id": run["rid"], "status": RESULT_UNKNOWN, "summary": run["summary"]},
                         }
                     )
             if args.once or (deadline is not None and time.monotonic() >= deadline):

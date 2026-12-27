@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // PhysProof Live — Post-Deploy Worker-vs-R2 Parity & Live PP-0260 Smoke Gate (CI-1)
 // Verifies live deployed Worker + R2 assets, strict CSP, cold-boot budget, live Wasm 3-way
-// 0-LSB lockstep (stage0_lrat.wasm RV64 == soc.wasm SOC-015), PCA1 tamper rejection, and
-// cross-manifest parity across meta.json, epistemic-manifest.json, proofs.json, metal-status.json,
-// soc.json, chronicle.json, and splitk-empirical.json.
+// 0-LSB lockstep (stage0_lrat.wasm RV64 == soc.wasm SOC-015), PCA1 tamper rejection, the contents of
+// meta.json, epistemic-manifest.json, proofs.json, metal-status.json, soc.json, chronicle.json, and
+// splitk-empirical.json, and parity of the first three and chronicle.json: one PhysProof commit, the
+// hashes epistemic-manifest.json has of meta.json and proofs.json, and one source (R2 or the release).
 
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const DEFAULT_BASE_URL = process.env.PHYSPROOF_LIVE_URL || 'https://physproof.thisness.us';
@@ -254,40 +256,45 @@ export async function runDeployVerify(opts = {}) {
   // 5. Worker-vs-R2 JSON manifests & cross-manifest parity
   const fetchJson = async (relPath) => {
     const res = await fetchWithTimeout(fetchImpl, `${baseUrl}${relPath}`, timeoutMs, { Accept: 'application/json' });
-    const text = await res.text();
+    const bytes = new Uint8Array(await res.arrayBuffer());
     let json = null;
     try {
-      json = JSON.parse(text);
+      json = JSON.parse(new TextDecoder().decode(bytes));
     } catch (_) {}
-    return { status: res.status, source: res.headers.get('x-corpus-source') || '', json };
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    return { status: res.status, source: res.headers.get('x-corpus-source') || '', json, sha256 };
   };
+  const served = {};
 
   try {
-    const m = await fetchJson('/meta.json');
+    const m = (served.meta = await fetchJson('/meta.json'));
     const metaDoc = m.json;
     const mods = Number(metaDoc?.stats?.project_modules ?? metaDoc?.stats?.total_modules ?? metaDoc?.stats?.modules ?? 0);
     const forbidden = metaDoc?.trust_surface?.physproof?.forbidden_total;
-    const ok = m.status === 200 && mods > 0 && (forbidden === undefined || forbidden === 0);
-    record(checks, 'manifest_meta', ok, `status=${m.status}, src=${m.source}, project_modules=${mods}, forbidden=${forbidden ?? 'n/a'}`);
+    const ok = m.status === 200 && mods > 0 && forbidden === 0;
+    record(checks, 'manifest_meta', ok, `status=${m.status}, src=${m.source}, project_modules=${mods}, forbidden=${forbidden ?? 'missing'}`);
   } catch (err) {
     record(checks, 'manifest_meta', false, err.message || String(err));
   }
 
   try {
-    const em = await fetchJson('/epistemic-manifest.json');
+    const em = (served.epistemic = await fetchJson('/epistemic-manifest.json'));
     const isInToto = typeof em.json?._type === 'string' && em.json._type.includes('in-toto.io/Statement');
-    const ok =
-      em.status === 200 &&
-      em.json &&
-      typeof em.json === 'object' &&
-      Boolean(isInToto || em.json.schema || em.json.generated_at || em.json.corpus);
-    record(checks, 'manifest_epistemic', ok, `status=${em.status}, type=${em.json?._type || em.json?.schema || 'missing'}`);
+    const schema = em.json?.predicate?.epistemic?.schema;
+    const subjects = Array.isArray(em.json?.subject) ? em.json.subject.length : 0;
+    const ok = em.status === 200 && isInToto && schema === 'physproof-epistemic-manifest/v1' && subjects > 0;
+    record(
+      checks,
+      'manifest_epistemic',
+      ok,
+      `status=${em.status}, src=${em.source}, type=${em.json?._type || 'missing'}, schema=${schema || 'missing'}, subjects=${subjects}`
+    );
   } catch (err) {
     record(checks, 'manifest_epistemic', false, err.message || String(err));
   }
 
   try {
-    const pf = await fetchJson('/proofs.json');
+    const pf = (served.proofs = await fetchJson('/proofs.json'));
     const proofsDoc = pf.json;
     const list = Array.isArray(proofsDoc?.proofs) ? proofsDoc.proofs : [];
     const missingKeys = [];
@@ -357,11 +364,39 @@ export async function runDeployVerify(opts = {}) {
   }
 
   try {
-    const ch = await fetchJson('/chronicle.json');
+    const ch = (served.chronicle = await fetchJson('/chronicle.json'));
     const mCount = Array.isArray(ch.json?.milestones) ? ch.json.milestones.length : 0;
     record(checks, 'manifest_chronicle', ch.status === 200 && mCount > 0, `status=${ch.status}, milestones=${mCount}`);
   } catch (err) {
     record(checks, 'manifest_chronicle', false, err.message || String(err));
+  }
+
+  // epistemic-manifest.json names the commit and the files it was made from
+  {
+    const { meta, epistemic, proofs, chronicle } = served;
+    const predicate = epistemic?.json?.predicate;
+    const commit = predicate?.buildDefinition?.externalParameters?.physproof_sha;
+    const subjects = Array.isArray(epistemic?.json?.subject) ? epistemic.json.subject : [];
+    const metaSha = subjects.find((x) => String(x?.name).endsWith('meta.json'))?.digest?.sha256;
+    const proofsSha = predicate?.epistemic?.closures?.proofs_json_sha256;
+    const differs = [];
+    if (!commit || meta?.json?.head_sha !== commit) differs.push(`commit of meta.json (${meta?.json?.head_sha || 'missing'})`);
+    if (!commit || chronicle?.json?.head?.physproof_sha !== commit) {
+      differs.push(`commit of chronicle.json (${chronicle?.json?.head?.physproof_sha || 'missing'})`);
+    }
+    if (!metaSha || meta?.sha256 !== metaSha) differs.push('hash of meta.json');
+    if (!proofsSha || proofs?.sha256 !== proofsSha) differs.push('hash of proofs.json');
+    if (!['r2', 'assets'].includes(meta?.source) || meta.source !== epistemic?.source) {
+      differs.push(`source (meta.json from ${meta?.source || 'n/a'}, epistemic-manifest.json from ${epistemic?.source || 'n/a'})`);
+    }
+    record(
+      checks,
+      'manifest_parity',
+      differs.length === 0,
+      differs.length === 0
+        ? `commit=${commit}, src=${meta.source}, hashes of meta.json and proofs.json match`
+        : `epistemic-manifest.json (commit ${commit || 'missing'}) does not match: ${differs.join(', ')}. Right after a sync, copies up to 2 minutes old can be the cause`
+    );
   }
 
   try {

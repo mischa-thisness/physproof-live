@@ -5,14 +5,30 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.19.86] - 2026-12-27
+## [0.19.87] - 2026-12-27
 
 ### Changed
-- **What Is Proved About the Processor (`public/lab_core.js`, `crates/physproof-tips/src/catalog.rs`):** `#lab/core` says that interrupts are now proved for a larger circuit, that the circuit on the page runs without them, that all interrupts go to machine mode, and that the version with a timer has no Verilog. It goes online together with the interrupts in `physproof-system`.
+- **What Is Proved About the Processor (`public/lab_core.js`, `crates/physproof-tips/src/catalog.rs`):** `#lab/core` says that interrupts are now proved for a larger circuit that contains the one on the page, that the page runs without them, that all interrupts go to machine mode, and that the version with a timer has no Verilog. It goes online together with the interrupts in `physproof-system`.
+
+## [0.19.86] - 2026-12-27
+
+### Added
+- **Modules in Plain Words (`plain/`, `scripts/build_plain.py`, `public/plain_texts.js`, `public/data/plain-*.json`):** the rollover of a module name says in everyday words what the file is about. The page of the module has the same text and its purpose in a closed line.
+- **Source Viewer (`public/lean_viewer.js`):** a map of the declarations with their dependencies inside the file, and a view with statements only.
+- **Graph (`public/graph.js`):** a table of the open gaps and the shortest path from a module to a gap.
+- **Hardware Views (`public/riscv_ui.js`, `public/soc_ui.js`):** the OS view has a timeline of the whole run, the active page table and a trap log.
+
+### Changed
+- **Redesign of Every View (`public/app.css`, `public/index.html` and the view files):** one font, four type sizes, and one height for buttons, selects and inputs. Tables and charts with axes and units replace tiles. `data-density="dense"` on `<html>` is the one switch for the density. `app.css` holds 91 KB instead of 147, because the rules of single views moved to their lazily loaded sheets.
+- **Rollovers (`crates/physproof-tips/src/catalog.rs`, `public/tooltips.js`):** each names the thing, explains it in plain words, and then gives the technical line. About 1,800 texts are new.
+- **Navigation:** three groups with number keys. `0` opens ENGINE, and STACK moved from `0` to `B`.
+- **Module Page (`public/dossier_ui.js`):** statement and Lean signature first, then the axiom closure with its hash, metrics, hypotheses, uses and used by, falsifier, sources and open points.
+- **Journal (`public/journal.js`):** one dated table with the change of each figure. The audit catches are a table with filters.
 
 ### Fixed
-- **Rollover on the Same Card:** it still said that the processor stops at instructions it lacks and has no control registers. Both have been wrong since 0.19.79.
-- **Exhibits (`public/data/exhibits.json`):** one link into `public/lab.js` pointed at an old line since 0.19.84.
+- **Smaller Bugs From the December Audit (`tests/burst_*.test.mjs`):** 320 fixes in the page data, the Worker, the Wasm crates and the views. Among them: a missing figure shows a dash and not a zero; only a run that was checked says so; 95th and 99th percentiles round their rank up, as the median does; the 2D graph picks the nearest module under the pointer.
+- **Sync Job (`.github/workflows/ci.yml`):** it stops when the live `history.json` can't be fetched, instead of publishing a shorter list.
+- **Worker (`src/worker.ts`):** it refuses an empty list of dossiers, unknown telemetry fields, and a changed text for a stored lab dispatch. A file that is missing at an exact commit gives 404 instead of another version.
 
 ## [0.19.85] - 2026-12-27
 

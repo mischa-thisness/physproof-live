@@ -28,7 +28,7 @@ LOCK_PATH = ROOT / "chronicle" / "reading-lock.json"
 SCHEMA = "physproof-reading-lock-v1"
 USER_AGENT = "reading-lock/1.0"
 BATCH = 8
-FIELDS = "DOI,title,author,issued,container-title,update-to"
+RETRACTED_TITLE_RE = re.compile(r"\W*(?:(?:retracted|withdrawn)(?: article| paper| chapter)?\s*[:\]]|retraction(?: note)?(?: to)?\s*:)", re.I)
 
 
 def canonical(reading_id: str) -> str:
@@ -45,10 +45,11 @@ def readings(dossier_dir: Path) -> dict[str, list[tuple[str, str]]]:
     return named
 
 
-def _letters(text: str) -> str:
+def _words(text: str) -> str:
+    """The words of a text in plain small letters, with one space between them."""
     text = text.replace("ß", "ss").replace("ø", "o").replace("Ø", "O").replace("ł", "l").replace("Ł", "L").replace("đ", "d")
     plain = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
-    return re.sub(r"[^a-z]", "", plain.lower())
+    return re.sub(r"[^a-z]+", " ", plain.lower()).strip()
 
 
 def reading_problem(citation: str, paper: dict[str, Any] | None) -> str | None:
@@ -60,8 +61,12 @@ def reading_problem(citation: str, paper: dict[str, Any] | None) -> str | None:
     first = (paper.get("authors") or [""])[0]
     # Crossref shortens "von" to "v." and has lost some letters, which it writes as U+FFFD.
     family = (first.split(",")[0] if "," in first else first.split(" ")[-1]).split(" ")[-1]
-    surname = "[a-z]{1,2}".join(map(_letters, family.split("\ufffd")))
-    if first and "ollaboration" not in first + citation and not re.search(surname, _letters(citation)):
+    surname = "[a-z]{1,2}".join(_words(part).replace(" ", " ?") for part in family.split("\ufffd"))
+    if re.search("[a-z]", _words(family)):
+        named = re.search(rf"\b{surname}\b", _words(citation))
+    else:
+        named = family.casefold() in citation.casefold()
+    if first and "ollaboration" not in first + citation and not named:
         return f"is by {first}"
     years = [int(y) for y in re.findall(r"\b(1[6-9]\d\d|20\d\d)\b", citation)]
     year = paper.get("year")
@@ -93,7 +98,7 @@ def fetch_dois(ids: list[str]) -> dict[str, dict[str, Any]]:
     found: dict[str, dict[str, Any]] = {}
     for at in range(0, len(ids), BATCH):
         wanted = ",".join("doi:" + urllib.parse.quote(i[4:], safe="/") for i in ids[at : at + BATCH])
-        body = _get(f"https://api.crossref.org/works?rows=40&filter={wanted}&select={FIELDS}")
+        body = _get(f"https://api.crossref.org/works?rows=40&filter={wanted}")
         for work in json.loads(body)["message"]["items"] if body else []:
             found["doi:" + work["DOI"].lower()] = paper_from_crossref(work)
         print(f"[reading-lock] {min(at + BATCH, len(ids))}/{len(ids)} DOIs asked", flush=True)
@@ -103,13 +108,14 @@ def fetch_dois(ids: list[str]) -> dict[str, dict[str, Any]]:
 
 def paper_from_crossref(work: dict[str, Any]) -> dict[str, Any]:
     title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (work.get("title") or [""])[0])).strip()
-    updates = [str(u.get("type") or "").lower() for u in work.get("update-to") or []]
+    # A retracted paper has the notice in `updated-by`. The notice itself has the paper in `update-to`.
+    updates = [str(u.get("type") or "").lower() for key in ("updated-by", "update-to") for u in work.get(key) or []]
     return {
         "title": title,
         "authors": [name for name in map(_person, (work.get("author") or [])[:8]) if name],
         "year": ((work.get("issued") or {}).get("date-parts") or [[None]])[0][0],
         "container": (work.get("container-title") or [""])[0],
-        "retracted": title.lower().startswith(("retracted:", "retraction:")) or any("retract" in u for u in updates),
+        "retracted": bool(RETRACTED_TITLE_RE.match(title)) or any("retract" in u or "withdraw" in u for u in updates),
         "provider": "crossref",
     }
 

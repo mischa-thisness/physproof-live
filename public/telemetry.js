@@ -35,9 +35,9 @@ function parseFallbackUA(ua) {
   else if (/Firefox\/([\d.]+)/.test(ua)) { browser = 'Firefox'; browserVersion = RegExp.$1; engine = 'Gecko'; }
   else if (/Version\/([\d.]+).*Safari/.test(ua)) { browser = 'Safari'; browserVersion = RegExp.$1; engine = 'WebKit'; }
   if (/Windows NT/.test(ua)) os = 'Windows';
+  else if (/iPhone|iPad/.test(ua)) os = 'iOS'; // before macOS: an iPhone says "like Mac OS X"
   else if (/Mac OS X/.test(ua)) os = 'macOS';
   else if (/Android/.test(ua)) os = 'Android';
-  else if (/iPhone|iPad/.test(ua)) os = 'iOS';
   else if (/Linux/.test(ua)) os = 'Linux';
   return { browser, browserVersion, engine, os };
 }
@@ -320,6 +320,7 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMet
   let bootSent = false;
   let interactionCount = 0;
   const topInteractions = new Map(); // bounded to top-50 slowest interactionIds -> max duration
+  const countedInteractions = new Set(); // the last 200 ids: one interaction sends several events, but counts once
 
   function recordInteraction(id, dur) {
     const prev = topInteractions.get(id);
@@ -327,7 +328,11 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMet
       if (dur <= prev) return;
       topInteractions.set(id, dur);
     } else {
-      interactionCount += 1;
+      if (!countedInteractions.has(id)) {
+        interactionCount += 1;
+        countedInteractions.add(id);
+        if (countedInteractions.size > 200) countedInteractions.delete(countedInteractions.values().next().value);
+      }
       if (topInteractions.size < 50) {
         topInteractions.set(id, dur);
       } else {
@@ -553,17 +558,18 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMet
         const cur = typeof getCurMeta === 'function' ? getCurMeta() : null;
         if (cur && !metaStatsChanged(cur, fresh)) return;
         const binChg = Boolean(fresh.bin_sha256 && cur?.bin_sha256 && fresh.bin_sha256 !== cur.bin_sha256);
-        onCorpusMeta(fresh, null);
-        if (binChg) {
-          fetch(`/physproof.bin?v=${encodeURIComponent(fresh.bin_sha256)}`, { mode: 'cors', credentials: 'same-origin' })
-            .then((br) => (br.ok ? br.arrayBuffer() : null))
-            .then((buf) => {
-              if (!buf) return;
-              const nowCur = typeof getCurMeta === 'function' ? getCurMeta() : fresh;
-              if (nowCur?.bin_sha256 === fresh.bin_sha256) onCorpusMeta(fresh, buf);
-            })
-            .catch(() => {});
+        if (!binChg) {
+          onCorpusMeta(fresh, null);
+          return;
         }
+        // The new header is shown only with its rows. If they do not arrive, forget the ETag, so the next poll tries again.
+        return fetch(`/physproof.bin?v=${encodeURIComponent(fresh.bin_sha256)}`, { mode: 'cors', credentials: 'same-origin' })
+          .then((br) => (br.ok ? br.arrayBuffer() : null))
+          .catch(() => null)
+          .then((buf) => {
+            if (buf) onCorpusMeta(fresh, buf);
+            else lastMetaEtag = '';
+          });
       })
       .catch(() => {})
       .finally(() => {
@@ -581,7 +587,7 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMet
   // 36s cadence guarantees 2nd idle tick crosses >=70s (72s) while staying inside 90s ACTIVE_TTL_MS;
   // poll /?log=status & conditional /meta.json (0-byte 304 when unchanged) every 2nd tick (72s).
   let hbTick = 0;
-  const hbTimer = setInterval(() => {
+  const onHbTick = () => {
     if (document.visibilityState === 'visible') {
       hbTick += 1;
       flushVitalsOrKeepalive(false);
@@ -590,7 +596,8 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMet
         pollCorpusMeta();
       }
     }
-  }, 36000);
+  };
+  let hbTimer = setInterval(onHbTick, 36000);
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
@@ -626,5 +633,16 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMet
       },
       true
     );
+  });
+
+  // 6. Back/Forward can restore this page with its timer stopped by pagehide: start it again and report back at once.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    clearInterval(hbTimer);
+    hbTimer = setInterval(onHbTick, 36000);
+    lastSentTs = 0;
+    flushVitalsOrKeepalive(false);
+    pollLiveStatus();
+    pollCorpusMeta();
   });
 }

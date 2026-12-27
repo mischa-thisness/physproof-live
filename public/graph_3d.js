@@ -207,6 +207,7 @@ export class BoundedDirector {
         this.activeTarget.x = ac.x;
         this.activeTarget.y = ac.y;
         this.activeTarget.z = ac.z;
+        this.activeTarget.weight = curW;
       } else {
         this.activeTarget.weight *= decay;
         curW = this.activeTarget.weight;
@@ -417,6 +418,7 @@ export class LiveChoreographyState {
       x: Math.cos(r.ang) * 1.30,
       y: Math.sin(r.ang) * 1.30,
       z: 0.24,
+      active: false,
       activeModules: [],
       lastEventTs: 0,
     }));
@@ -633,7 +635,9 @@ export class LiveChoreographyState {
     const eta = computeLandauerEfficiency(cuBurnPerMod);
     const gamma = computeSynchrotronGamma(acc || rig.label, cpuPct, gpuPct);
 
-    rig.active = build.status === 'running' || (nowMs - (Number(build.updated_at) || nowMs)) < 15 * 60 * 1000;
+    // updated_at is wall-clock epoch ms, while nowMs is performance.now()
+    const wallMs = Date.now();
+    rig.active = build.status === 'running' || (wallMs - (Number(build.updated_at) || wallMs)) < 15 * 60 * 1000;
     rig.lastSeenMs = nowMs;
     rig.accelerator = acc || rig.label;
     rig.label = pool ? `Colab ${pool}${acc && !acc.toLowerCase().includes(pool.toLowerCase()) ? ` · ${acc.slice(0, 12)}` : ''}` : (acc.slice(0, 16) || rig.label);
@@ -656,9 +660,13 @@ export class LiveChoreographyState {
     for (const st of this.roomStations) {
       const r = roomsObj[st.id];
       if (!r || typeof r !== 'object') continue;
-      const mods = Array.isArray(r.active_modules) ? r.active_modules : [];
+      // Only #main and #lab list active_modules; every room reports its session in status
+      const mods = Array.isArray(r.active_modules)
+        ? r.active_modules
+        : (r.status?.active && r.status.active_module ? [r.status.active_module] : []);
       st.activeModules = mods.slice(0, 16).map((m) => (typeof m === 'string' ? m : (m?.module || m?.name || '')));
-      if (mods.length > 0 || r.active) st.lastEventTs = nowMs;
+      st.active = mods.length > 0 || Boolean(r.active || r.status?.active);
+      if (st.active) st.lastEventTs = nowMs;
     }
   }
 
@@ -792,7 +800,6 @@ function evalNode12Lens(i, ctx, vs, avramiFrac = 0) {
   const ep1 = ctx.epistF32[i * 4 + 1];
   const ep2 = ctx.epistF32[i * 4 + 2];
   const mt0 = ctx.metricsF32[i * 4];
-  const mt1 = ctx.metricsF32[i * 4 + 1];
   const mt2 = ctx.metricsF32[i * 4 + 2];
   const mt3 = ctx.metricsF32[i * 4 + 3];
   const em0 = ctx.extMetaF32[i * 4];
@@ -839,11 +846,12 @@ function evalNode12Lens(i, ctx, vs, avramiFrac = 0) {
     else if (isSiCone) { col = [0.18, 0.86, 0.62]; rMult = 1.12; alpha = 0.94; }
     else { col = [0.16, 0.22, 0.30]; rMult = 0.78; alpha = 0.12; }
   } else if (lens === 4) {
-    const m = clamp(mt0 * 0.65 + mt1 * 0.35, 0, 1);
-    if (m < 0.28) col = mix3([0.18, 0.26, 0.40], [0.14, 0.64, 0.68], m / 0.28);
-    else if (m < 0.62) col = mix3([0.14, 0.64, 0.68], [0.24, 0.86, 0.98], (m - 0.28) / 0.34);
-    else if (m < 0.84) col = mix3([0.24, 0.86, 0.98], [0.99, 0.78, 0.22], (m - 0.62) / 0.22);
-    else col = mix3([0.99, 0.78, 0.22], [0.98, 0.46, 0.86], (m - 0.84) / 0.16);
+    const m = clamp(mt0, 0, 1);
+    const [e0, e1, e2] = ctx.massEdges; // 300, 1k and 3k lines
+    if (m < e0) col = mix3([0.18, 0.26, 0.40], [0.14, 0.64, 0.68], m / e0);
+    else if (m < e1) col = mix3([0.14, 0.64, 0.68], [0.24, 0.86, 0.98], (m - e0) / (e1 - e0));
+    else if (m < e2) col = mix3([0.24, 0.86, 0.98], [0.99, 0.78, 0.22], (m - e1) / (e2 - e1));
+    else col = mix3([0.99, 0.78, 0.22], [0.98, 0.46, 0.86], (m - e2) / Math.max(0.001, 1 - e2));
     rMult = 0.92 + m * 0.38;
   } else if (lens === 5) {
     if (mt2 > 5.5) { col = [0.38, 0.45, 0.56]; alpha = 0.66; }
@@ -1128,6 +1136,7 @@ export async function createGraph3DEngine(ctx) {
   let nodesDirty = true;
   let trunksDirty = true;
   let capsDirty = true;
+  let waveEdgesPacked = false;
   let gpuErrors = [];
   let backend = 'none';
   let froxelDim = 64;
@@ -1331,6 +1340,11 @@ export async function createGraph3DEngine(ctx) {
         bgNoTex,
       };
       backend = 'WebGPU 3D α';
+      device.lost?.then?.((info) => {
+        if (destroyed) return;
+        console.warn('[graph_3d] WebGPU device lost:', info?.message || info?.reason || 'unknown');
+        ctx.onDeviceLost?.();
+      });
       return true;
     } catch (e) {
       try { createdDevice?.destroy(); } catch (_) {}
@@ -1450,8 +1464,9 @@ export async function createGraph3DEngine(ctx) {
     }
   }
 
-  if (!(await initWebGPU())) {
-    initWebGL2();
+  if (!(await initWebGPU()) && !initWebGL2()) {
+    for (const el of [canvas3d, hudCanvas, footnoteEl, verbatimEl, disambigEl, ambientHudEl]) el.remove();
+    throw new Error('neither WebGPU nor WebGL2 is available');
   }
 
   // Pack Node3D GPU records
@@ -1634,6 +1649,7 @@ export async function createGraph3DEngine(ctx) {
     }
 
     capsDirty = false;
+    waveEdgesPacked = seenWaveNodes.size > 0;
     if (gpu && activeCapCount > 0) {
       gpu.device.queue.writeBuffer(gpu.capBuf, 0, capsuleData, 0, activeCapCount * 16);
     }
@@ -1752,7 +1768,7 @@ export async function createGraph3DEngine(ctx) {
     }
     for (let i = 0; i < choreo.roomStations.length; i++) {
       const st = choreo.roomStations[i];
-      const hasAct = st.activeModules.length > 0 && (nowMs - st.lastEventTs) < 5 * 60 * 1000;
+      const hasAct = st.active && (nowMs - st.lastEventTs) < 5 * 60 * 1000;
       pushRing(st.x, st.y, st.z, hasAct ? 0.068 : 0.048, st.rgb, hasAct ? 0.85 : 0.30, 1.5, timeS * 1.1 + i, 1, hasAct ? 0.0042 : 0.0024);
       // Orbiting file/crate sub-satellites around active sibling-repo room stations
       for (let m = 0; m < Math.min(st.activeModules.length, 10); m++) {
@@ -1814,7 +1830,8 @@ export async function createGraph3DEngine(ctx) {
   }
 
   function resize() {
-    const rect = stageEl.getBoundingClientRect();
+    // The canvas, not the stage: beside a docked legend it is narrower than the stage.
+    const rect = (canvas3d.clientWidth ? canvas3d : stageEl).getBoundingClientRect();
     const cssW = Math.max(1, Math.round(rect.width));
     const cssH = Math.max(1, Math.round(rect.height));
     const isMob = cssW <= 767;
@@ -2028,16 +2045,17 @@ export async function createGraph3DEngine(ctx) {
 
     const vs = ctx.getViewState();
     const posSrc = zModeAnim ? interpPos3d : getPos3dView();
-    const is4K = cssW >= 2400;
-    const fontScale = ambientMode && is4K ? 1.55 : ambientMode ? 1.2 : 1.0;
+    // The wall view enlarges the token itself, so the labels follow without a factor of their own.
+    const fsPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs-s')) || 12;
+    const fontScale = fsPx / 12;
 
-    const drawLabelHalo = (text, x, y, fontPx, col, bg = null, border = null) => {
-      hud2d.font = `600 ${Math.round(fontPx * fontScale)}px 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace`;
+    const drawLabelHalo = (text, x, y, col, bg = null, border = null) => {
+      hud2d.font = `500 ${fsPx}px 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace`;
       hud2d.textAlign = 'center';
       hud2d.textBaseline = 'middle';
       const tw = hud2d.measureText(text).width;
       const padX = 7 * fontScale;
-      const bh = (fontPx + 7) * fontScale;
+      const bh = fsPx * 1.6;
       const bw = tw + padX * 2;
       if (bg) {
         hud2d.fillStyle = bg;
@@ -2060,7 +2078,7 @@ export async function createGraph3DEngine(ctx) {
     // 1. LEAN 4 · CIC_0 bedrock sun anchor
     const cPt = projectPoint(vp, 0, 0, 0, cssW, cssH);
     if (cPt && cPt[0] > 20 && cPt[0] < cssW - 20 && cPt[1] > 20 && cPt[1] < cssH - 20) {
-      drawLabelHalo('LEAN 4 · CIC₀', cPt[0], cPt[1], 10, 'rgba(236, 224, 196, 0.92)');
+      drawLabelHalo('LEAN 4 · CIC₀', cPt[0], cPt[1], 'rgba(236, 224, 196, 0.92)');
     }
 
     // 2. Macro domain rim labels (hide clutter in tiny viewports or when cone focused)
@@ -2078,7 +2096,7 @@ export async function createGraph3DEngine(ctx) {
         }
         if (clash) continue;
         placed.push(sp);
-        drawLabelHalo(sec.name, sp[0], sp[1], 10.5, vs.selectedId >= 0 ? 'rgba(186,204,224,0.42)' : 'rgba(226,236,248,0.86)');
+        drawLabelHalo(sec.name, sp[0], sp[1], vs.selectedId >= 0 ? 'rgba(186,204,224,0.42)' : 'rgba(226,236,248,0.86)');
       }
     }
 
@@ -2094,19 +2112,19 @@ export async function createGraph3DEngine(ctx) {
       const cuStr = rig.cuPerHr > 0 ? ` · ${rig.cuPerHr.toFixed(1)} CU/h` : '';
       const txt = `◎ ${rig.label} · ${pctStr}${cuStr} · η=${Math.round(rig.eta * 100)}%`;
       const hexCol = `rgb(${Math.round(rig.rgb[0] * 255)},${Math.round(rig.rgb[1] * 255)},${Math.round(rig.rgb[2] * 255)})`;
-      const box = drawLabelHalo(txt, rp[0], rp[1] - 12, 9.5, hexCol, 'rgba(2,6,14,0.84)', hexCol);
+      const box = drawLabelHalo(txt, rp[0], rp[1] - 12, hexCol, 'rgba(2,6,14,0.84)', hexCol);
       hudClickTargets.push({ ...box, kind: 'rig', payload: rig });
     }
 
     // 4. Sibling-Repo Room Orbital Station badges (show active rooms or in wide desktop view)
     for (let i = 0; i < choreo.roomStations.length; i++) {
       const st = choreo.roomStations[i];
-      const hasAct = st.activeModules.length > 0;
+      const hasAct = st.active;
       if (!hasAct && cssW < 960) continue;
       const sp = projectPoint(vp, st.x, st.y, st.z * zMorph, cssW, cssH);
       if (!sp || sp[0] < 48 || sp[0] > cssW - 48 || sp[1] < 36 || sp[1] > cssH - 80) continue;
-      const lbl = hasAct ? `${st.label} (${st.activeModules.length})` : st.label;
-      drawLabelHalo(lbl, sp[0], sp[1] - 10, 9, hasAct ? '#e2f8ff' : 'rgba(148,163,184,0.56)');
+      const lbl = st.activeModules.length > 0 ? `${st.label} (${st.activeModules.length})` : st.label;
+      drawLabelHalo(lbl, sp[0], sp[1] - 10, hasAct ? '#e2f8ff' : 'rgba(148,163,184,0.56)');
     }
 
     // 5. Clickable Dispatch Monuments & Fault Beacons
@@ -2118,7 +2136,7 @@ export async function createGraph3DEngine(ctx) {
       const isF = m.kind === 'fail';
       const txt = `${isF ? '✖ ' : '✦ '}${m.title.slice(0, 34)}`;
       const box = drawLabelHalo(
-        txt, mp[0], mp[1] - 16, 10,
+        txt, mp[0], mp[1] - 16,
         isF ? '#fecaca' : '#fef08a',
         isF ? 'rgba(28, 4, 8, 0.90)' : 'rgba(6, 14, 24, 0.90)',
         isF ? 'rgba(248, 113, 113, 0.78)' : 'rgba(250, 204, 21, 0.72)'
@@ -2140,7 +2158,6 @@ export async function createGraph3DEngine(ctx) {
           `${shortN}  [L${ctx.layerDepth[focusId]}${axStr}${eTier}]`,
           clamp(fp[0], 110, cssW - 110),
           clamp(fp[1] - 24, 28, cssH - 72),
-          11,
           '#ffffff',
           'rgba(2, 6, 12, 0.90)',
           'rgba(56, 189, 248, 0.78)'
@@ -2210,6 +2227,8 @@ export async function createGraph3DEngine(ctx) {
   let moved = false;
   let lastX = 0;
   let lastY = 0;
+  let downX = 0;
+  let downY = 0;
   let lastPinchDist = 0;
 
   ambExitBtn.addEventListener('click', () => setAmbientMode(false), { signal: cSig });
@@ -2225,8 +2244,8 @@ export async function createGraph3DEngine(ctx) {
       dragMode = (e.button === 2 || e.button === 1 || e.shiftKey) ? 'pan' : 'orbit';
       canvas3d.classList.add('is-dragging');
       moved = false;
-      lastX = e.clientX;
-      lastY = e.clientY;
+      lastX = downX = e.clientX;
+      lastY = downY = e.clientY;
       lastPinchDist = 0;
     } else if (ptrs.size === 2) {
       moved = true;
@@ -2257,7 +2276,7 @@ export async function createGraph3DEngine(ctx) {
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
       const slop = e.pointerType === 'touch' ? 6 : 2;
-      if (Math.abs(dx) + Math.abs(dy) > slop) {
+      if (moved || Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > slop) {
         moved = true;
         director.notifyManualInput(performance.now());
       }
@@ -2501,9 +2520,9 @@ export async function createGraph3DEngine(ctx) {
     // Re-pack nodes when dirty or Avrami crystallization is active
     if (nodesDirty || choreo.avramiByNode.size > 0) packNodes3D(ts);
     if (trunksDirty) uploadTrunks();
-    // Re-pack capsules when dirty or active compute synchrotron rigs are firing moving beams
+    // Re-pack capsules when dirty, while wave edges still have to expire, or while active rigs fire moving beams
     const hasSynchBeams = choreo.synchrotrons.some((r) => r.active && r.targetNodeIds.length > 0);
-    if (capsDirty || hasSynchBeams || choreo.waveEnergy > 0.05) packCapsules3D(ts);
+    if (capsDirty || hasSynchBeams || waveEdgesPacked || choreo.waveEnergy > 0.05) packCapsules3D(ts);
     packDynamicLiveBuffers(ts);
 
     const { w, h, cssW, cssH, dpr, isMob } = resize();
@@ -2523,7 +2542,7 @@ export async function createGraph3DEngine(ctx) {
     if (gpu) {
       ensureGpuTargets(w, h);
       const { eye, right, up, vp } = computeCameraMatrices(aspect, false);
-      const specK = isMob ? 6 : (w >= 2560 ? 24 : 14);
+      const specK = Math.min(activeEmitterCount, isMob ? 6 : (w >= 2560 ? 24 : 14));
       uniF32.set(vp, 0);
       uniF32[16] = eye[0]; uniF32[17] = eye[1]; uniF32[18] = eye[2]; uniF32[19] = aspect;
       uniF32[20] = right[0]; uniF32[21] = right[1]; uniF32[22] = right[2]; uniF32[23] = zMorph;

@@ -28,7 +28,8 @@
   "literature": {
     "bib_keys": [
       "Bekenstein1981",
-      "Chen2019"
+      "Chen2019",
+      "Zurek2009"
     ],
     "lineage": {
       "origin": {
@@ -37,7 +38,7 @@
         "role": "Establishes universal regional entropy upper bound."
       },
       "direct_formalized_source": {
-        "bib_key": "Bekenstein1981",
+        "bib_key": "Zurek2009",
         "ref": "Nat. Phys. 5, 181-188 (2009)",
         "role": "Defines redundancy R_delta from minimum sufficient environment fractions f_delta."
       },

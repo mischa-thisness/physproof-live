@@ -35,11 +35,52 @@ async function gunzipBytes(gzBuf) {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
+const NAME_SCAN_MAX = 48 * 1048576; // larger files are the heavy ones, which need the memory themselves
+
+/**
+ * The names of a file's declarations, in the order in which the kernel checks them, so a count can be shown as a constant.
+ * Returns a function from position to name.
+ */
+export function declarationNames(bytes) {
+  const lineAt = (from) => {
+    const end = bytes.indexOf(10, from);
+    return JSON.parse(new TextDecoder().decode(bytes.subarray(from, end < 0 ? bytes.length : end)));
+  };
+  const nameAt = new Map(); // number of a name -> start of its line
+  const order = [];
+  for (let at = 0; at >= 0 && at < bytes.length; ) {
+    const [a, b, c, d] = [bytes[at + 2], bytes[at + 3], bytes[at + 4], bytes[at + 5]];
+    if (a === 105 && b === 110 && c === 34) {
+      // {"in":123,
+      let n = 0;
+      for (let i = at + 6; bytes[i] >= 48 && bytes[i] <= 57; i++) n = n * 10 + bytes[i] - 48;
+      nameAt.set(n, at);
+    } else if ((a === 116 && b === 104) || (a === 100 && b === 101) || (a === 97 && b === 120) || (a === 111 && b === 112) || (a === 113 && b === 117) || (a === 105 && b === 110 && c === 100 && d === 117)) {
+      // thm, def, axiom, opaque, quot, inductive
+      const [kind, value] = Object.entries(lineAt(at))[0];
+      if (kind === 'inductive') for (const part of [value.types, value.ctors, value.recs]) order.push(...part.map((x) => x.name));
+      else order.push(value.name);
+    }
+    const end = bytes.indexOf(10, at);
+    at = end < 0 ? -1 : end + 1;
+  }
+  const full = (n) => {
+    const parts = [];
+    while (n && nameAt.has(n)) {
+      const { str, num } = lineAt(nameAt.get(n));
+      parts.unshift(str ? str.str : num.i);
+      n = (str || num).pre;
+    }
+    return parts.join('.');
+  };
+  return { total: order.length, at: (i) => full(order[i]) };
+}
+
 // Serialize verification jobs so concurrent clicks never allocate two ~1 GiB nanoda_lib memories at once
 let verifyQueue = Promise.resolve();
 
 async function runVerifyJob(ev) {
-  const { id, url, targetDecl, rawBytes: directRawBytes } = ev.data || {};
+  const { id, url, targetDecl, rawBytes: directRawBytes, names: wantNames } = ev.data || {};
   const tStart = performance.now();
   try {
     self.postMessage({ id, type: 'stage', stage: 'fetching_wasm_and_proof' });
@@ -83,14 +124,22 @@ async function runVerifyJob(ev) {
       decompressMs: +(tDecomp - tFetch).toFixed(1),
     });
 
+    let names = null;
+    if (wantNames && rawBytes.byteLength <= NAME_SCAN_MAX) {
+      try { names = declarationNames(rawBytes); } catch (_) {} // the names are only shown, the check goes on without them
+    }
+
     let lastTick = 0;
+    let tCheck0 = 0;
     const instance = await WebAssembly.instantiate(mod, {
       env: {
         on_progress(checked, total) {
           const now = performance.now();
           if (checked === total || now - lastTick >= 40) {
             lastTick = now;
-            self.postMessage({ id, type: 'progress', checked, total });
+            // The kernel counts only every 32nd declaration. Without the same total the names would be the wrong ones.
+            const name = names?.total === total ? names.at(checked - 1) : undefined;
+            self.postMessage({ id, type: 'progress', checked, total, ms: now - tCheck0, name });
           }
         },
       },
@@ -111,7 +160,7 @@ async function runVerifyJob(ev) {
       new Uint8Array(memory.buffer, tgtPtr, targetBytes.byteLength).set(targetBytes);
     }
 
-    const tCheck0 = performance.now();
+    tCheck0 = performance.now();
     const packed = verify_ndjson(dataPtr, rawBytes.byteLength, tgtPtr, targetBytes.byteLength);
     const tCheck1 = performance.now();
 
@@ -150,6 +199,6 @@ async function runVerifyJob(ev) {
   }
 }
 
-self.onmessage = (ev) => {
+if (typeof self !== 'undefined') self.onmessage = (ev) => {
   verifyQueue = verifyQueue.then(() => runVerifyJob(ev));
 };

@@ -437,30 +437,35 @@ export async function runEngineAttest(options = {}) {
     ...signedItems.filter((item) => item.kind === 0),
   ];
 
-  for (const item of publishOrder) {
-    const res = await fetchImpl(`${baseUrl}/`, {
-      method: 'PUT',
-      headers: {
-        Authorization: `Bearer ${syncToken}`,
-        'X-PhysProof-File': item.targetFile,
-        'X-PhysProof-Sha': targetSha,
-        'X-PhysProof-Ed25519-Sig': item.sigHex,
-        'User-Agent': 'physproof-engine-attest/1.0',
-      },
-      body: item.payload,
-    });
-    const bodyText = await res.text();
-    if (!res.ok) {
-      throw new Error(`Worker PUT ${item.targetFile} failed (${res.status}): ${bodyText}`);
+  let title = 'Air-Gapped Ed25519 Attestation Receipt (publish stopped before the end)';
+  try {
+    for (const item of publishOrder) {
+      const res = await fetchImpl(`${baseUrl}/`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${syncToken}`,
+          'X-PhysProof-File': item.targetFile,
+          'X-PhysProof-Sha': targetSha,
+          'X-PhysProof-Ed25519-Sig': item.sigHex,
+          'User-Agent': 'physproof-engine-attest/1.0',
+        },
+        body: item.payload,
+      });
+      const bodyText = await res.text();
+      if (!res.ok) {
+        throw new Error(`Worker PUT ${item.targetFile} failed (${res.status}): ${bodyText}`);
+      }
+      item.entry.r2_published = true;
+      log(`Published Ed25519-attested ${item.targetFile} (from ${item.relativePath}): ${bodyText}`);
     }
-    item.entry.r2_published = true;
-    log(`Published Ed25519-attested ${item.targetFile} (from ${item.relativePath}): ${bodyText}`);
+    receipt.r2_published = true;
+    title = 'Air-Gapped Ed25519 Live Attestation Receipt';
+  } finally {
+    // Also after a failed PUT: the artifacts before it are live, and `r2_published` of each entry says which.
+    fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
+    writeStepSummary(githubStepSummaryPath, title, receipt);
+    writeGitHubOutput(githubOutputPath, { receiptWritten: true, uploadPaths });
   }
-
-  receipt.r2_published = true;
-  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`);
-  writeStepSummary(githubStepSummaryPath, 'Air-Gapped Ed25519 Live Attestation Receipt', receipt);
-  writeGitHubOutput(githubOutputPath, { receiptWritten: true, uploadPaths });
   return { status: 'published', receipt, uploadPaths };
 }
 

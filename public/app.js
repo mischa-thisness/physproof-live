@@ -43,7 +43,7 @@ const H_DEP = { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof dept
 const H_IO = { label: 'IN/OUT', sort: 3, num: true, tip: 'Imported-by count / direct import count' };
 const H_BLAST = { label: 'BLAST', sort: 6, num: true, tip: '100% pure, ~Nh hops from upstream debt, or ↓N downstream blast radius' };
 const H_STAT = { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm kernel verifier (·K)' };
-const H_AGER = { label: 'AGE·R', sort: 4, num: true, cls: 'hide-md', tip: 'Days since last commit · total git revisions' };
+const H_AGER = { label: 'AGE·R', sort: 4, num: true, tip: 'Days since last commit · total git revisions' };
 const H_TR = { label: 'TRACES', sort: 13, num: true, tip: 'Live trace events referencing this module' };
 const H_DESC = { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' };
 const TIP_TRUST = 'Trust surface: WASM, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE';
@@ -51,40 +51,28 @@ const TIP_SCOPE = 'Honest HeadlineScopeLedger grade (CLAUSES, COND, TOY, etc.)';
 const TIP_CHURN = 'Git commit count touching this module';
 const TIP_FLAGS = 'Permanent PP-XXXX pillar, Scoped ledger entry, or Formalization GAP';
 
+// One entry per header cell: module, description, then cells s1..s7, and s8..s13 in the wide preset.
+const H_TRUST = { label: 'TRUST', sort: 5, tip: TIP_TRUST }, H_SCOPE = { label: 'SCOPE', sort: -1, tip: TIP_SCOPE };
+const H_FLAGS = { label: 'FLAGS', sort: 11, tip: TIP_FLAGS }, H_CHURN = { label: 'CHURN', sort: 10, num: true, tip: TIP_CHURN };
+const H_WALL = { label: 'WALL', sort: 12, num: true, tip: 'Module wall-clock compile duration (from Lake Built (Ns) or profiler)' };
 const PRESET_HEADERS = {
   wide: [
-    H_MOD, H_LOC, H_THMD, H_THMP, H_DEP, H_IO, H_BLAST, H_STAT,
-    { label: 'TRUST', sort: 5, cls: 'c-w', tip: TIP_TRUST },
-    { label: 'SCOPE', sort: 11, cls: 'c-w', tip: TIP_SCOPE },
-    { label: 'CHURN', sort: 10, num: true, cls: 'c-w', tip: TIP_CHURN },
-    { label: 'FLAGS', sort: 11, cls: 'c-w', tip: TIP_FLAGS },
-    { label: 'AGE', sort: 4, num: true, cls: 'c-w', tip: 'Days since last Git commit touching this module' },
-    { label: 'LIVE', sort: 13, num: true, cls: 'c-w', tip: 'Live trace touches or latest Google Colab build duration' },
-    H_DESC,
+    H_MOD, H_DESC, H_STAT, H_BLAST, H_DEP, H_THMD, H_LOC, H_IO, H_CHURN, H_THMP, H_TRUST, H_SCOPE, H_FLAGS,
+    { label: 'AGE', sort: 4, num: true, tip: 'Days since last Git commit touching this module' },
+    { label: 'LIVE', sort: 13, num: true, tip: 'Live trace touches or latest Google Colab build duration' },
   ],
-  core: [H_MOD, H_LOC, H_THMD, H_DEP, H_IO, H_BLAST, H_STAT, H_AGER, H_DESC],
-  audit: [
-    H_MOD, H_THMP, H_DEP, H_BLAST,
-    { label: 'TRUST', sort: 5, tip: TIP_TRUST },
-    { label: 'SCOPE', sort: 11, tip: TIP_SCOPE },
-    { label: 'CHURN', sort: 10, num: true, tip: TIP_CHURN },
-    { label: 'FLAGS', sort: 11, cls: 'hide-md', tip: TIP_FLAGS },
-    H_DESC,
-  ],
+  core: [H_MOD, H_DESC, H_STAT, H_BLAST, H_DEP, H_THMD, H_LOC, H_IO, H_AGER],
+  audit: [H_MOD, H_DESC, H_TRUST, H_SCOPE, H_FLAGS, H_BLAST, H_DEP, H_THMP, H_CHURN],
   live: [
-    H_MOD, H_TR,
-    { label: 'BUILD', sort: 13, tip: 'Latest Google Colab build status (BUILT ✓ / FAIL / WORKING / TRACED)' },
-    { label: 'WALL', sort: 12, num: true, tip: 'Module wall-clock compile duration (from Lake Built (Ns) or profiler)' },
-    { label: 'LAST', sort: 13, num: true, tip: 'Local time of most recent build or live trace touch' },
-    H_STAT, H_BLAST, H_AGER, H_DESC,
+    H_MOD, H_DESC, H_STAT, H_TR,
+    { label: 'BUILD', sort: 13, tip: 'Latest Google Colab build status (BUILT ✓ / FAIL / WORKING / TRACED)' }, H_WALL,
+    { label: 'LAST', sort: 13, num: true, tip: 'Local time of most recent build or live trace touch' }, H_BLAST, H_AGER,
   ],
   liveProfiled: [
-    H_MOD, H_TR,
-    { label: 'WALL', sort: 12, num: true, tip: 'Total wall-clock compile time on Colab' },
+    H_MOD, H_DESC, H_TR, H_WALL,
     { label: 'ELAB', sort: 12, num: true, tip: 'Lean 4 elaborator / tactic time (-Dprofiler=true)' },
     { label: 'KERNEL', sort: 12, num: true, tip: 'Lean 4 kernel typechecker time (-Dprofiler=true)' },
-    { label: 'HB', sort: 12, num: true, tip: 'Lean 4 heartbeats consumed (-Dprofiler=true)' },
-    H_BLAST, H_AGER, H_DESC,
+    { label: 'HB', sort: 12, num: true, tip: 'Lean 4 heartbeats consumed (-Dprofiler=true)' }, H_BLAST, H_AGER,
   ],
 };
 
@@ -133,7 +121,7 @@ function openPillars(tog = false) {
   (pilP ||= import(`./pillars_popover.js${new URL(import.meta.url).search}`).then((m) => (pilC = m.createPillarsPop({
     pop: el('pillars-pop'), btn: el('hud-cell-pillars'), assetUrl, ensureTagsManifestLoaded, ensureProofsManifestLoaded,
     filterIndexByModuleSet, applyAuditPreset, ensureKernelDrawer, getMeta: () => meta,
-  })))).then((c) => c?.open());
+  }))).catch((e) => { pilP = null; throw e; })).then((c) => c?.open());
 }
 
 let wasmInstance = null, wasmMemory = null, queryView = null, outU32 = null, activeIds = new Uint32Array(8192), rows = [], pathToRowId = new Map(), meta = null;
@@ -142,7 +130,7 @@ let colPreset = 'core', userColOverride = null, wideAuto = false, liveQueryOnly 
 let autoLiveCols = true;
 let sortMode = 13;
 let toolbarMod = null, toolbarCtl = null, toolbarP = null, soloVendorKey = '', vendorOnlyMode = false;
-const selectedVendors = new Set(CORE_VENDOR_KEYS), WIDE_INDEX_MIN_PX = 1480;
+const selectedVendors = new Set(CORE_VENDOR_KEYS), WIDE_INDEX_MIN_PX = 1720;
 let searchLatencyHist = [], coldBootMsLast = 0, wasmComputeMsLast = 0, sortDir = 0, openDossierId = -1;
 let lastSpacerCount = -1, lastKnownScrollTop = 0, engineVizScheduled = false, rowHeight = 28, scrollScheduled = false, currentMode = 'index';
 let graphController = null, graphMountPromise = null, riscvController = null, riscvMountPromise = null, socController = null, socMountPromise = null;
@@ -357,11 +345,12 @@ function openModuleDossierByPath(modPath) {
   else { setCustomModuleFilter(null); qInput.value = modPath; runSearch(true); }
 }
 
-function filterIndexByModuleSet(paths, label) {
-  reqFlags = forbidFlags = 0; scopeFilter = areaFilter = -1; liveOnlyFilter = false;
+function resetAllFilters(paths, label) {
+  reqFlags = forbidFlags = 0; scopeFilter = areaFilter = -1; liveOnlyFilter = vendorOnlyMode = false; soloVendorKey = '';
   areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(paths, label);
-  switchView('index'); syncFilterUi(); syncLiveConnections(); runSearch(true);
+  syncVendorUi(); syncFilterUi(); syncLiveConnections(); runSearch(true);
 }
+function filterIndexByModuleSet(paths, label) { switchView('index'); resetAllFilters(paths, label); }
 
 async function openGraphDelta(milestoneId, chronicleDoc = null) {
   switchView('graph'); await ensureGraphMounted();
@@ -407,7 +396,7 @@ async function openLeanViewer(modPath, opts = {}) {
       openModuleDossier, closeModuleDossier, getCurrentMode: () => currentMode,
       getModDossierEl: () => modDossierEl, getOpenDossierId: () => openDossierId,
       flyToGraphModule, ensureKernelDrawer, switchView, getProofMap: () => proofMap,
-    })));
+    }))).catch((e) => { leanViewerP = null; throw e; });
     await leanViewerP;
   }
   leanViewer?.open(modPath, opts);
@@ -427,7 +416,7 @@ const mkEl = (tag, cls, txt, tip) => {
   if (tip) n.title = tip;
   return n;
 };
-const CELL_CLS = ['c-num c-s1', 'c-num c-s2', 'c-num c-s3', 'c-num c-s4', 'c-blast c-s5', 'c-stat c-s6', 'c-num c-s7 hide-md', 'c-stat c-w c-s8', 'c-stat c-w c-s9', 'c-num c-w c-s10', 'c-stat c-w c-s11', 'c-num c-w c-s12', 'c-num c-w c-s13'];
+const CELL_CLS = Array.from({ length: 13 }, (_, i) => `c-num ${i > 6 ? 'c-w ' : ''}c-s${i + 1}`);
 const splitModPath = (p) => {
   const s = p.startsWith('PhysProof.') ? p.slice(10) : p, d = s.indexOf('.');
   return d > 0 ? [s.slice(0, d + 1), s.slice(d + 1)] : ['', s];
@@ -459,13 +448,13 @@ function initPool(minCount = 0) {
     const cs = CELL_CLS.map((c, ci) => {
       const n = mkEl('span', c);
       n.setAttribute('role', 'gridcell');
-      if (ci === 1 || ci === 4 || ci === 5 || ci === 6 || ci === 12) {
+      if (ci === 0 || ci === 2 || ci === 6 || ci === 12) {
         const i1 = svgEl('svg', { class: 'idx-ico', 'aria-hidden': 'true', hidden: '' }), u1 = svgEl('use');
         const i2 = svgEl('svg', { class: 'idx-ico idx-ico-t', 'aria-hidden': 'true', hidden: '' }), u2 = svgEl('use');
         i1.appendChild(u1); i2.appendChild(u2);
         const tx = mkEl('span', 'idx-tx'), sub = mkEl('span', 'idx-sub');
         sub.hidden = true;
-        if (ci === 4 || ci === 5 || ci === 6) {
+        if (ci === 0) {
           const sa = mkEl('span', 'st-a'), sb = mkEl('span', 'st-b st-pill st-ax'), bi = svgEl('svg', { class: 'idx-ico', 'aria-hidden': 'true' }), bu = svgEl('use', { href: '#ig-ax' }), bt = mkEl('span', 'idx-tx');
           bi.appendChild(bu); sb.append(bi, bt); sb.hidden = true;
           sa.append(i1, tx, sub, i2); n.append(sa, sb);
@@ -477,7 +466,7 @@ function initPool(minCount = 0) {
     });
     const sDesc = mkEl('span', 'c-desc'), sMobMeta = mkEl('span', 'c-mob-meta');
     sDesc.setAttribute('role', 'gridcell');
-    rowEl.append(sMod, ...cs, sDesc, sMobMeta);
+    rowEl.append(sMod, sDesc, ...cs, sMobMeta);
     const [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13] = cs;
     const slot = {
       el: rowEl, sLdot, sAg, sAgU, sPp, sSil, sVend, sPath, sArea, sLeaf, btnGraph, btnVer, btnSrc,
@@ -540,6 +529,13 @@ const setCell = (node, slot, idx, txt, cls, i1 = '', i2 = '', sub = '', b2 = '',
 const wallCls = (ms) => (ms >= 18e4 ? 'c-wall wh-4' : ms >= 9e4 ? 'c-wall wh-3' : ms >= 3e4 ? 'c-wall wh-2' : ms >= 1e4 ? 'c-wall wh-1' : ms > 0 ? 'c-wall wh-0' : '');
 const statSpec = (m, pr) => (pr ? ['#ig-kern', `${m.status} ·K`, 'st-pill st-kern', '', '', ''] : [m.statIco, m.statLbl, m.statDual ? 'is-dual' : m.statTone, m.statTrail, m.statSecLbl || '', m.statTip || '']);
 
+const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+// Many docstrings open by repeating the file name; the row already shows it.
+function shortDesc(desc, path) {
+  const cut = desc.indexOf(' — ');
+  return cut > 0 && squash(path).endsWith(squash(desc.slice(0, cut))) ? desc.slice(cut + 3) : desc;
+}
+
 function bindRowSlot(slot, modId) {
   const m = rowAt(modId);
   if (!m) return;
@@ -548,7 +544,8 @@ function bindRowSlot(slot, modId) {
   if (slot.pA !== pA) { slot.pA = pA; slot.sArea.textContent = pA; }
   if (slot.pL !== pL) { slot.pL = pL; slot.sLeaf.textContent = pL; }
   if (slot.hVend !== hV) { slot.sVend.hidden = hV; slot.hVend = hV; }
-  slot.sDesc.textContent = m.desc;
+  slot.sDesc.textContent = (m.descShort ??= shortDesc(m.desc, pL));
+  slot.sDesc.title = m.desc;
 
   const mTags = tagsByModPath.get(m.path);
   if (mTags && mTags.length) {
@@ -581,60 +578,57 @@ function bindRowSlot(slot, modId) {
 
   const isCompact = isCompactViewport();
   const [stIco, stLbl, stTone, stTr, stB2, stTip] = statSpec(m, pr);
-  if (colPreset === 'wide' && !isCompact) {
-    setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
-    setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
-    setCell(slot.s3, slot, 3, m.thmPctStr, 'c-num c-s3');
-    setCell(slot.s4, slot, 4, m.depthStr, 'c-num c-s4');
-    setCell(slot.s5, slot, 5, m.impStr, 'c-num c-s5');
-    setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
-    setCell(slot.s7, slot, 7, stLbl, `c-stat c-s7 ${stTone}`, stIco, stTr, '', stB2, stTip);
-    setCell(slot.s8, slot, 8, pr ? 'WASM' : m.trustStr, `c-stat c-w c-s8 ${pr ? 'c-pure' : m.trustClass}`);
-    setCell(slot.s9, slot, 9, m.scopeStr, `c-stat c-w c-s9 ${m.scopeClass}`);
-    setCell(slot.s10, slot, 10, m.churnStr, 'c-num c-w c-s10');
-    setCell(slot.s11, slot, 11, m.auditFlagsStr, `c-stat c-w c-s11 ${m.auditFlagsClass}`);
-    setCell(slot.s12, slot, 12, m.ageStr, `c-num c-w c-s12 c-age ${m.ageCls}`);
-    const [liIco, lt, lc] = !li ? ['', '—', ''] : li.status === 'working' ? ['#ig-work', li.traces ? `LIVE ${li.traces}` : 'LIVE', ' c-live'] : li.status === 'failed' ? ['#ig-fail', 'FAIL', ' c-ax'] : li.status === 'sorry' ? ['#ig-sorry', li.traces ? `${li.traces}` : 'SORRY', ' c-sorry'] : li.wallMs > 0 && li.traces ? ['#ig-built', `${li.traces} ${fmtMsCompact(li.wallMs)}`, isFresh ? ' c-live' : ' st-built'] : li.wallMs > 0 ? ['#ig-built', fmtMsCompact(li.wallMs), ' st-built'] : li.traces ? [isFresh ? '#ig-work' : '', `${li.traces}`, isFresh ? ' c-live' : ' st-traced'] : li.status === 'built' ? ['#ig-built', 'BUILT', ' st-built'] : isFresh ? ['#ig-work', 'LIVE', ' c-live'] : ['', 'TRACED', ' st-traced'];
-    setCell(slot.s13, slot, 13, lt, `c-num c-w c-s13 c-stat-r${lc}`, liIco);
+  const stat = (cls = `c-stat c-s1 ${stTone}`) => setCell(slot.s1, slot, 1, stLbl, cls, stIco, stTr, '', stB2, stTip);
+  const age = () => setCell(slot.s7, slot, 7, m.ageStr, `c-num c-s7 c-age ${m.ageCls} ${m.revCls}`, '', '', m.revSub);
+  const trust = (node, n, w = '') => setCell(node, slot, n, pr ? 'WASM' : m.trustStr, `c-stat ${w}c-s${n} ${pr ? 'c-pure' : m.trustClass}`);
+  const churn = () => setCell(slot.s7, slot, 7, m.churnStr, 'c-num c-s7');
+  if (!isCompact && (colPreset === 'wide' || colPreset === 'core')) {
+    stat();
+    setCell(slot.s2, slot, 2, m.blastStr, `c-blast c-s2 ${m.blastClass}`);
+    setCell(slot.s3, slot, 3, m.depthStr, 'c-num c-s3');
+    setCell(slot.s4, slot, 4, m.thmDeclStr, 'c-num c-s4');
+    setCell(slot.s5, slot, 5, m.locStr, 'c-num c-s5');
+    setCell(slot.s6, slot, 6, m.impStr, 'c-num c-s6');
+    if (colPreset === 'core') age();
+    else {
+      churn();
+      setCell(slot.s8, slot, 8, m.thmPctStr, 'c-num c-w c-s8');
+      trust(slot.s9, 9, 'c-w ');
+      setCell(slot.s10, slot, 10, m.scopeStr, `c-stat c-w c-s10 ${m.scopeClass}`);
+      setCell(slot.s11, slot, 11, m.auditFlagsStr, `c-stat c-w c-s11 ${m.auditFlagsClass}`);
+      setCell(slot.s12, slot, 12, m.ageStr, `c-num c-w c-s12 c-age ${m.ageCls}`);
+      const [liIco, lt, lc] = !li ? ['', '—', ''] : li.status === 'working' ? ['#ig-work', li.traces ? `LIVE ${li.traces}` : 'LIVE', ' c-live'] : li.status === 'failed' ? ['#ig-fail', 'FAIL', ' c-ax'] : li.status === 'sorry' ? ['#ig-sorry', li.traces ? `${li.traces}` : 'SORRY', ' c-sorry'] : li.wallMs > 0 && li.traces ? ['#ig-built', `${li.traces} ${fmtMsCompact(li.wallMs)}`, isFresh ? ' c-live' : ' st-built'] : li.wallMs > 0 ? ['#ig-built', fmtMsCompact(li.wallMs), ' st-built'] : li.traces ? [isFresh ? '#ig-work' : '', `${li.traces}`, isFresh ? ' c-live' : ' st-traced'] : li.status === 'built' ? ['#ig-built', 'BUILT', ' st-built'] : isFresh ? ['#ig-work', 'LIVE', ' c-live'] : ['', 'TRACED', ' st-traced'];
+      setCell(slot.s13, slot, 13, lt, `c-num c-w c-s13 c-stat-r${lc}`, liIco);
+    }
   } else if (colPreset === 'audit' && !isCompact) {
-    setCell(slot.s1, slot, 1, m.thmPctStr, 'c-num c-s1');
-    setCell(slot.s2, slot, 2, m.depthStr, 'c-num c-s2');
-    setCell(slot.s3, slot, 3, m.blastStr, `c-blast c-s3 ${m.blastClass}`);
-    setCell(slot.s4, slot, 4, pr ? 'WASM' : m.trustStr, `c-stat c-s4 ${pr ? 'c-pure' : m.trustClass}`);
-    setCell(slot.s5, slot, 5, m.scopeStr, `c-stat c-s5 ${m.scopeClass}`);
-    setCell(slot.s6, slot, 6, m.churnStr, 'c-num c-s6');
-    setCell(slot.s7, slot, 7, m.auditFlagsStr, `c-stat c-s7 hide-md ${m.auditFlagsClass}`);
+    trust(slot.s1, 1);
+    setCell(slot.s2, slot, 2, m.scopeStr, `c-stat c-s2 ${m.scopeClass}`);
+    setCell(slot.s3, slot, 3, m.auditFlagsStr, `c-stat c-s3 ${m.auditFlagsClass}`);
+    setCell(slot.s4, slot, 4, m.blastStr, `c-blast c-s4 ${m.blastClass}`);
+    setCell(slot.s5, slot, 5, m.depthStr, 'c-num c-s5');
+    setCell(slot.s6, slot, 6, m.thmPctStr, 'c-num c-s6');
+    churn();
   } else if (colPreset === 'live' && !isCompact) {
-    const cb = li?.cb, wallMs = li?.wallMs || 0;
-    setCell(slot.s1, slot, 1, li?.traces ? `● ${li.traces}` : '—', `c-num c-s1 ${li?.traces ? (isFresh ? 'c-live' : 'st-traced') : 'c-dim'}`);
-    if (hasProfiledColabData()) {
-      setCell(slot.s2, slot, 2, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s2 ${wallCls(wallMs)}`);
+    const cb = li?.cb, wallMs = li?.wallMs || 0, prof = hasProfiledColabData(), n = prof ? 1 : 2;
+    setCell(slot[`s${n}`], slot, n, li?.traces ? `● ${li.traces}` : '—', `c-num c-s${n} ${li?.traces ? (isFresh ? 'c-live' : 'st-traced') : 'c-dim'}`);
+    if (prof) {
+      setCell(slot.s2, slot, 2, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s2 ${wallCls(wallMs) || 'c-dim'}`);
       setCell(slot.s3, slot, 3, cb?.elab_ms > 0 ? fmtMsCompact(cb.elab_ms) : '—', 'c-num c-s3');
       setCell(slot.s4, slot, 4, cb?.kernel_ms > 0 ? fmtMsCompact(cb.kernel_ms) : '—', `c-num c-s4 ${cb?.kernel_ms > 0 ? 'c-pure' : ''}`);
       setCell(slot.s5, slot, 5, cb?.heartbeats > 0 ? fmtCompactNum(cb.heartbeats) : '—', 'c-num c-s5');
     } else {
       const st = li?.status || '';
       const [bIco, bTxt, bCls] = st === 'working' ? ['#ig-work', 'WORKING', 'st-pill st-work'] : st === 'failed' ? ['#ig-fail', 'FAIL', 'st-pill st-ax'] : st === 'sorry' ? ['#ig-sorry', 'SORRY', 'st-pill st-sorry'] : (st === 'built' || wallMs > 0) ? ['#ig-built', 'BUILT', 'st-built'] : isFresh ? ['#ig-work', 'LIVE', 'st-pill st-work'] : li ? ['', 'TRACED', 'st-traced'] : ['', '—', 'c-dim'];
-      setCell(slot.s2, slot, 2, bTxt, `c-stat c-s2 ${bCls}`, bIco);
-      setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallCls(wallMs)}`);
-      setCell(slot.s4, slot, 4, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s4 ${li?.ts > 0 ? (isFresh ? 'c-live' : 'st-traced') : 'c-dim'}`);
-      setCell(slot.s5, slot, 5, stLbl, `c-stat c-s5 ${stTone}`, stIco, stTr, '', stB2, stTip);
+      stat();
+      setCell(slot.s3, slot, 3, bTxt, `c-stat c-s3 ${bCls}`, bIco);
+      setCell(slot.s4, slot, 4, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s4 ${wallCls(wallMs) || 'c-dim'}`);
+      setCell(slot.s5, slot, 5, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s5 ${li?.ts > 0 ? (isFresh ? 'c-live' : 'st-traced') : 'c-dim'}`);
     }
     setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
-    setCell(slot.s7, slot, 7, m.ageStr, `c-num c-s7 hide-md c-age ${m.ageCls} ${m.revCls}`, '', '', m.revSub);
+    age();
   } else {
-    setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
-    setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
-    setCell(slot.s3, slot, 3, m.depthStr, 'c-num c-s3');
-    setCell(slot.s4, slot, 4, m.impStr, 'c-num c-s4');
-    setCell(slot.s5, slot, 5, m.blastStr, `c-blast c-s5 ${m.blastClass}`);
-    if (isCompact) {
-      setCell(slot.s6, slot, 6, m.mobileStatStr, `c-stat c-s6 ${m.statClass}`);
-      if (slot.t[14] !== m.mobileMetaStr) { slot.t[14] = m.mobileMetaStr; slot.sMobMeta.textContent = m.mobileMetaStr; }
-    } else {
-      setCell(slot.s6, slot, 6, stLbl, `c-stat c-s6 ${stTone}`, stIco, stTr, '', stB2, stTip);
-    }
-    setCell(slot.s7, slot, 7, m.ageStr, `c-num c-s7 hide-md c-age ${m.ageCls} ${m.revCls}`, '', '', m.revSub);
+    setCell(slot.s1, slot, 1, m.mobileStatStr, `c-stat c-s1 ${m.statClass}`);
+    if (slot.t[14] !== m.mobileMetaStr) { slot.t[14] = m.mobileMetaStr; slot.sMobMeta.textContent = m.mobileMetaStr; }
   }
 }
 
@@ -706,17 +700,15 @@ function updateColumnHeaders() {
   lastColHdrSig = sig;
   const spec = profiled ? PRESET_HEADERS.liveProfiled : PRESET_HEADERS[colPreset] || PRESET_HEADERS.core;
   const spans = tblHdrEl.querySelectorAll('span');
-  const isWide = colPreset === 'wide';
+  indexPaneEl.dataset.prof = profiled ? '1' : '0';
+  let marked = false;
   for (let i = 0; i < spans.length; i++) {
-    const sp = spans[i];
-    if (!isWide && i >= 8 && i <= 13) {
-      sp.className = 'c-w';
-      continue;
-    }
-    const specIdx = isWide ? i : (i === 14 ? 8 : i);
-    const c = spec[specIdx];
-    if (!c) continue;
-    const isSorted = c.sort >= 0 && c.sort === sortMode && (sortMode !== 0 || sortDir !== 0);
+    const sp = spans[i], c = spec[i];
+    if (!c) { sp.className = 'c-w'; continue; }
+    // Several columns can share one sort order; only the leftmost carries the arrow.
+    const isSorted = !marked && c.sort >= 0 && c.sort === sortMode && (sortMode !== 0 || sortDir !== 0);
+    marked ||= isSorted;
+    if (isSorted) sp.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending'); else sp.removeAttribute('aria-sort');
     const arrow = isSorted ? (sortDir === 1 ? ' ▲' : ' ▼') : '';
     sp.textContent = `${c.label}${arrow}`;
     sp.dataset.sort = c.sort >= 0 ? String(c.sort) : '';
@@ -747,6 +739,12 @@ function syncFilterUi() {
       if (on) { extraCount++; activeLabels.push(b.textContent.trim()); }
     }
   }
+  for (const b of el('flag-group')?.children || []) {
+    const on = (reqFlags & parseInt(b.dataset.flag, 10)) !== 0;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) activeLabels.push(b.textContent.trim());
+  }
   if (scopeSelect) scopeSelect.value = String(scopeFilter);
   if (scopeFilter >= 0) { extraCount++; activeLabels.push(`scope:${SCOPE_GRADES[scopeFilter] || scopeFilter}`); }
   if (moreFiltersBtn) {
@@ -768,10 +766,12 @@ function wantsLiveColumns() {
   return sortMode === 12 || sortMode === 13 || liveOnlyFilter || liveQueryOnly;
 }
 
+const hasLiveData = () => (liveActiveByMod.size || liveTracesByMod.size || colabByMod.size || builtWallByMod.size) > 0;
 function autoColPreset() {
-  if (autoLiveCols && (sortMode === 12 || (sortMode === 13 && !livePaneEl.hidden) || liveOnlyFilter || liveQueryOnly)) return 'live';
+  const live = autoLiveCols && hasLiveData();
+  if (live && (sortMode === 12 || (sortMode === 13 && !livePaneEl.hidden) || liveOnlyFilter || liveQueryOnly)) return 'live';
   if (wideAuto && !isCompactViewport()) return 'wide';
-  if (autoLiveCols && wantsLiveColumns()) return 'live';
+  if (live && wantsLiveColumns()) return 'live';
   return 'core';
 }
 
@@ -888,7 +888,7 @@ function ensureVendorLoaded(reset = true) {
       vendorIdx = vi;
       if (activeIds.length < rows.length + vi.count + 256) activeIds = new Uint32Array(rows.length + vi.count + 256);
       syncVendorUi();
-      if (vendorOn && wasmInstance) runSearch(reset);
+      if (wasmInstance) runSearch(reset); // refills activeIds, also with the vendors off
       return vi;
     })
     .catch(() => { vendorOn = false; vendorLoadP = null; syncVendorUi(); return null; });
@@ -968,7 +968,7 @@ function runSearch(resetScroll = true) {
   let hits = skipCore ? 0 : wasmInstance.exports.parse_and_search_v4(written, effCoreArea, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
   const hvTail = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 504, 2);
   const wasmTier = skipCore ? 0 : hvTail[0];
-  let parsedLiveOnly = skipCore ? /\bis:live\b/i.test(effQuery) : hvTail[1] !== 0;
+  let parsedLiveOnly = skipCore ? /(^|\s)is:(live|built|colab)(\s|$)/i.test(effQuery) : hvTail[1] !== 0;
   if (parsedLiveOnly !== liveQueryOnly) {
     liveQueryOnly = parsedLiveOnly;
     if (liveQueryOnly) autoLiveCols = true;
@@ -1172,21 +1172,18 @@ function populateHeader(edgeInfo) {
     modSub.replaceChildren(`${areas} · `, sp, ' vendor');
   }
   const pure = s.trans_pure_pct != null ? `${pct(s.pure_pct)} / ${pct(s.trans_pure_pct)}⊤` : pct(s.pure_pct);
-  setTxt('stat-pure', pure);
+  setTxt('stat-pure', s.trans_pure_pct != null ? `${pct(s.trans_pure_pct)}⊤` : pure);
   el('stat-pure').title = s.trans_pure_modules != null ? `Local pure: ${f(s.pure_project_modules)}/${f(s.project_modules)} (${f(s.pure_pct)}%) | 100% Transitive pure: ${f(s.trans_pure_modules)}/${f(s.project_modules)} (${f(s.trans_pure_pct)}%)` : '';
-  const tp = s.trans_pure_pct ?? s.pure_pct, hbP = el('hb-pure'), hbT = el('hb-taint');
-  if (hbP) hbP.style.width = tp == null ? '0' : pct(tp);
-  if (hbT) hbT.style.width = tp == null ? '0' : pct(100 - tp);
-  if (s.trans_pure_modules != null) setTxt('stat-pure-sub', `${f(s.trans_pure_modules)}/${f(s.project_modules)} trans. pure`);
+  setTxt('stat-pure-sub', [s.trans_pure_pct != null && s.pure_pct != null && `${pct(s.pure_pct)} local`, s.tainted_modules != null && `${f(s.tainted_modules)} tainted`].filter(Boolean).join(' · ') || 'local / transitive ⊤');
   setTxt('stat-sorry', f(s.total_sorrys));
-  setTxt('stat-sorry-sub', [s.tainted_modules != null && `${f(s.tainted_modules)} tainted`, s.max_blast != null && `max ↓${f(s.max_blast)}`].filter(Boolean).join(' · ') || 'open proof debt');
+  setTxt('stat-sorry-sub', s.max_blast != null ? `max blast ↓${f(s.max_blast)}` : 'open proof debt');
   setTxt('stat-axioms', f(s.total_custom_axioms));
   setTxt('stat-axioms-sub', [s.guarded_modules != null && `${f(s.guarded_modules)} guarded`, s.native_decide_modules != null && `${s.native_decide_modules} !ND`].filter(Boolean).join(' · ') || 'trust surface');
   setTxt('stat-loc', f(s.total_loc));
   const fc = fmtCompactNum, ppN = s.pillar_tags ?? s.pillar_modules, pilEl = el('stat-pillars');
-  setTxt('stat-decls', s.total_theorems != null ? `${fc(s.total_theorems)}t / ${fc(s.total_decls)}` : f(s.total_decls));
+  setTxt('stat-decls', f(s.total_theorems ?? s.total_decls));
   el('stat-decls').title = s.total_theorems != null ? `${f(s.total_theorems)} theorems+lemmas / ${f(s.total_decls)} total declarations` : '';
-  setTxt('stat-pillars', ppN != null ? `${f(ppN)} PP · ${dep}` : dep);
+  setTxt('stat-pillars', ppN != null ? `${f(ppN)} PP` : dep);
   if (pilEl && ppN != null) pilEl.title = `${f(ppN)} PP-XXXX tags · ${f(s.pillar_modules)} mods · ${f(s.scope_headlines)} scoped · ${dep} · ${areas}`;
   setTxt('stat-pillars-sub', s.pillar_tags != null && s.pillar_modules != null && s.scope_headlines > 0 ? `${f(s.pillar_modules)} mod · ${f(s.scope_headlines)} scoped` : s.scope_headlines > 0 ? `${f(s.scope_headlines)} scoped · ${areas}` : s.scoped_modules != null ? `${f(s.scoped_modules)} scoped · ${areas}` : 'PP-XXXX pillars');
 
@@ -1201,7 +1198,7 @@ function populateHeader(edgeInfo) {
     const declBrief = s.total_theorems != null ? `${fc(s.total_theorems)}t / ${fc(s.total_loc)} LOC` : `${fc(s.total_loc)} LOC`;
     hudCompactTxtEl.textContent = `${f(s.project_modules)} mod (+${f(s.vendored_modules)}v) · ${pure} pure · ${f(s.total_sorrys)} sorry (↓${f(s.max_blast)}) · ${f(s.total_custom_axioms)} ax · ${declBrief}${ppN != null ? ` · ${f(ppN)} PP · ${dep}` : ''}`;
   }
-  if (qInput && s.total_modules) qInput.placeholder = `Search ${f(s.total_modules)} modules, concepts, PP-0001, is:nd…`;
+  if (qInput && s.total_modules) qInput.placeholder = window.innerWidth < 768 ? 'Search…' : 'Search modules, concepts, PP-0001, is:nd…';
 
   const optFrag = document.createDocumentFragment(), wFrag = document.createDocumentFragment();
   const mkWBtn = (areaId, lbl) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: areaFilter === areaId ? 'warea active' : 'warea', textContent: lbl }); b.dataset.area = String(areaId); b.dataset.tipKey = 'idx.watch_area'; return b; };
@@ -1222,10 +1219,7 @@ function populateHeader(edgeInfo) {
 let logWasmModPromise = null;
 let sharedSparkWasm = null;
 function loadLogWasmFactory() {
-  if (!logWasmModPromise) {
-    logWasmModPromise = import(assetUrl('/log_wasm.js'));
-  }
-  return logWasmModPromise;
+  return (logWasmModPromise ||= import(assetUrl('/log_wasm.js')).catch((e) => { logWasmModPromise = null; throw e; }));
 }
 
 const FRESH_GLOW_MS = 2600;
@@ -1333,7 +1327,7 @@ function ensureLiveUiLoaded() {
     ensureKernelDrawer, openSiliconView, scheduleIndexLiveRefresh, syncIndexLivePresetChrome, updateColumnHeaders, runSearch, renderPool,
     getSharedSparkWasm: () => sharedSparkWasm, setSharedSparkWasm: (st) => { if (!sharedSparkWasm) sharedSparkWasm = st; },
     getCurrentMode: () => currentMode, getMeta: () => meta, getRows: () => rows, getColPreset: () => colPreset,
-    getLiveOnlyFilter: () => liveOnlyFilter, getSortMode: () => sortMode,
+    getLiveOnlyFilter: () => liveOnlyFilter || liveQueryOnly, getSortMode: () => sortMode,
     getLatestBuild: () => latestBuild, setLatestBuild: (b) => { latestBuild = b; },
     getLatestLeanOsBuild: () => latestLeanOsBuild, setLatestLeanOsBuild: (b) => { latestLeanOsBuild = b; },
     getGraphController: () => graphController, getRiscvController: () => riscvController, getSocController: () => socController,
@@ -1351,7 +1345,7 @@ function ensureLiveUiLoaded() {
 
 function syncLiveConnections() {
   const needsAny = currentMode === 'graph' || currentMode === 'riscv' || currentMode === 'soc' || !livePaneEl.hidden
-    || (currentMode === 'index' && (colPreset === 'live' || liveOnlyFilter || sortMode === 12 || sortMode === 13));
+    || (currentMode === 'index' && (colPreset === 'live' || wantsLiveColumns()));
   if (liveUi) liveUi.syncLiveConnections();
   else if (needsAny) ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
 }
@@ -1684,7 +1678,7 @@ function switchView(mode, subTab = null) {
     renderPool(false);
   }
   syncLiveConnections(); syncNavState();
-  if (isRiscv || isSoc || isTel || mode === 'journal' || isControl) ensureFramesLoaded(mode);
+  if (isRiscv || isSoc || isTel || isControl) ensureFramesLoaded(mode);
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: mode } }));
 }
 function openTabView(targetMode, toggleToIndex = true) {
@@ -1711,6 +1705,18 @@ function wireEvents() {
     });
     idxRo.observe(indexPaneEl);
   }
+  // The side panels dock between the top bar and the footer (lean_viewer.css).
+  const dockRo = new ResizeObserver((es) => { for (const { target: t } of es) document.documentElement.style.setProperty(t.matches('.ftr') ? '--dock-bottom' : '--dock-top', `${t.offsetHeight}px`); });
+  for (const bar of document.querySelectorAll('.hdr-top,.ftr')) dockRo.observe(bar);
+  // Density and reading size change --row-h without a resize.
+  new MutationObserver(() => {
+    const was = rowHeight;
+    readRowHeight();
+    if (rowHeight === was) return;
+    lastSpacerCount = -1;
+    viewportEl.scrollTop = viewportEl.scrollTop / was * rowHeight;
+    renderPool(false);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-density'] });
   window.addEventListener('resize', () => {
     readRowHeight();
     lastSpacerCount = -1;
@@ -1762,12 +1768,6 @@ function wireEvents() {
     runSearch(true);
   });
 
-  const resetAllFilters = () => {
-    reqFlags = forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false; areaFilter = -1;
-    soloVendorKey = ''; vendorOnlyMode = false;
-    areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(null);
-    syncVendorUi(); syncFilterUi(); syncLiveConnections(); runSearch(true);
-  };
   onClick(indexActiveClearBtn, () => {
     reqFlags = forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false;
     syncFilterUi(); syncLiveConnections(); runSearch(true);
@@ -1788,8 +1788,8 @@ function wireEvents() {
       }
     });
   }
-  onClick(moreFlagChipsEl, (e) => {
-    const b = e.target.closest('.mfp-chip');
+  const onFlagChip = (e) => {
+    const b = e.target.closest('[data-flag],[data-forbid],[data-live-only]');
     if (!b) return;
     if (b.dataset.flag) {
       const bit = parseInt(b.dataset.flag, 10);
@@ -1804,7 +1804,9 @@ function wireEvents() {
       autoLiveCols = liveOnlyFilter || wantsLiveColumns();
     }
     syncFilterUi(); syncLiveConnections(); runSearch(true);
-  });
+  };
+  onClick(moreFlagChipsEl, onFlagChip);
+  onClick(el('flag-group'), onFlagChip);
   scopeSelect?.addEventListener('change', () => { scopeFilter = parseInt(scopeSelect.value, 10); syncFilterUi(); runSearch(true); });
   onClick(filtersResetBtn, resetAllFilters);
   onClick(indexCellClearBtn, () => { setCustomModuleFilter(null); runSearch(true); });
@@ -1876,7 +1878,7 @@ function wireEvents() {
     onClick(agentsToggleBtn, (e) => { e.stopPropagation(); closePops('ag'); setAgentsOpen(agentsPop.hidden); });
     onClick(agentsCloseBtn, () => setAgentsOpen(false, true));
     onClick(agPopOpenTelBtn, () => { setAgentsOpen(false); ensureTelemetryUiLoaded().then((ui) => { ui?.setCohort('agents', true); switchView('telemetry'); }); });
-    const wireCopyBtn = (b, t) => b?.addEventListener('click', async () => { const o = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'COPIED ✓'; setTimeout(() => (b.textContent = o), 1100); } catch (_) {} });
+    const wireCopyBtn = (b, t) => b?.addEventListener('click', async () => { const o = b.textContent; b.textContent = (await copyText(t)) ? 'COPIED ✓' : 'COPY ERR'; setTimeout(() => (b.textContent = o), 1100); });
     wireCopyBtn(agCopyMcpUrlBtn, 'https://mcp.physproof.thisness.us/');
     wireCopyBtn(agCopyMcpJsonBtn, JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2));
     wireCopyBtn(agCopyMdCurlBtn, 'curl -H "Accept: text/markdown" https://physproof.thisness.us/');
@@ -2006,16 +2008,16 @@ function wireEvents() {
     if (!inInput) {
       const k = e.key.toLowerCase();
       if (e.key === '?') { e.preventDefault(); closePops('short'); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
-      if (e.key === '0') { e.preventDefault(); closePops('stack'); setStackOpen(stackPop ? stackPop.hidden : false); return; }
+      if (k === 'b') { e.preventDefault(); closePops('stack'); setStackOpen(stackPop ? stackPop.hidden : false); return; }
       if (k === 'a') { e.preventDefault(); closePops('ag'); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
       if (e.key === '1') { e.preventDefault(); switchView('index'); return; }
       if (e.key === '8' || k === 'l') { e.preventDefault(); toggleLive(); return; }
-      const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'riscv', o: 'riscv', r: 'riscv', '5': 'soc', s: 'soc', '6': 'control', c: 'control', '7': 'lab', e: 'lab', '9': 'telemetry', t: 'telemetry', n: 'engine' };
+      const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'lab', e: 'lab', '5': 'control', c: 'control', '6': 'riscv', o: 'riscv', r: 'riscv', '7': 'soc', s: 'soc', '9': 'telemetry', t: 'telemetry', '0': 'engine', n: 'engine' };
       const target = vMap[e.key] || vMap[k];
       if (target) { e.preventDefault(); switchView(currentMode === target ? 'index' : target); return; }
     }
     if (!inInput && e.key.toLowerCase() === 'v') { e.preventDefault(); ensureKernelDrawer(); return; }
-    if (currentMode !== 'index') return;
+    if (currentMode !== 'index' || activeTag === 'SELECT') return;
     if (e.key === 'ArrowDown') { e.preventDefault(); setCursor(activeCursor + 1); return; }
     if (e.key === 'ArrowUp' || (!inInput && e.key === 'k')) { e.preventDefault(); setCursor(activeCursor - 1); return; }
     if (e.key === 'PageDown') { e.preventDefault(); setCursor(activeCursor + Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2)); return; }
@@ -2233,7 +2235,8 @@ async function boot() {
       }
       if (dirty && currentMode === 'index') { renderPool(true); if (openDossierId >= 0) openModuleDossier(openDossierId); }
     });
-    if (liveOnlyFilter || colPreset === 'live' || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
+    // The live columns appear with the first live data, so the connection must not wait for them.
+    if (colPreset === 'live' || (autoLiveCols && !wideAuto && wantsLiveColumns()) || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
   });
 }
 boot().catch((err) => { matchCountEl.textContent = 'LOAD ERR'; console.error('physproof-live boot failed:', err); });
