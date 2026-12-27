@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Names That Promised Too Much (`public/data/lab-chain.json`, `scripts/build_chain_line.mjs`, two pages in `dossiers/`):** the link from quantum states to probabilities names only one theorem that sounds like a derivation of the Born rule. The other one is now called `exists_normSq_le_mul_solomonoffPrior_of_born_rule`, and `born_rule_preserved` is `integral_norm_sq_eq_one_of_hasDerivAt_zero`. No statement and no status changes.
+
 ## [0.19.102] - 2026-12-27
 
 ### Added
