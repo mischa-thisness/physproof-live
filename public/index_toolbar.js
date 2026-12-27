@@ -454,7 +454,7 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
     for (let i = 0; i < B; i++) pts.push([+(1 + ((W - 2) * i) / (B - 1)).toFixed(1), +(H - 2 - ((H - 4) * Math.sqrt(hv[89 + i] / maxB))).toFixed(1)]);
     const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
     svg.append(svgNode('path', { d: `${lineD} L${W - 1} ${H - 1} L1 ${H - 1} Z`, class: 'hsvg-area-live' }), svgNode('path', { d: lineD, class: 'hsvg-line-live' }), svgNode('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-live' }));
-    mountHudViz(el, 'hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} file edits`);
+    mountHudViz(el, 'hud-viz-mods', svg, `${recent14} in 14d · ${fmtCompactNum(totalRev)} edits`);
   }
   {
     const areas = []; let fullPure = 0;

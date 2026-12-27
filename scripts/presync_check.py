@@ -29,7 +29,7 @@ import sys
 import tempfile
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 
 HOOK_MARKER = "physproof-presync"
@@ -136,7 +136,7 @@ def run_stage(name: str, cwd: Path, *cmds: list[str]) -> tuple[str, bool, str]:
         _running.add(proc)
         try:
             if _stopping.is_set():
-                proc.terminate()
+                proc.kill()  # started after stop() ran, so it ignores SIGTERM as this process does
             out += proc.communicate(timeout=STAGE_TIMEOUT_S)[0]
         except subprocess.TimeoutExpired:
             proc.kill()
@@ -209,7 +209,12 @@ def check(physproof: Path, live: Path, system: Path, forge: Path, ref: str, live
         if schema:
             stages.append(("formalization.yaml", [[schema, "--schemafile", "scripts/formalization.schema.json", f"{pp.name}/formalization.yaml"]]))
         with ThreadPoolExecutor() as pool:
-            results = list(pool.map(lambda s: run_stage(s[0], root, *s[1]), stages))
+            futures = [pool.submit(run_stage, name, root, *cmds) for name, cmds in stages]
+            # Python runs stop() only between two steps of this thread. A signal that arrives just before a wait without a
+            # time limit would be handled when the slowest stage ends, so this wait is cut into short ones.
+            while wait(futures, timeout=0.5).not_done:
+                pass
+            results = [f.result() for f in futures]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
