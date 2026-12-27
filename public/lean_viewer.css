@@ -9,6 +9,9 @@
   --lv-live-dos-w: clamp(290px, 21vw, 390px);
   --lv-live-src-only-w: clamp(500px, 46vw, 880px);
   --viewer-w: min(1120px, 76vw);
+  /* app.js measures the bars: both can wrap or fold. */
+  --dock-top: 62px;
+  --dock-bottom: 41px;
 }
 @media (min-width: 1440px) {
   :root { --viewer-w: min(1360px, 74vw); }
@@ -18,9 +21,9 @@
 
 .lv-drawer {
   position: fixed;
-  top: 35px;
+  top: var(--dock-top);
   right: 0;
-  bottom: 25px;
+  bottom: var(--dock-bottom);
   width: var(--viewer-w);
   z-index: 56;
   display: flex;
@@ -57,8 +60,8 @@ body.has-lv-dossier .lv-drawer:not(.is-maximized) {
 }
 body.has-lv-dossier #mod-dossier:not([hidden]) {
   position: fixed;
-  top: 35px;
-  bottom: 25px;
+  top: var(--dock-top);
+  bottom: var(--dock-bottom);
   right: var(--lv-w);
   left: auto;
   width: var(--lv-dossier-w);
@@ -115,8 +118,8 @@ body.has-lv-dossier #md-gh-link {
   body.has-lv-live #live-pane.is-quad:not([hidden]),
   body.has-lv-live #live-pane[data-tel-solo="1"]:not([hidden]) {
     position: fixed;
-    top: 35px;
-    bottom: 25px;
+    top: var(--dock-top);
+    bottom: var(--dock-bottom);
     left: 0;
     right: var(--lv-live-src-only-w);
     width: auto;
@@ -144,8 +147,8 @@ body.has-lv-dossier #md-gh-link {
   body.has-lv-live:not(.has-lv-dossier) #live-pane.is-quad:not([hidden]),
   body.has-lv-live:not(.has-lv-dossier) #live-pane[data-tel-solo="1"]:not([hidden]) {
     position: fixed;
-    top: 35px;
-    bottom: 25px;
+    top: var(--dock-top);
+    bottom: var(--dock-bottom);
     left: 0;
     right: clamp(380px, 56vw, 560px);
     width: auto;
@@ -363,6 +366,7 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
 
 /* Native zero-CDN LaTeX math typesetting */
 .lv-math-display { display: block; margin: 8px 0; text-align: center; font-size: var(--fs-l); color: var(--ink-0); overflow-x: auto; }
+:is(.lv-math-display, .lv-math-block, .lv-math-inline, .lv-gloss) :is(sub, sup) { font-size: max(11px, .78em); line-height: 0; }
 .lv-math-inline { color: var(--ink-0); }
 .lv-frac {
   display: inline-flex;
@@ -479,13 +483,13 @@ hr + .lv-md-h2 { padding-top: 0; border-top: 0; }
 /* =========================================================================
    PhysProof Documentation Archive Wide Right Sidebar (#docs-panel-pop)
    Zero cold-boot cost (strictly lazy), OLED #000000, 0 Hz Sanctuary (zero pulse animations).
-   Docks flush right between header (35px) & footer (25px) and pushes #live-pane left when open.
+   Docks flush right between header & footer and pushes #live-pane left when open.
    ========================================================================= */
 .docs-pop {
   position: fixed;
-  top: 35px;
+  top: var(--dock-top);
   right: 0;
-  bottom: 25px;
+  bottom: var(--dock-bottom);
   left: auto;
   width: var(--viewer-w);
   max-width: 100vw;
@@ -535,8 +539,8 @@ hr + .lv-md-h2 { padding-top: 0; border-top: 0; }
   body.has-docs-live #live-pane[data-tel-solo="1"]:not([hidden]),
   body.has-docs-live #live-pane.is-parallel[data-has-tel="1"][data-cols="2"]:not([hidden]) {
     position: fixed;
-    top: 35px;
-    bottom: 25px;
+    top: var(--dock-top);
+    bottom: var(--dock-bottom);
     left: 0;
     right: var(--lv-live-src-only-w);
     width: auto;
@@ -560,8 +564,8 @@ hr + .lv-md-h2 { padding-top: 0; border-top: 0; }
   body.has-docs-live #live-pane[data-tel-solo="1"]:not([hidden]),
   body.has-docs-live #live-pane.is-parallel[data-has-tel="1"][data-cols="2"]:not([hidden]) {
     position: fixed;
-    top: 35px;
-    bottom: 25px;
+    top: var(--dock-top);
+    bottom: var(--dock-bottom);
     left: 0;
     right: clamp(380px, 56vw, 560px);
     width: auto;
@@ -650,15 +654,19 @@ button.docs-col:hover { color: var(--neon); }
   :root { --viewer-w: 100vw; }
   .lv-drawer { left: 0; border-left: 0; }
   .lv-doc-card { margin-left: 14px; }
-  .lv-hdr, .lv-hdr-r { flex-wrap: wrap; }
-  .lv-hdr-l { flex-basis: 100%; }
-  .lv-hdr-r { flex-shrink: 1; }
+  .lv-hdr { flex-wrap: wrap; }
+  .lv-hdr-l { flex: 99 1 auto; max-width: 100%; }
+  .lv-hdr-r { flex: 1 1 auto; }
+  .lv-hdr-r > .btn-round { margin-left: auto; }
+  .lv-toolbar .btn-round { margin-left: 0; }
 }
 /* Phones hide the footer, so the drawer reaches the bottom edge. */
 @media (max-width: 767px), (max-height: 500px) {
   .lv-drawer { bottom: 0; }
 }
 @media (max-width: 767px) {
+  .lv-drawer { top: 0; z-index: 64; }
+  #lv-max { display: none !important; } /* the drawer already fills the screen */
   .docs-pop {
     top: 0;
     right: 0;
@@ -705,7 +713,7 @@ button.docs-col:hover { color: var(--neon); }
 .lv-gloss-ring:is(.is-cic0, .is-std3, .is-b3-crown) { color: var(--pure); }
 .lv-gloss-ring.is-frontier { color: var(--sorry); }
 .lv-gloss-ring.is-banned { color: var(--ax); }
-.lv-gloss-perm { order: -1; min-width: 16px; padding: 0; border: 0; background: none; color: var(--ink-3); font: inherit; }
+.lv-gloss-perm { order: -1; min-width: 24px; min-height: 24px; margin: -3px 0; padding: 0; border: 0; background: none; color: var(--ink-3); font: inherit; }
 .lv-gloss-perm:hover { color: var(--neon); }
 .lv-gloss-main { min-width: 0; }
 .lv-gloss-main > * { margin: 0; }
@@ -719,7 +727,7 @@ button.docs-col:hover { color: var(--neon); }
 [data-viewer-kind="glossary"] .lv-lint-bar { display: none; }
 [data-viewer-kind="glossary"] .lv-search-wrap { max-width: none; }
 .lv-gloss-dag-lbl { color: var(--ink-2); }
-.lv-gloss-ref { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0; border: 0; background: none; color: var(--live); font: inherit; text-align: left; }
+.lv-gloss-ref { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0; border: 0; background: none; color: var(--live); font: inherit; text-align: left; }
 .lv-gloss-dag .lv-gloss-ref { color: var(--ink-1); }
 .lv-gloss-ref:hover { color: var(--ink-0); text-decoration: underline; }
 @container gloss (max-width: 680px) {

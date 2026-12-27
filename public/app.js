@@ -1707,6 +1707,9 @@ function wireEvents() {
     });
     idxRo.observe(indexPaneEl);
   }
+  // The side panels dock between the top bar and the footer (lean_viewer.css).
+  const dockRo = new ResizeObserver((es) => { for (const { target: t } of es) document.documentElement.style.setProperty(t.matches('.ftr') ? '--dock-bottom' : '--dock-top', `${t.offsetHeight}px`); });
+  for (const bar of document.querySelectorAll('.hdr-top,.ftr')) dockRo.observe(bar);
   // Density and reading size change --row-h without a resize.
   new MutationObserver(() => {
     const was = rowHeight;
