@@ -336,7 +336,7 @@ test('Package 6A: direct links achieve CLS <= 0.1 across all 9 views at 1440x900
   const routes = [
     // Each view with something that its script builds: an empty page does not shift, so that alone proves nothing.
     ['Journal', '#journal', '#journal-view .j-c-main'], ['Control', '#control', '#control-view .ctrl-proof-title'],
-    ['Telemetry', '#telemetry', '#telemetry-view .tel-ev-row'], ['Graph', '#graph', '#graph-view .glbl-sector'],
+    ['Telemetry', '#telemetry/web', '#telemetry-view .tel-ev-row'], ['Graph', '#graph', '#graph-view .glbl-sector'],
     ['Lab sweep', '#lab/sweep', '.lab-sweep-panel .lsw-canary-row'], ['Lab zeta', '#lab/zeta', '.lab-zeta-panel .zt-stage-num'],
     ['OS', '#os', '#riscv-view .rv-word'], ['Silicon', '#soc', '#soc-view .soc-mutant-row'], ['Index', '', '#index-pane .vrow'],
   ];

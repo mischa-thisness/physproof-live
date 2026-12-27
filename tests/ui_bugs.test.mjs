@@ -302,7 +302,7 @@ test('telemetry page in Chrome: every group in the four stacked bars is drawn, h
   t.after(() => cdp.close());
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: fakeSocket });
-  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#telemetry` });
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#telemetry/web` });
   const bars = `(() => Object.fromEntries(['agents', 'events', 'h3', 'webgpu'].map((id) => [id,
     [...document.querySelectorAll('#tel-viz-' + id + ' svg rect')].filter((r) => r.getAttribute('y') === '1' && r.getAttribute('height') === '4')
       .map((r) => [Number(r.getAttribute('x')), Number(r.getAttribute('width'))])])))()`;
@@ -832,9 +832,9 @@ test('is:dispatch under RAW in Chrome: a list that could not be loaded is not an
           const until = async (ready) => { for (let i = 0; i < 300 && !ready(); i++) await new Promise((r) => setTimeout(r, 50)); };
           // Asking once more is what a visitor does after a failure: the same words again.
           const ask = async (...queries) => {
-            document.querySelector('[data-lf-cat="raw"]').click();
+            document.querySelector('#live-bar-main [data-lf-cat="raw"]').click();
             for (const q of queries) {
-              Object.assign(document.getElementById('live-search'), { value: q }).dispatchEvent(new Event('input', { bubbles: true }));
+              Object.assign(document.querySelector('#live-bar-main input'), { value: q }).dispatchEvent(new Event('input', { bubbles: true }));
               await new Promise((r) => setTimeout(r, 400));
             }
           };
@@ -894,7 +894,7 @@ test('Entries of the live feed in Chrome: news that could not be loaded is not m
     const until = async (ok) => { for (let i = 0; i < 300 && !ok(); i++) await new Promise((r) => setTimeout(r, 50)); };
     const list = () => document.querySelector('#live-col-main .ls-list');
     await until(() => list()?.querySelector('.ls-row'));
-    document.querySelector('[data-lf-cat="${filter}"]').click();
+    document.querySelector('#live-bar-main [data-lf-cat="${filter}"]').click();
     await until(() => (${ready})(list()));
     return { text: list().textContent, tags: [...new Set([...list().querySelectorAll('.ls-tag')].map((n) => n.textContent))] };
   })()`);
@@ -907,7 +907,7 @@ test('Entries of the live feed in Chrome: news that could not be loaded is not m
   assert.ok(works.text.includes('One new thing. It says something.') && !works.text.includes('Could not load'));
 
   const raw = await cdp.evalJs(`(async () => {
-    document.querySelector('[data-lf-cat="raw"]').click();
+    document.querySelector('#live-bar-main [data-lf-cat="raw"]').click();
     await new Promise((r) => setTimeout(r, 300));
     return [document.getElementById('live-feed').offsetHeight > 0, document.querySelector('#live-col-main .live-stories').hidden];
   })()`);
@@ -946,7 +946,7 @@ test('The live feed in Chrome right after an update of the site: a file that is 
     const { createLineStories, createStoryList } = await import('/live_stories.js');
     const root = document.body.appendChild(document.createElement('div'));
     let hello = false;
-    const list = createStoryList(root, { room: 'soc', assetUrl: (p) => p, isVisible: () => true, lines: createLineStories('soc'), hasLines: () => hello, onCount() {}, makeWhoNode() {}, statusOf() {}, notesOf() {}, getSnapshot() {} });
+    const list = createStoryList(root, { room: 'soc', top: document.createElement('div'), assetUrl: (p) => p, isVisible: () => true, lines: createLineStories('soc'), hasLines: () => hello, onCount() {}, makeWhoNode() {}, statusOf() {}, notesOf() {}, getSnapshot() {} });
     const text = () => root.querySelector('.ls-empty')?.textContent;
     await list.start();
     const seen = [text()];
@@ -976,7 +976,7 @@ test('The live feed in Chrome right after an update of the site: a file that is 
       return Response.json({ events, has_more_before: true, next_before_seq: 20000, scanned_from_ts: now - 90000000 });
     };
     try {
-      const list = createStoryList(root, { room: 'main', assetUrl: (p) => p, isVisible: () => true, lines: createLineStories('main'), hasLines: () => true, onCount() {}, makeWhoNode() {}, statusOf: (r) => r.status, notesOf() {}, getSnapshot() {}, loadRun() {}, lookupModule() {} });
+      const list = createStoryList(root, { room: 'main', top: document.createElement('div'), assetUrl: (p) => p, isVisible: () => true, lines: createLineStories('main'), hasLines: () => true, onCount() {}, makeWhoNode() {}, statusOf: (r) => r.status, notesOf() {}, getSnapshot() {}, loadRun() {}, lookupModule() {} });
       await list.start();
       for (let i = 0; i < 100 && root.querySelectorAll('.is-work, .is-building').length < 2; i++) await new Promise((r) => setTimeout(r, 50));
       return { asked, rows: [...root.querySelectorAll('.ls-row.is-work, .ls-row.is-building')].map((n) => n.querySelector('b').textContent + n.querySelector('.ls-text').lastChild.previousSibling?.textContent) };

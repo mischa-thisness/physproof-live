@@ -98,8 +98,8 @@ const VIEWS = [
     // Depth comes from physproof.bin, and the use counts of importers from graph.bin.
     own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*|(?<=^\.md-depth \| )L\d+$|(?<=^\.md-bin \| )\d+\+?$/g,
   },
-  {
-    hash: 'telemetry',
+  ...['compute', 'web'].map((page) => ({
+    hash: `telemetry/${page}`, // each page is hidden while the other one shows, but both have their figures
     root: '#telemetry-view',
     files: ['?message=telemetry', '?message=main', ...BUILDS, '?log=archive'],
     built: '.insp-agg-pill',
@@ -107,14 +107,14 @@ const VIEWS = [
     tabs: '#tel-cohort-group .fbtn',
     // It works out the size of physproof.bin in KB from the bytes in meta.json. The line below checks that size.
     own: /(?<=^#stat-perf( title)? \| ).*|(?<=^#stat-engine-sub \| PPL3 · |^\.v \| )[\d,]+(?= KB\b)|boot \d+ms|[\d.]+ ms(?= \()|\d+µs|(?<=compute: )[\d.]+ms$|\bn=\d+|~[\d.]+s|500ms|(?<=^\.btr-ts \| ).*/g,
-  },
+  })),
   {
     hash: 'live',
     root: '#live-pane',
     files: ['?message=main', '?message=lean-os', '?message=soc', '?message=lab', '?message=telemetry', 'live-stories.json', 'live-pictures.json', ...BUILDS],
     built: ':is(.ls-row, .ev-ts)', // under RAW, the last button, the lines are shown instead of the entries
     on: '.live-pane-toggle',
-    tabs: '#live-filters .fbtn, .lv-filter-bar .fbtn',
+    tabs: '.live-col-bar .fbtn',
     own: /(?<=^\.ev-ts( aria-label| data-tip-live)? \| ).*|(?<=^#live-history-\S+ \| )[\d,]+( of [\d,]+)?(?= entries)|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
   },
   { hash: '', open: `document.getElementById('agents-toggle')?.click()`, root: '#agents-pop', files: ['?log=telemetry-summary'], built: '.radar-chip' },
@@ -266,7 +266,7 @@ test('every view in Chrome: figures come from its files, a missing one is a dash
         ...typed.map((line) => `in the code, the file has another number: ${line}`),
       ];
     });
-    if (view.hash === 'telemetry') {
+    if (view.hash === 'telemetry/web') {
       assert.equal(await other.text('stat-engine-sub'), `PPL3 · ${(change('meta.json').bin_bytes / 1024).toFixed(0)} KB`, 'the size comes from meta.json');
       assert.doesNotMatch(await noNumbers.text('stat-engine-sub'), /\d KB/, 'no size without the bytes');
     }
@@ -353,7 +353,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
     await press('#tab-lab');
     await pressTabs('#lab-view');
     for (const selector of [
-      '#ctrl-verify-all', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '[data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
+      '#ctrl-verify-all', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '#live-bar-main [data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
       '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '#hud-expand', '#hud-cell-pillars', '#pillars-close', '.vrow',
     ]) await press(selector);
     await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);

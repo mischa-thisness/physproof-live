@@ -13,6 +13,23 @@ Prepared for the landing of PhysProof `claude/wave2b-joint`. Its page data also 
 - **Pages for Three New Modules (`dossiers/`, `plain/`):** `PurificationHaagDuality` (`PP-0416`), `OppenheimDecoherenceTradeoff` (`PP-0417`) and `GeontropicInterferometry`, which has no headline. Each page says what its result assumes and what it does not cover: finite matrices only, no gravity in the noise bound, and an instrument that is too coarse to decide anything.
 - **Four More Sources (`public/data/citation-lock.json`):** the papers behind the three modules, checked with Crossref and arXiv.
 
+## [0.19.102] - 2026-12-27
+
+### Added
+- **A Rollover for Every Link of the Chain (`public/index.html`, `scripts/build_chain_line.mjs`):** each of the 14 links in INFORMATION TO GRAVITY names its claim, its status and what it rests on, and a click opens that link in `#lab/chain`. The line is written from `lab-chain.json`; a link whose status changes needs a new text before the script goes on.
+
+### Changed
+- **Panels Up to the Top Bar (`public/index.html`, `public/app.css`):** the module page, LIVE and the kernel panel use the whole height. Figures, filters and the list share the width beside them.
+- **Filters for Each Feed (`public/live_ui.js`, `public/live_rows.js`, `public/live_panel.css`):** no filter or search is shared any more. Every feed has its title, its chart, its own filters and search, and its rows, and these stand at the same height in all open feeds. TELEMETRY // EDGE is as wide as the PhysProof feed, and the text of a row no longer leaves an empty column.
+- **Builds at Work (`public/live_machines.js`):** one card for each running build, on Colab or on our own computers and from every room, with its place, counts, cost and four charts over the whole run: modules per hour, processor, memory, disk and network. A build that ended is one line.
+- **Three Dots Instead of MORE, LESS and SHOW (`public/live_rows.js`):** an arrow beside them turns when the entry is open.
+- **Kinds of Entries (`public/live_panel.css`):** each kind in LIVE is a chip with a colour and a shape of its own.
+- **`#telemetry` Has Two Pages (`public/telemetry_ui.js`):** cloud compute and web. COMBINED is gone.
+- **Top Bar and Footer (`public/index.html`, `public/app.css`):** the name is larger and centred, and the commit number stands in the footer.
+
+### Fixed
+- **Module Page Without Its Styles (`public/dossier_ui.js`):** the page of a module still in flight loads its style sheet.
+
 ## [0.19.101] - 2026-12-27
 
 ### Fixed

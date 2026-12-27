@@ -1,11 +1,15 @@
 // PhysProof Live — the machines at work, above the feed (lazy, +0 B cold boot)
-// One row per running build: what it builds, how long it has been running, and one block per few files. The open row also
-// says what the newest files are about. Every number comes from the build's own record or from lines the feed has loaded.
+// One card per running build, on Colab or on our own computers and from any room, side by side where there is room: what it
+// builds, how long it has been running, one block per few files, its speed, processor, memory and traffic over the whole run,
+// and the newest file. Every number comes from the build's own record or from lines the feed has loaded.
 //
 // There is deliberately no percentage. Lake finds files while it works, so "done of found so far" sits near 99% from the
 // first minute. In one recorded build it said 87% with 596 of 2,280 files compiled.
 
-const { fig, fixed } = await import(`./figures.js${new URL(import.meta.url).search}`);
+const [{ add: total, fig, fixed, MISSING }, { curveSvg, moreSign, node }] = await Promise.all([
+  import(`./figures.js${new URL(import.meta.url).search}`),
+  import(`./live_rows.js${new URL(import.meta.url).search}`),
+]);
 
 /** A build that ended stays in view for this long. */
 export const ENDED_VISIBLE_MS = 15 * 60 * 1000;
@@ -158,11 +162,32 @@ export function pickRuns(runs, effectiveRunStatus, nowMs) {
   return [...running, ...ended.slice(0, MAX_ENDED_ROWS)];
 }
 
-function node(tag, cls = '', text = '') {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text) n.textContent = text;
-  return n;
+const CURVE_POINTS = 60;
+
+/**
+ * One curve over the whole run: `values` are pairs of time and value. Close ones share a point, which keeps their highest
+ * value (or, with `sum`, all of them together, and a time without any is 0).
+ */
+export function curveOf(values, startTs, endTs, { top = 0, sum = false } = {}) {
+  const span = endTs - startTs;
+  if (!(span > 0)) return [];
+  const points = new Map();
+  for (const [ts, value] of values) {
+    if (!Number.isFinite(value) || !(ts >= startTs)) continue;
+    const at = Math.min(CURVE_POINTS - 1, Math.floor((CURVE_POINTS * (ts - startTs)) / span));
+    points.set(at, sum ? (points.get(at) || 0) + value : Math.max(points.get(at) ?? 0, value));
+  }
+  if (!points.size) return [];
+  const limit = top || Math.max(...points.values()) || 1;
+  const ats = sum ? Array.from({ length: CURVE_POINTS }, (_, i) => i) : [...points.keys()].sort((a, b) => a - b);
+  return ats.map((at) => [at / (CURVE_POINTS - 1), (points.get(at) || 0) / limit]);
+}
+
+/** Where a build runs: `Colab U2 · 8 cores`, `Local · 24 cores`. */
+export function placeOf(host) {
+  const provider = String(host?.provider || '');
+  const name = /colab/i.test(provider) ? 'Colab' : /\blocal\b|workstation/i.test(`${provider} ${host?.machine_type || ''}`) ? 'Local' : provider;
+  return [[name, host?.compute_pool].filter(Boolean).join(' '), host?.cpu_cores ? `${host.cpu_cores} cores` : ''].filter(Boolean).join(' · ');
 }
 
 const targetsOf = (run) => String(run.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '').split(' + ').filter(Boolean);
@@ -173,15 +198,16 @@ const strong = (text, cls = '') => node('b', cls, text);
  */
 export function createLiveMachines(root, d) {
   const { effectiveRunStatus, getSnapshot, notes, lookupModule, makeWhoNode, openModule, createBrandLogo, usdPerCu, onNeedRun } = d;
-  let picked = null; // null: Claude's choice, '': all closed
-  let moreOpen = false;
-  const known = new Map(); // every run heard of, by id
+  const opened = new Set(); // the builds whose details are open
+  const known = new Map(); // every run heard of, by id, with the room it came from
   let clocks = [];
   let timer = 0;
   let endTimer = 0;
   const asked = new Set();
 
   const kindOf = (mod) => (!isOurs(mod) ? 'lib' : lookupModule(mod)?.gap ? 'gap' : 'ours');
+
+  const cuOf = (m) => Number(m.snap?.summary?.cu_per_hr ?? m.host.cu_per_hr ?? m.run.cu_per_hr) || 0;
 
   function describe(run, nowMs) {
     const snap = getSnapshot(run.run_id);
@@ -204,7 +230,7 @@ export function createLiveMachines(root, d) {
   const elapsed = (m, nowMs) => (m.running ? nowMs : m.endTs) - m.startTs;
 
   function statusText(m, nowMs) {
-    if (m.running) return m.built > 0 ? 'running' : 'starting';
+    if (m.running) return m.built > 0 ? '' : 'starting'; // its clock, in green, says that it runs
     // "failed" only with an error line in hand: a build that was stopped or ran out of time is recorded as failed too.
     const what = m.state === 'completed' ? 'completed' : m.state !== 'failed' ? 'no signal' : m.failed ? 'failed' : 'ended early';
     return `${what} · ${clockText(elapsed(m, nowMs))} · ${agoText(nowMs - m.endTs)}`;
@@ -216,7 +242,8 @@ export function createLiveMachines(root, d) {
     bar.setAttribute('role', 'img');
     bar.setAttribute('aria-label', 'The build in blocks, in the order the files finished');
     bar.dataset.tipKey = 'machines.tape';
-    for (const b of blocks) bar.append(node('i', `is-${b}`));
+    const front = m.running ? blocks.findLastIndex((b) => b !== 'wait') : -1;
+    blocks.forEach((b, i) => bar.append(node('i', `is-${b}${i === front ? ' is-new' : ''}`)));
     return { bar, per };
   }
 
@@ -243,7 +270,7 @@ export function createLiveMachines(root, d) {
     const smp = m.snap?.samples?.at(-1);
     const cpu = smp?.cpu_pct ?? m.run.last_cpu_pct;
     const ram = smp?.ram_used_gb ?? m.run.last_ram_used_gb;
-    const cu = Number(m.snap?.summary?.cu_per_hr ?? h.cu_per_hr ?? m.run.cu_per_hr) || 0;
+    const cu = cuOf(m);
     const usd = (elapsed(m, Date.now()) / 3600000) * cu * usdPerCu;
     add('Machine', [
       [h.provider, h.gcp_region].filter(Boolean).join(' in '),
@@ -252,6 +279,8 @@ export function createLiveMachines(root, d) {
       cu ? `about ${usd < 0.995 ? `${Math.max(1, Math.round(usd * 100))} cents` : `$${usd.toFixed(2)}`} so far` : '',
     ].filter(Boolean).join(', ') + '.');
     if (m.seen?.model && !makeWhoNode(m.seen.model)?.classList.contains('ev-mdl-logo')) add('Started by', `${m.seen.model}.`);
+    const lib = newest(m, (mod) => !isOurs(mod));
+    if (lib && newest(m, isOurs)) add('Newest dependency', `${lib}, ${libraryNote(lib)}`);
     if (m.modules.length) {
       const legend = [`1 block = ${per === 1 ? '1 module' : `${per} modules`}, by finish time`];
       for (const [cls, word] of [['is-ours', 'PhysProof'], ['is-lib', 'dependency'], ['is-gap', 'sorry'], ['', 'queued']]) legend.push(' · ', node('span', cls, word));
@@ -265,44 +294,67 @@ export function createLiveMachines(root, d) {
     return box;
   }
 
-  function detailNodes(m, per, nowMs) {
-    const out = [];
+  /** Built, waiting, failed and so on, in one line. The most important ones come first, because a narrow card cuts the end. */
+  function numbersNode(m, nowMs) {
     const nums = node('div', 'lm-nums');
-    const add = (value, word, cls = '') => nums.append(...(nums.childNodes.length ? [' · '] : []), strong(value, cls), ` ${word}`);
-    add(m.built.toLocaleString('en-US'), 'built');
-    if (m.waiting) add(m.waiting.toLocaleString('en-US'), 'queued');
-    if (m.failed) add(m.failed.toLocaleString('en-US'), '✖', 'is-bad');
-    const rate = filesPerHour(m.built, elapsed(m, nowMs));
-    if (rate) add(rate.toLocaleString('en-US'), 'modules/h');
-    out.push(nums);
-
-    const ours = m.modules.findLast((x) => isOurs(x.module));
-    const lib = m.modules.findLast((x) => !isOurs(x.module));
-    const rows = [];
-    if (ours) {
-      const { title, note } = splitDescription(lookupModule(ours.module)?.desc, ours.module);
-      rows.push(moduleLine(ours.module, ours.module, [title, note].filter(Boolean).join(' · '), 'is-ours'));
-    }
-    if (lib) rows.push(moduleLine(lib.module, lib.module, libraryNote(lib.module), 'is-lib'));
-    if (!rows.length) rows.push(node('div', 'lm-file', m.built ? 'module list not loaded' : m.running ? 'set-up: toolchain, lake cache' : '0 modules built'));
-    rows[0].classList.toggle('is-two', Boolean(ours));
-    const more = node('button', 'lm-link', moreOpen ? 'Less' : 'More');
-    more.type = 'button';
-    more.setAttribute('aria-expanded', String(moreOpen));
-    more.dataset.lmKey = 'more';
-    more.addEventListener('click', () => {
-      moreOpen = !moreOpen;
-      draw();
-    });
-    const tail = node('div', 'lm-tail');
-    tail.append(rows.pop(), more);
-    out.push(...rows, tail);
-    if (moreOpen) out.push(moreNode(m, per));
-    return out;
+    const add = (value, word, cls = '') => value && nums.append(...(nums.childNodes.length ? [' · '] : []), strong(value.toLocaleString('en-US'), cls), ` ${word}`);
+    nums.append(strong(m.built.toLocaleString('en-US')), ' built');
+    add(m.failed, '✖', 'is-bad');
+    add(m.waiting, 'queued');
+    add(m.tally?.cached, 'cached');
+    add(m.tally?.warn, 'warn');
+    const usd = (elapsed(m, nowMs) / 3600000) * cuOf(m) * usdPerCu;
+    if (usd >= 0.005) nums.append(' · ', strong(`≈ $${usd.toFixed(2)}`));
+    return nums;
   }
 
-  function machineNode(m, open, nowMs) {
-    const box = node('div', `lm-row is-${m.running ? 'on' : m.state === 'failed' && m.failed ? 'bad' : 'off'}`);
+  /** Four small charts over the same span of time, each with its newest value. They keep their place while they are empty. */
+  function gaugesNode(m, nowMs) {
+    const samples = m.snap?.samples || [];
+    const last = samples.at(-1);
+    const end = m.running ? nowMs : m.endTs;
+    const cpu = last?.cpu_pct ?? m.run.last_cpu_pct;
+    const ram = last?.ram_used_gb ?? m.run.last_ram_used_gb;
+    const ramTop = Number(m.host.ram_total_gb || last?.ram_total_gb) || 0;
+    const traffic = (x) => total(x?.disk_r_mbs, x?.disk_w_mbs, x?.net_rx_mbs, x?.net_tx_mbs);
+    const over = (pick, how) => curveOf(samples.map((x) => [x.ts, pick(x)]), m.startTs, end, how);
+    // Only from a count in the record: the list of files may be cut or still on its way.
+    const rate = filesPerHour(m.tally?.built || m.run.module_count, elapsed(m, nowMs));
+    const box = node('div', 'lm-gauges');
+    for (const [name, value, points, tip, label] of [
+      ['PACE', rate ? `${rate.toLocaleString('en-US')}/h` : MISSING, curveOf(m.modules.map((x) => [x.ts, 1]), m.startTs, end, { sum: true }), 'machines.pace', 'Modules finished over the run'],
+      ['CPU', fig(cpu, fixed(0, '%')), over((x) => x.cpu_pct, { top: 100 }), 'tel.res.cpu', 'Processor use over the run'],
+      ['RAM', `${fig(ram, fixed(0))}${ramTop ? `/${ramTop.toFixed(0)}` : ''} GB`, over((x) => x.ram_used_gb, { top: ramTop }), 'tel.res.ram', 'Memory over the run'],
+      ['I/O', fig(traffic(last), fixed(0, ' MB/s')), over(traffic), 'machines.io', 'Disk and network traffic over the run'],
+    ]) {
+      const gauge = node('div', `lm-gauge is-${name.replace('/', '').toLowerCase()}`);
+      gauge.dataset.tipKey = tip;
+      const words = node('div', 'lm-gauge-hdr');
+      words.append(node('span', '', name), strong(value));
+      gauge.append(words, curveSvg(points, label));
+      box.append(gauge);
+    }
+    return box;
+  }
+
+  const newest = (m, isWanted) => m.modules.findLast((x) => isWanted(x.module))?.module;
+
+  /** The newest file of ours, or of a library while there is none. */
+  function newestNode(m) {
+    const mod = newest(m, isOurs);
+    if (mod) {
+      const { title, note } = splitDescription(lookupModule(mod)?.desc, mod);
+      return moduleLine(mod, mod, [title, note].filter(Boolean).join(' · '), 'is-ours');
+    }
+    const lib = newest(m, () => true);
+    if (lib) return moduleLine(lib, lib, libraryNote(lib), 'is-lib');
+    return node('div', 'lm-file', m.built ? 'module list not loaded' : m.running ? 'set-up: toolchain, lake cache' : '0 modules built');
+  }
+
+  /** `full` builds have their figures in sight. The others, which ended, are one line and a tape. */
+  function machineNode(m, full, nowMs) {
+    const open = opened.has(m.run.run_id);
+    const box = node('div', `lm-row is-${m.running ? 'on' : m.state === 'failed' && m.failed ? 'bad' : 'off'}${full || open ? ' is-full' : ''}`);
     const head = node('button', 'lm-head');
     head.type = 'button';
     head.setAttribute('aria-expanded', String(open));
@@ -311,17 +363,18 @@ export function createLiveMachines(root, d) {
     const targets = targetsOf(m.run);
     // The number has a place of its own, so that a narrow window cuts the name and not the number.
     const name = node('span', 'lm-name', targets[0] || 'lake build');
-    head.append(createBrandLogo(m.host), name, ...(targets.length > 1 ? [node('span', 'lm-plus', `+${targets.length - 1}`)] : []), node('span', 'lm-state', statusText(m, nowMs)));
+    head.append(createBrandLogo(m.host), name, ...(targets.length > 1 ? [node('span', 'lm-plus', `+${targets.length - 1}`)] : []));
+    head.append(node('span', 'lm-place', placeOf(m.host)), node('span', 'lm-state', statusText(m, nowMs)));
     if (m.running) {
       const clock = node('span', 'lm-clock', clockText(elapsed(m, nowMs)));
       clocks.push({ clock, startTs: m.startTs });
       head.append(clock);
     }
     const who = makeWhoNode(m.seen?.model || '');
-    if (who?.classList.contains('ev-mdl-logo')) head.append(who); // a name is under "More", in full
+    if (who?.classList.contains('ev-mdl-logo')) head.append(who); // a name is in the details, in full
+    head.append(moreSign(open));
     head.addEventListener('click', () => {
-      picked = open ? '' : m.run.run_id;
-      if (!open) onNeedRun(m.run.run_id);
+      if (!opened.delete(m.run.run_id)) opened.add(m.run.run_id);
       draw();
     });
     box.append(head);
@@ -332,7 +385,8 @@ export function createLiveMachines(root, d) {
       per = tape.per;
       box.append(tape.bar);
     }
-    if (open) box.append(...detailNodes(m, per, nowMs));
+    if (full || open) box.append(numbersNode(m, nowMs), gaugesNode(m, nowMs), newestNode(m));
+    if (open) box.append(moreNode(m, per));
     return box;
   }
 
@@ -346,7 +400,7 @@ export function createLiveMachines(root, d) {
       const twice = compiledTwice(running.map((m) => m.snap));
       if (twice) left.append(` · ${twice.toLocaleString('en-US')} in > 1 run`);
     }
-    const cu = running.reduce((n, m) => n + (Number(m.host.cu_per_hr ?? m.run.cu_per_hr) || 0), 0);
+    const cu = running.reduce((n, m) => n + cuOf(m), 0);
     line.append(left);
     if (cu) line.append(node('span', '', `≈ $${(cu * usdPerCu).toFixed(2)}/h`));
     return line;
@@ -371,17 +425,18 @@ export function createLiveMachines(root, d) {
       return;
     }
     const running = list.filter((m) => m.running);
-    if (running.length > 1) {
-      for (const m of running) {
-        if (m.snap || asked.has(m.run.run_id)) continue;
-        asked.add(m.run.run_id);
-        onNeedRun(m.run.run_id);
-      }
+    // Every build at work shows its figures. When none is, the newest one that ended does.
+    const isFull = (m) => m.running || (!running.length && m === list[0]);
+    for (const m of list) {
+      const id = m.run.run_id;
+      if (m.snap || asked.has(id) || !(isFull(m) || opened.has(id))) continue;
+      asked.add(id);
+      onNeedRun(id, m.run.room);
     }
-    const openId = picked ?? (running[0] || list[0]).run.run_id;
+    root.dataset.cards = String(list.filter((m) => isFull(m) || opened.has(m.run.run_id)).length);
     root.replaceChildren(
       ...(running.length > 1 ? [fleetNode(running)] : []),
-      ...list.map((m) => machineNode(m, m.run.run_id === openId, nowMs)),
+      ...list.map((m) => machineNode(m, isFull(m), nowMs)),
     );
     if (focusKey) root.querySelector(`[data-lm-key="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
     if (running.length && !timer) timer = setInterval(tick, 1000);
@@ -394,10 +449,11 @@ export function createLiveMachines(root, d) {
   }
 
   return {
-    render(build) {
+    /** `room` is where the build was announced: there the page asks for its files. */
+    render(build, room = 'main') {
       for (const r of [...(build?.recent_runs || []), build]) {
         const prev = r?.run_id && known.get(r.run_id);
-        if (r?.run_id && (!prev || (r.updated_at || 0) >= (prev.updated_at || 0))) known.set(r.run_id, { ...prev, ...r });
+        if (r?.run_id && (!prev || (r.updated_at || 0) >= (prev.updated_at || 0))) known.set(r.run_id, { ...prev, ...r, room: prev?.room || room });
       }
       draw();
     },
@@ -409,7 +465,7 @@ export function createLiveMachines(root, d) {
 const PULSE_MS = 30000;
 
 /** Which rooms have something going on, also those the page isn't connected to. Asks only while the panel is open. */
-export function createRoomPulse({ rooms, isSessionLive, isWatching, onChange }) {
+export function createRoomPulse({ rooms, isSessionLive, isWatching, onChange, onBuild = () => {} }) {
   let sessions = {};
   let visitors = 0;
   let askedAt = 0;
@@ -420,6 +476,7 @@ export function createRoomPulse({ rooms, isSessionLive, isWatching, onChange }) 
     askedAt = Date.now();
     const [status, summary] = await Promise.all([load('/?log=status'), load('/?log=telemetry-summary')]);
     if (status?.rooms) sessions = Object.fromEntries(Object.entries(status.rooms).map(([id, r]) => [id, r?.status || null]));
+    for (const [id, r] of Object.entries(status?.rooms || {})) if (id !== 'main' && r?.build) onBuild(r.build, id);
     visitors = Number(summary?.totals?.active_sessions) || 0;
     onChange();
   }

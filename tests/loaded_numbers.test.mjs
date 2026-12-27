@@ -411,7 +411,7 @@ test('index.html: nothing states a figure or a verdict before it is loaded', () 
   const html = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
   // Settings, step sizes and labels. scripts/sync_copy_counts.py writes the number of proofs for each release.
   const fixedTexts = new Set([
-    ...['mfp-grad-zero', 'mfp-grad-near', 'live-jump-start', 'tel-jump-oldest', 'ghud-leg-foot', 'gscrub-speed'],
+    ...['mfp-grad-zero', 'mfp-grad-near', 'tel-jump-oldest', 'ghud-leg-foot', 'gscrub-speed'],
     ...['rv-atk-lock', 'rv-uart-hex', 'sql-snippet', 'soc-step-1', 'soc-step-4', 'ctrl-h-val', 'ctrl-step-btn'],
     ...['ctrl-phase-hdr', 'ctrl-osc-hdr', 'stack-proof-cnt'],
   ]);

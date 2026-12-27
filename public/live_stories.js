@@ -8,7 +8,7 @@
 // Nothing is dropped from the log: every line is still there under RAW.
 
 const { parseDispatchEvent } = await import(`./live_gap_sync.js${new URL(import.meta.url).search}`);
-const { node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
+const { moreSign, node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
 const { clockText, isOurs, plainName, shortRef, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
 
 export { spanText };
@@ -515,15 +515,16 @@ export async function loadRunsSince(since, { ask, offset = 0, onRuns = () => {},
  * list only shows them.
  */
 export function createStoryList(root, d) {
-  const { room, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo, isAbove } = d;
+  const { room, top, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo, isAbove } = d;
   const strip = node('div', 'ls-day-strip');
   const list = node('div', 'ls-list');
   list.tabIndex = 0;
   list.setAttribute('role', 'feed');
   list.setAttribute('aria-label', 'Events, newest first');
-  // In the room with the builds it has its place from the start, or the list would jump down when they are counted.
-  strip.hidden = room !== 'main' || Boolean(source);
-  if (!strip.hidden) fillStrip(binsOfDay([], 0), 'Files compiled in the last 24 hours: not known yet', '');
+  // It has its place from the start, or the list would jump down when the builds are counted.
+  strip.hidden = Boolean(source);
+  const emptyStrip = () => fillStrip(Array(96).fill(0), 'The last 24 hours: not known yet', '');
+  if (!strip.hidden) emptyStrip();
   const head = node('div', 'ls-cols');
   head.append(...['time', 'kind', 'ref', 'result', 'built', 'wall', 'by'].map((name) => {
     const n = node('span', `ls-c-${name}`, name.toUpperCase());
@@ -531,7 +532,10 @@ export function createStoryList(root, d) {
     return n;
   }));
   root.classList.toggle('is-visits', Boolean(source));
-  root.append(...(source ? [source.head] : []), strip, head, list);
+  // The chart stands under the title and the filters under the chart, so that it belongs to every kind of entry.
+  top.classList.toggle('is-visits', Boolean(source));
+  top.append(...(source ? [source.head] : []), strip);
+  root.append(head, list);
 
   const runs = new Map();
   const held = new Map();
@@ -636,9 +640,17 @@ export function createStoryList(root, d) {
     return out.sort((a, b) => b.ts - a.ts);
   }
 
-  function drawStrip(nowMs) {
+  function drawStrip(nowMs, all) {
     if (source) return void source.drawTop(strip, nowMs);
-    if (strip.hidden || !dayState) return; // no builds in this room, or a sum of only some of them
+    if (room !== 'main') {
+      if (failed.size || (!all.length && isWaiting())) return emptyStrip(); // a list with a part missing has no count
+      const bins = Array(96).fill(0);
+      for (const { ts } of all) if (nowMs - ts < DAY) bins[Math.max(0, 95 - Math.max(0, Math.floor((nowMs - ts) / (DAY / 96))))]++;
+      const sum = bins.reduce((a, b) => a + b, 0);
+      strip.title = 'Entries of this feed in each quarter of an hour of the last 24 hours';
+      return fillStrip(bins, `${plural(sum, 'entry', 'entries')} in the last 24 hours, by quarter of an hour`, plural(sum, 'entry', 'entries'), 'is-out');
+    }
+    if (!dayState) return; // no builds in this room, or a sum of only some of them
     const bins = binsOfDay(runs.values(), nowMs);
     const sum = Math.round(bins.reduce((a, b) => a + b, 0));
     if (!sum && runs.size && ![...runs.values()].some((r) => Number.isFinite(r.tally?.built ?? r.module_count))) return; // builds without a figure are not 0 files
@@ -647,12 +659,13 @@ export function createStoryList(root, d) {
     fillStrip(bins, `${least}${num(sum)} files compiled in the last 24 hours, by quarter of an hour`, `${least && '≥ '}${plural(sum, 'file')}`);
   }
 
-  function fillStrip(bins, label, count) {
-    strip.replaceChildren(node('span', '', '24 h'), stripSvg([[bins, 'is-on']], label), node('span', '', count));
+  function fillStrip(bins, label, count, color = 'is-on') {
+    strip.replaceChildren(node('span', '', '24 h'), stripSvg([[bins, color]], label), node('span', '', count));
   }
 
   /** What an entry is about: a Lean module, a build target or an entry of the journal. */
   function refNode(s) {
+    if (source) return node('b', 'ls-ref', `${s.title} `); // a visit has no file: what happened is its subject
     if (s.module) {
       const btn = node('button', 'ls-ref', s.module);
       btn.type = 'button';
@@ -680,7 +693,8 @@ export function createStoryList(root, d) {
     time.title = t.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
     const text = node('div', 'ls-text');
     const [headText, rest] = s.tech || [s.title, s.body];
-    text.append(node('b', '', headText), rest ? `${s.tech ? ' · ' : ' '}${rest}` : '');
+    if (source) text.append(s.body);
+    else text.append(node('b', '', headText), rest ? `${s.tech ? ' · ' : ' '}${rest}` : '');
     if (s.tech) Object.assign(text.dataset, { tip: `${s.tech.filter(Boolean).join(' · ')}\x1e${s.title} ${s.body}`, tipTitle: shortRef(s.ref) || s.module || s.tag, tipTag: s.tag });
     // The column at the end is as wide as a logo. A name goes into the text, in full.
     const model = s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '';
@@ -688,16 +702,18 @@ export function createStoryList(root, d) {
     const hasLogo = Boolean(who?.classList.contains('ev-mdl-logo'));
     if (who && !hasLogo) text.append(' ', node('span', 'ls-by', `by ${model}`));
     if (s.go) {
-      const btn = node('button', 'ls-more', 'Show');
+      const btn = node('button', 'ls-more');
+      btn.append(moreSign());
       btn.type = 'button';
       btn.setAttribute('aria-label', `Show: ${s.title}`);
       btn.addEventListener('click', () => onGo(s.go));
-      text.append(' ', btn);
+      text.append('\u00a0', btn);
     }
     const extra = [...(s.more || [])];
     if (extra.length || s.entry || s.module) {
       const isOpen = open.has(s.id);
-      const btn = node('button', 'ls-more', isOpen ? 'Less' : 'More');
+      const btn = node('button', 'ls-more');
+      btn.append(moreSign(isOpen));
       btn.type = 'button';
       btn.setAttribute('aria-expanded', String(isOpen));
       btn.setAttribute('aria-label', `${isOpen ? 'Less' : 'More'} about: ${s.title}`);
@@ -707,7 +723,7 @@ export function createStoryList(root, d) {
         row.replaceWith(next);
         next.querySelector('.ls-more').focus({ preventScroll: true });
       });
-      text.append(' ', btn);
+      text.append('\u00a0', btn);
       if (isOpen) {
         const box = node('div', 'ls-extra');
         for (const p of extra) {
@@ -747,8 +763,8 @@ export function createStoryList(root, d) {
     timer = 0;
     if (!doc || root.hidden || !isVisible()) return;
     const nowMs = Date.now();
-    drawStrip(nowMs);
     const all = collect(nowMs);
+    drawStrip(nowMs, all);
     shown = all.filter((s) => (source?.matches || matchesStory)(s, filter, query));
     onCount(shown.length, all.length || (failed.size ? null : 0));
     drawnAt = performance.now();
@@ -759,9 +775,9 @@ export function createStoryList(root, d) {
     if (now === drawn) return;
     drawn = now;
     // Keep the entry at the top of the view where it is when new ones arrive above it.
-    const top = list.scrollTop;
-    const anchor = top > 8 ? [...list.children].find((n) => n.dataset.id && n.offsetTop + n.offsetHeight > top) : null;
-    const gap = anchor ? anchor.offsetTop - top : 0;
+    const from = list.scrollTop;
+    const anchor = from > 8 ? [...list.children].find((n) => n.dataset.id && n.offsetTop + n.offsetHeight > from) : null;
+    const gap = anchor ? anchor.offsetTop - from : 0;
     const focused = document.activeElement?.closest?.('.ls-row');
     const focusId = focused?.parentElement === list ? focused.dataset.id : '';
     const frag = document.createDocumentFragment();
@@ -783,7 +799,7 @@ export function createStoryList(root, d) {
     }
     list.replaceChildren(frag);
     const same = anchor && list.querySelector(`[data-id="${CSS.escape(anchor.dataset.id)}"]`);
-    list.scrollTop = same ? same.offsetTop - gap : top;
+    list.scrollTop = same ? same.offsetTop - gap : from;
     if (focusId) list.querySelector(`[data-id="${CSS.escape(focusId)}"] .ls-more`)?.focus({ preventScroll: true });
   }
 

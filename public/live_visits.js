@@ -2,7 +2,7 @@
 // The server sends each stored event as a few numbers, and says who sent it. The rules below turn a day of them into
 // rows. Nothing is dropped: every stored event is still there under RAW.
 
-const { node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
+const { moreSign, node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
 
 export const VISIT_FILTERS = ['ALL', 'PEOPLE', 'AI', 'SEARCH', 'UNNAMED', 'ACTIONS', 'OURS', 'RAW'];
 
@@ -501,7 +501,8 @@ export function createVisitSource({ isVisible, onChange }) {
       const share = s.total ? Math.max(n ? 1 : 0, Math.round((100 * n) / s.total)) : 0;
       for (let i = 0; i < share; i++) bar.append(node('i', `is-${name}`));
     }
-    const btn = node('button', 'ls-more', isOpen ? 'Less' : 'More');
+    const btn = node('button', 'ls-more');
+    btn.append(moreSign(isOpen));
     btn.type = 'button';
     btn.setAttribute('aria-expanded', String(isOpen));
     btn.setAttribute('aria-label', `${isOpen ? 'Less' : 'More'} about today’s visits`);
@@ -559,35 +560,5 @@ export function createVisitSource({ isVisible, onChange }) {
       }, Math.max(300, askedAt + WAIT_MS - performance.now()));
     },
     summary: () => (total ? `${num(total)} events${firstTs ? ` since ${dateOf(firstTs)}` : ''}` : ''),
-  };
-}
-
-/** The filter buttons of the feed. `onSearch` opens the search field of the panel. */
-export function createVisitBar({ onPick, onSearch }) {
-  const bar = node('div', 'lv-filter-bar');
-  bar.setAttribute('role', 'toolbar');
-  bar.setAttribute('aria-label', 'Filter the visits');
-  const group = node('div', 'live-filters');
-  const buttons = VISIT_FILTERS.map((name) => {
-    const b = node('button', 'fbtn', name);
-    b.type = 'button';
-    b.dataset.tipKey = `visits.${name.toLowerCase()}`;
-    b.addEventListener('click', () => onPick(name));
-    group.append(b);
-    return b;
-  });
-  const search = node('button', 'btn btn-xs lf-search-btn', 'Search');
-  search.type = 'button';
-  search.addEventListener('click', onSearch);
-  bar.append(group, search);
-  return {
-    bar,
-    search,
-    show(filter) {
-      for (const b of buttons) {
-        b.classList.toggle('active', b.textContent === filter);
-        b.setAttribute('aria-pressed', String(b.textContent === filter));
-      }
-    },
   };
 }

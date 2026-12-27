@@ -82,7 +82,7 @@ test('LIVE on a phone in Chrome: with any choice of rooms, each one has the full
     assert.deepEqual(boxes.map((b) => b.room), rooms);
     for (const b of boxes) {
       assert.ok(b.left === 0 && b.width === b.streams, `full width: ${JSON.stringify(b)} of ${rooms}`);
-      assert.ok(b.height >= (b.room === 'telemetry' ? 360 : 180), `high enough: ${JSON.stringify(b)} of ${rooms}`);
+      assert.ok(b.height >= (['main', 'telemetry'].includes(b.room) ? 420 : 280), `high enough: ${JSON.stringify(b)} of ${rooms}`);
     }
   }
   // A room that is opened last, below the others, is brought into sight.
@@ -113,6 +113,17 @@ for (const [name, width, height] of [['a phone', 390, 844], ['a wide window', 14
   }
 }
 
+test('LIVE in Chrome: the visits get at least as much room as the first feed, alone all of it', async (t) => {
+  const cdp = await openLive(t, 1994, 1100);
+  if (!cdp) return;
+  for (const rooms of [['main', 'telemetry'], ['main', 'soc', 'telemetry']]) {
+    const boxes = await cdp.evalJs(openRooms(rooms));
+    assert.ok(boxes.at(-1).width >= boxes[0].width - 1, JSON.stringify(boxes));
+  }
+  const [alone] = await cdp.evalJs(openRooms(['telemetry']));
+  assert.equal(alone.width, alone.streams);
+});
+
 test('LIVE in Chrome: without an answer about the machines the panel is there too, also with one room only', async (t) => {
   const none = { '?message=main': null, '?log=builds&room=main': null };
   for (const hash of ['#live', '#live-soc']) {
@@ -131,11 +142,44 @@ test('LIVE in Chrome: the title of the event rate names the newest event of each
   assert.match(await cdp.evalJs(title), /^Active event rate · #\d+\/\d+\/\d+\/—\/—$/); // LAB and TELEMETRY are closed
 });
 
+test('LIVE in Chrome: the titles, charts, filters and lists of all open feeds stand at the same height', async (t) => {
+  const cdp = await openLive(t, 1994, 1100);
+  if (!cdp) return;
+  for (const rooms of [ROOMS, ['main', 'telemetry'], ['main', 'soc', 'telemetry']]) {
+    await cdp.evalJs(openRooms(rooms));
+    const zones = await cdp.evalJs(`['.live-col-hdr', '.live-col-top', '.live-col-bar', '.live-col-body', '.live-col-ftr'].map((zone) =>
+      [...document.querySelectorAll('.live-col:not([hidden]) > ' + zone)].map((el) => Math.round(el.getBoundingClientRect().top)))`);
+    for (const tops of zones) assert.deepEqual(tops, rooms.map(() => tops[0]), `${rooms}: ${JSON.stringify(zones)}`);
+    assert.deepEqual(zones.map(([top]) => top), zones.map(([top]) => top).sort((a, b) => a - b), 'title, chart, filters, list, foot');
+  }
+});
+
+test('LIVE in Chrome: a filter and a search change only their own feed', async (t) => {
+  const cdp = await openLive(t, 1994, 1100, { answers: { '?message=soc': LIVE['?message=main'] } });
+  if (!cdp) return;
+  await cdp.evalJs(openRooms(['main', 'soc', 'telemetry']));
+  const chosen = () => cdp.evalJs(`['main', 'soc', 'telemetry'].map((room) => {
+    const col = document.getElementById('live-col-' + room);
+    return [col.querySelector('.fbtn.active').textContent, col.querySelector('.live-stories').hidden, col.querySelector('.live-search-bar').hidden, col.querySelector('.log-search-in').value];
+  })`);
+  const untouched = ['ALL', false, true, ''];
+  assert.deepEqual(await chosen(), [untouched, untouched, untouched]);
+  await cdp.evalJs(`document.querySelector('#live-bar-soc [data-lf-cat="raw"]').click()`);
+  assert.deepEqual(await chosen(), [untouched, ['RAW', true, true, ''], untouched]);
+  await cdp.evalJs(`(() => {
+    const bar = document.getElementById('live-bar-main');
+    bar.querySelector('.lf-search-btn').click();
+    Object.assign(bar.querySelector('input'), { value: 'zqxjv' }).dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  assert.deepEqual(await chosen(), [['ALL', false, false, 'zqxjv'], ['RAW', true, true, ''], untouched]);
+  assert.equal(await cdp.evalJs(`document.querySelectorAll('#live-col-main .ls-row').length`), 0);
+});
+
 for (const file of ['live_intel.css', 'live_panel.css']) {
   test(`LIVE in Chrome: the panel is there, only plainer, when ${file} can not be loaded`, async (t) => {
     const cdp = await openLive(t, 390, 844, { answers: { [`/${file}`]: null } });
     if (!cdp) return;
-    const hidden = await cdp.evalJs(`['.live-hdr', '#live-close', '#live-machines', '#live-filter-bar', '#live-col-main'].filter((part) => {
+    const hidden = await cdp.evalJs(`['.live-hdr', '#live-close', '#live-machines', '#live-bar-main', '#live-col-main'].filter((part) => {
       const el = document.querySelector('#live-pane ' + part) ?? document.querySelector(part);
       return getComputedStyle(el).visibility !== 'visible' || !el.getBoundingClientRect().height;
     })`);
@@ -143,18 +187,56 @@ for (const file of ['live_intel.css', 'live_panel.css']) {
   });
 }
 
-test('LIVE on a phone in Chrome: a long name under the build bar starts at the left on each of its lines', async (t) => {
+test('LIVE on a phone in Chrome: a long name under the build bar stays on one line, from the left edge', async (t) => {
   const cdp = await openLive(t, 390, 844);
   if (!cdp) return;
-  const lefts = await cdp.evalJs(`(() => {
+  const box = await cdp.evalJs(`(() => {
     const name = document.querySelector('#live-machines .lm-mod');
+    const before = name.closest('.live-machines').offsetHeight;
     name.textContent = 'A name that is long enough to need a second line on every phone that people use';
-    const range = document.createRange();
-    range.selectNodeContents(name);
-    return [...range.getClientRects()].map((r) => Math.round(r.left));
+    const [text, card] = [name, name.closest('.lm-row')].map((el) => el.getBoundingClientRect());
+    return { left: Math.round(text.left - card.left), grows: name.closest('.live-machines').offsetHeight - before };
   })()`);
-  assert.ok(lefts.length >= 2 && new Set(lefts).size === 1, `left edges: ${lefts}`);
+  assert.deepEqual(box, { left: 8, grows: 0 });
 });
+
+const AT_WORK = (run_id, provider, minutes, more = {}) => ({
+  ...LIVE['?message=main'].build.recent_runs[1], run_id, target: `PhysProof.Test.${run_id}`, provider, status: 'running', started_at: Date.now() - minutes * 60_000, updated_at: Date.now(), finished_at: 0, ...more,
+});
+for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
+  test(`LIVE in Chrome, ${width} pixels wide: every build at work has its own card with its charts, on Colab, on our own computers and of a room that is closed`, async (t) => {
+    const [colab, local, os] = [AT_WORK('one', 'Google Colab', 60), AT_WORK('two', 'Local Workstation', 20, { compute_pool: '' }), AT_WORK('three', 'Google Colab', 10, { compute_pool: 'U3' })];
+    const main = LIVE['?message=main'];
+    const { build } = main;
+    const full = (run) => ({ build: { ...build, ...run, host: { provider: run.provider, compute_pool: run.compute_pool, cpu_cores: 6, ram_total_gb: 44 }, samples: build.samples.map((x, i) => ({ ...x, ts: run.started_at + (i + 1) * 60_000 })) } });
+    const cdp = await openLive(t, width, height, {
+      answers: {
+        '?message=main': { ...main, build: { ...build, recent_runs: [colab, local, ...build.recent_runs] } },
+        '?log=builds&room=main&run_id=one': full(colab),
+        '?log=builds&room=main&run_id=two': full(local),
+        '?log=status': { rooms: { main: { status: null }, 'lean-os': { status: null, build: { ...os, recent_runs: [] } } } },
+        '?log=builds&room=lean-os&run_id=three': full(os),
+      },
+    });
+    if (!cdp) return;
+    await cdp.evalJs(openRooms(['main', 'soc', 'telemetry']));
+    const seen = await cdp.evalJs(`(async () => {
+      const cards = () => [...document.querySelectorAll('#live-machines .lm-row.is-on')];
+      for (let i = 0; i < 100 && !(cards().length === 3 && cards().every((c) => c.querySelectorAll('path.is-line').length === 4)); i++) await new Promise((r) => setTimeout(r, 50));
+      return {
+        cards: cards().map((c) => [c.querySelector('.lm-name').textContent, c.querySelector('.lm-place').textContent, ...[...c.querySelectorAll('.lm-gauge')].map((g) => g.firstChild.firstChild.textContent), c.querySelectorAll('path.is-line').length]),
+        columns: new Set(cards().map((c) => Math.round(c.getBoundingClientRect().left))).size,
+        ended: [...document.querySelectorAll('#live-machines .lm-row:not(.is-on)')].map((c) => c.querySelectorAll('.lm-gauge').length),
+      };
+    })()`);
+    const gauges = ['PACE', 'CPU', 'RAM', 'I/O', 4];
+    assert.deepEqual(seen.cards, [
+      ['PhysProof.Test.one', 'Colab U2 · 6 cores', ...gauges], ['PhysProof.Test.two', 'Local · 6 cores', ...gauges], ['PhysProof.Test.three', 'Colab U3 · 6 cores', ...gauges],
+    ]);
+    assert.equal(seen.columns, columns);
+    assert.ok(seen.ended.every((n) => n === 0), 'a build that ended is one line while others are at work');
+  });
+}
 
 test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothing of an entry or a machine is cut off', async (t) => {
   const name = 'Epistemic Council of the Library';
@@ -164,8 +246,8 @@ test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothi
   if (!cdp) return;
   const seen = await cdp.evalJs(`(async () => {
     for (let i = 0; i < 100 && !document.querySelector('#live-col-main .ls-by'); i++) await new Promise((r) => setTimeout(r, 50));
-    const out = [...document.querySelectorAll('#live-col-main .ls-row, #live-machines .lm-row')].filter((row) => [...row.children].some((part) => part.getBoundingClientRect().right > row.getBoundingClientRect().right + 1 || part.scrollWidth > part.clientWidth + 1));
-    document.querySelector('#live-machines .lm-link').click();
+    const out = [...document.querySelectorAll('#live-col-main .ls-row, #live-machines .lm-row')].filter((row) => [...row.children].some((part) => part.getBoundingClientRect().right > row.getBoundingClientRect().right + 1 || (part.scrollWidth > part.clientWidth + 1 && !part.matches('.lm-file'))));
+    document.querySelector('#live-machines .lm-head').click();
     return { by: document.querySelector('#live-col-main .ls-by')?.textContent, out: out.map((row) => row.textContent.slice(0, 80)), more: document.querySelector('#live-machines .lm-more').textContent };
   })()`);
   assert.equal(seen.by, `by ${name}`);

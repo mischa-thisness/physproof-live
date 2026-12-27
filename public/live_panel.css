@@ -19,76 +19,104 @@
 .live-ftr-now{display:inline-flex;align-items:center;justify-content:flex-end;gap:var(--gap);min-width:0;white-space:nowrap}
 #live-pane .live-col-ftr .live-viewers{border:0;background:none;padding:0;font-weight:400;color:var(--ink-2)}
 
-.live-machines{flex:none;border-bottom:1px solid var(--rule-hi);font-size:var(--fs-s);line-height:18px;font-variant-numeric:tabular-nums}
+/* One card for each build at work, side by side where there is room, and one line for each that ended. */
+.live-machines{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));max-height:46vh;overflow:hidden auto;border-bottom:1px solid var(--rule-hi);font-size:var(--fs-s);line-height:18px;font-variant-numeric:tabular-nums}
 .live-machines[hidden]{display:none}
-.lm-row{padding:3px var(--gap) 5px}
-.lm-row + .lm-row,.lm-fleet + .lm-row{border-top:1px solid var(--rule-lo)}
+/* An odd number may leave a place empty, but up to four share the whole width. */
+.live-machines[data-cards="1"]{grid-template-columns:minmax(0,1fr)}
+@container live (min-width:700px){.live-machines:is([data-cards="2"],[data-cards="4"]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container live (min-width:1050px){.live-machines[data-cards="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lm-row{min-width:0;padding:3px var(--gap) 5px;border-top:1px solid var(--rule-lo);box-shadow:-1px 0 var(--rule-hi)}
+.lm-row:not(.is-full),.lm-fleet{grid-column:1 / -1}
+.lm-row:first-child{border-top:0}
 .live-machines b{color:var(--ink-0);font-weight:500}
 .live-machines b.is-bad,.is-bad .lm-state{color:var(--ax)}
 .lm-head{display:flex;align-items:center;gap:var(--gap);width:100%;height:20px;padding:0;border:0;background:none;color:var(--ink-0);font:inherit;text-align:left;cursor:pointer}
+.lm-head:hover .more-sign{color:var(--ink-0)}
 .lm-logo{flex:none;width:17px;height:10px}
 .lm-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lm-plus{flex:none;color:var(--ink-2)}
+.lm-place{flex:0 4 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
 .lm-state{flex:none;margin-left:auto;color:var(--ink-2)}
-.lm-clock{flex:none;color:var(--ink-0)}
+.lm-clock{flex:none;color:var(--pure)}
 .lm-head .ev-mdl-logo{flex:none}
 .lm-tape{display:flex;gap:1px;height:6px;margin-top:2px;overflow:hidden}
+.is-full .lm-tape{height:10px}
 .lm-tape i{flex:1 1 0;min-width:0;background:var(--s3)}
 .lm-tape .is-ours{background:var(--pure)}.lm-tape .is-lib{background:#2f6f8f}.lm-tape .is-gap{background:var(--sorry)}
-.lm-nums{margin-top:3px;color:var(--ink-2)}
+.lm-tape .is-new{animation:live-throb 1.2s ease-in-out infinite}
+.lm-nums{margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+/* Four charts over the same span of time: speed, processor, memory, traffic */
+.lm-gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:2px 0 3px}
+.lm-gauge-hdr{display:flex;justify-content:space-between;gap:4px;overflow:hidden;white-space:nowrap;color:var(--ink-2)}
+.lm-gauge svg{display:block;width:100%;height:20px;border-bottom:1px solid var(--rule-hi)}
+.lm-gauge path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.lm-gauge .is-area{fill:currentColor;fill-opacity:.2;stroke:none}
+.is-pace svg{color:var(--pure)}.is-cpu svg{color:var(--live)}.is-ram svg{color:#a78bfa}.is-io svg{color:var(--ink-1)}
 .lm-file,.lm-more p{margin:0;color:var(--ink-2)}
 .lm-file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Always two lines high: names of files are long and short, and everything under them would move with each file. */
-.lm-file.is-two{min-height:36px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.lm-tail{display:flex;align-items:flex-end;gap:var(--gap)}
-.lm-tail .lm-file{flex:1 1 auto}
-.lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;color:var(--live);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}
-.lm-mod:hover,.lm-link:hover{text-decoration:underline}
-.lm-link{flex:none}
-.lm-more{display:flex;flex-direction:column;gap:3px;max-height:34vh;overflow-y:auto;padding:3px 0 0;overflow-wrap:anywhere}
+.lm-mod{display:inline;margin:0;padding:0;border:0;background:none;color:var(--live);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.lm-mod:hover{text-decoration:underline}
+.lm-more{display:flex;flex-direction:column;gap:3px;padding:3px 0 0;overflow-wrap:anywhere}
 .lm-more .is-ours{color:var(--pure)}.lm-more .is-lib{color:#5ba7cc}.lm-more .is-gap{color:var(--sorry)}
 .lm-fleet{display:flex;justify-content:space-between;gap:2px var(--gap);flex-wrap:wrap;padding:3px var(--gap);color:var(--ink-2)}
+/* "There is more here": three dots and an arrow, which turns round when it is open */
+.more-sign{flex:none;display:inline-flex;align-items:center;gap:3px;color:var(--live)}
+.more-sign svg{flex:none;margin-top:3px}
+.more-sign.is-open svg{transform:scaleY(-1)}
 
-/* One bar: kinds on the left, search on the right */
-.live-ctl{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--gap);padding:4px var(--gap);border-bottom:1px solid var(--rule-hi)}
-#live-pane .live-filter-bar{display:flex;flex:0 1 auto;flex-wrap:nowrap;align-items:center;gap:var(--gap);min-width:0;padding:0;border:0;background:none}
-#live-pane .live-search-bar{display:flex;align-items:center;flex:1 1 280px;gap:4px;min-width:0;padding:0;border:0;background:none}
+/* Under the title of each feed its chart, and under the chart its own filters and search */
+#live-pane .live-col-top{container:stories / inline-size;flex:none;display:flex;flex-direction:column;min-width:0}
+.live-col-body{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;min-height:0}
+.live-col-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--gap);min-width:0;padding:4px var(--gap);border-bottom:1px solid var(--rule-hi)}
+.live-filters{display:flex;flex:1 1 0;flex-wrap:wrap;gap:0;min-width:0}
+#live-pane .live-search-bar{display:flex;align-items:center;flex:1 0 100%;gap:4px;min-width:0;padding:0;border:0;background:none}
 #live-pane .live-search-bar[hidden]{display:none}
-#live-pane .log-search-in{height:var(--ctrl-h);box-sizing:border-box}
-/* With only the visits open, the machines and filters of the other rooms say nothing about them. */
-#live-pane[data-tel-solo="1"] :is(.live-filter-bar,#live-machines),#live-pane:not([data-tel-solo="1"]) .lv-filter-bar .lf-search-btn{display:none}
-#live-pane[data-tel-solo="1"] .live-ctl:has(.live-search-bar[hidden]){display:none}
-.lv-filter-bar{display:flex;align-items:center;gap:var(--gap);padding:4px var(--gap);border-bottom:1px solid var(--rule-hi)}
-.live-filters{display:flex;flex:0 1 auto;flex-wrap:wrap;gap:0;min-width:0}
-.lv-filter-bar .live-filters{flex-grow:1}
-#live-pane .live-filters .fbtn{flex:none;padding:0 var(--ctrl-x);border:0;border-bottom:2px solid var(--rule-hi);border-radius:0;background:none;color:var(--ink-2)}
+#live-pane .log-search-in{flex:1 1 0;min-width:0;height:var(--ctrl-h);box-sizing:border-box}
+#live-pane .live-filters .fbtn{flex:none;padding:0 8px;border:0;border-bottom:2px solid var(--rule-hi);border-radius:0;background:none;color:var(--ink-2)}
 #live-pane .live-filters .fbtn:hover{color:var(--ink-0)}
 #live-pane .live-filters .fbtn.active{border-bottom-color:var(--neon);color:var(--neon)}
-#live-pane .lf-search-btn{flex:none;width:var(--ctrl-h);padding:0;margin:0}
+#live-pane .lf-search-btn{flex:none;align-self:flex-start;width:var(--ctrl-h);padding:0;margin:0}
+/* With only the visits open, the machines say nothing about them. */
+#live-pane[data-tel-solo="1"] #live-machines{display:none}
+/* Side by side, the titles, charts, filters and lists of all feeds stand at the same height. A lower chart fills the room. */
+@media (min-width:641px){
+  #live-pane .live-streams{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+  #live-pane .live-col{display:grid;grid-row:1 / -1;grid-template:subgrid / minmax(0,1fr)}
+  .live-col-hdr{grid-row:1}.live-col-top{grid-row:2}.live-col-bar{grid-row:3;align-content:flex-start}.live-col-body{grid-row:4}.live-col-ftr{grid-row:5}
+  .live-col-top.is-visits{min-height:94px}
+}
 .live-feed[hidden],.live-stories[hidden]{display:none}
 
 /* The log: one grid for the header and every row, so that the columns line up down the whole list */
-.live-stories{container:stories / inline-size;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;background:var(--bg);--ls-grid:5ch 12ch minmax(16ch,26ch) minmax(0,1fr) 6ch 8ch 18px}
-.live-stories.is-visits{--ls-grid:5ch 12ch minmax(0,1fr)}
+.live-stories{container:stories / inline-size;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;background:var(--bg);--ls-grid:5ch 15ch minmax(16ch,26ch) minmax(0,1fr) 6ch 8ch 18px}
+.live-stories.is-visits{--ls-grid:5ch 15ch minmax(24ch,46ch) minmax(0,1fr)}
 .ls-cols,.ls-row{display:grid;grid-template-columns:var(--ls-grid);gap:0 12px;padding:3px var(--gap);font-size:var(--fs-s);line-height:18px}
 .ls-cols{flex:none;border-bottom:1px solid var(--rule-bright);color:var(--ink-2);overflow:hidden;scrollbar-gutter:stable;scrollbar-width:thin}
 .ls-c-built,.ls-c-wall,.ls-built,.ls-wall{text-align:right;font-variant-numeric:tabular-nums}
-.is-visits :is(.ls-c-ref,.ls-c-built,.ls-c-wall,.ls-c-by,.ls-ref,.ls-built,.ls-wall){display:none}
-.ls-day-strip{display:flex;align-items:center;gap:var(--gap);padding:4px var(--gap) 3px;border-bottom:1px solid var(--rule-lo);font-size:var(--fs-s);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.is-visits :is(.ls-c-built,.ls-c-wall,.ls-c-by,.ls-built,.ls-wall){display:none}
+.is-visits .ls-c-ref{visibility:hidden}
+.is-visits .ls-ref{color:var(--ink-0);font-weight:500}
+.ls-day-strip{display:flex;flex:1 0 auto;align-items:center;gap:var(--gap);padding:4px var(--gap) 3px;border-bottom:1px solid var(--rule-lo);font-size:var(--fs-s);font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .ls-day-strip[hidden]{display:none}
 .ls-day-strip span{flex:none}
-.ls-day-strip svg{display:block;flex:1 1 auto;min-width:0;height:18px}
+.ls-day-strip svg{display:block;flex:1 1 0;align-self:stretch;min-width:0;height:auto;min-height:18px;max-height:110px}
 .ls-day-strip rect{fill:var(--s3)}.ls-day-strip .is-on{fill:var(--pure)}.ls-day-strip .is-ours{fill:var(--rule-bright)}.ls-day-strip .is-out{fill:var(--live)}
 .ls-list{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--rule-bright) var(--bg)}
 .ls-day{padding:2px var(--gap);border-bottom:1px solid var(--rule-lo);background:var(--s1);font-size:var(--fs-s);line-height:18px;color:var(--ink-2)}
 .ls-row{border-bottom:1px solid var(--rule-lo)}
 .ls-row:hover{background:var(--s1)}
 .ls-time{font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.ls-tag{color:var(--ink-1)}
-:is(.is-built,.is-checked,.is-fixed,.is-breakthrough) > .ls-tag{color:var(--pure)}
-.is-failed > .ls-tag{color:var(--ax)}
-.is-building > .ls-tag{color:var(--live)}
-:is(.is-stopped,.is-action,.is-gap) > .ls-tag{color:var(--sorry)}
+/* A kind is a colour and a shape: a full block for what should stop the eye, a tint for results, a frame for the rest. */
+.ls-tag{--tag:var(--ink-1);place-self:start;padding:0 6px;border-left:3px solid var(--tag);border-radius:2px;background:color-mix(in srgb,var(--tag) 17%,transparent);color:var(--tag);font-weight:500;line-height:16px;margin:1px 0;white-space:nowrap}
+:is(.is-built,.is-checked,.is-fixed) > .ls-tag{--tag:var(--pure)}
+:is(.is-measured,.is-person,.is-asked) > .ls-tag{--tag:var(--live)}
+:is(.is-physics,.is-search,.is-directory) > .ls-tag{--tag:#7fb4ff}
+:is(.is-aha,.is-training) > .ls-tag{--tag:var(--pillar)}
+:is(.is-stopped,.is-action,.is-gap) > .ls-tag{--tag:var(--sorry)}
+.is-breakthrough > .ls-tag{--tag:var(--pure)}.is-failed > .ls-tag{--tag:var(--ax)}.is-building > .ls-tag{--tag:var(--neon)}
+:is(.is-breakthrough,.is-failed,.is-person,.is-action,.is-building) > .ls-tag{background:var(--tag);color:#000}
+:is(.is-dispatch,.is-unnamed,.is-ours,.is-check,.is-test,.is-browser,.is-script) > .ls-tag{--tag:var(--ink-2);background:none;box-shadow:inset 0 0 0 1px var(--rule-bright);color:var(--ink-1)}
 .ls-ref{min-width:0;margin:0;padding:0;border:0;background:none;color:var(--ink-1);font:inherit;text-align:left;text-decoration:none;overflow-wrap:anywhere}
 :is(a,button).ls-ref{color:var(--live);cursor:pointer}
 :is(a,button).ls-ref:hover{text-decoration:underline}
@@ -96,22 +124,23 @@
 .ls-text b{color:var(--ink-0);font-weight:500}
 .ls-built{color:var(--ink-0)}.ls-wall,.ls-by{color:var(--ink-2)}
 .ls-more,.ls-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--live);text-decoration:none;cursor:pointer}
-.ls-more:hover,.ls-link:hover{text-decoration:underline}
+.ls-more{padding:0 4px;border-radius:var(--radius-ctrl)}.ls-more:hover{background:var(--s3)}.ls-link:hover{text-decoration:underline}
 .ls-extra{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:3px 0 4px;padding-left:var(--gap);border-left:1px solid var(--rule-bright);color:var(--ink-2)}
 .ls-extra p{margin:0;max-width:96ch}
 .ls-row .ev-mdl-logo{margin-top:1px}
 .ls-empty{margin:0;padding:12px var(--gap);font-size:var(--fs-s);color:var(--ink-2)}
 @container stories (max-width:899px){
-.live-stories > *{--ls-grid:5ch 12ch minmax(0,1fr) 6ch 7ch 18px}
-.is-visits > *{--ls-grid:5ch 12ch minmax(0,1fr)}
+.live-stories > *{--ls-grid:5ch 15ch minmax(0,1fr) 6ch 7ch 18px}
 .ls-c-result{display:none}
-.live-stories:not(.is-visits) .ls-text{grid-row:2;grid-column:1 / -1}
+.ls-text{grid-row:2;grid-column:1 / -1}
 .ls-row,.ls-cols{column-gap:6px}
+/* A visit has a sentence where the others have a file name. It runs on under the time, so nothing stays empty beside it. */
+.is-visits .ls-cols{display:none}.is-visits .ls-row{display:block}.is-visits :is(.ls-time,.ls-tag){display:inline-block;margin:0 6px 0 0}
 /* Without figures the reference has their room too */
 .ls-row:not(.has-figures) .ls-ref{grid-column:3 / 6}.ls-row:not(.has-figures) :is(.ls-built,.ls-wall){display:none}
 }
 @container stories (max-width:479px){.ls-cols{display:none}}
-@container stories (max-width:430px){.live-stories:not(.is-visits) > *{--ls-grid:5ch minmax(0,1fr) 6ch 7ch 18px}.live-stories:not(.is-visits) .ls-row .ls-ref{grid-row:2;grid-column:1 / -1}.live-stories:not(.is-visits) .ls-text{grid-row:3}.ls-row .ev-mdl-logo{grid-column:5}}
+@container stories (max-width:430px){.live-stories > *{--ls-grid:5ch minmax(0,1fr) 6ch 7ch 18px}.live-stories .ls-row .ls-ref{grid-row:2;grid-column:1 / -1}.live-stories .ls-text{grid-row:3}.ls-row .ev-mdl-logo{grid-column:5}}
 
 /* RAW: the stored lines, without frames around their parts. The kind of a line keeps its column. */
 #live-pane .live-feed{padding:0}
@@ -133,13 +162,15 @@
 .lv-legend{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:3px;color:var(--ink-2)}
 .lv-counts{display:flex;flex-direction:column;line-height:14px;text-align:right}.lv-counts b{font-weight:400;color:var(--live)}
 
-@container live (max-width:480px){#live-pane .live-hdr{gap:5px;padding:4px 4px 4px var(--gap)}#live-pane .live-hdr-ctrls{gap:3px}#live-pane .live-filter-bar{width:100%}#live-pane .live-filters{display:grid;grid-template-columns:repeat(4,auto);flex:1 1 auto}#live-pane .live-filter-bar .live-filters .fbtn{padding:0 2px}}
-/* Room for two lines, so that the list below stays put when a short description follows a long one */
-@container live (max-width:620px){.lm-file.is-two{height:36px}#live-pane .live-filters .fbtn{padding:0 8px}}
+@container live (max-width:480px){#live-pane .live-hdr{gap:5px;padding:4px 4px 4px var(--gap)}#live-pane .live-hdr-ctrls{gap:3px}}
 @container live (max-width:365px){#live-pane .live-title{display:none}}
 @container live (max-width:345px){#live-pane .live-pane-toggle{gap:3px}#live-pane .lpt-led{display:none}}
-@container live (max-width:365px){.lm-name{flex:0 0 auto;max-width:60%}.lm-name:has(+ .lm-plus){max-width:50%}.lm-state{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-@container live (min-width:1100px){.lm-file.is-two{min-height:18px;-webkit-line-clamp:1}}
-@media (max-width:640px){#live-pane .live-streams:not([data-cols="1"]):has(> #live-col-main:not([hidden])){grid-template-rows:minmax(340px,1.6fr)}}
-@media (prefers-reduced-motion:reduce){#live-pane .is-streaming .lpt-led{animation:none}}
+@container live (max-width:620px){.lm-place{display:none}.lm-gauge b{font-weight:400}.lm-gauges{gap:6px}.lm-gauge-hdr{gap:2px}}
+@container live (max-width:365px){.lm-name{flex:0 0 auto;max-width:52%}.lm-name:has(+ .lm-plus){max-width:42%}.lm-state{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (max-width:640px){
+  #live-pane .live-filters{display:grid;grid-template-columns:repeat(4,auto)}#live-pane .live-filters .fbtn{padding:0 2px}
+  #live-pane .live-streams:not([data-cols="1"]) .live-col{grid-row:span 2}
+  #live-pane .live-streams:not([data-cols="1"]) :is(#live-col-main,#live-col-telemetry){grid-row:span 3}
+}
+@media (prefers-reduced-motion:reduce){#live-pane .is-streaming .lpt-led,.lm-tape .is-new{animation:none}}
 }

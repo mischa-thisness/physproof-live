@@ -1945,6 +1945,7 @@ function wireEvents() {
   for (const [b, v, cl] of [[tabIndexBtn, 'index', false], [tabGraphBtn, 'graph', true], [tabTelBtn, 'telemetry', true], [tabRiscvBtn, 'riscv', true], [tabSocBtn, 'soc', true], [tabJournalBtn, 'journal', true], [tabControlBtn, 'control', true], [tabLabBtn, 'lab', true], [tabEngineBtn, 'engine', true]]) onClick(b, () => openTabView(v, cl));
   onClick(liveToggleBtn, () => { if (!kernelDrawerEl.hidden) ensureKernelDrawer(false); toggleLive(); });
   onClick(liveCloseBtn, () => toggleLive(false));
+  onClick(el('chain-line'), (e) => { e.currentTarget.dataset.at = e.target.dataset.l || ''; }); // read by #lab/chain
   onClick(headShaBtn, () => openJournalFocus({ latestMilestone: true }));
   onClick(verifyToggleBtn, () => ensureKernelDrawer());
   onClick(kernelCloseBtn, () => ensureKernelDrawer(false));

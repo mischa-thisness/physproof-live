@@ -249,7 +249,10 @@ export async function mountLabPanel(container, { data = null, onOpenSource = nul
 
   const accepted = new Set(['proved']);
   let start = 0;
-  let selected = 'L14';
+  // The line on the index leads to the link that was clicked in it.
+  const indexLine = document.getElementById('chain-line');
+  const clicked = () => (link.has(indexLine?.dataset.at) ? indexLine.dataset.at : null);
+  let selected = clicked() ?? 'L14';
   let frame = 0;
 
   const root = el('div', 'ch-root');
@@ -588,9 +591,11 @@ export async function mountLabPanel(container, { data = null, onOpenSource = nul
   layout();
   send();
   select(selected);
+  const follow = () => { if (clicked()) select(clicked()); };
+  indexLine?.addEventListener('click', follow);
 
   return {
     setPaused(paused) { if (paused) cancelAnimationFrame(frame); },
-    destroy() { cancelAnimationFrame(frame); cancelAnimationFrame(resized); observer.disconnect(); },
+    destroy() { cancelAnimationFrame(frame); cancelAnimationFrame(resized); observer.disconnect(); indexLine?.removeEventListener('click', follow); },
   };
 }

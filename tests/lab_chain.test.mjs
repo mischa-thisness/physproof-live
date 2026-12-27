@@ -5,6 +5,7 @@ import test from 'node:test';
 
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 import { startStaticServer } from './helpers/static_server.mjs';
+import { chainLine } from '../scripts/build_chain_line.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
 const text = (name) => fs.readFileSync(path.join(PUB, name), 'utf8');
@@ -48,7 +49,18 @@ test('#lab/chain: each road is one line, and what is put in by hand stays marked
 test('the line on the index shows the same marks as the page', () => {
   const html = text('index.html').match(/<a id="chain-line"[\s\S]*?<\/a>/)[0];
   const road = status(map.road.main);
-  assert.deepEqual([...html.matchAll(/<i data-s="(\w+)">/g)].map((m) => m[1]), road);
+  assert.deepEqual([...html.matchAll(/<i data-s="(\w+)"/g)].map((m) => m[1]), road);
+  assert.ok(text('index.html').includes(chainLine(map)), 'the line is out of date: npm run sync:copy');
+  // Names of theorems in a rollover are names from the map, and every rollover says what its link is.
+  for (const [, id, title, tip] of html.matchAll(/<i [^>]*data-l="(\w+)" data-tip-title="([^"]+)"[^>]* data-tip="([^"]+)"/g)) {
+    const l = link.get(id);
+    assert.equal(title, `${id} · ${l.a} → ${l.b}`);
+    const [technical, plain] = tip.split('&#30;');
+    assert.equal(plain, l.plain, id);
+    assert.ok(technical.length > 80 && technical.length < 420, `${id}: ${technical.length}`);
+    for (const [, name] of technical.matchAll(/`([\p{L}]\S*_\S+)`/gu)) assert.ok(name === l.claim || l.theorems.some((t) => t.name.split('.').at(-1) === name), `${id}: ${name}`);
+  }
+  assert.throws(() => chainLine({ ...map, links: map.links.map((l) => (l.id === 'L06' ? { ...l, status: 'assumed' } : l)) }), /L06/, 'a link whose status changes needs a new text');
   const tally = Object.fromEntries([...html.matchAll(/<span data-s="(\w+)">(\d+) /g)].map((m) => [m[1], Number(m[2])]));
   assert.deepEqual(tally, Object.fromEntries([...new Set(road)].map((kind) => [kind, count(road, kind)])));
   assert.ok(html.includes(`>${count(road, 'proved')} OF ${road.length} PROVED<`) && html.includes('href="#lab/chain"'));
@@ -83,9 +95,19 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
     assert.ok(await cdp.evalJs(`until(() => document.getElementById('chain-line')?.getClientRects().length)`));
     const line = await cdp.evalJs(`(() => { const a = document.getElementById('chain-line'); return [a.scrollWidth - a.clientWidth, a.clientHeight > 20]; })()`);
     assert.deepEqual(line, [0, true]);
+    if (!mobile) {
+      const box = await cdp.evalJs(`(() => { const r = document.querySelector('#chain-line [data-l="L06"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + 3, r.height]; })()`);
+      assert.ok(box[2] >= 20, 'one can point at a link anywhere in the height of the line');
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] });
+      assert.ok(await cdp.evalJs(`until(() => /^L06 · Entropy → Heat/.test(document.querySelector('.ppl-tip-title')?.textContent))`), 'the rollover of one link');
+    }
     await cdp.evalJs(`document.getElementById('chain-line').click()`);
     assert.ok(await cdp.evalJs(`until(() => document.querySelector('.ch-verdict')?.textContent && getComputedStyle(document.querySelector('.ch-root')).display === 'flex')`));
     assert.equal(await cdp.evalJs('location.hash'), '#lab/chain');
+
+    // A click on one link of the line opens the page at that link.
+    await cdp.evalJs(`document.querySelector('#chain-line [data-l="L10"]').click()`);
+    assert.match(await cdp.evalJs(`document.querySelector('h3.ch-title').textContent`), /Horizon temperature ⟹ Horizon entropy/);
 
     const reach = (accepted) => { const i = map.road.main.findIndex((id) => !accepted.includes(link.get(id).status)); return map.road.main[i]; };
     assert.match(await cdp.evalJs('verdict()'), new RegExp(`stops at ${reach(['proved'])},`));

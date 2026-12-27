@@ -198,7 +198,7 @@ test('The visits in Chrome: rows, filters, our own visits and the stored events'
     await until(() => document.getElementById('live-col-telemetry'));
     const col = document.getElementById('live-col-telemetry');
     const list = () => col.querySelector('.ls-list')?.textContent || '';
-    const pick = (name) => [...col.querySelectorAll('.lv-filter-bar .fbtn')].find((b) => b.textContent === name).click();
+    const pick = (name) => [...col.querySelectorAll('.live-col-bar .fbtn')].find((b) => b.textContent === name).click();
     ${body}
   })()`);
   const failed = await run(`
@@ -224,20 +224,24 @@ test('The visits in Chrome: rows, filters, our own visits and the stored events'
     pick('ALL');
     window.letGo();
     await until(() => col.querySelector('.ls-row'));
-    return { rows: [...col.querySelectorAll('.ls-row')].map((n) => n.querySelector('.ls-tag').textContent + ' ' + n.querySelector('.ls-text').textContent), top: col.querySelector('.lv-top').textContent, foot: document.getElementById('live-history-telemetry').textContent,
-      others: ['live-filter-bar', 'live-machines'].map((id) => document.getElementById(id).offsetHeight) };`);
+    return { rows: [...col.querySelectorAll('.ls-row')].map((n) => ['.ls-tag', '.ls-ref', '.ls-text'].map((part) => n.querySelector(part).textContent.trim()).join(' ')), top: col.querySelector('.lv-top').textContent, foot: document.getElementById('live-history-telemetry').textContent,
+      others: document.getElementById('live-machines').offsetHeight };`);
   assert.deepEqual(all.rows, [
-    'OURS 5 of 10 events today came from us. 2 of 4 came from our own browsers, tests and programs. They are folded into this row. Show',
+    'OURS 5 of 10 events today came from us. 2 of 4 came from our own browsers, tests and programs. They are folded into this row.\u00a0…',
     'ASKED Someone asked Claude about PhysProof. It read the front page and the short text for AI. It may have been one of us.',
   ].map((s) => (new Date(ts).getDate() === new Date().getDate() ? s : s.replace('today', 'that day'))));
   assert.match(all.foot, /^4 events since /);
-  assert.deepEqual(all.others, [0, 0], 'the machines and filters of the other rooms are out of the way');
+  const order = await run(`return ['.live-col-hdr', '.lv-top', '.ls-day-strip', '.live-col-bar', '.ls-list'].map((part) => [...col.querySelectorAll('*')].indexOf(col.querySelector(part)));`);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b), 'title, chart, filters, rows');
+  const flow = await run(`return [...col.querySelectorAll('.ls-row')].map((n) => n.querySelector('.ls-text').getBoundingClientRect().left - n.querySelector('.ls-time').getBoundingClientRect().left);`);
+  assert.ok(flow.every((gap) => Math.abs(gap) < 1), `the text starts under the time, with nothing empty beside it: ${flow}`);
+  assert.equal(all.others, 0, 'the machines of the other rooms are out of the way');
   if (new Date(ts).getDate() === new Date().getDate()) assert.ok(all.top.includes('Today from outside2 events') && all.top.includes('2 people'), all.top);
 
   const ours = await run(`
     col.querySelector('.ls-row .ls-more').click();
     await until(() => list().includes('curl'));
-    return [list(), col.querySelector('.lv-filter-bar .active').textContent];`);
+    return [list(), col.querySelector('.live-col-bar .active').textContent];`);
   assert.ok(ours[0].includes('The program “curl” asked twice. It read the current totals twice.') && ours[1] === 'OURS', ours[0]);
 
   const raw = await run(`

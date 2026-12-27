@@ -60,20 +60,28 @@ test('resizing the window does not make an old run the latest build', () => with
   assert.equal(p.latest.run_id, 'new');
 }));
 
-test('a room that opens later shows the results for the current search text', () => withPanel(async (p) => {
-  p.ui.setLiveFilter('RAW');
+test('a search belongs to its own feed: another one that opens later shows everything', () => withPanel(async (p) => {
+  for (const room of ['main', 'lab']) p.ui.setFeedFilter(room, 'RAW');
   p.ui.setLiveMode('main');
-  p.el('live-search').value = 'foo';
-  p.el('live-search').dispatchEvent({ type: 'input' });
-  p.ui.setLiveMode('lab');
-  await waitFor(() => p.stores.length === 2);
-  const queries = [];
-  const { filterV2 } = p.stores[1];
-  p.stores[1].filterV2 = function (q, ...rest) { queries.push(q); return filterV2.call(this, q, ...rest); };
-  p.room('lab')[0]._open();
-  p.room('lab')[0]._receive(hello([makeEvent(1)]));
-  await waitFor(() => queries.length > 0);
-  assert.deepEqual([...new Set(queries)], ['foo']);
+  const [, , field] = p.el('live-bar-main').children;
+  const [input] = field.children;
+  input.value = 'foo';
+  input.dispatchEvent({ type: 'input' });
+  /** What this room asks its store for, once its first message is here. */
+  const askedIn = async (room, nth) => {
+    p.ui.setLiveMode(room);
+    await waitFor(() => p.stores.length === nth);
+    const store = p.stores[nth - 1];
+    const queries = [];
+    const { filterV2 } = store;
+    store.filterV2 = function (q, ...rest) { queries.push(q); return filterV2.call(this, q, ...rest); };
+    p.room(room)[0]._open();
+    p.room(room)[0]._receive(hello([makeEvent(1)]));
+    await waitFor(() => queries.length > 0);
+    return [...new Set(queries)];
+  };
+  assert.deepEqual(await askedIn('main', 1), ['foo']);
+  assert.deepEqual(await askedIn('lab', 2), ['']);
 }));
 
 test('the late end of a closed socket does not disturb the one that replaced it', () => withPanel(async (p) => {
@@ -110,7 +118,7 @@ test('the event rate is per second, and falls when nothing comes any more', () =
 }));
 
 test('scrolling within the same rows does not draw them again', () => withPanel(async (p) => {
-  p.ui.setLiveFilter('RAW');
+  p.ui.setFeedFilter('main', 'RAW');
   p.ui.setLiveMode('main');
   p.room('main')[0]._open();
   p.room('main')[0]._receive(hello([makeEvent(1), makeEvent(2)]));
