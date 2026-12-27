@@ -1,6 +1,9 @@
 /* The LIVE panel: title, rooms, machines at work, control bar and the list of entries (lazy, loaded after live_intel.css) */
 @layer responsive{
 @keyframes live-throb{0%,100%{opacity:1}50%{opacity:.35}}
+/* In a low window the pane scrolls, so the list keeps a few rows. */
+#live-pane{overflow-y:auto}
+#live-pane .live-streams{min-height:180px}
 #live-pane .live-hdr,#live-pane.is-parallel .live-hdr{flex-wrap:nowrap;gap:var(--gap);padding:4px var(--gap)}
 #live-pane .live-title{flex:none;font-size:var(--fs);font-weight:500;letter-spacing:.04em}
 #live-pane .live-hdr-ctrls{flex-wrap:nowrap;gap:var(--gap);min-width:0}
