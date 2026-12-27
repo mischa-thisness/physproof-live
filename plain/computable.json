@@ -1,0 +1,3 @@
+{
+"PhysProof.Computable.HydrogenSpectrum": {"plain": "Exact fractions stand in for simple textbook energy levels: the hydrogen atom, a vibrating spring and a particle in a box. For the spring the levels are proved to rise in equal steps above a nonzero lowest energy. The formulas are put in by definition; they are not derived from quantum theory here.", "goal": "Offers small examples that a computer can evaluate, as a playground for the computable side of the library."}
+}

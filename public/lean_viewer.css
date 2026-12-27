@@ -828,7 +828,7 @@ button.docs-col:hover { color: var(--neon); }
 .md-pci-lbl sub{font-size:var(--fs-s);line-height:0}
 .md-pci-num,.md-pci-sum{text-align:right}
 .md-pci-sum{color:var(--ink-0)}
-.md-sketch summary{color:var(--neon);cursor:pointer}
+.md-sketch summary,.md-plain summary{color:var(--neon);cursor:pointer}
 .g-embedded-dossier > .md-path,.g-embedded-dossier > .md-actions{display:none}
 @media (max-width:767px){
 .md-line{grid-template-columns:84px minmax(0,1fr)}

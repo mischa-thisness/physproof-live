@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.19.83] - 2026-12-27
 
+### Added
+- **Modules in Plain Words (`plain/`, `scripts/build_plain.py`, `public/plain_texts.js`, `public/data/plain-*.json`):** the rollover of a module name says in everyday words what the file is about. The page of the module has the same text and its purpose in a closed line.
+
 ### Changed
 - **Documents (`public/docs_data.js`, `public/docs_catalog.js`):** ages count from the reader's day, not from the newest document. "Today" replaces "Latest", which marked the newest document even when it was days old.
 - **Index (`public/index_toolbar.js`):** the caption of the MODULES widget is shorter and stays on one line on wide screens.

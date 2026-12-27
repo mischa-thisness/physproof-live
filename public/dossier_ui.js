@@ -1,10 +1,11 @@
 // PhysProof Live — Lazy Module Dossier & 3-Zone Split-Trust Renderer
 // Loaded strictly on demand via import(assetUrl('/dossier_ui.js')) when inspecting a module.
 
-const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }, { appendRichSpan }] = await Promise.all([
+const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }, { appendRichSpan }, plainTexts] = await Promise.all([
   import(`./counts_generated.js${new URL(import.meta.url).search}`),
   import(`./figures.js${new URL(import.meta.url).search}`),
   import(`./rich_span.js${new URL(import.meta.url).search}`),
+  import(`./plain_texts.js${new URL(import.meta.url).search}`),
 ]);
 
 const FLAG_TRANS_TAINT = 32;
@@ -119,6 +120,23 @@ export function createDossierUi(ctx) {
     const head = el('h1', 'md-path', null, tipKey);
     head.append(breakable(path.slice(0, cut)), el('span', 'h', breakable(path.slice(cut).replace(/([a-z0-9])(?=[A-Z])/g, '$1\u200b'))));
     return head;
+  }
+
+  /**
+   * The closed line "In plain words" of a module. Its text is loaded when the pointer or the focus reaches the line, unless
+   * the area is there already. A module without text has no such line.
+   */
+  function plainBox(row) {
+    const box = el('details', 'md-plain');
+    const fill = (text) => {
+      box.hidden = text === null; // undefined: not loaded
+      if (text && box.childNodes.length === 1) box.append(el('p', 'md-prose', text.plain), el('p', 'md-prose-sub', text.goal));
+    };
+    const load = () => plainTexts.loadPlain(row).then(fill);
+    box.append(el('summary', '', 'In plain words', 'dossier.plain'));
+    fill(plainTexts.peekPlain(row));
+    for (const type of ['pointerenter', 'focusin', 'toggle']) box.addEventListener(type, load);
+    return box;
   }
 
   function citationUrl(key) {
@@ -472,6 +490,7 @@ export function createDossierUi(ctx) {
     if (targetEl) targetEl.dataset.dossierModId = String(modId);
     const m = rows[modId];
     const meta = ctx.getMeta();
+    const inPlainWords = plainBox(m); // one for both passes, so that it stays open
 
     const renderBody = (dossierEntry, shardDoc, missingFile = null) => {
       if (targetEl ? targetEl.dataset.dossierModId !== String(modId) : ctx.getOpenDossierId() !== modId) return;
@@ -539,7 +558,9 @@ export function createDossierUi(ctx) {
       };
 
       const frag = document.createDocumentFragment();
-      frag.append(pathHeading(m.path, 'dossier.header'), el('div', 'md-desc', m.desc || 'Lean 4 module', 'dossier.header'));
+      const heading = pathHeading(m.path);
+      heading.dataset.leanMod = m.path;
+      frag.append(heading, el('div', 'md-desc', m.desc || 'Lean 4 module', 'dossier.header'), inPlainWords);
       if (missingFile) frag.append(el('div', 'md-desc', `${missingFile} could not be read, so the details of this module are not shown.`));
 
       const badges = el('div', 'md-badges');

@@ -303,6 +303,12 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   return null;
 }
 
+/** Names the module that a tip is about, so that tooltips.js can put its own plain text in place of the general one. */
+function withModule(hit, query) {
+  const row = hit && (leanCatalog.rowByPath.get(query) || leanCatalog.rowByShort.get(query) || leanCatalog.rowByPath.get(hit.title));
+  return row ? { ...hit, module: { path: row.path, area: row.area } } : hit;
+}
+
 export function resolveLeanElement(el) {
   if (!el || el.nodeType !== 1) return null;
   const ds = el.dataset || {};
@@ -317,7 +323,7 @@ export function resolveLeanElement(el) {
     if (hit) return hit;
   }
   if (ds.leanMod) {
-    const hit = formatLeanHoverTip(ds.leanMod, leanCatalog);
+    const hit = withModule(formatLeanHoverTip(ds.leanMod, leanCatalog), ds.leanMod);
     if (hit) {
       if (ds.leanDecl && !hit.title.includes(ds.leanDecl)) {
         return { ...hit, title: `${ds.leanMod} · ${ds.leanDecl}` };
@@ -334,7 +340,7 @@ export function resolveLeanElement(el) {
   }
   const txt = (el.textContent || '').trim();
   if (txt) {
-    const hit = formatLeanHoverTip(txt, leanCatalog);
+    const hit = withModule(formatLeanHoverTip(txt, leanCatalog), txt);
     if (hit) return hit;
   }
   return null;

@@ -1,0 +1,4 @@
+{
+"PhysProof.All": {"plain": "This is the table of contents for the whole library: one file that calls up all its modules in alphabetical order. It contains no mathematical statements of its own. If it can be processed without errors, all the parts listed in it fit together and have been checked.", "goal": "Lets the entire library be checked in one go, with a single file as the entry point."},
+"PhysProof.Linter": {"plain": "A watchdog for the library. It scans every statement and warns when one says nothing, hides an unfinished proof, carries an assumption that is never used, or relies on doubtful steps such as division by zero. It finds suspicious patterns; it does not judge whether the physics is right.", "goal": "Keeps the library honest by flagging empty or misleading statements automatically."}
+}

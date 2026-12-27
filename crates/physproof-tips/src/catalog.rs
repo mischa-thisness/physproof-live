@@ -2643,6 +2643,8 @@ define_pool![
       "anti_goodhart_lesson of the training record.\x1eWhat to demand so that a trivial proof does not pass as a good one."),
     ("\x03", "\x01", "dossier.header", "Module page", "MODULE",
       "Dotted Lean path, then the first lines of the /-! docstring of the file.\x1eOne file of the library, with a short description. Each file proves one group of related results."),
+    ("\x03", "\x01", "dossier.plain", "In plain words", "MODULE",
+      "Summary of the statements in this file and of its role in the library; not checked by Lean.\x1eWhat this file is about in everyday words, and what it is good for."),
     ("\x03", "\x02", "dossier.sec.contract", "Kernel and assumptions", "KERNEL",
       "Axiom closure, SHA-256 fingerprints, compiler escapes, scope, verification plane and license.\x1eEverything that this file takes for granted, and who checked it. Fewer assumptions make a proof stronger."),
     ("\x03", "\x03", "dossier.sec.culprits", "Tainted by", "KERNEL",
