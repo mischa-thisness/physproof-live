@@ -419,7 +419,6 @@ function buildStatusCharts(vizKit, metal) {
       badge: '3 ISAs',
       badgeCls: 'c-live',
       height: 112,
-      width: 340,
       formatVal: (v) => `${v}B`,
       items: [
         { label: 'RV64GC E1', fullLabel: 'RV64GC Stage-0 (E1 · TCB)', value: rv64gc, readoutVal: `${rv64gc} B · E1 Hardware PMP`, detail: 'QEMU virt hardware NAPOT PMP boot verified', tone: 'pure' },

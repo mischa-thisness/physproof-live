@@ -45,15 +45,17 @@ import {
 } from './agent_interop';
 import { isScannerProbePath } from './actor_classify';
 import { produceBinaryCorpusResponse, resolveCorpusDeltaRequest } from './corpus_delta';
-import { processLabPiManifestPut } from './lab_pi_guard';
+import {
+  processLabPiManifestPut,
+  processLabSiliconManifestPut,
+  processLabZetaManifestPut,
+} from './lab_manifest_guard';
 import {
   authorizeSyncPutTarget,
   isMetalStatusTarget as isMetalStatusTargetName,
   metalStatusFeedLine,
   validateMetalStatusPayload,
 } from './metal_status_policy';
-import { processLabSiliconManifestPut } from './lab_silicon_guard';
-import { processLabZetaManifestPut } from './lab_zeta_guard';
 import {
   crc32HexWasm,
   validatePpl2Wasm,
@@ -76,7 +78,6 @@ import {
 } from './telemetry_hub';
 import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 import {
-  SOURCE_RESPONSE_LOCK_HEADERS,
   buildSourceJsonResponse,
   buildSourceRefCandidates,
   fetchAllowlistedSource,
@@ -88,8 +89,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.73';
-const ROOT_CACHE_PATH = '/__edge_root_v207';
+const ASSET_REV = '0.19.84';
+const ROOT_CACHE_PATH = '/__edge_root_v218';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -1591,7 +1592,7 @@ async function handleSourceQuery(
   const repoParam = (url.searchParams.get('repo') || 'physproof').trim().toLowerCase();
   const shaParam = (url.searchParams.get('sha') || '').trim();
 
-  const baseHeaders = { ...SECURITY_HEADERS, ...READONLY_AGENT_HEADERS, ...SOURCE_RESPONSE_LOCK_HEADERS };
+  const baseHeaders = { ...SECURITY_HEADERS, ...READONLY_AGENT_HEADERS };
 
   const repoSpec = resolveSourceRepo(repoParam);
   if (!repoSpec) {
@@ -2903,7 +2904,6 @@ async function handleSyncUpload(
   const auth = request.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
   const authVerdict = await authorizeSyncPutTarget({
-    target,
     token,
     syncExpected,
     eq: constantTimeEqual,

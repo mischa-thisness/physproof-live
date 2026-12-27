@@ -12,17 +12,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-TRUST_RATCHETS_RE = re.compile(
-    r"<!--\s*BEGIN\s+TRUST-RATCHETS\s*-->(.*?)<!--\s*END\s+TRUST-RATCHETS\s*-->",
-    re.DOTALL,
-)
-TRUST_PINS_RE = re.compile(
-    r"<!--\s*BEGIN\s+TRUST-PINS\s*-->(.*?)<!--\s*END\s+TRUST-PINS\s*-->",
-    re.DOTALL,
-)
-RATCHET_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`(==|<=|>=)`\s*\|\s*`([^`]+)`\s*\|")
-PIN_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|")
-
 # Constitutional Tier-A minimum safety floors (cannot be weakened even by editing TRUST.md).
 CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
     "physproof": {
@@ -226,7 +215,7 @@ def verify_dag_and_disjoint(entries: list[dict[str, Any]]) -> list[str]:
 
 
 def _extract_js_glossary_entries(js_text: str) -> list[dict[str, Any]]:
-    """Fast zero-subprocess extractor for GLOSSARY_ENTRIES static JS array (G(...) or {...})."""
+    """Fast zero-subprocess extractor for GLOSSARY_ENTRIES static JS array (G(...) calls)."""
     entries: list[dict[str, Any]] = []
     m_start = re.search(r"export\s+const\s+GLOSSARY_ENTRIES\s*=\s*\[", js_text)
     if not m_start:
@@ -235,65 +224,28 @@ def _extract_js_glossary_entries(js_text: str) -> list[dict[str, Any]]:
     m_end = re.search(r"\n\];", body)
     if m_end:
         body = body[: m_end.start()]
-    # Support both G('id', ...) calls and { id: '...' } object literals
-    if re.search(r"\n\s*G\(\s*['\"]", "\n" + body):
-        chunks = re.split(r"\n\s*G\(\s*", "\n" + body)
-        for ch in chunks[1:]:
-            m_id = re.match(r"['\"]([^'\"]+)['\"]", ch)
-            if not m_id:
-                continue
-            eid = m_id.group(1)
-            sources: list[dict[str, str]] = []
-            docs: list[dict[str, str]] = []
-            for om in re.finditer(r"\{([^{}]+)\}", ch):
-                blk = om.group(1)
-                mt = re.search(r"['\"]?\btarget['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
-                mp = re.search(r"['\"]?\bpath['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
-                mr = re.search(r"['\"]?\brepo['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
-                if mt:
-                    sources.append({"target": mt.group(1), "repo": mr.group(1) if mr else ""})
-                elif mp:
-                    docs.append({"path": mp.group(1), "repo": mr.group(1) if mr else ""})
-            prereqs: list[str] = []
-            m_pr = re.search(r"['\"]?\bprereqs['\"]?:\s*\[([^\]]*)\]", ch, re.DOTALL)
-            if m_pr:
-                prereqs = re.findall(r"['\"]([^'\"]+)['\"]", m_pr.group(1))
-            nxt: list[str] = []
-            m_nx = re.search(r"['\"]?\bnext['\"]?:\s*\[([^\]]*)\]", ch, re.DOTALL)
-            if m_nx:
-                nxt = re.findall(r"['\"]([^'\"]+)['\"]", m_nx.group(1))
-            entries.append({"id": eid, "sources": sources, "docs": docs, "prereqs": prereqs, "next": nxt})
-        return entries
-
-    chunks = re.split(r"\n\s*\{\s*(?:\n\s*)?id:\s*", "\n" + body)
+    chunks = re.split(r"\n\s*G\(\s*", "\n" + body)
     for ch in chunks[1:]:
         m_id = re.match(r"['\"]([^'\"]+)['\"]", ch)
         if not m_id:
             continue
         eid = m_id.group(1)
-        sources = []
-        m_src = re.search(r"['\"]?\bsources['\"]?:\s*\[(.*?)\]", ch, re.DOTALL)
-        if m_src:
-            for sm in re.finditer(r"\{([^{}]+)\}", m_src.group(1)):
-                blk = sm.group(1)
-                mt = re.search(r"['\"]?\btarget['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
-                mr = re.search(r"['\"]?\brepo['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
-                if mt:
-                    sources.append({"target": mt.group(1), "repo": mr.group(1) if mr else ""})
-        docs = []
-        m_doc = re.search(r"['\"]?\bdocs['\"]?:\s*\[(.*?)\]", ch, re.DOTALL)
-        if m_doc:
-            for dm in re.finditer(r"\{([^{}]+)\}", m_doc.group(1)):
-                blk = dm.group(1)
-                mp = re.search(r"['\"]?\bpath['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
-                mr = re.search(r"['\"]?\brepo['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
-                if mp:
-                    docs.append({"path": mp.group(1), "repo": mr.group(1) if mr else ""})
-        prereqs = []
+        sources: list[dict[str, str]] = []
+        docs: list[dict[str, str]] = []
+        for om in re.finditer(r"\{([^{}]+)\}", ch):
+            blk = om.group(1)
+            mt = re.search(r"['\"]?\btarget['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
+            mp = re.search(r"['\"]?\bpath['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
+            mr = re.search(r"['\"]?\brepo['\"]?:\s*['\"]([^'\"]+)['\"]", blk)
+            if mt:
+                sources.append({"target": mt.group(1), "repo": mr.group(1) if mr else ""})
+            elif mp:
+                docs.append({"path": mp.group(1), "repo": mr.group(1) if mr else ""})
+        prereqs: list[str] = []
         m_pr = re.search(r"['\"]?\bprereqs['\"]?:\s*\[([^\]]*)\]", ch, re.DOTALL)
         if m_pr:
             prereqs = re.findall(r"['\"]([^'\"]+)['\"]", m_pr.group(1))
-        nxt = []
+        nxt: list[str] = []
         m_nx = re.search(r"['\"]?\bnext['\"]?:\s*\[([^\]]*)\]", ch, re.DOTALL)
         if m_nx:
             nxt = re.findall(r"['\"]([^'\"]+)['\"]", m_nx.group(1))
@@ -543,19 +495,15 @@ def run_gate15(
     *,
     meta_path: Path | None = None,
     proofs_path: Path | None = None,
-    lock_path: Path | None = None,
     physproof_dir: Path | None = None,
     system_dir: Path | None = None,
-    forge_dir: Path | None = None,
-    qi_dir: Path | None = None,
-    strict_wave_checks: bool = True,
 ) -> tuple[bool, dict[str, Any]]:
     """Execute Gate 15 completely offline (< 100 ms)."""
     t0 = time.perf_counter()
     errors: list[str] = []
     meta_p = meta_path or (repo_root / "public" / "data" / "meta.json")
     proofs_p = proofs_path or (repo_root / "public" / "data" / "proofs.json")
-    lock_p = lock_path or (repo_root / "tests" / "fixtures" / "external_source_targets_lock.json")
+    lock_p = repo_root / "tests" / "fixtures" / "external_source_targets_lock.json"
 
     if not meta_p.is_file():
         return False, {"ok": False, "elapsed_ms": 0.0, "errors": [f"[Gate 15] Missing {meta_p}"]}
@@ -574,7 +522,7 @@ def run_gate15(
         "physproof": physproof_dir if (physproof_dir and physproof_dir.is_dir()) else None,
         "system": system_dir if (system_dir and system_dir.is_dir()) else None,
         "live": repo_root,
-        "forge": forge_dir if (forge_dir and forge_dir.is_dir()) else ((repo_root.parent / "physproof-forge") if (repo_root.parent / "physproof-forge").is_dir() else None),
+        "forge": (repo_root.parent / "physproof-forge") if (repo_root.parent / "physproof-forge").is_dir() else None,
     }
 
     # 3. Glossary DAG acyclicity + disjoint sources/docs + 100% chip target existence
@@ -586,28 +534,21 @@ def run_gate15(
         glossary_entries = _extract_js_glossary_entries(g_src_p.read_text(encoding="utf-8"))
         if len(glossary_entries) < 119:
             errors.append(f"[Gate 15] Expected >=119 glossary entries in {g_src_p.name}, found {len(glossary_entries)}")
-        if strict_wave_checks:
-            errors.extend(verify_dag_and_disjoint(glossary_entries))
-            env_p = repo_root / "public" / "data" / "env-manifest.json"
-            corpus_mods: set[str] = set()
-            if env_p.is_file():
-                try:
-                    corpus_mods = set((json.loads(env_p.read_text(encoding="utf-8")).get("moduleMetrics") or {}).keys())
-                except Exception:
-                    pass
-            errors.extend(
-                verify_target_existence(
-                    glossary_entries,
-                    repo_root=repo_root,
-                    lock_targets=lock_targets,
-                    sibling_roots=sibling_roots,
-                    corpus_modules=corpus_mods,
-                )
+        errors.extend(verify_dag_and_disjoint(glossary_entries))
+        env_p = repo_root / "public" / "data" / "env-manifest.json"
+        corpus_mods = set(json.loads(env_p.read_text(encoding="utf-8"))["moduleMetrics"])
+        errors.extend(
+            verify_target_existence(
+                glossary_entries,
+                repo_root=repo_root,
+                lock_targets=lock_targets,
+                sibling_roots=sibling_roots,
+                corpus_modules=corpus_mods,
             )
+        )
 
-    if strict_wave_checks:
-        errors.extend(verify_panel_docs_parity(repo_root))
-        errors.extend(verify_cross_file_counts(repo_root))
+    errors.extend(verify_panel_docs_parity(repo_root))
+    errors.extend(verify_cross_file_counts(repo_root))
 
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return len(errors) == 0, {

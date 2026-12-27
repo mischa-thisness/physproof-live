@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpinNetworkVolume",
+  "fingerprints": {
+    "decl_sig_sha256": "7a38d01eb36733cfcaaa8e39ae48dc1aa1fdd81a5feb53a58acac3b4d60732f6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The volume operator c sqrt|q| of one vertex is Hermitian, and positive for c >= 0. Here q is the triple product of three commuting triples of Hermitian matrices.",
+    "formal_envelope": "One vertex, one triple of edges, and a finite-dimensional state space.",
+    "proof_engine": "Shows that q is Hermitian and applies the function calculus of Hermitian matrices."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.VertexVolume.exists_fluxTriple_tripleProduct_ne_zero"
+    ],
+    "audit_notes": "Three standard axioms only. A three-qubit example has q <> 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Pregeometry",
+        "role": "Discrete building blocks of geometry"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpinNetworkVolume",
+        "role": "The definition and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Asks only that the matrices are Hermitian and commute between edges, not that they satisfy the su(2) relations.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No such result in the pinned Mathlib or TauCeti (text search, 2026-12-26).",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One term of the volume operator, in finite dimension.",
+      "where_idealization_breaks": [
+        "No sum over triples of edges and no gauge-invariant state space."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Three arrows span a box, and their triple product is its volume. In loop quantum gravity the arrows are matrices, so the volume is an operator.",
+    "paper_vs_kernel_trap": "The older formula `volumeEigenvalue` in `SpinNetwork` is not derived from this operator.",
+    "key_equation_ascii": "V = c sqrt|q|,  V^4 = c^4 q^2",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative scale",
+      "formal_binder": "(hc : 0 ≤ c)",
+      "what_breaks_if_dropped": "For c < 0 the operator is still Hermitian, but no longer positive when q <> 0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.VertexVolume.volumeOperator_posSemidef",
+    "informal_claim": "For c >= 0 the operator c sqrt|q| is positive semidefinite.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Show that the operator is not always zero before calling it a volume.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Sum over all triples of edges with their orientation signs.",
+  "further_reading": [
+    {
+      "citation": "Rovelli and Smolin 1995, Discreteness of area and volume in quantum gravity",
+      "id": "arxiv:gr-qc/9411005"
+    }
+  ]
+}

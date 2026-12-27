@@ -1049,14 +1049,10 @@ export function createLeanViewer(ctx = {}) {
   const lintBar = document.createElement('div');
   lintBar.className = 'lv-lint-bar';
 
-  const liveStrip = document.createElement('div');
-  liveStrip.className = 'lv-live-strip';
-  liveStrip.hidden = true;
-
   const bodyEl = document.createElement('div');
   bodyEl.className = 'lv-body';
 
-  drawerEl.replaceChildren(hdr, toolbar, lintBar, liveStrip, bodyEl);
+  drawerEl.replaceChildren(hdr, toolbar, lintBar, bodyEl);
 
   function resolveCorpusModuleId(modPath, relPath = '', title = '') {
     const map = ctx.getPathToRowId?.();
@@ -1208,17 +1204,32 @@ export function createLeanViewer(ctx = {}) {
     return false;
   }
 
+  function lintChip(label, cls, line, tipKey) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `lv-lint-chip ${cls}`.trim();
+    b.dataset.tipKey = tipKey;
+    b.textContent = label;
+    if (line > 0) b.addEventListener('click', () => jumpToLine(line));
+    return b;
+  }
+
+  /** Marks the lines that hold the search text, and returns that text in lower case. */
+  function findMatches(lines) {
+    const qLow = searchQuery.trim().toLowerCase();
+    matchLines = [];
+    if (qLow) {
+      for (let i = 0; i < lines.length; i++) {
+        if (lines[i].toLowerCase().includes(qLow)) matchLines.push(i + 1);
+      }
+    }
+    matchCntEl.textContent = qLow ? `${matchLines.length ? `${Math.min(matchCursor + 1, matchLines.length)}/${matchLines.length}` : '0'}` : '';
+    return qLow;
+  }
+
   function renderMdSummaryBar(mdAnalysis) {
     const frag = document.createDocumentFragment();
-    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.md_section') => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = `lv-lint-chip ${cls}`.trim();
-      b.dataset.tipKey = tipKey;
-      b.textContent = label;
-      if (line > 0) b.addEventListener('click', () => jumpToLine(line));
-      frag.appendChild(b);
-    };
+    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.md_section') => frag.appendChild(lintChip(label, cls, line, tipKey));
     addChip(`MARKDOWN · ~${mdAnalysis.readMins} min read · ${mdAnalysis.lines.length} lines · ${mdAnalysis.words.toLocaleString()} words`, 'is-info', 0, 'lv.lint.md_meta');
     if (mdAnalysis.headings.length) addChip(`${mdAnalysis.headings.length} sections`, '', 0, 'lv.lint.md_meta');
     if (mdAnalysis.tables > 0) addChip(`${mdAnalysis.tables} table${mdAnalysis.tables === 1 ? '' : 's'}`, 'is-pure', 0, 'lv.lint.md_meta');
@@ -1254,10 +1265,6 @@ export function createLeanViewer(ctx = {}) {
         githubUrl: gh.githubUrl,
         pushHistory: true,
       });
-      return true;
-    }
-    if (href.startsWith('#glossary/')) {
-      open('glossary', { kind: 'glossary', term: decodeURIComponent(href.slice(10)), pushHistory: true });
       return true;
     }
     if (href.startsWith('ppl-pp:')) {
@@ -1366,14 +1373,7 @@ export function createLeanViewer(ctx = {}) {
   function renderMarkdownBody() {
     if (!curSource?.mdAnalysis || !curSource?.mdMod) return;
     const { lines } = curSource.mdAnalysis;
-    const qLow = searchQuery.trim().toLowerCase();
-    matchLines = [];
-    if (qLow) {
-      for (let i = 0; i < lines.length; i++) {
-        if (lines[i].toLowerCase().includes(qLow)) matchLines.push(i + 1);
-      }
-    }
-    matchCntEl.textContent = qLow ? `${matchLines.length ? `${Math.min(matchCursor + 1, matchLines.length)}/${matchLines.length}` : '0'}` : '';
+    const qLow = findMatches(lines);
 
     if (beautified) {
       disconnectTocObserver();
@@ -1484,71 +1484,10 @@ export function createLeanViewer(ctx = {}) {
     else renderCode();
   }
 
-  function renderLiveActivity(modPath) {
-    const colab = ctx.getColabForModule?.(modPath) || null;
-    const traces = ctx.getTracesForModule?.(modPath) || [];
-    if (!colab && (!traces || !traces.length)) {
-      liveStrip.hidden = true;
-      liveStrip.replaceChildren();
-      return;
-    }
-    liveStrip.hidden = false;
-    const frag = document.createDocumentFragment();
-    const head = document.createElement('div');
-    head.className = 'lv-live-head';
-    head.dataset.tipKey = 'lv.live.head';
-    const parts = [];
-    if (colab) {
-      const wall = colab.elapsed_ms ? `${(colab.elapsed_ms / 1000).toFixed(2)}s wall` : '';
-      const elab = colab.elab_ms ? `elab ${Math.round(colab.elab_ms)}ms` : '';
-      const kern = colab.kernel_ms ? `kernel ${Math.round(colab.kernel_ms)}ms` : '';
-      const hb = colab.heartbeats ? `${colab.heartbeats.toLocaleString()} hb` : '';
-      const st = (colab.status || 'ok').toUpperCase();
-      parts.push(`COLAB BUILD [${st}]: ${[wall, elab, kern, hb].filter(Boolean).join(' · ') || 'recorded'}`);
-    }
-    if (traces?.length) parts.push(`${traces.length} LIVE TRACE${traces.length === 1 ? '' : 'S'}`);
-    head.textContent = parts.join('  |  ');
-    frag.appendChild(head);
-
-    if (traces?.length) {
-      const list = document.createElement('div');
-      list.className = 'lv-live-events';
-      for (const ev of traces.slice(-5).reverse()) {
-        const row = document.createElement('div');
-        row.className = 'lv-live-ev';
-        const tag = document.createElement('span');
-        tag.className = 'lv-live-ev-tag';
-        tag.dataset.tipKey = 'lv.live.event';
-        tag.textContent = String(ev.kind || 'status').toUpperCase();
-        const ts = document.createElement('span');
-        ts.className = 'lv-live-ev-ts';
-        ts.dataset.tipKey = 'lv.live.event';
-        ts.textContent = ctx.fmtDateClock ? ctx.fmtDateClock(ev.ts || Date.now()) : '';
-        const txt = document.createElement('span');
-        txt.className = 'lv-live-ev-txt';
-        txt.dataset.tipKey = 'lv.live.event';
-        txt.textContent = String(ev.text || '').replace(/\s+/g, ' ');
-        if (ev.text) txt.dataset.tipLive = ev.text;
-        row.append(tag, ts, txt);
-        list.appendChild(row);
-      }
-      frag.appendChild(list);
-    }
-    liveStrip.replaceChildren(frag);
-  }
-
   function renderLintBar(analysis, isLean) {
     const { lint, lines } = analysis;
     const frag = document.createDocumentFragment();
-    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.metrics') => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = `lv-lint-chip ${cls}`.trim();
-      b.dataset.tipKey = tipKey;
-      b.textContent = label;
-      if (line > 0) b.addEventListener('click', () => jumpToLine(line));
-      frag.appendChild(b);
-    };
+    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.metrics') => frag.appendChild(lintChip(label, cls, line, tipKey));
 
     addChip(isLean ? `${lines.length} LOC · ${lint.theorems} thms / ${lint.decls} decls` : `${lines.length} LOC`, '', 0, 'lv.lint.metrics');
     if (analysis.imports?.length > 0) {
@@ -1573,14 +1512,7 @@ export function createLeanViewer(ctx = {}) {
   function renderCode() {
     if (!curSource?.analysis) return;
     const { lines, docBlocks, proofRanges, lint } = curSource.analysis;
-    const qLow = searchQuery.trim().toLowerCase();
-    matchLines = [];
-    if (qLow) {
-      for (let i = 0; i < lines.length; i++) {
-        if (lines[i].toLowerCase().includes(qLow)) matchLines.push(i + 1);
-      }
-    }
-    matchCntEl.textContent = qLow ? `${matchLines.length ? `${Math.min(matchCursor + 1, matchLines.length)}/${matchLines.length}` : '0'}` : '';
+    const qLow = findMatches(lines);
 
     const docByStart = new Map();
     const hiddenDocLines = new Set();
@@ -1836,20 +1768,15 @@ export function createLeanViewer(ctx = {}) {
 
   function abortPendingOpen() {
     openSeq++;
-    if (openAbortCtl) {
-      try { openAbortCtl.abort(); } catch (_) {}
-      openAbortCtl = null;
-    }
+    openAbortCtl?.abort();
+    openAbortCtl = null;
   }
 
   let openSeq = 0;
   let openAbortCtl = null;
   async function open(modPath, opts = {}) {
-    const reqId = ++openSeq;
-    if (openAbortCtl) {
-      try { openAbortCtl.abort(); } catch (_) {}
-      openAbortCtl = null;
-    }
+    abortPendingOpen();
+    const reqId = openSeq;
     const wasDrawerHidden = drawerEl.hidden;
     const dElBefore = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
     if (wasDrawerHidden) {
@@ -1891,8 +1818,6 @@ export function createLeanViewer(ctx = {}) {
       titleEl.textContent = 'PHYSPROOF FULL STACK GLOSSARY';
       titleEl.dataset.tipLive = 'Lean 4, Lake/Mathlib, Epistemic Trust, Empirical E×B, Physics, RV64GC OS & SKY130A Silicon Terminology';
       refPill.textContent = '#glossary';
-      liveStrip.hidden = true;
-      liveStrip.replaceChildren();
       lintBar.replaceChildren();
       searchQuery = '';
       searchIn.value = '';
@@ -2010,11 +1935,8 @@ export function createLeanViewer(ctx = {}) {
 
     let data = sourceCache.get(cacheKey);
     if (isMd) {
-      liveStrip.hidden = true;
-      liveStrip.replaceChildren();
       syncPairedDock();
     } else {
-      renderLiveActivity(displayMod);
       const pairedModId = resolveCorpusModuleId(modPath, relPath, opts.title);
       lastPairedTarget = {
         modId: pairedModId,

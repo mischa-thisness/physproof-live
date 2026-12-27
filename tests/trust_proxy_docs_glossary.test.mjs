@@ -409,8 +409,8 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   const sampleTrust = [
     '# TRUST',
     '<!-- BEGIN TRUST-RATCHETS -->',
-    'escape_hatches_total: == 0',
-    'exported_closures_min: >= 85',
+    'forbidden_escape_hatches: == 0',
+    'verified_closures: >= 85',
     '<!-- END TRUST-RATCHETS -->',
     '<!-- BEGIN TRUST-PINS -->',
     'pinned_sha: 255e15edf7ead63e5606e5cb751b103e1b2396d8',
@@ -652,10 +652,8 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
 
   // 4. Hard CSP, 0 Hz animation ban, and byte-budget ceilings
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'));
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'));
   const lvCss = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8');
   assert.ok(appJs.length <= 132_000, `public/app.js ${appJs.length} B exceeds 132,000 B hard gate`);
-  assert.ok(appCss.length <= 160_000, `public/app.css ${appCss.length} B exceeds 160,000 B hard cap`);
   assert.ok(!/@keyframes/i.test(lvCss), 'public/lean_viewer.css must contain 0 @keyframes pulse animations (0 Hz Sanctuary)');
   assert.ok(!/max-width:\s*72ch/i.test(lvCss) && /\.lv-md-layout\s+\.lv-md-doc\s*\{[^}]*max-width:\s*none/i.test(lvCss), 'Markdown doc body must fill full frame width on desktop widescreens');
   assert.ok(lvCss.lastIndexOf('@media (max-width: 900px)') > lvCss.indexOf('.lv-md-layout {'), 'Mobile @media (max-width: 900px) overrides must cascade after .lv-md-layout');

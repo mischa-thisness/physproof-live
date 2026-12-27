@@ -39,7 +39,7 @@
 .lm-file.is-two{min-height:34px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .lm-tail{display:flex;align-items:flex-end;gap:6px}
 .lm-tail .lm-file{flex:1 1 auto}
-.lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.lm-mod,.lm-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
 .lm-mod.is-ours{color:#6ee7b7;font-weight:600}.lm-mod.is-lib{color:#7dd3fc}
 .lm-mod:hover,.lm-link:hover{text-decoration:underline}
 .lm-link{flex:none;font-size:12.5px;line-height:17px;font-family:var(--font-prose);color:#7dd3fc}
@@ -72,6 +72,7 @@
 .ls-tag{margin-right:3px;font-family:var(--font);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#94a3b8}
 .is-breakthrough .ls-tag{color:#fbbf24}.is-aha .ls-tag{color:#f9a8d4}.is-measured .ls-tag{color:#5eead4}.is-physics .ls-tag{color:#6ee7b7}
 .is-dispatch .ls-tag{color:#c4a5fd}.is-action .ls-tag{color:#7dd3fc}.is-failed .ls-tag{color:#fb7185}.is-fixed .ls-tag{color:#6ee7b7}
+.ls-by{color:var(--ink-3)}
 .ls-more,.ls-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:#7dd3fc;text-decoration:none;cursor:pointer}
 .ls-more:hover,.ls-link:hover{text-decoration:underline}
 .ls-extra{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:3px 0 2px}
@@ -81,8 +82,8 @@
 .ls-row.is-person{background:#04100b}.ls-row.is-asked{background:#0d0a02}
 .lv-top{padding:5px 9px 6px;border-bottom:1px solid var(--rule-hi);background:#03080b;font-size:11.5px;font-variant-numeric:tabular-nums}
 .lv-top[hidden]{display:none}
-.lv-line{display:flex;justify-content:space-between;gap:8px;line-height:18px;color:var(--ink-2)}
-.lv-line b{font-weight:600;color:var(--ink-0)}
+.lv-today{display:flex;justify-content:space-between;gap:8px;line-height:18px;color:var(--ink-2)}
+.lv-today b{font-weight:600;color:var(--ink-0)}
 .lv-bar{display:flex;gap:1px;height:8px;margin-top:3px}
 .lv-bar i{flex:1 1 0;min-width:0;background:currentColor}
 .lv-bar .is-unnamed{color:#64748b}.lv-bar .is-search{color:#38bdf8}.lv-bar .is-directories{color:#a78bfa}.lv-bar .is-training{color:#f472b6}.lv-bar .is-people{color:#34d399}

@@ -3,16 +3,6 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-const ASSET_V = (() => {
-  try {
-    return new URL(import.meta.url).searchParams.get('v') || '';
-  } catch {
-    return '';
-  }
-})();
-
-export const vizAssetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
-
 let cssLoaded = false;
 export function ensureVizKitCss() {
   if (cssLoaded || typeof document === 'undefined') return;
@@ -20,7 +10,7 @@ export function ensureVizKitCss() {
   if (document.querySelector('link[data-viz-kit-css="1"]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = vizAssetUrl('/viz_kit.css');
+  link.href = `/viz_kit.css${new URL(import.meta.url).search}`;
   link.dataset.vizKitCss = '1';
   document.head.appendChild(link);
 }
@@ -202,14 +192,6 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['circle', { cx: 7, cy: 7, r: 5 }],
     ['path', { d: 'M7 2v5l3.6 3.5' }],
   ],
-  fault: [
-    ['path', { d: 'M7 1.7l4.6 1.7v3.4c0 2.9-1.9 4.8-4.6 5.6-2.7-.8-4.6-2.7-4.6-5.6V3.4z' }],
-    ['path', { d: 'M5.2 5.2l3.6 3.6M8.8 5.2L5.2 8.8' }],
-  ],
-  pmp: [
-    ['rect', { x: 3.1, y: 6.2, width: 7.8, height: 5.8 }],
-    ['path', { d: 'M4.8 6.2V4.4a2.2 2.2 0 0 1 4.4 0v1.8M7 8.4v1.7' }],
-  ],
   superopt: [
     ['path', { d: 'M8 1.6L3.2 7.8h3.6L6 12.4l4.8-6.2H7.2z' }],
   ],
@@ -377,18 +359,28 @@ export function buildGoalStrip(goals = [], cls = '') {
   return grid;
 }
 
+/** A card's header: icon, title, and a line below it or a badge if there is one. */
+function cardHeader({ title, icon, subtitle, stacked = false, badge = '', badgeCls = '' }) {
+  const hdr = el('div', 'vk-card-hdr');
+  const titleLine = el('span', 'vk-hdr-title');
+  if (icon) titleLine.appendChild(createObsIcon(icon, 'vk-hdr-ico'));
+  titleLine.appendChild(document.createTextNode(title));
+  if (stacked) {
+    const left = el('div', 'vk-hdr-stack');
+    left.appendChild(titleLine);
+    if (subtitle) left.appendChild(el('span', 'vk-hdr-sub', subtitle));
+    hdr.appendChild(left);
+  } else {
+    hdr.appendChild(titleLine);
+  }
+  if (badge) hdr.appendChild(el('span', `pill ${badgeCls}`, badge));
+  return hdr;
+}
+
 export function buildStackedBar({ title = '', icon = '', rightBadge = '', rightTone = 'muted', segments = [], onSelect = null, compact = false } = {}) {
   ensureVizKitCss();
   const wrap = el('div', `vk-stack-card${compact ? ' is-compact' : ''}`);
-  if (title || rightBadge) {
-    const hdr = el('div', 'vk-card-hdr');
-    const left = el('span', 'vk-hdr-title');
-    if (icon) left.appendChild(createObsIcon(icon, 'vk-hdr-ico'));
-    left.appendChild(document.createTextNode(title));
-    hdr.appendChild(left);
-    if (rightBadge) hdr.appendChild(el('span', `pill ${rightTone === 'muted' ? 'pill-muted' : `c-${rightTone}`}`, rightBadge));
-    wrap.appendChild(hdr);
-  }
+  if (title || rightBadge) wrap.appendChild(cardHeader({ title, icon, badge: rightBadge, badgeCls: rightTone === 'muted' ? 'pill-muted' : `c-${rightTone}` }));
   const isKnown = (s) => s.value != null && Number.isFinite(Number(s.value));
   const activeSegs = segments.filter((s) => isKnown(s) && Number(s.value) > 0);
   const total = activeSegs.reduce((a, s) => a + Number(s.value), 0) || 1;
@@ -456,21 +448,13 @@ export function buildBarHistogram({
   paired = false,
   logScale = false,
   height = 128,
-  width = 580,
   formatVal = (v) => String(v),
   onSelect = null,
   emptyText = 'No telemetry observations available yet.',
 } = {}) {
   ensureVizKitCss();
   const card = el('div', 'vk-chart-card');
-  const hdr = el('div', 'vk-card-hdr');
-  const left = el('div', 'vk-hdr-stack');
-  const titleLine = el('span', 'vk-hdr-title');
-  if (icon) titleLine.appendChild(createObsIcon(icon, 'vk-hdr-ico'));
-  titleLine.appendChild(document.createTextNode(title));
-  left.appendChild(titleLine);
-  if (subtitle) left.appendChild(el('span', 'vk-hdr-sub', subtitle));
-  hdr.appendChild(left);
+  const hdr = cardHeader({ title, icon, subtitle, stacked: true });
 
   const right = el('div', 'vk-hdr-right');
   if (Array.isArray(tabs) && tabs.length) {
@@ -639,16 +623,7 @@ export function buildScatterPlot({
 } = {}) {
   ensureVizKitCss();
   const card = el('div', 'vk-chart-card');
-  const hdr = el('div', 'vk-card-hdr');
-  const left = el('div', 'vk-hdr-stack');
-  const titleLine = el('span', 'vk-hdr-title');
-  if (icon) titleLine.appendChild(createObsIcon(icon, 'vk-hdr-ico'));
-  titleLine.appendChild(document.createTextNode(title));
-  left.appendChild(titleLine);
-  if (subtitle) left.appendChild(el('span', 'vk-hdr-sub', subtitle));
-  hdr.appendChild(left);
-  if (badge) hdr.appendChild(el('span', `pill ${badgeCls}`, badge));
-  card.appendChild(hdr);
+  card.appendChild(cardHeader({ title, icon, subtitle, stacked: true, badge, badgeCls }));
 
   if (!points.length) {
     card.appendChild(el('div', 'vk-empty', 'No points populated yet.'));
@@ -744,15 +719,7 @@ export function buildScatterPlot({
 export function buildGateStepper({ title = '', icon = '', badge = '', badgeCls = 'c-live', steps = [], onSelect = null } = {}) {
   ensureVizKitCss();
   const wrap = el('div', 'vk-stepper-card');
-  if (title || badge) {
-    const hdr = el('div', 'vk-card-hdr');
-    const left = el('span', 'vk-hdr-title');
-    if (icon) left.appendChild(createObsIcon(icon, 'vk-hdr-ico'));
-    left.appendChild(document.createTextNode(title));
-    hdr.appendChild(left);
-    if (badge) hdr.appendChild(el('span', `pill ${badgeCls}`, badge));
-    wrap.appendChild(hdr);
-  }
+  if (title || badge) wrap.appendChild(cardHeader({ title, icon, badge, badgeCls }));
   const rail = el('div', 'vk-step-rail');
   for (let i = 0; i < steps.length; i++) {
     const s = steps[i];
@@ -778,15 +745,7 @@ export function buildGateStepper({ title = '', icon = '', badge = '', badgeCls =
 export function buildMatrixTiles({ title = '', icon = '', badge = '', badgeCls = 'c-pure', tiles = [], onSelect = null } = {}) {
   ensureVizKitCss();
   const wrap = el('div', 'vk-matrix-card');
-  if (title || badge) {
-    const hdr = el('div', 'vk-card-hdr');
-    const left = el('span', 'vk-hdr-title');
-    if (icon) left.appendChild(createObsIcon(icon, 'vk-hdr-ico'));
-    left.appendChild(document.createTextNode(title));
-    hdr.appendChild(left);
-    if (badge) hdr.appendChild(el('span', `pill ${badgeCls}`, badge));
-    wrap.appendChild(hdr);
-  }
+  if (title || badge) wrap.appendChild(cardHeader({ title, icon, badge, badgeCls }));
   const grid = el('div', 'vk-tile-grid');
   for (const t of tiles) {
     const tone = t.tone || 'pure';

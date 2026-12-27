@@ -125,7 +125,6 @@ export function runSloccPrimeBench(uiWasm, opts = {}) {
   const sPostNats = out[1];
   const sHadNats = out[6];
   const miHadNats = out[7];
-  const sPrimeNats = out[8];
   const miPrimeNats = out[9];
   const primeRank = Math.round(out[11]);
 
@@ -141,17 +140,12 @@ export function runSloccPrimeBench(uiWasm, opts = {}) {
     sPostNats,
     sPostBits: sPostNats * INV_LN2,
     pSucc: out[2],
-    q0: out[3],
     rankInit: Math.round(out[4]),
     rankPost: Math.round(out[5]),
     sHadamardDephNats: sHadNats,
     sHadamardDephBits: sHadNats * INV_LN2,
     miHadamardNats: miHadNats,
     miHadamardBits: miHadNats * INV_LN2,
-    miSloccNats: 2 * sPostNats,
-    miSloccBits: 2 * sPostNats * INV_LN2,
-    sPrimeNats,
-    sPrimeBits: sPrimeNats * INV_LN2,
     miPrimeNats,
     miPrimeBits: miPrimeNats * INV_LN2,
     primeDet: out[10],
@@ -159,7 +153,6 @@ export function runSloccPrimeBench(uiWasm, opts = {}) {
     primeSeparable: primeRank === 1,
     activeCount: Math.round(out[12]),
     activeMask: Math.round(out[13]),
-    primeEigs: [out[14], out[15]],
     curve,
   };
 }

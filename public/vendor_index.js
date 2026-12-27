@@ -2,6 +2,8 @@
 // Loaded strictly on demand when the user toggles +VENDOR, selects a vendor area,
 // or searches OAI.* / is:vendor (+0 B cold boot on physproof.bin & app.js).
 
+const { osaLe } = await import(`./search_concepts.js${new URL(import.meta.url).search}`);
+
 const FLAG_PURE = 1, FLAG_SORRY = 2, FLAG_AXIOM = 4, FLAG_VENDOR = 8, FLAG_TRANS_PURE = 16, FLAG_TRANS_TAINT = 32;
 const FLAG_GUARDED = 64, FLAG_ND = 128, FLAG_PILLAR = 256, FLAG_SCOPED = 512, FLAG_PERM_GAP = 1024, FLAG_UNSAFE = 2048;
 
@@ -87,25 +89,6 @@ function vendorSourceInfo(modPath, areaName, sha) {
     relPath,
     url: `https://github.com/mischa-thisness/PhysProof/blob/${sha}/${relPath}`,
   };
-}
-
-function osaLe(a, b, maxD) {
-  const al = a.length, bl = b.length;
-  if (Math.abs(al - bl) > maxD) return false;
-  let i = 0;
-  const m = Math.min(al, bl);
-  while (i < m && a.charCodeAt(i) === b.charCodeAt(i)) i++;
-  if (i === m) return true;
-  if (maxD === 0) return false;
-  const d1 = maxD - 1;
-  const ra = a.slice(i), rb = b.slice(i);
-  if (osaLe(ra.slice(1), rb.slice(1), d1)) return true;
-  if (osaLe(ra.slice(1), rb, d1)) return true;
-  if (osaLe(ra, rb.slice(1), d1)) return true;
-  if (ra.length > 1 && rb.length > 1 && ra.charCodeAt(0) === rb.charCodeAt(1) && ra.charCodeAt(1) === rb.charCodeAt(0)) {
-    return osaLe(ra.slice(2), rb.slice(2), d1);
-  }
-  return false;
 }
 
 function matchesVendorTerms(hay, terms, fuzzy = false) {

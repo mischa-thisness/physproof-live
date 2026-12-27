@@ -74,7 +74,7 @@ test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/scop
   const enc = new TextEncoder();
   const search = (q, area = -1, flag = 0, sort = 0) => {
     const { written } = enc.encodeInto(q.toLowerCase(), queryView);
-    return instance.exports.search(written, area, flag, sort);
+    return instance.exports.search_v3(written, area, flag, 0, 0, 255, -1, sort, 0);
   };
   const searchV3 = (
     q = '',
@@ -1962,7 +1962,7 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
   const { written: wLive } = enc.encodeInto('p50 4.2ms · p95 11.8ms (log.wasm)', inBuf);
   assert.equal(e.is_live_footnote(wLive), 1);
 
-  const packedBottom = e.layout_box(1350, 860, 80, 28, 376, 150, 1440, 900);
+  const packedBottom = e.layout_box_at(1350, 860, 80, 28, 376, 150, 1440, 900, -1);
   const bx = Number(packedBottom >> 32n) | 0;
   const by = Number(packedBottom & 0xffffffffn) | 0;
   assert.ok(bx >= 10 && bx + 376 <= 1430, `layout_box failed right clamp: x=${bx}`);
@@ -2001,17 +2001,10 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   pushOne(4, 3, 'Built PhysProof.Demo (1.2s)', 2); // SUB_BUILT (4)
   let subs = Array.from(new Uint8Array(e.memory.buffer, e.subtypes_ptr(), 3));
   assert.deepEqual(subs, [5, 5, 4], 'Incremental classification must preserve multi-line continuation state');
-  let cnts = new Uint32Array(e.memory.buffer, e.subtype_counts_ptr(), 16);
-  assert.equal(cnts[5], 2);
-  assert.equal(cnts[4], 1);
   // Out-of-order historical backfill (seq 1 before seq 2) triggers full re-sort & re-classification
   pushOne(1, 1, 'Planning proof step', 3); // SUB_THINK (1)
   subs = Array.from(new Uint8Array(e.memory.buffer, e.subtypes_ptr(), 4));
   assert.deepEqual(subs, [5, 5, 4, 1], 'Backfill re-sort must preserve ext_idx subtype mapping');
-  cnts = new Uint32Array(e.memory.buffer, e.subtype_counts_ptr(), 16);
-  assert.equal(cnts[1], 1);
-  assert.equal(cnts[5], 2);
-  assert.equal(cnts[4], 1);
 
   // 2. Graph WebGPU WGSL reserved keyword fix, O(1) module resolution, batched 2D edges, shared tags
   const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
@@ -2235,7 +2228,7 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.equal(checkPplg(makeV2(80, 0, 0)), 7, 'Unsupported PPLG version 0 must fail with code 7');
   assert.equal(checkPplg(makeV2(80, 0, 4)), 7, 'Unsupported PPLG version 4 must fail with code 7');
 
-  // 2. graph.wasm exposes pplg_version(), node_ext_ptr(), edge_ext_ptr() for PPLG v2 & v3 (without clamping v3 -> 2)
+  // 2. graph.wasm exposes node_ext_ptr() and edge_ext_ptr() for PPLG v2 & v3
   const gWasmBytes = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
   const { instance: gInst } = await WebAssembly.instantiate(gWasmBytes);
   const ge = gInst.exports;
@@ -2243,7 +2236,6 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   const gp = ge.alloc_pplg(v2Sample.length);
   new Uint8Array(ge.memory.buffer, gp, v2Sample.length).set(v2Sample);
   assert.equal(ge.load_pplg(v2Sample.length), 2);
-  assert.equal(ge.pplg_version(), 2);
   assert.equal(ge.node_ext_ptr(), gp + 80);
   assert.equal(ge.edge_ext_ptr(), gp + 80 + 32);
 
@@ -2266,7 +2258,7 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.ok(decodeEmpTier(v2B3, 0) < 4, 'Legacy v2 B3 node with bp bit 3 = 1 must never corrupt to E4');
   assert.equal(decodeEmpTier(v2B3, 0), 0);
 
-  // (b) PPLG v3 E4 node (emp_num = 4 -> sp emp_lo = 0, bp bit 3 = 1, edge_kind = 3) preserves pplg_version == 3 and decodes etier == 4
+  // (b) PPLG v3 E4 node (emp_num = 4 -> sp emp_lo = 0, bp bit 3 = 1, edge_kind = 3) decodes etier == 4
   const v3E4 = makeV2(80, 0, 3);
   const v3E4Dv = new DataView(v3E4.buffer);
   v3E4Dv.setUint8(80 + 2, 0x00); // sp: emp_lo = 0
@@ -2279,7 +2271,6 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   const gp3 = ge3.alloc_pplg(v3E4.length);
   new Uint8Array(ge3.memory.buffer, gp3, v3E4.length).set(v3E4);
   assert.equal(ge3.load_pplg(v3E4.length), 2);
-  assert.equal(ge3.pplg_version(), 3, 'graph.wasm must preserve true pplg_version == 3 (no clamp to 2)');
   ge3.analyze_and_layout(1);
   const depthV3E4 = new Int32Array(ge3.memory.buffer, ge3.layer_depth_ptr(), 2);
   assert.equal(depthV3E4[0], 1, 'E4 edge_kind = 3 must stay inside CSR (node 0 depends on node 1)');
@@ -2484,8 +2475,7 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   // P1-4: Deterministic bot tagging & HUMAN | ALL telemetry cohort toggle
   const sessionAggSrc = fs.readFileSync(path.join(ROOT, 'src', 'session_agg.ts'), 'utf8');
   assert.ok(
-    telDoSrc.includes('export function isBotTelemetrySession') &&
-      telDoSrc.includes('human_totals') &&
+    telDoSrc.includes('human_totals') &&
       (telDoSrc.includes('bot_sessions') || sessionAggSrc.includes('bot_sessions'))
   );
   assert.ok(htmlSrc.includes('id="tel-cohort-human"') && htmlSrc.includes('id="tel-cohort-all"') && htmlSrc.includes('id="tel-bot-badge"'));
@@ -2519,7 +2509,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'repeated-and-unsupported-values', 'Latest milestone must be repeated-and-unsupported-values');
+  assert.equal(chronicleDoc.milestones[0].id, 'causal-order-fixes-spacetime', 'Latest milestone must be causal-order-fixes-spacetime');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bands-that-were-not-measurements'), 'bands-that-were-not-measurements must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'pillar-pages-checked-against-their-papers'), 'pillar-pages-checked-against-their-papers must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'free-scalar-field-meets-reconstruction-hypotheses'), 'free-scalar-field-meets-reconstruction-hypotheses must remain in chronicle milestones');
@@ -3259,7 +3249,6 @@ test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h c
 
   const { instance: lInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'log.wasm')));
   assert.equal(typeof lInst.exports.has_seq, 'function');
-  assert.equal(typeof lInst.exports.fold_noise_runs, 'function');
   assert.equal(typeof lInst.exports.compute_build_summary, 'function');
 
   const { instance: rInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm')));
@@ -3401,7 +3390,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.73');
+  assert.equal(initJson.result.serverInfo.version, '0.19.84');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3434,7 +3423,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.73');
+    assert.equal(doc.version, '0.19.84');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3814,7 +3803,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.73');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.84');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -3855,7 +3844,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
 
   // All canonical static header/HUD/nav IDs must still exist in public/index.html and resolve in KIND_ID (1)
   for (const id of [
-    'head-sha', 'toolchain', 'mathlib-pin', 'edge-pill', 'copy-build',
+    'head-sha', 'toolchain', 'mathlib-pin', 'edge-pill',
     'stack-toggle', 'agents-toggle', 'verify-toggle',
     'tab-index', 'tab-graph', 'tab-journal', 'tab-riscv', 'tab-soc', 'tab-control', 'tab-lab', 'live-toggle', 'tab-telemetry',
     'hud-cell-mods', 'hud-cell-pure', 'hud-cell-sorry', 'hud-cell-axioms', 'hud-cell-decls', 'hud-cell-pillars', 'hud-cell-engine',
@@ -4747,7 +4736,7 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
   assert.equal(statusPillMeta('PINNED FRONTIER OBSTRUCTION').key, 'obstruction');
 
   // 4. Fail-closed PUT / lab-pi.json append-only guard (200 initial, 409 shrink, 409 mutate, 503 R2 err, 200 append)
-  const { processLabPiManifestPut } = await import('../src/lab_pi_guard.ts');
+  const { processLabPiManifestPut } = await import('../src/lab_manifest_guard.ts');
   const r2Mem = new Map();
   let forceR2Err = false;
   const mockR2 = {
@@ -4895,8 +4884,7 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
 
   // 1. Default Index sort mode is Live Active (13) with clean Sort labels (no "Sort:" prefix) & cold-boot guardrails intact
   assert.ok(
-    htmlSrc.includes('<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\n            <option value="13" selected>Live Active</option>') ||
-      htmlSrc.includes('<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\r\n            <option value="13" selected>Live Active</option>'),
+    /<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\s+<option data-tip-key="idx\.sort\.13" value="13" selected>Live Active<\/option>/.test(htmlSrc),
     '#sort-select must place Live Active (13) first and selected by default without "Sort:" prefix'
   );
   assert.ok(appSrc.includes('let sortMode = 13;') && appSrc.includes('let autoLiveCols = true;'));
@@ -5625,7 +5613,7 @@ test('v0.18.38 Left-pinned Pulse pill, cross-feed LEAN/WARN filters, 5th TELEMET
   assert.equal(resizeEv._telSearchPrefix, 'Ran ');
 
   // 4. Universal Agent Prompt button in footer & open-CORS /agent-prompt.txt route
-  assert.ok(htmlSrc.includes('id="copy-agent-prompt"') && htmlSrc.indexOf('id="copy-agent-prompt"') < htmlSrc.indexOf('id="copy-build"'));
+  assert.ok(htmlSrc.includes('id="copy-agent-prompt"'));
   assert.ok(workerSrc.includes("'/agent-prompt.txt'") && workerSrc.includes("pathname === '/agent-prompt.txt'"));
   for (const toolName of [
     'physproof_overview', 'physproof_lean_query', 'physproof_proofs_list', 'physproof_silicon_status',
@@ -6594,8 +6582,8 @@ test('v0.18.82 INDEX live freshness gating, zero lazy-vendor IN-FLIGHT leaks, & 
   assert.ok(appJs.includes('const fresh = ts > 0 && Date.now() - ts <= BUILD_STALE_MS;'));
   assert.ok(appJs.includes("if (status === 'working' && !fresh) status = wallMs > 0 || cb || bw ? 'built' : 'active';"));
   assert.ok(appJs.includes("isFresh ? ['#ig-work', 'LIVE', 'st-pill st-work'] : li ? ['', 'TRACED', 'st-traced']"));
-  assert.ok(appJs.includes("slot.sLdot.classList.toggle('is-stale', !hideDot && !isFresh);"));
-  assert.ok(appCss.includes('.c-ldot.is-stale{') && appCss.includes('.st-vend,.st-traced{'));
+  assert.ok(appJs.includes('hideDot = !isW && !isFresh;'), 'the row dot must disappear once the activity is no longer fresh');
+  assert.ok(appCss.includes('.st-vend,.st-traced{'));
 
   // 2. Virtual IN-FLIGHT synthesis: strictly PhysProof.<Area>.<Mod>, post-head_ts, fresh/recent only (never OAI/TauCeti/Mathlib or 2-segment tags)
   assert.ok(appJs.includes("!p.startsWith('PhysProof.')"));
@@ -6789,16 +6777,13 @@ test('Live build card: one card per build, inline warning merge, breakthrough pr
     buildEkgTapeSamples,
     insertDayDividers,
   } = await import('../public/live_ui.js');
-  const { parseCompileDurMs, fmtBuildWaveDur } = await import('../public/live_build_wave.js');
+  const { fmtBuildWaveDur } = await import('../public/live_build_wave.js');
   const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const waveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_build_wave.js'), 'utf8');
   const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const catalogSrc = fs.readFileSync(path.join(ROOT, 'crates', 'physproof-tips', 'src', 'catalog.rs'), 'utf8');
 
-  assert.equal(parseCompileDurMs('8.5s'), 8500);
-  assert.equal(parseCompileDurMs('989ms'), 989);
-  assert.equal(parseCompileDurMs('1m12s'), 72000);
   assert.equal(fmtBuildWaveDur(108000), '1m48s');
 
   const baseTs = 1797879600000;

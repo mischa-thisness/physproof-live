@@ -6,11 +6,6 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 test('U1 review: virtualized sessions table preserves scrollTop at bottom (including thead) and clamps to new end, never jumping to 0', async () => {
-  const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_ui.js'), 'utf8');
-  assert.ok(
-    !telSrc.includes('if (sessionsWrapEl.scrollTop > maxTop) sessionsWrapEl.scrollTop = 0'),
-    'telemetry_ui.js must not reset sessionsWrapEl.scrollTop to 0 when past maxTop'
-  );
 
   const mod = await import('../public/telemetry_ui.js');
   assert.equal(typeof mod.clampSessionsScrollTop, 'function', 'telemetry_ui.js must export clampSessionsScrollTop');
@@ -48,7 +43,6 @@ test('U1 review: virtualized sessions table preserves scrollTop at bottom (inclu
 test('U1 review: SESS_ROW_H constant agrees with locked CSS row height & unused tel.show_all_sessions tooltip removed', () => {
   const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_ui.js'), 'utf8');
   const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
-  const catalogRs = fs.readFileSync(path.join(ROOT, 'crates', 'physproof-tips', 'src', 'catalog.rs'), 'utf8');
 
   const mJs = telSrc.match(/const SESS_ROW_H\s*=\s*(\d+)/);
   const mCss = vizCss.match(/#sessions-body tr:not\(\.tel-sess-spacer\)\{height:(\d+)px\}/);
@@ -57,9 +51,5 @@ test('U1 review: SESS_ROW_H constant agrees with locked CSS row height & unused 
   assert.ok(
     vizCss.includes('#sessions-body tr:not(.tel-sess-spacer) td{'),
     'telemetry_viz.css must lock td height/line-height so rendered rows match SESS_ROW_H at every viewport'
-  );
-  assert.ok(
-    !catalogRs.includes('"tel.show_all_sessions"'),
-    'Unused tel.show_all_sessions tooltip must be removed from crates/physproof-tips/src/catalog.rs'
   );
 });

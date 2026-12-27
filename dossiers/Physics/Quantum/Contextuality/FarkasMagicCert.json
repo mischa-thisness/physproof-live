@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert",
   "fingerprints": {
-    "decl_sig_sha256": "2462a752f9860afcc296e7b9c09e594c14f9282eed6f72da62eaa1991573ecc3",
+    "decl_sig_sha256": "bdda219525f4c02049a352a6964c0f2f7392a1a3641b5c368f84152ceda4cd33",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A short list of whole numbers proves that a point lies outside a crystal shape. Lean checks it without any axiom.",
-    "formal_envelope": "Applied to magic states of one qubit, rounded to three decimals, and to an abstract two-qubit case.",
+    "formal_envelope": "Exact robustness of magic of three states (sqrt 2, sqrt 3 and 11/5), and older separations with states rounded to three decimals.",
     "proof_engine": "Compares two sums of products."
   },
   "epistemic_audit": {
@@ -24,7 +24,7 @@
       "PhysProof.Quantum.Contextuality.FarkasMagicCert.farkas_convex_hull_impossibility_cic0",
       "PhysProof.Quantum.Contextuality.FarkasMagicCert.peres_mermin_no_nchv_cic0"
     ],
-    "audit_notes": "Uses no axioms. Works with rounded states, not with the exact ones."
+    "audit_notes": "Uses no axioms. The exact values use integers of the form a + b sqrt(d); the older parts work with rounded states."
   },
   "literature": {
     "bib_keys": [

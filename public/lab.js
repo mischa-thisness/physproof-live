@@ -535,7 +535,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-magic', key: 'magic', icon: 'lab-magic', label: '12. QUANTUM MAGIC · CONTEXTUALITY & FARKAS' },
     { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13. YANG-MILLS & GRIBOV (PP-0254–0256)' },
     { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14. PROCESSOR WITH A PROOF' },
-    { id: 'lab-tab-cone', key: 'cone', icon: 'lab-cone', label: '15. CAUSE AND EFFECT · LIGHT CONES' },
+    { id: 'lab-tab-cone', key: 'cone', icon: 'lab-cone', label: '15. CAUSAL ORDER · LIGHT CONES' },
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -904,7 +904,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                 : isYm
                   ? 'YANG-MILLS & GRIBOV · PP-0254–0256'
                   : isCore
-                  ? 'RV64I CIRCUIT · CORE64_CORRECT'
+                  ? 'RV64IM CIRCUIT · CORE64_CORRECT'
                   : isCone
                   ? 'CAUSAL ORDER · PROVED IN LEAN'
                   : isV2
@@ -937,7 +937,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                   : isCore
                   ? 'Your Program on a Processor That Is Proved Correct'
                   : isCone
-                  ? 'Cause and Effect Draw the Map of Spacetime'
+                  ? 'Causal Order Fixes Minkowski Space'
                   : isV2
                     ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
                     : isLandauer

@@ -2,10 +2,7 @@
 // Traces Physics/Control Spec -> Lean 4 Proof -> nanoda_lib Wasm -> 3-ISA .pcbm -> Stage0LratValidation -> SKY130 Silicon.
 // Zero cold-boot bytes on / · Strict CSP (zero inline styles, zero innerHTML).
 
-const ASSET_V = (() => {
-  try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
-})();
-const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+const assetUrl = (p) => `${p}${new URL(import.meta.url).search}`;
 const { add, axiomText, fig, fixed } = await import(assetUrl('./figures.js'));
 
 export const VERTICAL_PROOF_RAYS = Object.freeze([
@@ -197,7 +194,7 @@ export function buildVerticalProofRayCard({
  * Execute all layers of a Vertical Proof Ray sequentially on the visitor's browser CPU
  * using `verifyProofInSharedWorker` (nanoda_lib kernel.wasm) + compiled `stage0_lrat.wasm`.
  */
-export async function executeVerticalProofRay(ray, { lratWasm, verifyLratFn, onProgress }) {
+export async function executeVerticalProofRay(ray, { verifyLratFn, onProgress }) {
   const layerResults = {};
   for (const l of ray.layers) layerResults[l.id] = { status: 'idle' };
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());

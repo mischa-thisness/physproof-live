@@ -481,17 +481,6 @@ pub extern "C" fn bin_cap() -> u32 {
     BIN_CAP as u32
 }
 
-/// Legacy v2 entrypoint (forwards to search_v3 for full backward compatibility).
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn search(
-    qlen: u32,
-    area_filter: i32,
-    flag_mask: u32,
-    sort_mode: u32,
-) -> u32 {
-    unsafe { search_v3(qlen, area_filter, flag_mask, 0, 0, 255, -1, sort_mode, 0) }
-}
-
 // ============================================================================
 // Bare-Metal #index HUD Micro-Viz, 4x5 E x B Matrix, Bezier Arcs & Curve Norm
 // ============================================================================
@@ -728,21 +717,16 @@ pub unsafe extern "C" fn parse_and_search_v4(
 /// Output layout at `hud_viz_ptr()` (`u32[128]` = 512 B):
 ///   [0..16]   : loc_bins[16]     (log2 LOC histogram across 2^3..2^13, project modules)
 ///   [16]      : loc_p50          (exact median LOC, project modules)
-///   [17]      : loc_p90          (exact 90th-percentile LOC, project modules)
 ///   [18..30]  : depth_bins[12]   (DAG depth histogram across 0..depth_max)
-///   [30]      : depth_max        (max DAG depth, project modules)
 ///   [31]      : depth_p50        (exact median DAG depth)
 ///   [32..40]  : hop_bins[8]      (debt hop histogram: 0=root, 1..6=hops, 7=7+)
-///   [40]      : hop_max          (max finite debt hop < 15)
-///   [41..47]  : trust_counts[6]  ([pure, vendored, taint, sorry, axiom, perm_gap])
+///   [46]      : perm_gap         (modules with a permanent gap)
 ///   [47..79]  : area_purity[32]  (packed (pure_count << 16) | total_count for area_id 0..31)
-///   [79]      : proj_count       (total non-vendored project modules)
 ///   [80]      : depth_p90        (exact 90th-percentile DAG depth)
 ///   [81]      : hop_p50          (exact median finite debt hop)
 ///   [82..86]  : [guarded, std_only, nd_cnt, ax_unsafe] (disjoint trust ribbon counts)
-///   [86..89]  : [recent14, total_commits, max_age]
+///   [86..88]  : [recent14, total_commits]
 ///   [89..105] : age_bins[16]     (activity sparkline weights x100, oldest -> today)
-///   [105..125]: eb_counts[20]    (4x5 E0..E3 x B0..B3 mirrored from tally_eb_matrix)
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn compute_hud_viz() -> u32 {
     unsafe {
@@ -762,11 +746,6 @@ pub unsafe extern "C" fn compute_hud_viz() -> u32 {
         core::ptr::write_bytes(hop_hist, 0, 272); // hop_hist[16] + age_hist[256]
 
         let mut proj = 0usize;
-        let mut vend = 0u32;
-        let mut pure_cnt = 0u32;
-        let mut taint_cnt = 0u32;
-        let mut sorry_cnt = 0u32;
-        let mut axiom_cnt = 0u32;
         let mut perm_gap_cnt = 0u32;
         let mut guarded_cnt = 0u32;
         let mut std_cnt = 0u32;
@@ -776,7 +755,6 @@ pub unsafe extern "C" fn compute_hud_viz() -> u32 {
         let mut total_commits = 0u32;
         let mut max_age = 1u32;
         let mut max_depth = 0u32;
-        let mut max_hop = 0u32;
         let mut hop_total = 0u32;
 
         let mut i = 0usize;
@@ -784,7 +762,6 @@ pub unsafe extern "C" fn compute_hud_viz() -> u32 {
             let r = rec_base + i * stride;
             let flags = if is_v3 { rd_u16(r + 18) as u32 } else { rd_u8(r + 20) as u32 };
             if (flags & 8) != 0 {
-                vend += 1;
                 i += 1;
                 continue;
             }
@@ -818,10 +795,6 @@ pub unsafe extern "C" fn compute_hud_viz() -> u32 {
             total_commits = total_commits.saturating_add(commits);
             *age_hist.add(age as usize) += 100 + 5 * log2_q3(1 + commits);
 
-            pure_cnt += (flags >> 4) & 1;
-            taint_cnt += (flags >> 5) & 1;
-            sorry_cnt += (flags >> 1) & 1;
-            axiom_cnt += (flags >> 2) & 1;
             perm_gap_cnt += (flags >> 10) & 1;
 
             if (flags & (4 | 2048)) != 0 { ax_unsafe_cnt += 1; }
@@ -835,7 +808,6 @@ pub unsafe extern "C" fn compute_hud_viz() -> u32 {
                 *out.add(32 + hop.min(7) as usize) += 1;
                 *hop_hist.add(hop as usize) += 1;
                 hop_total += 1;
-                if hop > max_hop { max_hop = hop; }
             }
 
             if area < 32 {
@@ -903,20 +875,10 @@ pub unsafe extern "C" fn compute_hud_viz() -> u32 {
             gap >>= 1;
         }
         let loc_p50 = if n_loc > 0 { *loc_tmp.add(n_loc >> 1) } else { 0 };
-        let loc_p90 = if n_loc > 0 { *loc_tmp.add(((n_loc - 1) * 9) / 10) } else { 0 };
 
         *out.add(16) = loc_p50;
-        *out.add(17) = loc_p90;
-        *out.add(30) = max_depth;
         *out.add(31) = depth_p50;
-        *out.add(40) = max_hop;
-        *out.add(41) = pure_cnt;
-        *out.add(42) = vend;
-        *out.add(43) = taint_cnt;
-        *out.add(44) = sorry_cnt;
-        *out.add(45) = axiom_cnt;
         *out.add(46) = perm_gap_cnt;
-        *out.add(79) = proj as u32;
         *out.add(80) = depth_p90;
         *out.add(81) = hop_p50;
         *out.add(82) = guarded_cnt;
@@ -925,7 +887,6 @@ pub unsafe extern "C" fn compute_hud_viz() -> u32 {
         *out.add(85) = ax_unsafe_cnt;
         *out.add(86) = recent14;
         *out.add(87) = total_commits;
-        *out.add(88) = max_age;
 
         proj as u32
     }
@@ -936,10 +897,8 @@ pub unsafe extern "C" fn compute_hud_viz() -> u32 {
 ///   [0..20]  = cell[e * 5 + b]  (e in 0..4 for E0..E3, b in 0..5 for B0..B3)
 ///   [20..24] = row sums E0..E3
 ///   [24..29] = col sums B0..B3
-///   [29]     = grand total
 ///   [30]     = E3 total (= [23])
 ///   [31]     = B3 total (= [28])
-/// Also mirrors [0..20] into `hud_viz_ptr()[105..125]`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn tally_eb_matrix(emp_ptr: u32, br_ptr: u32, count: u32) -> u32 {
     unsafe {
@@ -957,10 +916,8 @@ pub unsafe extern "C" fn tally_eb_matrix(emp_ptr: u32, br_ptr: u32, count: u32) 
             *out.add(24 + b) += 1;
             i += 1;
         }
-        *out.add(29) = count;
         *out.add(30) = *out.add(23);
         *out.add(31) = *out.add(28);
-        core::ptr::copy_nonoverlapping(out, (HUD_VIZ_PTR as *mut u32).add(105), 20);
         count
     }
 }

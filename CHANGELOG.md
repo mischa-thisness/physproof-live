@@ -5,6 +5,125 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.84] - 2026-12-27
+
+### Added
+- **Causal Order Fixes Minkowski Space (`#lab/cone`: `public/lab_cone.js`, `public/lab_cone.css`, `public/light_cone.js`, `tests/lab_cone.test.mjs`):** a page for the theorem `isCausalIso_iff` of PhysProof. Eight events can be dragged or moved by keyboard, and a counter shows how many of the 56 causal relations change under a boost, a dilation, a shift, a rotation or a reflection (none), under the sinh map in 1+1 dimensions (none, although it is not affine), under the same map in 2+1, a Galilei boost or a reversal of time (some). The page lists the Lean statements, the steps of the proof, what is not covered, and the sources. The plain explanations are in 21 rollovers and one closed section. The picture is an illustration, which no proof covers.
+- **Journal (`chronicle/milestones.json`):** the entry on the causal order links to the page.
+
+## [0.19.83] - 2026-12-27
+
+### Changed
+- **Documents (`public/docs_data.js`, `public/docs_catalog.js`):** ages count from the reader's day, not from the newest document. "Today" replaces "Latest", which marked the newest document even when it was days old.
+- **Index (`public/index_toolbar.js`):** the caption of the MODULES widget is shorter and stays on one line on wide screens.
+
+### Fixed
+- **Descriptions of Modules (`scripts/extract_physproof.py`, `public/dossier_ui.js`, `public/data/`):** 184 modules have a description of more than 180 characters, which ended in the middle of a sentence. Now the limit is 240, as in PhysProof.
+- **List of Visits (`public/live_visits.js`):** a filter chosen while a request is failing asks once more.
+- **Check Before a Push (`scripts/presync_check.py`):** it stops at once when told to, also between two stages.
+
+## [0.19.82] - 2026-12-26
+
+### Added
+- **Pages for Ten New Modules (`dossiers/`, `public/data/`):** the causal order fixes Minkowski space (Alexandrov and Zeeman), light rays from the causal order, growth laws of causal sets, spin network functions, volume and dual triangulations, gluing of spinfoams, a non-commutative field theory on Minkowski space, the constraint of quantum gravity for self-adjoint operators, and Newton's law from Verlinde's postulates.
+- **Journal Entry (`chronicle/milestones.json`):** the new theorems, and the open statements that were wrong or empty.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `ebddd998`. 44 axioms are left, 15 fewer than before, and 33 open proofs instead of 40.
+
+### Fixed
+- **Texts That the New Theorems Make Outdated (`dossiers/`, `public/glossary_data.js`):** 22 pages named placeholders and open proofs that no longer exist. The pages on the infinite-volume limit and on reconstruction now say that the structure they use has one member, the trivial theory. The page on the lattice limit is new, because its old theorem said almost nothing.
+
+## [0.19.81] - 2026-12-26
+
+### Added
+- **Way Back From the Graph (`public/app.js`):** an INDEX button returns to the module page from which the graph was opened.
+- **Rollovers (`crates/physproof-tips`):** one text for each of the 19 areas in the area menu, one for each sort order, and one for each of the five parts of the score on a module page.
+
+### Changed
+- **Menus (`public/app.css`, `public/index_toolbar.css`):** the area menu is as narrow as its longest name and shows all areas without scrolling. All drop-downs open as the same dark panel, where the browser supports it.
+- **Module Page (`public/dossier_ui.js`):** five labeled bars replace the line `S_K:... S_T:...`.
+- **Documents (`public/docs_catalog.js`, `public/lean_viewer.css`):** the list is as wide as an open document, and type and date stand above the title.
+- **Index (`public/index_toolbar.js`):** the dot in a row shows only work of the last five minutes. The MODULES widget says "file edits" instead of "commits", because it adds up the commits of each file.
+
+### Removed
+- **Build Command in the Footer (`public/index.html`).**
+
+### Fixed
+- **Long Names on Module Pages (`public/lean_viewer.css`):** theorem names and references wrap, tables stack on phones, and the last section loads its stylesheet.
+- **Live Feed (`src/scrub.ts`):** the removal of passwords inside web addresses was completed.
+
+## [0.19.80] - 2026-12-26
+
+### Added
+- **Pages for 13 New Modules (`dossiers/`, `public/data/`):** Petz recovery and its three relatives, Hudson's theorem for one qudit of odd prime dimension, records in the environment, Bennett's reversible schedule, and five modules on the crossed product by a flow. With them the site shows 14 new tagged theorems (`PP-0266` to `PP-0268`, `PP-0270` to `PP-0278`, `PP-0350`, `PP-0351`) and 19 more checked citations.
+- **Journal Entry (`chronicle/milestones.json`):** the six finished projects, with the two parts that were dropped.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `14e207be`. Two axioms without content are gone, 59 are left. 21 pages of changed modules have new fingerprints and new lists of theorem names.
+
+### Fixed
+- **Pages of Four Corrected Calculations (`dossiers/`):** the Benincasa-Dowker action, hydrogen 2S-6P, the proton mass and the Apple M4 Max estimate follow the corrected Lean files.
+- **Statements That the New Theorems Make Outdated (`dossiers/`, `public/glossary_data.js`):** the glossary called the entropy bound for MERA networks an axiom and said that rotated Petz maps were missing. The page on tensor networks now leads with the bound by the narrowest cut, and the page on the axiom list counts 59.
+
+## [0.19.79] - 2026-12-26
+
+### Added
+- **The Operating System Boots on the Proved Processor (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/lab_core.css`, `public/core64_programs.js`, `tests/lab_core_boot.test.mjs`, `tests/fixtures/os_images.json`):** the circuit on `#lab/core` now translates addresses with page tables, so there is no program any more at which it stops because it lacks something. The complete operating system of the project runs on it, bit for bit, and a view shows its boot in 11 steps: what each step does, its cost in cycles, a value of the circuit as evidence, and what the two user programs can reach. A theorem says that this boot works on the circuit. The page says what the theorem assumes and that there are no interrupts.
+
+## [0.19.78] - 2026-12-26
+
+### Added
+- **User Mode and Memory Protection on the Proved Processor (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/lab_core.css`, `public/core64_programs.js`, `tests/lab_core_pmp.test.mjs`, `tests/fixtures/os_images.json`):** the circuit on `#lab/core` now has user and supervisor mode and checks the eight memory protection entries at every instruction, load and store. The proof covers this for every program. Two test images of the project's own operating system run on it, bit for bit: one shows that a program cannot reach protected memory, the other is a tiny kernel that answers calls from user mode. The page lists what each address range allows. The circuit still lacks address translation and stops before the first instruction that needs it.
+
+### Fixed
+- **The Chip Pages Say That the Demo Tile Misses Its Clock (`public/soc_ui.js`, `public/glossary_data.js`, `public/index.html`, `tests/chip_timing.test.mjs`):** the SKY130 tile reaches 28.94 MHz instead of its 50 MHz target. The die view dropped its whole result line when the timing was missed instead of saying so. The die view, the block view and the conveyor now name it, and the glossary says that the tile has not been made.
+
+## [0.19.77] - 2026-12-26
+
+### Added
+- **Control Registers and Exceptions on the Proved Processor (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/rv64_asm.js`, `public/core64_programs.js`, `tests/lab_core_csr.test.mjs`):** the circuit on `#lab/core` now has the control registers of the RISC-V model and jumps to the program's own handler at an exception. The proof covers this for every program. New examples: a handler that carries out an instruction which the circuit lacks, and six exceptions in a row. The page shows the control registers and compares them after every instruction too. The circuit still runs only in machine mode without memory protection, and neither it nor the model has interrupts. The page says so.
+- **The Emulator Against the Lean Model (`tests/riscv_model.test.mjs`, `tests/fixtures/riscv_model.txt.gz`):** `riscv.wasm` runs programs in all three modes, with memory protection and address translation, and the five images of the operating system. After each step it must have the state of the Lean model.
+
+### Fixed
+- **Control Registers of the RISC-V Emulator (`crates/physproof-riscv`, `public/riscv.wasm`):** it accepted values that the model does not allow, lacked the registers of supervisor mode, and differed in counters, `mret` and the edges of memory protection. The images of the operating system on `#os` run as before, except for bits of `mstatus`.
+- **Names of Unknown Instructions (`crates/physproof-riscv`):** some words that are no instruction were shown as a shift or an addition. They are now shown as `.word`.
+- **LIVE Panel (`public/live_ui.js`, `public/live_stories.js`, `public/live_machines.js`, `public/app.css`):** on a slow connection it showed its parts before it knew which machines are at work, and everything moved down when they came. It now waits for the first message and says that it is connecting. A writer without a logo is named in full.
+- **Source View (`public/lean_viewer.css`):** long import names start at the left.
+
+## [0.19.76] - 2026-12-26
+
+### Fixed
+- **Lean Source View (`public/live_panel.css`, `public/live_visits.js`):** since 0.19.70 the code stood at the right edge, because the LIVE panel used the same class name for one of its lines. The class of the panel has its own name now.
+- **"OPEN #LIVE" on the Lab Pages (`public/app.js`):** since 0.19.75 the button was missing on three pages and did nothing on `#lab/sweep`.
+
+### Added
+- **Two Tests (`tests/ui_consistency.test.mjs`):** the lab gets every function that it asks for, and the LIVE panel and the source view share no class name.
+
+## [0.19.75] - 2026-12-26
+
+### Removed
+- **Unused Code (`public/`, `src/`, `scripts/`, `crates/`):** functions, branches and exports that nothing calls, found by the code audit of 26 December. `public/log.wasm` falls from 16,372 to 13,765 bytes (limit 16,384).
+- **Tests That Prove Nothing (`tests/`, `crates/physproof-kernel`):** tests that cannot fail, that repeat another test, or that only read a removed export. Eleven Rust tests of the kernel had the same case in the JavaScript tests.
+
+### Changed
+- **Repeated Code (`public/graph.js`, `public/lab_pi.js`, `public/exhibits_ui.js`, `scripts/`, `src/`):** code written two or more times now stands once. The spirals on `#lab/pi` therefore share one size of circle and dots.
+
+### Fixed
+- **Attack Example of the Neural Gate (`public/neural_gate_ui.js`):** its name said that a TOPLOC check had passed. No such check runs there.
+- **LIVE Panel (`public/live_ui.js`, `public/live_panel.css`):** it stayed blank when a style file failed to load twice. It now appears after 3 seconds at the latest, only plainer. A name of two lines under the build bar starts at the left.
+
+## [0.19.74] - 2026-12-26
+
+### Added
+- **The Processor Multiplies and Divides (`public/core64.wasm`, `public/core64.js`, `public/lab_core.js`, `public/rv64_asm.js`, `public/core64_programs.js`, `tests/lab_core_muldiv.test.mjs`):** the circuit on `#lab/core` now has all 13 instructions of the RISC-V M extension, and its proof covers them, division by zero and overflow included. Each takes 68 clock cycles, whatever the numbers. The page also says that this is slow, and that the circuit grew from about 3,900 to 4,800 logic cells. ONE CYCLE goes through the 64 rounds and says what each one does. Two new examples print 200 digits of pi and show what a division by zero gives; the Mandelbrot set and the Fibonacci numbers use the new instructions. The browser version agreed with the Lean model on 1,037,984 instructions.
+
+### Changed
+- **Texts About the Processor (`crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `public/lab.js`):** they said that it has no multiplication.
+
+### Fixed
+- **Journal Entry of 0.19.72 (`chronicle/milestones.json`):** it said that refutations went from 83 to 72 because six used made-up numbers. Six explain only part of it. Four more only repeated another refutation or followed from one, and one rested on a value without support. The totals are unchanged.
+
 ## [0.19.73] - 2026-12-26
 
 ### Fixed

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
   "fingerprints": {
-    "decl_sig_sha256": "5a7ca22ccac2bcf2be209c86f288da34d72e40266b6397c2d133c2e88a22d6f9",
+    "decl_sig_sha256": "b37f605eda7142adb37ad5be885d13e31fcc0740a2e2d4d1688830e30a5dbfb7",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "ae099f3b2f301583693fb99cc65fd68737ba991656df38f4d313fa2f6b1a69a0"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Algebraic CouplingRecursion theorems pass."
+    "audit_notes": "No sorry and no custom axiom. An open statement on ultraviolet stability was withdrawn, because any decreasing sequence satisfied it."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Models asymptotic freedom discretely through CouplingRecursion, tracking how reciprocal-square effective coupling grows with RG step count k.",
-    "paper_vs_kernel_trap": "The theorem uv_stability remains an unproved sorry with unused BalabanStructuralPackage hypotheses, distinct from the proved CouplingRecursion decay bounds.",
+    "paper_vs_kernel_trap": "The bounds concern a sequence of numbers that obeys `CouplingRecursion`. That lattice gauge theory produces such a sequence is Balaban's work and is not proved here.",
     "key_equation_ascii": "b0(SU(N)) > 0,  g_{k+1}^(-2) >= g_k^(-2) + b0 - C",
     "glossary_anchors": [
       "e-tiers"
@@ -109,9 +109,9 @@
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Existential RG theorems like uv_stability can ignore.",
+    "anti_goodhart_lesson": "A statement that some decreasing sequence of couplings exists says nothing about a gauge theory.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace opaque BalabanStructuralPackage."
+  "open_next_step": "State a block-spin step that is computed from the lattice action."
 }

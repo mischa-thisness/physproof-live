@@ -160,7 +160,6 @@ export class BoundedDirector {
     const blend = decayed > 1e-4 ? decayed / nextW : 0;
     this.candidates.set(key, {
       key,
-      nodeId,
       x: prev ? prev.x * blend + x * (1 - blend) : x,
       y: prev ? prev.y * blend + y * (1 - blend) : y,
       z: prev ? prev.z * blend + z * (1 - blend) : z,
@@ -230,7 +229,6 @@ export class BoundedDirector {
       const jumpDeg = Math.abs((wrapAngleDiff(cam.az, targetAz) * 180) / Math.PI);
       this.activeTarget = {
         key: nextChoice.key,
-        nodeId: nextChoice.nodeId,
         x: nextChoice.x,
         y: nextChoice.y,
         z: nextChoice.z,
@@ -404,7 +402,6 @@ export class LiveChoreographyState {
       gamma: 2.0,
       rgb: [0.24, 0.78, 1.0],
       targetNodeIds: [],
-      runId: '',
     }));
 
     // 6. 5 Peripheral Sibling-Repo Room Orbital Stations
@@ -429,10 +426,6 @@ export class LiveChoreographyState {
       tag: 'STANDBY',
       title: 'PhysProof Live · 67-Layer Minkowski Causal Observatory',
       detail: 'Listening to Lean 4.37.0 builds, proofs & compute rigs',
-      ts: 0,
-      kind: 'status',
-      seq: 0,
-      nodeId: -1,
     };
   }
 
@@ -527,7 +520,6 @@ export class LiveChoreographyState {
 
     const safeLinks = sanitizeMonumentLinks(links);
     const mon = {
-      id: `mon-${seq || Math.round(nowMs)}`,
       nodeId,
       pos: [pos[0], pos[1], pos[2]],
       title: String(title || 'BREAKTHROUGH'),
@@ -544,10 +536,6 @@ export class LiveChoreographyState {
       tag: 'BREAKTHROUGH',
       title: mon.title,
       detail: mon.summary,
-      ts: nowMs,
-      kind: 'dispatch',
-      seq: mon.seq,
-      nodeId,
     };
     return mon;
   }
@@ -581,7 +569,6 @@ export class LiveChoreographyState {
       if (this.unanchoredFaults.length > 24) this.unanchoredFaults.pop();
     }
     const mon = {
-      id: `fault-${seq || Math.round(nowMs)}`,
       nodeId,
       pos: [p[0], p[1], p[2]],
       title: isUnanchored ? 'UNANCHORED SYSTEM BUS · STDERR' : `FAULT · ${modLabel}`,
@@ -598,10 +585,6 @@ export class LiveChoreographyState {
       tag: 'FAULT',
       title: mon.title,
       detail: mon.summary,
-      ts: nowMs,
-      kind: 'fail',
-      seq: mon.seq,
-      nodeId,
     };
     return mon;
   }
@@ -664,7 +647,6 @@ export class LiveChoreographyState {
     rig.gamma = gamma;
     rig.rgb = efficiencyColorRGB(eta);
     rig.targetNodeIds = targetIds;
-    rig.runId = String(build.run_id || '');
     return rig;
   }
 
@@ -2894,10 +2876,6 @@ export async function createGraph3DEngine(ctx) {
         tag: op.code || op.kind.toUpperCase(),
         title: `${modLbl} · ${op.label || op.kind}`,
         detail: text.replace(/\s+/g, ' ').trim().slice(0, 140),
-        ts: nowMs,
-        kind: op.kind,
-        seq: ev?.seq || 0,
-        nodeId: id,
       };
     }
 
@@ -3017,7 +2995,6 @@ export async function createGraph3DEngine(ctx) {
     isExiting: () => exiting,
     isDirectorEnabled: () => director.enabled,
     isAmbientMode: () => ambientMode,
-    getZMode: () => zMode,
     markDirty({ nodes = true, capsules = false, trunks = false } = {}) {
       if (nodes) nodesDirty = true;
       if (capsules) capsDirty = true;
@@ -3077,8 +3054,6 @@ export async function createGraph3DEngine(ctx) {
       if (ambientMode) setAmbientMode(false);
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       ctrlAbort.abort();
-      try { delete canvas3d.__debug3d; } catch (_) {}
-      try { delete canvas3d.__engine3d; } catch (_) {}
       try { canvas3d.remove(); } catch (_) {}
       try { hudCanvas.remove(); } catch (_) {}
       try { footnoteEl?.remove(); } catch (_) {}
@@ -3121,7 +3096,5 @@ export async function createGraph3DEngine(ctx) {
       }
     },
   };
-  canvas3d.__debug3d = () => api.getDebugState();
-  canvas3d.__engine3d = api;
   return api;
 }

@@ -133,7 +133,6 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     const states = new Uint8Array(ui.memory.buffer, ui.out_ptr(), n).slice();
     return {
       bucket,
-      vpTier: packed & 0xf,
       want3Col: ((packed >>> 8) & 1) === 1,
       colCollapsed: ((packed >>> 9) & 1) === 1,
       states,
@@ -399,7 +398,6 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       }
     }
 
-    window.dispatchEvent(new CustomEvent('ppl:frame-toggle', { detail: { view: viewKey, states: foldedMap, maximized: maximized?.viewKey === viewKey ? recs[maximized.idx]?.id || null : null } }));
     onFrameStateChange?.(viewKey, foldedMap);
     releaseViewScroll(viewKey);
   }
@@ -511,7 +509,6 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
 
   return {
     enhanceView,
-    applyViewLayout,
     refreshAll() { for (const vk of enhanced) applyViewLayout(vk); },
     isMenuOpen() { return Boolean(popEl && !popEl.hidden); },
     closeMenu,

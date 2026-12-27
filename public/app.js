@@ -30,18 +30,6 @@ const areaGlyph = (n) => `#ag-${AG_EX[n] || String(n || 'all').replace(/^(?:vend
 const LAZY_VENDOR_KEYS = ['vendor/openai-math', 'vendor/openai-pi-exponent', 'lake/Mathlib', 'lake/TauCeti'];
 const CORE_VENDOR_KEYS = ['ThirdParty', 'vendor/EllipticPdes'];
 
-const SOC_BLOCK_LABELS = {
-  physproof_rv64_fsm: 'RV64I 4-Phase FSM',
-  pp_pmp_firewall: 'PMP Firewall',
-  pp_vault_gate: 'CE Vault Gate',
-  pp_landauer_counter: 'Landauer CSRs',
-  pp_pmp_lock_byte: 'Locked PMP L=1',
-  vault_sram_bank1: 'Vault SRAM Bank 1',
-  pp_mac61_unit: 'ITS MAC61 Tile',
-  tt_um_physproof_guard: 'TT Guard Wrapper',
-  uart0_mmio: 'UART0 / RTL Boot',
-};
-
 const siliconTheoryMap = new Map();
 let socManifestPromise = null;
 let chronicleManifestPromise = null;
@@ -326,15 +314,12 @@ function populateSiliconTheoryMap(socDoc) {
   for (const edge of chain) {
     const mod = edge?.physproof_module;
     if (!mod || !edge?.block) continue;
-    const label = edge.label || SOC_BLOCK_LABELS[edge.block] || edge.block.replace(/^pp_|^tt_um_/, '').replace(/_/g, ' ');
+    const label = edge.label || edge.block.replace(/^pp_|^tt_um_/, '').replace(/_/g, ' ');
     if (!siliconTheoryMap.has(mod)) {
       siliconTheoryMap.set(mod, {
         block: edge.block,
         label,
         theorem: edge.theorem || '',
-        proofKey: edge.proof_key || '',
-        leanosModule: edge.leanos_module || '',
-        ppTag: edge.pp_tag || '',
       });
     }
   }
@@ -397,7 +382,17 @@ async function openJournalFocus(opts = {}) {
   else if (opts.milestoneId) journalController.focusMilestone(opts.milestoneId);
 }
 
+// Leaving INDEX for GRAPH remembers the open dossier, so the way back restores it.
+let graphReturnPath = '';
+function returnFromGraph() {
+  const id = pathToRowId.get(graphReturnPath);
+  graphReturnPath = '';
+  switchView('index');
+  if (id != null) openModuleDossier(id);
+}
+
 async function flyToGraphModule(modPath) {
+  if (currentMode === 'index') graphReturnPath = modPath;
   switchView('graph'); await ensureGraphMounted();
   if (currentMode === 'graph' && graphController?.flyToModule) graphController.flyToModule(modPath, { select: true, targetZoom: 2.5 });
 }
@@ -573,10 +568,9 @@ function bindRowSlot(slot, modId) {
   }
 
   const li = liveInfoFor(m.path);
-  const hideDot = !li, isW = li?.status === 'working', isFresh = Boolean(li?.fresh);
+  const isW = li?.status === 'working', isFresh = Boolean(li?.fresh), hideDot = !isW && !isFresh;
   if (slot.hDot !== hideDot) { slot.sLdot.hidden = hideDot; slot.hDot = hideDot; }
   slot.sLdot.classList.toggle('is-working', isW);
-  slot.sLdot.classList.toggle('is-stale', !hideDot && !isFresh);
   slot.el.classList.toggle('is-live', isFresh);
   slot.el.classList.toggle('is-working', isW);
   slot.btnGraph.hidden = Boolean(m.isVirtual || m.isVendor);
@@ -1074,7 +1068,6 @@ function runSearch(resetScroll = true) {
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
   recordEngineLatencySample(dtUs);
   updateColumnHeaders();
-  if (!livePaneEl.hidden) liveUi?.refreshActiveProofs?.();
   renderPool(presetChanged || sortMode >= 12 || virtualRows.length > 0, resetScroll ? 0 : -1);
   return dtUs;
 }
@@ -1170,7 +1163,6 @@ function populateHeader(edgeInfo) {
   el('head-sha').title = `${meta.head_sha} — ${meta.head_msg || ''}`;
   setTxt('toolchain', meta.toolchain.replace('leanprover/lean4:', 'lean '));
   setTxt('mathlib-pin', `mathlib ${meta.mathlib_rev.slice(0, 7)}`);
-  setTxt('build-cmd', meta.build_cmd);
   if (edgeInfo?.colo) setTxt('edge-pill', `${edgeInfo.colo} · ${edgeInfo.httpProtocol}`);
 
   setTxt('stat-modules', f(s.project_modules));
@@ -1335,19 +1327,11 @@ function ensureLiveUiLoaded() {
   liveUiPromise ||= import(assetUrl('/live_ui.js')).catch(() => new Promise((go) => setTimeout(go, 2000)).then(() => import(`/live_ui.js?v=${encodeURIComponent(ASSET_V)}&again=1`))).then((mod) => (liveUi = mod.createLiveUi({
     el, livePaneEl, fmtNum, fmtClock, fmtDateClock, fmtFullLocalUtc, getLocalTzShort, rootWsUrl, isPageVisible, isCompactViewport,
     effectiveRunStatus, recordBuiltDurationFromEvent, applyFreshGlow, stampFreshBatch, loadLogWasmFactory,
-    colabByMod, builtWallByMod, liveTracesByMod, liveActiveByMod, mergeLiveActiveModules, openModuleDossierByPath,
+    colabByMod, builtWallByMod, liveTracesByMod, liveActiveByMod, mergeLiveActiveModules,
     mainTraceFreshAt, buildSnapshotsByRunId, recentMainTraceEvents, recentSocTraceEvents, siliconTheoryMap,
     ensureTagsManifestLoaded, ensureSocManifestLoaded, switchView, toggleLive, openLeanViewer, openJournalFocus,
     ensureKernelDrawer, openSiliconView, scheduleIndexLiveRefresh, syncIndexLivePresetChrome, updateColumnHeaders, runSearch, renderPool,
     getSharedSparkWasm: () => sharedSparkWasm, setSharedSparkWasm: (st) => { if (!sharedSparkWasm) sharedSparkWasm = st; },
-    getPathToRowId: () => pathToRowId,
-    setIndexLiveMode: (toggleOnly = false) => {
-      if (currentMode !== 'index') switchView('index');
-      if (toggleOnly && sortMode === 13) liveOnlyFilter = !liveOnlyFilter;
-      else { sortMode = 13; sortDir = 0; autoLiveCols = true; }
-      if (sortSelect) sortSelect.value = '13';
-      syncFilterUi(); syncResponsiveIndexPreset(false); syncLiveConnections(); runSearch(true);
-    },
     getCurrentMode: () => currentMode, getMeta: () => meta, getRows: () => rows, getColPreset: () => colPreset,
     getLiveOnlyFilter: () => liveOnlyFilter, getSortMode: () => sortMode,
     getLatestBuild: () => latestBuild, setLatestBuild: (b) => { latestBuild = b; },
@@ -1670,6 +1654,7 @@ async function ensureEngineMounted() {
 
 function switchView(mode, subTab = null) {
   if (mode !== 'index') closeModuleDossier();
+  if (mode !== 'graph') graphReturnPath = '';
   if (isCompactViewport()) {
     if (!livePaneEl.hidden) livePaneEl.hidden = true;
     if (!kernelDrawerEl.hidden) kernelDrawerEl.hidden = true;
@@ -1829,6 +1814,7 @@ function wireEvents() {
     else if (openExternalDossierInfo) { e.preventDefault(); openLeanViewer(openExternalDossierInfo.modPath, openExternalDossierInfo); }
   });
   onClick(mdGraphBtn, () => { if (openDossierId >= 0 && rows[openDossierId]) flyToGraphModule(rows[openDossierId].path); });
+  onClick(el('graph-index-btn'), returnFromGraph);
 
   const provPop = el('prov-pop'), provToggleBtn = el('prov-toggle');
   const setPop = (p, b, o, rf = false) => { if (!p) return; const w = !p.hidden; p.hidden = !o; b?.setAttribute('aria-expanded', o ? 'true' : 'false'); if (w && !o && rf) b?.focus?.(); };
@@ -1919,11 +1905,6 @@ function wireEvents() {
       return Boolean(ok);
     } catch (_) { return false; }
   };
-  el('copy-build').addEventListener('click', async () => {
-    const cmd = meta?.build_cmd || 'lake exe cache get && lake build', code = el('build-cmd');
-    const ok = await copyText(cmd);
-    if (code) { code.textContent = ok ? 'COPIED ✓' : 'COPY ERR'; setTimeout(() => (code.textContent = cmd), 1100); }
-  });
   let apTxt = '';
   const loadAp = () => (apTxt ? Promise.resolve(apTxt) : fetch('/agent-prompt.txt').then((r) => (r.ok ? r.text() : '')).then((t) => (apTxt = t)).catch(() => ''));
   const apBtn = el('copy-agent-prompt');

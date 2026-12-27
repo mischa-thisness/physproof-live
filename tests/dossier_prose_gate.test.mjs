@@ -1,20 +1,11 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
+import { runPy } from './helpers/run_py.mjs';
 
-function runPy(code) {
-  const res = spawnSync('python3', ['-c', code], {
-    cwd: ROOT,
-    encoding: 'utf8',
-    env: { ...process.env, PYTHONPATH: path.join(ROOT, 'scripts') },
-  });
-  assert.equal(res.status, 0, `Python failed:\nSTDOUT:\n${res.stdout}\nSTDERR:\n${res.stderr}`);
-  return JSON.parse(res.stdout.trim());
-}
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 test('Gate 24 rejects truncated sentences and dangling words/bigrams', () => {
   const out = runPy(`

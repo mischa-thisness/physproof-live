@@ -296,10 +296,6 @@ const SESSION_AGG_SCAN_CEILING = 25_000;
 const SESSION_AGG_BATCH_SIZE = 4_000;
 const BUILD_CACHE_COMPACT_TRIGGER = 900;
 
-export function isBotTelemetrySession(info: ActorTelemetryInput): boolean {
-  return classifyTelemetryActor(info).is_bot;
-}
-
 function s(v: unknown, max = 512): string {
   return typeof v === 'string' ? v.slice(0, max) : '';
 }
@@ -358,14 +354,7 @@ export class TelemetryHub extends DurableObject<Env> {
   private latestBuildFlushedAt = 0;
   private archiveInFlight: Promise<TelemetryArchiveSyncResult> | null = null;
   private sessionAgg: SessionAggState | null = null;
-  private aggCache: {
-    at: number;
-    scalarCount: number;
-    allAgg: Record<string, unknown>;
-    humanAgg: Record<string, unknown>;
-    agentAgg: Record<string, unknown>;
-    botAgg: Record<string, unknown>;
-  } | null = null;
+  private aggCache: ({ at: number } & ReturnType<typeof finalizeSessionAgg>) | null = null;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -689,13 +678,7 @@ export class TelemetryHub extends DurableObject<Env> {
     const viewers = this.ctx.getWebSockets();
     if (viewers.length > 0) {
       const frame = JSON.stringify({ type: 'build', now, build: safeBuild });
-      for (const ws of viewers) {
-        try {
-          ws.send(frame);
-        } catch (_) {
-          try { ws.close(1011, 'send_failed'); } catch (_) {}
-        }
-      }
+      this.broadcast(viewers, frame);
     }
     return { ok: true };
   }
@@ -754,15 +737,19 @@ export class TelemetryHub extends DurableObject<Env> {
     const viewers = this.ctx.getWebSockets();
     if (viewers.length > 0) {
       const frame = JSON.stringify({ type: 'build_delta', now, build_delta: delta });
-      for (const ws of viewers) {
-        try {
-          ws.send(frame);
-        } catch (_) {
-          try { ws.close(1011, 'send_failed'); } catch (_) {}
-        }
-      }
+      this.broadcast(viewers, frame);
     }
     return { ok: true };
+  }
+
+  private broadcast(viewers: WebSocket[], frame: string): void {
+    for (const ws of viewers) {
+      try {
+        ws.send(frame);
+      } catch (_) {
+        try { ws.close(1011, 'send_failed'); } catch (_) {}
+      }
+    }
   }
 
   private readLatestBuild(): BuildSnapshot | null {
@@ -1086,15 +1073,7 @@ export class TelemetryHub extends DurableObject<Env> {
           source: 'live',
         },
       });
-      for (const ws of viewers) {
-        try {
-          ws.send(frame);
-        } catch (_) {
-          try {
-            ws.close(1011, 'send_failed');
-          } catch (_) {}
-        }
-      }
+      this.broadcast(viewers, frame);
     }
 
     return { ok: true, sid, seq: evRow.seq, should_archive: shouldArchive };
@@ -1361,33 +1340,21 @@ export class TelemetryHub extends DurableObject<Env> {
       ? 'seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source, payload_json'
       : 'seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source';
 
-    if (!qFilter) {
-      let events: StoredTelemetryEvent[];
-      if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
-        events = this.ctx.storage.sql
-          .exec<StoredTelemetryEvent>(
-            `SELECT ${cols} FROM telemetry_events WHERE seq < ? ORDER BY seq DESC LIMIT ?`,
-            Math.floor(opts.before_seq),
-            lim
-          )
-          .toArray();
-      } else if (typeof opts.after_seq === 'number' && opts.after_seq >= 0) {
-        events = this.ctx.storage.sql
-          .exec<StoredTelemetryEvent>(
-            `SELECT ${cols} FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?`,
-            Math.floor(opts.after_seq),
-            lim
-          )
-          .toArray();
-      } else {
-        events = this.ctx.storage.sql
-          .exec<StoredTelemetryEvent>(
-            `SELECT ${cols} FROM telemetry_events ORDER BY seq DESC LIMIT ?`,
-            lim
-          )
-          .toArray();
-      }
+    const SCAN_WINDOW = 5000;
+    const isBackward = typeof opts.before_seq === 'number' && opts.before_seq > 0;
+    const isForward = !isBackward && typeof opts.after_seq === 'number' && opts.after_seq >= 0;
+    const cursor = isBackward ? opts.before_seq : isForward ? opts.after_seq : undefined;
+    const rawWindow = this.ctx.storage.sql
+      .exec<StoredTelemetryEvent>(
+        `SELECT ${cols} FROM telemetry_events ${isBackward ? 'WHERE seq < ?' : isForward ? 'WHERE seq > ?' : ''}
+         ORDER BY seq ${isForward ? 'ASC' : 'DESC'} LIMIT ?`,
+        ...(cursor === undefined ? [] : [Math.floor(cursor)]),
+        qFilter ? SCAN_WINDOW : lim
+      )
+      .toArray();
 
+    if (!qFilter) {
+      const events = rawWindow;
       let minSeqInPage = Infinity;
       let maxSeqInPage = 0;
       for (const e of events) {
@@ -1403,35 +1370,6 @@ export class TelemetryHub extends DurableObject<Env> {
         next_after_seq: maxSeqInPage,
         events,
       };
-    }
-
-    const SCAN_WINDOW = 5000;
-    const isForward = !(typeof opts.before_seq === 'number' && opts.before_seq > 0) &&
-      typeof opts.after_seq === 'number' && opts.after_seq >= 0;
-    let rawWindow: StoredTelemetryEvent[];
-    if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTelemetryEvent>(
-          `SELECT ${cols} FROM telemetry_events WHERE seq < ? ORDER BY seq DESC LIMIT ?`,
-          Math.floor(opts.before_seq),
-          SCAN_WINDOW
-        )
-        .toArray();
-    } else if (isForward) {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTelemetryEvent>(
-          `SELECT ${cols} FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?`,
-          Math.floor(opts.after_seq!),
-          SCAN_WINDOW
-        )
-        .toArray();
-    } else {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTelemetryEvent>(
-          `SELECT ${cols} FROM telemetry_events ORDER BY seq DESC LIMIT ?`,
-          SCAN_WINDOW
-        )
-        .toArray();
     }
 
     let winMin = Infinity;
@@ -1577,10 +1515,6 @@ export class TelemetryHub extends DurableObject<Env> {
     };
   }
 
-  /**
-   * Seal unarchived telemetry events into immutable 500-event NDJSON chunks in R2 with bare-metal Wasm CRC32,
-   * plus snapshot all sessions to R2 (`archive/telemetry/sessions-latest.ndjson`). Forever retention independent of AE 90-day TTL!
-   */
   /**
    * One-time idempotent R2 day-1 backfill bootstrap: if `archive/telemetry/ae-backfill-day1.json`
    * exists in R2 and `ae_backfill_v1` has not yet been applied, imports all missing historical
@@ -1998,16 +1932,10 @@ export class TelemetryHub extends DurableObject<Env> {
         else activeCounts.human += c;
       }
       const fin = finalizeSessionAgg(aggState, activeCounts, quantilesWasm);
-      aggEntry = {
-        at: now,
-        scalarCount: fin.scalarCount,
-        allAgg: fin.allAgg,
-        humanAgg: fin.humanAgg,
-        agentAgg: fin.agentAgg,
-        botAgg: fin.botAgg,
-      };
+      aggEntry = { at: now, ...fin };
       this.aggCache = aggEntry;
     }
+    const { allAgg, humanAgg, agentAgg, botAgg } = aggEntry;
 
     const initialRows = includeSessions
       ? this.ctx.storage.sql
@@ -2032,11 +1960,6 @@ export class TelemetryHub extends DurableObject<Env> {
           )
           .toArray()
       : [];
-
-    const allAgg = aggEntry.allAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
-    const humanAgg = aggEntry.humanAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
-    const agentAgg = aggEntry.agentAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
-    const botAgg = aggEntry.botAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
 
     const initialSessions = initialRows.map((r) => this.formatSession(r, now));
     const recentAgents = recentNonHumanRows.map((r) => this.formatSession(r, now));

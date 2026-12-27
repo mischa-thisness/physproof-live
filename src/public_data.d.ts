@@ -78,10 +78,8 @@ declare module '*glossary_data.js' {
     stops: string[];
   }
   export const GLOSSARY_CATEGORIES: ReadonlyArray<{ id: string; label: string }>;
-  export const DEFAULT_GLOSSARY_METRICS: Readonly<Record<string, string>>;
   export const GLOSSARY_TRAILS: ReadonlyArray<GlossaryTrail>;
   export const GLOSSARY_ENTRIES: ReadonlyArray<GlossaryEntry>;
-  export function glossaryMetrics(meta: unknown, proofs?: number): Record<string, string>;
   export function formatGlossaryProse(text: string, metrics?: Record<string, string | number> | null): string;
   export function getGlossaryEntry(key: string): GlossaryEntry | null;
   export function searchGlossary(
@@ -89,7 +87,6 @@ declare module '*glossary_data.js' {
     cat?: string,
     opts?: { liveIds?: Set<string> | null; layer?: string; trustRing?: string }
   ): GlossaryEntry[];
-  export function tokenizeGlossaryQuery(query: string): string[];
 }
 
 declare module '*docs_data.js' {
@@ -125,10 +122,6 @@ declare module '*docs_data.js' {
 }
 
 declare module '*search_concepts.js' {
-  export interface ConceptCluster {
-    label: string;
-    terms: string[];
-  }
   export interface SearchQuerySlot {
     primary: string;
     compact: string;
@@ -140,16 +133,6 @@ declare module '*search_concepts.js' {
     normalized: string;
     slots: SearchQuerySlot[];
   }
-  export const CONCEPT_CLUSTERS: ReadonlyArray<ConceptCluster>;
-  export const SEARCH_STOPWORDS: Set<string>;
-  export function splitIdentifierWords(text: string): string;
-  export function expandHybridQuery(rawQuery: string): {
-    query: string;
-    expanded: boolean;
-    labels: string[];
-    typoCorrected: boolean;
-  };
-  export function matchesHybridText(hayLower: string, expandedQuery: string, fuzzy?: boolean): boolean;
   export function prepareAgentSearchQuery(rawQuery: string): PreparedAgentSearchQuery;
   export function scoreAgentText(hayRaw: string, prepared: PreparedAgentSearchQuery, titleBoostRaw?: string): number;
 }

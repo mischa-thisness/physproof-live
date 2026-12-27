@@ -75,9 +75,7 @@ export function creutzRowsFromManifest(manifest, group = 'su2', pair = '2x2') {
       w22: has(wl['2x2']?.mean) ? Number(wl['2x2'].mean) : null,
       sigmaSc: has(row.analytic_sigma_sc_log_beta_over_4)
         ? Number(row.analytic_sigma_sc_log_beta_over_4)
-        : has(row.analytic_sigma_sc)
-          ? Number(row.analytic_sigma_sc)
-          : null,
+        : null,
       sigmaDf: has(row.analytic_sigma_df) ? Number(row.analytic_sigma_df) : null,
       unitarityErr: has(row.max_unitarity_err) ? Number(row.max_unitarity_err) : null,
     });
@@ -102,14 +100,10 @@ export function interpolateHorizonSample(pathPoints, tVal) {
       const lerp = (x, y) => (has(x) && has(y) ? x + u * (y - x) : null);
       return {
         t,
-        F: lerp(a.F, b.F),
         lambda1: lerp(a.lambda1, b.lambda1),
-        lambda2: lerp(a.lambda2, b.lambda2),
-        max_div: lerp(a.max_div, b.max_div),
       };
     }
   }
-  return { ...last, t };
 }
 
 export function tamperNdjsonTargetProof(rawBytes) {
@@ -141,14 +135,12 @@ export function summarizeYmManifest(manifest) {
   const su2Rows = creutzRowsFromManifest(manifest, 'su2', '2x2');
   const su3Rows = creutzRowsFromManifest(manifest, 'su3', '2x2');
   const slices = Array.isArray(manifest.gribov_3d?.slices)
-    ? manifest.gribov_3d.slices.filter((sl) => has(sl?.beta) || (Array.isArray(sl?.horizon_path) && sl.horizon_path.length > 0))
+    ? manifest.gribov_3d.slices.filter((sl) => has(sl?.beta))
     : [];
   return {
     schema: manifest.schema || null,
     pool: manifest.compute?.compute_pool || null,
     accelerator: manifest.compute?.accelerator || null,
-    estimatedCu: has(manifest.compute?.estimated_cu) ? Number(manifest.compute.estimated_cu) : null,
-    budgetCapCu: has(manifest.compute?.budget_cap_cu) ? Number(manifest.compute.budget_cap_cu) : null,
     su2Count: su2Rows.length,
     su3Count: su3Rows.length,
     gribovSliceCount: slices.length,
@@ -270,7 +262,6 @@ function buildCreutzSvg(rows, group, pair, mutantMode, empiricalMutants) {
   const xOf = (b) => padL + ((b - bMin) / Math.max(1e-9, bMax - bMin)) * plotW;
   const yOf = (y) => padT + (1 - (Math.max(yMin, Math.min(yMax, y)) - yMin) / Math.max(1e-9, yMax - yMin)) * plotH;
 
-  // Grid lines
   for (let i = 0; i <= 4; i++) {
     const yv = yMin + ((yMax - yMin) * i) / 4;
     const py = yOf(yv);
@@ -410,7 +401,6 @@ function buildHorizonSvg(slice, currentT) {
   oLbl.textContent = 'OUTSIDE dOMEGA (lambda_1 < 0)';
   svg.appendChild(oLbl);
 
-  // Y ticks
   for (const frac of [-1, -0.5, 0, 0.5, 1]) {
     const yv = frac * yAbs;
     const py = yOf(yv);
@@ -429,14 +419,12 @@ function buildHorizonSvg(slice, currentT) {
   xAxisTitle.textContent = 'Geodesic Parameter t along Gauge Orbit g(t)';
   svg.appendChild(xAxisTitle);
 
-  // lambda_2 curve
   const pts2 = pts.filter((p) => has(p.lambda2));
   if (pts2.length >= 2) {
     const d2 = pts2.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.t).toFixed(1)},${yOf(p.lambda2).toFixed(1)}`).join(' ');
     svg.appendChild(svgEl('path', { d: d2, fill: 'none', stroke: '#a78bfa', 'stroke-width': 1.5, 'stroke-dasharray': '4,3' }));
   }
 
-  // lambda_1 curve
   const d1 = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.t).toFixed(1)},${yOf(p.lambda1).toFixed(1)}`).join(' ');
   svg.appendChild(svgEl('path', { d: d1, fill: 'none', stroke: '#53c3ff', 'stroke-width': 2.2 }));
 
@@ -491,7 +479,6 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   let horizonT = 0.0;
   let selectedClosureKey = 'ym_area_law_cic0';
   let tamperBdagMode = false;
-  let verifying = false;
 
   /* ===== SECTION 1: CREUTZ RATIO & DURHUUS-FROHLICH AREA LAW ===== */
   const cArea = el('section', 'card ym-card');
@@ -632,7 +619,6 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
         'Strong-coupling Durhuus-Frohlich lower bound sigma(beta) = -log(12(1 - exp(-2 beta))) > log 2 is kernel-proved uniformly in box size L (PP-0254). Monte Carlo Creutz ratios track the finite-lattice crossover strictly as Class-C diagnostics.';
     }
 
-    // Coupling table
     const tbl = el('table', 'ym-tbl');
     const thead = document.createElement('thead');
     const htr = document.createElement('tr');
@@ -908,14 +894,12 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
   });
 
   btnVerifyKernel.addEventListener('click', async () => {
-    if (verifying) return;
     const cert = getSelectedClosure();
     if (!cert) {
       verifyConsole.className = 'ym-console is-fail';
       verifyConsole.textContent = 'FAIL-CLOSED: /lab-ym.json is not loaded; cannot verify an unreferenced closure.';
       return;
     }
-    verifying = true;
     btnVerifyKernel.disabled = true;
     verifyStatusBadge.className = 'ym-badge';
     verifyStatusBadge.textContent = 'VERIFYING IN WASM...';
@@ -1034,7 +1018,6 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
       verifyStatusBadge.className = 'ym-badge is-fail';
       verifyStatusBadge.textContent = 'ERROR';
     } finally {
-      verifying = false;
       btnVerifyKernel.disabled = false;
     }
   });

@@ -57,7 +57,6 @@
 .mg-badge.is-fail{border-color:var(--ax);color:var(--ax)}
 
 /* Peres-Mermin 3x3 Magic Square */
-.mg-pm-wrap{display:flex;flex-direction:column;gap:10px}
 .mg-pm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:440px}
 .mg-pm-cell{border:1px solid var(--rule-hi);background:#05080d;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--ink-0);min-height:58px}
 .mg-pm-cell:hover{border-color:var(--ink-1)}

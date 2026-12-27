@@ -227,6 +227,11 @@ test('stats strip in Chrome: every label and number is fully visible at any wind
       if (lost > 0.6) out.push(c.id + ' ' + sel + ' loses ' + Math.round(lost) + 'px of "' + box.textContent.trim() + '"');
     }
     const viz = c.querySelector('.hud-viz');
+    if (viz.id === 'hud-viz-mods' && innerWidth >= 1680) {
+      const cap = viz.querySelector('.hud-viz-cap'), text = document.createRange();
+      text.selectNodeContents(cap);
+      if (cap.offsetParent && text.getClientRects().length > 1) out.push(c.id + ' caption takes ' + text.getClientRects().length + ' lines');
+    }
     if (viz.offsetParent && viz.offsetWidth < 48) out.push(c.id + ' chart is only ' + viz.offsetWidth + 'px wide');
     return out;
   }))()`;
@@ -1432,4 +1437,81 @@ test('DEPTH & PILLARS popover in Chrome: strict CSP zero violations, lazy load, 
   const health = await cdp.evalJs(`({ errs: window.__errs, csp: window.__csp })`);
   assert.deepEqual(health.csp, [], `Strict CSP violations detected: ${JSON.stringify(health.csp)}`);
   assert.deepEqual(health.errs, [], `Runtime errors detected: ${JSON.stringify(health.errs)}`);
+});
+
+test('Menus, module page and documents in Chrome: nothing to scroll in the area menu, nothing cut off, a way back from the graph', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) return t.skip('No local Chromium/Chrome binary available');
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  for (const { width, height, mobile } of [{ width: 1440, height: 900, mobile: false }, { width: 375, height: 740, mobile: true }]) {
+    const cdp = await openCdpPage(chrome.cdpPort, `http://127.0.0.1:${port}/`);
+    const until = async (expr) => {
+      for (let i = 0; i < 80; i++) {
+        if (await cdp.evalJs(`Boolean(${expr})`)) return;
+        await sleep(100);
+      }
+      assert.fail(`timed out at ${width}px: ${expr}`);
+    };
+    try {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+      await until(`document.querySelector('.vrow .c-path')?.textContent`);
+
+      if (mobile) await cdp.evalJs(`document.getElementById('mobile-filters-toggle').click()`);
+      await cdp.evalJs(`document.getElementById('area-btn').click()`);
+      await until(`[...document.styleSheets].some((s) => s.href?.includes('/index_toolbar.css')) && document.querySelector('#area-pop:not([hidden]) .idx-pop-item')`);
+      const menu = await cdp.evalJs(`(() => {
+        const list = document.querySelector('#area-pop .idx-pop-list'), box = list.getBoundingClientRect();
+        return { hidden: list.scrollHeight - list.clientHeight, bottom: box.bottom, generic: list.querySelectorAll('[data-tip-key="idx.area_pop.item"]').length };
+      })()`);
+      assert.equal(menu.hidden, 0, `the area menu must show all areas without scrolling at ${width}px`);
+      assert.ok(menu.bottom <= height, `the area menu must end inside the window at ${width}px`);
+      assert.equal(menu.generic, 1, 'every area has a rollover of its own; only "All areas" shares the general one');
+      await cdp.evalJs(`document.getElementById('area-btn').click()`);
+
+      for (const module of ['E8GeckCompactSimple', 'LandauerRawTrajectoryCert', 'Targets.YangMillsMassGap']) {
+        await cdp.evalJs(`(() => {
+          const q = document.getElementById('q');
+          q.value = '${module}';
+          q.dispatchEvent(new Event('input', { bubbles: true }));
+        })()`);
+        await until(`document.querySelector('.vrow .c-path')?.textContent.includes('${module}')`);
+        await cdp.evalJs(`document.querySelector('.vrow .c-path').click()`);
+        await until(`document.querySelector('#md-body .md-pci-parts') && document.querySelector('.md-frontier-card')`);
+        await until(`getComputedStyle(document.querySelector('.md-frontier-card')).display === 'flex'`);
+        const over = await cdp.evalJs(`document.getElementById('md-body').scrollWidth - document.getElementById('md-body').clientWidth`);
+        assert.equal(over, 0, `the page of ${module} must not run past its right edge at ${width}px`);
+        if (module !== 'Targets.YangMillsMassGap') await cdp.evalJs(`document.getElementById('md-close').click()`);
+      }
+
+      const title = await cdp.evalJs(`document.getElementById('md-body').textContent.slice(0, 60)`);
+      await cdp.evalJs(`document.getElementById('md-graph-btn').click()`);
+      await until(`location.hash === '#graph'`);
+      await cdp.evalJs(`document.getElementById('graph-index-btn').click()`);
+      await until(`!document.getElementById('index-pane').hidden && !document.getElementById('mod-dossier').hidden`);
+      assert.equal(await cdp.evalJs(`document.getElementById('md-body').textContent.slice(0, 60)`), title, 'the way back opens the same module');
+
+      if (mobile) continue;
+      await cdp.evalJs(`document.getElementById('md-close').click(); document.getElementById('footer-docs-btn').click()`);
+      await until(`document.querySelector('.docs-card .docs-pop-title') && getComputedStyle(document.querySelector('.docs-pop')).position === 'fixed'`);
+      const docsW = await cdp.evalJs(`document.querySelector('.docs-pop').offsetWidth`);
+      const ages = await cdp.evalJs(`(() => {
+        const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        return [...document.querySelectorAll('.docs-card')].flatMap((c) => {
+          const age = c.querySelector('.docs-recency').textContent, days = (today - Date.parse(c.dataset.docDate)) / 864e5;
+          const said = age === 'Today' ? 0 : /^\\d+d ago$/.test(age) ? parseInt(age, 10) : null;
+          return (said === null ? days < 7 && age !== 'Living' : said !== Math.max(0, days)) ? [c.dataset.docDate + ' says ' + age] : [];
+        });
+      })()`);
+      assert.deepEqual(ages, [], 'the age of a document counts from today');
+      await cdp.evalJs(`document.querySelector('.docs-card').click()`);
+      await until(`document.querySelector('.lv-drawer:not([hidden])')`);
+      assert.equal(await cdp.evalJs(`document.querySelector('.lv-drawer').offsetWidth`), docsW, 'the list of documents is as wide as an open document');
+    } finally {
+      await cdp.close();
+    }
+  }
 });

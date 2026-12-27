@@ -32,12 +32,116 @@ export function createDossierUi(ctx) {
   function ensureDossierCss() {
     if (dossierCssLoaded || typeof document === 'undefined') return;
     dossierCssLoaded = true;
-    if (document.getElementById('lv-css-link')) return;
-    const link = document.createElement('link');
-    link.id = 'lv-css-link';
-    link.rel = 'stylesheet';
-    link.href = ctx.assetUrl('/lean_viewer.css');
-    document.head.appendChild(link);
+    // The graduation and what-if cards at the end of a dossier take their styles from index_toolbar.css.
+    for (const [id, href] of [['lv-css-link', '/lean_viewer.css'], ['idx-tb-css-link', '/index_toolbar.css']]) {
+      if (document.getElementById(id)) continue;
+      const link = document.createElement('link');
+      link.id = id;
+      link.rel = 'stylesheet';
+      link.href = ctx.assetUrl(href);
+      document.head.appendChild(link);
+    }
+  }
+
+  function appendBadge(host, txt, cls = '') {
+    const b = document.createElement('span');
+    b.className = `badge ${cls}`.trim();
+    b.textContent = txt;
+    host.appendChild(b);
+  }
+
+  /** The five parts of the 100-point score as `reached / possible` with a bar, then the factor that scales their sum. */
+  function scoreParts(gp) {
+    const box = document.createElement('div');
+    box.className = 'md-pci-parts';
+    for (const [key, sub, label, max] of [
+      ['s_k', 'K', 'KERNEL', 30], ['s_t', 'T', 'TOPOLOGY', 20], ['s_e', 'E', 'EVIDENCE', 20],
+      ['s_b', 'B', 'BRIDGE', 15], ['s_l', 'L', 'LITERATURE', 15],
+    ]) {
+      const val = Number(gp[key]) || 0;
+      const row = document.createElement('div');
+      row.className = 'md-pci-part';
+      row.dataset.tipKey = `dossier.pci.${key}`;
+      const lbl = document.createElement('span');
+      lbl.className = 'md-pci-lbl';
+      const sym = document.createElement('sub');
+      sym.textContent = sub;
+      lbl.append('S', sym, ` ${label}`);
+      const bar = document.createElement('meter');
+      bar.max = max;
+      bar.value = val;
+      bar.setAttribute('aria-label', label);
+      const num = document.createElement('span');
+      num.className = 'md-pci-num';
+      num.textContent = `${val.toFixed(1)} / ${max}`;
+      row.append(lbl, bar, num);
+      box.appendChild(row);
+    }
+    const eta = document.createElement('div');
+    eta.className = 'md-pci-sum';
+    eta.dataset.tipKey = 'dossier.pci.eta';
+    const sum = gp.s_k + gp.s_t + gp.s_e + gp.s_b + gp.s_l;
+    eta.textContent = `Σ ${sum.toFixed(1)} × η ${Number(gp.eta).toFixed(2)} = ${Number(gp.score).toFixed(1)}`;
+    box.appendChild(eta);
+    return box;
+  }
+
+  /** One element with a label (class `labelCls`) and its value (class `valueCls`). */
+  function labelled(cls, label, labelCls, value, valueCls) {
+    const row = document.createElement('div');
+    row.className = cls;
+    const k = document.createElement('span');
+    k.className = labelCls;
+    k.textContent = label;
+    const v = document.createElement('span');
+    v.className = valueCls;
+    v.textContent = value;
+    row.append(k, v);
+    return row;
+  }
+
+  function appendContractRow(host, label, value, cls = '') {
+    host.appendChild(labelled('md-contract-row', label, 'md-ck', value, `md-cv ${cls}`.trim()));
+  }
+
+  function appendKpis(host, cells) {
+    for (const [k, v] of cells) host.appendChild(labelled('md-kpi', k, 'k', v, 'v'));
+  }
+
+  function tableHead(titles) {
+    const head = document.createElement('thead');
+    const row = document.createElement('tr');
+    for (const title of titles) {
+      const th = document.createElement('th');
+      th.textContent = title;
+      row.appendChild(th);
+    }
+    head.appendChild(row);
+    return head;
+  }
+
+  /** The newest live messages about this module, if there are any. */
+  function appendRecentTraces(frag, modPath) {
+    const tr = ctx.liveTracesByMod?.get(modPath);
+    if (tr?.length) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.dataset.tipKey = 'dossier.sec.traces';
+      hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
+      sec.appendChild(hdr);
+      for (const ev of tr.slice(-4).reverse()) {
+        const r = document.createElement('div');
+        r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
+        if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
+        const st = document.createElement('strong');
+        st.textContent = `${(ev.kind || 'status').toUpperCase()} #${plain(ev.seq)} `;
+        r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
+        sec.appendChild(r);
+      }
+      frag.appendChild(sec);
+    }
   }
 
   /** The topic tours that stop at this page: where it stands, and the way to the stops around it. */
@@ -88,8 +192,6 @@ export function createDossierUi(ctx) {
   function hydrateWireDossierJs(rawRd, modPath, kt = {}, ek = {}) {
     if (!rawRd || typeof rawRd !== 'object') return null;
     const doc = { ...rawRd };
-    doc.module = doc.module || modPath;
-    doc.coverage_tier = doc.coverage_tier || 'standard';
     if (Array.isArray(doc.summary) && doc.summary.length >= 3) {
       doc.summary = {
         plain_thesis: String(doc.summary[0] || ''),
@@ -98,24 +200,16 @@ export function createDossierUi(ctx) {
       };
     }
     const spdxLic = kt?.spdx?.license || 'CC0-1.0';
-    doc.provenance = {
-      dossier_version: 'research_v3',
-      code_license: spdxLic,
-      upstream_code: kt?.spdx?.upstream_code || null,
-      ...(doc.provenance || {}),
-    };
     if (Array.isArray(doc.literature) && doc.literature.length >= 4) {
       const bks = Array.isArray(doc.literature[0]) && doc.literature[0].length ? doc.literature[0] : ['PhysProof2026'];
       const orig = Array.isArray(doc.literature[1]) ? doc.literature[1] : [bks[0], 'Sec. 1', 'Foundational origin'];
       const src = Array.isArray(doc.literature[4]) ? doc.literature[4] : [bks[bks.length - 1], modPath.split('.').pop(), 'Direct Lean 4 formalization'];
       doc.literature = {
-        bib_keys: bks,
         lineage: {
           origin: { bib_key: String(orig[0] || bks[0]), ref: String(orig[1] || 'Sec. 1'), role: String(orig[2] || 'Foundational origin') },
           direct_formalized_source: { bib_key: String(src[0]), ref: String(src[1]), role: String(src[2]) },
           modern_refinements: (Array.isArray(doc.literature[5]) ? doc.literature[5] : []).map((r) => ({ bib_key: String(r[0]), ref: String(r[1]), role: String(r[2]) })),
         },
-        hypothesis_delta: String(doc.literature[2] || ''),
         ecosystem_parity: {
           // The compact form has the class only. An empty cell must not read as a search that found nothing.
           novelty_class: String(doc.literature[3] || 'not recorded'),
@@ -127,9 +221,7 @@ export function createDossierUi(ctx) {
       doc.empirical = {
         tier: et,
         modality: et === 'E0' ? 'none' : String(doc.empirical[1] || 'direct_experiment'),
-        observable: et === 'E0' ? null : doc.empirical[2],
         e3_kernel_witnesses: Array.isArray(ek?.e3_witnesses) ? ek.e3_witnesses : [],
-        corpus_validation_links: [],
         // Same order as `_wire_benchmark` in scripts/metadata_v2.py.
         benchmarks: (Array.isArray(doc.empirical[5]) ? doc.empirical[5] : []).map((r) => ({
           experiment: r[0], method_apparatus: r[1], measured_value: r[2],
@@ -139,7 +231,6 @@ export function createDossierUi(ctx) {
         regime_and_breakdown: {
           validity_envelope: String(doc.empirical[3] || ''),
           where_idealization_breaks: Array.isArray(doc.empirical[4]) ? doc.empirical[4] : [],
-          missing_omnibus_upgrade: null,
         },
       };
     }
@@ -213,13 +304,10 @@ export function createDossierUi(ctx) {
   }
 
   function cacheModuleEntry(modPath, entry, headSha = '') {
-    if (!modPath || !entry) return;
     if (moduleEntryCache.has(modPath)) moduleEntryCache.delete(modPath);
     moduleEntryCache.set(modPath, { entry, head_sha: headSha });
     while (moduleEntryCache.size > MAX_CACHED_MODULES) {
-      const oldest = moduleEntryCache.keys().next().value;
-      if (oldest !== undefined) moduleEntryCache.delete(oldest);
-      else break;
+      moduleEntryCache.delete(moduleEntryCache.keys().next().value);
     }
   }
 
@@ -250,9 +338,7 @@ export function createDossierUi(ctx) {
       });
     dossierShardCache.set(slug, p);
     while (dossierShardCache.size > MAX_DOSSIER_SHARDS) {
-      const oldest = dossierShardCache.keys().next().value;
-      if (oldest !== undefined) dossierShardCache.delete(oldest);
-      else break;
+      dossierShardCache.delete(dossierShardCache.keys().next().value);
     }
     return p;
   }
@@ -295,12 +381,7 @@ export function createDossierUi(ctx) {
       // Epistemic & trust badge strip
       const badges = document.createElement('div');
       badges.className = 'md-badges';
-      const addBadge = (txt, cls = '') => {
-        const b = document.createElement('span');
-        b.className = `badge ${cls}`.trim();
-        b.textContent = txt;
-        badges.appendChild(b);
-      };
+      const addBadge = (txt, cls) => appendBadge(badges, txt, cls);
       if (m.sorrys > 0) addBadge(`ROOT SORRY:${m.sorrys} · BLAST ↓${m.blast}`, 'c-sorry');
       else if (m.axioms > 0) addBadge(`ROOT AXIOM:${m.axioms} · BLAST ↓${m.blast}`, 'c-ax');
       else if (m.flags & FLAG_TRANS_TAINT) addBadge(`TRANSITIVELY TAINTED · ${m.debtHop} HOP${m.debtHop === 1 ? '' : 'S'}`, 'c-sorry');
@@ -317,8 +398,7 @@ export function createDossierUi(ctx) {
       if (silMatch) addBadge(`SILICON · ${silMatch.label.toUpperCase()}`, 'c-live');
       frag.appendChild(badges);
 
-      // Structural KPI grid (omits redundant SCOPE GRADE / TRUST SURFACE cells since Contract Card renders directly below)
-      const hasContractCard = true;
+      // Structural KPI grid (the Contract Card below shows SCOPE GRADE and TRUST SURFACE)
       const kpis = document.createElement('div');
       kpis.className = 'md-kpis';
       const cells = [
@@ -329,24 +409,7 @@ export function createDossierUi(ctx) {
         ['BLAST / CONE', m.blastStr],
         ['AGE / CHURN', `${m.ageStr} · ${m.commits} rev`],
       ];
-      if (!hasContractCard) {
-        cells.push(
-          ['SCOPE GRADE', m.scopeGrade ? m.scopeGrade.toUpperCase() : '—'],
-          ['TRUST SURFACE', m.trustStr]
-        );
-      }
-      for (const [k, v] of cells) {
-        const c = document.createElement('div');
-        c.className = 'md-kpi';
-        const ek = document.createElement('span');
-        ek.className = 'k';
-        ek.textContent = k;
-        const ev = document.createElement('span');
-        ev.className = 'v';
-        ev.textContent = v;
-        c.append(ek, ev);
-        kpis.appendChild(c);
-      }
+      appendKpis(kpis, cells);
       frag.appendChild(kpis);
 
       // Compile-Time Assumption & Trust Contract Card (100% deterministic from PPL3 + shards + meta.trust_surface)
@@ -371,18 +434,7 @@ export function createDossierUi(ctx) {
       cHdr.append(cTitle, cTrustLink);
       contractCard.appendChild(cHdr);
 
-      const addContractRow = (label, value, cls = '') => {
-        const row = document.createElement('div');
-        row.className = 'md-contract-row';
-        const kEl = document.createElement('span');
-        kEl.className = 'md-ck';
-        kEl.textContent = label;
-        const vEl = document.createElement('span');
-        vEl.className = `md-cv ${cls}`.trim();
-        vEl.textContent = value;
-        row.append(kEl, vEl);
-        contractCard.appendChild(row);
-      };
+      const addContractRow = (label, value, cls) => appendContractRow(contractCard, label, value, cls);
 
       const axRaw = ktEarly?.axioms;
       const nonStdAx = customAxioms(axRaw);
@@ -667,26 +719,7 @@ export function createDossierUi(ctx) {
       }
 
       // Recent Live Traces on this module (newest at top)
-      const tr = ctx.liveTracesByMod.get(m.path);
-      if (tr?.length) {
-        const sec = document.createElement('div');
-        sec.className = 'md-sec';
-        const hdr = document.createElement('div');
-        hdr.className = 'md-sec-hdr';
-        hdr.dataset.tipKey = 'dossier.sec.traces';
-        hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
-        sec.appendChild(hdr);
-        for (const ev of tr.slice(-4).reverse()) {
-          const r = document.createElement('div');
-          r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
-          if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
-          const st = document.createElement('strong');
-          st.textContent = `${(ev.kind || 'status').toUpperCase()} #${plain(ev.seq)} `;
-          r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
-          sec.appendChild(r);
-        }
-        frag.appendChild(sec);
-      }
+      appendRecentTraces(frag, m.path);
 
       // Actions row (duplicate GRAPH and redundant LIVE FEED removed; header hosts GRAPH & SOURCE)
       const acts = document.createElement('div');
@@ -786,10 +819,8 @@ export function createDossierUi(ctx) {
           addLeg('md-v3-dot-p', `● P ${pctP}`);
           addLeg('md-v3-dot-c', `● C ${pctC}`);
           addLeg('md-v3-dot-i', `● I ${pctI}`);
-          if (gp && gp.s_k != null) {
-            addLeg('', `S_K:${gp.s_k} S_T:${gp.s_t} S_E:${gp.s_e} S_B:${gp.s_b} S_L:${gp.s_l} × η:${gp.eta}`);
-          }
           pciCard.appendChild(leg);
+          if (gp && gp.s_k != null) pciCard.appendChild(scoreParts(gp));
 
           if (Array.isArray(upci?.cross_pillar_bridges) && upci.cross_pillar_bridges.length > 0) {
             const cpRow = document.createElement('div');
@@ -890,18 +921,7 @@ export function createDossierUi(ctx) {
           ['BLAST / REV', `↓${plain(topo.blast_size)} / ↑${plain(topo.reverse_blast_size)}`],
           ['TYPE HUB / PR', `${plain(topo.type_pagerank_q16 ?? topo.pagerank_q16)}${topo.articulation_point ? ' · AP' : ''}`],
         ];
-        for (const [k, v] of kCells) {
-          const c = document.createElement('div');
-          c.className = 'md-kpi';
-          const ek2 = document.createElement('span');
-          ek2.className = 'k';
-          ek2.textContent = k;
-          const ev2 = document.createElement('span');
-          ev2.className = 'v';
-          ev2.textContent = v;
-          c.append(ek2, ev2);
-          kGrid.appendChild(c);
-        }
+        appendKpis(kGrid, kCells);
         z1.appendChild(kGrid);
 
         // Exact Axioms + SPDX Provenance
@@ -1053,15 +1073,7 @@ export function createDossierUi(ctx) {
         if (rd?.empirical?.benchmarks?.length) {
           const tbl = document.createElement('table');
           tbl.className = 'md-tbl';
-          const thead = document.createElement('thead');
-          const htr = document.createElement('tr');
-          for (const h of ['Experiment', 'GUM Measured', 'Against the theorem', 'Source']) {
-            const th = document.createElement('th');
-            th.textContent = h;
-            htr.appendChild(th);
-          }
-          thead.appendChild(htr);
-          tbl.appendChild(thead);
+          tbl.appendChild(tableHead(['Experiment', 'GUM Measured', 'Against the theorem', 'Source']));
           const tbody = document.createElement('tbody');
           for (const b of rd.empirical.benchmarks) {
             const tr2 = document.createElement('tr');
@@ -1074,18 +1086,15 @@ export function createDossierUi(ctx) {
             td3.textContent = String(b.agreement_sigma || '');
             const td4 = document.createElement('td');
             const ck = String(b.citation_key || '');
-            if (ck.startsWith('doi:')) {
+            const url = ck.startsWith('doi:')
+              ? `https://doi.org/${ck.slice(4)}`
+              : ck.startsWith('arxiv:')
+                ? `https://arxiv.org/abs/${ck.slice(6)}`
+                : '';
+            if (url) {
               const a = document.createElement('a');
               a.className = 'g-ref-chip';
-              a.href = `https://doi.org/${ck.slice(4)}`;
-              a.target = '_blank';
-              a.rel = 'noopener';
-              a.textContent = `${b.bib_key} ↗`;
-              td4.appendChild(a);
-            } else if (ck.startsWith('arxiv:')) {
-              const a = document.createElement('a');
-              a.className = 'g-ref-chip';
-              a.href = `https://arxiv.org/abs/${ck.slice(6)}`;
+              a.href = url;
               a.target = '_blank';
               a.rel = 'noopener';
               a.textContent = `${b.bib_key} ↗`;
@@ -1311,15 +1320,7 @@ export function createDossierUi(ctx) {
 
             const ctbl = document.createElement('table');
             ctbl.className = 'md-tbl';
-            const cth = document.createElement('thead');
-            const chr = document.createElement('tr');
-            for (const h of ['Hypothesis / Binder', 'What Breaks If Dropped', 'Verify']) {
-              const th = document.createElement('th');
-              th.textContent = h;
-              chr.appendChild(th);
-            }
-            cth.appendChild(chr);
-            ctbl.appendChild(cth);
+            ctbl.appendChild(tableHead(['Hypothesis / Binder', 'What Breaks If Dropped', 'Verify']));
             const ctb = document.createElement('tbody');
             for (const cf of rd.counterfactuals) {
               const trCf = document.createElement('tr');
@@ -1345,17 +1346,6 @@ export function createDossierUi(ctx) {
               actWrap.appendChild(insBtn);
 
               let wasmPr = proofMap.get(wMod) || proofMap.get(m.path) || null;
-              if (!wasmPr && Array.isArray(rd.explorer_hooks?.wasm_proof_keys)) {
-                for (const pk of rd.explorer_hooks.wasm_proof_keys) {
-                  for (const cand of proofMap.values()) {
-                    if (cand?.key === pk) {
-                      wasmPr = cand;
-                      break;
-                    }
-                  }
-                  if (wasmPr) break;
-                }
-              }
               if (wasmPr) {
                 const verBtn = document.createElement('button');
                 verBtn.type = 'button';
@@ -1379,18 +1369,6 @@ export function createDossierUi(ctx) {
           if (lin) {
             const tl = document.createElement('div');
             tl.className = 'md-timeline';
-            const addTl = (role, item) => {
-              if (!item) return;
-              const row = document.createElement('div');
-              row.className = 'md-tl-item';
-              row.dataset.tipKey = 'dossier.lineage';
-              const yr = document.createElement('span');
-              yr.className = 'md-tl-yr';
-              yr.textContent = `${role} [${item.bib_key || ''}]`;
-              const txt = document.createTextNode(`${item.ref || ''} — ${item.role || ''}`);
-              row.append(yr, txt);
-              tl.appendChild(row);
-            };
             const addNote = (label, text) => {
               if (!text) return;
               const row = document.createElement('div');
@@ -1401,6 +1379,9 @@ export function createDossierUi(ctx) {
               yr.textContent = label;
               row.append(yr, document.createTextNode(text));
               tl.appendChild(row);
+            };
+            const addTl = (role, item) => {
+              if (item) addNote(`${role} [${item.bib_key || ''}]`, `${item.ref || ''} — ${item.role || ''}`);
             };
             addNote('HISTORY', rd.history);
             addNote('OUTSIDE REVIEW', rd.outside_review);
@@ -1449,15 +1430,7 @@ export function createDossierUi(ctx) {
           if (epPar?.mathlib4) {
             const ptbl = document.createElement('table');
             ptbl.className = 'md-tbl';
-            const pth = document.createElement('thead');
-            const phr = document.createElement('tr');
-            for (const h of ['Ecosystem', 'Parity / Prior Formalization']) {
-              const th = document.createElement('th');
-              th.textContent = h;
-              phr.appendChild(th);
-            }
-            pth.appendChild(phr);
-            ptbl.appendChild(pth);
+            ptbl.appendChild(tableHead(['Ecosystem', 'Parity / Prior Formalization']));
             const ptb = document.createElement('tbody');
             for (const [label, val] of [
               ['Mathlib4', epPar.mathlib4],
@@ -1829,7 +1802,7 @@ export function createDossierUi(ctx) {
         .split('\n')
         .map((s) => s.replace(/^#+\s*/, '').trim())
         .find((s) => s.length > 0);
-      if (firstLine) docSummary = firstLine.slice(0, 180) + (firstLine.length > 180 ? '…' : '');
+      if (firstLine) docSummary = firstLine.length > 240 ? `${firstLine.slice(0, 239)}…` : firstLine;
     }
     const dEl = document.createElement('div');
     dEl.className = 'md-desc';
@@ -1843,12 +1816,7 @@ export function createDossierUi(ctx) {
 
     const badges = document.createElement('div');
     badges.className = 'md-badges';
-    const addBadge = (txt, cls = '') => {
-      const b = document.createElement('span');
-      b.className = `badge ${cls}`.trim();
-      b.textContent = txt;
-      badges.appendChild(b);
-    };
+    const addBadge = (txt, cls) => appendBadge(badges, txt, cls);
     addBadge(`${repoSlug.toUpperCase()} · ${layerShort}`, 'c-live');
     if (lint) {
       if (lint.sorrys.length > 0) addBadge(`SORRY:${lint.sorrys.length}`, 'c-sorry');
@@ -1873,18 +1841,7 @@ export function createDossierUi(ctx) {
       ['SORRY / AXIOM', lint ? `${lint.sorrys.length} / ${lint.axioms.length}` : '…'],
       ['GUARDS / !ND', lint ? `${lint.guards.length} / ${lint.nativeDecide.length}` : '…'],
     ];
-    for (const [k, v] of cells) {
-      const c = document.createElement('div');
-      c.className = 'md-kpi';
-      const ek = document.createElement('span');
-      ek.className = 'k';
-      ek.textContent = k;
-      const ev = document.createElement('span');
-      ev.className = 'v';
-      ev.textContent = v;
-      c.append(ek, ev);
-      kpis.appendChild(c);
-    }
+    appendKpis(kpis, cells);
     frag.appendChild(kpis);
 
     // Assumption & Trust Contract Card
@@ -1907,18 +1864,7 @@ export function createDossierUi(ctx) {
     cHdr.append(cTitle, cTrustLink);
     contractCard.appendChild(cHdr);
 
-    const addContractRow = (label, value, cls = '') => {
-      const row = document.createElement('div');
-      row.className = 'md-contract-row';
-      const kEl = document.createElement('span');
-      kEl.className = 'md-ck';
-      kEl.textContent = label;
-      const vEl = document.createElement('span');
-      vEl.className = `md-cv ${cls}`.trim();
-      vEl.textContent = value;
-      row.append(kEl, vEl);
-      contractCard.appendChild(row);
-    };
+    const addContractRow = (label, value, cls) => appendContractRow(contractCard, label, value, cls);
     addContractRow('FILE', relPath || modPath);
     addContractRow(
       'AXIOMS',
@@ -2031,32 +1977,12 @@ export function createDossierUi(ctx) {
     }
 
     // Recent live traces on this module if present
-    const tr = ctx.liveTracesByMod?.get(modPath);
-    if (tr?.length) {
-      const sec = document.createElement('div');
-      sec.className = 'md-sec';
-      const hdr = document.createElement('div');
-      hdr.className = 'md-sec-hdr';
-      hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
-      sec.appendChild(hdr);
-      for (const ev of tr.slice(-4).reverse()) {
-        const r = document.createElement('div');
-        r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
-        if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
-        const st = document.createElement('strong');
-        st.textContent = `${(ev.kind || 'status').toUpperCase()} #${plain(ev.seq)} `;
-        r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
-        sec.appendChild(r);
-      }
-      frag.appendChild(sec);
-    }
+    appendRecentTraces(frag, modPath);
 
     mdBodyEl.replaceChildren(frag);
   }
 
   return {
-    areaToDossierSlug,
-    ensureDossierShardLoaded,
     renderModuleDossier,
     renderExternalModuleDossier,
   };

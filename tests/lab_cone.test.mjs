@@ -115,10 +115,20 @@ test('#lab/cone loads nothing before the tab is opened and keeps to the rules of
   assert.ok(!text('lab_cone.css').includes('@keyframes'));
   const page = text('lab_cone.js');
   assert.match(page, /We found no finished formal proof elsewhere, but our search was not complete/);
-  assert.match(page, /The picture is an illustration/);
+  assert.match(page, /The picture is an illustration in floating-point numbers\. No proof covers it/);
   assert.doesNotMatch(page, /first (formal|machine|ever)|PP-\d/i);
   const tips = fs.readFileSync(path.join(PUB, 'tips.wasm'));
-  for (const key of ['lab-tab-cone', 'lab.cone.scope']) assert.ok(lab.includes(`'${key}'`) && tips.includes(`${key}\x1f`), `tips.wasm must explain ${key}`);
+  const explained = (key) => assert.ok(tips.includes(`${key}\x1f`), `tips.wasm must explain ${key}`);
+  for (const key of ['lab-tab-cone', 'lab.cone.scope']) {
+    assert.ok(lab.includes(`'${key}'`));
+    explained(key);
+  }
+  const keys = new Set(page.match(/lab\.cone\.\w+/g));
+  assert.ok(keys.size > 15, `only ${keys.size} rollovers`);
+  keys.forEach(explained);
+  // The visible page is technical. The plain part comes last and is closed until it is opened.
+  const plain = page.indexOf("'IN PLAIN WORDS'");
+  assert.ok(plain > page.indexOf("card('REFERENCES')") && !/plain\.open/.test(page));
 });
 
 test('#lab/cone in Chrome on a phone: drag, keyboard, the four examples, and stand still afterwards', async (t) => {
@@ -148,7 +158,7 @@ test('#lab/cone in Chrome on a phone: drag, keyboard, the four examples, and sta
   assert.ok(await cdp.evalJs(`until(() => get('cn-dot-E')?.hasAttribute('transform') && getComputedStyle(document.querySelector('.cn-root')).containerType === 'inline-size')`));
   await cdp.evalJs(`get('cn-picture').scrollIntoView({ block: 'center' }); frames2().then(() => true)`);
 
-  assert.match(await cdp.evalJs('score()'), /^0 of 56 answers changed/);
+  assert.match(await cdp.evalJs('score()'), /^0 of 56 relations changed/);
   const before = await cdp.evalJs(`({ ...centre('E'), top: get('lab-view').scrollTop })`);
 
   // A finger drags E straight up, past G.
@@ -159,26 +169,26 @@ test('#lab/cone in Chrome on a phone: drag, keyboard, the four examples, and sta
   const after = await cdp.evalJs(`frames2().then(() => ({ ...centre('E'), top: get('lab-view').scrollTop, score: score(), selected: get('cn-dot-E').getAttribute('aria-pressed') }))`);
   assert.equal(after.top, before.top, 'the page must not scroll while an event is dragged');
   assert.ok(Math.abs(before.y - 120 - after.y) < 5 && Math.abs(before.x - after.x) < 5, JSON.stringify({ before, after }));
-  assert.match(after.score, /^[1-9]\d* of 56 answers changed/);
+  assert.match(after.score, /^[1-9]\d* of 56 relations changed/);
   assert.equal(after.selected, 'true');
 
   const seen = await cdp.evalJs(`(async () => {
     const out = {};
     const key = async (name, value, shiftKey = false) => { get('cn-dot-' + name).focus(); get('cn-dot-' + name).dispatchEvent(new KeyboardEvent('keydown', { key: value, shiftKey, bubbles: true, cancelable: true })); await frames2(); };
-    await press('START AGAIN');
+    await press('RESET');
     out.again = score();
     await key('D', 'ArrowLeft', true);
     out.moved = get('cn-dot-D').getAttribute('aria-label');
     out.about = get('cn-about').textContent;
-    await press('MORE EVENTS');
+    await press('24 EVENTS');
     out.more = get('cn-score').innerText;
-    await press('2. CHANGE');
+    await press('2. LORENTZ');
     out.observer = [score(), get('cn-dot-E').getAttribute('aria-label')];
-    await press('EVERYDAY RULE');
+    await press('GALILEI BOOST');
     out.everyday = [score(), get('cn-step').textContent];
-    await press('3. STRETCH');
+    await press('3. SINH');
     out.stretch = [score(), document.querySelector('.cn-clock').getAttribute('d').split('L').length];
-    await press('4. ADD');
+    await press('4. SAME MAP');
     out.plane = [score(), document.querySelector('.cn-gained').getAttribute('d').split('M').length - 1, get('cn-plane-note').hidden];
     get('cn-stretch').value = 0;
     get('cn-stretch').dispatchEvent(new Event('input'));
@@ -188,6 +198,10 @@ test('#lab/cone in Chrome on a phone: drag, keyboard, the four examples, and sta
     out.beside = get('cn-dot-C').getAttribute('aria-label');
     get('cn-rocket').value = 0;
     get('cn-rocket').dispatchEvent(new Event('input'));
+    out.pairs = get('cn-pairs').rows.length;
+    out.closed = !get('cn-plain').open;
+    get('cn-plain').open = true;
+    await frames2();
     out.table = get('cn-table').rows[1].innerText.replace(/\\s+/g, ' ');
     out.hash = location.hash;
     const view = get('lab-view');
@@ -200,19 +214,20 @@ test('#lab/cone in Chrome on a phone: drag, keyboard, the four examples, and sta
     return out;
   })()`);
   assert.match(seen.again, /^0 of 56/);
-  assert.equal(seen.moved, 'Event D: time 0, place −1.5');
-  assert.match(seen.about, /^D can influence /);
-  assert.match(seen.more, /of 552 answers/);
+  assert.equal(seen.moved, 'Event D: t 0, x −1.5');
+  assert.match(seen.about, /^D\. .*spacelike: /);
+  assert.match(seen.more, /of 552 relations/);
   assert.match(seen.observer[0], /^0 of 56/);
-  assert.equal(seen.observer[1], 'Event E: time −1.1, place 1.9');
+  assert.equal(seen.observer[1], 'Event E: t −1.1, x 1.9');
   assert.match(seen.everyday[0], /^[1-9]\d* of 56/);
-  assert.match(seen.everyday[1], /your own map/, 'the text of an example must not stay when it is no longer true');
+  assert.match(seen.everyday[1], /^Custom map/, 'the text of an example must not stay when it is no longer true');
   assert.match(seen.stretch[0], /^0 of 56/);
   assert.ok(seen.stretch[1] > 10, 'the line of the clock is curved');
-  assert.match(seen.plane[0], /^4 of 56 answers changed 4 from no to yes, 0 from yes to no/);
+  assert.match(seen.plane[0], /^4 of 56 relations changed 4 gained, 0 lost/);
   assert.deepEqual(seen.plane.slice(1), [2 * 4, false], 'four arrows, each a line and a head');
   assert.match(seen.back, /^0 of 56/);
-  assert.match(seen.beside, /beside the street 2\.1$/);
+  assert.match(seen.beside, /, y 2\.1$/);
+  assert.deepEqual([seen.pairs, seen.closed], [8, true], 'seven intervals, and the plain part starts closed');
   assert.equal(seen.table, 'Lamp 5 5 Just barely, only by light');
   assert.equal(seen.hash, '#lab/cone');
   assert.equal(seen.overflow, 0);

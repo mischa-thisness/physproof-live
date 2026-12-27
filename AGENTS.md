@@ -3,8 +3,8 @@
 Read `README.md`, `CHANGELOG.md`, and `public/llms.txt` for full architecture, routes, and release history.
 
 ## Core Invariants
-- **Pure Single-URL `/` Architecture (`v0.19.73`):** Zero sub-pages, zero `/api/*` or `/ws/*` subpaths. All views (`9` top-nav tabs: `INDEX`, `GRAPH`, `JOURNAL` `#journal/<milestone-id>`, `OS` `#os`/`#riscv`, `SILICON` `#soc` [incl. consolidated `physproof-system/metal/` bare-metal workbench], `LAB` `#lab/<suite>` [`15` panels: `bell`, `landauer`, `crypto`, `spectral`, `pi`, `quest`, `zeta`, `v2`/`omnibus`/`campaigns`, `silicon`, `sweep`, `gap`, `magic`, `ym`, `core`, `cone`], `TELEMETRY` `#telemetry`, `ENGINE` `#engine`, `CONTROL` `#control`; `LIVE` `#live` drawer across `6` canonical rooms `main|lean-os|soc|lab|control|engine`; `STACK` 8-layer + 4-Repo Trust Stack popover; `#glossary` with `222` terms; lazy Right-Aligned Wide Documentation Archive Sidebar [pushing `#live` left when open] & Sanctuary Lean 4 / Markdown Viewers via `/?src=...` across `17` allowlisted repos with `148` indexed docs and `PLAIN GUIDE: ON | OFF`; `VERIFY KERNEL` drawer `#verify/<proof-key>` with `146` proofs [`100` `PhysProof` + `46` `physproof-system`]; and `23`-tool / `20`-resource / `6`-template / `5`-prompt Remote MCP `2025-11-25` + 1:1 WebMCP hub) and forever log queries (`/?log=live|telemetry|sessions|builds|archive[&format=ndjson|sse]`) live on `https://physproof.thisness.us/` with `#hash` navigation and zero page reloads. In `public/data/epistemic_manifest.json`, per-closure `predicate.epistemic.co_anchors` arrays (`mm0_c`, `cakeml`, `carcara`, `ethos`) are currently `[]` (pending per-closure attachment); Plane-1 Noetheron aggregate co-anchor records live under `predicate.noetheron_epistemology.co_anchors` (`mm0-c` 17/17, `cake_lpr` 8/8, `ethos_eunoia_cpc` 12/12, `carcara_alethe` 5 strict + 5 holey / 12) — never describe `predicate.epistemic.co_anchors` as attached/live on Lean closures.
-- **Significant Push / Attack Presentation (`#journal` + `#live` Dispatch Rule):** Whenever finishing a significant session or campaign attack (new `PP-XXXX` formalization/bridge/axiom discharge, new `nanoda_lib` Wasm closure, `#lab/*` / `#soc` / `#os` campaign, or major epistemic hardening with `/lean-audit` catches — skip for minor typo/CSS tweaks): (1) record a curated signed Milestone (+ pre-merge `/lean-audit` catches & `links`) in `chronicle/milestones.json` and/or publish a scrubbed synthesis article in `docs/research/` indexed in `public/docs_data.js` (or update the relevant `#lab/*`, `#soc`, or `#os` cockpit), and (2) emit a `[DISPATCH|milestone]` summary card to the Live Feed (`#live`) via `python scripts/emit_session_dispatch.py` (or automatic `PUT chronicle.json` new-milestone announcement) with `--tag`, `--plain` and `--say`: a title and one or two sentences that somebody without physics or Lean understands. A milestone carries the same as `"feed": {"tag", "title", "text"}`, which the automatic announcement uses. Both link directly to `#journal/<milestone-id>`, the `?src=...` article, and any relevant `#verify/<proof>`, `#lab/<suite>`, `#soc`, or `#os` view.
+- **Pure Single-URL `/` Architecture (`v0.19.84`):** Zero sub-pages, zero `/api/*` or `/ws/*` subpaths. All views (`9` top-nav tabs: `INDEX`, `GRAPH`, `JOURNAL` `#journal/<milestone-id>`, `OS` `#os`/`#riscv`, `SILICON` `#soc` [incl. consolidated `physproof-system/metal/` bare-metal workbench], `LAB` `#lab/<suite>` [`15` panels: `bell`, `landauer`, `crypto`, `spectral`, `pi`, `quest`, `zeta`, `v2`/`omnibus`/`campaigns`, `silicon`, `sweep`, `gap`, `magic`, `ym`, `core`, `cone`], `TELEMETRY` `#telemetry`, `ENGINE` `#engine`, `CONTROL` `#control`; `LIVE` `#live` drawer across `6` canonical rooms `main|lean-os|soc|lab|control|engine`; `STACK` 8-layer + 4-Repo Trust Stack popover; `#glossary` with `222` terms; lazy Right-Aligned Wide Documentation Archive Sidebar [pushing `#live` left when open] & Sanctuary Lean 4 / Markdown Viewers via `/?src=...` across `17` allowlisted repos with `148` indexed docs and `PLAIN GUIDE: ON | OFF`; `VERIFY KERNEL` drawer `#verify/<proof-key>` with `146` proofs [`100` `PhysProof` + `46` `physproof-system`]; and `23`-tool / `20`-resource / `6`-template / `5`-prompt Remote MCP `2025-11-25` + 1:1 WebMCP hub) and forever log queries (`/?log=live|telemetry|sessions|builds|archive[&format=ndjson|sse]`) live on `https://physproof.thisness.us/` with `#hash` navigation and zero page reloads. In `public/data/epistemic_manifest.json`, per-closure `predicate.epistemic.co_anchors` arrays (`mm0_c`, `cakeml`, `carcara`, `ethos`) are currently `[]` (pending per-closure attachment); Plane-1 Noetheron aggregate co-anchor records live under `predicate.noetheron_epistemology.co_anchors` (`mm0-c` 17/17, `cake_lpr` 8/8, `ethos_eunoia_cpc` 12/12, `carcara_alethe` 5 strict + 5 holey / 12) — never describe `predicate.epistemic.co_anchors` as attached/live on Lean closures.
+- **Show What a Significant Session Found (`#journal` and `#live`):** After a new `PP-XXXX` formalization, bridge or axiom discharge, a new `nanoda_lib` Wasm closure, a `#lab/*`, `#soc` or `#os` campaign, or a major correction found by `/lean-audit` (not after typo or CSS fixes), add one entry to the journal, `chronicle/milestones.json`, with its audit catches and `links`, or publish a scrubbed article in `docs/research/` indexed in `public/docs_data.js`, or update the `#lab/*`, `#soc` or `#os` view. A journal entry brings its own card in the live feed: do not post a second one. The commands are in "Live Feed, Journal and Graph" below.
 - **Bare-Metal Rust Wasm First (14 Cores):** All heavy compute and static knowledge tables run in zero-glue `#![no_std]` Rust Wasm (`12` repo crates under `crates/` + synced `public/soc.wasm` + lazy `public/noetheron.wasm`: `physproof.wasm`, `edge.wasm`, `ui.wasm`, `log.wasm`, `graph.wasm`, `riscv.wasm`, `soc.wasm`, `control.wasm`, `tips.wasm`, `stage0_lrat.wasm`, `metal-smt.wasm`, `metal-trace.wasm`, `noetheron.wasm`) + `nanoda_lib` (`kernel.wasm`) + WGSL GPU shaders; JS stays strictly the irreducible DOM/WebSocket/WebGPU/Cloudflare binding shim.
 - **Forever Append-Only Live Feeds & Telemetry (HARD STOP ON DELETION/TRUNCATION):** NEVER add ring-buffer caps, `DELETE FROM` pruning, destructive `clear`, or text/DOM truncation to `LiveTraceRoom`, `TelemetryHub`, client viewers, or `physproof_streamd.py`/`colab_profiled_build.py`. Every event persists forever in DO SQLite (`O(1)` counters) + immutable CRC32-verified R2 NDJSON chunks.
 - **Cold Boot `<20 ms` (`+0 B` on `PPL3`):** Only `physproof.wasm` (inlined), `app.css`, `app.js`, `telemetry.js`, and `/physproof.bin` load on initial paint. Heavy assets (`ui.wasm`/`ui_wasm.js`, `log.wasm`, `tips.wasm`/`tooltips.js`, `phone_nav.js` [`<=960px` only], `lean_viewer.js`/`lean_viewer.css`/`md_viewer.js`/`docs_catalog.js`, `graph.js`/`graph.wasm`/`graph.bin`, `kernel_ui.js`/`kernel_worker.js`/`kernel.wasm`, `riscv_ui.js`/`riscv.wasm`/`lean-os.json`, `control_ui.js`/`control.wasm`, `lab.js`/`lab.json`, `engine_ui.js`/`engine.bin`, `tags.json`, `soc.json`, `env-manifest.json`, and `/dossier-*.json` shards) MUST stay strictly lazy-loaded with `?v=` cache-busting. A fixed `import … from './x.js'` cannot carry `?v=`: write ``const { x } = await import(`./x.js${new URL(import.meta.url).search}`)``, but not in a file that several scripts load at the same time, because Safari before 27 may hand it to them too early. Live lexer-verified `trust_surface` lives in `meta.json` (`+0 B` on `physproof.bin`).
@@ -29,7 +29,67 @@ Read `README.md`, `CHANGELOG.md`, and `public/llms.txt` for full architecture, r
 - **One Source for Shared Texts:** `docs/shared/*.md` holds the texts that the repositories share (authorship, Do Not Claim, the repository table, the model policy). Change them there, then run `python scripts/docs_gate.py write --repo DIR` in every repository. `docs_gate.py check` also compares figures with `docs/facts.json` and strong hardware words with `docs/CLAIMS.md`.
 
 - **Page Texts Say Only What the Theorem Says:** Before you write `plain_thesis`, `formal_envelope`, a tooltip or a journal entry, read the statement of the theorem with every hypothesis. Name each hypothesis that carries part of the result ("if ...", "assuming ..."), also when it is hidden in a structure or in an argument such as `h_opt`. Say it with "if" or "assuming": describing an object so that it happens to meet the hypothesis ("the best blend") is not enough. A physical law or bound that the theorem takes as a hypothesis is an "if", not a fact: "if the bound holds, then ...", also for a second result. A small probability is not "never", and one example is not the general case. Never write a number, a checker result or an identifier for which you have no record: say that it is not recorded.
-- **A Live Feed Card Needs a Title, a Summary and a Link:** `python scripts/emit_session_dispatch.py --title "..." --summary "..."` plus at least one of `--journal ID`, `--doc PATH`, `--verify KEY`, `--lab SUITE`, `--soc VIEW`, `--os VIEW`, `--engine VIEW`, `--metal PATH`. Add `--dry-run` to read the card without sending it. A card that was sent can't be taken back.
+
+## Live Feed, Journal and Graph
+
+These rules hold for Gemini and Claude alike. Run the commands in this folder, with `PhysProof`, `physproof-system` and `physproof-forge` next to it. Whoever holds the landing slot does "Graph and theorem data". Everybody else hands over the text of the journal entry with the branch.
+
+**Journal entry.** Put it at the top of `chronicle/milestones.json`, in the shape of the entry below it. Every key is required except `links`. `feed` is the card in the live feed, and a test fails without it. `metrics` must equal the new totals (`npm run check:dossiers` compares them):
+```json
+"feed": {"tag": "PHYSICS", "title": "Noise that loses nothing can be undone.", "text": "One or two sentences: what it means, and what it is not."}
+```
+- `tag` is `BREAKTHROUGH`, `AHA`, `MEASURED`, `PHYSICS` or `DISPATCH`. `title` has at most 110 characters and `text` at most 260. Both are for somebody without physics or Lean: no module names, tags, grades or counts of declarations.
+- The card also carries `summary`, and a later correction does not reach it. Check every number in it before the push.
+- Put the id of the new entry into the line `Latest milestone must be ...` in `tests/wasm_and_worker.test.mjs`. Check the shape at once, without Lean:
+```bash
+python3 -c "import json,sys; sys.path.insert(0,'scripts'); import chronicle_build as c; print(c.validate_chronicle_source(json.load(open('chronicle/milestones.json'))) or 'ok')"
+node --test tests/live_stories.test.mjs
+```
+
+**Card in the live feed.** The `sync-corpus` job uploads the journal and posts the card for its newest entry, once. Never post that card by hand. If one sync brings two new entries, only the newest gets a card: post the other one by hand. Post by hand also what is worth a card but has no journal entry:
+```bash
+python3 scripts/emit_session_dispatch.py --dry-run --model "Gemini Neon (XHigh)" --tag PHYSICS \
+  --plain "Title in plain words." --say "What it means, and what it is not." \
+  --title "Technical title" --summary "Technical summary." --journal ID
+```
+- Read what `--dry-run` prints, then run it again without that option. A card that was sent can't be taken back.
+- At least one link is required: `--journal ID`, `--doc REPO:PATH`, `--verify KEY`, `--lab SUITE`, `--soc VIEW`, `--os VIEW`, `--engine VIEW` or `--metal PATH`.
+- `--model` puts your logo on the card: `"Gemini Neon (XHigh)"`, `"Antigravity"` or `"Claude"`. `--room` is `main`, `lean-os`, `soc`, `lab`, `control` or `engine`.
+- Do not use `physproof_streamd.py --emit-dispatch` for this. It has no plain title.
+
+**Builds.** `physproof-colab` sends a build to the feed by itself, from the computer that started it:
+```bash
+physproof-colab --slot u1 -s SESSION --stream-model "Gemini Neon (XHigh)" check PhysProof/Path/File.lean
+physproof-colab --slot u1 auth-info   # must say "Live streaming: ON"
+```
+- One sender per build. `compute_telem.py colab-watch` next to it shows the same build a second time. For a command outside `physproof-colab`, use `python3 scripts/compute_telem.py --room soc local --target "LABEL" -- COMMAND` (`--dry-run` before `local` prints instead of sending).
+- Do not replace, update or restart the sender on a computer that is building.
+- The feed keeps everything forever. Never delete or shorten stored events: change how the page shows them.
+
+**Thoughts.** Antigravity sends its thoughts by itself if the session was opened in a copy of PhysProof or physproof-system, whatever its folder is called: the git remote decides. It sends nothing if one of the session's folders belongs to another project or to no repository, such as the folder above. That is on purpose, because the feed is public. In a session on physproof-live or physproof-forge alone, or in the command line version (its files are under `~/.gemini/antigravity-cli/`), start it once per session. Always name the file, because without `--transcript` it takes the newest conversation on the computer, whatever it is about:
+```bash
+physproof-colab --stream-room main stream-trace --idle-timeout 1800 --trace-session main-NAME \
+  --transcript ~/.gemini/antigravity/brain/CONVERSATION_ID/.system_generated/logs/transcript_full.jsonl &
+```
+
+**Graph and theorem data.** After a Lean change, commit it in `PhysProof` first (full history: `git fetch --unshallow` in a shallow clone), then:
+```bash
+python3 scripts/fetch_lake_sources.py --physproof-dir ../PhysProof --out ~/.cache/physproof-lake-src
+python3 scripts/extract_physproof.py --physproof-dir ../PhysProof --system-dir ../physproof-system --forge-dir ../physproof-forge \
+  --lake-packages ~/.cache/physproof-lake-src --build-profile public/data/build-profile.json   # add --env-manifest-raw FILE for a fresh Lean export
+python3 scripts/generate_exhibits.py --physproof-dir ../PhysProof --system-dir ../physproof-system --forge-dir ../physproof-forge
+npm run sync:copy
+npm run check:dossiers
+npm run check:sync -- --live-ref HEAD   # after the commit
+```
+- `exhibits.json` names lines of `CHANGELOG.md` and other sources. So it has to be made again even after a change to the changelog alone, or `check:sync` fails.
+- The extractor writes the graph (`graph.bin`), the index (`physproof.bin`, `vendor.bin`), `tags.json`, `meta.json`, the pages (`dossier-*.json`), `chronicle.json` and `history.json` in `public/data/`. The sync job makes them again from `main` and uploads them.
+- What Lean itself measured (axioms, dependencies and hashes of every theorem, `env-manifest.json`) comes only from a Lean export. Without a fresh one the old values stay, under the new commit id, and nothing fails. After `PhysProof.All` is built, and before the machine stops, run `lake env lean /content/Export.lean > /content/export.log 2>&1 &` in `/content/PhysProof`. `Export.lean` has two lines: `import PhysProof.All` and `#formalization_env_v2_file "/content/env_v2.json"`. It takes about 13 minutes.
+- Before you use the export, drop its `OAI.*` modules, and copy the modules that `PhysProof/All.lean` does not import from the old `env-manifest.json`. Run the extractor with `--env-manifest-raw`, then once more without it.
+- A push to `PhysProof` `main` starts the sync. A release of this repository alone does not, and then the journal, its card and the page data stay old. Start it by hand, once the deploy is done, and wait for it (about 10 minutes):
+```bash
+gh workflow run ci.yml --repo mischa-thisness/physproof-live --ref main -f sync_corpus=true
+```
 
 ## Verification Gate
 ```bash

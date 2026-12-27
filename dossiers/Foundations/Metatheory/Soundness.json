@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.Soundness",
   "fingerprints": {
-    "decl_sig_sha256": "3f8946285e9b98c72202a1a621bd62bd0856e36a33851291d1ad201a47cf8f25",
+    "decl_sig_sha256": "c345956771d37e76b8721b272bf8d6159978740c327a2b955f68ec807c7f6e56",
     "axiom_closure_sha256": "516073845a6f6a74f043035998cb7c55224b22eea196e0c4e18deebe00bb5b85",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -24,7 +24,7 @@
       "PhysProof.Metatheory.no_injective_venv_byte_encoder",
       "PhysProof.Metatheory.not_uniq_without_wellFormed_ctx"
     ],
-    "audit_notes": "Carries one custom axiom (typeCheck_sound) and one sorry. The former axiom IsDefEq.uniq was false for ill-formed contexts and is retired."
+    "audit_notes": "Carries one custom axiom, `typeCheck_sound`, and no sorry. A statement on self-verification was withdrawn, because an echo program satisfied it."
   },
   "literature": {
     "bib_keys": [
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "No physics: typing lemmas over VEnv stand beside statements about simple machines that say very little.",
-    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture, `typeCheck_sound` is an axiom, and one sorry remains.",
+    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture, and `typeCheck_sound` is an axiom.",
     "key_equation_ascii": "IsDefEq(env, n, ctx, e, e', A) -> IsDefEq(env, n, ctx ++ ctx', e, e', A)",
     "glossary_anchors": [
       "isdefeq",

@@ -54,34 +54,11 @@ def _resolve_ingest_token() -> str:
 
 def build_dispatch_text(args: argparse.Namespace) -> str:
     fields: list[str] = []
-    if args.module:
-        fields.append(f"mod={_clean_pipe(args.module)}")
-    if args.title:
-        fields.append(f"title={_clean_pipe(args.title)}")
-    if args.delta:
-        fields.append(f"delta={_clean_pipe(args.delta)}")
-    if args.journal:
-        fields.append(f"journal={_clean_pipe(args.journal)}")
-    if args.doc:
-        fields.append(f"doc={_clean_pipe(args.doc)}")
-    if args.verify:
-        fields.append(f"verify={_clean_pipe(args.verify)}")
-    if args.lab:
-        fields.append(f"lab={_clean_pipe(args.lab)}")
-    if args.soc:
-        fields.append(f"soc={_clean_pipe(args.soc)}")
-    if args.os_view:
-        fields.append(f"os={_clean_pipe(args.os_view)}")
-    if args.engine:
-        fields.append(f"engine={_clean_pipe(args.engine)}")
-    if args.metal:
-        fields.append(f"metal={_clean_pipe(args.metal)}")
-    if args.obstacle:
-        fields.append(f"obstacle={_clean_pipe(args.obstacle)}")
-    if args.breakthrough:
-        fields.append(f"breakthrough={_clean_pipe(args.breakthrough)}")
-    if args.physics:
-        fields.append(f"physics={_clean_pipe(args.physics)}")
+    for key in ("mod", "title", "delta", "journal", "doc", "verify", "lab", "soc", "os", "engine", "metal", "obstacle",
+                "breakthrough", "physics"):
+        value = getattr(args, {"mod": "module", "os": "os_view"}.get(key, key))
+        if value:
+            fields.append(f"{key}={_clean_pipe(value)}")
     if args.plain:
         fields.append(f"tag={args.tag}")
         fields.append(f"plain={_clean_pipe(args.plain)}")

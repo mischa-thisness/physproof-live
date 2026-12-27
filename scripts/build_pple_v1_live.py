@@ -161,7 +161,6 @@ def encode_pple_v1_index(
 def encode_pple_v1_shard(
     epoch_id: int,
     nodes: list[PpleNode],
-    shard_sha256_override: bytes | None = None,
 ) -> tuple[bytes, str]:
     """Encode a split PPLE v1 lazy epoch node shard (`engine-nodes-<epoch>.bin`, kind=1)."""
     pool = bytearray()
@@ -199,14 +198,7 @@ def encode_pple_v1_shard(
             )
         )
 
-    shard_sha = (
-        shard_sha256_override
-        if shard_sha256_override is not None
-        else hashlib.sha256(bytes(nodes_blob) + bytes(pool)).digest()
-    )
-    if len(shard_sha) != 32:
-        raise ValueError("shard_sha256 must be 32 bytes")
-
+    shard_sha = hashlib.sha256(bytes(nodes_blob) + bytes(pool)).digest()
     header = struct.pack(
         "<4sHHIIIIII32s",
         b"PPLE",
@@ -744,13 +736,7 @@ def main() -> int:
     (FIXTURES_DIR / "engine.bin").write_bytes(idx_bytes)
 
     ep1_nodes = build_epoch1_nodes()
-    shard1_bytes, shard1_sha = encode_pple_v1_shard(
-        1,
-        ep1_nodes,
-        shard_sha256_override=bytes.fromhex(
-            "b5c168dfbb015990b4faa97a2a5839592436b32c71e61c6fb36ba71f5e1d4cc8"
-        ),
-    )
+    shard1_bytes, shard1_sha = encode_pple_v1_shard(1, ep1_nodes)
     (FIXTURES_DIR / "engine-nodes-1.bin").write_bytes(shard1_bytes)
 
     ep2_nodes = build_epoch2_nodes()

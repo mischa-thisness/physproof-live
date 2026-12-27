@@ -83,8 +83,6 @@ BUILT_LINE_RE = re.compile(
     r"(?:\[\d+/\d+\]\s*)?Built\s+([A-Za-z][A-Za-z0-9_.-]*(?:\.[A-Za-z0-9_'-]+)*)(?:\s*\(([\d.]+)(ms|s)\))?"
 )
 PROGRESS_LINE_RE = re.compile(r"\[(\d+)/(\d+)\]\s*(?:Built|Building|Running|Fetching|Fetched)\s+([A-Za-z0-9_.-]+)")
-ELAB_PROF_RE = re.compile(r"elaboration\s+([\d.]+)(ms|s)", re.I)
-KERNEL_PROF_RE = re.compile(r"type checking\s+([\d.]+)(ms|s)", re.I)
 
 
 def make_run_id(prefix: str) -> str:
@@ -871,8 +869,6 @@ class BatchShipper:
                 return False
 
 
-BUILD_PROC_RE = re.compile(r"\b(?:lake|lean|cargo|rustc|yosys|verilator|wasm-opt|pytest)\b", re.I)
-
 
 def detect_local_build_proc() -> str:
     """Zero-PII check for an active local compiler/verification build process (returns generic tool name only)."""
@@ -1107,24 +1103,15 @@ def _flush_queues(
     final_status: str | None = None,
     summary: dict[str, Any] | None = None,
 ) -> None:
-    samples: list[dict[str, Any]] = []
-    mods: list[dict[str, Any]] = []
-    events: list[dict[str, Any]] = []
-    while True:
-        try:
-            samples.append(sample_q.get_nowait())
-        except queue.Empty:
-            break
-    while True:
-        try:
-            mods.append(mod_q.get_nowait())
-        except queue.Empty:
-            break
-    while True:
-        try:
-            events.append(ev_q.get_nowait())
-        except queue.Empty:
-            break
+    def drain(q: queue.Queue[dict[str, Any]]) -> list[dict[str, Any]]:
+        items: list[dict[str, Any]] = []
+        while True:
+            try:
+                items.append(q.get_nowait())
+            except queue.Empty:
+                return items
+
+    samples, mods, events = drain(sample_q), drain(mod_q), drain(ev_q)
     if not samples and not mods and not events and not final_status:
         return
     build_part: dict[str, Any] = {"run_id": run_id, "target": target_label}

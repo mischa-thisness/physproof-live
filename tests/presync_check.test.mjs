@@ -144,7 +144,7 @@ test('A push that changes a pinned proof is stopped until its pin is refreshed',
 });
 
 test('A failing stage is reported, and a check that cannot run never counts as a pass', (t) => {
-  const { tmp, live, pp, check } = setup(t);
+  const { tmp, pp, check } = setup(t);
   commit(pp, { 'PhysProof/A.lean': 'sorry', 'vendor/v.lean': 'changed' });
   const hygiene = check();
   assert.equal(hygiene.code, 1, hygiene.out);
@@ -165,7 +165,6 @@ test('A failing stage is reported, and a check that cannot run never counts as a
   fs.writeFileSync(hook, '#!/bin/sh\necho mine\n');
   assert.equal(check('--install-hook').code, 2, "someone else's hook is left alone");
   assert.match(fs.readFileSync(hook, 'utf8'), /echo mine/);
-  assert.ok(live);
 });
 
 test('Copies are kept on disk, removed when a run is cut off, and old leftovers are cleared', async (t) => {
@@ -193,4 +192,33 @@ test('Copies are kept on disk, removed when a run is cut off, and old leftovers 
   assert.ok(Date.now() - t0 < 20_000, 'it does not wait for the running stages');
   assert.deepEqual(fs.readdirSync(cache).sort(), ['physproof-presync-fresh', 'something-else'], 'its own copy is gone; a recent one and other files stay');
   assert.ok(!fs.existsSync(path.join(pp, '.git', 'physproof-presync-passed')), 'a run that was cut off is not a pass');
+});
+
+test('A signal that does not wake the waiting main thread still ends the run at once', { skip: !fs.existsSync('/proc/self/task') && 'needs Linux' }, (t) => {
+  const { tmp, live } = setup(t);
+  // Sent to another thread of the check, the signal leaves the main thread asleep. The same happens, rarely, when it comes just before the wait.
+  commit(live, { 'scripts/check_lean_hygiene.py': 'import ctypes, os, signal, time\ntime.sleep(1)\npid = os.getppid()\n'
+    + 'tid = next(int(i) for i in os.listdir(f"/proc/{pid}/task") if int(i) != pid)\n'
+    + 'assert ctypes.CDLL(None).tgkill(pid, tid, signal.SIGTERM) == 0\ntime.sleep(60)\n' });
+  git(live, 'push', '-q', 'origin', 'main');
+  const t0 = Date.now();
+  const { code, out } = run(live, 'python3', 'scripts/presync_check.py');
+  assert.equal(code, 143, out);
+  assert.ok(Date.now() - t0 < 20_000, 'it does not wait for the running stages');
+  assert.deepEqual(fs.readdirSync(path.join(tmp, 'tmp')), [], 'the copies are removed');
+});
+
+test('A stage that starts while the run is being cut off ends at once too', () => {
+  const code = `import signal, subprocess, sys, time
+sys.path.insert(0, ${JSON.stringify(path.dirname(SCRIPT))})
+import presync_check as p
+real = subprocess.Popen
+def late(*args, **kwargs):  # stop() ran after the last look at _stopping
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    p._stopping.set()
+    return real(*args, **kwargs)
+subprocess.Popen = late
+t0 = time.monotonic()
+print(p.run_stage("late", p.Path("."), [sys.executable, "-c", "import time; time.sleep(60)"])[1], time.monotonic() - t0 < 20)`;
+  assert.equal(execFileSync('python3', ['-B', '-c', code], { encoding: 'utf8' }).trim(), 'False True');
 });

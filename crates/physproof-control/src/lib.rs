@@ -608,66 +608,38 @@ pub extern "C" fn project_osc_bounds(enabled_mask: u32, max_win: u32) -> u32 {
         let head = st.ring_head as usize;
         let start_idx = (head + RING_CAP - win) % RING_CAP;
 
-        if st.system_id == 2 {
-            let mut v_max = st.h0_exact * 1.15;
-            if v_max < 0.55 {
-                v_max = 0.55;
-            }
+        // Largest finite value below `cap` in the window, over the integrators that `ids` and the mask select.
+        let scan = |ids: u32, offset: Option<f64>, cap: f64, start: f64| {
+            let mut max = start;
             let mut id = 0usize;
             while id < NUM_INTEGRATORS {
-                if (enabled_mask & (1u32 << id)) != 0 {
+                if (enabled_mask & ids & (1u32 << id)) != 0 {
                     let base = id * RING_CAP * SAMPLE_STRIDE;
                     let mut k = 0usize;
                     while k < win {
                         let slot = (start_idx + k) % RING_CAP;
-                        let vv = ring[base + slot * SAMPLE_STRIDE + 2];
-                        if vv.is_finite() && vv < 4.0 && vv > v_max {
-                            v_max = vv;
+                        let raw = ring[base + slot * SAMPLE_STRIDE + 2];
+                        let x = offset.map_or(raw, |h0| abs_f64(raw - h0));
+                        if x.is_finite() && x < cap && x > max {
+                            max = x;
                         }
                         k += 1;
                     }
                 }
                 id += 1;
             }
-            v_max *= 1.08;
-            out[0] = v_max;
-            out[1] = v_max;
+            max
+        };
+        let y_max = if st.system_id == 2 {
+            let floor = st.h0_exact * 1.15;
+            scan(!0, None, 4.0, if floor < 0.55 { 0.55 } else { floor }) * 1.08
         } else {
-            let h0 = st.h0_exact;
-            let mut y_max = 1e-4f64;
-            let mut id = 0usize;
-            while id < NUM_INTEGRATORS {
-                if id != 2 && (enabled_mask & (1u32 << id)) != 0 {
-                    let base = id * RING_CAP * SAMPLE_STRIDE;
-                    let mut k = 0usize;
-                    while k < win {
-                        let slot = (start_idx + k) % RING_CAP;
-                        let dh = abs_f64(ring[base + slot * SAMPLE_STRIDE + 2] - h0);
-                        if dh.is_finite() && dh < 25.0 && dh > y_max {
-                            y_max = dh;
-                        }
-                        k += 1;
-                    }
-                }
-                id += 1;
-            }
-            if (enabled_mask & (1u32 << 2)) != 0 {
-                let base = 2 * RING_CAP * SAMPLE_STRIDE;
-                let cap = 4.0 * y_max;
-                let mut k = 0usize;
-                while k < win {
-                    let slot = (start_idx + k) % RING_CAP;
-                    let dh = abs_f64(ring[base + slot * SAMPLE_STRIDE + 2] - h0);
-                    if dh.is_finite() && dh < cap && dh > y_max {
-                        y_max = dh;
-                    }
-                    k += 1;
-                }
-            }
-            y_max *= 1.18;
-            out[0] = y_max;
-            out[1] = y_max;
-        }
+            let h0 = Some(st.h0_exact);
+            let others = scan(!(1 << 2), h0, 25.0, 1e-4);
+            scan(1 << 2, h0, 4.0 * others, others) * 1.18
+        };
+        out[0] = y_max;
+        out[1] = y_max;
         out[2] = st.h0_exact;
         out[3] = st.h0_shadow;
         win as u32
