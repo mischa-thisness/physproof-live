@@ -366,7 +366,7 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
 
 /* Native zero-CDN LaTeX math typesetting */
 .lv-math-display { display: block; margin: 8px 0; text-align: center; font-size: var(--fs-l); color: var(--ink-0); overflow-x: auto; }
-:is(.lv-math-display, .lv-math-block, .lv-math-inline, .lv-gloss) :is(sub, sup) { font-size: max(11px, .78em); line-height: 0; }
+:is(.lv-math-display, .lv-math-block, .lv-math-inline, .lv-gloss) :is(sub, sup) { font-size: var(--fs-s); line-height: 0; }
 .lv-math-inline { color: var(--ink-0); }
 .lv-frac {
   display: inline-flex;
@@ -375,7 +375,7 @@ button.lv-lint-chip:hover { text-decoration-color: var(--neon); }
   vertical-align: middle;
   margin: 0 2px;
   line-height: 1.15;
-  font-size: 0.9em;
+  font-size: var(--fs-s);
 }
 .lv-frac-num { padding: 0 3px 1px; border-bottom: 1px solid currentColor; }
 .lv-frac-den { padding: 1px 3px 0; }
