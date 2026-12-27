@@ -5,7 +5,7 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.19.92] - 2026-12-27
+## [0.19.95] - 2026-12-27
 
 ### Added
 - **Dark Energy as Counting Noise (`public/lab_noise.js`, `crates/physproof-noise/`):** the lab page `#lab/noise` compares Model 1 of Ahmed, Dodelson, Greene and Sorkin (2004) with the distances of DESI DR2 and Pantheon+. The data favour a constant dark energy, ln B = -10.4. The page draws random histories next to the data and can repeat the test in the browser. It is our own test with a plan fixed beforehand, not checked outside the project. It counts against this one version, and it is a data test, not a Lean proof.
@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Title of the Event Rate (`public/live_ui.js`):** it names the newest event of each open room. After connecting it showed dashes until a new event came, and sometimes longer on a slow computer.
+
+## [0.19.94] - 2026-12-27
+
+### Added
+- **Archive Index for Discrete Quantum-Information Continuum Strategy (`public/docs_data.js`):** indexed three new documents published in `PhysProof`: Deep Research dossier `DR-20261227-62D9` (locally finite quantum-information networks, continuum limits, light-speed dispersion, and a 21-module audit), Bicameral Executive Council charter `CNL-20261227-2F80` (9/9 unanimous pivot to gate-first mechanical coupling controls, a zero-CU 3D BCC QCA LIV guard, and zero-legacy-edit clean-room leaves), and its 4-stage execution blueprint (`148 → 151` indexed documents). Version numbers `0.19.92` and `0.19.93` are skipped because they are reserved for pending lab releases.
+
+### Changed
+- **Exhibits & Copy Parity (`public/data/exhibits.json`, `public/data/counts.json`, `public/counts_generated.js`):** regenerated exhibit line anchors against the updated `PhysProof` changelog and synced indexed document counts and asset revision (`0.19.94`, `/__edge_root_v228`). No Lean modules, Wasm binaries, axioms, or proofs changed.
 
 ## [0.19.91] - 2026-12-27
 
