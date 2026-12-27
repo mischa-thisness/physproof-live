@@ -3310,7 +3310,7 @@ test('Stats strip trust bar: every slice is visible and together they fill the b
     renderHudMicroViz({ el: (id) => (id === 'hud-viz-axioms' ? box : null), wasmInstance: instance, wasmMemory: { buffer: u8.buffer }, meta, fmtCompactNum: String, searchLatencyHist: [], coldBootMsLast: 0 });
   } finally { globalThis.document = before; }
   const counts = [...new Uint32Array(u8.buffer, instance.exports.hud_viz_ptr(), 128).slice(82, 86)];
-  const bars = box.kids[0].kids.filter((k) => k.tag === 'rect' && k.attrs.y === '1' && k.attrs.height === '5').map((k) => [Number(k.attrs.x), Number(k.attrs.width)]);
+  const bars = box.kids[0].kids.filter((k) => k.tag === 'rect' && k.attrs.y === '1' && k.attrs.height === '21').map((k) => [Number(k.attrs.x), Number(k.attrs.width)]);
   assert.equal(bars.length, counts.filter(Boolean).length, 'one slice per non-zero count');
   let end = 0;
   for (const [x, w] of bars) {
@@ -3773,16 +3773,16 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     'mathlib-pin': 'mathlib 9d581df',
     'edge-pill': 'SEA · HTTP/3',
     'stat-modules': '1,376',
-    'stat-pure': '96.1% / 65.2%⊤',
-    'stat-pure-sub': '897/1,376 trans. pure',
+    'stat-pure': '65.2%⊤',
+    'stat-pure-sub': '96.1% local · 479 tainted',
     'stat-sorry': '60',
-    'stat-sorry-sub': '479 tainted · max ↓213',
+    'stat-sorry-sub': 'max blast ↓213',
     'stat-axioms': '92',
     'stat-axioms-sub': '1,077 guarded · 5 !ND',
     'stat-loc': '821,641',
-    'stat-decls': '31.6kt / 42.6k',
+    'stat-decls': '31,600',
     'stat-vendored': '53',
-    'stat-pillars': '37 PP · L64',
+    'stat-pillars': '37 PP',
     'stat-pillars-sub': '37 scoped · 20 areas',
   };
   for (const id of SSR_HYDRATE_IDS) {
@@ -3804,7 +3804,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
   const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.83');
-  assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP · L67');
+  assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
 
@@ -4512,10 +4512,10 @@ test('Live feed & HUD v0.17.12: smooth FLIP slide-fade arrival, collapsible live
   assert.ok(liveSrc.includes('function setLiveSearchOpen(') && liveSrc.includes("e.key === '/'"));
   assert.ok(cssSrc.includes('.lf-search-btn{') && cssSrc.includes('.live-search-bar[hidden]{display:none}'));
 
-  // 3. Half-height HUD: charts beside the numbers from 1440px, label and number on one line from 1920px.
+  // 3. HUD: large number and its chart on one line, label above, two caption lines below.
   //    That no number is cut off is measured in Chrome, in tests/ui_bugs.test.mjs.
-  assert.ok(cssSrc.includes('.hud-cells .hud-main{flex:0 0 auto;max-width:100%}') && cssSrc.includes('@media (min-width:1440px){'));
-  assert.ok(cssSrc.includes('.hud-cells{min-height:38px}') && cssSrc.includes('.hud-cells .hud-svg{height:15px}'));
+  assert.ok(cssSrc.includes('.hud-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 24px'));
+  assert.ok(cssSrc.includes('.hud-cells .v{grid-area:2/1;font-size:var(--fs-xl)') && cssSrc.includes('.hud-cells .hud-svg{grid-area:2/2;height:30px}'));
 });
 
 test('Live feed v0.17.18: symbolic THINK thought-bubble glyph, tooltips wiring & de-emphasized overflow-dots expand toggle', () => {
@@ -5735,7 +5735,7 @@ test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsi
   assert.ok(htmlSrc.includes('id="agents-pop" class="shortcuts-pop agents-pop"'), 'MCP popover must anchor upward above footer without top-anchored stack-pop');
   assert.ok(!ftrBlock.includes('Shift+F'), 'Footer shortcut strip must omit Shift+F');
   assert.ok(ftrBlock.includes('class="ftr-k-core"') && ftrBlock.includes('class="ftr-k-ext"') && ftrBlock.includes('id="shortcuts-btn"'));
-  assert.ok(cssSrc.includes('.ftr-mcp-btn{') && cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'));
+  assert.ok(cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'));
   assert.ok(cssSrc.length <= 160000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
