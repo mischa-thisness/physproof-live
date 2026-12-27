@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "In the 2015 Delft experiment, 196 of 245 rounds were won, and no local hidden-variable theory can expect more than 3 in 4.",
-    "formal_envelope": "Shows that every deterministic local strategy wins at most 3 of the 4 settings. By the formula of Elkouss and Wehner, even the best local strategy wins 196 or more of 245 rounds with probability at most 0.0392.",
+    "formal_envelope": "Shows that every deterministic local strategy wins at most 3 of the 4 settings. If the settings are nearly unbiased, no local strategy, even with memory, reaches the observed betting gain with probability above 0.191. Also computes the sharper Elkouss-Wehner figure, 0.0392; that it bounds local strategies is their theorem and is not proved here.",
     "proof_engine": "Embeds Boolean LHV vertices via lhvVertexToModel."
   },
   "epistemic_audit": {
@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Allows memory between rounds and makes no Gaussian assumption.",
+    "hypothesis_delta": "The 0.191 bound allows memory between rounds. No Gaussian assumption is made.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not raw Bell-test counts.",

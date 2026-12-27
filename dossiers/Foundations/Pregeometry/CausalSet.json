@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "In a flat world with one dimension of space, knowing which event can influence which, plus the amount of spacetime between them, fixes the whole geometry.",
-    "formal_envelope": "Proved for two spacetime dimensions. Three or more are open here. If Bekenstein's 1981 limit on entropy holds, a second theorem limits the number of events in a family of two-layer orders.",
+    "formal_envelope": "Proved for two spacetime dimensions. Three or more are open here. A second theorem caps the number of events in two-layer orders with nearly equal layers. It assumes Bekenstein's 1981 limit, with the log of the number of labeled orders of this kind taken as the entropy.",
     "proof_engine": "Measures the area of the diamond between two events."
   },
   "epistemic_audit": {
@@ -89,12 +89,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Local finiteness",
-      "formal_binder": "[CausalSet C]",
-      "what_breaks_if_dropped": "In a smooth interval there are infinitely many events between two others, so counting is impossible.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "hypothesis_label": "Diamond volumes are kept",
+      "formal_binder": "(∀ p q, minkowskiCausal2D p q → MeasureTheory.volume (alexandrovDiamond2D (φ p) (φ q)) = MeasureTheory.volume (alexandrovDiamond2D p q))",
+      "what_breaks_if_dropped": "Doubling both coordinates keeps the causal order but changes the interval.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.conformalDilation2D_preserves_order_violates_volume_and_metric",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CausalSet"
     }
   ],
   "unification_pci": {

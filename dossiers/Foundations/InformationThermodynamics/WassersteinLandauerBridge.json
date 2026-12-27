@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes the finite-time Landauer floor k_B T ln 2 + W_2^2 / (mu tau) over OverdampedErasureProtocol.",
-    "formal_envelope": "Applies to `OverdampedErasureProtocol` records with positive `kB`, `temp`, `mobility` (`μ > 0`), `duration` (`τ > 0`).",
-    "proof_engine": "Couples LandauerErasure.H_fairCoin to quadratic transportExcessWork via mul_pos, div_nonneg, and sq_nonneg."
+    "plain_thesis": "Moving probability around a finite set of states must produce entropy: at least 2 TV^2 / A, if every flow has some flow the other way. TV is the share of probability that has to move, and A is the total traffic.",
+    "formal_envelope": "Proved for one finite table of flows, without a law of motion. The floor k_B T ln 2 + W_2^2/(mu tau) is only defined here, not proved.",
+    "proof_engine": "Bounds each pair of opposite flows, then applies Cauchy-Schwarz."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -28,6 +28,7 @@
       "Landauer1961",
       "Jun2014",
       "ReebWolf2014",
+      "ShiraishiFunoSaito2018",
       "Aurell2011OptimalLandauer"
     ],
     "lineage": {
@@ -37,11 +38,22 @@
         "role": "Quasistatic k_B T ln 2 bit-erasure heat floor"
       },
       "direct_formalized_source": {
-        "bib_key": "Aurell2011OptimalLandauer",
-        "ref": "PRL 106, 250601, Eq. (23), quadratic transport cost",
-        "role": "Least dissipated work in finite time as a squared transport distance over mobility times duration."
+        "bib_key": "ShiraishiFunoSaito2018",
+        "ref": "Eq. (19) in arXiv:1802.06554",
+        "role": "Entropy production limits how fast probability can move between discrete states."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Jun2014",
+          "ref": "PRL 113, 190601 (2014)",
+          "role": "Experiment on erasing a bit in finite time, with extra work that falls as 1/time."
+        },
+        {
+          "bib_key": "Aurell2011OptimalLandauer",
+          "ref": "PRL 106, 250601, Eq. (23), quadratic transport cost",
+          "role": "Least dissipated work in finite time as a squared transport distance over mobility times duration."
+        }
+      ]
     },
     "hypothesis_delta": "Stores w2Dist as a nonnegative real field and computes symmetricDoubleWellW2Sq explicitly.",
     "ecosystem_parity": {
@@ -77,9 +89,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Erasing a double-well bit separated by distance L in finite time τ forces half the probability mass to move a distance L.",
-    "paper_vs_kernel_trap": "Quasistatic k_B T ln 2 requires zero shift or infinite duration; finite tau adds transportExcessWork.",
-    "key_equation_ascii": "let P : OverdampedErasureProtocol",
+    "physical_picture": "Shift probability between a few states and you pay in entropy. The more of it has to move, and the less traffic there is to carry it, the higher the price. The two-state example `twoStateFlux_witness` shows that the limit is not empty.",
+    "paper_vs_kernel_trap": "`finiteTimeLandauerFloor` is a definition, not a law proved for a process: its distance `w2Dist` is a number put in by hand. The proved limit is about entropy, not about heat or temperature.",
+    "key_equation_ascii": "2 TV(p,q)^2 / A <= entropy production",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -105,8 +117,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.InformationThermodynamics.WassersteinLandauerBridge.stationary_zero_transport_recovers_exact_quasistatic",
-    "informal_claim": "With zero transport distance the defined floor k_B T ln 2 + W_2^2 / (mu tau) equals k_B T ln 2.",
+    "headline_decl": "PhysProof.InformationThermodynamics.FiniteTransport.two_mul_wasserstein1_sq_div_activity_le_entropyProduction",
+    "informal_claim": "For one finite table of flows that carries p to q, with some traffic and with no flow that runs only one way, 2 TV^2 / A is at most the entropy production.",
     "key_tactic_idioms": [
       "have",
       "exact",

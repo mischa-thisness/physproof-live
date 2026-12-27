@@ -107,7 +107,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor6d_crown_e4_certificate",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor6d_crown_certificate",
     "informal_claim": "The stored data for the planar quadrotor pass their checks, and three altered controllers fail.",
     "key_tactic_idioms": [
       "DAG-factored stats_split",

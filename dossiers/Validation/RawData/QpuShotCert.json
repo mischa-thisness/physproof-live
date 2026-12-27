@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Six public archives are listed and five were parsed. The counts were extracted outside Lean."
+    "audit_notes": "Six public archives are listed and five were parsed. The counts were extracted outside Lean. The diamond norm itself is proved in PP-0310; this file checks only the numbers."
   },
   "literature": {
     "bib_keys": [

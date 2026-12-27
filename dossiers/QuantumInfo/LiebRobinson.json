@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "In a quantum system on a lattice, a disturbance needs time to travel: outside a widening cone its effect is exponentially small.",
-    "formal_envelope": "The headline is the first step, a bound on commutators. The cone itself is another theorem of the module.",
+    "formal_envelope": "The headline turns the factorial bound into a check with exact fractions. The exponential cone is another theorem of the module.",
     "proof_engine": "Expands the time evolution and counts paths between two places."
   },
   "epistemic_audit": {
@@ -45,12 +45,12 @@
     },
     "hypothesis_delta": "Finite lattices and bounded operators.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general background, not Lieb-Robinson bounds.",
       "physlib_physlean": "No PhysLean formalization of Lieb-Robinson bounds is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of Lieb-Robinson bounds is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of Lieb-Robinson bounds is recorded here.",
-      "other_lean": "No other Lean formalization of Lieb-Robinson bounds is recorded here."
+      "other_lean": "DeepMind's formal-papers library (PaperLib, SpinChain/LiebRobinson) proves such bounds for chains with nearest-neighbour terms. This module treats any finite family of local terms."
     }
   },
   "empirical": {
@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Quantum systems on a lattice have their own speed limit. Disturb one site and for a while the distant sites cannot know. Outside a widening light cone the effect is not exactly zero, but it shrinks so fast with distance that it soon becomes too small to measure.",
-    "paper_vs_kernel_trap": "The headline `commOp_norm_le` is a simple inequality that holds at any time. The physics is in the count of paths, which gives the factor (c t)^d / d!.",
+    "paper_vs_kernel_trap": "The distance d counts hops between overlapping terms, not metres. In the factor (c t)^d / d! the constant is c = 2J, where J is an assumed bound on the summed norms of neighbouring terms.",
     "key_equation_ascii": "|| [A(t), B] || <= 2 |A| |B| (c t)^d / d!   for sites at distance d",
     "glossary_anchors": [
       "causal-firewall",
@@ -107,8 +107,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.QuantumInfo.LiebRobinson.commOp_norm_le",
-    "informal_claim": "The commutator of two bounded operators has norm at most twice the product of their norms.",
+    "headline_decl": "PhysProof.QuantumInfo.LiebRobinson.ratLiebRobinsonEnvelope_sound",
+    "informal_claim": "Let a and b bound the norms of A and B, n hops apart. If fractions satisfy 2ab(2J|t|)^n <= Q n!, the commutator of A(t) with B has norm at most Q.",
     "key_tactic_idioms": [
       "have",
       "rw",

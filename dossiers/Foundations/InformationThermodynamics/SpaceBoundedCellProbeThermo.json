@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.space_bounded_cell_probe_thermo_synthesis",
-    "informal_claim": "In a finite memory, flips plus ones before equal twice the erasures plus ones after, and erasures cost heat.",
+    "informal_claim": "If T updates of a memory of S words of 64 bits each change the answer to some one-look question, they make heat for at least (T - 64 S)/2 erased bits. This assumes that only wiped ones touch the heat bath and that each was equally likely a zero. Eleven more clauses follow.",
     "key_tactic_idioms": [
       "Telescoping Nat id",
       "Injective BitVec-t"

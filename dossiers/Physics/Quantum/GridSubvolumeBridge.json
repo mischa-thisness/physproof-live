@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "In the ground state of a gapped two-dimensional lattice, an n x n box has entanglement entropy at most C n^(1+e), with e < 1. That is below the volume n^2.",
+    "plain_thesis": "In the ground state of a gapped two-dimensional lattice, an n x n box has entanglement entropy at most C n^(1+e), for some e < 1. For very large n that is below the volume n^2.",
     "formal_envelope": "Pure-kernel definitional equivalence bridge across all grid sizes L, qudit dimensions q.",
     "proof_engine": "Matches the edges of the two lattices and transfers the vendored bound."
   },
@@ -90,7 +90,7 @@
       "headline-scope-ledger",
       "gate0-anti-goodhart"
     ],
-    "try_it": "Put n = 100. The volume is 10,000 sites and the edge is 400. An exponent of 1.5, for example, would allow entropy of order 1,000, which sits between them."
+    "try_it": "For n = 100 the volume is 10,000 sites and the edge is 400. The theorem says nothing useful at this size: its proof gives an exponent just under 2 and a huge constant. What it shows is that entropy cannot keep pace with volume as boxes grow without limit."
   },
   "counterfactuals": [
     {
@@ -114,13 +114,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GridQuantumState.uniform_subvolume_square",
-    "informal_claim": "In the ground state of a gapped two-dimensional lattice, an n x n box has entanglement entropy at most C n^(1+e), with e < 1. That is below the volume n^2.",
+    "informal_claim": "In the ground state of a gapped two-dimensional lattice, an n x n box has entanglement entropy at most C n^(1+e), for some e < 1. For very large n that is below the volume n^2.",
     "key_tactic_idioms": [
       "lattice edge bijection e",
       "Hermitian eigenvalue con",
       "native reduced-density v"
     ],
-    "anti_goodhart_lesson": "Claiming a 2D area law when the exponent is 1.",
+    "anti_goodhart_lesson": "Do not call this a 2D area law. The proved exponent is 1 + e for some unspecified e < 1.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

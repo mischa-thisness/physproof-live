@@ -690,7 +690,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ...RESULT_PAGES.filter(({ front }) => front).map(pageTab),
     { id: 'lab-tab-bell', key: 'bell', icon: 'lab-bell', label: '1 BELL · E4' },
     { id: 'lab-tab-landauer', key: 'landauer', icon: 'lab-landauer', label: '2 LANDAUER · PP-0027' },
-    { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3 MAC61 · PP-0028' },
+    { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3 MAC61 · PP-0136' },
     { id: 'lab-tab-spectral', key: 'spectral', icon: 'lab-spectral', label: '4 SHADOW & GAP · PP-0032' },
     { id: 'lab-tab-pi', key: 'pi', icon: 'lab-pi', label: '5 π · NORMALITY' },
     { id: 'lab-tab-quest', key: 'quest', icon: 'lab-quest', label: '6 QUEST · 4 WAVES' },
@@ -1754,7 +1754,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ['2. Client-RAM Filter (TCB)', `Browser-side integer heralding filter (heraldingFilterKernelChecked = ${yesNo(tcb.heralding_filter_kernel_checked)}): ${fig(provenance.candidate_rows_expected)} rows -> ${fig(provenance.trial_count)} heralded trials.`],
     ['3. Published Aggregates', provenance.published_count_summary || MISSING],
     ['4. Init-Only MicroKernel', `${pDecls} cone declarations, ${pAxDesc}, no Mathlib, no native_decide: exact binomial tail p ≤ ${pBinom} + setting-conditional Ville p ≤ ${pVilleBound}.`],
-    ['5. Wasm + Mathlib Bridge', 'In-browser nanoda_lib 0.4.33 typecheck + CI Mathlib BellBridge -> chsh_pointwise (PP-0035, grade := whole).'],
+    ['5. Wasm + Mathlib Bridge', 'In-browser nanoda_lib 0.4.33 typecheck + CI Mathlib BellBridge -> chsh_pointwise (PP-0035, grade := special_case).'],
   ];
   const stageList = domEl('ol', 'lab-stage-list');
   for (const [sTitle, sDesc] of stages) {
@@ -1830,13 +1830,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   }
   labPanels.set('landauer', landPanel);
 
-  // === LAB 3: Information-Theoretic Security & F_{2^61-1} MAC61 Lab (PP-0028) ===
+  // === LAB 3: Information-Theoretic Security & F_{2^61-1} MAC61 Lab (PP-0136) ===
   const cryptoPanel = domEl('div', 'lab-extra-grid');
   cryptoPanel.hidden = true;
   {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.crypto.tag');
-    h1.append(domEl('span', 'lab-card-title', 'WEGMAN–CARTER MAC61 OVER MERSENNE PRIME F_{2^61−1}'), domEl('span', 'pill c-pure', 'PP-0028 · P=NP-INVARIANT'));
+    h1.append(domEl('span', 'lab-card-title', 'WEGMAN–CARTER MAC61 OVER MERSENNE PRIME F_{2^61−1}'), domEl('span', 'pill c-pure', 'PP-0136 · P=NP-INVARIANT'));
     const intro = tip(domEl('div', 'fx-t', 't = (k₁ · m + k₂) mod p,  p = 2⁶¹ − 1 = 2,305,843,009,213,693,951,  ε ≤ 1/p'), 'lab.crypto.tag');
     const inputs = domEl('div', 'lab-slider-row');
     const mkNum = (lbl, val, tk) => {
@@ -2014,13 +2014,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   }
   labPanels.set('crypto', cryptoPanel);
 
-  // === LAB 4: Symplectic Shadow Hamiltonian & Spectral Gap Lab (PP-0016 / PP-0032) ===
+  // === LAB 4: Symplectic Shadow Hamiltonian & Spectral Gap Lab (PP-0032) ===
   const specPanel = domEl('div', 'lab-extra-grid');
   specPanel.hidden = true;
   {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.spectral.shadow');
-    h1.append(domEl('span', 'lab-card-title', 'SHADOW HAMILTONIAN H̃_HO · HASTINGS CLUSTERING ξ = v_LR/Δ'), domEl('span', 'pill c-live', 'PP-0016 · PP-0032'));
+    h1.append(domEl('span', 'lab-card-title', 'SHADOW HAMILTONIAN H̃_HO · HASTINGS CLUSTERING ξ = v_LR/Δ'), domEl('span', 'pill c-live', 'PP-0032'));
     const slRow = domEl('div', 'lab-slider-row');
     const hWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.spectral.step');
     const hLbl = domEl('span', 'lab-slider-val', '');

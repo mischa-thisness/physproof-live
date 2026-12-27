@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "A collisionless relativistic plasma that starts smooth and bounded in space and momentum stays smooth for ever, and its future is unique.",
-    "formal_envelope": "One-line re-export over unprojected OAI.RVM predicates Datum, Admissible, Solution, Classical, and SmoothOnFiniteHorizons.",
+    "plain_thesis": "A collisionless relativistic gas of one kind of charged particle that starts smooth and bounded in space and momentum stays smooth for ever, and its future is unique.",
+    "formal_envelope": "One species only, t >= 0. Needs smooth, compactly supported f0 >= 0 and smooth finite-energy fields with bounded derivatives that satisfy the constraints. Unique among classical solutions whose particles stay in a bounded region on finite time intervals.",
     "proof_engine": "Forwards admissible data directly into the vendored OAI.RVM proof term."
   },
   "epistemic_audit": {
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.VlasovMaxwell.global_classical_relativistic_vlasov_maxwell",
-    "informal_claim": "A collisionless relativistic plasma that starts smooth and bounded in space and momentum stays smooth for ever, and its future is unique.",
+    "informal_claim": "A collisionless relativistic gas of one kind of charged particle that starts smooth and bounded in space and momentum stays smooth for ever, and its future is unique.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Packaging initial-datum restrictions inside an opaque Admissible predicate can silently restrict.",
     "difficulty_tier": "grad_research"

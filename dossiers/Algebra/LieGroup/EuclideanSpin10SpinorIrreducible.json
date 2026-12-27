@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel group-level irreducibility proof with zero sorrys, zero custom axioms, and kernel."
+    "audit_notes": "Fully proved at the level of the group, with no sorry and no custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact for finite-dimensional complex submodules invariant under the compact Euclidean.",
+      "validity_envelope": "Exact for complex subspaces invariant under the compact group Spin(10).",
       "where_idealization_breaks": [
         "In nature the symmetry, if it exists, is broken at a very high energy."
       ],

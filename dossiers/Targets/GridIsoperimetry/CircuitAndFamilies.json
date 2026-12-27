@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A short quantum circuit creates little entanglement: at most 2 D ln q for every edge of the border it crosses.",
-    "formal_envelope": "Starts from a product state on a grid of q-level sites and uses each edge at most D times.",
+    "formal_envelope": "Starts from a product state on a grid of q-level sites and uses each edge at most D times. Headline PP-0322 conditions on all remaining sites, so it bounds ordinary mutual information.",
     "proof_engine": "A gate can raise the entanglement across a cut only if it crosses the cut."
   },
   "epistemic_audit": {

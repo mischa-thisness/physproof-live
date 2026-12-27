@@ -43,12 +43,12 @@
     },
     "hypothesis_delta": "Replaces the long exact sequence of a fibration by two explicit pieces.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general background, not the simple connectedness of SU(n).",
       "physlib_physlean": "No PhysLean formalization of the simple connectedness of SU(n) is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of the simple connectedness of SU(n) is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of the simple connectedness of SU(n) is recorded here.",
-      "other_lean": "No other Lean formalization of the simple connectedness of SU(n) is recorded here."
+      "other_lean": "TauCeti, a dependency of this project, proves the simple connectedness of SU(n) for every finite index type (instSimplyConnectedSpaceSpecialUnitaryGroupComplex)."
     }
   },
   "empirical": {

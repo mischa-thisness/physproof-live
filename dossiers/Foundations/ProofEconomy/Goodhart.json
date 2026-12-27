@@ -17,7 +17,7 @@
     "proof_engine": "Compares where functions take their largest values."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -53,7 +53,7 @@
     },
     "hypothesis_delta": "Says exactly when a score is faithful to several goals.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Mathlib supplies the general background, not this form of Goodhart's law.",
       "physlib_physlean": "No PhysLean formalization of this form of Goodhart's law is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this form of Goodhart's law is recorded here.",

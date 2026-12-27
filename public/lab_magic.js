@@ -217,7 +217,7 @@ export const MAGIC_LEAN_CLAIMS = Object.freeze([
     badge: 'PP-0264 · CIC_0',
     module: 'PhysProof.Physics.Quantum.Contextuality.FarkasMagicCert',
     decl: 'farkas_convex_hull_impossibility_cic0 & farkas_magic_cic0_certificate',
-    summary: 'axioms = ∅. Integer-scaled rational Farkas separation, 1 qubit: truncated |T⟩ (577/1000), |H⟩ (707/1000), control |0⟩; Peres-Mermin XOR parity; 5 Peano #verify closures, among them RoM(|CS⟩) = 11/5 over 60 vertices in 15 dimensions.',
+    summary: 'axioms = ∅. Exact RoM from integer data: √2 for |H⟩, √3 for |T⟩, 11/5 for |CS⟩ over 60 vertices in 15 dimensions. Older separations at the rounded points |T⟩ (577/1000), |H⟩ (707/1000), control |0⟩. Separate: Peres-Mermin XOR parity, 5 Peano #verify closures.',
   }),
 ]);
 
@@ -1264,8 +1264,8 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const honestyList = el('ul', 'mg-list');
   for (const item of [
     'Open here: facet enumeration of STAB_n for general n; asymptotic distillation overhead thresholds.',
-    'Proved: RoM(|CS⟩) = 11/5 over all 60 vertices (Lean PP-0262 and CIC₀ closure magic_2q_cs_exact_rom); Hudson for one qutrit, pure states, d = 3 (PP-0263), RoM(|S⟩) = 3.',
-    'Open: odd d > 3; Hudson for n ≥ 2 qutrits; strong duality in CIC₀ for |CCZ⟩ over 1,080 vertices in 63 dimensions (its 27-vertex projected separation is checked, axioms = ∅).',
+    'Proved: RoM(|CS⟩) = 11/5 over all 60 vertices (Lean PP-0262 and CIC₀ closure magic_2q_cs_exact_rom); Hudson for one qutrit, pure states, d = 3 (PP-0263), RoM(|S⟩) = 3; one qudit of any odd prime dimension (PP-0277).',
+    'Not proved here: Hudson for composite odd d or for several qudits; strong duality in CIC₀ for |CCZ⟩ over 1,080 vertices in 63 dimensions (its 27-vertex projected separation is checked, axioms = ∅).',
     'Canvas and sliders are FP64 pictures. Proof authority: the Lean v4.37.0 kernel and the two Wasm checkers.',
   ]) {
     honestyList.appendChild(el('li', '', item));

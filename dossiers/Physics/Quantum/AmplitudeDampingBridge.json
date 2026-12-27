@@ -90,9 +90,9 @@
       "hypothesis_label": "Physical CPTP parameter square gamma, nu in [0, 1]",
       "formal_binder": "(hγ : γ ∈ Set.Icc (0 : ℝ) 1) (hν : ν ∈ Set.Icc (0 : ℝ))",
       "what_breaks_if_dropped": "Outside [0, 1] the formulas no longer describe a physical channel, because some probabilities become negative.",
-      "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.Quantum.AmplitudeDamping.holevo_additive",
-      "witness_module": "PhysProof.Physics.Quantum.AmplitudeDampingBridge"
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
     }
   ],
   "unification_pci": {
@@ -112,7 +112,7 @@
       "exact upstream Holevo-ad",
       "conjunction packaging of"
     ],
-    "anti_goodhart_lesson": "Defining channel capacity directly as the single-letter Holevo.",
+    "anti_goodhart_lesson": "Defining capacity as the one-use Holevo quantity would make the result trivial. Here capacity is the best rate that codes can achieve, and the equality is proved.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

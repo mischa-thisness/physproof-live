@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Fully proved from the one-dimensional equation for light rays."
+    "audit_notes": "Fully proved for the given barrier formula. The formula itself is not derived from the curved spacetime."
   },
   "literature": {
     "bib_keys": [

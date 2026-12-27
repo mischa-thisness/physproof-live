@@ -26,7 +26,8 @@
   "literature": {
     "bib_keys": [
       "Littrell1997",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Werner1988"
     ],
     "lineage": {
       "origin": {
@@ -61,52 +62,52 @@
         "validation_theorem": "PhysProof.cow_ep_sensitivity_scenario_inhabited",
         "theory_decl": "PhysProof.NeutronGravityPhase.speedCorrection",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
-        "citation_key": "doi:10.1103/physreva.56.1767"
+        "citation_key": "doi:10.1016/0378-4363(88)90141-6"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
         "validation_theorem": "PhysProof.cow_mass_ratio_envelope_matches_derived",
         "theory_decl": "PhysProof.NeutronGravityPhase.energyFraction",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
-        "citation_key": "doi:10.1103/physreva.56.1767"
+        "citation_key": "doi:10.1016/0378-4363(88)90141-6"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
         "validation_theorem": "PhysProof.cow_mass_ratio_mem_of_phase_model",
         "theory_decl": "PhysProof.NeutronGravityPhase.rectangularPhase_ratio_from_energy",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
-        "citation_key": "doi:10.1103/physreva.56.1767"
+        "citation_key": "doi:10.1016/0378-4363(88)90141-6"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
         "validation_theorem": "PhysProof.cow_mass_ratio_sensitivity_envelope",
         "theory_decl": "PhysProof.NeutronGravityPhase.mass_ratio_bounds_with_correction",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
-        "citation_key": "doi:10.1103/physreva.56.1767"
+        "citation_key": "doi:10.1016/0378-4363(88)90141-6"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
         "validation_theorem": "PhysProof.cow_ep_requires_negative_offset",
         "theory_decl": "PhysProof.NeutronGravityPhase.speedCorrection_bounds",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
-        "citation_key": "doi:10.1103/physreva.56.1767"
+        "citation_key": "doi:10.1016/0378-4363(88)90141-6"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
         "validation_theorem": "PhysProof.cow_s987_energy_fraction_and_benchmark_offset_matches_derived",
         "theory_decl": "PhysProof.NeutronGravityPhase.speedCorrection",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
-        "citation_key": "doi:10.1103/physreva.56.1767"
+        "citation_key": "doi:10.1016/0378-4363(88)90141-6"
       }
     ],
     "corpus_validation_links": [],
     "benchmarks": [
       {
         "experiment": "Gravity phase of neutrons, measured over predicted",
-        "bib_key": "Littrell1997",
-        "citation_key": "doi:10.1103/physreva.56.1767",
-        "year": 1997,
-        "method_apparatus": "A silicon neutron interferometer, tilted, with two wavelengths at once.",
+        "bib_key": "Werner1988",
+        "citation_key": "doi:10.1016/0378-4363(88)90141-6",
+        "year": 1988,
+        "method_apparatus": "A silicon neutron interferometer, tilted, with its bending measured by X-rays.",
         "measured_value": "0.992",
         "error_budget": {
           "stat_1sigma": "0.001",

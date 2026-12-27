@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "For every bounded operator A and polynomial or analytic f, the norm of f(A) is at most twice the largest value of |f| on the numerical range of A. The factor 2 is best possible.",
     "formal_envelope": "Quantifies over any complete complex inner product space H : Type u.",
-    "proof_engine": "Forwards the upstream OAI.CrouzeixHilbert theorem via exact and simp."
+    "proof_engine": "Applies the upstream theorem OAI.CrouzeixHilbert.hilbert directly."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -113,7 +113,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Bridge OAI.CrouzeixHilbert.Operator H directly to Mathlib ContinuousLinearMap (H ->L[C] H).",
+  "open_next_step": "State the scalar polynomial case ||p(A)|| <= 2 sup |p| on W(A) as a short corollary, without matrix coefficients.",
   "history": "Crouzeix made the conjecture in 2004. He proved it with 11.08 in 2007, and Crouzeix and Palencia reached 1 + sqrt 2 in 2017. Jin, then Lorist and Schwenninger, posted proofs with 2 in July and August 2026. The proof used here also covers matrix-valued functions.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of it is recorded in PhysProof. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [

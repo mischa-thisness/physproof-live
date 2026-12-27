@@ -21,12 +21,13 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Fully proved in this project. The two-step plan follows a separate Lean repository on the Bochner-Minlos theorem."
+    "audit_notes": "The concentration and projection steps are adapted from Michael R. Douglas's Lean repository mrdouglasny/bochner, and the Kolmogorov extension step from openai/math. This file joins them."
   },
   "literature": {
     "bib_keys": [
       "GelfandVilenkin1964",
-      "DouglasBochner2026"
+      "DouglasBochner2026",
+      "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
@@ -37,18 +38,18 @@
       "direct_formalized_source": {
         "bib_key": "DouglasBochner2026",
         "ref": "Bochner-Minlos in Lean",
-        "role": "A separate Lean project whose two-step plan is followed."
+        "role": "Supplies the Lean code adapted here for the concentration and projection steps."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Starts from consistent finite-dimensional laws, not from a positive-definite function.",
     "ecosystem_parity": {
-      "novelty_class": "independent_reformalization",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib supplies the general background, not Minlos' theorem.",
       "physlib_physlean": "No PhysLean formalization of Minlos' theorem is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of Minlos' theorem is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of Minlos' theorem is recorded here.",
-      "other_lean": "The Bochner-Minlos project cited here is a separate Lean development."
+      "other_lean": "Adapted in part from the Bochner-Minlos project cited here."
     }
   },
   "empirical": {

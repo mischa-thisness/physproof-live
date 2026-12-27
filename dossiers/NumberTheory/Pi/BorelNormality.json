@@ -14,10 +14,10 @@
   "summary": {
     "plain_thesis": "A number is normal if every string of digits turns up as often as pure chance would have it. That is the same as asking whether a dot that jumps around a circle visits every part equally.",
     "formal_envelope": "Holds for every base from 2 up and every real number. Also bounds how evenly the multiples of pi are spread, given a bound on how closely fractions can approach pi.",
-    "proof_engine": "Weyl's test with waves, applied to strings of digits."
+    "proof_engine": "Digit strings match small intervals, and any interval is squeezed between unions of them. Weyl's waves serve the other results."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
@@ -94,7 +94,7 @@
     {
       "hypothesis_label": "Nontrivial radix base b >= 2",
       "formal_binder": "(hb : 2 ≤ b)",
-      "what_breaks_if_dropped": "In base 1 there are no digits to count.",
+      "what_breaks_if_dropped": "Nothing false: normality is defined only from base 2 up, so in base 0 or 1 both sides simply fail.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

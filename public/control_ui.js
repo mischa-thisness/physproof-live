@@ -90,7 +90,7 @@ const CONTROL_PROOFS = [
     kind: 'NEG CTRL',
     fast: true,
     tag: 'PP-0148',
-    title: '1-LSB (-1/2048) Weight Tamper Rejected',
+    title: 'Output Bias -1 LSB (-1/2048) Rejected',
     decl: 'PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected',
     fullDecl: 'PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected',
     url: '/proof-neural_duffing_1lsb_tamper.ndjson.gz',
@@ -105,7 +105,7 @@ const CONTROL_PROOFS = [
     decl: 'PhysProof.NeuralControl.DuffingCert.duffing_passive_u0_rejected',
     fullDecl: 'PhysProof.NeuralControl.DuffingCert.duffing_passive_u0_rejected',
     url: '/proof-neural_duffing_passive_fail.ndjson.gz',
-    note: 'Removing the Q4.11 ReLU MLP fails Lyapunov decrease on exact same cell.',
+    note: 'With u = 0 the one-box interval check returns false on this cell. The bound is inconclusive: it does not show that V fails to decrease.',
   },
   {
     key: 'neural_duffing_whole_tree',
@@ -127,7 +127,7 @@ const CONTROL_PROOFS = [
     decl: 'PhysProof.Symplectic.KernelClosures.stormerVerlet_symplectic_kernel',
     fullDecl: 'PhysProof.Symplectic.stormerVerlet_contDiff_isSymplectic',
     url: '/proof-symplectic_stormer_verlet.ndjson.gz',
-    note: 'Kick-drift-kick preserves canonical 2-form ω (det = 1).',
+    note: 'Companion of PP-0030, checked here for 2x2 integer matrices only (linear force, one dimension): det = 1. Lean checks the general C² theorem.',
   },
   {
     key: 'symplectic_verlet_shadow',
@@ -136,9 +136,9 @@ const CONTROL_PROOFS = [
     tag: 'PP-0032',
     title: 'HO Modified (Shadow) Hamiltonian',
     decl: 'PhysProof.Symplectic.KernelClosures.verletHO_shadow_iterate_kernel',
-    fullDecl: 'PhysProof.Symplectic.verletHO_energy_bounded_all_time',
+    fullDecl: 'PhysProof.Symplectic.KernelClosures.verletHO_shadow_iterate_kernel',
     url: '/proof-symplectic_verlet_shadow.ndjson.gz',
-    note: 'Exact invariant H̃(q,p;h) for all k ∈ ℕ; bounds |H_k − H_0|.',
+    note: 'Integer companion: H̃(q,p;h) is unchanged for all k ∈ ℕ. The bound on |H_k − H_0| over ℝ is a separate theorem, not checked here.',
   },
   {
     key: 'symplectic_yoshida_3stage',
@@ -149,7 +149,7 @@ const CONTROL_PROOFS = [
     decl: 'PhysProof.Symplectic.KernelClosures.yoshida3Stage_symplectic_kernel',
     fullDecl: 'PhysProof.Symplectic.yoshida4_contDiff_isSymplectic',
     url: '/proof-symplectic_yoshida_3stage.ndjson.gz',
-    note: '3-stage symmetric Verlet composition preserves ω; O(h⁵) on HO.',
+    note: 'Companion of PP-0031, checked here for 2x2 integer matrices and any integer weights: det = 1. Yoshida’s own weights and the accuracy bound are not part of this check.',
   },
   {
     key: 'symplectic_cayley_midpoint',
@@ -167,11 +167,11 @@ const CONTROL_PROOFS = [
     kind: 'POSITIVE',
     fast: true,
     tag: 'PP-0033',
-    title: 'Discrete Noether Telescoping',
+    title: 'Discrete Noether: Cancellation Step',
     decl: 'PhysProof.Symplectic.KernelClosures.discrete_noether_telescoping_kernel',
     fullDecl: 'PhysProof.DiscreteMechanics.discrete_noether_telescoping',
     url: '/proof-symplectic_discrete_noether.ndjson.gz',
-    note: 'DEL + L_d symmetry enforces exact discrete momentum conservation.',
+    note: 'Integer step only: D₂(k) + D₁(k+1) = 0 and D₁(k) + D₂(k) = 0 keep D₂ constant. The full theorem over real spaces is checked by Lean, not here.',
   },
   {
     key: 'symplectic_ctrl_euler_blowup',
@@ -204,7 +204,7 @@ const CONTROL_PROOFS = [
     decl: 'PhysProof.Symplectic.KernelClosures.adaptive_step_breaks_symplectic_kernel',
     fullDecl: 'PhysProof.Symplectic.adaptiveStormerVerletHO_not_symplectic',
     url: '/proof-symplectic_ctrl_adaptive_h.ndjson.gz',
-    note: 'h(q)=½+½q² breaks canonical 2-form: det(DΦ) = 9/4 ≠ 1.',
+    note: 'Integer check of the scaled Jacobian at (1,1): det = 36/16 = 9/4 ≠ 1.',
   },
 ];
 
@@ -213,12 +213,12 @@ const SCOPE_LEDGER = [
   { id: 'PP-0145', grade: 'PURE', claim: 'Dissipative ZOH → Verlet', scope: 'Exact identity at γ=1, u≡0 linking Track 5B map to Track 5A Störmer–Verlet (respects Liouville: det=γ²<1).' },
   { id: 'PP-0148–9', grade: 'NEG CTRL', claim: '1-LSB Tamper & Passive u=0', scope: 'Kernel-proved rejection of −1/2048 bias tamper & u≡0 on tightest cell.' },
   { id: 'PP-0030', grade: 'WHOLE', claim: 'Störmer–Verlet Symplecticity', scope: 'General C² separable H = T(p)+V(q) over complete real IPS (Fin n → ℝ).' },
-  { id: 'PP-0031', grade: 'CLAUSES', claim: 'Yoshida 4th Composition', scope: 'General C² symplecticity proved; O(h⁵) one-step accuracy proved on HO.' },
+  { id: 'PP-0031', grade: 'CLAUSES', claim: 'Yoshida 4th Composition', scope: 'General C² symplecticity proved; O(h⁵) one-step accuracy on HO is a separate theorem.' },
   { id: 'PP-0032', grade: 'WHOLE', claim: 'HO Shadow Hamiltonian Bound', scope: 'Exact H̃_HO invariant for |hω|<2; no Gevrey BEA or nonlinear exact H overclaim.' },
-  { id: 'PP-0033', grade: 'WHOLE', claim: 'Multi-DOF Discrete Noether', scope: 'Exact telescoping p_d conservation + ℝⁿ translation & SO(2) angular momentum.' },
+  { id: 'PP-0033', grade: 'CLAUSES', claim: 'Multi-DOF Discrete Noether', scope: 'Flat Q (inner product space), one-parameter symmetries: exact p_d conservation + ℝⁿ translation & SO(2) angular momentum. Curved Q not covered.' },
   { id: 'PP-0142–4', grade: 'NEG CTRL', claim: 'Euler / RK4 / Adaptive-h', scope: 'Kernel-proved blowup, non-symplecticity (569/576), and det=9/4 counterexample.' },
-  { id: 'VM-PCBM', grade: 'WHOLE', claim: '4D CartPole .pcbm ZOH (#104)', scope: 'UPSTREAMED TO PHYSPROOF & R2 (#104, {cartpoleTime}): {cartpole} exact Aff4 leaves (4->8->1 Q4.11 MLP, 1-LSB & u=0 rejected) lowered to 242-insn (1,106 B) zero-OS RV64IM .pcbm (256/256 bit-exact).' },
-  { id: 'PP-0036+', grade: 'PURE', claim: '6D Quadrotor · Symplectic · 2-Qubit', scope: 'SHIPPED ON U2 L4 (1.13 CU): {phase2} exact integer AffN leaves across 6D Quadrotor ({quadrotorRho}), 4D Symplectic Verlet ({symplecticRho}) & 2-Qubit Lindblad ({lindbladRho}) -> 6 dual-ISA RV64IM/AArch64 .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems.' },
+  { id: 'VM-PCBM', grade: 'SPECIAL CASE', claim: '4D CartPole .pcbm ZOH (#104)', scope: 'UPSTREAMED TO PHYSPROOF & R2 (#104, {cartpoleTime}): 3 of {cartpole} stored Aff4 boxes replayed in the kernel, leaf counts, 1-LSB & u=0 rejected; 4->8->1 Q4.11 MLP lowered to 242-insn (1,106 B) zero-OS RV64IM .pcbm (256/256 bit-exact).' },
+  { id: 'PP-0036+', grade: 'PURE', claim: '6D Quadrotor · Symplectic · 2-Qubit', scope: 'SHIPPED ON U2 L4 (1.13 CU): {phase2} stored integer AffN boxes, three per system replayed in the kernel, across 6D Quadrotor ({quadrotorRho}), 4D Symplectic Verlet ({symplecticRho}) & 2-Qubit Lindblad ({lindbladRho}) -> 6 dual-ISA RV64IM/AArch64 .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems.' },
 ];
 
 const Q_SCALE = 1048576;
@@ -570,7 +570,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       meta.type = 'button';
       meta.className = 'ctrl-proof-meta ctrl-proof-src-btn';
       meta.dataset.leanDecl = item.decl;
-      meta.textContent = item.fullDecl.replace(/^PhysProof\./, '');
+      meta.textContent = item.decl.replace(/^PhysProof\./, '');
       const modPath = item.decl.split('.').slice(0, -1).join('.');
       meta.addEventListener('click', () => {
         if (onOpenSource) onOpenSource(modPath);
@@ -586,7 +586,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const showTexts = () => {
         badge.textContent = `${item.tag} · ${fill(item.kind)}`;
         title.textContent = fill(item.title);
-        note.textContent = fill(item.note);
+        const companion = item.decl === item.fullDecl ? '' : ` VERIFY checks this companion, not ${item.fullDecl.split('.').pop()}.`;
+        note.textContent = fill(item.note) + companion;
         if (!item.fast && btn.textContent.startsWith('VERIFY')) btn.textContent = fill('VERIFY ALL {cells}');
       };
       showTexts();
@@ -664,7 +665,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
     mlpGridEl.replaceChildren(...boxes);
     mlpNoteEl.textContent =
-      fill('Every leaf across 2D Duffing ({cells}), 4D CartPole ({cartpole} · Wasm #104), 6D Planar Quadrotor ({quadrotor}), 4D Symplectic Verlet ({symplectic}) & 2-Qubit Lindblad ({lindblad}) is discharged via exact integer Q4.11 CROWN arithmetic (0 float trust) and lowered to dual-ISA RV64IM/AArch64 Verified Metal .pcbm.');
+      fill('All {cells} cells of 2D Duffing are checked in the kernel with exact integer Q4.11 CROWN arithmetic (0 float trust). For 4D CartPole ({cartpole} boxes · Wasm #104), 6D Planar Quadrotor ({quadrotor}), 4D Symplectic Verlet ({symplectic}) & 2-Qubit Lindblad ({lindblad}) the kernel proof checks three sample boxes each; that every box passes is not part of it. The controllers are lowered to dual-ISA RV64IM/AArch64 Verified Metal .pcbm.');
   }
 
   /** Every number of the certificate file that the canvas doesn't draw. */

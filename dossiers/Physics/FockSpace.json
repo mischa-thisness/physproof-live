@@ -24,7 +24,7 @@
       "PhysProof.BoseFockSpace.DomainEscaper.esc_creComp_not_memℓp",
       "PhysProof.BoseFockSpace.DomainEscaper.segalFn_not_additive"
     ],
-    "audit_notes": "Fully proved. Creation returns 0 on a state whose image would have infinite length, so check the domain."
+    "audit_notes": "Fully proved. Creation returns 0 on a state whose image would have infinite length, so check the domain. VIP-2 is entered as an upper limit with the value 0 chosen by convention, so equality with that value is not a measured agreement."
   },
   "literature": {
     "bib_keys": [

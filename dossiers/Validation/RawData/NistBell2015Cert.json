@@ -17,11 +17,12 @@
     "proof_engine": "Exact whole-number arithmetic on click tables that we summed from NIST's public data files."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.Validation.RawData.NistBell2015Cert.nat_not_mem_four"
+      "PhysProof.Validation.RawData.NistBell2015Cert.nist_negControl_lhv_biased_100M_certificate",
+      "PhysProof.Validation.RawData.NistBell2015Cert.negControl_bell16_biased_overBet_rejected"
     ],
     "audit_notes": "Works from count tables of the runs. The time-tagged raw streams were summed outside Lean, over all 16 pulse slots of a round. The paper keeps at most 7, because in the last slots a light signal could have linked the two sides. So these counts leave the locality loophole open."
   },

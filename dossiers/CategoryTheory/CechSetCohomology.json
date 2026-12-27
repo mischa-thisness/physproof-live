@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Local pieces that agree wherever they overlap can be glued into one whole, over any finite list of vertices.",
-    "formal_envelope": "Also gives the smallest obstructions: a hollow triangle and a hollow tetrahedron.",
+    "formal_envelope": "Also gives two small obstructions: a hollow triangle and a hollow tetrahedron.",
     "proof_engine": "Picks the value at each vertex from any piece that covers it."
   },
   "epistemic_audit": {
@@ -30,7 +30,7 @@
       "PhysProof.CategoryTheory.CechSet.TriangleWitness.gW_not_isOneCoboundary",
       "PhysProof.CategoryTheory.CechSet.TriangleWitness.no_common_abc"
     ],
-    "audit_notes": "Pure discrete set and group-cochain cohomology over imp : V -> V."
+    "audit_notes": "Pure discrete set and group-cochain cohomology over a relation imp on V. The general H^2 predicate is a true H^2 only for commutative groups; the tetrahedron witness takes just two values, 1 and a swap."
   },
   "literature": {
     "bib_keys": [
@@ -53,7 +53,7 @@
     "hypothesis_delta": "Replaces topological open covers with reflexive-transitive down-sets (ReflTransGen imp) and uses Inhabited.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib has general sheaves and sheaf cohomology.",
+      "mathlib4": "Mathlib has general sheaves and sheaf cohomology, and glues functions that agree on overlaps (Set.iUnionLift).",
       "physlib_physlean": "No PhysLean formalization of these finite obstructions is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of these finite obstructions is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of these finite obstructions is recorded here.",
@@ -84,7 +84,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The Penrose triangle looks right at every corner and impossible as a whole. Cech cohomology measures exactly that: pieces that agree in pairs and still cannot be put together. The file proves that gluing works when nothing stands in the way, and then builds the smallest obstructions.",
+    "physical_picture": "The Penrose triangle looks right at every corner and impossible as a whole. Cech cohomology measures exactly that: pieces that agree in pairs and still cannot be put together. The file proves that gluing works when nothing stands in the way, and then builds two small obstructions.",
     "paper_vs_kernel_trap": "In `gluingProperty_holds` pieces are plain functions, and for them agreement in pairs is enough. The triangle uses labels in a group instead, and there agreement in pairs is not enough.",
     "key_equation_ascii": "hollow triangle:  g_12 g_23 g_31 != 1  means no global choice exists",
     "glossary_anchors": [
@@ -96,7 +96,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Pairwise overlap agreement of local down-set assignment",
-      "formal_binder": "(h : GluesTo imp M fam c)",
+      "formal_binder": "(hcomp : IsCompatible imp M fam)",
       "what_breaks_if_dropped": "If two pieces disagree on a shared vertex, no single function fits both pieces.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CategoryTheory.CechSet.PairWitness.phantomFamily_not_gluable",

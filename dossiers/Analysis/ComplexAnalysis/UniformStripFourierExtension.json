@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "If a periodic function of four variables extends to a strip in each variable separately, with one common bound, then it extends to a region in all four together.",
-    "formal_envelope": "The strips have half-width sigma > 0; the common region is smaller.",
+    "formal_envelope": "The strips have half-width sigma > 0; the common region is |Im z_i| < sigma/8 in all four variables.",
     "proof_engine": "Shifts the path of integration, which makes high frequencies small, and sums the series."
   },
   "epistemic_audit": {

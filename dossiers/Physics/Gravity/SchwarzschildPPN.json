@@ -201,8 +201,8 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law",
-    "informal_claim": "For every nonzero mass in units with G = c = 1, the surface gravity divided by 8 pi, times the change of area with mass, equals 1.",
+    "headline_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.ppn_coefficients_unique",
+    "informal_claim": "If the isotropic Schwarzschild functions of u = M/rho match the PPN expansion with errors o(u^2) and o(u) as u goes to 0 from above, then beta = 1 and gamma = 1.",
     "key_tactic_idioms": [
       "have",
       "rw"

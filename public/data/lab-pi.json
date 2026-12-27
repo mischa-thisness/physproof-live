@@ -270,7 +270,7 @@
             "PP-0171",
             "PP-0172"
           ],
-          "plain_english": "Merged CC0-1.0 bridge over vendored Apache-2.0 vendor/openai-pi-exponent/ (869 files, 0 sorries, 0 axioms) delivering unconditional μ(π) = 2 (PP-0170), Flint–Hills convergence Σ 1/(n³ sin² n) < ∞ (PP-0171), optimal O(N^(-1+ε)) discrepancy decay for {n·π}, linear O(n) Table-Maker's Dilemma carry-lookahead, and unconditional totalBaseDigit for π.",
+          "plain_english": "Merged CC0-1.0 bridge over vendored Apache-2.0 vendor/openai-pi-exponent/ (869 files, 0 sorries, 0 axioms) delivering unconditional μ(π) = 2 (PP-0170), Flint–Hills convergence Σ 1/(n³ sin² n) < ∞ (PP-0172), a near-optimal O(N^(-1+ε)) upper bound on the discrepancy of {n·π} (PP-0171), linear O(n) Table-Maker's Dilemma carry-lookahead, and unconditional totalBaseDigit for π.",
           "axioms": [
             "propext",
             "Classical.choice",

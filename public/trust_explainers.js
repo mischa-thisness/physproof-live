@@ -538,7 +538,7 @@ const KEY_TIPS = new Map([
     'TIER-B PIN',
     'pure',
     'Neural controller stability for the nonlinear Duffing oscillator (PP-0034) is verified across this many exact rational cells, exported into zero-Mathlib Lean 4 shards.',
-    'Proves mathematically that a trained neural controller stabilizes a chaotic nonlinear oscillator in every one of these regions—no simulation guesswork.'
+    'Proves that a trained neural controller brings a stepped model of a nonlinear spring close to rest from every start in the certified region, with no simulation guesswork.'
   )],
   ['core_runtime', tip(
     'Zero-Dependency Python Stdlib Core',

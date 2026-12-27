@@ -12,12 +12,12 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Under perfect secrecy the key needs a code at least as long as the message entropy.",
+    "plain_thesis": "If a one-time pad has perfect secrecy, any code for its key is on average at least as long as the message entropy.",
     "formal_envelope": "Covers XOR of n-bit words and all Kraft codes.",
     "proof_engine": "Proves joint-to-product factorization."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -72,13 +72,13 @@
   "bridge": {
     "tier": "B3",
     "status": "verified",
-    "target_layer": "silicon",
-    "target_symbol": "PhysProofSoC.LandauerTile",
-    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "target_layer": "isa",
+    "target_symbol": "PhysProofISA.ItsCrypto",
+    "rationale": "The theorems use the Lean definitions otpEncrypt and wcMac of PhysProofISA.ItsCrypto. A separate theorem, PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61, ties the one-block message tag to the Lean model of the circuit. No circuit theorem for the one-time pad is claimed here.",
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The one-time pad is the best-known cipher with perfect secrecy, and this is the price every such cipher pays: the key must be at least as long as what the message can say. No cleverness gets around it.",
+    "physical_picture": "The one-time pad is the best-known cipher with perfect secrecy, and this is its price: on average, a code for the key is at least as long as the entropy of the message. Shannon showed that every cipher with perfect secrecy pays in key; here it is proved for XOR.",
     "paper_vs_kernel_trap": "The bound assumes perfect secrecy, zero information leaked. Everyday ciphers give up exactly that: they use short keys and are safe only against limited computing power. `otp_key_min_expected_length` also needs a uniform key.",
     "key_equation_ascii": "I(M; M xor K) = 0  implies  H(M) <= E[code length of K]",
     "glossary_anchors": [

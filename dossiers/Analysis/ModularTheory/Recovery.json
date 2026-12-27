@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Every state of a quantum system carries its own clock, the modular flow. If a sequence of nearly stationary vectors still responds to an operator on average, the theorem finds bounded elements of the algebra itself that do the same job. You recover honest observables from limiting behaviour.",
+    "physical_picture": "Every state of a quantum system carries its own clock, the modular flow. If a sequence of nearly stationary vectors still responds to an operator on average, the theorem finds, along a subsequence, uniformly bounded elements of the algebra whose vectors have nearly the same frequency and still give a response. You recover honest observables from limiting behaviour.",
     "paper_vs_kernel_trap": "Cutting an operator off to keep it bounded spoils its frequency band. The proof has to smooth it again with `bandFilter`, which widens the band slightly.",
-    "key_equation_ascii": "nearly stationary vectors h_n with T-response > 0   =>   bounded v_n in M with the same frequency and response",
+    "key_equation_ascii": "h_n in band s +- delta_n, mean T-response > 0   =>   on a subsequence, bounded v_j in M, v_j xi in band s +- 4 delta_(n_j), ||T v_j xi|| >= eta > 0",
     "glossary_anchors": [
       "classical-choice",
       "mathlib4",
@@ -112,7 +112,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "bounded_recovery",
-    "informal_claim": "Under the stated condition, a sequence of narrow-band unit vectors with positive average response can be replaced by a uniformly bounded sequence from the algebra.",
+    "informal_claim": "Under the stated condition, a sequence of narrow-band unit vectors with positive average response can be replaced, along a subsequence, by a uniformly bounded sequence from the algebra that has slightly wider bands and a response bounded below.",
     "key_tactic_idioms": [
       "four-phase polarization ",
       "narrow-band fourth-momen",

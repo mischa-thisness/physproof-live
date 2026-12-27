@@ -13,11 +13,11 @@
   },
   "summary": {
     "plain_thesis": "Hashing still yields a secret key when the eavesdropper holds a quantum memory correlated with the data, and the theorem bounds how far that key is from perfect.",
-    "formal_envelope": "Proves Theorem 8 of Dupuis (2023) in finite dimension, adds an authentication tag, and treats many independent copies.",
+    "formal_envelope": "Proves Theorem 8 of Dupuis (2023) in finite dimension, adds a small assumed error term for a forged tag, and treats many independent copies.",
     "proof_engine": "Bounds operator norms by interpolation between two easy cases."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "None in the core theorem: the paper also assumes finite dimension, alpha above 1 and at most 2, and an exactly two-universal hash. The headline fixes a classical raw key and a uniform seed, and adds the tag.",
+    "hypothesis_delta": "None in the core theorem: it takes finite dimension, alpha above 1 and at most 2, and a lambda-randomizing family of channels, or of hash functions when the raw key is classical. An exactly two-universal hash gives lambda = 1. The headline uses such a hash, a classical raw key and a uniform seed, and adds a forgery term whose form is assumed, not derived from a protocol.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this bound against quantum memories.",
@@ -91,7 +91,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Exact two-universality of the compression hash family",
-      "formal_binder": "(hHash : IsExactTwoUniversal h)",
+      "formal_binder": "(hu : IsExactTwoUniversal (uniformPMF K) h)",
       "what_breaks_if_dropped": "A constant hash gives the same key every time and is as far from uniform as possible.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.constHash_breaks_cq_pa_security",
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.QuantumCrypto.authenticated_cq_renyi_pa_composable_security",
-    "informal_claim": "For alpha between 1 and 2 and an exactly two-universal hash, the authenticated key is close to uniform and independent of a quantum eavesdropper, with the stated bound.",
+    "informal_claim": "For alpha between 1 and 2 and an exactly two-universal hash, the hashed key, mixed with an arbitrary state of weight 1/(2^61 - 1) for a forged tag, is close to uniform and independent of a quantum eavesdropper, with the stated bound.",
     "key_tactic_idioms": [
       "Phragmen-Lindelof Hadama",
       "SVD Schatten-1 to Schatt",

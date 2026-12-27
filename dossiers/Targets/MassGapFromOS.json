@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Checks the Osterwalder-Schrader axioms on a toy Yang-Mills theory without correlations.",
-    "formal_envelope": "The measure is zero, and so is every Schwinger function of one or more points.",
+    "formal_envelope": "In the toy theory the measure is zero, and so is every Schwinger function of one or more points. The reconstruction theorem is for one scalar field with a non-zero connected two-point function, and rests on an axiom.",
     "proof_engine": "With all correlations equal to 0, each axiom becomes simple arithmetic."
   },
   "epistemic_audit": {
@@ -26,6 +26,7 @@
   "literature": {
     "bib_keys": [
       "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975",
       "PhysProof2026"
     ],
     "lineage": {
@@ -39,7 +40,13 @@
         "ref": "PhysProof/Targets/MassGapFromOS.lean",
         "role": "The toy theory and its mass gap."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "OsterwalderSchrader1975",
+          "ref": "Commun. Math. Phys. 42 (1975)",
+          "role": "Adds the growth condition used by the reconstruction theorem of this module."
+        }
+      ]
     },
     "hypothesis_delta": "Takes zero correlations in place of a path integral.",
     "ecosystem_parity": {

@@ -1730,13 +1730,13 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         btn: 'OPEN',
       },
       {
-        tab: 'crypto', badge: 'LAB 3 · PP-0028 · ITS',
+        tab: 'crypto', badge: 'LAB 3 · PP-0136 · ITS',
         title: 'Wegman-Carter ITS MAC61 over F_{2^61-1}',
         desc: 'Unconditional information-theoretic forgery bound eps <= 1/(2^61-1) proved P=NP-invariant in both Lean 4 and PhysProof-SoC RTL.',
         btn: 'OPEN',
       },
       {
-        tab: 'spectral', badge: 'LAB 4 · PP-0016 / PP-0032',
+        tab: 'spectral', badge: 'LAB 4 · PP-0032',
         title: 'Symplectic Shadow & Spectral Gap',
         desc: 'Exact Störmer-Verlet modified shadow Hamiltonian stability (h < 2) vs explicit Euler blowup, paired with Hastings exponential correlation length.',
         btn: 'OPEN',

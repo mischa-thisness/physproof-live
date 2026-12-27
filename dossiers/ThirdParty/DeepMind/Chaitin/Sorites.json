@@ -38,7 +38,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Godel1931",
-        "ref": "Monatsh. Math. Phys. 38 (1931)",
+        "ref": "Monatsh. Math. Phys. 38 (1931), Theorem XI",
         "role": "Second incompleteness theorem; this proof route is due to Kritchman and Raz (2010)"
       },
       "direct_formalized_source": {

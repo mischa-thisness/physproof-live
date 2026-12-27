@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Shows when zoom symmetry extends to full conformal symmetry in four dimensions: when the trace of the stress tensor is a double divergence.",
-    "formal_envelope": "Treats classical stress tensors and writes out the 15 generators of the conformal algebra as 6 x 6 matrices.",
+    "formal_envelope": "Classical only. The divergence and improvement identities are algebra on the values of the stress tensor and its derivatives at one point. The 15 generators of the conformal algebra are written out as 6 x 6 matrices.",
     "proof_engine": "Differentiates the currents along each axis and checks the matrix brackets."
   },
   "epistemic_audit": {
@@ -87,8 +87,8 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Directional differentiability and double-divergence exa",
-      "formal_binder": "(hT : ∀ ν : Fin 4, HasDerivAt (fun s : ℝ => T (coordShi)))",
+      "hypothesis_label": "Trace is a double divergence (PP-0231)",
+      "formal_binder": "virial_trace : base.trace = ∑ α, ∑ β, minkowskiEta α * minkowskiEta β * d2L α β α β",
       "what_breaks_if_dropped": "If the trace is a divergence but not a double divergence, the improvement fails and only the zoom symmetry is left.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

@@ -90,9 +90,9 @@
       "hypothesis_label": "Finite mean photon-number energy constraint",
       "formal_binder": "(hA : FiniteEnergy ρA) (hB : FiniteEnergy ρB)",
       "what_breaks_if_dropped": "The inequality itself does not need finite energy (Li 2026, arXiv:2612.28990). The Lean version needs some such limit, because its entropy must be a finite number.",
-      "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.Quantum.PhotonNumber.epni_entropy_closed",
-      "witness_module": "PhysProof.Physics.Quantum.PhotonNumberBridge"
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
     }
   ],
   "unification_pci": {

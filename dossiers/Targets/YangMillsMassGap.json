@@ -97,7 +97,7 @@
   },
   "pedagogy": {
     "physical_picture": "Mass gap: every excitation has at least a fixed positive energy.",
-    "paper_vs_kernel_trap": "`yang_mills_existence_and_mass_gap_unconditional` rests on one axiom, which assumes the open problem. `exists_gapped_wightmanTheory_yangMillsFieldContent` does not need it, but its theory is a free scalar field in four dimensions, copied to every index.",
+    "paper_vs_kernel_trap": "`yang_mills_existence_and_mass_gap_of_axiom` rests on one axiom, which assumes the open problem. `exists_gapped_wightmanTheory_yangMillsFieldContent` does not need it, but its theory is a free scalar field in four dimensions, copied to every index.",
     "key_equation_ascii": "spec(H) subset {0} union [Delta, inf)",
     "glossary_anchors": [
       "headline-scope-ledger"

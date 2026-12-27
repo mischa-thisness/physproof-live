@@ -13,17 +13,18 @@
   },
   "summary": {
     "plain_thesis": "Shows with whole numbers alone that certain quadratic forms are never negative, by writing them as sums of squares.",
-    "formal_envelope": "Includes 3 x 3 and 4 x 4 examples that pass and three that must fail.",
-    "proof_engine": "Recomputes determinants without fractions, by Bareiss's method."
+    "formal_envelope": "The general part holds for integer matrices of any size. A determinant test accepts two of the 3 x 3 and 4 x 4 examples and rejects the other four.",
+    "proof_engine": "Rewrites the form as a sum of squares; the two positive definite examples use an integer left inverse. Bareiss's fraction-free determinant test is run only on the examples."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.Analysis.Operator.IntegerGramPSDCert.int_not_nonneg_of_lt_zero"
+      "PhysProof.Analysis.Operator.IntegerGramPSDCert.indef3x3_negative_control",
+      "PhysProof.Analysis.Operator.IntegerGramPSDCert.indef4x4_negative_control"
     ],
-    "audit_notes": "The stored headline name is a small helper; the main statement is `integer_gram_psd_cic0_certificate`."
+    "audit_notes": "That passing the determinant test implies positive definiteness is not proved here; the test is only evaluated on examples."
   },
   "literature": {
     "bib_keys": [
@@ -84,8 +85,8 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Finite integer weight vector w",
-      "formal_binder": "(w : Fin n -> Int)",
+      "hypothesis_label": "Integer entries of the matrix G",
+      "formal_binder": "(G : IntMat m n)",
       "what_breaks_if_dropped": "With rounded numbers a small negative value can be lost.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -103,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Analysis.Operator.IntegerGramPSDCert.fin_exists_ne_zero_or_forall_eq_zero",
+    "headline_decl": "PhysProof.Analysis.Operator.IntegerGramPSDCert.integer_gram_psd_cic0_certificate",
     "informal_claim": "Any quadratic form given as a sum of squares of whole-number linear forms is nonnegative, and the listed examples pass or fail as claimed.",
     "key_tactic_idioms": [
       "pure-kernel replay"

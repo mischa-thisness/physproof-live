@@ -44,7 +44,7 @@
     "hypothesis_delta": "Strengthens classical existential Diophantine universality (exists w, P(x,w) = 0).",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "Mathlib Archive proves classical existential.",
+      "mathlib4": "Mathlib proves that the power function is Diophantine (Dioph.pow_dioph), not that every recursively enumerable set is.",
       "physlib_physlean": "No Diophantine or computability formalizations.",
       "coq_rocq": "Larchey-Wendling and Forster formalized DPRM.",
       "isabelle_afp": "AFP DPRM_Theorem formalizes classical existential.",
