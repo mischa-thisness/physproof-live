@@ -31,6 +31,6 @@ test('every test file is in exactly one of the test commands', () => {
 
 test('the verify job passes only if every part has passed', () => {
   const job = CI.split('\n  verify:\n')[1].split(/\n {2}\S/)[0];
-  assert.match(job, /^ {4}needs: verify-part\n {4}if: always\(\) && /m);
+  assert.match(job, /^ {4}needs: verify-part\n {4}if: \$\{\{ !cancelled\(\) && /m);
   assert.match(job, /RESULT: \$\{\{ needs\.verify-part\.result \}\}[^]*\[ "\$RESULT" = success \]/);
 });
