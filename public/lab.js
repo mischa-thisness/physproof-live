@@ -606,6 +606,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Finite recurrence vs infinite shift & [1,1,1] diagonal delays', 'INTERACTIVE LAB',
       'Explore Dirichlet phase-torus recurrence vs the c₀₀(ℤ) bilateral shift, and compare Bisio-D’Ariano-Perinotti composite-photon pair (2 ω_Weyl(k/2)) vs our cos kx cos ky cos kz comparison formula along [1,1,1] (assuming grid scale = E_Pl; linear asymmetry vanishes on coordinate planes, ~73% of sky directions pass LHAASO). Browser f64 arithmetic; no Lean proof covers this Wasm core.',
       'Watch a finite quantum system always return while an infinite shift escapes forever, then compare two grid formulas along the cube diagonal against gamma-ray burst limits (~73% of sky directions pass, so this does not exclude a 3D grid).'] },
+  { key: 'bits', core: false, label: '18 WHOLE BITS · S = N ln 2', badge: 'OLD IDEA, TESTED BY US, IN TROUBLE', title: 'Black Holes That Take In Whole Bits, Against GW250114',
+    tip: ['Does a black hole store whole bits?', 'OLD IDEA, TESTED BY US, IN TROUBLE',
+      'S = A/4 = N ln 2 (Bekenstein 1974, Mukhanov 1986) gives evenly spaced lines, which equal an echo of strength exp(−πΓ/Δ). For GW250114: 60% after 90 ms, against a limit of 5.9% from a preprint. The echo calculation is ours, nobody outside the project has checked it, and no Lean proof covers it.',
+      'If a black hole can only hold a whole number of yes-or-no answers, it should throw part of a wave back, like an echo. One loud merger showed no such echo. That is trouble for the idea, but not the end: a newborn black hole may blur it.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
