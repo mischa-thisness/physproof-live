@@ -355,7 +355,7 @@ function groupDocsForDisplay(docs, panelKey, mode) {
   const bucketOrder = ['latest', 'week', 'dec', 'earlier', 'living'];
   const buckets = new Map();
   for (const d of ordered) {
-    const b = getRecencyBucket(d.date, LATEST_DOC_DATE, d.living);
+    const b = getRecencyBucket(d.date, undefined, d.living);
     if (!buckets.has(b.key)) buckets.set(b.key, { key: b.key, label: b.label, desc: b.desc, icon: b.key === 'living' ? 'trust' : 'clock', tone: b.key === 'latest' ? 'is-research' : b.key === 'living' ? 'is-trust' : '', items: [] });
     buckets.get(b.key).items.push(d);
   }
@@ -399,10 +399,10 @@ function buildDocCard(doc, compact, onOpenDoc) {
   dateTxt.textContent = doc.living ? `Rev ${formatDocDate(doc.date)}` : formatDocDate(doc.date);
 
   const relTxt = document.createElement('span');
-  const relLabel = doc.living ? 'Living' : formatRelativeRecency(doc.date, LATEST_DOC_DATE);
+  const relLabel = doc.living ? 'Living' : formatRelativeRecency(doc.date);
   relTxt.className = doc.living
     ? 'docs-recency is-living'
-    : relLabel === 'Latest' || relLabel === '1d ago' || relLabel === '2d ago'
+    : relLabel === 'Today' || relLabel === '1d ago' || relLabel === '2d ago'
       ? 'docs-recency is-fresh'
       : 'docs-recency';
   relTxt.textContent = relLabel;

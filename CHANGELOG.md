@@ -5,6 +5,17 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.83] - 2026-12-27
+
+### Changed
+- **Documents (`public/docs_data.js`, `public/docs_catalog.js`):** ages count from the reader's day, not from the newest document. "Today" replaces "Latest", which marked the newest document even when it was days old.
+- **Index (`public/index_toolbar.js`):** the caption of the MODULES widget is shorter and stays on one line on wide screens.
+
+### Fixed
+- **Descriptions of Modules (`scripts/extract_physproof.py`, `public/dossier_ui.js`, `public/data/`):** 184 modules have a description of more than 180 characters, which ended in the middle of a sentence. Now the limit is 240, as in PhysProof.
+- **List of Visits (`public/live_visits.js`):** a filter chosen while a request is failing asks once more.
+- **Check Before a Push (`scripts/presync_check.py`):** it stops at once when told to, also between two stages.
+
 ## [0.19.82] - 2026-12-26
 
 ### Added

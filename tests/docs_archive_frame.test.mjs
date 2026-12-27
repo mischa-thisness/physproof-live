@@ -15,6 +15,7 @@ import {
   formatDocDate,
   formatRelativeRecency,
   getRecencyBucket,
+  todayIso,
   searchDocsCatalog,
   sortDocs,
 } from '../public/docs_data.js';
@@ -74,10 +75,14 @@ test('Docs Archive: recency sorting, date formatting, buckets & multi-field sear
 
   assert.equal(formatDocDate('2026-12-20'), 'Dec 20, 2026');
   assert.equal(formatDocDate('2026-11-29'), 'Nov 29, 2026');
-  assert.equal(formatRelativeRecency('2026-12-20', '2026-12-20'), 'Latest');
+  assert.equal(todayIso(new Date(2027, 0, 5, 23, 59)), '2027-01-05');
+  assert.equal(formatRelativeRecency(todayIso()), 'Today');
+  assert.equal(formatRelativeRecency('2026-12-20', '2026-12-20'), 'Today');
   assert.equal(formatRelativeRecency('2026-12-19', '2026-12-20'), '1d ago');
   assert.equal(formatRelativeRecency('2026-12-15', '2026-12-20'), '5d ago');
   assert.equal(getRecencyBucket('2026-12-20', '2026-12-20', false).key, 'latest');
+  assert.equal(getRecencyBucket('2026-12-19', '2026-12-20', false).key, 'latest');
+  assert.equal(getRecencyBucket('2026-12-18', '2026-12-20', false).key, 'week');
   assert.equal(getRecencyBucket('2026-12-19', '2026-12-20', true).key, 'living');
   assert.equal(getRecencyBucket('2026-11-29', '2026-12-20', false).key, 'earlier');
 
