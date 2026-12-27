@@ -27,8 +27,9 @@
 .live-machines b.is-bad,.is-bad .lm-state{color:var(--ax)}
 .lm-head{display:flex;align-items:center;gap:var(--gap);width:100%;height:20px;padding:0;border:0;background:none;color:var(--ink-0);font:inherit;text-align:left;cursor:pointer}
 .lm-logo{flex:none;width:17px;height:10px}
-.lm-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lm-state{flex:none;color:var(--ink-2)}
+.lm-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lm-plus{flex:none;color:var(--ink-2)}
+.lm-state{flex:none;margin-left:auto;color:var(--ink-2)}
 .lm-clock{flex:none;color:var(--ink-0)}
 .lm-head .ev-mdl-logo{flex:none}
 .lm-tape{display:flex;gap:1px;height:6px;margin-top:2px;overflow:hidden}
@@ -110,7 +111,7 @@
 .ls-row:not(.has-figures) .ls-ref{grid-column:3 / 6}.ls-row:not(.has-figures) :is(.ls-built,.ls-wall){display:none}
 }
 @container stories (max-width:479px){.ls-cols{display:none}}
-@container stories (max-width:350px){.live-stories:not(.is-visits) > *{--ls-grid:5ch minmax(0,1fr) 6ch 7ch 18px}.live-stories:not(.is-visits) .ls-row .ls-ref{grid-row:2;grid-column:1 / -1}.live-stories:not(.is-visits) .ls-text{grid-row:3}.ls-row .ev-mdl-logo{grid-column:5}}
+@container stories (max-width:430px){.live-stories:not(.is-visits) > *{--ls-grid:5ch minmax(0,1fr) 6ch 7ch 18px}.live-stories:not(.is-visits) .ls-row .ls-ref{grid-row:2;grid-column:1 / -1}.live-stories:not(.is-visits) .ls-text{grid-row:3}.ls-row .ev-mdl-logo{grid-column:5}}
 
 /* RAW: the stored lines, without frames around their parts. The kind of a line keeps its column. */
 #live-pane .live-feed{padding:0}
@@ -137,7 +138,7 @@
 @container live (max-width:620px){.lm-file.is-two{height:36px}#live-pane .live-filters .fbtn{padding:0 8px}}
 @container live (max-width:365px){#live-pane .live-title{display:none}}
 @container live (max-width:345px){#live-pane .live-pane-toggle{gap:3px}#live-pane .lpt-led{display:none}}
-@container live (max-width:365px){.lm-name{flex:1 0 auto;max-width:60%}.lm-state{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@container live (max-width:365px){.lm-name{flex:0 0 auto;max-width:60%}.lm-name:has(+ .lm-plus){max-width:50%}.lm-state{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @container live (min-width:1100px){.lm-file.is-two{min-height:18px;-webkit-line-clamp:1}}
 @media (max-width:640px){#live-pane .live-streams:not([data-cols="1"]):has(> #live-col-main:not([hidden])){grid-template-rows:minmax(340px,1.6fr)}}
 @media (prefers-reduced-motion:reduce){#live-pane .is-streaming .lpt-led{animation:none}}

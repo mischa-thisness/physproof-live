@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "2b7096d603dba257f97b820f712b5c1090c7424de9889b6c52022fc63f9ec97b",
     "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
-    "empirical_links_sha256": "384c0fdd268521c114b503b348f23c54a09d06e38e7805d4c7a484d7f6040705"
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,11 +17,11 @@
     "proof_engine": "With all correlations equal to 0, each axiom becomes simple arithmetic."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "conditional_on",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No sorry. The reconstruction theorem is the one-field case of a custom axiom, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
+    "audit_notes": "No sorry and no custom axiom. The reconstruction theorem is the one-field case of the proved theorem for families, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
   },
   "literature": {
     "bib_keys": [
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Repeat this for the free scalar field, whose two-point function is not zero."
+  "open_next_step": "None planned."
 }

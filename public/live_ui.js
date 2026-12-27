@@ -5808,6 +5808,7 @@ export function createLiveUi(ctx) {
         isVisible: () => isRoomVisible(),
         statusOf: effectiveRunStatus,
         notesOf: (id) => lineNotes.get(id),
+        isAbove: (id) => room === 'main' && mainMachines.shows(id),
         getSnapshot: (id) => buildSnapshotsByRunId.get(id),
         loadRun: loadBuildRun,
         lookupModule: describeModule,
