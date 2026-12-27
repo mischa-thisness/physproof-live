@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "In two spacetime dimensions pure gauge fields lack transverse propagating modes, reducing partition functions.",
     "paper_vs_kernel_trap": "Paper derivations require Peter-Weyl character integration, whereas this module postulates explicit eigenvalues and proves partition.",
-    "key_equation_ascii": "Z_SU2(g) = sum_{j>=0} (2j+1)^2 exp(-g^2 j(j+1)/2);  Delta_SU2(g) > 0",
+    "key_equation_ascii": "Z_SO3(g, A) = sum_{j>=0} (2j+1)^2 exp(-g^2 j(j+1) A/2);  gap of SU(N) = g^2 (N^2-1)/(4N)",
     "glossary_anchors": [
       "lean4",
       "pp-pillars"

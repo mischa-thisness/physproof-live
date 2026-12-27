@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines local polymer interfaces and finite activity-sum bounds alongside unbridged re-exports of vendored DeepMind.",
-    "formal_envelope": "Proves Fin 2 Kotecky-Preiss witnesses, surrogate activity-sum and constant-distance bounds, KP margin.",
+    "formal_envelope": "Proves two-polymer examples of the Kotecky-Preiss condition, bounds on finite activity sums, and the KP margin.",
     "proof_engine": "Finite-sum inequalities via simp and apply plus Dobrushin-Sokal theorem specialization."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel without sorry, but local pressure sums |activity|, polymerDistance equals 1."
+    "audit_notes": "Pure kernel without sorry. The local quantity called pressure is the sum of |activity|, not a logarithm of a partition function."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Local theorems set pressure to sum |activity p| and polymerDistance to 1.",
+    "hypothesis_delta": "Local theorems set pressure to the sum of |activity p|. No distance between polymers is defined.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Uses Finset sums and Real.exp.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Cluster expansions model sparse excitations as damped polymers, represented locally by activity-sum surrogates alongside.",
-    "paper_vs_kernel_trap": "Textbook pressure uses log partition limits, whereas local pressure sums |activity p| and hardcodes polymerDistance.",
+    "paper_vs_kernel_trap": "Textbook pressure is a limit of logarithms of partition functions. Here `pressure` is a finite sum of |activity p|, so `pressure_le_card_mul_exp` bounds a sum and shows no decay of correlations.",
     "key_equation_ascii": "Z_Lambda = exp(sum_C phi_Ursell(C) * prod_{p in C} activity(p))",
     "glossary_anchors": [
       "assert-pure-kernel",

@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorry across sixteen assert_no_sorry checks, but LieGroupRepIsSmooth is universally."
+    "audit_notes": "No sorry. LieGroupRepIsSmooth is proved: every continuous realization by invertible matrices is smooth. It does not say that such a realization exists."
   },
   "literature": {
     "bib_keys": [
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "fundamentalRepSU genuinely models SU(3) color vectors, while gluonRep inherits trivial adjointRep.",
-    "paper_vs_kernel_trap": "LieGroupRepIsSmooth holds via pre-assumed smooth ρGL, and adjointRep maps elements to identity.",
+    "physical_picture": "`quarkColorRep` lets SU(3) act on the three colors of a quark. `gluonRep` lets it act by conjugation on the eight-dimensional space of traceless 3 x 3 matrices.",
+    "paper_vs_kernel_trap": "The space for gluons is that of all traceless complex matrices, the complex form of the Lie algebra. That this representation is irreducible is not proved here.",
     "key_equation_ascii": "IsIrreducible(rho) /\\ (forall g, f o rho(g) = rho(g) o f) => exists c : C, f = c * id",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -113,9 +113,9 @@
       "rw",
       "ext"
     ],
-    "anti_goodhart_lesson": "Flag LieGroupRepIsSmooth.placeholder and identity adjointRep explicitly.",
+    "anti_goodhart_lesson": "Sending every element to the identity satisfies all laws of a representation. `gluonRep_nontrivial` shows that the gluon one is different.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Replace LieGroupRepIsSmooth.placeholder with genuine ChartedSpace manifold differentiability."
+  "open_next_step": "Prove that the adjoint representation of SU(n) is irreducible."
 }
