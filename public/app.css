@@ -1187,6 +1187,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 @media (max-width:1580px){.bt-desc{display:none}}
 @media (max-width:1480px){.ftr-k-ext{display:none}}
 @media (max-width:1360px){.ftr-k-core{display:none}}
+@media (max-width:1359px){.hdr-top{column-gap:8px}.mode-group{column-gap:8px}#live-toggle{margin-right:4px}#stack-toggle .nav-ico{display:none}}
 @media (max-width:1279px),(max-width:1679px) and (pointer:coarse){.hud-cells{grid-template-columns:repeat(3,minmax(0,1fr))}.hud-cells .hud-cell{border-bottom:1px solid var(--rule-lo)}.hud-toggle{grid-column:1/-1;height:20px}}
 @media (max-width:1679px){html.mode-tv .hud-cells{grid-template-columns:repeat(3,minmax(0,1fr))}html.mode-tv .hud-toggle{grid-column:1/-1}}
 @media (max-width:1279px){.hdr-top{flex-wrap:wrap}.brand{flex:1 1 auto;order:1}.hdr-actions{display:contents}#live-toggle,#verify-toggle{order:2;margin:0}.mode-group{order:3;flex:1 0 100%;justify-content:space-between}}

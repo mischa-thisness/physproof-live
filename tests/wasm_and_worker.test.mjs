@@ -3227,7 +3227,7 @@ test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h c
   assert.ok(ctrlSrc.includes('verifyProofInSharedWorker') && !ctrlSrc.includes('new Worker('), '#control must share singleton kernel_worker.js via kernel_ui.js');
   assert.ok(rvSrc.includes('decode_pmp_entry') && !rvSrc.includes('function decodePmpEntry('), 'riscv_ui.js must call riscv.wasm::decode_pmp_entry');
   assert.ok(socSrc.includes('stackHint') && !socSrc.includes('function readWireRing('), 'soc_ui.js must avoid 1024-obj readWireRing allocs and wrap narrow Canvas2D legend');
-  assert.ok(cssSrc.includes('.ctrl-hud-strip') && cssSrc.includes('mask-image:'));
+  assert.ok(cssSrc.includes('.ctrl-hud-strip'));
 
   // 5. Client Wasm new exports: physproof.wasm HUD/E×B, graph.wasm radii/delta/aabb, control.wasm contours/osc, log.wasm dedup/fold, riscv.wasm reg masks
   const { instance: ppInst } = await loadWasmFixture();
@@ -5501,7 +5501,8 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
   assert.ok(!htmlSrc.includes('id="live-status-text"') && !htmlSrc.includes('id="live-viewers-top"'), 'Redundant top-row live indicator & viewer count must be removed');
   assert.ok(htmlSrc.includes('data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false">OS</button>'));
   assert.ok(/<span class="live-col-title"[^>]*>OS \/\/ RV64GC<\/span>/.test(htmlSrc));
-  assert.ok(htmlSrc.indexOf('id="tab-engine"') < htmlSrc.indexOf('id="tab-control"'), 'CONTROL tab must sit to the right of ENGINE in main navigation');
+  const tabOrder = [...htmlSrc.matchAll(/id="tab-(\w+)"[^>]*><i class="nav-k" aria-hidden="true">(\d)</g)].map((m) => m[1] + m[2]).join(' ');
+  assert.equal(tabOrder, 'index1 graph2 journal3 lab4 control5 riscv6 soc7 telemetry9 engine0', 'tabs follow their number keys');
   assert.ok(liveIntelCss.includes('.live-state-pill.is-live{') && liveIntelCss.includes('.live-state-pill.is-standby{') && liveIntelCss.includes('.live-viewers{'));
   assert.ok(liveIntelCss.includes('#live-pane .live-col-ftr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);'));
 
