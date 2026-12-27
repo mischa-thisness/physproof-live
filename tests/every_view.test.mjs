@@ -26,7 +26,8 @@ const VIEWS = [
     root: '#riscv-view',
     files: ['lean-os.json'],
     built: '.rv-word',
-    own: /(?<=^#rv-status .*)(PC 0x\w+…|[\d,]+ cyc)|(?<=^(#rv-reg-delta|\.insp-v|\.rv-own|\.rv-fault-tag) \| ).*/g,
+    // The emulator counts steps, traps, PMP checks and page walks itself, and it names the cause of a trap.
+    own: /(?<=^#rv-status .*)(PC 0x\w+…|[\d,]+ cyc)|(?<=^(#rv-reg-delta|\.insp-v) \| ).*|(?<=^#rv-now-(step|traps) \| )\d+\/\d+$|(?<=^#rv-now-trap \| )\d+ \([^)]*\) @ 0x[\da-f]+$|(?<=^(#rv-now-(pmp|walks) \| |\.rv-fault-tag \| TRAP mcause=))\d+$/g,
   },
   {
     hash: 'journal',
@@ -34,7 +35,7 @@ const VIEWS = [
     files: ['chronicle.json', 'history.json'],
     built: '.j-thread-card',
     // It counts the rows of the index and of its filters itself; the text of a commit link is a hash.
-    own: /(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-kpi-row|\.j-area-n|\.j-front-v|\.j-eb-tot-lbl|\.eb-cell-\w+(-\w+)?( aria-label)?|\.eb-cell-count|\.j-count|\.j-prov-link) \| ).*/g,
+    own: /(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-kpi-row|\.j-area-n|\.j-front-v|\.j-eb-tot-lbl|\.eb-cell-\w+(-\w+)?( aria-label)?|\.eb-cell-count) \| ).*|(?<=^\.j-count \| )\d+$|(?<=^\.j-prov-link \| )[\da-f]{7}$/g,
   },
   {
     hash: 'graph',
@@ -96,7 +97,7 @@ const VIEWS = [
     files: ['dossier-targets.json'],
     built: '.md-v3-dot-p',
     // Depth comes from physproof.bin, and the use counts of importers from graph.bin.
-    own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*|(?<=^\.(md-depth|md-bin) \| ).*/g,
+    own: /\d+ custom axioms? · tainted.*|(?<=Compiled Lean 4 theorem module · ).*|(?<=^\.md-depth \| )L\d+$|(?<=^\.md-bin \| )\d+\+?$/g,
   },
   {
     hash: 'telemetry',
