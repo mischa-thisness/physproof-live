@@ -5,6 +5,14 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **What Is Proved About the Processor (`public/lab_core.js`, `crates/physproof-tips/src/catalog.rs`):** `#lab/core` says that interrupts are now proved for a larger circuit, that the circuit on the page runs without them, that all interrupts go to machine mode, and that the version with a timer has no Verilog. It goes online together with the interrupts in `physproof-system`.
+
+### Fixed
+- **Rollover on the Same Card:** it still said that the processor stops at instructions it lacks and has no control registers. Both have been wrong since 0.19.79.
+
 ## [0.19.83] - 2026-12-27
 
 ### Changed
