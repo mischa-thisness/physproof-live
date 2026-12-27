@@ -18,6 +18,12 @@ Prepared for the landing of PhysProof `claude/step4-joint`. The page data in `pu
 - **Pages That Named Deleted Theorems (`dossiers/`, `plain/`):** `DigitalPhysicsBootstrap` and `GravEntanglementTest` lost five theorems without content. The pages now say that nothing links the facts in the first file to each other, and that the second leaves open what a positive result would say about gravity.
 - **Pages of Two Statements That Changed (`dossiers/`, `plain/`):** the last clause of the bootstrap theorem in `GrandUnification` is now an entropy bound for finite-dimensional states, without radius, area or gravity. The one in `PregeometryTarget` is Landauer's heat bound for finite classical systems whose heat bath starts in equilibrium.
 
+### Added for Wave 2B
+Prepared for the landing of PhysProof `claude/wave2b-joint`. Its page data also has to come from a full build.
+
+- **Pages for Three New Modules (`dossiers/`, `plain/`):** `PurificationHaagDuality` (`PP-0416`), `OppenheimDecoherenceTradeoff` (`PP-0417`) and `GeontropicInterferometry`, which has no headline. Each page says what its result assumes and what it does not cover: finite matrices only, no gravity in the noise bound, and an instrument that is too coarse to decide anything.
+- **Four More Sources (`public/data/citation-lock.json`):** the papers behind the three modules, checked with Crossref and arXiv.
+
 ## [0.19.98] - 2026-12-27
 
 ### Added

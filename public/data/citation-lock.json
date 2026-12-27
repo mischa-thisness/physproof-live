@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-27T16:58:29Z",
+  "generated_at_utc": "2026-12-27T18:19:47Z",
   "sources": {
-    "references_bib_sha256": "ffea36aabaf7b2cf19d441833e075435efa41eb76d5bd26fff2402d89d83f423",
-    "tag_registry_sha256": "dac87cfec2f4fd9341e4a2a9fdee800820dc9d8fa3533dd0872c3b4bf8c3bf19",
+    "references_bib_sha256": "a5e71dcc3b5c8f7095985b4c3ce7b8818c6e961ed82b5560724553d966dac865",
+    "tag_registry_sha256": "a2a3a57312c9a45a1b1d967586669b1c3b97cf03ee55b00335bd2077992050cd",
     "validation_dois_sha256": "a7a8d824e2beb7c30afb4cbf7f9ac9ea5d1793efe1452a0ce6dfd4695c0520d7",
     "validation_doi_count": 195,
-    "references_bib_count": 477,
-    "total_canonical_entries": 685
+    "references_bib_count": 481,
+    "total_canonical_entries": 693
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -337,6 +337,7 @@
     "NielsenChuang2010": "doi:10.1017/cbo9780511976667",
     "Okamoto2008": "doi:10.1088/1367-2630/10/7/073033",
     "OpenAIMath2026": "manual:OpenAIMath2026",
+    "Oppenheim2023Decoherence": "doi:10.1038/s41467-023-43348-2",
     "OsterwalderSchrader1973": "doi:10.1007/bf01645738",
     "OsterwalderSchrader1975": "doi:10.1007/bf01608978",
     "OsterwalderSeiler1978": "doi:10.1016/0003-4916(78)90039-8",
@@ -347,6 +348,7 @@
     "Pan2000GHZ": "doi:10.1038/35000514",
     "PashayanWallmanBartlett2015": "doi:10.1103/physrevlett.115.070501",
     "Pastawski2015": "doi:10.1007/jhep06(2015)149",
+    "Patra2025QUEST": "doi:10.1103/61j9-cjkk",
     "Pauli1925": "doi:10.1007/bf02980631",
     "Pazy1983": "doi:10.1007/978-1-4612-5561-1",
     "Penington2020Replica": "doi:10.1007/jhep09(2020)002",
@@ -443,6 +445,7 @@
     "Varshalovich1988": "doi:10.1142/0270",
     "Veitch2012": "doi:10.1088/1367-2630/14/11/113011",
     "Verlet1967": "doi:10.1103/physrev.159.98",
+    "Vermeulen2025GQuEST": "doi:10.1103/physrevx.15.011034",
     "Viazovska2017": "doi:10.4007/annals.2017.185.3.7",
     "Vidal2007": "doi:10.1103/physrevlett.99.220405",
     "Vidal2008MERA": "doi:10.1103/physrevlett.101.110501",
@@ -485,6 +488,7 @@
     "Zurek2009": "doi:10.1038/nphys1202",
     "ZwolakRiedelZurek2014": "doi:10.1103/physrevlett.112.140406",
     "bbchallenge2025": "arxiv:2509.12337",
+    "vanLuijk2026Purification": "doi:10.1103/d7nm-gx37",
     "vonNeumann1929": "doi:10.1140/epjh/e2010-00008-5",
     "vonNeumann1930": "doi:10.1007/bf01782338"
   },
@@ -1986,6 +1990,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:2203.01982": {
+      "canonical_key": "arxiv:2203.01982",
+      "kind": "arxiv",
+      "identifier": "2203.01982",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Oppenheim2023Decoherence"
+      ],
+      "files": [],
+      "source_sha256": "afa02c29f63f65ce25a51582016d4c69af57da43761f2f5094c3012f732384f0",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T18:19:47Z",
+      "resolved": {
+        "title": "Gravitationally induced decoherence vs space-time diffusion: testing the quantum nature of gravity",
+        "authors": [
+          "Jonathan Oppenheim",
+          "Carlo Sparaciari",
+          "Barbara Šoda",
+          "Zachary Weller-Davies"
+        ],
+        "year": 2022,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:2205.04540": {
       "canonical_key": "arxiv:2205.04540",
       "kind": "arxiv",
@@ -2248,6 +2282,40 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:2404.07524": {
+      "canonical_key": "arxiv:2404.07524",
+      "kind": "arxiv",
+      "identifier": "2404.07524",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Vermeulen2025GQuEST"
+      ],
+      "files": [],
+      "source_sha256": "d4c552d072c315fcde65fbc70577270342df9c66bc1dc2f13a3a45e1b0a1f853",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T18:19:47Z",
+      "resolved": {
+        "title": "Photon Counting Interferometry to Detect Geontropic Space-Time Fluctuations with GQuEST",
+        "authors": [
+          "Sander M. Vermeulen",
+          "Torrey Cullen",
+          "Daniel Grass",
+          "Ian A. O. MacMillan",
+          "Alexander J. Ramirez",
+          "Jeffrey Wack",
+          "Boris Korzh",
+          "Vincent S. H. Lee"
+        ],
+        "year": 2024,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:2404.07956": {
       "canonical_key": "arxiv:2404.07956",
       "kind": "arxiv",
@@ -2300,6 +2368,40 @@
         "title": "HepLean: Digitalising high energy physics",
         "authors": [
           "Joseph Tooby-Smith"
+        ],
+        "year": 2024,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2410.09175": {
+      "canonical_key": "arxiv:2410.09175",
+      "kind": "arxiv",
+      "identifier": "2410.09175",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Patra2025QUEST"
+      ],
+      "files": [],
+      "source_sha256": "c98a205080b54d823424e81e02e6d3fabab7b89d3edfa98bc65c709a43d10fe3",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T18:19:47Z",
+      "resolved": {
+        "title": "Broadband limits on stochastic length fluctuations from a pair of table-top interferometers",
+        "authors": [
+          "Abhinav Patra",
+          "Lorenzo Aiello",
+          "Aldo Ejlli",
+          "William L. Griffiths",
+          "Alasdair L. James",
+          "Nikitha Kuntimaddi",
+          "Ohkyung Kwon",
+          "Eyal Schwartz"
         ],
         "year": 2024,
         "container": "arXiv"
@@ -2573,6 +2675,35 @@
           "Yannick Forster",
           "Georgi Georgiev",
           "Matthew L. House"
+        ],
+        "year": 2025,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2509.12911": {
+      "canonical_key": "arxiv:2509.12911",
+      "kind": "arxiv",
+      "identifier": "2509.12911",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "vanLuijk2026Purification"
+      ],
+      "files": [],
+      "source_sha256": "ead9d43148d124735cfc96d4ba6801bbcf8601d5929934a7253416ef5c64a435",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-27T18:19:47Z",
+      "resolved": {
+        "title": "Uniqueness of purifications is equivalent to Haag duality",
+        "authors": [
+          "Lauritz van Luijk",
+          "Alexander Stottmeister",
+          "Henrik Wilming"
         ],
         "year": 2025,
         "container": "arXiv"
@@ -8433,6 +8564,37 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1038/s41467-023-43348-2": {
+      "canonical_key": "doi:10.1038/s41467-023-43348-2",
+      "kind": "doi",
+      "identifier": "10.1038/s41467-023-43348-2",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Oppenheim2023Decoherence"
+      ],
+      "files": [],
+      "source_sha256": "e479e5d64d60659f41aefb4cea02f9a87c0a3bca28f56c1b8a2dae6e98f01bf6",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T18:19:47Z",
+      "resolved": {
+        "title": "Gravitationally induced decoherence vs space-time diffusion: testing the quantum nature of gravity",
+        "authors": [
+          "Oppenheim, Jonathan",
+          "Sparaciari, Carlo",
+          "Šoda, Barbara",
+          "Weller-Davies, Zachary"
+        ],
+        "year": 2023,
+        "container": "Nature Communications"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1038/s41567-018-0070-7": {
       "canonical_key": "doi:10.1038/s41567-018-0070-7",
       "kind": "doi",
@@ -11150,6 +11312,41 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/61j9-cjkk": {
+      "canonical_key": "doi:10.1103/61j9-cjkk",
+      "kind": "doi",
+      "identifier": "10.1103/61j9-cjkk",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Patra2025QUEST"
+      ],
+      "files": [],
+      "source_sha256": "e919e964151b18841c49f83030939170be1090d7a3e7c28ab3668edbab939c63",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T18:19:47Z",
+      "resolved": {
+        "title": "Broadband Limits on Stochastic Length Fluctuations from a Pair of Table-Top Interferometers",
+        "authors": [
+          "Patra, Abhinav",
+          "Aiello, Lorenzo",
+          "Ejlli, Aldo",
+          "Griffiths, William L.",
+          "James, Alasdair L.",
+          "Kuntimaddi, Nikitha",
+          "Kwon, Ohkyung",
+          "Schwartz, Eyal"
+        ],
+        "year": 2025,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/7clf-sm2v": {
       "canonical_key": "doi:10.1103/7clf-sm2v",
       "kind": "doi",
@@ -11182,6 +11379,36 @@
           "Bailey, L."
         ],
         "year": 2025,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/d7nm-gx37": {
+      "canonical_key": "doi:10.1103/d7nm-gx37",
+      "kind": "doi",
+      "identifier": "10.1103/d7nm-gx37",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "vanLuijk2026Purification"
+      ],
+      "files": [],
+      "source_sha256": "13622b4567bf20595bb9b8ade450fe5aba76ae9fda161dfb583eeccbc03b08b8",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T18:19:47Z",
+      "resolved": {
+        "title": "Uniqueness of Purifications Is Equivalent to Haag Duality",
+        "authors": [
+          "van Luijk, Lauritz",
+          "Stottmeister, Alexander",
+          "Wilming, Henrik"
+        ],
+        "year": 2026,
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
@@ -15497,6 +15724,41 @@
           "Wolpert, David H."
         ],
         "year": 2024,
+        "container": "Physical Review X"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevx.15.011034": {
+      "canonical_key": "doi:10.1103/physrevx.15.011034",
+      "kind": "doi",
+      "identifier": "10.1103/physrevx.15.011034",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Vermeulen2025GQuEST"
+      ],
+      "files": [],
+      "source_sha256": "12454c4c6ec07ede0b5e298af58de2a107e55c42e733fdb6fea2cc3e34fe398a",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-27T18:19:47Z",
+      "resolved": {
+        "title": "Photon-Counting Interferometry to Detect Geontropic Space-Time Fluctuations with GQuEST",
+        "authors": [
+          "Vermeulen, Sander M.",
+          "Cullen, Torrey",
+          "Grass, Daniel",
+          "MacMillan, Ian A. O.",
+          "Ramirez, Alexander J.",
+          "Wack, Jeffrey",
+          "Korzh, Boris",
+          "Lee, Vincent S. H."
+        ],
+        "year": 2025,
         "container": "Physical Review X"
       },
       "semantic_match": true,
