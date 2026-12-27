@@ -82,8 +82,8 @@
 .ls-time{font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .ls-tag{color:var(--ink-1)}
 :is(.is-built,.is-checked,.is-fixed,.is-breakthrough) > .ls-tag{color:var(--pure)}
-:is(.is-stopped,.is-action,.is-gap) > .ls-tag{color:var(--sorry)}
 .is-failed > .ls-tag{color:var(--ax)}
+:is(.is-stopped,.is-action,.is-gap) > .ls-tag{color:var(--sorry)}
 .ls-ref{min-width:0;margin:0;padding:0;border:0;background:none;color:var(--ink-1);font:inherit;text-align:left;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 :is(a,button).ls-ref{color:var(--live);cursor:pointer}
 :is(a,button).ls-ref:hover{text-decoration:underline}
@@ -101,12 +101,20 @@
 .is-visits > *{--ls-grid:5ch 12ch minmax(0,1fr)}
 .ls-c-result{display:none}
 .live-stories:not(.is-visits) .ls-text{grid-row:2;grid-column:1 / -1}
-.ls-row{gap:0 var(--gap)}
-.ls-cols{gap:0 var(--gap)}
+.ls-row,.ls-cols{column-gap:6px}
 /* Without figures the reference has their room too */
 .ls-row:not(.has-figures) .ls-ref{grid-column:3 / 6}.ls-row:not(.has-figures) :is(.ls-built,.ls-wall){display:none}
 }
 @container stories (max-width:479px){.ls-cols{display:none}}
+
+/* RAW: the stored lines, without frames around their parts. The kind of a line keeps its column. */
+#live-pane .live-feed{padding:0}
+#live-pane .live-feed .ev{padding:3px var(--gap)}
+.live-feed :is(.ev-tchip,.ev-pr-badge,.ev-fc-badge,.ev-st-badge,.ev-nt-badge,.ev-tag-pill,.ev-dp-badge,.ev-dp-trig,.ev-dp-delta,.ev-dp-link,.ev-lean-pill,.ev-tag-sym,.ev-mod,.ev-lean-pkg,.ev-src-btn,.ev-pr-facet,.ev-pr-pill,.ev-loc-btn,.ev-impact-chip,.ev-fp-chip,.ev-tel-badge,.ev-code){border-color:transparent;background:none;box-shadow:none;padding-inline:0;font-weight:400;letter-spacing:0}
+.live-feed :is(.ev-tchip,.ev-pr-badge,.ev-fc-badge,.ev-st-badge,.ev-nt-badge,.ev-tag-pill,.ev-dp-badge,.ev-tag){font-weight:500}
+.live-feed .ev-meta > .ev-tag{min-width:8ch}
+.live-feed :is(.ev-dispatch,.ev-breakthrough,.ev-proved,.ev-error,.ev-sorry){background:none;box-shadow:none}
+.live-feed :is(.ev-dp-link,.ev-src-btn,.ev-loc-btn,.ev-mod):hover{background:none;text-decoration:underline}
 
 .lv-top{padding:4px var(--gap) 5px;border-bottom:1px solid var(--rule-hi);font-size:var(--fs-s);line-height:18px;font-variant-numeric:tabular-nums}
 .lv-top[hidden]{display:none}
@@ -122,6 +130,7 @@
 @container live (max-width:480px){#live-pane .live-hdr{gap:5px;padding:4px 4px 4px var(--gap)}#live-pane .live-hdr-ctrls{gap:3px}#live-pane .live-filter-bar{width:100%}#live-pane .live-filters{display:grid;grid-template-columns:repeat(4,auto);flex:1 1 auto}#live-pane .live-filter-bar .live-filters .fbtn{padding:0 2px}}
 /* Room for two lines, so that the list below stays put when a short description follows a long one */
 @container live (max-width:620px){.lm-file.is-two{height:36px}#live-pane .live-filters .fbtn{padding:0 8px}}
-@container live (max-width:345px){#live-pane .live-title{display:none}#live-pane .live-pane-toggle{gap:3px}#live-pane .lpt-led{display:none}}
+@container live (max-width:365px){#live-pane .live-title{display:none}}
+@container live (max-width:345px){#live-pane .live-pane-toggle{gap:3px}#live-pane .lpt-led{display:none}}
 @media (prefers-reduced-motion:reduce){#live-pane .is-streaming .lpt-led{animation:none}}
 }
