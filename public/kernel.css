@@ -4,7 +4,7 @@
 .k-result-pinned{flex:0 0 auto;max-height:56%;overflow-y:auto;padding:var(--gap) var(--pad);border-bottom:1px solid var(--rule-bright);background:#000}
 .kernel-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:var(--gap) var(--pad);display:flex;flex-direction:column;gap:var(--gap)}
 .k-search-row,.k-toolbar,.k-acts,.k-filter{display:flex;align-items:center;flex-wrap:wrap;gap:var(--gap)}
-.k-search-row .log-search-in{flex:1 1 150px;min-width:0;height:var(--ctrl-h)}
+.k-search-row input{flex:1 1 150px;min-width:0;height:var(--ctrl-h)}
 .k-filter{justify-content:space-between}
 .k-filter,.k-empty{padding:var(--gap) 0;font-size:var(--fs-s);color:var(--ink-1)}
 .kernel-drawer .kv-t > :nth-child(odd){white-space:nowrap}
@@ -83,7 +83,7 @@
 .k-table .k-card > td{padding:0;border:0;text-align:left;width:auto}
 .k-table .k-card > .k-name{grid-column:1/-1}
 .k-table .k-card > .k-act{text-align:right}
-.k-search-row .log-search-in{flex-basis:100%}
+.k-search-row input{flex-basis:100%}
 .k-search-row .sel{flex:1 1 80px;min-width:0}
 .k-decls::before{content:"decl ";color:var(--ink-3)}
 .k-time::before{content:"t ";color:var(--ink-3)}
