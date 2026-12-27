@@ -773,7 +773,7 @@ function picker(host, options, current, onPick) {
     const b = button('btn', name, () => onPick(key), tipKey);
     b.dataset.ctrl = 'chip';
     b.setAttribute('aria-pressed', String(key === current));
-    if (count !== null) b.append(domEl('span', 'j-dim', count));
+    if (count !== null) b.append(domEl('span', 'j-count', count));
     return b;
   }));
 }

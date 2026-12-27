@@ -4,7 +4,7 @@
 #journal-anchors{max-width:100%;overflow-x:auto}
 #journal-anchors > .fbtn{flex:0 0 auto;white-space:nowrap}
 .j-hi{color:var(--ink-0)}
-.j-dim{color:var(--ink-2)}
+.j-dim,.j-count{color:var(--ink-2)}
 .j-empty{padding:var(--pad) 0;color:var(--ink-2);font-size:var(--fs-s)}
 .j-chips,.j-acts,.j-cell-acts,.j-thread-acts,.j-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap)}
 

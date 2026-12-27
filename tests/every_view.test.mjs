@@ -33,7 +33,8 @@ const VIEWS = [
     root: '#journal-view',
     files: ['chronicle.json', 'history.json'],
     built: '.j-thread-card',
-    own: /(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-kpi-row|\.j-area-n|\.j-front-v|\.j-eb-tot-lbl|\.eb-cell-\w+(-\w+)?( aria-label)?|\.eb-cell-count) \| ).*/g,
+    // It counts the rows of the index and of its filters itself; the text of a commit link is a hash.
+    own: /(?<=^(#j-frontier-mod-cnt|#journal-areas-pill|\.j-kpi-row|\.j-area-n|\.j-front-v|\.j-eb-tot-lbl|\.eb-cell-\w+(-\w+)?( aria-label)?|\.eb-cell-count|\.j-count|\.j-prov-link) \| ).*/g,
   },
   {
     hash: 'graph',
