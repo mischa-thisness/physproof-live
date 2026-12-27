@@ -5,6 +5,16 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.87] - 2026-12-27
+
+### Changed
+- **What Is Proved About the Processor (`public/lab_core.js`, `crates/physproof-tips/src/catalog.rs`):** `#lab/core` says that interrupts are now proved for a larger circuit that contains the one on the page, that the page runs without them, that all interrupts go to machine mode, and that the version with a timer has no Verilog. It goes online together with the interrupts in `physproof-system`.
+
+### Fixed
+- **Builds With Many Targets in the Live Feed (`public/live_stories.js`):** the REF column names the first module and how many more there are. The title has all of them.
+- **Chip Drawing on a Phone (`public/soc_ui.js`):** the legend no longer covers the top of the first row of blocks.
+- **Notes in the Live Feed (`public/live_stories.js`, `scripts/live_watch.py`):** only the first sentence of a note is its title. Commits that reach a branch by merging `main` are not counted as its own. The counts of a computer's sessions come at most every 15 minutes and are no longer called a draft.
+
 ## [0.19.86] - 2026-12-27
 
 ### Added
