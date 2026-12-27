@@ -232,7 +232,8 @@ test('stats strip in Chrome: every label and number is fully visible at any wind
       text.selectNodeContents(cap);
       if (cap.offsetParent && text.getClientRects().length > 1) out.push(c.id + ' caption takes ' + text.getClientRects().length + ' lines');
     }
-    if (viz.offsetParent && viz.offsetWidth < 48) out.push(c.id + ' chart is only ' + viz.offsetWidth + 'px wide');
+    const chart = viz.querySelector('.hud-svg').getBoundingClientRect().width;
+    if (chart < 48) out.push(c.id + ' chart is only ' + Math.round(chart) + 'px wide');
     return out;
   }))()`;
   const modes = [
@@ -978,7 +979,7 @@ test('stats strip in Chrome: the page starts without some figures of meta.json a
   for (const [id, expected] of [
     ['stat-modules', /^—$/],
     ['stat-modules-sub', /^— areas · [\d,]+ vendor$/],
-    ['stat-decls', /^[\d.]+kt \/ —$/],
+    ['stat-decls', /^[\d,]+$/],
     ['stat-pillars-sub', /^\d+ mod · \d+ scoped$/],
     ['st-pp-line', /^0 impl_by .* —\/— pinned !ND/],
     ['hud-viz-decls', /^—% theorems/],

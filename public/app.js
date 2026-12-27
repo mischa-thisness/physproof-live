@@ -1172,21 +1172,18 @@ function populateHeader(edgeInfo) {
     modSub.replaceChildren(`${areas} · `, sp, ' vendor');
   }
   const pure = s.trans_pure_pct != null ? `${pct(s.pure_pct)} / ${pct(s.trans_pure_pct)}⊤` : pct(s.pure_pct);
-  setTxt('stat-pure', pure);
+  setTxt('stat-pure', s.trans_pure_pct != null ? `${pct(s.trans_pure_pct)}⊤` : pure);
   el('stat-pure').title = s.trans_pure_modules != null ? `Local pure: ${f(s.pure_project_modules)}/${f(s.project_modules)} (${f(s.pure_pct)}%) | 100% Transitive pure: ${f(s.trans_pure_modules)}/${f(s.project_modules)} (${f(s.trans_pure_pct)}%)` : '';
-  const tp = s.trans_pure_pct ?? s.pure_pct, hbP = el('hb-pure'), hbT = el('hb-taint');
-  if (hbP) hbP.style.width = tp == null ? '0' : pct(tp);
-  if (hbT) hbT.style.width = tp == null ? '0' : pct(100 - tp);
-  if (s.trans_pure_modules != null) setTxt('stat-pure-sub', `${f(s.trans_pure_modules)}/${f(s.project_modules)} trans. pure`);
+  setTxt('stat-pure-sub', [s.trans_pure_pct != null && s.pure_pct != null && `${pct(s.pure_pct)} local`, s.tainted_modules != null && `${f(s.tainted_modules)} tainted`].filter(Boolean).join(' · ') || 'local / transitive ⊤');
   setTxt('stat-sorry', f(s.total_sorrys));
-  setTxt('stat-sorry-sub', [s.tainted_modules != null && `${f(s.tainted_modules)} tainted`, s.max_blast != null && `max ↓${f(s.max_blast)}`].filter(Boolean).join(' · ') || 'open proof debt');
+  setTxt('stat-sorry-sub', s.max_blast != null ? `max blast ↓${f(s.max_blast)}` : 'open proof debt');
   setTxt('stat-axioms', f(s.total_custom_axioms));
   setTxt('stat-axioms-sub', [s.guarded_modules != null && `${f(s.guarded_modules)} guarded`, s.native_decide_modules != null && `${s.native_decide_modules} !ND`].filter(Boolean).join(' · ') || 'trust surface');
   setTxt('stat-loc', f(s.total_loc));
   const fc = fmtCompactNum, ppN = s.pillar_tags ?? s.pillar_modules, pilEl = el('stat-pillars');
-  setTxt('stat-decls', s.total_theorems != null ? `${fc(s.total_theorems)}t / ${fc(s.total_decls)}` : f(s.total_decls));
+  setTxt('stat-decls', f(s.total_theorems ?? s.total_decls));
   el('stat-decls').title = s.total_theorems != null ? `${f(s.total_theorems)} theorems+lemmas / ${f(s.total_decls)} total declarations` : '';
-  setTxt('stat-pillars', ppN != null ? `${f(ppN)} PP · ${dep}` : dep);
+  setTxt('stat-pillars', ppN != null ? `${f(ppN)} PP` : dep);
   if (pilEl && ppN != null) pilEl.title = `${f(ppN)} PP-XXXX tags · ${f(s.pillar_modules)} mods · ${f(s.scope_headlines)} scoped · ${dep} · ${areas}`;
   setTxt('stat-pillars-sub', s.pillar_tags != null && s.pillar_modules != null && s.scope_headlines > 0 ? `${f(s.pillar_modules)} mod · ${f(s.scope_headlines)} scoped` : s.scope_headlines > 0 ? `${f(s.scope_headlines)} scoped · ${areas}` : s.scoped_modules != null ? `${f(s.scoped_modules)} scoped · ${areas}` : 'PP-XXXX pillars');
 
@@ -2006,11 +2003,11 @@ function wireEvents() {
     if (!inInput) {
       const k = e.key.toLowerCase();
       if (e.key === '?') { e.preventDefault(); closePops('short'); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
-      if (e.key === '0') { e.preventDefault(); closePops('stack'); setStackOpen(stackPop ? stackPop.hidden : false); return; }
+      if (k === 'b') { e.preventDefault(); closePops('stack'); setStackOpen(stackPop ? stackPop.hidden : false); return; }
       if (k === 'a') { e.preventDefault(); closePops('ag'); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
       if (e.key === '1') { e.preventDefault(); switchView('index'); return; }
       if (e.key === '8' || k === 'l') { e.preventDefault(); toggleLive(); return; }
-      const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'riscv', o: 'riscv', r: 'riscv', '5': 'soc', s: 'soc', '6': 'control', c: 'control', '7': 'lab', e: 'lab', '9': 'telemetry', t: 'telemetry', n: 'engine' };
+      const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'lab', e: 'lab', '5': 'control', c: 'control', '6': 'riscv', o: 'riscv', r: 'riscv', '7': 'soc', s: 'soc', '9': 'telemetry', t: 'telemetry', '0': 'engine', n: 'engine' };
       const target = vMap[e.key] || vMap[k];
       if (target) { e.preventDefault(); switchView(currentMode === target ? 'index' : target); return; }
     }
