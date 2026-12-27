@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "By `schrodinger_unitarity`, the operator exp(-i t T) turns the state without changing its length.",
-    "paper_vs_kernel_trap": "The hydrogen theorem only says that some self-adjoint operator exists. `born_rule_preserved` assumes that the norm has derivative 0.",
+    "paper_vs_kernel_trap": "`exists_selfAdjoint_unboundedOperator` says nothing about hydrogen. The theorem on a constant norm assumes that the norm has derivative 0.",
     "key_equation_ascii": "d/dt [exp(-i t T) psi_0] = -i T exp(-i t T) psi_0",
     "glossary_anchors": [
       "blind-lean-audit",

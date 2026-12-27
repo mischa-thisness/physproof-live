@@ -78,9 +78,9 @@
    "assumes": [
     "bornProbability is a definition",
     "FineGrainingAxiom already contains p(i) = c·|aᵢ|²",
-    "born_rule_from_algorithmic_probability has the Born probabilities among its hypotheses (h_born)"
+    "the bound on algorithmic probability has the Born probabilities among its hypotheses (h_born)"
    ],
-   "gap": "Two theorems are named as derivations of the Born rule. Both carry it, up to normalisation, in their hypotheses. Gleason’s theorem is not here. Proved here: if states are density matrices and chances respect mixing, every chance has the form tr(Aρ) with 0 ≤ A ≤ 1. What stays assumed is that chances respect mixing, and which A belongs to which measurement.",
+   "gap": "One theorem is named as a derivation of the Born rule, another compares the rule with algorithmic probability. Both carry it, up to normalisation, in their hypotheses. Gleason’s theorem is not here. Proved here: if states are density matrices and chances respect mixing, every chance has the form tr(Aρ) with 0 ≤ A ≤ 1. What stays assumed is that chances respect mixing, and which A belongs to which measurement.",
    "near": [
     {
      "name": "ItFromBit.quantum_questions_are_effects",
@@ -99,7 +99,7 @@
      "mainLine": 537
     },
     {
-     "name": "born_rule_from_algorithmic_probability",
+     "name": "exists_normSq_le_mul_solomonoffPrior_of_born_rule",
      "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
      "line": 59,
      "where": "main",
@@ -116,7 +116,7 @@
    "tested": [
     "H2"
    ],
-   "plain": "The Born rule turns a quantum state into chances. Here it is put in by hand. Two theorems sound as if they derive it, but the rule is already hidden in what they assume."
+   "plain": "The Born rule turns a quantum state into chances. Here it is put in by hand. One theorem sounds as if it derives the rule, but the rule is already hidden in what it assumes."
   },
   {
    "id": "L03",
