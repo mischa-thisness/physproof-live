@@ -276,8 +276,8 @@ function buildDocCard(docText, isModuleDoc, startLine) {
   card.dataset.line = String(startLine);
 
   const badge = document.createElement('span');
-  badge.className = 'lv-doc-badge';
-  badge.textContent = isModuleDoc ? `MODULE DOC · L${startLine}` : `DOCSTRING · L${startLine}`;
+  badge.className = 'lv-doc-badge lab-t';
+  badge.textContent = isModuleDoc ? `/-! L${startLine}` : `/-- L${startLine}`;
   card.appendChild(badge);
 
   const lines = String(docText || '').replace(/\r\n?/g, '\n').split('\n');
@@ -417,6 +417,63 @@ const DECL_LINE_RE = new RegExp(
   'u'
 );
 
+// A line at the left margin that starts something new, so that the declaration before it has ended.
+const TOP_LEVEL_RE = /^(?:end|section|namespace|variable|open|universe|noncomputable|example|instance|attribute|local|scoped|set_option|mutual|syntax|macro|elab|notation|infix[lr]?|run_cmd|assert_\w+|deriving|public|private|protected|theorem|lemma|def|abbrev|structure|class|inductive|opaque|axiom)\b|^(?:#|@\[|\/-|--)/;
+const NAME_RE = /[\p{L}_«][\p{L}\p{N}_'!?«»]*(?:\.[\p{L}_«][\p{L}\p{N}_'!?«»]*)*/gu;
+
+/** Gives each declaration its last line, its statement (up to the outer `:=`) and the earlier ones of this file that its text names. */
+function measureDecls(lines, outline, docBlocks) {
+  const inDoc = new Set();
+  for (const d of docBlocks) for (let n = d.startLine; n <= d.endLine; n++) inDoc.add(n);
+  const byName = new Map();
+  outline.forEach((d, i) => {
+    const next = outline[i + 1]?.line ?? lines.length + 1;
+    let end = d.line;
+    for (let n = d.line + 1; n < next; n++) {
+      const t = lines[n - 1];
+      if (inDoc.has(n) || TOP_LEVEL_RE.test(t)) break;
+      if (t.trim()) end = n;
+    }
+    d.end = end;
+    let depth = 0;
+    d.stmtEnd = end;
+    const stmt = [];
+    scan: for (let n = d.line; n <= end; n++) {
+      const t = lines[n - 1].replace(/--.*$/, '');
+      for (let c = 0; c < t.length; c++) {
+        if ('([{⟨⦃'.includes(t[c])) depth++;
+        else if (')]}⟩⦄'.includes(t[c])) depth--;
+        else if (depth === 0 && (t.startsWith(':=', c) || (t[c] === '|' && !t.slice(0, c).trim()) || /^\swhere\s*$/.test(t.slice(c)))) {
+          if (t.slice(0, c).trim()) stmt.push(t.slice(0, c).trim());
+          d.stmtEnd = t[c] === '|' ? n - 1 : n;
+          break scan;
+        }
+      }
+      if (t.trim()) stmt.push(t.trim());
+    }
+    d.stmt = stmt.join(' ').replace(/\s+/g, ' ');
+    d.uses = [];
+    d.usedBy = [];
+    const found = new Set();
+    const own = lines.slice(d.line - 1, end).join('\n').replace(/--.*$/gm, '').replace(/"(?:\\.|[^"\\])*"/g, '');
+    for (const [tok] of own.matchAll(NAME_RE)) {
+      const seg = tok.split('.');
+      // `Ns.lemma` and `lemma.symm` both name `lemma`.
+      for (let a = 0; a < seg.length; a++) {
+        for (let b = seg.length; b > a; b--) {
+          const j = byName.get(seg.slice(a, b).join('.'));
+          if (j !== undefined) found.add(j);
+        }
+      }
+    }
+    for (const j of [...found].sort((x, y) => x - y)) {
+      d.uses.push(j);
+      outline[j].usedBy.push(i);
+    }
+    byName.set(d.name, i);
+  });
+}
+
 export function analyzeLeanSource(content) {
   const lines = String(content || '').replace(/\r\n?/g, '\n').split('\n');
   const outline = [];
@@ -546,7 +603,12 @@ export function analyzeLeanSource(content) {
     }
   }
 
-  return { lines, outline, imports, docBlocks, proofRanges, lint };
+  measureDecls(lines, outline, docBlocks);
+  // The statement view folds the whole proof of a theorem, and the long `by` blocks of everything else.
+  const proofs = outline.filter((d) => (d.kind === 'theorem' || d.kind === 'lemma') && d.end > d.stmtEnd).map((d) => ({ startLine: d.stmtEnd + 1, endLine: d.end }));
+  for (const r of proofRanges) if (!proofs.some((q) => r.startLine <= q.endLine && r.endLine >= q.startLine)) proofs.push(r);
+
+  return { lines, outline, imports, docBlocks, proofRanges, proofs, lint };
 }
 
 export const REPO_META = {
@@ -960,7 +1022,7 @@ export function createLeanViewer(ctx = {}) {
   titleEl.className = 'lv-title';
   titleEl.dataset.tipKey = 'lv.title';
   const refPill = document.createElement('span');
-  refPill.className = 'pill pill-muted';
+  refPill.className = 'lv-ref lab-t';
   refPill.dataset.tipKey = 'lv.ref';
   hdrL.append(backBtn, titleEl, refPill);
 
@@ -1011,12 +1073,19 @@ export function createLeanViewer(ctx = {}) {
   modeBtn.id = 'lv-mode-btn';
   modeBtn.type = 'button';
   modeBtn.className = 'btn btn-xs active';
-  modeBtn.textContent = 'BEAUTIFIED + LATEX';
+  modeBtn.textContent = 'TYPESET';
   const foldBtn = document.createElement('button');
   foldBtn.id = 'lv-fold-btn';
   foldBtn.type = 'button';
   foldBtn.className = 'btn btn-xs';
-  foldBtn.textContent = 'FOLD PROOFS';
+  foldBtn.textContent = 'STATEMENTS';
+  foldBtn.setAttribute('aria-pressed', 'false');
+  const railBtn = document.createElement('button');
+  railBtn.id = 'lv-rail-btn';
+  railBtn.type = 'button';
+  railBtn.className = 'btn btn-xs';
+  railBtn.dataset.tipKey = 'lv.rail_btn';
+  railBtn.textContent = 'DAG';
   const outlineSel = document.createElement('select');
   outlineSel.id = 'lv-outline';
   outlineSel.className = 'sel sel-xs lv-outline-sel';
@@ -1044,7 +1113,7 @@ export function createLeanViewer(ctx = {}) {
   nextBtn.dataset.tipKey = 'lv.next';
   nextBtn.textContent = '↓';
   searchWrap.append(searchIn, matchCntEl, prevBtn, nextBtn);
-  toolbar.append(modeBtn, foldBtn, outlineSel, searchWrap);
+  toolbar.append(modeBtn, foldBtn, railBtn, outlineSel, searchWrap);
 
   const lintBar = document.createElement('div');
   lintBar.className = 'lv-lint-bar';
@@ -1052,7 +1121,219 @@ export function createLeanViewer(ctx = {}) {
   const bodyEl = document.createElement('div');
   bodyEl.className = 'lv-body';
 
-  drawerEl.replaceChildren(hdr, toolbar, lintBar, bodyEl);
+  bodyEl.tabIndex = 0;
+  bodyEl.setAttribute('role', 'region');
+  bodyEl.setAttribute('aria-label', 'Source text');
+  const railEl = document.createElement('nav');
+  railEl.className = 'lv-rail';
+  railEl.setAttribute('aria-label', 'Declarations of this file');
+  const cardEl = document.createElement('div');
+  cardEl.className = 'lv-decl';
+  cardEl.setAttribute('aria-live', 'polite');
+  const mainEl = document.createElement('div');
+  mainEl.className = 'lv-main';
+  mainEl.append(cardEl, bodyEl);
+  const splitEl = document.createElement('div');
+  splitEl.className = 'lv-split';
+  splitEl.append(railEl, mainEl);
+
+  drawerEl.replaceChildren(hdr, toolbar, lintBar, splitEl);
+
+  let railOpen = (() => {
+    try { const v = localStorage.getItem('ppl_lv_dag'); if (v) return v === 'on'; } catch (_) {}
+    return window.innerWidth >= 768;
+  })();
+  let curDecl = -1;
+
+  function syncRail() {
+    const decls = curSource?.kind === 'lean' ? curSource.analysis?.outline?.length || 0 : 0;
+    railBtn.hidden = !decls;
+    railBtn.setAttribute('aria-pressed', railOpen ? 'true' : 'false');
+    railEl.hidden = !decls || !railOpen;
+    cardEl.hidden = !decls || curDecl < 0;
+  }
+
+  const declTone = (d) => {
+    const { sorrys } = curSource.analysis.lint;
+    if (d.kind === 'axiom') return 'ax';
+    if (sorrys.some((n) => n >= d.line && n <= d.end)) return 'sorry';
+    return d.kind === 'theorem' || d.kind === 'lemma' ? 'pure' : 'def';
+  };
+
+  /** The folder is dimmed and shortened first, so the name of the file stays readable. */
+  function setTitle(text) {
+    const cut = Math.max(text.lastIndexOf('/'), /\/|\.md$|\s/.test(text) ? -1 : text.lastIndexOf('.')) + 1;
+    titleEl.replaceChildren(...[['lv-title-p', text.slice(0, cut)], ['lv-title-n', text.slice(cut)]].map(([cls, txt]) => {
+      const n = document.createElement('span');
+      n.className = cls;
+      n.textContent = txt;
+      return n;
+    }));
+  }
+
+  /** The declarations in file order: arcs join those that name each other, the bar splits statement and proof lines. */
+  function renderRail() {
+    curDecl = -1;
+    railEl.replaceChildren();
+    cardEl.replaceChildren();
+    const out = curSource?.kind === 'lean' ? curSource.analysis.outline : [];
+    if (!out.length) { syncRail(); return; }
+    const NS = 'http://www.w3.org/2000/svg';
+    const edges = out.reduce((n, d) => n + d.uses.length, 0);
+    const longest = Math.max(...out.map((d) => d.end - d.line + 1));
+    const head = document.createElement('div');
+    head.className = 'lv-rail-h lab-t';
+    for (const [txt, key] of [[`DAG · ${out.length} decl · ${edges} edges`, 'lv.rail.head'], ['stmt + proof', 'lv.rail.lines'], ['used', 'lv.rail.used']]) {
+      const c = document.createElement('span');
+      c.textContent = txt;
+      c.dataset.tipKey = key;
+      head.appendChild(c);
+    }
+    const list = document.createElement('div');
+    list.className = 'lv-rail-l';
+    const arcs = document.createElementNS(NS, 'svg');
+    arcs.setAttribute('class', 'lv-arcs');
+    arcs.setAttribute('viewBox', `0 0 100 ${out.length}`);
+    arcs.setAttribute('preserveAspectRatio', 'none');
+    arcs.setAttribute('aria-hidden', 'true');
+    out.forEach((d, i) => {
+      for (const j of d.uses) {
+        const w = Math.max(0, 94 - Math.min(90, 10 + (i - j) * 5));
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', `M100 ${j + 0.5}C${w} ${j + 0.5} ${w} ${i + 0.5} 100 ${i + 0.5}`);
+        path.dataset.from = String(j);
+        path.dataset.to = String(i);
+        arcs.appendChild(path);
+      }
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = `lv-d is-${declTone(d)}`;
+      row.dataset.decl = String(i);
+      row.dataset.tipTitle = d.name;
+      row.dataset.tipTag = `${d.kind} · L${d.line}–${d.end}`;
+      row.dataset.tip = `${d.stmt.slice(0, 320)}\x1e${d.doc || `${d.uses.length} earlier declarations of this file are named in it, ${d.usedBy.length} later ones name it.`}`;
+      const name = document.createElement('span');
+      name.className = 'lv-d-n';
+      name.textContent = d.name;
+      const bar = document.createElementNS(NS, 'svg');
+      bar.setAttribute('class', 'lv-d-b');
+      bar.setAttribute('viewBox', '0 0 100 6');
+      bar.setAttribute('preserveAspectRatio', 'none');
+      bar.setAttribute('aria-hidden', 'true');
+      const st = ((d.stmtEnd - d.line + 1) / longest) * 100;
+      const pr = ((d.end - d.stmtEnd) / longest) * 100;
+      for (const [x, w, cls] of [[0, st, 'is-stmt'], [st, pr, 'is-proof']]) {
+        const r = document.createElementNS(NS, 'rect');
+        r.setAttribute('x', x.toFixed(1));
+        r.setAttribute('width', w.toFixed(1));
+        r.setAttribute('height', '6');
+        r.setAttribute('class', cls);
+        bar.appendChild(r);
+      }
+      const len = document.createElement('span');
+      len.className = 'lv-d-c';
+      len.textContent = String(d.end - d.line + 1);
+      const used = document.createElement('span');
+      used.className = 'lv-d-c';
+      used.textContent = String(d.usedBy.length);
+      row.append(name, bar, len, used);
+      row.addEventListener('click', () => selectDecl(i, true));
+      list.appendChild(row);
+    });
+    list.prepend(arcs);
+    railEl.append(head, list);
+    syncRail();
+  }
+
+  function selectDecl(i, jump = false) {
+    const out = curSource?.kind === 'lean' ? curSource.analysis.outline : [];
+    const d = out[i];
+    if (!d) return;
+    if (jump) { jumpToLine(d.line); return; } // jumpToLine selects the declaration of its line
+    curDecl = i;
+    for (const row of railEl.querySelectorAll('.lv-d')) {
+      const n = Number(row.dataset.decl);
+      row.classList.toggle('is-on', n === i);
+      row.classList.toggle('is-up', d.uses.includes(n));
+      row.classList.toggle('is-dn', d.usedBy.includes(n));
+      if (n === i) {
+        row.setAttribute('aria-current', 'true');
+        const top = row.offsetTop - railEl.scrollTop;
+        if (top < row.offsetHeight * 2 || top > railEl.clientHeight - row.offsetHeight * 2) railEl.scrollTop = Math.max(0, row.offsetTop - railEl.clientHeight / 2);
+      } else row.removeAttribute('aria-current');
+    }
+    for (const p of railEl.querySelectorAll('.lv-arcs path')) {
+      p.setAttribute('class', Number(p.dataset.to) === i ? 'is-up' : Number(p.dataset.from) === i ? 'is-dn' : '');
+    }
+    markDeclLines();
+
+    const h = document.createElement('div');
+    h.className = 'lv-decl-h';
+    const name = document.createElement('span');
+    name.className = `lv-decl-n is-${declTone(d)}`;
+    name.textContent = d.name;
+    const kind = document.createElement('span');
+    kind.className = 'tk-kw';
+    kind.textContent = d.kind;
+    const meta = document.createElement('span');
+    meta.className = 'lab-t';
+    meta.dataset.tipKey = 'lv.decl.size';
+    meta.textContent = `L${d.line}–${d.end} · ${d.stmtEnd - d.line + 1} + ${d.end - d.stmtEnd} lines`;
+    h.append(kind, name, meta);
+    const stmt = document.createElement('div');
+    stmt.className = 'lv-decl-s fx-t';
+    const at = d.stmt.indexOf(d.name);
+    stmt.appendChild(highlightLeanLine((at >= 0 ? d.stmt.slice(at + d.name.length) : d.stmt).trim().replace(/^:\s*/, '') || '—', ''));
+    const links = document.createElement('div');
+    links.className = 'lv-decl-l';
+    for (const [lbl, key, ids, cls] of [['uses', 'lv.decl.uses', d.uses, 'is-up'], ['used by', 'lv.decl.used_by', d.usedBy, 'is-dn']]) {
+      const k = document.createElement('span');
+      k.className = 'lab-t';
+      k.dataset.tipKey = key;
+      k.textContent = `${lbl} ${ids.length}`;
+      links.appendChild(k);
+      for (const n of ids) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `lv-decl-a ${cls}`;
+        b.textContent = out[n].name;
+        b.addEventListener('click', () => selectDecl(n, true));
+        links.appendChild(b);
+      }
+    }
+    cardEl.replaceChildren(h, stmt, links);
+    syncRail();
+  }
+
+  function markDeclLines() {
+    const d = curSource?.analysis?.outline?.[curDecl];
+    for (const row of bodyEl.querySelectorAll('.lv-line')) {
+      const n = Number(row.dataset.line);
+      row.classList.toggle('is-decl', Boolean(d) && n >= d.line && n <= d.end);
+    }
+  }
+
+  function stepDecl(dir) {
+    const out = curSource?.kind === 'lean' ? curSource.analysis.outline : [];
+    if (out.length) selectDecl(Math.max(0, Math.min(out.length - 1, curDecl < 0 ? 0 : curDecl + dir)), true);
+  }
+
+  // Keys that no view uses. They work while the viewer is open and nobody types.
+  document.addEventListener('keydown', (ev) => {
+    if (drawerEl.hidden || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (/^(?:INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
+    if (ev.key === '.' || ev.key === ',') { if (railBtn.hidden) return; stepDecl(ev.key === '.' ? 1 : -1); }
+    else if (ev.key === 'p' && !foldBtn.hidden) foldBtn.click();
+    else if (ev.key === 'm' && !modeBtn.hidden) modeBtn.click();
+    else return;
+    ev.preventDefault();
+  });
+  drawerEl.addEventListener('keydown', (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.target === searchIn) return;
+    if (ev.key === '/') { ev.preventDefault(); ev.stopPropagation(); searchIn.focus(); searchIn.select(); return; }
+    // The index moves its cursor with these keys. Here they scroll the text or press the focused button.
+    if (/^(?:Arrow(?:Up|Down)|Page(?:Up|Down)|Home|End|Enter| )$/.test(ev.key)) ev.stopPropagation();
+  });
 
   function resolveCorpusModuleId(modPath, relPath = '', title = '') {
     const map = ctx.getPathToRowId?.();
@@ -1153,8 +1434,11 @@ export function createLeanViewer(ctx = {}) {
     nextBtn.hidden = isGloss;
     modeBtn.classList.toggle('active', beautified);
     modeBtn.textContent = isMd
-      ? (beautified ? 'RENDERED' : 'RAW MARKDOWN')
-      : (beautified ? 'BEAUTIFIED + LATEX' : 'RAW LEAN');
+      ? (beautified ? 'RENDERED' : 'RAW')
+      : (beautified ? 'TYPESET' : 'RAW');
+    foldBtn.classList.toggle('active', foldProofs);
+    foldBtn.setAttribute('aria-pressed', foldProofs ? 'true' : 'false');
+    syncRail();
     outlineSel.setAttribute('aria-label', isGloss ? 'Jump to glossary term' : isMd ? 'Jump to document heading' : 'Jump to Lean declaration or import');
     searchIn.placeholder = isGloss ? 'Filter glossary terms, definitions…' : isMd ? 'Find in document…' : 'Find in file…';
     backBtn.hidden = navHistory.length === 0;
@@ -1169,6 +1453,8 @@ export function createLeanViewer(ctx = {}) {
 
   function jumpToLine(lineNo) {
     targetLine = lineNo;
+    const fold = curSource?.kind === 'lean' && foldProofs && curSource.analysis.proofs.find((r) => lineNo >= r.startLine && lineNo <= r.endLine && !expandedFolds.has(r.startLine));
+    if (fold) { expandedFolds.add(fold.startLine); renderCode(); }
     let node = bodyEl.querySelector(`[data-line="${lineNo}"]`);
     if (!node && curSource?.kind === 'md') {
       // Fall back to nearest preceding block in rendered Markdown view
@@ -1183,7 +1469,11 @@ export function createLeanViewer(ctx = {}) {
     if (node) {
       for (const prev of bodyEl.querySelectorAll('.is-target')) prev.classList.remove('is-target');
       node.classList.add('is-target');
-      scrollNodeIntoBody(node, curSource?.kind === 'md' ? 18 : Math.round(bodyEl.clientHeight * 0.35));
+      scrollNodeIntoBody(node, curSource?.kind === 'md' ? 18 : Math.round(bodyEl.clientHeight * 0.2));
+    }
+    if (curSource?.kind === 'lean') {
+      const i = curSource.analysis.outline.findIndex((d) => lineNo >= d.line && lineNo <= d.end);
+      if (i >= 0) selectDecl(i);
     }
   }
 
@@ -1205,8 +1495,8 @@ export function createLeanViewer(ctx = {}) {
   }
 
   function lintChip(label, cls, line, tipKey) {
-    const b = document.createElement('button');
-    b.type = 'button';
+    const b = document.createElement(line > 0 ? 'button' : 'span');
+    if (line > 0) b.type = 'button';
     b.className = `lv-lint-chip ${cls}`.trim();
     b.dataset.tipKey = tipKey;
     b.textContent = label;
@@ -1230,9 +1520,9 @@ export function createLeanViewer(ctx = {}) {
   function renderMdSummaryBar(mdAnalysis) {
     const frag = document.createDocumentFragment();
     const addChip = (label, cls, line = 0, tipKey = 'lv.lint.md_section') => frag.appendChild(lintChip(label, cls, line, tipKey));
-    addChip(`MARKDOWN · ~${mdAnalysis.readMins} min read · ${mdAnalysis.lines.length} lines · ${mdAnalysis.words.toLocaleString()} words`, 'is-info', 0, 'lv.lint.md_meta');
+    addChip(`${mdAnalysis.lines.length.toLocaleString()} lines · ${mdAnalysis.words.toLocaleString()} words · ~${mdAnalysis.readMins} min`, '', 0, 'lv.lint.md_meta');
     if (mdAnalysis.headings.length) addChip(`${mdAnalysis.headings.length} sections`, '', 0, 'lv.lint.md_meta');
-    if (mdAnalysis.tables > 0) addChip(`${mdAnalysis.tables} table${mdAnalysis.tables === 1 ? '' : 's'}`, 'is-pure', 0, 'lv.lint.md_meta');
+    if (mdAnalysis.tables > 0) addChip(`${mdAnalysis.tables} table${mdAnalysis.tables === 1 ? '' : 's'}`, '', 0, 'lv.lint.md_meta');
     if (mdAnalysis.codeBlocks > 0) addChip(`${mdAnalysis.codeBlocks} code block${mdAnalysis.codeBlocks === 1 ? '' : 's'}`, '', 0, 'lv.lint.md_meta');
     const topSecs = mdAnalysis.headings.filter((h) => h.level === 2).slice(0, 5);
     for (const h of topSecs) {
@@ -1489,29 +1779,33 @@ export function createLeanViewer(ctx = {}) {
     const frag = document.createDocumentFragment();
     const addChip = (label, cls, line = 0, tipKey = 'lv.lint.metrics') => frag.appendChild(lintChip(label, cls, line, tipKey));
 
-    addChip(isLean ? `${lines.length} LOC · ${lint.theorems} thms / ${lint.decls} decls` : `${lines.length} LOC`, '', 0, 'lv.lint.metrics');
-    if (analysis.imports?.length > 0) {
-      addChip(`IMPORTS ×${analysis.imports.length}`, 'is-info', analysis.imports[0].line, 'lv.lint.imports');
+    const loc = lines.length - (lines[lines.length - 1] === '' ? 1 : 0);
+    addChip(isLean ? `${loc.toLocaleString()} L · ${lint.theorems} thm / ${lint.decls} decl` : `${loc.toLocaleString()} L`, '', 0, 'lv.lint.metrics');
+    if (analysis.imports?.length > 0) addChip(`import ×${analysis.imports.length}`, '', analysis.imports[0].line, 'lv.lint.imports');
+    const row = curSource?.repo === 'physproof' ? ctx.getRows?.()?.[resolveCorpusModuleId(curSource.modPath, curSource.relPath)] : null;
+    if (row) {
+      if (Number.isFinite(row.depth)) addChip(`depth ${row.depth}`, '', 0, 'lv.fact.depth');
+      if (Number.isFinite(row.blast)) addChip(`blast ${row.blast}`, '', 0, 'lv.fact.blast');
     }
     if (!isLean) {
-      addChip('NO LINT FOR THIS LANGUAGE', '', 0, 'lv.lint.metrics');
-    } else if (lint.sorrys.length === 0 && lint.axioms.length === 0 && lint.escapes.length === 0) {
-      addChip('LINT PASS · 0 SORRY · 0 ESCAPES', 'is-pure', 0, 'lv.lint.pass');
+      addChip('no lint for this language', '', 0, 'lv.lint.metrics');
     } else {
-      if (lint.sorrys.length > 0) addChip(`SORRY ×${lint.sorrys.length} (L${lint.sorrys[0]})`, 'is-warn', lint.sorrys[0], 'lv.lint.sorry');
-      if (lint.axioms.length > 0) addChip(`AXIOM ×${lint.axioms.length} (${lint.axioms[0].name})`, 'is-err', lint.axioms[0].line, 'lv.lint.axiom');
-      if (lint.escapes.length > 0) addChip(`ESCAPE ×${lint.escapes.length} (L${lint.escapes[0]})`, 'is-err', lint.escapes[0], 'lv.lint.escape');
+      const clean = !lint.sorrys.length && !lint.axioms.length && !lint.escapes.length;
+      if (clean) addChip('0 sorry · 0 axiom · 0 escape', 'is-pure', 0, 'lv.lint.pass');
+      if (lint.sorrys.length) addChip(`sorry ×${lint.sorrys.length}`, 'is-warn', lint.sorrys[0], 'lv.lint.sorry');
+      if (lint.axioms.length) addChip(`axiom ×${lint.axioms.length} ${lint.axioms[0].name}`, 'is-err', lint.axioms[0].line, 'lv.lint.axiom');
+      if (lint.escapes.length) addChip(`escape ×${lint.escapes.length}`, 'is-err', lint.escapes[0], 'lv.lint.escape');
     }
-    if (lint.nativeDecide.length > 0) addChip(`!ND ×${lint.nativeDecide.length} (L${lint.nativeDecide[0]})`, 'is-warn', lint.nativeDecide[0], 'lv.lint.nd');
+    if (lint.nativeDecide.length > 0) addChip(`native_decide ×${lint.nativeDecide.length}`, 'is-warn', lint.nativeDecide[0], 'lv.lint.nd');
     if (lint.guards.length > 0) addChip(`assert_pure_kernel ×${lint.guards.length}`, 'is-pure', lint.guards[0], 'lv.lint.guard');
-    for (const pp of lint.ppTags.slice(0, 4)) addChip(pp.tag, 'is-info', pp.line, 'row.badge.pp');
+    for (const pp of lint.ppTags.slice(0, 4)) addChip(pp.tag, '', pp.line, 'row.badge.pp');
 
     lintBar.replaceChildren(frag);
   }
 
   function renderCode() {
     if (!curSource?.analysis) return;
-    const { lines, docBlocks, proofRanges, lint } = curSource.analysis;
+    const { lines, docBlocks, proofs, lint } = curSource.analysis;
     const qLow = findMatches(lines);
 
     const docByStart = new Map();
@@ -1525,8 +1819,8 @@ export function createLeanViewer(ctx = {}) {
 
     const foldByStart = new Map();
     const hiddenProofLines = new Set();
-    if (beautified && foldProofs) {
-      for (const pr of proofRanges) {
+    if (foldProofs) {
+      for (const pr of proofs) {
         if (expandedFolds.has(pr.startLine)) continue;
         foldByStart.set(pr.startLine, pr);
         for (let ln = pr.startLine; ln <= pr.endLine; ln++) hiddenProofLines.add(ln);
@@ -1561,7 +1855,7 @@ export function createLeanViewer(ctx = {}) {
         btn.className = 'lv-fold-pill';
         btn.dataset.line = String(lineNo);
         btn.dataset.tipKey = 'lv.fold_pill';
-        btn.textContent = `▸ proof body folded (${pr.endLine - pr.startLine + 1} lines · click to expand)`;
+        btn.textContent = `▸ proof · ${pr.endLine - pr.startLine + 1} L`;
         btn.addEventListener('click', () => {
           expandedFolds.add(pr.startLine);
           renderCode();
@@ -1663,6 +1957,7 @@ export function createLeanViewer(ctx = {}) {
 
     codeWrap.appendChild(frag);
     bodyEl.replaceChildren(codeWrap);
+    if (curDecl >= 0) markDeclLines();
   }
 
   modeBtn.addEventListener('click', () => {
@@ -1674,13 +1969,14 @@ export function createLeanViewer(ctx = {}) {
     if (curSource?.kind === 'md') return;
     foldProofs = !foldProofs;
     expandedFolds.clear();
-    foldBtn.classList.toggle('active', foldProofs);
-    foldBtn.textContent = foldProofs ? 'UNFOLD PROOFS' : 'FOLD PROOFS';
-    if (foldProofs && !beautified) {
-      beautified = true;
-      syncToolbarForKind();
-    }
+    syncToolbarForKind();
     renderActiveBody();
+    if (curDecl >= 0) jumpToLine(curSource.analysis.outline[curDecl].line);
+  });
+  railBtn.addEventListener('click', () => {
+    railOpen = !railOpen;
+    try { localStorage.setItem('ppl_lv_dag', railOpen ? 'on' : 'off'); } catch (_) {}
+    syncRail();
   });
   outlineSel.addEventListener('change', () => {
     const rawVal = outlineSel.value || '';
@@ -1707,6 +2003,7 @@ export function createLeanViewer(ctx = {}) {
   });
   searchIn.addEventListener('keydown', (ev) => {
     if (curSource?.kind === 'glossary') glossaryCtl?.handleKeyDown?.(ev);
+    else if (ev.key === 'Enter') { ev.preventDefault(); (ev.shiftKey ? prevBtn : nextBtn).click(); }
   });
   prevBtn.addEventListener('click', () => {
     if (!matchLines.length) return;
@@ -1815,7 +2112,7 @@ export function createLeanViewer(ctx = {}) {
       if (termKey) lastGlossaryTerm = termKey;
       drawerEl.hidden = false;
       drawerEl.dataset.viewerKind = 'glossary';
-      titleEl.textContent = 'PHYSPROOF FULL STACK GLOSSARY';
+      setTitle('GLOSSARY');
       titleEl.dataset.tipLive = 'Lean 4, Lake/Mathlib, Epistemic Trust, Empirical E×B, Physics, RV64GC OS & SKY130A Silicon Terminology';
       refPill.textContent = '#glossary';
       lintBar.replaceChildren();
@@ -1921,7 +2218,7 @@ export function createLeanViewer(ctx = {}) {
     drawerEl.hidden = false;
     drawerEl.dataset.viewerKind = isMd ? 'md' : 'lean';
     docsBtn.hidden = !isMd;
-    titleEl.textContent = resolved.facet ? `${displayMod} :${resolved.facet}` : displayMod;
+    setTitle(resolved.facet ? `${displayMod} :${resolved.facet}` : displayMod);
     titleEl.dataset.tipLive = directUrl || `${repoLabel}/${relPath}`;
     refPill.textContent = directUrl ? 'physproof.thisness.us' : `${repoLabel} @ ${String(sha).slice(0, 8)}`;
     ghLink.href = resolved.githubUrl || opts.githubUrl || repoGithubBlobUrl(repo, sha, relPath);
@@ -1952,6 +2249,8 @@ export function createLeanViewer(ctx = {}) {
     window.dispatchEvent(new CustomEvent('ppl:viewer-open'));
 
     if (!data) {
+      railEl.hidden = true;
+      cardEl.hidden = true;
       lintBar.replaceChildren();
       bodyEl.replaceChildren(Object.assign(document.createElement('div'), {
         className: 'lv-loading',
@@ -2034,7 +2333,7 @@ export function createLeanViewer(ctx = {}) {
       const oFrag = document.createDocumentFragment();
       const defOpt = document.createElement('option');
       defOpt.value = '0';
-      defOpt.textContent = `Outline (${data.mdAnalysis.headings.length} headings)`;
+      defOpt.textContent = `${data.mdAnalysis.headings.length} sections`;
       oFrag.appendChild(defOpt);
       for (const h of data.mdAnalysis.headings) {
         const opt = document.createElement('option');
@@ -2056,7 +2355,7 @@ export function createLeanViewer(ctx = {}) {
     const defOpt = document.createElement('option');
     defOpt.value = '0';
     const impCnt = data.analysis.imports?.length || 0;
-    defOpt.textContent = `Outline (${data.analysis.outline.length} decls${impCnt ? ` · ${impCnt} imports` : ''})`;
+    defOpt.textContent = `${data.analysis.outline.length} decl${impCnt ? ` · ${impCnt} import` : ''}`;
     oFrag.appendChild(defOpt);
     if (impCnt > 0) {
       const impGrp = document.createElement('optgroup');
@@ -2082,8 +2381,10 @@ export function createLeanViewer(ctx = {}) {
     }
     outlineSel.replaceChildren(oFrag);
 
+    renderRail();
     renderLintBar(data.analysis, /\.lean$/i.test(data.relPath || ''));
     renderCode();
+    selectDecl(0);
     if (lastPairedTarget && lastPairedTarget.modId < 0 && (lastPairedTarget.relPath === data.relPath || lastPairedTarget.modPath === data.modPath)) {
       lastPairedTarget = {
         ...lastPairedTarget,

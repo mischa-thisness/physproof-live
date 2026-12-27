@@ -980,7 +980,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   if (isTrustDoc) {
     const guideBtn = document.createElement('button');
     guideBtn.type = 'button';
-    guideBtn.className = `lv-md-concept-toggle lv-trust-guide-toggle${trustGuideMode === 'off' ? ' is-off' : ''}`;
+    guideBtn.className = `btn btn-xs lv-md-concept-toggle lv-trust-guide-toggle${trustGuideMode === 'off' ? ' is-off' : ''}`;
     guideBtn.textContent = `PLAIN GUIDE: ${trustGuideMode === 'off' ? 'OFF' : 'ON'}`;
     guideBtn.dataset.tip = TRUST_HUD_TIPS.guide_toggle.body;
     guideBtn.dataset.tipTitle = TRUST_HUD_TIPS.guide_toggle.title;
@@ -995,7 +995,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
 
   const conceptBtn = document.createElement('button');
   conceptBtn.type = 'button';
-  conceptBtn.className = `lv-md-concept-toggle${conceptsMode === 'off' ? ' is-off' : ''}`;
+  conceptBtn.className = `btn btn-xs lv-md-concept-toggle${conceptsMode === 'off' ? ' is-off' : ''}`;
   conceptBtn.textContent = `CONCEPTS: ${conceptsMode === 'off' ? 'OFF' : 'SUBTLE'}`;
   conceptBtn.dataset.tipKey = 'lv.md.concepts_toggle';
   conceptBtn.setAttribute('aria-pressed', conceptsMode !== 'off' ? 'true' : 'false');
