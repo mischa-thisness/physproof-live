@@ -1,7 +1,7 @@
 // PhysProof Live — Lazy-Loaded Track 3 v1 Raw-Data Experimental Verification Cockpit (#lab)
 // Zero cold-boot bytes on / · Zero DO RPCs · Zero /lab.wasm (reuses ui.wasm + kernel.wasm) · Zero 4TU bytes on R2/Git · Strict CSP.
 const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
-const { LANDAUER_DEFAULTS, computeLandauerHeat } = await import(`./landauer_calc.js${new URL(import.meta.url).search}`);
+const { LANDAUER_DEFAULTS, LANDAUER_SKY130_J_PER_BIT, computeLandauerHeat } = await import(`./landauer_calc.js${new URL(import.meta.url).search}`);
 const { MISSING, fig, fixed, has, plain, ratioOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
 
 export { computeLandauerHeat };
@@ -374,69 +374,213 @@ const SYNTHETIC_SELF_TEST_CSV = [
   '2026-01-01 00:00:04,1,1,5450000,0,5700000,1,0,1,100,100,12000,12000,0,0,100,0',
 ].join('\n');
 
-function buildFig4aSvg(settings) {
-  const W = 520;
-  const H = 190;
-  const padL = 44;
-  const padR = 16;
-  const padT = 22;
-  const padB = 34;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const maxVal = 70;
+/** Key and value rows. Each row: key, value, tone class, rollover key. */
+function fillKv(grid, rows) {
+  grid.replaceChildren(...rows.map(([k, v, cls = '', tipKey = '']) => {
+    const cell = domEl('div', 'lab-kv-cell');
+    if (tipKey) cell.dataset.tipKey = tipKey;
+    cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
+    return cell;
+  }));
+}
 
-  const svg = svgEl('svg', {
-    class: 'lab-fig4a-svg',
-    viewBox: `0 0 ${W} ${H}`,
-    role: 'img',
-    'aria-label': 'Hensen 2015 arXiv:1508.05949 Fig. 4a 8-bar counts across 4 CHSH settings',
-  });
-
-  // Gridlines
-  for (const tick of [0, 20, 40, 60]) {
-    const y = padT + plotH - (tick / maxVal) * plotH;
-    svg.appendChild(svgEl('line', { x1: padL, y1: y.toFixed(1), x2: W - padR, y2: y.toFixed(1), class: 'lab-svg-grid' }));
-    const lbl = svgEl('text', { x: padL - 6, y: (y + 3.5).toFixed(1), class: 'lab-svg-axis', 'text-anchor': 'end' });
-    lbl.textContent = String(tick);
-    svg.appendChild(lbl);
-  }
-
-  if (!settings.length) {
-    const none = svgEl('text', { x: (padL + plotW / 2).toFixed(1), y: (padT + plotH / 2).toFixed(1), class: 'lab-svg-lbl', 'text-anchor': 'middle' });
-    none.textContent = 'COUNTS NOT IN /lab.json';
-    svg.appendChild(none);
-  }
-
-  const grpW = plotW / 4;
-  const barW = Math.min(34, grpW * 0.32);
-  const drawBar = (x, count, cls) => {
-    const h = has(count) ? (count / maxVal) * plotH : 0;
-    const y = padT + plotH - h;
-    if (has(count)) {
-      svg.appendChild(svgEl('rect', { x: x.toFixed(1), y: y.toFixed(1), width: barW.toFixed(1), height: Math.max(2, h).toFixed(1), rx: '2', class: cls }));
-    }
-    const label = svgEl('text', { x: (x + barW / 2).toFixed(1), y: (y - 4).toFixed(1), class: 'lab-svg-val', 'text-anchor': 'middle' });
-    label.textContent = plain(count);
-    svg.appendChild(label);
+/** A chart drawn at its real width, so that its text keeps the size of the page's text on every screen. */
+function liveChart(label, height, draw) {
+  const wrap = domEl('div', 'lab-chart-wrap');
+  const svg = svgEl('svg', { class: 'lab-plot-svg', height, role: 'img', 'aria-label': label });
+  wrap.appendChild(svg);
+  let width = 640;
+  const redraw = () => {
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.textContent = '';
+    draw(svg, width, height);
   };
+  redraw();
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(([entry]) => {
+      const next = Math.round(entry.contentRect.width);
+      if (next > 0 && next !== width) {
+        width = next;
+        redraw();
+      }
+    }).observe(wrap);
+  }
+  return { wrap, redraw };
+}
 
-  settings.forEach((st, i) => {
-    const cx = padL + i * grpW + grpW * 0.5;
-    const isAnti = i === 3;
-    drawBar(cx - barW - 3, st.same, isAnti ? 'lab-bar-loss' : 'lab-bar-win');
-    drawBar(cx + 3, st.diff, isAnti ? 'lab-bar-win' : 'lab-bar-loss');
+function svgText(svg, x, y, text, cls = 'lab-svg-axis', anchor = 'start') {
+  const node = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), class: cls, 'text-anchor': anchor });
+  node.textContent = text;
+  svg.appendChild(node);
+}
 
-    const tGrp = svgEl('text', { x: cx.toFixed(1), y: (H - 16).toFixed(1), class: 'lab-svg-lbl', 'text-anchor': 'middle' });
-    tGrp.textContent = `${st.label} · n=${plain(st.total)}`;
-    svg.appendChild(tGrp);
+/** Draws grid, ticks and axis titles. Returns the scales. Ticks: [value, label]. */
+function plotAxes(svg, W, H, { x, y, xTicks, yTicks, xTitle, yTitle, left = 48, bottom = 40 }) {
+  const box = { l: left, r: W - 14, t: 26, b: H - bottom };
+  const X = (v) => box.l + ((v - x[0]) / (x[1] - x[0])) * (box.r - box.l);
+  const Y = (v) => box.b - ((v - y[0]) / (y[1] - y[0])) * (box.b - box.t);
+  for (const [v, text] of yTicks) {
+    svg.appendChild(svgEl('line', { x1: box.l, x2: box.r, y1: Y(v).toFixed(1), y2: Y(v).toFixed(1), class: 'lab-svg-grid' }));
+    svgText(svg, box.l - 6, Y(v) + 4, text, 'lab-svg-axis', 'end');
+  }
+  for (const [v, text] of xTicks) {
+    svg.appendChild(svgEl('line', { x1: X(v).toFixed(1), x2: X(v).toFixed(1), y1: box.b, y2: box.b + 4, class: 'lab-svg-tick' }));
+    svgText(svg, X(v), box.b + 17, text, 'lab-svg-axis', 'middle');
+  }
+  svg.appendChild(svgEl('line', { x1: box.l, x2: box.r, y1: box.b, y2: box.b, class: 'lab-svg-tick' }));
+  svgText(svg, 0, 12, yTitle);
+  if (xTitle) svgText(svg, box.r, H - 6, xTitle, 'lab-svg-axis', 'end');
+  return { X, Y, box };
+}
 
-    const tE = svgEl('text', { x: cx.toFixed(1), y: (H - 4).toFixed(1), class: 'lab-svg-sub', 'text-anchor': 'middle' });
-    const correlation = has(st.same, st.diff) ? ratioOf(st.same - st.diff, st.total) : undefined;
-    tE.textContent = `E=${fig(correlation, (e) => `${e >= 0 ? '+' : ''}${e.toFixed(3)}`)}`;
-    svg.appendChild(tE);
+function plotLine(svg, points, cls) {
+  svg.appendChild(svgEl('polyline', { points: points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '), class: `lab-svg-line ${cls}` }));
+}
+
+function plotDot(svg, x, y, cls) {
+  svg.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 4, class: cls }));
+}
+
+function drawFig4a(svg, W, H, settings) {
+  const { X, Y, box } = plotAxes(svg, W, H, {
+    x: [0, 4], y: [0, 70], xTicks: [], yTicks: [0, 20, 40, 60].map((v) => [v, String(v)]),
+    yTitle: 'trials', left: 30, bottom: 58,
   });
+  if (!settings.length) {
+    svgText(svg, X(2), Y(35), 'COUNTS NOT IN /lab.json', 'lab-svg-lbl', 'middle');
+    return;
+  }
+  svgText(svg, box.r, 12, 'win', 'lab-svg-sub', 'end');
+  svgText(svg, box.r - 34, 12, 'loss ·', 'lab-svg-axis', 'end');
+  const grpW = X(1) - X(0);
+  const barW = Math.min(48, grpW * 0.32);
+  const drawBar = (x, count, cls) => {
+    const y = Y(has(count) ? count : 0);
+    if (has(count)) {
+      svg.appendChild(svgEl('rect', { x: x.toFixed(1), y: Math.min(y, box.b - 2).toFixed(1), width: barW.toFixed(1), height: Math.max(2, box.b - y).toFixed(1), class: cls }));
+    }
+    svgText(svg, x + barW / 2, y - 5, plain(count), 'lab-svg-val', 'middle');
+  };
+  settings.forEach((st, i) => {
+    const cx = X(i + 0.5);
+    const winsIfSame = i !== 3;
+    drawBar(cx - barW - 2, st.same, winsIfSame ? 'lab-bar-win' : 'lab-bar-loss');
+    drawBar(cx + 2, st.diff, winsIfSame ? 'lab-bar-loss' : 'lab-bar-win');
+    svgText(svg, cx - barW / 2 - 2, box.b + 14, '=', 'lab-svg-axis', 'middle');
+    svgText(svg, cx + barW / 2 + 2, box.b + 14, '≠', 'lab-svg-axis', 'middle');
+    const correlation = has(st.same, st.diff) ? ratioOf(st.same - st.diff, st.total) : undefined;
+    const e = `E=${fig(correlation, (v) => `${v >= 0 ? '+' : ''}${v.toFixed(3)}`)}`;
+    svgText(svg, cx, H - 24, grpW >= 100 ? `${st.label} n=${plain(st.total)}` : `${st.label}`, 'lab-svg-lbl', 'middle');
+    svgText(svg, cx, H - 7, e, 'lab-svg-sub', 'middle');
+  });
+}
 
-  return svg;
+/** S on a line: what local hidden variables allow, what was measured, what quantum mechanics allows. */
+function drawChshScale(svg, W, H, { s, lhv, tsirelson }) {
+  if (!has(s, lhv, tsirelson)) return;
+  const X = (v) => 14 + ((v - 1.5) / 1.5) * (W - 28);
+  const y = H / 2;
+  svg.append(
+    svgEl('line', { x1: X(1.5), x2: X(3), y1: y, y2: y, class: 'lab-svg-tick' }),
+    svgEl('line', { x1: X(1.5), x2: X(lhv), y1: y, y2: y, class: 'lab-svg-line lab-ln-muted' }),
+    svgEl('line', { x1: X(lhv), x2: X(s), y1: y, y2: y, class: 'lab-svg-line lab-ln-live' })
+  );
+  for (const v of [lhv, tsirelson]) svg.appendChild(svgEl('line', { x1: X(v).toFixed(1), x2: X(v).toFixed(1), y1: y - 6, y2: y + 6, class: 'lab-svg-tick' }));
+  plotDot(svg, X(s), y, 'lab-bar-win');
+  svgText(svg, X(lhv), y + 20, `LHV ≤ ${lhv}`, 'lab-svg-axis', 'middle');
+  svgText(svg, X(s), y - 11, `S = ${s}`, 'lab-svg-val', 'middle');
+  svgText(svg, X(tsirelson), y + 20, `2√2 = ${tsirelson.toFixed(4)}`, 'lab-svg-axis', W < 420 ? 'end' : 'middle');
+}
+
+const SUPER = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const tenTo = (n) => `10${n < 0 ? '⁻' : ''}${[...String(Math.abs(n))].map((d) => SUPER[d]).join('')}`;
+
+function drawLandauer(svg, W, H, tempK) {
+  const { tempMinK, tempMaxK } = LANDAUER_DEFAULTS;
+  const zj = (T) => computeLandauerHeat(1, T).perBitZj;
+  const cmos = LANDAUER_SKY130_J_PER_BIT * 1e21;
+  const { X, Y, box } = plotAxes(svg, W, H, {
+    x: [0, tempMaxK], y: [-2, 6], xTicks: [0, 100, 200, 300, 400].map((v) => [v, String(v)]),
+    yTicks: [-2, 0, 2, 4, 6].map((v) => [v, tenTo(v)]), xTitle: 'T / K', yTitle: 'E per bit / zJ',
+  });
+  const curve = [];
+  for (let T = tempMinK; T <= tempMaxK; T += 4) curve.push([X(T), Y(Math.log10(zj(T)))]);
+  plotLine(svg, curve, 'lab-ln-pure');
+  plotLine(svg, [[X(0), Y(Math.log10(cmos))], [X(tempMaxK), Y(Math.log10(cmos))]], 'lab-ln-sorry');
+  svgText(svg, box.l + 8, Y(Math.log10(cmos)) - 7, `SKY130 est. ${(cmos / 1000).toFixed(0)} aJ`, 'lab-svg-sorry');
+  svgText(svg, box.r, Y(Math.log10(zj(tempMaxK))) + 22, 'k_B T ln 2', 'lab-svg-pure', 'end');
+  const y = Y(Math.log10(zj(tempK)));
+  svg.appendChild(svgEl('line', { x1: X(tempK).toFixed(1), x2: X(tempK).toFixed(1), y1: Y(Math.log10(cmos)).toFixed(1), y2: y.toFixed(1), class: 'lab-svg-guide' }));
+  plotDot(svg, X(tempK), y, 'lab-bar-win');
+  const flip = X(tempK) > (box.l + box.r) / 2;
+  svgText(svg, X(tempK) + (flip ? -9 : 9), (y + Y(Math.log10(cmos))) / 2 + 4, `×${computeLandauerHeat(1, tempK).cmosRatio.toLocaleString('en-US')}`, 'lab-svg-val', flip ? 'end' : 'start');
+}
+
+/** Relative energy error of both integrators on H = (p² + q²)/2, started at q = 0, p = 1. */
+export function oscillatorEnergyError(h, steps) {
+  const verlet = [];
+  const euler = [];
+  let [q, p] = [0, 1];
+  for (let k = 0; k <= steps; k++) {
+    verlet.push(Math.abs(p * p + q * q - 1));
+    euler.push((1 + h * h) ** k - 1);
+    const half = p - (h / 2) * q;
+    q += h * half;
+    p = half - (h / 2) * q;
+  }
+  return { verlet, euler };
+}
+
+function drawShadow(svg, W, H, h) {
+  const steps = 100;
+  const { verlet, euler } = oscillatorEnergyError(h, steps);
+  const bound = (h * h) / (4 - h * h);
+  const [lo, hi] = [-6, 6];
+  const { X, Y, box } = plotAxes(svg, W, H, {
+    x: [0, steps], y: [lo, hi], xTicks: [0, 25, 50, 75, 100].map((v) => [v, String(v)]),
+    yTicks: [-6, -3, 0, 3, 6].map((v) => [v, tenTo(v)]), xTitle: 'step k', yTitle: '|H_k − H₀| / H₀',
+  });
+  const at = (v) => Y(Math.min(hi, Math.max(lo, Math.log10(v || 1e-9))));
+  const inside = euler.findIndex((v) => Math.log10(v) > hi);
+  plotLine(svg, euler.slice(1, inside < 0 ? undefined : inside + 1).map((v, i) => [X(i + 1), at(v)]), 'lab-ln-ax');
+  plotLine(svg, verlet.slice(1).map((v, i) => [X(i + 1), at(v)]), 'lab-ln-pure');
+  svg.appendChild(svgEl('line', { x1: box.l, x2: box.r, y1: at(bound).toFixed(1), y2: at(bound).toFixed(1), class: 'lab-svg-guide' }));
+  svgText(svg, box.r, 12, 'h²/(4−h²) bound ┄', 'lab-svg-axis', 'end');
+  svgText(svg, box.r - 4, H - 48, 'Verlet', 'lab-svg-pure', 'end');
+  svgText(svg, box.l + 8, 40, 'explicit Euler (1+h²)ᵏ − 1', 'lab-svg-ax');
+}
+
+function drawClustering(svg, W, H, xi) {
+  const range = 40;
+  const { X, Y, box } = plotAxes(svg, W, H, {
+    x: [0, range], y: [0, 1], xTicks: [0, 10, 20, 30, 40].map((v) => [v, String(v)]),
+    yTicks: [[0, '0'], [0.5, '0.5'], [1, '1']], xTitle: 'distance r / sites', yTitle: 'e^(−r/ξ)',
+  });
+  const curve = [];
+  for (let r = 0; r <= range; r += 0.25) curve.push([X(r), Y(Math.exp(-r / xi))]);
+  plotLine(svg, curve, 'lab-ln-live');
+  if (xi > range) return;
+  svg.appendChild(svgEl('line', { x1: X(xi).toFixed(1), x2: X(xi).toFixed(1), y1: Y(Math.exp(-1)).toFixed(1), y2: box.b, class: 'lab-svg-guide' }));
+  plotDot(svg, X(xi), Y(Math.exp(-1)), 'lab-bar-win');
+  svgText(svg, X(xi) + 9, Y(Math.exp(-1)) - 5, `ξ = ${xi.toFixed(2)}`, 'lab-svg-val');
+}
+
+/** How many of the four cycles each run takes: the busy cycles, then the cycle that delivers the product. */
+function drawMulCycles(svg, W, H, runs) {
+  const left = 96;
+  const cell = (W - left - 14) / 4;
+  const rowH = (H - 40) / runs.length;
+  runs.forEach(([name, cycles, cls], i) => {
+    const y = 6 + i * rowH;
+    svgText(svg, 0, y + rowH / 2 + 2, name, cls === 'lab-bar-leak' ? 'lab-svg-ax' : 'lab-svg-lbl');
+    for (let c = 0; c < cycles; c++) {
+      const done = c === cycles - 1;
+      svg.appendChild(svgEl('rect', { x: (left + c * cell + 1).toFixed(1), y: y.toFixed(1), width: (cell - 2).toFixed(1), height: (rowH - 8).toFixed(1), class: done ? cls : 'lab-bar-loss' }));
+      svgText(svg, left + (c + 0.5) * cell, y + rowH / 2 + 1, done ? 'done' : 'stall', done ? 'lab-svg-on' : 'lab-svg-val', 'middle');
+    }
+  });
+  for (let c = 0; c < 4; c++) svgText(svg, left + (c + 0.5) * cell, H - 20, String(c), 'lab-svg-axis', 'middle');
+  svgText(svg, W - 14, H - 4, 'clock cycle', 'lab-svg-axis', 'end');
 }
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
@@ -520,21 +664,21 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labTabBar.setAttribute('role', 'tablist');
   labTabBar.setAttribute('aria-label', 'PhysProof Experimental Verification Laboratories');
   const labTabsSpec = [
-    { id: 'lab-tab-exhibits', key: 'exhibits', icon: 'lab-exhibits', label: 'EXHIBITS · 13 INTERACTIVE', featured: true },
-    { id: 'lab-tab-bell', key: 'bell', icon: 'lab-bell', label: '1. HENSEN 2015 BELL TEST (E4)' },
-    { id: 'lab-tab-landauer', key: 'landauer', icon: 'lab-landauer', label: '2. LANDAUER CALORIMETER (PP-0027)' },
-    { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3. ITS MAC61 CRYPTO (PP-0028)' },
-    { id: 'lab-tab-spectral', key: 'spectral', icon: 'lab-spectral', label: '4. SHADOW & SPECTRAL GAP (PP-0032)' },
-    { id: 'lab-tab-pi', key: 'pi', icon: 'lab-pi', label: '5. THE π LAB · NORMALITY & BBP' },
-    { id: 'lab-tab-quest', key: 'quest', icon: 'lab-quest', label: '6. EMPIRICAL QUEST · 4-WAVE EXPEDITION' },
-    { id: 'lab-tab-zeta', key: 'zeta', icon: 'lab-zeta', label: '7. ZETA & CHAOS · DPP & SLOCC' },
-    { id: 'lab-tab-v2', key: 'v2', icon: 'lab-v2', label: '8. EMPIRICAL LAB v2 · 5-LENS ATLAS' },
-    { id: 'lab-tab-silicon', key: 'silicon', icon: 'lab-silicon', label: '9. SILICON · CIC₀' },
-    { id: 'lab-tab-sweep', key: 'sweep', icon: 'lab-sweep', label: '10. GPU SWEEP · RUN RECORD' },
-    { id: 'lab-tab-gap', key: 'gap', icon: 'lab-gap', label: '11. UNDECIDABLE SPECTRAL GAP (PP-0253)' },
-    { id: 'lab-tab-magic', key: 'magic', icon: 'lab-magic', label: '12. QUANTUM MAGIC · CONTEXTUALITY & FARKAS' },
-    { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13. YANG-MILLS & GRIBOV (PP-0254–0256)' },
-    { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14. PROCESSOR WITH A PROOF' },
+    { id: 'lab-tab-exhibits', key: 'exhibits', icon: 'lab-exhibits', label: 'EXHIBITS · 13', featured: true },
+    { id: 'lab-tab-bell', key: 'bell', icon: 'lab-bell', label: '1 BELL · E4' },
+    { id: 'lab-tab-landauer', key: 'landauer', icon: 'lab-landauer', label: '2 LANDAUER · PP-0027' },
+    { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3 MAC61 · PP-0028' },
+    { id: 'lab-tab-spectral', key: 'spectral', icon: 'lab-spectral', label: '4 SHADOW & GAP · PP-0032' },
+    { id: 'lab-tab-pi', key: 'pi', icon: 'lab-pi', label: '5 π · NORMALITY' },
+    { id: 'lab-tab-quest', key: 'quest', icon: 'lab-quest', label: '6 QUEST · 4 WAVES' },
+    { id: 'lab-tab-zeta', key: 'zeta', icon: 'lab-zeta', label: '7 ZETA & CHAOS' },
+    { id: 'lab-tab-v2', key: 'v2', icon: 'lab-v2', label: '8 LAB v2 · 5 LENSES' },
+    { id: 'lab-tab-silicon', key: 'silicon', icon: 'lab-silicon', label: '9 SILICON · CIC₀' },
+    { id: 'lab-tab-sweep', key: 'sweep', icon: 'lab-sweep', label: '10 GPU SWEEP' },
+    { id: 'lab-tab-gap', key: 'gap', icon: 'lab-gap', label: '11 UNDECIDABLE GAP · PP-0253' },
+    { id: 'lab-tab-magic', key: 'magic', icon: 'lab-magic', label: '12 MAGIC · FARKAS' },
+    { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13 YANG-MILLS · GRIBOV' },
+    { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14 CORE64 · RV64IM' },
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -847,128 +991,36 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     v2LabController?.setLens?.(activeV2Lens);
   }
 
+  // Badge, title, rollover and data file of each tab.
+  const TAB_HEAD = {
+    exhibits: ['INTERACTIVE EXHIBITS · 13 DISSECTORS', 'Physics, Computation, Silicon & Kernel Dissectors', 'lab.exhibits.charter', '/exhibits.json'],
+    bell: ['E4 RAW-DATA LAB', manifest.title || 'Loophole-Free Bell Test', 'lab.bell.p_binom', '/lab.json'],
+    landauer: ['THERMODYNAMICS · LANDAUER', 'Landauer Erasure Calorimeter & PhysProof-SoC CSR merasure Ledger', 'lab.landauer.emin', '/lab.json'],
+    crypto: ['ITS CRYPTO · VERIFIED', 'Information-Theoretic Cryptography: One-Time Pad, Shamir & LHL', 'lab.crypto.tag', '/lab.json'],
+    spectral: ['SPECTRAL · LIEB-ROBINSON', 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering', 'lab.spectral.shadow', '/lab.json'],
+    pi: ['THE π LAB · 3-RUNG', 'Equidistribution, Irrationality & the Borel Normality Barrier', 'lab.pi.charter', '/lab-pi.json'],
+    quest: ['EMPIRICAL QUEST · 4-WAVE', 'Four-Wave Split-Kernel Expedition (C1–C5 · B1–B4 · room=lab)', 'lab.quest.charter', '/lab-quest.json'],
+    zeta: ['ZETA & CHAOS · CC0-1.0', '1D Fermion Slater DPP, Procrustean SLOCC & Strogatz 7-Perspective Atlas', 'lab.zeta.charter', '/lab-zeta.json'],
+    silicon: ['SILICON · CIC₀ (axioms = ∅)', 'Bit from Electron → It from Bit · SKY130 CMOS & Axiom Archaeology', 'lab.silicon.cic0_tier', '/lab-silicon.json'],
+    sweep: ['GPU SWEEP · FINISHED RUN', 'Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep (U1 + U2)', 'lab.sweep.epistemic', '/lab-sweep.json'],
+    gap: ['UNDECIDABILITY · PP-0253', 'Undecidability of the Spectral Gap', 'lab.gap.scope', ''],
+    magic: ['QUANTUM MAGIC · CIC₀ FARKAS', 'Quantum Contextuality, Stabilizer Polytopes & Pure-CIC₀ Farkas Magic Witnesses', 'lab.magic.scope', '/lab-magic.json'],
+    ym: ['YANG-MILLS & GRIBOV · PP-0254–0256', 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon Observatory', 'lab.ym.scope', '/lab-ym.json'],
+    core: ['RV64IM CIRCUIT · CORE64_CORRECT', 'Gate-Level RV64IM Core: core64_correct', 'lab.core.scope', '/core64.json'],
+    v2: ['EMPIRICAL LAB v2 · 5-LENS', 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger', 'lab.v2.architecture', '/lab-v2.json'],
+  };
+  const V2_FILES = { omnibus: '/lab-omnibus.json', campaigns: '/lab-campaigns.json', telemetry: '/lab-quest.json' };
+
   function syncToolbarForTab(key) {
-    const isExhibits = key === 'exhibits';
-    const isPi = key === 'pi';
-    const isQuest = key === 'quest';
-    const isZeta = key === 'zeta';
-    const isSilicon = key === 'silicon';
-    const isSweep = key === 'sweep';
-    const isGap = key === 'gap';
-    const isMagic = key === 'magic';
-    const isYm = key === 'ym';
-    const isCore = key === 'core';
-    const isV2 = key === 'v2';
-    const isLandauer = key === 'landauer';
-    const isCrypto = key === 'crypto';
-    const isSpectral = key === 'spectral';
-    const hideBellCtrls = isExhibits || isPi || isQuest || isZeta || isSilicon || isSweep || isGap || isMagic || isYm || isCore || isV2 || isLandauer || isCrypto || isSpectral;
-    tbBadge.textContent = isExhibits
-      ? 'INTERACTIVE EXHIBITS · 13 DISSECTORS'
-      : isPi
-      ? 'THE π LAB · 3-RUNG'
-      : isQuest
-        ? 'EMPIRICAL QUEST · 4-WAVE'
-        : isZeta
-          ? 'ZETA & CHAOS · CC0-1.0'
-          : isSilicon
-            ? 'SILICON · CIC₀ (axioms = ∅)'
-            : isSweep
-              ? 'GPU SWEEP · FINISHED RUN'
-              : isGap
-              ? 'UNDECIDABILITY · PP-0253'
-              : isMagic
-                ? 'QUANTUM MAGIC · CIC₀ FARKAS'
-                : isYm
-                  ? 'YANG-MILLS & GRIBOV · PP-0254–0256'
-                  : isCore
-                  ? 'RV64IM CIRCUIT · CORE64_CORRECT'
-                  : isV2
-                    ? 'EMPIRICAL LAB v2 · 5-LENS'
-                    : isLandauer
-                      ? 'THERMODYNAMICS · LANDAUER'
-                      : isCrypto
-                        ? 'ITS CRYPTO · VERIFIED'
-                        : isSpectral
-                          ? 'SPECTRAL · LIEB-ROBINSON'
-                          : 'E4 RAW-DATA LAB';
-    tbTitle.textContent = isExhibits
-      ? 'Hands-On Physics, Computation, Silicon & Kernel Dissectors'
-      : isPi
-      ? 'Equidistribution, Irrationality & the Borel Normality Barrier'
-      : isQuest
-        ? 'Four-Wave Split-Kernel Expedition (C1–C5 · B1–B4 · room=lab)'
-        : isZeta
-          ? '1D Fermion Slater DPP, Procrustean SLOCC & Strogatz 7-Perspective Atlas'
-          : isSilicon
-            ? 'Bit from Electron → It from Bit · SKY130 CMOS & Axiom Archaeology'
-            : isSweep
-              ? 'Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep (U1 + U2)'
-              : isGap
-              ? 'Which Materials Have an Energy Gap? No Program Can Always Tell'
-              : isMagic
-                ? 'Quantum Contextuality, Stabilizer Polytopes & Pure-CIC₀ Farkas Magic Witnesses'
-                : isYm
-                  ? 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Horizon Observatory'
-                  : isCore
-                  ? 'Your Program on a Processor That Is Proved Correct'
-                  : isV2
-                    ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
-                    : isLandauer
-                      ? 'Landauer Erasure Calorimeter & PhysProof-SoC CSR merasure Ledger'
-                      : isCrypto
-                        ? 'Information-Theoretic Cryptography: One-Time Pad, Shamir & LHL'
-                        : isSpectral
-                          ? 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering'
-                          : (manifest.title || 'Loophole-Free Bell Test');
-    tbBadge.dataset.tipKey = isExhibits
-      ? 'lab.exhibits.charter'
-      : isPi
-      ? 'lab.pi.charter'
-      : isQuest
-        ? 'lab.quest.charter'
-        : isZeta
-          ? 'lab.zeta.charter'
-          : isSilicon
-            ? 'lab.silicon.cic0_tier'
-            : isSweep
-              ? 'lab.sweep.epistemic'
-              : isGap
-              ? 'lab.gap.scope'
-              : isMagic
-                ? 'lab.magic.scope'
-                : isYm
-                  ? 'lab.ym.scope'
-                  : isCore
-                  ? 'lab.core.scope'
-                  : isV2
-                    ? 'lab.v2.architecture'
-                    : isLandauer
-                      ? 'lab.landauer.emin'
-                      : isCrypto
-                        ? 'lab.crypto.tag'
-                        : isSpectral
-                          ? 'lab.spectral.shadow'
-                          : 'lab.bell.p_binom';
-    causalPill.hidden = hideBellCtrls;
-    btnSource.hidden = hideBellCtrls;
-    btnIndex.hidden = hideBellCtrls;
-    btnGraph.hidden = hideBellCtrls;
-    jsonLink.hidden = isGap;
-    if (isV2) {
-      const shardHref = activeV2Lens === 'omnibus'
-        ? '/lab-omnibus.json'
-        : activeV2Lens === 'campaigns'
-          ? '/lab-campaigns.json'
-          : activeV2Lens === 'telemetry'
-            ? '/lab-quest.json'
-            : '/lab-v2.json';
-      jsonLink.href = shardHref;
-      jsonLink.textContent = `${shardHref.slice(1).toUpperCase()} ↗`;
-    } else {
-      jsonLink.href = isExhibits ? '/exhibits.json' : isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : isSilicon ? '/lab-silicon.json' : isSweep ? '/lab-sweep.json' : isMagic ? '/lab-magic.json' : isYm ? '/lab-ym.json' : isCore ? '/core64.json' : '/lab.json';
-      jsonLink.textContent = isExhibits ? 'EXHIBITS.JSON ↗' : isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : isSilicon ? 'LAB-SILICON.JSON ↗' : isSweep ? 'LAB-SWEEP.JSON ↗' : isMagic ? 'LAB-MAGIC.JSON ↗' : isYm ? 'LAB-YM.JSON ↗' : isCore ? 'CORE64.JSON ↗' : 'LAB.JSON ↗';
-    }
+    const [badge, title, tipKey, file] = TAB_HEAD[key];
+    tbBadge.textContent = badge;
+    tbBadge.dataset.tipKey = tipKey;
+    tbTitle.textContent = title;
+    for (const el of [causalPill, btnSource, btnIndex, btnGraph]) el.hidden = key !== 'bell';
+    jsonLink.hidden = !file;
+    const href = (key === 'v2' && V2_FILES[activeV2Lens]) || file || '/lab.json';
+    jsonLink.href = href;
+    jsonLink.textContent = `${href.slice(1).toUpperCase()} ↗`;
     jsonLink.dataset.tipLive = `Active manifest shard: ${jsonLink.href}`;
   }
 
@@ -1070,7 +1122,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const pAxPill = `PP-0035 · ${pAxDesc.toUpperCase().replace('/LAB.JSON', '/lab.json')}`;
   const p1Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.p_binom');
   p1Hdr.append(
-    domEl('span', 'lab-card-title', 'PANEL 1 · DUAL INFERENCE & IN-BROWSER nanoda_lib KERNEL CHECK'),
+    domEl('span', 'lab-card-title', '1 · DUAL INFERENCE & KERNEL CHECK'),
     domEl('span', 'pill c-pure', pAxPill)
   );
 
@@ -1095,7 +1147,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   // 1-Click nanoda_lib Wasm Verify Action Bar
   const verifyBar = domEl('div', 'lab-verify-bar');
-  const btnVerify = domEl('button', 'btn btn-verify lab-verify-btn', 'VERIFY IN BROWSER (nanoda_lib Wasm)');
+  const btnVerify = domEl('button', 'btn btn-verify lab-verify-btn', 'VERIFY IN BROWSER');
   btnVerify.type = 'button';
   btnVerify.id = 'lab-verify-btn';
 
@@ -1113,7 +1165,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     domEl(
       'div',
       'lab-verify-hint',
-      `Click to download ${pMeta.url || '/proof-hensen2015_e4.ndjson.gz'} (${pKb} KB) and typecheck MicroKernel.hensen2015_e4_certificate inside public/kernel.wasm (nanoda_lib 0.4.33).`
+      `MicroKernel.hensen2015_e4_certificate ← ${pMeta.url || '/proof-hensen2015_e4.ndjson.gz'} · nanoda_lib 0.4.33`
     )
   );
 
@@ -1172,11 +1224,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         ['STANDARD ONLY', String(Boolean(r.standard_axioms_only)), ok ? 'c-pure' : 'c-ax'],
         ['CLOSURE SIZE', t.gzBytes ? `${(t.gzBytes / 1024).toFixed(1)} KB gz / ${(t.rawBytes / (1024 * 1024)).toFixed(2)} MB raw` : `${pKb} KB gz`, ''],
       ];
-      for (const [k, v, cls] of rows) {
-        const cell = domEl('div', 'lab-kv-cell');
-        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-        kv.appendChild(cell);
-      }
+      fillKv(kv, rows);
       verifyOut.appendChild(kv);
     } catch (err) {
       if (seq !== labVerifySeq) return;
@@ -1213,7 +1261,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const p2Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.fig4a');
   const p2Badge = domEl('span', 'pill c-live', chshText);
   p2Hdr.append(
-    domEl('span', 'lab-card-title', 'PANEL 2 · arXiv:1508.05949 FIG. 4a COUNTS & POST-HOC SANDBOX'),
+    domEl('span', 'lab-card-title', '2 · arXiv:1508.05949 FIG. 4a'),
     p2Badge
   );
 
@@ -1228,14 +1276,14 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   );
 
   // 8-Bar SVG Chart
-  const chartWrap = tip(domEl('div', 'lab-chart-wrap'), 'lab.bell.fig4a');
-  chartWrap.appendChild(buildFig4aSvg(fig4aSettings));
+  const chartWrap = tip(liveChart('Hensen 2015 arXiv:1508.05949 Fig. 4a: 8 counts across 4 CHSH settings', 230, (svg, w, h) => drawFig4a(svg, w, h, fig4aSettings)).wrap, 'lab.bell.fig4a');
+  const chshScale = tip(liveChart(chshText, 64, (svg, w, h) => drawChshScale(svg, w, h, { s: chshS, lhv: lhvBound, tsirelson: published.tsirelson_bound })).wrap, 'lab.bell.fig4a');
 
   // Interactive Sandbox Controls (Kill Switch K2)
   const sbBox = domEl('div', 'lab-sb-controls');
   sbBox.appendChild(
     tip(
-      domEl('div', 'lab-sub-hdr', 'INTERACTIVE SETTING-CONDITIONAL BET EXPLORER (TOUCHING ANY SLIDER LOCKS SANDBOX WATERMARK)'),
+      domEl('div', 'lab-sub-hdr', 'SETTING-CONDITIONAL BET · EDIT → PostHocSandboxInvalid'),
       'lab.bell.firewall_states'
     )
   );
@@ -1244,7 +1292,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   const betText = (name, num) => `${name} = ${plain(num)}/${plain(canonDen)} (${fig(ratioOf(num, canonDen), fixed(4))})`;
   const winWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.bell.p_ville');
-  const winValTxt = domEl('span', 'pill', betText('w_win', canonWin));
+  const winValTxt = domEl('span', 'lab-slider-val', betText('w_win', canonWin));
   const winSlider = document.createElement('input');
   winSlider.type = 'range';
   winSlider.id = 'lab-win-slider';
@@ -1256,7 +1304,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   winWrap.append(winValTxt, winSlider);
 
   const lossWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.bell.p_ville');
-  const lossValTxt = domEl('span', 'pill', betText('w_loss', canonLoss));
+  const lossValTxt = domEl('span', 'lab-slider-val', betText('w_loss', canonLoss));
   const lossSlider = document.createElement('input');
   lossSlider.type = 'range';
   lossSlider.id = 'lab-loss-slider';
@@ -1273,11 +1321,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   sbReadout.id = 'lab-sb-readout';
 
   const sbBtns = domEl('div', 'lab-sb-btns');
-  const btnAttack = domEl('button', 'btn btn-xs lab-btn-warn', 'TEST BLOCKED MARGINAL-SKEW ATTACK');
+  const btnAttack = domEl('button', 'btn btn-xs lab-btn-warn', 'MARGINAL-SKEW ATTACK');
   btnAttack.type = 'button';
   btnAttack.id = 'lab-marginal-attack-btn';
 
-  const btnReset = domEl('button', 'btn btn-xs', 'RESET TO CANONICAL RETROSPECTIVE REPLAY');
+  const btnReset = domEl('button', 'btn btn-xs', 'RESET TO CANONICAL');
   btnReset.type = 'button';
   btnReset.id = 'lab-sandbox-reset-btn';
   sbBtns.append(btnAttack, btnReset);
@@ -1377,7 +1425,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   syncSandboxState(false);
   sbBox.append(slRow, sbReadout, sbBtns, attackNote);
-  p2.append(p2Hdr, watermark, chartWrap, sbBox);
+  p2.append(p2Hdr, watermark, chartWrap, chshScale, sbBox);
 
   // ---------------------------------------------------------------------------
   // PANEL 3: 100% In-RAM Client-Side data.zip / bell_open_data.txt Verifier
@@ -1386,13 +1434,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   p3.setAttribute('aria-label', 'Client-Side Raw Data Drop Verifier');
   const p3Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.heralding');
   p3Hdr.append(
-    domEl('span', 'lab-card-title', 'PANEL 3 · 100% IN-RAM CLIENT-SIDE RAW-DATA VERIFIER'),
+    domEl('span', 'lab-card-title', '3 · RAW-DATA CHECK IN RAM'),
     domEl('span', 'pill c-pure', '0 BYTES UPLOADED · ZERO 4TU ON R2')
   );
 
   const p3Guide = tip(domEl('div', 'lab-drop-guide'), 'lab.bell.heralding');
   const p3Steps = domEl('div', 'lab-p3-steps');
-  const dlBtn = tip(domEl('a', 'btn btn-verify lab-dl-btn', 'STEP 1: DOWNLOAD data.zip FROM 4TU (149 KB) ↗'), 'lab.bell.heralding');
+  const dlBtn = tip(domEl('a', 'btn btn-verify lab-dl-btn', '1 · data.zip FROM 4TU · 149 KB ↗'), 'lab.bell.heralding');
   dlBtn.dataset.tipLive = 'TU Delft 4TU.ResearchData · 149 KB · 0 bytes mirrored on R2/Git';
   dlBtn.href = manifest.provenance?.raw_archive_url || 'https://doi.org/10.4121/uuid:6e19e9b2-4a2d-40b5-8dd3-a660bf3c0a31';
   dlBtn.target = '_blank';
@@ -1400,7 +1448,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const guideTxt = domEl(
     'span',
     'lab-guide-txt',
-    'Zero-server-trust design: we intentionally do NOT mirror 4TU raw rows on our CDN (CC0-1.0 vs 4TU Art. 4/9). Fetch data.zip directly from TU Delft (Step 1), then drop it below (Step 2) to verify its exact SHA-256 and reproduce all 8 Fig. 4a counts in browser RAM — or click the 5-row self-test to try ui.wasm immediately.'
+    'CC0-1.0 vs 4TU Art. 4/9: raw rows not mirrored · SHA-256 + heralding filter → 8 Fig. 4a counts'
   );
   p3Steps.append(dlBtn, guideTxt);
   p3Guide.appendChild(p3Steps);
@@ -1418,12 +1466,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   fileInput.className = 'sr-only';
 
   dropZone.append(
-    domEl('div', 'lab-drop-title', 'DROP data.zip OR bell_open_data.txt HERE (OR CLICK TO SELECT)'),
+    domEl('div', 'lab-drop-title', '2 · DROP OR SELECT data.zip | bell_open_data.txt'),
     domEl('div', 'lab-drop-sub', `Expected data.zip SHA-256: ${provenance.expected_zip_sha256 ? `${provenance.expected_zip_sha256.slice(0, 24)}…` : MISSING} · Native DecompressionStream('deflate-raw')`)
   );
 
   const dropBtns = domEl('div', 'lab-drop-btns');
-  const btnSelfTest = domEl('button', 'btn btn-xs', 'RUN SYNTHETIC 5-ROW FILTER SELF-TEST');
+  const btnSelfTest = domEl('button', 'btn btn-xs', '5-ROW FILTER SELF-TEST');
   btnSelfTest.type = 'button';
   btnSelfTest.id = 'lab-selftest-btn';
   const btnClearDrop = tip(domEl('button', 'btn btn-xs', 'CLEAR RAM'), 'lab.bell.heralding');
@@ -1433,7 +1481,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const dropOut = tip(domEl('div', 'lab-drop-out'), 'lab.bell.drop_out');
   dropOut.id = 'lab-drop-out';
   dropOut.appendChild(
-    domEl('div', 'lab-verify-hint', 'Waiting for local file drop (zero network transfer; local 16-cell contingency table stays strictly in volatile client RAM).')
+    domEl('div', 'lab-verify-hint', 'NO FILE · 0 bytes uploaded · 16-cell table in volatile RAM')
   );
 
   function renderFilterReport(res, metaInfo) {
@@ -1449,11 +1497,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       ['REJECTED BREAKDOWN', `window=${res.rejectedOutOfWindow} · sameCh=${res.rejectedSameChan} · invMark=${res.rejectedInvalidMarker} · exc=${res.rejectedExcite}`, ''],
       ['IN-RAM ELAPSED', `${metaInfo.elapsedMs.toFixed(1)} ms · 0 bytes uploaded`, 'c-pure'],
     ];
-    for (const [k, v, cls] of rows) {
-      const cell = domEl('div', 'lab-kv-cell');
-      cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-      sum.appendChild(cell);
-    }
+    fillKv(sum, rows);
     dropOut.appendChild(sum);
 
     // Locally computed 16-cell contingency table strictly in client RAM
@@ -1507,11 +1551,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       ['DETECTED FORMAT', `${fmtLabel} (magic 0x${streamRes.magicHex || '00'})`, 'c-pure'],
       ['IN-RAM ELAPSED', `${metaInfo.elapsedMs.toFixed(1)} ms · 0 bytes uploaded`, 'c-pure'],
     ];
-    for (const [k, v, cls] of rows) {
-      const cell = domEl('div', 'lab-kv-cell');
-      cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-      sum.appendChild(cell);
-    }
+    fillKv(sum, rows);
     dropOut.appendChild(sum);
   }
 
@@ -1612,7 +1652,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   p4.setAttribute('aria-label', 'Honest Trusted Computing Base and Provenance');
   const p4Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.tcb');
   p4Hdr.append(
-    domEl('span', 'lab-card-title', 'PANEL 4 · HONEST TCB & 5-STAGE PROVENANCE BOUNDARY'),
+    domEl('span', 'lab-card-title', '4 · TCB & PROVENANCE'),
     domEl('span', 'pill c-sorry', `heraldingFilterKernelChecked = ${yesNo(tcb.heralding_filter_kernel_checked)}`)
   );
 
@@ -1625,11 +1665,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ['parserSpecHash', String(tcb.parser_spec_hash || MISSING), ''],
     ['zeroBundledRawData', `${yesNo(provenance.zero_bundled_raw_data)} (CC0-1.0 vs 4TU Art. 4/9)`, 'c-pure'],
   ];
-  for (const [k, v, cls] of tcbRows) {
-    const cell = tip(domEl('div', 'lab-kv-cell'), 'lab.bell.tcb');
-    cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-    tcbGrid.appendChild(cell);
-  }
+  fillKv(tcbGrid, tcbRows.map((row) => [...row, 'lab.bell.tcb']));
 
   const stageHdr = tip(domEl('div', 'lab-sub-hdr', '5-STAGE END-TO-END PROVENANCE & TRUST CHAIN'), 'lab.bell.provenance');
   const stages = [
@@ -1646,16 +1682,15 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     stageList.appendChild(li);
   }
 
-  const firewallNote = tip(
-    domEl(
-      'div',
-      'lab-firewall-box',
-      '3-State Causal Firewall: RetrospectiveCanonical (fixed protocol replay on Hensen 2015) · PostHocSandboxInvalid (any interactive parameter edit locks un-dismissible watermark) · ProspectivePreCommitted (reserved for pre-registered hash-committed future runs).'
-    ),
-    'lab.bell.firewall_states'
-  );
+  const firewallNote = tip(domEl('div', 'lab-kv-grid'), 'lab.bell.firewall_states');
+  fillKv(firewallNote, [
+    ['RetrospectiveCanonical', 'fixed protocol replay, Hensen 2015', 'c-live'],
+    ['PostHocSandboxInvalid', 'any parameter edit, watermark locked', 'c-ax'],
+    ['ProspectivePreCommitted', 'reserved: hash-committed future runs', ''],
+  ]);
+  const firewallHdr = tip(domEl('div', 'lab-sub-hdr', 'CAUSAL FIREWALL · 3 STATES'), 'lab.bell.firewall_states');
 
-  p4.append(p4Hdr, tcbGrid, stageHdr, stageList, firewallNote);
+  p4.append(p4Hdr, tcbGrid, stageHdr, stageList, firewallHdr, firewallNote);
 
   grid.append(p1, p2, p3, p4);
   labPanels.set('bell', grid);
@@ -1666,41 +1701,35 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.landauer.emin');
-    h1.append(domEl('span', 'lab-card-title', 'LANDAUER THERMODYNAMIC CALORIMETER · E_min = N · k_B T ln 2'), domEl('span', 'pill c-pure', 'PP-0027 · DUAL B3+E3'));
-    const intro = tip(
-      domEl('div', 'lab-verify-hint', 'Every logically irreversible bit erasure (1→0) must dissipate at least k_B T ln 2 joules as heat. Adjust reservoir temperature T and erased bits N to compare against experimental optical-trap calorimeters and PhysProof-SoC hardware CSR merasure.'),
-      'lab.landauer.emin'
-    );
+    h1.append(domEl('span', 'lab-card-title', 'LANDAUER BOUND · E_min = N · k_B T ln 2'), domEl('span', 'pill c-pure', 'PP-0027 · DUAL B3+E3'));
     const slRow = domEl('div', 'lab-slider-row');
     const tWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.landauer.temp');
-    const tVal = domEl('span', 'pill', 'T = 300 K (room temp)');
+    const tVal = domEl('span', 'lab-slider-val', '');
     const tSl = document.createElement('input');
     tSl.type = 'range'; tSl.min = '4'; tSl.max = '400'; tSl.step = '1'; tSl.value = '300';
     tWrap.append(tVal, tSl);
     const nWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.landauer.bits');
-    const nVal = domEl('span', 'pill', 'N = 1,000 bits erased');
+    const nVal = domEl('span', 'lab-slider-val', '');
     const nSl = document.createElement('input');
     nSl.type = 'range'; nSl.min = '0'; nSl.max = '6'; nSl.step = '0.1'; nSl.value = '3';
     nWrap.append(nVal, nSl);
     slRow.append(tWrap, nWrap);
     const kv = domEl('div', 'lab-kv-grid');
+    const chart = liveChart('Landauer bound and SKY130 estimate per erased bit against temperature', 280, (svg, w, h) => drawLandauer(svg, w, h, Number(tSl.value)));
+    tip(chart.wrap, 'lab.landauer.cmos');
     const updateLand = () => {
+      chart.redraw();
       const T = Number(tSl.value);
       const N = Math.round(Math.pow(10, Number(nSl.value)));
       tVal.textContent = `T = ${T} K${T <= 10 ? ' (cryo LHe)' : T === 300 ? ' (room temp)' : ''}`;
       nVal.textContent = `N = ${N.toLocaleString('en-US')} bits erased`;
       const calc = computeLandauerHeat(N, T);
-      kv.textContent = '';
-      for (const [k, v, cls, tk] of [
+      fillKv(kv, [
         ['PER-BIT BOUND (k_B T ln 2)', `${calc.perBitZj.toFixed(4)} zJ/bit`, 'c-live', 'lab.landauer.emin'],
         ['TOTAL MINIMUM HEAT (N bits)', `${calc.totalAj.toFixed(3)} aJ (${calc.totalEv.toFixed(2)} eV)`, 'c-pure', 'lab.landauer.emin'],
         ['SKY130 CMOS EST. (~50 aJ/bit)', `${calc.cmosFj.toFixed(2)} fJ (${calc.cmosRatio.toLocaleString()}× Landauer)`, 'c-sorry', 'lab.landauer.cmos'],
         ['JUN 2014 LAB', LANDAUER_DEFAULTS.labMeasurement, 'c-pure', 'lab.landauer.emin'],
-      ]) {
-        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
-        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-        kv.appendChild(cell);
-      }
+      ]);
     };
     tSl.addEventListener('input', updateLand);
     nSl.addEventListener('input', updateLand);
@@ -1715,7 +1744,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     bVer.type = 'button';
     bVer.addEventListener('click', () => onVerifyProof?.('soc_landauer_zeroize'));
     acts.append(bSrc, bVer);
-    c1.append(h1, intro, slRow, kv, acts);
+    c1.append(h1, chart.wrap, slRow, kv, acts);
     landPanel.appendChild(c1);
   }
   labPanels.set('landauer', landPanel);
@@ -1727,16 +1756,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.crypto.tag');
     h1.append(domEl('span', 'lab-card-title', 'WEGMAN–CARTER MAC61 OVER MERSENNE PRIME F_{2^61−1}'), domEl('span', 'pill c-pure', 'PP-0028 · P=NP-INVARIANT'));
-    const intro = tip(
-      domEl('div', 'lab-verify-hint', 'Unlike RSA or AES (which assume computational hardness), Wegman–Carter polynomial authentication over p = 2⁶¹ − 1 = 2,305,843,009,213,693,951 gives an exact information-theoretic forgery bound ε ≤ 1/p even against an unbounded adversary.'),
-      'lab.crypto.tag'
-    );
+    const intro = tip(domEl('div', 'fx-t', 't = (k₁ · m + k₂) mod p,  p = 2⁶¹ − 1 = 2,305,843,009,213,693,951,  ε ≤ 1/p'), 'lab.crypto.tag');
     const inputs = domEl('div', 'lab-slider-row');
     const mkNum = (lbl, val, tk) => {
       const w = tip(domEl('label', 'lab-slider-lbl'), tk);
-      w.appendChild(domEl('span', 'pill', lbl));
+      w.appendChild(domEl('span', 'lab-slider-val', lbl));
       const inp = document.createElement('input');
-      inp.type = 'text'; inp.className = 'log-search-in'; inp.value = String(val);
+      inp.type = 'text'; inp.className = 'lab-in'; inp.value = String(val);
       w.appendChild(inp);
       return { w, inp };
     };
@@ -1749,17 +1775,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const updateMac = () => {
       const [k1, k2, msg] = [fK1, fK2, fMsg].map(({ inp }) => inp.value.replace(/\D/g, ''));
       const tag = k1 && k2 && msg ? (BigInt(k1) * BigInt(msg) + BigInt(k2)) % P61 : undefined;
-      kv.textContent = '';
-      for (const [k, v, cls, tk] of [
+      fillKv(kv, [
         ['COMPUTED TAG (k₁·m + k₂ mod p)', tag === undefined ? MISSING : `${tag} (0x${tag.toString(16)})`, 'c-pure', 'lab.crypto.tag'],
         ['EXACT FORGERY BOUND ε', '≤ 1 / (2⁶¹ − 1) ≈ 4.3368 × 10⁻¹⁹ (unconditional)', 'c-live', 'lab.crypto.tag'],
         ['BRANCHLESS RTL FOLD', 'Single-cycle Mersenne fold (hi + lo) proved in pp_mac61_unit', 'c-pure', 'lab.crypto.rtl'],
         ['SHANNON / rANS BOUND', 'SourceCoding.lean (B3) · zero computational axioms', '', 'lab.crypto.rtl'],
-      ]) {
-        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
-        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-        kv.appendChild(cell);
-      }
+      ]);
     };
     fK1.inp.addEventListener('input', updateMac);
     fK2.inp.addEventListener('input', updateMac);
@@ -1783,17 +1804,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     c2.id = 'lab-crypto-arena2';
     const h2 = tip(domEl('div', 'lab-card-hdr'), 'lab.crypto.rtl');
     h2.append(
-      domEl('span', 'lab-card-title', 'ARENA 2 · RÉNYI-α PA (h15 DISCHARGED) + ML-KEM-768 + PP_CT_MUL_CTRL MUTANT BATTLE'),
+      domEl('span', 'lab-card-title', 'RÉNYI-α PA (h15 DISCHARGED) · ML-KEM-768 · PP_CT_MUL_CTRL'),
       domEl('span', 'pill c-live', 'PP-0233 · PP-0039')
     );
-    const intro2 = tip(
-      domEl(
-        'div',
-        'lab-verify-hint',
-        'End-to-end L6 → L4 → L2 vertical crypto stack: i.i.d. tensor-power Rényi chain rule discharging Dupuis h15 (RenyiPrivacyAmplification.lean), RV64IM ML-KEM-768 constant-time NTT/Montgomery/Barrett (Q=3329, QINV=3327, BARRETT_V=20159), and fixed 4-cycle pp_ct_mul_ctrl next to three RTL mutants that leak through their timing.'
-      ),
-      'lab.crypto.rtl'
-    );
+    const intro2 = tip(domEl('div', 'fx-t', 'log₂ ε ≤ 1 − n·((f − R)/V)²/2,  α* = 1 + 2(f − R)/V²'), 'lab.crypto.tag');
 
     const a2Inputs = domEl('div', 'lab-slider-row');
     const fN = mkNum('BLOCKLENGTH n', '512', 'lab.crypto.tag');
@@ -1818,25 +1832,20 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       const penalty = (alpha / (alpha - 1)) * Math.log2(1 / q);
       // A double ends near 2^-1074, so smaller bounds are given as a power of ten.
       const inTens = (x) => (x > -1000 ? (2 ** x).toExponential(2) : `10^(${(x * Math.log10(2)).toFixed(1)})`);
-      a2Kv.textContent = '';
-      for (const [k, v, cls, tk] of [
+      fillKv(a2Kv, [
         ['OPTIMAL RÉNYI α* = 1 + 2(f−R)/V²', fig(alpha, (a) => `${a.toFixed(4)} (${regime})`), alpha <= 2 ? 'c-pure' : 'c-ax', 'lab.crypto.tag'],
         ['DUPUIS i.i.d. ERROR BOUND (h15 DISCHARGED)', fig(log2Bound, (x) => `≤ 2^(${x.toFixed(2)}) ≈ ${inTens(x)}`), 'c-live', 'lab.crypto.tag'],
         ['CONDITIONED EVENT PENALTY −(α/(α−1))log₂(1/q)', fig(penalty, (bits) => `−${bits.toFixed(3)} bits (exact substate chain rule)`), 'c-pure', 'lab.crypto.tag'],
         ['ML-KEM-768 + MAC61 SPEC PARITY', 'Q=3329 · QINV=3327 · BARRETT_V=20159 · P61=2⁶¹−1', 'c-pure', 'lab.crypto.rtl'],
-      ]) {
-        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
-        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-        a2Kv.appendChild(cell);
-      }
+      ]);
     };
     for (const f of [fN, fF, fV, fR, fQ]) f.inp.addEventListener('input', updateRenyi);
     updateRenyi();
 
     const battleBar = domEl('div', 'lab-verify-bar');
-    const battleTitle = domEl('span', 'pill c-live', 'PP_CT_MUL_CTRL SIDE-CHANNEL MUTANT ARENA');
+    const battleTitle = domEl('span', 'lab-sub-hdr', 'PP_CT_MUL_CTRL · 4-CYCLE RTL vs TIMING MUTANTS');
     const battleSel = document.createElement('select');
-    battleSel.className = 'log-search-in';
+    battleSel.className = 'sel';
     battleSel.id = 'lab-crypto-mutant-select';
     battleSel.setAttribute('aria-label', 'Select pp_ct_mul_ctrl timing mutant');
     const MUTANT_SCENARIOS = [
@@ -1850,6 +1859,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         mutantTraceA: 'cyc 0→0 · early_exit_en=1 · mul_done=1 · mul_stall=0 (1-cycle leak!)',
         mutantTraceB: 'cyc 0→1→2→3→0 · early_exit_en=0 · mul_done=0 · mul_stall=1 (4 cycles)',
         theorem: 'PhysProofSoC.CtMulMutantArena.mutant1_rs1_zero_leaks_timing',
+        cyclesA: 1,
       },
       {
         id: 'M2_Mutant12',
@@ -1861,6 +1871,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         mutantTraceA: 'cyc 0→0 · mul_stall=0 · next_cycle_cnt=0 (stall dropped on rs2==0!)',
         mutantTraceB: 'cyc 0→1→2→3→0 · mul_stall=1 · next_cycle_cnt=1 (4 cycles)',
         theorem: 'PhysProofSoC.CtMulMutantArena.mutant2_rs2_zero_leaks_timing',
+        cyclesA: 1,
       },
       {
         id: 'M3_Mutant13',
@@ -1872,6 +1883,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         mutantTraceA: 'cyc 0→1→0 · mul_done=1 @ cyc=1 · next_cycle_cnt=0 (2-cycle MSB leak!)',
         mutantTraceB: 'cyc 0→1→2→3→0 · mul_done=0 @ cyc=1 · next_cycle_cnt=2 (4 cycles)',
         theorem: 'PhysProofSoC.CtMulMutantArena.mutant3_msb_branch_leaks_timing',
+        cyclesA: 2,
       },
     ];
     for (const sc of MUTANT_SCENARIOS) {
@@ -1884,19 +1896,19 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
     const battleKv = domEl('div', 'lab-kv-grid');
     battleKv.id = 'lab-crypto-mutant-battle';
+    const scenario = () => MUTANT_SCENARIOS.find((x) => x.id === battleSel.value) || MUTANT_SCENARIOS[0];
+    const battleChart = liveChart('Clock cycles of the clean multiplier and of the mutant for two secrets', 136, (svg, w, h) =>
+      drawMulCycles(svg, w, h, [['clean A, B', 4, 'lab-bar-pure'], ['mutant A', scenario().cyclesA, 'lab-bar-leak'], ['mutant B', 4, 'lab-bar-win']]));
+    tip(battleChart.wrap, 'lab.crypto.rtl');
     const updateBattle = () => {
-      const sc = MUTANT_SCENARIOS.find((x) => x.id === battleSel.value) || MUTANT_SCENARIOS[0];
-      battleKv.textContent = '';
-      for (const [k, v, cls, tk] of [
+      const sc = scenario();
+      battleChart.redraw();
+      fillKv(battleKv, [
         ['CLEAN PP_CT_MUL_CTRL (BOTH SECRETS)', sc.cleanTrace, 'c-pure', 'lab.crypto.rtl'],
         [`MUTANT TRACE A (${sc.secretA})`, sc.mutantTraceA, 'c-ax', 'lab.crypto.rtl'],
         [`MUTANT TRACE B (${sc.secretB})`, sc.mutantTraceB, 'c-live', 'lab.crypto.rtl'],
         ['KERNEL REFUTATION WITNESS', `${sc.theorem} (diverges @ cyc=${sc.leakCycle})`, 'c-pure', 'lab.crypto.rtl'],
-      ]) {
-        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
-        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-        battleKv.appendChild(cell);
-      }
+      ]);
     };
     battleSel.addEventListener('change', updateBattle);
     updateBattle();
@@ -1916,7 +1928,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       if (typeof location !== 'undefined') location.hash = '#soc';
     });
     acts2.append(bRenyi, bCtMul, bSoc);
-    c2.append(h2, intro2, a2Inputs, a2Kv, battleBar, battleKv, acts2);
+    c2.append(h2, intro2, a2Inputs, a2Kv, battleBar, battleChart.wrap, battleKv, acts2);
     cryptoPanel.appendChild(c2);
   }
   labPanels.set('crypto', cryptoPanel);
@@ -1927,25 +1939,27 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.spectral.shadow');
-    h1.append(domEl('span', 'lab-card-title', 'EXACT SHADOW HAMILTONIAN & SPECTRAL GAP CALCULATOR'), domEl('span', 'pill c-live', 'PP-0016 · PP-0032'));
-    const intro = tip(
-      domEl('div', 'lab-verify-hint', 'Explore the exact kernel-proved modified (shadow) Hamiltonian H̃_HO of Störmer–Verlet versus explicit Euler geometric blowup (1 + h²ω²)^k, plus Hastings exponential correlation length ξ = v_LR / Δ.'),
-      'lab.spectral.shadow'
-    );
+    h1.append(domEl('span', 'lab-card-title', 'SHADOW HAMILTONIAN H̃_HO · HASTINGS CLUSTERING ξ = v_LR/Δ'), domEl('span', 'pill c-live', 'PP-0016 · PP-0032'));
     const slRow = domEl('div', 'lab-slider-row');
     const hWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.spectral.step');
-    const hLbl = domEl('span', 'pill', 'step h = 0.35');
+    const hLbl = domEl('span', 'lab-slider-val', '');
     const hSl = document.createElement('input');
     hSl.type = 'range'; hSl.min = '0.05'; hSl.max = '1.95'; hSl.step = '0.05'; hSl.value = '0.35';
     hWrap.append(hLbl, hSl);
     const gWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.spectral.gap');
-    const gLbl = domEl('span', 'pill', 'spectral gap Δ = 0.50');
+    const gLbl = domEl('span', 'lab-slider-val', '');
     const gSl = document.createElement('input');
     gSl.type = 'range'; gSl.min = '0.05'; gSl.max = '2.00'; gSl.step = '0.05'; gSl.value = '0.50';
     gWrap.append(gLbl, gSl);
     slRow.append(hWrap, gWrap);
     const kv = domEl('div', 'lab-kv-grid');
+    const shadowChart = liveChart('Relative energy error of Störmer–Verlet and explicit Euler over 100 steps', 260, (svg, w, h) => drawShadow(svg, w, h, Number(hSl.value)));
+    const clusterChart = liveChart('Decay of correlations with distance', 260, (svg, w, h) => drawClustering(svg, w, h, 2 / Number(gSl.value)));
+    const charts = domEl('div', 'lab-dual-row');
+    charts.append(tip(shadowChart.wrap, 'lab.spectral.shadow'), tip(clusterChart.wrap, 'lab.spectral.hastings'));
     const updateSpec = () => {
+      shadowChart.redraw();
+      clusterChart.redraw();
       const h = Number(hSl.value);
       const gap = Number(gSl.value);
       hLbl.textContent = `step h = ${h.toFixed(2)} (stability boundary h < 2.00)`;
@@ -1955,17 +1969,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       const shadowBound = denom > 0 ? (hw2 / (4 * denom)) : Infinity;
       const euler100 = Math.pow(1 + hw2, 100);
       const xi = 2 / gap;
-      kv.textContent = '';
-      for (const [k, v, cls, tk] of [
+      fillKv(kv, [
         ['VERLET SHADOW BOUND |H_k−H₀|/H₀', denom > 0 ? `≤ ${(shadowBound * 100).toFixed(2)}% FOR ALL k ∈ ℕ` : 'UNSTABLE (|hω| ≥ 2)', denom > 0 ? 'c-pure' : 'c-ax', 'lab.spectral.shadow'],
-        ['EXPLICIT EULER @ k=100 STEPS', `${euler100 > 1e6 ? euler100.toExponential(2) : euler100.toFixed(1)}× H₀ (blowup!)`, 'c-ax', 'lab.spectral.shadow'],
+        ['EXPLICIT EULER @ k=100 STEPS', `${euler100 > 1e6 ? euler100.toExponential(2) : euler100.toFixed(1)}× H₀`, 'c-ax', 'lab.spectral.shadow'],
         ['CORRELATION LENGTH ξ (v_LR=2)', `${xi.toFixed(2)} lattice sites (decay ~ e^{-r/${xi.toFixed(2)}})`, 'c-live', 'lab.spectral.hastings'],
         ['KERNEL VERIFIED CLOSURES', 'verletHO_shadow_iterate_kernel & explicitEulerHO_energy_iterate_kernel', 'c-pure', 'lab.spectral.shadow'],
-      ]) {
-        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
-        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-        kv.appendChild(cell);
-      }
+      ]);
     };
     hSl.addEventListener('input', updateSpec);
     gSl.addEventListener('input', updateSpec);
@@ -1980,7 +1989,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     bVer.type = 'button';
     bVer.addEventListener('click', () => onVerifyProof?.('symplectic_verlet_shadow'));
     acts.append(bSrc, bVer);
-    c1.append(h1, intro, slRow, kv, acts);
+    c1.append(h1, charts, slRow, kv, acts);
     specPanel.appendChild(c1);
   }
   labPanels.set('exhibits', exhibitsPanel);
@@ -1996,7 +2005,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('ym', ymPanel);
   labPanels.set('core', corePanel);
 
-  rootEl.append(toolbar, labTabBar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel);
+  rootEl.append(labTabBar, toolbar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
