@@ -41,6 +41,8 @@
 
 .soc-io-split { flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); border-bottom: 1px solid var(--rule-hi); }
 .soc-io-box { min-width: 0; display: flex; flex-direction: column; }
+/* Keeps the panels below in place until soc.json has filled the table. */
+.soc-mutants { min-height: 640px; }
 .soc-uart { min-height: 92px; max-height: 140px; border-bottom: 0; }
 .soc-hw-regs { padding: var(--gap) var(--pad); font-size: var(--fs-s); line-height: var(--lh); }
 .soc-hw-regs .insp-kv { display: grid; grid-template-columns: 18ch minmax(0, 1fr); gap: 0 14px; padding: 2px 0; }
