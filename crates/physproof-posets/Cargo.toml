@@ -1,0 +1,16 @@
+[package]
+name = "physproof-posets"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Bare-metal Rust no_std WebAssembly core of #lab/posets: labelled partial orders on up to 8 elements, their cover graphs, exact counts of partial orders and triangle-free graphs."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
