@@ -72,7 +72,7 @@ s.post_batch = lambda endpoint, token, payload: sent.extend(e['text'] for e in p
 def sleep(seconds):
     idle[0] += 1
     if idle[0] % 5 == 0:
-        if not rest and len(sent) > 1 or idle[0] > 200000:
+        if not rest and len(sent) > 1 or idle[0] > 20_000_000:
             raise Stop
         if rest:
             with f.open('ab') as out:
