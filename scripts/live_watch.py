@@ -6,10 +6,10 @@
 
 Work in the cloud and short test builds have no sender, but both push to GitHub, so their branches say where they stand. The
 first line of a commit is passed on only if an agent wrote it and nothing in it could be private or a claim. Otherwise the
-commit is only counted, because the feed keeps everything forever. Of a
-session on this computer only the number of files read, edits and commands is sent: no words, names or paths. Only the four
-repositories below count. A session that also works somewhere else is left out. On the computer that starts the Colab
-machines it also says how many are at work, and when they are at work but nothing has reached the feed.
+commit is only counted, because the feed keeps everything forever. Of the sessions on this computer only the number of files
+read, edits and commands is sent: no words, names or paths. A step counts only if it works in one of the four repositories
+below and touches no other project. On the computer that starts the Colab machines it also says how many are at work, and
+when they are at work but nothing has reached the feed.
 """
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ class Watch:
         self.state = state
         self.repos = repos
         self.catch_up_s = catch_up_s
-        for key in ("refs", "topics", "posted", "waiting", "sessions"):
+        for key in ("refs", "topics", "posted", "waiting", "sessions", "steps"):
             state.setdefault(key, {})
 
     # -- GitHub ---------------------------------------------------------------------------------------------------------
@@ -204,33 +204,24 @@ class Watch:
             info = path.stat()
             if now - info.st_mtime > 3600:
                 continue
-            seen = self.state["sessions"].setdefault(str(path), {"at": info.st_size, "is_ours": None, "read": 0, "edits": 0, "commands": 0})
             with path.open("rb") as f:
-                if seen["is_ours"] is None:
-                    seen["is_ours"] = True
-                    old = f.read(seen["at"])
-                    seen["at"] = old.rfind(b"\n") + 1  # the last line may be half written
-                    count_tools(old.splitlines(), seen, is_counted=False)
+                if str(path) not in self.state["sessions"]:  # what was done before the first look isn't news
+                    self.state["sessions"][str(path)] = {"at": f.read(info.st_size).rfind(b"\n") + 1}  # the last line may be half written
+                seen = self.state["sessions"][str(path)]
                 f.seek(seen["at"])
                 new = f.read()
             whole = new[: new.rfind(b"\n") + 1]
             seen["at"] += len(whole)
-            count_tools(whole.splitlines(), seen, is_counted=True)
+            count_steps(whole.splitlines(), self.state["steps"])
 
     def sessions_to_post(self, now: float) -> list[tuple[str, dict]]:
-        total: dict[str, dict] = {}
-        for seen in self.state["sessions"].values():
-            if seen["is_ours"] and seen.get("repo") and seen["read"] + seen["edits"] + seen["commands"]:
-                t = total.setdefault(seen["repo"], {"read": 0, "edits": 0, "commands": 0})
-                for k in t:
-                    t[k] += seen[k]
         out = []
-        for repo, t in total.items():
+        for repo, t in self.state["steps"].items():
             key = f"session:{repo}"
             if now - self.state["posted"].get(key, 0) < QUIET_S:
                 continue
-            did = [f"{plural(t['read'], 'file')} read"] if t["read"] else []
-            did += [plural(t[k], k[:-1]) for k in ("edits", "commands") if t[k]]
+            did = [f"{plural(t['read'], 'file')} read"] if t.get("read") else []
+            did += [plural(t[k], k[:-1]) for k in ("edits", "commands") if t.get(k)]
             out.append((key, note_event(f"{REPOS[repo]}, on a computer", f"{', '.join(did)} since the last note.")))
         return out
 
@@ -279,9 +270,7 @@ class Watch:
         if key == MACHINES_KEY:
             self.state["machines"] = self.state.pop("machines_new")
         if key.startswith("session:"):
-            for seen in self.state["sessions"].values():
-                if seen.get("repo") == key.removeprefix("session:"):
-                    seen.update(read=0, edits=0, commands=0)
+            self.state["steps"].pop(key.removeprefix("session:"), None)
 
 
 def parse_time(text: str) -> float:
@@ -315,40 +304,64 @@ def machines_text(count: int, live: int, quiet_s: float) -> str:
     return f"{text} {live or 'None'} of them {'sends' if live == 1 else 'send'} every file as it compiles. The others report when a test is done."
 
 
+OTHER = "another project"
+PATH_RE = re.compile(r"(?<![\w.:/~-])(?:~|\.\.|/)[\w.@+/-]*")
 _REPO_OF: dict[str, str] = {}
 
 
 def repo_of(folder: str) -> str:
-    """The name of our repository that a folder belongs to, or nothing."""
+    """The name of our repository that a folder belongs to, OTHER, or nothing for a folder that says nothing, such as /tmp."""
     if folder not in _REPO_OF:
         try:
             url = run("git", "-C", folder, "remote", "get-url", "origin", timeout=10).strip()
         except (subprocess.SubprocessError, OSError):
             url = ""
         found = re.match(rf"(?:https://(?:[^@/]+@)?github\.com/|(?:ssh://)?git@github\.com[:/]){OWNER}/([\w.-]+?)(\.git)?/?$", url)
-        _REPO_OF[folder] = found.group(1) if found and found.group(1) in REPOS else ""
+        home = str(Path.home())
+        if found and found.group(1) in REPOS:
+            _REPO_OF[folder] = found.group(1)
+        elif url:
+            _REPO_OF[folder] = OTHER
+        else:  # the folder that holds all projects is no project, and the coordination board is ours but in no repository
+            is_neutral = folder in (home, f"{home}/Projects") or not folder.startswith(f"{home}/") or "/physproof" in folder.lower()
+            _REPO_OF[folder] = "" if is_neutral else OTHER
     return _REPO_OF[folder]
 
 
-def count_tools(lines: list[bytes], seen: dict, *, is_counted: bool) -> None:
-    """Counts what a session did. One line from a folder outside our repositories, and the whole session is left out for good."""
+def folder_of(path: str, cwd: str) -> str:
+    """The folder a path is in, or the closest one above it that exists."""
+    folder = Path(os.path.normpath(os.path.join(cwd, os.path.expanduser(path))))
+    while not folder.is_dir() and folder != folder.parent:
+        folder = folder.parent
+    return str(folder)
+
+
+def repo_of_step(given: object, cwd: str) -> str:
+    """The one of our repositories in which a step works, or nothing if it is somewhere else or also touches another project."""
+    given = given if isinstance(given, dict) else {}
+    paths = [given[k] for k in ("file_path", "notebook_path", "path") if isinstance(given.get(k), str)]
+    if isinstance(command := given.get("command"), str):
+        paths += PATH_RE.findall(re.sub(r"\$HOME\b|\$\{HOME\}", "~", command))
+    repos = [repo for folder in dict.fromkeys(folder_of(p, cwd) for p in paths) if (repo := repo_of(folder))] or [repo_of(cwd)]
+    return "" if OTHER in repos or repo_of(cwd) == OTHER else repos[0]
+
+
+def count_steps(lines: list[bytes], steps: dict[str, dict]) -> None:
+    """Adds what a session did in our repositories to the counts of each."""
     for raw in lines:
         try:
             line = json.loads(raw)
         except ValueError:
             continue
-        if not isinstance(line, dict):
+        if not isinstance(line, dict) or line.get("type") != "assistant" or not isinstance(cwd := line.get("cwd"), str) or not cwd:
             continue
-        if isinstance(folder := line.get("cwd"), str) and folder:
-            if repo := repo_of(folder):
-                seen["repo"] = repo
-            else:
-                seen["is_ours"] = False
-        message = line.get("message") if line.get("type") == "assistant" else None
-        content = message.get("content") if isinstance(message, dict) else None
-        for part in content if is_counted and isinstance(content, list) else ():
-            if isinstance(part, dict) and part.get("type") == "tool_use" and (kind := TOOLS.get(part.get("name"))):
-                seen[kind] += 1
+        content = message.get("content") if isinstance(message := line.get("message"), dict) else None
+        for part in content if isinstance(content, list) else ():
+            if not isinstance(part, dict) or part.get("type") != "tool_use" or not isinstance(part.get("name"), str):
+                continue
+            if (kind := TOOLS.get(part["name"])) and (repo := repo_of_step(part.get("input"), cwd)):
+                did = steps.setdefault(repo, {})
+                did[kind] = did.get(kind, 0) + 1
 
 
 def log(text: str) -> None:

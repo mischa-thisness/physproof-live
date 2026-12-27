@@ -71,24 +71,30 @@ print(json.dumps([[w.safe_words(x) for x in kept], [w.safe_words(x) for x in pri
   assert.deepEqual(crash, ['B: 2 new commits. The latest: Tidy the names. This is a draft that nobody has reviewed yet.'], 'a failed question about one branch leaves the others alone');
 });
 
-test('sessions: only counts, only from our repositories, and never from a session that also works elsewhere', () => {
+test('sessions: only counts, and only of steps that work in our repositories and touch no other project', () => {
   const out = runPy(`${FAKE}
-w._REPO_OF.update({"/ours": "PhysProof", "/other": ""})
-w.SESSIONS = pathlib.Path(tempfile.mkdtemp())
-use = lambda cwd, *names: json.dumps({"type": "assistant", "cwd": cwd, "message": {"content": [{"type": "text", "text": "SECRET WORDS"}] + [{"type": "tool_use", "name": n, "input": {"command": "SECRET"}} for n in names]}}) + "\\n"
-files = {n: w.SESSIONS / n / "s.jsonl" for n in ("ours", "mixed", "other")}
-for n, f in files.items():
-    f.parent.mkdir()
-    f.write_text(use("/other" if n == "other" else "/ours", "Read"))
+root = pathlib.Path(tempfile.mkdtemp())
+ours, other, plain = [str(root / n) for n in ("ours", "other", "plain")]
+for d in (ours, other, plain): pathlib.Path(d).mkdir()
+w._REPO_OF.update({ours: "PhysProof", other: w.OTHER, plain: ""})
+w.SESSIONS = root / "sessions"
+def use(cwd, *steps): return json.dumps({"type": "assistant", "cwd": cwd, "message": {"content": [{"type": "text", "text": "SECRET WORDS"}] + [{"type": "tool_use", "name": n, "input": i} for n, i in steps]}}) + "\\n"
+f = w.SESSIONS / "a" / "s.jsonl"
+f.parent.mkdir(parents=True)
+f.write_text(use(ours, ("Read", {"file_path": ours + "/OLD"})))
 watch = w.Watch({}, repos=())
 first = watch.look()
-with files["ours"].open("a") as f: f.write(use("/ours", "Read", "Edit", "Bash", "Bash", "Task") + '{"type": "user", "cwd": "/ours", "mess')
-with files["mixed"].open("a") as f: f.write(use("/ours", "Bash") + use("/other", "Read") + use("/ours", "Edit"))
-with files["ours"].open("a") as f: f.write('ge": 1}\\n' + json.dumps({"type": "assistant", "cwd": "/ours", "message": "SECRET"}) + '\\n[1]\\n')
-with files["other"].open("a") as f: f.write(use("/ours", "Edit"))
+def add(text):
+    with f.open("a") as file: file.write(text)
+add(use(ours, ("Read", {"file_path": ours + "/SECRET.lean"}), ("Edit", {"file_path": ours + "/new/SECRET.lean"}), ("Bash", {"command": "SECRET"}), ("Task", {}), (["Bash"], None), ("Bash", None)))
+add(use(plain, ("Bash", {"command": f"cd {ours} && ls"}), ("Bash", {"command": "ls"}), ("Bash", {"command": f"cp {ours}/a {other}/b"})))
+add(use(ours, ("Bash", {"command": "cat ../other/x"}), ("Read", {"file_path": other + "/x"})) + use(other, ("Bash", {"command": f"cat {ours}/x"}), ("Edit", {"file_path": "x"})))
+add('{"type": "user", "cwd": "/ours", "mess')
+add('ge": 1}\\n' + json.dumps({"type": "assistant", "cwd": ours, "message": "SECRET"}) + '\\n[1]\\n')
 second = watch.look()
-print(json.dumps([len(first), [e["text"] for _, e in second]]))`);
-  assert.deepEqual(out, [0, ['The Lean library, on a computer: 1 file read, 1 edit, 2 commands since the last note. This is a draft that nobody has reviewed yet.']]);
+watch.mark_posted(second[0][0])
+print(json.dumps([len(first), [e["text"] for _, e in second], watch.state["steps"]]))`);
+  assert.deepEqual(out, [0, ['The Lean library, on a computer: 1 file read, 1 edit, 3 commands since the last note. This is a draft that nobody has reviewed yet.'], {}]);
 });
 
 test('machines: only ours are counted, a change is news, and work without a report is said out loud', () => {
