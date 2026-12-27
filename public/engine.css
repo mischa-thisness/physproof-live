@@ -45,9 +45,6 @@
   .eng-ray-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sec); }
   .eng-rt-grid { display: grid; gap: var(--sec); }
   .eng-stat-box { align-items: flex-start; }
-  .eng-stat-box.eng-b-a { border-top-color: var(--pure); }
-  .eng-stat-box.eng-b-c { border-top-color: var(--sorry); }
-  .eng-stat-box.eng-b-l { border-top-color: var(--live); }
   .eng-tier-n { font-size: var(--fs-l); color: var(--ink-0); }
 
   .eng-kv-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -139,6 +136,7 @@
   .eng-tier-fail { border-color: var(--ax); color: var(--ax); background: none; }
   .eng-err-msg { color: var(--ax); }
   .engine-view .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; height: auto; min-height: var(--pill-h); }
+  .engine-view td .pill { white-space: nowrap; max-width: none; }
 
   @container (max-width: 1040px) {
     .eng-tier-grid, .eng-fn-sigs, .eng-eval-grid, .eng-sim-grid, .eng-plots { grid-template-columns: minmax(0, 1fr); }
@@ -146,14 +144,23 @@
   }
   @container (max-width: 680px) {
     .eng-kv-cell { grid-template-columns: minmax(0, 1fr); }
-    .eng-card .btn { height: auto; min-height: var(--ctrl-h); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
     .eng-bars { grid-template-columns: minmax(0, 1fr) max-content; }
     .eng-bars > .eng-bar-l { grid-column: 1 / -1; }
     .eng-bars > .eng-bar-ax { grid-column: 1; }
     .eng-bars > span:empty { display: none; }
     .engine-view .eng-tbl-wrap .eng-cell-acts:has(.btn) { min-width: 0; }
-    .engine-view .tel-tbl tr:not(.eng-tier-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .engine-view .tel-tbl :is(td, th):is(td, th, .r, .eng-mono, .eng-nowrap, .eng-wrap-td) { min-width: 0; white-space: normal; text-align: left; overflow-wrap: anywhere; }
-    .engine-view .tel-tbl :is(.eng-wrap-td, td:has(.btn), .eng-tier-row > th) { grid-column: 1 / -1; }
   }
+}
+/* Outside the layer, because the shared .pn and .t-t rules of app.css are too. */
+.eng-stat-box.eng-b-a { border-top-color: var(--pure); }
+.eng-stat-box.eng-b-c { border-top-color: var(--sorry); }
+.eng-stat-box.eng-b-l { border-top-color: var(--live); }
+@media (max-width: 767px) {
+  .engine-view .btn { height: auto; min-height: var(--ctrl-h); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .engine-view .t-t .r { text-align: left; }
+  .engine-view .t-t tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .engine-view .t-t :is(th, td) { white-space: normal; min-width: 0; }
+  .engine-view .t-t tr > :is(.eng-wrap-td, .eng-tier-row > th, :has(.btn)) { grid-column: 1 / -1; }
+  .engine-view .t-t td .pill { white-space: normal; max-width: 100%; }
+  .engine-view .t-t .eng-ep > :first-child { grid-column: auto; }
 }

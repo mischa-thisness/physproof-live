@@ -1053,7 +1053,7 @@ function appendTierGroups(tbody, rows, cols, buildRow) {
     const th = el('th', '', null, TIER_TIPS[tier.id]);
     th.colSpan = cols;
     th.scope = 'rowgroup';
-    th.append(el('span', tier.badgeClass, tier.label), ` ${fmtInt(own.length)}`);
+    th.append(el('span', tier.badgeClass, own[0].trustTier ? tier.label : tier.shortLabel), ` ${fmtInt(own.length)}`);
     head.append(th);
     group.append(head, ...own.map(buildRow));
     tbl.append(group);
@@ -2553,7 +2553,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       bench
         ? el(
             'span',
-            isLive ? 'pill eng-tier-a' : TRUST_TIERS.CLASS_C_EMPIRICAL.badgeClass,
+            TRUST_TIERS.CLASS_C_EMPIRICAL.badgeClass,
             `${isLive ? 'LIVE VERIFIED' : 'CALIBRATION FIXTURE'} · ${bench.trapsKilled}/${bench.trapsTotal} TRAPS KILLED · ${bench.falseGreens} FALSE GREENS`,
             'eng.bench.badge'
           )
@@ -2762,7 +2762,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           for (const d of visibleDuels) {
             const tr = el('tr');
             const tdSplit = el('td', 'eng-nowrap');
-            tdSplit.append(el('span', d.split === 'held_out' ? 'pill eng-tier-live' : 'pill pill-muted', d.split === 'held_out' ? 'BLIND X_HELDOUT' : 'X_EVOLVE'));
+            tdSplit.append(el('span', d.split === 'held_out' ? 'c-live' : '', d.split === 'held_out' ? 'BLIND X_HELDOUT' : 'X_EVOLVE'));
             const tierTxt =
               d.suite === 'wave2_frontier'
                 ? (d.tier === 'zero_axiom' ? 'FRONTIER · CIC₀' : 'FRONTIER · Mathlib')
@@ -2774,15 +2774,15 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             );
             for (const cid of cIds) {
               const cr = d.results?.[cid];
-              const td = el('td', 'eng-nowrap');
+              const td = el('td', '');
               if (!cr) {
                 td.textContent = '—';
               } else {
-                const badgeCls = cr.overall_passed ? 'pill eng-tier-a' : 'pill eng-tier-fail';
+                const badgeCls = cr.overall_passed ? 'c-pure' : 'c-ax';
                 const msTxt = cr.nanoda_wasm_ms > 0 ? ` · ${cr.nanoda_wasm_ms}ms/${cr.noetheron_wasm_ms}ms` : '';
                 const lbl = cr.overall_passed
                   ? `PASS ${Number(cr.composite_score).toFixed(1)}${msTxt}`
-                  : `REJECT (${(cr.caught_by_axes || []).join(',') || 'fail'})`;
+                  : `REJECT (${(cr.caught_by_axes || []).join(', ') || 'fail'})`;
                 td.append(el('span', badgeCls, lbl));
               }
               tr.append(td);
@@ -3485,7 +3485,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           return (p < q ? -1 : p > q ? 1 : x.index - y.index) * sortDir;
         });
         appendTierGroups(tbody, sorted, Object.keys(EP_COLS).length, (ep) => {
-          const tr = el('tr', state.selectedEpochId === ep.epochId ? 'selected' : '');
+          const tr = el('tr', `eng-ep${state.selectedEpochId === ep.epochId ? ' selected' : ''}`);
 
           const tdTarget = el('td', 'eng-wrap-td');
           const resolvedMod = resolveEngineTargetModule(ep.target);
