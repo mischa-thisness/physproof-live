@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectPictures } from '../scripts/build_live_pictures.mjs';
 import {
-  STORY_FILTERS, binsOfDay, createLineStories, firstSentences, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
+  STORY_FILTERS, binsOfDay, createLineStories, firstSentences, loadRunsSince, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
   storyFromPictures } from '../public/live_stories.js';
 import { shortRef } from '../public/live_machines.js';
 
@@ -185,6 +185,43 @@ test('a large build shows one picture from a file it has checked', () => {
 test('the day chart spreads the files of a build over its time', () => {
   const bins = binsOfDay([{ started_at: NOW - 60 * MIN, finished_at: NOW, tally: { built: 100 } }], NOW);
   assert.deepEqual(bins.slice(-5).map(Math.round), [0, 25, 25, 25, 25]);
+});
+
+/** A list of builds as the server has it: the one that changed last comes first, and one answer has at most `most` of them. */
+const serverWith = (all, most = 50) => {
+  const asked = [];
+  const ask = async (offset) => {
+    asked.push(offset);
+    const runs = all.slice(offset, offset + most);
+    return { offset, runs, has_more: offset + runs.length < all.length };
+  };
+  return { ask, asked };
+};
+const everyMinutes = (count, minutes) => Array.from({ length: count }, (_, i) => ({ run_id: `r${i}`, started_at: NOW - (i * minutes + 1) * MIN, updated_at: NOW - i * minutes * MIN, finished_at: NOW - i * minutes * MIN, tally: { built: 10 } }));
+
+test('builds of the last day: pages are asked for until one has an older build, and not further', async () => {
+  const all = everyMinutes(400, 12); // 120 in 24 hours
+  const { ask, asked } = serverWith(all);
+  const runs = [];
+  const got = await loadRunsSince(NOW - 24 * 60 * MIN, { ask, onRuns: (page) => runs.push(...page) });
+  assert.deepEqual(got, { offset: 150, isCovered: true, isMissing: false });
+  assert.deepEqual(asked, [0, 50, 100]);
+  const files = (list) => Math.round(binsOfDay(list, NOW).reduce((a, b) => a + b, 0));
+  assert.equal(files(runs), files(all));
+  assert.equal(files(all.slice(0, 50)), 500, 'the first page alone has less than half of them');
+  assert.equal(files(all), 1200);
+});
+
+test('builds of the last day: they are not covered after the last page allowed, nor when an answer is missing', async () => {
+  const since = NOW - 24 * 60 * MIN;
+  const busy = serverWith(everyMinutes(2000, 0.5));
+  assert.deepEqual(await loadRunsSince(since, { ask: busy.ask, maxPages: 3 }), { offset: 150, isCovered: false, isMissing: false });
+  assert.equal(busy.asked.length, 3);
+  const { ask } = serverWith(everyMinutes(2000, 0.5));
+  const broken = (offset) => (offset < 100 ? ask(offset) : null);
+  assert.deepEqual(await loadRunsSince(since, { ask: broken }), { offset: 100, isCovered: false, isMissing: true }, 'the next try goes on from there');
+  const few = serverWith(everyMinutes(7, 1));
+  assert.deepEqual(await loadRunsSince(since, { ask: few.ask }), { offset: -1, isCovered: true, isMissing: false }, 'there are no older builds');
 });
 
 test('lines: a theorem that needs more, and a statement without a proof, have entries of their own', () => {

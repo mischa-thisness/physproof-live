@@ -4,6 +4,7 @@ import test from 'node:test';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 import { FAKE_SOCKETS, LIVE } from './helpers/live_messages.mjs';
 import { startStaticServer } from './helpers/static_server.mjs';
+import { binsOfDay } from '../public/live_stories.js';
 
 const ROOMS = ['main', 'lean-os', 'soc', 'lab', 'telemetry'];
 
@@ -207,5 +208,31 @@ for (const [width, height] of [[375, 812], [1280, 800]]) for (const [speed, wait
       };
     })()`);
     assert.deepEqual(seen, { above: 2, inList: [], hasEnded: true, name: targets[0], plus: '+9', isWhole: true, moves: [] });
+  });
+}
+
+for (const [width, height] of [[375, 812], [1280, 800]]) {
+  test(`LIVE in Chrome, ${width} pixels wide: with more than 50 builds in 24 hours the number of files comes once, when all of them are here`, async (t) => {
+    const now = Date.now();
+    const [, old] = LIVE['?message=main'].build.recent_runs;
+    const ended = (run_id, minutes, built) => ({ ...old, run_id, target: `PhysProof.Test.${run_id}`, status: 'completed', started_at: now - (minutes + 5) * 60000, updated_at: now - minutes * 60000, finished_at: now - minutes * 60000, tally: { built } });
+    // Small builds of the last hours fill the first answer. The large ones of the same day are on the second, with older ones.
+    const all = [...Array.from({ length: 50 }, (_, i) => ended(`small-${i}`, i + 1, 1)), ended('large-1', 300, 4000), ended('large-2', 600, 3000), ...Array.from({ length: 98 }, (_, i) => ended(`old-${i}`, 1500 + i, 100))];
+    const page = (offset) => ({ room: 'main', total_runs: all.length, offset, has_more: offset + 50 < all.length, runs: all.slice(offset, offset + 50), latest: null });
+    const name = (offset) => `?log=builds&room=main&limit=200&offset=${offset}`;
+    const watchCount = `window.__counts = []; setInterval(() => {
+      const strip = document.querySelector('#live-col-main .ls-day-strip');
+      const seen = strip && [strip.lastChild.textContent, strip.offsetHeight].join(' | ');
+      if (seen && document.querySelector('#live-pane').dataset.wait === '' && seen !== window.__counts.at(-1)) window.__counts.push(seen);
+    }, 10);`;
+    const cdp = await openLive(t, width, height, { answers: { [name(0)]: page(0), [name(50)]: page(50), [name(100)]: page(100) }, before: `${late({ 'offset=50': 3000 })}${watchCount}` });
+    if (!cdp) return;
+    await filesCounted(cdp);
+    await new Promise((r) => setTimeout(r, 2500));
+    const seen = await cdp.evalJs(`({ counts: window.__counts, moves: window.__moves, pages: performance.getEntriesByType('resource').map((e) => e.name.match(/log=builds.*offset=(\\d+)/)?.[1]).filter(Boolean) })`);
+    const files = Math.round(binsOfDay([...LIVE['?message=main'].build.recent_runs, ...all], Date.now()).reduce((a, b) => a + b, 0));
+    const place = seen.counts[0].split(' | ')[1];
+    assert.ok(Number(place) > 10, `the strip has its place from the start: ${place} px`);
+    assert.deepEqual(seen, { counts: [` | ${place}`, `${files.toLocaleString('en-US')} files | ${place}`], moves: [], pages: ['0', '50'] });
   });
 }
