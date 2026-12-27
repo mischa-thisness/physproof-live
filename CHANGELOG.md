@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **One More File May Define a Command, and Is Protected (`scripts/check_lean_hygiene.py`):** `StatementCoupling.lean` in PhysProof, a checker for assumptions that a proof never uses, is on the list of files that may define commands and on the list of protected files. Mischa agreed to this exception. The other entries and all rules are unchanged.
 - **Names That Promised Too Much (`public/data/lab-chain.json`, `scripts/build_chain_line.mjs`, two pages in `dossiers/`):** the link from quantum states to probabilities names only one theorem that sounds like a derivation of the Born rule. The other one is now called `exists_normSq_le_mul_solomonoffPrior_of_born_rule`, and `born_rule_preserved` is `integral_norm_sq_eq_one_of_hasDerivAt_zero`. No statement and no status changes.
 
 ## [0.19.103] - 2026-12-27
