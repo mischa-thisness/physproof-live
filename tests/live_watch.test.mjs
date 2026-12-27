@@ -49,7 +49,7 @@ test('pushes: words that could be private or a claim are left out, and so are th
 key = "gh" + "p_" + "Zz9" * 12
 kept = ["fix(live): the list keeps what agents did (#71)", "Finish the 3+1D Poisson mean limit", "Page #lab/cone: improved labels", "Lower bound for β ≤ 2 in 1+1D"]
 private = ["password: hunter2correct", key, "fix: use " + key, "sk" + "-ant-api03-" + "Qw7" * 12, "https://bob:pa55@db.example.com/x broken", "See postgres://bob:pa55@db/x",
-    "Copy ~/Documents/x.pdf", "Read /mnt/data/x", "Look at fd7a:115c:a1e0::1", "Server 192.168.7.41 is down", "Ask jane.doe@example.com", "ssh jane@host.ts.net", "Set key=hunter2", "證明"]
+    "Copy ~/Documents/x.pdf", "Read /mnt/data/x", "Look at fd7a:115c:a1e0::1", "Server 192" + ".168.7.41 is down", "Ask jane.doe@example.com", "ssh jane@host.ts.net", "Set key=hunter2", "證明"]
 claims = ["We proved it", "Disproved the conjecture", "Proof complete", "No sorry left", "Mass gap: QED", "Theorem X verified", "P_versus_NP_proved", "Proving complete", "Pr\u043eved it"]
 topics = [w.topic_of("PhysProof", b, t) for b, t in [("claude/burst-" + key, ""), ("client-smith/merger", "A deal with Smith"), ("claude/burst-causal-action", "證明"), ("claude/burst-causal-action", "Ask jane.doe@example.com"), ("neon/spin-foam", ""), ("claude/x-proof-complete", "Proof complete")]]
 w.SESSIONS = pathlib.Path("/nowhere")
