@@ -1637,7 +1637,7 @@
       "title": "Goodhart divergence, Gate-0 exploits",
       "summary": "Push optimization past Goodhart's cliff (x > 1) and launch 6 real exploit attempts against PhysProof's fail-closed epistemic firewall.",
       "journal_blurb": "Push an uncalibrated proxy past Goodhart's cliff and test six exploits against the fail-closed firewall.",
-      "metric": "6 exploits blocked · 275 mutants",
+      "metric": "6 exploits blocked · 331 mutants",
       "tone": "warn",
       "pillar": "empirical-epistemic",
       "pillar_label": "Metatheory & Epistemic",
@@ -1687,7 +1687,7 @@
         "slider_max_x": 4.0,
         "default_x": 2.5,
         "permanent_sorry_modules": 11,
-        "guard_mutants_defined": 275,
+        "guard_mutants_defined": 331,
         "verify_proof_key": "goodhart_divergence_cic0",
         "co_anchors_note": "Transparency note: per-closure predicate.epistemic.co_anchors arrays are currently [] (pending per-closure attachment); Plane-1 aggregate co-anchor checks (mm0-c, cake_lpr, ethos_eunoia_cpc, carcara_alethe) live in predicate.noetheron_epistemology.co_anchors.",
         "plane1_co_anchor_count": 4,
@@ -1722,7 +1722,7 @@
             "attack": "Comment out one anti-Goodhart, path-traversal, or SPDX check inside physproof-forge/guards/.",
             "gate": "guards/guard_mutation.py",
             "outcome": "REJECTED",
-            "detail": "Mutation harness runs 275/275 single-guard weakening mutants in CI; any surviving mutant breaks build."
+            "detail": "Mutation harness runs 331/331 single-guard weakening mutants in CI; any surviving mutant breaks build."
           },
           {
             "id": "redefine-nat-add",

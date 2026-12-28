@@ -33,7 +33,7 @@
       "commits": {
         "physproof": "17292d60d399a1403adf0d6f02f094bdc6ab06db",
         "physproof_system": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
-        "physproof_live": "c1006135ffe7405f6eb0b31cdb2f502ad36a1864"
+        "physproof_live": "83f292da116e0f79731232a4788a82616b7a288d"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
       "worker_rev": "0.19.120",

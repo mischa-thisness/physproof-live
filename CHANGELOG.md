@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.120] - 2026-12-28
+
 ### Changed
 - **Results of `physproof-forge` of 2026-12-28 (`fixtures/engine.bin`, `fixtures/engine-nodes-4.bin`, `public/data/forge-status.json`, `public/data/lab-sweep.json`, `public/docs_data.js`, `chronicle/milestones.json`):**
   - **Control:** a new experiment with a smaller safe set. Lean's kernel confirms that the checker accepts all `338` regions. That the checker is right is not proved. Idealized models only.
