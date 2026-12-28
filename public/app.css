@@ -564,10 +564,12 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 .cl-road i:hover{background:linear-gradient(var(--k),var(--k)) center bottom/calc(100% - 5px) 1px no-repeat,var(--s2)}
 .cl-road i:hover::before{inset-block-start:calc(50% - 3px);height:6px}
 .cl-road i:is([data-s="compiled"],[data-s="assumed"])::before{background:repeating-linear-gradient(90deg,var(--k) 0 5px,transparent 5px 8px)}
+.cl-road i[data-s="special"]::before{background:linear-gradient(90deg,var(--k) 75%,transparent 0) 0 0/12px 100% round}
 .cl-road i[data-s="missing"]::before{background:linear-gradient(90deg,var(--k) 22%,transparent 22% 78%,var(--k) 78%)}
 .cl-n{display:flex;gap:14px}
 .cl-n span{color:var(--k)}
 .chain-line [data-s="proved"]{--k:var(--pure)}
+.chain-line [data-s="special"]{--k:var(--pure)}
 .chain-line [data-s="compiled"]{--k:var(--ink-0)}
 .chain-line [data-s="literature"]{--k:var(--live)}
 .chain-line [data-s="assumed"]{--k:var(--sorry)}

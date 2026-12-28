@@ -97,6 +97,8 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
     assert.ok(await cdp.evalJs(`until(() => document.getElementById('chain-line')?.getClientRects().length)`));
     const line = await cdp.evalJs(`(() => { const a = document.getElementById('chain-line'); return [a.scrollWidth - a.clientWidth, a.clientHeight > 20]; })()`);
     assert.deepEqual(line, [0, true]);
+    const blank = await cdp.evalJs(`[...document.querySelectorAll('#chain-line .cl-road i')].filter((i) => { const b = getComputedStyle(i, '::before'); return b.backgroundImage === 'none' && b.backgroundColor === 'rgba(0, 0, 0, 0)'; }).map((i) => i.dataset.l + ' ' + i.dataset.s)`);
+    assert.deepEqual(blank, [], 'every link is drawn: one without a colour looks like a gap');
     if (!mobile) {
       const box = await cdp.evalJs(`(() => { const r = document.querySelector('#chain-line [data-l="L06"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + 3, r.height]; })()`);
       assert.ok(box[2] >= 20, 'one can point at a link anywhere in the height of the line');
