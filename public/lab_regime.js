@@ -563,7 +563,18 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   updateLiv();
   // The observer reports each chart once at the start, and then whenever its size changes.
   const draw = new Map([[torusSvg, drawTorusSvg], [dispSvg, drawDispSvg], [lagSvg, drawLagSvg]]);
-  const resized = new ResizeObserver((entries) => { for (const { target } of entries) draw.get(target)(); });
+  const waiting = new Set();
+  let fitting = 0;
+  function fit() {
+    for (const chart of waiting) draw.get(chart)();
+    waiting.clear();
+  }
+  // In the next frame: a new size inside the callback is reported as an error.
+  const resized = new ResizeObserver((entries) => {
+    for (const { target } of entries) waiting.add(target);
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(fit);
+  });
   for (const chart of draw.keys()) resized.observe(chart);
 
   return {

@@ -195,18 +195,23 @@ export function list(title, className, items) {
   return section;
 }
 
-/** Calls `draw(node, width, height)` for each picture once it has a size, and again when the size changes. */
+/** Calls `draw(node)` for each picture once it has a size, and again when the size changes. */
 export function sized(nodes, draw) {
   const sizes = new Map(nodes.map((node) => [node, '']));
-  const observer = new ResizeObserver((entries) => {
-    for (const { target } of entries) {
-      const { clientWidth, clientHeight } = target;
-      const now = `${clientWidth} ${clientHeight}`;
-      if (!clientWidth || sizes.get(target) === now) continue;
-      sizes.set(target, now);
-      if (target.namespaceURI.endsWith('svg')) target.setAttribute('viewBox', `0 0 ${now}`);
-      draw(target);
+  let fitting = 0;
+  const fit = () => {
+    for (const node of nodes) {
+      const now = `${node.clientWidth} ${node.clientHeight}`;
+      if (!node.clientWidth || sizes.get(node) === now) continue;
+      sizes.set(node, now);
+      if (node.namespaceURI.endsWith('svg')) node.setAttribute('viewBox', `0 0 ${now}`);
+      draw(node);
     }
+  };
+  // In the next frame: a new size inside the callback is reported as an error.
+  const observer = new ResizeObserver(() => {
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(fit);
   });
   for (const node of nodes) observer.observe(node);
   return observer;

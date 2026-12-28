@@ -62,6 +62,29 @@ test('source view and dossier: on narrow screens one lies in front, and both can
   }
 });
 
+test('a button of the dossier in front that opens another view leaves the source view too', { skip: chromeBin ? false : 'no Chrome found', timeout: 90_000 }, async (t) => {
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  for (const [file, label, view, hash] of [[FILE, 'OPEN #SOC', 'soc-view', '#soc'], ['os/PhysProofOS/BootProof.lean', 'OPEN #OS', 'riscv-view', '#os']]) {
+    for (const width of [375, 900]) {
+      const page = await openCdpPage(chrome.cdpPort, 'about:blank');
+      await page.send('Emulation.setDeviceMetricsOverride', { width, height: 812, deviceScaleFactor: 1, mobile: width < 700 });
+      await page.send('Page.navigate', { url: `http://127.0.0.1:${port}/?src=${encodeURIComponent(file)}&repo=system` });
+      const button = `[...document.querySelectorAll('#md-body button')].find((b) => b.textContent.startsWith('${label}'))`;
+      for (let i = 0; i < 100 && !(await page.evalJs(`Boolean(${button})`)); i += 1) await wait(100);
+      await page.evalJs(`document.getElementById('lv-dossier-btn').click()`);
+      await wait(300);
+      await page.evalJs(`${button}.click()`);
+      await wait(300);
+      const now = await page.evalJs(`({ source: !document.querySelector('.lv-drawer').hidden, dossier: !document.getElementById('mod-dossier').hidden, view: Boolean(document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('#${view}')), hash: location.hash })`);
+      assert.deepEqual(now, { source: false, dossier: false, view: true, hash }, `${label} at ${width} px`);
+      await page.send('Page.close').catch(() => {});
+    }
+  }
+});
+
 test('the focus returns to the button of a diagram, also when the dossier is drawn again', { skip: chromeBin ? false : 'no Chrome found', timeout: 60_000 }, async (t) => {
   const { srv, port } = await startStaticServer();
   t.after(() => closeServer(srv));

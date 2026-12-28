@@ -22,7 +22,7 @@
     {
       "name": "physproof-forge:TRUST.md",
       "digest": {
-        "sha256": "02fc10a905c51660e90b630fabf77e939cc8ab189fba02a6ededf196d87b3e75"
+        "sha256": "eca5c0e50d26b24bd6c3e639d6572a4a9f536140c0dcdb9440d43a8e8c3fe7fe"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "63bf4dab63083eff9d35bea0d73fb129e32c2de7af89d5fcdaeed8e404a44df7"
+        "sha256": "f6d21786d661586eef7ff49be8cf12c5f6c8705cc99119034ef5f3192b54f507"
       }
     }
   ],
@@ -66,8 +66,8 @@
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
         "physproof_sha": "17292d60d399a1403adf0d6f02f094bdc6ab06db",
         "system_sha": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
-        "forge_sha": "49c99636c512b0a814611719756af11f3ac8dd8c",
-        "live_sha": "b29062b2569595490efc1439374d2fc235f36296"
+        "forge_sha": "153a99bd4fd1d73385ad81adfb092b58a094aae7",
+        "live_sha": "c79bb022eaea05edc5b519b5c687fcc7a73d5bdf"
       },
       "resolvedDependencies": [
         {
@@ -91,7 +91,7 @@
         {
           "uri": "pkg:physproof/physproof-forge:TRUST.md",
           "digest": {
-            "sha256": "02fc10a905c51660e90b630fabf77e939cc8ab189fba02a6ededf196d87b3e75"
+            "sha256": "eca5c0e50d26b24bd6c3e639d6572a4a9f536140c0dcdb9440d43a8e8c3fe7fe"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "63bf4dab63083eff9d35bea0d73fb129e32c2de7af89d5fcdaeed8e404a44df7"
+            "sha256": "f6d21786d661586eef7ff49be8cf12c5f6c8705cc99119034ef5f3192b54f507"
           }
         }
       ]
@@ -297,14 +297,14 @@
         },
         "forge": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "02fc10a905c51660e90b630fabf77e939cc8ab189fba02a6ededf196d87b3e75",
+          "trust_md_sha256": "eca5c0e50d26b24bd6c3e639d6572a4a9f536140c0dcdb9440d43a8e8c3fe7fe",
           "ratchets_count": 5,
           "contract_pins": {
             "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
             "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-            "guard_mutants_killed": "285",
+            "guard_mutants_killed": "331",
             "planted_z233_transpose_mutant_rejected": "true",
-            "docs_count": "33",
+            "docs_count": "38",
             "duffing_certified_cells": "592"
           }
         }

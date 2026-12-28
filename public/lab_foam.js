@@ -900,7 +900,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     const box = node.getBoundingClientRect();
     return { w: Math.round(box.width), h: Math.round(box.height) };
   };
-  const observer = new ResizeObserver(() => {
+  function fitPictures() {
     const scene = measure(picture);
     if (scene.w && (scene.w !== sizes.scene.w || scene.h !== sizes.scene.h)) {
       sizes.scene = scene;
@@ -915,6 +915,12 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       numbersChanged = true;
       refresh();
     }
+  }
+  // In the next frame: a new size inside the callback is reported as an error.
+  let fitting = 0;
+  const observer = new ResizeObserver(() => {
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(fitPictures);
   });
   observer.observe(picture);
   for (const { node } of plots) observer.observe(node);
@@ -937,6 +943,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     },
     destroy() {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(fitting);
       observer.disconnect();
     },
   };

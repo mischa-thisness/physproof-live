@@ -811,7 +811,7 @@ export async function mountConeLabPanel(container, { onOpenSource } = {}) {
     }
   }
 
-  const observer = new ResizeObserver(() => {
+  function fitPicture() {
     const box = picture.getBoundingClientRect();
     if (!box.width || (box.width === size.w && box.height === size.h)) return;
     size = { w: box.width, h: box.height };
@@ -819,6 +819,12 @@ export async function mountConeLabPanel(container, { onOpenSource } = {}) {
     placeLabel.setAttribute('x', size.w - 8);
     placeLabel.setAttribute('y', size.h - 9);
     refresh();
+  }
+  // In the next frame: a new size inside the callback is reported as an error.
+  let fitting = 0;
+  const observer = new ResizeObserver(() => {
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(fitPicture);
   });
   observer.observe(picture);
 
@@ -838,6 +844,7 @@ export async function mountConeLabPanel(container, { onOpenSource } = {}) {
     },
     destroy() {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(fitting);
       observer.disconnect();
     },
   };
