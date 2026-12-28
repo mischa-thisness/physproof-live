@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Drag in the Diagram of `#lab/posets` (`public/lab_posets.js`):** on a busy computer the browser can take the pointer capture from the diagram while the button is still down. The page then dropped the drag, and no relation was added. The window now follows the drag until the button is released, and the diagram takes the capture back.
+
 ## [0.19.120] - 2026-12-28
 
 ### Changed

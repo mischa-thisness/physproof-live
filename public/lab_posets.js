@@ -430,34 +430,36 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     refresh();
   });
   picture.addEventListener('pointermove', (event) => {
+    if (!drag && event.pointerType === 'mouse') hover(nearest(local(picture, event)));
+  });
+  // The browser can end the capture while the button is still down, so the window follows the drag.
+  const follow = (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (!event.buttons) { cancel(); return; } // released where the page couldn't see it
+    if (!picture.hasPointerCapture(drag.id)) picture.setPointerCapture(drag.id);
     const point = local(picture, event);
-    if (!drag) {
-      if (event.pointerType === 'mouse') hover(nearest(point));
-      return;
-    }
-    if (drag.id !== event.pointerId) return;
     const start = at(places[drag.x]);
     if (Math.hypot(point.px - start.px, point.py - start.py) > 20) drag.moved = true;
     const target = nearest(point, 30);
     Object.assign(drag, point, { target: target === drag.x ? -1 : target });
     refresh();
-  });
+  };
   picture.addEventListener('pointerleave', () => { if (!drag) hover(-1); });
-  picture.addEventListener('pointerup', (event) => {
+  const drop = (event) => {
     if (!drag || drag.id !== event.pointerId) return;
     const { x, target, moved } = drag;
     drag = null;
     if (target >= 0) relate(x, target);
     else if (!moved) pick(x);
     refresh();
-  });
-  const cancel = () => {
-    if (!drag) return;
+  };
+  const cancel = (event) => {
+    if (!drag || (event && drag.id !== event.pointerId)) return;
     drag = null;
     refresh();
   };
-  picture.addEventListener('pointercancel', cancel);
-  picture.addEventListener('lostpointercapture', cancel);
+  const following = new AbortController();
+  for (const [name, act] of [['pointermove', follow], ['pointerup', drop], ['pointercancel', cancel]]) window.addEventListener(name, act, { signal: following.signal });
 
   let grid = { x0: 0, y0: 0, side: 1, order: [] };
   matrix.addEventListener('click', (event) => {
@@ -1004,6 +1006,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(fitting);
       clearTimeout(timer);
+      following.abort();
       observer.disconnect();
     },
   };
