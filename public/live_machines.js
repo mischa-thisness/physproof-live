@@ -245,7 +245,9 @@ export function createLiveMachines(root, d) {
     return isLocal(m.host) && code > 0 && code < 124;
   };
 
-  const elapsed = (m, nowMs) => (m.running ? nowMs : m.endTs) - m.startTs;
+  /** As recorded, once it ended: our own computers report the end 45 seconds later, in case another command follows. */
+  const recordedMs = (m) => (m.running ? 0 : Number(m.snap?.summary?.elapsed_s || m.run.elapsed_s) * 1000 || 0);
+  const elapsed = (m, nowMs) => recordedMs(m) || (m.running ? nowMs : m.endTs) - m.startTs;
 
   function statusText(m, nowMs) {
     if (m.running) return m.built > 0 || hasNoFiles(m) ? '' : 'starting'; // its clock, in green, says that it runs

@@ -86,6 +86,7 @@ test('LIVE in Chrome: a Rust build has gauges, but no words about Lean files', a
 test('LIVE in Chrome: a build on our own computer says how it ended, and one on Colab needs an error line for that', async (t) => {
   const main = LIVE['?message=main'];
   const told = {};
+  let length = '';
   const ended = (run_id, provider, status, exit_code) => ({ ...AT_WORK(run_id, provider, 5), status, exit_code, updated_at: main.build.updated_at + 60_000, finished_at: main.build.updated_at + 60_000 });
   const pairs = [[ended('bad', 'Local Workstation', 'failed', 1), ended('cut', 'Local Workstation', 'failed', 143)], [ended('lost', 'Local Workstation', 'ended'), ended('cloud', 'Google Colab', 'failed', 1)], [ended('halted', 'Local Workstation', 'ended', 143)]];
   for (const runs of pairs) { // only the newest that ended are shown
@@ -93,8 +94,10 @@ test('LIVE in Chrome: a build on our own computer says how it ended, and one on 
     const build = { ...main.build, ...latest, host: { provider: latest.provider }, summary: { exit_code: latest.exit_code }, recent_runs: runs };
     const cdp = await openLive(t, 1440, 900, { answers: { '?message=main': { ...main, build }, '?log=builds&room=main': { room: 'main', total_runs: 2, runs, latest: build } } });
     if (!cdp) return;
+    length = await cdp.evalJs(`document.querySelector('#live-machines .lm-state').textContent.split(' · ')[1]`);
     Object.assign(told, await cdp.evalJs(`Object.fromEntries([...document.querySelectorAll('#live-machines .lm-head')].map((h) => [h.dataset.lmKey, h.querySelector('.lm-state').textContent.split(' · ')[0]]))`));
   }
+  assert.equal(length, '11m 00s', 'the time that was recorded, not the time until the end was reported');
   assert.deepEqual(told, { bad: 'failed', cut: 'ended early', lost: 'result not known', cloud: 'ended early', halted: 'stopped' });
 });
 

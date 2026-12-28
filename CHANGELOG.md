@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.116] - 2026-12-28
+
+### Fixed
+- **Time of Finished Builds (`public/live_machines.js`, `public/live_stories.js`):** the live feed counted a build on our own computer about 40 seconds too long, because its end is reported later in case another command follows. It now shows the recorded time, as `#telemetry` does.
+
 ## [0.19.115] - 2026-12-28
 
 ### Fixed

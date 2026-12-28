@@ -80,7 +80,9 @@ export function storiesFromDispatches(events, { through = 0, entries = new Set()
 const isBuild = (r) => (Number(r.tally?.built) || r.module_count || 0) > 0;
 const builtOf = (r) => Number(r.tally?.built) || r.module_count || 0;
 const endOf = (r) => r.finished_at || r.updated_at || r.started_at;
-const isLarge = (r) => builtOf(r) >= 100 || endOf(r) - r.started_at >= 10 * MIN;
+/** How long a build that ended took: as recorded, or else from its start to its end. */
+const tookMs = (r) => Number(r.elapsed_s) * 1000 || endOf(r) - r.started_at;
+const isLarge = (r) => builtOf(r) >= 100 || tookMs(r) >= 10 * MIN;
 const rawTarget = (r) => String(r.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '');
 const joined = (...parts) => parts.filter(Boolean).join(' · ');
 const isGate = (target) => /(RootGates|Gates)\b/.test(String(target || ''));
@@ -125,11 +127,11 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove 
     const name = targetName(r.target);
     const seen = notesOf(r.run_id);
     const bad = done ? '' : [...(seen?.failed || [])][0];
-    const time = spanText(ts - r.started_at);
+    const time = spanText(tookMs(r));
     const files = plural(builtOf(r), 'file');
     const where = [r.cpu_cores ? `${r.cpu_cores} cores` : '', r.gcp_region || ''].filter(Boolean).join(' in ');
     out.push({
-      id: `r${r.run_id}`, ts, model: seen?.model, ref: rawTarget(r), built: builtOf(r), ms: ts - r.started_at,
+      id: `r${r.run_id}`, ts, model: seen?.model, ref: rawTarget(r), built: builtOf(r), ms: tookMs(r),
       // A run recorded as failed without an error line was stopped or timed out, so say that no such line is here.
       tech: [
         done ? 'completed' : bad ? `✖ ${bad}` : state === 'failed' ? 'failed' : state === 'stopped' ? 'stopped' : state === 'ended' ? 'result not recorded' : 'no signal',

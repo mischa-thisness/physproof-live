@@ -94,6 +94,8 @@ test('builds: only an error line makes one failed, and short ones of a day share
     run('ok', 'completed', 2280, 98), run('gate', 'completed', 1, 24, 'PhysProof.Validation.RootGates'), run('cut', 'failed', 40, 30), run('bad', 'failed', 40, 30),
     run('s1', 'completed', 3, 1), run('s2', 'failed', 2, 1), run('now', 'running', 500, 30), run('empty', 'completed', 0, 30),
   ], { statusOf, notesOf: (id) => notes[id] });
+  const [late] = storiesFromRuns([{ ...run('late', 'completed', 2280, 98), elapsed_s: 90 * 60 }], { statusOf });
+  assert.match(late.body, / in 1 h 30 min\.$/, 'the recorded time, not the time until the end was reported');
   const [now] = out.splice(out.findIndex((s) => s.id === 'rnow'), 1);
   assert.deepEqual([now.tag, now.body, now.ts], ['BUILDING', '500 files so far, after 30 min.', NOW], 'one at work has an entry too');
   assert.match(now.title, /is compiling\.$/);
