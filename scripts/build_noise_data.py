@@ -33,18 +33,16 @@ def best_constant(likelihood, grid):
     low, high = 0.2, 0.45
     for _ in range(6):
         omega = np.linspace(low, high, 201)
-        chi2 = sum(parts(likelihood, *test.constant_lambda(omega, grid)))
+        chi2 = sum(parts(likelihood, test.constant_lambda(omega, grid)))
         i = int(np.argmin(chi2))
         low, high = omega[max(i - 2, 0)], omega[min(i + 2, 200)]
     return omega[i]
 
 
-def parts(likelihood, distance, e_today):
+def parts(likelihood, distance):
     """chi^2 of the BAO and of the supernovae, each at its best scale, from the likelihood of the script."""
     zero = likelihood.bao_inverse
-    ln_ratio = np.empty_like(distance)
-    ln_ratio[:, 0] = -np.log(e_today)
-    ln_ratio[:, 1:] = np.log(distance[:, 1:] / likelihood.grid.z_late[1:])
+    ln_ratio = np.log(distance / likelihood.grid.z_late)
     chi2_sn = (
         np.einsum("ij,jk,ik->i", ln_ratio, likelihood.sn_matrix, ln_ratio)
         - 2 * ln_ratio @ likelihood.sn_vector
@@ -66,14 +64,9 @@ def predictions(likelihood, distance, ln_ratio):
     return model
 
 
-def supernova_offset(grid, z, z_hel, magnitude, inverse):
+def supernova_offset(likelihood, z, z_hel, magnitude, inverse):
     """The best common offset is (constant - vector . ln_ratio) / weight."""
-    u = np.log1p(z) / grid.step
-    i = np.minimum(u.astype(int), grid.late - 1)
-    projection = np.zeros((len(z), grid.late + 1))
-    projection[np.arange(len(z)), i] = 1 - (u - i)
-    projection[np.arange(len(z)), i + 1] += u - i
-    projection *= 5 / test.LN10
+    projection = likelihood.projection(z)
     residual = magnitude - 5 / test.LN10 * np.log(z * (1 + z_hel))
     column = inverse @ np.ones(len(z))
     return projection, residual, projection.T @ column, residual @ column, column.sum()
@@ -110,9 +103,9 @@ def main():
     assert not likelihood.sn_matrix[SN_NODES:].any() and not likelihood.sn_vector[SN_NODES:].any()
 
     omega = best_constant(likelihood, grid)
-    distance, e_today = test.constant_lambda(omega, grid)
-    ln_ratio = np.concatenate([[-np.log(e_today[0])], np.log(distance[0, 1:] / grid.z_late[1:])])
-    projection, residual, vector, constant, weight = supernova_offset(grid, *supernovae)
+    distance = test.constant_lambda(omega, grid)
+    ln_ratio = np.log(distance[0] / grid.z_late)
+    projection, residual, vector, constant, weight = supernova_offset(likelihood, *supernovae)
     offset = (constant - vector @ ln_ratio) / weight
     centre, value, error = bins(supernovae[0], residual - projection @ ln_ratio - offset, supernovae[3])
 
@@ -133,16 +126,16 @@ def main():
     reference = {
         "source": "scripts/build_noise_data.py",
         "supernovae": len(supernovae[0]),
-        "constant": {"ln_z": ln_z, "omega_m": mean, "sd": sd, "best": omega, "chi2": [float(p[0]) for p in parts(likelihood, distance, e_today)]},
+        "constant": {"ln_z": ln_z, "omega_m": mean, "sd": sd, "best": omega, "chi2": [float(p[0]) for p in parts(likelihood, distance)]},
         "histories": [],
     }
-    for alpha, x0 in ((0.004, 0.0), (0.008, 0.0), (0.012, 0.0), (0.02, 0.0), (0.001, 2.3), (0.003, 1.5)):
+    for alpha, x0 in ((0.004, 0.0), (0.008, 0.0), (0.012, 0.0), (0.02, 0.0), (0.05, 0.0), (0.001, 2.3), (0.003, 1.5)):
         for k in range(8):
             d, e, alive = test.simulate(alpha, pattern(k, grid.n + 1)[None], grid, x0)
             row = {"alpha": alpha, "x0": x0, "k": k, "completed": bool(alive[0])}
             if alive[0]:
-                chi2 = parts(likelihood, d, e)
-                row |= {"e_today": float(e[0]), "distance": float(d[0, 60]), "chi2": [float(p[0]) for p in chi2], "ln_l": float(likelihood(d, e)[0])}
+                chi2 = parts(likelihood, d)
+                row |= {"e_today": float(e[0]), "distance": float(d[0, 60]), "chi2": [float(p[0]) for p in chi2], "ln_l": float(likelihood(d)[0])}
             reference["histories"].append(row)
     out = ROOT / "tests" / "fixtures" / "lab_noise_reference.json"
     out.parent.mkdir(exist_ok=True)

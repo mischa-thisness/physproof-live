@@ -13,6 +13,11 @@ Usage:
     git clone https://github.com/CobayaSampler/sn_data
     python counting_noise_test.py --bao bao_data --sn sn_data --sample pantheon --alpha 0.006 0.008 0.010
     python counting_noise_test.py ... --constant-max 6 --alpha 0.001 0.003      (H1b)
+
+Corrected on 2026-12-28.  The first version took ln(D/z) at z = 0 from H today.  H today depends on the last random
+number, which enters no distance on the grid.  So the supernovae below z = 0.02 could be fitted with a free number,
+which favoured the noise by about one unit in ln B.  Now the first node lies at ln(1+z) = 0.01, and the default step is
+0.01 instead of 0.02.  The published values: --step 0.005 --histories 10240, two seeds.
 """
 
 import argparse
@@ -23,6 +28,7 @@ from scipy.special import ndtr
 
 A_EQ = 1 / 3400.0
 A_START = 1e-4
+NODE = 0.02  # spacing in ln(1+z) of the nodes at which distances are compared with data
 Z_MAX_LATE = 4.3
 LN10 = np.log(10.0)
 
@@ -83,14 +89,22 @@ def load_supernovae(folder, sample):
 
 
 class Grid:
-    """Uniform grid in ln a from A_START to today; index 0 is the start."""
+    """Uniform grid in ln a from A_START to today; index 0 is the start.
 
-    def __init__(self, step=0.02):
+    Distances are kept at ln(1+z) = NODE/2, NODE, 2 NODE, 3 NODE, ...
+    """
+
+    def __init__(self, step=0.01):
+        half = int(round(NODE / 2 / step))
+        if not np.isclose(half * step, NODE / 2):
+            raise ValueError(f"the step must be {NODE / 2} divided by a whole number")
         self.step = step
         self.n = int(round(-np.log(A_START) / step))
         self.ln_a = -step * np.arange(self.n, -1, -1.0)
-        self.late = int(round(np.log(1 + Z_MAX_LATE) / step))
-        self.z_late = np.exp(step * np.arange(self.late + 1)) - 1
+        self.late = int(round(np.log(1 + Z_MAX_LATE) / NODE))
+        self.nodes = np.r_[0.5, 1 : self.late + 1]  # in units of NODE
+        self.z_late = np.exp(NODE * self.nodes) - 1
+        self.node_at = {int(steps): j for j, steps in enumerate(2 * half * self.nodes)}  # steps before today
 
 
 def early_moments():
@@ -109,8 +123,8 @@ def volume(eta, moments):
 def simulate(alpha, normals, grid, x0=0.0):
     """Evolve one history per row of `normals` (shape N x (grid.n + 1)).
 
-    Returns comoving distances on the late grid (index 0 is today), E today, and a mask of the
-    histories in which H^2 stayed positive.
+    Returns comoving distances to the nodes, E today, and a mask of the histories in which H^2
+    stayed positive.
     """
     count = len(normals)
     beta = 8 * np.pi * alpha / 3
@@ -143,25 +157,25 @@ def simulate(alpha, normals, grid, x0=0.0):
         walk = walk + np.sqrt(new_vol - vol) * normals[:, i + 1]
         vol = new_vol
         x = x0 + beta * walk / vol
-        k = grid.n - (i + 1)
-        if k <= grid.late:
-            eta_late[:, k] = eta
+        node = grid.node_at.get(grid.n - (i + 1))
+        if node is not None:
+            eta_late[:, node] = eta
 
     e2 = 1 + A_EQ + x
     alive &= e2 > 0
-    return eta_late[:, [0]] - eta_late, np.sqrt(np.where(alive, e2, 1.0)), alive
+    return eta[:, None] - eta_late, np.sqrt(np.where(alive, e2, 1.0)), alive
 
 
 def constant_lambda(omega_m, grid):
-    """The same outputs for a constant Lambda."""
+    """The same distances for a constant Lambda."""
     x = 1 / np.atleast_1d(omega_m) - 1 - A_EQ
     t, w = np.polynomial.legendre.leggauss(8)
-    distance = np.zeros((len(x), grid.late + 1))
-    for k in range(grid.late):
-        a = np.exp(-grid.step * (k + (t + 1) / 2))
+    pieces = []
+    for start, end in zip(np.r_[0, grid.nodes[:-1]], grid.nodes):
+        a = np.exp(-NODE * (start + (end - start) * (t + 1) / 2))
         integrand = 1 / (a * np.sqrt(a**-3 + A_EQ * a**-4 + x[:, None]))
-        distance[:, k + 1] = distance[:, k] + grid.step * integrand @ (w / 2)
-    return distance, np.sqrt(1 + A_EQ + x)
+        pieces.append(NODE * (end - start) * integrand @ (w / 2))
+    return np.cumsum(pieces, axis=0).T
 
 
 class Likelihood:
@@ -174,13 +188,14 @@ class Likelihood:
         self._prepare_supernovae(*supernovae)
 
     def _weights(self, z):
-        u = np.log1p(np.atleast_1d(z)) / self.grid.step
+        """Node below z and weight of the next one, linear in ln(1+z); constant below the first node."""
+        u = np.log1p(np.atleast_1d(z)) / NODE
         i = np.minimum(u.astype(int), self.grid.late - 1)
-        return i, u - i
+        return i, np.where(i > 0, u - i, np.maximum(2 * u - 1, 0))
 
     def _prepare_tracers(self):
         z = self.grid.z_late
-        reference = np.diff(constant_lambda(REFERENCE_OMEGA_M, self.grid)[0][0])
+        reference = np.diff(constant_lambda(REFERENCE_OMEGA_M, self.grid)[0])
         self.radial_weight, self.radial_reference = [], []
         for z_eff in self.z_bao:
             low, high = TRACER_RANGE[round(z_eff, 3)]
@@ -189,12 +204,16 @@ class Likelihood:
             x = 1 / REFERENCE_OMEGA_M - 1 - A_EQ
             self.radial_reference.append(((1 + z_eff) ** 3 + A_EQ * (1 + z_eff) ** 4 + x) ** -0.5)
 
-    def _prepare_supernovae(self, z, z_hel, magnitude, inverse):
+    def projection(self, z):
+        """Magnitudes at z as a linear function of ln(D/z) at the nodes."""
         i, w = self._weights(z)
         projection = np.zeros((len(z), self.grid.late + 1))
         projection[np.arange(len(z)), i] = 1 - w
         projection[np.arange(len(z)), i + 1] += w
-        projection *= 5 / LN10
+        return projection * 5 / LN10
+
+    def _prepare_supernovae(self, z, z_hel, magnitude, inverse):
+        projection = self.projection(z)
         residual = magnitude - 5 / LN10 * np.log(z * (1 + z_hel))
         ones = np.ones(len(z))
         column = inverse @ ones
@@ -203,10 +222,8 @@ class Likelihood:
         self.sn_vector = projection.T @ (marginal @ residual)
         self.sn_constant = residual @ marginal @ residual
 
-    def __call__(self, distance, e_today):
-        log_ratio = np.empty_like(distance)  # ln(D/z), smooth down to z = 0
-        log_ratio[:, 0] = -np.log(e_today)
-        log_ratio[:, 1:] = np.log(np.maximum(distance[:, 1:], 1e-300) / self.grid.z_late[1:])
+    def __call__(self, distance):
+        log_ratio = np.log(distance / self.grid.z_late)
 
         model = np.empty((len(distance), len(self.z_bao)))
         for j, (z, kind) in enumerate(zip(self.z_bao, self.kind)):
@@ -234,7 +251,7 @@ class Likelihood:
 def evidence_constant(likelihood, grid):
     """ln Z for a constant Lambda, Omega_m uniform on [0.01, 1]; also the mean and sd of Omega_m."""
     omega = np.linspace(0.01, 1, 9901)
-    ln_l = likelihood(*constant_lambda(omega, grid))
+    ln_l = likelihood(constant_lambda(omega, grid))
     weight = np.exp(ln_l - ln_l.max())
     mean = np.average(omega, weights=weight)
     sd = np.sqrt(np.average((omega - mean) ** 2, weights=weight))
@@ -251,10 +268,10 @@ def evidence_noise(alpha, likelihood, grid, rng, particles=1000, moves=12, const
 
     def evaluate(normals):
         x0 = 0.0 if constant_max is None else constant_max * ndtr(normals[:, -1])
-        distance, e_today, alive = simulate(alpha, normals[:, : grid.n + 1], grid, x0)
+        distance, _, alive = simulate(alpha, normals[:, : grid.n + 1], grid, x0)
         result = np.full(len(normals), -np.inf)
         if alive.any():
-            result[alive] = likelihood(distance[alive], e_today[alive])
+            result[alive] = likelihood(distance[alive])
         return result
 
     kept, tried = [], 0
@@ -319,8 +336,9 @@ def main():
     parser.add_argument("--sn", required=True, help="clone of CobayaSampler/sn_data")
     parser.add_argument("--sample", choices=("pantheon", "des", "union3"), default="pantheon")
     parser.add_argument("--alpha", type=float, nargs="+", required=True)
-    parser.add_argument("--step", type=float, default=0.02, help="step in ln a")
+    parser.add_argument("--step", type=float, default=0.01, help="step in ln a, 0.01 or a whole fraction of it")
     parser.add_argument("--constant-max", type=float, help="add a free constant, uniform up to this value")
+    parser.add_argument("--histories", type=int, default=1000, help="histories per run of the sampler")
     parser.add_argument("--seed", type=int, default=1)
     args = parser.parse_args()
 
@@ -330,7 +348,7 @@ def main():
     print(f"constant Lambda: ln Z = {reference:.2f}, Omega_m = {mean:.4f} +- {sd:.4f}")
     for alpha in args.alpha:
         rng = np.random.default_rng([args.seed, int(alpha * 1e6)])
-        ln_z, completed = evidence_noise(alpha, likelihood, grid, rng, constant_max=args.constant_max)
+        ln_z, completed = evidence_noise(alpha, likelihood, grid, rng, args.histories, constant_max=args.constant_max)
         print(f"alpha = {alpha}: ln Z = {ln_z:.2f}, ln B = {ln_z - reference:.2f}, completed {completed:.4f}", flush=True)
 
 

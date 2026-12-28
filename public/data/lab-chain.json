@@ -1463,7 +1463,7 @@
    "near": [],
    "exp": {
     "kind": "against",
-    "text": "Our own test, rule fixed beforehand: with a mean of zero, noise as the whole of dark energy (Model 1 of Ahmed et al. 2004) is strongly disfavoured by DESI DR2 and Pantheon+, ln B = −10.4 against a constant Λ; with other supernova samples −6 to −11. That rules against this model, not against causal sets. A constant Λ plus small noise remains possible. Not checked by anyone outside the project.",
+    "text": "Our own test, rule fixed beforehand: with a mean of zero, noise as the whole of dark energy (Model 1 of Ahmed et al. 2004) is strongly disfavoured by DESI DR2 and Pantheon+, ln B = −10.6 against a constant Λ; with other supernova samples −10.3 and −5.7. That rules against this model, not against causal sets. A constant Λ plus small noise remains possible. Not checked by anyone outside the project.",
     "src": []
    },
    "lit": [
