@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.117] - 2026-12-28
+
 ### Added
 - **Draft Paper on the Dark Energy Test (`public/papers/`, `public/papers.js`):** the site serves the paper "Is dark energy nothing but counting noise?" as a PDF, with its data and code as a ZIP. Six pages link to it: `#lab/noise`, the link "Counting noise ⟹ Cosmological constant" of `#lab/chain`, the exhibit on the DESY5 zero point, and the pages of `PoissonCount`, `CountingNoise` and `CountingNoisePersistence`. Each link says that it is a draft that nobody outside the project has checked, and that others published tests with the same main conclusion earlier. On the proof pages it also says that the paper is a test against data and not a proof. No licence has been chosen yet for the paper and its package (`NOTICE.md`).
 
