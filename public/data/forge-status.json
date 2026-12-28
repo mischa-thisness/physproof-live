@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-24T18:43:57Z",
-  "head_sha": "6b38a0336255d2bfd379ae7476c4b4762996476a",
-  "head_sha_short": "6b38a0336255",
-  "head_commit_iso": "2026-12-23T18:17:53-08:00",
+  "generated_at_utc": "2026-12-28T09:23:23Z",
+  "head_sha": "cbed22b3c41ffdb1b9b99478aea5a998e285a09e",
+  "head_sha_short": "cbed22b3c41f",
+  "head_commit_iso": "2026-12-28T01:16:20-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -14,7 +14,7 @@
   "trust_contract": {
     "schema": "TRUST-SCHEMA-v1",
     "path": "TRUST.md",
-    "sha256": "3cd3a9a8a257cae90c33ad28c6086027292c97d123d2b76d40910e93e1e18af3",
+    "sha256": "eca5c0e50d26b24bd6c3e639d6572a4a9f536140c0dcdb9440d43a8e8c3fe7fe",
     "ratchets": [
       {
         "key": "kernel_authority",
@@ -26,7 +26,7 @@
         "key": "guard_mutants_killed",
         "op": ">=",
         "bound": "66",
-        "enforcing_gate": "`python -m guards.guard_mutation --repo .` (100% kill rate required across Ubuntu + Windows CI)"
+        "enforcing_gate": "`python -m guards.guard_mutation --repo .` (100% kill rate required in Ubuntu CI)"
       },
       {
         "key": "planted_z233_transpose_mutant_rejected",
@@ -50,30 +50,30 @@
     "pins": {
       "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
       "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-      "guard_mutants_killed": "275",
+      "guard_mutants_killed": "331",
       "planted_z233_transpose_mutant_rejected": "true",
-      "docs_count": "33",
+      "docs_count": "38",
       "duffing_certified_cells": "592"
     }
   },
   "counts": {
-    "guard_modules": 12,
-    "campaign_modules": 32,
+    "guard_modules": 13,
+    "campaign_modules": 33,
     "control_modules": 15,
     "wave2_modules": 12,
-    "forge_modules": 24,
-    "test_files": 67,
-    "test_cases": 683,
-    "guard_mutants_defined": 275,
-    "docs_count": 33
+    "forge_modules": 26,
+    "test_files": 110,
+    "test_cases": 1093,
+    "guard_mutants_defined": 331,
+    "docs_count": 38
   },
   "sim_memory": {
     "forge_sim_schema": "physproof-forge-sim/v1",
     "system_sim_schema": "physproof-system-sim/v1",
     "source_commits": {
-      "physproof-forge": "6b38a0336255d2bfd379ae7476c4b4762996476a",
-      "physproof-system": "2e89751484c789e692e6e8985fd1bdde1d1f8bfc",
-      "PhysProof": "4607d544f93619860333c493ebf7146c36f3a847"
+      "physproof-forge": "cbed22b3c41ffdb1b9b99478aea5a998e285a09e",
+      "physproof-system": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
+      "PhysProof": "1a449326c2cd70925cd3091b02aa30c4535164eb"
     },
     "kernel_authority": 0,
     "model_floor": "Gemini Neon",
@@ -127,7 +127,7 @@
       "repair_churn_cap": 0.4,
       "mutant_retention": "27/27",
       "pqc_mutants_killed": "5/5",
-      "transferred_ledger_sha256": "6a8afe1db6efc90449fb6967cfac85a879b810c2882f490db2552880e5fa8b84",
+      "transferred_ledger_sha256": "65b0a07b801cc4cdd57833480ed2a0bf70f013fd8819b7510cd2adf9c0872af7",
       "wasm_bytes_delta": 0,
       "recorded": {
         "date": "2026-12-21",
@@ -148,23 +148,23 @@
       },
       "audit_distiller": {
         "schema": "physproof-audit-distiller/v1",
-        "distilled_count": 134,
-        "covered_count": 37,
-        "open_gap_count": 97
+        "distilled_count": 149,
+        "covered_count": 0,
+        "open_gap_count": 149
       },
       "frontier_burndown": {
         "schema": "physproof-frontier-burndown-sim/v1",
-        "protected_permanent_count": 12,
-        "excluded_protected_sorry_hits": 32,
-        "open_sorry_count": 8,
-        "live_axiom_count": 61,
-        "total_frontier_count": 69,
-        "evolve_count": 35,
-        "held_out_count": 34
+        "protected_permanent_count": 11,
+        "excluded_protected_sorry_hits": 30,
+        "open_sorry_count": 1,
+        "live_axiom_count": 17,
+        "total_frontier_count": 18,
+        "evolve_count": 9,
+        "held_out_count": 9
       },
       "sim_bridge": {
         "schema": "physproof-sim-skeleton-bridge/v1",
-        "system_to_forge_skeletons": 4,
+        "system_to_forge_skeletons": 2,
         "forge_to_system_skeletons": 2,
         "recorded": {
           "date": "2026-12-21",
@@ -210,61 +210,67 @@
         }
       }
     },
-    "guard_mutants_killed": 275
+    "guard_mutants_killed": 331
   },
   "guards": [
     {
       "path": "guards/blind_review.py",
       "name": "blind_review",
-      "loc": 453,
+      "loc": 481,
       "summary": "Pure-stdlib Blind Failure-Mode Review & Clean-Room Reproduction Gate for physproof-forge."
     },
     {
       "path": "guards/guard_mutation.py",
       "name": "guard_mutation",
-      "loc": 2851,
+      "loc": 3396,
       "summary": ""
     },
     {
       "path": "guards/kernel_primitives.py",
       "name": "kernel_primitives",
-      "loc": 612,
+      "loc": 630,
       "summary": ""
     },
     {
       "path": "guards/landauer_erasure_guard.py",
       "name": "landauer_erasure_guard",
-      "loc": 144,
+      "loc": 147,
       "summary": "Fail-closed guard for Pure-Peano CIC_0 Landauer Erasure certificates (`KERNEL_AUTHORITY == 0`)."
     },
     {
       "path": "guards/magic_farkas_guard.py",
       "name": "magic_farkas_guard",
-      "loc": 247,
+      "loc": 250,
       "summary": "Fail-closed guard for quantum magic-state Farkas polytope certificates (`KERNEL_AUTHORITY == 0`)."
     },
     {
       "path": "guards/model_policy.py",
       "name": "model_policy",
-      "loc": 324,
+      "loc": 286,
       "summary": ""
     },
     {
       "path": "guards/ndjson_pin.py",
       "name": "ndjson_pin",
-      "loc": 2230,
+      "loc": 2188,
       "summary": ""
     },
     {
       "path": "guards/pple_receipt.py",
       "name": "pple_receipt",
-      "loc": 462,
+      "loc": 483,
       "summary": "Pure-stdlib Split PPLE v1 Binary Encoder & Class-C Epistemic Receipt Validator."
+    },
+    {
+      "path": "guards/qca_liv_calibration.py",
+      "name": "qca_liv_calibration",
+      "loc": 245,
+      "summary": ""
     },
     {
       "path": "guards/rsi_guard.py",
       "name": "rsi_guard",
-      "loc": 1021,
+      "loc": 981,
       "summary": ""
     },
     {
@@ -276,13 +282,13 @@
     {
       "path": "guards/spdx_audit.py",
       "name": "spdx_audit",
-      "loc": 1065,
+      "loc": 1078,
       "summary": ""
     },
     {
       "path": "guards/spec_amendment_critic.py",
       "name": "spec_amendment_critic",
-      "loc": 359,
+      "loc": 375,
       "summary": ""
     }
   ],
@@ -290,193 +296,199 @@
     {
       "path": "campaigns/axiom_burndown_sim.py",
       "name": "axiom_burndown_sim",
-      "loc": 419,
+      "loc": 460,
       "summary": "Real-Corpus Frontier Axiom & Non-Permanent `sorry` Burndown CRSI Harness (`Proposal #2`)."
     },
     {
       "path": "campaigns/c1_nist_bell.py",
       "name": "c1_nist_bell",
-      "loc": 1269,
+      "loc": 1299,
       "summary": "Campaign C1: NIST Shalm 2015 / Bierhorst 2018 Photonic Bell E4 Reducer & Verifier."
     },
     {
       "path": "campaigns/c2_lvk_kerr_area.py",
       "name": "c2_lvk_kerr_area",
-      "loc": 1618,
+      "loc": 1667,
       "summary": ""
     },
     {
       "path": "campaigns/c3a_cern_dimuon.py",
       "name": "c3a_cern_dimuon",
-      "loc": 720,
+      "loc": 862,
       "summary": "Campaign C3a: CERN Open Data CC0-1.0 CMS DoubleMuon NanoAODv9 Dimuon LEE & u1_b_minus_l."
     },
     {
       "path": "campaigns/c3b_hepdata_pyhf.py",
       "name": "c3b_hepdata_pyhf",
-      "loc": 281,
+      "loc": 292,
       "summary": "Campaign C3b: Decoupled HEPData ins2904423 CMS 138 fb^-1 t-Channel Leptoquark Harness."
     },
     {
       "path": "campaigns/c4_jax_cosmology.py",
       "name": "c4_jax_cosmology",
-      "loc": 2103,
+      "loc": 2322,
       "summary": ""
     },
     {
       "path": "campaigns/c5_qpu_shots.py",
       "name": "c5_qpu_shots",
-      "loc": 1025,
+      "loc": 1120,
       "summary": ""
     },
     {
       "path": "campaigns/colab_runner.py",
       "name": "colab_runner",
-      "loc": 1358,
+      "loc": 1476,
       "summary": ""
     },
     {
       "path": "campaigns/conjecture_falsifier.py",
       "name": "conjecture_falsifier",
-      "loc": 2529,
+      "loc": 4704,
       "summary": ""
     },
     {
       "path": "campaigns/crsi_sim_bakeoff.py",
       "name": "crsi_sim_bakeoff",
-      "loc": 1764,
+      "loc": 1948,
       "summary": ""
     },
     {
       "path": "campaigns/fleet_arbiter.py",
       "name": "fleet_arbiter",
-      "loc": 671,
+      "loc": 701,
       "summary": ""
     },
     {
       "path": "campaigns/landauer_erasure_cert.py",
       "name": "landauer_erasure_cert",
-      "loc": 489,
+      "loc": 420,
       "summary": "Pure-Peano CIC_0 Landauer Erasure & Fiber-Multiplicity Dual-Wasm Certificate Generator."
     },
     {
       "path": "campaigns/lyapunov_swingup_discovery.py",
       "name": "lyapunov_swingup_discovery",
-      "loc": 2016,
+      "loc": 2036,
       "summary": ""
     },
     {
       "path": "campaigns/magic_polytope_cert.py",
       "name": "magic_polytope_cert",
-      "loc": 1281,
+      "loc": 1282,
       "summary": "Quantum Magic-State Polytope Farkas LP & Pure-CIC_0 Dual-Wasm Certificate Generator."
     },
     {
       "path": "campaigns/mdl596_kraft_canary.py",
       "name": "mdl596_kraft_canary",
-      "loc": 664,
+      "loc": 660,
       "summary": ""
     },
     {
       "path": "campaigns/metal_smt_silicon_fuzz.py",
       "name": "metal_smt_silicon_fuzz",
-      "loc": 3808,
+      "loc": 3907,
       "summary": ""
     },
     {
       "path": "campaigns/nightly_orchestrator.py",
       "name": "nightly_orchestrator",
-      "loc": 374,
+      "loc": 370,
       "summary": "Zero-Trust 6-Track Overnight Discovery & Verification Orchestrator (`DR-20261217-28F2`)."
     },
     {
       "path": "campaigns/omnibus_extractor.py",
       "name": "omnibus_extractor",
-      "loc": 1442,
+      "loc": 1443,
       "summary": ""
     },
     {
       "path": "campaigns/overnight_combo_a_sweep.py",
       "name": "overnight_combo_a_sweep",
-      "loc": 1645,
+      "loc": 1850,
       "summary": "Overnight Combo A Live Empirical GPU Observatory Sweep (U1: C2+C4 FP64, U2: C3a CERN GPU)."
     },
     {
       "path": "campaigns/overnight_sidecar.py",
       "name": "overnight_sidecar",
-      "loc": 1011,
+      "loc": 1032,
       "summary": ""
     },
     {
       "path": "campaigns/overnight_wave2_gpu_sweep.py",
       "name": "overnight_wave2_gpu_sweep",
-      "loc": 1009,
+      "loc": 992,
       "summary": "Wave 2 Heavy Multi-Pool GPU Marathon for #lab/sweep (U3 CROWN-BaB + U1 MDL-596 + U2 5M-MC C3a)."
+    },
+    {
+      "path": "campaigns/paid_session.py",
+      "name": "paid_session",
+      "loc": 281,
+      "summary": "Start and stop one paid Colab machine without losing track of it."
     },
     {
       "path": "campaigns/physproof_bench_arena.py",
       "name": "physproof_bench_arena",
-      "loc": 2845,
+      "loc": 3323,
       "summary": ""
     },
     {
       "path": "campaigns/pple_fixtures.py",
       "name": "pple_fixtures",
-      "loc": 405,
+      "loc": 900,
       "summary": "Deterministic Split PPLE v1 Fixture Generator (`engine.bin` + `engine-nodes-1.bin`)."
     },
     {
       "path": "campaigns/pqc_superopt_swarm.py",
       "name": "pqc_superopt_swarm",
-      "loc": 2926,
+      "loc": 2804,
       "summary": ""
     },
     {
       "path": "campaigns/purity_graduation_worker.py",
       "name": "purity_graduation_worker",
-      "loc": 2352,
+      "loc": 2470,
       "summary": ""
     },
     {
       "path": "campaigns/purity_overnight_runner.py",
       "name": "purity_overnight_runner",
-      "loc": 992,
+      "loc": 954,
       "summary": ""
     },
     {
       "path": "campaigns/quest_publisher.py",
       "name": "quest_publisher",
-      "loc": 650,
+      "loc": 678,
       "summary": ""
     },
     {
       "path": "campaigns/rtx5090_cegis_crypto.py",
       "name": "rtx5090_cegis_crypto",
-      "loc": 1207,
+      "loc": 1219,
       "summary": ""
     },
     {
       "path": "campaigns/tri_ultra_swarm_runner.py",
       "name": "tri_ultra_swarm_runner",
-      "loc": 1119,
+      "loc": 1132,
       "summary": ""
     },
     {
       "path": "campaigns/wave3_kernel_replay_loop.py",
       "name": "wave3_kernel_replay_loop",
-      "loc": 2958,
+      "loc": 4422,
       "summary": ""
     },
     {
       "path": "campaigns/weakbsd_replay_runner.py",
       "name": "weakbsd_replay_runner",
-      "loc": 3986,
+      "loc": 4044,
       "summary": ""
     },
     {
       "path": "campaigns/ym_lattice_gribov_campaign.py",
       "name": "ym_lattice_gribov_campaign",
-      "loc": 322,
+      "loc": 337,
       "summary": "Wave 2 Yang-Mills Lattice & 3D Coulomb Gribov Expedition Orchestrator (`#lab/ym`)."
     }
   ],
@@ -484,7 +496,7 @@
     {
       "path": "control/alpha_crown_synth.py",
       "name": "alpha_crown_synth",
-      "loc": 1074,
+      "loc": 1045,
       "summary": "Wave 1A Off-Kernel Asymmetric Alpha-CROWN Dual-Witness Synthesizer (`CNL-20261208-15A8`)."
     },
     {
@@ -496,14 +508,14 @@
     {
       "path": "control/clf_cbf_crown_nd.py",
       "name": "clf_cbf_crown_nd",
-      "loc": 2236,
+      "loc": 2188,
       "summary": ""
     },
     {
       "path": "control/emit_lean_shards.py",
       "name": "emit_lean_shards",
-      "loc": 470,
-      "summary": "Emit balanced pure-Lean shards and Canvas2D replay JSON from a synthesized duffing_cert.json."
+      "loc": 857,
+      "summary": "Emit heartbeat-balanced pure-Lean shards and Canvas2D replay JSON from duffing_cert.json."
     },
     {
       "path": "control/lifted_certificate.py",
@@ -514,13 +526,13 @@
     {
       "path": "control/lifted_sdp.py",
       "name": "lifted_sdp",
-      "loc": 301,
+      "loc": 294,
       "summary": "A small semidefinite solver for certificate search (standard library only, never trusted)."
     },
     {
       "path": "control/lifted_search.py",
       "name": "lifted_search",
-      "loc": 350,
+      "loc": 343,
       "summary": "Numerical search for lifted certificates (standard library only, never trusted)."
     },
     {
@@ -532,43 +544,43 @@
     {
       "path": "control/lifted_train.py",
       "name": "lifted_train",
-      "loc": 293,
+      "loc": 291,
       "summary": ""
     },
     {
       "path": "control/polytope_crown_6d.py",
       "name": "polytope_crown_6d",
-      "loc": 3481,
+      "loc": 3509,
       "summary": ""
     },
     {
       "path": "control/polytope_crown_nd.py",
       "name": "polytope_crown_nd",
-      "loc": 2165,
+      "loc": 2187,
       "summary": ""
     },
     {
       "path": "control/q411_crown.py",
       "name": "q411_crown",
-      "loc": 736,
+      "loc": 1606,
       "summary": "Bit-for-bit Python mirror of PhysProof.Targets.NeuralControl.KernelReplay.{Dyadic,MLP,CertTree}."
     },
     {
       "path": "control/sdp_crown_synth.py",
       "name": "sdp_crown_synth",
-      "loc": 655,
+      "loc": 650,
       "summary": "Wave 1A Off-Kernel SDP-CROWN Rational Ball Dual-Witness Synthesizer (`CNL-20261208-15A8`)."
     },
     {
       "path": "control/simplex_pcbm_emit.py",
       "name": "simplex_pcbm_emit",
-      "loc": 1213,
+      "loc": 1209,
       "summary": "Zero-dependency stdlib Q4.11 Simplex Dual-Controller `.pcbm` v1 + `PCA1` Emitter & Gate."
     },
     {
       "path": "control/verify_cert.py",
       "name": "verify_cert",
-      "loc": 61,
+      "loc": 67,
       "summary": "Standalone CLI verifier for synthesized Track 5B duffing_cert.json bundles."
     }
   ],
@@ -576,73 +588,73 @@
     {
       "path": "wave2/benchmarks/colab_class_smelli_bench.py",
       "name": "colab_class_smelli_bench",
-      "loc": 630,
+      "loc": 642,
       "summary": "Gate G2-Phase2 Bounded Colab CPU High-RAM Linux Benchmark (`CNL-20261208-2E61` §5)."
     },
     {
       "path": "wave2/benchmarks/rtx5090_sbi_calibration.py",
       "name": "rtx5090_sbi_calibration",
-      "loc": 569,
+      "loc": 590,
       "summary": ""
     },
     {
       "path": "wave2/charm_loop_fp64_audit.py",
       "name": "charm_loop_fp64_audit",
-      "loc": 1081,
+      "loc": 1051,
       "summary": ""
     },
     {
       "path": "wave2/emit_theory_cert.py",
       "name": "emit_theory_cert",
-      "loc": 490,
+      "loc": 496,
       "summary": "Pure-Init Class A Lean 4.37 TheoryCert Emitter, nanoda_lib Wasm Verifier & Verdict Card."
     },
     {
       "path": "wave2/grammar.py",
       "name": "grammar",
-      "loc": 224,
+      "loc": 220,
       "summary": "Stage 1 Grammar, Gauge-Anomaly & Positivity Firewall (bit-exact mirror of Contract.lean)."
     },
     {
       "path": "wave2/ipm_boed_fp64.py",
       "name": "ipm_boed_fp64",
-      "loc": 1478,
+      "loc": 1425,
       "summary": ""
     },
     {
       "path": "wave2/likelihood.py",
       "name": "likelihood",
-      "loc": 442,
+      "loc": 439,
       "summary": "Stage 2 Native Windows 11 MVW2 Correlated Likelihood Engine (Class C)."
     },
     {
       "path": "wave2/occam.py",
       "name": "occam",
-      "loc": 598,
+      "loc": 592,
       "summary": "Stage 2 Anti-Epicycle 4-Diagnostic Occam Panel & Persistent Trial-Factor Ledger."
     },
     {
       "path": "wave2/run_mvw2_pilot.py",
       "name": "run_mvw2_pilot",
-      "loc": 415,
+      "loc": 413,
       "summary": ""
     },
     {
       "path": "wave2/run_uv_sweep.py",
       "name": "run_uv_sweep",
-      "loc": 1642,
+      "loc": 1633,
       "summary": ""
     },
     {
       "path": "wave2/sbi_flow_boed_18d.py",
       "name": "sbi_flow_boed_18d",
-      "loc": 1319,
+      "loc": 1418,
       "summary": ""
     },
     {
       "path": "wave2/uv_models.py",
       "name": "uv_models",
-      "loc": 919,
+      "loc": 927,
       "summary": ""
     }
   ],
@@ -650,31 +662,31 @@
     {
       "path": "forge/audit_distiller.py",
       "name": "audit_distiller",
-      "loc": 355,
-      "summary": "Automated Blind `/lean-audit` -> `P5->P8` Interlock & `ForgeSIM` Distiller."
+      "loc": 384,
+      "summary": ""
     },
     {
       "path": "forge/autophysis_stream.py",
       "name": "autophysis_stream",
-      "loc": 229,
+      "loc": 234,
       "summary": "Stdlib-only Live Telemetry & Dispatch Streamer for Autophysis Epistemology."
     },
     {
       "path": "forge/bdag_exporter.py",
       "name": "bdag_exporter",
-      "loc": 572,
-      "summary": "Noetheron `.bdag` v0.1 binary exporter & Plane-2 `(H_sig, H_cert)` cone pruner."
+      "loc": 589,
+      "summary": ""
     },
     {
       "path": "forge/cic0/core.py",
       "name": "core",
-      "loc": 973,
+      "loc": 943,
       "summary": "Terms, reduction and conversion for the axiom-free fragment of Lean's type theory."
     },
     {
       "path": "forge/cic0/elab.py",
       "name": "elab",
-      "loc": 694,
+      "loc": 674,
       "summary": "Elaborator: turns parsed theory files into core terms, filling in implicit arguments."
     },
     {
@@ -704,19 +716,25 @@
     {
       "path": "forge/cic0/syntax.py",
       "name": "syntax",
-      "loc": 353,
+      "loc": 350,
       "summary": "Parser for the theory files: a small Lean-like language."
+    },
+    {
+      "path": "forge/engine_loop.py",
+      "name": "engine_loop",
+      "loc": 1034,
+      "summary": ""
     },
     {
       "path": "forge/falsifier_lean_check.py",
       "name": "falsifier_lean_check",
-      "loc": 368,
+      "loc": 358,
       "summary": ""
     },
     {
       "path": "forge/falsifier_sim_hook.py",
       "name": "falsifier_sim_hook",
-      "loc": 899,
+      "loc": 1190,
       "summary": ""
     },
     {
@@ -724,6 +742,12 @@
       "name": "lean_check",
       "loc": 214,
       "summary": ""
+    },
+    {
+      "path": "forge/lean_comments.py",
+      "name": "lean_comments",
+      "loc": 49,
+      "summary": "Lean comment stripping shared by the campaign extractor and the dossier tools."
     },
     {
       "path": "forge/lifted_theory.py",
@@ -734,13 +758,13 @@
     {
       "path": "forge/metrology_edag.py",
       "name": "metrology_edag",
-      "loc": 442,
+      "loc": 395,
       "summary": "Stdlib Metrology Adapters (PDG 2026.0, HEPData 1.0.1, HS3, CODATA 2022, BIPM GUM/D-SI)"
     },
     {
       "path": "forge/mm0_edag_coanchor.py",
       "name": "mm0_edag_coanchor",
-      "loc": 1358,
+      "loc": 1318,
       "summary": "Clean-room stdlib Metamath Zero (`.mm0` + `.mmb` v1), CakeML (`cake_lpr` CNF+LPR),"
     },
     {
@@ -752,47 +776,48 @@
     {
       "path": "forge/prover_swarm.py",
       "name": "prover_swarm",
-      "loc": 3308,
+      "loc": 3383,
       "summary": ""
     },
     {
       "path": "forge/sim_bridge.py",
       "name": "sim_bridge",
-      "loc": 340,
+      "loc": 331,
       "summary": "Bidirectional `SystemSIM <-> ForgeSIM` Pure-`CIC_0` Proof-Skeleton Bridge."
     },
     {
       "path": "forge/sim_ledger.py",
       "name": "sim_ledger",
-      "loc": 1108,
+      "loc": 1110,
       "summary": ""
     },
     {
       "path": "forge/slean_repl_prober.py",
       "name": "slean_repl_prober",
-      "loc": 533,
+      "loc": 605,
       "summary": "Off-kernel shared-environment `vjeux/slean` REPL seed prober for `/theorem-solve`."
     },
     {
       "path": "forge/units_hnf.py",
       "name": "units_hnf",
-      "loc": 703,
-      "summary": "Kennedy Integer-HNF Z^7 Dimensional Solver & Quotient UnitChart Typechecker."
+      "loc": 680,
+      "summary": ""
     },
     {
       "path": "forge/werner_holevo_cic0.py",
       "name": "werner_holevo_cic0",
-      "loc": 941,
+      "loc": 945,
       "summary": ""
     },
     {
       "path": "forge/ym_cic0_cert.py",
       "name": "ym_cic0_cert",
-      "loc": 863,
+      "loc": 886,
       "summary": ""
     }
   ],
   "docs": [
+    "docs/CLAIMS.md",
     "docs/README.md",
     "docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md",
     "docs/council/CNL-20261208-2E61_wave2_physproof_forge_charter.md",
@@ -805,6 +830,9 @@
     "docs/research/2026-12-22_physproof_bench_arena_receipt.md",
     "docs/research/2026-12-23_physproof_bench_wave2_receipt.md",
     "docs/research/2026-12-23_tauceti_t1_pr_readiness_receipt.md",
+    "docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md",
+    "docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md",
+    "docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md",
     "docs/research/C3B_OPEN_ACCESS_AUDIT.md",
     "docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md",
     "docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md",
@@ -814,6 +842,7 @@
     "docs/research/W3_campaign_receipts.md",
     "docs/research/engine_observatory_activation_plan.md",
     "docs/research/forge_falsifier_receipt.md",
+    "docs/research/forge_falsifier_wave2_receipt.md",
     "docs/research/forge_prover_swarm_receipt.md",
     "docs/research/lane1_cartpole4d_receipt.md",
     "docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md",

@@ -19,9 +19,10 @@ import { ASSETS } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function makeTier12MockEnv(crc32 = { index: '78474319', shard: 'e80dfa75' }) {
+function makeTier12MockEnv(crc32 = { index: '61dafa66', shard: 'e80dfa75', shard4: '173f0cf1' }) {
   const engineBin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine.bin'));
   const shard3Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-3.bin'));
+  const shard4Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-4.bin'));
   return {
     CORPUS_R2: {
       get: async (key) => {
@@ -35,6 +36,12 @@ function makeTier12MockEnv(crc32 = { index: '78474319', shard: 'e80dfa75' }) {
           return {
             arrayBuffer: async () => shard3Bin.buffer.slice(shard3Bin.byteOffset, shard3Bin.byteOffset + shard3Bin.byteLength),
             customMetadata: { crc32: crc32.shard, ed25519_sig: 'cafebabe'.repeat(16) },
+          };
+        }
+        if (key === 'engine/engine-nodes-4.bin') {
+          return {
+            arrayBuffer: async () => shard4Bin.buffer.slice(shard4Bin.byteOffset, shard4Bin.byteOffset + shard4Bin.byteLength),
+            customMetadata: { crc32: crc32.shard4, ed25519_sig: 'feedface'.repeat(16) },
           };
         }
         return null;
@@ -76,10 +83,10 @@ test('Tier 1+2: PPLE v1 edge decoder handles real fixtures and fails closed on C
   const idx = decodePpleIndex(rawIdx);
   assert.equal(idx.schema, 'pple-v1-json');
   assert.equal(idx.header.crc_ok, true);
-  assert.equal(idx.summary.total_episodes, 31);
-  assert.equal(idx.summary.total_cells, 18);
-  assert.equal(idx.summary.tier_counts.class_a_kernel_verified, 21);
-  assert.equal(idx.summary.tier_counts.class_c_empirical_unverified_by_kernel, 10);
+  assert.equal(idx.summary.total_episodes, 47);
+  assert.equal(idx.summary.total_cells, 34);
+  assert.equal(idx.summary.tier_counts.class_a_kernel_verified, 30);
+  assert.equal(idx.summary.tier_counts.class_c_empirical_unverified_by_kernel, 17);
   assert.equal(new Set(idx.episodes.map((e) => e.episode_id)).size, idx.episodes.length, 'engine.bin must have zero duplicate episode_ids');
   assert.equal(new Set(idx.cells.map((c) => c.cell_id)).size, idx.cells.length, 'engine.bin must have zero duplicate cell_ids');
 
@@ -94,10 +101,18 @@ test('Tier 1+2: PPLE v1 edge decoder handles real fixtures and fails closed on C
   assert.equal(sh.header.epoch_id, 3);
   assert.equal(sh.nodes.length, 16);
   assert.equal(sh.nodes[0].is_root, true);
+
+  const rawShard4 = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-4.bin'));
+  const sh4 = decodePpleShard(rawShard4);
+  assert.equal(sh4.schema, 'pple-v1-shard-json');
+  assert.equal(sh4.header.crc_ok, true);
+  assert.equal(sh4.header.epoch_id, 4);
+  assert.equal(sh4.nodes.length, 22);
+  assert.equal(sh4.nodes[0].is_root, true);
 });
 
 test('Tier 1+2: PPLE v1 X-PhysProof-CRC32 & crc32_meta heal legacy IEEE residue 2144df1c and hash payload[0..n-4]', async () => {
-  const legacyResidueEnv = makeTier12MockEnv({ index: '2144df1c', shard: '2144df1c' });
+  const legacyResidueEnv = makeTier12MockEnv({ index: '2144df1c', shard: '2144df1c', shard4: '2144df1c' });
 
   const { json: engJ } = await callMcp(legacyResidueEnv, 'tools/call', {
     name: 'physproof_engine_status',
@@ -106,7 +121,7 @@ test('Tier 1+2: PPLE v1 X-PhysProof-CRC32 & crc32_meta heal legacy IEEE residue 
   assert.equal(engJ.result.isError, false);
   const body = engJ.result.structuredContent;
   assert.equal(body.crc32_meta, body.header.crc32_hex);
-  assert.equal(body.crc32_meta, '78474319');
+  assert.equal(body.crc32_meta, '61dafa66');
   assert.equal(body.epoch_shard.crc32_meta, body.epoch_shard.header.crc32_hex);
   assert.equal(body.epoch_shard.crc32_meta, 'e80dfa75');
 
@@ -180,11 +195,19 @@ test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges gr
   });
   assert.equal(engJ.result.isError, false);
   assert.equal(engJ.result.structuredContent.available, true);
-  assert.equal(engJ.result.structuredContent.summary.total_episodes, 31);
+  assert.equal(engJ.result.structuredContent.summary.total_episodes, 47);
   assert.equal(engJ.result.structuredContent.episodes.length, 10);
   assert.ok(engJ.result.structuredContent.episodes.every((e) => e.trust_tier === 'class_a_kernel_verified'));
   assert.equal(engJ.result.structuredContent.epoch_shard.available, true);
   assert.equal(engJ.result.structuredContent.epoch_shard.nodes_total, 16);
+
+  const { json: engJ4 } = await callMcp(env, 'tools/call', {
+    name: 'physproof_engine_status',
+    arguments: { epoch: 4, limit: 10 },
+  });
+  assert.equal(engJ4.result.isError, false);
+  assert.equal(engJ4.result.structuredContent.epoch_shard.available, true);
+  assert.equal(engJ4.result.structuredContent.epoch_shard.nodes_total, 22);
 
   // 6. physproof_citations (exact BibTeX lookup + canonical lookup)
   const { json: citJ } = await callMcp(env, 'tools/call', { name: 'physproof_citations', arguments: { key: 'Hastings2007' } });

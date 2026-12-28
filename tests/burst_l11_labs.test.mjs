@@ -144,7 +144,7 @@ test('sweep: the amber path runs through the fitted grid, and the readout does n
     dm.value = '-0.080';
     dm.dispatchEvent(new Event('input'));
     const readout = having(root, 'd^2(LCDM)').own;
-    assert.ok(readout.includes('p=5.55e-2') && readout.includes('INSIDE THE 95% REGION') && !readout.includes('s eff'), readout);
+    assert.ok(readout.includes('p=5.32e-2') && readout.includes('INSIDE THE 95% REGION') && !readout.includes('s eff'), readout);
 
     const amber = [...root.walk()].flatMap((el) => el.paths || []).filter((p) => p.dashed && p.color === 'rgba(255, 184, 0, 0.45)');
     const { grid } = sweepDoc().c4.ellipsoid;
@@ -192,18 +192,18 @@ test('sweep: past room events are no live packets and show once, also after a re
     const hello = { type: 'hello', events: past };
     FakeSocket.all[0].send(hello);
     assert.deepEqual(rows(), ['packet 3', 'packet 2', 'packet 1']);
-    assert.ok(having(root, '399 FRAMES · 0 LIVE WS'));
-    assert.ok(byText(root, '250,000,000 / 250,000,000'), 'an old packet must not replace the final figure');
+    assert.ok(having(root, '402 FRAMES · 0 LIVE WS'));
+    assert.ok(byText(root, '500,000 / 500,000'), 'an old packet must not replace the final figure');
 
     FakeSocket.all[0].send({ type: 'batch', events: [event(4, 444)] });
-    assert.ok(having(root, '399 FRAMES · 1 LIVE WS') && byText(root, '444 / 250,000,000'));
+    assert.ok(having(root, '402 FRAMES · 1 LIVE WS') && byText(root, '444 / 500,000'));
 
     panel.setPaused(true);
     panel.setPaused(false);
     await settle();
     FakeSocket.all.at(-1).send({ ...hello, events: [...past, event(4, 444)] });
     assert.deepEqual(rows(), ['packet 4', 'packet 3', 'packet 2', 'packet 1']);
-    assert.ok(having(root, '399 FRAMES · 1 LIVE WS'));
+    assert.ok(having(root, '402 FRAMES · 1 LIVE WS'));
   });
 });
 

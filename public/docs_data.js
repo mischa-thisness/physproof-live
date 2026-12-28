@@ -533,7 +533,23 @@ export const DOC_META = Object.freeze({
     summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
   },
 
-  // --- Campaign Receipts & Verdict Cards (30) ---
+  // --- Campaign Receipts & Verdict Cards (34) ---
+  'forge:docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md': {
+    date: '2026-12-28', docType: 'receipt', signal: 'W3 · 338/338 · 5 Checkers', words: 2120,
+    summary: 'Closes the 2026-12-26 and 2026-12-27 Wave 3 control audits: 338 of 338 discrete-time Q4.11 CROWN-BaB leaves across 12D quadrotor, 16D MagLev, and 20D orbital models pass pre-registered margins and transverse-tube forward invariance in 43 zero-axiom shards checked by Lean v4.37.0, nanoda_lib, noetheron.wasm, con-ron, and con-leche, killing 15 of 15 tamper mutants. Idealized discrete-time models only, not physical hardware.',
+  },
+  'forge:docs/research/forge_falsifier_wave2_receipt.md': {
+    date: '2026-12-28', docType: 'receipt', signal: 'Falsifier W2 · 5 CIC_0', words: 1829,
+    summary: 'Live Colab U2 GPU hunt and rational snapping producing 5 zero-shortcut pure-CIC_0 conjecture disproofs across KCBS contextuality, 2-qubit magic sub-multiplicativity, degree-6 PSD matrix words, 3D BCC QCA quadratic LIV, and tightened d>=16 I3322, checked by nanoda_lib and stock Lean v4.37.0 with 0 axioms, 7 of 7 tamper mutants killed, and a pre-proving immune screen.',
+  },
+  'forge:docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md': {
+    date: '2026-12-28', docType: 'receipt', signal: 'Bench W3 · OOD Δ=0', words: 1415,
+    summary: 'Sealing held-out rule leakage in strict OOD ForgeSIM yields 0 blind transfer gain (1 of 12 held-out before and after, -91.2% probes). Live PhysProof-Bench Wave 3 solves 16 of 20 targets (9 of 10 held-out), catches 8 of 8 blinded flawed-proof probes vs 1 of 8 for stock Lean rc=0, and exercises promoted 3-kernel verification plus offline P8 saturation.',
+  },
+  'forge:docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md': {
+    date: '2026-12-28', docType: 'receipt', signal: 'Re-Measured · Class C', words: 3500,
+    summary: 'Re-measures five 2026-12-26 withdrawn Class C runs: 57 of 57 CC0 CERN CMS files (40.5M dimuons, separate observed and expected CL_s), 1M metal-smt queries and 81 RTL mutants (77 of 81 TB, 80 of 81 Yosys with 1 timeout killed by TB), de-circularized GW250114 sweeps (late 18M/20M lower edges negative), symmetric FP64 Union3+DESI cosmology with live NUTS R-hat, and live smelli/CLASS/flavio 18D BOED and SBI (affine_ensemble_5x fails ID-FPR 0.0667 vs 0.05).',
+  },
   'forge:docs/research/2026-12-23_physproof_bench_wave2_receipt.md': {
     date: '2026-12-23', docType: 'receipt', signal: 'Arena W2 · 10/10 Traps', words: 1217,
     summary: 'PhysProof-Bench Wave 2 receipt: operationalized Lean v4.37.0 pure-CIC_0 anti-propext primer (4->0 propext leaks, 47/47 dual-kernel closures), firewalled ForgeSIM X_evolve ablation (0% X_heldout leakage), 8 real non-permanent PhysProof Frontier obligations, live 2x2 duel (Claude Opus Primed 97.82 20/20 vs Gemini Neon XHigh Primed 93.48 19/20, +41.69 Anchor lift), 10/10 planted traps killed, and 230/230 guard mutants.',
@@ -1075,6 +1091,8 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH & PLAN',
         items: [
+          { kind: 'AUDIT', tag: 'W3 · 338/338', title: 'Wave 3 Neural Control Receipt: 338/338 Full-Leaf Pure-CIC_0 Kernel Replay, Pre-Registered Margins & Transverse-Tube Forward Invariance', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · W2', title: 'ForgeFalsifier Wave 2 Receipt: 5 Zero-Shortcut Pure-CIC_0 Disproofs (KCBS, Magic, Word-6, BCC QCA LIV, Tightened I3322) & Pre-Proving Immune Screen', repo: 'forge', path: 'docs/research/forge_falsifier_wave2_receipt.md' },
           { kind: 'AUDIT', tag: 'FALSIFIER · 5 CIC_0', title: 'ForgeFalsifier Receipt: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs (Loewner, d=15 I3322, Kirkwood-Dirac, Z[2^(1/3)] Yoshida-4, Werner-Holevo Renyi-5), 5-Kernel Quorum & ForgeSIM Hook', repo: 'forge', path: 'docs/research/forge_falsifier_receipt.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: Nonlinear 4D CartPole Q4.11 Polytope CROWN (2,199 Aff4 Leaves) & Verified Metal 242-Insn RV64IM .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
@@ -1123,6 +1141,8 @@ export const PANEL_DOCS = {
       {
         label: 'EMPIRICAL GROUNDING, FORGE WAVE 2/3 & #LAB V2',
         items: [
+          { kind: 'AUDIT', tag: 'RE-MEASURED · 2026-12-28', title: 'Empirical & Metal-Mutant Honest Re-Measurement Receipt (57/57 CMS, 80/81 Yosys, De-Circularized C2, Symmetric C4 FP64, Live 18D BOED & SBI)', repo: 'forge', path: 'docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md' },
+          { kind: 'AUDIT', tag: 'W3 · 338/338', title: 'Wave 3 Neural Control Receipt: 338/338 Full-Leaf Pure-CIC_0 Kernel Replay, Pre-Registered Margins & Transverse-Tube Forward Invariance', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
           { kind: 'DR', tag: 'SWEEP · W3', title: 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live', repo: 'live', path: 'docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md' },
           { kind: 'AUDIT', tag: 'W3 · KERNEL=1', title: 'Wave 3 Creative-Intelligence #lab/sweep Overnight Receipt (12D/16D/20D Q4.11 CROWN -> Lean v4.37.0 KernelReplay, 12/12 Mutants)', repo: 'forge', path: 'docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md' },
           { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Observatory Marathon Receipt (Waves 1 & 2, 397 Frames, 20 Canaries)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
@@ -1160,6 +1180,10 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'W3 · 338/338', title: 'Wave 3 Neural Control Receipt: 338/338 Full-Leaf Pure-CIC_0 Kernel Replay, Pre-Registered Margins & Transverse-Tube Forward Invariance', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · W2', title: 'ForgeFalsifier Wave 2 Receipt: 5 Zero-Shortcut Pure-CIC_0 Disproofs Across 4 Domains & Pre-Proving Immune Screen', repo: 'forge', path: 'docs/research/forge_falsifier_wave2_receipt.md' },
+          { kind: 'AUDIT', tag: 'BENCH · W3 · OOD', title: 'PhysProof-Bench Wave 3 (16/20, 8/8 Live False-Green Catch), Strict OOD ForgeSIM Null Transfer & Engine Loop Receipt', repo: 'forge', path: 'docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md' },
+          { kind: 'AUDIT', tag: 'RE-MEASURED', title: 'Empirical & Metal-Mutant Honest Re-Measurement Receipt (C3a 57/57, Metal-SMT 80/81 Yosys, C2, C4 FP64, 18D BOED & SBI)', repo: 'forge', path: 'docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md' },
           { kind: 'DR', tag: 'DR-20261223-49DF', title: 'PhysProof 12-Hour Flagship Expedition: 4-Repo Epistemic Audit & Primary Literature Synthesis', repo: 'physproof', path: 'docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md' },
           { kind: 'AUDIT', tag: 'TAUCETI · 7/7', title: 'TauCeti Tier-1 (T1-1..T1-7) Lean v4.37.0 Module-Mode PR Readiness Receipt (PhysProof#32)', repo: 'forge', path: 'docs/research/2026-12-23_tauceti_t1_pr_readiness_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W2', title: 'PhysProof-Bench Wave 2 Receipt: Pure-CIC_0 Anti-propext Lift (4->0 Leaks), ForgeSIM Ablation, 8 Real Frontier Obligations & 10/10 Traps Killed', repo: 'forge', path: 'docs/research/2026-12-23_physproof_bench_wave2_receipt.md' },
@@ -1223,6 +1247,9 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'AUDIT', tag: 'W3 · 338/338', title: 'Wave 3 Neural Control Receipt: 338/338 Full-Leaf Pure-CIC_0 Shards Checked by 5 Independent Checkers (0 Axioms, 15/15 Mutants)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · W2', title: 'ForgeFalsifier Wave 2 Receipt: 5 Zero-Shortcut Pure-CIC_0 Disproofs Checked by nanoda_lib & Stock Lean v4.37.0 (7/7 Tamper Mutants Killed)', repo: 'forge', path: 'docs/research/forge_falsifier_wave2_receipt.md' },
+          { kind: 'AUDIT', tag: 'BENCH · W3 · OOD', title: 'PhysProof-Bench Wave 3 (8/8 vs 1/8 Live False-Green Catch, 10/10 Traps) & Strict OOD ForgeSIM Receipt', repo: 'forge', path: 'docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W2', title: 'PhysProof-Bench Wave 2 Receipt: 47/47 Dual-Kernel CIC_0 Closures (0 propext Leaks), 8 Frontier Obligations & 10/10 Fake-Green Traps Killed', repo: 'forge', path: 'docs/research/2026-12-23_physproof_bench_wave2_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W1', title: 'Expedition #4 Receipt: PhysProof-Bench Anti-Goodhart 3-Axis Arena (Dual-Kernel nanoda_lib + noetheron.wasm, 7/7 Fake-Green Traps Killed)', repo: 'forge', path: 'docs/research/2026-12-22_physproof_bench_arena_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },

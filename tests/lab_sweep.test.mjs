@@ -27,6 +27,9 @@ test('The sweep results hold nothing that the run did not measure', () => {
   assert.deepEqual(doc.c4.ellipsoid.grid.filter((g) => 'delta_ln_b' in g).map((g) => g.dm_zp), [0], 'the models share their data only at zero shift');
   assert.equal(doc.c3a.cls_grid.kind, 'expected');
   assert.ok(page.includes('NO OBSERVED COUNTS'));
-  assert.equal(doc.ctrl.leaves_checked_by_lean, 21);
-  assert.ok(!/certifies 100%/.test(doc.ctrl.readout) && doc.ctrl.readout.includes("Lean's kernel checks 21 of them"));
+  assert.equal(doc.ctrl.leaves_checked_by_lean, 338);
+  assert.equal(doc.ctrl.leaves_total, 338);
+  assert.equal(doc.ctrl.forward_invariance_checked, true);
+  assert.equal(doc.ctrl.preregistered_margins_locked, true);
+  assert.ok(!/certifies 100%/.test(doc.ctrl.readout) && doc.ctrl.readout.includes('check 338 of them'));
 });

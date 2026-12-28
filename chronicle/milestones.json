@@ -25,6 +25,102 @@
   },
   "milestones": [
     {
+      "id": "forge-wave3-full-leaf-and-remeasurements",
+      "short_label": "Forge W3 & re-measure",
+      "date_utc": "2026-12-28T09:15:00Z",
+      "title": "Full-leaf control proofs, five disproofs, and honest re-measurements",
+      "summary": "The off-kernel discovery workbench completed five verification and re-measurement tracks while keeping kernel_authority = 0 (331 of 331 guard mutants killed across 64 modules; 1,093 tests across 110 files). First, Wave 3 neural control closes both the 2026-12-26 (21 of 249 subset) and 2026-12-27 (post-hoc margin and transverse-tube) audits: all 338 of 338 leaves across idealized discrete-time 12D quadrotor, 16D MagLev, and 20D orbital models pass pre-registered margins and per-DOF ellipsoidal transverse-tube forward invariance across 43 zero-axiom shards checked by Lean v4.37.0, nanoda_lib, noetheron.wasm, con-ron, and con-leche, killing 15 of 15 tamper mutants. Idealized discrete-time models only; no claim about continuous-time trajectories or physical hardware. Second, ForgeFalsifier Wave 2 discovered and rationally snapped 5 zero-shortcut pure-CIC_0 conjecture disproofs across KCBS contextuality, 2-qubit magic sub-multiplicativity, degree-6 PSD matrix words, 3D BCC QCA quadratic LIV, and tightened d >= 16 I3322, checked by nanoda_lib and stock Lean v4.37.0 with 7 of 7 tamper mutants killed. Third, sealing held-out rule leakage in strict OOD ForgeSIM gives 0 blind transfer gain (1 of 12 held-out before and after, -91.2% probes), while PhysProof-Bench Wave 3 solves 16 of 20 targets (9 of 10 held-out, 4 zero-axiom failures left unretried), catches 8 of 8 blinded flawed-proof probes vs 1 of 8 for stock Lean rc=0, and exercises promoted 3-kernel verification plus offline P8 saturation. Fourth, five withdrawn 2026-12-26 Class C runs were re-measured honestly: 57 of 57 CC0 CERN CMS files (40,488,557 dimuons, 500k MC LEE, separate observed and expected CL_s, U(1)_(L_mu-L_tau) HOLD); 1,000,000 metal-smt queries and 81 RTL mutants (77 of 81 TB, 80 of 81 Yosys with 1 timeout on mac61_drop_k2_pad killed by TB Test 4a, 81 of 81 union, strict receipt refusal preserved); de-circularized GW250114 sweeps (rd220_221 late 18M/20M lower 90% edges honestly cross negative at -8,807 and -38,490 km^2); symmetric FP64 Union3+DESI cosmology with live 4-chain NUTS split R-hat (0.9996-1.0012); and live smelli 2.4.3 + CLASS 18D BOED (0.0 drift, 4 of 4 faults killed) plus live flavio 2.8.0 18D SBI where cfm_flow_matching passes 4 of 4 gates while affine_ensemble_5x honestly fails the 0.05 ID-FPR gate at 0.0667. No PhysProof Lean library module or browser proof count changed here.",
+      "commits": {
+        "physproof": "1a449326c2cd70925cd3091b02aa30c4535164eb",
+        "physproof_system": "69d519a01511be8e24aa74d1f72faf1e3a9c982b",
+        "physproof_live": "a6011a23bd5dc28bf073e7834a40c0c0a5490cb8"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.110",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No PhysProof library Lean file changed. In physproof-forge, 43/43 Wave 3 control shards + 3 complete rollups passed Lean v4.37.0, nanoda_lib, noetheron.wasm, con-ron, and con-leche (0 axioms); 5/5 Wave 2 falsifier disproofs passed nanoda_lib and Lean v4.37.0 (0 axioms, 0 Nat shortcuts); 16/16 compiling Bench Wave 3 proofs passed independent blind 3-mode /lean-audit. Class C empirical re-measurements keep kernel_authority = 0 and preserve all fail-closed refusals.",
+        "escape_hatches": 0,
+        "print_axioms": "Wave 3 control (43 shards + 3 rollups), Wave 2 falsifier (5 disproofs), and Bench Wave 3 CIC_0 (8 closures) all verified with 0 axioms; empirical re-measurements are Class C (no kernel proof)."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Updated empirical sweep & 338/338 control panel (#lab/sweep)",
+          "target": "sweep"
+        },
+        {
+          "kind": "article",
+          "label": "Wave 3 338/338 full-leaf forward-invariance receipt",
+          "repo": "forge",
+          "target": "docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "ForgeFalsifier Wave 2 five-disproof receipt",
+          "repo": "forge",
+          "target": "docs/research/forge_falsifier_wave2_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "PhysProof-Bench Wave 3 & strict OOD ForgeSIM receipt",
+          "repo": "forge",
+          "target": "docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Empirical & metal-mutant honest re-measurement receipt",
+          "repo": "forge",
+          "target": "docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Full control checks, five disproofs, and re-run experiments.",
+        "text": "Every region of three idealized control models now passes independent checks, alongside five mathematical disproofs and re-run collider, gravity, chip, and cosmology tests. Failures and model limits are stated openly; none of this certifies real hardware."
+      }
+    },
+    {
       "id": "lab-card-list",
       "short_label": "Lab as a list",
       "date_utc": "2026-12-28T09:20:23Z",

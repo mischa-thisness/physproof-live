@@ -81,7 +81,7 @@ test('Every stored file the agent tools read is one the site writes', async (t) 
     assert.ok(ok || ['invalid_file_param', 'only_a_site_release_changes_this_file'].includes(error), `${file} was refused: ${error}`);
     if (ok) keyOf[file] = [...storage.keys()].at(-1);
   }
-  for (const file of ['engine.bin', 'engine-nodes-3.bin']) {
+  for (const file of ['engine.bin', 'engine-nodes-3.bin', 'engine-nodes-4.bin']) {
     const body = fs.readFileSync(path.join(ROOT, 'fixtures', file));
     const { ok, error } = await upload(site, `engine/${file}`, body, { 'X-PhysProof-Ed25519-Sig': sign(null, body, privateKey).toString('hex') });
     assert.ok(ok, `${file} was refused: ${error}`);
