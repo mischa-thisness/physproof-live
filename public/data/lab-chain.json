@@ -1187,14 +1187,14 @@
    "b": "Causal order",
    "claim": "bits ⟹ a partial order of events",
    "status": "special",
-   "scope": "classical signals; only if all influences can be at work at once",
+   "scope": "classical signals, given influences, consistent; proved if all influences can be at work at once",
    "theorems": [
     {
      "name": "consistent_iff_pastFinite_order",
      "file": "PhysProof/Foundations/Pregeometry/CausalOrderFromBits.lean",
      "line": 324,
      "where": "main",
-     "says": "under the extra rule: no loops, and a finite past for every event",
+     "says": "under the extra rule and finite reading: consistent exactly if there is no loop and every event has only finitely many in its past",
      "mainLine": 324
     },
     {
@@ -1210,7 +1210,7 @@
      "file": "PhysProof/Foundations/Pregeometry/CausalOrderFromBitsLimits.lean",
      "line": 117,
      "where": "main",
-     "says": "without the extra rule: three events in a circle",
+     "says": "without the extra rule: consistent, with three events in a circle",
      "mainLine": 117
     }
    ],
@@ -1220,7 +1220,7 @@
     "The extra rule: there is a situation in which all influences are at work at once",
     "Each event reads the signals of finitely many others"
    ],
-   "gap": "That consistency alone is enough: it isn’t, because three events can influence each other in a circle and still leave exactly one outcome. That nature obeys the extra rule. The rule is strong: it fails already in ordered networks where a signal only decides who is listened to, and in gravity, where matter bends the light cones, it can’t be taken for granted. Anything about random or quantum signals. That the order looks like a spacetime.",
+   "gap": "That consistency alone is enough: it isn’t, because three events can influence each other in a circle and still leave exactly one outcome. That nature obeys the extra rule. Anything about random or quantum signals. That the order looks like a spacetime. The extra rule is strong: it fails already in an ordered network of four events in which one signal only decides which of two others is heard. It also excludes every consistent case in which the direction of influence depends on the signals. In general relativity the causal structure isn’t fixed, so whether the rule fits there is open.",
    "near": [
     {
      "name": "bits_to_geometry_unconditional_strong",
@@ -1239,6 +1239,7 @@
    "lit": [
     "bw16",
     "tb23",
+    "hardy07",
     "blms"
    ],
    "tested": [],
@@ -1960,7 +1961,12 @@
   "tb23": {
    "label": "Tselentis, Baumeler 2023",
    "url": "https://doi.org/10.1103/PRXQuantum.4.040307",
-   "note": "for finitely many events, the absence of loops follows shortly from their Theorem 5"
+   "note": "for finitely many events, that consistency and the extra rule exclude loops follows shortly from their Theorem 5"
+  },
+  "hardy07": {
+   "label": "Hardy 2007",
+   "url": "https://arxiv.org/abs/gr-qc/0608043",
+   "note": "general relativity as a theory whose causal structure isn’t fixed"
   }
  }
 }

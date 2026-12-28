@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "If all influences can be at work at once, exactly one consistent outcome for all free choices means an order of events without loops.",
-    "formal_envelope": "Deterministic classical signals; each event reads finitely many others; who can influence whom is given.",
-    "proof_engine": "Takes a smallest set of events in which each hears another, and finds free choices with two outcomes."
+    "plain_thesis": "If all influences can be at work at once and every set of free choices has exactly one outcome, then cause and effect form no loop.",
+    "formal_envelope": "Deterministic classical signals; who can influence whom is given; each event reads finitely many others; some situation has all influences at work at once.",
+    "proof_engine": "With all influences at work, a minimal set of events that hear each other, or an endless chain into the past, allows two outcomes. The converse is recursion along the order."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -46,9 +46,25 @@
         "ref": "CausalOrderFromBits",
         "role": "The statement and its proof"
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "TselentisBaumeler2023",
+          "ref": "Admissible Causal Structures and Correlations, Theorem 5",
+          "role": "For finitely many events, every loop contains two events with a common influencer."
+        },
+        {
+          "bib_key": "Dourdent2026",
+          "ref": "What makes a causal loop consistent?, Theorem 7",
+          "role": "The test `atMostOneOutcome_iff`, for finitely many events."
+        },
+        {
+          "bib_key": "Richard2013",
+          "ref": "Fixed point theorems for Boolean networks expressed in terms of forbidden subnetworks",
+          "role": "Similar conditions for Boolean networks with one fixed point in every subnetwork."
+        }
+      ]
     },
-    "hypothesis_delta": "For finitely many events the absence of loops follows shortly from Theorem 5 of Tselentis and Baumeler (2023). Here infinitely many events are allowed, and each one has a finite past.",
+    "hypothesis_delta": "For finitely many events, that consistency and the extra rule exclude loops follows shortly from Theorem 5 of Tselentis and Baumeler (2023). Here infinitely many events are allowed, and each has only finitely many events in its past.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not searched.",
@@ -66,9 +82,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Deterministic classical signals; each event reads finitely many others; who can influence whom is given.",
+      "validity_envelope": "Deterministic classical signals; who can influence whom is given; each event reads finitely many others; some situation has all influences at work at once.",
       "where_idealization_breaks": [
-        "That nature obeys the extra rule is not shown. It fails already in ordered networks where a signal only decides who is listened to.",
+        "That nature obeys the extra rule is not shown. It fails already in an ordered network of four events in which one signal only decides which of two others is heard.",
         "Random and quantum signals are not covered.",
         "The order need not look like a spacetime."
       ],
@@ -86,7 +102,7 @@
   "pedagogy": {
     "physical_picture": "Each event receives signals from others, chooses freely how to answer, and sends one signal. Consistent means that every set of choices has exactly one outcome.",
     "paper_vs_kernel_trap": "Who can influence whom is put in, not derived. The theorem `consistent_iff_pastFinite_order` only says when these influences form an order.",
-    "key_equation_ascii": "consistent <-> no loop and finite pasts",
+    "key_equation_ascii": "extra rule, finite reading: consistent <-> no loop, finite pasts",
     "glossary_anchors": [
       "causal-set-pregeometry"
     ]

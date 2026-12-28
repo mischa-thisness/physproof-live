@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Consistency alone puts two lone events in order, but three can influence each other in a circle.",
+    "plain_thesis": "Consistency alone stops two lone events from influencing each other both ways, but three can influence each other in a circle.",
     "formal_envelope": "Two events with any signals, small networks of three and four events with one bit each, and all orders with finite pasts.",
     "proof_engine": "Checks the small networks case by case in the kernel and builds a network for each order."
   },
@@ -31,7 +31,7 @@
     "bib_keys": [
       "BaumelerWolf2016",
       "Baumeler2019",
-      "TselentisBaumeler2023",
+      "Dourdent2026",
       "PhysProof2026"
     ],
     "lineage": {
@@ -45,9 +45,20 @@
         "ref": "CausalOrderFromBitsLimits",
         "role": "The statement and its proof"
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Baumeler2019",
+          "ref": "Reversible time travel with freedom of choice, Theorem 3",
+          "role": "Two events influence each other at most one way, also with a third event whose output is fixed."
+        },
+        {
+          "bib_key": "Dourdent2026",
+          "ref": "What makes a causal loop consistent?, Proposition 1",
+          "role": "With Theorem 3 of Baumeler and others it gives `one_way_in_every_context` for finitely many events."
+        }
+      ]
     },
-    "hypothesis_delta": "The circle of three events is from Baumeler and Wolf (2016), and the order of two events from Baumeler and others (2019). The selector switch was added to show the strength of the extra rule.",
+    "hypothesis_delta": "The circle of three events is from Baumeler and Wolf (2016), and the result on two events from Baumeler and others (2019). The selector switch was added to show the strength of the extra rule.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not searched.",
@@ -68,7 +79,7 @@
       "validity_envelope": "Two events with any signals, small networks of three and four events with one bit each, and all orders with finite pasts.",
       "where_idealization_breaks": [
         "The networks are small examples, not models of a physical system.",
-        "The theorem for two events says nothing about two events within a larger world."
+        "In a larger consistent network, two events influence each other at most one way as long as all other signals stay fixed."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -82,20 +93,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Three events with one bit each: every event hears both others, in one single situation all around the circle, and there is still exactly one outcome for all 64 sets of choices.",
-    "paper_vs_kernel_trap": "The network `selectorSwitch` is ordered and consistent and still breaks the extra rule. So the rule is enough for an order, but not necessary.",
-    "key_equation_ascii": "x_j = not a_(j+1) and a_(j+2)",
+    "physical_picture": "Three events with one bit each: every event can influence both others, and in one situation influence runs all around the circle. Still, each of the 64 sets of choices has exactly one outcome.",
+    "paper_vs_kernel_trap": "The network `selectorSwitch` is ordered and consistent and still breaks the extra rule. So the rule, together with consistency, is enough for an order, but it is not necessary.",
+    "key_equation_ascii": "x_j = (not a_(j+1)) and a_(j+2), counted mod 3",
     "glossary_anchors": [
       "causal-set-pregeometry"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Only two events",
+      "hypothesis_label": "Only two events, in `two_events_ordered`",
       "formal_binder": "{X A : Fin 2 → Type*}",
-      "what_breaks_if_dropped": "With three events a circle of influences is possible, and there is still exactly one outcome.",
+      "what_breaks_if_dropped": "With three events, every two can influence each other both ways, and still every set of choices has exactly one outcome.",
       "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.Pregeometry.CausalOrderFromBits.consistent_with_active_circle",
+      "kernel_witness_decl": "PhysProof.Pregeometry.CausalOrderFromBits.circleRule_influences",
       "witness_module": "PhysProof.Foundations.Pregeometry.CausalOrderFromBitsLimits"
     }
   ],
@@ -111,7 +122,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.CausalOrderFromBits.exists_jointlyActive_consistent_iff_pastFinite",
-    "informal_claim": "A partial order arises from a consistent network whose influences can all be at work at once and whose events read finitely many others iff every event has a finite past.",
+    "informal_claim": "A partial order arises from a consistent network whose events send one bit each and read finitely many others, and whose influences can all be at work at once, iff every event has a finite past.",
     "key_tactic_idioms": [
       "decide",
       "refine",
