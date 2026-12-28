@@ -9,7 +9,9 @@ import test from 'node:test';
 import { siblingFiles } from './helpers/siblings.mjs';
 
 const SCRIPTS = path.resolve(import.meta.dirname, '..', 'scripts');
-const ENV = { ...process.env, GIT_CONFIG_GLOBAL: os.devNull, GIT_CONFIG_SYSTEM: os.devNull,
+// Git sets GIT_DIR and friends while a hook runs. Left in place, the commands below would change this repository.
+const clean = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
+const ENV = { ...clean, GIT_CONFIG_GLOBAL: os.devNull, GIT_CONFIG_SYSTEM: os.devNull,
   GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.com', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.com' };
 const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', env: ENV }).trim();
 const commit = (dir, file) => { fs.writeFileSync(path.join(dir, file), file); git(dir, 'add', file); git(dir, 'commit', '-qm', file); };

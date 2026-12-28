@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Builds the free quantum field of mass m > 0 in four dimensions with no unproved assumption. This theorem says when two field measurements commute.",
+    "plain_thesis": "Builds the free quantum field with mass parameter m > 0 (mass 2 pi m in natural units) in four dimensions with no unproved assumption. This theorem says when two field measurements commute.",
     "formal_envelope": "Covers the vacuum, the symmetries of relativity and the fields smeared with smooth functions.",
     "proof_engine": "Lifts the one-particle space and its symmetries to Fock space."
   },
@@ -85,7 +85,7 @@
       "assert-pure-kernel",
       "gate0-anti-goodhart"
     ],
-    "try_it": "Draw two curves against distance at equal times: the commutator, exactly 0, and the correlation, which fades like exp(-m r) but is never 0. The gap between them is the difference between being correlated and sending a signal."
+    "try_it": "Draw two curves against distance at equal times: the commutator, exactly 0, and the correlation, which fades like exp(-2 pi m r) but is never 0. The gap between them is the difference between being correlated and sending a signal."
   },
   "counterfactuals": [
     {
@@ -118,7 +118,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Construct the bounded operators exp(i Phi(f)).",
+  "open_next_step": "Prove that the free Schwinger functions with mass 2 pi m reconstruct this field, up to a constant factor.",
   "history": "Jordan and Pauli worked out the commutator of the free electromagnetic field in 1928. Wightman's axioms came in the 1950s.",
   "further_reading": [
     {

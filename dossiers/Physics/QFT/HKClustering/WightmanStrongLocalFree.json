@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.WightmanStrongLocalFree",
+  "fingerprints": {
+    "decl_sig_sha256": "465849c4d2767b70abe7c61890751d1a30231a1c336571220a32d1d6161e4580",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The free scalar field with mass generates a net of local algebras whose correlations fall off exponentially.",
+    "formal_envelope": "Free scalar field in 4D with mass m > 0.",
+    "proof_engine": "Shows that the fields commute strongly at spacelike distance and applies the general net."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WightmanStrongLocalNet.free_fieldHKTheory_not_hasMassGap"
+    ],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Local Quantum Physics",
+        "role": "Nets of local algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "WightmanStrongLocalFree",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "This covers only the free field.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free scalar field in 4D with mass m > 0.",
+      "where_idealization_breaks": [
+        "No interacting field is covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A vacuum isn't quite empty: distant spots are faintly linked. If the particles of the field have mass, the link fades exponentially with distance.",
+    "paper_vs_kernel_trap": "The library's `HKTheory.hasMassGap` asks for one constant for all regions and fails here. The clustering with a collar holds.",
+    "key_equation_ascii": "decay rate 2 pi m",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "For m = 0 correlations fall off like a power, not exponentially.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WightmanStrongLocalNet.free_fieldHKTheory_clustering",
+    "informal_claim": "The net of the free field of mass m > 0 has correlations that fall off with rate 2 pi m.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "If a definition fails for the simplest example, question the definition.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a criterion for strong commutation that covers interacting fields."
+}

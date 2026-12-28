@@ -25,13 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "PhysProof2026"
+      "PhysProof2026",
+      "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "PhysProof2026",
         "ref": "PP-0250",
-        "role": "Our own Lean proof. The classical source is named in the history."
+        "role": "Our own Lean proof, written from scratch. The identity was picked out from the manuscript of OpenAI's 2026 Birch-Swinnerton-Dyer work (openai/math). The classical background is in the history."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

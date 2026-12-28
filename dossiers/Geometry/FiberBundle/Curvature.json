@@ -43,8 +43,8 @@
     },
     "hypothesis_delta": "Proves exact su(2) and su(3) Lie algebra instances. The bundle curvature is a pointwise form on a topological space, with no smoothness claimed.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides LieRing and LieAlgebra typeclasses.",
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the typeclasses, and the cross product as a Lie ring.",
       "physlib_physlean": "Covers SU(2)/SU(3) Lie algebra matrices.",
       "coq_rocq": "Finite Lie algebra instances exist.",
       "isabelle_afp": "Lie algebras exist without principal.",
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Non-Abelian field strength acquires self-interaction from finite-dimensional Lie brackets encoded via structure constants in ValidSC.",
-    "paper_vs_kernel_trap": "`GaugeLieAlgebra` holds real Lie algebra instances, whereas `bianchi_identity_bundle` reduces to zero because the bracket of the bundle forms is zero by definition.",
-    "key_equation_ascii": "F = dA + A /\\ A,  [X, [Y, Z]] + [Y, [Z, X]] + [Z, [X, Y]] = 0  (su(2): f_ijk = eps_ij)",
+    "paper_vs_kernel_trap": "`GaugeLieAlgebra` holds real Lie algebra instances, whereas `bianchi_identity_bundle` holds by definition, because the covariant derivative is defined as zero.",
+    "key_equation_ascii": "F = dA + A /\\ A,  [X,[Y,Z]] + [Y,[Z,X]] + [Z,[X,Y]] = 0  (su(2): f_ijk = eps_ijk)",
     "glossary_anchors": [
       "custom-axiom",
       "mathlib-linter",

@@ -32,14 +32,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Minsky1961",
+      "Chaitin1974",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Minsky1961",
-        "ref": "Ann. Math. 74, 437 (1961)",
-        "role": "Effective unsolvability and formal machine simulation foundations"
+        "bib_key": "Chaitin1974",
+        "ref": "J. ACM 21, 403 (1974)",
+        "role": "First incompleteness theorem from program size and the Berry paradox"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
@@ -54,7 +54,7 @@
       "mathlib4": "Mathlib contains neither Kolmogorov complexity.",
       "physlib_physlean": "None; pure algorithmic-information metatheory.",
       "coq_rocq": "Coq Undecidability proves Goedel First.",
-      "isabelle_afp": "AFP Formalizing_Chaitin_Incompleteness works at the.",
+      "isabelle_afp": "No Chaitin entry found in the AFP; it has Goedel's theorems.",
       "other_lean": "Landmark Lean 4 formalization of."
     }
   },
@@ -120,9 +120,9 @@
       "rw",
       "omega"
     ],
-    "anti_goodhart_lesson": "Never drop the consistency premise or define complexity trivially; the proof transformer.",
+    "anti_goodhart_lesson": "Do not define complexity trivially. There is no consistency premise, because the file proves T_consistent.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive Goedel Second Incompleteness for Guard PRA as a corollary of internalized."
+  "open_next_step": "The second incompleteness theorem already follows in Sorites.lean; extend both to stronger theories."
 }

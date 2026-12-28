@@ -27,12 +27,12 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Conway1990"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Ch. VI.3",
         "role": "Resolvent and spectrum of bounded diagonal operators on Hilbert spaces"
       },

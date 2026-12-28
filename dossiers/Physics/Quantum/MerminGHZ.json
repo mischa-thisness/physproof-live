@@ -198,7 +198,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Quantum.MerminGHZ.XYY_YXY_commute",
+    "headline_decl": "PhysProof.Quantum.MerminGHZ.mermin_all_versus_nothing",
     "informal_claim": "The product of XYY, YXY and YYX is minus XXX, and the Mermin sum has norm 4.",
     "key_tactic_idioms": [
       "tensor products of matrices",

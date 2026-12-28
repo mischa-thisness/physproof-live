@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "1eb064ff35d0be1798a12fc0abed9d5cdeadd052af6cbff6b31caf00cfcceedd",
+    "decl_sig_sha256": "f2306a4d98e0828252c9dae55f26e78d152779dce0f6c1c756f1a4e86a7d9c75",
     "axiom_closure_sha256": "510b677de00861afd1b304ccd59790a226c6865afc04da2ebb48c815aba00808",
-    "empirical_links_sha256": "384c0fdd268521c114b503b348f23c54a09d06e38e7805d4c7a484d7f6040705"
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "States the PCT theorem for Wightman fields: an antiunitary operator fixes the vacuum and sends each field to its adjoint at the reflected point. Existence is an axiom here.",
-    "formal_envelope": "Fields that satisfy HermitianCyclicFields; translation reversal alone is proved for every theory.",
-    "proof_engine": "Follows the names of the textbook steps, but the second axiom already states the whole conclusion; the mass-gap results use that the energy operator has only one spectral measure."
+    "plain_thesis": "Proves the PCT theorem for Wightman fields that commute at spacelike separation: an antiunitary operator fixes the vacuum and sends each field to its adjoint at the reflected point.",
+    "formal_envelope": "Finitely many Bose fields that satisfy HermitianCyclicFields; translation reversal alone is proved for every theory.",
+    "proof_engine": "Takes the operator and the holomorphic functions from the PCT modules; the mass-gap results use that the energy operator has only one spectral measure."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "conditional_on",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The headline depends on wightman_forward_tube_analyticity_axiom and wightman_reconstruction_antiunitary_axiom. The earlier form of the second axiom was false; FreeScalarCPTDomainRefuted refutes it."
+    "audit_notes": "Standard axioms only. Both axioms this page used to rest on are now theorems. HermitianCyclicFields asks for tempered matrix elements, as the book does, and for boost matrices that extend to entire functions; that holds for linearly independent fields with continuous boost matrices (module PCT.Examples). The field law holds on the states that finitely many fields make from the vacuum."
   },
   "literature": {
     "bib_keys": [
@@ -43,14 +43,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Fermi fields are not covered, and the complex boost of the spin matrix is a premise.",
+    "hypothesis_delta": "Streater and Wightman also treat Fermi fields, need only weak local commutativity instead of full locality, and prove the converse. The entire boost matrices are an assumption here; the book gets them from representation theory.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib4 provides complex inner-product spaces.",
       "physlib_physlean": "HepLean covers finite-dimensional Lorentz/SL(2,C) representations.",
-      "coq_rocq": "No Wightman-axiom or Jost CPT.",
-      "isabelle_afp": "No axiomatic QFT or Bargmann-Hall-Wightman.",
-      "other_lean": "Pairs pure-kernel antiunitary operator algebra."
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, and the converse; the antiunitary PCT operator on the Hilbert space; Fermi fields included; spin and statistics. Read, not built here."
     }
   },
   "empirical": {
@@ -77,24 +77,23 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reflect space, reverse time and replace every field by its adjoint: a local relativistic theory with positive energy looks the same afterwards. One consequence is easy to remember: a particle and its antiparticle must have exactly the same mass and lifetime.",
-    "paper_vs_kernel_trap": "The name cpt_theorem_unconditional promises no extra hypotheses, but two axioms remain. An earlier axiom asked the operator to keep the whole common domain and was false.",
+    "physical_picture": "Reflect space, reverse time and replace every field by its adjoint: a local relativistic theory with positive energy looks the same afterwards. Physicists conclude from it that a particle and its antiparticle have the same mass and lifetime. That conclusion is not proved here.",
+    "paper_vs_kernel_trap": "The theorem covers Bose fields only, so not the electron. It starts from a Wightman theory and does not construct one. An earlier axiom asked the operator to keep the whole common domain and was false.",
     "key_equation_ascii": "Theta phi_a(f) v = sum_b T(a*, b) phi_b(f(-x)) Theta v",
     "glossary_anchors": [
       "cpt-theorem",
-      "aqft-wightman",
-      "custom-axiom"
+      "aqft-wightman"
     ],
-    "try_it": "Test it: compare the charge-to-mass ratios of proton and antiproton. Experiments at CERN find them equal to 16 parts in a trillion. One confirmed difference would break an assumption behind every field theory."
+    "try_it": "Test it: compare the charge-to-mass ratios of proton and antiproton. Experiments at CERN find them equal to 16 parts in a trillion. Protons are fermions, so the theorem proved here does not cover them; the general PCT theorem does. One confirmed difference would break an assumption shared by all local relativistic quantum field theories."
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Hermitian cyclic fields",
-      "formal_binder": "hF : HermitianCyclicFields qft",
-      "what_breaks_if_dropped": "The field law cannot be stated. The earlier headline asked for the whole common domain instead and was false.",
+      "hypothesis_label": "Field law only on the vacuum domain",
+      "formal_binder": "v ∈ qft.vacuumDomain",
+      "what_breaks_if_dropped": "Even for Hermitian cyclic fields, the operator need not keep the whole common domain.",
       "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.FreeScalarCPTDomainRefuted.not_forall_domain_preserving_cpt",
-      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTDomainRefuted"
+      "kernel_witness_decl": "PhysProof.PCTDomainControl.not_forall_hermitianCyclic_domain_preserving_cpt",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.PCTDomainControl"
     }
   ],
   "unification_pci": {
@@ -109,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.cpt_theorem_unconditional",
-    "informal_claim": "Assuming two named axioms, every Wightman theory with Hermitian cyclic fields has a PCT operator that satisfies the field law.",
+    "informal_claim": "Every Wightman theory with Hermitian cyclic fields that commute at spacelike separation has a PCT operator that satisfies the field law.",
     "key_tactic_idioms": [
       "exact",
       "obtain",
@@ -119,7 +118,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove the field law for generalized free fields, then from the Wightman functions.",
+  "open_next_step": "Cover anticommuting fields and prove the converse.",
   "history": "Luders and Pauli proved the theorem in the 1950s, and Jost gave the proof from general axioms in 1957.",
   "further_reading": [
     {

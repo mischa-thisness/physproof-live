@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.BarrettCraneIntegral",
+  "fingerprints": {
+    "decl_sig_sha256": "357587390bb0c3653f34c24aa02c71da778408e94b8c628d6c4ff5b589883562",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The 10j symbol defined by a sum of 15j symbols equals, up to a sign, Barrett's integral over five copies of SU(2).",
+    "formal_envelope": "All ten spins; Riemannian model, one 4-simplex.",
+    "proof_engine": "Integrates each group element with Schur orthogonality and contracts around the pentagon."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.barrettCraneSphereIntegral_nonneg"
+    ],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Barrett1998",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Barrett1998",
+        "ref": "The classical evaluation of relativistic spin networks",
+        "role": "The integral formula"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BarrettCraneIntegral",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Barrett's formula with the sign written out.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All ten spins; Riemannian model, one 4-simplex.",
+      "where_idealization_breaks": [
+        "Riemannian only. The Lorentzian model uses another group."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two recipes for the same number: add up many products of 15j symbols, or average over five random rotations. The theorem says that they agree, up to a known sign.",
+    "paper_vs_kernel_trap": "The integral is never negative. The sign (-1)^(sum of doubled spins) sits in front of it.",
+    "key_equation_ascii": "10j = (-1)^S int prod chi(g_i g_j^-1) dg",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The sign",
+      "formal_binder": "(-1 : ℂ) ^ J.totalSpin",
+      "what_breaks_if_dropped": "Without the sign the formula fails when the sum of the ten doubled spins is odd and the symbol isn't zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.barrettCrane10j_eq_sign_mul_integral",
+    "informal_claim": "The Riemannian 10j symbol is (-1)^(sum of the ten doubled spins) times Barrett's integral.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Compare two definitions on a case where the sign matters.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the analogous formula in the Lorentzian model."
+}

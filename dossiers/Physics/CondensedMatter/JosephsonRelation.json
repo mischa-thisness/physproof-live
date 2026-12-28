@@ -75,11 +75,11 @@
         "method_apparatus": "Tiny plated cylinders cooled in a weak field and then shaken.",
         "measured_value": "2.07e-15 Wb",
         "error_budget": {
-          "stat_1sigma": "0.03e-15 Wb",
+          "stat_1sigma": "0.41e-15 Wb",
           "sys_1sigma": "combined",
           "theory_or_model_err": "none"
         },
-        "agreement_sigma": "0.1 errors from h/(2e) = 2.0678e-15 Wb",
+        "agreement_sigma": "The paper gives h/(2e), within 20% (p. 45)",
         "falsifies_rivals": [
           "Steps of h/e, twice as large"
         ],
@@ -91,7 +91,7 @@
         "bib_key": "TaylorWitt1989",
         "citation_key": "doi:10.1088/0026-1394/26/1/004",
         "year": 1989,
-        "method_apparatus": "A review of national voltage standards.",
+        "method_apparatus": "A recommended value from all relevant data up to June 1988.",
         "measured_value": "483597.9 GHz/V",
         "error_budget": {
           "stat_1sigma": "0.2 GHz/V",

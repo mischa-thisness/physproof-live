@@ -25,6 +25,1481 @@
   },
   "milestones": [
     {
+      "id": "whole-bit-black-holes",
+      "short_label": "Whole-bit horizons",
+      "date_utc": "2026-12-27T23:36:14Z",
+      "title": "Do black holes store whole bits? An old idea in trouble",
+      "summary": "In 1974 Jacob Bekenstein suggested that the surface of a black hole grows in steps. One version says that a black hole stores a whole number of yes-or-no answers. The idea is not ours. We worked out what it means for a wave that falls in: part of it should come back, like an echo. After the very loud merger GW250114 the first echo should have had about 60 % of the strength at the black hole, some 90 milliseconds later. A search that is so far only a preprint found less than 5.9 %. So the simplest version is in trouble. It isn't settled: the steps may be more blurred than published calculations say, and a newborn black hole may wash the echo out for a while. By our estimate the space detector LISA, planned for 2035, could tell with quiet black holes. One of three checks of that estimate failed, on the cautious side. Nobody outside the project has checked our calculation, and no Lean proof covers it.",
+      "commits": {
+        "physproof": "f3ed702b1f3425e59be313d4986c3c9c8bb761f4",
+        "physproof_system": "26d66daf386e6a7df1757a158282393c8d313f2e",
+        "physproof_live": "907281e7c22f5e7eb4ce833c32a1347b535ceea1"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.107",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean code changed, and no Lean proof covers this page or its calculation. The page's own tests compare its numbers with the analysis script. No person outside the project has checked the calculation.",
+        "escape_hatches": 0,
+        "print_axioms": "Does not apply: this entry has no new theorem."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Change spin, mass and line width (#lab/bits)",
+          "target": "bits"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Do black holes store whole bits? An old idea in trouble.",
+        "text": "Then part of a wave should come back as an echo. One loud merger showed none that strong. The limit is from a preprint, our calculation is unchecked, and a newborn black hole may blur the echo."
+      }
+    },
+    {
+      "id": "flux-error-corrected",
+      "short_label": "Flux error corrected",
+      "date_utc": "2026-12-27T23:24:26Z",
+      "title": "An error margin of ours was wrong: 20 percent, not 1.5",
+      "summary": "In 1961 Bascom Deaver and William Fairbank measured that the magnetic field trapped in a superconducting cylinder comes in steps. Our library gave the size of the first step an error of 1.5 %. That number stands nowhere in their paper; on page 45 they write 20 %. We read the original and corrected it. The range that our check accepts is now wider: 1.66 to 2.48 instead of 2.04 to 2.10 femtoweber. The conclusion stays the same. A step of h/(2e), about 2.07, fits, as expected if electrons move in pairs. No flux at all, or a step of h/e, twice as large, doesn't. Nothing was measured again; only our record of the measurement was wrong.",
+      "commits": {
+        "physproof": "f3ed702b1f3425e59be313d4986c3c9c8bb761f4",
+        "physproof_system": "26d66daf386e6a7df1757a158282393c8d313f2e",
+        "physproof_live": "457615f6c563f448b49847dca55465bc7b0c2dfe"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.106",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 79,677 declarations plus 67,692 generated ones. A Claude session read the paper and changed the numbers; another one checked them. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The changed statements use propext, Classical.choice and Quot.sound at most, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Validation.CondensedMatter.JosephsonTest",
+          "PhysProof.Validation.Omnibus"
+        ],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "An error margin of ours was wrong: 20 percent, not 1.5",
+        "text": "We had given the first measurement of magnetic flux steps, from 1961, an error of 1.5 percent. The paper itself says 20 percent. We corrected the number and widened our check. The conclusion stays: the steps fit electrons that move in pairs."
+      }
+    },
+    {
+      "id": "two-formulas-on-a-grid",
+      "short_label": "Motion on a grid",
+      "date_utc": "2026-12-27T22:23:53Z",
+      "title": "Two formulas for motion on a grid, and why finite systems come back",
+      "summary": "Two pieces of mathematics by Gemini, neither of which says what space is made of. First: a paper of 2014 gives a formula for a matter particle that moves on a cubic grid. We proved that it tells the diagonal of the cube from its opposite, and that a comparison formula of our own doesn't. The file also works out delays of light from a distant burst. For that it takes light as a pair of such particles, and it assumes that the grid is as fine as the Planck scale. Along the diagonal the delay would then be more than one and a half times as long as the limit from the LHAASO observatory allows. Where one component of the momentum is zero the linear effect vanishes, and by our own calculation, which isn't proved in Lean, about 73 % of all directions pass. So a grid is neither shown nor excluded. Second: finitely many phases, each with its own steady speed, come back as close to their start as wanted, again and again. A state that is shifted along an endless line never does. The return is an old theorem of Bocchieri and Loinger from 1957; the shift is only an example. A new lab page lets you move the values yourself; its numbers come from the browser, not from a proof.",
+      "commits": {
+        "physproof": "d70475e46cd805b4c4fd3c661aec8fb9da5b09d2",
+        "physproof_system": "26d66daf386e6a7df1757a158282393c8d313f2e",
+        "physproof_live": "94f8c8551a565be988dd3f14d47948a2ae25333e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.105",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 79,677 declarations plus 67,692 generated ones. Gemini wrote the files; a Claude session that had not written them read them before landing. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline and the other new theorems use propext, Classical.choice and Quot.sound at most, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.FiniteRecurrenceVersusShift",
+          "PhysProof.Physics.QuantumGravity.QuadraticQCALIV"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.Probability.BornRuleFromBits",
+          "PhysProof.Physics.Quantum.SchrodingerEquation"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0420"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Two formulas for motion on a grid: one changes on reversal, one doesn't",
+        "text": "If space were a grid, a particle could move at slightly different speeds in opposite directions. We proved that one published formula tells the two directions apart, and that a comparison formula of ours doesn't. This doesn't show whether space is a grid."
+      }
+    },
+    {
+      "id": "checker-for-unused-assumptions",
+      "short_label": "Unused assumptions",
+      "date_utc": "2026-12-27T22:23:52Z",
+      "title": "A checker for assumptions that a proof never uses",
+      "summary": "A theorem can list an assumption that its proof ignores. Then the theorem looks more careful than it is. Gemini wrote a command that finds many such cases, even when the assumption is handed on through up to five other theorems. A Claude session that had not written it read it, broke it on purpose in ten ways and added tests for two faults that its own examples had missed. The command also refuses to run in one kind of file where it would have overlooked such cases. It has limits: it runs only where an author calls it, and so far only its own examples do. An assumption that contradicts itself passes, and so does one that merely repeats the conclusion. Passing doesn't show that an assumption is needed.",
+      "commits": {
+        "physproof": "d70475e46cd805b4c4fd3c661aec8fb9da5b09d2",
+        "physproof_system": "26d66daf386e6a7df1757a158282393c8d313f2e",
+        "physproof_live": "94f8c8551a565be988dd3f14d47948a2ae25333e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.105",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 79,677 declarations plus 67,692 generated ones. Gemini wrote the files; a Claude session that had not written them read them before landing. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The command adds no axiom and no theorem to the library."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 4,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Metatheory.StatementCoupling",
+          "PhysProof.Targets.StatementCouplingControls"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "A checker for assumptions that a proof never uses",
+        "text": "A theorem can list an assumption that its proof ignores. Gemini wrote a command that finds many such cases, even when it is handed on through up to five other theorems. It runs only where we ask for it, and passing doesn't show that an assumption is needed."
+      }
+    },
+    {
+      "id": "shared-states-noise-one-experiment",
+      "short_label": "Shared states and noise",
+      "date_utc": "2026-12-27T21:29:56Z",
+      "title": "Undoing a difference from one side, and noise on both sides",
+      "summary": "Three small additions, all about finite models or plain arithmetic. First: two people share a quantum state, and one of them can't tell two such states apart. Then the other can turn one into the other alone exactly when that person has every operation that commutes with the first one's. This is the finite case of a 2026 theorem of van Luijk, Stottmeister and Wilming, whose paper is about infinite systems. Second: if a quantum system pushes a classical one through finitely many jumps with positive rates, the loss of coherence and the spread of the classical system can't both be small. Oppenheim and others published this bound in 2023. The version here has no time evolution and no gravity in it. Third: the sensitivity of the QUEST instrument, published in 2025, is about 280 times too coarse in amplitude to see the peak that one model predicts for a jitter of space. The formula is taken as given, and nothing is confirmed or excluded. Older data from Holometer and LIGO limit the model more strongly.",
+      "commits": {
+        "physproof": "de355af74944ae3ce114b71c623bce9abe2446b0",
+        "physproof_system": "26d66daf386e6a7df1757a158282393c8d313f2e",
+        "physproof_live": "58b9c8a7fe6911e0a347bf4973a2e56944e9978c"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.103",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 79,589 declarations plus 67,550 generated ones. Gemini wrote the proofs; a Claude session that had not written them read the statements before landing. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The two graded results use propext, Classical.choice and Quot.sound at most, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2151,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.OppenheimDecoherenceTradeoff",
+          "PhysProof.QuantumInfo.PurificationHaagDuality",
+          "PhysProof.Validation.QuantumGravity.GeontropicInterferometry"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0416",
+        "PP-0417"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Three small proofs about shared quantum states, noise, and one gravity experiment.",
+        "text": "In finite models: when one side alone can undo the difference between two shared states, and why a quantum system that pushes a classical one brings noise to both. A 2025 instrument is about 280 times too coarse for one predicted signal, so it decides nothing."
+      }
+    },
+    {
+      "id": "three-audits-26-lower-grades",
+      "short_label": "26 lower grades",
+      "date_utc": "2026-12-27T19:29:38Z",
+      "title": "Three audits: 26 headlines claim less now",
+      "summary": "A right proof can still carry a title that promises too much, and Lean doesn't read titles. So Claude sessions compared the headlines and their pages with the theorems behind them and with the papers they cite. No proof was wrong, but some said less than their title. Of the 344 graded headlines, 26 now have a lower grade and none a higher one: 133 count as the whole statement, 22 fewer than before. Nine have a new name, because the old one promised too much. Some examples of what was wrong: the mass gap of the Yang–Mills theory in two dimensions had the energy of another state; it is g²(N²−1)/(4N). A visibility above 0.5, not 0.71, is needed for four photons to beat the standard limit; the measured 0.82 passes both. Two measurements were credited to other papers than their own. KATRIN's result on the neutrino mass is an upper limit and was treated as a value. Several comparisons that compared a number with itself are gone. 547 pages have corrected texts. No axiom and no open proof was added or removed.",
+      "commits": {
+        "physproof": "dc45eee526b8fc27a5c08c933a345e455cac2ea5",
+        "physproof_system": "00565d0d7ae281a30d96ddac757b3bc01e17dfd7",
+        "physproof_live": "b7bab51d0028f374da783925a8e9b4fc57c8eb16"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.100",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 79,440 declarations plus 67,307 generated ones. A Claude session that had not merged the corrections read them before the final build. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "No axiom list of a headline grew. The Yang–Mills headlines still rest on an axiom, and two of their names now say so."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2148,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": -22,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Algebra.LieGroup.Representations",
+          "PhysProof.Analysis.ModularTheory.CrossedProductEntropyBridge",
+          "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+          "PhysProof.Axioms.LiveAxiomInventory",
+          "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+          "PhysProof.Foundations.Awareness.PhysProof",
+          "PhysProof.Foundations.Complexity.LogspaceBridge",
+          "PhysProof.Foundations.Complexity.MemoryPrecisionBridge",
+          "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1",
+          "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+          "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+          "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+          "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
+          "PhysProof.Foundations.InformationTheory.PrequentialProgress",
+          "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+          "PhysProof.Foundations.InformationTheory.SourceCoding",
+          "PhysProof.Foundations.InformationTheory.VariationalGibbsMDL",
+          "PhysProof.Foundations.InformationThermodynamics.PhysicalDescriptionLength",
+          "PhysProof.Foundations.ItFromBit.Brainfuck",
+          "PhysProof.Foundations.Metatheory.GlobalWorkspace",
+          "PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations",
+          "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+          "PhysProof.Foundations.Pregeometry.SpinNetwork",
+          "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+          "PhysProof.Foundations.Probability.BornRuleFromBits",
+          "PhysProof.Foundations.Probability.MartinLofRandomness",
+          "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+          "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation",
+          "PhysProof.Geometry.FiberBundle.AssociatedBundle",
+          "PhysProof.Geometry.Riemannian.HodgeStar",
+          "PhysProof.NumberTheory.Pi.DigitDecidability",
+          "PhysProof.Physics.Classical.CoulombTransportBridge",
+          "PhysProof.Physics.Classical.YangMillsClassical",
+          "PhysProof.Physics.Classical.YangMillsGaugeGroupAction",
+          "PhysProof.Physics.CondensedMatter.CriticalSKBridge",
+          "PhysProof.Physics.Gravity.PhotonSphere",
+          "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
+          "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+          "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
+          "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+          "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+          "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+          "PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate",
+          "PhysProof.Physics.QFT.TwoDimensional.TwoDimensionalAreaLaw",
+          "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
+          "PhysProof.Physics.Quantum.GHZBipartitionMap",
+          "PhysProof.Physics.Quantum.GOERMTUniversality",
+          "PhysProof.Physics.Quantum.GridSubvolumeBridge",
+          "PhysProof.Physics.Quantum.NoBoundarySaddle",
+          "PhysProof.Physics.Quantum.SchrodingerEquation",
+          "PhysProof.Targets.ConstructiveProofChain",
+          "PhysProof.Targets.GrandUnification",
+          "PhysProof.Targets.Grid.GridQuditCircuitDepth",
+          "PhysProof.Targets.Grid.GridThreeBoxClusterRegionDecoder",
+          "PhysProof.Targets.Grid.GridTwoLayerGapFidelity",
+          "PhysProof.Targets.MassGapFromLattice",
+          "PhysProof.Targets.NeuralControl.KernelReplay.AcrobotHybrid4DCert",
+          "PhysProof.Targets.NeuralControl.KernelReplay.CartPole4DCert",
+          "PhysProof.Targets.NeuralControl.KernelReplay.Lindblad2QCert",
+          "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert",
+          "PhysProof.Targets.NeuralControl.KernelReplay.Symplectic4DCert",
+          "PhysProof.Targets.NeuralControl.KernelReplay.Toffoli3Q6DCert",
+          "PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert",
+          "PhysProof.Targets.YangMillsMassGap",
+          "PhysProof.ThirdParty.DeepMind.ConstructorTheory.CoarseGraining",
+          "PhysProof.ThirdParty.DeepMind.ConstructorTheory.PossibleTaskCategories",
+          "PhysProof.ThirdParty.DeepMind.PaperLib.Algebra.NonAssoc.LeftSymmetric",
+          "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.ComplexProduct",
+          "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.WlogShift",
+          "PhysProof.Validation.CondensedMatter.CasimirQHETest",
+          "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
+          "PhysProof.Validation.HeisenbergMetrologyTest",
+          "PhysProof.Validation.InformationTheoryBenchmarksTest",
+          "PhysProof.Validation.Omnibus",
+          "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest",
+          "PhysProof.Validation.ParticlePhysics.NeutrinoTest",
+          "PhysProof.Validation.QuantumCloningTest",
+          "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
+          "PhysProof.Validation.RawData.LvkKerrAreaCert",
+          "PhysProof.Validation.Shards.Wave1Gates",
+          "PhysProof.Validation.SolarComputeTest",
+          "PhysProof.Validation.Unified"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0023",
+        "PP-0027",
+        "PP-0033",
+        "PP-0035",
+        "PP-0038",
+        "PP-0039",
+        "PP-0106",
+        "PP-0134",
+        "PP-0136",
+        "PP-0146",
+        "PP-0151",
+        "PP-0153",
+        "PP-0160",
+        "PP-0163",
+        "PP-0236",
+        "PP-0239",
+        "PP-0243",
+        "PP-0246",
+        "PP-0281",
+        "PP-0293",
+        "PP-0294",
+        "PP-0297",
+        "PP-0305",
+        "PP-0323",
+        "PP-0325",
+        "PP-0332"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "TEXT-AUDIT-01",
+          "title": "The energy of another state was called the mass gap",
+          "module": "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Keeping g²N/2 and only softening the text. That is the energy of the adjoint state, which lies above the gap (massGap_2D_SUN_lt_adjointEnergy).",
+          "kernel_fix": "massGap_2D_SUN is g²(N²−1)/(4N) now, and the old formula is named adjointEnergy_2D_SUN."
+        },
+        {
+          "id": "TEXT-AUDIT-02",
+          "title": "A number compared with itself",
+          "module": "PhysProof.Validation.CondensedMatter.CasimirQHETest",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Dividing a formula by the same formula and checking that the result, 1, lies in the measured range.",
+          "kernel_fix": "These comparisons are removed. What stays are the scaling laws and the comparison with the published ratio."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What changed in the library (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "Three audits: 26 headlines claim less now.",
+        "text": "Claude sessions compared the headlines with their theorems and their papers. 26 have a lower grade and none a higher one; 133 of 344 count as whole. 547 pages have corrected texts."
+      }
+    },
+    {
+      "id": "empty-statements-gone",
+      "short_label": "Empty statements gone",
+      "date_utc": "2026-12-27T18:48:32Z",
+      "title": "Seven theorems promised more than they said: five are gone, two are repaired",
+      "summary": "Lean checks that a proof is right. It doesn't check that a statement is worth proving. Some theorems in the library sounded bigger than they were. Five are deleted: they only repeated their own assumptions, or said no more than that five labels aren't empty. Two others keep their names, but had a last clause without content, for example that some positive number exists. In its place stands a proved bound: in one, the least heat that comes with losing information in a finite classical system; in the other, how far the entropy of a finite quantum system can rise above that of its thermal state for the energy added. Neither theorem says more about gravity than before, no grade goes up, and one of them still rests on the Yang-Mills axiom. A new automatic check reports structures that carry a placeholder without content in one of their fields. It can't see every kind: a placeholder that is a plain axiom, or that a theorem takes as a hypothesis, still has to be found by reading. The scores on this site changed too. An axiom that was only withdrawn, or replaced by something narrower, no longer counts as proved; 24 are listed by name. 17 axioms and 31 open proofs are left, as before.",
+      "commits": {
+        "physproof": "7a71a00358b5cf957bca423d3c3c9a113f6d91a2",
+        "physproof_system": "00565d0d7ae281a30d96ddac757b3bc01e17dfd7",
+        "physproof_live": "7e4c4a09820a7d9eb3ee4537da9b0ab34d4438f6"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.99",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 79,427 declarations plus 67,256 generated ones. Gemini wrote the changes; a Claude session that had not written them read them before the final build. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The two new clauses use propext, Classical.choice and Quot.sound at most. The second theorem as a whole still uses the Yang-Mills existence axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 155,
+        "deep_dossiers": 2148,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Linter",
+          "PhysProof.Targets.DigitalPhysicsBootstrap",
+          "PhysProof.Targets.GrandUnification",
+          "PhysProof.Targets.PregeometryTarget",
+          "PhysProof.Validation.QuantumGravity.GravEntanglementTest"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0014"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "EMPTY-CLAUSE-01",
+          "title": "A clause that said only that a positive number exists",
+          "module": "PhysProof.Targets.PregeometryTarget",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Keeping the clause because it is true. A positive number always exists, so it said nothing about heat or information.",
+          "kernel_fix": "The clause now states Landauer's bound for finite classical systems, proved as landauer_heat_bound. It has no link to the other three clauses, and the changelog says so."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "Seven theorems promised more than they said.",
+        "text": "Five only repeated their assumptions or said nothing, so they are deleted. Two had an empty clause; a proved bound on heat or entropy stands there now. A new check finds one kind of hidden placeholder. None of this says more about gravity than before."
+      }
+    },
+    {
+      "id": "heat-on-horizons-einstein",
+      "short_label": "Heat on horizons",
+      "date_utc": "2026-12-27T14:10:31Z",
+      "title": "Heat on tiny horizons is as good as Einstein's equation",
+      "summary": "Three more links on the road from information to Einstein's equation are now proofs in the library: 5 of 14. The new result in the middle says that, on a small patch of a curved spacetime, Einstein's equation holds exactly when two things are true. Matter and energy are conserved, and on every tiny horizon heat equals temperature times the change of entropy. Ted Jacobson found this in 1995; here every condition is written out and checked by Lean, in both directions. It is not a derivation of gravity from information. The entropy of a horizon, its temperature and the heat relation are put in, and so is spacetime. This is one of 22 new results. Others: two systems that only talk through a classical go-between never become entangled, while Newton's attraction, taken as a direct force, does entangle two masses that each take two paths. The experiment that could test this hasn't been done. A bit, a qubit and a square state space all hold one bit, but differ when you choose the question later. And if two such smallest systems can turn freely and interact, each of them answers three independent questions, not seven. That was known since 2014, and its conditions are assumed here too. Four links on the road still come from published papers only, four are assumptions, and one is missing: a prediction of its own that an experiment could check.",
+      "commits": {
+        "physproof": "93c809c963ddcfab48e272e14e829965c69d5abb",
+        "physproof_system": "00565d0d7ae281a30d96ddac757b3bc01e17dfd7",
+        "physproof_live": "80d18dad466cef9956503529226d1d7de822932d"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.98",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library and the root gates build on stock Lean v4.37.0: 79,427 declarations plus 67,247 generated ones. A Claude session that had not written the proofs read the statements before the final build. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The 22 graded results use propext, Classical.choice and Quot.sound at most, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 155,
+        "deep_dossiers": 2148,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 6,
+        "deep_dossiers": 40,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.InformationTheory.PositionFromBits",
+          "PhysProof.Foundations.InformationThermodynamics.EntanglementFirstLaw",
+          "PhysProof.Foundations.ItFromBit.AnswerLimit",
+          "PhysProof.Foundations.ItFromBit.BallMotions",
+          "PhysProof.Foundations.ItFromBit.BallPairGenerators",
+          "PhysProof.Foundations.ItFromBit.FourStoredBits",
+          "PhysProof.Foundations.ItFromBit.NestedMemory",
+          "PhysProof.Foundations.ItFromBit.OneBitRule",
+          "PhysProof.Foundations.ItFromBit.OnlyThree",
+          "PhysProof.Foundations.ItFromBit.PairMotions",
+          "PhysProof.Foundations.ItFromBit.PairsOfSystems",
+          "PhysProof.Foundations.ItFromBit.QuantumPairs",
+          "PhysProof.Foundations.ItFromBit.QuantumQuestions",
+          "PhysProof.Foundations.ItFromBit.Qubit",
+          "PhysProof.Foundations.ItFromBit.QubitPairMotions",
+          "PhysProof.Foundations.ItFromBit.QuestionCount",
+          "PhysProof.Foundations.ItFromBit.RandomAccess",
+          "PhysProof.Foundations.ItFromBit.RandomAccessBound",
+          "PhysProof.Foundations.ItFromBit.ReversibleFlows",
+          "PhysProof.Foundations.ItFromBit.SeparablePairs",
+          "PhysProof.Foundations.ItFromBit.StoredBitTable",
+          "PhysProof.Foundations.ItFromBit.TableFlows",
+          "PhysProof.Foundations.ItFromBit.YesNoQuestions",
+          "PhysProof.Foundations.Pregeometry.CorrelationNeighbours",
+          "PhysProof.Foundations.Pregeometry.CountingNoise",
+          "PhysProof.Foundations.Pregeometry.CountingNoisePersistence",
+          "PhysProof.Foundations.Pregeometry.GridOrientation",
+          "PhysProof.Foundations.Pregeometry.GridPhotonDecay",
+          "PhysProof.Foundations.QuantumDarwinism.RecordCopiesDecoherence",
+          "PhysProof.Physics.Gravity.AreaLimitPositionNoise",
+          "PhysProof.Physics.Gravity.ClausiusEinsteinEquivalence",
+          "PhysProof.Physics.Gravity.ClausiusHorizon",
+          "PhysProof.Physics.Gravity.ContractedBianchi",
+          "PhysProof.Physics.Gravity.EinsteinFromClausius",
+          "PhysProof.Physics.Gravity.LightBeamHorizon",
+          "PhysProof.Physics.Gravity.NewtonianEntanglement",
+          "PhysProof.Physics.Gravity.PlaneWaveExample",
+          "PhysProof.Physics.Gravity.RaychaudhuriEquation",
+          "PhysProof.Physics.Quantum.ClassicalMediator",
+          "PhysProof.Physics.Quantum.SpeedLimits"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0394",
+        "PP-0395",
+        "PP-0396",
+        "PP-0397",
+        "PP-0398",
+        "PP-0399",
+        "PP-0400",
+        "PP-0401",
+        "PP-0402",
+        "PP-0403",
+        "PP-0404",
+        "PP-0405",
+        "PP-0406",
+        "PP-0407",
+        "PP-0408",
+        "PP-0409",
+        "PP-0410",
+        "PP-0411",
+        "PP-0412",
+        "PP-0413",
+        "PP-0414",
+        "PP-0415"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Send a signal along the road (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Heat on tiny horizons is as good as Einstein's equation.",
+        "text": "Three more links from information to gravity are proved: 5 of 14. On tiny horizons, heat = temperature × entropy change, with energy conserved, is equivalent to Einstein's equation. Horizon entropy and spacetime are put in."
+      }
+    },
+    {
+      "id": "random-dots-wave-equation",
+      "short_label": "Dots make waves",
+      "date_utc": "2026-12-27T11:46:20Z",
+      "title": "Random dots, on average, know the wave equation",
+      "summary": "Scatter dots at random over flat spacetime and keep only one thing: which dot could have influenced which. Counting dots in layers then gives, on average and for ever denser dots, the ordinary wave equation in four dimensions. Lean now has a proof. It speaks about averages: a single scatter of dots can be far off. In a curved spacetime with one space dimension the count also feels the curvature. This is one of 42 new results. Others: in lattice gauge theory with one space dimension the force between two charges doesn't fade, which says nothing about our four dimensions; a field without interactions on a grid forgets the directions of the grid as it gets finer; the entropy on a sheet of light is at most a quarter of the area it loses, if matter meets a condition on its energy, which is assumed; and the number of ways to order n events in time grows as Kleitman and Rothschild found in the 1970s, to leading order. Many are special cases or first steps, and each page says what is missing. The Riemann hypothesis, the Yang-Mills mass gap and quantum gravity stay open. The number of axioms falls from 41 to 17, but not by proving them. 23 were withdrawn, most of them only names without a statement. One more such name was replaced by proved theorems about something narrower. None of the 24 was proved as it stood. Nine modules score higher only because empty or badly stated statements were removed, not because of new proofs. And 28 statements that the library listed as open turned out to be provable as written, almost all with trivial examples. They miss the questions they are named after, so those questions stay open.",
+      "commits": {
+        "physproof": "2893b01c0021a28d2cbd90bd9562f532eb2ac8ca",
+        "physproof_system": "00565d0d7ae281a30d96ddac757b3bc01e17dfd7",
+        "physproof_live": "147803af03"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.97",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library and the root gates build on stock Lean v4.37.0: 78,407 declarations plus 66,279 generated ones. Agents that had not written the proofs read the statements before the final build. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The 42 graded results use propext, Classical.choice and Quot.sound at most, and no project axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 149,
+        "deep_dossiers": 2108,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 7,
+        "deep_dossiers": 160,
+        "live_axioms": -24,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Algebra.LieGroup.DynkinRootSystems",
+          "PhysProof.Algebra.LieGroup.SU2CharacterOrthogonality",
+          "PhysProof.Algebra.LieGroup.SU2CharacterSphere",
+          "PhysProof.Algebra.LieGroup.SU2Haar",
+          "PhysProof.Algebra.LieGroup.SU2HaarOrthogonality",
+          "PhysProof.Algebra.LieGroup.SU2Racah6j",
+          "PhysProof.Algebra.LieGroup.SU2Recoupling",
+          "PhysProof.Algebra.LieGroup.SU2RecouplingSpinHalf",
+          "PhysProof.Algebra.LieGroup.SU2Wigner6j",
+          "PhysProof.Analysis.FunctionalIntegral.OSTransferSemigroup",
+          "PhysProof.CategoryTheory.CechSetCohomologyTriviality",
+          "PhysProof.Foundations.Awareness.StateBenchmark",
+          "PhysProof.Foundations.Complexity.NPcoNPPartial",
+          "PhysProof.Foundations.Complexity.RandomSATUpperPartial",
+          "PhysProof.Foundations.InformationTheory.IntegerCodeGap",
+          "PhysProof.Foundations.Metatheory.GapAudit.AwarenessGaps",
+          "PhysProof.Foundations.Metatheory.GapAudit.MetatheoryGaps",
+          "PhysProof.Foundations.Metatheory.GapAudit.MetatheoryGapsRestated",
+          "PhysProof.Foundations.Metatheory.GapAudit.NonDyadicCoding",
+          "PhysProof.Foundations.Metatheory.SheafOfSorriesFalsifier",
+          "PhysProof.Foundations.Metatheory.VerifiedTypeInference",
+          "PhysProof.Foundations.Metatheory.VerifiedTypeInferenceCore",
+          "PhysProof.Foundations.Metatheory.VerifiedTypeInferenceExamples",
+          "PhysProof.Foundations.Metatheory.VerifiedTypeInferenceLevels",
+          "PhysProof.Foundations.Metatheory.WorkspaceNetwork",
+          "PhysProof.Foundations.Pregeometry.BarrettCrane10j",
+          "PhysProof.Foundations.Pregeometry.BarrettCraneExpansion",
+          "PhysProof.Foundations.Pregeometry.BarrettCraneIntegral",
+          "PhysProof.Foundations.Pregeometry.BarrettCraneRecoupling",
+          "PhysProof.Foundations.Pregeometry.BarrettCraneRing",
+          "PhysProof.Foundations.Pregeometry.BarrettCraneTransfer",
+          "PhysProof.Foundations.Pregeometry.BarrettCraneVertex",
+          "PhysProof.Foundations.Pregeometry.BarrettCraneVertexIntegral",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalBall",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalCoefficients",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalConcentration",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalCone",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalExample",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalExpectation",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalLimit",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalParts",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalPolar",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalQuadrant",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalSprinkling",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerFourDimensionalVolume",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerTwoDimensionalDAlembertian",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerTwoDimensionalIntegrals",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerTwoDimensionalLimit",
+          "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalContinuum",
+          "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalCriticalCoupling",
+          "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalLoopLength",
+          "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalMoebius",
+          "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalScaling",
+          "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalStrip",
+          "PhysProof.Foundations.Pregeometry.CDTTwoDimensionalTransfer",
+          "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopology",
+          "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyCausal",
+          "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyContinuity",
+          "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyDistinguishing",
+          "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyFlatLocal",
+          "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyMinkowski",
+          "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologyMinkowskiFour",
+          "PhysProof.Foundations.Pregeometry.ChronologyDeterminesTopologySeparation",
+          "PhysProof.Foundations.Pregeometry.ConformallyFlatDAlembertian",
+          "PhysProof.Foundations.Pregeometry.ConformallyFlatGeometry",
+          "PhysProof.Foundations.Pregeometry.ConformallyFlatHeadline",
+          "PhysProof.Foundations.Pregeometry.ConformallyFlatLayerConcentration",
+          "PhysProof.Foundations.Pregeometry.ConformallyFlatLayerIBP",
+          "PhysProof.Foundations.Pregeometry.ConformallyFlatLayerIntegral",
+          "PhysProof.Foundations.Pregeometry.ConformallyFlatLayerKernel",
+          "PhysProof.Foundations.Pregeometry.ConformallyFlatLayerLimit",
+          "PhysProof.Foundations.Pregeometry.EdmondsSpinHalfLimit",
+          "PhysProof.Foundations.Pregeometry.EuclideanEPRLSimplicity",
+          "PhysProof.Foundations.Pregeometry.HauptvermutungMinkowskiDenseLimit",
+          "PhysProof.Foundations.Pregeometry.HauptvermutungMinkowskiPlane",
+          "PhysProof.Foundations.Pregeometry.HauptvermutungMinkowskiVolume",
+          "PhysProof.Foundations.Pregeometry.HauptvermutungNeedsDensityMinkowski",
+          "PhysProof.Foundations.Pregeometry.KleitmanRothschildAsymptotics",
+          "PhysProof.Foundations.Pregeometry.PartialOrderCount",
+          "PhysProof.Foundations.Pregeometry.PerfectTensorEntropy",
+          "PhysProof.Foundations.Pregeometry.PoissonLayerMean",
+          "PhysProof.Foundations.Pregeometry.QuantumDimensionRegularization",
+          "PhysProof.Foundations.Pregeometry.ReggeGaussBonnet",
+          "PhysProof.Foundations.Pregeometry.ReggeHolonomyAction",
+          "PhysProof.Foundations.Pregeometry.SpectralDimensionLatticeAsymptotics",
+          "PhysProof.Foundations.Pregeometry.SpectralDimensionLatticeScaling",
+          "PhysProof.Foundations.Pregeometry.SpectralDimensionLatticeVolume",
+          "PhysProof.Foundations.Pregeometry.SpectralDimensionLatticeWalk",
+          "PhysProof.Foundations.Pregeometry.SpectralDimensionModifiedDispersion",
+          "PhysProof.Foundations.Pregeometry.SpectralDimensionModifiedDispersionBounds",
+          "PhysProof.Foundations.Pregeometry.SpectralDimensionModifiedDispersionIntegrals",
+          "PhysProof.Foundations.Pregeometry.SpinfoamBoundary",
+          "PhysProof.Foundations.Pregeometry.SpinfoamBoundaryExamples",
+          "PhysProof.Foundations.Pregeometry.SpinfoamBoundaryGluing",
+          "PhysProof.Foundations.Pregeometry.ThreeLayerOrders",
+          "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersCount",
+          "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersDimension",
+          "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersEntropy",
+          "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersRatio",
+          "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersSharp",
+          "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersUpper",
+          "PhysProof.Foundations.Pregeometry.TriangleFreeGraphCount",
+          "PhysProof.Foundations.Pregeometry.TwoDimensionalSpinfoamPartition",
+          "PhysProof.NumberTheory.PrimeSideTraceTerm",
+          "PhysProof.Physics.Gravity.CovariantEntropyBound",
+          "PhysProof.Physics.Gravity.CovariantEntropyBoundExamples",
+          "PhysProof.Physics.Gravity.CovariantEntropyBoundJacobi",
+          "PhysProof.Physics.Gravity.CovariantEntropyBoundSurface",
+          "PhysProof.Physics.Gravity.NullConeConformal",
+          "PhysProof.Physics.Gravity.NullConeConformalCausal",
+          "PhysProof.Physics.Gravity.NullConeConformalDeSitter",
+          "PhysProof.Physics.Gravity.NullConeConformalField",
+          "PhysProof.Physics.Gravity.NullConeConformalIff",
+          "PhysProof.Physics.Gravity.NullConeConformalSignature",
+          "PhysProof.Physics.QFT.Constructive.HypercubicLatticeCounterexample",
+          "PhysProof.Physics.QFT.Constructive.HypercubicLimitCounterexample",
+          "PhysProof.Physics.QFT.Constructive.HypercubicPositiveCounterexample",
+          "PhysProof.Physics.QFT.Constructive.HypercubicRotationDensity",
+          "PhysProof.Physics.QFT.Constructive.LatticeContinuumSymmetry",
+          "PhysProof.Physics.QFT.Constructive.LatticeContinuumSymmetryRestored",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimit",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitAnisotropy",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitNontrivial",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitPropagator",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitRate",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitRiemann",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitRotation",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitSites",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitSymmetry",
+          "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitWick",
+          "PhysProof.Physics.QFT.Constructive.PythagoreanRotationSymmetry",
+          "PhysProof.Physics.QFT.Constructive.SchwartzEuclideanOrbit",
+          "PhysProof.Physics.QFT.Constructive.SchwartzLatticeRiemannSum",
+          "PhysProof.Physics.QFT.HKClustering.ClosedGraphAlgebra",
+          "PhysProof.Physics.QFT.HKClustering.WightmanStrongLocalFree",
+          "PhysProof.Physics.QFT.HKClustering.WightmanStrongLocalNet",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalCurvature",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalCurvatureAgreement",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalCurvatureNaturality",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalFunctor",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalMorphism",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalRegion",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalRescaling",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.ConformalSmoothSpacetime",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.GreenHyperbolicFunctor",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.KleinGordonFunctor",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.Minkowski2LCQFT",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.Minkowski2Wave",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.PotentialNoncommutative",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.PotentialVolterra",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.PotentialWave",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.RegionPotentialGreen",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.RegionTimeSlice",
+          "PhysProof.Physics.QFT.LCQFTFreeScalar.WeylAlgebra",
+          "PhysProof.Physics.QFT.TwoDimensional.TwoDimensionalAreaLaw",
+          "PhysProof.Physics.Quantum.NoBoundarySaddle",
+          "PhysProof.Targets.CircularEnsemblePairCorrelation",
+          "PhysProof.Targets.GaudinIntegration",
+          "PhysProof.Targets.Grid.GridAreaLawPartial",
+          "PhysProof.Targets.ZetaRealSegment"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.Metatheory.SheafOfSorries",
+          "PhysProof.Foundations.Metatheory.Soundness",
+          "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
+          "PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations",
+          "PhysProof.Foundations.Pregeometry.DimensionalEmergence",
+          "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+          "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+          "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+          "PhysProof.Foundations.Pregeometry.TensorNetwork",
+          "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+          "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
+          "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+          "PhysProof.Physics.Quantum.WheelerDeWitt",
+          "PhysProof.Targets.HolographicEntropy",
+          "PhysProof.Targets.PregeometryTarget",
+          "PhysProof.Targets.RiemannHypothesis",
+          "PhysProof.Targets.SpectralGapHierarchy",
+          "PhysProof.Targets.YangMillsMassGap"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0352",
+        "PP-0353",
+        "PP-0354",
+        "PP-0355",
+        "PP-0356",
+        "PP-0357",
+        "PP-0358",
+        "PP-0359",
+        "PP-0360",
+        "PP-0361",
+        "PP-0362",
+        "PP-0363",
+        "PP-0364",
+        "PP-0365",
+        "PP-0366",
+        "PP-0367",
+        "PP-0368",
+        "PP-0369",
+        "PP-0370",
+        "PP-0371",
+        "PP-0372",
+        "PP-0373",
+        "PP-0374",
+        "PP-0375",
+        "PP-0376",
+        "PP-0377",
+        "PP-0378",
+        "PP-0379",
+        "PP-0380",
+        "PP-0381",
+        "PP-0382",
+        "PP-0383",
+        "PP-0384",
+        "PP-0385",
+        "PP-0386",
+        "PP-0387",
+        "PP-0388",
+        "PP-0389",
+        "PP-0390",
+        "PP-0391",
+        "PP-0392",
+        "PP-0393"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Boost, stretch and test the order (#lab/cone)",
+          "target": "cone"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Random dots, on average, know the wave equation.",
+        "text": "Scatter dots over flat spacetime and keep only which could influence which. Counting them in layers gives, on average, the equation of light and sound. Lean has a proof. One single scatter can still be far off."
+      }
+    },
+    {
+      "id": "information-to-gravity-link-by-link",
+      "short_label": "Information to gravity",
+      "date_utc": "2026-12-27T09:30:00Z",
+      "title": "From information to Einstein's equation, link by link",
+      "summary": "Can gravity be derived from information? A new page draws the known road from rules about information through quantum states, entropy, heat and horizons to Einstein's equation, and marks each of its 14 links for what it is. Two are proved in the library. Three more are proofs that Lean has checked and a second Claude session has read, but they are not in the library yet, so they carry a mark of their own and do not count as proved. Four come from published papers, four are assumed, and one is missing: a prediction that differs from the physics we already have. You choose which kinds of step you accept and send a signal along the road. With proofs alone it does not cross the first link. With the waiting proofs, the papers and the four assumptions it reaches Einstein's equation. The assumptions are the rule that turns quantum states into chances, a spacetime that is already there, entropy that is equal to area at every small horizon, and energy that is conserved everywhere. A second road, from causal order alone, breaks off at its first link. This is a map of what is known, not a derivation of gravity from information.",
+      "commits": {
+        "physproof": "c187149cf468865555408155101c446077d14db7",
+        "physproof_system": "00565d0d7ae281a30d96ddac757b3bc01e17dfd7",
+        "physproof_live": "30a23cf41c"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.96",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean code changed. The 34 theorems of the library that the page names were compared with the library: each one is in the file and on the line that the page gives. The proofs that are not in the library yet are marked and never counted as proved.",
+        "escape_hatches": 0,
+        "print_axioms": "Does not apply: this entry has no new theorem."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 142,
+        "deep_dossiers": 1948,
+        "live_axioms": 41,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Send a signal along the road (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "From information to Einstein's equation, link by link.",
+        "text": "A new map marks each of the 14 links from information to gravity: 2 proved, 3 compiled but not in the library yet, 4 from papers, 4 assumed, 1 missing. Send a signal and see where it stops. It is not a derivation of gravity from information."
+      }
+    },
+    {
+      "id": "dark-energy-as-counting-noise-tested",
+      "short_label": "Counting noise, tested",
+      "date_utc": "2026-12-27T08:45:00Z",
+      "title": "Dark energy as counting noise misses the measured distances",
+      "summary": "Suppose spacetime is made of countable grains. Then their number in any region fluctuates like a random count, and in one model, written down by Ahmed, Dodelson, Greene and Sorkin in 2004, this fluctuation is the dark energy. We compared the model with the distances measured by DESI (second data release) and with the supernovae of Pantheon+. The data favour a dark energy that never changes by about 30,000 to 1 (ln B = -10.4). The plan, with -5 as the threshold for \"strongly disfavoured\", was fixed before any data were loaded; the page lists where the calculation departed from it. With two other supernova collections in place of Pantheon+ the result is -10.6 and -5.9. This is our own test, and nobody outside the project has checked it. It counts against this one version, not against a grainy spacetime, and noise on top of a constant part stays open. It is a data test, not a proof: no theorem in Lean covers the model, the data or the code. On the new lab page you can draw random universes, compare them with the measurements and repeat the main calculation in your browser.",
+      "commits": {
+        "physproof": "ce93dd778d80be45de1a01343a0764154fa44d20",
+        "physproof_system": "00565d0d7ae281a30d96ddac757b3bc01e17dfd7",
+        "physproof_live": "2f793a95a2"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.95",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean code changed, and no Lean proof covers this test. The browser's core is a port of the analysis script and is compared with it on fixed random numbers. No person outside the project has reviewed the test.",
+        "escape_hatches": 0,
+        "print_axioms": "Does not apply: this entry has no new theorem."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 142,
+        "deep_dossiers": 1948,
+        "live_axioms": 41,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Draw universes and repeat the test (#lab/noise)",
+          "target": "noise"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Dark energy as counting noise misses the measured distances.",
+        "text": "In one model, dark energy is the noise in a count of spacetime grains. In our own test, with the rule fixed beforehand, a constant wins by about 30,000 to 1. It counts against this one version only, and nobody outside has checked it."
+      }
+    },
+    {
+      "id": "pct-theorem-proved",
+      "short_label": "PCT theorem proved",
+      "date_utc": "2026-12-27T06:15:38Z",
+      "title": "The PCT theorem is proved, no longer assumed",
+      "summary": "Swap matter with antimatter, mirror space and run time backward, all at once: a local quantum field theory with positive energy looks the same afterwards. That is the PCT theorem. PhysProof assumed it through two axioms. Both are now theorems in Lean, and 41 axioms are left. The theorem says the same as before. The second axiom, about correlations at complex times, had said almost nothing, so its statement is new. The proof covers finitely many Bose fields in four dimensions whose adjoints are among the fields and which, acting on the vacuum, come arbitrarily close to every state. It assumes full locality, where the textbook needs a weaker form, and boost matrices that extend to complex rapidities; that holds for independent fields with continuous matrices. Not covered are Fermi fields such as the electron, and the converse. The examples are free fields and the theories that the reconstruction theorem returns; no interacting theory is given. It is not the first such proof: another public Lean project, AxiomaticConstructiveQuantumFieldTheory, also treats Fermi fields and the converse. The complex analysis comes from the public projects OSreconstruction and gaussian-field.",
+      "commits": {
+        "physproof": "fd6c08fb7e57c79c16b9afa8307267bff8c3a253",
+        "physproof_system": "f1c9d04093de2cada49b41c206401219f068005b",
+        "physproof_live": "c8076524ba5afb0554041b778c5faee655e01835"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.89",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 73,779 declarations plus 61,465 generated ones, and no linter error. Three Claude reviewers read the statements without the author's reasoning, and their corrections are in. One of them compared the hypotheses with the book of Streater and Wightman from memory. nanoda, a separate checker, accepted both theorems and the examples. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "cpt_theorem_unconditional and wightman_forward_tube_analyticity: [propext, Classical.choice, Quot.sound]."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 142,
+        "deep_dossiers": 1948,
+        "live_axioms": 41,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 6,
+        "live_axioms": -2,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.PCT.ComplexBoost",
+          "PhysProof.Physics.QFT.PCT.Examples",
+          "PhysProof.Physics.QFT.PCT.FieldCorrelations",
+          "PhysProof.Physics.QFT.PCT.JostReflection",
+          "PhysProof.Physics.QFT.PCT.ReflectionOperator",
+          "PhysProof.Physics.QFT.PCT.Theorem"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+          "PhysProof.Physics.QFT.FreeField.FreeScalarCPTDomainRefuted"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0008"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "PCT-AUDIT-01",
+          "title": "An axiom that a constant function could meet",
+          "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Proving the old statement about the forward tube as it stood. A constant function met it, so the proof would have been one line and worth nothing.",
+          "kernel_fix": "WightmanForwardTubeProperty now asks that every vacuum expectation value is the boundary value of a holomorphic function that depends only on differences of points. The theorem assumes HermitianCyclicFields, which the axiom did not."
+        },
+        {
+          "id": "PCT-AUDIT-02",
+          "title": "A premise that sounded weaker than it is",
+          "module": "PhysProof.Physics.QFT.PCT.Examples",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Saying that continuous boost matrices always extend to complex rapidities.",
+          "kernel_fix": "That needs linearly independent fields. exists_complexBoost_of_linearIndependent proves it with this condition, and the texts name it."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What changed in the library (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "The PCT theorem is proved, no longer assumed.",
+        "text": "Swap matter with antimatter, mirror space and reverse time: a local quantum theory looks the same. Lean now proves it for Bose fields in four dimensions. Fermi fields such as the electron are not covered."
+      }
+    },
+    {
+      "id": "osterwalder-schrader-reconstruction-proved",
+      "short_label": "Reconstruction proved",
+      "date_utc": "2026-12-27T05:02:39Z",
+      "title": "A quantum field theory from its Euclidean correlations: proved, no longer assumed",
+      "summary": "Treat time as a fourth direction of space, and a quantum field theory becomes a set of correlation functions in ordinary four-dimensional geometry. Osterwalder and Schrader found in 1973 and 1975 when the way back exists: from such functions to states, energy, fields and symmetry in real time. PhysProof assumed their theorem for families of fields. It is now proved in Lean, with the same statement, and 43 axioms are left. The proof covers finitely many real Bose fields with vector or tensor components in four dimensions. The functions have to look the same in a mirror, grow in a controlled way with the number of points and fade exponentially with distance. That last condition is an input: it gives the mass gap, so this proves no gap for Yang-Mills theory, which stays an axiom. Fermi fields, massless fields and interacting examples are not covered; the examples are free fields. The long estimates for one scalar field come from the public project OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and others. New here are several fields with components, the operators, the energy spectrum and the mass gap. It is not the first of its kind: the public project AxiomaticConstructiveQuantumFieldTheory treats families with spin, Fermi fields included.",
+      "commits": {
+        "physproof": "8029ab170e505f4c48654e41b155e68fe67d6010",
+        "physproof_system": "f737899c80d42ec3bb34a55c7d311b2d1e243507",
+        "physproof_live": "35d2fd603a31d3b6cbfbaa2f4e25d15cf36b3988"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.88",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build from source on stock Lean v4.37.0: 73,490 declarations plus 61,357 generated ones, and no linter error. Four Claude reviewers read the statements without the author's reasoning and found no fatal objection; their corrections are in. nanoda, a separate checker, accepted the proof. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "os_reconstruction_family and Bridge.exists_reconstruction: [propext, Classical.choice, Quot.sound]."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 142,
+        "deep_dossiers": 1942,
+        "live_axioms": 43,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 16,
+        "live_axioms": -1,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.Reconstruction.BoostCovariance",
+          "PhysProof.Physics.QFT.Reconstruction.BorchersSpace",
+          "PhysProof.Physics.QFT.Reconstruction.ContinuationData",
+          "PhysProof.Physics.QFT.Reconstruction.EnergyDamping",
+          "PhysProof.Physics.QFT.Reconstruction.JointSpectrum",
+          "PhysProof.Physics.QFT.Reconstruction.Locality",
+          "PhysProof.Physics.QFT.Reconstruction.MassGap",
+          "PhysProof.Physics.QFT.Reconstruction.OneField",
+          "PhysProof.Physics.QFT.Reconstruction.Positivity",
+          "PhysProof.Physics.QFT.Reconstruction.PseudoscalarExample",
+          "PhysProof.Physics.QFT.Reconstruction.SchwingerBridge",
+          "PhysProof.Physics.QFT.Reconstruction.SpinMatrices",
+          "PhysProof.Physics.QFT.Reconstruction.Theorem",
+          "PhysProof.Physics.QFT.Reconstruction.TimeShifts",
+          "PhysProof.Physics.QFT.Reconstruction.WightmanTheory",
+          "PhysProof.Physics.QFT.Reconstruction.WordContinuation"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.QFT.Axioms.Reconstruction",
+          "PhysProof.Physics.QFT.Axioms.SchwingerFamily",
+          "PhysProof.Physics.QFT.Axioms.SchwingerFamilyOneField",
+          "PhysProof.Axioms.MathLibDebt",
+          "PhysProof.Targets.ConstructiveProofChain",
+          "PhysProof.Targets.GrandUnification",
+          "PhysProof.Targets.MassGapFromOS"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0346",
+        "PP-0347"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "RECONSTRUCTION-AUDIT-01",
+          "title": "A conclusion that said less than the proof",
+          "module": "PhysProof.Physics.QFT.Reconstruction.Theorem",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Stopping at the old axiom's statement. It does not say that the components of the fields turn as the Euclidean data demand, or that the fields are Hermitian.",
+          "kernel_fix": "Bridge.exists_reconstruction adds the spin matrices fixed by the tensor type, Hermitian fields, one translation-invariant vector and polynomial growth. The Euclidean functions fix every vacuum expectation value."
+        },
+        {
+          "id": "RECONSTRUCTION-AUDIT-02",
+          "title": "A mass gap that is put in, not found",
+          "module": "PhysProof.Physics.QFT.Reconstruction.MassGap",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Writing that the theorem gives a theory with a mass gap, without saying that exponential decay of the Euclidean functions is a hypothesis.",
+          "kernel_fix": "The scope entries, pages and changelog name the decay as an assumption, and the gap as at least its rate."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What changed in the library (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "The way back from Euclidean space to quantum fields is proved.",
+        "text": "Correlations in four-dimensional space, with time as a direction like the others, determine a quantum field theory in real time. Lean now has a proof for real Bose fields with a mass gap put in."
+      }
+    },
+    {
       "id": "causal-order-fixes-spacetime",
       "short_label": "Cause and effect draw the map",
       "date_utc": "2026-12-26T23:23:14Z",
@@ -116,7 +1591,13 @@
       "rtl_blocks": [],
       "eb_migrations": [],
       "adversarial_audit_catches": [],
-      "links": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Boost, stretch and test the order (#lab/cone)",
+          "target": "cone"
+        }
+      ],
       "feed": {
         "tag": "PHYSICS",
         "title": "Cause and effect draw the map of spacetime.",
@@ -237,7 +1718,7 @@
       "short_label": "The operating system boots",
       "date_utc": "2026-12-26T12:44:34Z",
       "title": "Our operating system boots on the proved processor",
-      "summary": "The processor whose circuit is proved in Lean now translates addresses with page tables, the last part it lacked for the project's own operating system. That system now boots on it in the browser: a small kernel that keeps two programs apart, passes a message from one to the other with a tag that shows any change, and refuses two forbidden reads. Two theorems belong to this. For every program, the circuit does the same as the RISC-V model, at most 75 clock cycles for each instruction. And with this kernel and its two programs in the memory, and zeros in the rest of the memory and in the registers, the circuit sends the expected text after a reset, stops, and stays so. The boot theorem is about this image only. The kernel, the model and the circuit have no interrupts, so a program that never calls the kernel keeps the processor. The circuit grew from about 16,500 to 18,300 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 3,656,232 compared instructions. No chip was made, and the design has not run on an FPGA.",
+      "summary": "The processor whose circuit is proved in Lean now translates addresses with page tables, the last part it lacked for the project's own operating system. That system now boots on it in the browser: a small kernel that keeps two programs apart, passes a message from one to the other with a tag that shows nearly every change (7 or 8 other numbers per message get through; wording corrected 2026-12-27), and refuses two forbidden reads. Two theorems belong to this. For every program, the circuit does the same as the RISC-V model, at most 75 clock cycles for each instruction. And with this kernel and its two programs in the memory, and zeros in the rest of the memory and in the registers, the circuit sends the expected text after a reset, stops, and stays so. The boot theorem is about this image only. The kernel, the model and the circuit have no interrupts, so a program that never calls the kernel keeps the processor. The circuit grew from about 16,500 to 18,300 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 3,656,232 compared instructions. No chip was made, and the design has not run on an FPGA.",
       "commits": {
         "physproof": "6afc8c94961ebd45a3fd4993ee5a8e44d11aa717",
         "physproof_system": "c6d328975abadedabcbec203c563f55ad07be1d2",
@@ -3735,7 +5216,7 @@
       "short_label": "CPT axiom was false",
       "date_utc": "2026-12-23T03:00:00Z",
       "title": "The Axiom Behind the CPT Theorem Was False: Refuted in Lean and Replaced by One About the Fields (PP-0008)",
-      "summary": "PhysProof assumed a false axiom for the CPT theorem: from it alone, Lean could prove anything. The free theory with zero fields and a badly chosen domain refutes it. The new axiom covers fields that come with their adjoints and generate the state space, and its operator acts on them as in the published theorem. It is still an axiom: the theorem is stated, not proved, and Fermi fields are not covered.",
+      "summary": "PhysProof assumed a false axiom for the CPT theorem: from it alone, Lean could prove anything. The free theory with zero fields and a badly chosen domain refutes it. The new axiom covers fields that come with their adjoints and generate the state space, and its operator acts on them as in the published theorem. It is still an axiom: the theorem is stated, not proved, and Fermi fields are not covered. Update of 2026-12-27: the new axiom is now a theorem, see the entry \"The PCT theorem is proved, no longer assumed\".",
       "commits": {
         "physproof": "f4e296d2",
         "physproof_system": "b76bedd",
@@ -3841,7 +5322,7 @@
           "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
           "severity": "medium",
           "caught_before_merge": false,
-          "rejected_shortcut": "cpt_implies_equal_masses_unconditional was derived from the false axiom, so its proof was worthless.",
+          "rejected_shortcut": "cpt_implies_equal_masses_unconditional (now exists_antiunitary_reversing_translations) was derived from the false axiom, so its proof was worthless.",
           "kernel_fix": "It keeps its statement and is now proved without any project axiom, from exists_translation_reversing_cpt. It only speaks about translations, so it says less than its name suggests."
         }
       ],

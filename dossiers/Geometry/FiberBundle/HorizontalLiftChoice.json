@@ -97,9 +97,9 @@
     {
       "hypothesis_label": "Zero-velocity constancy axiom on VelFamily",
       "formal_binder": "(hV : ∀ P σ, (∀ t, V P σ t = 0) → ∃ p, σ = fun _ => p)",
-      "what_breaks_if_dropped": "Without zero velocity constancy, V0 refutes UniqSchema, whereas enforcing.",
+      "what_breaks_if_dropped": "Without this hypothesis uniqueness can fail: the velocity rule V0 refutes UniqSchema.",
       "witness_kind": "kernel_theorem",
-      "kernel_witness_decl": "PhysProof.HorizontalLiftChoice.exists_false_at_Vstar",
+      "kernel_witness_decl": "PhysProof.HorizontalLiftChoice.schema_false_at_zero",
       "witness_module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice"
     }
   ],

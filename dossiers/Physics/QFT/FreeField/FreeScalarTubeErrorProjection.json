@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Thm. II.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. II.3",
         "role": "Projection theorem and unique distance minimizer on closed convex subsets of Hilbert."
       },
       "direct_formalized_source": {

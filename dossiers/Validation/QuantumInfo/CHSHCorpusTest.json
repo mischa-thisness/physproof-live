@@ -67,7 +67,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

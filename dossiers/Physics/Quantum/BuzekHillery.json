@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "BarnumKnill2002",
-        "ref": "Sec. I-II",
-        "role": "Optimal channel fidelity limits for approximate quantum."
+        "ref": "Sec. III",
+        "role": "Background on channel fidelity; the machine is due to Buzek and Hillery (1996)."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

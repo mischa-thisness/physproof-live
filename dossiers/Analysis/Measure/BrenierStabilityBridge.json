@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Move a uniform mass onto a target shape as cheaply as possible. If the target changes by W, the best map changes by at most C W^(1/3), and no larger exponent works.",
     "formal_envelope": "Covers dimension at least two for quadratic optimal maps from a uniform compact convex source to compactly supported targets.",
-    "proof_engine": "Discharges both clauses from upstream OAI.Problem358 via exact and simp and gates standard three-axiom."
+    "proof_engine": "Applies the vendored OAI.Problem358 theorems directly. The proof itself is in the vendored files."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -114,7 +114,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.BrenierStability.brenier_one_third_stability",
-    "informal_claim": "Move a uniform mass onto a target shape as cheaply as possible. If the target changes by W, the best map changes by at most C W^(1/3), and no larger exponent works.",
+    "informal_claim": "Move a uniform mass on a convex body onto a target in a fixed compact set as cheaply as possible. If the target changes by W, the best map changes by at most C W^(1/3). A companion theorem, brenier_one_third_sharp, shows on the cube that no larger exponent works.",
     "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Pairing an upper-bound inequality with an explicit optimality lower-bound witness (brenier_one_third_sharp) prevents trivialized constants.",
     "difficulty_tier": "grad_research"
@@ -131,7 +131,7 @@
       }
     ]
   },
-  "open_next_step": "Bridge OAI.Problem358.E d explicitly to Mathlib EuclideanSpace R (Fin d) and connect Wasserstein-2 stability.",
+  "open_next_step": "Prove a stability bound for any source density on K that is bounded above and below, as in Delalande and Merigot.",
   "history": "Merigot, Delalande and Chazal proved stability for a uniform source with exponent 2/15 in 2020. Delalande and Merigot raised it to 1/6 in 2023, under weaker assumptions on the source.",
   "outside_review": "OpenAI released this Lean proof in October 2026. No outside review of the Lean file is recorded in PhysProof, but Letrouit and Manole (arXiv:2610.37659, October 2026) proved the 1/3 bound by a different method. Lean has checked the proof; whether the statement says what this page claims is for a reader to judge.",
   "further_reading": [

@@ -114,7 +114,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     return tip(node, ...tipParts);
   };
   const card = (title, className = '') => {
-    const section = el('section', `lab-card po-card ${className}`.trim());
+    const section = el('section', `pn po-card ${className}`.trim());
     section.append(el('h3', 'po-title', title));
     return section;
   };
@@ -942,7 +942,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Logarithms and ratios: floating-point numbers.',
     'Random orders: pseudorandom ranks, uniform over all labelled orders on n ≤ 7 elements.',
   ]);
-  const open75 = list('NOT COVERED', 'is-open', [
+  const open75 = list('NOT COVERED', '', [
     'The terms 3n/2 + O(log n) and any asymptotic formula for Pₙ itself.',
     'The three-layer theorem of 1975 on the shape of almost all partial orders.',
     'An error rate better than o(n²). N₀(ε) is of tower type.',

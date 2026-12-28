@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.HypercubicPositiveCounterexample",
+  "fingerprints": {
+    "decl_sig_sha256": "859884f51b93e974d3d01940742cf188e1a4b6c6661cf77e6a7f42e2c72e54f1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Even positive lattice covariances with the symmetry of the cube can have a limit that breaks rotations.",
+    "formal_envelope": "Symmetric positive semidefinite covariances on the lattice, uniformly bounded.",
+    "proof_engine": "Adds a diagonal part that makes the axis example positive."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Constructive.LatticeContinuum.positiveLimit_not_euclidean"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "HypercubicPositiveCounterexample",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HypercubicPositiveCounterexample",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A Gaussian field with such correlations exists on the lattice, but it isn't a physical model.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Symmetric positive semidefinite covariances on the lattice, uniformly bounded.",
+      "where_idealization_breaks": [
+        "Reflection positivity fails; that was checked by hand and isn't proved in Lean."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Positive covariance isn't the same as reflection positivity.",
+    "key_equation_ascii": "K >= 0, limit not O(d) invariant",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Reflection positivity not asked",
+      "formal_binder": "positiveCovariance",
+      "what_breaks_if_dropped": "The question for reflection-positive families isn't settled by this example.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Constructive.LatticeContinuum.positive_lattice_covariance_limit_not_euclidean",
+    "informal_claim": "Some positive semidefinite, invariant lattice covariances converge to a limit that isn't Euclidean invariant.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Add the properties of a real model to a counterexample one by one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove in Lean that the example isn't reflection positive."
+}

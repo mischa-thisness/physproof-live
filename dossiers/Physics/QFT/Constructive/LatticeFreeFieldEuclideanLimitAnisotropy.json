@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitAnisotropy",
+  "fingerprints": {
+    "decl_sig_sha256": "80e0891b40eb3350ff080e14e0c6cfbb8fb0684cdd9c9066bfbd480f2ae4a9cd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "At a fixed lattice spacing the free two-point form notices directions: in two dimensions some isometry changes it.",
+    "formal_envelope": "Free field with mass m > 0 on a square lattice.",
+    "proof_engine": "Compares the energy law along an axis and along the diagonal."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "LatticeFreeFieldEuclideanLimitAnisotropy",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "LatticeFreeFieldEuclideanLimitAnisotropy",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Shows that there is a symmetry to be recovered.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free field with mass m > 0 on a square lattice.",
+      "where_idealization_breaks": [
+        "Two dimensions for the negative statement."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Swaps and reflections of the lattice axes are still symmetries.",
+    "key_equation_ascii": "symbol(p) < symbol(R p)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fixed positive spacing",
+      "formal_binder": "(ha : 0 < a)",
+      "what_breaks_if_dropped": "In the limit a -> 0 the difference disappears.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LatticeFreeField.latticeTwoPoint_not_isometry_invariant_two_dimensional",
+    "informal_claim": "For every spacing and mass some isometry of the plane changes the lattice two-point form.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Show that a symmetry is broken before you prove that it returns.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same in higher dimension."
+}

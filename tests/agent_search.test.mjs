@@ -39,7 +39,7 @@ const TARGET_QUERIES = [
   { q: 'Bell inequality', expectRe: /\bbell\b|chsh|hensen/i },
   { q: 'grand unified theory', expectRe: /grand\s*unif|unification|\bgut\b|su\(5\)|so\(10\)|\be8\b/i },
   { q: 'consciousness', expectRe: /awareness|aware|conscious|chiang|globalworkspace/i },
-  { q: 'is dark energy evolving', expectRe: /dark\s*energy|cosmolog|desi|friedmann|cpl|w0|wa/i },
+  { q: 'is dark energy evolving', expectRe: /dark\s*energy|cosmolog|desi|friedmann|\bcpl\b|\bw0\b|\bwa\b|\bw0wa/i },
   { q: 'heat cost of erasing a bit', expectRe: /landauer|erasur|k_b|dissipat|entropy/i },
   { q: 'does information have weight', expectRe: /bekenstein|landauer|holograph|black\s*hole|information.*thermo|mass.*info|info.*mass|erasure/i },
 ];

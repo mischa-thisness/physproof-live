@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Proves `no_invariant_perfect_qubit_code`: no nonzero invariant perfect qubit tensor exists for valence at least three.",
+    "plain_thesis": "Two results: one explicit six-qubit state is a perfect tensor, and no nonzero perfect tensor of three or more spin-1/2 legs is SU(2)-invariant.",
     "formal_envelope": "Combines odd-valence spin-1/2 parity failure, Scott's n <= 6 qubit perfect-tensor bound.",
     "proof_engine": "Valence parity dispatch, Scott shadow inequality, and explicit non-vacuity counterexamples."
   },
@@ -29,7 +29,7 @@
       "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.not_isInvariantTensor_wheelFiveQubitState",
       "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.not_isInvariantTensor_wheelFiveQubitState_stdSpinHalf"
     ],
-    "audit_notes": "Apache-2.0 DeepMind formal-papers capstone (0 sorrys, 0 custom axioms); enforces 3."
+    "audit_notes": "Ported from DeepMind's formal-papers (Apache-2.0), 0 sorrys, 0 custom axioms. The grade special_case belongs to the six-qubit state."
   },
   "literature": {
     "bib_keys": [
@@ -40,7 +40,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Pastawski2015",
-        "ref": "Section 3 & Section 4",
+        "ref": "Section 3 & Appendix A.1",
         "role": "Constructs holographic HaPPY codes from non-SU(2)-invariant perfect tensors"
       },
       "direct_formalized_source": {

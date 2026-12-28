@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Gravity.EinsteinFromClausius",
+  "fingerprints": {
+    "decl_sig_sha256": "82041d98496bb0401fb2fe6d89066a24269f0f5beebc24ec6b427669a6ecd964",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If heat equals temperature times entropy change on small horizons in every light direction, Einstein's equation follows.",
+    "formal_envelope": "A connected 4D chart with a smooth Lorentzian metric and a smooth, symmetric, conserved source.",
+    "proof_engine": "Null directions fix the tensor up to a multiple of the metric; the contracted Bianchi identity makes that multiple constant."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EinsteinFromClausius.flat_vacuum_satisfies_clausius",
+      "PhysProof.EinsteinFromClausius.null_quadratic_form_proportional"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "EinsteinFromClausius",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Writes out every condition of Jacobson's argument.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A connected 4D chart with a smooth Lorentzian metric and a smooth, symmetric, conserved source.",
+      "where_idealization_breaks": [
+        "Entropy in proportion to area, the temperature and conservation are assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Gravity is not derived from information here: `ClausiusOnLocalHorizons` assumes the entropy of a horizon and its heat relation.",
+    "key_equation_ascii": "heat = T dS -> G + Lambda g = 8 pi G T",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Conserved source",
+      "formal_binder": "(hcons : ∀ x ∈ U, ∀ e, divergence g T e x = 0)",
+      "what_breaks_if_dropped": "Then Lambda could vary from point to point.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EinsteinFromClausius.einstein_equation_of_clausius",
+    "informal_claim": "The heat relation on a horizon in every null direction, with a conserved source, gives the 4D field equation with some constant Lambda.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "List what is put in before saying what comes out.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace the assumed entropy by one that is counted from states."
+}

@@ -28,7 +28,7 @@
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -37,7 +37,7 @@
         "role": "Reflection-positivity quadratic form factorization into Hilbert-space amplitudes."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
+        "bib_key": "ReedSimon1980",
         "ref": "Vol. I, Theorem VI.9, Positive square root",
         "role": "Unique positive self-adjoint square root via continuous functional calculus."
       },

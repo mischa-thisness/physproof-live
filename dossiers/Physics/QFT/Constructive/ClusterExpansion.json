@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
   "fingerprints": {
-    "decl_sig_sha256": "90479e3e551808c46aef31ff9759209501986d10cbf6cc3b11d77ee2cc0f174b",
+    "decl_sig_sha256": "c8a6c849bb98808fda818a0fc6393f41929a6ac53c5f833a28fd0b88c0901857",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines local polymer interfaces and finite activity-sum bounds alongside unbridged re-exports of vendored DeepMind.",
-    "formal_envelope": "Proves Fin 2 Kotecky-Preiss witnesses, surrogate activity-sum and constant-distance bounds, KP margin.",
+    "formal_envelope": "Proves two-polymer examples of the Kotecky-Preiss condition, bounds on finite activity sums, and the KP margin.",
     "proof_engine": "Finite-sum inequalities via simp and apply plus Dobrushin-Sokal theorem specialization."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel without sorry, but local pressure sums |activity|, polymerDistance equals 1."
+    "audit_notes": "Pure kernel without sorry. The local quantity called pressure is the sum of |activity|, not a logarithm of a partition function."
   },
   "literature": {
     "bib_keys": [
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Local theorems set pressure to sum |activity p| and polymerDistance to 1.",
+    "hypothesis_delta": "Local theorems set pressure to the sum of |activity p|. No distance between polymers is defined.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Finset sums and Real.exp.",
       "physlib_physlean": "none",
       "coq_rocq": "none",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Cluster expansions model sparse excitations as damped polymers, represented locally by activity-sum surrogates alongside.",
-    "paper_vs_kernel_trap": "Textbook pressure uses log partition limits, whereas local pressure sums |activity p| and hardcodes polymerDistance.",
+    "paper_vs_kernel_trap": "Textbook pressure is a limit of logarithms of partition functions. Here `pressure` is a finite sum of |activity p|, so `pressure_le_card_mul_exp` bounds a sum and shows no decay of correlations.",
     "key_equation_ascii": "Z_Lambda = exp(sum_C phi_Ursell(C) * prod_{p in C} activity(p))",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -104,15 +104,15 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "cluster_expansion_convergence",
-    "informal_claim": "Bounds the finite sum of |activity p| termwise by multiplying each nonnegative term by exp(size p).",
+    "headline_decl": "PhysProof.ClusterExpansion.dobrushin_sokal_convergence",
+    "informal_claim": "Under the Dobrushin-Sokal condition the Ursell series at each site converges absolutely, with explicit bounds uniform in the volume.",
     "key_tactic_idioms": [
       "have",
       "apply",
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Check activity_sum_finite: defining local pressure as sum |activity| makes exp(size).",
+    "anti_goodhart_lesson": "Check cluster_expansion_convergence: with pressure defined as sum |activity|, it is only a termwise bound by factors exp(sizeFunction p) >= 1.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

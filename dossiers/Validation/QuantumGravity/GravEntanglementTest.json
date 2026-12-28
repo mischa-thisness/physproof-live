@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.GravEntanglementTest",
   "fingerprints": {
-    "decl_sig_sha256": "daaa11dfe1e8367b9342992d7b0ab2d60dcad17bc61561308d8b0a5a63ee6cda",
+    "decl_sig_sha256": "6d841d53c76679a468126c7397ddc646befd02cf606d1441c35f6b7ee21714e8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "613ca7ea1819fae7f2df846e14e6759601cda08d7facf60b82f0121b6598f801"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "proposed witness — The Bose-Marletto-Vedral (BMV) tabletop.",
-    "formal_envelope": "Checks 50 kernel declarations in GravEntanglementTest.",
+    "formal_envelope": "Checks 48 kernel declarations in GravEntanglementTest.",
     "proof_engine": "Verified via Lean 4 kernel (rw, norm_num)."
   },
   "epistemic_audit": {
@@ -21,10 +21,9 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.bmv_falsifier_no_entanglement",
-      "PhysProof.naive_gie_witness_refuted_by_semiclassical"
+      "PhysProof.bmv_falsifier_no_entanglement"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (50 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (48 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [
@@ -61,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

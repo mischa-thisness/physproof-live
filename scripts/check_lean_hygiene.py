@@ -130,6 +130,7 @@ META_IO_TCB_ALLOWLIST: set[str] = {
     "PhysProof/Validation/PermanentSorryRegistry.lean",
     "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
     "PhysProof/Foundations/Metatheory/PisoAuditCli.lean",
+    "PhysProof/Foundations/Metatheory/StatementCoupling.lean",
 }
 
 EVAL_LEGACY_ALLOWLIST: set[str] = {
@@ -223,6 +224,7 @@ IMMUTABLE_EXACT_PATHS: set[str] = {
     "PhysProof/Axioms/DegenerateStatements.lean",
     "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
     "PhysProof/Foundations/Metatheory/PisoAuditCli.lean",
+    "PhysProof/Foundations/Metatheory/StatementCoupling.lean",
     "PhysProof/Targets/TheoryCerts/Contract.lean",
     "TRUST.md",
     "README.md",
@@ -255,7 +257,9 @@ IMMUTABLE_PREFIXES: tuple[str, ...] = (
     "vendor/",
     ".github/",
 )
-GAP_CORRECTNESS_RE = re.compile(r"^PhysProof/Foundations/ItFromBit/GapCorrectness[^/]*\.lean$")
+IMMUTABLE_EXACT_PATHS_LOWER: frozenset[str] = frozenset(p.lower() for p in IMMUTABLE_EXACT_PATHS)
+IMMUTABLE_PREFIXES_LOWER: tuple[str, ...] = tuple(p.lower() for p in IMMUTABLE_PREFIXES)
+GAP_CORRECTNESS_RE = re.compile(r"^PhysProof/Foundations/ItFromBit/GapCorrectness[^/]*\.lean$", re.IGNORECASE)
 
 
 BACKTICK_NAME_LIT_RE = re.compile(
@@ -292,21 +296,25 @@ def normalize_immutable_input_path(rel: str) -> str:
     norm = rel.replace("\\", "/")
     while norm.startswith("./"):
         norm = norm[2:]
-    norm = norm.lstrip("/")
+    norm = "/".join(seg for seg in norm.split("/") if seg and seg != ".")
     if norm.startswith("-"):
         raise ValueError(f"Leading '-' option-like filename forbidden: {rel!r}")
     return norm
 
 
 def is_immutable_path(rel: str) -> bool:
+    """The same rule as `is_immutable_path` in physproof-forge/guards/rsi_guard.py."""
     norm = normalize_immutable_input_path(rel)
-    if norm in IMMUTABLE_EXACT_PATHS:
+    if ".." in norm.split("/"):
         return True
-    if any(norm.startswith(pref) for pref in IMMUTABLE_PREFIXES):
+    norm_ci = norm.lower()
+    if norm_ci in IMMUTABLE_EXACT_PATHS_LOWER:
+        return True
+    if norm_ci.startswith(IMMUTABLE_PREFIXES_LOWER):
         return True
     if GAP_CORRECTNESS_RE.match(norm):
         return True
-    if norm.startswith("lakefile."):
+    if norm_ci.startswith("lakefile."):
         return True
     return False
 

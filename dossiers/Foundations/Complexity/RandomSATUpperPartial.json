@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Complexity.RandomSATUpperPartial",
+  "fingerprints": {
+    "decl_sig_sha256": "33c7ce1d9a110c1c2fadf1af9d6a17449ae9cc5d2f9702edca16c3642839cb17",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A random 3-SAT formula with more than about 5.19 clauses per variable has no solution, with probability tending to 1.",
+    "formal_envelope": "Uniform random clauses, in which a variable may occur twice.",
+    "proof_engine": "Bounds the probability by the mean number of solutions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "RandomSATUpperPartial",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RandomSATUpperPartial",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The simple first bound. Better upper bounds are known.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Uniform random clauses, in which a variable may occur twice.",
+      "where_idealization_breaks": [
+        "Below 5.19 clauses per variable the theorem says nothing."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Ask n people yes-or-no questions with many random rules. With more than about five rules per person, almost surely no set of answers obeys every rule.",
+    "paper_vs_kernel_trap": "It doesn't show that a sharp threshold exists. Simulations put it near 4.27.",
+    "key_equation_ascii": "P(sat) <= (2 (7/8)^alpha)^n",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Enough clauses",
+      "formal_binder": "(hα : Real.log 2 / Real.log (8 / 7) < α)",
+      "what_breaks_if_dropped": "For fewer clauses the mean number of solutions grows, and the method gives no bound.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.6,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RandomSAT.three_sat_unsat_above_first_moment_partial",
+    "informal_claim": "If alpha is above log 2 / log(8/7), random 3-SAT with alpha n clauses is satisfiable with probability tending to 0.",
+    "key_tactic_idioms": [
+      "rw",
+      "norm_num",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A bound from an average is safe, but it can be far from the true threshold.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove a lower bound on the threshold."
+}

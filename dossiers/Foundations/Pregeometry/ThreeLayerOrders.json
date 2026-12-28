@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeLayerOrders",
+  "fingerprints": {
+    "decl_sig_sha256": "efdb4569ac620b6442f8b6e776ce8517a06d24e73f4334186a88997affb9df56",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Builds partial orders with three layers and counts them for fixed layers.",
+    "formal_envelope": "Finite sets split into a bottom, a middle and a top layer.",
+    "proof_engine": "Chooses the relations next to the middle freely; everything at the bottom lies below everything at the top."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ThreeLayer.layerRel_irrefl"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "KleitmanRothschild1975",
+      "KleitmanRothschild1970",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KleitmanRothschild1975",
+        "ref": "Asymptotic enumeration of partial orders on a finite set",
+        "role": "The count of partial orders"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ThreeLayerOrders",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The building block of the count by Kleitman and Rothschild.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite sets split into a bottom, a middle and a top layer.",
+      "where_idealization_breaks": [
+        "Fixed layers only."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Different layers can give the same order, unless each middle point has neighbours on both sides.",
+    "key_equation_ascii": "2^(|B| (|A| + |C|)) orders",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjoint layers",
+      "formal_binder": "(hAB : Disjoint A B)",
+      "what_breaks_if_dropped": "If layers overlap a point would lie below itself.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ThreeLayer.two_pow_half_mul_half_le_card_partialOrder",
+    "informal_claim": "The number of partial orders on n points is at least 2 to the power of floor(n/2) times ceil(n/2).",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Check a count with the smallest nontrivial case: here 16 orders on 4 points.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here: the other files of the family use it."
+}

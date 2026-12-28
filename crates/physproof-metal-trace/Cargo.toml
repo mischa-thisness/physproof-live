@@ -3,7 +3,7 @@ name = "physproof-metal-trace"
 version = "0.2.0"
 edition = "2024"
 license = "MIT"
-description = "Clean-room #![no_std] Rust Trace2FSM hypervisor MMIO/DMA classifier & Mealy automaton learner compiled to WebAssembly."
+description = "Clean-room #![no_std] Rust rules that check a scripted MMIO/DMA trace with a fixed state machine, compiled to WebAssembly."
 
 [lib]
 crate-type = ["cdylib", "rlib"]

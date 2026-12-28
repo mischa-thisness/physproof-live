@@ -30,14 +30,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Minsky1961",
+      "Godel1931",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Minsky1961",
-        "ref": "Ann. Math. 74 (1961)",
-        "role": "Arithmetic simulation of formal deduction and machine transitions"
+        "bib_key": "Godel1931",
+        "ref": "Monatsh. Math. Phys. 38 (1931)",
+        "role": "Proof checking and consistency as arithmetic; this version follows Guard (1963)"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",

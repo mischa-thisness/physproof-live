@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.LCQFTFreeScalar.RegionTimeSlice",
+  "fingerprints": {
+    "decl_sig_sha256": "af4c8007c753e63f449dde958d0d9767c7c4e18957110bd3d2c9b5caa15447b2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that a short time interval fixes the theory, for any wave operator on a flat 1+1D region.",
+    "formal_envelope": "Systems of Green operators that contain all smooth functions.",
+    "proof_engine": "Cuts a solution off smoothly between two Cauchy surfaces."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "The Generally Covariant Locality Principle",
+        "role": "The axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RegionTimeSlice",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "One proof for several fields.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Systems of Green operators that contain all smooth functions.",
+      "where_idealization_breaks": [
+        "Regions of the plane."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "It needs `HasAllSmooth`, so that cut-off functions are available.",
+    "key_equation_ascii": "f = P(chi u) + f' near the surface",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All smooth functions",
+      "formal_binder": "(hall : HasAllSmooth GV)",
+      "what_breaks_if_dropped": "Without cut-off functions the solution can't be moved into the smaller region.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.FreeScalar.Minkowski2.regionSystem_timeSlice",
+    "informal_claim": "If the image contains a Cauchy surface, the map of field algebras is surjective.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Prove a property from supports alone, then it holds for every operator.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here."
+}

@@ -9,11 +9,12 @@ const FLAG_GUARDED = 64, FLAG_ND = 128, FLAG_PILLAR = 256, FLAG_SCOPED = 512, FL
 
 const decoder = new TextDecoder('utf-8');
 
+// The same steps as fmtAge in app.js: both kinds of rows stand in one table.
 function fmtAge(days) {
   if (days <= 0) return '0d';
-  if (days < 60) return `${days}d`;
+  if (days < 30) return `${days}d`;
   if (days < 365) return `${Math.floor(days / 30)}mo`;
-  return `${(days / 365).toFixed(1)}y`;
+  return `${Math.floor(days / 365)}y`;
 }
 
 function fmtCompactNum(n) {
@@ -22,8 +23,9 @@ function fmtCompactNum(n) {
   return String(n);
 }
 
+// Must understand `is:`, `scope:` and `depth:` like parse_and_search_v4 in crates/physproof-wasm: the hits of both are merged.
 function parseQuery(raw) {
-  let req = 0, forb = 0, liveOnly = false, minDepth = 0, minLoc = 0, minThm = 0;
+  let req = 0, forb = 0, liveOnly = false, minDepth = 0, maxDepth = 255, minLoc = 0, minThm = 0;
   const terms = [];
   for (const tok of String(raw || '').trim().split(/\s+/)) {
     if (!tok) continue;
@@ -33,18 +35,25 @@ function parseQuery(raw) {
     if (body.startsWith('is:')) {
       const k = body.slice(3);
       const map = {
-        pure: FLAG_PURE, tp: FLAG_TRANS_PURE, transpure: FLAG_TRANS_PURE,
+        pure: FLAG_TRANS_PURE, 'trans-pure': FLAG_TRANS_PURE, local: FLAG_PURE, 'local-pure': FLAG_PURE, tp: FLAG_TRANS_PURE, transpure: FLAG_TRANS_PURE,
         tainted: FLAG_TRANS_TAINT, sorry: FLAG_SORRY, axiom: FLAG_AXIOM,
         vendor: FLAG_VENDOR, guarded: FLAG_GUARDED, guard: FLAG_GUARDED,
-        nd: FLAG_ND, native_decide: FLAG_ND, pillar: FLAG_PILLAR,
-        scoped: FLAG_SCOPED, gap: FLAG_PERM_GAP, unsafe: FLAG_UNSAFE,
+        nd: FLAG_ND, native_decide: FLAG_ND, pillar: FLAG_PILLAR, tag: FLAG_PILLAR,
+        scoped: FLAG_SCOPED, scope: FLAG_SCOPED, gap: FLAG_PERM_GAP, perm: FLAG_PERM_GAP, unsafe: FLAG_UNSAFE,
       };
-      if (k === 'live') { if (!neg) liveOnly = true; continue; }
+      if (k === 'live' || k === 'built' || k === 'colab') { if (!neg) liveOnly = true; continue; }
       const bit = map[k];
       if (bit) { if (neg) forb |= bit; else req |= bit; continue; }
-    } else if (body.startsWith('depth:>')) {
-      const v = parseInt(body.slice(7), 10);
-      if (Number.isFinite(v)) { minDepth = v; continue; }
+    } else if (/^depth:(?:[<>]|\d+$)/.test(low)) {
+      const [, op, num] = /^depth:([<>]=?)?(.*)$/.exec(low);
+      const v = /^\d+$/.test(num) ? Number(num) : -1;
+      if (v < 0) continue;
+      if (op === '>=') minDepth = Math.max(minDepth, v);
+      else if (op === '>') minDepth = Math.max(minDepth, v + 1);
+      else if (op === '<=') maxDepth = Math.min(maxDepth, v);
+      else if (op === '<') maxDepth = Math.min(maxDepth, Math.max(0, v - 1));
+      else { minDepth = v; maxDepth = v; }
+      continue;
     } else if (body.startsWith('loc:>')) {
       const v = parseInt(body.slice(5), 10);
       if (Number.isFinite(v)) { minLoc = v; continue; }
@@ -58,7 +67,7 @@ function parseQuery(raw) {
     }
     terms.push(low);
   }
-  return { req, forb, liveOnly, minDepth, minLoc, minThm, terms };
+  return { req, forb, liveOnly, minDepth, maxDepth, minLoc, minThm, terms };
 }
 
 function vendorSourceInfo(modPath, areaName, sha) {
@@ -83,7 +92,9 @@ function vendorSourceInfo(modPath, areaName, sha) {
       ? `vendor/openai-math/${rel}`
       : modPath.startsWith('EllipticPdes.')
         ? `vendor/elliptic-pde/${rel}`
-        : rel;
+        : /^vendor\/(?:os-reconstruction|gaussian-field)$/.test(areaName)
+          ? `${areaName}/${rel}`
+          : rel;
   return {
     repo: 'physproof',
     relPath,
@@ -363,7 +374,8 @@ export async function loadVendorIndex({ assetUrl, getHeadSha }) {
         if (allowedIds && !allowedIds.has(aid)) continue;
         const fl = dv.getUint16(r + 18, true);
         if ((fl & req) !== req || (fl & forb) !== 0) continue;
-        if (pq.minDepth && dv.getUint8(r + 29) <= pq.minDepth) continue;
+        const depth = dv.getUint8(r + 29);
+        if (depth < pq.minDepth || depth > pq.maxDepth) continue;
         if (pq.minLoc && dv.getUint32(r + 8, true) <= pq.minLoc) continue;
         if (pq.minThm && dv.getUint16(r + 16, true) <= pq.minThm) continue;
         if (pq.terms.length && !matchesVendorTerms(searchStrs[i], pq.terms, fuzzy)) continue;

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.ReggeCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "1f91a6625113980d398973b2983f18334371a8b77833ff87b0516425bbecd8be",
+    "decl_sig_sha256": "44ee3220da0c49fb25ae0f8c02d117c9c91f547fe79d9369a9b23cef8efd553a",
     "axiom_closure_sha256": "4d039015ee25627a4dfe119d367bbba31960d6b0de3a129e338c2a11fcd16aa3",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 0 sorrys and 2 custom placeholder axioms (CheegerMullerSchraderHolds.placeholder and ReggeParallelsWilsonHolds.placeholder) asserting parameterless opaque Props (scope=none)."
+    "audit_notes": "No sorry. One project axiom without content remains, for the theorem of Cheeger, Müller and Schrader. The one that compared with Wilson's action was withdrawn; see `ReggeHolonomyAction`."
   },
   "literature": {
     "bib_keys": [
@@ -134,5 +134,5 @@
       }
     ]
   },
-  "open_next_step": "Couple dihedral angles to Cayley-Menger cofactor inner products of edge lengths and prove."
+  "open_next_step": "Compute the angles from the edge lengths in every dimension."
 }

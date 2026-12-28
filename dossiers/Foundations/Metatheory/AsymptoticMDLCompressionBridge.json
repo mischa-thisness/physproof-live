@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Metatheory.AsymptoticMDLCompressionBridge.no_computable_prefix_optimal_finder"
     ],
-    "audit_notes": "All four statements here are fully proved. Three statements in the neighbouring module are still open."
+    "audit_notes": "All four statements here are fully proved, but the last clause of the headline only looks up a label in our own table and says nothing about compression. Three statements in the neighbouring module are still open."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates idealized asymptotic MDL compiler existence from uncomputable prefix-optimal finders without modifying upstream sorrys.",
+    "hypothesis_delta": "The paper's Transformer with weights is replaced by abstract layers. Each layer is defined to run a program interpreter with one more unit of fuel. The inputs form a finite set.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this pair of statements.",
@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "A shortest program that prints your data always exists, and nobody can ever write a program that finds it for every input. The page also proves that a best summary exists when its length is a program plus the cost of the errors the program makes. That no program can find this second kind of summary is not proved here.",
     "paper_vs_kernel_trap": "Existence is easy: among all programs that print the data, one is shortest. `no_computable_finder_up_to_additive_bits` is the hard half. It does not forbid good compressors; it forbids a perfect one with a guarantee.",
-    "key_equation_ascii": "(Exists compiler achieving K_TR) /\\ (Not Exists computable c-optimal K finder)",
+    "key_equation_ascii": "(for large R_t, R_s: Exists program e, len(e) + loss(e, D) = C_twoPart_T(D)) /\\ (for each k: Not Exists computable g with len(g x) <= len(Kc x) + k for all x)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",

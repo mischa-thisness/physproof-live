@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.TwoDimensionalSpinfoamPartition",
+  "fingerprints": {
+    "decl_sig_sha256": "2aa2ab85478fe31a83206131b8130d8e5a173bff4232db72ba8ba67b346fe400",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "On a closed surface of genus g >= 2 the state sum of SU(2) BF theory is the Riemann zeta function at 2g - 2.",
+    "formal_envelope": "Finite connected combinatorial maps; the weights are those of BF theory.",
+    "proof_engine": "Shows that all faces carry the same label; the sum is over one number n."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.TwoDimensionalSpinfoam.sphere_not_summable",
+      "PhysProof.Pregeometry.TwoDimensionalSpinfoam.torus_not_summable"
+    ],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten1991TwoDimensional",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten1991TwoDimensional",
+        "ref": "On quantum gauge theories in two dimensions",
+        "role": "The formula"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "TwoDimensionalSpinfoamPartition",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A classic two-dimensional result, for the given weights.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite connected combinatorial maps; the weights are those of BF theory.",
+      "where_idealization_breaks": [
+        "No four-dimensional gravity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cover a pretzel-shaped surface with a net and add up a weight for every labelling. However fine the net is, the answer is the same: a value of the famous zeta function.",
+    "paper_vs_kernel_trap": "For a sphere or a torus the sum diverges. Lean then returns 0, which means nothing.",
+    "key_equation_ascii": "Z = sum_n n^(2-2g) = zeta(2g-2)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Genus at least 2",
+      "formal_binder": "(hg : 2 ≤ g)",
+      "what_breaks_if_dropped": "For genus 0 and 1 the sum diverges.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.TwoDimensionalSpinfoam.CellularSurface.partitionFunction_eq_riemannZeta_genus",
+    "informal_claim": "If the Euler characteristic is 2 - 2g with g >= 2, the state sum equals zeta(2g - 2).",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Check convergence in Lean before reading the value of an infinite sum.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat surfaces with boundary."
+}

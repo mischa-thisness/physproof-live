@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "232e7a7203a5a4a34ecaaa6d3bb8a1fa27bd393d6cc713cdcf5d8897158ba822",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
+    "empirical_links_sha256": "216fb3e814dadc7a672481d7ecc1b8eb571a60801d182d023d0b4cc4eb3d9684"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Uses the greatest common divisor of the levels."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],

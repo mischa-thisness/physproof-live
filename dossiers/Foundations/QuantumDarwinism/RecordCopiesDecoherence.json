@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.RecordCopiesDecoherence",
+  "fingerprints": {
+    "decl_sig_sha256": "e9bb37fa40806ba77251ec90347d657d449e56851e6b915636ab2f74a678af73",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The more independent copies of a fact the surroundings hold, the less quantum superposition is left.",
+    "formal_envelope": "A finite system and environment; N records, independent once the fact is given.",
+    "proof_engine": "Multiplies the overlaps of the record distributions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.RecordCopiesDecoherence.independent_copies_attain",
+      "PhysProof.QuantumDarwinism.RecordCopiesDecoherence.repeated_copies_do_not_add"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "ZwolakRiedelZurek2014",
+      "Zurek2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ZwolakRiedelZurek2014",
+        "ref": "Amplification, Redundancy, and Quantum Chernoff Information",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RecordCopiesDecoherence",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A bound for any number of copies, with a case that reaches it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A finite system and environment; N records, independent once the fact is given.",
+      "where_idealization_breaks": [
+        "That real surroundings make independent records is not shown."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Copies that depend on each other may add nothing, see `repeated_copies_do_not_add`.",
+    "key_equation_ascii": "|rho_ij| <= sqrt(p_i p_j) (2 sqrt(eps(1-eps)))^N",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Independent records",
+      "formal_binder": "(hq : IndependentRecords ρ Λ i q)",
+      "what_breaks_if_dropped": "Repeating one noisy record N times gives only the bound for a single one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumDarwinism.RecordCopiesDecoherence.norm_reduced_le_of_independent_records",
+    "informal_claim": "N independent records, each wrong with probability at most eps, bound the coherence by sqrt(p_i p_j) (2 sqrt(eps(1-eps)))^N.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Ask what happens when the independence fails.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive independent records from a model of scattered light."
+}

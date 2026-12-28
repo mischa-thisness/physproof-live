@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.LatticeFreeFieldEuclideanLimitRiemann",
+  "fingerprints": {
+    "decl_sig_sha256": "723c202434633121732b8eb9a9c7783b9ff32e78bf09a6109efb2b28d85cc43c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Sums over a fine cubic lattice, times the volume of a cell, tend to the integral.",
+    "formal_envelope": "Continuous functions with a decaying bound, any finite dimension.",
+    "proof_engine": "Turns the sum into the integral of a step function."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "LatticeFreeFieldEuclideanLimitRiemann",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "LatticeFreeFieldEuclideanLimitRiemann",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A standard fact, for infinite sums.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous functions with a decaying bound, any finite dimension.",
+      "where_idealization_breaks": [
+        "No speed of convergence."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The decay bound is needed because the sum runs over infinitely many points.",
+    "key_equation_ascii": "a^d sum h(a n) -> int h",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Decay at infinity",
+      "formal_binder": "hC",
+      "what_breaks_if_dropped": "Without it the sum may diverge although the integral exists.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LatticeFreeField.riemannSum_tendsto",
+    "informal_claim": "The lattice sum of a decaying continuous function times a^d tends to its integral.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "For infinite sums ask for a bound that doesn't depend on the spacing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here."
+}

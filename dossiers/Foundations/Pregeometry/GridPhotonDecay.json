@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.GridPhotonDecay",
+  "fingerprints": {
+    "decl_sig_sha256": "f8016088ed7c26071b962561bc8f3f07ec56f15966ae6ac4f9ceaf15ed7a789b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If fast light gained a little extra energy, it could decay into an electron and a positron. This gives the threshold.",
+    "formal_envelope": "Energies shifted in proportion to momentum squared; the products fly along the same line.",
+    "proof_engine": "Compares energies with a bound on the square root."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.not_collinearDecayOpen_zero"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisioDArianoPerinotti2016",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisioDArianoPerinotti2016",
+        "ref": "Quantum cellular automaton theory of light",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridPhotonDecay",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The energy condition for given shifts of light, electron and positron.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Energies shifted in proportion to momentum squared; the products fly along the same line.",
+      "where_idealization_breaks": [
+        "No decay rate and no sideways momentum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Only the energy balance is proved. That a decay happens needs a rate.",
+    "key_equation_ascii": "m^2/(2x(1-x)) < (a - e x^2 - e'(1-x)^2) k^3",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Momentum above zero",
+      "formal_binder": "(hk : 0 < k)",
+      "what_breaks_if_dropped": "Light at rest has no energy to give away.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.collinearDecayOpen_of_threshold",
+    "informal_claim": "With such shifts, a photon has energy to spare for an electron pair along its line once k^3 passes a threshold.",
+    "key_tactic_idioms": [
+      "linarith",
+      "norm_num",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Say which part of a process the theorem covers.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a decay rate for a concrete model."
+}

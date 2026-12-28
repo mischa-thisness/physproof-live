@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "adadd9c622374826bd005e70768cb3eb6ff21635c39f815edcd65e54ada71704",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
-    "empirical_links_sha256": "1acd7b7317e26e0e42c19bbe21f1f85fe1d60134c38dfc8d2ca0770fcc422a44"
+    "empirical_links_sha256": "a6187d476020713ae10371899dbac03a48fd7bf1f052e036133e659dc632f2c0"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -132,7 +132,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
-    "informal_claim": "The downward-rounded wealth never exceeds the true wealth of the bet.",
+    "informal_claim": "On the 245 published rounds, a bet that no local model can win on average multiplies its stake by at least 5.23, so p <= 0.191.",
     "key_tactic_idioms": [
       "rw",
       "have"

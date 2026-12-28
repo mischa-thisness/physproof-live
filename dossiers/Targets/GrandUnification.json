@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GrandUnification",
   "fingerprints": {
-    "decl_sig_sha256": "46642d9038723d202b89ffb0ba2261d1d4e6893b096ef3464b3925b740532758",
+    "decl_sig_sha256": "28015f6e7b5abe857d291000c8a410dcd1ede64a0d264d18256f93dc21c8417d",
     "axiom_closure_sha256": "eb4abdf8113675fc4ffb7e853529c14ee19113e6c27ce78fc91ef207570c7644",
     "empirical_links_sha256": "a8abf40035fd579a30858174d947e879e86129eeb69e344a236c81503d63c687"
   },
@@ -13,15 +13,15 @@
   },
   "summary": {
     "plain_thesis": "Packages Spin(10) anomaly cancellation, the Georgi-Glashow embedding, a finite-dimensional form of Casini's entropy bound, and a bootstrap theorem (PP-0014) whose Yang-Mills mass gap is assumed, not proved.",
-    "formal_envelope": "Establishes suEquiv, suHomeomorph, and concrete SU(5), Pati-Salam, and Spin(10) embeddings.",
-    "proof_engine": "Combines pure-kernel anomaly, embedding, and finite-dimensional relative-entropy proofs; the mass gap rests on the Yang-Mills and reconstruction axioms."
+    "formal_envelope": "Builds suEquiv and suHomeomorph. Uses imported maps: SU(5) embeds in Spin(10), while the Pati-Salam group maps to Spin(10) with a two-element kernel.",
+    "proof_engine": "Combines pure-kernel anomaly, embedding, and finite-dimensional relative-entropy proofs; the mass gap rests on the Yang-Mills axiom."
   },
   "epistemic_audit": {
     "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "BekensteinVerificationBoundHolds.placeholder retired via casini_bekenstein_from_relative_entropy with the condition 0 < R on the radius parameter; grand_unified_bootstrap is placeholder-free."
+    "audit_notes": "`BekensteinVerificationBoundHolds.placeholder` is a proved theorem, despite its name, for finite-dimensional states and any positive number R. The mass gap clause rests on the Yang-Mills axiom."
   },
   "literature": {
     "bib_keys": [
@@ -48,7 +48,7 @@
         }
       ]
     },
-    "hypothesis_delta": "Transfers SU(n) simplicity to Mathlib.",
+    "hypothesis_delta": "Transfers simplicity to Mathlib's SU(n).",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Matrix groups.",
@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "The Standard Model gauge group, after dividing by Z_6, embeds into SU(5) and Spin(10), suHomeomorph links SU(n) realizations, and an entropy bound relative to finite-dimensional thermal states replaces the Bekenstein placeholder.",
-    "paper_vs_kernel_trap": "The fourth clause of grand_unified_bootstrap_unconditional only asks for some numbers with S <= A/(4G), which S = A = 0 already satisfies. Its mass-gap clause rests on the Yang-Mills and reconstruction axioms. The first assumes an open problem.",
+    "paper_vs_kernel_trap": "The fourth clause of grand_unified_bootstrap_unconditional bounds the entropy of finite-dimensional states. R is only a positive number there: no radius, area or gravity. Its mass-gap clause rests on the Yang-Mills axiom, which assumes an open problem.",
     "key_equation_ascii": "SM/Z_6 -> SU(5) -> Spin(10); 0 < 2 pi R",
     "glossary_anchors": [
       "headline-scope-ledger"
@@ -110,8 +110,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.grand_unified_proof_su5_unconditional",
-    "informal_claim": "SM/Z_6 embeds in SU(5), anomalies cancel, and two axioms give the gap.",
+    "headline_decl": "PhysProof.su5_embedding_anomaly_stabilizer_with_mass_gap_axiom",
+    "informal_claim": "SM/Z_6 embeds in SU(5), anomalies cancel, and an axiom gives the gap.",
     "key_tactic_idioms": [
       "refine"
     ],
@@ -119,5 +119,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Retire remaining YM bootstrap axioms."
+  "open_next_step": "Remove the Yang-Mills axiom."
 }

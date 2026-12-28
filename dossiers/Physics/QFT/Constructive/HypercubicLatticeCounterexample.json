@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.HypercubicLatticeCounterexample",
+  "fingerprints": {
+    "decl_sig_sha256": "350e86dcf6e4fc18c8466b86c9e700bce6c2f6a6b201311c28d24477b17f0401",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Lattice functions can have the symmetry of the cube at every spacing and still a limit that isn't symmetric under rotations.",
+    "formal_envelope": "Functions of two lattice points, uniformly bounded, spacing to zero.",
+    "proof_engine": "Puts weight only on pairs of points that lie along an axis."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "HypercubicLatticeCounterexample",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HypercubicLatticeCounterexample",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Shows that rotation symmetry isn't automatic.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Functions of two lattice points, uniformly bounded, spacing to zero.",
+      "where_idealization_breaks": [
+        "These functions aren't positive, so no real lattice field has them as correlations."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The example is about bounded invariant functions only, not about field theories.",
+    "key_equation_ascii": "limit invariant under cube, not under O(d)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positivity isn't asked",
+      "formal_binder": "axisLatticeFunctional",
+      "what_breaks_if_dropped": "A positive example is in `HypercubicPositiveCounterexample`. Reflection positivity holds for neither.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Constructive.LatticeContinuum.invariant_lattice_function_limit_not_euclidean",
+    "informal_claim": "Some invariant, uniformly bounded lattice functions converge to a functional that isn't Euclidean invariant.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Look for a counterexample before you assume that a symmetry comes for free.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find an example that is reflection positive, or prove that none exists."
+}

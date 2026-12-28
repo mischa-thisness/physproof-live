@@ -31,12 +31,13 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "ReedSimon1980",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII & Ch. X, Essential self-adjointness",
+        "ref": "Vol. I, Ch. VIII & Vol. II, Ch. X, Essential self-adjointness",
         "role": "Closability, cl(T) = T*, and stability under bounded perturbations"
       },
       "direct_formalized_source": {

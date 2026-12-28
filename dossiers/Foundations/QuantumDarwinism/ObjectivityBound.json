@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
   "fingerprints": {
-    "decl_sig_sha256": "d4a4ef2c746f680f4ed0df57386d504b26bcc5b1d171e227784fd6792c045941",
+    "decl_sig_sha256": "0203c2fe24dbdfd4008afc101e4ae77762c615f622c109d33e7c3a9869775fc3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "232e6fd9d67b10cc2fd8ddbaba7d8f85ce34afba5775cc8ddb1b8921623728f9"
   },
@@ -28,7 +28,8 @@
   "literature": {
     "bib_keys": [
       "Bekenstein1981",
-      "Chen2019"
+      "Chen2019",
+      "Zurek2009"
     ],
     "lineage": {
       "origin": {
@@ -37,7 +38,7 @@
         "role": "Establishes universal regional entropy upper bound."
       },
       "direct_formalized_source": {
-        "bib_key": "Bekenstein1981",
+        "bib_key": "Zurek2009",
         "ref": "Nat. Phys. 5, 181-188 (2009)",
         "role": "Defines redundancy R_delta from minimum sufficient environment fractions f_delta."
       },

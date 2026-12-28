@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpectralDimensionModifiedDispersion",
+  "fingerprints": {
+    "decl_sig_sha256": "21586285f850d8e71e57c5afed487dea17ce37f1d20a00ff01270984f2be9d99",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If one adds a sixth power of momentum to the energy law, a diffusing particle sees 4 dimensions at large scales and 2 at small ones.",
+    "formal_envelope": "Flat space with the energy law w^2 + p^2 + c p^6, c > 0, put in by hand.",
+    "proof_engine": "Rescales the integral and takes both limits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Horava2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Horava2009",
+        "ref": "Spectral Dimension of the Universe in Quantum Gravity at a Lifshitz Point",
+        "role": "The dispersion relation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpectralDimensionModifiedDispersion",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A toy model: the law is an assumption.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat space with the energy law w^2 + p^2 + c p^6, c > 0, put in by hand.",
+      "where_idealization_breaks": [
+        "That gravity has this law isn't shown."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Drop ink in water: how fast it thins out tells the dimension of the space. With a modified energy law the ink behaves as in two dimensions on tiny scales and as in four on large ones.",
+    "paper_vs_kernel_trap": "The spacetime stays flat and four-dimensional. Only the behaviour of diffusion changes.",
+    "key_equation_ascii": "d_s = 4 (large) -> 2 (small)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The added term",
+      "formal_binder": "(hc : 0 < c)",
+      "what_breaks_if_dropped": "With c = 0 the dimension is 4 at all scales.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ModifiedDispersion.four_to_two_reduction_cubic_anisotropic_dispersion",
+    "informal_claim": "For this energy law in 3+1 dimensions the spectral dimension tends to 4 at large and to 2 at small scales.",
+    "key_tactic_idioms": [
+      "rw",
+      "omega",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "If a result follows from an assumed law, say so in the first sentence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the law from a theory instead of assuming it."
+}

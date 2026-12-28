@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Four step-by-step methods for simulating motion keep areas in phase space exactly: symplectic Euler, Stormer-Verlet, Yoshida's fourth-order method and the implicit midpoint rule.",
-    "formal_envelope": "The headline treats Stormer-Verlet for energies of the form T(p) + V(q) with two continuous derivatives.",
-    "proof_engine": "Each step is a chain of simple shears, and every shear keeps areas."
+    "formal_envelope": "The headline treats Stormer-Verlet for energies of the form T(p) + V(q) with two continuous derivatives. The midpoint rule is covered wherever its step exists and is differentiable.",
+    "proof_engine": "The first three are chains of simple shears, and every shear keeps areas. The midpoint rule has its own algebraic proof."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",

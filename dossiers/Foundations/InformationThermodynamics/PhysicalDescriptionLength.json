@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "f47dda6a82461c7e1c170cf75b2ba6ad2300bf47e0db35874aa45f001312427c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Run a computer fast and it wastes energy pushing charge around. Run it slowly and it wastes energy staying awake. This finds the cheapest speed in between, and links it to how well data can be compressed.",
+    "plain_thesis": "Run a computer fast and it wastes energy pushing charge around. Run it slowly and it wastes energy staying awake. For a simple formula of this cost, the page finds the cheapest speed in between. It also shows that a best balance exists between this cost and any nonnegative measure of size.",
     "formal_envelope": "Proved for a model with three kinds of heat: erasing, moving and holding.",
     "proof_engine": "Uses that a sum a/t + b t is smallest where both parts are equal."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Fully proved for the model. Its parameters are not measured."
+    "audit_notes": "Fully proved for the model. The heat is a formula written down by hand, not derived from a process, and its parameters are not measured."
   },
   "literature": {
     "bib_keys": [
@@ -45,7 +45,7 @@
     },
     "hypothesis_delta": "A smooth cost for moving charge in finite time, taken from the theory of optimal transport.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Mathlib supplies the general background, not this model of computing heat.",
       "physlib_physlean": "No PhysLean formalization of this model of computing heat is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this model of computing heat is recorded here.",

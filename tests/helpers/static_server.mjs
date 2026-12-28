@@ -20,19 +20,21 @@ export const MIME = {
 
 /**
  * Serves `public/`. `live` maps the paths of files that change between releases, and requests such as `?log=builds`, to
- * their content (bytes or JSON), cached as on the site, or to null if they fail to load. `requests` lists what was asked
- * for, and by which file.
+ * their content (bytes or JSON), cached as on the site, or to null if they fail to load. An answer without `limit` and
+ * `offset` in its name is for every page. `hold` maps paths to promises that their answers wait for. `requests` lists what was asked for, and by which file.
  */
-export function startStaticServer(live = {}) {
+export function startStaticServer(live = {}, hold = {}) {
   let pending = 0;
   const requests = [];
-  const srv = http.createServer((req, res) => {
+  const srv = http.createServer(async (req, res) => {
     pending++;
     res.on('close', () => pending--);
     const u = new URL(req.url, 'http://127.0.0.1');
     requests.push({ pathname: u.pathname, search: u.search, by: req.headers.referer });
+    if (hold[u.pathname]) await hold[u.pathname];
     const [request] = u.search.match(/^\?(log|message)=[\w-]+/) ?? [];
-    let p = [u.search, request].find((name) => live[name] !== undefined) ?? u.pathname;
+    const anyPage = u.search.replace(/&(limit|offset)=\d+/g, '');
+    let p = [u.search, anyPage, request].find((name) => live[name] !== undefined) ?? u.pathname;
     if (request && p === u.pathname) {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(

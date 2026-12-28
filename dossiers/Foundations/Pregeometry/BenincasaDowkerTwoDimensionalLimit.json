@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerTwoDimensionalLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "d14b153525f1a0138221c52bca104b9e774b9a96050455fef216489b9996b9c9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The mean 2D causal-set action of a flat diamond is 1 - exp(-rho V) and tends to 1 as the density grows.",
+    "formal_envelope": "Poisson sprinklings of a flat 1+1D diamond.",
+    "proof_engine": "Computes the mean number of intervals of each size exactly."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "BuckDowkerJubbSurya2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "The Scalar Curvature of a Causal Set",
+        "role": "The layered operator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BenincasaDowkerTwoDimensionalLimit",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Reproduces the known boundary term. With another common normalisation the limit is 2.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Poisson sprinklings of a flat 1+1D diamond.",
+      "where_idealization_breaks": [
+        "Flat diamonds only, and only the mean."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Einstein's action adds up curvature. A causal set has only dots and order. In a flat diamond, counting gives on average exactly 1 minus a tiny correction, whatever the size.",
+    "paper_vs_kernel_trap": "The limit isn't zero although the diamond is flat: the value comes from the corners.",
+    "key_equation_ascii": "E[S] = 1 - exp(-rho V) -> 1",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Diamond shape",
+      "formal_binder": "bdAction2d_flat_diamond_continuum_limit",
+      "what_breaks_if_dropped": "Other regions have other corners, and the limit may differ.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.BenincasaDowkerTwoDimensionalLimit.bdAction2d_flat_diamond_continuum_limit",
+    "informal_claim": "The mean 2D causal-set action on a flat diamond tends to 1.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "A result that isn't zero in flat space needs an explanation: here the corners.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute the variance."
+}

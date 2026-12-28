@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Linter",
   "fingerprints": {
-    "decl_sig_sha256": "e90ccc1471cac358830c5c69dc52dd774dae40b8b2e06312a11a6a866325b8bd",
+    "decl_sig_sha256": "36eee26c392d9f1e9bed54772c61ad06349873cfd8d706cdd5aedcc1ed1adcfa",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7d0874c72b885a53550134e195151d91ac440e3a18bd32820a2a56465a132f51"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Ten root @[env_linter] checks and downward ratchets.",
+    "plain_thesis": "Eleven root linters and downward ratchets.",
     "formal_envelope": "Enforces zero-error linters, unusedPhysicsHyp/DataBinder, and ratchets.",
     "proof_engine": "Verified via Lean 4 kernel (have, intro)."
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "kernel_only audit (10 root linters + 2 ratchets, grade=none)."
+    "audit_notes": "kernel_only audit (11 root linters + 2 ratchets, grade=none)."
   },
   "literature": {
     "bib_keys": [
@@ -63,7 +63,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Sec. VIII.3, Prop. 1",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VIII.3, Prop. 1",
         "role": "Self-adjointness of maximal real multiplication operators on L2"
       },
       "direct_formalized_source": {

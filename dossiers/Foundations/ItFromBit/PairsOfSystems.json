@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.PairsOfSystems",
+  "fingerprints": {
+    "decl_sig_sha256": "d35f9a6f54641b1ea3c7c78b77ee4329ebc67ff315afb39386e4f9e63a2146bf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a pair is known completely from questions on its parts, a two-level system can have 1, 3, 7, ... questions, never 4.",
+    "formal_envelope": "One system for each number of levels, with pairs read by their parts.",
+    "proof_engine": "Counts independent questions with linear algebra."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.LevelTheory.no_four_ball"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hardy2001FiveAxioms",
+      "Masanes2011DerivationQM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hardy2001FiveAxioms",
+        "ref": "Quantum Theory From Five Reasonable Axioms",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PairsOfSystems",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives the count from states and questions instead of assuming it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One system for each number of levels, with pairs read by their parts.",
+      "where_idealization_breaks": [
+        "Reading by parts and one system per number of levels are assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "It leaves 7, 15 and more open. Three needs the motions of `PairMotions`.",
+    "key_equation_ascii": "k = 2^r - 1",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One system per number of levels",
+      "formal_binder": "(Θ : LevelTheory V)",
+      "what_breaks_if_dropped": "A single pair of balls says less: its parts then need not follow the powers.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.LevelTheory.ball_dimension",
+    "informal_claim": "With one system per number of levels and pairs read by parts, a ball at two levels has dimension 2^r - 1.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Derive a counting rule from the states it counts.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Weaken reading by parts."
+}

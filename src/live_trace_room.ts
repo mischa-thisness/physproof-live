@@ -272,9 +272,9 @@ const DUP_ROOT_RE =
 const TEXT_LEAN_EXPLICIT_RE =
   /(?:\[\d+\/\d+\]\s+)?(?:Built|Building|Ran|Compiling|Checking|Verified)\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
 const TEXT_LEAN_PATH_RE =
-  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
+  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
 const BUILT_MOD_DUR_RE =
-  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
+  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
 
 export function normalizeLeanModuleName(name: string): string {
   if (typeof name !== 'string') return '';
@@ -323,6 +323,8 @@ export interface LiveEventsPage {
   events: StoredTraceEvent[];
   filtered?: boolean;
   scanned_window?: number;
+  /** The time of the oldest line that was looked at, so that a reader knows how far back it has come. */
+  scanned_from_ts?: number;
   dispatch_backfilling?: boolean;
 }
 
@@ -370,7 +372,10 @@ const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
 const SCHEMA_VER = '4';
 const BUILD_STALE_MS = 10 * 60 * 1000;
 const MAX_RUN_SUMMARIES = 50;
+const MAX_RUNS_PER_PAGE = 200; // on request, in /?log=builds. The messages of a room have at most MAX_RUN_SUMMARIES.
 const MAX_INGEST_ROWS = 100;
+// SQLite in a Durable Object refuses a value over 2 MB, so a longer manifest is stored in parts (its JSON is ASCII only).
+const MANIFEST_PART_CHARS = 1_500_000;
 const ZERO_SHA256 = '0'.repeat(64);
 
 async function sha256ChainHex(prevHex: string, payload: Uint8Array): Promise<string> {
@@ -650,12 +655,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
           )
           .toArray()[0];
         if (extraMeta && extraMeta.archived_up_to_seq === 0) {
-          const mRow = this.ctx.storage.sql
-            .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
-            .toArray()[0];
-          if (mRow) {
+          const manifestText = this.readManifestJson();
+          if (manifestText) {
             try {
-              const parsedManifest = JSON.parse(mRow.v) as ArchiveManifest;
+              const parsedManifest = JSON.parse(manifestText) as ArchiveManifest;
               if (parsedManifest.archived_up_to_seq > 0) {
                 this.ctx.storage.sql.exec(
                   'UPDATE session_meta SET archived_up_to_seq = ? WHERE id = 1',
@@ -723,7 +726,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     });
   }
 
-  private readEventRows(query: string, ...bindings: number[]): StoredTraceEvent[] {
+  private readEventRows(query: string, ...bindings: (number | string)[]): StoredTraceEvent[] {
     return toStoredEvents(this.ctx.storage.sql.exec<EventRow>(query, ...bindings).toArray());
   }
 
@@ -1006,6 +1009,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
       ? Math.floor(opts.since_ts)
       : 0;
     const hasFilter = Boolean(kindFilter || modPrefix || qFilter || sinceTs > 0);
+    // An empty forward page hands the caller's own cursor back, so that polling with it goes on from there.
+    const emptyNextAfter =
+      !(typeof opts.before_seq === 'number' && opts.before_seq > 0) && typeof opts.after_seq === 'number' && opts.after_seq > 0
+        ? Math.floor(opts.after_seq)
+        : 0;
 
     if (kindFilter === 'dispatch') {
       let idxState = this.ensureDispatchIndexState();
@@ -1058,9 +1066,12 @@ export class LiveTraceRoom extends DurableObject<Env> {
             : (hasMoreIndexed || !idxState.done),
           has_more_after: isForward
             ? hasMoreIndexed
-            : (lastInPage > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq),
+            : lastInPage > 0 &&
+              this.ctx.storage.sql
+                .exec<{ seq: number }>('SELECT seq FROM dispatch_events WHERE seq > ? LIMIT 1', lastInPage)
+                .toArray().length > 0,
           next_before_seq: firstInPage || (!idxState.done ? idxState.cursor : 0),
-          next_after_seq: lastInPage,
+          next_after_seq: lastInPage || emptyNextAfter,
           events,
           filtered: true,
           ...(idxState.done ? {} : { dispatch_backfilling: true }),
@@ -1089,7 +1100,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         has_more_before: !isForward && (matched.length > lim || moreInWindow || !idxState.done),
         has_more_after: isForward && (matched.length > lim || moreInWindow),
         next_before_seq: (!isForward && matched.length > lim ? firstInPage : winFirst) || (!idxState.done ? idxState.cursor : 0),
-        next_after_seq: isForward && matched.length > lim ? lastInPage : winLast,
+        next_after_seq: (isForward && matched.length > lim ? lastInPage : winLast) || emptyNextAfter,
         events,
         filtered: true,
         scanned_window: rawRows.length,
@@ -1127,8 +1138,42 @@ export class LiveTraceRoom extends DurableObject<Env> {
         has_more_before: events.length > 0 && bounds.first_seq > 0 && firstInPage > bounds.first_seq,
         has_more_after: events.length > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq,
         next_before_seq: firstInPage,
-        next_after_seq: lastInPage,
+        next_after_seq: lastInPage || emptyNextAfter,
         events,
+      };
+    }
+
+    // What agents did is a few lines among thousands from a build. SQLite skips the others, so the window can be wide.
+    const isBackward = !(typeof opts.after_seq === 'number' && opts.after_seq >= 0) || Boolean(opts.before_seq && opts.before_seq > 0);
+    if ((kindFilter === 'thinking' || kindFilter === 'tool') && isBackward && !modPrefix && !qFilter && !sinceTs) {
+      const AGENT_WINDOW = 50_000;
+      const first = bounds.first_seq || 1;
+      const end = Math.min(opts.before_seq && opts.before_seq > 0 ? Math.floor(opts.before_seq) : Infinity, (bounds.latest_seq || 0) + 1);
+      const start = Math.max(first, end - AGENT_WINDOW);
+      const rows = this.readEventRows(
+        'SELECT seq, ts, kind, module, model, text, run_id FROM (SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq >= ? AND seq < ? AND kind = ? ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+        start,
+        end,
+        kindFilter,
+        lim + 1
+      );
+      const isFull = rows.length > lim;
+      const events = rows.slice(-lim);
+      const from = isFull ? events[0].seq : start;
+      const lastSeq = events.length ? events[events.length - 1].seq : end - 1;
+      const oldest = this.ctx.storage.sql.exec<{ ts: number }>('SELECT ts FROM events WHERE seq >= ? ORDER BY seq ASC LIMIT 1', from).toArray()[0];
+      return {
+        first_seq: bounds.first_seq || 0,
+        latest_seq: bounds.latest_seq || 0,
+        total_events: bounds.total_events || 0,
+        has_more_before: from > first,
+        has_more_after: lastSeq > 0 && lastSeq < (bounds.latest_seq || 0),
+        next_before_seq: from,
+        next_after_seq: lastSeq,
+        events,
+        filtered: true,
+        scanned_window: Math.max(0, end - from),
+        scanned_from_ts: oldest?.ts || 0,
       };
     }
 
@@ -1186,7 +1231,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         (matched.length > lim && isForward) ||
         (windowLastSeq > 0 && bounds.latest_seq > 0 && nextAfterSeq < bounds.latest_seq),
       next_before_seq: nextBeforeSeq,
-      next_after_seq: nextAfterSeq,
+      next_after_seq: nextAfterSeq || emptyNextAfter,
       events,
       filtered: true,
       scanned_window: rawWindow.length,
@@ -1287,8 +1332,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
     };
   }
 
-  private readAllRunSummaries(limit = MAX_RUN_SUMMARIES, offset = 0): BuildRunSummary[] {
-    const safeLimit = Math.max(1, Math.min(MAX_RUN_SUMMARIES, Math.floor(limit) || MAX_RUN_SUMMARIES));
+  private readAllRunSummaries(limit = MAX_RUN_SUMMARIES, offset = 0, max = MAX_RUN_SUMMARIES): BuildRunSummary[] {
+    const safeLimit = Math.max(1, Math.min(max, Math.floor(limit) || MAX_RUN_SUMMARIES));
     const safeOffset = Math.max(0, Math.floor(offset) || 0);
     const rows = this.ctx.storage.sql
       .exec<BuildRunRow>(
@@ -1470,7 +1515,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     runs: BuildRunSummary[];
   }> {
     const safeOffset = Math.max(0, Math.floor(opts.offset || 0));
-    const runs = this.readAllRunSummaries(opts.limit, safeOffset);
+    const runs = this.readAllRunSummaries(opts.limit, safeOffset, MAX_RUNS_PER_PAGE);
     const metaRuns = this.ctx.storage.sql
       .exec<{ total_build_runs: number }>('SELECT total_build_runs FROM session_meta WHERE id = 1')
       .toArray()[0];
@@ -1720,14 +1765,33 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
   }
 
+  /** The stored archive manifest: the row 'manifest', and the rows 'manifest_part_…' that follow it when it is long. */
+  private readManifestJson(): string {
+    return this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest' OR k GLOB 'manifest_part_*' ORDER BY k")
+      .toArray()
+      .map((row) => row.v)
+      .join('');
+  }
+
+  private writeManifestJson(json: string): void {
+    this.ctx.storage.sql.exec("DELETE FROM archive_state WHERE k GLOB 'manifest_part_*'");
+    for (let i = 0; i === 0 || i * MANIFEST_PART_CHARS < json.length; i++) {
+      this.ctx.storage.sql.exec(
+        `INSERT INTO archive_state (k, v) VALUES (?, ?)
+         ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+        i === 0 ? 'manifest' : `manifest_part_${String(i).padStart(4, '0')}`,
+        json.slice(i * MANIFEST_PART_CHARS, (i + 1) * MANIFEST_PART_CHARS)
+      );
+    }
+  }
+
   private async runSyncArchiveToR2(
     roomName: string,
     forcePartial: boolean
   ): Promise<LiveArchiveSyncResult> {
     const safeRoom = roomName.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
-    const manifestRow = this.ctx.storage.sql
-      .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
-      .toArray()[0];
+    const manifestText = this.readManifestJson();
     let manifest: ArchiveManifest = {
       stream: `live:${safeRoom}`,
       updated_at: 0,
@@ -1735,8 +1799,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       archived_up_to_seq: 0,
       chunks: [],
     };
-    if (manifestRow) {
-      try { manifest = JSON.parse(manifestRow.v) as ArchiveManifest; } catch (_) {}
+    if (manifestText) {
+      try { manifest = JSON.parse(manifestText) as ArchiveManifest; } catch (_) {}
     }
 
     const latestSeq = this.readEventBounds().latest_seq;
@@ -1941,11 +2005,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
 
     if (written > 0 || rollupsWritten > 0 || forcePartial) {
       const manifestJson = JSON.stringify(manifest);
-      this.ctx.storage.sql.exec(
-        `INSERT INTO archive_state (k, v) VALUES ('manifest', ?)
-         ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
-        manifestJson
-      );
+      this.writeManifestJson(manifestJson);
       if (written > 0 || forcePartial) {
         this.ctx.storage.sql.exec(
           'UPDATE session_meta SET archived_up_to_seq = ? WHERE id = 1',
@@ -2052,12 +2112,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
     if (moreRuns || moreDispatches) await this.ctx.storage.setAlarm(Date.now() + 200);
     let room = this.pendingArchiveRoom;
     if (!room) {
-      const row = this.ctx.storage.sql
-        .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
-        .toArray()[0];
-      if (row) {
+      const manifestText = this.readManifestJson();
+      if (manifestText) {
         try {
-          const parsed = JSON.parse(row.v) as { stream?: string };
+          const parsed = JSON.parse(manifestText) as { stream?: string };
           if (parsed.stream && parsed.stream.startsWith('live:')) {
             room = parsed.stream.slice(5);
           }
@@ -2243,7 +2301,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
 
     const sessionId = batch.session_id || prev.session_id || 'live';
-    const active = typeof batch.active === 'boolean' ? (batch.active ? 1 : 0) : 1;
+    // Notes (`scripts/live_note.py`) tell of work elsewhere. They must not make this room look as if it were compiling.
+    const isNotes = Array.isArray(batch.events) && batch.events.length > 0 && batch.events.every((ev) => ev?.module?.startsWith?.('note:'));
+    const active = typeof batch.active === 'boolean' ? (batch.active ? 1 : 0) : isNotes ? Number(prev.active) : 1;
     const activeModule =
       typeof batch.active_module === 'string' ? batch.active_module : prev.active_module;
     const model = typeof batch.model === 'string' && batch.model ? batch.model : prev.model;
@@ -2345,7 +2405,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       activeModule,
       model,
       startedAt,
-      now,
+      isNotes ? prev.updated_at : now,
       nextFirstSeq,
       nextLatestSeq,
       nextTotalEvents
@@ -2381,7 +2441,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       active_module: activeModule,
       model,
       started_at: startedAt,
-      updated_at: now,
+      updated_at: isNotes ? prev.updated_at : now,
       first_seq: nextFirstSeq,
       latest_seq: nextLatestSeq,
       total_events: nextTotalEvents,

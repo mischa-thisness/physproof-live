@@ -38,19 +38,19 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "HeadlineScopeLedger",
-        "role": "Preserves the legacy unpinned stub paired with LatticeLimitStatementAudit and Rung-4 replacement"
+        "ref": "PhysProof",
+        "role": "Proves the decay bound for the limit from a uniform lattice gap and assumed convergence"
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Assumes convergence of norms, vacuum vectors and correlation functions. The limit need not be a semigroup, so there is no Hamiltonian.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Reduces directly to strict-weak real.",
+      "mathlib4": "Uses Mathlib inner product spaces, symmetric operators and filters.",
       "physlib_physlean": "none",
       "coq_rocq": "none",
       "isabelle_afp": "none",
-      "other_lean": "Audited by LatticeLimitStatementAudit and superseded."
+      "other_lean": "The removed statement is studied in LatticeLimitStatementAudit."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Elementary real-order implication over a > 0 for an abstract.",
+      "validity_envelope": "Symmetric transfer matrices with a common gap, as the spacing a goes to 0.",
       "where_idealization_breaks": [
-        "Unpinned existential witness fun _ => 1 ignores compact."
+        "Convergence of the correlation functions is assumed, not derived."
       ],
       "missing_omnibus_upgrade": null
     }

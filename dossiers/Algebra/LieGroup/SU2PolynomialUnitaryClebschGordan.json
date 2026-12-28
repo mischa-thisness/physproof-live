@@ -44,12 +44,12 @@
     },
     "hypothesis_delta": "Proves the existence of the unitary matrix; closed formulas for its entries are not derived.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general background, not Clebsch-Gordan matrices for all pairs of spins.",
       "physlib_physlean": "No PhysLean formalization of Clebsch-Gordan matrices for all pairs of spins is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of Clebsch-Gordan matrices for all pairs of spins is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of Clebsch-Gordan matrices for all pairs of spins is recorded here.",
-      "other_lean": "No other Lean formalization of Clebsch-Gordan matrices for all pairs of spins is recorded here."
+      "other_lean": "TauCeti proves an orthonormal coupled basis and its SU(2) transformation law for all pairs of spins, with Racah's closed formula."
     }
   },
   "empirical": {
@@ -107,7 +107,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "componentMatrix_equivariant",
+    "headline_decl": "PhysProof.SU2PolynomialUnitaryClebschGordan.unitaryEquiv_equivariant",
     "informal_claim": "Gives the exact change of basis that sorts two combined spins by total spin, for every pair of spins, and proves that it preserves probabilities.",
     "key_tactic_idioms": [
       "matrix extensionality ov",
@@ -117,7 +117,7 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive closed formulas for the entries.",
+  "open_next_step": "Compare the entries with TauCeti's closed formula, including the choice of phases.",
   "history": "Clebsch and Gordan found the decomposition for polynomials in the 1860s and 1870s, long before spin was known.",
   "further_reading": [
     {

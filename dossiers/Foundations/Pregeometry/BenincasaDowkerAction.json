@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
   "fingerprints": {
-    "decl_sig_sha256": "077d860744084b9b1bc8f729371bb3c7fbb60552c0e6886526b0e37ad6df0ce6",
+    "decl_sig_sha256": "f7c72ba67491a46ec7961f16e9f681c8df1d97060a3346c5b8881adab934b987",
     "axiom_closure_sha256": "a744bea1a3436b1fc93027940a77b80afbf4e1502dbf2096cb249d3d72cc4bf4",
     "empirical_links_sha256": "1978449169606f51e6d36d40d64c19898e527ae312f9b65117e6f5c9fb37fab2"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "The continuum limit rests on BDActionContinuumLimitHolds.placeholder, an axiom without content. The theorem bdAction_singleton is about the empty set, despite its name."
+    "audit_notes": "No sorry and no project axiom. The axiom about the continuum limit had no content and was withdrawn. The theorem bdAction_singleton is about the empty set, despite its name."
   },
   "literature": {
     "bib_keys": [
@@ -37,8 +37,8 @@
       },
       "direct_formalized_source": {
         "bib_key": "BenincasaDowker2010",
-        "ref": "Eq. (3)-(7)",
-        "role": "2D and d-dimensional discrete causal-set scalar curvature action coefficients"
+        "ref": "Eq. (13)",
+        "role": "Coefficients of the causal-set action in two dimensions; the paper also treats four"
       },
       "modern_refinements": []
     },
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "In causal-set gravity, an alternating count of small order intervals approximates the scalar curvature of a spacetime.",
-    "paper_vs_kernel_trap": "BDActionContinuumLimitHolds is an opaque proposition that has no link to benincasaDowkerAction. No limit is proved.",
+    "paper_vs_kernel_trap": "This file proves no limit. The flat cases are in `BenincasaDowkerTwoDimensionalLimit` and `BenincasaDowkerFourDimensionalExpectation`. Curved, higher-dimensional and non-diamond cases stay open, except for the 1+1D case in `ConformallyFlatHeadline`.",
     "key_equation_ascii": "S = N - 2 N_1 + 4 N_2 - 2 N_3  (d = 2, N_k: intervals with k - 1 inner elements)",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -128,5 +128,5 @@
       }
     ]
   },
-  "open_next_step": "Discharge BDActionContinuumLimitHolds.placeholder on 2D flat Minkowski diamonds using the PoissonSpatial."
+  "open_next_step": "Prove the curved limit in 3+1 dimensions."
 }

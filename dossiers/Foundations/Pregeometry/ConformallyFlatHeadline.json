@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ConformallyFlatHeadline",
+  "fingerprints": {
+    "decl_sig_sha256": "8d6d7c8d272f0b54be19a83711b7fae9d80eb3cfb895b0be6c3fd5d39eff82f5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "On a curved 1+1D diamond the mean of the causal-set wave operator tends to box phi - R phi / 2 at the future tip.",
+    "formal_envelope": "Metrics w (-dt^2 + dx^2) with smooth w > 0; smooth fields; Poisson sprinklings.",
+    "proof_engine": "Joins the Poisson mean, integration by parts and the limit on the light cone."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ConformallyFlatDiamond.expected_tipDAlembertian_one_tendsto_deSitter2d"
+    ],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "The Scalar Curvature of a Causal Set",
+        "role": "The layered operator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ConformallyFlatHeadline",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The 2D curved case of the formula of Benincasa and Dowker.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Metrics w (-dt^2 + dx^2) with smooth w > 0; smooth fields; Poisson sprinklings.",
+      "where_idealization_breaks": [
+        "Means only, and only one space dimension."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Scatter random events over a curved spacetime with one space dimension and count who precedes whom. On average the counts feel the curvature: a term with R appears although nobody put it there by hand.",
+    "paper_vs_kernel_trap": "The curvature term isn't an error: the operator gives it for a constant field too.",
+    "key_equation_ascii": "E[B phi](tip) -> box_g phi - R phi/2",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smooth positive factor",
+      "formal_binder": "(hw : ContDiff ℝ ∞ w)",
+      "what_breaks_if_dropped": "The curvature needs two derivatives of w. The theorem assumes w smooth.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ConformallyFlatDiamond.expected_tipDAlembertian_tendsto_conformallyFlat2d",
+    "informal_claim": "In a conformally flat 1+1D diamond the mean operator tends to box phi - R phi / 2 at the future tip.",
+    "key_tactic_idioms": [
+      "rw",
+      "linarith",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Test the curved formula on the constant field: only the curvature is left.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat 3+1 dimensions."
+}

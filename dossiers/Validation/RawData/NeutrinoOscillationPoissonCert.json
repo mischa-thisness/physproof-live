@@ -51,7 +51,7 @@
         }
       ]
     },
-    "hypothesis_delta": "Bounds the chance of the T2K excess exactly.",
+    "hypothesis_delta": "Checks a whole-number inequality that, on paper, bounds the chance of the T2K excess.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not neutrino event counts.",

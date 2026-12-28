@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.KernelReplay.AcrobotHybrid4DCert",
   "fingerprints": {
-    "decl_sig_sha256": "5c1ad75a1dba017356c8610dcb9aa7db3e2db8127eb7e9087a5df0bf32125a28",
+    "decl_sig_sha256": "ac48cc5bd04dd6aaa85c484a3de88e1dd513730e1d53d8d051ebce29a6c82a23",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -78,10 +78,10 @@
   },
   "pedagogy": {
     "physical_picture": "Swinging a gymnast, or an acrobot, up to a handstand takes two skills: pumping energy, then balancing. The hard moment is the handover. This page checks the arithmetic of the first half, of the catch and of a sample of the second.",
-    "paper_vs_kernel_trap": "`checkTreeGeometry4` shows that the 981 boxes fill the region without gaps. That the controller passes in each of them is not part of the statement.",
+    "paper_vs_kernel_trap": "`checkTreeGeometry4` shows that the 981 boxes fill the region without gaps. That the controller passes in each of them is not part of the statement. In this region the network acts as a plain linear feedback: six of its eight neurons have output weight zero, and the other two are always active.",
     "key_equation_ascii": "energy error(next) <= (127/128) energy error(now);   V(next) <= (31/32) V(now)",
     "glossary_anchors": [],
-    "try_it": "Read the two factors as guarantees. The energy error halves in at most 89 steps. If every box passes, V halves from the edge of its region in at most 22; V is like a squared distance, so the distance itself needs 44. One energy step lasts 1/16 of a time unit and one balancing step 1/8, so 89 and 44 steps take about the same time."
+    "try_it": "Read the two factors as bounds for one step. While the speed stays between 0.5 and 1.25, the energy error halves in at most 89 steps; that it stays there is not proved. If every box passes, V halves in at most 22; V is like a squared distance, so the distance itself needs 44. One energy step lasts 1/16 of a time unit and one balancing step 1/8, so 89 and 44 steps take about the same time."
   },
   "counterfactuals": [
     {

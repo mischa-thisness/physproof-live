@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionRecovery",
   "fingerprints": {
-    "decl_sig_sha256": "be9d5ae0ed607f03f6aabeec3a716b4386d8a6f9af67e57b8fb9062794a9df7b",
+    "decl_sig_sha256": "87601492c8069afcbbf72e2aff696b8dc7c6c86721442eeaadb225a05510f5da",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Holding F, G, and either H or K lets threeBoxClusterRegionErasure be inverted exactly on all logical density matrices.",
-    "paper_vs_kernel_trap": "Rather than proving a code-agnostic Stinespring complementary-recovery theorem, the kernel proves channel_eq_id_of_pure by expanding mixed.",
+    "paper_vs_kernel_trap": "No general theorem on recovery from complements is proved. The kernel checks pure states with `cptpMap_eq_id_of_pure`, for this one code.",
     "key_equation_ascii": "Exists(D_A : CPTPMap, D_A o Erasure_A o Encode = id) <=> forall a b, rho_{A^c}(a|p>+b)",
     "glossary_anchors": [
       "holographic-entropy",

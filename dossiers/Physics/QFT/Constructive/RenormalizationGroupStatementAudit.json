@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "Existential RG statements that omit links to lattice functional integrals allow synthetic coupling sequences like halvingSteps to mimic ultraviolet stability.",
     "paper_vs_kernel_trap": "Even adding linear inverse-square growth bounds fails to rule out synthetic witnesses, as rate_bounded_conclusion_still_gameable demonstrates via oneLoopSteps.",
-    "key_equation_ascii": "(g / 2^k)^(-2) = 4^k / g^2 > g^(-2) + k*M (kills CouplingRecursion),  ((g^(-2) + k*b))",
+    "key_equation_ascii": "(g / 2^k)^(-2) = 4^k / g^2 > g^(-2) + k*M for large k, so halving is no CouplingRecursion",
     "glossary_anchors": [
       "blind-lean-audit",
       "gate0-anti-goodhart",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Positive initial coupling in no_couplingRecursion_of_ha",
       "formal_binder": "(hg : 0 < g)",
-      "what_breaks_if_dropped": "At nonpositive g, strict halving decrease g/2^(k+1) < g/2^k.",
+      "what_breaks_if_dropped": "Nothing breaks here: at g <= 0 the claim is immediate, since a recursion needs g > 0.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "uv_stability_conclusion_is_gameable",
-    "informal_claim": "Four coupling steps that decrease always exist, because nothing ties them to a lattice theory.",
+    "informal_claim": "An endless decreasing sequence of couplings always exists, because nothing ties it to a lattice theory.",
     "key_tactic_idioms": [
       "have",
       "rw",

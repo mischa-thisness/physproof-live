@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "L = RL = BPL: with logarithmic memory, coin flips give no extra power.",
-    "formal_envelope": "Whole-scope pure-kernel wrapper asserting three standard axioms for L = RL = BPL.",
+    "formal_envelope": "The full equality, with no hypotheses. The proof is OpenAI's vendored one and uses only Lean's three standard axioms.",
     "proof_engine": "Applies the vendored theorem, which simulates the coin flips with logarithmic memory."
   },
   "epistemic_audit": {
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Logarithmic work-space bound in BPL membership",
       "formal_binder": "(lang in OAI.ExactDerandomization.BPL)",
-      "what_breaks_if_dropped": "LogspaceBridge.lean declares zero local binders.",
+      "what_breaks_if_dropped": "Without the space bound the class is BPP, and whether L = BPP is open.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -110,7 +110,7 @@
       "Direct upstream th",
       "Set-inclusion redu"
     ],
-    "anti_goodhart_lesson": "Two-letter complexity class identifiers like L.",
+    "anti_goodhart_lesson": "Check the class definitions first: the random machines must halt in polynomial time and use logarithmic space on every run.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Awareness.thermostat_not_isAwareRich"
     ],
-    "audit_notes": "Fully proved. Passing the strict list still leaves other properties open; the last theorem gives an example."
+    "audit_notes": "Fully proved. The heat, memory and measurement checks use numbers entered by hand, not output of the program. Passing the strict list still leaves other properties open; the last theorem gives an example."
   },
   "literature": {
     "bib_keys": [
@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "The first checklist was so weak that a thermostat with no output could pass. The strict one, `IsAwareRich`, asks a system to tell inputs apart and really classify them. Now the thermostat fails, and a small program that reads energy gaps passes.",
     "paper_vs_kernel_trap": "A strict list is still only a list. `isAwareRich_underdetermines` takes one system that passes and labels it once \"sentient\" and once \"not sentient\". The list cannot tell which label is right.",
-    "key_equation_ascii": "strict list => simple list,   but not the other way round",
+    "key_equation_ascii": "strict list => simple list with tolerance 1,   but not the other way round",
     "glossary_anchors": [
       "assert-pure-kernel",
       "probe-degenerate",
@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Rich non-degeneracy and behavioral classifier obligatio",
       "formal_binder": "h : IsAwareRich R (vs PhysicalAwareSystem.IsAware therm)",
-      "what_breaks_if_dropped": "Drop the demand to tell inputs apart, and the thermostat passes again.",
+      "what_breaks_if_dropped": "Go back to the simple checklist, and the thermostat passes. Dropping only the demand to tell inputs apart is not enough: its classifier also misses three of the five labels.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Awareness.declared_strictly_below_rich",
       "witness_module": "PhysProof.Foundations.Awareness.Rich"

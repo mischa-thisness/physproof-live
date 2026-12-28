@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTDomainRefuted",
   "fingerprints": {
-    "decl_sig_sha256": "37ee13423f00f3cc7752ff0e2a946841b77d20fdf5af3edd0f4dde2f65c96bf7",
+    "decl_sig_sha256": "d7624d492db6c860cf90d2df91cb456863ec53cb5fff89cde2ca4b998152fabf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -22,10 +22,9 @@
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.FreeScalarCPTDomainRefuted.not_forall_domain_preserving_cpt",
-      "PhysProof.FreeScalarCPTDomainRefuted.not_forall_jost_domain_preserving_cpt",
       "PhysProof.FreeScalarCPTDomainRefuted.logPhaseTheory_no_cpt"
     ],
-    "audit_notes": "Standard axioms only. The refuted axiom was on the main branch and carried the headline PP-0008 until this repair."
+    "audit_notes": "Standard axioms only. The refuted axiom was on the main branch and carried the headline PP-0008 until December 2026. The restated form is now proved."
   },
   "literature": {
     "bib_keys": [

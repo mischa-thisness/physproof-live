@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
   "fingerprints": {
-    "decl_sig_sha256": "f6873d8aae6514a3244ee17c08be3eb1fb004423ab1bc24998b79a344bd5c43e",
+    "decl_sig_sha256": "addf6024bf3d2d5258f599b319f84fb614599f13e25a5ccf16f2adbe2131286e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

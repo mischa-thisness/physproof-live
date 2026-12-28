@@ -69,6 +69,7 @@ MANUAL_PRIMARY_SOURCE_EXEMPTIONS: dict[str, str] = {
     "Kraft1949": "MIT M.S. thesis (1949, pre-DOI primary source for Kraft's inequality)",
     "Ville1939": "Classic 1939 monograph (Gauthier-Villars, pre-DOI primary source for Ville's inequality)",
     "ErdosTuran1948": "Indagationes Mathematicae 10, 370-378 (1948, pre-DOI primary source for Erdos-Turan discrepancy inequality)",
+    "ErdosKleitmanRothschild1976": "Atti dei Convegni Lincei 17, Tomo II, 19-27 (1976, conference volume without a DOI; primary source for counting graphs without a complete subgraph)",
     "Wall1949": "UC Berkeley Ph.D. thesis (1949, pre-DOI primary source for Wall's equivalence of Borel normality and equidistribution)",
     "PyateckiiShapiro1951": "Izvestiya Akademii Nauk SSSR Ser. Mat. 15, 47-52 (1951, pre-DOI primary source for Hot-Spot normality criterion)",
     "KuipersNiederreiter1974": "Wiley-Interscience monograph (1974, pre-DOI standard treatise on uniform distribution of sequences)",
@@ -114,11 +115,18 @@ def sha256_json(obj: Any) -> str:
     return sha256_bytes(json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
 
 
+_RETRACTED_TITLE_RE = re.compile(
+    r"^\W*(?:retracted|retraction|withdrawn)(?:\s+(?:article|paper|chapter|note|notice))?(?:\s+to)?\s*[:\]]", re.IGNORECASE
+)
+# A paper can be retracted after it was locked, so `--refresh-citations` asks again about entries older than this.
+RECHECK_AFTER_DAYS = 30
+
+
 def normalize_doi(raw: str) -> str:
     d = raw.strip()
     d = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", d, flags=re.IGNORECASE)
     d = re.sub(r"^doi:\s*", "", d, flags=re.IGNORECASE)
-    return d.strip().lower()
+    return d.strip().rstrip(".").lower()
 
 
 def normalize_arxiv(raw: str) -> str:
@@ -347,6 +355,17 @@ def _check_semantic_match(bib_meta: dict[str, Any], resolved: dict[str, Any]) ->
     return len(notes) == 0, "; ".join(notes)
 
 
+def _title_says_retracted(title: str) -> bool:
+    """True for titles publishers rewrite on retraction: 'RETRACTED: x', 'RETRACTED ARTICLE: x', 'Retraction Note to: x'."""
+    return bool(_RETRACTED_TITLE_RE.match(title))
+
+
+def _is_retraction_update(upd: Any) -> bool:
+    """True for a Crossref update record (`updated-by` / `update-to` item) that retracts or withdraws a paper."""
+    kind = f"{upd.get('type') or ''} {upd.get('label') or ''}".lower() if isinstance(upd, dict) else ""
+    return "retract" in kind or "withdraw" in kind
+
+
 def _fetch_datacite_doi(doi: str) -> dict[str, Any]:
     """Fallback to DataCite REST API /dois/<doi> for Zenodo/CERN/NIST/HEPData/4TU DOIs."""
     quoted = urllib.parse.quote(doi, safe="/")
@@ -370,7 +389,7 @@ def _fetch_datacite_doi(doi: str) -> dict[str, Any]:
             raw_yr = attrs.get("publicationYear")
             year = int(raw_yr) if isinstance(raw_yr, int) or (isinstance(raw_yr, str) and raw_yr.isdigit()) else None
             container = str(attrs.get("publisher") or "").strip()
-            retracted = title.lower().startswith("retracted:") or title.lower().startswith("retraction:")
+            retracted = _title_says_retracted(title)
             return {
                 "ok": True,
                 "status": "verified",
@@ -426,15 +445,12 @@ def _fetch_crossref_doi(doi: str) -> dict[str, Any]:
                     break
             containers = msg.get("container-title") or []
             container = str(containers[0]).strip() if containers else str(msg.get("publisher") or "").strip()
-            # Retraction check via Crossref update-to / relation / title markers
-            retracted = False
-            for upd in msg.get("update-to") or []:
-                if "retract" in str(upd.get("type") or "").lower() or "retract" in str(upd.get("label") or "").lower():
-                    retracted = True
+            # Retraction check. A retracted paper carries `updated-by`; `update-to` sits on the notice that retracts it.
+            retracted = any(_is_retraction_update(u) for k in ("updated-by", "update-to") for u in msg.get(k) or [])
             rel = msg.get("relation") or {}
             if isinstance(rel, dict) and ("is-retracted-by" in rel or "has-retraction" in rel):
                 retracted = True
-            if title.lower().startswith("retracted:") or title.lower().startswith("retraction:"):
+            if _title_says_retracted(title):
                 retracted = True
             return {
                 "ok": True,
@@ -524,19 +540,24 @@ def _fetch_arxiv_batch(arxiv_ids: list[str]) -> dict[str, dict[str, Any]]:
 
 
 def refresh_citation_lock(physproof_dir: Path, lock_path: Path, force: bool = False, mirror_path: Path | None = None) -> int:
-    """Authoring-time incremental O(delta) Hybrid 1C lockfile generator (stdlib urllib only)."""
+    """Authoring-time incremental Hybrid 1C lockfile generator (stdlib urllib only).
+
+    A lookup that fails keeps the entry the lock already has. Returns 1 when any lookup failed.
+    """
     t0 = time.perf_counter()
     items, bib_to_canon, sources_meta = collect_three_citation_stores(physproof_dir)
 
     existing: dict[str, Any] = {}
-    if lock_path.is_file() and not force:
+    if lock_path.is_file():
         try:
             old_doc = json.loads(lock_path.read_text(encoding="utf-8"))
             existing = old_doc.get("entries") or {}
         except Exception:
             existing = {}
 
-    now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    now = dt.datetime.now(dt.timezone.utc)
+    now_utc = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    recheck_before = (now - dt.timedelta(days=RECHECK_AFTER_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     new_entries: dict[str, Any] = {}
 
     dois_to_fetch: list[str] = []
@@ -550,6 +571,7 @@ def refresh_citation_lock(physproof_dir: Path, lock_path: Path, force: bool = Fa
             and isinstance(prev, dict)
             and prev.get("source_sha256") == item["source_sha256"]
             and prev.get("status") in ("verified", "manual_primary_source", "banned_synthetic")
+            and (prev["status"] != "verified" or str(prev.get("checked_at_utc") or "") >= recheck_before)
         ):
             # Keep verified cached resolution while refreshing store/file metadata
             kept = dict(prev)
@@ -711,6 +733,15 @@ def refresh_citation_lock(physproof_dir: Path, lock_path: Path, force: bool = Fa
             }
         print(f"  [arxiv] {min(b_start + batch_size, len(arxiv_to_fetch))}/{len(arxiv_to_fetch)} arXiv IDs queried...", flush=True)
 
+    failed = [k for k in dois_to_fetch + arxiv_to_fetch if new_entries[k]["status"] == "network_error"]
+    kept_old = 0
+    for ckey in failed:
+        prev = existing.get(ckey)
+        item = items[ckey]
+        if isinstance(prev, dict) and prev.get("status") == "verified" and prev.get("source_sha256") == item["source_sha256"]:
+            new_entries[ckey] = {**prev, "stores": item["stores"], "bib_keys": item["bib_keys"], "files": item["files"]}
+            kept_old += 1
+
     lock_doc = {
         "schema": "physproof-citation-lock-v1",
         "generated_at_utc": now_utc,
@@ -731,6 +762,13 @@ def refresh_citation_lock(physproof_dir: Path, lock_path: Path, force: bool = Fa
         counts[st] = counts.get(st, 0) + 1
     dt_s = time.perf_counter() - t0
     print(f"[citation-lock] Wrote {lock_path} ({len(new_entries)} entries in {dt_s:.2f}s): {counts}")
+    if failed:
+        print(
+            f"ERROR: {len(failed)} lookup(s) failed ({', '.join(failed[:5])}{', ...' if len(failed) > 5 else ''}). "
+            f"{kept_old} kept the entry the lock already had. Run the command again.",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
@@ -1100,7 +1138,7 @@ _G22_BOILER_RE = re.compile(
 _G22_TRAILING_ELLIP_RE = re.compile(r"(?:\.\.\.|…)\s*$")
 _G22_EQ_SKIP_PROSE_SUFFIXES = ("key_equation_ascii", "observable_inequality", "upstream_code.repo", "citation_key")
 _G23_OAI_IMPORT_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?OAI\.", re.M)
-_G23_VENDOR_ALIAS_RE = re.compile(r":=\s*@?(?:OAI|EllipticPdes)\.")
+_G23_VENDOR_ALIAS_RE = re.compile(r":=\s*@?(?:OAI|EllipticPdes|OSReconstruction)\.")
 
 _G24_SENT_END_RE = re.compile(r"""[.!?](?:["')\]`]*)$""")
 _G24_DANGLING_LAST_WORDS = frozenset({
@@ -2028,6 +2066,8 @@ def verify_all_gates(
         checked_single = 0
         for sp_in in single_paths:
             targets = sorted(p for p in sp_in.rglob("*.json") if not p.name.startswith("schema.")) if sp_in.is_dir() else [sp_in]
+            if not targets:
+                errors.append(f"[Gate 1] {sp_in.name}: no dossier JSON files in this folder")
             for df in targets:
                 checked_single += 1
                 rel_lbl = df.name
@@ -2037,6 +2077,8 @@ def verify_all_gates(
                     errors.append(f"[Gate 1] {rel_lbl}: invalid JSON ({exc})")
                     continue
                 items_to_check = list(raw_obj.values()) if (isinstance(raw_obj, dict) and "module" not in raw_obj and all(isinstance(v, dict) for v in raw_obj.values())) else (raw_obj if isinstance(raw_obj, list) else [raw_obj])
+                if not items_to_check:
+                    errors.append(f"[Gate 1] {rel_lbl}: holds no dossier")
                 for item_doc in items_to_check:
                     _verify_one_dossier(item_doc, f"{rel_lbl}:{item_doc.get('module', '?')}")
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
@@ -2049,11 +2091,12 @@ def verify_all_gates(
             "citation_lock_entries": len(lock_entries),
             "validation_doi_audit": val_audit,
             "calibration_suite": [],
-            "negative_controls": {"false_positive_bridges": "0/2", "fabricated_experiments": 0},
+            # None: these checks look at the whole corpus and do not run on single files.
+            "negative_controls": None,
             "hygiene_checked": False,
-            "hygiene_ok": True,
+            "hygiene_ok": None,
             "chronicle_checked": False,
-            "gate15": {"ok": True, "elapsed_ms": 0.0},
+            "gate15": None,
             "errors": errors,
             "warnings": warnings,
         }
@@ -2489,7 +2532,7 @@ def verify_all_gates(
         )
         errors.extend(chron_errs)
 
-    hygiene_ok = True
+    hygiene_ok: bool | None = None  # None: did not run
     if run_hygiene and physproof_dir and physproof_dir.is_dir():
         hyg_script = SCRIPT_DIR / "check_lean_hygiene.py"
         if hyg_script.is_file():
@@ -2498,8 +2541,8 @@ def verify_all_gates(
                 capture_output=True,
                 text=True,
             )
-            if res.returncode != 0:
-                hygiene_ok = False
+            hygiene_ok = res.returncode == 0
+            if not hygiene_ok:
                 errors.append(f"[Gate 12] check_lean_hygiene.py failed: {(res.stdout + res.stderr).strip()[:300]}")
 
     # Gate 15: 5-Repo TRUST-SCHEMA-v1, Cross-File Parity, Docs Panel Coverage, Glossary DAG & Target Existence (<100 ms offline)
@@ -2535,7 +2578,7 @@ def verify_all_gates(
             "false_positive_bridges": f"{fp_bridges}/2",
             "fabricated_experiments": fab_exps,
         },
-        "hygiene_checked": run_hygiene and bool(physproof_dir and physproof_dir.is_dir()),
+        "hygiene_checked": hygiene_ok is not None,
         "hygiene_ok": hygiene_ok,
         "chronicle_checked": chronicle_checked,
         "gate15": g15_report,

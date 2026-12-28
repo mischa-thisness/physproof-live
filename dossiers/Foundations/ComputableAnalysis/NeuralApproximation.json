@@ -51,12 +51,12 @@
     },
     "hypothesis_delta": "Uses Stone-Weierstrass and products of cosines, as Hornik, Stinchcombe and White did in 1989, instead of Cybenko's Hahn-Banach and Fourier transforms of measures.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Has Stone-Weierstrass, but no neural networks.",
       "physlib_physlean": "No neural networks.",
       "coq_rocq": "Network semantics and sigmoidal networks in one variable.",
       "isabelle_afp": "Tensor semantics and approximation in one variable.",
-      "other_lean": "Used by the gap detection modules of PhysProof."
+      "other_lean": "TorchLean (arXiv:2602.22631) documents the same theorem: one-hidden-layer ReLU networks approximate every continuous function on a compact set of R^n."
     }
   },
   "empirical": {

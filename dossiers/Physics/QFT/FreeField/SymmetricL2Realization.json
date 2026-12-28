@@ -25,18 +25,18 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Haag1996"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Sec. II.4",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. II.4",
         "role": "Construction of symmetric tensor powers and permanent inner products over L2 spaces."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Sec. II.4 & Sec. VIII.10",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. II.4 & Sec. VIII.10",
         "role": "Isometric realization of symmetric Fock sectors in product L2 spaces and additive."
       },
       "modern_refinements": []

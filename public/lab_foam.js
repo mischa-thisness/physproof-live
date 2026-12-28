@@ -120,7 +120,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const sizes = { scene: { w: 0, h: 0 }, plots: [{ w: 0, h: 0 }, { w: 0, h: 0 }] };
 
   const card = (title, about) => {
-    const section = el('section', 'lab-card sf-card');
+    const section = el('section', 'pn sf-card');
     const head = el('div', 'sf-head');
     const sub = el('p', 'sf-sub');
     putFormula(sub, about);
@@ -519,7 +519,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   };
   const links = row(
     ...MODULES.map((name, i) => {
-      const node = button(`source-${i}`, `OPEN THE PROOF IN LEAN: ${name}`, () => onOpenSource?.(PREGEOMETRY + name), name, 'LEAN MODULE', PREGEOMETRY + name, ['Opens the file about the boundary.', 'Opens the file about gluing.', 'Opens the file with the examples of this page.'][i]);
+      const node = button(`source-${i}`, `LEAN: ${name}`, () => onOpenSource?.(PREGEOMETRY + name), name, 'LEAN MODULE', PREGEOMETRY + name, ['Opens the file about the boundary.', 'Opens the file about gluing.', 'Opens the file with the examples of this page.'][i]);
       node.dataset.leanMod = PREGEOMETRY + name;
       return node;
     }),

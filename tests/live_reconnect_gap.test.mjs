@@ -94,6 +94,9 @@ function makeMockElement(tag = 'div', id = '') {
     append(...nodes) {
       for (const n of nodes) el.appendChild(n);
     },
+    prepend(...nodes) {
+      for (const n of nodes.reverse()) this.insertBefore(n, this.firstChild);
+    },
     before(node) {
       node.parentElement = el.parentElement;
     },
@@ -400,6 +403,9 @@ function makeMockCtx(harness, stores) {
   };
 }
 
+/** The button "↓ First" of a feed: the last one in its search field, which stands after its filters and the lens. */
+const firstEntry = (harness, room) => harness.getEl(`live-bar-${room}`).children[2].children.at(-1);
+
 test('Package 2: reconnect after 2,500 missed events closes forward gap exact-once while live events arrive and preserves older history', async () => {
   // Start with 2,000 events (> 1,500 auto-hydration threshold) so older history 1..1700 stays unhydrated until requested
   const serverEvents = Array.from({ length: 2000 }, (_, i) => makeEvent(i + 1));
@@ -525,8 +531,8 @@ test('Package 2: reconnect after 2,500 missed events closes forward gap exact-on
     );
 
     // Assert hydratedAll was NOT set to true by reconnect: clicking jump-start MUST fetch older seq 1..1700!
-    ui.setLiveFilter('RAW');
-    harness.getEl('live-jump-start').click();
+    ui.setFeedFilter('main', 'RAW');
+    firstEntry(harness, 'main').click();
     await waitFor(() => mainStore.minSeq() === 1 && mainStore.count() === 4540, 2500);
     const allSeqs = mainStore.sortedSeqs();
     assert.equal(allSeqs.length, 4540);
@@ -725,7 +731,7 @@ test('Package 2: telemetryLiveRoom reconnect snapshot does not falsely mark hydr
     livePaneEl = ctx.livePaneEl;
     ui = createLiveUi(ctx);
 
-    ui.setVisitFilter('RAW');
+    ui.setFeedFilter('telemetry', 'RAW');
     ui.setLiveMode('telemetry', { persist: false });
     await waitFor(() => sockets.some((s) => s.url.includes('ws=telemetry')));
     const ws1 = sockets.find((s) => s.url.includes('ws=telemetry'));
@@ -756,7 +762,7 @@ test('Package 2: telemetryLiveRoom reconnect snapshot does not falsely mark hydr
     await waitFor(() => telStore.count() === 70);
 
     // Older history 1..50 MUST still be fetched on jump-start (not blocked by bogus hydratedAll=true)
-    harness.getEl('live-jump-start').click();
+    firstEntry(harness, 'telemetry').click();
     await waitFor(() => telStore.minSeq() === 1 && telStore.count() === 120, 1500);
     assert.equal(telStore.count(), 120);
     assert.ok(fetchUrls.some((u) => u.includes('log=telemetry') && u.includes('before_seq=51')));

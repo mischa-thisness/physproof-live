@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Builds combinations of the Higgs field that do not depend on the gauge, and shows that small ripples in them are the usual Higgs particle.",
+    "plain_thesis": "Builds combinations of the Higgs field that do not depend on the gauge, and shows that the simplest one, the squared length, follows small ripples of the field to first order. No particle or mass is derived.",
     "formal_envelope": "Treats SU(2) on a lattice, Elitzur's bound on a finite lattice, and the part of SU(5) that leaves a chosen Higgs value fixed.",
     "proof_engine": "Uses symmetry of the averages under a sign flip, and distinct eigenvalues of a 5 x 5 matrix."
   },

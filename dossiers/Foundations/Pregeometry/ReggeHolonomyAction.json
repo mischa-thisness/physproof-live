@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ReggeHolonomyAction",
+  "fingerprints": {
+    "decl_sig_sha256": "90fbfc154a7529976ff8122e5b09d73b37c7214f6fffab23586307cdfd4c74fb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The action computed from rotations around the hinges differs from Regge's by at most the sum of area times angle cubed over 6.",
+    "formal_envelope": "Four Euclidean dimensions; each hinge has a chosen plane of rotation.",
+    "proof_engine": "Compares sin x with x."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ReggeHolonomy.traceAction_not_regge_limit"
+    ],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Regge1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Regge1961",
+        "ref": "General relativity without coordinates",
+        "role": "Curvature at hinges"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ReggeHolonomyAction",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Small deficits make the two actions agree.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four Euclidean dimensions; each hinge has a chosen plane of rotation.",
+      "where_idealization_breaks": [
+        "The angles are given data, and no continuum limit is taken."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Carry an arrow once around a bent edge of a crystal-like spacetime and it comes back turned. Reading the curvature off from this turn gives almost Regge's formula, with a small known error.",
+    "paper_vs_kernel_trap": "The planes of rotation are chosen freely. They don't come from the mesh.",
+    "key_equation_ascii": "|A_hol - A_Regge| <= sum |A| |e|^3/6",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Small deficits",
+      "formal_binder": "|deficitAngle h| ^ 3 / 6",
+      "what_breaks_if_dropped": "For large deficits the bound is large, and the two actions differ.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ReggeHolonomy.abs_meshBivectorAction_sub_reggeAction_le",
+    "informal_claim": "The action from hinge rotations differs from Regge's action by at most the sum of area times deficit cubed over 6.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "An inequality with an explicit error says more than a limit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute the angles from the edge lengths."
+}

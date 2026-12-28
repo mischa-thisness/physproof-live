@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.SheafOfSorriesFalsifier",
+  "fingerprints": {
+    "decl_sig_sha256": "677ffb6ff7539f20646c8ea5c92a522692e99dd70a6a92e445e92210ba954f93",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Gives counterexamples to the idea that kinds of proof match cohomology classes of the import graph.",
+    "formal_envelope": "Finite module graphs and constant classifications.",
+    "proof_engine": "Builds graphs with a class but no such proof, and the reverse."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.SheafOfSorries.h1_correspondence_refuted_both_directions",
+      "PhysProof.Metatheory.SheafOfSorries.h2_correspondence_refuted_both_directions",
+      "PhysProof.Metatheory.SheafOfSorries.not_h1Obstructed_of_nil",
+      "PhysProof.Metatheory.SheafOfSorries.not_h2Obstructed_of_nil",
+      "PhysProof.Metatheory.SheafOfSorries.not_kindPresent_of_nil",
+      "PhysProof.Metatheory.SheafOfSorries.singletonDAG_not_h1Obstructed",
+      "PhysProof.Metatheory.SheafOfSorries.singletonDAG_not_h2Obstructed"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "SheafOfSorriesFalsifier",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SheafOfSorriesFalsifier",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The two correspondences were axioms of this library. They are withdrawn, not proved.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite module graphs and constant classifications.",
+      "where_idealization_breaks": [
+        "Says nothing about other definitions of the classes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The classes see only which module imports which. They can't see the content of a module.",
+    "key_equation_ascii": "classes depend on the import graph only",
+    "glossary_anchors": [
+      "import-graph",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Constant classification",
+      "formal_binder": "constantClassification ProofKind.specified",
+      "what_breaks_if_dropped": "The counterexample labels every module alike. The class depends on the graph alone, so it can't follow the labels.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.SheafOfSorries.specifiedWithoutH1_fork",
+    "informal_claim": "There is a module graph in which specified statements occur although the first class is trivial.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Test a correspondence on the two smallest graphs before stating it as an axiom.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find an invariant that depends on the contents of the modules."
+}

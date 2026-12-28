@@ -27,13 +27,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "BrunettiFredenhagenVerch2003"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Sec. VIII.3",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VIII.3",
         "role": "Multiplication-operator Borel PVMs and unitary translation groups on L2"
       },
       "direct_formalized_source": {

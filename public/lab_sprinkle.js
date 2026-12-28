@@ -82,29 +82,29 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   let lastDraw = 0;
 
   const card = (title) => {
-    const section = el('section', 'lab-card sp-card');
-    section.append(el('h3', 'sp-title', title));
+    const section = el('section', 'pn bd-card');
+    section.append(el('h3', 'bd-title', title));
     return section;
   };
 
   /* Picture */
 
   const main = card('POISSON SPRINKLING OF A CAUSAL DIAMOND IN FLAT 1+1D MINKOWSKI SPACE');
-  const figure = el('div', 'sp-figure');
-  figure.id = 'sp-figure';
+  const figure = el('div', 'bd-figure');
+  figure.id = 'bd-figure';
   figure.tabIndex = 0;
   figure.setAttribute('role', 'group');
   figure.setAttribute('aria-label', 'Sprinkled causal set in the diamond. Arrow keys select a point, Shift with arrow keys a second one, Escape clears.');
   const base = el('canvas');
   const overlay = el('canvas');
-  const corner = el('div', 'sp-corner sp-corner-top');
-  const scaleNote = el('div', 'sp-corner sp-corner-bottom');
+  const corner = el('div', 'bd-corner bd-corner-top');
+  const scaleNote = el('div', 'bd-corner bd-corner-bottom');
   figure.append(base, overlay, corner, scaleNote);
-  const status = el('p', 'sp-status');
-  status.id = 'sp-status';
+  const status = el('p', 'bd-status');
+  status.id = 'bd-status';
   status.setAttribute('role', 'status');
 
-  const legend = el('ul', 'sp-legend');
+  const legend = el('ul', 'bd-legend');
   const key = (mark, label, title, technical, plain) => {
     const item = el('li');
     const sample = svg('svg', { viewBox: '0 0 14 12', 'aria-hidden': 'true' });
@@ -119,18 +119,18 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   key(svg('circle', { cx: 7, cy: 6, r: 3, fill: 'none', stroke: '#c5cedb', 'stroke-width': 1.3 }), 'future', 'Future of q', 'J⁺(q): the elements z with q ≺ z.', 'Everything the chosen point can influence.');
   key(svg('path', { d: 'M1 11L13 1', stroke: '#6d82a6', 'stroke-width': 1.2 }), 'pair counted in N₀, N₁ or N₂', 'Counted pairs', 'One line per ordered pair x ≺ y with |(x, y)| = k for the values k switched on. For k = 0 this is the Hasse diagram.', 'A thin line joins two points if one can influence the other and few points lie in between.');
 
-  const left = el('div', 'sp-left');
+  const left = el('div', 'bd-left');
   left.append(figure, legend);
 
   /* This realization */
 
-  const right = el('div', 'sp-right');
-  const sum = el('div', 'sp-sum');
-  sum.id = 'sp-sum';
+  const right = el('div', 'bd-right');
+  const sum = el('div', 'bd-sum');
+  sum.id = 'bd-sum';
   const term = (label, weight, className, ...texts) => {
-    const cell = el('div', `sp-term ${className}`.trim());
-    const value = el('span', 'sp-term-v');
-    cell.append(el('span', 'sp-term-k', label), value, el('span', 'sp-term-k', weight));
+    const cell = el('div', `bd-term ${className}`.trim());
+    const value = el('span', 'bd-term-v');
+    cell.append(el('span', 'bd-term-k', label), value, el('span', 'bd-term-k', weight));
     cell.tabIndex = 0;
     sum.append(tip(cell, ...texts));
     return value;
@@ -140,18 +140,18 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     term('N₀', '× (−2)', '', 'Interval count N₀', 'EXACT INTEGER', 'N₀ = #{x ≺ y : |(x, y)| = 0}, the number of links (causalSetIntervalCount 0). It enters S with coefficient −2.', 'Pairs in cause-and-effect order with nothing in between.'),
     term('N₁', '× 4', '', 'Interval count N₁', 'EXACT INTEGER', 'N₁ = #{x ≺ y : |(x, y)| = 1} (causalSetIntervalCount 1). It enters S with coefficient +4.', 'Ordered pairs with exactly one point in between.'),
     term('N₂', '× (−2)', '', 'Interval count N₂', 'EXACT INTEGER', 'N₂ = #{x ≺ y : |(x, y)| = 2} (causalSetIntervalCount 2). It enters S with coefficient −2.', 'Ordered pairs with exactly two points in between.'),
-    term('S', 'sum', 'sp-term-s', 'Action of this sprinkling', 'ONE REALIZATION', 'S = N − 2N₀ + 4N₁ − 2N₂ for the causal set in the picture. The identity is causalSetAction2d_eq; the integers are counted in WebAssembly.', 'The action of this one random set. It is usually far from 1; only the average over many sets is 1.'),
+    term('S', 'sum', 'bd-term-s', 'Action of this sprinkling', 'ONE REALIZATION', 'S = N − 2N₀ + 4N₁ − 2N₂ for the causal set in the picture. The identity is causalSetAction2d_eq; the integers are counted in WebAssembly.', 'The action of this one random set. It is usually far from 1; only the average over many sets is 1.'),
   ];
 
   const sliders = {};
   function slider(name, label, { min, max, step, value, write }, texts) {
-    const row = el('label', 'sp-slider');
-    const head = el('span', 'sp-slider-head');
-    const out = el('span', 'sp-slider-value');
+    const row = el('label', 'bd-slider');
+    const head = el('span', 'bd-slider-head');
+    const out = el('span', 'bd-slider-value');
     head.append(el('span', '', label), out);
     const input = el('input');
     input.type = 'range';
-    input.id = `sp-${name}`;
+    input.id = `bd-${name}`;
     Object.assign(input, { min, max, step, value });
     input.addEventListener('input', () => write(Number(input.value)));
     row.append(head, input);
@@ -164,14 +164,14 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     slider('boost', 'Rapidity η of the diamond', { min: -1.2, max: 1.2, step: 0.05, value: 0, write: (x) => { rapidity = x; layout(); } }, ['Rapidity η', 'CONTROL', 'widthU = √2·e^η and widthV = √2·e^(−η), so V = widthU·widthV/2 = 1 for every η. The order depends only on the signs of Δu and Δv, so every interval count is unchanged.', 'The same region seen by a moving observer. Its shape changes, its volume and all counts stay.']),
   ];
 
-  const buttons = el('div', 'sp-row');
+  const buttons = el('div', 'bd-row');
   const fresh = button('NEW SPRINKLING', () => { seed += 1; sprinkle(); });
-  fresh.id = 'sp-new';
+  fresh.id = 'bd-new';
   tip(fresh, 'New sprinkling', 'CONTROL', 'Draws N ~ Poisson(ρV) and N uniform positions with the next seed of xoshiro256++.', 'Throws a new set of random points into the same diamond.');
   buttons.append(fresh);
   const pairButtons = [0, 1, 2].map((k) => {
-    const node = button(`N${'₀₁₂'[k]} PAIRS`, () => { shown[k] = !shown[k]; node.setAttribute('aria-pressed', String(shown[k])); drawBase(); }, 'sp-toggle');
-    node.id = `sp-pairs-${k}`;
+    const node = button(`N${'₀₁₂'[k]} PAIRS`, () => { shown[k] = !shown[k]; node.setAttribute('aria-pressed', String(shown[k])); drawBase(); }, 'bd-toggle');
+    node.id = `bd-pairs-${k}`;
     node.setAttribute('aria-pressed', String(shown[k]));
     buttons.append(tip(node, `Pairs counted in N${'₀₁₂'[k]}`, 'DISPLAY', `Draws a line for each pair x ≺ y with exactly ${k} elements strictly between.`, `Shows or hides the lines for pairs with ${k === 0 ? 'nothing' : k === 1 ? 'one point' : 'two points'} in between.`));
     return node;
@@ -179,42 +179,42 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
   /* Histogram */
 
-  const meanBox = el('div', 'sp-mean');
+  const meanBox = el('div', 'bd-mean');
   const meanRow = (label, className, ...texts) => {
-    const row = el('div', 'sp-mean-row');
+    const row = el('div', 'bd-mean-row');
     const value = el('span', className);
     row.append(el('span', '', label), value);
     row.tabIndex = 0;
     meanBox.append(tip(row, ...texts));
     return value;
   };
-  const provedOut = meanRow('E[S] = 1 − e^(−ρV), proved', 'sp-proved', 'Expectation of S', 'PROVED IN LEAN', 'expected_sprinkledAction: ∫ S d(Poisson law of the diamond D, mean r) = 1 − e^(−r), for every D and every r ≥ 0. The decimal digits shown are floating point.', 'The exact average over all possible sprinklings.');
-  const meanOut = meanRow('sample mean ± standard error', 'sp-numeric', 'Sample mean of S', 'MONTE CARLO', 'Mean of S over independent sprinklings with standard error s/√n. Compared with the theorem expected_sprinkledAction, but not itself covered by a proof.', 'The average over the sprinklings done so far, and how far it may be off by chance.');
-  const spreadOut = meanRow('sample standard deviation of S', 'sp-numeric', 'Scatter of S', 'MONTE CARLO', 'Sample standard deviation s of S. No theorem about the variance is on this page.', 'How far a single sprinkling typically lies from the average.');
-  const histogram = svg('svg', { class: 'sp-chart', id: 'sp-histogram', role: 'img', 'aria-label': 'Histogram of the action over many sprinklings' });
+  const provedOut = meanRow('E[S] = 1 − e^(−ρV), proved', 'bd-proved', 'Expectation of S', 'PROVED IN LEAN', 'expected_sprinkledAction: ∫ S d(Poisson law of the diamond D, mean r) = 1 − e^(−r), for every D and every r ≥ 0. The decimal digits shown are floating point.', 'The exact average over all possible sprinklings.');
+  const meanOut = meanRow('sample mean ± standard error', 'bd-numeric', 'Sample mean of S', 'MONTE CARLO', 'Mean of S over independent sprinklings with standard error s/√n. Compared with the theorem expected_sprinkledAction, but not itself covered by a proof.', 'The average over the sprinklings done so far, and how far it may be off by chance.');
+  const spreadOut = meanRow('sample standard deviation of S', 'bd-numeric', 'Scatter of S', 'MONTE CARLO', 'Sample standard deviation s of S. No theorem about the variance is on this page.', 'How far a single sprinkling typically lies from the average.');
+  const histogram = svg('svg', { class: 'bd-chart', id: 'bd-histogram', role: 'img', 'aria-label': 'Histogram of the action over many sprinklings' });
   tip(histogram, 'Distribution of S', 'MONTE CARLO', 'Histogram of S over the sampled sprinklings at the current ρV, over mean ± 4s, linear counts. Green: proved E[S]. Amber: sample mean ± 1 standard error. Cyan: the bin of the sprinkling in the picture.', 'Each bar says how often a value of the action came up. The bars are wide even though the average is close to 1.');
-  const runRow = el('div', 'sp-row');
+  const runRow = el('div', 'bd-row');
   const runButton = button('PAUSE', () => {
     if (done()) runTarget = Math.min(RUN_MOST, runTarget + RUN_BLOCK);
     else halted = !halted;
     wake();
   });
-  runButton.id = 'sp-run';
+  runButton.id = 'bd-run';
   tip(runButton, 'Monte Carlo run', 'CONTROL', 'Sprinklings run in WebAssembly in slices of 7 ms per frame. 10,000 at a time, at most 100,000 per value of ρV.', 'Stops or continues the averaging. It stops by itself when the target is reached.');
-  const progress = el('span', 'sp-note');
-  progress.id = 'sp-progress';
+  const progress = el('span', 'bd-note');
+  progress.id = 'bd-progress';
   runRow.append(runButton, progress);
 
   right.append(sum, status, ...controls, buttons, meanBox, histogram, runRow);
-  const stage = el('div', 'sp-stage');
+  const stage = el('div', 'bd-stage');
   stage.append(left, right);
   main.append(stage);
 
   /* Expectations and curves */
 
   const means = card('EXPECTATIONS AGAINST MONTE CARLO');
-  const counts = el('table', 'sp-table sp-counts');
-  counts.id = 'sp-counts';
+  const counts = el('table', 'bd-table bd-counts');
+  counts.id = 'bd-counts';
   const headOf = (labels) => {
     const row = el('tr');
     for (const [label, className = '', ...texts] of labels) {
@@ -230,8 +230,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   counts.append(headOf([
     ['at the current ρV'],
     ['this sprinkling'],
-    ['sample mean ± s.e.', 'sp-head-numeric', 'Sample mean', 'MONTE CARLO', 'Mean over the sprinklings of the run, with the standard error of the mean.', 'The average found by trying many sprinklings.'],
-    ['proved expectation, evaluated', 'sp-head-proved', 'Proved expectation', 'FORMULA PROVED, DIGITS NUMERICAL', 'expected_sprinkledIntervalCount: E[N_k] = r²∫₀¹∫₀¹(1−x)(1−y)(rxy)^k/k!·e^(−rxy) dx dy. Evaluated here by tanh-sinh quadrature after the substitution w = xy, which leaves one integral. That evaluation is unverified floating point.', 'What the proved formula gives when a computer works it out in ordinary rounded numbers.'],
+    ['sample mean ± s.e.', 'bd-head-numeric', 'Sample mean', 'MONTE CARLO', 'Mean over the sprinklings of the run, with the standard error of the mean.', 'The average found by trying many sprinklings.'],
+    ['proved expectation, evaluated', 'bd-head-proved', 'Proved expectation', 'FORMULA PROVED, DIGITS NUMERICAL', 'expected_sprinkledIntervalCount: E[N_k] = r²∫₀¹∫₀¹(1−x)(1−y)(rxy)^k/k!·e^(−rxy) dx dy. Evaluated here by tanh-sinh quadrature after the substitution w = xy, which leaves one integral. That evaluation is unverified floating point.', 'What the proved formula gives when a computer works it out in ordinary rounded numbers.'],
     ['(mean − E)/s.e.', '', 'Deviation in standard errors', 'MONTE CARLO', 'Difference between sample mean and formula, in units of the estimated standard error. Values within about ±2 are expected in most cases.', 'How surprising the difference is. Small numbers are normal chance.'],
   ]));
   const countBody = el('tbody');
@@ -247,31 +247,31 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     return cells;
   });
   counts.append(countBody);
-  const scroll = el('div', 'sp-scroll');
+  const scroll = el('div', 'bd-scroll');
   scroll.append(counts);
 
-  const charts = el('div', 'sp-charts');
+  const charts = el('div', 'bd-charts');
   const chart = (id, title, note, ...texts) => {
-    const box = el('div', 'sp-chart-box');
-    const head = el('h4', 'sp-sub', title);
+    const box = el('div', 'bd-chart-box');
+    const head = el('h4', 'bd-sub', title);
     head.tabIndex = 0;
     tip(head, ...texts);
-    const node = svg('svg', { class: 'sp-chart sp-chart-tall', id, role: 'img', 'aria-label': title });
-    box.append(head, node, el('p', 'sp-note', note));
+    const node = svg('svg', { class: 'bd-chart bd-chart-tall', id, role: 'img', 'aria-label': title });
+    box.append(head, node, el('p', 'bd-note', note));
     charts.append(box);
     return node;
   };
-  const curve = chart('sp-curve', 'MEAN OF S AGAINST ρV', 'Green: 1 − e^(−ρV), proved for every ρV ≥ 0. Dashed: limit 1. Amber: sample means ± 1 s.e. of 1,000 sprinklings each; bars that leave the frame are cut.', 'Mean of S', 'PROVED CURVE, SAMPLED POINTS', 'E[S] = 1 − e^(−ρV) with Monte Carlo means at 14 values of ρV. The bars are ± 1 standard error and grow with ρV because the scatter of S grows.', 'The average quickly settles at 1. The measured points get less certain on the right, because single results scatter more.');
-  const spread = chart('sp-spread', 'SCATTER OF SINGLE SPRINKLINGS', 'Sample standard deviation of S, both axes logarithmic. The Lean files prove no statement about this growth. Convergence of the mean does not make a single sprinkling converge.', 'Standard deviation of S', 'MONTE CARLO', 'Sample standard deviation s of S over the same sprinklings. Variance is not treated in the Lean files.', 'With more points, single results lie further from the average, not closer.');
-  const wave = chart('sp-wave', 'DISCRETE d’ALEMBERTIAN AT THE TIP', 'unitDiamond, V = 1/2, φ = (t² − x²)². Green: proved finite-ρ integral, evaluated numerically. Dashed: proved limit −16 = (−∂ₜ² + ∂ₓ²)φ(1, 0). Amber: sample means ± 1 s.e. of 100,000 sprinklings each.', 'E[Bφ] at the future tip', 'PROVED CURVE AND LIMIT, SAMPLED POINTS', 'B φ(q) = 2ρ(−φ(q) + 2Σ_{L₀}φ − 4Σ_{L₁}φ + 2Σ_{L₂}φ) with q the future tip. Its mean is given by expected_discreteDAlembertian2d_integral, its limit by quarticWaveField_dalembertian_tendsto.', 'A wave operator built only from counting neighbours in the past. On average it approaches the usual one; single sprinklings scatter very widely.');
+  const curve = chart('bd-curve', 'MEAN OF S AGAINST ρV', 'Green: 1 − e^(−ρV), proved for every ρV ≥ 0. Dashed: limit 1. Amber: sample means ± 1 s.e. of 1,000 sprinklings each; bars that leave the frame are cut.', 'Mean of S', 'PROVED CURVE, SAMPLED POINTS', 'E[S] = 1 − e^(−ρV) with Monte Carlo means at 14 values of ρV. The bars are ± 1 standard error and grow with ρV because the scatter of S grows.', 'The average quickly settles at 1. The measured points get less certain on the right, because single results scatter more.');
+  const spread = chart('bd-spread', 'SCATTER OF SINGLE SPRINKLINGS', 'Sample standard deviation of S, both axes logarithmic. The Lean files prove no statement about this growth. Convergence of the mean does not make a single sprinkling converge.', 'Standard deviation of S', 'MONTE CARLO', 'Sample standard deviation s of S over the same sprinklings. Variance is not treated in the Lean files.', 'With more points, single results lie further from the average, not closer.');
+  const wave = chart('bd-wave', 'DISCRETE d’ALEMBERTIAN AT THE TIP', 'unitDiamond, V = 1/2, φ = (t² − x²)². Green: proved finite-ρ integral, evaluated numerically. Dashed: proved limit −16 = (−∂ₜ² + ∂ₓ²)φ(1, 0). Amber: sample means ± 1 s.e. of 100,000 sprinklings each.', 'E[Bφ] at the future tip', 'PROVED CURVE AND LIMIT, SAMPLED POINTS', 'B φ(q) = 2ρ(−φ(q) + 2Σ_{L₀}φ − 4Σ_{L₁}φ + 2Σ_{L₂}φ) with q the future tip. Its mean is given by expected_discreteDAlembertian2d_integral, its limit by quarticWaveField_dalembertian_tendsto.', 'A wave operator built only from counting neighbours in the past. On average it approaches the usual one; single sprinklings scatter very widely.');
   means.append(scroll, charts);
 
   /* Proofs */
 
   const proofs = card('PROVED IN LEAN');
-  proofs.firstChild.classList.add('sp-head-proved');
-  const table = el('table', 'sp-table sp-proofs');
-  table.append(headOf([['theorem', 'sp-head-proved'], ['statement'], ['hypotheses']]));
+  proofs.firstChild.classList.add('bd-head-proved');
+  const table = el('table', 'bd-table bd-proofs');
+  table.append(headOf([['theorem', 'bd-head-proved'], ['statement'], ['hypotheses']]));
   const body = el('tbody');
   for (const [name, statement, hypotheses, plain] of [
     ['causalSetAction2d_eq', 'benincasaDowkerAction 2 2 on C, ordered by Precedes, equals |C| − 2N₀ + 4N₁ − 2N₂', 'C any finite set of events (t, x)', 'The action is a simple count of points and close pairs.'],
@@ -288,7 +288,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['quarticWaveField_dalembertian_tendsto', 'E_ρ[Bφ(1, 0)] → −16 for φ = (t² − x²)²', 'unitDiamond: past (0, 0), future (1, 0)', 'The example in the plot above.'],
   ]) {
     const row = el('tr');
-    const head = el('th', 'sp-name', name);
+    const head = el('th', 'bd-name', name);
     head.scope = 'row';
     row.append(head, el('td', '', statement), el('td', '', hypotheses));
     row.tabIndex = 0;
@@ -301,10 +301,10 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     node.dataset.leanMod = module;
     return tip(node, title, 'LEAN SOURCE', technical, plain);
   };
-  const links = el('div', 'sp-row');
+  const links = el('div', 'bd-row');
   links.append(
-    open('OPEN THE PROOF IN LEAN', LIMIT, 'sp-source', 'Action: Lean source', LIMIT, 'Opens the file with the proof of the average action.'),
-    open('OPEN THE d’ALEMBERTIAN IN LEAN', WAVE, 'sp-source-wave', 'd’Alembertian: Lean source', WAVE, 'Opens the file with the proof about the wave operator.')
+    open('OPEN THE PROOF IN LEAN', LIMIT, 'bd-source', 'Action: Lean source', LIMIT, 'Opens the file with the proof of the average action.'),
+    open('OPEN THE d’ALEMBERTIAN IN LEAN', WAVE, 'bd-source-wave', 'd’Alembertian: Lean source', WAVE, 'Opens the file with the proof about the wave operator.')
   );
   for (const [label, href, title] of [
     ['BENINCASA, DOWKER 2010 ↗', 'https://doi.org/10.1103/PhysRevLett.104.181301', 'The scalar curvature of a causal set, Phys. Rev. Lett. 104, 181301.'],
@@ -318,25 +318,25 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     links.append(tip(link, 'Paper', 'LITERATURE', title, 'Opens the paper at its publisher.'));
   }
   const list = (items) => {
-    const node = el('ul', 'sp-list');
+    const node = el('ul', 'bd-list');
     for (const item of items) node.append(el('li', '', item));
     return node;
   };
   const column = (title, className, items) => {
-    const node = el('div', 'sp-chart-box');
-    node.append(el('h4', `sp-sub ${className}`, title), list(items));
+    const node = el('div', 'bd-chart-box');
+    node.append(el('h4', `bd-sub ${className}`, title), list(items));
     return node;
   };
-  const pair = el('div', 'sp-pair');
+  const pair = el('div', 'bd-pair');
   pair.append(
-    column('NUMERICAL ILLUSTRATION', 'sp-head-numeric', [
+    column('NUMERICAL ILLUSTRATION', 'bd-head-numeric', [
       'N, N₀, N₁, N₂ and S of each sprinkling are exact integer counts made in WebAssembly. No proof covers this code.',
       'Positions are 52-bit floating-point numbers from a seeded pseudo-random generator, not samples of the Poisson law in the theorem.',
       'Sample means, standard errors, standard deviations and all sampled plots are Monte Carlo estimates.',
       'The digits of E[N_k], 1 − e^(−ρV) and the finite-ρ d’Alembertian come from proved formulas, evaluated in floating point without error bounds.',
       'The agreement of sample means with the formulas is a check of the page, not evidence for the theorems.',
     ]),
-    column('NOT COVERED', 'sp-head-open', [
+    column('NOT COVERED', 'bd-head-open', [
       'Variance, almost sure convergence, or convergence of single sprinklings. Only expectations are proved to converge.',
       'The action or operator smeared over a non-local scale.',
       'Curved 1+1D spacetimes and the curvature term of the action.',
@@ -346,13 +346,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ])
   );
   proofs.append(
-    el('p', 'sp-p', 'E is the expectation over the Poisson law: N ~ Poisson(r), then N independent uniform points in the diamond D. bdAction2d_flat_diamond_continuum_limit bundles the statements on E[S] for every D. Axiom closure of each theorem listed: [propext, Classical.choice, Quot.sound].'),
+    el('p', 'bd-p', 'E is the expectation over the Poisson law: N ~ Poisson(r), then N independent uniform points in the diamond D. bdAction2d_flat_diamond_continuum_limit bundles the statements on E[S] for every D. Axiom closure of each theorem listed: [propext, Classical.choice, Quot.sound].'),
     table,
     links,
     pair
   );
 
-  const root = el('div', 'sp-root');
+  const root = el('div', 'bd-root');
   root.append(main, means, proofs);
   container.replaceChildren(root);
 
@@ -620,7 +620,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     for (const [value, text] of x.ticks) parts.push(svg('text', { x: tidy(px(value)), y: tidy(height - margin.bottom + 14), 'text-anchor': 'middle' }, text));
     parts.push(svg('text', { x: tidy(width - margin.right), y: tidy(height - 4), 'text-anchor': 'end' }, label));
     const inside = fill({ px, py, clamp, width, height, bottom: height - margin.bottom, margin });
-    node.replaceChildren(svg('path', { class: 'sp-grid', d: grid }), ...inside, svg('path', { class: 'sp-axis', d: `M${margin.left} ${margin.top}V${tidy(height - margin.bottom)}H${tidy(width - margin.right)}` }), ...parts);
+    node.replaceChildren(svg('path', { class: 'bd-grid', d: grid }), ...inside, svg('path', { class: 'bd-axis', d: `M${margin.left} ${margin.top}V${tidy(height - margin.bottom)}H${tidy(width - margin.right)}` }), ...parts);
   }
   const line = (points2) => points2.map(([a, b], i) => `${i ? 'L' : 'M'}${tidy(a)} ${tidy(b)}`).join('');
   const steps = (from, to, count, f) => Array.from({ length: count + 1 }, (_, i) => f(from * w.exp((w.ln(to / from) * i) / count)));
@@ -636,7 +636,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       if (clamp(y) === y) dots += `M${tidy(x - 3)} ${tidy(y)}a3 3 0 1 0 6 0a3 3 0 1 0 -6 0`;
       else dots += `M${tidy(x)} ${tidy(clamp(y))}l-4 ${y < clamp(y) ? 7 : -7}h8Z`;
     }
-    return [svg('path', { class: 'sp-line-numeric', d: bars }), svg('path', { class: 'sp-dots', d: dots })];
+    return [svg('path', { class: 'bd-line-numeric', d: bars }), svg('path', { class: 'bd-dots', d: dots })];
   }
   const DECADES = [[0.1, '0.1'], [1, '1'], [10, '10'], [100, '100'], [1000, '1000']];
 
@@ -666,24 +666,24 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       const flip = m > width * 0.6;
       const outside = here ? '' : `, S = ${whole(s)} is ${s < low ? 'left' : 'right'} of the frame`;
       return [
-        svg('path', { class: 'sp-bars', d: bars }),
-        svg('path', { class: 'sp-bar-here', d: here }),
-        svg('path', { class: 'sp-band', d: `M${tidy(a)} 20H${tidy(b)}V${tidy(bottom)}H${tidy(a)}Z` }),
-        svg('path', { class: 'sp-line-numeric', d: `M${tidy(m)} 20V${tidy(bottom)}` }),
-        svg('path', { class: 'sp-line-proved', d: `M${tidy(e)} 8V${tidy(bottom)}` }),
-        svg('text', { class: 'sp-t-proved', x: tidy(e + (flip ? -5 : 5)), y: 16, 'text-anchor': flip ? 'end' : 'start' }, 'proved mean'),
+        svg('path', { class: 'bd-bars', d: bars }),
+        svg('path', { class: 'bd-bar-here', d: here }),
+        svg('path', { class: 'bd-band', d: `M${tidy(a)} 20H${tidy(b)}V${tidy(bottom)}H${tidy(a)}Z` }),
+        svg('path', { class: 'bd-line-numeric', d: `M${tidy(m)} 20V${tidy(bottom)}` }),
+        svg('path', { class: 'bd-line-proved', d: `M${tidy(e)} 8V${tidy(bottom)}` }),
+        svg('text', { class: 'bd-t-proved', x: tidy(e + (flip ? -5 : 5)), y: 16, 'text-anchor': flip ? 'end' : 'start' }, 'proved mean'),
         svg('text', { x: 9, y: 16 }, `n = ${whole(w.run_stat(4, 0))}${outside}`),
       ];
     }, { left: 4, right: 4, top: 8, bottom: 32 }, 'action S of one sprinkling');
   }
   const gridStat = (i, what) => w.grid_stat(i, 4, what);
-  const here = (px, top, bottom) => svg('path', { class: 'sp-here', d: `M${tidy(px(expected))} ${top}V${tidy(bottom)}` });
+  const here = (px, top, bottom) => svg('path', { class: 'bd-here', d: `M${tidy(px(expected))} ${top}V${tidy(bottom)}` });
   function drawCurves() {
     const x = { from: 0.08, to: 2500, log: true, ticks: DECADES };
     plot(curve, x, { from: -3, to: 5, ticks: [-2, 0, 1, 2, 4].map((v) => [v, whole(v)]) }, (at2) => [
       here(at2.px, at2.margin.top, at2.bottom),
-      svg('path', { class: 'sp-line-limit', d: `M${tidy(at2.px(0.08))} ${tidy(at2.py(1))}H${tidy(at2.px(2500))}` }),
-      svg('path', { class: 'sp-line-proved', d: line(steps(0.08, 2500, 90, (r) => [at2.px(r), at2.py(w.expected_action(r))])) }),
+      svg('path', { class: 'bd-line-limit', d: `M${tidy(at2.px(0.08))} ${tidy(at2.py(1))}H${tidy(at2.px(2500))}` }),
+      svg('path', { class: 'bd-line-proved', d: line(steps(0.08, 2500, 90, (r) => [at2.px(r), at2.py(w.expected_action(r))])) }),
       ...measured(w.grid_size(), w.grid_mean, gridStat, at2),
     ]);
     plot(spread, x, { from: 0.2, to: 1000, log: true, ticks: DECADES.slice(1) }, (at2) => {
@@ -691,13 +691,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       for (let i = 0; i < w.grid_size(); i++) if (gridStat(i, 0) > 99) dots.push([at2.px(w.grid_mean(i)), at2.py(gridStat(i, 2))]);
       return [
         here(at2.px, at2.margin.top, at2.bottom),
-        svg('path', { class: 'sp-line-numeric', d: line(dots) }),
-        svg('path', { class: 'sp-dots', d: dots.map(([a, b]) => `M${tidy(a - 3)} ${tidy(b)}a3 3 0 1 0 6 0a3 3 0 1 0 -6 0`).join('') }),
+        svg('path', { class: 'bd-line-numeric', d: line(dots) }),
+        svg('path', { class: 'bd-dots', d: dots.map(([a, b]) => `M${tidy(a - 3)} ${tidy(b)}a3 3 0 1 0 6 0a3 3 0 1 0 -6 0`).join('') }),
       ];
     });
     plot(wave, { from: 0.08, to: 130, log: true, ticks: DECADES.slice(0, 4) }, { from: -21, to: 2, ticks: [0, -4, -8, -12, -16, -20].map((v) => [v, whole(v)]) }, (at2) => [
-      svg('path', { class: 'sp-line-limit', d: `M${tidy(at2.px(0.08))} ${tidy(at2.py(-16))}H${tidy(at2.px(130))}` }),
-      svg('path', { class: 'sp-line-proved', d: line(steps(0.08, 130, 90, (r) => [at2.px(r), at2.py(w.expected_tip(r))])) }),
+      svg('path', { class: 'bd-line-limit', d: `M${tidy(at2.px(0.08))} ${tidy(at2.py(-16))}H${tidy(at2.px(130))}` }),
+      svg('path', { class: 'bd-line-proved', d: line(steps(0.08, 130, 90, (r) => [at2.px(r), at2.py(w.expected_tip(r))])) }),
       ...measured(w.tip_size(), w.tip_mean, w.tip_stat, at2),
     ]);
   }

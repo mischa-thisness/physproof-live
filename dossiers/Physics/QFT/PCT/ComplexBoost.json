@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.PCT.ComplexBoost",
+  "fingerprints": {
+    "decl_sig_sha256": "ca3e8b687628ba9196d7e9eb4fff767a2c4be4dadadb461b807d56fc1caa5bb8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Continues the boost matrices of a field multiplet to complex rapidity and finds the matrix that belongs to total reflection.",
+    "formal_envelope": "Finite-dimensional representations of SL(2,C) whose boost matrices extend to entire functions; every continuous representation has such an extension.",
+    "proof_engine": "Writes the boost matrices as an exponential of a generator and uses its commutators with the two shears to evaluate it at 2 pi i."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. `exists_complexBoost` gives the entire extension for boost matrices that form a continuous one-parameter group, so a continuous spin representation meets this premise of the PCT theorem."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jost1957",
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Benjamin (1964)",
+        "role": "Axioms for quantum fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT theorem for fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The book takes the complex Lorentz group from the classification of finite-dimensional representations. Here one boost direction is enough.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "P3r0o0/AxiomaticConstructiveQuantumFieldTheory: PCT for vacuum expectation values from weak local commutativity, and the converse; the antiunitary PCT operator on the Hilbert space; Fermi fields included; spin and statistics. Read, not built here."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional representations.",
+      "where_idealization_breaks": [
+        "Discontinuous representations of SL(2,C) exist and need not have the extension."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A boost is a rotation through an imaginary angle. Half a turn of that kind, together with a half turn in space, reverses all four coordinates.",
+    "paper_vs_kernel_trap": "The extension is an assumption of the PCT theorem in this library. It holds for linearly independent fields with continuous boost matrices. The library's definition of a Wightman theory asks for neither.",
+    "key_equation_ascii": "b(2 pi i) = rho(-1),  b(pi i) rho(R(pi)) commutes with rho",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Entire boost matrices",
+      "formal_binder": "(hb : Differentiable ℂ b)",
+      "what_breaks_if_dropped": "A complex rapidity has no meaning, and the reflection matrix cannot be formed.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PCT.exists_complexBoost",
+    "informal_claim": "Continuous multiplicative boost matrices that are the identity at rapidity zero extend to entire functions.",
+    "key_tactic_idioms": [
+      "HasDerivAt",
+      "NormedSpace.exp"
+    ],
+    "anti_goodhart_lesson": "When a hypothesis is not in the textbook, prove when it holds.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive continuity of the spin matrices from the continuity of the unitary representation."
+}

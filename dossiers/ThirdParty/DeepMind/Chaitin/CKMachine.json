@@ -37,7 +37,7 @@
       "origin": {
         "bib_key": "Minsky1961",
         "ref": "Ann. Math. 74, 437 (1961)",
-        "role": "Small-step abstract machine simulation of recursive computation"
+        "role": "Background only; this evaluator is a Landin CK machine (arXiv:2606.12462, Sec. 7.2)"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",

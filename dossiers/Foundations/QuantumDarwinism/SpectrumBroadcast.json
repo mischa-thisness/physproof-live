@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
   "fingerprints": {
-    "decl_sig_sha256": "7f16f678211818bc147ac8005e851842d800074cf4cd97bc9d4dbb6d165e63ba",
+    "decl_sig_sha256": "9112246aa6b019fd6eb8dae28e34a0864f18ecc014745f4b6e76b31f6a3f5a12",
     "axiom_closure_sha256": "8bdd7e36b64c573d5fa7ed56d6dbf506fd22252368d9b32eb547ca4d39267750",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines finite-dimensional SpectrumBroadcastStructure, outcome probabilities, placeholder entropy-capped discord and StrongQuantumDarwinism records, plus orthogonality and Born-weight projections.",
-    "formal_envelope": "Proves outcome probability and placeholder discord nonnegativity, projects orthogonality.",
+    "plain_thesis": "Defines spectrum broadcast structures in finite dimension, probabilities of measurement outcomes, and fragments that share much information with the system.",
+    "formal_envelope": "Proves that outcome probabilities are not negative. Orthogonal records and normalized weights are read off from the definition.",
     "proof_engine": "Direct inner-product positivity and structural projections via exact field extraction in sbs_characterization and sbs_born_probabilities."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Not pure-kernel: postulates custom axiom strong_qd_implies_approx_sbs on unparameterized opaque StrongQDImpliesApproxSBS."
+    "audit_notes": "No sorry and no custom axiom. An earlier measure of discord was zero for every state and was withdrawn; a real one is projectiveDiscord in FiniteQuantumProjectiveDiscord."
   },
   "literature": {
     "bib_keys": [
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts spaces to FiniteDimensional complex inner-product spaces, stubs classicalCorrelation.",
+    "hypothesis_delta": "Finite-dimensional complex inner-product spaces only. HighMutualInfoFragments bounds mutual information, not discord.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses FiniteDimensional inner-product spaces; no.",
@@ -77,8 +77,8 @@
   },
   "pedagogy": {
     "physical_picture": "A quantum system becomes objectively classical when disjoint environment fragments encode orthogonal conditional states for every pointer outcome.",
-    "paper_vs_kernel_trap": "Le and Olaya-Castro derive approximate SBS from low discord, whereas quantumDiscord here uses a simplified entropy-minus-supremum placeholder.",
-    "key_equation_ascii": "rho_{S F} = sum_i p_i |i><i| (x) prod_{k in F} rho^{(k)}_i,  rho^{(k)}_i rho^{(k)}_j ",
+    "paper_vs_kernel_trap": "Le and Olaya-Castro derive approximate spectrum broadcast structure from low discord. Here `HighMutualInfoFragments` asks only for high mutual information, and the two named theorems repeat fields of the definition.",
+    "key_equation_ascii": "rho_{S F} = sum_i p_i |i><i| (x) prod_{k in F} rho^{(k)}_i,  tr(rho^{(k)}_i rho^{(k)}_j) = 0 for i != j",
     "glossary_anchors": [
       "quantum-darwinism",
       "custom-axiom"
@@ -113,7 +113,7 @@
       "intro",
       "refine"
     ],
-    "anti_goodhart_lesson": "An opaque Prop paired with a custom axiom.",
+    "anti_goodhart_lesson": "A theorem that returns a field of its own hypothesis proves nothing new.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -128,5 +128,5 @@
       }
     ]
   },
-  "open_next_step": "Replace opaque StrongQDImpliesApproxSBS and axiom strong_qd_implies_approx_sbs."
+  "open_next_step": "Connect this definition with the approximation theorems in SpectrumBroadcastStrongQDApproximation."
 }

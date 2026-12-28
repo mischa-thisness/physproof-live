@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "There is no continuous way to pick one representative from every family of equivalent SU(2) gauge fields on compactified three-dimensional space.",
+    "plain_thesis": "There is no continuous way to pick one representative from every family of equivalent SU(2) gauge fields on a closed three-dimensional ball, when gauge changes must equal 1 on its surface.",
     "formal_envelope": "Holds for every connected topology on the fields at least as fine as uniform closeness.",
     "proof_engine": "A continuous choice would undo a map from the 3-sphere to SU(2) that wraps once."
   },
@@ -47,7 +47,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Treats three dimensions and the group SU(2), with gauge transformations that equal 1 at infinity.",
+    "hypothesis_delta": "Treats three dimensions and the group SU(2), with gauge transformations that equal 1 on the surface of the ball.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "FiberBundle.",
@@ -112,7 +112,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.gribov_no_global_gauge",
-    "informal_claim": "No continuous global gauge slice exists for SU(2) gauge fields on compactified three-dimensional space.",
+    "informal_claim": "No continuous global gauge slice exists for SU(2) gauge fields on a closed three-dimensional ball, under gauge changes that equal 1 on its surface.",
     "key_tactic_idioms": [
       "apply"
     ],
@@ -121,7 +121,7 @@
   },
   "explorer_hooks": null,
   "open_next_step": "Extend the result to the 4-sphere.",
-  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year. Narasimhan and Ramadas proved the case treated here, SU(2) on the 3-sphere, independently in 1979.",
+  "history": "Gribov found the ambiguity in 1978, and Singer explained it the same year. Narasimhan and Ramadas treated the closely related case of SU(2) on the 3-sphere in 1979.",
   "further_reading": [
     {
       "citation": "Vandersickel & Zwanziger 2012, The Gribov problem and QCD dynamics",

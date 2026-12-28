@@ -8,7 +8,7 @@
 
 const { COUNTS } = await import(`./counts_generated.js${new URL(import.meta.url).search}`);
 
-const KB_T_LN2_ZJ_300K = 2.87108; // k_B * 300 K * ln(2) in zeptojoules (10^-21 J) per erased bit
+const KB_T_LN2_ZJ_300K = 2.87098; // k_B * 300 K * ln(2) in zeptojoules (10^-21 J) per erased bit
 const SOC_ASSET_SEARCH = new URL(import.meta.url).search;
 
 const PHASE_NAMES = ['FETCH', 'DECODE', 'EXEC', 'WB'];
@@ -86,7 +86,7 @@ const BLOCK_DEFS = [
   {
     id: 'physproof_rv64_fsm',
     title: 'RV64IMW + Sv39 4-Phase FSM',
-    short: 'RV64IMW+Sv39 FSM',
+    short: 'RV64IMW + Sv39 FSM',
     sub: 'FETCH→DECODE→EXEC→WB · custom-0',
     x: 0.020, y: 0.105, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
@@ -172,8 +172,8 @@ const BLOCK_DEFS = [
 // Explicit orthogonal Manhattan bus routes inside dedicated gutters (zero box crossings)
 const BLOCK_EDGES = [
   {
-    from: 'physproof_rv64_fsm', to: 'pp_pmp_firewall', label: 'addr/priv', kind: 'bus',
-    pts: [[0.295, 0.200], [0.3625, 0.200]], labelPos: [0.329, 0.165],
+    from: 'physproof_rv64_fsm', to: 'pp_pmp_firewall', label: 'addr\npriv', kind: 'bus',
+    pts: [[0.295, 0.200], [0.3625, 0.200]], labelPos: [0.329, 0.150],
   },
   {
     from: 'pp_pmp_firewall', to: 'pp_vault_gate', label: 'pmp_ok', kind: 'firewall',
@@ -184,7 +184,7 @@ const BLOCK_EDGES = [
     pts: [[0.500, 0.415], [0.500, 0.340]], labelPos: [0.500, 0.378],
   },
   {
-    from: 'pp_vault_gate', to: 'vault_sram_bank1', label: 'ce/zero', kind: 'vault',
+    from: 'pp_vault_gate', to: 'vault_sram_bank1', label: 'ce / zero', kind: 'vault',
     pts: [[0.8425, 0.340], [0.8425, 0.415]], labelPos: [0.8425, 0.378],
   },
   {
@@ -309,7 +309,7 @@ function hex64(v) {
   return '0x' + (b & 0xffffffffffffffffn).toString(16).padStart(16, '0');
 }
 function hex32(v) {
-  return '0x' + ((v >>> 0) & 0xffffffff).toString(16).padStart(8, '0');
+  return '0x' + (v >>> 0).toString(16).padStart(8, '0');
 }
 function fmtBytes(n) {
   if (!Number.isFinite(n)) return '—';
@@ -456,6 +456,13 @@ export function conveyorStages(manifest, { wasmBytes, die, liveStage } = {}) {
     if (needs.some((value) => value == null)) return { ...stage, metric: NOT_IN_MANIFEST, sub: '', ok: false, badge: 'NO DATA' };
     return { ...stage, ok: Boolean(stage.ok), badge: stage.ok ? 'PASS' : 'PENDING' };
   });
+}
+
+// Canvas text uses the page's font and its smallest size token, so labels match the panels around them.
+let canvasPx = 12;
+const canvasFont = (weight = 400) => `${weight} ${canvasPx}px "Google Sans Code", ui-monospace, Consolas, monospace`;
+function readCanvasPx() {
+  canvasPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs-s')) || 12;
 }
 
 function clamp01(v) {
@@ -648,6 +655,7 @@ function ensureSocCss() {
 
 export async function mountSocObservatory(rootEl, opts = {}) {
   ensureSocCss();
+  readCanvasPx();
   const onVerifyProof = typeof opts?.onVerifyProof === 'function' ? opts.onVerifyProof : null;
   const onOpenSource = typeof opts?.onOpenSource === 'function' ? opts.onOpenSource : null;
   const onOpenLiveFeed = typeof opts?.onOpenLiveFeed === 'function' ? opts.onOpenLiveFeed : null;
@@ -774,6 +782,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   let wavePulseTime = 0;
   let lastZeroizeAt = -10;
   let lastFirewallTrapAt = -10;
+  let lastFirewallCause = 0; // mcause of that trap: 1, 5 or 7
   let lastMacPulseAt = -10;
   let liveStreamStage = '';
   let liveStreamActive = false;
@@ -1067,6 +1076,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (!silentPulse && (flags & 16) !== 0) blockPulse.set('uart0_mmio', 0.9);
       if (!silentPulse && isFirewallMcause(dv, o)) {
         lastFirewallTrapAt = nowSec;
+        lastFirewallCause = dv.getUint32(o + 24, true);
         blockPulse.set('pp_pmp_firewall', 1.0);
         blockPulse.set('pp_vault_gate', 1.0);
       }
@@ -1195,10 +1205,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const grid = document.createElement('div');
       grid.className = 'soc-land-grid';
       for (const [k, v, cls, tipK] of [
-        ['IRREVERSIBLE ERASURES (0xBC0)', `${merasure.toLocaleString('en-US')} bits (1→0)`, 'c-sorry', 'soc.land.erase'],
-        ['REVERSIBLE TOGGLES (0xBC1)', `${mtoggle.toLocaleString('en-US')} flips (0↔1)`, 'c-live', 'soc.land.toggle'],
-        ['LANDAUER BOUND @ 300 K', `${eMinZj.toFixed(2)} zJ (${eMinEv.toFixed(4)} eV)`, 'c-pure', 'soc.land.bound'],
-        ['EST. SKY130 CMOS SWITCHING', `${cmosEstFj.toFixed(2)} fJ (~1.7×10⁴× k_B T ln 2)`, '', 'soc.land.cmos'],
+        ['merasure · CSR 0xBC0', `${merasure.toLocaleString('en-US')} bits (1→0)`, 'c-sorry', 'soc.land.erase'],
+        ['mtoggle · CSR 0xBC1', `${mtoggle.toLocaleString('en-US')} flips (0↔1)`, 'c-live', 'soc.land.toggle'],
+        ['E_min = N·k_B T ln 2 @ 300 K', `${eMinZj.toFixed(2)} zJ (${eMinEv.toFixed(4)} eV)`, 'c-pure', 'soc.land.bound'],
+        ['SKY130 CMOS est. @ 50 aJ/toggle', `${cmosEstFj.toFixed(2)} fJ (~1.7×10⁴× k_B T ln 2)`, '', 'soc.land.cmos'],
       ]) {
         const box = document.createElement('div');
         box.className = 'soc-land-kv';
@@ -1211,7 +1221,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const foot = document.createElement('div');
       foot.className = 'soc-land-foot';
       const note = document.createElement('span');
-      note.textContent = 'Hardware CSRs merasure & mtoggle track exact bit erasures proved equivalent to PhysProof Landauer theorem (PP-0027).';
+      note.textContent = 'merasure, mtoggle ⟷ PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge';
       foot.appendChild(note);
       if (onOpenSource) {
         const srcBtn = document.createElement('button');
@@ -1452,98 +1462,73 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const list = Array.isArray(feed.mutants) ? feed.mutants : [];
     const score = mutantScore(manifest);
     if (mutantPillEl) {
-      mutantPillEl.textContent = score ? `${score} BY LEAN 4` : NOT_IN_MANIFEST;
+      mutantPillEl.textContent = score ? score : NOT_IN_MANIFEST;
       mutantPillEl.className = feed.passed ? 'pill c-pure' : 'pill c-ax';
     }
-    const frag = document.createDocumentFragment();
-    if (vizKit && list.length) {
-      const mTiles = list.map((m, idx) => ({
-        code: `M${idx + 1}`,
-        icon: 'mutant',
-        label: String(m.id || '').replace(/^M\d+_?/i, '').slice(0, 14) || m.id,
-        tone: m.killed_by_lean ? 'pure' : 'ax',
-        title: `${m.id} · ${mutantResult(m)} (${shownMs(m.elapsed_s)})`,
-      }));
-      frag.appendChild(
-        vizKit.buildMatrixTiles({
-          title: 'RTL MUTANT KILL MATRIX (LEAN 4 FAIL-CLOSED)',
-          icon: 'mutant',
-          badge: score ?? NOT_IN_MANIFEST,
-          badgeCls: feed.passed ? 'c-pure' : 'c-ax',
-          tiles: mTiles,
-        })
-      );
+    if (!list.length) {
+      mutantsEl.replaceChildren();
+      return;
     }
+    const cell = (tag, cls, text, tipKey) => {
+      const td = document.createElement(tag);
+      if (cls) td.className = cls;
+      if (tipKey) td.dataset.tipKey = tipKey;
+      td.textContent = text;
+      return td;
+    };
+    const table = document.createElement('table');
+    table.className = 't-t soc-mutant-tbl';
+    const head = document.createElement('tr');
+    head.append(
+      cell('th', '', 'MUTANT', 'soc.mutant.card'),
+      cell('th', '', 'FAULT → REFUTED BY', 'soc.mutant.fault'),
+      cell('th', 'r', 'ms', 'soc.mutant.ms'),
+      cell('th', 'r', 'VERDICT', 'soc.mutant.verdict')
+    );
+    const thead = document.createElement('thead');
+    thead.append(head);
+    const tbody = document.createElement('tbody');
+    const addRow = ({ id, name, fault, diag, ms, verdict, tone, tipKey }) => {
+      const tr = document.createElement('tr');
+      tr.className = 'soc-mutant-row';
+      if (id) tr.id = id;
+      const body = cell('td', 'soc-mutant-why', fault);
+      body.append(cell('div', 'soc-mutant-diag', diag));
+      const nameEl = cell('td', 'soc-mutant-id', '');
+      // Long identifiers break between their words.
+      name.split(/(?<=[a-z0-9_])(?=[A-Z])|(?<=_)/).forEach((part, k) => nameEl.append(...(k ? [document.createElement('wbr'), part] : [part])));
+      tr.append(nameEl, body, cell('td', 'r', ms), cell('td', `r ${tone}`, verdict, tipKey));
+      tbody.append(tr);
+    };
     for (const m of list) {
-      const card = document.createElement('div');
-      card.className = 'soc-mutant-row';
-      card.dataset.tipKey = 'soc.mutant.card';
-      const top = document.createElement('div');
-      top.className = 'soc-mutant-top';
-      const idEl = document.createElement('span');
-      idEl.className = 'soc-mutant-id';
-      idEl.textContent = m.id;
-      const right = document.createElement('span');
-      right.className = 'rv-pmp-badges';
-      const dtB = document.createElement('span');
-      dtB.className = 'badge';
-      dtB.dataset.tipKey = 'soc.mutant.ms';
-      dtB.textContent = shownMs(m.elapsed_s);
-      const kB = document.createElement('span');
-      kB.className = m.killed_by_lean ? 'badge badge-lock' : 'badge c-ax';
-      kB.textContent = mutantResult(m);
-      if (kB.textContent === 'SURVIVED') kB.dataset.tipKey = 'soc.mutant.survived';
-      right.append(dtB, kB);
-      top.append(idEl, right);
-
-      const whyTxt = MUTANT_EXPLAINERS[m.id];
-      const cleanedDiag = String(m.diagnostic || m.file || '')
-        .replace(/^.*?PhysProofSoC\/Mutants\//, '')
-        .replace(/:\s*error:\s*/, ' · error: ');
-
-      card.appendChild(top);
-      if (whyTxt) {
-        const why = document.createElement('div');
-        why.className = 'soc-mutant-why';
-        why.textContent = whyTxt;
-        card.appendChild(why);
-      }
-      const diag = document.createElement('div');
-      diag.className = 'soc-mutant-diag';
-      diag.textContent = cleanedDiag;
-      card.appendChild(diag);
-      frag.appendChild(card);
+      const verdict = mutantResult(m);
+      addRow({
+        name: String(m.id),
+        fault: (MUTANT_EXPLAINERS[m.id] ?? '').replace(/^Bug injected: /, '').replace(' -> Lean ', ' → '),
+        diag: String(m.diagnostic || m.file || '')
+          .replace(/^.*?PhysProofSoC\/Mutants\//, '')
+          .replace(/^Mutant\w+\.lean:/, 'L')
+          .replace(/:\s*error:\s*/, ' · error: '),
+        ms: shownMs(m.elapsed_s).replace(/ ms$/, ''),
+        verdict,
+        tone: m.killed_by_lean ? 'c-pure' : 'c-ax',
+        tipKey: verdict === 'SURVIVED' ? 'soc.mutant.survived' : 'soc.mutant.verdict',
+      });
     }
-
-    // Arena 2: the pp_ct_mul_ctrl side-channel mutants of CtMulMutantArena.lean
-    if (list.length > 0) {
-      const battle = document.createElement('div');
-      battle.className = 'soc-mutant-row';
-      battle.id = 'soc-ct-mul-battle';
-      const bTop = document.createElement('div');
-      bTop.className = 'soc-mutant-top';
-      const bId = document.createElement('span');
-      bId.className = 'soc-mutant-id';
-      bId.textContent = 'ARENA 2 · PP_CT_MUL_CTRL SIDE-CHANNEL TIMING BATTLE (CtMulMutantArena.lean)';
-      const bRight = document.createElement('span');
-      bRight.className = 'rv-pmp-badges';
-      const bBadge = document.createElement('span');
-      const { audited, text } = ctMulBadge(manifest);
-      bBadge.className = audited ? 'badge badge-lock' : 'badge c-ax';
-      bBadge.textContent = text;
-      bRight.appendChild(bBadge);
-      bTop.append(bId, bRight);
-      const bWhy = document.createElement('div');
-      bWhy.className = 'soc-mutant-why';
-      bWhy.textContent = 'The theorems say that clean pp_ct_mul_ctrl holds mul_stall=[1,1,1,0], mul_done=[0,0,0,1], early_exit_en=0 across all (rs1_val, rs2_val), and that M1 (rs1==0 early-exit), M2 (rs2==0 stall-drop) and M3 (rs1[63]==0 2-cycle skip) leak their operands through the timing.';
-      const bDiag = document.createElement('div');
-      bDiag.className = 'soc-mutant-diag';
-      bDiag.textContent = 'M1: cyc 0 early_exit_en 1≠0 · M2: cyc 0 mul_stall 0≠1 · M3: cyc 1 mul_done 1≠0 · ML-KEM Q=3329 / QINV=3327 / MAC61 P61=2^61-1';
-      battle.append(bTop, bWhy, bDiag);
-      frag.appendChild(battle);
-    }
-
-    mutantsEl.replaceChildren(frag);
+    // The pp_ct_mul_ctrl side-channel mutants of CtMulMutantArena.lean
+    const { audited, text } = ctMulBadge(manifest);
+    addRow({
+      id: 'soc-ct-mul-battle',
+      name: 'CtMulMutantArena M1..M3',
+      fault: 'pp_ct_mul_ctrl: ∀ (rs1_val, rs2_val) mul_stall=[1,1,1,0], mul_done=[0,0,0,1], early_exit_en=0. M1 rs1==0 early exit, M2 rs2==0 stall drop, M3 rs1[63]==0 2-cycle skip leak operands through timing.',
+      diag: 'M1: cyc 0 early_exit_en 1≠0 · M2: cyc 0 mul_stall 0≠1 · M3: cyc 1 mul_done 1≠0 · ML-KEM Q=3329 / QINV=3327 / MAC61 P61=2^61-1',
+      ms: '—',
+      verdict: text,
+      tone: audited ? 'c-pure' : 'c-ax',
+      tipKey: 'soc.mutant.arena',
+    });
+    table.append(thead, tbody);
+    mutantsEl.replaceChildren(table);
   }
 
   function updateParetoTip(pt) {
@@ -1622,7 +1607,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         });
         const cells = [
           [mod, ''],
-          ...ECP5_CELLS.map((key) => [shown(st[key]), 'num']),
+          ...ECP5_CELLS.map((key) => [shown(st[key]), 'r']),
           [equivalence.cell, equivalence.proved ? 'c-pure' : 'c-live'],
         ];
         for (const [txt, cls] of cells) {
@@ -1675,7 +1660,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const mapY = (v) => padT + ph - ((Math.log10(Math.max(5, v)) - yMinLog) / (yMaxLog - yMinLog)) * ph;
 
     // Top compact legend strip
-    ctx.font = '10px "Google Sans Code", ui-monospace, Consolas, monospace';
+    ctx.font = canvasFont();
     const legItems = [
       ['#34d399', 'Yosys Equiv'],
       ['#38bdf8', 'Submod Equiv'],
@@ -1704,7 +1689,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     // Log gridlines & readable ticks
     const xTicks = [10, 50, 100, 500, 1000, 2000].filter((v) => Math.log10(v) <= xMaxLog);
     const yTicks = [10, 50, 100, 500, 1000].filter((v) => Math.log10(v) <= yMaxLog);
-    ctx.font = '9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
+    ctx.font = canvasFont();
     for (const tv of xTicks) {
       const gx = mapX(tv);
       ctx.strokeStyle = tv === 10 || tv === 100 || tv === 1000 ? '#1b2330' : '#10151d';
@@ -1725,7 +1710,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }
     ctx.textAlign = 'left';
     ctx.fillStyle = '#9aa3b2';
-    ctx.font = '700 9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
+    ctx.font = canvasFont(500);
     ctx.fillText('LUT4', 6, padT + 6);
     ctx.textAlign = 'center';
     ctx.fillText('ECP5 Total Cells (log₁₀)', padL + pw * 0.5, ch - 4);
@@ -1779,7 +1764,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     // Collision-free label placement with leader lines (guaranteed zero overlap at all widths)
     const placedBoxes = pts.map((p) => [p.x - p.r - 3, p.y - p.r - 3, p.x + p.r + 3, p.y + p.r + 3]);
-    ctx.font = '10px "Google Sans Code", ui-monospace, Consolas, monospace';
+    ctx.font = canvasFont();
     const lh = 14;
     for (const p of pts) {
       const lbl = p.mod.replace(/^pp_|^tt_um_/, '');
@@ -2093,7 +2078,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     ctx.strokeStyle = '#1d2129';
     ctx.beginPath(); ctx.moveTo(lblW + 0.5, 0); ctx.lineTo(lblW + 0.5, ch); ctx.stroke();
 
-    ctx.font = '9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
+    ctx.font = canvasFont();
     for (let t = 0; t < tracks.length; t++) {
       const tr = tracks[t];
       const y0 = t * rowH;
@@ -2257,6 +2242,16 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   }
 
   const ellipsizeCache = new Map();
+  function wrapWords(ctx2, text, maxW) {
+    const lines = [];
+    for (const word of text.split(' ')) {
+      const joined = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
+      if (lines.length && ctx2.measureText(joined).width <= maxW) lines[lines.length - 1] = joined;
+      else lines.push(word);
+    }
+    return lines;
+  }
+
   function ellipsize(ctx2, text, maxW) {
     if (!text) return '';
     const wKey = Math.round(maxW);
@@ -2483,11 +2478,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
         const [asicLine, ecp5Line] = dieResultLines(manifest);
         octx.fillStyle = '#38bdf8';
-        octx.font = '700 12px "Google Sans Code", ui-monospace, Consolas, monospace';
+        octx.font = canvasFont(500);
         octx.fillText('SKY130A DIE LAYOUT — REAL PLACED CELLS ONLY', bx + 16, by + 26);
 
         octx.fillStyle = '#e4e7ec';
-        octx.font = '11px "Google Sans Code", ui-monospace, Consolas, monospace';
+        octx.font = canvasFont();
         octx.fillText('/soc-die.bin (LibreLane PPLS binary) could not be read.', bx + 16, by + 52);
         octx.fillStyle = '#9aa5b6';
         octx.fillText('PhysProof never renders synthetic/placeholder standard-cell artwork.', bx + 16, by + 74);
@@ -2505,10 +2500,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.rect(0, vp.padTop - 2, cssW, cssH - vp.padTop - vp.padBot + 4);
         octx.clip();
 
-        octx.fillStyle = 'rgba(4, 10, 16, 0.92)';
-        octx.fillRect(vp.x, vp.y, vp.w, vp.h);
-
         if (!gpuReady) {
+          octx.fillStyle = 'rgba(4, 10, 16, 0.92)';
+          octx.fillRect(vp.x, vp.y, vp.w, vp.h);
           for (let i = 0; i < dieData.cells.length; i++) {
             const c = dieData.cells[i];
             const rx = vp.x + c.x * vp.w;
@@ -2545,7 +2539,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.fillStyle = 'rgba(0, 0, 0, 0.86)';
         octx.fillRect(0, 0, cssW, vp.padTop - 2);
         octx.fillStyle = '#34d399';
-        octx.font = '700 11px "Google Sans Code", ui-monospace, Consolas, monospace';
+        octx.font = canvasFont(500);
         const wUm = (dieData.dieWNm / 1000).toFixed(1);
         const hUm = (dieData.dieHNm / 1000).toFixed(1);
         octx.fillText(
@@ -2557,7 +2551,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         // Bottom legend + hovered cell micrometer inspector
         octx.fillStyle = 'rgba(0, 0, 0, 0.88)';
         octx.fillRect(0, cssH - vp.padBot, cssW, vp.padBot);
-        octx.font = '10px "Google Sans Code", ui-monospace, Consolas, monospace';
+        octx.font = canvasFont();
         if (hoveredDieCell) {
           const cxUm = (hoveredDieCell.x * dieData.dieWNm / 1000).toFixed(2);
           const cyUm = ((1 - hoveredDieCell.y - hoveredDieCell.h) * dieData.dieHNm / 1000).toFixed(2);
@@ -2595,9 +2589,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (viewMode === 'block') {
       // Top schematic legend strip (wraps cleanly to 2 rows on narrow viewports so legend & hint never collide)
       const items = [
-        ['#34d399', 'KERNEL PROVED'],
-        ['#38bdf8', 'YOSYS EQUIV'],
-        ['#fbbf24', 'PHYSICAL TCB'],
+        ['#34d399', cssW < 380 ? 'PROVED' : 'KERNEL PROVED'],
+        ['#38bdf8', cssW < 380 ? 'EQUIV' : 'YOSYS EQUIV'],
+        ['#fbbf24', cssW < 380 ? 'TCB' : 'PHYSICAL TCB'],
       ];
       const lensHint = lensMode === 'firewall'
         ? 'LENS: FIREWALL (Vault attack & zeroize)'
@@ -2606,13 +2600,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           : cssW < 420
             ? 'Tap block to inspect & verify'
             : 'Click any block to inspect wires & verify in Wasm';
-      octx.font = '700 9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
+      octx.font = canvasFont(500);
       let legendNeedW = 12;
       for (const [, lbl] of items) legendNeedW += measureCachedWidth(octx, lbl) + 26;
-      octx.font = '9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
+      octx.font = canvasFont();
       const hintW = measureCachedWidth(octx, lensHint);
       const stackHint = legendNeedW + hintW + 18 > cssW;
-      const barH = stackHint ? Math.max(40, cssH * 0.125) : Math.max(24, cssH * 0.082);
+      // The strip ends above the first row of blocks: it is painted over them.
+      const barH = stackHint ? Math.max(34, BLOCK_DEFS[0].y * cssH - 2) : Math.max(24, cssH * 0.082);
       octx.fillStyle = 'rgba(2, 5, 10, 0.90)';
       octx.fillRect(0, 0, cssW, barH);
       octx.strokeStyle = '#151c27';
@@ -2622,7 +2617,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       octx.lineTo(cssW, barH + 0.5);
       octx.stroke();
       const legY = stackHint ? 12 : Math.max(12, cssH * 0.042);
-      octx.font = '700 9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
+      octx.font = canvasFont(500);
       octx.textBaseline = 'middle';
       let lx = 12;
       for (const [col, lbl] of items) {
@@ -2633,7 +2628,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         lx += measureCachedWidth(octx, lbl) + 26;
       }
       octx.fillStyle = '#64748b';
-      octx.font = '9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
+      octx.font = canvasFont();
       if (stackHint) {
         octx.textAlign = 'left';
         octx.fillText(lensHint, 12, Math.min(barH - 10, legY + 17));
@@ -2701,7 +2696,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.arc(px, py, isIncident ? 2.6 : 2.0, 0, Math.PI * 2);
         octx.fill();
 
-        if (ed.label && ed.labelPos && cssW >= 480) {
+        if (ed.label && ed.labelPos && cssW >= 720) {
           deferredEdgeLabels.push({
             text: ed.label,
             x: ed.labelPos[0] * cssW,
@@ -2745,36 +2740,56 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       let titleMaxW = innerW;
       if (viewMode === 'block' && rw >= 165) {
         const chipTxt = n.tier === 'lean_kernel_proved' ? 'PROVED' : n.tier === 'equivalence_checked' ? 'EQUIV' : 'TCB';
-        octx.font = '700 8.5px "Google Sans Code", ui-monospace, Consolas, monospace';
-        const cw2 = measureCachedWidth(octx, chipTxt) + 8;
-        const cx2 = rx + rw - pad - cw2;
-        const cy2 = ry + 7;
-        octx.fillStyle = 'rgba(0, 0, 0, 0.55)';
-        octx.fillRect(cx2, cy2, cw2, 13);
-        octx.strokeStyle = tc.css;
-        octx.lineWidth = 0.8;
-        octx.strokeRect(cx2 + 0.5, cy2 + 0.5, cw2 - 1, 12);
+        octx.font = canvasFont(500);
+        const cw2 = measureCachedWidth(octx, chipTxt);
         octx.fillStyle = tc.css;
-        octx.fillText(chipTxt, cx2 + 4, cy2 + 9.5);
-        titleMaxW = Math.max(40, innerW - cw2 - 6);
+        octx.fillText(chipTxt, rx + rw - pad - cw2, ry + 18);
+        titleMaxW = Math.max(40, innerW - cw2 - 8);
+      }
+
+      if (rw < 155) {
+        // Narrow tile: the title and its value wrap; the sub line is in the inspector.
+        const lh = canvasPx + 3;
+        const px = rx + 5;
+        const fit = Math.max(20, rw - 10);
+        let y = ry + lh;
+        octx.fillStyle = isSel || isHov ? '#ffffff' : '#edf2f7';
+        octx.font = canvasFont(500);
+        for (const line of wrapWords(octx, n.short, fit).slice(0, 2)) {
+          octx.fillText(ellipsize(octx, line, fit), px, y);
+          y += lh;
+        }
+        const ecp5 = n.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[n.ecp5Key] : null;
+        octx.fillStyle = tc.css;
+        octx.font = canvasFont();
+        const facts = [n.tier === 'lean_kernel_proved' ? 'PROVED' : n.tier === 'equivalence_checked' ? 'EQUIV' : 'TCB'];
+        if (ecp5) facts.push(`${shown(ecp5.lut4)} LUT4`, `${shown(ecp5.ccu2c)} CCU2C`);
+        for (const line of facts) {
+          if (y > ry + rh - 4) break;
+          octx.fillText(ellipsize(octx, line, fit), px, y);
+          y += lh;
+        }
+        octx.restore();
+        continue;
       }
 
       octx.fillStyle = isSel || isHov ? '#ffffff' : '#edf2f7';
-      octx.font = `700 ${rw < 155 ? 10 : 11}px "Google Sans Code", ui-monospace, Consolas, monospace`;
+      octx.font = canvasFont(500);
       octx.fillText(ellipsize(octx, n.short, titleMaxW), rx + pad, ry + 18);
 
       if (rh >= 36) {
         octx.fillStyle = '#94a3b8';
-        octx.font = '10px "Google Sans Code", ui-monospace, Consolas, monospace';
-        const line2Y = rh >= 66 ? ry + 39 : ry + 33;
-        octx.fillText(ellipsize(octx, n.sub, innerW), rx + pad, line2Y);
+        octx.font = canvasFont();
+        const subLines = wrapWords(octx, n.sub, innerW).slice(0, rh >= 80 ? 2 : 1);
+        if (subLines.length === 1) subLines[0] = n.sub;
+        subLines.forEach((line, k) => octx.fillText(ellipsize(octx, line, innerW), rx + pad, ry + 34 + k * (canvasPx + 3)));
       }
 
       if (rh >= 58) {
-        const line3Y = rh >= 74 ? ry + 62 : ry + 52;
+        const line3Y = ry + rh - 9;
         const ecp5 = n.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[n.ecp5Key] : null;
         const sky = manifest?.eda?.sky130_librelane;
-        octx.font = '600 10px "Google Sans Code", ui-monospace, Consolas, monospace';
+        octx.font = canvasFont(500);
         if (n.id === 'tt_um_physproof_guard' && isLaidOut(sky)) {
           octx.fillStyle = tc.css;
           octx.fillText(
@@ -2786,8 +2801,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           octx.fillStyle = tc.css;
           const dspTxt = ecp5.dsp_mult18 ? ` · ${ecp5.dsp_mult18} DSP` : '';
           const ffTxt = ecp5.ff ? ` · ${ecp5.ff} FF` : '';
+          const cells = `${shown(ecp5.lut4)} LUT4 · ${shown(ecp5.ccu2c)} CCU2C${ffTxt}${dspTxt}`;
           octx.fillText(
-            ellipsize(octx, `${shown(ecp5.lut4)} LUT4 · ${shown(ecp5.ccu2c)} CCU2C${ffTxt}${dspTxt}`, innerW),
+            ellipsize(octx, measureCachedWidth(octx, cells) > innerW ? cells.replaceAll(' · ', '·') : cells, innerW),
             rx + pad,
             line3Y
           );
@@ -2817,7 +2833,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         } else if (n.id === 'uart0_mmio') {
           octx.fillStyle = '#34d399';
           octx.fillText(
-            ellipsize(octx, lastUartSummary ? `TX: ${lastUartSummary} · 0 U-mode leaks` : 'TX idle · M-mode MMIO only', innerW),
+            ellipsize(octx, lastUartSummary ? `TX: ${lastUartSummary}${lastUmodeLeaks === null ? '' : ` · U-mode leaks: ${lastUmodeLeaks}`}` : 'TX idle · M-mode MMIO only', innerW),
             rx + pad,
             line3Y
           );
@@ -2828,19 +2844,17 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     // Crisp pill micro-labels on Manhattan bus wires (drawn on top of gutters, never inside boxes)
     if (deferredEdgeLabels.length) {
-      octx.font = '600 9px "Google Sans Code", ui-monospace, Consolas, monospace';
+      octx.font = canvasFont(500);
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
       for (const lbl of deferredEdgeLabels) {
-        const tw = measureCachedWidth(octx, lbl.text) + 8;
-        const th = 13;
-        octx.fillStyle = lbl.hi ? 'rgba(6, 22, 34, 0.95)' : 'rgba(0, 0, 0, 0.90)';
+        const lines = lbl.text.split('\n');
+        const tw = Math.max(...lines.map((line) => measureCachedWidth(octx, line))) + 6;
+        const th = lines.length * (canvasPx + 2) + 2;
+        octx.fillStyle = '#000000';
         octx.fillRect(lbl.x - tw * 0.5, lbl.y - th * 0.5, tw, th);
-        octx.strokeStyle = lbl.hi ? 'rgba(56, 189, 248, 0.72)' : '#1a2230';
-        octx.lineWidth = 0.8;
-        octx.strokeRect(lbl.x - tw * 0.5 + 0.5, lbl.y - th * 0.5 + 0.5, tw - 1, th - 1);
         octx.fillStyle = lbl.col;
-        octx.fillText(lbl.text, lbl.x, lbl.y + 0.5);
+        lines.forEach((line, k) => octx.fillText(line, lbl.x, lbl.y + (k - (lines.length - 1) / 2) * (canvasPx + 2) + 0.5));
       }
       octx.textAlign = 'left';
       octx.textBaseline = 'alphabetic';
@@ -2850,8 +2864,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (lensMode === 'firewall' && viewMode === 'block' && nowSec - lastFirewallTrapAt < 4.0) {
       const v = nodeMap.get('pp_vault_gate');
       if (v) {
-        const msg = '✖ U-MODE BLOCKED (mcause=5) · VAULT_CE=0 · RDATA=0x0';
-        octx.font = '700 10px "Google Sans Code", ui-monospace, Consolas, monospace';
+        // No leaks means that CE and RDATA were 0 in every U-mode cycle of the wire ring.
+        const msg = lastUmodeLeaks === 0
+          ? `✖ U-MODE BLOCKED (mcause=${lastFirewallCause}) · VAULT_CE=0 · RDATA=0x0`
+          : `✖ ACCESS FAULT (mcause=${lastFirewallCause})${lastUmodeLeaks === null ? '' : ` · U-mode leaks: ${lastUmodeLeaks}`}`;
+        octx.font = canvasFont(500);
         const mw = octx.measureText(msg).width + 14;
         const sx = Math.min(cssW - mw - 8, Math.max(8, v.x * cssW));
         const sy = Math.max(26, v.y * cssH - 18);

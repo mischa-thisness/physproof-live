@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Sketches connections on principal bundles, with number sequences as tangent vectors.",
-    "formal_envelope": "Proves the split into horizontal and vertical vectors. Transport results assume that lifts are unique.",
+    "formal_envelope": "Proves the split into horizontal and vertical vectors. Transport assumes that a lift exists. The results for constant loops assume that lifts are unique.",
     "proof_engine": "Subtracts the value of the form from the coordinates."
   },
   "epistemic_audit": {
@@ -45,7 +45,7 @@
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has smooth manifolds and vector bundles.",
-      "physlib_physlean": "Covers local gauge algebra only.",
+      "physlib_physlean": "Has gauge groups; its PhyslibAlpha part has smooth principal connections.",
       "coq_rocq": "No connections on principal bundles.",
       "isabelle_afp": "Has manifolds, but no such connections.",
       "other_lean": "GaugePiThree uses smooth manifolds."

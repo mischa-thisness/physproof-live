@@ -1,0 +1,16 @@
+[package]
+name = "physproof-noise"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "no_std WebAssembly core of #lab/noise: random histories of dark energy as counting noise, compared with DESI DR2 and Pantheon+ distances."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.TriangleFreeGraphCount",
+  "fingerprints": {
+    "decl_sig_sha256": "379b27255fd0d1c6400e7c114caff4a85b688bf842dc4692b69fb26304af778c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The number of graphs on n labelled points without a triangle grows like 2^(n^2/4), to leading order in the exponent.",
+    "formal_envelope": "Labelled simple graphs.",
+    "proof_engine": "Uses Szemerédi's regularity lemma and Mantel's theorem."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ErdosKleitmanRothschild1976",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ErdosKleitmanRothschild1976",
+        "ref": "Asymptotic enumeration of K_n-free graphs",
+        "role": "The theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "TriangleFreeGraphCount",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The leading term of the theorem of Erdős, Kleitman and Rothschild.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Labelled simple graphs.",
+      "where_idealization_breaks": [
+        "That almost all such graphs are bipartite isn't proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "At a party, no three guests all know each other: the graph of acquaintance has no triangle. How many patterns of acquaintance are there? About as many as if the guests stood in two groups and only knew people from the other group.",
+    "paper_vs_kernel_trap": "The regularity lemma gives no useful speed of convergence for the number of triangle-free graphs.",
+    "key_equation_ascii": "log2(T_n)/n^2 -> 1/4",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No triangle",
+      "formal_binder": "triangleFreeCount",
+      "what_breaks_if_dropped": "For graphs without a larger complete subgraph the constant is bigger.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.KleitmanRothschild.erdos_kleitman_rothschild_leading_order",
+    "informal_claim": "The base-2 logarithm of the number of triangle-free graphs, divided by n^2, tends to 1/4.",
+    "key_tactic_idioms": [
+      "rw",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Look for a theorem in the library that does the hard part.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that almost all triangle-free graphs are bipartite."
+}

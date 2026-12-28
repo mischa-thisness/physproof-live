@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
   "fingerprints": {
-    "decl_sig_sha256": "f84283ecb5bd63d21c35b7c64e4b7e7c5f832ea646d4693f62abb87414d78f49",
+    "decl_sig_sha256": "baaed4eee0bd4fa90db27badafb5014b57d3cf4c1cb85e39c9df9f6d96912619",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Sets a Brainfuck simulation, Landauer's bound and Bell's theorem side by side.",
+    "plain_thesis": "Sets a constant Brainfuck program, Landauer's bound, Bell's theorem and a fluid that encodes halting side by side. No link between them is proved.",
     "formal_envelope": "A toy model whose parts are proved separately.",
     "proof_engine": "Writes down Brainfuck programs and runs them."
   },
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Five kinds of kernel reduction.",
+      "validity_envelope": "Five labels for kernel reductions and a yes-or-no decision.",
       "where_idealization_breaks": [
-        "reductionPhysicsCorrespondence is a table of sentences."
+        "Nothing here links a step of the kernel to a physical process."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -72,13 +72,13 @@
     "tier": "B3",
     "status": "verified",
     "target_layer": "silicon",
-    "target_symbol": "PhysProofSoC.LandauerTile",
-    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "target_symbol": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepStage3",
+    "rationale": "SiliconScopeLedger lists this module beside the verified RV64 core theorem. The link is by topic: no Lean statement connects the two.",
     "lean_sketch": null
   },
   "pedagogy": {
     "physical_picture": "Erasing a bit costs at least k T ln 2 of heat. `landauerBound` writes it as T ln 2, with units chosen so that Boltzmann's constant k is 1.",
-    "paper_vs_kernel_trap": "`universe_is_typechecker` is a poetic name: it lists five kernel reductions and says nothing about a digital universe.",
+    "paper_vs_kernel_trap": "`kernel_simulable_by_bf` sounds as if a tiny program ran Lean's kernel. The program is chosen after the decision is known and only prints it.",
     "key_equation_ascii": "landauerBound(n, T) = n * T * ln 2",
     "glossary_anchors": [
       "headline-scope-ledger"

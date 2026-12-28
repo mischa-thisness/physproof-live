@@ -74,7 +74,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In a universe that lasts far too long, random flickers would make more observers than stars and planets do: Boltzmann brains. A universe that starts over in time avoids them. What `bb_window_nonempty` proves is only that such a time exists.",
+    "physical_picture": "In a universe that lasts far too long, random flickers would make more observers than stars and planets do: Boltzmann brains. A universe that starts over in time avoids them. What `bb_window_nonempty` proves is only that the paper's lower limit, 10^10, is a smaller number than its upper limit, e^(10^66).",
     "paper_vs_kernel_trap": "Read the last clause of the theorem: it compares two bare numbers. No brain, no rate and no observer occurs in the Lean statement, so 'BB_safe' in the name is a hope and not a result.",
     "key_equation_ascii": "period(omega) = 2 pi / omega;   10^10 < exp(10^66)",
     "glossary_anchors": [

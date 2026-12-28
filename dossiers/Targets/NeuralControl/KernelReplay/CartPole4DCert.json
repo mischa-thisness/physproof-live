@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.KernelReplay.CartPole4DCert",
   "fingerprints": {
-    "decl_sig_sha256": "9f0a25b73fd630efdbd7ee74b19954ec316b39a86c30ce82f390a93039b8b47a",
+    "decl_sig_sha256": "d5ab58eadf82b466dbc2635d4bfd44b97076ec882f9690bd80bf0291bb1c0949",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
@@ -108,7 +108,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_certificate",
     "informal_claim": "The stored data for the cart-pole pass their checks, and three altered controllers fail.",
     "key_tactic_idioms": [
       "pure-CIC_0 structural rf",

@@ -8,7 +8,7 @@
       "tier": "PhysProof · Tier 1 (<1s)",
       "module": "PhysProof.Targets.GridIsoperimetry.Core",
       "decl": "PhysProof.GridAreaLaw.exists_flip",
-      "summary": "Discrete intermediate-value theorem on open grids underlying area-law boundary entropy bounds.",
+      "summary": "Between a number where a property holds and one where it fails, two neighbours differ. This lemma finds the boundary edges in the rows and columns of a grid.",
       "url": "/proof-grid_exists_flip.ndjson.gz",
       "gz_bytes": 736368,
       "raw_bytes": 4607979,

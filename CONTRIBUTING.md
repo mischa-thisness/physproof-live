@@ -10,6 +10,6 @@ For a change to this repository:
 4. **Say where code comes from.** Third-party code, crates and fonts get an entry in [NOTICE.md](NOTICE.md) and a licence text in `public/licenses/`.
 5. **Name the authors.** If an AI model wrote part of the change, say so in the commit, for example with a `Co-Authored-By` line.
 
-A merge does not put anything online. The maintainer deploys.
+A merge does not put anything online. The maintainer deploys, or Claude or Gemini within the standing permission in [AGENTS.md](AGENTS.md).
 
 The code is under the [MIT licence](LICENSE). By contributing, you agree to that for your work.

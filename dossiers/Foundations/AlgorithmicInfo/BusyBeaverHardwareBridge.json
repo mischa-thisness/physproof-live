@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes that the B visible bits decide the next B visible bits. Its Busy Beaver function is the largest evaluation budget that a halting program of size B needs, not Rado's step count for Turing machines with n states.",
+    "hypothesis_delta": "Assumes that the B visible bits decide the next B visible bits, that the program uses only standard instructions, and that memory protection has its fixed settings. Its Busy Beaver function is the largest evaluation budget that a halting program of size B needs, not Rado's step count for Turing machines with n states.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general background, not this link between chips and Busy Beaver.",
@@ -73,8 +73,8 @@
     "tier": "B3",
     "status": "verified",
     "target_layer": "silicon",
-    "target_symbol": "PhysProofSoC.LandauerTile",
-    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "target_symbol": "PhysProofSoC.RefinementProof",
+    "rationale": "The Lean model of the processor core carries out one instruction exactly as specified (rtl_umode_inst_refines_stepStage3). Recorded for block physproof_rv64_fsm in SiliconScopeLedger / soc.json.",
     "lean_sketch": null
   },
   "pedagogy": {
@@ -86,13 +86,13 @@
       "computability-bb-ck",
       "pmp"
     ],
-    "try_it": "The proved example is a loop with a 2-bit counter and one bit for its place in the program: 8 states, first repeat at step 8. With 64 bits and a billion steps a second, the bound is 585 years."
+    "try_it": "The proved example watches three bits of a running loop: the lowest two bits of a 64-bit counter and one bit for its place in the program. They take 8 values and first repeat at step 8. With 64 bits and a billion steps a second, the bound is 585 years."
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Active non-halted and non-trapped guard in RTL phase ad",
-      "formal_binder": "(hH : (st.arch.halted || st.arch.trapped) = false)",
-      "what_breaks_if_dropped": "A halted chip does nothing more, and the count of steps loses its meaning.",
+      "hypothesis_label": "The watched bits decide their own next value",
+      "formal_binder": "(hFact : Stage3UmodeFactorsThrough B obs stepBits s.arch)",
+      "what_breaks_if_dropped": "If hidden state steers the watched bits, they need not settle into a cycle, and a pattern can first appear after step 2^B.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -122,7 +122,7 @@
   "explorer_hooks": {
     "wasm_proof_keys": [],
     "lab_cockpit": "silicon",
-    "soc_block": "landauer_tile",
+    "soc_block": "physproof_rv64_fsm",
     "os_rom": null,
     "featured_decls": [
       {

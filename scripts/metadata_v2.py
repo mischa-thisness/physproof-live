@@ -668,6 +668,10 @@ _LEAN_DECL_HEAD_RE = re.compile(
     rf"(theorem|lemma|def|abbrev|structure|class|inductive|axiom|opaque|instance|example)\b(?:\s+({_LEAN_IDENT}))?",
 )
 _LEAN_NS_RE = re.compile(rf"^[ \t]*(namespace|section|end)(?:\s+({_LEAN_IDENT}))?\s*$")
+# The same with what may stand before `section`, as in `noncomputable section` or `@[expose] public section`.
+_LEAN_BLOCK_RE = re.compile(
+    rf"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:public|noncomputable|meta)\s+)*(namespace|section|end)(?:\s+({_LEAN_IDENT}))?\s*$"
+)
 
 
 # The start of a block comment, a line comment, or a string. A string without an end runs to the end of the file.
@@ -765,12 +769,16 @@ def _find_lean_sig_end(text: str) -> int | None:
     return None
 
 
-def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
+def extract_lean_decl_sigs_from_source(source_text: str, *, block_re: re.Pattern[str] = _LEAN_NS_RE) -> list[list[str]]:
     """Deterministically extract normalized `[qualified_name, kind, signature_norm]` rows from Lean 4 source.
 
     Comment-insensitive and line-number-insensitive, while sensitive to any declaration
     addition, removal, rename, kind change, binder edit, or result-type edit — including
     conclusions after lambda `=>` arrows and multi-line (>24 line) signatures.
+
+    The dossiers and env-manifest.json store a hash of these rows, which only has to notice a change. So the default
+    `block_re` stays as it is, although it takes the `end` of a `noncomputable section` for the end of the namespace.
+    For names to show, use `lean_decl_names`.
     """
     code = strip_lean_comments_keep_strings(source_text)
     lines = code.splitlines()
@@ -780,7 +788,7 @@ def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
     n = len(lines)
     while i < n:
         line = lines[i]
-        m_ns = _LEAN_NS_RE.match(line)
+        m_ns = block_re.match(line)
         if m_ns:
             kw, name = m_ns.group(1), m_ns.group(2) or ""
             if kw in ("namespace", "section"):
@@ -820,7 +828,7 @@ def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
                     continue
                 if _LEAN_DECL_HEAD_RE.match(nxt_line) and (len(nxt_line) - len(nxt_line.lstrip(" \t"))) == 0:
                     break
-                if _LEAN_NS_RE.match(nxt_line):
+                if block_re.match(nxt_line):
                     break
                 chunks.append(nxt_line)
                 joined_so_far = "\n".join(chunks)
@@ -840,6 +848,11 @@ def extract_lean_decl_sigs_from_source(source_text: str) -> list[list[str]]:
     return rows
 
 
+def lean_decl_names(source_text: str) -> list[str]:
+    """The full names of the declarations in a Lean file, for a module without a current list from Lean."""
+    return [row[0] for row in extract_lean_decl_sigs_from_source(source_text, block_re=_LEAN_BLOCK_RE)]
+
+
 def compute_lean_decl_sig_sha256(source_text: str) -> str:
     """Compute canonical SHA-256 of normalized live Lean AST declaration signatures."""
     return sha256_canonical(extract_lean_decl_sigs_from_source(source_text))
@@ -848,7 +861,7 @@ def compute_lean_decl_sig_sha256(source_text: str) -> str:
 def merge_decl_names(stored: list[str], parsed: list[str], *, unchanged: bool) -> list[str]:
     """Declaration names for a module page: the stored list, which comes from Lean, plus the parsed names once the source has moved on.
 
-    The source parser misnames some declarations (after a `mutual` or `noncomputable section` block, with `_root_.`, or
+    The source parser misnames some declarations (after a `mutual` block, with `_root_.`, or
     with a final `?`), so it must not add to a list whose module still has the same declarations.
     """
     if stored and unchanged:
@@ -1138,24 +1151,11 @@ def _compute_nmi(labels_a: list[str | int], labels_b: list[str | int]) -> float:
     return max(0.0, min(1.0, (2.0 * mi) / (ha + hb)))
 
 
-def _louvain_modularity(
-    n_nodes: int,
-    adj: list[dict[int, float]],
-    seed: int,
-    max_passes: int = 12,
-) -> tuple[list[int], float]:
-    """Deterministic pure-Python Louvain modularity optimization (1-level + coarsening)."""
-    if n_nodes == 0:
-        return [], 0.0
-    k_node = [sum(nbrs.values()) for nbrs in adj]
-    two_m = sum(k_node)
-    if two_m <= 1e-12:
-        return list(range(n_nodes)), 0.0
-
-    rng = random.Random(seed)
-    comm = list(range(n_nodes))
+def _louvain_local_moves(adj: list[dict[int, float]], k_node: list[float], two_m: float, rng: random.Random, max_passes: int) -> list[int]:
+    """First phase of Louvain: move single nodes to the neighbouring community with the largest gain, until none moves."""
+    comm = list(range(len(adj)))
     tot_w = list(k_node)
-    order = list(range(n_nodes))
+    order = list(range(len(adj)))
 
     for _ in range(max_passes):
         moved = False
@@ -1183,6 +1183,38 @@ def _louvain_modularity(
                 moved = True
         if not moved:
             break
+    return comm
+
+
+def _louvain_modularity(
+    n_nodes: int,
+    adj: list[dict[int, float]],
+    seed: int,
+    max_passes: int = 12,
+) -> tuple[list[int], float]:
+    """Deterministic pure-Python Louvain modularity optimization: local moves, then the same on the graph of communities, until nothing merges."""
+    if n_nodes == 0:
+        return [], 0.0
+    k_node = [sum(nbrs.values()) for nbrs in adj]
+    two_m = sum(k_node)
+    if two_m <= 1e-12:
+        return list(range(n_nodes)), 0.0
+
+    rng = random.Random(seed)
+    comm = list(range(n_nodes))
+    level_adj = adj
+    while True:
+        level_comm = _louvain_local_moves(level_adj, [sum(nbrs.values()) for nbrs in level_adj], two_m, rng, max_passes)
+        ids = {c: i for i, c in enumerate(dict.fromkeys(level_comm))}
+        if len(ids) == len(level_adj):
+            break
+        comm = [ids[level_comm[c]] for c in comm]
+        # Each community becomes one node. The weight inside it stays as a loop, so that the total does not change.
+        merged: list[dict[int, float]] = [defaultdict(float) for _ in ids]
+        for u, nbrs in enumerate(level_adj):
+            for v, w in nbrs.items():
+                merged[ids[level_comm[u]]][ids[level_comm[v]]] += w
+        level_adj = merged
 
     # Relabel deterministically 0..C-1 by first appearance
     remap: dict[int, int] = {}
@@ -1451,6 +1483,217 @@ def _tokenize_ident(s: str) -> set[str]:
     return {p.lower() for p in parts if len(p) >= 3 and p.lower() not in stop}
 
 
+def _read_json_object(path: Path) -> dict[str, Any]:
+    """A dossier or a dossier shard. A broken one stops the run, or an older copy would be published in its place without a word."""
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as err:
+        raise SystemExit(f"{path} is not valid JSON: {err}") from None
+    if not isinstance(doc, dict):
+        raise SystemExit(f"{path} is not a JSON object")
+    return doc
+
+
+def _short_axiom_name(full_name: str) -> str:
+    parts = str(full_name).split(".")
+    if len(parts) >= 2 and parts[-1] == "placeholder":
+        return f"{parts[-2]}.placeholder"
+    return parts[-1] if parts else str(full_name)
+
+
+# Origin mapping of pregeometry/emergence placeholder modules so deleting unproved
+# .placeholder axioms (moving them to retiredFrontierResearchItems without a matching
+# proved assert_axiom_retired discharge) never inflates sk_pure, eta, or gut_score even
+# on a clean --out-dir _fresh build without prior shard caches.
+UNPROVED_PLACEHOLDER_ORIGIN_MODULES: dict[str, frozenset[str]] = {
+    "PhysProof.Targets.PregeometryTarget": frozenset({
+        "PregeometryThesisHolds.placeholder",
+        "BitsToGeometryHolds.placeholder",
+        "GeometryToGravityHolds.placeholder",
+        "GravityToMatterHolds.placeholder",
+        "BootstrapHolds.placeholder",
+        "UniverseBitCountBoundHolds.placeholder",
+    }),
+    "PhysProof.Targets.HolographicEntropy": frozenset({
+        "BoussoBoundHolds.placeholder",
+        "HolographicPrincipleHolds.placeholder",
+        "EntanglementIsGeometryHolds.placeholder",
+    }),
+    "PhysProof.Physics.QFT.Constructive.SymmetryRecovery": frozenset({
+        "ContinuumLimitImpliesPoincareHolds.placeholder",
+        "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction": frozenset({
+        "BDActionContinuumLimitHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations": frozenset({
+        "CdtPhaseStructureHolds.placeholder",
+        "CdtSpectralDimensionReductionHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.DimensionalEmergence": frozenset({
+        "SpontaneousDimensionalReductionHolds.placeholder",
+        "LawWithoutLawHolds.placeholder",
+        "BitCountDeterminesDimensionHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.FaithfulEmbedding": frozenset({
+        "HauptvermutungHolds.placeholder",
+        "MalamentTheoremHolds.placeholder",
+        "KleitmanRothschildHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.ReggeCalculus": frozenset({
+        "CheegerMullerSchraderHolds.placeholder",
+        "ReggeParallelsWilsonHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.SpinfoamModel": frozenset({
+        "SpinfoamBoundaryHolds.placeholder",
+        "BarrettCraneAmplitudeHolds.placeholder",
+        "EPRLAmplitudeHolds.placeholder",
+        "SpinfoamReggeLimitHolds.placeholder",
+        "SpinfoamPartitionFunctionHolds.placeholder",
+        "SpinfoamCosmologicalConstantHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Pregeometry.TensorNetwork": frozenset({
+        "BondIsBekenstein.placeholder",
+    }),
+    "PhysProof.Physics.Quantum.WheelerDeWitt": frozenset({
+        "HartleHawkingNoBoundaryHolds.placeholder",
+    }),
+    "PhysProof.Foundations.Metatheory.Soundness": frozenset({
+        "typeCheck_sound",
+    }),
+    "PhysProof.Foundations.Metatheory.SheafOfSorries": frozenset({
+        "correspondence_falsifier_axiom_discharged_to_H2",
+        "correspondence_falsifier_specified_to_H1",
+    }),
+}
+
+
+# Axioms withdrawn or replaced by narrower theorems without proving the original
+# statement (23 withdrawn + 1 narrower replacement BondIsBekenstein.placeholder in
+# the combined proofs landing), even when locked via `assert_axiom_retired` in
+# RootGates.lean so none can silently return. New proof modules (KleitmanRothschild,
+# SpinfoamBoundary, BarrettCrane10j, BenincasaDowker2D, VerifiedTypeInference*,
+# SheafOfSorriesFalsifier) are distinct modules and stay credited for what they prove
+# themselves; only removing these axioms from their origin modules must not raise a score.
+WITHDRAWN_UNPROVED_PLACEHOLDERS: frozenset[str] = frozenset({
+    "PregeometryThesisHolds.placeholder",
+    "BitsToGeometryHolds.placeholder",
+    "GeometryToGravityHolds.placeholder",
+    "GravityToMatterHolds.placeholder",
+    "BootstrapHolds.placeholder",
+    "UniverseBitCountBoundHolds.placeholder",
+    "HolographicPrincipleHolds.placeholder",
+    "EntanglementIsGeometryHolds.placeholder",
+    "SpontaneousDimensionalReductionHolds.placeholder",
+    "LawWithoutLawHolds.placeholder",
+    "BitCountDeterminesDimensionHolds.placeholder",
+    "BondIsBekenstein.placeholder",
+    "ReggeParallelsWilsonHolds.placeholder",
+    "CdtPhaseStructureHolds.placeholder",
+    "CdtSpectralDimensionReductionHolds.placeholder",
+    "HartleHawkingNoBoundaryHolds.placeholder",
+    "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+    "KleitmanRothschildHolds.placeholder",
+    "SpinfoamBoundaryHolds.placeholder",
+    "BarrettCraneAmplitudeHolds.placeholder",
+    "BDActionContinuumLimitHolds.placeholder",
+    "typeCheck_sound",
+    "correspondence_falsifier_axiom_discharged_to_H2",
+    "correspondence_falsifier_specified_to_H1",
+})
+
+
+def collect_unproved_retired_placeholders(repo: Path) -> set[str]:
+    """Return short axiom names that were deleted, withdrawn, or replaced by a narrower
+    statement without discharging the original claim — covering (1) frontier placeholders
+    in retiredFrontierResearchItems lacking an `assert_axiom_retired` lock, and (2) any
+    retired/locked axiom (frontier or unlisted metatheory) in WITHDRAWN_UNPROVED_PLACEHOLDERS
+    or `withdrawnFrontierPlaceholderItems`."""
+    ax_lists_p = repo / "PhysProof" / "Axioms" / "AxiomLists.lean"
+    root_gates_p = repo / "PhysProof" / "Validation" / "RootGates.lean"
+    if not ax_lists_p.is_file() or not root_gates_p.is_file():
+        return set()
+    ax_txt = ax_lists_p.read_text(encoding="utf-8", errors="replace")
+    rg_txt = root_gates_p.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"def\s+retiredFrontierResearchItems\s*:\s*List String\s*:=\s*\[(.*?)\]", ax_txt, re.S)
+    retired_frontier = set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
+    mw = re.search(r"def\s+withdrawnFrontierPlaceholderItems\s*:\s*List String\s*:=\s*\[(.*?)\]", ax_txt, re.S)
+    explicit_withdrawn = set(re.findall(r'"([^"]+)"', mw.group(1))) if mw else set()
+    retired_gate_shorts = {
+        _short_axiom_name(x)
+        for x in re.findall(r'assert_axiom_retired\s+"([^"]+)"', rg_txt)
+    }
+    unproved_unlocked = {
+        x
+        for x in retired_frontier
+        if (x.endswith(".placeholder") or "Holds" in x) and x not in retired_gate_shorts
+    }
+    retired_all_shorts = retired_frontier | retired_gate_shorts
+    withdrawn_locked = retired_all_shorts & (WITHDRAWN_UNPROVED_PLACEHOLDERS | explicit_withdrawn)
+    return unproved_unlocked | withdrawn_locked | explicit_withdrawn
+
+
+def compute_purity_and_placeholder_flags(
+    *,
+    mpath: str,
+    axioms_known: bool,
+    custom_axioms: list[str],
+    prev_axioms: list[str],
+    has_sorry: bool,
+    uses_nd: bool,
+    is_probe_degen_dom: bool,
+    unproved_retired_placeholders: set[str],
+) -> tuple[bool, bool, float]:
+    """Compute (has_opaque_placeholder, has_unproved_retired_placeholder, sk_pure).
+    Deleting an unproved .placeholder axiom into retiredFrontierResearchItems without a
+    matching proved assert_axiom_retired lock preserves sk_pure = 0.0 (zero score laundering)."""
+    has_opaque_placeholder = any(a.endswith(".placeholder") or "Holds" in a for a in custom_axioms)
+    origin_phs = UNPROVED_PLACEHOLDER_ORIGIN_MODULES.get(mpath, frozenset())
+    prev_shorts = {_short_axiom_name(a) for a in prev_axioms}
+    has_unproved_retired_placeholder = bool(
+        unproved_retired_placeholders
+        and (
+            bool(origin_phs & unproved_retired_placeholders)
+            or bool(prev_shorts & unproved_retired_placeholders)
+        )
+    )
+    effective_placeholder_cap = has_opaque_placeholder or has_unproved_retired_placeholder
+    if not axioms_known:
+        sk_pure = 0.0
+    elif effective_placeholder_cap:
+        sk_pure = 0.0
+    elif not has_sorry and not custom_axioms and not uses_nd:
+        sk_pure = 10.0
+    elif not has_sorry and not custom_axioms and uses_nd:
+        sk_pure = 8.0
+    elif not has_sorry and custom_axioms:
+        sk_pure = 4.0
+    elif has_sorry and not is_probe_degen_dom:
+        sk_pure = 1.5
+    else:
+        sk_pure = 0.0
+    return has_opaque_placeholder, has_unproved_retired_placeholder, sk_pure
+
+
+def compute_epistemic_eta(
+    *,
+    has_toy_or_stmt: bool,
+    has_opaque_placeholder: bool,
+    has_unproved_retired_placeholder: bool,
+    is_probe_degen_dom: bool,
+    has_custom_axioms: bool,
+    has_sorry: bool,
+) -> float:
+    """Multiplicative Epistemic Integrity Multiplier eta in [0.20, 1.00]."""
+    if has_toy_or_stmt or has_opaque_placeholder or has_unproved_retired_placeholder or is_probe_degen_dom:
+        return 0.20
+    if has_custom_axioms:
+        return 0.45
+    if has_sorry:
+        return 0.65
+    return 1.00
+
+
 def build_metadata_v2_and_pplg(
     *,
     repo: Path,
@@ -1508,20 +1751,17 @@ def build_metadata_v2_and_pplg(
     for sdir in (out_dir, default_data_dir):
         if sdir.is_dir():
             for sp in sorted(sdir.glob("dossier-*.json")):
-                try:
-                    sdoc = json.loads(sp.read_text(encoding="utf-8"))
-                    for mp, ment in (sdoc.get("modules") or {}).items():
-                        if mp not in active_mod_paths:
-                            continue
-                        if isinstance(ment, dict):
-                            kt_prev = ment.get("kernel_truth") if isinstance(ment.get("kernel_truth"), dict) else {}
-                            ek_prev = ment.get("empirical_kernel") if isinstance(ment.get("empirical_kernel"), dict) else {}
-                            if mp not in prev_shard_kt and kt_prev:
-                                prev_shard_kt[mp] = kt_prev
-                            if mp not in prev_shard_rd and isinstance(ment.get("research_dossier"), dict):
-                                prev_shard_rd[mp] = hydrate_wire_dossier(ment["research_dossier"], mp, kt_prev, ek_prev)
-                except Exception:
-                    pass
+                sdoc = _read_json_object(sp)
+                for mp, ment in (sdoc.get("modules") or {}).items():
+                    if mp not in active_mod_paths:
+                        continue
+                    if isinstance(ment, dict):
+                        kt_prev = ment.get("kernel_truth") if isinstance(ment.get("kernel_truth"), dict) else {}
+                        ek_prev = ment.get("empirical_kernel") if isinstance(ment.get("empirical_kernel"), dict) else {}
+                        if mp not in prev_shard_kt and kt_prev:
+                            prev_shard_kt[mp] = kt_prev
+                        if mp not in prev_shard_rd and isinstance(ment.get("research_dossier"), dict):
+                            prev_shard_rd[mp] = hydrate_wire_dossier(ment["research_dossier"], mp, kt_prev, ek_prev)
 
     # 2. Load Engine 2B build-profile.json
     build_profiles: dict[str, dict[str, Any]] = {}
@@ -1538,6 +1778,8 @@ def build_metadata_v2_and_pplg(
         if lp and lp.is_file():
             lock_doc = json.loads(lp.read_text(encoding="utf-8"))
             break
+
+    unproved_retired_placeholders = collect_unproved_retired_placeholders(repo)
     lock_entries: dict[str, Any] = lock_doc.get("entries") or {}
 
     # 4. Load soc.json (B3 verified hardware chain)
@@ -1572,12 +1814,9 @@ def build_metadata_v2_and_pplg(
         for dp in sorted(ddir.rglob("*.json")):
             if dp.name.startswith("schema."):
                 continue
-            try:
-                ddoc = json.loads(dp.read_text(encoding="utf-8"))
-                if isinstance(ddoc, dict) and ddoc.get("module"):
-                    layer3_by_mod[str(ddoc["module"])] = ddoc
-            except Exception:
-                pass
+            ddoc = _read_json_object(dp)
+            if ddoc.get("module"):
+                layer3_by_mod[str(ddoc["module"])] = ddoc
     for mp, rd in prev_shard_rd.items():
         if mp not in layer3_by_mod:
             layer3_by_mod[mp] = rd
@@ -1743,8 +1982,9 @@ def build_metadata_v2_and_pplg(
         else:
             prev_names = [str(x) for x in (rm.get("declNames") or prev_kt.get("decl_names") or [])]
             if src_text is not None:
-                live_names = [row[0] for row in live_decl_sigs if row]
-                decl_names = merge_decl_names(prev_names, live_names, unchanged=rm.get("astDeclSigSha256") == ast_decl_sig_sha)
+                unchanged = rm.get("astDeclSigSha256") == ast_decl_sig_sha
+                live_names = [] if prev_names and unchanged else lean_decl_names(src_text)
+                decl_names = merge_decl_names(prev_names, live_names, unchanged=unchanged)
                 decl_sig_sha = ast_decl_sig_sha
             else:
                 decl_names = prev_names
@@ -2283,8 +2523,19 @@ def build_metadata_v2_and_pplg(
         axioms_known = cmm["axioms"] is not None
         axioms_list = cmm["axioms"] or []
         std_axioms = {"propext", "Classical.choice", "Quot.sound"}
-        custom_axioms = [a for a in axioms_list if a not in std_axioms and not a.startswith("Lean.ofReduce")]
-        has_opaque_placeholder = any(a.endswith(".placeholder") or "Holds" in a for a in custom_axioms)
+        # `sorryAx` is counted by `has_sorry`, which has a factor of its own.
+        custom_axioms = [a for a in axioms_list if a not in std_axioms and a != "sorryAx" and not a.startswith("Lean.ofReduce")]
+        prev_axioms = (prev_shard_kt.get(mpath) or {}).get("axioms") or []
+        has_opaque_placeholder, has_unproved_retired_placeholder, sk_pure = compute_purity_and_placeholder_flags(
+            mpath=mpath,
+            axioms_known=axioms_known,
+            custom_axioms=custom_axioms,
+            prev_axioms=prev_axioms,
+            has_sorry=(m.get("sorrys", 0) > 0) or ("sorryAx" in axioms_list),
+            uses_nd=uses_nd,
+            is_probe_degen_dom=False,  # refined below once degen_cnt is computed
+            unproved_retired_placeholders=unproved_retired_placeholders,
+        )
         has_sorry = (m.get("sorrys", 0) > 0) or ("sorryAx" in axioms_list)
         has_toy_or_stmt = primary_grade in ("toy_model", "statement_only") or any(
             str(sc.get("grade")) in ("toy_model", "statement_only") for sc in mod_scopes
@@ -2292,20 +2543,17 @@ def build_metadata_v2_and_pplg(
         degen_cnt = len((cmm["epistemicAudit"] or {}).get("degenerate_signals") or [])
         thm_cnt = max(0, int(m.get("theorems") or 0))
         is_probe_degen_dom = (degen_cnt > 0) and (thm_cnt == 0 or degen_cnt >= max(1, (thm_cnt + 1) // 2))
-
-        # S_K (0..30): Purity (0..10) + Proof Mass (0..12) + Scope/Constructivity (0..8); no purity points without a measurement
-        if not axioms_known:
-            sk_pure = 0.0
-        elif not has_sorry and not custom_axioms and not uses_nd:
-            sk_pure = 10.0
-        elif not has_sorry and not custom_axioms and uses_nd:
-            sk_pure = 8.0
-        elif not has_sorry and custom_axioms and not has_opaque_placeholder:
-            sk_pure = 4.0
-        elif has_sorry and not has_opaque_placeholder and not is_probe_degen_dom:
-            sk_pure = 1.5
-        else:
-            sk_pure = 0.0
+        has_opaque_placeholder, has_unproved_retired_placeholder, sk_pure = compute_purity_and_placeholder_flags(
+            mpath=mpath,
+            axioms_known=axioms_known,
+            custom_axioms=custom_axioms,
+            prev_axioms=prev_axioms,
+            has_sorry=has_sorry,
+            uses_nd=uses_nd,
+            is_probe_degen_dom=is_probe_degen_dom,
+            unproved_retired_placeholders=unproved_retired_placeholders,
+        )
+        effective_placeholder_cap = has_opaque_placeholder or has_unproved_retired_placeholder
 
         if is_probe_degen_dom or dag_nodes <= 0:
             sk_mass = 0.0
@@ -2439,7 +2687,7 @@ def build_metadata_v2_and_pplg(
         else:
             if mod_e3_cnt > 0:
                 lit_pts = min(8.0, lit_pts + 4.0)
-            if is_plumbing_or_val or has_toy_or_stmt or has_opaque_placeholder:
+            if is_plumbing_or_val or has_toy_or_stmt or effective_placeholder_cap:
                 nov_pts = 0.0
             elif cmm["spdxLicense"] != "CC0-1.0":
                 nov_pts = 2.0
@@ -2448,14 +2696,14 @@ def build_metadata_v2_and_pplg(
         s_l = min(15.0, lit_pts + nov_pts)
 
         # Multiplicative Epistemic Integrity Multiplier eta in [0.20, 1.00]
-        if has_toy_or_stmt or has_opaque_placeholder or is_probe_degen_dom:
-            eta = 0.20
-        elif custom_axioms:
-            eta = 0.45
-        elif has_sorry:
-            eta = 0.65
-        else:
-            eta = 1.00
+        eta = compute_epistemic_eta(
+            has_toy_or_stmt=has_toy_or_stmt,
+            has_opaque_placeholder=has_opaque_placeholder,
+            has_unproved_retired_placeholder=has_unproved_retired_placeholder,
+            is_probe_degen_dom=is_probe_degen_dom,
+            has_custom_axioms=bool(custom_axioms),
+            has_sorry=has_sorry,
+        )
 
         raw_sum = s_k + s_t + s_e + s_b + s_l
         gut_score = round(min(20.0 if eta <= 0.20 else 100.0, eta * raw_sum), 1)

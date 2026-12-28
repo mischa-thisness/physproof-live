@@ -144,6 +144,30 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['path', { d: 'M2.3 7h9.4M7 2.3v9.4' }],
     ['circle', { cx: 7, cy: 7, r: 1.2, fill: 'currentColor', stroke: 'none' }],
   ],
+  'lab-cone': [
+    ['path', { d: 'M2.6 2.9L11.4 11.1M11.4 2.9L2.6 11.1' }],
+    ['ellipse', { cx: 7, cy: 2.9, rx: 4.4, ry: 1.2 }],
+    ['ellipse', { cx: 7, cy: 11.1, rx: 4.4, ry: 1.2 }],
+  ],
+  'lab-chain': [
+    ['path', { d: 'M3.2 7H5.4M8.6 7H10.8', 'stroke-dasharray': '1.1 1' }],
+    ['circle', { cx: 2.1, cy: 7, r: 1.1 }],
+    ['circle', { cx: 7, cy: 7, r: 1.6 }],
+    ['circle', { cx: 11.9, cy: 7, r: 1.1, fill: 'currentColor' }],
+  ],
+  'lab-noise': [
+    ['path', { d: 'M1.8 7H12.2', 'stroke-opacity': 0.55 }],
+    ['path', { d: 'M1.8 7.6L3.6 5.4L5.2 8.8L7 3L8.8 10.6L10.6 4.8L12.2 7.4' }],
+  ],
+  'lab-regime': [
+    ['circle', { cx: 4.5, cy: 7, r: 2.7 }],
+    ['path', { d: 'M8.2 7H12.4M10.8 5.2L12.6 7L10.8 8.8' }],
+  ],
+  'lab-bits': [
+    ['circle', { cx: 4.6, cy: 7, r: 2.8, fill: 'currentColor' }],
+    ['path', { d: 'M9 4.4A4.4 4.4 0 0 1 9 9.6' }],
+    ['path', { d: 'M11.2 3.2A6.6 6.6 0 0 1 11.2 10.8', 'stroke-opacity': 0.55 }],
+  ],
   'lab-sixj': [
     ['path', { d: 'M7 1.8L12.2 11.4H1.8ZM7 1.8V8.2M1.8 11.4L7 8.2L12.2 11.4' }],
   ],

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.WheelerDeWitt",
   "fingerprints": {
-    "decl_sig_sha256": "a7f3f31e594ed55cbb5ab5cc686149d72b4459c62b97be42e3fff75ea10e3417",
+    "decl_sig_sha256": "78b616d10be555b8e232eb329aa7db4454f0500dd62299792dab435096a99b93",
     "axiom_closure_sha256": "2c0e733da0420b972a4908978f53dde301a00e2f84af2e856b1da1c3f905bbb5",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -21,35 +21,34 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "PageWoottersMechanismHolds is a theorem. One custom axiom without content remains: `HartleHawkingNoBoundaryHolds.placeholder`."
+    "audit_notes": "No sorry and no project axiom. The axiom on the no-boundary state had no content and was withdrawn. PageWoottersMechanismHolds is a theorem."
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
       "PageWootters1983",
       "Moreva2014"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. on quantum geometrodynamics and superspace",
-        "role": "Conceptual origin of timeless Wheeler-DeWitt geometrodynamic constraints"
+        "bib_key": "PageWootters1983",
+        "ref": "Phys. Rev. D 27, 2885",
+        "role": "Evolution seen as correlation with a clock inside a stationary state"
       },
       "direct_formalized_source": {
         "bib_key": "Moreva2014",
-        "ref": "Sec. I, timeless constraint H|Psi> = 0 vs relational ti",
-        "role": "Motivates contrasting timeless constraint equations against Stone unitary evolution"
+        "ref": "Eq. (1) and the constraint H|Psi> = 0 before it",
+        "role": "Photon experiment illustrating the mechanism. Its two-time measurement model is formalized here."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Truncates infinite-dimensional 3-metric superspace to a 1D scale-factor polynomial and quarantines unproved.",
+    "hypothesis_delta": "Clock and system are finite-dimensional and do not interact.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses elementary real ring arithmetic.",
+      "mathlib4": "Mathlib supplies matrix exponentials and Kronecker products. We know of no matching result there.",
       "physlib_physlean": "No Wheeler-DeWitt module in PhysLean.",
-      "coq_rocq": "No Wheeler-DeWitt formalization in Coq.",
-      "isabelle_afp": "No quantum cosmology formalization in.",
-      "other_lean": "Relational-time placeholder is superseded by."
+      "coq_rocq": "No full Wheeler-DeWitt formalization in Coq is known to us.",
+      "isabelle_afp": "No quantum cosmology entry in the AFP is known to us.",
+      "other_lean": "No other Lean proof of the Page-Wootters mechanism with complex matrices is known to us."
     }
   },
   "empirical": {
@@ -60,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Homogeneous isotropic 1D FLRW minisuperspace classical potential polynomial in scale.",
+      "validity_envelope": "A finite clock and a finite system without interaction, in a joint state of total energy zero.",
       "where_idealization_breaks": [
-        "Freezing inhomogeneous graviton modes in minisuperspace violates full diffeomorphism."
+        "A real clock interacts, however weakly, with the system it times."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reparameterization invariance turns FLRW minisuperspace gravity into a static zero-energy MinisuperspaceWDW constraint with deSitterPotential.",
-    "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The name about the no-boundary state still rests on an axiom without content.",
-    "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0)",
+    "physical_picture": "A clock and a system share one state of total energy zero, so from outside nothing changes. Ask what the system looks like when the clock reads t, and the answer follows Schrodinger's equation.",
+    "paper_vs_kernel_trap": "The Page-Wootters theorem is about a finite clock without interaction, not about gravity. The round beginning of a model universe is in `NoBoundarySaddle`.",
+    "key_equation_ascii": "(HC x 1 + 1 x HS) Psi = 0  =>  d/dt psi_S(t) = -i HS psi_S(t)",
     "glossary_anchors": [
       "custom-axiom",
       "blind-lean-audit",
@@ -106,17 +105,17 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.WheelerDeWitt.flat_potential_eq",
-    "informal_claim": "When spatial curvature equals zero, the 1D FLRW minisuperspace Wheeler-DeWitt potential.",
+    "headline_decl": "PhysProof.WheelerDeWitt.page_wootters_mechanism",
+    "informal_claim": "If a finite clock and a finite system do not interact and the total Hamiltonian annihilates their joint state, the system state seen from the clock follows Schrodinger's equation.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "ring",
       "rw"
     ],
-    "anti_goodhart_lesson": "Wrapping an opaque Prop in a custom .placeholder axiom compiles.",
+    "anti_goodhart_lesson": "A name taken from a famous paper proves nothing. Read what the proposition says.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "State and prove the remaining placeholder, or remove it."
+  "open_next_step": "Add an interaction between clock and system."
 }

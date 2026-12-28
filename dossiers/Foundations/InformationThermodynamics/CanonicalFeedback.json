@@ -37,7 +37,7 @@
       "origin": {
         "bib_key": "ReebWolf2014",
         "ref": "New J. Phys. 16, 103011",
-        "role": "Gibbs states and relative entropy on finite sets."
+        "role": "Background: thermal states and relative entropy in finite dimension, without feedback."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The original results treat continuous motion. This page proves the case of finitely many states and one round of feedback.",
+    "hypothesis_delta": "Sagawa and Ueda proved the limit in 2008 for quantum systems with heat baths and one round of feedback. This page proves a classical case with finitely many states and reversible moves.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib supplies the general tools, and we know of no matching result there.",

@@ -1,69 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
-import { FAKE_SOCKETS, LIVE } from './helpers/live_messages.mjs';
-import { startStaticServer } from './helpers/static_server.mjs';
-
-const ROOMS = ['main', 'lean-os', 'soc', 'lab', 'telemetry'];
-
-/** Runs in the page before its own scripts: writes down every move of a part of the LIVE panel. */
-const WATCH_MOVES = `(() => {
-  window.__moves = [];
-  new PerformanceObserver((list) => {
-    for (const shift of list.getEntries()) for (const { node, previousRect: a, currentRect: b } of shift.sources) {
-      const part = node?.closest ? node : node?.parentElement;
-      if (part?.closest('#live-pane')) window.__moves.push([part.id || String(part.className), a.x, a.y, a.width, a.height, 'to', b.x, b.y, b.width, b.height].join(' '));
-    }
-  }).observe({ type: 'layout-shift', buffered: true });
-})()`;
-/** Runs in the page before its own scripts, before FAKE_SOCKETS: these answers come this many ms late. */
-const late = (ms) => `(() => {
-  const waits = ${JSON.stringify(ms)}, real = window.fetch;
-  window.fetch = async (url, ...rest) => {
-    const wait = Object.entries(waits).find(([part]) => String(url).includes(part))?.[1];
-    if (wait) await new Promise((r) => setTimeout(r, wait));
-    return real(url, ...rest);
-  };
-})();`;
-
-/** For evalJs: opens exactly these rooms with the tabs, and gives the box of each open room. */
-const openRooms = (rooms) => `(async () => {
-  const want = new Set(${JSON.stringify(rooms)});
-  const tab = (room) => document.querySelector('#live-mode-group [data-live-room="' + room + '"]');
-  const isOpen = (room) => !document.getElementById('live-col-' + room).hidden;
-  for (const room of want) if (!isOpen(room)) tab(room).click();
-  for (const room of ${JSON.stringify(ROOMS)}) if (isOpen(room) && !want.has(room)) tab(room).click();
-  await new Promise((r) => setTimeout(r, 250));
-  const streams = document.getElementById('live-streams').getBoundingClientRect();
-  return ${JSON.stringify(ROOMS)}.filter(isOpen).map((room) => {
-    const r = document.getElementById('live-col-' + room).getBoundingClientRect();
-    return { room, left: Math.round(r.left - streams.left), width: Math.round(r.width), height: Math.round(r.height), streams: Math.round(streams.width) };
-  });
-})()`;
-
-async function openLive(t, width, height, { answers = {}, before = '', hash = '#live', rows = true } = {}) {
-  const chromeBin = findChromeBinary();
-  if (!chromeBin) {
-    t.skip('No local Chromium/Chrome binary available');
-    return null;
-  }
-  const { srv, port } = await startStaticServer({ ...LIVE, ...answers });
-  t.after(() => closeServer(srv));
-  const chrome = await launchChrome(chromeBin);
-  t.after(() => chrome.shutdown());
-  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
-  t.after(() => cdp.close());
-  await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 });
-  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `${before}${FAKE_SOCKETS};${WATCH_MOVES}` });
-  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/${hash}` });
-  const ready = `document.getElementById('live-pane')?.dataset.wait === ''${rows ? " && Boolean(document.querySelector('#live-machines .lm-tape'))" : ''}`;
-  for (let i = 0; i < 240 && !(await cdp.evalJs(ready)); i++) await new Promise((r) => setTimeout(r, 50));
-  assert.ok(await cdp.evalJs(ready), 'the panel is there');
-  await new Promise((r) => setTimeout(r, 1000));
-  return cdp;
-}
+import { LIVE } from './helpers/live_messages.mjs';
+import { late, openLive, openRooms, ROOMS } from './helpers/live_panel.mjs';
 
 test('LIVE on a phone in Chrome: with any choice of rooms, each one has the full width and room for its rows', async (t) => {
   const cdp = await openLive(t, 390, 844);
@@ -74,7 +13,7 @@ test('LIVE on a phone in Chrome: with any choice of rooms, each one has the full
     assert.deepEqual(boxes.map((b) => b.room), rooms);
     for (const b of boxes) {
       assert.ok(b.left === 0 && b.width === b.streams, `full width: ${JSON.stringify(b)} of ${rooms}`);
-      assert.ok(b.height >= (b.room === 'telemetry' ? 360 : 180), `high enough: ${JSON.stringify(b)} of ${rooms}`);
+      assert.ok(b.height >= (['main', 'telemetry'].includes(b.room) ? 420 : 280), `high enough: ${JSON.stringify(b)} of ${rooms}`);
     }
   }
   // A room that is opened last, below the others, is brought into sight.
@@ -105,6 +44,17 @@ for (const [name, width, height] of [['a phone', 390, 844], ['a wide window', 14
   }
 }
 
+test('LIVE in Chrome: the visits get at least as much room as the first feed, alone all of it', async (t) => {
+  const cdp = await openLive(t, 1994, 1100);
+  if (!cdp) return;
+  for (const rooms of [['main', 'telemetry'], ['main', 'soc', 'telemetry']]) {
+    const boxes = await cdp.evalJs(openRooms(rooms));
+    assert.ok(boxes.at(-1).width >= boxes[0].width - 1, JSON.stringify(boxes));
+  }
+  const [alone] = await cdp.evalJs(openRooms(['telemetry']));
+  assert.equal(alone.width, alone.streams);
+});
+
 test('LIVE in Chrome: without an answer about the machines the panel is there too, also with one room only', async (t) => {
   const none = { '?message=main': null, '?log=builds&room=main': null };
   for (const hash of ['#live', '#live-soc']) {
@@ -114,44 +64,56 @@ test('LIVE in Chrome: without an answer about the machines the panel is there to
   }
 });
 
+test('LIVE in Chrome: the title of the event rate names the newest event of each open room, also of one whose messages come late', async (t) => {
+  const cdp = await openLive(t, 1280, 844, { before: late({ 'message=soc': 3000 }) });
+  if (!cdp) return;
+  const title = "document.getElementById('live-rate').title";
+  for (let i = 0; i < 120 && !(await cdp.evalJs("window.__received?.has('soc')")); i++) await new Promise((r) => setTimeout(r, 50));
+  await new Promise((r) => setTimeout(r, 500));
+  assert.match(await cdp.evalJs(title), /^Active event rate · #\d+\/\d+\/\d+\/—\/—$/); // LAB and TELEMETRY are closed
+});
+
+test('LIVE in Chrome: the titles, charts, filters and lists of all open feeds stand at the same height', async (t) => {
+  const cdp = await openLive(t, 1994, 1100);
+  if (!cdp) return;
+  for (const rooms of [ROOMS, ['main', 'telemetry'], ['main', 'soc', 'telemetry']]) {
+    await cdp.evalJs(openRooms(rooms));
+    const zones = await cdp.evalJs(`['.live-col-hdr', '.live-col-top', '.live-col-bar', '.live-col-body', '.live-col-ftr'].map((zone) =>
+      [...document.querySelectorAll('.live-col:not([hidden]) > ' + zone)].map((el) => Math.round(el.getBoundingClientRect().top)))`);
+    for (const tops of zones) assert.deepEqual(tops, rooms.map(() => tops[0]), `${rooms}: ${JSON.stringify(zones)}`);
+    assert.deepEqual(zones.map(([top]) => top), zones.map(([top]) => top).sort((a, b) => a - b), 'title, chart, filters, list, foot');
+  }
+});
+
+test('LIVE in Chrome: a filter and a search change only their own feed', async (t) => {
+  const cdp = await openLive(t, 1994, 1100, { answers: { '?message=soc': LIVE['?message=main'] } });
+  if (!cdp) return;
+  await cdp.evalJs(openRooms(['main', 'soc', 'telemetry']));
+  const chosen = () => cdp.evalJs(`['main', 'soc', 'telemetry'].map((room) => {
+    const col = document.getElementById('live-col-' + room);
+    return [col.querySelector('.fbtn.active').textContent, col.querySelector('.live-stories').hidden, col.querySelector('.live-search-bar').hidden, col.querySelector('.log-search-in').value];
+  })`);
+  const untouched = ['ALL', false, true, ''];
+  assert.deepEqual(await chosen(), [untouched, untouched, untouched]);
+  await cdp.evalJs(`document.querySelector('#live-bar-soc [data-lf-cat="raw"]').click()`);
+  assert.deepEqual(await chosen(), [untouched, ['RAW', true, true, ''], untouched]);
+  await cdp.evalJs(`(() => {
+    const bar = document.getElementById('live-bar-main');
+    bar.querySelector('.lf-search-btn').click();
+    Object.assign(bar.querySelector('input'), { value: 'zqxjv' }).dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  assert.deepEqual(await chosen(), [['ALL', false, false, 'zqxjv'], ['RAW', true, true, ''], untouched]);
+  assert.equal(await cdp.evalJs(`document.querySelectorAll('#live-col-main .ls-row').length`), 0);
+});
+
 for (const file of ['live_intel.css', 'live_panel.css']) {
   test(`LIVE in Chrome: the panel is there, only plainer, when ${file} can not be loaded`, async (t) => {
     const cdp = await openLive(t, 390, 844, { answers: { [`/${file}`]: null } });
     if (!cdp) return;
-    const hidden = await cdp.evalJs(`['.live-hdr', '#live-close', '#live-machines', '#live-filter-bar', '#live-col-main'].filter((part) => {
+    const hidden = await cdp.evalJs(`['.live-hdr', '#live-close', '#live-machines', '#live-bar-main', '#live-col-main'].filter((part) => {
       const el = document.querySelector('#live-pane ' + part) ?? document.querySelector(part);
       return getComputedStyle(el).visibility !== 'visible' || !el.getBoundingClientRect().height;
     })`);
     assert.deepEqual(hidden, []);
   });
 }
-
-test('LIVE on a phone in Chrome: a long name under the build bar starts at the left on each of its lines', async (t) => {
-  const cdp = await openLive(t, 390, 844);
-  if (!cdp) return;
-  const lefts = await cdp.evalJs(`(() => {
-    const name = document.querySelector('#live-machines .lm-mod');
-    name.textContent = 'A name that is long enough to need a second line on every phone that people use';
-    const range = document.createRange();
-    range.selectNodeContents(name);
-    return [...range.getClientRects()].map((r) => Math.round(r.left));
-  })()`);
-  assert.ok(lefts.length >= 2 && new Set(lefts).size === 1, `left edges: ${lefts}`);
-});
-
-test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothing of an entry or a machine is cut off', async (t) => {
-  const name = 'Epistemic Council of the Library';
-  // In every room: they all have lines of the same build here, and the first line that comes says who started it.
-  const answers = JSON.parse(JSON.stringify(LIVE).replaceAll('Test model', name));
-  const cdp = await openLive(t, 390, 844, { answers });
-  if (!cdp) return;
-  const seen = await cdp.evalJs(`(async () => {
-    for (let i = 0; i < 100 && !document.querySelector('#live-col-main .ls-by'); i++) await new Promise((r) => setTimeout(r, 50));
-    const out = [...document.querySelectorAll('#live-col-main .ls-row, #live-machines .lm-row')].filter((row) => [...row.children].some((part) => part.getBoundingClientRect().right > row.getBoundingClientRect().right + 1 || part.scrollWidth > part.clientWidth + 1));
-    document.querySelector('#live-machines .lm-link').click();
-    return { by: document.querySelector('#live-col-main .ls-by')?.textContent, out: out.map((row) => row.textContent.slice(0, 80)), more: document.querySelector('#live-machines .lm-more').textContent };
-  })()`);
-  assert.equal(seen.by, `by ${name}`);
-  assert.deepEqual(seen.out, []);
-  assert.match(seen.more, new RegExp(`Started by\\. ${name}\\.`));
-});

@@ -82,7 +82,8 @@ export async function produceBinaryCorpusResponse(args: {
               Vary: 'Accept-Encoding, Available-Dictionary',
               'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
               'Use-As-Dictionary': 'match="/physproof.bin"',
-              ETag: `"${deltaObj.httpEtag}-${deltaEnc}"`,
+              // httpEtag already has its quotes.
+              ETag: deltaObj.httpEtag.replace(/"$/, `-${deltaEnc}"`),
               'X-Corpus-Source': `r2-delta-${deltaEnc}`,
               'X-Dictionary-SHA256': dictHex,
               ...securityHeaders,

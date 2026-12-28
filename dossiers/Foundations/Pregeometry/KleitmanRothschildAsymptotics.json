@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.KleitmanRothschildAsymptotics",
+  "fingerprints": {
+    "decl_sig_sha256": "4d6bc877298abfa7e1e0a51222cdd705986327f9ba33a383c010a3448114d36b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The number of partial orders on n labelled points grows like 2^(n^2/4), to leading order in the exponent.",
+    "formal_envelope": "Labelled finite sets.",
+    "proof_engine": "Bounds orders by graphs without triangles and counts these graphs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "KleitmanRothschild1975",
+      "KleitmanRothschild1970",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KleitmanRothschild1975",
+        "ref": "Asymptotic enumeration of partial orders on a finite set",
+        "role": "The count of partial orders"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "KleitmanRothschildAsymptotics",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The leading term of the theorem of Kleitman and Rothschild.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Labelled finite sets.",
+      "where_idealization_breaks": [
+        "The next term 3n/2 and the typical three-layer shape are not proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In how many ways can n events be ordered in time, if some pairs stay unrelated? The number is huge: its logarithm grows like a quarter of n squared.",
+    "paper_vs_kernel_trap": "The statement is about the logarithm. The number itself isn't known to a constant factor here.",
+    "key_equation_ascii": "log2(P_n)/n^2 -> 1/4",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Leading order",
+      "formal_binder": "nhds (1 / 4 : ℝ)",
+      "what_breaks_if_dropped": "Terms smaller than n^2 are invisible in this limit.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.KleitmanRothschild.kleitman_rothschild_leading_order",
+    "informal_claim": "The base-2 logarithm of the number of labelled partial orders on n points, divided by n^2, tends to 1/4.",
+    "key_tactic_idioms": [
+      "rw",
+      "linarith",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "State the order of the error with the result.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the linear term 3n/2 for all partial orders."
+}

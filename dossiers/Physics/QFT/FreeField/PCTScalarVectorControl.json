@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.PCTScalarVectorControl.scalarVector_no_unsigned_reflection"
     ],
-    "audit_notes": "Standard axioms only. A control for the wording of the axiom; higher spins are not tested."
+    "audit_notes": "Standard axioms only. A control for the wording of the PCT theorem; higher spins are not tested."
   },
   "literature": {
     "bib_keys": [

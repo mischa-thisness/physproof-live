@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.LCQFTFreeScalar.GreenHyperbolicFunctor",
+  "fingerprints": {
+    "decl_sig_sha256": "245525f028cb03703979f612cd979798186744e30e704cdf6025236c5c579997",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A linear field with Green operators gives algebras that commute for spacelike separated regions.",
+    "formal_envelope": "Abstract spacetimes: a topology and a causal order, with given Green operators.",
+    "proof_engine": "Uses the supports of the Green operators."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "BarGinouxPfaffle2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "The Generally Covariant Locality Principle",
+        "role": "The axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GreenHyperbolicFunctor",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The axioms by Brunetti, Fredenhagen and Verch for abstract data.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract spacetimes: a topology and a causal order, with given Green operators.",
+      "where_idealization_breaks": [
+        "The Green operators are part of the data. No equation on a curved spacetime is solved here."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two laboratories that no signal can connect must not disturb each other's measurements. For fields that obey a linear wave equation this comes out of the construction.",
+    "paper_vs_kernel_trap": "The Green hyperbolic operator P isn't tied to a metric. Concrete cases are in the files on 1+1 dimensions.",
+    "key_equation_ascii": "[A(M1), A(M2)] = 0 if spacelike",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spacelike separation",
+      "formal_binder": "(hsep : SpacelikeSeparated M₁ M₂ N ψ₁.loc ψ₂.loc)",
+      "what_breaks_if_dropped": "If a signal can pass from one region to the other, the fields need not commute.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.FreeScalar.GreenHyperbolicMorphism.einsteinCausality",
+    "informal_claim": "If two regions are spacelike separated in a larger one, their algebras commute there.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "induction"
+    ],
+    "anti_goodhart_lesson": "Say which parts of the data are assumed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct Green operators on more spacetimes."
+}

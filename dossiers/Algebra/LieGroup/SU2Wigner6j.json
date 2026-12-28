@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SU2Wigner6j",
+  "fingerprints": {
+    "decl_sig_sha256": "e6c2d9a2e88a4b7ce5818e452b7e2ab54caee80526de6b46d8d72bcfe94d153e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "4168aa2df2056e49b51ea2b30380c74bee34f2e1de9693d6a2f8562f29db5938"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The 6j symbol that recouples three SU(2) spins equals Racah's factorial formula. It satisfies the orthogonality relation and the pentagon identity.",
+    "formal_envelope": "All half-integer spins; the orthogonality relation assumes two admissible triangles.",
+    "proof_engine": "Induction on one spin in steps of 1/2, with a recurrence that both sides satisfy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Racah1942",
+      "Edmonds1957",
+      "Varshalovich1988",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Racah1942",
+        "ref": "Theory of Complex Spectra II",
+        "role": "The formula with factorials"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SU2Wigner6j",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Matches the textbooks, with labels written as doubled spins.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All half-integer spins; the orthogonality relation assumes two admissible triangles.",
+      "where_idealization_breaks": [
+        "Only the group SU(2), no quantum group."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Three spinning tops can be added up in two orders: first the left pair or first the right pair. The 6j symbol tells how to translate one description into the other. Racah found a formula for it with factorials.",
+    "paper_vs_kernel_trap": "The pentagon identity holds for all labels, because symbols that break a triangle condition are zero on both sides.",
+    "key_equation_ascii": "sum_c (2c+1)(2f+1) {abc;def} {abc;def'} = delta_ff'",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Admissible triangles",
+      "formal_binder": "(h1 : triangleAdmissible b d f)",
+      "what_breaks_if_dropped": "Without them the symbols vanish, and the orthogonality sum is 0 instead of 1.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SU2Wigner6j.recoupling6j_eq_racah6j",
+    "informal_claim": "For all half-integer spins the SU(2) recoupling symbol equals Racah's explicit formula.",
+    "key_tactic_idioms": [
+      "omega",
+      "rw",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Prove two definitions equal instead of choosing the easier one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the behaviour for large spins, the Ponzano-Regge formula."
+}

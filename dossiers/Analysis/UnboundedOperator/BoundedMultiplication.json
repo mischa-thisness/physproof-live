@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Conway1990",
       "Mathlib4"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VII.2",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VII.2",
         "role": "Multiplication-operator form of the spectral theorem on Hilbert sums"
       },
       "direct_formalized_source": {

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.LCQFTFreeScalar.WeylAlgebra",
+  "fingerprints": {
+    "decl_sig_sha256": "d7c3a3d93626ec1f3129b208561b5f95676ac19eb30e79f66e087e2928209bdd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Turns a space with an antisymmetric form into an algebra of exponentials, so that embeddings become isometries.",
+    "formal_envelope": "Real vector spaces with an antisymmetric form that may be degenerate.",
+    "proof_engine": "Represents the exponentials on square-summable functions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Slawny1972",
+      "BarGinouxPfaffle2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Slawny1972",
+        "ref": "On factor representations and the C*-algebra of canonical commutation relations",
+        "role": "Uniqueness, not proved here"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "WeylAlgebra",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The standard algebra for free fields.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Real vector spaces with an antisymmetric form that may be degenerate.",
+      "where_idealization_breaks": [
+        "That all such algebras are isomorphic isn't proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In quantum theory the order of two measurements matters. The Weyl algebra records exactly how much, for as many quantities as you like.",
+    "paper_vs_kernel_trap": "The norm comes from one chosen representation.",
+    "key_equation_ascii": "W(f) W(g) = e^(-i s(f,g)/2) W(f+g)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Injective map",
+      "formal_binder": "(hT : Function.Injective T.toLinearMap)",
+      "what_breaks_if_dropped": "A map that identifies two vectors can't keep the norm.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.FreeScalar.WeylCStar.map_isometry_same_univ",
+    "informal_claim": "An injective map that keeps the form gives an isometry of the algebras.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Say from which representation a norm comes.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the norm doesn't depend on the representation."
+}

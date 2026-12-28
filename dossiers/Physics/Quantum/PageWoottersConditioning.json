@@ -25,19 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "PageWootters1983",
       "Moreva2014"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 3 (Timeless Wheel)",
-        "role": "Conceptual quantum-gravity problem of time."
+        "bib_key": "PageWootters1983",
+        "ref": "Evolution without evolution",
+        "role": "Time as correlation with a clock in a stationary state."
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. II & Fig. 1 (Two-photon polarization singlet Page)",
-        "role": "Direct theoretical and experimental blueprint for C^2 x C^2 singlet conditioning, conditional."
+        "bib_key": "Moreva2014",
+        "ref": "Figs. 1-2 and Eq. (2), two-photon polarization singlet",
+        "role": "Theoretical and experimental model for conditioning the C^2 x C^2 singlet on a clock photon, with conditional probabilities"
       },
       "modern_refinements": []
     },

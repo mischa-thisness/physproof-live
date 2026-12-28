@@ -84,8 +84,9 @@ const [
     resolveActorLogoSpec,
   },
   { createLiveMachines, createLineNotes, createRoomPulse },
-  { createLineStories, createStoryList },
-  { createVisitBar, createVisitSource },
+  { STORY_FILTERS, createLineStories, createStoryList },
+  { VISIT_FILTERS, createVisitSource },
+  { fillFeedBar },
   { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
   { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip, createLakeCount },
   { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration, parseLiveSearchQuery: _parseLiveSearchQuery, buildDispatchOnlyItems, describeDispatches, mergeServerDispatchesIntoItems, parseDispatchEvent },
@@ -97,6 +98,7 @@ const [
   import(`./live_machines.js${LIVE_ASSET_SEARCH}`),
   import(`./live_stories.js${LIVE_ASSET_SEARCH}`),
   import(`./live_visits.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_rows.js${LIVE_ASSET_SEARCH}`),
   import(`./live_progress.js${LIVE_ASSET_SEARCH}`),
   import(`./live_build_wave.js${LIVE_ASSET_SEARCH}`),
   import(`./live_gap_sync.js${LIVE_ASSET_SEARCH}`),
@@ -484,7 +486,7 @@ const BUILTIN_TOOL_MAP = {
 const MCP_FAMILY_RULES = [
   [/bitflux|colab|cloud|gcp|cloudflare/, { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud compute' }],
   [/cortex|memory|vault|kg_/, { code: 'MEM', icon: 'mem', tone: 'tc-mem', label: 'Memory vault' }],
-  [/homelab|netops|peer|tailscale|ts_|smarthome/, { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer mesh' }],
+  [/homelab|netops|peer|tailscale|(?:^|[^a-z])ts_|smarthome/, { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer mesh' }],
   [/council|research/, { code: 'RSRH', icon: 'research', tone: 'tc-orch', label: 'Research' }],
   [/grok|beeper|fastmail|gmail|mail|sms|msg/, { code: 'COMM', icon: 'comm', tone: 'tc-net', label: 'Comms' }],
   [/pixel|presence|mobile|android/, { code: 'DEV', icon: 'dev', tone: 'tc-meta', label: 'Device bridge' }],
@@ -704,9 +706,10 @@ export function resolveLiveEventSourceTarget(ev, room = 'main', ctxMod = '') {
   // 3. Built / Building / Ran module (including :c.o / :exe facets)
   const builtM = /(?:Built|Building|Ran|Replayed)\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?/i.exec(txt);
   if (builtM) {
-    const base = builtM[1];
+    const base = builtM[1].replace(/\.+$/, ''); // the full stop of a sentence
     if (base.toLowerCase() === 'cache') return { target: 'Cache.Main', repo: 'mathlib4', label: 'Cache.Main', sha: shaHint };
-    if (base.includes('.')) return { target: base, label: base.split('.').pop() || base, repo: '', sha: shaHint };
+    // Only a module name: "Ran 3.5 hours" and "Building v1.2" are prose.
+    if (/^[A-Z]\w*(?:\.[A-Z]\w*)+$/.test(base)) return { target: base, label: base.split('.').pop(), repo: '', sha: shaHint };
     const spec = LIVE_PKG_SOURCE_MAP[base.toLowerCase()];
     if (spec) return { ...spec, sha: shaHint };
   }
@@ -1154,6 +1157,12 @@ function isRedundantRoomModel(shortMdl, room) {
   return false;
 }
 
+/** Does a line that names a pass or an audit say that it did not succeed? "0 failed" and "fail-closed" are no failure. */
+function reportsFailure(text) {
+  const rest = text.replace(/\b(?:0|no|zero|none|without)\b[^.;:,\d]{0,40}?\b(?:fail\w*|errors?|sorry(?:ax)?)\b/gi, '');
+  return /\b(?:fail(?:s|ed|ing|ures?)?\b(?![- ]closed)|errors?\b(?!-free)|sorry(?:ax)?\b(?!-free)|unverified\b)|(?:\b(?:not|never|cannot)|n['’]t)\b[^.;:,]{0,30}?\b(?:pass|green|verif)/i.test(rest);
+}
+
 export function fmtCompactDurMs(rawDur) {
   const s = String(rawDur || '').trim();
   if (!s) return '';
@@ -1161,9 +1170,10 @@ export function fmtCompactDurMs(rawDur) {
   if (mMs) {
     const ms = Number(mMs[1]);
     if (!Number.isFinite(ms)) return s;
-    if (ms >= 60_000) {
-      const mins = Math.floor(ms / 60_000);
-      const rem = Math.round((ms % 60_000) / 1000);
+    if (ms >= 59_950) {
+      const totalS = Math.round(ms / 1000);
+      const mins = Math.floor(totalS / 60);
+      const rem = totalS % 60;
       return rem > 0 ? `${mins}m${String(rem).padStart(2, '0')}s` : `${mins}m`;
     }
     if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
@@ -1197,9 +1207,10 @@ export function shortRigCpuModel(raw) {
 
 function fmtCompactSpanS(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '0s';
-  if (sec < 60) return `${Math.round(sec)}s`;
-  const m = Math.floor(sec / 60);
-  const s = Math.round(sec % 60);
+  const total = Math.round(sec);
+  if (total < 60) return `${total}s`;
+  const m = Math.floor(total / 60);
+  const s = total % 60;
   if (m < 60) return s ? `${m}m ${String(s).padStart(2, '0')}s` : `${m}m`;
   const h = Math.floor(m / 60);
   const rm = m % 60;
@@ -1890,12 +1901,13 @@ export function parseProofReceipt(text, effSub) {
       };
     }
     if (/uncached\s+(?:pass|audit)/i.test(raw)) {
+      const failed = reportsFailure(raw);
       return {
         kind: 'uncached_pass',
-        code: 'VERIFIED',
-        icon: 'qed',
-        tone: 'pr-qed',
-        isCleanProof: true,
+        code: failed ? 'AUDIT' : 'VERIFIED',
+        icon: failed ? 'warn' : 'qed',
+        tone: failed ? 'pr-warn' : 'pr-qed',
+        isCleanProof: !failed,
         headline: raw,
         raw,
       };
@@ -2281,7 +2293,7 @@ export function parseStatusStrip(text) {
   }
 
   const mStageGreen = /^(Stage-\d+)\s+(.+)$/i.exec(raw);
-  if (mStageGreen && /\b(?:green|verified|pass)/i.test(raw)) {
+  if (mStageGreen && /\b(?:green|verified|pass)/i.test(raw) && !reportsFailure(raw)) {
     return { code: mStageGreen[1].toUpperCase(), icon: 'check', tone: 'st-build', detail: mStageGreen[2], raw };
   }
 
@@ -2531,7 +2543,8 @@ export function detectBreakthroughArcs(displayItems) {
     }
     if (sub === SUB_BUILT || sub === SUB_AXIOM || sub === SUB_LEAN) {
       const pr = parseProofReceipt(txt, sub);
-      if (pr && (pr.kind === 'built_mod' || pr.kind === 'lean_os_proved' || pr.kind === 'soc_pass')) {
+      // A build with warnings (it can still contain sorry) or of a facet such as :c.o does not close the arc.
+      if (pr?.isCleanProof && !pr.facet && (pr.kind === 'built_mod' || pr.kind === 'lean_os_proved' || pr.kind === 'soc_pass')) {
         const keys = [pr.mod, ev.module, pr.headline, pr.leaf].filter(Boolean);
         let hitKey = '';
         let st = null;
@@ -3810,15 +3823,15 @@ function shortColabGeo(r) {
 }
 
 const VALID_LEAN_MOD_RE =
-  /^(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
+  /^(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI|EllipticPdes)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
 const DUP_ROOT_RE =
-  /^(PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)\.\1\./;
+  /^(PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI|EllipticPdes)\.\1\./;
 const TEXT_LEAN_EXPLICIT_RE =
-  /(?:\[\d+\/\d+\]\s+)?(?:Built|Building|Ran|Compiling|Checking|Verified)\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
+  /(?:\[\d+\/\d+\]\s+)?(?:Built|Building|Ran|Compiling|Checking|Verified)\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI|EllipticPdes)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
 const TEXT_LEAN_PATH_RE =
-  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
+  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
 const BUILT_DUR_MOD_RE =
-  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
+  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
 
 export function normalizeLeanModuleName(name) {
   if (typeof name !== 'string') return '';
@@ -3857,9 +3870,10 @@ export function extractEventModules(ev) {
 
 function fmtDurationS(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '—';
-  if (sec < 60) return `${sec.toFixed(1)}s`;
-  const m = Math.floor(sec / 60);
-  const s = Math.round(sec % 60);
+  if (sec < 59.95) return `${sec.toFixed(1)}s`;
+  const total = Math.round(sec);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
   if (m < 60) return `${m}m ${String(s).padStart(2, '0')}s`;
   const h = Math.floor(m / 60);
   return `${h}h ${String(m % 60).padStart(2, '0')}m`;
@@ -3927,12 +3941,6 @@ export function createLiveUi(ctx) {
   const liveFeedLeanOsEl = el('live-feed-lean-os');
   const liveFeedSocEl = el('live-feed-soc');
   const liveFeedLabEl = el('live-feed-lab');
-  const liveSearchEl = el('live-search');
-  const liveSearchBarEl = el('live-search-bar');
-  const liveSearchToggleEl = el('live-search-toggle');
-  const liveJumpStartBtn = el('live-jump-start');
-  const liveJumpEndBtn = el('live-jump-end');
-  const liveFiltersEl = el('live-filters');
   const liveTzPillEl = el('live-tz-pill');
   const liveFtrSummaryEl = el('live-ftr-summary');
   const liveHistoryMainEl = el('live-history-main');
@@ -4171,8 +4179,6 @@ export function createLiveUi(ctx) {
 
   const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
   let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
-  let liveFilter = 'ALL'; // one of STORY_FILTERS in live_stories.js, or RAW for every stored line
-  let visitFilter = 'ALL'; // one of VISIT_FILTERS in live_visits.js
   const expandedBodyKeys = new Set();
   let currentRenderedBuild = null;
   let selectedBuildRunId = '';
@@ -4180,8 +4186,6 @@ export function createLiveUi(ctx) {
   let buildRenderTimer = null;
   let buildRenderDirty = false;
   let pendingBuildSnap = null;
-  let leanOsRigTimer = null;
-  let leanOsRigDirty = false;
   const bgBuildFetching = new Set();
   const recentMainSeqSet = new Set();
   const recentSocSeqSet = new Set();
@@ -4439,6 +4443,7 @@ export function createLiveUi(ctx) {
       tBtn.dataset.tipLive = spec.title;
       tBtn.addEventListener('click', () => {
         if (!livePaneEl.hidden) ctx.toggleLive(false);
+        history.replaceState(null, '', '#telemetry/web');
         ctx.switchView('telemetry');
       });
       mainGrp.append(bdg, tBtn);
@@ -5272,7 +5277,7 @@ export function createLiveUi(ctx) {
           let binCnt = 0;
           const flushBin = () => {
             if (!binCnt) return;
-            out.push(binSumX / binCnt, valToY(binMaxV));
+            out.push(binSumX / binCnt, valToY(binMaxV === -Infinity ? NaN : binMaxV)); // only missing samples: a gap, not 0
             binSumX = 0;
             binMaxV = -Infinity;
             binCnt = 0;
@@ -5453,6 +5458,7 @@ export function createLiveUi(ctx) {
     axisEl.replaceChildren(frag);
   }
 
+  const RATE_WINDOW_S = 10;
   function createLiveRoomChannel(room, opts) {
     // Every room shows its list of entries, and what is stored only under RAW. Stored visits have rows of their own kind.
     const rawLines = !opts.isTelemetryHub;
@@ -5473,8 +5479,8 @@ export function createLiveUi(ctx) {
       dirtyFlush: false,
       dirtyHeader: false,
       indexDirty: false,
-      eventsInSec: 0,
-      rateTs: performance.now(),
+      rateLog: [], // [time, number of events] of the last RATE_WINDOW_S seconds
+      rateTimer: 0,
       pinnedTop: true,
       unseenLive: 0,
       freshAt: new Map(),
@@ -5482,7 +5488,7 @@ export function createLiveUi(ctx) {
       didInitialGlow: false,
       wantConnected: false,
       session: null,
-      lastRate: undefined, // until a first second with events was counted
+      lastRate: undefined, // until a first event was counted
       lastManifestSeq: 0,
       store: null,
       storeReady: false,
@@ -5755,46 +5761,54 @@ export function createLiveUi(ctx) {
       }
     }
 
-    const filterOf = () => (opts.isTelemetryHub ? visitFilter : liveFilter);
-    const storiesShown = () => filterOf() !== 'RAW';
+    let kind = 'ALL'; // one of STORY_FILTERS or VISIT_FILTERS, or RAW for every stored line
+    const storiesShown = () => kind !== 'RAW';
     const storyRoot = document.createElement('div');
     storyRoot.className = 'live-stories';
     (ekgBarEl || opts.feedEl).before(storyRoot);
     opts.feedEl.hidden = true;
     let stories = null;
-    let visitBar = null;
     const visits = opts.isTelemetryHub ? createVisitSource({ isVisible: () => isRoomVisible() && isPageVisible(), onChange: () => stories.update() }) : null;
-    const pickVisits = (name) => {
-      visitFilter = name;
-      visitBar.show(name);
+    const pick = (next) => {
+      kind = next;
+      bar.show(next);
       applyFilter();
+      if (ch.query && !storiesShown()) setSearchQuery(ch.query);
     };
+    // Each feed has filters and a search of its own, under its title and its chart.
+    const bar = fillFeedBar(el(`live-bar-${room}`), {
+      names: visits ? VISIT_FILTERS : [...STORY_FILTERS, 'RAW'],
+      tip: (name) => (visits ? { tipKey: `visits.${name}` } : { lfCat: name }),
+      name: opts.roomLabel,
+      onPick: pick,
+      onQuery: setSearchQuery,
+      onFirst: () => jumpToStart(),
+      onNewest: () => jumpToEnd(),
+    });
     if (visits) {
-      visitBar = createVisitBar({ onPick: pickVisits, onSearch: () => liveSearchToggleEl?.click() });
-      visitBar.search.replaceChildren(...[...(liveSearchToggleEl?.childNodes || [])].map((n) => n.cloneNode(true)));
-      visitBar.search.setAttribute('aria-label', 'Search the visits');
-      visitBar.show(visitFilter);
-      storyRoot.before(visitBar.bar);
       stories = createStoryList(storyRoot, {
         room,
+        top: el(`live-top-${room}`),
         source: visits,
         isVisible: () => isRoomVisible(),
         makeWhoNode: (model) => makeActorModelNode(model),
-        onGo: pickVisits,
+        onGo: pick,
         onCount() {
           ch.storyCount = visits.summary();
           updateHistoryFooter();
         },
-        onSearchRaw: () => pickVisits('RAW'),
+        onSearchRaw: () => pick('RAW'),
       });
     } else {
       stories = createStoryList(storyRoot, {
         room,
+        top: el(`live-top-${room}`),
         assetUrl: liveAssetUrl,
         lines: lineStories,
         isVisible: () => isRoomVisible(),
         statusOf: effectiveRunStatus,
         notesOf: (id) => lineNotes.get(id),
+        isAbove: (id) => machines.shows(id),
         getSnapshot: (id) => buildSnapshotsByRunId.get(id),
         loadRun: loadBuildRun,
         lookupModule: describeModule,
@@ -5804,7 +5818,7 @@ export function createLiveUi(ctx) {
           ch.storyCount = shown < all ? `${fmtNum(shown)} of ${fmtNum(all)} entries` : `${fig(all)} entries`;
           updateHistoryFooter();
         },
-        onSearchRaw: () => setLiveFilter('RAW'),
+        onSearchRaw: () => pick('RAW'),
         hasLines: () => Boolean(ch.session),
         loadLines: () => {
           if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected) hydrateFullHistory(2);
@@ -5821,7 +5835,7 @@ export function createLiveUi(ctx) {
       if (on) {
         syncTopFab();
         ch.unseenLive = 0;
-        stories.show(filterOf(), ch.query);
+        stories.show(kind, ch.query);
         if (isRoomVisible()) {
           stories.start();
           ensureDispatchesLoaded();
@@ -5888,9 +5902,9 @@ export function createLiveUi(ctx) {
         : ch.dispatchViewActive
         ? dispatchTexts().summary
         : filtered
-          ? `${fmtNum(matched)} of ${fmtNum(loaded)} events`
+          ? `${fmtNum(matched)} of ${fmtNum(loaded)} events${ch.searchState?.failed ? ' · REST NOT SEARCHED' : ''}`
           : `${fig(total)} events`;
-      const tipLive = storiesShown() ? `${fig(total)} stored lines in this room` : `${room} · ${ofTotal} loaded`;
+      const tipLive = storiesShown() ? `${fig(total)} stored lines in this room` : `${room} · ${ofTotal} loaded${ch.gapAfterSeq > 0 ? ` · events after #${fmtNum(ch.gapAfterSeq)} still loading` : ''}`;
       ch.footerSummary = summaryTxt;
       if (opts.historyEl) {
         opts.historyEl.textContent = summaryTxt;
@@ -6382,7 +6396,7 @@ export function createLiveUi(ctx) {
     function scheduleVisibleRender() {
       if (ch.renderScheduled) return;
       ch.renderScheduled = true;
-      requestAnimationFrame(renderVisibleWindow);
+      requestAnimationFrame(() => renderVisibleWindow()); // without the timestamp, which would count as `force`
     }
 
     opts.feedEl.addEventListener(
@@ -6400,7 +6414,6 @@ export function createLiveUi(ctx) {
         ch.pinnedTop = atTop || ch.jumpingTop;
         if (atTop && ch.unseenLive > 0) {
           ch.unseenLive = 0;
-          syncLiveJumpChrome();
         }
         syncTopFab();
         paintEkgCanvas();
@@ -6600,7 +6613,6 @@ export function createLiveUi(ctx) {
           if (!ch.pinnedTop && !ch.query && !storiesShown()) {
             ch.unseenLive += rawLines ? addedLive.length : signalLive.length;
             syncTopFab();
-            syncLiveJumpChrome();
           }
         } else if (addedHello.length && !ch.didInitialGlow) {
           ch.didInitialGlow = true;
@@ -6609,6 +6621,7 @@ export function createLiveUi(ctx) {
             stampFreshBatch(ch.freshAt, signalHello, keyFn, true);
           }
         }
+        if (ch.seq > prevMaxSeq) syncCombinedRate(); // its title names the newest event of each room, and the replay after connecting starts no timer
         if (livePaneEl.hidden) {
           ch.indexDirty = true;
         } else {
@@ -6616,19 +6629,24 @@ export function createLiveUi(ctx) {
           rebuildIndexAndOffsets(addedLive.length ? 'live' : 'hello', prevMaxSeq);
         }
       }
-      const now = performance.now();
-      if (now - ch.rateTs >= 1000) {
-        if (ch.eventsInSec) ch.lastRate = ch.eventsInSec;
-        opts.rateEl.textContent = ch.lastRate ? `${ch.lastRate} ev/s` : '';
-        ch.eventsInSec = 0;
-        ch.rateTs = now;
-        syncCombinedRate();
-      }
+    }
+
+    /** Events per second over the last seconds. Runs on until it has fallen back to 0. */
+    function updateRate() {
+      const cut = performance.now() - RATE_WINDOW_S * 1000;
+      ch.rateLog = ch.rateLog.filter(([t]) => t > cut);
+      ch.lastRate = ch.rateLog.reduce((sum, [, n]) => sum + n, 0) / RATE_WINDOW_S;
+      opts.rateEl.textContent = ch.lastRate ? `${ch.lastRate} ev/s` : '';
+      syncCombinedRate();
+      ch.rateTimer = ch.rateLog.length ? setTimeout(updateRate, 1000) : 0;
     }
 
     function queueEvents(events, source = 'batch') {
       if (!events || !events.length) return;
-      if (source === 'batch') ch.eventsInSec += events.length; // the replay after connecting is no rate
+      if (source === 'batch') { // the replay after connecting is no rate
+        ch.rateLog.push([performance.now(), events.length]);
+        if (!ch.rateTimer) ch.rateTimer = setTimeout(updateRate, 100);
+      }
       for (const ev of events) ch.pendingEvents.push({ ev, source });
       if (!isPageVisible()) {
         ch.dirtyFlush = true;
@@ -6677,7 +6695,7 @@ export function createLiveUi(ctx) {
     function setSearchQuery(q) {
       ch.query = q || '';
       if (storiesShown()) {
-        stories.show(filterOf(), ch.query);
+        stories.show(kind, ch.query);
         return;
       }
       rebuildIndexAndOffsets('search', 0);
@@ -6726,7 +6744,6 @@ export function createLiveUi(ctx) {
       }
       opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
       syncTopFab();
-      syncLiveJumpChrome();
       renderVisibleWindow(true);
     }
 
@@ -6750,7 +6767,6 @@ export function createLiveUi(ctx) {
           renderVisibleWindow(true);
         }, 480);
         syncTopFab();
-        syncLiveJumpChrome();
         opts.feedEl.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -6761,7 +6777,6 @@ export function createLiveUi(ctx) {
       }
       opts.feedEl.scrollTop = 0;
       syncTopFab();
-      syncLiveJumpChrome();
       renderVisibleWindow(true);
     }
 
@@ -6897,7 +6912,8 @@ export function createLiveUi(ctx) {
 
       ws.addEventListener('close', () => {
         if (pingTimer) clearInterval(pingTimer);
-        if (ch.ws === ws) ch.ws = null;
+        if (ch.ws !== ws) return; // closed by disconnect(), or a newer socket is in use
+        ch.ws = null;
         if (ch.wantConnected) opts.onFirstWord?.();
         abortForwardGapFill(ch);
         if (ch.wantConnected) {
@@ -6938,7 +6954,8 @@ export function createLiveUi(ctx) {
       updateColumnHeader,
       setSearchQuery,
       applyFilter,
-      pickVisits,
+      setKind: pick,
+      openSearch: bar.openSearch,
       addRuns: (build) => stories.addRuns(build),
       refilter: () => {
         ch.indexDirty = false;
@@ -6967,6 +6984,7 @@ export function createLiveUi(ctx) {
           rebuildIndexAndOffsets('sync', 0);
           return;
         }
+        ch.lastWinVer = -1; // draw again even if the window is the same
         scheduleVisibleRender();
       },
     };
@@ -6991,13 +7009,72 @@ export function createLiveUi(ctx) {
     openModule: (mod) => ctx.openLeanViewer?.(mod),
     createBrandLogo: (host) => createMachineBrandLogoSvg(resolveMachineBrand(host) || 'colab', 'lm-logo'),
   });
-  const mainMachines = createMachines(el('live-machines'), (id) => buildSnapshotsByRunId.get(id), (id) => {
-    if (!buildSnapshotsByRunId.has(id)) loadBuildRun(id);
-  });
-  const osMachines = createMachines(el('live-machines-os'), (id) => {
+  // The builds of all rooms stand together, also those of rooms that aren't open.
+  const otherBuilds = new Map();
+  const machines = createMachines(el('live-machines'), (id) => {
     const b = ctx.getLatestLeanOsBuild();
-    return b?.run_id === id ? b : null;
-  }, () => {});
+    return buildSnapshotsByRunId.get(id) || (b?.run_id === id && b.samples ? b : otherBuilds.get(id));
+  }, (id, room) => {
+    if (room !== 'main') loadOtherBuild(id, room);
+    else if (!buildSnapshotsByRunId.has(id)) loadBuildRun(id);
+  });
+  const otherBuildsAsked = new Set();
+  function loadOtherBuild(id, room) {
+    if (otherBuildsAsked.has(id)) return;
+    otherBuildsAsked.add(id);
+    fetch(`/?log=builds&room=${encodeURIComponent(room)}&run_id=${encodeURIComponent(id)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((doc) => {
+        if (!doc?.build) return;
+        otherBuilds.set(id, doc.build);
+        tellMachines(doc.build, room);
+      })
+      .catch(() => {})
+      .finally(() => otherBuildsAsked.delete(id));
+  }
+
+  // What came in since the machines were last drawn, by build. Several can be at work, so the newest message alone is not enough.
+  const buildNews = new Map();
+  let buildNewsTimer = 0;
+  function showBuildNews() {
+    clearTimeout(buildNewsTimer);
+    buildNewsTimer = 0;
+    if (!isPageVisible() || livePaneEl.hidden) return; // they wait here until somebody can see them
+    for (const [build, room] of buildNews.values()) {
+      machines.render(build, room);
+      if (room === 'main') mainLiveRoom.addRuns(build);
+    }
+    buildNews.clear();
+  }
+  function tellMachines(build, room) {
+    buildNews.set(build.run_id, [build, room]);
+    buildNewsTimer ||= setTimeout(showBuildNews, 150);
+  }
+
+  /** Adds what a build sent since its last record. */
+  function addDelta(build, delta) {
+    for (const key of ['status', 'target', 'updated_at', 'finished_at', 'tally']) if (delta[key]) build[key] = delta[key];
+    if (delta.host) build.host = { ...build.host, ...delta.host };
+    if (delta.summary) build.summary = { ...build.summary, ...delta.summary };
+    for (const key of ['samples', 'modules']) {
+      if (!Array.isArray(build[key])) build[key] = [];
+      if (Array.isArray(delta[key])) build[key].push(...delta[key]);
+    }
+  }
+
+  /** For a room other than the first: its builds stand with the others above the lists. */
+  const buildsOf = (room) => ({
+    onBuild: (build) => {
+      otherBuilds.set(build.run_id, build);
+      tellMachines(build, room);
+    },
+    onBuildDelta: (delta) => {
+      const build = otherBuilds.get(delta.run_id);
+      if (!build) return loadOtherBuild(delta.run_id, room);
+      addDelta(build, delta);
+      tellMachines(build, room);
+    },
+  });
 
   const mainLiveRoom = createLiveRoomChannel('main', {
     feedEl: liveFeedEl,
@@ -7016,10 +7093,10 @@ export function createLiveUi(ctx) {
     onFirstWord: () => {
       if (machinesKnown) return;
       const build = ctx.getLatestBuild();
-      if (build) mainMachines.render(build); // now, not with the next drawing of the builds
+      if (build) machines.render(build); // now, not with the next drawing of the builds
       roomSpoke('main');
     },
-    onBuildDelta: (delta) => applyBuildDelta(delta, false),
+    onBuildDelta: (delta) => applyBuildDelta(delta),
     onEvents: (events, kind) => {
       let touchedIndex = false;
       let needsSort = false;
@@ -7102,15 +7179,15 @@ export function createLiveUi(ctx) {
     emptyMsg: 'Connected to OS RV64GC room (wss://physproof.thisness.us/?ch=live&room=lean-os).',
     onBuild: (b) => {
       ctx.setLatestLeanOsBuild(b);
-      scheduleLeanOsRigRender();
+      buildsOf('lean-os').onBuild(b);
     },
     onFirstWord: () => {
       if (machinesKnown) return;
       const build = ctx.getLatestLeanOsBuild();
-      if (build) osMachines.render(build);
+      if (build) machines.render(build, 'lean-os');
       roomSpoke('lean-os');
     },
-    onBuildDelta: (delta) => applyBuildDelta(delta, true),
+    onBuildDelta: buildsOf('lean-os').onBuildDelta,
     onEvents: (events, kind) => {
       if (Array.isArray(events)) {
         for (const e of events) if (e) recentLeanOsTraceEvents.push(e);
@@ -7136,6 +7213,7 @@ export function createLiveUi(ctx) {
     rateEl: liveRateSocEl,
     historyEl: liveHistorySocEl,
     emptyMsg: 'Connected to PhysProof-SoC RTL & EDA room (wss://physproof.thisness.us/?ch=live&room=soc).',
+    ...buildsOf('soc'),
     onEvents: (events, kind) => {
       const sc = ctx.getSocController();
       if (Array.isArray(events)) {
@@ -7169,6 +7247,7 @@ export function createLiveUi(ctx) {
     rateEl: liveRateLabEl,
     historyEl: liveHistoryLabEl,
     emptyMsg: 'Connected to Empirical & Math Labs room (wss://physproof.thisness.us/?ch=live&room=lab).',
+    ...buildsOf('lab'),
     onEvents: (events) => {
       if (Array.isArray(events)) {
         for (const e of events) if (e) recentLabTraceEvents.push(e);
@@ -7188,7 +7267,7 @@ export function createLiveUi(ctx) {
     historyEl: liveHistoryTelemetryEl,
     emptyMsg: 'Connected to TelemetryHub edge stream (wss://physproof.thisness.us/?ch=telemetry).',
     onBuild: (b) => scheduleBuildTelemetryRender(b, false),
-    onBuildDelta: (d) => applyBuildDelta(d, false),
+    onBuildDelta: (d) => applyBuildDelta(d),
   });
 
   function isSessionLive(s) {
@@ -7203,25 +7282,14 @@ export function createLiveUi(ctx) {
     isSessionLive,
     isWatching: () => isPageVisible() && !livePaneEl.hidden,
     onChange: () => syncCombinedLiveChrome(),
+    onBuild: (build, room) => machines.render(build, room),
   });
-
-  function syncLiveJumpChrome() {
-    if (!liveJumpEndBtn) return;
-    let unseen = 0;
-    if (activeRooms.has('main')) unseen += mainLiveRoom.ch.unseenLive || 0;
-    if (activeRooms.has('lean-os')) unseen += leanOsLiveRoom.ch.unseenLive || 0;
-    if (activeRooms.has('soc')) unseen += socLiveRoom.ch.unseenLive || 0;
-    if (activeRooms.has('lab')) unseen += labLiveRoom.ch.unseenLive || 0;
-    if (activeRooms.has('telemetry')) unseen += telemetryLiveRoom.ch.unseenLive || 0;
-    liveJumpEndBtn.textContent = unseen > 0 ? `↑ LIVE (+${unseen})` : '↑ LIVE';
-    liveJumpEndBtn.classList.toggle('is-unread', unseen > 0);
-  }
 
   function syncCombinedRate() {
     if (!liveRateEl) return;
     const channels = [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom, telemetryLiveRoom].map((r) => r.ch);
     const rates = channels.filter((ch) => activeRooms.has(ch.room)).map((ch) => ch.lastRate).filter(Number.isFinite);
-    liveRateEl.textContent = `${rates.length ? rates.reduce((a, b) => a + b, 0) : '—'} ev/s`;
+    liveRateEl.textContent = `${rates.length ? Math.round(rates.reduce((a, b) => a + b, 0) * 10) / 10 : '—'} ev/s`;
     liveRateEl.title = `Active event rate · #${channels.map((ch) => ch.seq || '—').join('/')}`;
   }
 
@@ -7304,7 +7372,7 @@ export function createLiveUi(ctx) {
     const drawerOpen = !livePaneEl.hidden;
     const indexNeedsLive =
       currentMode === 'index' &&
-      (ctx.getColPreset() === 'live' || ctx.getLiveOnlyFilter() || ctx.getSortMode() === 13);
+      (ctx.getColPreset() === 'live' || ctx.getLiveOnlyFilter() || ctx.getSortMode() === 12 || ctx.getSortMode() === 13);
     const wantMain = currentMode === 'graph' || indexNeedsLive || (drawerOpen && activeRooms.has('main'));
     const wantLeanOs = currentMode === 'riscv' || (drawerOpen && activeRooms.has('lean-os'));
     const wantSoc = currentMode === 'soc' || (drawerOpen && activeRooms.has('soc'));
@@ -7383,6 +7451,8 @@ export function createLiveUi(ctx) {
           revealedIdx++;
         }
       }
+      // Several at once is the start of the panel, which begins at its first room.
+      if (revealedIdx > 1) newlyOpenedCol = null;
     }
     if (liveNdjsonTopEl) {
       const firstRoom = [...activeRooms][0] || 'main';
@@ -7404,7 +7474,6 @@ export function createLiveUi(ctx) {
     syncCombinedLiveChrome();
     syncCombinedRate();
     syncUnifiedFooter();
-    syncLiveJumpChrome();
     syncLiveConnections();
     roomPulse.refresh();
     if (!livePaneEl.hidden) {
@@ -7437,23 +7506,6 @@ export function createLiveUi(ctx) {
       return;
     }
     applyActiveRoomsUi();
-  }
-
-  function flushLeanOsRigRender() {
-    const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
-    if (!leanOsRigDirty || !isPageVisible() || livePaneEl.hidden || !latestLeanOsBuild) return;
-    leanOsRigDirty = false;
-    osMachines.render(latestLeanOsBuild);
-  }
-
-  function scheduleLeanOsRigRender() {
-    leanOsRigDirty = true;
-    if (!isPageVisible() || livePaneEl.hidden) return;
-    if (leanOsRigTimer) return;
-    leanOsRigTimer = setTimeout(() => {
-      leanOsRigTimer = null;
-      requestAnimationFrame(flushLeanOsRigRender);
-    }, 150);
   }
 
   function flushBuildTelemetryRender() {
@@ -7557,6 +7609,7 @@ export function createLiveUi(ctx) {
     if (!pendingBuildSnap || !selectedBuildRunId || build.run_id === selectedBuildRunId || pendingBuildSnap.run_id !== selectedBuildRunId) {
       pendingBuildSnap = build;
     }
+    tellMachines(build, 'main');
     buildRenderDirty = true;
     if (!isPageVisible() || (ctx.getCurrentMode() !== 'telemetry' && livePaneEl.hidden)) return;
     if (buildRenderTimer) return;
@@ -7581,29 +7634,15 @@ export function createLiveUi(ctx) {
         putBuildSnapshot(fetched.run_id, fetched);
         if (!selectedBuildRunId || selectedBuildRunId === fetched.run_id) scheduleBuildTelemetryRender(fetched, false);
         else if (currentRenderedBuild || curLatest) syncBuildInstanceTabs(currentRenderedBuild || curLatest);
-        if (!livePaneEl.hidden) mainMachines.render(fetched);
+        if (!livePaneEl.hidden) machines.render(fetched);
         mainLiveRoom.addRuns(fetched);
       })
       .catch(() => {})
       .finally(() => bgBuildFetching.delete(runId));
   }
 
-  function applyBuildDelta(delta, isLeanOs = false) {
+  function applyBuildDelta(delta) {
     if (!delta || !delta.run_id) return;
-    if (isLeanOs) {
-      const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
-      if (latestLeanOsBuild && latestLeanOsBuild.run_id === delta.run_id) {
-        latestLeanOsBuild.status = delta.status || latestLeanOsBuild.status;
-        latestLeanOsBuild.updated_at = delta.updated_at || latestLeanOsBuild.updated_at;
-        if (delta.summary) latestLeanOsBuild.summary = { ...(latestLeanOsBuild.summary || {}), ...delta.summary };
-        if (Array.isArray(delta.samples) && delta.samples.length) {
-          if (!Array.isArray(latestLeanOsBuild.samples)) latestLeanOsBuild.samples = [];
-          latestLeanOsBuild.samples.push(...delta.samples);
-        }
-        scheduleLeanOsRigRender();
-      }
-      return;
-    }
     const latestBuild = ctx.getLatestBuild();
     let snap = buildSnapshotsByRunId.get(delta.run_id);
     if (!snap && latestBuild && latestBuild.run_id === delta.run_id && Array.isArray(latestBuild.samples)) {
@@ -7615,21 +7654,7 @@ export function createLiveUi(ctx) {
       if (ctx.getCurrentMode() === 'telemetry' || !livePaneEl.hidden) loadBuildRun(delta.run_id);
       return;
     }
-    snap.status = delta.status || snap.status;
-    snap.target = delta.target || snap.target;
-    snap.updated_at = delta.updated_at || snap.updated_at;
-    snap.finished_at = delta.finished_at || snap.finished_at;
-    if (delta.host) snap.host = { ...(snap.host || {}), ...delta.host };
-    if (delta.summary) snap.summary = { ...(snap.summary || {}), ...delta.summary };
-    if (Array.isArray(delta.samples) && delta.samples.length) {
-      if (!Array.isArray(snap.samples)) snap.samples = [];
-      snap.samples.push(...delta.samples);
-    }
-    if (Array.isArray(delta.modules) && delta.modules.length) {
-      if (!Array.isArray(snap.modules)) snap.modules = [];
-      snap.modules.push(...delta.modules);
-    }
-    if (delta.tally) snap.tally = delta.tally;
+    addDelta(snap, delta);
     const syncRunSummaryIn = (runs) => {
       if (!Array.isArray(runs)) return;
       const rr = runs.find((r) => r.run_id === delta.run_id);
@@ -7674,9 +7699,10 @@ export function createLiveUi(ctx) {
     const reqId = ++buildFetchSeq;
     try {
       const res = await fetch(`/?log=builds&room=main&run_id=${encodeURIComponent(runId)}`);
-      if (!res.ok || reqId !== buildFetchSeq || selectedBuildRunId !== runId) return;
-      const doc = await res.json();
-      if (doc?.build) {
+      const doc = res.ok ? await res.json() : null;
+      if (reqId !== buildFetchSeq || selectedBuildRunId !== runId) return;
+      if (!doc?.build) buildDeck?.setFetchError(runId, res.ok ? 'no such run' : `HTTP ${res.status}`);
+      else {
         const curLatest = ctx.getLatestBuild();
         if (
           (!Array.isArray(doc.build.recent_runs) || !doc.build.recent_runs.length) &&
@@ -7690,7 +7716,7 @@ export function createLiveUi(ctx) {
         renderBuildTelemetry(doc.build, true);
       }
     } catch (_) {
-      buildDeck?.setFetchError(runId);
+      if (reqId === buildFetchSeq && selectedBuildRunId === runId) buildDeck?.setFetchError(runId);
     }
   }
 
@@ -7795,7 +7821,7 @@ export function createLiveUi(ctx) {
     if (build.run_id && Array.isArray(build.samples)) {
       putBuildSnapshot(build.run_id, build);
     }
-    if (!livePaneEl.hidden) mainMachines.render(build);
+    if (!livePaneEl.hidden) machines.render(build);
     mainLiveRoom.addRuns(build);
     if (!fromHistorySelect) {
       ctx.setLatestBuild(build);
@@ -7927,7 +7953,8 @@ export function createLiveUi(ctx) {
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (latestBuild) renderBuildTelemetry(latestBuild, false);
     if (!livePaneEl.hidden) hydrateLiveRigIfNeeded();
-    if (latestLeanOsBuild) osMachines.render(latestLeanOsBuild);
+    if (latestLeanOsBuild) machines.render(latestLeanOsBuild, 'lean-os');
+    showBuildNews();
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
     socLiveRoom.refreshView();
@@ -7940,21 +7967,6 @@ export function createLiveUi(ctx) {
     const tz = getLocalTzShort();
     liveTzPillEl.textContent = tz;
     liveTzPillEl.title = `All timestamps synced to your local timezone (${tz}); exact UTC ISO shown on hover`;
-  }
-  const filterButtons = new Map();
-  function setLiveFilter(name) {
-    liveFilter = name;
-    for (const [key, b] of filterButtons) {
-      b.classList.toggle('active', key === name);
-      b.setAttribute('aria-pressed', String(key === name));
-    }
-    for (const r of [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom]) r.applyFilter();
-    liveSearchEl?.dispatchEvent(new Event('input'));
-  }
-  for (const b of liveFiltersEl?.querySelectorAll('.fbtn') || []) {
-    const name = b.dataset.lfCat.toUpperCase();
-    b.addEventListener('click', () => setLiveFilter(name));
-    filterButtons.set(name, b);
   }
   if (liveModeGroupEl) {
     for (const btn of liveModeGroupEl.querySelectorAll('.fbtn')) {
@@ -7985,59 +7997,13 @@ export function createLiveUi(ctx) {
       }
     }
   }
-  function setLiveSearchOpen(open, focusInput = false) {
-    if (!liveSearchBarEl) return;
-    liveSearchBarEl.hidden = !open;
-    if (liveSearchToggleEl) {
-      liveSearchToggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-      liveSearchToggleEl.classList.toggle('is-open', open);
-    }
-    if (open && focusInput && liveSearchEl) {
-      liveSearchEl.focus();
-      liveSearchEl.select();
-    }
-  }
-  if (liveSearchToggleEl && liveSearchBarEl) {
-    liveSearchToggleEl.addEventListener('click', () => {
-      setLiveSearchOpen(liveSearchBarEl.hidden, true);
-    });
-  }
-  if (livePaneEl && liveSearchBarEl) {
-    livePaneEl.addEventListener('keydown', (e) => {
-      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const tag = (e.target?.tagName || '').toLowerCase();
-        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
-          e.preventDefault();
-          setLiveSearchOpen(true, true);
-        }
-      }
-    });
-  }
   const allLiveRooms = [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom, telemetryLiveRoom];
-  if (liveSearchEl) {
-    liveSearchEl.addEventListener('input', () => {
-      const q = liveSearchEl.value;
-      if (liveSearchToggleEl) liveSearchToggleEl.classList.toggle('has-query', Boolean(q.trim()));
-      for (const [rm, r] of [
-        ['main', mainLiveRoom], ['lean-os', leanOsLiveRoom], ['soc', socLiveRoom], ['lab', labLiveRoom], ['telemetry', telemetryLiveRoom],
-      ]) {
-        if (activeRooms.has(rm) || !q.trim()) r.setSearchQuery(q);
-      }
-    });
-    liveSearchEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (liveSearchEl.value) {
-          liveSearchEl.value = '';
-          liveSearchEl.dispatchEvent(new Event('input'));
-        } else {
-          setLiveSearchOpen(false, false);
-        }
-        e.stopPropagation();
-      }
-    });
-  }
-  if (liveJumpStartBtn) liveJumpStartBtn.addEventListener('click', () => { for (const r of allLiveRooms) r.jumpToStart(); });
-  if (liveJumpEndBtn) liveJumpEndBtn.addEventListener('click', () => { for (const r of allLiveRooms) r.jumpToEnd(); });
+  livePaneEl?.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(input|textarea|select)$/i.test(e.target?.tagName || '')) return;
+    e.preventDefault();
+    const inside = e.target?.closest?.('.live-col')?.id;
+    (allLiveRooms.find((r) => inside === `live-col-${r.ch.room}`) || allLiveRooms.find((r) => activeRooms.has(r.ch.room))).openSearch();
+  });
   let panGroupEl = null, panPrevBtn = null, panNextBtn = null;
   const liveHdrRightEl = livePaneEl?.querySelector?.('.live-hdr-right');
   if (liveHdrRightEl && liveStreamsEl && !liveHdrRightEl.querySelector('#live-pan-group')) {
@@ -8086,10 +8052,10 @@ export function createLiveUi(ctx) {
       const b = currentRenderedBuild || ctx.getLatestBuild?.();
       if (b && (!livePaneEl.hidden || ctx.getCurrentMode() === 'telemetry')) {
         buildDeck?.invalidateStackSig();
-        renderBuildTelemetry(b);
+        renderBuildTelemetry(b, Boolean(selectedBuildRunId && b !== ctx.getLatestBuild?.()));
       }
       const lo = ctx.getLatestLeanOsBuild?.();
-      if (lo && !livePaneEl.hidden) osMachines.render(lo);
+      if (lo && !livePaneEl.hidden) machines.render(lo, 'lean-os');
       if (!livePaneEl.hidden) {
         syncStreamsPanChrome();
         for (const r of allLiveRooms) r.refreshView();
@@ -8114,7 +8080,7 @@ export function createLiveUi(ctx) {
     if (!isPageVisible()) return;
     for (const r of allLiveRooms) r.flushOnVisible();
     if (buildRenderDirty) requestAnimationFrame(flushBuildTelemetryRender);
-    if (leanOsRigDirty) requestAnimationFrame(flushLeanOsRigRender);
+    showBuildNews();
   });
 
   // Seed initial headers from baked SSR payload if already received during cold boot
@@ -8123,8 +8089,7 @@ export function createLiveUi(ctx) {
     updateLiveHeader(bakedSessions.main, bakedSessions.leanOs, bakedSessions.soc);
   }
   return {
-    setLiveFilter,
-    setVisitFilter: telemetryLiveRoom.pickVisits,
+    setFeedFilter: (room, name) => allLiveRooms.find((r) => r.ch.room === room)?.setKind(name),
     setLiveMode,
     syncLiveConnections,
     refreshAllRooms,

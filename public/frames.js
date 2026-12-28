@@ -34,13 +34,6 @@ const VIEW_META = {
       ['tel-archive', 'ARCHIVE'], ['tel-inspector', 'INSPECTOR'], ['tel-stream', 'TELEMETRY LOG'], ['tel-wasm', 'WASM ENGINE'],
     ],
   },
-  journal: {
-    vid: 3, viewId: 'journal-view', barSel: '#journal-view .journal-bar', gridSel: '#journal-view .j-shell',
-    items: [
-      ['j-eb', '#journal-eb-matrix'], ['j-history', '#journal-history'],
-      ['j-threads', '#journal-threads'], ['j-milestones', '#journal-milestones'], ['j-areas', '#journal-areas'],
-    ],
-  },
   control: {
     vid: 4, viewId: 'control-view', barSel: '#control-view .ctrl-toolbar', gridSel: '#control-view .ctrl-grid',
     pSel: '#control-view .ctrl-left', sSel: '#control-view .ctrl-right',
@@ -51,7 +44,7 @@ const VIEW_META = {
   },
   lab: {
     vid: 5, viewId: 'lab-view', barSel: '#lab-view .lab-tb-right', gridSel: '#lab-view .lab-grid', hdrSel: '.lab-card-hdr',
-    items: [['lab-p1', 'PANEL 1'], ['lab-p2', 'PANEL 2'], ['lab-p3', 'PANEL 3'], ['lab-p4', 'PANEL 4']],
+    items: [['lab-p1', 'DUAL INFERENCE'], ['lab-p2', 'FIG. 4A'], ['lab-p3', 'RAW-DATA CHECK'], ['lab-p4', 'TCB &']],
   },
 };
 
@@ -121,9 +114,11 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     const bStore = store[bucket] || {};
     let foldSet = 0, foldVal = 0, hideMask = 0;
     for (let i = 0; i < recs.length; i++) {
-      const ov = bStore[recs[i].id];
-      if (!ov) continue;
       const bit = 1 << i;
+      const isShown = recs[i].frameEl.dataset.shown === 'true'; // a link leads here, so it is open until it is folded by hand
+      if (isShown) foldSet |= bit;
+      const ov = bStore[recs[i].id];
+      if (!ov || isShown) continue;
       if (typeof ov.folded === 'boolean') { foldSet |= bit; if (ov.folded) foldVal |= bit; }
       if (ov.hidden) hideMask |= bit;
     }
@@ -232,6 +227,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       const sol = solveWasm(viewKey);
       if (!sol) return;
       const curFolded = ((sol.states[idx] >>> 2) & 1) === 1;
+      delete frameEl.dataset.shown;
       store[sol.bucket][id] = { ...(store[sol.bucket][id] || {}), folded: !curFolded };
       saveStore(store);
       applyViewLayout(viewKey);
@@ -295,7 +291,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     if (barEl && recs.length && !barEl.querySelector('.frames-menu-btn')) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'frames-menu-btn';
+      btn.className = 'btn btn-xs frames-menu-btn';
       btn.textContent = 'FRAMES ▾';
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', 'frames-pop');
@@ -424,6 +420,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     const sol = solveWasm(viewKey);
     if (!cfg || !recs || !sol) return;
     const masks = ui.frame_preset_masks(cfg.vid, PRESET_IDS[preset] ?? 0);
+    for (const rec of recs) delete rec.frameEl.dataset.shown;
     const setMask = masks & 0xffff;
     const valMask = masks >>> 16;
     for (let i = 0; i < recs.length; i++) {
@@ -475,6 +472,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       lbl.dataset.tipKey = 'frames.toggle';
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !hidden;
       cb.addEventListener('change', () => {
+        delete r.frameEl.dataset.shown;
         store[sol.bucket][r.id] = { ...(store[sol.bucket][r.id] || {}), hidden: !cb.checked };
         saveStore(store); applyViewLayout(viewKey); renderMenu(viewKey);
       });
@@ -483,6 +481,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       const fb = document.createElement('button');
       fb.type = 'button'; fb.className = 'btn btn-xs'; fb.dataset.ctrl = 'ghost'; fb.dataset.tipKey = 'frames.fold'; fb.textContent = folded ? 'Unfold' : 'Fold';
       fb.addEventListener('click', () => {
+        delete r.frameEl.dataset.shown;
         store[sol.bucket][r.id] = { ...(store[sol.bucket][r.id] || {}), folded: !folded, hidden: false };
         saveStore(store); applyViewLayout(viewKey); renderMenu(viewKey);
       });
@@ -506,6 +505,10 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     for (const vk of enhanced) applyViewLayout(vk);
   });
   for (const id of DRAWER_IDS) { const d = document.getElementById(id); if (d) drawerObserver.observe(d); }
+
+  window.addEventListener('ppl:show-frame', () => {
+    for (const vk of enhanced) applyViewLayout(vk);
+  });
 
   return {
     enhanceView,
@@ -534,7 +537,9 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       let allFolded = true;
       for (let i = 0; i < recs.length; i++) if (((mask >>> i) & 1) && ((sol.states[i] >>> 2) & 1) === 0) allFolded = false;
       for (let i = 0; i < recs.length; i++) {
-        if ((mask >>> i) & 1) store[sol.bucket][recs[i].id] = { ...(store[sol.bucket][recs[i].id] || {}), folded: !allFolded, hidden: false };
+        if (!((mask >>> i) & 1)) continue;
+        delete recs[i].frameEl.dataset.shown;
+        store[sol.bucket][recs[i].id] = { ...(store[sol.bucket][recs[i].id] || {}), folded: !allFolded, hidden: false };
       }
       saveStore(store); applyViewLayout(m);
       if (menuView === m) renderMenu(m);

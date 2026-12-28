@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Builds Tomita-Takesaki data for the state A -> Tr(A diag w) on n x n matrices, and proves J M J = M' for any given modular data.",
     "formal_envelope": "Faithful diagonal states on n x n matrices for every finite n; the identity J M J = M' for a von Neumann algebra with modular data as input.",
-    "proof_engine": "Left multiplication on Hilbert-Schmidt matrices, explicit eigenvalues of the modular operator, and the double commutant."
+    "proof_engine": "J M J = M' follows from ported lemmas on Fourier integrals of the modular flow; the matrix data use left multiplication on Hilbert-Schmidt matrices."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -23,12 +23,13 @@
     "adversarial_guards": [
       "PhysProof.Analysis.ModularTheory.FiniteGNSBridge.twoLevelModularData_ne_commutant"
     ],
-    "audit_notes": "Modular operator and conjugation are inputs of J M J = M'; the unbounded Tomita construction isn't proved. A two-level example has M different from its commutant."
+    "audit_notes": "Modular operator and conjugation are inputs of J M J = M'; CanonicalTomita constructs them from any cyclic separating unit vector. A two-level example has M different from its commutant."
   },
   "literature": {
     "bib_keys": [
       "Takesaki1970",
-      "Haag1996"
+      "Haag1996",
+      "OpenAIMath2026"
     ],
     "lineage": {
       "origin": {
@@ -45,12 +46,12 @@
     },
     "hypothesis_delta": "Assumes the modular operator and conjugation with their properties. For diagonal matrix states all of them are constructed.",
     "ecosystem_parity": {
-      "novelty_class": "independent_reformalization",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib has standard subspaces, but no such modular data for a von Neumann algebra (text search, 2026-12-25).",
       "physlib_physlean": "Not searched.",
       "coq_rocq": "Not searched.",
       "isabelle_afp": "Not searched.",
-      "other_lean": "Not searched."
+      "other_lean": "Both inclusions of J M J = M' are ported from OpenAI's openai/math; the finite matrix data are built here."
     }
   },
   "empirical": {
@@ -63,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite matrix algebras for the construction; any given modular data for the identity.",
       "where_idealization_breaks": [
-        "Infinite-dimensional algebras need the unbounded operator S, which isn't built here."
+        "In infinite dimension S is unbounded; its closed graph is treated in CanonicalTomita, not in this file."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "For a finite system in a mixed state, multiplying from the left and from the right are two copies of the algebra. The conjugation J swaps them.",
-    "paper_vs_kernel_trap": "J M J = M' is proved from given modular data. It isn't Tomita's theorem, which produces these data.",
+    "paper_vs_kernel_trap": "J M J = M' is the commutation half of Tomita's theorem. Here the modular operator and J are inputs; CanonicalTomita constructs them from a cyclic separating vector.",
     "key_equation_ascii": "J M J = M'",
     "glossary_anchors": [
       "tomita-takesaki"
@@ -116,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Construct modular data for a faithful state in infinite dimension."
+  "open_next_step": "Combine this with CanonicalTomita, so that J M J = M' assumes only a cyclic separating unit vector."
 }

@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. The one-field reconstruction theorem is stated with these definitions; the axiom behind it covers families of fields."
+    "audit_notes": "Standard axioms only. The one-field reconstruction theorem is stated with these definitions; it follows from the proved theorem for families of fields."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "In imaginary time, the correlation between two groups of points falls off like exp(-Delta t) as the groups move apart. Delta is the energy gap above the vacuum.",
-    "paper_vs_kernel_trap": "`OSAxioms` and `HasReconstructedTheory` are definitions. That the first leads to the second rests on an axiom in the module Reconstruction.",
+    "paper_vs_kernel_trap": "`OSAxioms` and `HasReconstructedTheory` are definitions. That the first, with a gap and a connected two-point function, leads to the second is proved in `Reconstruction/OneField`.",
     "key_equation_ascii": "|S(Theta f x T_t g) - S(f) S(g)| <= C exp(-Delta t), t >= 0",
     "glossary_anchors": [
       "aqft-wightman"
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove the reconstruction for the free scalar field, whose Schwinger functions satisfy `OSAxioms` (FreeSchwingerOSAxioms)."
+  "open_next_step": "Show that the theory reconstructed from the free Schwinger functions is the free Wightman field of the library."
 }

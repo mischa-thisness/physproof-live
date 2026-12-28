@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "08078a864bd1d8c4601de8c47a0eaf58716cd59d25c5e018ac3203b82687fe32",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "216fb3e814dadc7a672481d7ecc1b8eb571a60801d182d023d0b4cc4eb3d9684"
+    "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A symmetry of the discrete Lagrangian keeps the discrete momentum constant along solutions.",
-    "formal_envelope": "Any real inner product space Q, and trapezoidal Lagrangians with a step h other than 0.",
+    "formal_envelope": "Any real inner product space Q. The translation and rotation examples use trapezoidal Lagrangians with a step h other than 0 and a potential that is differentiable everywhere, also at the origin.",
     "proof_engine": "Differentiates the invariance at s = 0; the inner terms cancel step by step."
   },
   "epistemic_audit": {

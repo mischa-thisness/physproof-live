@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -17,7 +18,7 @@ async function loadLrat() {
   return { e, ptr, cap, mem, bytes };
 }
 
-test('PP-0260 stage0_lrat.wasm: live Split-K Q4.11 0-ULP determinism vs FP32/BF16 drift & sign flips', async () => {
+test('PP-0260 stage0_lrat.wasm: live Split-K Q4.11 0-ULP determinism vs FP32/BF16 drift & a BF16 flip', async () => {
   const { e, mem, bytes } = await loadLrat();
   assert.ok(bytes.length < 16 * 1024, `stage0_lrat.wasm (${bytes.length} B) must stay < 16 KiB`);
   for (const sym of [
@@ -62,9 +63,9 @@ test('PP-0260 stage0_lrat.wasm: live Split-K Q4.11 0-ULP determinism vs FP32/BF1
     assert.ok(r.f32Ulp > 0, `FP32 split-K=${k} must exhibit non-zero ULP drift`);
     assert.ok(r.bf16Ulp > 0, `BF16 split-K=${k} must exhibit non-zero ULP drift`);
   }
-  // K=2 and K=4 induce genuine FP32 + BF16 boundary sign flips
-  assert.equal(readProbe(2).flags & 3, 3);
-  assert.equal(readProbe(4).flags & 3, 3);
+  // On the same numbers as the integer sum, K=2 and K=4 lose the margin in BF16. FP32 drifts but keeps the sign.
+  assert.equal(readProbe(2).flags & 3, 2);
+  assert.equal(readProbe(4).flags & 3, 2);
   assert.ok(mem().byteLength >= 16384);
 });
 
@@ -208,9 +209,9 @@ test('PP-0260 manifests, cold-boot budget, and CSP/DOM hygiene', () => {
   const appJsBytes = fs.statSync(path.join(ROOT, 'public', 'app.js')).size;
   assert.ok(appJsBytes <= 132000, `public/app.js (${appJsBytes} B) exceeded 132,000 B cold-boot ratchet`);
   const publicWasms = fs.readdirSync(path.join(ROOT, 'public')).filter((f) => f.endsWith('.wasm') && f !== 'core64.wasm'); // core64.wasm is a circuit compiled from Verilog, not a Rust core
-  // Every row of RESULT_PAGES in lab.js has exactly one core of its own, loaded with its tab. The 14 shared cores are counted without them.
+  // Every row of RESULT_PAGES in lab.js without `core: false` has exactly one core of its own, loaded with its tab. The 14 shared cores are counted without them.
   const pageRows = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8').match(/const RESULT_PAGES = [\s\S]*?\n\]\);/)[0];
-  const pageWasms = [...pageRows.matchAll(/\bkey: '(\w+)'/g)].map(([, key]) => `lab_${key}.wasm`).sort();
+  const pageWasms = [...pageRows.matchAll(/\bkey: '(\w+)'(?!, core: false)/g)].map(([, key]) => `lab_${key}.wasm`).sort();
   assert.deepEqual(publicWasms.filter((f) => f.startsWith('lab_')).sort(), pageWasms, 'one lab_<key>.wasm for each page, and no other');
   const sharedWasms = publicWasms.filter((f) => !pageWasms.includes(f));
   assert.equal(sharedWasms.length, 13, `Expected 13 shared Rust cores in public/*.wasm (+ edge.wasm = 14 total), got ${sharedWasms.length}`);
@@ -333,6 +334,21 @@ test('PP-0260 CI-1: scripts/deploy_check.mjs passes on healthy parity mirror and
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const rev = pkg.version;
 
+  // The four manifests of one sync: the same commit everywhere, and the hashes of the served files in the certificate
+  const servedFile = (name) => fs.readFileSync(path.join(ROOT, 'public', 'data', name));
+  const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+  const commit = JSON.parse(servedFile('chronicle.json')).head.physproof_sha;
+  const metaText = JSON.stringify({ head_sha: commit, stats: { project_modules: 1833, total_modules: 1874 }, trust_surface: { physproof: { forbidden_total: 0 } } });
+  const certificateText = JSON.stringify({
+    _type: 'https://in-toto.io/Statement/v1',
+    predicateType: 'https://slsa.dev/provenance/v1',
+    subject: [{ name: 'physproof.thisness.us:meta.json', digest: { sha256: sha256(metaText) } }],
+    predicate: {
+      buildDefinition: { externalParameters: { physproof_sha: commit } },
+      epistemic: { schema: 'physproof-epistemic-manifest/v1', closures: { proofs_json_sha256: sha256(servedFile('proofs.json')) } },
+    },
+  });
+
   const makeMockFetch = (overrides = {}) => async (urlStr) => {
     const u = new URL(urlStr);
     const p = u.pathname;
@@ -359,10 +375,10 @@ test('PP-0260 CI-1: scripts/deploy_check.mjs passes on healthy parity mirror and
       });
     }
     if (p === '/meta.json') {
-      return new Response(JSON.stringify({ stats: { project_modules: 1833, total_modules: 1874 }, trust_surface: { physproof: { forbidden_total: 0 } } }), { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
+      return new Response(metaText, { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
     }
     if (p === '/epistemic-manifest.json') {
-      return new Response(JSON.stringify({ _type: 'https://in-toto.io/Statement/v1', predicateType: 'https://slsa.dev/provenance/v1', subject: [], predicate: {} }), { status: 200, headers: hdr('application/json') });
+      return new Response(certificateText, { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
     }
     if (p === '/proofs.json' || p === '/soc.json' || p === '/chronicle.json' || p === '/splitk-empirical.json') {
       return new Response(fs.readFileSync(path.join(ROOT, 'public', 'data', p.slice(1))), { status: 200, headers: hdr('application/json', { 'X-Corpus-Source': 'r2' }) });
@@ -406,4 +422,18 @@ test('PP-0260 CI-1: scripts/deploy_check.mjs passes on healthy parity mirror and
   });
   assert.equal(badSloc.ok, false);
   assert.equal(badSloc.checks.find((c) => c.name === 'manifest_metal_status')?.ok, false);
+
+  // Negative 3: manifests of different syncs, a certificate without content, and a meta.json without the count of escape hatches
+  const failedWith = async (overrides) => {
+    const report = await runDeployVerify({ baseUrl: 'https://mock.physproof.test', fetchImpl: makeMockFetch(overrides) });
+    return report.checks.filter((c) => !c.ok).map((c) => c.name);
+  };
+  const json = (doc, source = 'r2') => () => new Response(typeof doc === 'string' ? doc : JSON.stringify(doc), { status: 200, headers: { 'X-Corpus-Source': source } });
+  assert.deepEqual(await failedWith({ '/meta.json': json({ ...JSON.parse(metaText), head_sha: 'b'.repeat(40) }) }), ['manifest_parity']);
+  assert.deepEqual(await failedWith({ '/meta.json': json({ ...JSON.parse(metaText), stats: { project_modules: 1832 } }) }), ['manifest_parity']);
+  assert.deepEqual(await failedWith({ '/meta.json': json(metaText, 'assets') }), ['manifest_parity']);
+  assert.deepEqual(await failedWith({ '/proofs.json': json({ ...JSON.parse(servedFile('proofs.json')), engine: 'x' }) }), ['manifest_parity']);
+  assert.deepEqual(await failedWith({ '/chronicle.json': json({ milestones: [{}], head: { physproof_sha: 'b'.repeat(40) } }) }), ['manifest_parity']);
+  assert.deepEqual(await failedWith({ '/epistemic-manifest.json': json({ generated_at: 'now' }) }), ['manifest_epistemic', 'manifest_parity']);
+  assert.deepEqual(await failedWith({ '/meta.json': json({ ...JSON.parse(metaText), trust_surface: {} }) }), ['manifest_meta', 'manifest_parity']);
 });

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CorrelationNeighbours",
+  "fingerprints": {
+    "decl_sig_sha256": "583aacd1eeeb79be44f0a4c311c3e2305b38111adb2e461853f7e2e21fce80fb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Which places are neighbours can be read from correlations alone, if correlation falls with every step.",
+    "formal_envelope": "Connected networks and three conditions on the correlation.",
+    "proof_engine": "Compares a pair with every possible third site."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.adj_iff_isCorrelationNeighbour_of_dist"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Toussaint1980",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Toussaint1980",
+        "ref": "The relative neighbourhood graph of a finite planar set",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CorrelationNeighbours",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "States when the neighbourhood graph gives back the original network.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Connected networks and three conditions on the correlation.",
+      "where_idealization_breaks": [
+        "That a physical state meets the three conditions is not shown."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The network is there from the start. It is recovered, not created.",
+    "key_equation_ascii": "linked <-> no third site closer to both",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Correlation falls with each step",
+      "formal_binder": "(hstep : ∀ u w v, G.Adj u w → w ≠ v → G.dist u v = G.dist w v + 1 → c u v < c w v)",
+      "what_breaks_if_dropped": "Distant sites could look like neighbours.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.adj_iff_isCorrelationNeighbour",
+    "informal_claim": "Under three conditions on the correlation, two sites are linked iff no third site has a stronger correlation with each of them.",
+    "key_tactic_idioms": [
+      "rw",
+      "omega",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Say which structure was there before you recovered it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Test the conditions on ground states of real models."
+}

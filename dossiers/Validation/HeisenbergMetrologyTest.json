@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.HeisenbergMetrologyTest",
   "fingerprints": {
-    "decl_sig_sha256": "19813a68ea9cd6b064d5a7ab50eea4deef3d24a86f2f0b4a4b7d139c04e879f2",
+    "decl_sig_sha256": "380528e71db46dfe9f584c59871762900f20df4da8037d523e5b33d8f6311897",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "318d157002b1baf2c1afc7b73ea5986dfd030da8a8abf4df52da5202dae361ed"
+    "empirical_links_sha256": "9d6ecd1323a7f5a56555691d376d4e8f57ec973c6ca654e025314d3509aeb4ba"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -61,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

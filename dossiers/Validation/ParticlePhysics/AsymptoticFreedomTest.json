@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest",
   "fingerprints": {
-    "decl_sig_sha256": "373e0e20c51e9359c2cf52cd720b3fca947fbdd7fedf7ee8909f43c584e01838",
+    "decl_sig_sha256": "4787c95335cd1d1e6fd96f4cbfb88b4dc5cb229cfc8ba3de4564f065bc60bac0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2444e7b903cc1847d2b729bec90dbb91e615134409e98552c7f2187e815c7a04"
   },
@@ -61,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "c23cf0e28c750b2d2c17e2fc01f39a0e5ff04d9a5327aa7916df178d0bcc6b96",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The logarithm of the number of full three-layer orders is n^2/4 + 3n/2 plus smaller terms.",
+    "formal_envelope": "Labelled points, full three-layer orders.",
+    "proof_engine": "Compares with sharp bounds from both sides."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "KleitmanRothschild1975",
+      "KleitmanRothschild1970",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KleitmanRothschild1975",
+        "ref": "Asymptotic enumeration of partial orders on a finite set",
+        "role": "The count of partial orders"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ThreeLayerOrdersEntropy",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The two leading terms for this class of orders.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Labelled points, full three-layer orders.",
+      "where_idealization_breaks": [
+        "That almost all orders have three layers isn't proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Entropy counts possibilities. For orders in three layers the theorem gives this number up to small terms.",
+    "paper_vs_kernel_trap": "The term 3n/2 belongs to three-layer orders, not to all orders.",
+    "key_equation_ascii": "log2 N = n^2/4 + 3n/2 + o(n)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Three-layer orders only",
+      "formal_binder": "threeLayerCount n",
+      "what_breaks_if_dropped": "For all partial orders this file gives only a lower bound.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ThreeLayer.threeLayer_entropy_linear_term",
+    "informal_claim": "The logarithm of the number of full three-layer orders minus n^2/4, divided by n, tends to 3/2.",
+    "key_tactic_idioms": [
+      "rw",
+      "omega",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "State for which class of objects an asymptotic formula holds.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that almost all orders have three layers."
+}

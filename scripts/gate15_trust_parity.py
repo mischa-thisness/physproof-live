@@ -12,6 +12,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+GAUSSIAN_FIELD_ROOTS = frozenset({"GaussianField", "GeneralResults", "HeatKernel", "Lattice", "Nuclear", "SchwartzNuclear", "SmoothCircle"})
+
 # Constitutional Tier-A minimum safety floors (cannot be weakened even by editing TRUST.md).
 CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
     "physproof": {
@@ -35,7 +37,7 @@ CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
     "live": {
         "forbidden_escape_hatches": ("==", 0),
         "verified_closures": (">=", 85),
-        "wasm_cores": ("==", 14),
+        "wasm_cores": ("==", 20),
         "allowlisted_source_repos": ("==", 17),
         "mcp_tools": ("==", 23),
         "mcp_resources": ("==", 20),
@@ -154,6 +156,17 @@ def verify_trust_contracts_dict(trust_contracts: dict[str, Any], proofs_doc: dic
         if cp.get("zero_axioms") is not True or cp.get("wasm_profile") != "mobile_instant":
             errs.append(f"[Gate 15] {cp.get('key')} missing zero_axioms=true or wasm_profile='mobile_instant'")
     return errs
+
+
+def with_limits_on_disk(trust_contracts: dict[str, Any], roots: dict[str, Path | None]) -> dict[str, Any]:
+    """The contracts of meta.json, but with the limits that the TRUST.md files on this disk have now."""
+    from extract_physproof import parse_trust_contract
+
+    repos = dict(trust_contracts.get("repos") or {})
+    for name, root in roots.items():
+        if name in repos and root and (root / "TRUST.md").is_file():
+            repos[name] = {**repos[name], "ratchets": parse_trust_contract(root / "TRUST.md")["ratchets"]}
+    return {**trust_contracts, "repos": repos}
 
 
 def verify_dag_and_disjoint(entries: list[dict[str, Any]]) -> list[str]:
@@ -314,6 +327,10 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
             return ("physproof", f"{prefix}/{rel}")
         if rel.startswith("EllipticPdes/"):
             return ("physproof", f"vendor/elliptic-pde/{rel}")
+        if rel.startswith("OSReconstruction/"):
+            return ("physproof", f"vendor/os-reconstruction/{rel}")
+        if rel.split("/")[0] in GAUSSIAN_FIELD_ROOTS:
+            return ("physproof", f"vendor/gaussian-field/{rel}")
         return (explicit_repo or "physproof", rel)
 
     slash = p.replace(".", "/") + ".lean"
@@ -357,6 +374,10 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
         return ("physproof", f"{prefix}/{slash}")
     if p.startswith("EllipticPdes."):
         return ("physproof", f"vendor/elliptic-pde/{slash}")
+    if p.startswith("OSReconstruction."):
+        return ("physproof", f"vendor/os-reconstruction/{slash}")
+    if p.split(".")[0] in GAUSSIAN_FIELD_ROOTS:
+        return ("physproof", f"vendor/gaussian-field/{slash}")
     if p.startswith("QuantumInfo."):
         return ("physproof", f"PhysProof/{slash}")
     return (explicit_repo or "physproof", slash)
@@ -407,6 +428,8 @@ def verify_target_existence(
                             mod_dot = mod_dot[len("vendor.openai-pi-exponent."):]
                         elif mod_dot.startswith("vendor.elliptic-pde."):
                             mod_dot = mod_dot[len("vendor.elliptic-pde."):]
+                        elif mod_dot.startswith(("vendor.os-reconstruction.", "vendor.gaussian-field.")):
+                            mod_dot = mod_dot.split(".", 2)[2]
                         if mod_dot not in corpus_modules and rel != "PhysProof.lean" and f"{rid}:{rel}" not in lock_targets:
                             errs.append(f"[Gate 15] Glossary {eid}.{field_name} module `{mod_dot}` not in PPL3 corpus")
     return errs
@@ -517,13 +540,15 @@ def run_gate15(
     # 1. Tier-A ratchets + proofs.json 85-closure invariants
     errors.extend(verify_trust_contracts_dict(meta_doc.get("trust_contracts") or {}, proofs_doc))
 
-    # 2. Local TRUST.md SHA-256 parity check when sibling repos exist
+    # 2. The limits in the TRUST.md files on this disk, in case meta.json was not written again after a change
     sibling_roots: dict[str, Path | None] = {
         "physproof": physproof_dir if (physproof_dir and physproof_dir.is_dir()) else None,
         "system": system_dir if (system_dir and system_dir.is_dir()) else None,
         "live": repo_root,
         "forge": (repo_root.parent / "physproof-forge") if (repo_root.parent / "physproof-forge").is_dir() else None,
     }
+    current = with_limits_on_disk(meta_doc.get("trust_contracts") or {}, sibling_roots)
+    errors.extend(e for e in verify_trust_contracts_dict(current, proofs_doc) if e not in errors)
 
     # 3. Glossary DAG acyclicity + disjoint sources/docs + 100% chip target existence
     g_src_p = repo_root / "public" / "glossary_data.js"

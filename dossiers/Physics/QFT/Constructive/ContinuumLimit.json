@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
   "fingerprints": {
-    "decl_sig_sha256": "9281a006d89a6422739bee84f73555b8b983fba97b084f7d38e0369cf08899b2",
+    "decl_sig_sha256": "da0523e975fb265d968ecf0cee7fb6a5998729edb3ac80e2ae52aee8763808a2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines the running coupling of the strong force, which fades at short distance. Its headline theorem says only that a positive number exists.",
+    "plain_thesis": "Defines the running coupling of the strong force, which fades at short distance. Its mass-gap definition says only that a number is positive.",
     "formal_envelope": "Defines RGFlow, oneLoopRGFlow, SchwingerFamily and ContinuumMassGap.",
     "proof_engine": "Positivity of real numbers and logarithms."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "toy_model",
+    "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Scope is explicitly toy_model in HeadlineScopeLedger."
+    "audit_notes": "No sorry and no project axiom. A theorem on the Yang-Mills continuum limit was removed, because its gauge group played no part."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Look closer at a quark and its colour charge seems to weaken. That is asymptotic freedom, and it is why the coupling must be turned down as the lattice gets finer. The file defines that formula, `oneLoopRGFlow`, and does not yet attach it to a lattice.",
-    "paper_vs_kernel_trap": "`yang_mills_continuum_limit_unconditional` only asks for some positive number; the gauge group plays no part.",
+    "paper_vs_kernel_trap": "`continuumMassGap_iff_pos` says it openly: `ContinuumMassGap` holds for a number exactly if the number is positive. No gauge theory enters.",
     "key_equation_ascii": "g(a) = 1 / sqrt(2 * beta_0 * ln(1/a))  for 0 < a < 1",
     "glossary_anchors": [
       "headline-scope-ledger"
@@ -104,13 +104,13 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
-    "informal_claim": "Defines the running coupling of the strong force, which fades at short distance. Its headline theorem says only that a positive number exists.",
+    "headline_decl": "PhysProof.Constructive.continuumMassGap_iff_pos",
+    "informal_claim": "A number satisfies the definition of a continuum mass gap in this file exactly if it is positive.",
     "key_tactic_idioms": [
       "positivity",
       "nhdsWithin"
     ],
-    "anti_goodhart_lesson": "An argument that is never used proves nothing about itself.",
+    "anti_goodhart_lesson": "Test a definition: find out which numbers satisfy it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

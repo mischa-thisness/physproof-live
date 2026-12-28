@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "Grover1997",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Sec. 1",
-        "role": "Quantum amplitude interference as discrete information processing"
+        "bib_key": "Grover1997",
+        "ref": "Quantum Mechanics Helps in Searching for a Needle in a Haystack",
+        "role": "Quantum search algorithm, here run for two steps on eight basis states"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

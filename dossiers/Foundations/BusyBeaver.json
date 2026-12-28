@@ -81,8 +81,8 @@
     "tier": "B3",
     "status": "verified",
     "target_layer": "silicon",
-    "target_symbol": "PhysProofSoC.LandauerTile",
-    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "target_symbol": "PhysProofSoC.RefinementProof",
+    "rationale": "The Lean model of the processor core carries out one instruction exactly as specified (rtl_umode_inst_refines_stepStage3). Recorded for block physproof_rv64_fsm in SiliconScopeLedger / soc.json.",
     "lean_sketch": null
   },
   "pedagogy": {
@@ -130,7 +130,7 @@
   "explorer_hooks": {
     "wasm_proof_keys": [],
     "lab_cockpit": "silicon",
-    "soc_block": "landauer_tile",
+    "soc_block": "physproof_rv64_fsm",
     "os_rom": null,
     "featured_decls": [
       {

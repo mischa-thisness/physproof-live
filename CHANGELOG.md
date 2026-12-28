@@ -5,6 +5,280 @@ All notable changes to `physproof-live` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.19.108] - 2026-12-27
+
+### Changed
+- **Page Data (`public/data/`):** they name the PhysProof commit that corrects the count of open proofs in the roadmaps: 31, as on this site since 0.19.106. No proof, axiom or page changes.
+
+## [0.19.107] - 2026-12-27
+
+### Added
+- **Black Holes That Take In Whole Bits (`public/lab_bits.{js,css}`, `scripts/whole_bit_inspirals.py`, `tests/lab_bits.test.mjs`):** the lab page `#lab/bits`, labelled "old idea, tested by us, in trouble". If the entropy of a horizon is a whole number of bits (Bekenstein 1974, Mukhanov 1986), its absorption lines equal an echo of strength `exp(−πΓ/Δ)`. For GW250114 that is 60% after 90 ms, against a limit of 5.9% from a preprint. It stays open, because a freshly merged black hole may wash the echo out. The echo calculation is our own, nobody outside the project has checked it, and no Lean proof covers it. No WebAssembly program of its own: still 16.
+- **Journal Links to Two Lab Pages (`scripts/chronicle_build.py`):** `bits` and `regime`; the second was missing.
+- **Journal Entry (`chronicle/milestones.json`):** the old idea that a black hole stores whole bits, and why one loud merger puts its simplest version in trouble.
+
+## [0.19.106] - 2026-12-27
+
+### Fixed
+- **Error of the First Flux Measurement (`dossiers/`, `public/data/lab-omnibus.json`):** the 1961 measurement by Deaver and Fairbank has an error of 20 % and not 1.5 %, as page 45 of the paper says. Its comparison band is now 1.66 to 2.48 fWb. The conclusion stays: one step of h/(2e) fits, and a step of h/e doesn't.
+- **Builds Beside TELEMETRY // EDGE (`public/live_panel.css`):** the cards of the running builds also show when only the visits are open. They were hidden there. In a low window they leave room for the entries below, and scroll.
+- **Count of Open Proofs (`scripts/extract_physproof.py`, `public/lean_viewer.js`):** it is 31 and not 32. The name of a Lean option, `warn.sorry` in `StatementCoupling.lean`, had been taken for an open proof. The page data and the source viewer now use the same pattern, and a test checks both.
+- **Labels on `#lab/regime` (`public/lab_regime.js`):** the charts are drawn in real pixels, so their text keeps its size on a phone and no value is cut off. The browser test checks every label, also with the sliders at both ends.
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** our wrong error margin for the 1961 measurement, and why the conclusion stays.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build with the corrected number. Headlines, axioms and open proofs stay as they were.
+
+## [0.19.105] - 2026-12-27
+
+### Added
+- **Pages for Four New Modules (`dossiers/`, `plain/`):** `QuadraticQCALIV` (`PP-0420`), `FiniteRecurrenceVersusShift`, `StatementCoupling` and `StatementCouplingControls`; the last three have no headline. Each page says what its file assumes and what it does not show: no statement about light or space, none about real clocks, and a checker that finds only some unused assumptions.
+- **Five More Sources (`public/data/citation-lock.json`):** Bocchieri and Loinger 1957, Jacob and Piran 2008, Vasileiou and others 2013, D'Ariano and Perinotti 2014, LHAASO 2024, checked with Crossref and arXiv.
+- **Two Journal Entries (`chronicle/milestones.json`):** the two formulas for motion on a grid, and the checker for unused assumptions.
+- **Interactive `#lab/regime` Finite vs. Infinite & 3D BCC `[1,1,1]` Photon-Pair Delay Lab (`crates/physproof-regime/`, `public/lab_regime.{js,css,wasm}`, `tests/lab_regime.test.mjs`):** Lazy-loaded (`+0 B` cold boot, `wasm_cores: 15 -> 16`) `#![no_std]` Rust Wasm explorer comparing finite phase-torus Dirichlet recurrence against `c₀₀(ℤ)` bilateral shift escape, and plotting exact `[1,1,1]` diagonal group velocities and Planck-2018 GRB 221009A delays (assuming grid scale `= E_Pl`) for the Bisio-D'Ariano-Perinotti (2016 Eq. 43) composite-photon pair (`2 ω_Weyl(k/2)`, `E_QG,1 = 3√3 E_Pl`, `1.58×` LHAASO along `[1,1,1]`, vanishing on coordinate planes with `~73%` of sky directions passing) versus our comparison `cos kx cos ky cos kz` formula (`E_QG,2 = 3 E_Pl`) against LHAASO 2024 and Vasileiou et al. (2013, `arXiv:1305.3463`).
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of the next Lean update. 347 headlines, 308 of them at the root; 17 axioms and 31 open proofs, as before.
+- **One More File May Define a Command, and Is Protected (`scripts/check_lean_hygiene.py`):** `StatementCoupling.lean` in PhysProof, a checker for assumptions that a proof never uses, is on the list of files that may define commands and on the list of protected files. Mischa agreed to this exception. The other entries and all rules are unchanged.
+- **Names That Promised Too Much (`public/data/lab-chain.json`, `scripts/build_chain_line.mjs`, two pages in `dossiers/`):** the link from quantum states to probabilities names only one theorem that sounds like a derivation of the Born rule. The other one is now called `exists_normSq_le_mul_solomonoffPrior_of_born_rule`, and `born_rule_preserved` is `integral_norm_sq_eq_one_of_hasDerivAt_zero`. No statement and no status changes.
+
+### Fixed
+- **Module Count on the Telemetry Pages (`public/app.js`):** it comes from `meta.json` like the file size beside it. The page counted its loaded entries before, so the browser test took the number for one typed into the code; an equal number in another test file had hidden that until now.
+
+## [0.19.104] - 2026-12-27
+
+### Changed
+- **Chart of TELEMETRY // EDGE in LIVE (`public/live_visits.js`, `public/live_stories.js`):** one row, as high as those of the other feeds: visits of the last 24 hours per hour, and how many came from outside and from us. The counts per kind and what the visitors read open with the three dots.
+- **Entries Without Empty Space (`public/live_stories.js`, `public/live_panel.css`):** beside other feeds and on a phone, time, kind and text follow each other in one flow, as in TELEMETRY // EDGE. A journal entry starts with its title, not with its short name.
+
+### Fixed
+- **New Builds on an Open Page (`public/live_ui.js`):** each build that starts appears by itself, in whatever room, also while another one is selected or the tab is out of sight. Only the selected build and the first ones were followed; the rest needed a reload.
+- **News After a Failed Request (`public/live_search.js`):** a filter chosen while the feed already asks again counts, and the feed asks once more if that request fails.
+- **Short Builds in LIVE (`public/live_stories.js`):** the entry that sums up a day's short builds names its number of files in the text. It stood alone in the middle of the line.
+- **First Rollover (`public/app.js`, `public/tooltips.js`, `tests/rollover_early.test.mjs`):** whatever the pointer rests on gets its text once the page has loaded. The first one stayed away if the pointer was there earlier, or moved on while the texts loaded.
+
+## [0.19.103] - 2026-12-27
+
+### Added
+- **Pages for Three New Modules (`dossiers/`, `plain/`):** `PurificationHaagDuality` (`PP-0416`), `OppenheimDecoherenceTradeoff` (`PP-0417`) and `GeontropicInterferometry`, which has no headline. Each page says what its result assumes and what it does not cover: finite matrices only, no gravity in the noise bound, and an instrument that is too coarse to decide anything.
+- **Four More Sources (`public/data/citation-lock.json`):** the papers behind the three modules, checked with Crossref and arXiv.
+- **Journal Entry (`chronicle/milestones.json`):** what the three proofs say, and that the instrument decides nothing.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof wave 2B. 346 headlines, 307 of them at the root; 17 axioms and 31 open proofs, as before.
+
+### Fixed
+- **Sources on Five Awareness Pages (`dossiers/Foundations/Awareness/`):** `AlphabetRelativity`, `Core`, `Empirical`, `Independence` and `Separation` cite the right section or paper.
+
+## [0.19.102] - 2026-12-27
+
+### Added
+- **A Rollover for Every Link of the Chain (`public/index.html`, `scripts/build_chain_line.mjs`):** each of the 14 links in INFORMATION TO GRAVITY names its claim, its status and what it rests on, and a click opens that link in `#lab/chain`. The line is written from `lab-chain.json`; a link whose status changes needs a new text before the script goes on.
+
+### Changed
+- **Panels Up to the Top Bar (`public/index.html`, `public/app.css`):** the module page, LIVE and the kernel panel use the whole height. Figures, filters and the list share the width beside them.
+- **Filters for Each Feed (`public/live_ui.js`, `public/live_rows.js`, `public/live_panel.css`):** no filter or search is shared any more. Every feed has its title, its chart, its own filters and search, and its rows, and these stand at the same height in all open feeds. TELEMETRY // EDGE is as wide as the PhysProof feed, and the text of a row no longer leaves an empty column.
+- **Builds at Work (`public/live_machines.js`):** one card for each running build, on Colab or on our own computers and from every room, with its place, counts, cost and four charts over the whole run: modules per hour, processor, memory, disk and network. A build that ended is one line.
+- **Three Dots Instead of MORE, LESS and SHOW (`public/live_rows.js`):** an arrow beside them turns when the entry is open.
+- **Layout Tests of LIVE (`tests/live_rooms_layout.test.mjs`, `tests/live_builds_layout.test.mjs`, `tests/helpers/live_panel.mjs`):** the 33 tests are in two files, and each file uses one browser instead of one per test. On a slow GitHub machine the single file ran into the limit of 180 seconds, which stays as it is.
+- **Kinds of Entries (`public/live_panel.css`):** each kind in LIVE is a chip with a colour and a shape of its own.
+- **`#telemetry` Has Two Pages (`public/telemetry_ui.js`):** cloud compute and web. COMBINED is gone.
+- **Top Bar and Footer (`public/index.html`, `public/app.css`):** the name is larger and centred, and the commit number stands in the footer.
+
+### Fixed
+- **Module Page Without Its Styles (`public/dossier_ui.js`):** the page of a module still in flight loads its style sheet.
+
+## [0.19.101] - 2026-12-27
+
+### Fixed
+- **One Page Claimed Too Much Again (`dossiers/Targets/MassGapFromOS.json`):** its main theorem is about a theory whose correlations all vanish, so the page is marked as a toy and no longer as a first in Lean 4. The note on the paper of 1973 names the repair in part II (1975). Merging two rounds of corrections had brought back the older texts.
+- **A Test That Depended on the Machine's Speed (`tests/burst_l04_index.test.mjs`):** the page writes down the button's messages itself, so a slow machine no longer misses one.
+
+### Changed
+- **Page Data (`public/data/`):** made again for the latest PhysProof commit, which adds newer status snapshots in `roadmaps/` and rules for the agents. No theorem changes.
+- **Rules for the Agents (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`):** Mischa's standing permission for Claude and Gemini to publish, with what they still ask first. `CLAUDE.md` (by Gemini) points to `AGENTS.md`.
+
+## [0.19.100] - 2026-12-27
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `dc45eee5`. 26 headlines are graded lower and none higher: 133 are `whole` now, 22 fewer. The numbers of headlines, axioms and open proofs stay the same.
+- **Page Texts After Three Audits (`dossiers/`):** 547 pages say more exactly what their theorem proves, which paper it comes from and which measurement it is compared with. 25 pages no longer call a result the first in Lean 4. "Whole" is no longer claimed for theorems that cover a part or a special case of their source.
+- **Other Texts (`public/`):** the glossary, guided tours, control page, Yang–Mills and magic labs and the explanations on trust follow the corrected theorems.
+- **Citations (`public/data/citation-lock.json`):** 685 entries, 637 of them checked against the publisher's record.
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the corrections, with examples of what was wrong.
+
+## [0.19.99] - 2026-12-27
+
+### Added
+- **Withdrawn Is Not Proved (`scripts/metadata_v2.py`, `scripts/extract_physproof.py`):** the scores of the pages no longer rise when an axiom is withdrawn or replaced by something narrower. The 24 axioms that left the library this way are listed by name.
+- **Explanation of a New Check (`public/trust_explainers.js`, `public/glossary_data.js`):** `opaquePropField` reports structures and classes whose fields mention a placeholder without content, and the text says what it doesn't see. The library now has 10 checks of its own, and 11 run on every declaration.
+- **Three Research Documents in the Archive (`public/docs_data.js`):** the dossier, the council decision and the plan on unification.
+- **Journal Entry (`chronicle/milestones.json`):** the empty statements that are deleted or repaired, and what the new check doesn't see.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `bbed1fae`; the commits after it change the measured total and texts only. 17 axioms and 31 open proofs, as before.
+
+### Fixed
+- **Pages That Named Deleted Theorems (`dossiers/`, `plain/`):** `DigitalPhysicsBootstrap` and `GravEntanglementTest` lost five theorems without content. The pages now say that nothing links the facts in the first file to each other, and that the second leaves open what a positive result would say about gravity.
+- **Pages of Two Statements That Changed (`dossiers/`, `plain/`):** the last clause of the bootstrap theorem in `GrandUnification` is now an entropy bound for finite-dimensional states, without radius, area or gravity. The one in `PregeometryTarget` is Landauer's heat bound for finite classical systems whose heat bath starts in equilibrium.
+
+## [0.19.98] - 2026-12-27
+
+### Added
+- **Pages for 40 New Modules (`dossiers/`, `public/data/`):** the 22 results `PP-0394` to `PP-0415` on the way from rules about information to Einstein's equation. Each page says what its result assumes and what it does not cover.
+- **Journal Entry (`chronicle/milestones.json`):** Einstein's equation and the heat relation on local horizons, with what is put in.
+- **One More Link on the Map (`public/data/lab-chain.json`):** why a two-level system has three independent questions and not seven (L25), under assumptions that are listed.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `93c809c9`. The numbers of axioms and open proofs don't change.
+- **From Information to Gravity (`public/data/lab-chain.json`, `public/index.html`):** L06, L14 and L16 are proofs in the library now, so 5 of the 14 links on the main road count as proved. No proof on the map waits for a landing any more.
+
+## [0.19.97] - 2026-12-27
+
+### Added
+- **Pages for 160 New Modules (`dossiers/`, `public/data/`):** the 42 results `PP-0352` to `PP-0393` on causal sets, causal structure, counting of partial orders, spin foams, lattice gauge theory in two dimensions, free fields and entropy, and the modules in `GapAudit/`, which prove that 28 statements kept as open are true as written, almost all with trivial examples. Each page says what its result does not cover.
+- **Journal Entry (`chronicle/milestones.json`):** the mean layered operator of random dots and the wave equation, with the axioms that were withdrawn and the limits of the results.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `2893b01c`. 17 axioms are left of 41. Of the other 24, 23 are withdrawn and one is replaced by theorems about something narrower; none is proved. 31 open proofs are left. Nine modules score higher only because empty or badly stated statements were removed, not because of new proofs.
+- **From Information to Gravity (`public/data/lab-chain.json`):** eight theorems that the map listed as not in the library yet are in it now.
+
+### Fixed
+- **Texts That the Landing Makes Outdated (`dossiers/`, `plain/axioms.json`, `public/trust_explainers.js`):** 24 pages named renamed, removed or withdrawn statements. The text on retired axioms said that they were all proved; it now says proved, replaced or withdrawn.
+
+## [0.19.96] - 2026-12-27
+
+### Added
+- **From Information to Gravity (`public/lab_chain.js`, `public/data/lab-chain.json`):** the lab page `#lab/chain` shows 33 links on two roads from rules about information to Einstein's equation, each with its claim, theorems, hypotheses, sources and what is not shown. On the main road of 14 links, 2 are proved, 3 are compiled but not in the library yet, 4 come from papers, 4 are assumed and 1 is missing. A signal crosses only the kinds of link that the reader accepts. It is a map of what is known, not a derivation of gravity from information.
+- **Line on the Index (`public/index.html`):** it shows the 14 links with their marks and leads to the page. `tests/lab_chain.test.mjs` compares it with the data of the page.
+- **Journal Entry (`chronicle/milestones.json`):** the map and its limits.
+
+### Changed
+- **Lab Pages Without a Core (`public/lab.js`):** a row of `RESULT_PAGES` can say `core: false`. The number of Wasm cores stays exactly 15.
+
+### Fixed
+- **Version of a Journal Entry (`chronicle/milestones.json`):** the entry on dark energy named version 0.19.92, which was never released. It came with 0.19.95.
+
+## [0.19.95] - 2026-12-27
+
+### Added
+- **Dark Energy as Counting Noise (`public/lab_noise.js`, `crates/physproof-noise/`):** the lab page `#lab/noise` compares Model 1 of Ahmed, Dodelson, Greene and Sorkin (2004) with the distances of DESI DR2 and Pantheon+. The data favour a constant dark energy, ln B = -10.4. The page draws random histories next to the data and can repeat the test in the browser. It is our own test with a plan fixed beforehand, not checked outside the project. It counts against this one version, and it is a data test, not a Lean proof.
+- **Lab Pages With a Core of Their Own (`public/lab.js`):** the table `RESULT_PAGES` lists them. `tests/pp0260_neural_gate.test.mjs` wants exactly one `lab_<key>.wasm` for each row, and the 13 shared cores as before.
+- **Limit of Wasm Cores (`TRUST.md`, `scripts/gate15_trust_parity.py`):** exactly 15 instead of exactly 14, for `lab_noise.wasm`, which is now named in the list. Approved by Mischa. A core that is not in the list still fails.
+- **Analysis Scripts (`scripts/counting_noise_test.py`, `scripts/build_noise_data.py`):** the test itself, and the data for the page. `NOTICE.md` credits both data sets.
+- **Journal Entry (`chronicle/milestones.json`):** the result of the test and its limits.
+
+### Fixed
+- **Title of the Event Rate (`public/live_ui.js`):** it names the newest event of each open room. After connecting it showed dashes until a new event came, and sometimes longer on a slow computer.
+
+## [0.19.94] - 2026-12-27
+
+### Added
+- **Archive Index for Discrete Quantum-Information Continuum Strategy (`public/docs_data.js`):** indexed three new documents published in `PhysProof`: Deep Research dossier `DR-20261227-62D9` (locally finite quantum-information networks, continuum limits, light-speed dispersion, and a 21-module audit), Bicameral Executive Council charter `CNL-20261227-2F80` (9/9 unanimous pivot to gate-first mechanical coupling controls, a zero-CU 3D BCC QCA LIV guard, and zero-legacy-edit clean-room leaves), and its 4-stage execution blueprint (`148 → 151` indexed documents). Version numbers `0.19.92` and `0.19.93` are skipped because they are reserved for pending lab releases.
+
+### Changed
+- **Exhibits & Copy Parity (`public/data/exhibits.json`, `public/data/counts.json`, `public/counts_generated.js`):** regenerated exhibit line anchors against the updated `PhysProof` changelog and synced indexed document counts and asset revision (`0.19.94`, `/__edge_root_v228`). No Lean modules, Wasm binaries, axioms, or proofs changed.
+
+## [0.19.91] - 2026-12-27
+
+### Fixed
+- **Files Compiled in 24 Hours (`public/live_stories.js`):** the strip above the live feed counted only the last 50 builds. On a day with many short builds it said 934 files instead of about 16,600, and large builds of the same day were missing from the list until someone scrolled down. The page now loads builds until 24 hours are covered, at most 10 pages, and shows the number only then. If that is not enough, the number has a `≥`.
+- **List of Builds (`src/live_trace_room.ts`, `src/worker.ts`):** `/?log=builds` gives up to 200 builds for one request, as the page asks for, instead of 50. Without `limit` it still gives 50. The full record of the newest build comes with the first page only.
+- **Tests of the Live Feed (`tests/helpers/static_server.mjs`):** the test server did not know the page's request for the list of builds, so the feed was tested without one. It now answers it.
+- **Changelog of 0.19.90:** the old badge was amber, not red.
+
+## [0.19.90] - 2026-12-27
+
+### Added
+- **What the Kernel's Tag Shows, and What Isolation Covers (`public/lab_core.js`):** two rows in the list of what is proved on `#lab/core`. The kernel confirms a changed message if and only if it leaves the same remainder modulo 2^61 - 1. The two programs can't change each other's memory; the row also says what the proof does not cover.
+
+### Changed
+- **Badge on Module Pages (`public/dossier_ui.js`):** where a module only imports a file with an open proof or an axiom of the project, and Lean lists only its standard axioms for the module's theorems, the badge says `OPEN IMPORTS · STANDARD AXIOMS ONLY`. It said `TRANSITIVELY TAINTED`, in amber.
+
+### Fixed
+- **A Wrong Sentence About the Kernel's Tag (`chronicle/milestones.json`, `public/data/live-stories.json`):** the journal entry and the live feed card about the boot of the operating system said that the tag shows any change to a message. For each message, 7 or 8 other numbers get through. Both now say so and note the correction.
+- **Table Beside an Open Module Page (`public/live_intel.css`):** each heading stands over its own column again, and DESCRIPTION and STATUS no longer overlap.
+
+## [0.19.89] - 2026-12-27
+
+### Added
+- **Pages for the Proof of the PCT Theorem (`dossiers/Physics/QFT/PCT/`):** 6 new pages, one for each new module. They name the assumptions: Bose fields, full locality, and boost matrices that extend to complex rapidities.
+- **Journal Entry (`chronicle/milestones.json`):** the PCT theorem is proved, no longer assumed. The entry of 23 December on the corrected statement points to it.
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `fd6c08fb`. 41 axioms are left, two fewer than before; 33 open proofs, as before.
+- **Texts That Called the PCT Theorem an Axiom (`dossiers/Physics/QFT/`, `public/glossary_data.js`):** 6 pages and the glossary are corrected. The page of `CPTTheorem` says that one axiom is proved without its empty clause on Jost points, and that the other said almost nothing and is replaced by a real statement.
+- **Tests of the Headline Grades (`tests/wasm_and_worker.test.mjs`):** they compare every grade's count with the ledger. Before, they wanted at least one `conditional_on` headline, and none is left.
+
+### Fixed
+- **Live Feed While It Loads (`public/live_stories.js`, `tests/live_rooms_layout.test.mjs`):** the list no longer jumps down by a line. The "24 h" strip above it has its place from the start and is filled in once the builds are counted.
+
+## [0.19.88] - 2026-12-27
+
+### Added
+- **Pages for the Proof of the Reconstruction Theorem (`dossiers/Physics/QFT/Reconstruction/`):** 16 new pages, one for each new module. They say what is ours and what comes from the public project OSreconstruction, and that the mass gap is put in, not derived.
+- **Journal Entry (`chronicle/milestones.json`):** the theorem of Osterwalder and Schrader is proved for real Bose fields with a mass gap.
+- **Source Links and Vendor Folders (`public/index_toolbar.js`, `public/lean_viewer.js`, `src/source_registry.ts`):** the two new vendored libraries, `os-reconstruction` (682 files) and `gaussian-field` (35 files).
+
+### Changed
+- **Page Data (`public/data/`):** from the full build of PhysProof `8029ab17`. 43 axioms are left, one fewer than before; 33 open proofs, as before.
+- **Texts That Called the Reconstruction an Axiom (`dossiers/`):** 12 more pages are corrected. The page on the chain of steps to Yang-Mills theory and the page on grand unification lose cut-off or outdated sentences.
+
+### Fixed
+- **Live Feed on a Phone (`public/live_panel.css`, `tests/live_rooms_layout.test.mjs`):** the name of a build has a line of its own. It broke in the middle of words in a narrow column.
+- **A Build at Work Shown Once (`public/live_stories.js`, `public/live_machines.js`, `public/live_panel.css`, `public/live_ui.js`):** the list leaves out a build that has a row above it. Its result comes to the list as before. The row above names the first target and the number of others, and "More" has them all.
+
+## [0.19.87] - 2026-12-27
+
+### Changed
+- **What Is Proved About the Processor (`public/lab_core.js`, `crates/physproof-tips/src/catalog.rs`):** `#lab/core` says that interrupts are now proved for a larger circuit that contains the one on the page, that the page runs without them, that all interrupts go to machine mode, and that the version with a timer has no Verilog. It goes online together with the interrupts in `physproof-system`.
+
+### Fixed
+- **Builds With Many Targets in the Live Feed (`public/live_stories.js`):** the REF column names the first module and how many more there are. The title has all of them.
+- **Chip Drawing on a Phone (`public/soc_ui.js`):** the legend no longer covers the top of the first row of blocks.
+- **Notes in the Live Feed (`public/live_stories.js`, `scripts/live_watch.py`):** only the first sentence of a note is its title. Commits that reach a branch by merging `main` are not counted as its own. The counts of a computer's sessions come at most every 15 minutes and are no longer called a draft.
+
+## [0.19.86] - 2026-12-27
+
+### Added
+- **Modules in Plain Words (`plain/`, `scripts/build_plain.py`, `public/plain_texts.js`, `public/data/plain-*.json`):** the rollover of a module name says in everyday words what the file is about. The page of the module has the same text and its purpose in a closed line.
+- **Source Viewer (`public/lean_viewer.js`):** a map of the declarations with their dependencies inside the file, and a view with statements only.
+- **Graph (`public/graph.js`):** a table of the open gaps and the shortest path from a module to a gap.
+- **Hardware Views (`public/riscv_ui.js`, `public/soc_ui.js`):** the OS view has a timeline of the whole run, the active page table and a trap log.
+
+### Changed
+- **Redesign of Every View (`public/app.css`, `public/index.html` and the view files):** one font, four type sizes, and one height for buttons, selects and inputs. Tables and charts with axes and units replace tiles. `data-density="dense"` on `<html>` is the one switch for the density. `app.css` holds 91 KB instead of 147, because the rules of single views moved to their lazily loaded sheets.
+- **Rollovers (`crates/physproof-tips/src/catalog.rs`, `public/tooltips.js`):** each names the thing, explains it in plain words, and then gives the technical line. About 1,800 texts are new.
+- **Navigation:** three groups with number keys. `0` opens ENGINE, and STACK moved from `0` to `B`.
+- **Module Page (`public/dossier_ui.js`):** statement and Lean signature first, then the axiom closure with its hash, metrics, hypotheses, uses and used by, falsifier, sources and open points.
+- **Journal (`public/journal.js`):** one dated table with the change of each figure. The audit catches are a table with filters.
+
+### Fixed
+- **Smaller Bugs From the December Audit (`tests/burst_*.test.mjs`):** 320 fixes in the page data, the Worker, the Wasm crates and the views. Among them: a missing figure shows a dash and not a zero; only a run that was checked says so; 95th and 99th percentiles round their rank up, as the median does; the 2D graph picks the nearest module under the pointer.
+- **Sync Job (`.github/workflows/ci.yml`):** it stops when the live `history.json` can't be fetched, instead of publishing a shorter list.
+- **Worker (`src/worker.ts`):** it refuses an empty list of dossiers, unknown telemetry fields, and a changed text for a stored lab dispatch. A file that is missing at an exact commit gives 404 instead of another version.
+
+## [0.19.85] - 2026-12-27
+
+### Added
+- **Work Without a Sender Reports to the Live Feed (`scripts/live_note.py`, `scripts/live_watch.py`, `tests/live_watch.test.mjs`):** the watcher looks at the branches of the four repositories once a minute and says how many files compile and what is new, always as a draft until it is on `main`. Of a Claude session on the same computer it sends only how many files were read, edits made and commands run. It also says how many Colab machines are at work, and when they are but nothing reaches the feed. The page shows the notes on one topic as one entry.
+
+### Fixed
+- **Live Feed (`public/live_stories.js`, `src/live_trace_room.ts`, `tests/live_agent_lines.test.mjs`):** a build at work has an entry in the list, not only a card above it. What agents did stays in the list during a long build: the server looks through 50,000 lines for each page instead of 5,000, and the page asks until it has seen a whole day. Agents that work side by side keep entries of their own.
+- **Journal on Phones (`public/journal.js`, `public/frames.js`):** a link to one entry opens the folded part that the entry is in.
+
+## [0.19.84] - 2026-12-27
+
+### Added
+- **Causal Order Fixes Minkowski Space (`#lab/cone`: `public/lab_cone.js`, `public/lab_cone.css`, `public/light_cone.js`, `tests/lab_cone.test.mjs`):** a page for the theorem `isCausalIso_iff` of PhysProof. Eight events can be dragged or moved by keyboard, and a counter shows how many of the 56 causal relations change under a boost, a dilation, a shift, a rotation or a reflection (none), under the sinh map in 1+1 dimensions (none, although it is not affine), under the same map in 2+1, a Galilei boost or a reversal of time (some). The page lists the Lean statements, the steps of the proof, what is not covered, and the sources. The plain explanations are in 21 rollovers and one closed section. The picture is an illustration, which no proof covers.
+- **Journal (`chronicle/milestones.json`):** the entry on the causal order links to the page.
+
 ## [0.19.83] - 2026-12-27
 
 ### Changed
@@ -135,8 +409,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Statements That the Fact-Check Had Left Open (`dossiers/`):** 13 more statements are corrected after reading the sources. Statements whose source could not be opened are unchanged.
 - **Entries for `physproof-system` Proofs (`public/data/proofs.json`):** 15 descriptions now use the wording that `physproof-system` publishes. Three pure-kernel proofs are labelled "under 200 ms", because they were measured at 112, 132 and 151 ms, not under 70.
-
-## [Unreleased]
 
 ## [0.19.71] - 2026-12-26
 

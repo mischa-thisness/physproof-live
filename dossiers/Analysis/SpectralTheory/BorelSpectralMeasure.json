@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Ch. VIII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII",
         "role": "Borel spectral decomposition of unbounded self-adjoint generators."
       },
       "direct_formalized_source": {

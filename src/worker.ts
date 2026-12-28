@@ -89,8 +89,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.83';
-const ROOT_CACHE_PATH = '/__edge_root_v217';
+const ASSET_REV = '0.19.108';
+const ROOT_CACHE_PATH = '/__edge_root_v242';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -104,6 +104,54 @@ const TEL_BEACON_BURST_WINDOW_MS = 30_000;
 const TEL_BEACON_BURST_MAX = 24;
 const TEL_GLOBAL_WINDOW_MS = 10_000;
 const TEL_GLOBAL_NEW_SID_MAX = 60;
+
+// Anyone can post telemetry, and every field stays in the session row that the dashboard loads 500 of. So only the
+// fields that public/telemetry.js sends are kept, and long texts are cut: a row stays small whatever is posted.
+const TEL_TEXT_MAX = 256;
+const TEL_LIST_MAX = 32;
+const TEL_LIST_TEXT_MAX = 128;
+const TEL_FIELDS: Record<'text' | 'number' | 'flag' | 'list', Set<string>> = {
+  text: new Set([
+    'path', 'formFactor', 'orientation', 'colorGamut', 'pointer', 'hover', 'colorScheme', 'browser', 'browserVersion',
+    'engine', 'os', 'osVersion', 'cpuArch', 'bitness', 'deviceModel', 'ua', 'lang', 'tz', 'gpuVendor', 'gpuArch',
+    'gpuDevice', 'gpuDesc', 'glRenderer', 'glVendor', 'netType', 'navProto', 'httpMethod',
+  ]),
+  number: new Set([
+    'ts', 'vw', 'vh', 'physW', 'physH', 'outerW', 'outerH', 'screenW', 'screenH', 'availW', 'availH', 'visualVw',
+    'visualVh', 'pinchScale', 'dpr', 'hz', 'colorDepth', 'maxTouchPoints', 'cores', 'ramGB', 'gpuMaxBufMB', 'gpuInitMs',
+    'glMaxTex', 'storageQuotaGB', 'netRttMs', 'netDownlinkMbps', 'ttfbMs', 'dnsMs', 'tlsMs', 'domInteractiveMs',
+    'fullLoadMs', 'transferBytes', 'coldBootMs', 'wasmComputeMs', 'wasmBytes', 'wasmSearchUs', 'fcpMs', 'lcpMs', 'cls',
+    'inpMs', 'loafCount', 'heapMB', 'resizeCount',
+  ]),
+  flag: new Set([
+    'hdr', 'reducedMotion', 'mobile', 'webgpu', 'gpuSubgroups', 'gpuF16', 'webgl2', 'wasmSimd', 'sharedArrayBuffer',
+    'offscreenCanvas', 'webTransport', 'saveData', 'webdriver', 'webmcp',
+  ]),
+  list: new Set(['fontsLoaded', 'automationHints', 'endpoints']),
+};
+
+/** Cuts a text and blanks control characters and broken pairs, which take six bytes each in JSON. */
+function telText(value: string, max: number): string {
+  return value.slice(0, max).replace(/[\p{Cc}\p{Cs}]/gu, ' ');
+}
+
+/** The known fields of a posted telemetry message that have the right type, without `sid` and `kind`. */
+function knownTelemetryFields(posted: Record<string, unknown>): Partial<ClientTelemetryPayload> {
+  const known: Record<string, unknown> = {};
+  for (const [name, value] of Object.entries(posted)) {
+    if (typeof value === 'string' && TEL_FIELDS.text.has(name)) known[name] = telText(value, TEL_TEXT_MAX);
+    else if (typeof value === 'number' && TEL_FIELDS.number.has(name)) known[name] = value;
+    else if (typeof value === 'boolean' && TEL_FIELDS.flag.has(name)) known[name] = value;
+    else if (Array.isArray(value) && TEL_FIELDS.list.has(name)) {
+      known[name] = value
+        .filter((item): item is string => typeof item === 'string')
+        .slice(0, TEL_LIST_MAX)
+        .map((item) => telText(item, TEL_LIST_TEXT_MAX));
+    }
+  }
+  return known;
+}
+
 const telBeaconBurst = new Map<string, { winStart: number; count: number }>();
 let telGlobalWinStart = 0;
 let telGlobalNewSids = 0;
@@ -1085,6 +1133,10 @@ async function handleLogQuery(
             }
             activeWs = ws;
             ws.accept();
+            if (closed) {
+              cleanup(); // The reader left while the socket was being opened, so nothing else would close it.
+              return;
+            }
             ws.addEventListener('message', (msgEv) => {
               if (closed || typeof msgEv.data !== 'string' || msgEv.data === 'pong') return;
               try {
@@ -1505,7 +1557,7 @@ async function handleLogQuery(
     const offset = parseOptionalInt(url.searchParams.get('offset')) ?? 0;
     const [page, latest] = await Promise.all([
       stub.getBuildRunsPage({ limit, offset }),
-      stub.getBuildSnapshot(),
+      offset > 0 ? null : stub.getBuildSnapshot(), // hundreds of KB, and the first page has it
     ]);
     return readonlyJsonResponse(
       {
@@ -1606,7 +1658,7 @@ async function handleSourceQuery(
     return buildSourceJsonResponse({ ok: false, error: 'invalid_sha' }, 400, baseHeaders);
   }
   const cacheRef = buildSourceRefCandidates(repoSpec, shaParam)[0] || repoSpec.pinnedRef;
-  const cacheUrl = `${url.origin}/__edge_src_v3?repo=${encodeURIComponent(repoSpec.fullName)}&ref=${encodeURIComponent(cacheRef)}&path=${encodeURIComponent(rawPath)}`;
+  const cacheUrl = `${url.origin}/__edge_src_v3?repo=${encodeURIComponent(repoSpec.fullName)}&ref=${encodeURIComponent(cacheRef)}&sha=${encodeURIComponent(shaParam)}&path=${encodeURIComponent(rawPath)}`;
 
   return withEdgeCache(cacheUrl, request, ctx, async () => {
     const out = await fetchAllowlistedSource({
@@ -2630,16 +2682,17 @@ async function handleTelemetryIngest(
   if (!parsedRaw || typeof parsedRaw !== 'object' || Array.isArray(parsedRaw)) {
     return jsonResponse({ error: 'invalid_payload' }, 400);
   }
-  const payload = parsedRaw as ClientTelemetryPayload;
+  const posted = parsedRaw as Record<string, unknown>;
+  const payload = knownTelemetryFields(posted);
 
   const edge = extractEdgeContext(request, 'browser-js');
-  const rawSid = typeof payload.sid === 'string' ? payload.sid : '';
+  const rawSid = typeof posted.sid === 'string' ? posted.sid : '';
   const cleanSid = rawSid.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   if (rawSid && !cleanSid) {
     return jsonResponse({ error: 'invalid_sid' }, 400);
   }
   const sid = cleanSid || crypto.randomUUID();
-  const kind = (typeof payload.kind === 'string' && payload.kind ? payload.kind : 'boot').slice(0, 16);
+  const kind = (typeof posted.kind === 'string' && posted.kind ? posted.kind : 'boot').slice(0, 16) as ClientTelemetryPayload['kind'];
 
   // Per-session & per-isolate burst guard prevents unauthenticated POST floods from hammering DO SQLite
   const now = Date.now();
@@ -2723,7 +2776,7 @@ async function handleTelemetryIngest(
   const hub = env.TELEMETRY_HUB.getByName('global');
   ctx.waitUntil(
     hub
-      .record({ ...payload, sid }, edge)
+      .record({ ...payload, kind, sid }, edge)
       .then((res) => {
         if (res.should_archive) {
           return hub.syncArchiveToR2(false);
@@ -2795,8 +2848,10 @@ async function handleGitHubWebhook(
       ]);
       const dispatchToken = (env as unknown as Record<string, string | undefined>)
         .GITHUB_DISPATCH_TOKEN;
-      if (dispatchToken) {
-        await fetch('https://api.github.com/repos/mischa-thisness/physproof-live/dispatches', {
+      if (!dispatchToken) {
+        console.error(JSON.stringify({ event: 'github_dispatch_token_missing', head_sha: pushRecord.head_sha }));
+      } else {
+        const res = await fetch('https://api.github.com/repos/mischa-thisness/physproof-live/dispatches', {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${dispatchToken}`,
@@ -2806,8 +2861,13 @@ async function handleGitHubWebhook(
           },
           body: JSON.stringify({ event_type: 'physproof-updated', client_payload: pushRecord }),
         });
+        if (!res.ok) {
+          console.error(JSON.stringify({ event: 'github_dispatch_refused', status: res.status, head_sha: pushRecord.head_sha }));
+        }
       }
-    })()
+    })().catch((err) => {
+      console.error(JSON.stringify({ event: 'github_push_forward_err', error: String(err), head_sha: pushRecord.head_sha }));
+    })
   );
 
   return jsonResponse({ ok: true, queued: true, head_sha: pushRecord.head_sha }, 202);
@@ -3032,7 +3092,7 @@ async function handleSyncUpload(
     const result = await storeProofList(env, { sent, whole: target === 'proofs/manifest.json', remove });
     if (!result) return jsonResponse({ error: 'no_list_of_proofs_online' }, 409);
     ctx.waitUntil(purgeEdgeCache(url.origin, PROOF_LIST_PAGES));
-    return jsonResponse({ ok: true, file: target, bytes: sent.length, ...result });
+    return jsonResponse({ ok: true, file: target, bytes: new TextEncoder().encode(sent).byteLength, ...result });
   }
 
   if (target && /^proofs\/[a-zA-Z0-9_-]{1,64}\.ndjson\.gz$/.test(target)) {
@@ -3066,6 +3126,9 @@ async function handleSyncUpload(
     } catch (_) {
       return jsonResponse({ error: 'invalid_lean_os_json' }, 400);
     }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return jsonResponse({ error: 'invalid_lean_os_json' }, 400);
+    }
     await env.CORPUS_R2.put('riscv/lean-os.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
@@ -3095,7 +3158,7 @@ async function handleSyncUpload(
           .catch((err) => console.error(JSON.stringify({ event: 'lean_os_sync_notify_err', error: String(err) }))),
       ])
     );
-    return jsonResponse({ ok: true, file: 'riscv/lean-os.json', bytes: text.length });
+    return jsonResponse({ ok: true, file: 'riscv/lean-os.json', bytes: new TextEncoder().encode(text).byteLength });
   }
 
   if (target === 'lab/pi-manifest.json' || target === 'lab-pi.json') {
@@ -3500,6 +3563,14 @@ async function handleSyncUpload(
       return jsonResponse({ error: 'invalid_rlvr_size', bytes: buf.byteLength }, 400);
     }
     const u8 = new Uint8Array(buf);
+    // This copy replaces the released one for every reader, so it needs at least one record: a JSON object on its first line.
+    try {
+      const end = u8.indexOf(10);
+      const first: unknown = JSON.parse(new TextDecoder().decode(end < 0 ? u8 : u8.subarray(0, end)));
+      if (!first || typeof first !== 'object' || Array.isArray(first)) throw new Error('not a record');
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_rlvr_jsonl' }, 400);
+    }
     const crc = crc32HexWasm(u8);
     await env.CORPUS_R2.put('head/rlvr-dossiers.jsonl', buf, {
       httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
@@ -3651,16 +3722,21 @@ async function handleSyncUpload(
     if (!text || text.length > spec.maxBytes) {
       return jsonResponse({ error: 'json_payload_out_of_bounds', max_bytes: spec.maxBytes }, 413);
     }
+    let parsed: unknown;
     try {
-      JSON.parse(text);
+      parsed = JSON.parse(text);
     } catch (_) {
+      return jsonResponse({ error: 'invalid_json_payload' }, 400);
+    }
+    // This copy replaces the released one for every reader, so `null`, a bare value or an empty object is refused.
+    if (!parsed || typeof parsed !== 'object' || Object.keys(parsed).length === 0) {
       return jsonResponse({ error: 'invalid_json_payload' }, 400);
     }
     await env.CORPUS_R2.put(spec.r2Key, text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
     ctx.waitUntil(purgeEdgeCache(url.origin, spec.purge));
-    return jsonResponse({ ok: true, file: target, r2_key: spec.r2Key, bytes: text.length });
+    return jsonResponse({ ok: true, file: target, r2_key: spec.r2Key, bytes: new TextEncoder().encode(text).byteLength });
   }
 
   if (target === 'meta.json') {
@@ -3671,6 +3747,7 @@ async function handleSyncUpload(
     } catch (_) {
       return jsonResponse({ error: 'invalid_meta_json' }, 400);
     }
+    if (!parsed || typeof parsed !== 'object') return jsonResponse({ error: 'invalid_meta_json' }, 400);
     if ((parsed.schema !== 'ppl3' && parsed.schema !== 'ppl2') || !parsed.head_sha) {
       return jsonResponse({ error: 'invalid_meta_schema' }, 400);
     }
@@ -3880,7 +3957,10 @@ async function dispatchFetch(
     const epochNum = epochRaw ? parseInt(epochRaw, 10) : undefined;
     const tierRaw = (url.searchParams.get('trust_tier') || 'all').trim();
     const limRaw = parseInt(url.searchParams.get('limit') || '50', 10);
-    const cacheKeyUrl = `${url.origin}/engine.json${epochNum ? `?epoch=${epochNum}&tier=${encodeURIComponent(tierRaw)}&limit=${Number.isFinite(limRaw) ? limRaw : 50}` : tierRaw !== 'all' ? `?tier=${encodeURIComponent(tierRaw)}&limit=${Number.isFinite(limRaw) ? limRaw : 50}` : ''}`;
+    // Every value that changes the answer is part of the key. The plain address keeps the plain key, which uploads purge.
+    const limit = Math.max(1, Math.min(200, limRaw || 50));
+    const isPlain = !epochNum && tierRaw === 'all' && limit === 50;
+    const cacheKeyUrl = `${url.origin}/engine.json${isPlain ? '' : `?epoch=${epochNum || ''}&tier=${encodeURIComponent(tierRaw)}&limit=${limit}`}`;
     const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
     return withEdgeCache(
       cacheKeyUrl,
@@ -3892,7 +3972,7 @@ async function dispatchFetch(
           trust_tier: tierRaw,
           include_cells: true,
           include_live_room: true,
-          limit: Number.isFinite(limRaw) ? limRaw : 50,
+          limit,
         });
         return readonlyJsonResponse(data, 200, {
           'Cache-Control': bypass ? 'no-store' : 'public, max-age=60, stale-while-revalidate=600',

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Gravity.ClausiusEinsteinEquivalence",
+  "fingerprints": {
+    "decl_sig_sha256": "ba1c505674cc1d565aa1e9eef4791b5915bd9bb68333f529f0e030b575fc0b7b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Einstein's equation holds exactly when matter is conserved and heat equals temperature times entropy change on every small horizon.",
+    "formal_envelope": "A connected 4D chart; a horizon is a null geodesic with a solution of Raychaudhuri's equation, not a surface.",
+    "proof_engine": "Builds a horizon in every null direction and combines both implications."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EinsteinFromClausius.exists_localHorizon",
+      "PhysProof.EinsteinFromClausius.clausius_of_einstein_source"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ClausiusEinsteinEquivalence",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds the way back from the field equation, so the two sides say the same.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A connected 4D chart; a horizon is a null geodesic with a solution of Raychaudhuri's equation, not a surface.",
+      "where_idealization_breaks": [
+        "Entropy, temperature and the heat relation are put in. No quantum theory."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "A source defined as a metric's own Einstein tensor passes, see `clausius_of_einstein_source`. So the relation alone doesn't say which matter exists.",
+    "key_equation_ascii": "G + Lambda g = 8 pi G T <-> heat = T dS and div T = 0",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connected region",
+      "formal_binder": "(hconn : IsPreconnected U)",
+      "what_breaks_if_dropped": "On separate pieces Lambda could have different values.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EinsteinFromClausius.einstein_equation_iff_clausius_and_conservation",
+    "informal_claim": "On a connected 4D patch the field equation holds with some constant Lambda iff heat = T dS on every local horizon and the source is conserved.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Prove the converse too: it shows what the assumption is worth.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use a true surface of light rays as the horizon."
+}

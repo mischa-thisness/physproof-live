@@ -180,7 +180,7 @@ const KEY_TIPS = new Map([
     'Bare-Metal Rust Wasm Cores',
     'TIER-A RATCHET',
     'live',
-    'All heavy compute runs in zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips, stage0_lrat, metal-smt, metal-trace, noetheron) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
+    'All heavy compute runs in zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips, stage0_lrat, metal-smt, metal-trace, noetheron, lab_noise, lab_regime, lab_sixj, lab_foam, lab_sprinkle, lab_posets) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
     'Fast Rust WebAssembly engines power the proof checker, RISC-V emulator, silicon & bare-metal SMT/Trace2FSM/Noetheron verifiers, and graph physics right inside your browser.'
   )],
   ['allowlisted_source_repos', tip(
@@ -257,7 +257,7 @@ const KEY_TIPS = new Map([
     'Compile-Time Root Linters',
     'TIER-A RATCHET',
     'pure',
-    'Zero-error linters (vacuousDecl, sorryInDef, barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, unsuppressable tierZeroHygiene) plus the pinned-baseline linters unusedPhysicsHyp and unusedPhysicsDataBinder in RootGates.lean.',
+    'Zero-error linters (vacuousDecl, sorryInDef, barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, and the unsuppressable tierZeroHygiene and opaquePropField) plus the pinned-baseline linters unusedPhysicsHyp and unusedPhysicsDataBinder in RootGates.lean.',
     'Automated anti-cheating checks run directly inside Lean every time the library compiles.'
   )],
   ['unused_physics_hyp', tip(
@@ -278,14 +278,14 @@ const KEY_TIPS = new Map([
     'Zero Custom Axioms in Vendored Code',
     'TIER-A RATCHET',
     'pure',
-    'Verifies that third-party vendored Lean code (vendor/elliptic-pde and vendor/openai-pi-exponent) introduces strictly 0 custom axioms beyond standard Lean logic.',
+    'Verifies that third-party vendored Lean code (every folder under vendor/) introduces strictly 0 custom axioms beyond standard Lean logic.',
     'External math libraries copied into the repo are held to the exact same zero-extra-assumptions standard.'
   )],
   ['vendored_sorrys', tip(
     'Zero sorrys in Vendored Code',
     'TIER-A RATCHET',
     'pure',
-    'Compile-time environment checks prove all vendored files under vendor/elliptic-pde and vendor/openai-pi-exponent contain strictly 0 unfinished sorry placeholders.',
+    'Compile-time environment checks prove all vendored files under vendor/ contain strictly 0 unfinished sorry placeholders.',
     'Every third-party proof bundled in the repo is 100% complete—zero gaps.'
   )],
   ['permanent_sorry_registry_valid', tip(
@@ -415,11 +415,11 @@ const KEY_TIPS = new Map([
     'Every physical assumption or unproved postulate is listed in a public ledger—nothing can be assumed secretly.'
   )],
   ['retired_axioms', tip(
-    'Retired Axioms (Proved From First Principles)',
+    'Retired axioms (proved, replaced or withdrawn)',
     'TIER-B PIN',
     'pure',
-    'Previously assumed axioms that have since been completely proved as theorems and permanently locked via assert_axiom_retired so they can never be reintroduced.',
-    'Assumptions we used to take for granted that have now been proved outright and banned from returning.'
+    'Former axioms that are no longer assumed. Some were proved, others were withdrawn because they said nothing or were badly stated. assert_axiom_retired in RootGates.lean stops the build if one comes back.',
+    'Things the library once assumed and no longer does. Not all of them were proved. None can come back unnoticed.'
   )],
   ['permanent_sorry_modules', tip(
     'Protected Frontier Sorry Modules',
@@ -538,7 +538,7 @@ const KEY_TIPS = new Map([
     'TIER-B PIN',
     'pure',
     'Neural controller stability for the nonlinear Duffing oscillator (PP-0034) is verified across this many exact rational cells, exported into zero-Mathlib Lean 4 shards.',
-    'Proves mathematically that a trained neural controller stabilizes a chaotic nonlinear oscillator in every one of these regions—no simulation guesswork.'
+    'Proves that a trained neural controller brings a stepped model of a nonlinear spring close to rest from every start in the certified region, with no simulation guesswork.'
   )],
   ['core_runtime', tip(
     'Zero-Dependency Python Stdlib Core',
@@ -611,6 +611,13 @@ const KEY_TIPS = new Map([
     'pure',
     'An @[env_linter] that verifies Tier-0 targets use strictly 0 axioms, 0 Quot, and 0 opaque—and explicitly forbids @[nolint] suppression (see Linter.lean).',
     'The strictest watchdog in the repo: it enforces zero-axiom purity and cannot even be silenced with a nolint tag.'
+  )],
+  ['opaquepropfield', tip(
+    'opaquePropField — No Placeholder Inside a Structure',
+    'ROOT LINTER',
+    'pure',
+    'Reports structures and classes whose type or fields mention a project opaque proposition, also through definitions and inductive wrappers. It cannot be switched off. It does not see a placeholder declared as a plain axiom, a theorem that takes one as a hypothesis, or an inductive type that is not a class.',
+    'Finds a claim without content that is packed into a data container, where it would look like an ordinary assumption.'
   )],
   ['unusedphysicshyp', tip(
     'unusedPhysicsHyp — Dead-Hypothesis Detector',
@@ -900,11 +907,11 @@ const ROW_RULES = [
     'Cross-checking exported proof terms in BOTH Lean 4 (C++) and nanoda_lib (Rust) means a single kernel bug in either implementation cannot silently pass a bad proof.',
     'Two independent referees checking the exact same work—a bug in one won\'t fool the other.'
   )],
-  ['stratum 2 — kernel-checked certificates & external', tip(
-    'Stratum 2 — Checked Certificates & EDA Equivalence',
+  ['stratum 2 — independent non-lean', tip(
+    'Stratum 2 — Independent Co-Anchors & EDA Equivalence',
     'TCB STRATUM',
     'live',
-    'Covers kernel-checked LRAT SAT certificates, browser Wasm 3-axis gates, Yosys netlist equivalence, rustc binary parity, Verilator testbenches, and QEMU boot tests.',
+    'Covers proof certificates and exported closures checked again by programs other than Lean, Yosys netlist equivalence, rustc binary parity, and Verilator/Icarus testbenches.',
     'Bridges formal math proofs to real compiled binaries, netlists, and emulators with automated cross-checks.'
   )],
   ['stratum 2 — hardened proxy', tip(
@@ -1128,7 +1135,7 @@ export function lookupTrustKeyTip(rawText) {
   if (stripped.includes('adddeclcore') || stripped.includes('docheck := false') || stripped.includes('modifyenv')) return KEY_TIPS.get('adddeclcore');
   if (stripped.includes('implemented_by')) return KEY_TIPS.get('implemented_by');
   if (stripped.includes('csimp')) return KEY_TIPS.get('csimp');
-  if (stripped.includes('extern')) return KEY_TIPS.get('extern');
+  if (/\bextern\b/.test(stripped)) return KEY_TIPS.get('extern');
   if (stripped === 'unsafe' || stripped.startsWith('lean unsafe')) return KEY_TIPS.get('unsafe');
   if (stripped.includes('prelude') || stripped.includes('lean4#17202') || stripped.includes('mkemptyenvironment')) return KEY_TIPS.get('prelude');
   if (stripped.includes('bv_decide')) return KEY_TIPS.get('bv_decide');
@@ -1141,18 +1148,16 @@ export function lookupTrustKeyTip(rawText) {
 export function lookupTrustRowTip(firstCellText) {
   const low = String(firstCellText || '').trim().toLowerCase().replace(/\s+/g, ' ');
   if (!low) return null;
-  // Direct key/linter/escape-hatch lookup first
+  // Stratum / Zone / Comparison row rules first: their titles can contain a word that the loose key lookup knows
+  for (let i = 0; i < ROW_RULES.length; i++) {
+    if (low.includes(ROW_RULES[i][0])) return ROW_RULES[i][1];
+  }
+  // Direct key/linter/escape-hatch lookup
   const direct = lookupTrustKeyTip(low);
   if (direct) return direct;
   // Check individual backticked/slash tokens in first cell (e.g., "@[implemented_by] / implemented_by")
   const firstTok = low.split(/\s*[/·(]\s*/)[0].trim();
-  const byTok = lookupTrustKeyTip(firstTok);
-  if (byTok) return byTok;
-  // Stratum / Zone / Comparison row rules
-  for (let i = 0; i < ROW_RULES.length; i++) {
-    if (low.includes(ROW_RULES[i][0])) return ROW_RULES[i][1];
-  }
-  return null;
+  return lookupTrustKeyTip(firstTok);
 }
 
 export function lookupTrustHeaderTip(thText) {

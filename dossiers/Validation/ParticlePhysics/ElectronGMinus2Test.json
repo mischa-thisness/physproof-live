@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test",
   "fingerprints": {
-    "decl_sig_sha256": "1563aed64b07571d839a66889052dbd241b9c9f29e274e2d11895937aecd9aac",
+    "decl_sig_sha256": "291f61cb4e476df699ac101d8a59024cb3f9e656cac41236444f63b0b7ae03c8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "39c561bfcb1d47993e62fb81d849f36f56c1804f093fda7d345fa88054ae1fb4"
   },
@@ -61,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

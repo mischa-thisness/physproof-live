@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeLayerOrdersUpper",
+  "fingerprints": {
+    "decl_sig_sha256": "fb89f5a8833dbac4ee2ab97766bafb71ee8c9bd71339568835e92bb7de2e7a51",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds the number of orders without a chain of three points, and the number of total orders.",
+    "formal_envelope": "Labelled points, every n.",
+    "proof_engine": "Codes an order by the set of its lower points and a table."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "KleitmanRothschild1975",
+      "KleitmanRothschild1970",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KleitmanRothschild1975",
+        "ref": "Asymptotic enumeration of partial orders on a finite set",
+        "role": "The count of partial orders"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ThreeLayerOrdersUpper",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Simple upper bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Labelled points, every n.",
+      "where_idealization_breaks": [
+        "Not sharp."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "At most n! total orders is proved here; equality isn't stated.",
+    "key_equation_ascii": "#(no 3-chain) <= 2^n 2^(floor(n/2) ceil(n/2))",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No chain of three points",
+      "formal_binder": "twoLayer",
+      "what_breaks_if_dropped": "With a third layer the points no longer split into a lower and an upper set.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ThreeLayer.totalOrder_ncard_le",
+    "informal_claim": "There are at most n! total orders on n labelled points.",
+    "key_tactic_idioms": [
+      "rw",
+      "omega",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Turn counting into coding: a code of k bits has at most 2^k values.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here: the ratio file uses it."
+}

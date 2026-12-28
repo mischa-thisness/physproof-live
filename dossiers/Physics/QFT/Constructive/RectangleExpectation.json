@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.RectangleExpectation",
   "fingerprints": {
-    "decl_sig_sha256": "dc88fc51dbede7485878f1b9d39d1ae44b14f4608bfab40998858024c2e6ebfb",
+    "decl_sig_sha256": "50c85a727c145cfefcd703a70acaf4c45d89eb679bf88401df611e5e84af80d5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "A rectangular Wilson loop expectation measures the gauge holonomy correlation of a static quark-antiquark pair.",
-    "paper_vs_kernel_trap": "Defining anchorCreutzRatio via total real division and logarithm compiles without positivity proofs, silently returning zero whenever Wilson.",
+    "paper_vs_kernel_trap": "`anchorW` is the same integral with a single plaquette in the action. It shows that the definitions can be used and isn't a model of the full lattice.",
     "key_equation_ascii": "W(I,J) = E_{P,beta}[(1/N) Re tr(Hol(rect(x,mu,nu,I,J)))],  |W(I,J)| <= 1,  W(1,1) = p",
     "glossary_anchors": [
       "assert-pure-kernel",

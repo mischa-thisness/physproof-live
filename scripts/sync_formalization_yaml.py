@@ -15,8 +15,9 @@ plus static curated v0.4 metadata, and emits:
      - Zero volatile per-commit module/decl/band counts in prose
   2. Tier 2: Full compiler snapshot `env-manifest.json` (`schema: "ppl-env-manifest-v1"`)
   3. Built-in validation: verifies file/module paths on disk and validates the generated
-     `formalization.yaml` against `formalization.schema.json` (via `check-jsonschema`,
-     `uvx check-jsonschema`, Python `jsonschema`, or strict built-in v0.4 fallback).
+     `formalization.yaml` with the built-in v0.4 check and against `formalization.schema.json`
+     (via `check-jsonschema` or `uvx check-jsonschema`; without either the run fails).
+     `--offline` skips the schema unless `--schema-file` is a local file.
 """
 from __future__ import annotations
 
@@ -119,23 +120,23 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
             "note": "Pure-kernel local Reeh-Schlieder cyclicity for the massive 4D free scalar field.",
         },
         {
-            "title": "Quantum Darwinism and Spectrum Broadcast Structures",
-            "authors": ["Jaroslaw K. Korbicz", "Roberto Horodecki", "Pawel Horodecki"],
+            "title": "Strong Quantum Darwinism and Strong Independence is equivalent to Spectrum Broadcast Structure",
+            "authors": ["Thao P. Le", "Alexandra Olaya-Castro"],
             "id": "arXiv:1803.08936",
             "type": "article",
             "relationship": "formalizes",
             "note": "Pure-kernel PGM Holevo bound and basis-free Strong QD to approximate isometric SBS.",
         },
         {
-            "title": "Quantum Cyclic Universes",
-            "authors": ["Sean M. Carroll", "A. Diachenko", "S. Dulani"],
+            "title": "Toward a Phenomenologically Acceptable Quantum Cyclic Universe",
+            "authors": ["Sean M. Carroll", "Nadiia Diachenko", "Saakshi Dulani"],
             "id": "arXiv:2605.30405",
             "type": "article",
             "relationship": "formalizes",
             "note": "State and quantum Boltzmann entropy periodicity on commensurable finite spectra.",
         },
         {
-            "title": "Lean4Lean: Towards a Verified Typechecker for Lean, in Lean",
+            "title": "Lean4Lean: Verifying a Typechecker for Lean, in Lean",
             "authors": ["Mario Carneiro"],
             "id": "arXiv:2403.14064",
             "type": "article",
@@ -202,6 +203,16 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
             "note": "Adapted Coulomb form, plane coloring, complexity, quantum, and measure modules plus vendored vendor/openai-pi-exponent/ (869 files) and vendor/openai-math/ (8,185 module-sealed files across all 41 unification cones, commit d8a83e95; Apache-2.0, see NOTICE.md).",
         },
         {
+            "id": "https://github.com/xiyin137/OSreconstruction",
+            "relationship": "adapts",
+            "note": "Vendored adapted slice for one scalar field (682 files, commit cf0904e3) in vendor/os-reconstruction/, used by PhysProof/Physics/QFT/Reconstruction/ (Apache-2.0, see NOTICE.md).",
+        },
+        {
+            "id": "https://github.com/mrdouglasny/gaussian-field",
+            "relationship": "adapts",
+            "note": "Vendored adapted slice (35 files, commit e28a3812) in vendor/gaussian-field/, used by vendor/os-reconstruction/ (Apache-2.0, see NOTICE.md).",
+        },
+        {
             "id": "https://github.com/mrdouglasny/bochner",
             "relationship": "adapts",
             "note": "Adapted Minlos projection/support/concentration measure modules (Apache-2.0, see NOTICE.md).",
@@ -263,17 +274,19 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
             "conditional_on, toy_model, refutes) and exact kernel axiom closures recorded in alignment.statements. "
             "Pure-kernel flagship mathematical landmarks are promoted in status.main_results and verified at "
             "compile time to depend only on propext, Classical.choice, and Quot.sound. status.axioms includes "
-            "live project axioms, vendored axioms (0 across all vendored trees), and native_decide compiler-trust "
-            "auxiliaries; permanent-by-design research frontier sorrys are tracked explicitly in "
+            "live project axioms and vendored axioms (0 across all vendored trees, 0 native_decide across the "
+            "entire corpus); permanent-by-design research frontier sorrys are tracked explicitly in "
             "PhysProof/Validation/PermanentSorryRegistry.lean."
         ),
     },
     "review": {
         "status": "agent-reviewed",
         "notes": (
-            "Machine-checked on every build by 9 root linters (8 zero-error: vacuousDecl, sorryInDef, "
-            "barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, tierZeroHygiene; "
-            "plus 1 pinned-baseline unusedPhysicsHyp), two-sided project and vendored axiom inventory gates, "
+            "Machine-checked on every build by 11 root linters (9 zero-error: vacuousDecl, sorryInDef, "
+            "barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, tierZeroHygiene, opaquePropField; "
+            "plus 2 pinned-baseline: unusedPhysicsHyp [4] and unusedPhysicsDataBinder [28]) plus "
+            "#ratchet_partial_domain_junk (partialDomainJunk, one of 10 custom @[env_linter]s, 3,288 pinned) and "
+            "#ratchet_simp_and_mathlib_instances, two-sided project and vendored axiom inventory gates, "
             "sorry-def and sorry-thm carrier confinement, PermanentSorryRegistry validation, Omnibus completeness, "
             "0F5X premise-witness probes, and HeadlineScopeLedger negative controls. No human peer review claimed."
         ),
@@ -281,7 +294,9 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
     "acknowledgements": (
         "Builds on Mathlib4, TauCeti, physproof-system (MIT), vendored zero-MIT EllipticPDE A1c "
         "(41 files, Apache-2.0), vendored openai/math OAI.NumberTheory.PiExponent (869 files, Apache-2.0), "
-        "and vendored openai/math OAIMath unification cones (8,185 files across 41 cones, Apache-2.0); "
+        "vendored openai/math OAIMath unification cones (8,185 files across 41 cones, Apache-2.0), and "
+        "adapted slices of xiyin137/OSreconstruction (682 files, Apache-2.0) and mrdouglasny/gaussian-field "
+        "(35 files, Apache-2.0); "
         "adapts verified components from AxiomMath/Stacks, google-deepmind/formal-papers*, openai/math, "
         "mrdouglasny/bochner, PrimeNumberTheoremAnd, and Batteries under Apache-2.0 as detailed in "
         "NOTICE.md and LICENSES/third-party-manifest.json."
@@ -580,7 +595,7 @@ def build_env_manifest(env_data: dict[str, Any], physproof_dir: Path | None) -> 
 
 
 def validate_v04_builtin(doc: dict[str, Any]) -> list[str]:
-    """Strict built-in v0.4 schema check (used as fallback if `check-jsonschema`/`jsonschema` absent)."""
+    """Strict built-in v0.4 schema check (always runs, before the check against the JSON Schema)."""
     errs: list[str] = []
     if doc.get("version") not in ("v0.3", "v0.4"):
         errs.append(f"version must be v0.3 or v0.4, got {doc.get('version')!r}")
@@ -649,24 +664,25 @@ def verify_paths_on_disk(doc: dict[str, Any], physproof_dir: Path) -> list[str]:
 
 
 def validate_with_external_schema(yaml_path: Path, schema_file: str, offline: bool) -> tuple[bool, str]:
-    if not offline:
-        cli = shutil.which("check-jsonschema")
-        if cli:
-            res = subprocess.run(
-                [cli, "--schemafile", schema_file, str(yaml_path)],
-                capture_output=True,
-                text=True,
-            )
-            return res.returncode == 0, f"check-jsonschema: {(res.stdout + res.stderr).strip()}"
-        uvx = shutil.which("uvx")
-        if uvx:
-            res = subprocess.run(
-                [uvx, "check-jsonschema", "--schemafile", schema_file, str(yaml_path)],
-                capture_output=True,
-                text=True,
-            )
-            return res.returncode == 0, f"uvx check-jsonschema: {(res.stdout + res.stderr).strip()}"
-    return True, "builtin-v0.4-only"
+    if offline and not Path(schema_file).is_file():
+        return True, "builtin-v0.4-only"
+    cli = shutil.which("check-jsonschema")
+    if cli:
+        res = subprocess.run(
+            [cli, "--schemafile", schema_file, str(yaml_path)],
+            capture_output=True,
+            text=True,
+        )
+        return res.returncode == 0, f"check-jsonschema: {(res.stdout + res.stderr).strip()}"
+    uvx = shutil.which("uvx")
+    if uvx:
+        res = subprocess.run(
+            [uvx, *(["--offline"] if offline else []), "check-jsonschema", "--schemafile", schema_file, str(yaml_path)],
+            capture_output=True,
+            text=True,
+        )
+        return res.returncode == 0, f"uvx check-jsonschema: {(res.stdout + res.stderr).strip()}"
+    return False, "neither check-jsonschema nor uvx is installed; --offline or --no-validate goes without the JSON Schema"
 
 
 def main() -> int:
@@ -682,7 +698,7 @@ def main() -> int:
     parser.add_argument("--out-env-manifest", help="Optional output path for Tier-2 env-manifest.json")
     parser.add_argument("--schema-file", default=SCHEMA_URL, help="JSON Schema URL or local path")
     parser.add_argument("--no-validate", action="store_true", help="Skip schema validation")
-    parser.add_argument("--offline", action="store_true", help="Use built-in v0.4 schema validator only")
+    parser.add_argument("--offline", action="store_true", help="Load nothing: only the built-in v0.4 check, and --schema-file if it is a local file")
     args = parser.parse_args()
 
     if args.env_json:

@@ -100,11 +100,10 @@ function buildCrate({ dir, artifact, outPath, rustflags, wasmOptLevel = '-O3' })
     process.exit(res.status ?? 1);
   }
   fs.mkdirSync(path.dirname(outDst), { recursive: true });
-  fs.copyFileSync(outSrc, outDst);
 
   let optNote = '';
   if (wasmOptBin && wasmOptLevel) {
-    const preLen = fs.statSync(outDst).size;
+    const preLen = fs.statSync(outSrc).size;
     const tmpOpt = `${outDst}.opt.wasm`;
     const optRes = spawnSync(
       wasmOptBin,
@@ -117,7 +116,7 @@ function buildCrate({ dir, artifact, outPath, rustflags, wasmOptLevel = '-O3' })
         '--enable-mutable-globals',
         '--strip-debug',
         '--strip-producers',
-        outDst,
+        outSrc,
         '-o',
         tmpOpt,
       ],
@@ -130,7 +129,11 @@ function buildCrate({ dir, artifact, outPath, rustflags, wasmOptLevel = '-O3' })
       optNote = ` (wasm-opt ${wasmOptLevel}: -${pct}%)`;
     } else {
       try { fs.unlinkSync(tmpOpt); } catch (_) {}
+      console.error(`wasm-opt failed, so ${outPath} was not updated: ${optRes.error?.message || optRes.stderr?.toString().trim() || `status ${optRes.status}`}`);
+      process.exit(1);
     }
+  } else {
+    fs.copyFileSync(outSrc, outDst);
   }
 
   const raw = fs.readFileSync(outDst);
@@ -256,8 +259,8 @@ buildCrate({
   rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
-// 13. Lazy-loaded arithmetic of the lab pages about single results (#![no_std], one crate per page)
-for (const [key, wasmOptLevel] of [['sixj', '-Oz'], ['foam', '-Oz'], ['sprinkle', '-Oz'], ['posets', '-O3']]) {
+// 13. Lazy-loaded arithmetic of single lab pages (#![no_std], one crate per page)
+for (const [key, wasmOptLevel] of [['noise', '-O3'], ['regime', '-O3'], ['sixj', '-Oz'], ['foam', '-Oz'], ['sprinkle', '-Oz'], ['posets', '-O3']]) {
   buildCrate({
     dir: `physproof-${key}`,
     artifact: `physproof_${key}.wasm`,

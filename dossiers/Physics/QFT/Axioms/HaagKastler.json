@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
   "fingerprints": {
-    "decl_sig_sha256": "5ea4f8222e667ce54514a134bc9cf7fbd1a34eb6c15588a7ad4cc0c5b560faa7",
+    "decl_sig_sha256": "49906762aeed219928cb061e150dd299152cc3d39d6026da6642fadc70222575",
     "axiom_closure_sha256": "954e556a1c3ef6144726581e79276281bc1d7501b2221f773f2100d1a1037a14",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -31,9 +31,16 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  verify:
+  # `npm run verify` in two parts at the same time. Each builds the Wasm files itself, because the tests read them.
+  # tests/verify_parts.test.mjs fails if a check or a test file of `npm run verify` is in none of them.
+  verify-part:
     # A push to PhysProof changes nothing in this repository, and sync-corpus runs the same `npm run verify` on the new data.
     if: github.event_name != 'schedule' && github.event_name != 'repository_dispatch'
+    name: verify (${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["verify:rest", "test:serial:views"]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -68,16 +75,37 @@ jobs:
       - name: Generate Cloudflare Worker binding types
         run: npm run types
 
-      - name: Build Rust no_std SIMD128 Wasm & run full verification gate
+      - name: Test the Rust code around the proof checker
+        if: matrix.part == 'verify:rest'
+        run: cargo test --manifest-path crates/physproof-kernel/Cargo.toml
+
+      - name: Build Rust no_std SIMD128 Wasm & run this part of the verification gate
+        env:
+          PART: ${{ matrix.part }}
         run: |
           set -o pipefail
-          npm run verify 2>&1 | tee "$RUNNER_TEMP/verify.log"
+          { npm run build:wasm && npm run "$PART"; } 2>&1 | tee "$RUNNER_TEMP/verify.log"
 
       - name: List failed checks as run annotations
         if: failure()
         run: |
           grep -E '✖|AssertionError|Error:|\[Gate [0-9]+\]|error TS' "$RUNNER_TEMP/verify.log" | sort -u | head -n 10 | cut -c1-600 \
             | while IFS= read -r line; do echo "::error title=verify::${line//%/%25}"; done
+
+  # One result for all parts. Without a status function in `if`, it would be skipped after a failure or a timeout, and a
+  # skipped check looks passed. `always()` would also hold up the next run when a newer commit replaces this one.
+  verify:
+    needs: verify-part
+    if: ${{ !cancelled() && github.event_name != 'schedule' && github.event_name != 'repository_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every part has passed
+        env:
+          RESULT: ${{ needs.verify-part.result }}
+        run: |
+          echo "Parts: $RESULT"
+          [ "$RESULT" = success ]
 
   sync-corpus:
     if: >-
@@ -209,8 +237,9 @@ jobs:
         run: |
           mkdir -p _fresh
           if [ -n "$SYNC_URL" ]; then
-            curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/history.json?nocache=1" -o _fresh/live-history.json || rm -f _fresh/live-history.json
-            # The token gets the stored list. Without it, the site may answer with a copy from its cache.
+            # The sync must stop if this fails: a history built without the live one would replace it and lose its sync points.
+            # The token gets the stored files. Without it, the site may answer with copies from its cache.
+            curl -fsSL --retry 3 -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/history.json?nocache=1" -o _fresh/live-history.json
             curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/proofs.json?nocache=1" -o _fresh/live-proofs.json
           fi
 
@@ -348,7 +377,7 @@ jobs:
           mkdir _closures
           keys=$(node -p "JSON.parse(fs.readFileSync('public/data/proofs.json')).proofs.map((p) => p.key).filter((k) => /^(leanos|soc)_/.test(k)).join('\n')")
           for key in $keys; do
-            curl -fsSL -o "_closures/$key.ndjson.gz" "https://github.com/mischa-thisness/physproof-system/releases/download/${LEAN_OS_TAG:-v0.6.0}/$key.ndjson.gz"
+            curl -fsSL -o "_closures/$key.ndjson.gz" "https://github.com/mischa-thisness/physproof-system/releases/download/${LEAN_OS_TAG:-v0.7.0}/$key.ndjson.gz"
           done
 
       - name: Check every closure with kernel.wasm, then publish them and the list to R2

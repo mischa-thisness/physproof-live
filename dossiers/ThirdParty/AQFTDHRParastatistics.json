@@ -37,7 +37,7 @@
       "origin": {
         "bib_key": "DoplicherHaagRoberts1971",
         "ref": "Sections IV-V, permutation representations of localized",
-        "role": "Original discovery proving that relativistic locality quantizes particle statistics into para-Bose."
+        "role": "Derives from locality that each sector with finite statistics is para-Bose or para-Fermi of some order d."
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
@@ -64,9 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Local relativistic quantum field theories in spacetime dimension.",
+      "validity_envelope": "Charges localized in bounded regions whose causal complement is connected.",
       "where_idealization_breaks": [
-        "Fails in 1+1D and 2+1D spacetimes where."
+        "The assumptions fail in 1+1D, where that complement is disconnected, and for charges localized only in infinite cones in 2+1D."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "In 3+1D AQFT, finite-statistics sectors carry permutation braiding via signedProjector and statPhase over statDim.",
-    "paper_vs_kernel_trap": "Papers assume the Coxeter presentation of permutations; Lean decomposes Fin permutations via shiftPerm and cycleRange.",
+    "paper_vs_kernel_trap": "The paper cites DHR for phase and dimension; Lean builds the permutation action itself via shiftPerm and cycleRange.",
     "key_equation_ascii": "Phi_X(epsilon_X) = (kappa_X / d_X) * 1 with kappa_X in {+1, -1} and d_X in N_{>0}",
     "glossary_anchors": [
       "aqft-wightman",

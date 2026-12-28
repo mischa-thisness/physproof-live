@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.CasimirQHETest",
   "fingerprints": {
-    "decl_sig_sha256": "9fffb1072bf61cfc2fb9b8cd35f0880c26b4ad5788b026b615153a2a50340314",
+    "decl_sig_sha256": "ba56a51ba0ec7f64b57f7be88da64ad80b5235e36348844248756a7a792a856c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "c8ef8993d62fd402d11e39370e779e9c4a44afbf064bf92642bcbdc609c5d44c"
   },
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

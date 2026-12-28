@@ -52,7 +52,7 @@
       "physlib_physlean": "No PhysLean formalization of the four partners and the sign is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of the four partners and the sign is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of the four partners and the sign is recorded here.",
-      "other_lean": "No other Lean formalization of the four partners and the sign is recorded here."
+      "other_lean": "TauCeti has the sign of zeta on (0, 1) (riemannZeta_lt_zero) and the zero at 1 - s (riemannZeta_one_sub_eq_zero). We did not find the sign on (-2, 0] or the four distinct points there."
     }
   },
   "empirical": {
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ZetaZeroSymmetry.offLine_criticalZero_four_distinct",
-    "informal_claim": "For a zero s in the strip with real part other than 1/2, the numbers s, its conjugate, 1 - s and 1 minus the conjugate are four different zeros.",
+    "informal_claim": "For a zero s in the strip with real part other than 1/2, the numbers s, its conjugate, 1 - s and 1 minus the conjugate are four different numbers. Separate lemmas of the module show that all four are zeros.",
     "key_tactic_idioms": [
       "Gamma and cosine prefact",
       "compactness plus isolate",

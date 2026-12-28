@@ -829,16 +829,22 @@ fn accum_stats(r: &mut SmtResult, s: &CdclSolver) {
     r.properties_checked += 1;
 }
 
-/// Core QF_BV hardware capability verification engine across all 5 PCBM invariants:
+/// Five small QF_BV queries about built-in example limits. No `.pcbm` file is read: the arguments and `flags` say
+/// which guards a program has, and nothing here checks that it has them.
+///
+/// Only the arena query (rule 1) derives its bound from other limits. In the other four a set flag asserts the
+/// property itself, so the refutation of its negation shows that solver and LRAT checker work, nothing about a program.
+///
 ///   flags bit 0 (0x01): clamp_payload_len (1=safe, 0=Mutant01)
 ///   flags bit 1 (0x02): mmio_firewall_ok  (1=safe, 0=Mutant02)
 ///   flags bit 2 (0x04): dma_ring_valid    (1=safe, 0=Mutant03)
 ///   flags bit 3 (0x08): has_ranking_wit   (1=safe, 0=Mutant04)
 ///   flags bit 4 (0x10): clamp_pixel_coord (1=safe, 0=Mutant05)
 ///
-/// Returns 0 if ALL 5 invariants are proved UNSAT + verified by `stage0-lrat-check`;
+/// Returns 0 if ALL 5 queries are proved UNSAT + verified by `stage0-lrat-check`;
 /// returns 1 if SAT (concrete breaking counterexample found);
-/// returns 2 on solver or proof verification error.
+/// returns 2 on solver or proof verification error, and for limits that the 16-bit model cannot hold: the arena has to be
+/// 16 to 256 KB in whole KB, the framebuffer 256 to 1024 pixels wide and the loop bound 256 to 32768.
 #[unsafe(no_mangle)]
 pub extern "C" fn smt_solve_pcbm(
     arena_size_bytes: u32,
@@ -853,17 +859,29 @@ pub extern "C" fn smt_solve_pcbm(
     let has_rank = (flags & 0x08) != 0;
     let clamp_pixels = (flags & 0x10) != 0;
 
-    // Clamp parameters to valid hardware window geometry
-    let arena_kb = (arena_size_bytes / 1024).clamp(16, 256); // 16 KB .. 256 KB
+    // Another limit would need another query, so nothing is proved about it
+    if !(16 * 1024..=256 * 1024).contains(&arena_size_bytes)
+        || arena_size_bytes % 1024 != 0
+        || !(256..=1024).contains(&fb_width_px)
+        || !(256..=32768).contains(&max_wcet_cycles)
+    {
+        unsafe {
+            let r = &mut *core::ptr::addr_of_mut!(RESULT);
+            *r = SmtResult::zero();
+            r.status = 2;
+        }
+        return 2;
+    }
     // Scale down by 16-byte cache lines into exact 16-bit BV arithmetic (0..65535 * 16B = 1 MiB window)
-    let arena_lines = (arena_kb * 64) as u64; // e.g., 256 KB = 16,384 cache lines
+    let arena_lines = (arena_size_bytes / 16) as u64; // e.g., 256 KB = 16,384 cache lines
     let rx_reserve_lines = 128u64; // 2048 B tail reserve
     let max_rx_line = arena_lines.saturating_sub(rx_reserve_lines + 1);
-    let clamp_lines = ((max_pkt_clamp + 15) / 16) as u64; // e.g., 1500 B -> 94 lines
+    // e.g., 1500 B -> 94 lines. A clamp above all 16-bit lengths never takes effect, and neither does this one.
+    let clamp_lines = max_pkt_clamp.div_ceil(16).min(0xFFFF) as u64;
 
-    let fb_side = fb_width_px.clamp(256, 1024) as u64;
+    let fb_side = fb_width_px as u64;
     let fb_pixels_total = fb_side * fb_side;
-    let wcet_cap = max_wcet_cycles.clamp(256, 32768) as u64;
+    let wcet_cap = max_wcet_cycles as u64;
 
     unsafe {
         let r = &mut *core::ptr::addr_of_mut!(RESULT);
@@ -950,7 +968,9 @@ pub extern "C" fn smt_solve_pcbm(
             r.violated_rule = 1;
             r.cex_rx_offset = rx_l * 16;
             r.cex_pkt_len = pk_l * 16;
-            let bad_pa = 0x8010_0000u64 + (rx_l as u64 + pk_l as u64) * 16;
+            // The end of what is written, so with the clamp applied
+            let eff_l = s.read_bv_model(16, &eff_bv);
+            let bad_pa = 0x8010_0000u64 + (rx_l as u64 + eff_l as u64) * 16;
             let lim_pa = 0x8010_0000u64 + arena_lines * 16;
             r.cex_bad_addr_lo = bad_pa as u32;
             r.cex_bad_addr_hi = (bad_pa >> 32) as u32;
@@ -1158,6 +1178,30 @@ mod tests {
     }
 
     #[test]
+    fn huge_clamps_and_limits_outside_the_model_are_not_proved() {
+        let _g = TEST_LOCK.lock().unwrap();
+        for clamp in [1_048_575, 1_048_576, 1_048_577, u32::MAX] {
+            assert_eq!(smt_solve_pcbm(262_144, clamp, 1024, 4096, 0x1F), 1, "clamp {clamp}");
+            unsafe { assert_eq!((*core::ptr::addr_of!(RESULT)).violated_rule, 1); }
+        }
+        for (arena, fb, wcet) in [
+            (0, 1024, 4096),
+            (262_145, 1024, 4096),
+            (1_048_576, 1024, 4096),
+            (262_144, 2048, 4096),
+            (262_144, 255, 4096),
+            (262_144, 1024, 0),
+            (262_144, 1024, 65_536),
+        ] {
+            assert_eq!(smt_solve_pcbm(arena, 1500, fb, wcet, 0x1F), 2, "({arena}, {fb}, {wcet})");
+            unsafe {
+                assert_eq!((*core::ptr::addr_of!(RESULT)).status, 2);
+                assert_eq!((*core::ptr::addr_of!(RESULT)).lrat_verified, 0);
+            }
+        }
+    }
+
+    #[test]
     fn verifies_boundary_slider_configs_and_rejects_tampered_binary_lrat() {
         let _g = TEST_LOCK.lock().unwrap();
 
@@ -1181,6 +1225,14 @@ mod tests {
         assert_eq!(smt_solve_pcbm(262_144, 3072, 1024, 4096, 0x1F), 1);
         unsafe {
             assert_eq!((*core::ptr::addr_of!(RESULT)).violated_rule, 1);
+        }
+
+        // The address is the end of the clamped packet: rx offset + 3072
+        unsafe {
+            let r = *core::ptr::addr_of!(RESULT);
+            assert!(r.cex_pkt_len > 3072);
+            assert_eq!(r.cex_bad_addr_lo, 0x8010_0000 + r.cex_rx_offset + 3072);
+            assert!(r.cex_bad_addr_lo > r.cex_limit_lo);
         }
 
         // Soundness tamper check: corrupting the emitted binary LRAT proof stream

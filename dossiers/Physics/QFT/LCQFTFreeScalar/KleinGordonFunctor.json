@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.LCQFTFreeScalar.KleinGordonFunctor",
+  "fingerprints": {
+    "decl_sig_sha256": "7b3a3eeb2ecc1aa59dd386d36362339f4ffc64add22f1aa1b8cc5f577e1b1feb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The free field with mass and curvature coupling on curved 1+1D regions is fixed by what happens near one moment of time.",
+    "formal_envelope": "Conformally flat 1+1D regions; the free equation with mass m and coupling xi.",
+    "proof_engine": "Solves the wave equation with a potential and transports solutions along embeddings."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "The Generally Covariant Locality Principle",
+        "role": "The axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "KleinGordonFunctor",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The axioms hold for a family of curved regions with an explicit equation.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Conformally flat 1+1D regions; the free equation with mass m and coupling xi.",
+      "where_idealization_breaks": [
+        "No cylinders, no higher dimension, no interaction and no states."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Know a guitar string exactly for a short moment and you know its whole future. The theorem shows this for a quantum field on a curved spacetime with one space dimension.",
+    "paper_vs_kernel_trap": "One moment of time means a neighbourhood of a Cauchy surface.",
+    "key_equation_ascii": "(-box_g + m^2 + xi R) phi = 0",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cauchy surface in the image",
+      "formal_binder": "(hCauchy : IsCauchyMorphism A.region.toGlobHypSpacetime B.region.toGlobHypSpacetime ψ.toLocMorphism)",
+      "what_breaks_if_dropped": "Otherwise influences enter from outside, and the smaller region doesn't fix the larger one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LCQFT.FreeScalar.Minkowski2.potential_timeSlice",
+    "informal_claim": "If the smaller region contains a Cauchy surface of the larger one, both have the same algebra of the field, with a mass term and a curvature term.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "induction"
+    ],
+    "anti_goodhart_lesson": "Take an equation with a real mass before you claim a general theory.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat the cylinder."
+}

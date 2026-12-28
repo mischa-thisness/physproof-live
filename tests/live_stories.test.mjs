@@ -5,9 +5,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectPictures } from '../scripts/build_live_pictures.mjs';
 import {
-  STORY_FILTERS, binsOfDay, createLineStories, firstSentences, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
-  storyFromPictures,
-} from '../public/live_stories.js';
+  STORY_FILTERS, binsOfDay, createLineStories, firstSentences, loadRunsSince, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
+  storyFromPictures } from '../public/live_stories.js';
+import { shortRef } from '../public/live_machines.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'utf8'));
@@ -36,6 +36,15 @@ test('every milestone has a plain entry, at its own time and with a known tag', 
   }
 });
 
+test('a card that was sent with a mistake is replaced by its entry, and the entry says what was corrected', () => {
+  const entry = 'os-boots-on-proved-processor';
+  const { stories, through } = json('public', 'data', 'live-stories.json');
+  const sent = { seq: through.main + 1, ts: NOW, module: '', text: `[DISPATCH|milestone] title=It boots | journal=${entry} | summary=With a tag that shows any change.` };
+  assert.equal(storiesFromDispatches([sent], { through: through.main }).length, 1);
+  assert.deepEqual(storiesFromDispatches([sent], { through: through.main, entries: new Set(stories.map((s) => s.entry)) }), []);
+  assert.deepEqual(stories.find((s) => s.entry === entry).more.map(([head]) => head), ['Corrected on 27 December']);
+});
+
 test('the pictures are the ones on the reviewed pages', () => {
   assert.deepEqual(json('public', 'data', 'live-pictures.json'), collectPictures());
 });
@@ -45,6 +54,12 @@ test('filters: a breakthrough is an aha moment and physics, and words must all b
   assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory(s, f)), ['ALL', 'PHYSICS', 'AHA']);
   assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory({ tag: 'AHA', title: '', body: '' }, f)), ['ALL', 'AHA']);
   assert.ok(matchesStory(s, 'ALL', 'grid quarks') && !matchesStory(s, 'ALL', 'grid leptons'));
+});
+
+test('a build with many targets takes one name and a count in its column', () => {
+  assert.equal(shortRef('PhysProof.Validation.Shards.Wave1Gates + PhysProof.Validation.Shards.Wave2AGates + PhysProof.All'), 'PhysProof.Validation.Shards.Wave1Gates +2');
+  assert.equal(shortRef('PhysProof.All'), 'PhysProof.All');
+  assert.equal(shortRef(undefined), '');
 });
 
 test('times and first sentences', () => {
@@ -78,11 +93,23 @@ test('builds: only an error line makes one failed, and short ones of a day share
     run('ok', 'completed', 2280, 98), run('gate', 'completed', 1, 24, 'PhysProof.Validation.RootGates'), run('cut', 'failed', 40, 30), run('bad', 'failed', 40, 30),
     run('s1', 'completed', 3, 1), run('s2', 'failed', 2, 1), run('now', 'running', 500, 30), run('empty', 'completed', 0, 30),
   ], { statusOf, notesOf: (id) => notes[id] });
+  const [now] = out.splice(out.findIndex((s) => s.id === 'rnow'), 1);
+  assert.deepEqual([now.tag, now.body, now.ts], ['BUILDING', '500 files so far, after 30 min.', NOW], 'one at work has an entry too');
+  assert.match(now.title, /is compiling\.$/);
   assert.deepEqual(out.map((s) => [s.id.slice(0, 5), s.tag]), [['rok', 'BUILT'], ['rgate', 'CHECKED'], ['rcut', 'STOPPED'], ['rbad', 'FAILED'], [out[4].id.slice(0, 5), 'BUILT']]);
   assert.equal(out[0].body, '2,280 files in 1 h 38 min.');
   assert.ok(!/fail/i.test(out[2].title + out[2].body), 'a stopped build is not called failed');
   assert.equal(out[4].title, '2 short builds.');
+  assert.deepEqual([out[4].tech, out[4].built], [['Σ 2 runs < 100 built, < 10 min', '5 files · 1 completed · 1 ended early'], undefined], 'the sum stands in the text, not alone in a column');
   assert.equal(out[4].body, '1 finished, 1 ended early. 5 files compiled altogether.');
+});
+
+test('a build at work that has a row above the list is not in it a second time, and its result is', () => {
+  const run = (run_id, status) => ({ run_id, status, target: 'PhysProof.All', started_at: NOW - 98 * MIN, updated_at: NOW, tally: { built: 2280 } });
+  const tags = (runs, isAbove) => storiesFromRuns(runs, { statusOf, isAbove }).map((s) => [s.id, s.tag]);
+  const isAbove = (id) => id === 'one';
+  assert.deepEqual(tags([run('one', 'running'), run('two', 'running')], isAbove), [['rtwo', 'BUILDING']], 'one that is not above stays');
+  assert.deepEqual(tags([run('one', 'completed')], isAbove), [['rone', 'BUILT']]);
 });
 
 test('things worth doing: only builds side by side did work twice, and only a running one can be stopped', () => {
@@ -115,6 +142,26 @@ test('lines: broken axiom lists are joined, tries are counted, and agents have s
   assert.equal(Object.keys(got).length, 3, 'a file that never failed is no news');
 });
 
+test('lines: agents at work side by side keep their own entries, and every topic of notes has one', () => {
+  const lines = createLineStories('main');
+  const ev = (seq, model, text, module = 'PhysProof.All') => lines.note({ seq, ts: NOW + seq * MIN, kind: 'thinking', text, model, module });
+  ev(1, 'Gemini', 'First thought.');
+  ev(2, 'Claude', 'Open axioms: 3 of 5 files compile.', 'note:open-axioms');
+  ev(3, 'Gemini', 'Second thought.');
+  ev(4, 'Claude', 'Interrupts: 7 files compile.', 'note:interrupts');
+  ev(5, 'Claude', 'Open axioms: 5 of 5 files compile.', 'note:open-axioms');
+  ev(6, 'Claude', 'Bounds: 2 new commits. The latest: Tidy up. This is a draft.', 'note:bounds');
+  const all = lines.stories(() => ({ desc: '' }));
+  const bounds = all.find((s) => s.title.startsWith('Bounds'));
+  assert.deepEqual([bounds.title, bounds.body], ['Bounds: 2 new commits.', 'The latest: Tidy up. This is a draft.'], 'only the first sentence is the title');
+  const got = all.filter((s) => !s.title.startsWith('Bounds')).map((s) => [s.title, ...s.more.slice(1).flat()]);
+  assert.deepEqual(got, [
+    ['Second thought.', 'First thought.'],
+    ['Open axioms: 5 of 5 files compile.', 'Open axioms: 3 of 5 files compile.'],
+    ['Interrupts: 7 files compile.'],
+  ]);
+});
+
 test('lines: a message sent as one event says the same as its single lines', () => {
   const said = (...events) => {
     const lines = createLineStories('main');
@@ -139,6 +186,43 @@ test('a large build shows one picture from a file it has checked', () => {
 test('the day chart spreads the files of a build over its time', () => {
   const bins = binsOfDay([{ started_at: NOW - 60 * MIN, finished_at: NOW, tally: { built: 100 } }], NOW);
   assert.deepEqual(bins.slice(-5).map(Math.round), [0, 25, 25, 25, 25]);
+});
+
+/** A list of builds as the server has it: the one that changed last comes first, and one answer has at most `most` of them. */
+const serverWith = (all, most = 50) => {
+  const asked = [];
+  const ask = async (offset) => {
+    asked.push(offset);
+    const runs = all.slice(offset, offset + most);
+    return { offset, runs, has_more: offset + runs.length < all.length };
+  };
+  return { ask, asked };
+};
+const everyMinutes = (count, minutes) => Array.from({ length: count }, (_, i) => ({ run_id: `r${i}`, started_at: NOW - (i * minutes + 1) * MIN, updated_at: NOW - i * minutes * MIN, finished_at: NOW - i * minutes * MIN, tally: { built: 10 } }));
+
+test('builds of the last day: pages are asked for until one has an older build, and not further', async () => {
+  const all = everyMinutes(400, 12); // 120 in 24 hours
+  const { ask, asked } = serverWith(all);
+  const runs = [];
+  const got = await loadRunsSince(NOW - 24 * 60 * MIN, { ask, onRuns: (page) => runs.push(...page) });
+  assert.deepEqual(got, { offset: 150, isCovered: true, isMissing: false });
+  assert.deepEqual(asked, [0, 50, 100]);
+  const files = (list) => Math.round(binsOfDay(list, NOW).reduce((a, b) => a + b, 0));
+  assert.equal(files(runs), files(all));
+  assert.equal(files(all.slice(0, 50)), 500, 'the first page alone has less than half of them');
+  assert.equal(files(all), 1200);
+});
+
+test('builds of the last day: they are not covered after the last page allowed, nor when an answer is missing', async () => {
+  const since = NOW - 24 * 60 * MIN;
+  const busy = serverWith(everyMinutes(2000, 0.5));
+  assert.deepEqual(await loadRunsSince(since, { ask: busy.ask, maxPages: 3 }), { offset: 150, isCovered: false, isMissing: false });
+  assert.equal(busy.asked.length, 3);
+  const { ask } = serverWith(everyMinutes(2000, 0.5));
+  const broken = (offset) => (offset < 100 ? ask(offset) : null);
+  assert.deepEqual(await loadRunsSince(since, { ask: broken }), { offset: 100, isCovered: false, isMissing: true }, 'the next try goes on from there');
+  const few = serverWith(everyMinutes(7, 1));
+  assert.deepEqual(await loadRunsSince(since, { ask: few.ask }), { offset: -1, isCovered: true, isMissing: false }, 'there are no older builds');
 });
 
 test('lines: a theorem that needs more, and a statement without a proof, have entries of their own', () => {

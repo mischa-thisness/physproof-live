@@ -817,6 +817,29 @@ const NDJSON_KIND_KEYS: [&str; 10] = [
     "inductive",
 ];
 
+/// Every id must refer to a record above. `nanoda_lib` panics on any other id, and an expression could contain itself.
+/// Fields that are missing or no number are left to the parsers, which reject them.
+fn check_refs(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    fields: &[&str],
+    declared: usize,
+    lineno: usize,
+) -> Result<(), String> {
+    for &field in fields {
+        let ids = match obj.get(field) {
+            Some(serde_json::Value::Array(ids)) => ids.as_slice(),
+            Some(id) => std::slice::from_ref(id),
+            None => continue,
+        };
+        for id in ids.iter().filter_map(|v| v.as_u64()) {
+            if id >= declared as u64 {
+                return Err(format!("line {lineno}: '{field}' refers to id {id}, which is not declared above"));
+            }
+        }
+    }
+    Ok(())
+}
+
 fn raw_unwrap_mdata(exprs: &[RawExpr], mut eid: u32) -> Option<u32> {
     let mut hops = 0usize;
     while let Some(RawExpr::MData(inner)) = exprs.get(eid as usize) {
@@ -1099,6 +1122,11 @@ fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta
             if nid == 0 || segs.is_empty() {
                 return Err(format!("line {lineno}: anonymous declaration name in {dkind}"));
             }
+            for &lp in lps {
+                if !levels.iter().any(|l| matches!(l, RawLevel::Param(n) if *n == lp)) {
+                    return Err(format!("line {lineno}: level parameter {lp} in {dkind} is not declared above"));
+                }
+            }
             if !seen_decl_ids.insert(nid) || !seen_decl_paths.insert(segs.clone()) {
                 return Err(format!(
                     "line {lineno}: duplicate declaration name across kinds (nanoda_lib#96 guard)"
@@ -1282,6 +1310,17 @@ fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta
                         exprs.len()
                     ));
                 }
+                if let Err(e) = check_refs(&map, &["sort"], levels.len(), lineno) {
+                    fail!(e);
+                }
+                for payload in map.values().filter_map(|v| v.as_object()) {
+                    if let Err(e) = check_refs(payload, &["fn", "arg", "type", "value", "body", "struct", "expr"], exprs.len(), lineno)
+                        .and_then(|()| check_refs(payload, &["name", "typeName"], names.len(), lineno))
+                        .and_then(|()| check_refs(payload, &["us"], levels.len(), lineno))
+                    {
+                        fail!(e);
+                    }
+                }
                 let ex = if let Some(b) = map.get("bvar").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) {
                     RawExpr::BVar(b)
                 } else if let Some(_l) = map.get("sort").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) {
@@ -1359,6 +1398,9 @@ fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta
                 let Some(p) = map[kind].as_object() else {
                     fail!(format!("line {lineno}: '{kind}' payload must be an object"));
                 };
+                if let Err(e) = check_refs(p, &["type", "value"], exprs.len(), lineno) {
+                    fail!(e);
+                }
                 let Some(nid) = p.get("name").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) else {
                     fail!(format!("line {lineno}: missing/invalid name in '{kind}'"));
                 };
@@ -1390,6 +1432,14 @@ fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta
                 };
                 if types.is_empty() {
                     fail!(format!("line {lineno}: empty inductive.types"));
+                }
+                let rules = recs.iter().filter_map(|r| r.get("rules")?.as_array()).flatten();
+                for entry in types.iter().chain(ctors).chain(recs).chain(rules).filter_map(|v| v.as_object()) {
+                    if let Err(e) = check_refs(entry, &["type", "rhs"], exprs.len(), lineno)
+                        .and_then(|()| check_refs(entry, &["ctor"], names.len(), lineno))
+                    {
+                        fail!(e);
+                    }
                 }
 
                 let mut block_type_ids: HashSet<u32> = HashSet::new();
@@ -2248,6 +2298,62 @@ mod tests {
         assert_eq!(report.target_cone_quots, 0);
         assert_eq!(report.target_cone_opaques, 0);
         assert!(report.error.is_some());
+    }
+
+    #[test]
+    fn ids_that_are_not_declared_above_give_an_error() {
+        // `extra` comes after name 1 `I`, name 2 `I.mk`, level 1 `param I`, expression 0 `Prop` and expression 1 `I`.
+        let error_of = |extra: &[Value]| {
+            let b = NdjsonBuilder::new();
+            let n_ind = b.name_str(0, "I");
+            b.name_str(n_ind, "mk");
+            b.level_param(n_ind);
+            b.sort(0);
+            b.cnst(n_ind, &[]);
+            for v in extra {
+                b.push(v.clone());
+            }
+            let report = verify_impl(&b.build(), "");
+            assert!(!report.ok);
+            report.error.unwrap()
+        };
+        let inductive = |ctor_ty: u32, rhs: u32| {
+            json!({ "inductive": {
+                "types": [{
+                    "name": 1, "levelParams": [], "type": 0, "all": [1], "ctors": [2],
+                    "isRec": false, "isReflexive": false, "numIndices": 0, "numNested": 0, "numParams": 0, "isUnsafe": false
+                }],
+                "ctors": [{
+                    "name": 2, "levelParams": [], "type": ctor_ty,
+                    "isUnsafe": false, "cidx": 0, "numParams": 0, "numFields": 0, "induct": 1
+                }],
+                "recs": [{
+                    "name": 3, "levelParams": [], "type": 0,
+                    "isUnsafe": false, "numParams": 0, "numIndices": 0, "numMotives": 1, "numMinors": 1, "all": [1], "k": false,
+                    "rules": [{ "ctor": 2, "nfields": 0, "rhs": rhs }]
+                }]
+            } })
+        };
+        let axiom = |ty: u32, lp: &[u32]| json!({ "axiom": { "name": 1, "levelParams": lp, "type": ty, "isUnsafe": false } });
+
+        // An application that contains itself, as the type of a constructor
+        let own_fn = json!({ "ie": 2, "app": { "fn": 2, "arg": 2 } });
+        assert!(error_of(&[own_fn, inductive(2, 0)]).contains("'fn' refers to id 2"));
+        for expr in [
+            json!({ "ie": 2, "app": { "fn": 0, "arg": 9 } }),
+            json!({ "ie": 2, "lam": { "name": 9, "type": 0, "body": 0, "binderInfo": "default" } }),
+            json!({ "ie": 2, "letE": { "name": 0, "type": 0, "value": 9, "body": 0, "nondep": false } }),
+            json!({ "ie": 2, "proj": { "typeName": 1, "idx": 0, "struct": 9 } }),
+            json!({ "ie": 2, "const": { "name": 1, "us": [0, 9] } }),
+            json!({ "ie": 2, "sort": 9 }),
+        ] {
+            assert!(error_of(&[expr]).contains("refers to id 9"));
+        }
+        assert!(error_of(&[axiom(9, &[])]).contains("'type' refers to id 9"));
+        assert!(error_of(&[axiom(0, &[2])]).contains("level parameter 2"));
+        assert!(error_of(&[inductive(9, 0)]).contains("'type' refers to id 9"));
+        let rec_name = json!({ "in": 3, "str": { "pre": 1, "str": "rec" } });
+        assert!(error_of(&[rec_name, inductive(1, 9)]).contains("'rhs' refers to id 9"));
     }
 
     #[test]

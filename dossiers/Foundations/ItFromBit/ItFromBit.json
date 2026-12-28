@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
   "fingerprints": {
-    "decl_sig_sha256": "14a094bc3b6195c8a8c72a0d74feb97162e521e593c90bfc8bea579d6aaa3eb3",
+    "decl_sig_sha256": "7c7420b0aadb7b447bd2f7b029e8e3606cb5d348062f25710bf8ae5e9d6620fb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -71,8 +71,8 @@
     "tier": "B3",
     "status": "verified",
     "target_layer": "silicon",
-    "target_symbol": "PhysProofSoC.LandauerTile",
-    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "target_symbol": "PhysProofSystem.BootVerification.rtl_stage3_superopt_boots_ok",
+    "rationale": "Listed in SiliconScopeLedger next to a separate theorem about one boot program on the chip model. Both are proved, but no theorem connects them.",
     "lean_sketch": null
   },
   "pedagogy": {

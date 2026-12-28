@@ -158,7 +158,7 @@ test('Package 6C: telemetry_ui.js has no hardcoded cold boot time', () => {
 // =============================================================================
 // 6D: Debounced (250ms), visible-rooms-only, AbortController-cancelled, server-paged live search
 // =============================================================================
-test('Package 6D: live search debounces 250ms, skips hidden rooms, aborts superseded requests, and pages via next_before_seq', async () => {
+test('Package 6D: live search debounces 250ms, skips hidden rooms, aborts superseded requests, and pages via next_before_seq', async (t) => {
   const calls = [];
   let abortedCount = 0;
   const origFetch = globalThis.fetch;
@@ -228,9 +228,25 @@ test('Package 6D: live search debounces 250ms, skips hidden rooms, aborts supers
     visibleSearcher.schedule('fast');
     await new Promise((r) => setTimeout(r, 160));
     assert.ok(abortedCount >= 1, 'Superseded in-flight live search must abort via AbortController');
+
+    // The wait that a searcher has by default. The clock is a made-up one, so a slow machine makes no difference.
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const before = calls.length;
+    const byDefault = createRoomServerSearcher({ room: 'main' });
+    byDefault.schedule('photon');
+    t.mock.timers.tick(249);
+    assert.equal(calls.length, before, 'no request before 250 ms');
+    t.mock.timers.tick(1);
+    assert.equal(calls.length, before + 1, 'a request after 250 ms');
+    byDefault.cancel();
   } finally {
     globalThis.fetch = origFetch;
   }
+
+  // The page passes a wait of its own, for every room.
+  const liveUiSrc = fs.readFileSync(path.join(PUB, 'live_ui.js'), 'utf8');
+  const waits = [...liveUiSrc.matchAll(/createRoomServerSearcher\(\{[^}]*?debounceMs: (\d+)/g)].map((m) => Number(m[1]));
+  assert.deepEqual(waits, [250], 'live_ui.js must search 250 ms after the last key press');
 
   // Verify LiveTraceRoom exposes next_before_seq on empty filtered window
   const ltrSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
@@ -318,20 +334,26 @@ test('Package 6A: direct links achieve CLS <= 0.1 across all 9 views at 1440x900
   t.after(() => chrome.shutdown());
 
   const routes = [
-    ['Journal', '#journal'], ['Control', '#control'], ['Telemetry', '#telemetry'],
-    ['Graph', '#graph'], ['Lab sweep', '#lab/sweep'], ['Lab zeta', '#lab/zeta'],
-    ['OS', '#os'], ['Silicon', '#soc'], ['Index', ''],
+    // Each view with something that its script builds: an empty page does not shift, so that alone proves nothing.
+    ['Journal', '#journal', '#journal-view .j-c-main'], ['Control', '#control', '#control-view .ctrl-proof-title'],
+    ['Telemetry', '#telemetry/web', '#telemetry-view .tel-ev-row'], ['Graph', '#graph', '#graph-view .glbl-sector'],
+    ['Lab sweep', '#lab/sweep', '.lab-sweep-panel .lsw-canary-row'], ['Lab zeta', '#lab/zeta', '.lab-zeta-panel .zt-stage-num'],
+    ['OS', '#os', '#riscv-view .rv-word'], ['Silicon', '#soc', '#soc-view .soc-mutant-row'], ['Index', '', '#index-pane .vrow'],
   ];
-  for (const [label, hash] of routes) {
+  for (const [label, hash, built] of routes) {
     const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
     try {
       await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
       await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
-        source: `window.__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch {}`,
+        source: `if (PerformanceObserver.supportedEntryTypes.includes('layout-shift')) { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); }`,
       });
       await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/${hash}` });
+      const isBuilt = () => cdp.evalJs(`Boolean(document.querySelector('${built}')?.checkVisibility())`);
+      for (let i = 0; i < 100 && !(await isBuilt()); i++) await new Promise((r) => setTimeout(r, 100));
+      assert.ok(await isBuilt(), `${label} (${hash || '/'}) shows no ${built}`);
       await new Promise((r) => setTimeout(r, 1700));
-      const cls = Number((await cdp.evalJs('Number(window.__cls.toFixed(4))')) ?? 1);
+      const cls = await cdp.evalJs('window.__cls === undefined ? null : Number(window.__cls.toFixed(4))');
+      assert.equal(typeof cls, 'number', 'Chrome must measure layout shifts');
       assert.ok(cls <= 0.1, `${label} (${hash || '/'}) CLS=${cls} exceeds target 0.10`);
     } finally {
       await cdp.close();

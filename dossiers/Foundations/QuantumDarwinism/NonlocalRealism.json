@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Restates Bell's theorem for the singlet, and defines a separate chain of redundant records.",
+    "plain_thesis": "Restates Bell's theorem for the singlet, the pair of the Einstein-Podolsky-Rosen argument, and defines a separate chain of redundant records.",
     "formal_envelope": "Finite-dimensional Hilbert spaces with a redundancy of at least two.",
     "proof_engine": "Applies `bells_theorem`; the bound on the redundancy is read off two fields of the structure."
   },
@@ -28,14 +28,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "Bell1964",
       "Zurek2009"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Proc. 3rd Int. Symp. Foundations of Quantum Mechanics",
-        "role": "Classical outcomes without hidden variables."
+        "bib_key": "Bell1964",
+        "ref": "On the Einstein Podolsky Rosen paradox",
+        "role": "No local hidden variables for the singlet."
       },
       "direct_formalized_source": {
         "bib_key": "Zurek2009",

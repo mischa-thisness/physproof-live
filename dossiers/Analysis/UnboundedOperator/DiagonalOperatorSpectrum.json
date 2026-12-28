@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves closure of diagOp equals diagOpMax on complex l2 and identifies its full spectrum.",
-    "formal_envelope": "Holds for arbitrary real sequences lam from Nat to Real on DiagH.",
+    "formal_envelope": "Holds for arbitrary real sequences lam from Nat to Real on the Hilbert space DiagH.",
     "proof_engine": "Constructs bounded inverse multipliers diagResolvent away from closure(range lam)."
   },
   "epistemic_audit": {
@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I-II, Ch. VIII, Unbounded operators, cores, and sp",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII, Unbounded operators, cores",
         "role": "Standard physics reference distinguishing eigenvalues from full resolvent complement"
       },
       "direct_formalized_source": {

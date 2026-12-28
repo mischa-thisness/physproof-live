@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate public/data/exhibits.json (physproof-exhibits-v2) from canonical repository sources.
 
-Every numeric value, theorem name, and verification key shown in the lazy Exhibits pop-up
-and #journal Museum Wing is parsed directly from live source files across
-PhysProof, physproof-system, physproof-forge, and physproof-live.
+The measured and counted figures shown in the lazy Exhibits pop-up and #journal Museum Wing are
+parsed from source files of PhysProof, physproof-system, physproof-forge, and physproof-live.
+If one can't be found, the script stops and writes nothing. The explaining texts, with the numbers
+that they quote, are written here.
 """
 
 from __future__ import annotations
@@ -23,6 +24,15 @@ def _find_line(text: str, needle: str) -> int:
         if needle in line:
             return idx
     raise ValueError(f"Missing {needle!r}")
+
+
+def _need(doc: object, *keys: str) -> object:
+    """The value at `keys` in a JSON document. A missing one is an error, so no made-up number is published for it."""
+    for i, key in enumerate(keys, 1):
+        doc = doc.get(key) if isinstance(doc, dict) else None
+        if doc is None:
+            raise ValueError(f"Missing {'.'.join(keys[:i])}")
+    return doc
 
 
 def _src_entry(repo: str, rel_path: str, label: str, line: int = 0, kind: str = "") -> dict:
@@ -62,7 +72,9 @@ def build_almost_discovery(forge_dir: pathlib.Path) -> dict:
     promotion_allowed = promo_m.group(1) == "True"
 
     thresh_m = re.search(r"<\s*\+([0-9.]+)\s*nats`\s*Bayes threshold", md)
-    bayes_threshold = float(thresh_m.group(1)) if thresh_m else 2.0
+    if not thresh_m:
+        raise ValueError(f"Could not parse the Bayes threshold in {rel}")
+    bayes_threshold = float(thresh_m.group(1))
 
     null_m = re.search(
         r"Planted SM-Null Control.*?`log B_10\s*=\s*([+-]?[0-9.]+)`\s*\(`dynesty\s*=\s*([+-]?[0-9.]+)`",
@@ -102,10 +114,10 @@ def build_almost_discovery(forge_dir: pathlib.Path) -> dict:
     return {
         "slug": "almost-discovery",
         "index": "01",
-        "title": "The almost-discovery",
+        "title": "Trial-penalized Bayes factor",
         "summary": "A hint of new physics shrank below threshold once all four models tried were counted — held, not claimed.",
         "journal_blurb": "Drag the look-elsewhere trial slider and watch a raw anomaly shrink below Bayes threshold.",
-        "metric": f"+{top['raw_log_b10']:.2f} → +{top['trial_adj_log_b10']:.2f} · HOLD",
+        "metric": f"+{top['raw_log_b10']:.2f} → +{top['trial_adj_log_b10']:.2f} · {verdict_status}",
         "tone": "warn",
         "pillar": "empirical-epistemic",
         "pillar_label": "Empirical & Epistemic",
@@ -221,7 +233,7 @@ def build_dark_energy(physproof_dir: pathlib.Path) -> dict:
     return {
         "slug": "dark-energy",
         "index": "02",
-        "title": "Is dark energy changing?",
+        "title": "DESY5 zero-point shift, ΛCDM at 2σ",
         "summary": "A supernova calibration shift near 0.027 mag brings ΛCDM back within 2σ; certified fixed shifts only.",
         "journal_blurb": "Inspect discrete kernel-certified supernova calibration shifts with zero interpolation between points.",
         "metric": f"ΔM ≈ {crit_mid_mag:.3f} mag → < 2σ",
@@ -290,7 +302,7 @@ def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict
         raise ValueError(f"Expected >= 11 REQUIRED_HW_MUTANTS, found {len(mutant_files)}")
 
     corner = _parse_sky130_corner(cmos0_lean)
-    feed = soc_json.get("mutant_kill_feed", {})
+    feed = _need(soc_json, "mutant_kill_feed")
     feed_by_id = {m["id"]: m for m in feed.get("mutants", [])}
 
     mutants = []
@@ -311,7 +323,7 @@ def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict
         thm_name = thm_m.group(1)
         thm_line = _find_line(src, f"theorem {thm_name}")
         mid = pathlib.Path(fname).stem
-        feed_row = feed_by_id.get(mid, {})
+        feed_row = _need(feed_by_id, mid)
         mutants.append(
             {
                 "num": f"{idx:02d}",
@@ -319,7 +331,7 @@ def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict
                 "title": title,
                 "flaw": flaw,
                 "rejected_theorem": thm_name,
-                "killed_by_lean": bool(feed_row.get("killed_by_lean", False)),
+                "killed_by_lean": bool(_need(feed_row, "killed_by_lean")),
                 "elapsed_s": feed_row.get("elapsed_s"),
                 "diagnostic": _clean_mutant_diagnostic(str(feed_row.get("diagnostic", ""))),
                 "file": rel,
@@ -366,8 +378,8 @@ def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict
             }
         )
 
-    killed_count = int(feed.get("killed_count", sum(1 for m in mutants if m["killed_by_lean"])))
-    total_count = int(feed.get("total_count", len(mutants)))
+    killed_count = int(_need(feed, "killed_count"))
+    total_count = int(_need(feed, "total_count"))
     cmos_count = len(cmos_mutants)
     combined_total = total_count + cmos_count
     loop_line = _find_line(soc_loop_py, "REQUIRED_HW_MUTANTS")
@@ -376,7 +388,7 @@ def build_broken_chips(system_dir: pathlib.Path, live_dir: pathlib.Path) -> dict
         "slug": "broken-chips",
         "aliases": ["eleven-broken-chips"],
         "index": "03",
-        "title": f"{combined_total} broken chips",
+        "title": f"RTL and CMOS fault mutants, {combined_total}",
         "summary": f"{killed_count}/{total_count} RTL flaws and {cmos_count}/{cmos_count} pure-CIC_0 SKY130 CMOS faults — every broken chip design rejected by the Lean 4 kernel.",
         "journal_blurb": "Flip between broken RTL pipeline faults and transistor-level CMOS defects rejected by the formal model.",
         "metric": f"{killed_count}/{total_count} RTL + {cmos_count}/{cmos_count} CMOS killed",
@@ -454,7 +466,7 @@ def build_signed_byte_fix(system_dir: pathlib.Path, live_dir: pathlib.Path) -> d
     return {
         "slug": "signed-byte-fix",
         "index": "04",
-        "title": "The signed-byte fix",
+        "title": "Lb sign extension, Stage-0 VCG",
         "summary": "Interactive 64-bit sign-extension & arena-wrap dissector for the PR-0b soundness bug caught in the imperative #![no_std] Rust Stage-0 VCG.",
         "journal_blurb": "Scrub a raw byte from 0x00 to 0xFF and watch sign-extension wrap an arena pointer when Lb is mis-modeled.",
         "metric": f"PR-0b fixed · {neg_count} neg controls {vcg_fuzz_status.upper()}",
@@ -533,8 +545,9 @@ def build_price_of_forgetting(physproof_dir: pathlib.Path, live_dir: pathlib.Pat
             raise ValueError(f"Missing Measurement {def_name}")
         return int(m.group(1)) / int(m.group(2)), int(m.group(3)) / int(m.group(4))
 
-    _parse_meas(ladder_src, "landauer_jun2014_asymptotic")
-    lab_meas = "Measured 0.71 ± 0.03 kT for full erasure, extrapolated to slow cycles (Jun 2014, Table I); the limit is kT ln 2 = 0.693 kT"
+    # The Lean file gives the work in units of kT ln 2, and the exhibit in units of kT.
+    work, work_err = (x * math.log(2.0) for x in _parse_meas(ladder_src, "landauer_jun2014_asymptotic"))
+    lab_meas = f"Measured {work:.2f} ± {work_err:.2f} kT for full erasure, extrapolated to slow cycles (Jun 2014, Table I); the limit is kT ln 2 = 0.693 kT"
 
     per_bit_300_zj = kb * temp_def * math.log(2.0) * 1e21
     lab_line = _find_line(lab_src, "LAB 2: Landauer Bit-Erasure Calorimeter")
@@ -543,7 +556,7 @@ def build_price_of_forgetting(physproof_dir: pathlib.Path, live_dir: pathlib.Pat
     return {
         "slug": "price-of-forgetting",
         "index": "05",
-        "title": "The price of forgetting",
+        "title": "Landauer erasure ledger",
         "summary": "Erase bits one at a time and watch minimum Landauer heat accumulate against real silicon switching energy.",
         "journal_blurb": "Click register bits to zero and watch thermodynamic erasure heat build across cryogenic to room temperatures.",
         "metric": f"{per_bit_300_zj:.4f} zJ/bit @ {temp_def} K",
@@ -597,15 +610,13 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
     line_gribov_conn = _find_line(gribov_src, "theorem gribov_connectedness_is_necessary")
     line_gribov_c0 = _find_line(gribov_src, "theorem gribov_c0_upper_bound_is_necessary")
 
-    beta_scan = (ym_doc.get("su2_4d") or {}).get("beta_scan") or [{}]
+    beta_scan = _need(ym_doc, "su2_4d", "beta_scan")
     su2_first = beta_scan[0]
-    chi22 = ((su2_first.get("creutz_mh") or {}).get("2x2") or {})
-    gribov_slices = (ym_doc.get("gribov_3d") or {}).get("slices") or []
-    best_slice = min(gribov_slices, key=lambda s: float(s.get("horizon_crossing_t_star", 1.0))) if gribov_slices else {}
-    closures = ym_doc.get("closures") or {}
-    c_area = closures.get("ym_area_law_cic0") or {}
-    c_gribov = closures.get("ym_gribov_copy_cic0") or {}
-    retired_count = int((ym_doc.get("wave1_axioms_retired") or {}).get("retired_count", 0))
+    chi22 = _need(su2_first, "creutz_mh", "2x2")
+    best_slice = min(_need(ym_doc, "gribov_3d", "slices"), key=lambda s: float(_need(s, "horizon_crossing_t_star")))
+    c_area = _need(ym_doc, "closures", "ym_area_law_cic0")
+    c_gribov = _need(ym_doc, "closures", "ym_gribov_copy_cic0")
+    retired_count = int(_need(ym_doc, "wave1_axioms_retired", "retired_count"))
 
     beta_points = [
         {
@@ -633,10 +644,10 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
             "source_path": area_rel,
             "source_line": line_area_n1,
             "kv": [
-                {"k": "STRONG-COUPLING BETA", "v": str(su2_first.get("beta")), "sub": "4D SU(2) 8^4 FP64 scan", "tone": "live"},
-                {"k": "DF ANALYTIC SIGMA", "v": f"{float(su2_first.get('analytic_sigma_df', 0.0)):.4f}", "sub": "proved > log 2", "tone": "ok"},
-                {"k": "MC CREUTZ chi(2,2)", "v": f"{float(chi22.get('chi', 0.0)):.4f}", "sub": f"± {float(chi22.get('err', 0.0)):.4f} (Class C)", "tone": "ok"},
-                {"k": "CIC_0 CLOSURE", "v": f"{int(c_area.get('decls_checked', 0))} decls", "sub": f"0 axioms · {float(c_area.get('kernel_wasm_ms', 0.0)):.1f} ms", "tone": "ok"},
+                {"k": "STRONG-COUPLING BETA", "v": str(_need(su2_first, "beta")), "sub": "4D SU(2) 8^4 FP64 scan", "tone": "live"},
+                {"k": "DF ANALYTIC SIGMA", "v": f"{float(_need(su2_first, 'analytic_sigma_df')):.4f}", "sub": "proved > log 2", "tone": "ok"},
+                {"k": "MC CREUTZ chi(2,2)", "v": f"{float(_need(chi22, 'chi')):.4f}", "sub": f"± {float(_need(chi22, 'err')):.4f} (Class C)", "tone": "ok"},
+                {"k": "CIC_0 CLOSURE", "v": f"{int(_need(c_area, 'decls_checked'))} decls", "sub": f"0 axioms · {float(_need(c_area, 'kernel_wasm_ms')):.1f} ms", "tone": "ok"},
             ],
         },
         {
@@ -674,9 +685,9 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
             "source_line": line_gribov_main,
             "kv": [
                 {"k": "OBSTRUCTION GROUP", "v": "pi_3(SU(2)) ~= Z", "sub": f"proved line {line_gribov_main}", "tone": "ok"},
-                {"k": "HORIZON CROSSING t*", "v": f"{float(best_slice.get('horizon_crossing_t_star', 0.0)):.4f}", "sub": f"{'x'.join(str(x) for x in best_slice.get('lattice_3d', []))} beta={best_slice.get('beta')}", "tone": "live"},
+                {"k": "HORIZON CROSSING t*", "v": f"{float(_need(best_slice, 'horizon_crossing_t_star')):.4f}", "sub": f"{'x'.join(str(x) for x in _need(best_slice, 'lattice_3d'))} beta={_need(best_slice, 'beta')}", "tone": "live"},
                 {"k": "SHARPNESS GUARDS", "v": "2 necessity thms", "sub": f"lines {line_gribov_conn} & {line_gribov_c0}", "tone": "ok"},
-                {"k": "CIC_0 CLOSURE", "v": f"{int(c_gribov.get('decls_checked', 0))} decls", "sub": f"0 axioms · {float(c_gribov.get('kernel_wasm_ms', 0.0)):.1f} ms", "tone": "ok"},
+                {"k": "CIC_0 CLOSURE", "v": f"{int(_need(c_gribov, 'decls_checked'))} decls", "sub": f"0 axioms · {float(_need(c_gribov, 'kernel_wasm_ms')):.1f} ms", "tone": "ok"},
             ],
         },
     ]
@@ -684,7 +695,7 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
     return {
         "slug": "three-ym-traps",
         "index": "06",
-        "title": "Three traps in Yang-Mills",
+        "title": "Yang-Mills guards: N ≥ 2, Elitzur, π₃",
         "summary": "Interactive 3-mode lattice gauge dissector: why N=1 kills confinement, Elitzur zeros <Phi> while FMS survives, and pi_3(SU(2)) blocks a global slice.",
         "journal_blurb": "Toggle gauge group rank, local gauge averaging, and winding number on a discrete lattice dissector.",
         "metric": f"{len(traps)} traps · {retired_count} axioms retired",
@@ -707,9 +718,9 @@ def build_three_ym_traps(physproof_dir: pathlib.Path, live_dir: pathlib.Path) ->
             "verify_area_key": "ym_area_law_cic0",
             "verify_gribov_key": "ym_gribov_copy_cic0",
             "verify_elitzur_key": "elitzur_theorem_full",
-            "tamper_mutants_count": len(ym_doc.get("tamper_mutants") or []),
+            "tamper_mutants_count": len(_need(ym_doc, "tamper_mutants")),
             "beta_points": beta_points,
-            "gribov_horizon_t_star": round(float(best_slice.get("horizon_crossing_t_star", 0.0)), 4),
+            "gribov_horizon_t_star": round(float(_need(best_slice, "horizon_crossing_t_star")), 4),
             "class_boundary_note": "Class-A kernel theorems cover strong-coupling lattice area law (0 < beta <= 1/160), finite-lattice SU(2) FMS composites, and S^3 Singer-Gribov obstruction; Monte Carlo Creutz ratios in lab-ym.json are Class-C empirical checks.",
             "scope_disclaimer": "Strong-coupling lattice area law (0 < beta <= 1/160), finite-lattice SU(2) FMS composites, and 3D compactified S^3 Singer-Gribov obstruction — NOT the continuum 4D Clay Yang-Mills mass gap.",
             "traps": traps,
@@ -754,7 +765,7 @@ def build_folklore_shattered(forge_dir: pathlib.Path, live_dir: pathlib.Path) ->
     for cid, label, domain, pkey, decl, folklore, witness, breach_txt, breach_val, ceiling in specs:
         if decl not in md:
             raise ValueError(f"Expected {decl} in {rel}")
-        p = proofs.get(pkey, {})
+        p = _need(proofs, pkey)
         cases.append(
             {
                 "id": cid,
@@ -767,20 +778,21 @@ def build_folklore_shattered(forge_dir: pathlib.Path, live_dir: pathlib.Path) ->
                 "breach_label": breach_txt,
                 "breach_value": breach_val,
                 "ceiling_value": ceiling,
-                "gz_bytes": int(p.get("gz_bytes", 0)),
-                "raw_bytes": int(p.get("raw_bytes", 0)),
+                "gz_bytes": int(_need(p, "gz_bytes")),
+                "raw_bytes": int(_need(p, "raw_bytes")),
                 "line": _find_line(md, decl),
             }
         )
 
     tamper_m = re.search(r"Constructive Tamper-Mutant Battery \(`(\d+)/(\d+)`", md)
-    tamper_killed = int(tamper_m.group(1)) if tamper_m else 7
-    tamper_total = int(tamper_m.group(2)) if tamper_m else 7
+    if not tamper_m:
+        raise ValueError(f"Could not parse the tamper-mutant battery in {rel}")
+    tamper_killed, tamper_total = int(tamper_m.group(1)), int(tamper_m.group(2))
 
     return {
         "slug": "folklore-shattered",
         "index": "07",
-        "title": "Folklore shattered (5 disproofs)",
+        "title": "Exact counterexamples, 5 conjectures",
         "summary": "Five plausible physics & math conjectures broken by GPU hunts, snapped to exact witnesses, and refuted in zero-shortcut pure CIC_0.",
         "journal_blurb": "Test Yoshida-4 symplectic blowup inside Verlet's stable window alongside four other shattered conjectures.",
         "metric": f"{len(cases)}/{len(cases)} zero-shortcut CIC_0 disproofs",
@@ -819,18 +831,18 @@ def build_magic_and_contextuality(physproof_dir: pathlib.Path, live_dir: pathlib
     farkas_src = (physproof_dir / farkas_rel).read_text(encoding="utf-8")
     magic_doc = json.loads((live_dir / magic_json_rel).read_text(encoding="utf-8"))
 
-    ps = magic_doc.get("polytope_summary") or {}
-    pd = magic_doc.get("primal_dual_cs_2q") or {}
-    e3 = magic_doc.get("peres_mermin_e3_benchmarks") or {}
-    meas = e3.get("measurements") or []
+    ps = _need(magic_doc, "polytope_summary")
+    pd = _need(magic_doc, "primal_dual_cs_2q")
+    e3 = _need(magic_doc, "peres_mermin_e3_benchmarks")
+    meas = _need(e3, "measurements")
 
     return {
         "slug": "magic-and-contextuality",
         "index": "08",
-        "title": "Magic & contextuality",
+        "title": "Peres-Mermin square, robustness of magic",
         "summary": "Try to beat 4/6 on the Peres-Mermin 3x3 square, then rotate the stabilizer octahedron where |T> and |CS> punch past Farkas cuts.",
         "journal_blurb": "Play the 3x3 quantum parity game that no classical table can win, then inspect the stabilizer octahedron cut.",
-        "metric": f"QM {ps.get('peres_mermin_quantum_score', 6)} vs NCHV ≤ {ps.get('peres_mermin_nchv_bound', 4)} · RoM = {ps.get('rom_cs_exact', '11/5')}",
+        "metric": f"QM {_need(ps, 'peres_mermin_quantum_score')} vs NCHV ≤ {_need(ps, 'peres_mermin_nchv_bound')} · RoM = {_need(ps, 'rom_cs_exact')}",
         "tone": "live",
         "pillar": "quantum-info",
         "pillar_label": "Quantum Information",
@@ -844,24 +856,24 @@ def build_magic_and_contextuality(physproof_dir: pathlib.Path, live_dir: pathlib
             _src_entry("physproof", farkas_rel, "FarkasMagicCert.lean", line=_find_line(farkas_src, "theorem farkas_magic_cic0_certificate")),
         ],
         "data": {
-            "quantum_score": int(ps.get("peres_mermin_quantum_score", 6)),
-            "nchv_bound": int(ps.get("peres_mermin_nchv_bound", 4)),
-            "n1_vertices": int(ps.get("n1_vertices", 6)),
-            "n2_vertices": int(ps.get("n2_vertices", 60)),
-            "n3_vertices": int(ps.get("n3_vertices", 1080)),
-            "rom_cs_exact": str(pd.get("rom_exact_label", "11/5")),
-            "rom_cs_support": int(pd.get("support_vertices", 10)),
-            "rom_cs_formula": str(pd.get("weights_formula", "")),
+            "quantum_score": int(_need(ps, "peres_mermin_quantum_score")),
+            "nchv_bound": int(_need(ps, "peres_mermin_nchv_bound")),
+            "n1_vertices": int(_need(ps, "n1_vertices")),
+            "n2_vertices": int(_need(ps, "n2_vertices")),
+            "n3_vertices": int(_need(ps, "n3_vertices")),
+            "rom_cs_exact": str(_need(pd, "rom_exact_label")),
+            "rom_cs_support": int(_need(pd, "support_vertices")),
+            "rom_cs_formula": str(_need(pd, "weights_formula")),
             "ket_t_bloch": [577 / 1000, 577 / 1000, 577 / 1000],
             "ket_h_bloch": [707 / 1000, 0.0, 707 / 1000],
             "ket_zero_bloch": [0.0, 0.0, 1.0],
-            "e3_citation": str(e3.get("citation", "")),
+            "e3_citation": str(_need(e3, "citation")),
             "e3_measurements": [
                 {
-                    "label": str(m.get("label", "")),
-                    "value": float(m.get("value", 0.0)),
-                    "uncertainty": float(m.get("uncertainty", 0.0)),
-                    "sigma_above_nchv": float(m.get("sigma_above_nchv", 0.0)),
+                    "label": str(_need(m, "label")),
+                    "value": float(_need(m, "value")),
+                    "uncertainty": float(_need(m, "uncertainty")),
+                    "sigma_above_nchv": float(_need(m, "sigma_above_nchv")),
                 }
                 for m in meas
             ],
@@ -893,13 +905,13 @@ def build_memory_heat_wall(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
     if "traceBitToggles_add_weight" not in sb_src:
         raise ValueError(f"Missing traceBitToggles_add_weight in {sb_rel}")
 
-    p_cp = proofs.get("cell_probe_cic0", {})
-    p_mdl = proofs.get("hardware_mdl_erasure_cic0", {})
+    p_cp = _need(proofs, "cell_probe_cic0")
+    p_mdl = _need(proofs, "hardware_mdl_erasure_cic0")
 
     return {
         "slug": "memory-heat-wall",
         "index": "09",
-        "title": "The memory-heat wall",
+        "title": "Bit erasures under space S",
         "summary": "Shrink scratchpad memory S below the working set and exact Landauer telescoping forces irreversible bit erasures.",
         "journal_blurb": "Squeeze scratchpad words and watch exact bit-toggle telescoping convert memory pressure into heat.",
         "metric": "Toggles + w_0 = 2·Erasures + w_T · PP-0210",
@@ -929,8 +941,8 @@ def build_memory_heat_wall(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
             "telescoping_decl": "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.traceWordChanges_telescoping",
             "verify_cell_probe_key": "cell_probe_cic0",
             "verify_mdl_key": "hardware_mdl_erasure_cic0",
-            "cell_probe_gz_bytes": int(p_cp.get("gz_bytes", 0)),
-            "mdl_gz_bytes": int(p_mdl.get("gz_bytes", 0)),
+            "cell_probe_gz_bytes": int(_need(p_cp, "gz_bytes")),
+            "mdl_gz_bytes": int(_need(p_mdl, "gz_bytes")),
         },
     }
 
@@ -946,7 +958,7 @@ def build_holographic_qutrit_wedge(physproof_dir: pathlib.Path, live_dir: pathli
     line_rec = _find_line(erasure_src, "theorem recover_erasure")
     line_uni = _find_line(erasure_src, "theorem single_share_uniform")
     line_cert = _find_line(cert_src, "theorem three_qutrit_cic0_certificate")
-    p_cert = proofs.get("holographic_three_qutrit_cic0", {})
+    p_cert = _need(proofs, "holographic_three_qutrit_cic0")
 
     subsets = []
     for mask in range(8):
@@ -975,7 +987,7 @@ def build_holographic_qutrit_wedge(physproof_dir: pathlib.Path, live_dir: pathli
     return {
         "slug": "holographic-qutrit-wedge",
         "index": "10",
-        "title": "Holographic qutrit wedge",
+        "title": "[[3,1,2]]₃ qutrit erasure code",
         "summary": "Toggle any subset of 3 boundary qutrits in the [[3,1,2]]_3 code: 1 shard reveals zero bulk bits (I_3/3), any 2 shards recover 100%.",
         "journal_blurb": "Switch boundary qutrit shards on and off to see discrete entanglement-wedge recovery snap from 0% to 100%.",
         "metric": "1 shard = I_3/3 (0 bits) · any 2 = 100%",
@@ -1000,7 +1012,7 @@ def build_holographic_qutrit_wedge(physproof_dir: pathlib.Path, live_dir: pathli
             "recovery_line": line_rec,
             "uniform_line": line_uni,
             "verify_proof_key": "holographic_three_qutrit_cic0",
-            "cert_gz_bytes": int(p_cert.get("gz_bytes", 0)),
+            "cert_gz_bytes": int(_need(p_cert, "gz_bytes")),
             "scope_note": "special_case: Exact finite-dimensional C^27 Cleve-Gottesman-Lo / HaPPY [[3,1,2]]_3 qutrit erasure code — illustrates entanglement-wedge threshold recovery without claiming continuum AdS/CFT dynamics.",
             "subsets": subsets,
         },
@@ -1078,7 +1090,7 @@ def build_kerr_spin_paradox(physproof_dir: pathlib.Path) -> dict:
     return {
         "slug": "kerr-spin-paradox",
         "index": "11",
-        "title": "The Kerr spin paradox",
+        "title": "Kerr horizon area A(M, χ)",
         "summary": "Spinning a black hole shrinks its horizon by half at extremality — refuting naive M^2 area checks and gating LVK ringdown windows.",
         "journal_blurb": "Spin a black hole toward extremality to see why mass-only area checks fail, then inspect discrete ringdown cuts.",
         "metric": f"A(M,1) = ½ A(M,0) · {len(ringdown_rows)} QNat windows",
@@ -1128,28 +1140,27 @@ def build_neural_to_cmos_envelope(physproof_dir: pathlib.Path, system_dir: pathl
     leaves, dec_cnt, out_cnt, in_cnt, depth = (int(stats_m.group(i)) for i in range(1, 6))
     corner = _parse_sky130_corner(cmos0_src)
 
-    run0 = (splitk_doc.get("runs") or [{}])[0]
-    mlp = run0.get("duffing_width8_mlp") or {}
+    run0 = _need(splitk_doc, "runs")[0]
+    mlp = _need(run0, "duffing_width8_mlp")
     splitk_rows = []
     for dtype, label in [("fp16", "FP16"), ("bf16", "BF16"), ("fp32", "FP32"), ("q411_int64", "Q4.11 Int64 (SOC-015)")]:
-        dmap = mlp.get(dtype) or {}
-        k1 = dmap.get("1") or {}
-        k8 = dmap.get("8") or {}
+        k1 = _need(mlp, dtype, "1")
+        k8 = _need(mlp, dtype, "8")
         splitk_rows.append(
             {
                 "id": dtype,
                 "label": label,
-                "k1_ulp": int(k1.get("max_ulp", 0)),
-                "k8_ulp": int(k8.get("max_ulp", 0)),
-                "k8_drifted": int(k8.get("drifted_states", 0)),
-                "total_states": int(k8.get("total_states", 256)),
+                "k1_ulp": int(_need(k1, "max_ulp")),
+                "k8_ulp": int(_need(k8, "max_ulp")),
+                "k8_drifted": int(_need(k8, "drifted_states")),
+                "total_states": int(_need(k8, "total_states")),
             }
         )
 
     return {
         "slug": "neural-to-cmos-envelope",
         "index": "12",
-        "title": "Neural polytope to CMOS knife-edge",
+        "title": "CROWN Lyapunov certificate → SKY130",
         "summary": "Drop a state inside CartPole's 2,199-leaf Q4.11 CROWN Lyapunov basin, trace 0-ULP split-K MAC math, and hit Buridan's 900 mV CMOS ridge.",
         "journal_blurb": "Click inside a certified Lyapunov polytope and trace the proof chain down to a 900 mV transistor threshold.",
         "metric": f"{leaves:,} CROWN leaves · 0-ULP · 900 mV Buridan",
@@ -1177,7 +1188,7 @@ def build_neural_to_cmos_envelope(physproof_dir: pathlib.Path, system_dir: pathl
             "q_format": "Q4.11 (LSB = 1/2048)",
             "sky130_corner": corner,
             "buridan_midpoint_mv": (corner["vIL"] + corner["vIH"]) // 2,
-            "splitk_hardware": str(run0.get("hardware_class", "CPU-x86_64-AVX")),
+            "splitk_hardware": str(_need(run0, "hardware_class")),
             "splitk_rows": splitk_rows,
             "verify_ctrl_key": "cartpole4d_crown_e4",
             "verify_mac_key": "soc_q411_mac_tile_cic0",
@@ -1203,10 +1214,10 @@ def build_cheat_the_kernel(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
     em_doc = json.loads((live_dir / em_rel).read_text(encoding="utf-8"))
 
     perm_mods = re.findall(r"`(PhysProof\.[A-Za-z0-9_.]+)", psr_src)
-    guard_mutants = int((forge_doc.get("counts") or {}).get("guard_mutants_defined", 0))
-    spoof_fix = (noeth_doc.get("fixtures") or {}).get("bdag_spoof94") or {}
-    edag_mut = (noeth_doc.get("fixtures") or {}).get("edag_mutant") or {}
-    co_anchors_ep = ((em_doc.get("predicate") or {}).get("noetheron_epistemology") or {}).get("co_anchors") or {}
+    guard_mutants = int(_need(forge_doc, "counts", "guard_mutants_defined"))
+    spoof_fix = _need(noeth_doc, "fixtures", "bdag_spoof94")
+    edag_mut = _need(noeth_doc, "fixtures", "edag_mutant")
+    co_anchors_ep = _need(em_doc, "predicate", "noetheron_epistemology", "co_anchors")
 
     exploits = [
         {
@@ -1223,7 +1234,7 @@ def build_cheat_the_kernel(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
             "attack": "Inject a single-component dotted constant 'Quot.sound' into a .bdag closure to smuggle a hidden axiom.",
             "gate": "noetheron.wasm (Plane-1 .bdag checker)",
             "outcome": "REJECTED",
-            "detail": f"Fixture {spoof_fix.get('filename', 'spoof94_mutant.bdag')} ({int(spoof_fix.get('bytes', 147))} B) fails closed with rc=2 on dotted name spoofing.",
+            "detail": f"Fixture {_need(spoof_fix, 'filename')} ({int(_need(spoof_fix, 'bytes'))} B) fails closed with rc=2 on dotted name spoofing.",
         },
         {
             "id": "shared-cal-overlap",
@@ -1231,7 +1242,7 @@ def build_cheat_the_kernel(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
             "attack": "Claim independent experimental confirmation while sharing a common calibration ancestor in an .edag.",
             "gate": "Autophysis Stoch_QBS .edag gate",
             "outcome": "REJECTED",
-            "detail": f"Fixture {edag_mut.get('filename', 'cal_overlap_mutant.edag')} ({int(edag_mut.get('bytes', 190))} B) is rejected for shared calibration ancestry.",
+            "detail": f"Fixture {_need(edag_mut, 'filename')} ({int(_need(edag_mut, 'bytes'))} B) is rejected for shared calibration ancestry.",
         },
         {
             "id": "weaken-gate0-guard",
@@ -1262,7 +1273,7 @@ def build_cheat_the_kernel(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
     return {
         "slug": "cheat-the-kernel",
         "index": "13",
-        "title": "Try to cheat the kernel",
+        "title": "Goodhart divergence, Gate-0 exploits",
         "summary": "Push optimization past Goodhart's cliff (x > 1) and launch 6 real exploit attempts against PhysProof's fail-closed epistemic firewall.",
         "journal_blurb": "Push an uncalibrated proxy past Goodhart's cliff and test six exploits against the fail-closed firewall.",
         "metric": f"{len(exploits)} exploits blocked · {guard_mutants} mutants",

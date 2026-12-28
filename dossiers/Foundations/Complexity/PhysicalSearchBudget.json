@@ -25,13 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "Lloyd2000",
+      "Lloyd2002",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "It from Bit",
+        "bib_key": "Lloyd2000",
+        "ref": "Ultimate physical limits to computation",
         "role": "Physical information and energy limits on computation"
       },
       "direct_formalized_source": {

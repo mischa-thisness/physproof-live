@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.RiemannHypothesis",
   "fingerprints": {
-    "decl_sig_sha256": "78438b3e7ac49ecbf232e5017b85642c71a80a69381e6b063bbfffe4f3b068f8",
+    "decl_sig_sha256": "9230cfc17565b64fcb8ad30d65d62c52c9ee89c39a1b77c1c97144eb4b859456",
     "axiom_closure_sha256": "dc85d08945cb1ed7f3cc45219eeb026cb847752f523b652beba241e015547e77",
     "empirical_links_sha256": "d3688b4fa7cf8f226d7d394b08ad0349bc4e03b879eb77c86c54f9c1a6982892"
   },
@@ -94,9 +94,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Assumed existence of a self-adjoint Berry-Keating spect",
+      "hypothesis_label": "Assumed existence of a self-adjoint Berry-Keating operator",
       "formal_binder": "(bk : BerryKeatingOperator H)",
-      "what_breaks_if_dropped": "Nothing: `berryKeatingConjecture_unconditional` reaches the same conclusion without it, with the diagonal operator.",
+      "what_breaks_if_dropped": "Nothing: `exists_operator_with_zetaZero_eigenvalues` reaches the same conclusion without it, with the diagonal operator.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

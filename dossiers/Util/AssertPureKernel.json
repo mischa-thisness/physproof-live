@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "7eb0c05795b62ca4e37fd8fe3f7042c1a5ea3a8ad20ea2832963203a7d858d1c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "81b39deb4327b2cc7cdf3fc0eaaa9cc731aaefd4122038c782bb99bd3d6ecf79"
+    "empirical_links_sha256": "d854a812414a478a07a38f1dd163a6a7d637e17ea447f8d24b83f9fe89f7578d"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -58,7 +58,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

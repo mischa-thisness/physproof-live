@@ -46,9 +46,9 @@
       "novelty_class": "first_in_lean4",
       "mathlib4": "Elementary Bool combinatorics and LinearIsometryEquiv.bijective.",
       "physlib_physlean": "No classical reversible gate modules.",
-      "coq_rocq": "QWIRE and SQIR formalize reversible.",
+      "coq_rocq": "The ReQWIRE paper compiles Boolean expressions to reversible circuits in Coq, with some lemmas left unproved.",
       "isabelle_afp": "AFP reversible-circuit and quantum-gate entries.",
-      "other_lean": "Imported directly by PhysProof.Wheeler.Reversibility."
+      "other_lean": "Imported by PhysProof.Foundations.ItFromBit.WheelerCatalogue."
     }
   },
   "empirical": {
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact combinatorial identities on 3-bit reversible logic gates and complex.",
+      "validity_envelope": "Exact identities for two 3-bit logic gates, and bijectivity of complex unitary maps.",
       "where_idealization_breaks": [
         "Ideal bijective gates omit physical dissipation from finite-time switching."
       ],
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Reversible logic gates permute the eight 3-bit configurations, so no two inputs are merged and no input is lost.",
     "paper_vs_kernel_trap": "These are laws of two gates. That any computation can be made reversible is a separate statement, proved for a register model in the module BennettReversibility.",
-    "key_equation_ascii": "let (c', a', b') := fredkinGate (c, a, b); c.toNat + a.toNat + b.toNat = c'.toNat + a",
+    "key_equation_ascii": "(c', a', b') = fredkinGate (c, a, b)  ->  c + a + b = c' + a' + b'",
     "glossary_anchors": [
       "landauer-principle",
       "blind-lean-audit",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Invertible linear isometry (unitary equivalence)",
       "formal_binder": "U : H ≃ₗᵢ[ℂ] H",
-      "what_breaks_if_dropped": "Weakening the invertible linear isometric equivalence binder U : LinearIsometryEquiv.",
+      "what_breaks_if_dropped": "An isometry alone need not be onto, for example the one-sided shift on sequences.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

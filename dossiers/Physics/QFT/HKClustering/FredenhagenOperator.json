@@ -26,7 +26,7 @@
   "literature": {
     "bib_keys": [
       "HastingsKoma2006",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -35,8 +35,8 @@
         "role": "Operator-norm exponential correlation bound from Hamiltonian spectral gap"
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII",
         "role": "Self-adjoint unbounded operators, Stone generator, and Borel spectral projections"
       },
       "modern_refinements": []

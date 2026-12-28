@@ -32,14 +32,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Minsky1961",
+      "Godel1931",
       "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Minsky1961",
-        "ref": "Ann. Math. 74 (1961)",
-        "role": "Recursive unsolvability and formal limits of arithmetic machine systems"
+        "bib_key": "Godel1931",
+        "ref": "Monatsh. Math. Phys. 38 (1931), Theorem XI",
+        "role": "Second incompleteness theorem; this proof route is due to Kritchman and Raz (2010)"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Gravity.CovariantEntropyBoundJacobi",
+  "fingerprints": {
+    "decl_sig_sha256": "c3154d7c105af18c030265d851b839396f15c6fedbc879f3bae884a07c80c314",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives the focusing equation along a light ray from the equation for neighbouring rays, and with it the entropy bound.",
+    "formal_envelope": "2x2 matrices along a ray, with Einstein's equation and the flux condition assumed.",
+    "proof_engine": "Differentiates a determinant and a trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.CovariantEntropyBound.uniform_null_jacobi_generator"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "FlanaganMarolfWald2000",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "FlanaganMarolfWald2000",
+        "ref": "Proof of classical versions of the Bousso entropy bound and of the generalized second law",
+        "role": "The first theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CovariantEntropyBoundJacobi",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces one assumption of `CovariantEntropyBound` by a more basic one.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "2x2 matrices along a ray, with Einstein's equation and the flux condition assumed.",
+      "where_idealization_breaks": [
+        "Einstein's equation enters as a condition on the matrix R."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The flux condition is still assumed.",
+    "key_equation_ascii": "D'' = -R D -> Raychaudhuri",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Jacobi equation",
+      "formal_binder": "IsNullJacobiGenerator GN Λ D V R T s",
+      "what_breaks_if_dropped": "Without it the area of the bundle of rays need not follow the focusing equation.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.CovariantEntropyBound.classical_covariant_entropy_bound_per_generator_of_null_jacobi_equation_and_FMW_flux_condition",
+    "informal_claim": "If neighbouring rays obey the Jacobi equation and the flux condition holds, the entropy bound follows.",
+    "key_tactic_idioms": [
+      "simp",
+      "ring",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Whenever possible, move an assumption one level down.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Get the matrix R from a metric."
+}

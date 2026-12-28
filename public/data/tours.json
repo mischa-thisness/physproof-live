@@ -30,7 +30,7 @@
         },
         {
           "module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
-          "headline": "Information-Theoretic MAC61 Silicon Bridge (PP-0028)",
+          "headline": "One-Time Pad and MAC61 Bridge (PP-0028, PP-0136)",
           "note": "Bridges Shannon source entropy to P=NP-invariant Wegman-Carter polynomial authentication over F_{2^61-1}."
         },
         {

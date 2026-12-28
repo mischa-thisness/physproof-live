@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "1bf8e5ce6d9ddf22d3a7705febe9a5a7fc6ff439be6a32764bde7f6c556f977d",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
+    "empirical_links_sha256": "a6187d476020713ae10371899dbac03a48fd7bf1f052e036133e659dc632f2c0"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Shows that these operators are compact and applies Fredholm theory from the elliptic-equations library."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -49,12 +49,12 @@
     },
     "hypothesis_delta": "Covers Hilbert-Schmidt and trace-class operators.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib has compact operators and a growing Fredholm theory.",
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib proves the Fredholm alternative for compact operators (eigenvalue or resolvent), but not the five-part Hilbert-space form.",
       "physlib_physlean": "No PhysLean formalization of this bridge for Hilbert-Schmidt operators is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this bridge for Hilbert-Schmidt operators is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of this bridge for Hilbert-Schmidt operators is recorded here.",
-      "other_lean": "No other Lean formalization of this bridge for Hilbert-Schmidt operators is recorded here."
+      "other_lean": "The five-part theorem for all compact operators is in the vendored EllipticPDE library. Our step is that Hilbert-Schmidt and trace-class operators are compact."
     }
   },
   "empirical": {

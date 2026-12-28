@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. That a PCT operator exists for every such theory is still an axiom."
+    "audit_notes": "Standard axioms only. That a PCT operator exists for every such theory is proved in the module PCT.Theorem."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates uniqueness and checking, which are proved, from existence, which is assumed.",
+    "hypothesis_delta": "Separates uniqueness and checking from existence, which other modules prove.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not surveyed.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "The fields acting on the vacuum come close to every state, so a symmetry that is known on the vacuum and on the fields is known everywhere.",
-    "paper_vs_kernel_trap": "Uniqueness is not existence. This file shows how to recognize a PCT operator; that there is always one is wightman_reconstruction_antiunitary_axiom.",
+    "paper_vs_kernel_trap": "Uniqueness is not existence. This file shows how to recognize a PCT operator; that there is always one is `cpt_theorem_unconditional`.",
     "key_equation_ascii": "Theta phi_a(f) v = sum_b T(a*, b) phi_b(f(-x)) Theta v",
     "glossary_anchors": [
       "cpt-theorem",
@@ -111,7 +111,7 @@
       "Continuous.ext_on",
       "induction"
     ],
-    "anti_goodhart_lesson": "An existence axiom needs a criterion for testing known models.",
+    "anti_goodhart_lesson": "An existence theorem needs a criterion for testing known models.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

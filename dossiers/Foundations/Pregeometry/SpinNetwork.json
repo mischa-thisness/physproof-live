@@ -25,19 +25,19 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
-      "CODATA2022"
+      "RovelliSmolin1995",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. X (Self-adjointnes)",
-        "role": "Operator-theoretic background for discrete geometric spectra."
+        "bib_key": "RovelliSmolin1995",
+        "ref": "Sec. 4 (Area)",
+        "role": "Discrete area spectrum of spin network states in loop quantum gravity."
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "PhysProof.Foundations.Pregeometry.SpinNetwork & SpinNet",
-        "role": "Direct specification of finite SU(2) spin networks, Casimir area eigenvalues, positive area."
+        "bib_key": "PhysProof2026",
+        "ref": "SpinNetwork",
+        "role": "Finite graphs with SU(2) labels and the area formula of loop quantum gravity."
       },
       "modern_refinements": []
     },
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Kinematic LQG area eigenvalues for transverse isolated punctures.",
+      "validity_envelope": "Edges that simply cross the surface. The full area spectrum has more values, and its gap can be as small as half of `area_gap`.",
       "where_idealization_breaks": [
         "Does not construct the Ashtekar-Lewandowski Haar measure."
       ],
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Loop Quantum Gravity represents quantized spatial geometry by SpinNetwork graphs whose SU(2)-labeled edges contribute discrete Casimir summands to areaEigenvalue.",
     "paper_vs_kernel_trap": "The area here is a formula, not an operator on a state space. Volume and gauge invariance are treated in `SpinNetworkVolume` and `SpinNetworkFunction`.",
-    "key_equation_ascii": "A(gamma_lP2, {j_e}) = 8*pi*gamma_lP2 * sum_e sqrt(j_e*(j_e))",
+    "key_equation_ascii": "A(gamma_lP2, {j_e}) = 8*pi*gamma_lP2 * sum_e sqrt(j_e*(j_e+1))",
     "glossary_anchors": []
   },
   "counterfactuals": [

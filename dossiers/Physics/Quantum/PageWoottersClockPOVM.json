@@ -25,18 +25,18 @@
   },
   "literature": {
     "bib_keys": [
-      "Wheeler1990",
+      "PageWootters1983",
       "Moreva2014"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Relational quantum obs",
+        "bib_key": "PageWootters1983",
+        "ref": "Evolution without evolution",
         "role": "Conceptual origin of internal quantum clock conditioning"
       },
       "direct_formalized_source": {
-        "bib_key": "Wheeler1990",
-        "ref": "Fig. 1-3 two-photon polarization clock experiment",
+        "bib_key": "Moreva2014",
+        "ref": "Figs. 1-3, two-photon polarization clock experiment",
         "role": "Experimental two-qubit relational conditioning protocol"
       },
       "modern_refinements": []

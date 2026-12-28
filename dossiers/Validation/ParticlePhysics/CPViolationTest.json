@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.CPViolationTest",
   "fingerprints": {
-    "decl_sig_sha256": "43a26129a2ade18e7f62bf5c356a95bbbe4f90222f15295b612d5642195221c7",
+    "decl_sig_sha256": "826a22bf46156c231a1339e26907541a456d6a0901b3f233f6d5faa43caf6dba",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "b5ac8efe4f1d9617e47f88dea02ec1e4a2a4ef506899c8695558a8f8405c7eae"
   },
@@ -61,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

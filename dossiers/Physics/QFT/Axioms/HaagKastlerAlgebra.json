@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra",
   "fingerprints": {
-    "decl_sig_sha256": "dcb0f93e9a1b4ec51f9e0f4eaaed39302300de267c968a8acb73f5021e696d17",
+    "decl_sig_sha256": "f610966084045692518406140216ae4e1467723e9a2fcaa9a5a546d09c85860e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -29,7 +29,7 @@
   "literature": {
     "bib_keys": [
       "Haag1996",
-      "ReedSimon1975"
+      "ReedSimon1980"
     ],
     "lineage": {
       "origin": {
@@ -38,8 +38,8 @@
         "role": "Defines Hilbert-space star-subalgebra nets over Poincare double cones"
       },
       "direct_formalized_source": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII, joint spectral measures for translation gener",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII, spectral measures of generators",
         "role": "Provides the joint four-momentum Borel PVM mass-gap formulation"
       },
       "modern_refinements": []

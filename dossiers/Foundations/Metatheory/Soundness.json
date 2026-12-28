@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.Soundness",
   "fingerprints": {
-    "decl_sig_sha256": "c345956771d37e76b8721b272bf8d6159978740c327a2b955f68ec807c7f6e56",
+    "decl_sig_sha256": "5b5da0b7ca607712cf4a502ff4aa8ee9348a4684a6205aa2305ef4095bc61b67",
     "axiom_closure_sha256": "516073845a6f6a74f043035998cb7c55224b22eea196e0c4e18deebe00bb5b85",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -24,7 +24,7 @@
       "PhysProof.Metatheory.no_injective_venv_byte_encoder",
       "PhysProof.Metatheory.not_uniq_without_wellFormed_ctx"
     ],
-    "audit_notes": "Carries one custom axiom, `typeCheck_sound`, and no sorry. A statement on self-verification was withdrawn, because an echo program satisfied it."
+    "audit_notes": "No sorry and no project axiom. The axiom on `typeCheck` was withdrawn, not proved: that function rejects every input, so the axiom said nothing."
   },
   "literature": {
     "bib_keys": [
@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Ringer2019",
-        "ref": "Sec. 4.1",
+        "ref": "Sec. 4.4.1",
         "role": "Surveys proof checkers that verify themselves."
       },
       "direct_formalized_source": {
@@ -46,11 +46,11 @@
     },
     "hypothesis_delta": "Transports closedness, weakening, and typehood directly from vendored Lean4Lean.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Denumerable/Encodable pairing primitives",
       "physlib_physlean": "none",
-      "coq_rocq": "MetaCoq typechecker soundness (fully proved).",
-      "isabelle_afp": "none",
+      "coq_rocq": "MetaCoq typechecker soundness, proved assuming strong normalization.",
+      "isabelle_afp": "Metalogic_ProofChecker: Isabelle's metalogic with a proof checker.",
       "other_lean": "Lean4Lean kernel soundness formalization"
     }
   },
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure E0 type-theoretic metatheory, Cantor-pairing Godel numbering.",
       "where_idealization_breaks": [
-        "`typeCheck_sound` is still a custom axiom, and unique typing is assumed where it is used."
+        "Unique typing is assumed where it is used."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "No physics: typing lemmas over VEnv stand beside statements about simple machines that say very little.",
-    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture, and `typeCheck_sound` is an axiom.",
+    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` assumes the conjecture. A checker that really accepts terms is in `VerifiedTypeInference`.",
     "key_equation_ascii": "IsDefEq(env, n, ctx, e, e', A) -> IsDefEq(env, n, ctx ++ ctx', e, e', A)",
     "glossary_anchors": [
       "isdefeq",
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "IsDefEq.weakN",
-    "informal_claim": "Under a well-formed environment (WFEnv env) and a de Bruijn-closed.",
+    "informal_claim": "In a well-formed environment and a closed context, an equality of terms still holds after the context is extended.",
     "key_tactic_idioms": [
       "intro",
       "exact",
@@ -120,5 +120,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove `typeCheck_sound`, and unique typing for declared environments."
+  "open_next_step": "Prove unique typing for declared environments."
 }

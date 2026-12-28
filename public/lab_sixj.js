@@ -142,7 +142,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const dirty = new Set();
 
   const card = (title, id) => {
-    const section = el('section', 'lab-card sj-card');
+    const section = el('section', 'pn sj-card');
     section.id = id;
     section.append(el('h3', 'sj-title', title));
     return section;
@@ -497,7 +497,6 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Edge lengths j + 1/2, the volume V and the amber Ponzano–Regge curve are floating-point geometry. No theorem here relates them to the symbol.',
   ]));
   const limits = card('NOT COVERED', 'sj-limits');
-  limits.classList.add('is-limit');
   limits.append(list([
     'Ponzano–Regge asymptotics for large spins.',
     'Regge symmetries beyond the 24 tetrahedral ones.',

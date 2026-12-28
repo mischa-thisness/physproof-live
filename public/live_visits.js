@@ -2,7 +2,7 @@
 // The server sends each stored event as a few numbers, and says who sent it. The rules below turn a day of them into
 // rows. Nothing is dropped: every stored event is still there under RAW.
 
-const { node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
+const { moreSign, node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
 
 export const VISIT_FILTERS = ['ALL', 'PEOPLE', 'AI', 'SEARCH', 'UNNAMED', 'ACTIONS', 'OURS', 'RAW'];
 
@@ -373,9 +373,8 @@ export function matchesVisit(story, filter, query = '') {
 
 const GROUPS = [['people', ['person', 'asked']], ['unnamed', ['robot', 'unnamed']], ['search', ['search']], ['directories', ['directory']], ['training', ['training']]];
 
-/** The numbers at the top: today's events from outside by kind, what was read, and each quarter of an hour of the last day. */
+/** The numbers of the last 24 hours: events from outside by kind, our own, what was read, and each quarter of an hour. */
 export function visitSummary(events, visitors, nowMs) {
-  const today = dayStart(nowMs);
   const kinds = Object.fromEntries(GROUPS.map(([g]) => [g, 0]));
   const paths = [];
   const outside = Array(96).fill(0);
@@ -383,13 +382,14 @@ export function visitSummary(events, visitors, nowMs) {
   const from = nowMs - DAY;
   for (const [, ts, who, kind, path] of events) {
     const v = visitors.get(who);
-    if (!v) continue;
-    if (ts > from && ts <= nowMs) (v.own ? ours : outside)[Math.min(95, Math.floor((ts - from) / (15 * MIN)))]++;
-    if (v.own || ts < today) continue;
+    if (!v || ts <= from || ts > nowMs) continue;
+    (v.own ? ours : outside)[Math.min(95, Math.floor((ts - from) / (15 * MIN)))]++;
+    if (v.own) continue;
     kinds[GROUPS.find(([, of]) => of.includes(v.kind))[0]]++;
     if (kind === 'agent_req') paths.push(path);
   }
-  return { kinds, total: Object.values(kinds).reduce((a, b) => a + b, 0), read: paths.length ? sayReads(paths, 5) : '', outside, ours };
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  return { kinds, total: sum(outside), own: sum(ours), read: paths.length ? sayReads(paths, 5) : '', outside, ours };
 }
 
 const PAGE = 2000;
@@ -397,7 +397,8 @@ const WAIT_MS = 5000;
 
 /** The visits as a source for the list in live_stories.js. It loads whole days, newest first, and follows new events. */
 export function createVisitSource({ isVisible, onChange }) {
-  const head = node('div', 'lv-top');
+  const head = node('div', 'lv-top ls-extra');
+  head.hidden = true;
   const failed = new Set();
   const visitors = new Map();
   const numberOf = new Map();
@@ -455,7 +456,7 @@ export function createVisitSource({ isVisible, onChange }) {
         }
         if (!page) break;
         before = page.has_more_before && page.events.length ? page.next_before_seq : -1;
-      } while (before > 0 && (isAll || since() === had || since() > dayStart(events.at(-1)[1])));
+      } while (before > 0 && (isAll || since() === had || since() > dayStart(events.at(-1)[1]) || events[0][1] > Date.now() - DAY)); // the chart needs all of the last 24 hours
       asking = null;
       onChange();
     })();
@@ -480,60 +481,40 @@ export function createVisitSource({ isVisible, onChange }) {
     return cached.stories;
   }
 
+  /** One row, as in the other feeds: the last 24 hours as a chart and in numbers. Who they were opens in `head`, above the list. */
   function drawTop(strip, nowMs) {
-    const isEmpty = !events.length;
-    head.hidden = strip.hidden = isEmpty;
-    if (isEmpty) return;
+    if (!events.length) return;
     const s = visitSummary(events, visitors, nowMs);
     const now = JSON.stringify([s, isOpen]);
     if (now === drawnTop) return;
     drawnTop = now;
-    const line = node('div', 'lv-today');
-    line.append(node('b', '', 'Today from outside'), node('span', '', `${num(s.total)} ${s.total === 1 ? 'event' : 'events'}`));
-    const bar = node('div', 'lv-bar');
-    bar.setAttribute('aria-hidden', 'true');
-    const legend = node('div', 'lv-legend');
-    for (const [name, n] of Object.entries(s.kinds)) {
-      const part = node('span', `is-${name}`);
-      part.append(node('b', '', num(n)), ` ${name}`);
-      legend.append(part);
-      // One small mark for each event would be too many, so the bar has a hundred equal parts at most.
-      const share = s.total ? Math.max(n ? 1 : 0, Math.round((100 * n) / s.total)) : 0;
-      for (let i = 0; i < share; i++) bar.append(node('i', `is-${name}`));
-    }
-    const btn = node('button', 'ls-more', isOpen ? 'Less' : 'More');
+    const counts = node('span', 'lv-counts');
+    counts.append(node('b', '', `${num(s.total)} outside`), ` · ${num(s.own)} ours`);
+    const btn = node('button', 'ls-more');
+    btn.append(moreSign(isOpen));
     btn.type = 'button';
     btn.setAttribute('aria-expanded', String(isOpen));
-    btn.setAttribute('aria-label', `${isOpen ? 'Less' : 'More'} about today’s visits`);
+    btn.setAttribute('aria-label', `${isOpen ? 'Less' : 'More'} about the visits of the last 24 hours`);
     btn.addEventListener('click', () => {
       isOpen = !isOpen;
       drawTop(strip, Date.now());
-      head.querySelector('.ls-more').focus({ preventScroll: true });
+      strip.querySelector('.ls-more').focus({ preventScroll: true });
     });
-    legend.append(btn);
-    const parts = [line, ...(s.total ? [bar] : []), legend];
-    if (isOpen) {
-      const box = node('div', 'ls-extra');
-      for (const [h, t] of [
-        ...(s.read ? [['What they read', `${cap(s.read)}.`]] : []),
-        ['People', 'Browsers that behave like a person’s, and questions that someone asked ChatGPT, Claude or another AI.'],
-        ['Unnamed', 'Visitors that don’t say who they are, and browsers without a person. Nearly all are programs.'],
-        ['Search', 'Robots that collect pages for search engines.'],
-        ['Directories', 'Lists of programs that AI agents can use.'],
-        ['Training', 'Robots that collect text for AI models.'],
-      ]) {
-        const p = node('p');
-        p.append(node('b', '', `${h}.`), ` ${t}`);
-        box.append(p);
-      }
-      parts.push(box);
-    }
-    head.replaceChildren(...parts);
-    const sum = (a) => a.reduce((x, y) => x + y, 0);
-    const counts = node('span', 'lv-counts');
-    counts.append(node('b', '', `${num(sum(s.outside))} outside`), node('span', '', `${num(sum(s.ours))} ours`));
     strip.title = 'Events in each quarter of an hour of the last 24 hours. Blue is from outside, grey is ours.';
-    strip.replaceChildren(node('span', '', '24 h'), stripSvg([[s.ours, 'is-ours'], [s.outside, 'is-out']], `${num(sum(s.outside))} events from outside and ${num(sum(s.ours))} of our own in the last 24 hours`, 22), counts);
+    strip.replaceChildren(node('span', '', '24 h'), stripSvg([[s.ours, 'is-ours'], [s.outside, 'is-out']], `${num(s.total)} events from outside and ${num(s.own)} of our own in the last 24 hours`), counts, btn);
+    head.hidden = !isOpen;
+    head.replaceChildren(...[
+      [`PEOPLE ${num(s.kinds.people)}`, 'Browsers that behave like a person’s, and questions that someone asked ChatGPT, Claude or another AI.'],
+      [`UNNAMED ${num(s.kinds.unnamed)}`, 'Visitors that don’t say who they are, and browsers without a person. Nearly all are programs.'],
+      [`SEARCH ${num(s.kinds.search)}`, 'Robots that collect pages for search engines.'],
+      [`DIRECTORIES ${num(s.kinds.directories)}`, 'Lists of programs that AI agents can use.'],
+      [`TRAINING ${num(s.kinds.training)}`, 'Robots that collect text for AI models.'],
+      ...(s.read ? [['What they read', `${cap(s.read)}.`]] : []),
+    ].map(([h, t]) => {
+      const p = node('p');
+      p.append(node('b', '', `${h}.`), ` ${t}`);
+      return p;
+    }));
   }
 
   return {
@@ -559,35 +540,5 @@ export function createVisitSource({ isVisible, onChange }) {
       }, Math.max(300, askedAt + WAIT_MS - performance.now()));
     },
     summary: () => (total ? `${num(total)} events${firstTs ? ` since ${dateOf(firstTs)}` : ''}` : ''),
-  };
-}
-
-/** The filter buttons of the feed. `onSearch` opens the search field of the panel. */
-export function createVisitBar({ onPick, onSearch }) {
-  const bar = node('div', 'lv-filter-bar');
-  bar.setAttribute('role', 'toolbar');
-  bar.setAttribute('aria-label', 'Filter the visits');
-  const group = node('div', 'live-filters');
-  const buttons = VISIT_FILTERS.map((name) => {
-    const b = node('button', 'fbtn', name);
-    b.type = 'button';
-    b.dataset.tipKey = `visits.${name.toLowerCase()}`;
-    b.addEventListener('click', () => onPick(name));
-    group.append(b);
-    return b;
-  });
-  const search = node('button', 'btn btn-xs lf-search-btn', 'Search');
-  search.type = 'button';
-  search.addEventListener('click', onSearch);
-  bar.append(group, search);
-  return {
-    bar,
-    search,
-    show(filter) {
-      for (const b of buttons) {
-        b.classList.toggle('active', b.textContent === filter);
-        b.setAttribute('aria-pressed', String(b.textContent === filter));
-      }
-    },
   };
 }

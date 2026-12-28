@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
   "fingerprints": {
-    "decl_sig_sha256": "2447e49d6d57ff34a3c1cc70bd171a36a58272d159296e02a89d7b61f34d06b8",
+    "decl_sig_sha256": "60d8bd9a5743a62fa7e8ce1864c45d833db128668bede5017eea2965346579f1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves an Archimedean rational-approximation wrapper for the ComputableReal spectral gap of a finite rational.",
-    "formal_envelope": "Defines PhysicalPrediction as a finite RatHermitian matrix (dim >= 2) with positive rational precision tolerance.",
+    "plain_thesis": "Shows that the spectral gap of a rational tridiagonal matrix is a computable real number and can be approximated to any given tolerance.",
+    "formal_envelope": "A PhysicalPrediction is such a matrix of size at least 2, without zeros beside the diagonal, together with a positive tolerance.",
     "proof_engine": "Direct composition of computable finite-matrix gap witnesses with linear arithmetic."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys in file; assert_no_sorry checks physicalPrediction_nonempty and physical_predictions_are_computable, while assert_pure_kernel."
+    "audit_notes": "No sorry and no custom axiom. That the computed number is the true gap is proved in FiniteDimSpectral."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces general continuum observables with finite-dimensional rational symmetric matrices packaged inside PhysicalPrediction records.",
+    "hypothesis_delta": "Replaces general observables by the gap of a rational tridiagonal matrix without zeros beside the diagonal.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds atop Mathlib rational matrices.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Models a finite-dimensional toy readout whose rational symmetric Hamiltonian carries a computable spectral gap approximate to any requested rational precision.",
-    "paper_vs_kernel_trap": "Despite the header claiming all physical predictions are computable, digital_physics_prediction_bootstrap ignores its _pred argument and restricts to RatHermitian inputs.",
+    "paper_vs_kernel_trap": "The word prediction means only the gap of such a matrix. `digital_physics_prediction_bootstrap` ignores its argument and says only that a heat bound is positive.",
     "key_equation_ascii": "exists gap n, |gap.toReal - gap.approx n| <= pred.precision /\\ 0 < bekensteinBound R ",
     "glossary_anchors": [
       "landauer-principle",
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.physical_predictions_are_computable",
-    "informal_claim": "For every PhysicalPrediction consisting of a finite rational symmetric matrix of dimension.",
+    "informal_claim": "For every rational tridiagonal matrix of size at least 2 without zeros beside the diagonal, some approximation of its computable gap lies within the given tolerance.",
     "key_tactic_idioms": [
       "have",
       "refine",

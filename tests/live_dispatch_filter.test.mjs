@@ -184,3 +184,35 @@ test('LiveTraceRoom server dispatch index, MCP/WebMCP kind="dispatch", journal p
   const title = dec.decode(new Uint8Array(e.memory.buffer, e.res_title_ptr(), e.res_title_len()));
   assert.ok(title.includes('Dispatch') && body.includes('\x1e'), `lfCat:dispatch tooltip must be dual-layer: ${title}`);
 });
+
+test('live_search createRoomDispatchLoader: whoever asks while a request is under way gets one more if it fails, and none if it works', async (t) => {
+  const { createRoomDispatchLoader } = await import('../public/live_search.js');
+  const real = globalThis.fetch;
+  t.after(() => { globalThis.fetch = real; });
+  const waiting = [];
+  globalThis.fetch = () => new Promise((resolve) => { waiting.push(resolve); });
+  const settled = () => new Promise((r) => setTimeout(r, 0));
+  const answer = async (res) => { waiting.shift()(res); await settled(); };
+  const failed = { ok: false };
+  const works = { ok: true, json: async () => ({ events: [{ seq: 7 }], has_more_before: false }) };
+  const seen = [];
+  const loader = createRoomDispatchLoader({ room: 'main', onEvents: (evs) => seen.push(...evs.map((ev) => ev.seq)) });
+
+  assert.equal(loader.ensureLoaded(), true);
+  await answer(failed);
+  assert.equal(waiting.length, 0, 'nobody asked again');
+
+  loader.ensureLoaded();
+  assert.equal(loader.ensureLoaded(), false);
+  loader.ensureLoaded();
+  assert.equal(waiting.length, 1, 'one request at a time');
+  await answer(failed);
+  assert.deepEqual([waiting.length, loader.getState().loading], [1, true], 'the click counts');
+  await answer(failed);
+  assert.deepEqual([waiting.length, loader.getState().loading], [0, false], 'and only once');
+
+  loader.ensureLoaded();
+  loader.ensureLoaded();
+  await answer(works);
+  assert.deepEqual([waiting.length, seen], [0, [7]]);
+});

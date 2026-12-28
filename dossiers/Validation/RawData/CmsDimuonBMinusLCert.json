@@ -108,7 +108,7 @@
     "characteristic_lab_scale": "LHC TeV-scale proton-proton collisions",
     "breakdown_scale": "Sub-GeV non-perturbative hadronic resonances",
     "falsification_protocol": {
-      "observable_inequality": "CL_s(Z'_{B-L}) < 0.05 for exclusion",
+      "observable_inequality": "P(0 events | 3 expected) <= 0.0498 < 0.05",
       "apparatus_class": "Superconducting solenoidal collider detector",
       "refuting_outcome": "Observation of a localized excess of opposite-sign muon pairs",
       "executable_check_ref": null

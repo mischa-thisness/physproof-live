@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Conway1990"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Thm. VII.1",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Thm. VII.1",
         "role": "Continuous functional calculus via spectral projection limits"
       },
       "direct_formalized_source": {

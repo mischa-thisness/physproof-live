@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GridIsoperimetry.Core",
   "fingerprints": {
-    "decl_sig_sha256": "19f8f21db2eb58fcc414fa44a3b4cd9931969e66b69df842d9c3c2f55eca86cf",
+    "decl_sig_sha256": "97fbe3d1a202968a3490852a35d90946cc2729d08f49e21102f4f10d02bfd26a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "To cut a region out of a square sheet of graph paper you need a certain length of fence. That length also limits how much quantum information two regions can share.",
-    "formal_envelope": "Holds for regions of any shape on an L by L grid with free edges.",
+    "formal_envelope": "L by L grids with free edges. The squared-fence bounds hold for regions of any shape. The box bound needs a box that misses a row and a column, and grows with its shorter side.",
     "proof_engine": "In every row that is partly inside and partly outside, the fence is crossed at least once."
   },
   "epistemic_audit": {

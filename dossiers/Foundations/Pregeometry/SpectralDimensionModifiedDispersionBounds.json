@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpectralDimensionModifiedDispersionBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "0a26077099d281ec11531fe11898b93fea40f3f4e09a847105bff880bc19e629",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "At every scale the spectral dimension of the modified energy law lies between its two limits.",
+    "formal_envelope": "Flat space, energy law with an added power, c > 0.",
+    "proof_engine": "Shows that two rescaled return probabilities are monotone."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Horava2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Horava2009",
+        "ref": "Spectral Dimension of the Universe in Quantum Gravity at a Lifshitz Point",
+        "role": "The dispersion relation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpectralDimensionModifiedDispersionBounds",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Strengthens the statement on the two limits.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat space, energy law with an added power, c > 0.",
+      "where_idealization_breaks": [
+        "The version with log ratios covers only the space part."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Lying between the limits doesn't mean that the dimension is monotone in the scale.",
+    "key_equation_ascii": "1 + d/z <= d_s <= 1 + d",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exponent at least 2",
+      "formal_binder": "(hz : 2 ≤ z)",
+      "what_breaks_if_dropped": "For z = 1 the added term has the same power, and nothing runs.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ModifiedDispersion.spatial_logRatio_ultraviolet",
+    "informal_claim": "At small scales the log ratio of the spatial return probability tends to d/z.",
+    "key_tactic_idioms": [
+      "rw",
+      "linarith",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Bounds at every scale say more than limits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Decide whether the dimension is monotone."
+}

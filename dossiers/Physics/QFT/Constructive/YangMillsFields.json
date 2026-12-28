@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Average polynomials of the link variables on ever finer and larger lattices. If the averages settle, they define fields, and every local gauge-invariant quantity is a combination of basis fields up to a small remainder.",
-    "paper_vs_kernel_trap": "`HasYangMillsFields` reads like a result. It is a definition, and the only proof of it for a group uses two axioms.",
+    "paper_vs_kernel_trap": "`HasYangMillsFields` reads like a result. It is a definition, and the only proof of it for a group uses the axiom that assumes the open problem.",
     "key_equation_ascii": "|x|^8 (log|x|)^2 W(x) -> C > 0 as x -> 0",
     "glossary_anchors": [
       "aqft-wightman",

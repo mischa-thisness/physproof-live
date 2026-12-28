@@ -62,7 +62,8 @@ pub extern "C" fn spec_ptr() -> u32 {
 pub unsafe extern "C" fn bulk_ptr(min_len: u32) -> u32 {
     let base = heap_base();
     let p = base + OFF_BULK;
-    if unsafe { ensure_bytes(p.saturating_add(min_len as usize)) } { p as u32 } else { 0 }
+    let end = p.saturating_add(min_len as usize);
+    if unsafe { ensure_bytes(end) && wi_make_room(end) } { p as u32 } else { 0 }
 }
 
 // ============================================================================
@@ -1439,6 +1440,7 @@ pub unsafe extern "C" fn silicon_dff_waveform(
 // 8. Bare-Metal What-If Transitive Purity & Marginal Debt Unlock Simulator
 // ============================================================================
 
+/// Lowest start of the arena. A larger bulk input moves it up, see `wi_make_room`.
 const OFF_WHATIF_ARENA: usize = 0x20_0000;
 const WI_MAX_RANK: usize = 128;
 
@@ -1454,14 +1456,38 @@ struct WhatIfState {
     queue_ptr: usize,
     unlocked_ptr: usize,
     rank_ptr: usize,
+    end: usize,
 }
 
 static mut WI: WhatIfState = WhatIfState {
     v: 0, proj_total: 0,
     flags_ptr: 0, in_off_ptr: 0, in_adj_ptr: 0,
     base_taint_ptr: 0, sim_taint_ptr: 0, cleared_ptr: 0,
-    queue_ptr: 0, unlocked_ptr: 0, rank_ptr: 0,
+    queue_ptr: 0, unlocked_ptr: 0, rank_ptr: 0, end: 0,
 };
+
+/// Moves a loaded arena above `bulk_end`, so that a large bulk input does not overwrite it.
+unsafe fn wi_make_room(bulk_end: usize) -> bool {
+    unsafe {
+        let start = WI.flags_ptr;
+        if WI.v == 0 || bulk_end <= start { return true; }
+        // `bulk_end` is inside the memory here, so this cannot overflow.
+        let by = ((bulk_end + 3) & !3) - start;
+        if !ensure_bytes(WI.end + by) { return false; }
+        core::ptr::copy(start as *const u8, (start + by) as *mut u8, WI.end - start);
+        WI.flags_ptr += by;
+        WI.in_off_ptr += by;
+        WI.in_adj_ptr += by;
+        WI.base_taint_ptr += by;
+        WI.sim_taint_ptr += by;
+        WI.cleared_ptr += by;
+        WI.queue_ptr += by;
+        WI.unlocked_ptr += by;
+        WI.rank_ptr += by;
+        WI.end += by;
+        true
+    }
+}
 
 #[inline(always)]
 unsafe fn wi_rd32(base: usize, off: usize) -> u32 {
@@ -1596,7 +1622,7 @@ pub unsafe extern "C" fn whatif_load_pplg(len: u32) -> u32 {
             0
         };
 
-        let mut p = heap_base() + OFF_WHATIF_ARENA;
+        let mut p = (heap_base() + OFF_WHATIF_ARENA).max(src + n_len);
         let alloc = |p: &mut usize, bytes: usize| -> usize {
             let a = (*p + 3) & !3;
             *p = a + bytes;
@@ -1665,6 +1691,7 @@ pub unsafe extern "C" fn whatif_load_pplg(len: u32) -> u32 {
             flags_ptr, in_off_ptr, in_adj_ptr,
             base_taint_ptr, sim_taint_ptr, cleared_ptr,
             queue_ptr, unlocked_ptr, rank_ptr,
+            end: p,
         };
         let base_pure = wi_bfs_pure(6, false, base_taint_ptr as *mut u8);
         let out = (heap_base() + OFF_OUT) as *mut u32;

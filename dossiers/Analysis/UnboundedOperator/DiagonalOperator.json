@@ -26,12 +26,13 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1975",
+      "ReedSimon1980",
       "Schmudgen2012"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. II, Ch. VIII & X, Unbounded symmetric and essentia",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII, Unbounded Operators",
         "role": "Classical core-versus-closure paradigm for quantum observables"
       },
       "direct_formalized_source": {

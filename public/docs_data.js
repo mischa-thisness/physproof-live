@@ -137,7 +137,15 @@ export const DOC_META = Object.freeze({
     summary: 'Documents CC0-1.0 public-domain scope and separates third-party Apache-2.0 attribution boundaries across vendored libraries.',
   },
 
-  // --- Executive Council Decisions (23) ---
+  // --- Executive Council Decisions (25) ---
+  'physproof:docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md': {
+    date: '2026-12-27', docType: 'council', signal: 'Defer · 6/8', words: 4387,
+    summary: 'Bicameral AI-panel (5G+3C + Shadow Arbiter) ruling deferring expansion behind an unbundled vacuity purge (Wave 1A), parallel public score/retirement anti-laundering and opaque-Prop linter fixes (Wave 1B), deletion-only placeholder burn-down (zero typeclass wrapping), and premise-deletion-gated obstruction and E0/E3 falsifier modules (includes 2026-12-27 status note after combined landing).',
+  },
+  'physproof:docs/council/CNL-20261227-2F80_discrete_qi_continuum_strategy.md': {
+    date: '2026-12-27', docType: 'council', signal: 'Pivot · 9/9', words: 3407,
+    summary: 'Unanimous 9-seat bicameral ruling mandating gate-first mechanical coupling and forwarded-hypothesis controls, a 0-CU 3D BCC QCA LIV calibration guard, zero-legacy-edit CC0-1.0 regime-separation leaves, and atomic Envariance/Omnibus scope disclosures.',
+  },
   'physproof:docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md': {
     date: '2026-12-23', docType: 'council', signal: 'Pivot · 4/9', words: 3350,
     summary: 'Bicameral 6G+3C ruling unbundling post-fleet QG vacuity cleanup (PR 1: 6 stubs across HolographicEntropy, PregeometryTarget, GravEntanglementTest & GrandUnification) from tripartite A-M-B classical-mediator BMV and CP-generator OSSWD prototypes (PR 2).',
@@ -231,7 +239,15 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (39) ---
+  // --- Deep Research Dossiers & Monographs (41) ---
+  'physproof:docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md': {
+    date: '2026-12-27', docType: 'research', signal: 'Grade C · 48%', words: 13644,
+    summary: 'Literature survey with Claude blind review across 170 unique primary works (0 retractions; four claims C14/C79/C81/C83 had initial quote or link defects logged in the dossier) finding none that derives 3+1D chiral gauge QFT and 4D nonlinear gravity without geometric/symmetry/holographic assumptions, mapping four excluded or strongly constrained regimes, constrained Everpresent Lambda, and four 2026-2035 test windows.',
+  },
+  'physproof:docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md': {
+    date: '2026-12-26', docType: 'research', signal: 'Grade D · 45%', words: 12157,
+    summary: 'Primary-source synthesis of locally finite quantum-information networks, 4D Lorentz symmetry, chiral gauge fields, definite records, and light-speed dispersion alongside a 21-module PhysProof audit (118 sources, 0 snippets, 0 retractions, structural Grade D ceiling).',
+  },
   'physproof:docs/research/DR-20261225-82A6_physproof_interactive_exhibits_v2.md': {
     date: '2026-12-24', docType: 'research', signal: 'Grade A · 89%', words: 10171,
     summary: 'Topology D architecture and 13-exhibit AMOLED interactive museum plan across all 9 GUT-PCI pillars with +0 B cold-boot footprint and 3 pure-CIC_0 companion Wasm closures (104 primary sources, 73 audited claims).',
@@ -397,7 +413,7 @@ export const DOC_META = Object.freeze({
     summary: 'Hardware benchmarks on RTX 5090 (238 Hz) proving virtualized GPU-composited DOM + SIMD128 Wasm beats JS frameworks by orders of magnitude.',
   },
 
-  // --- Blueprints, Master Plans & Locked Specs (20) ---
+  // --- Blueprints, Master Plans & Locked Specs (21) ---
   'system:docs/metal/ARCHITECTURE.md': {
     date: '2026-12-16', docType: 'blueprint', signal: 'Metal Spec', words: 1454,
     summary: 'Specifies Proof-Carrying Bare-Metal (.pcbm) total bounded state machines across x86_64, AArch64, RV64GC, and SmartNIC hardware.',
@@ -413,6 +429,14 @@ export const DOC_META = Object.freeze({
   'system:docs/metal/TRACE2FSM_PLAN.md': {
     date: '2026-12-16', docType: 'blueprint', signal: 'Trace2FSM Plan', words: 1175,
     summary: 'Zero-datasheet hypervisor trace learning pipeline inducing mathematically checkable Mealy FSM (.hcd) hardware contract descriptors.',
+  },
+  'physproof:docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md': {
+    date: '2026-12-27', docType: 'blueprint', signal: '4-Wave Plan', words: 3019,
+    summary: 'Four-wave execution blueprint implementing CNL-20261227-67FF and DR-20261227-BF3D (with 2026-12-27 status note after combined landing): unbundled vacuity purge, public score/retirement anti-laundering and opaque-Prop linter, deletion-only placeholder cleanup, and premise-deletion-gated obstruction and E0/E3 falsifier modules.',
+  },
+  'physproof:docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md': {
+    date: '2026-12-27', docType: 'blueprint', signal: 'Gate-First Plan', words: 2761,
+    summary: '4-stage gate-first execution blueprint implementing CNL-20261227-2F80 across physproof-forge (0-CU 3D BCC + LHAASO 6.9e11 GeV guard), PhysProof (StatementCoupling controls + 3 concrete CC0-1.0 leaves), and atomic Validation/physproof-live sync.',
   },
   'physproof:docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md': {
     date: '2026-12-19', docType: 'blueprint', signal: 'Master Plan', words: 4116,
@@ -675,7 +699,7 @@ export const DOC_META = Object.freeze({
     summary: 'Earliest Astro/Cloudflare Pages v2 monograph strategy preserved for provenance after pivoting to bare-metal Rust Wasm physproof-live.',
   },
   'physproof:docs/README.md': {
-    date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 1197,
+    date: '2026-12-27', living: true, docType: 'archive', signal: 'Repo Index', words: 1980,
     summary: 'Master directory index of all Executive Council decisions, Deep Research dossiers, and blueprints inside mischa-thisness/PhysProof.',
   },
   'physproof:docs/GUIDE.md': {
@@ -736,7 +760,8 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
-          { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
+          { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge & Anti-Laundering Pilot Before Deletion-Only Placeholder Removal & Premise-Deletion-Gated Obstruction/Falsifier Roadmap (6/8 Defer)', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },
+          { kind: 'CNL', tag: 'CNL-20261227-2F80', title: 'Discrete Quantum-Information Continuum Strategy: Gate-First Coupling Controls, 0-CU 3D BCC QCA LIV Guard, Zero-Legacy-Edit CC0 Leaves & Atomic Envariance/Omnibus Disclosures (9/9 Unanimous)', repo: 'physproof', path: 'docs/council/CNL-20261227-2F80_discrete_qi_continuum_strategy.md' },
           { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Unbundle Post-Fleet Vacuity Purge (PR 1: 6 Stubs) From Tripartite A-M-B Classical-Mediator BMV & CP-Generator OSSWD Prototypes (PR 2)', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
           { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Time-Boxed W0-W5 Pivot, FiniteGNSBridge Leaf Isolation, Cycle-Free BennettReversibility & Exact-Meta CC0 Cone Firewall', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness, VMA Sharding & Detached Replay', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
@@ -761,6 +786,9 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035) (170 Works, Grade C · 48%)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
+          { kind: 'DR', tag: 'DR-20261227-62D9', title: 'Locally Finite Quantum-Information Networks and Continuum Limits: 4D Lorentz Symmetry, Chiral Gauge Fields, Definite Records, Light-Speed Dispersion & 21-Module PhysProof Audit (118 Sources, Grade D Ceiling)', repo: 'physproof', path: 'docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md' },
+          { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
           { kind: 'DR', tag: 'DR-20261225-82A6', title: 'PhysProof Exhibits v2: 13 Curated Interactive AMOLED Exhibits, Topology D Architecture, Pure-CIC_0 Companion Closures & 9-Pillar GUT-PCI Pedagogy (104 Primary Sources)', repo: 'physproof', path: 'docs/research/DR-20261225-82A6_physproof_interactive_exhibits_v2.md' },
           { kind: 'DR', tag: 'YM · PP-0254..0256', title: 'Constructive 4D Yang-Mills Area Law, Gauge-Invariant FMS Higgs, 3D Singer-Gribov Obstruction & Pure-CIC_0 Dual-Wasm Certificates (DR-20261223-49DF)', repo: 'physproof', path: 'docs/research/2026-12-23_constructive_ym_fms_gribov_expedition.md' },
           { kind: 'DR', tag: 'DR-20261223-49DF', title: 'PhysProof 12-Hour Flagship Expedition: 4-Repo Epistemic Audit & Primary Literature Synthesis (97/100)', repo: 'physproof', path: 'docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md' },
@@ -820,6 +848,8 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS, NOTICES & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Four-Wave Unbundled Vacuity Purge, Public Score/Retirement Anti-Laundering, Deletion-Only Placeholder Burn-Down & Premise-Deletion-Gated Falsifier Plan (CNL-20261227-67FF)', repo: 'physproof', path: 'docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Gate-First CC0-1.0 Discrete-Continuum Regime Separation, Mechanical Coupling Controls & 0-CU QCA LIV Calibration Plan (CNL-20261227-2F80)', repo: 'physproof', path: 'docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Unified 5-Wave Master Action Plan: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /goal & /swarm Launch Prompt: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_launch_prompt.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
@@ -865,6 +895,12 @@ export const PANEL_DOCS = {
       {
         label: 'DAG & METADATA ARCHITECTURE',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge, Public Score/Retirement Anti-Laundering & Premise-Deletion-Gated Obstruction/Falsifier Roadmap', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },
+          { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Four-Wave Unbundled Vacuity Purge, Score Anti-Laundering & Premise-Deletion-Gated Falsifier Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md' },
+          { kind: 'CNL', tag: 'CNL-20261227-2F80', title: 'Discrete QI Continuum Strategy: Gate-First Mechanical Coupling Controls, 0-CU BCC LIV Guard & Clean-Room CC0-1.0 Leaves', repo: 'physproof', path: 'docs/council/CNL-20261227-2F80_discrete_qi_continuum_strategy.md' },
+          { kind: 'DR', tag: 'DR-20261227-62D9', title: 'Locally Finite Quantum-Information Networks & Continuum Limits: 21-Module PhysProof Audit & D1-D5 Obstruction Map', repo: 'physproof', path: 'docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Gate-First CC0-1.0 Discrete-Continuum Regime Separation & Mechanical Coupling Controls Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Post-Fleet 6-Stub Vacuity Purge & Tripartite A-M-B Mediator Prototype Gate', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
           { kind: 'DR', tag: 'DR-20261223-9700', title: 'Reconciling GR & QM (Dec 2026): Physics Frontier & PhysProof Lean v4.37.0 Architecture (134 Sources, 91 Audited Claims)', repo: 'physproof', path: 'docs/research/DR-20261223-9700_reconciling_quantum_gravity_physproof_architecture.md' },
           { kind: 'CNL', tag: 'CNL-20261223-CA91', title: 'GUT-PCI 4-Repo Reconciliation Charter: Exact-Meta CC0 Cone Firewall, FiniteGNSBridge Leaf Isolation & Cycle-Free BennettReversibility', repo: 'physproof', path: 'docs/council/CNL-20261223-CA91_gut_pci_4repo_reconciliation_charter.md' },
@@ -899,6 +935,12 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge & Anti-Laundering Pilot Before Deletion-Only Placeholder Removal & Premise-Deletion-Gated Obstruction/Falsifier Roadmap (6/8 Defer)', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },
+          { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035) (170 Works, Grade C · 48%)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Four-Wave Unbundled Vacuity Purge, Score Anti-Laundering, Deletion-Only Placeholder Burn-Down & Premise-Deletion-Gated Falsifier Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md' },
+          { kind: 'CNL', tag: 'CNL-20261227-2F80', title: 'Discrete Quantum-Information Continuum Strategy: Gate-First Coupling Controls, 0-CU QCA LIV Guard & Zero-Legacy-Edit CC0 Leaves (9/9 Unanimous)', repo: 'physproof', path: 'docs/council/CNL-20261227-2F80_discrete_qi_continuum_strategy.md' },
+          { kind: 'DR', tag: 'DR-20261227-62D9', title: 'Locally Finite Quantum-Information Networks & Continuum Limits: 4D Lorentz, Chiral Gauge, Records, LIV & 21-Module Audit (118 Sources, Grade D Ceiling)', repo: 'physproof', path: 'docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Gate-First CC0-1.0 Discrete-Continuum Regime Separation, Mechanical Coupling Controls & 0-CU QCA LIV Calibration Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md' },
           { kind: 'DR', tag: 'DR-20261225-82A6', title: 'PhysProof Exhibits v2: 13 Interactive AMOLED Exhibits, Topology D Architecture & 3 Pure-CIC_0 Companion Wasm Closures (104 Primary Sources)', repo: 'physproof', path: 'docs/research/DR-20261225-82A6_physproof_interactive_exhibits_v2.md' },
           { kind: 'CNL', tag: 'CNL-20261223-3E70', title: 'Quantum Gravity Reconciliation Governance: Unbundle Post-Fleet Vacuity Purge (PR 1) From Mediator-Gated BMV/OSSWD Prototypes (PR 2)', repo: 'physproof', path: 'docs/council/CNL-20261223-3E70_quantum_gravity_reconciliation_two_pr_pivot.md' },
           { kind: 'DR', tag: 'DR-20261223-9700', title: 'Reconciling GR & QM (Dec 2026): Physics Frontier & PhysProof Lean v4.37.0 Architecture (134 Sources, 91 Audited Claims)', repo: 'physproof', path: 'docs/research/DR-20261223-9700_reconciling_quantum_gravity_physproof_architecture.md' },
@@ -1386,8 +1428,11 @@ export function getRecencyBucket(isoDate, refIso = todayIso(), living = false) {
   const d = diffDaysIso(isoDate, refIso);
   if (d <= 1) return { key: 'latest', label: 'LATEST · LAST 48 HOURS', desc: 'Newest Council rulings, dossiers & launch waves' };
   if (d <= 7) return { key: 'week', label: 'PAST 7 DAYS', desc: 'Recent campaigns, blueprints & empirical receipts' };
-  if (String(isoDate || '').startsWith('2026-12')) return { key: 'dec', label: 'EARLIER IN DEC 2026', desc: 'Foundational December 2026 charters, audits & studies' };
-  return { key: 'earlier', label: 'NOV 2026 & EARLIER', desc: 'Early project strategy & historical provenance' };
+  // 'dec' is the rest of the newest document's month, 'earlier' is everything before that month.
+  const [year, month] = String(refIso).split('-').map(Number);
+  if (String(isoDate || '').startsWith(String(refIso).slice(0, 7))) return { key: 'dec', label: `EARLIER IN ${MONTHS_SHORT[month - 1].toUpperCase()} ${year}`, desc: 'Charters, audits & studies from earlier in the month' };
+  const before = month === 1 ? `DEC ${year - 1}` : `${MONTHS_SHORT[month - 2].toUpperCase()} ${year}`;
+  return { key: 'earlier', label: `${before} & EARLIER`, desc: 'Early project strategy & historical provenance' };
 }
 
 export function sortDocs(list, mode = 'newest') {
@@ -1438,12 +1483,14 @@ const DOC_LOOKUP = new Map();
 const DOC_BY_TAG = new Map();
 const DOC_BY_PATH = new Map();
 const DOC_BY_BASE = new Map();
+const ROOT_DOC_NAMES = new Set(['readme.md', 'changelog.md', 'notice.md']);
 
 for (const item of ALL_DOCS) {
   const pathLow = item.path.toLowerCase();
   const baseLow = (item.path.split('/').pop() || '').toLowerCase();
   DOC_LOOKUP.set(`${item.repo}:${pathLow}`, item);
-  if (baseLow && !DOC_LOOKUP.has(`${item.repo}:${baseLow}`)) {
+  // A bare name of a file that also stands at the root of the repo means that root file: see rootDoc().
+  if (baseLow && !ROOT_DOC_NAMES.has(baseLow) && !DOC_LOOKUP.has(`${item.repo}:${baseLow}`)) {
     DOC_LOOKUP.set(`${item.repo}:${baseLow}`, item);
   }
   if (item.tag && /^(?:CNL|DR)-\d{8}-[A-Z0-9]+$/i.test(item.tag)) {
@@ -1453,6 +1500,7 @@ for (const item of ALL_DOCS) {
   if (baseLow && !DOC_BY_BASE.has(baseLow)) DOC_BY_BASE.set(baseLow, item);
 }
 
+/** The short id of one of the four repos, or '' for a name that is none of them. */
 function normalizeCtxRepo(ctxRepo) {
   const k = String(ctxRepo || 'physproof').trim().toLowerCase();
   if (REPO_SLUG[k]) return k;
@@ -1460,7 +1508,24 @@ function normalizeCtxRepo(ctxRepo) {
   if (k === 'physproof-live') return 'live';
   if (k === 'physproof-forge') return 'forge';
   if (k === 'metal' || k === 'verified-metal') return 'system';
-  return 'physproof';
+  return '';
+}
+
+/** README.md, CHANGELOG.md or NOTICE.md at the root of a repo. The catalog lists only PhysProof's NOTICE.md. */
+function rootDoc(repo, low) {
+  const listed = DOC_LOOKUP.get(`${repo}:${low}`);
+  if (listed) return listed;
+  if (low === 'readme.md') {
+    return { kind: 'INDEX', tag: 'README', title: `${REPO_SLUG[repo]} README`, repo, path: 'README.md' };
+  }
+  if (low === 'changelog.md') {
+    return { kind: 'INDEX', tag: 'CHANGELOG', title: `${REPO_SLUG[repo]} Changelog`, repo, path: 'CHANGELOG.md' };
+  }
+  // physproof-forge has no NOTICE.md of its own.
+  if (low === 'notice.md' && repo !== 'forge') {
+    return { kind: 'TRUST', tag: 'NOTICE.md', title: `${REPO_SLUG[repo]} Notice`, repo, path: 'NOTICE.md' };
+  }
+  return null;
 }
 
 export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
@@ -1471,15 +1536,16 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
   const colonM = /^([a-z0-9_-]+):(.+)$/i.exec(s);
   if (colonM) {
     const r = normalizeCtxRepo(colonM[1]);
+    if (!r) return null;
     const pLow = colonM[2].trim().replace(/^\/+/, '').toLowerCase();
-    const hit = DOC_LOOKUP.get(`${r}:${pLow}`);
+    const hit = DOC_LOOKUP.get(`${r}:${pLow}`) || rootDoc(r, pLow);
     if (hit) return hit;
   }
   const slashRepoM = /^(PhysProof|physproof-system|physproof-live|physproof-forge)\/(.+)$/i.exec(s);
   if (slashRepoM) {
     const r = normalizeCtxRepo(slashRepoM[1]);
     const pLow = slashRepoM[2].trim().replace(/^\/+/, '').toLowerCase();
-    const hit = DOC_LOOKUP.get(`${r}:${pLow}`);
+    const hit = DOC_LOOKUP.get(`${r}:${pLow}`) || rootDoc(r, pLow);
     if (hit) return hit;
   }
 
@@ -1488,19 +1554,13 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
 
   const low = s.toLowerCase();
   const repo = normalizeCtxRepo(ctxRepo);
+  if (!repo) return null;
 
   // Repo-qualified contextual resolution first (fixes TRUST.md & README.md shadowing!)
   if (DOC_LOOKUP.has(`${repo}:${low}`)) return DOC_LOOKUP.get(`${repo}:${low}`);
 
-  if (low === 'readme.md') {
-    return { kind: 'INDEX', tag: 'README', title: `${REPO_SLUG[repo] || 'PhysProof'} README`, repo, path: 'README.md' };
-  }
-  if (low === 'changelog.md') {
-    return { kind: 'INDEX', tag: 'CHANGELOG', title: `${REPO_SLUG[repo] || 'PhysProof'} Changelog`, repo, path: 'CHANGELOG.md' };
-  }
-  if (low === 'notice.md') {
-    return DOC_LOOKUP.get('physproof:notice.md');
-  }
+  const root = rootDoc(repo, low);
+  if (root) return root;
   if (low === 'formalization.yaml') {
     return { kind: 'SPEC', tag: 'YAML', title: 'Corpus Metadata Manifest', repo: 'physproof', path: 'formalization.yaml' };
   }
@@ -1513,10 +1573,12 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
 export function searchDocsCatalog({ q = '', repo = '', kind = '', docType = '', panel = '', sort = '', limit = 50 } = {}) {
   const qTokens = String(q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const rFilter = repo ? normalizeCtxRepo(repo) : '';
-  const kFilter = String(kind || '').trim().toUpperCase();
+  if (repo && !rFilter) return [];
+  // The tools call the index documents 'idx'.
+  const kFilter = String(kind || '').trim().toUpperCase().replace(/^IDX$/, 'INDEX');
   const dtFilter = String(docType || '').trim().toLowerCase();
   const pFilter = String(panel || '').trim().toLowerCase();
-  const maxN = Math.max(1, Math.min(200, Number(limit) || 50));
+  const maxN = Math.max(1, Number(limit) || 50);
 
   const out = [];
   for (const doc of ALL_DOCS) {

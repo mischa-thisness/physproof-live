@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpinfoamBoundaryGluing",
+  "fingerprints": {
+    "decl_sig_sha256": "a868b5965eb173d1197e4c45a24257ffddf6ae352016635775a83d542a946506",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Every spin network is the end of a cylinder, and gluing two foams along a common boundary keeps the values at the outer ends.",
+    "formal_envelope": "Finite combinatorial complexes with matching boundary data.",
+    "proof_engine": "Matches vertices, edges and labels along the seam."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Baez1998SpinFoam",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Baez1998SpinFoam",
+        "ref": "Spin Foam Models",
+        "role": "Definitions and gluing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpinfoamBoundaryGluing",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The two basic operations in Baez' definition.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite combinatorial complexes with matching boundary data.",
+      "where_idealization_breaks": [
+        "Associativity and unit laws aren't proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Films can be cut and spliced. A spin foam is such a film of quantum space: a still frame can be stretched into a film, and two films with the same frame can be joined.",
+    "paper_vs_kernel_trap": "Values at the source end and at the target end are separate theorems.",
+    "key_equation_ascii": "eval_source(F1 glue F2) = eval_source(F1)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Matching boundary",
+      "formal_binder": "BoundaryMatch F₁ F₂",
+      "what_breaks_if_dropped": "If labels or tensors differ along the seam, the glued foam isn't defined.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.SpinfoamBoundary.cylinderSpinFoam_source_eval",
+    "informal_claim": "Gluing along a matching boundary doesn't change the value at the outer source boundary.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "State each end of a gluing as its own theorem.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the cylinder is a unit for gluing."
+}

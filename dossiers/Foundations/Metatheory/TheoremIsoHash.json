@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "A small model of Lean's expressions, not the real ones.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "independent_reformalization",
       "mathlib4": "Mathlib supplies the general background, not this model of theorem fingerprints.",
       "physlib_physlean": "No PhysLean formalization of this model of theorem fingerprints is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of this model of theorem fingerprints is recorded here.",

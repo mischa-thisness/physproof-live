@@ -519,7 +519,7 @@ fn hit_slabs_4(
       let tb = max(t1, t2);
       if (ta > t_enter) {
         t_enter = ta;
-        n_hit = select(nk, -nk, t1 > t2);
+        n_hit = select(-nk, nk, t1 > t2);
       }
       t_exit = min(t_exit, tb);
     }
@@ -587,7 +587,7 @@ fn hit_trunc_prism(ro: vec3<f32>, rd: vec3<f32>, r: f32) -> vec4<f32> {
       if (abs(p_cap.x) <= r * 0.805 && abs(p_cap.y) <= r * 0.805 &&
           abs(p_cap.x + p_cap.y) * c45 <= r * 0.825 && abs(p_cap.y - p_cap.x) * c45 <= r * 0.825) {
         t_enter = ta;
-        n_hit = vec3<f32>(0.0, 0.0, select(1.0, -1.0, t1 > t2));
+        n_hit = vec3<f32>(0.0, 0.0, select(-1.0, 1.0, t1 > t2));
       } else {
         return vec4<f32>(-1.0, 0.0, 0.0, 0.0);
       }
@@ -1250,7 +1250,7 @@ vec4 hitSlabs4(vec3 ro, vec3 rd, vec3 n0, vec3 n1, vec3 n2, vec3 n3, vec4 d) {
       float t2 = ( ds[k] - num) * inv;
       float ta = min(t1, t2);
       float tb = max(t1, t2);
-      if (ta > te) { te = ta; nh = (t1 > t2) ? -ns[k] : ns[k]; }
+      if (ta > te) { te = ta; nh = (t1 > t2) ? ns[k] : -ns[k]; }
       tx = min(tx, tb);
     }
   }

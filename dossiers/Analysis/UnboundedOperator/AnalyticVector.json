@@ -38,7 +38,7 @@
       "direct_formalized_source": {
         "bib_key": "Schmudgen2012",
         "ref": "Section 7.4",
-        "role": "Textbook proof followed here."
+        "role": "Textbook proof of the theorem."
       },
       "modern_refinements": []
     },
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Positive convergence radius",
       "formal_binder": "(hR : 0 < R)",
-      "what_breaks_if_dropped": "With R = 0 every vector would qualify and the test would say nothing.",
+      "what_breaks_if_dropped": "With R = 0 every vector in the domain of all powers of T would qualify. Such vectors can be dense even when T is not essentially self-adjoint.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

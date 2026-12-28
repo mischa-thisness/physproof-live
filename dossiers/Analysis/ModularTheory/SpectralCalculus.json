@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Proves phase character laws, norm-contractive spectral calculus bounds, strong unitary group continuity.",
-    "formal_envelope": "Formalizes RealSpectralCalculus H mapping BoundedContinuousFunction R C into continuous linear.",
+    "formal_envelope": "Formalizes RealSpectralCalculus H mapping each function in BoundedContinuousFunction R C to a bounded operator.",
     "proof_engine": "Complex exponential group laws, Lipschitz phase estimates."
   },
   "epistemic_audit": {
@@ -30,13 +30,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "RieffelVanDaele1977"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VIII",
         "role": "One-parameter unitary groups, spectral multipliers, and Stone calculus"
       },
       "direct_formalized_source": {

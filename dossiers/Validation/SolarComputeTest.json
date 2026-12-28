@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.SolarComputeTest",
   "fingerprints": {
-    "decl_sig_sha256": "a7c77b54a6cff09a9e2c0fa8587eecc2216569ad0835635bd38b911799fa18cd",
+    "decl_sig_sha256": "a44b20a7a2f9e02de44c4848e56bae0bf4d88600b99ad66c0193fa17ebb28921",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "fbb30544aa373c3433f8dd2d860f9d0852e97d1aa9c5f5fe53332f7892cdbfcc"
   },
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "validity_envelope": "Compile-time Lean 4.37 kernel verification scope.",
       "where_idealization_breaks": [
         "Applies only within declared formal hypothesis regime."
       ],

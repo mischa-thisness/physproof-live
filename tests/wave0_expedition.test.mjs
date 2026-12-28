@@ -3,6 +3,8 @@ import cp from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import v8 from 'node:v8';
+import vm from 'node:vm';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -660,7 +662,7 @@ test('Wave 0 metadata_v2.py fix: E4 precedes E3.5 (etier=5), which precedes mod_
   assert.equal(res.emp_num, 5);
 });
 
-test('Wave 0 lab.js File.slice() streaming: >= 2.60 GB synthetic HDF5 stream hashes Merkle leaves at < 64 MiB JS heap delta', async () => {
+test('Wave 0 lab.js File.slice() streaming: >= 2.60 GB synthetic HDF5 stream keeps no chunk in memory', async () => {
   const labSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8');
   const labCode = labSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.ok(!/file\.arrayBuffer\s*\(/.test(labCode), 'public/lab.js must NEVER call whole-file file.arrayBuffer()');
@@ -708,8 +710,16 @@ test('Wave 0 lab.js File.slice() streaming: >= 2.60 GB synthetic HDF5 stream has
     },
   };
 
-  const heapBefore = process.memoryUsage().heapUsed;
-  let peakHeapDelta = 0;
+  // File chunks are ArrayBuffers, which Node counts outside the JS heap. Only what is left after a collection is kept.
+  v8.setFlagsFromString('--expose-gc');
+  const collectGarbage = vm.runInNewContext('gc');
+  const keptBytes = () => {
+    collectGarbage();
+    const { heapUsed, arrayBuffers } = process.memoryUsage();
+    return heapUsed + arrayBuffers;
+  };
+  const keptBefore = keptBytes();
+  let peakKept = 0;
   let progressTicks = 0;
 
   const res = await streamFileSha256Merkle(syntheticFile, {
@@ -717,13 +727,11 @@ test('Wave 0 lab.js File.slice() streaming: >= 2.60 GB synthetic HDF5 stream has
     collectSmallBuffer: true,
     onProgress: () => {
       progressTicks += 1;
-      const delta = process.memoryUsage().heapUsed - heapBefore;
-      if (delta > peakHeapDelta) peakHeapDelta = delta;
+      peakKept = Math.max(peakKept, keptBytes() - keptBefore);
     },
   });
 
-  const heapAfterDelta = process.memoryUsage().heapUsed - heapBefore;
-  const maxHeapDeltaMiB = Math.max(peakHeapDelta, heapAfterDelta) / (1024 * 1024);
+  const peakKeptMiB = Math.max(peakKept, keptBytes() - keptBefore) / (1024 * 1024);
 
   assert.equal(res.totalBytes, SYNTH_BYTES);
   assert.equal(res.chunkCount, Math.ceil(SYNTH_BYTES / CHUNK_SIZE));
@@ -731,13 +739,17 @@ test('Wave 0 lab.js File.slice() streaming: >= 2.60 GB synthetic HDF5 stream has
   assert.equal(progressTicks, res.chunkCount);
   assert.ok(maxSliceLen <= CHUNK_SIZE, `No slice may exceed ${CHUNK_SIZE} B`);
   assert.equal(res.isHdf5, true, 'Must detect HDF5 magic from chunk 0');
-  assert.equal(res.smallBuffer, null, 'Large >64 MiB stream MUST NOT retain full file buffer in RAM');
+  assert.equal(res.smallBuffer, null, 'An HDF5 stream MUST NOT retain the full file buffer in RAM');
   assert.match(res.merkleRootHex, /^[0-9a-f]{64}$/);
   assert.notEqual(res.firstLeafHex, res.lastLeafHex, 'Distinct chunks must produce distinct leaf digests');
-  assert.ok(
-    maxHeapDeltaMiB < 64,
-    `Expected < 64 MiB JS heap delta on 2.65 GB stream, observed ${maxHeapDeltaMiB.toFixed(2)} MiB`
-  );
+  assert.ok(peakKeptMiB < 64, `Expected < 64 MiB kept in memory on 2.65 GB stream, observed ${peakKeptMiB.toFixed(2)} MiB`);
+
+  // Without an HDF5 header only the size decides whether the whole file comes back as one buffer.
+  const plainFile = (size) => ({ size, slice: (start, end) => ({ arrayBuffer: async () => new ArrayBuffer(end - start) }) });
+  const wholeFile = async (size) =>
+    (await streamFileSha256Merkle(plainFile(size), { chunkBytes: CHUNK_SIZE, collectSmallBuffer: true })).smallBuffer;
+  assert.equal((await wholeFile(64 * 1024 * 1024)).byteLength, 64 * 1024 * 1024);
+  assert.ok((await wholeFile(64 * 1024 * 1024 + 1)) === null, 'A file above 64 MiB MUST NOT be kept in RAM');
 });
 
 test('Wave 0 #engine Step 1-3: ENGINE_ATTEST_PUBKEY pinned in wrangler.jsonc and split PPLE v1 fixtures pass edge.wasm + derivePpleTargetFile', async () => {

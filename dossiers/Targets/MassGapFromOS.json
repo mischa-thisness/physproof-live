@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "2b7096d603dba257f97b820f712b5c1090c7424de9889b6c52022fc63f9ec97b",
     "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
-    "empirical_links_sha256": "384c0fdd268521c114b503b348f23c54a09d06e38e7805d4c7a484d7f6040705"
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -13,37 +13,44 @@
   },
   "summary": {
     "plain_thesis": "Checks the Osterwalder-Schrader axioms on a toy Yang-Mills theory without correlations.",
-    "formal_envelope": "The measure is zero, and so is every Schwinger function of one or more points.",
+    "formal_envelope": "In the toy theory the measure is zero, and so is every Schwinger function of one or more points. The reconstruction theorem is for one scalar field with a non-zero connected two-point function, and is proved.",
     "proof_engine": "With all correlations equal to 0, each axiom becomes simple arithmetic."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "conditional_on",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No sorry. The reconstruction theorem is the one-field case of a custom axiom, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
+    "audit_notes": "No sorry and no custom axiom. The reconstruction theorem is the one-field case of the proved theorem for families, gives the gap and a link to the given Schwinger functions, and does not apply to this toy theory."
   },
   "literature": {
     "bib_keys": [
       "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "OsterwalderSchrader1973",
         "ref": "Commun. Math. Phys. 31 (1973), Sec. 3-4",
-        "role": "Axioms for Euclidean correlations, and the way back to Wightman fields."
+        "role": "Axioms for Euclidean correlations. The way back to Wightman fields was repaired in part II (1975)."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "PhysProof/Targets/MassGapFromOS.lean",
         "role": "The toy theory and its mass gap."
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "OsterwalderSchrader1975",
+          "ref": "Commun. Math. Phys. 42 (1975)",
+          "role": "Adds the growth condition used by the reconstruction theorem of this module."
+        }
+      ]
     },
     "hypothesis_delta": "Takes zero correlations in place of a path integral.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Uses Mathlib EuclideanSpace and Measure.",
       "physlib_physlean": "Has classical Yang-Mills fields only.",
       "coq_rocq": "No Osterwalder-Schrader reconstruction.",
@@ -117,5 +124,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Repeat this for the free scalar field, whose two-point function is not zero."
+  "open_next_step": "None planned."
 }

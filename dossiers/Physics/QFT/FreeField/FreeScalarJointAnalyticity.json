@@ -49,12 +49,12 @@
     },
     "hypothesis_delta": "Proves multivariable Cauchy polydisc analyticity.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib has the Cauchy integral formula and analytic functions.",
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib has the Cauchy integral formula and the one-variable form of this theorem.",
       "physlib_physlean": "No PhysLean formalization of the Reeh-Schlieder theorem is recorded here.",
       "coq_rocq": "No Rocq/Coq formalization of the Reeh-Schlieder theorem is recorded here.",
       "isabelle_afp": "No Isabelle/AFP formalization of the Reeh-Schlieder theorem is recorded here.",
-      "other_lean": "No other Lean formalization of the Reeh-Schlieder theorem is recorded here."
+      "other_lean": "TauCeti, a dependency of this project, proves the several-variable theorem for every finite-dimensional complex space (DifferentiableOn.analyticOnNhd_of_finiteDimensional). No other Lean formalization of the Reeh-Schlieder theorem is recorded here."
     }
   },
   "empirical": {
@@ -92,7 +92,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Complex holomorphicity vs real smoothness",
-      "formal_binder": "(hg : DiffContOnCl ℂ g (ball c r))",
+      "formal_binder": "(hf : DifferentiableOn ℂ f U)",
       "what_breaks_if_dropped": "Dropping C-differentiability fails analyticity: conj_coord0_not_analyticAt refutes coordinate conjugation.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.FreeScalarJointAnalyticity.conj_coord0_not_analyticAt",

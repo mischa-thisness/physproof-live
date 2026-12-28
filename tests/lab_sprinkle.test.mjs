@@ -150,7 +150,7 @@ test('#lab/sprinkle keeps to the rules of the site and says what is proved', () 
   const js = text('lab_sprinkle.js');
   const css = text('lab_sprinkle.css');
   assert.ok(!/\.style\b|innerHTML|eval\(/.test(js) && !/^import /m.test(js));
-  assert.ok(css.includes('@layer views{') && css.includes('#000000') && !css.includes('@keyframes'));
+  assert.ok(css.includes('@layer views{') && css.includes('var(--s0)') && !css.includes('@keyframes'));
   assert.ok(!/Math\.random/.test(js), 'random numbers come from the module');
   for (const sentence of [
     'Variance, almost sure convergence, or convergence of single sprinklings. Only expectations are proved to converge.',
@@ -184,17 +184,17 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       window.until = async (ready, tries = 400) => { for (let i = 0; i < tries && !ready(); i++) await new Promise((r) => setTimeout(r, 25)); return Boolean(ready()); };
       window.get = (id) => document.getElementById(id);
       window.frames2 = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
-      window.numbers = () => [...document.querySelectorAll('#sp-sum .sp-term-v')].map((n) => Number(n.textContent.replace(/,/g, '').replace('−', '-')));
-      window.told = () => get('sp-status').textContent;
+      window.numbers = () => [...document.querySelectorAll('#bd-sum .bd-term-v')].map((n) => Number(n.textContent.replace(/,/g, '').replace('−', '-')));
+      window.told = () => get('bd-status').textContent;
     })()`);
-    assert.ok(await cdp.evalJs(`until(() => get('sp-figure')?.clientHeight > 200 && get('sp-figure').querySelector('canvas').width > 300 && numbers()[0] > 0)`));
+    assert.ok(await cdp.evalJs(`until(() => get('bd-figure')?.clientHeight > 200 && get('bd-figure').querySelector('canvas').width > 300 && numbers()[0] > 0)`));
     assert.equal(await cdp.evalJs('location.hash'), '#lab/sprinkle');
     const first = await cdp.evalJs('numbers()');
     assert.equal(first[4], actionOf(first[0], first.slice(1, 4)));
 
     // Pointer: select a point, then point at (or tap) others until one is related to it.
-    await cdp.evalJs(`get('sp-figure').scrollIntoView({ block: 'center' }); frames2().then(() => true)`);
-    const box = await cdp.evalJs(`(() => { const b = get('sp-figure').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; })()`);
+    await cdp.evalJs(`get('bd-figure').scrollIntoView({ block: 'center' }); frames2().then(() => true)`);
+    const box = await cdp.evalJs(`(() => { const b = get('bd-figure').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; })()`);
     const go = async (fx, fy, press) => {
       const [x, y] = [box.x + fx * box.w, box.y + fy * box.h];
       if (mobile) {
@@ -217,7 +217,7 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
 
     const seen = await cdp.evalJs(`(async () => {
       const out = {};
-      const figure = get('sp-figure');
+      const figure = get('bd-figure');
       const key = async (name, shiftKey = false) => { figure.dispatchEvent(new KeyboardEvent('keydown', { key: name, shiftKey, bubbles: true, cancelable: true })); await frames2(); return told(); };
       figure.focus({ preventScroll: true });
       out.clear = await key('Escape');
@@ -226,31 +226,31 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       out.pair = await key('ArrowDown', true);
       const set = async (id, value) => { get(id).value = value; get(id).dispatchEvent(new Event('input')); await frames2(); };
       const before = numbers().join();
-      await set('sp-boost', 1);
+      await set('bd-boost', 1);
       out.boostKeeps = numbers().join() === before;
-      get('sp-new').click();
+      get('bd-new').click();
       await frames2();
       out.fresh = numbers().join() !== before;
-      await set('sp-density', -1);
+      await set('bd-density', -1);
       out.small = numbers();
-      await set('sp-density', 1);
+      await set('bd-density', 1);
       out.ten = numbers();
       return out;
     })()`);
     // One request to the browser may take 20 s, the whole run longer.
     let finished = false;
-    for (let i = 0; i < 6 && !finished; i++) finished = await cdp.evalJs(`until(() => get('sp-run').textContent === '10,000 MORE', 600)`);
+    for (let i = 0; i < 6 && !finished; i++) finished = await cdp.evalJs(`until(() => get('bd-run').textContent === '10,000 MORE', 600)`);
     assert.ok(finished, 'the run ends by itself');
     const end = await cdp.evalJs(`(async () => {
       const out = {};
       await frames2();
-      out.rows = [...get('sp-counts').rows].map((r) => [...r.cells].map((c) => c.textContent.replace(/−/g, '-')));
-      out.marks = ['sp-histogram', 'sp-curve', 'sp-spread', 'sp-wave'].map((id) => get(id).querySelectorAll('path').length);
-      const root = document.querySelector('.sp-root');
+      out.rows = [...get('bd-counts').rows].map((r) => [...r.cells].map((c) => c.textContent.replace(/−/g, '-')));
+      out.marks = ['bd-histogram', 'bd-curve', 'bd-spread', 'bd-wave'].map((id) => get(id).querySelectorAll('path').length);
+      const root = document.querySelector('.bd-root');
       const view = get('lab-view');
       out.overflow = view.scrollWidth - view.clientWidth;
       out.clipped = [...root.querySelectorAll('p,h3,h4,li,button,a,th,td,span')].filter((n) => n.clientWidth && n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).display !== 'inline').map((n) => n.textContent.slice(0, 40));
-      out.outside = [...root.querySelectorAll('svg.sp-chart text')].filter((n) => { const a = n.getBoundingClientRect(), b = n.ownerSVGElement.getBoundingClientRect(); return a.left < b.left - 1 || a.right > b.right + 1 || a.bottom > b.bottom + 1; }).map((n) => n.textContent);
+      out.outside = [...root.querySelectorAll('svg.bd-chart text')].filter((n) => { const a = n.getBoundingClientRect(), b = n.ownerSVGElement.getBoundingClientRect(); return a.left < b.left - 1 || a.right > b.right + 1 || a.bottom > b.bottom + 1; }).map((n) => n.textContent);
       out.small11 = [...root.querySelectorAll('p,li,td,th,text')].filter((n) => parseFloat(getComputedStyle(n).fontSize) < 11).length;
       out.noTip = [...root.querySelectorAll('button,a,input,tbody tr')].filter((n) => !n.closest('[data-tip]')).length;
       let changes = 0;

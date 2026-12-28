@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.Gravity.NullConeConformalIff",
+  "fingerprints": {
+    "decl_sig_sha256": "b85f31121831420f6d11e390dd996016c9bd6caa929c45f302105ccda2afbeb6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A differentiable map keeps the order of events exactly if it is conformal and keeps the direction of time.",
+    "formal_envelope": "One chart; strongly causal metrics; the map and its inverse have a continuous derivative.",
+    "proof_engine": "Joins the derivative argument with the transport of timelike curves."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Rests only on Lean's three standard axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Malament1977",
+      "HawkingKingMcCarthy1976",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Malament1977",
+        "ref": "The class of continuous timelike curves determines the topology of spacetime",
+        "role": "Order and metric"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NullConeConformalIff",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The conformal part of a classic theorem, with smoothness assumed.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One chart; strongly causal metrics; the map and its inverse have a continuous derivative.",
+      "where_idealization_breaks": [
+        "Not for manifolds with several charts, and strong causality is assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Who could have warned whom in time? If a smooth map of spacetime keeps all these answers, it can only stretch spacetime by a factor from place to place, never tilt the light cones.",
+    "paper_vs_kernel_trap": "A conformal map that reverses time keeps the light cones, but reverses the order.",
+    "key_equation_ascii": "order kept <-> conformal and time-oriented",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strong causality",
+      "formal_binder": "hsc₁",
+      "what_breaks_if_dropped": "With closed timelike curves the order can lose all information.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NullCone.chronology_iff_conformal",
+    "informal_claim": "Between strongly causal metrics a C1 diffeomorphism keeps the chronological order if and only if it is conformal and respects the direction of time.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "State both directions as one equivalence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Remove the assumption of differentiability."
+}

@@ -8,6 +8,7 @@ import test from 'node:test';
 import { COUNTS } from '../public/counts_generated.js';
 import { ALL_DOCS } from '../public/docs_data.js';
 import { GLOSSARY_ENTRIES } from '../public/glossary_data.js';
+import { analyzeLeanSource } from '../public/lean_viewer.js';
 import { MCP_RESOURCES, MCP_TOOLS } from '../src/agent_interop.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -93,6 +94,7 @@ test('Package 4: sync_copy_counts.py --check passes on synced tree and fails if 
       'public/data/exhibits.json',
       'public/data/lab.json',
       'public/data/lab-omnibus.json',
+      'public/data/lab-silicon.json',
       'public/data/citation-lock.json',
       'public/data/epistemic_manifest.json',
       'crates/physproof-tips/src/catalog.rs',
@@ -142,4 +144,24 @@ test('Package 4: sync_copy_counts.py --check passes on synced tree and fails if 
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('An open proof counts, the option name `warn.sorry` does not, in the data script as in the source viewer', () => {
+  const lines = [
+    ['theorem a : 1 = 1 := by sorry', 1],
+    ['theorem a : 1 = 1 := sorry', 1],
+    ['  withOptions (·.setBool `warn.sorry false) do', 0],
+    ['set_option warn.sorry false', 0],
+    ['set_option warn.sorry false in theorem a : 1 = 1 := by sorry', 1],
+    ['theorem a : 1 = 1 := by sorry -- hidden by warn.sorry', 1],
+    ['example : 1 = 1 := by simp; exact (h.sorry)', 1],
+    ['example : 1 = 1 := by exact my_warn.sorry', 1],
+    ['theorem no_sorry_here : 1 = 1 := rfl', 0],
+    ['-- sorry', 0],
+  ];
+  const script = 'import json, sys; sys.path.insert(0, "scripts"); import extract_physproof as x; ' +
+    'print(json.dumps([len(x.SORRY_WORD_RE.findall(x.strip_lean_comments_and_strings(line))) for line in json.load(sys.stdin)]))';
+  const counted = JSON.parse(execFileSync(PY_BIN, ['-c', script], { cwd: ROOT, encoding: 'utf8', input: JSON.stringify(lines.map(([line]) => line)) }));
+  assert.deepEqual(counted, lines.map(([, open]) => open), 'scripts/extract_physproof.py');
+  assert.deepEqual(lines.map(([line]) => analyzeLeanSource(line).lint.sorrys.length), lines.map(([, open]) => open), 'public/lean_viewer.js');
 });

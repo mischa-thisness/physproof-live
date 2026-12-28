@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Voiculescu's two definitions of free entropy differ: for some finite list of operators the first is finite and at least 1/2 below the second.",
     "formal_envelope": "Proves that such an algebra, trace and list of at least two self-adjoint operators exist.",
-    "proof_engine": "Re-exports the upstream OAI.FiniteEntropySeparation witness theorem via exact and simp."
+    "proof_engine": "Applies the upstream theorem OAI.FiniteEntropySeparation.main directly."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Works on a fixed Hilbert space type with the noise operators given explicitly.",
+    "hypothesis_delta": "No hypotheses. The proof supplies the space, the algebra, the trace, the operators and the noise.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib supplies the general background, not free probability.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Entropy can be measured by counting: in how many ways can large matrices imitate this system? It can also be measured by watching it dissolve in noise. For ordinary probability the two agree. For non-commuting systems, free entropy gives an example where they differ by at least 1/2.",
-    "paper_vs_kernel_trap": "Papers write chi*(X) as a function of X alone. In Lean `chiStar` also takes the noise variables S, and the theorem includes the hypothesis that S is free standard noise for X. The value should not depend on that choice, which is a separate fact.",
+    "paper_vs_kernel_trap": "Papers write chi*(X) as a function of X alone. In Lean `chiStar` also takes the noise variables S, and the theorem proves that the S it supplies is free standard noise for X. The value should not depend on that choice, which is a separate fact.",
     "key_equation_ascii": "exists (M, tau, X_1..X_n),  -inf < chi(X) <= chi*(X) - 1/2 < +inf",
     "glossary_anchors": [
       "assert-pure-kernel",

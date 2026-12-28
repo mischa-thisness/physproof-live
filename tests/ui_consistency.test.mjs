@@ -70,7 +70,7 @@ test('UI Consistency Gate 2: canonical font tokens, base UA inheritance reset, z
     appCss.includes('button,input,select,textarea,pre,code,samp{font-family:inherit}'),
     'app.css @layer base must reset UA button/input/pre/code font-family to inherit'
   );
-  for (const tok of ['--font-mono:', '--font-prose:', '--pill-h-sm:', '--pill-h:', '--pill-h-lg:', '--ctrl-h-xs:', '--ctrl-h-sm:', '--ctrl-h:']) {
+  for (const tok of ['--font:', '--fs-s:', '--fs:', '--fs-l:', '--fs-xl:', '--pill-h:', '--ctrl-h:', '--row-h:', '--gap:', '--pad:']) {
     assert.ok(appCss.includes(tok), `app.css :root must define canonical token ${tok}`);
   }
 
@@ -101,7 +101,7 @@ test('UI Consistency Gate 2: canonical font tokens, base UA inheritance reset, z
     }
   }
 
-  assert.deepEqual(rawFontIssues, [], `Lazy stylesheets must use var(--font)/var(--font-math)/var(--font-prose), not raw fallbacks: ${rawFontIssues.join(', ')}`);
+  assert.deepEqual(rawFontIssues, [], `Lazy stylesheets must use var(--font), not raw fallbacks: ${rawFontIssues.join(', ')}`);
   assert.deepEqual(clobberIssues, [], `CSS font shorthand clobbers earlier font-* properties: ${clobberIssues.join('; ')}`);
 
   // Canvas 2D ctx.font & SVG font-family strings in public/*.js must lead with Google Sans Code
@@ -141,7 +141,7 @@ test('UI Consistency Gate 3: zero legacy #05f5ff cyan drift, strict border-radiu
     'calc(var(--radius-ctrl) + 3px)',
   ]);
   const ALLOWED_999_FILES = new Set(['app.css', 'journal.css', 'live_intel.css', 'scrollbar.css']);
-  const FORBIDDEN_SIZES = /\b(7\.2|8\.2|14\.5|15\.5|16\.5|20|21)px\b/;
+  const ALLOWED_SIZES = new Set(['var(--fs-s)', 'var(--fs)', 'var(--fs-l)', 'var(--fs-xl)', 'inherit', '0', '0.9em']); // four sizes, one setting for density
 
   for (const f of listFiles('.css')) {
     const clean = stripComments(f.text);
@@ -159,7 +159,7 @@ test('UI Consistency Gate 3: zero legacy #05f5ff cyan drift, strict border-radiu
     }
     for (const m of clean.matchAll(/font-size\s*:\s*([^;}{]+)/g)) {
       const val = m[1].trim();
-      if (FORBIDDEN_SIZES.test(val)) {
+      if (!ALLOWED_SIZES.has(val)) {
         sizeIssues.push(`${f.name}: font-size: ${val}`);
       }
     }

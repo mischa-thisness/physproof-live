@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.Separation",
   "fingerprints": {
-    "decl_sig_sha256": "a236784fc2fe60481b6973500a75771a545bf2d23774e57009377167ce17adea",
+    "decl_sig_sha256": "dda11b17f28eb95964bb2e2563cf2c06b28a3c5a5f9a1b729747173d896ee6c8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -39,7 +39,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Participatory Proof Sec. 6, separation and falsifiabili",
+        "ref": "Participatory Proof Sec. 4, Prop. 4.3-4.7",
         "role": "Proves valence underdetermination and (A1,A3)-(A2,A4) decomposition"
       },
       "modern_refinements": []
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Logical factorization of IsAware into internal syntactic.",
       "where_idealization_breaks": [
-        "Decidable instances over ℝ invoke Classical.choice."
+        "The numbers are real, so the checks aren't programs that run."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "Operational awareness splits into an internal audit pair (AlphabetizationClosure and HonestlyClassifies) plus physical grounding and empirical anchoring.",
-    "paper_vs_kernel_trap": "decidableThermodynamicGrounding and decidableEmpiricallyAnchored are noncomputable classical instances, so they supply no executable decision procedure for real systems.",
+    "paper_vs_kernel_trap": "`IsAware` here is a list of four checks that people defined. The theorem shows that a freely added flag isn't fixed by them. It isn't a result about experience.",
     "key_equation_ascii": "IsAware S eps <-> (A1 S /\\ A3 S) /\\ (A2 S /\\ A4 S eps)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -116,7 +116,7 @@
       "intro",
       "have"
     ],
-    "anti_goodhart_lesson": "Classical Decidable instances over real numbers hide noncomputable.",
+    "anti_goodhart_lesson": "A flag that is added freely is independent by construction.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -131,5 +131,5 @@
       }
     ]
   },
-  "open_next_step": "Add computable Rat-valued Decidable instances for A2."
+  "open_next_step": "Give rational versions of the checks that a program can run."
 }

@@ -28,12 +28,12 @@
   "literature": {
     "bib_keys": [
       "ReedSimon1980",
-      "Wheeler1990"
+      "DeWitt1967"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Wheeler1990",
-        "ref": "Quantum geometrodynamics",
+        "bib_key": "DeWitt1967",
+        "ref": "Phys. Rev. 160, 1113",
         "role": "The constraint without time"
       },
       "direct_formalized_source": {

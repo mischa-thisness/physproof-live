@@ -25,13 +25,13 @@
   },
   "literature": {
     "bib_keys": [
-      "ReedSimon1975",
+      "ReedSimon1980",
       "Conway1990"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "ReedSimon1975",
-        "ref": "Vol. I, Ch. VI.3, point versus residual and continuous ",
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. VI.3",
         "role": "Distinction between exact eigenvalues and spectral limit points"
       },
       "direct_formalized_source": {

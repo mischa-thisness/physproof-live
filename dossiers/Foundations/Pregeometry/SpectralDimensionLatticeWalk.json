@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpectralDimensionLatticeWalk",
+  "fingerprints": {
+    "decl_sig_sha256": "1c5b597a7b4afd15d1234d4180cd6421fad73daa355e3b1f87c7a572acf1f614",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Gives the exact probability that a walk on the d-dimensional lattice is back at the start after 2t steps.",
+    "formal_envelope": "Independent steps of +1 or -1 in every coordinate.",
+    "proof_engine": "Counts words with equally many plus and minus signs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpectralDimensionLatticeWalk",
+        "role": "The definitions and proofs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SpectralDimensionLatticeWalk",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "An exact count, not an estimate.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Independent steps of +1 or -1 in every coordinate.",
+      "where_idealization_breaks": [
+        "Another walk has other probabilities."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The coordinates are independent, so the probability is a d-th power.",
+    "key_equation_ascii": "P(2t) = (C(2t,t)/4^t)^d",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Independent coordinates",
+      "formal_binder": "returnProbability d (2 * t)",
+      "what_breaks_if_dropped": "If only one coordinate moves per step, the probability isn't a d-th power.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.LatticeWalk.returnProbability_even_succ",
+    "informal_claim": "The return probability after 2(t+1) steps is the one after 2t steps times ((2t+1)/(2t+2))^d.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "A recurrence is often easier to use than a closed formula.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Nothing open here: the asymptotic file uses it."
+}
