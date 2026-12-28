@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.108] - 2026-12-27
+
+### Changed
+- **Page Data (`public/data/`):** they name the PhysProof commit that corrects the count of open proofs in the roadmaps: 31, as on this site since 0.19.106. No proof, axiom or page changes.
+
 ## [0.19.107] - 2026-12-27
 
 ### Added
