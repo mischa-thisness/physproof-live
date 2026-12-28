@@ -28,7 +28,7 @@
     {
       "name": "physproof-live:TRUST.md",
       "digest": {
-        "sha256": "d70422ddecef05f33303d6d4464c424fdbb6a780922a347d76472f28f4221631"
+        "sha256": "fbd638e3d449fe1de8bbd5a80152a2643364ff5ed5e206e29e5916642ff97d52"
       }
     },
     {
@@ -97,7 +97,7 @@
         {
           "uri": "pkg:physproof/physproof-live:TRUST.md",
           "digest": {
-            "sha256": "d70422ddecef05f33303d6d4464c424fdbb6a780922a347d76472f28f4221631"
+            "sha256": "fbd638e3d449fe1de8bbd5a80152a2643364ff5ed5e206e29e5916642ff97d52"
           }
         },
         {
@@ -277,12 +277,12 @@
         },
         "live": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "d70422ddecef05f33303d6d4464c424fdbb6a780922a347d76472f28f4221631",
+          "trust_md_sha256": "fbd638e3d449fe1de8bbd5a80152a2643364ff5ed5e206e29e5916642ff97d52",
           "ratchets_count": 8,
           "contract_pins": {
             "pinned_sha": "f393e846fb36b9df1fb089e802eb68a3528260b0",
             "nanoda_lib_version": "0.4.33",
-            "wasm_cores": "20",
+            "wasm_cores": "22",
             "allowlisted_source_repos": "17",
             "verified_closures": "143",
             "mcp_tools": "23",

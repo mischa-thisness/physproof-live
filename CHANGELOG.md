@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Two Lab Pages for Two Proofs (`public/lab_{antiparticles,influence}.{js,css,wasm}`, `public/lab_kit.{js,css}`, `crates/physproof-{antiparticles,influence}/`):** each page keeps apart what is proved in Lean, what is only computed in the browser and what is not covered.
+  - `#lab/antiparticles`: a sender and a distant receiver in four worlds, and what the receiver reads before light can arrive. "Antiparticles exist, because without them information could travel faster than light" is disproved as a general law. It holds if there is also a lowest energy and a conserved charge that one device can deliver to another. Not covered: that nature obeys these conditions, neutral particles, equal mass in general.
+  - `#lab/influence`: networks of two to four events that send one bit each. Three events can influence each other in a circle without a contradiction, so consistency alone gives no order. If all influences can also be active in one situation, there are no loops. An ordinary selector switch already breaks this second condition. Who can influence whom is given, not derived. The page sorts all 4,096 networks of three events: 744 are consistent, 488 of them meet both conditions, and none of these has a loop.
+- **Rust Cores:** 22 instead of 20, one for each of the two pages. Neither checks a proof.
+
 ## [0.19.117] - 2026-12-28
 
 ### Added

@@ -44,8 +44,8 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
-  ['QUANTUM & FIELDS', ['bell', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
+  ['QUANTUM & FIELDS', ['bell', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
   ['MACHINES & SILICON', ['core', 'silicon', 'exhibits/broken-chips', 'exhibits/signed-byte-fix', 'exhibits/neural-to-cmos-envelope']],
@@ -64,6 +64,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'f bijective on ℝ⁴; neither continuity nor linearity assumed',
     'NOT COVERED': '1+1 (false there), 2+1, open subsets, curved spacetimes',
     INTERACT: 'apply a map, count the pairs whose order changes',
+  }],
+  influence: ['Order of events from consistency', 'one outcome for all reactions ⇔ no loops ∧ finite past', 'if all influences can act at once', 'c-pure', 'proved', 'clauses', {
+    LEAN: 'consistent_iff_pastFinite_order · 3 standard axioms',
+    SCOPE: 'any number of events and any signals; each event reads finitely many others; who can influence whom is given',
+    'NOT COVERED': 'consistency alone: three events in a circle; quantum signals; that the order looks like a spacetime',
+    INTERACT: 'connect events, choose how they react, sort all 4,096 networks of three events',
   }],
   sprinkle: ['Mean action of sprinkled causal sets', 'S = N − 2N₀ + 4N₁ − 2N₂', 'E[S] = 1 − e^(−ρV)  → 1', 'c-pure', 'proved', 'special', {
     LEAN: 'bdAction2d_flat_diamond_continuum_limit · 3 standard axioms',
@@ -118,6 +124,12 @@ export const CARDS = Object.freeze({
     DATA: '245 trials, 196 wins, counts printed in arXiv:1508.05949',
     'NOT COVERED': 'that the tail bounds every LHV model (Elkouss–Wehner), event selection, closing of the loopholes',
     INTERACT: 'edit the counts, break the rules, replay the proof in the browser',
+  }],
+  antiparticles: ['Antiparticles & the speed limit', 'no signal faster than light ∧ E ≥ E₀ ∧ charge delivered ⇒ charge −1 exists', 'only with 2 conditions', 'c-pure', 'proved', '', {
+    LEAN: 'oppositeCharge_of_noSignal_lowestEnergy_delivers · 3 standard axioms',
+    SCOPE: 'abstract theory with energy, charge, vacuum and devices at places; one example world for each condition left out',
+    'NOT COVERED': 'that nature obeys the conditions; neutral particles; equal mass beyond finitely many Bose fields',
+    INTERACT: 'four worlds: what a distant receiver reads before light can arrive',
   }],
   magic: ['Robustness of magic', 'r ∉ STAB₁ ⇔ ∃ y ∈ {±1}³: y·v ≤ 1 ∀v, y·r > 1', 'RoM(|CS⟩) = 11/5 exactly', 'c-pure', 'proved', 'clauses', {
     LEAN: 'rhoCS_rom_exact_eleven_fifths',
