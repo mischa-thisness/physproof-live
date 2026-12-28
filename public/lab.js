@@ -610,6 +610,22 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Does a black hole store whole bits?', 'OLD IDEA, TESTED BY US, IN TROUBLE',
       'S = A/4 = N ln 2 (Bekenstein 1974, Mukhanov 1986) gives evenly spaced lines, which equal an echo of strength exp(−πΓ/Δ). For GW250114: 60% after 90 ms, against a limit of 5.9% from a preprint. The echo calculation is ours, nobody outside the project has checked it, and no Lean proof covers it.',
       'If a black hole can only hold a whole number of yes-or-no answers, it should throw part of a wave back, like an echo. One loud merger showed no such echo. That is trouble for the idea, but not the end: a newborn black hole may blur it.'] },
+  { key: 'sixj', label: '19 SU(2) 6j · PENTAGON', badge: 'SU(2) RECOUPLING · PROVED IN LEAN', title: 'Wigner 6j Symbols and the Biedenharn–Elliott Identity',
+    tip: ['6j symbols and the pentagon identity', 'PROVED IN LEAN',
+      'Exact SU(2) Wigner 6j symbols on a tetrahedron, the Biedenharn–Elliott identity term by term, and the orthogonal recoupling matrix. Not covered: Ponzano–Regge asymptotics, Regge symmetries, back-coupling.',
+      'Six spins on a tetrahedron give one number. See which changes leave it alone.'] },
+  { key: 'foam', label: '20 SPIN FOAM BOUNDARIES', badge: 'BOUNDARY & GLUING · PROVED IN LEAN', title: 'Boundary Spin Networks and Gluing of Finite Spin Foams',
+    tip: ['Spin foam boundaries and gluing', 'PROVED IN LEAN',
+      'Boundary spin networks, gauge invariance and gluing of labelled spin foams, on the SU(2) theta network with spins 1/2, 1/2, 1. Not covered: embedded complexes, equivalence of foams, amplitudes derived from the labels.',
+      'Turn a small spin foam, glue two together, and see which numbers stay the same.'] },
+  { key: 'sprinkle', label: '21 CAUSAL SET SPRINKLINGS', badge: 'FLAT 1+1D MEAN · PROVED IN LEAN', title: 'Mean Benincasa–Dowker Action of Sprinkled Causal Diamonds',
+    tip: ['Random points in flat spacetime', 'MEAN PROVED IN LEAN',
+      'Poisson sprinklings of a flat 1+1D causal diamond, their interval counts, and the mean Benincasa–Dowker action E[S] = 1 − exp(−ρV). Not covered: variance, single sprinklings, curvature, higher dimensions.',
+      'Scatter random points in a piece of spacetime and see what their average action is.'] },
+  { key: 'posets', label: '22 COUNTING PARTIAL ORDERS', badge: 'LEADING ORDER · PROVED IN LEAN', title: 'Labelled Partial Orders: log₂ Pₙ = n²/4 + o(n²)',
+    tip: ['How many partial orders are there?', 'LEADING ORDER PROVED IN LEAN',
+      'Labelled partial orders on Fin n, their code by linear extension and cover graph, the two-layer family, and log₂ Pₙ = n²/4 + o(n²). Not covered: the 3n/2 term and the three-layer theorem.',
+      'Draw an order, see how it is encoded, and see how fast the number of possible orders grows.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

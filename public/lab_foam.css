@@ -1,0 +1,135 @@
+/* #lab/foam: boundary networks and gluing of the theta spin foam. Loaded only when the tab is opened. */
+@layer views{
+.sf-root{container-type:inline-size;display:flex;flex-direction:column;gap:var(--sec);min-width:0;background:var(--s0)}
+.sf-card *{min-width:0}
+.sf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.sf-root sub{font-size:0.9em;line-height:0}
+.sf-title{font-size:var(--fs);font-weight:500;letter-spacing:.03em;color:var(--ink-0)}
+.sf-sub{flex:1 1 420px;font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1);overflow-wrap:anywhere}
+.sf-row{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:center}
+.sf-row .btn.active,.sf-row .btn[aria-pressed="true"]{border-color:var(--neon);color:var(--neon)}
+.sf-row .btn{color:var(--ink-1)}
+
+.sf-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.12fr) minmax(0,1fr);gap:calc(var(--gap)*2);align-items:start}
+.sf-column{display:flex;flex-direction:column;gap:var(--gap)}
+.sf-foam{display:block;width:100%;height:clamp(300px,calc(100vh - 404px),580px);border:1px solid var(--rule-hi);background:var(--s0);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.sf-foam:focus-visible{border-color:var(--neon)}
+.sf-foam.is-dragging{cursor:grabbing}
+.sf-foam .is-off{display:none}
+.is-fund{--sf-c:var(--neon)}
+.is-adj{--sf-c:var(--pillar)}
+.sf-foam path{fill:none}
+.sf-foam .sf-fill{fill:var(--sf-c);fill-opacity:.055}
+.sf-mesh{stroke:var(--sf-c);stroke-width:.7;stroke-opacity:.2}
+.sf-loop,.sf-head{stroke:var(--sf-c);stroke-width:1.2;stroke-opacity:.75}
+.sf-sheet{cursor:pointer}
+.sf-sheet.is-selected .sf-fill{fill-opacity:.17}
+.sf-sheet.is-selected .sf-mesh{stroke-opacity:.42}
+.sf-sheet.is-dual .sf-mesh{stroke-dasharray:2 4;stroke-opacity:.5}
+.sf-sheet.is-dual .sf-loop{stroke-dasharray:4 3;stroke-opacity:1}
+.sf-edge,.sf-vertex{cursor:pointer}
+.sf-line{stroke:var(--sf-c,var(--ink-0));stroke-width:1.8;stroke-linejoin:round}
+.is-collar .sf-line{stroke-width:1.3}
+.is-seam .sf-line{stroke:var(--ink-0);stroke-width:1.5;stroke-dasharray:6 3}
+.sf-edge.is-selected .sf-line{stroke-width:3.4;stroke-dasharray:none}
+.sf-foam .sf-hit{fill:transparent;stroke:transparent;stroke-width:14;pointer-events:all}
+.sf-vertex circle:not(.sf-hit){fill:var(--ink-0);stroke:#000000;stroke-width:1.5}
+.sf-vertex.is-seam circle:not(.sf-hit){fill:#000000;stroke:var(--ink-0)}
+.sf-vertex.is-selected circle:not(.sf-hit){stroke:var(--neon);stroke-width:4}
+.sf-labels{pointer-events:none}
+.sf-labels text{paint-order:stroke;stroke:#000000;stroke-width:4px;stroke-linejoin:round}
+.sf-name{fill:var(--ink-0);font-size:var(--fs-s);font-weight:500}
+.sf-side{fill:var(--ink-1);font-size:var(--fs-s);font-weight:500;letter-spacing:.05em}
+.sf-side.is-seam{fill:var(--ink-0)}
+
+.sf-facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 12px;font-size:var(--fs-s);line-height:1.4}
+.sf-facts>div{grid-column:span 2}
+.sf-facts>div:nth-child(-n+2){grid-column:span 3}
+.sf-facts dt,.sf-values dt{font-size:var(--fs-s);color:var(--ink-2)}
+.sf-facts dd,.sf-values dd{color:var(--ink-0);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sf-info{min-height:9.2em;font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1);overflow-wrap:anywhere}
+.sf-info-title{font-weight:500;color:var(--ink-0)}
+
+.sf-formula{font-size:var(--fs-s);color:var(--ink-1)}
+.sf-slider{display:grid;grid-template-columns:auto minmax(0,1fr) 3.4em;gap:var(--gap);align-items:center;font-size:var(--fs-s);color:var(--ink-1)}
+.sf-symbol{color:var(--ink-0)}
+.sf-slider input{width:100%;min-height:20px;margin:0;accent-color:var(--neon)}
+.sf-value{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-0)}
+.sf-matrices{width:100%;border-collapse:collapse;font-size:var(--fs-s);line-height:var(--lh);font-variant-numeric:tabular-nums}
+.sf-matrices th{padding:4px 8px 4px 0;text-align:left;font-weight:400;color:var(--ink-2)}
+.sf-matrices tbody th{font-size:var(--fs-s);font-weight:500;color:var(--sf-c)}
+.sf-matrices td{padding:5px 10px 5px 0;color:var(--ink-1)}
+.sf-matrices tr{border-bottom:1px solid var(--rule-hi)}
+.sf-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px;padding:0 5px;border:solid var(--ink-3);border-width:0 1px;white-space:nowrap}
+
+.sf-plot{display:flex;flex-direction:column;gap:5px}
+.sf-plot-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:var(--fs-s)}
+.sf-plot-name{font-weight:500;color:var(--ink-0)}
+.sf-plot-verdict{font-size:var(--fs-s);color:var(--pure)}
+.is-bad .sf-plot-verdict{color:var(--ax)}
+.sf-argand{display:block;width:100%;height:clamp(140px,calc(50vh - 262px),250px);border:1px solid var(--rule-hi);background:var(--s0)}
+.sf-argand path{fill:none}
+.sf-axis{stroke:var(--rule-bright);stroke-width:1}
+.sf-bound{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 4}
+.sf-argand .sf-trail{stroke:var(--sorry);stroke-width:2.6;stroke-linecap:round;stroke-opacity:.6}
+.sf-start{fill:none;stroke:var(--ink-0);stroke-width:1.4}
+.sf-now{fill:var(--sorry);stroke:#000000;stroke-width:1}
+.sf-ticks text{fill:var(--ink-2);font-size:var(--fs-s)}
+.sf-values{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:var(--fs-s);line-height:1.35}
+
+.sf-values>:last-child{display:flex;gap:var(--gap);align-items:baseline}
+
+.sf-weights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 20px}
+.sf-tables{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sf-table{display:flex;flex-direction:column;gap:4px;margin:0;font-size:var(--fs-s);color:var(--ink-1)}
+.sf-grid{display:block;width:100%;max-width:340px;height:auto;outline:none}
+.sf-grid:focus-visible{outline:1px solid var(--neon);outline-offset:2px}
+.sf-index{fill:var(--ink-2);font-size:var(--fs-s)}
+.sf-entry rect{fill:color-mix(in srgb,var(--neon) 17%,#000000);stroke:var(--rule-hi);stroke-width:1}
+.sf-entry text{fill:var(--ink-0);font-size:var(--fs-s);font-weight:500}
+.sf-entry.is-zero rect{fill:#000000}
+.sf-entry.is-zero text{fill:var(--ink-3);font-weight:400}
+.sf-entry.is-selected rect{stroke:var(--ink-0)}
+.sf-agreement{padding-right:16px;font-size:var(--fs-s);font-weight:500;color:var(--sorry)}
+.sf-readout{font-size:var(--fs-s);font-variant-numeric:tabular-nums;color:var(--ink-1)}
+
+.sf-block{display:flex;flex-direction:column;gap:var(--gap);padding-top:4px}
+.sf-block h4{font-size:var(--fs-s);font-weight:500;letter-spacing:.05em;color:var(--ink-1)}
+.sf-block.is-proved h4{color:var(--pure)}
+.sf-block.is-numerical h4{color:var(--sorry)}
+.sf-theorems{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--fs-s);line-height:var(--lh)}
+.sf-theorems th,.sf-theorems td{padding:6px 16px 6px 0;border-bottom:1px solid var(--rule-lo);text-align:left;vertical-align:top;font-weight:400;color:var(--ink-1);overflow-wrap:anywhere}
+.sf-theorems thead th{font-size:var(--fs-s);color:var(--ink-2)}
+.sf-theorems tbody th span{display:block;color:var(--pure)}
+.sf-theorems tbody tr:focus-visible{outline:1px solid var(--neon)}
+.sf-list{display:flex;flex-direction:column;gap:4px;max-width:120ch;margin:0;padding-left:18px;font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1)}
+
+@container (max-width:1180px){
+  .sf-stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sf-left{grid-column:1/-1}
+  .sf-tables{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:620px){
+  .sf-stage{display:flex;flex-direction:column;align-items:stretch}
+  .sf-left,.sf-middle{display:contents}
+  .sf-info{order:1}
+  .sf-middle>:not(.sf-info){order:2}
+  .sf-right{order:3}
+  .sf-foam{height:330px}
+  .sf-argand{height:210px}
+  .sf-info{min-height:9em}
+  .sf-facts>div:nth-child(n){grid-column:span 3}
+  .sf-matrices tr{display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:center}
+  .sf-matrices tr>:last-child{grid-column:2}
+  .sf-slider input{min-height:30px}
+  .sf-values>:last-child{display:flex;gap:var(--gap);align-items:baseline}
+
+.sf-weights{grid-template-columns:minmax(0,1fr);gap:2px}
+  .sf-tables{grid-template-columns:minmax(0,1fr)}
+  .sf-theorems,.sf-theorems tbody,.sf-theorems tr,.sf-theorems th,.sf-theorems td{display:block}
+  .sf-theorems thead{display:none}
+  .sf-theorems th,.sf-theorems td{padding:3px 0;border-bottom:0}
+  .sf-theorems td:nth-child(3)::before{content:"Hypotheses: ";color:var(--ink-2)}
+  .sf-theorems tr{padding:6px 0;border-bottom:1px solid var(--rule-lo)}
+}
+}
