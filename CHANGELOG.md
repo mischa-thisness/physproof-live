@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.120] - 2026-12-28
+
+### Changed
+- **Results of `physproof-forge` of 2026-12-28 (`fixtures/engine.bin`, `fixtures/engine-nodes-4.bin`, `public/data/forge-status.json`, `public/data/lab-sweep.json`, `public/docs_data.js`, `chronicle/milestones.json`):**
+  - **Control:** a new experiment with a smaller safe set. Lean's kernel confirms that the checker accepts all `338` regions. That the checker is right is not proved. Idealized models only.
+  - **Collider data:** all `57` CMS files. `17` of `55` masses are excluded at `g = 0.196` (`300` to `902` and `1180` to `1272` GeV), without a significant excess. At `1000` and `1500` GeV the scan errs on the cautious side: for `g = 0.20` its formula gives `27.05` and `5.78` signal events, the reference values are `39.12` and `6.85`. The gap from `902` to `1180` GeV is explained on the page and is no sign of a new particle. `#lab/sweep` now draws the observed and the expected limit.
+  - **GW250114:** the intervals leave out the uncertainty of the initial area, and the page says so. **Dark energy:** the preference disappears if the nearby supernovae are off by about `0.044` magnitudes compared with the distant ones, in one direction.
+  - **Hardware faults:** of `81`, simulation found `77`; the other four were only flagged by a comparison tool. One check timed out, so no certificate was issued. **Flavour physics:** one of two methods passes, the report as a whole does not.
+  - **Five known counterexamples** now have kernel-checked proofs. **AI benchmark:** `16` of `20` tasks after three rounds (`6`, `12`, `16`), and no gain on unseen tasks.
+  - The status file counts `1,093` tests in `110` files and `331` of `331` planted weakenings caught.
+- **Two Status Numbers Counted More Strictly (`public/engine_ui.js`):** "covered" went from `37` to `0` (`134` to `149` findings), because no finding has its code stored and so none can be tested. The old `37` came from matching words and was no evidence. The bridge went from `4` to `2`, because only whole keywords match now.
+- **Card on Goodhart Divergence (`#lab/all`):** `331` planted weakenings of the guards instead of `275`, as in the data of `physproof-forge`.
+- **Document List:** the four new reports are listed (`154` to `158`).
+
+### Removed
+- **The Chance for a False Signal in the Collider Scan (`public/lab_sweep.js`, `public/data/lab-sweep.json`):** the curve, the bound and the number of simulated trials are gone. The simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed.
+
+### Fixed
+- **Hover Texts of `#lab/sweep` (`crates/physproof-tips/src/catalog.rs`):** they still said that the run read `8` of `57` files and that Lean checked `21` of `249` regions.
+- **Control Panel of `#lab/sweep` (`public/lab_sweep.js`):** the preset start point lay outside the checked safe set. It now lies inside, and a run that starts outside is marked as simulation only. The source button opens the file that holds the proof, and the browser check is named as what it is, the earlier proof with `21` regions.
+
 ## [0.19.119] - 2026-12-28
 
 ### Fixed

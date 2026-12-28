@@ -261,10 +261,10 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'RetrospectiveCanonical: all data were public before, none of it is a prediction',
     INTERACT: 'record of each wave with its blockers',
   }],
-  sweep: ['GPU sweep: mergers, cosmology, dimuons', 'p_MC(25) = 1.54·10⁻⁵ from 2.5·10⁸ Poisson null trials', '1,479,584 dimuons · 2.5·10⁸ null trials', 'c-live', 'none', '', {
-    DATA: '50 black hole mergers (GWTC-4.0), 5 cosmological models, 8 of 57 CMS Open Data files',
-    SCOPE: 'class C: computed on GPUs, Lean checks 21 of 249 control leaves',
-    'NOT COVERED': 'no signal claimed',
+  sweep: ['GPU sweep: mergers, cosmology, dimuons', '17 of 55 masses excluded at g = 0.196: 300–902, 1180–1272 GeV', '40,488,557 dimuons · 17 of 55 masses excluded', 'c-live', 'none', '', {
+    DATA: '50 black hole mergers (GWTC-4.0), 5 cosmological models, 57 of 57 CMS Open Data files',
+    SCOPE: 'class C: computed outside the kernel. In Lean, the checker accepts 338 of 338 control leaves; that the checker is right is not proved',
+    'NOT COVERED': 'no signal claimed; the chance for a false signal is left out',
     INTERACT: 'replay the log of the run',
   }],
   'exhibits/almost-discovery': ['Bayes factor after the trials penalty', 'ln B₁₀ − ln N ≥ 2', '+2.80 → +1.42 · held back', 'c-sorry', 'none', '', {
@@ -273,7 +273,7 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'no discovery: the result stays below the bar',
     INTERACT: 'number of models tried',
   }],
-  'exhibits/cheat-the-kernel': ['Goodhart divergence & Gate-0 exploits', 'countProxy x = x,  regimeValue x = 2 − x for x > 1', '6 exploits blocked · 275 mutants', 'c-pure', 'proved', 'toy', {
+  'exhibits/cheat-the-kernel': ['Goodhart divergence & Gate-0 exploits', 'countProxy x = x,  regimeValue x = 2 − x for x > 1', '6 exploits blocked · 331 mutants', 'c-pure', 'proved', 'toy', {
     LEAN: 'goodhart_divergence_cic0_certificate · 0 axioms',
     SCOPE: 'a hand-picked pair of functions',
     'NOT COVERED': 'real reward models; the exploits are tests, not theorems',

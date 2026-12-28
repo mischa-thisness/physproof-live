@@ -533,7 +533,23 @@ export const DOC_META = Object.freeze({
     summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
   },
 
-  // --- Campaign Receipts & Verdict Cards (30) ---
+  // --- Campaign Receipts & Verdict Cards (34) ---
+  'forge:docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md': {
+    date: '2026-12-28', docType: 'receipt', signal: 'Control · 338 regions', words: 2473,
+    summary: 'A new experiment with a smaller safe set: Lean\'s kernel confirms that the checker accepts all 338 regions of three neural controllers (12D, 16D, 20D), in 43 files without axioms. That the checker is right is not proved. Idealized discrete-time models only, no real hardware. 15 of 15 planted faults were caught.',
+  },
+  'forge:docs/research/forge_falsifier_wave2_receipt.md': {
+    date: '2026-12-28', docType: 'receipt', signal: '5 known counterexamples', words: 2031,
+    summary: 'Kernel-checked proofs of five known counterexamples: KCBS contextuality, magic of two qubits, positive matrix words of degree 6, a 3D quantum cellular automaton, and the Bell inequality I3322. The counterexamples were known before; new are the proofs in Lean without axioms. 7 of 7 planted faults were caught.',
+  },
+  'forge:docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md': {
+    date: '2026-12-28', docType: 'receipt', signal: 'AI benchmark · 16 of 20', words: 1707,
+    summary: 'An AI solves 16 of 20 proof tasks after three rounds of repair (6, then 12, then 16). The extra checks catch 8 of 8 planted false proofs, plain Lean 1 of 8. On unseen tasks the learned rules bring no gain (1 of 12 before and after).',
+  },
+  'forge:docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md': {
+    date: '2026-12-28', docType: 'receipt', signal: 'Measured again · class C', words: 4854,
+    summary: 'Five measurements repeated after the audit of 2026-12-26. Collider: 17 of 55 masses excluded for the tested coupling, no significant excess. Dark energy: the preference disappears if the nearby supernovae are off by about 0.044 magnitudes compared with the distant ones, in one direction. GW250114: without the uncertainty of the initial area. Hardware faults: of 81, simulation found 77; the other four were only flagged by a comparison tool. No certificate issued. Flavour physics: one of two methods passes, the report as a whole does not.',
+  },
   'forge:docs/research/2026-12-23_physproof_bench_wave2_receipt.md': {
     date: '2026-12-23', docType: 'receipt', signal: 'Arena W2 · 10/10 Traps', words: 1217,
     summary: 'PhysProof-Bench Wave 2 receipt: operationalized Lean v4.37.0 pure-CIC_0 anti-propext primer (4->0 propext leaks, 47/47 dual-kernel closures), firewalled ForgeSIM X_evolve ablation (0% X_heldout leakage), 8 real non-permanent PhysProof Frontier obligations, live 2x2 duel (Claude Opus Primed 97.82 20/20 vs Gemini Neon XHigh Primed 93.48 19/20, +41.69 Anchor lift), 10/10 planted traps killed, and 230/230 guard mutants.',
@@ -1075,6 +1091,8 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH & PLAN',
         items: [
+          { kind: 'AUDIT', tag: 'CONTROL · 338 REGIONS', title: 'Neural Control with a Smaller Safe Set: the Checker Accepts 338 of 338 Regions in Lean (Idealized Models; the Checker Itself Is Not Proved)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · 5', title: 'Kernel-Checked Proofs of Five Known Counterexamples (KCBS, Magic, Word-6, BCC QCA, I3322)', repo: 'forge', path: 'docs/research/forge_falsifier_wave2_receipt.md' },
           { kind: 'AUDIT', tag: 'FALSIFIER · 5 CIC_0', title: 'ForgeFalsifier Receipt: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs (Loewner, d=15 I3322, Kirkwood-Dirac, Z[2^(1/3)] Yoshida-4, Werner-Holevo Renyi-5), 5-Kernel Quorum & ForgeSIM Hook', repo: 'forge', path: 'docs/research/forge_falsifier_receipt.md' },
           { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: Nonlinear 4D CartPole Q4.11 Polytope CROWN (2,199 Aff4 Leaves) & Verified Metal 242-Insn RV64IM .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
@@ -1123,6 +1141,8 @@ export const PANEL_DOCS = {
       {
         label: 'EMPIRICAL GROUNDING, FORGE WAVE 2/3 & #LAB V2',
         items: [
+          { kind: 'AUDIT', tag: 'MEASURED AGAIN', title: 'Five Measurements Repeated on 2026-12-28 (CMS Dimuons, GW250114, Dark Energy, Hardware Faults, Flavour Physics)', repo: 'forge', path: 'docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md' },
+          { kind: 'AUDIT', tag: 'CONTROL · 338 REGIONS', title: 'Neural Control with a Smaller Safe Set: the Checker Accepts 338 of 338 Regions in Lean (Idealized Models; the Checker Itself Is Not Proved)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
           { kind: 'DR', tag: 'SWEEP · W3', title: 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live', repo: 'live', path: 'docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md' },
           { kind: 'AUDIT', tag: 'W3 · KERNEL=1', title: 'Wave 3 Creative-Intelligence #lab/sweep Overnight Receipt (12D/16D/20D Q4.11 CROWN -> Lean v4.37.0 KernelReplay, 12/12 Mutants)', repo: 'forge', path: 'docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md' },
           { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Observatory Marathon Receipt (Waves 1 & 2, 397 Frames, 20 Canaries)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
@@ -1160,6 +1180,10 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'CONTROL · 338 REGIONS', title: 'Neural Control with a Smaller Safe Set: the Checker Accepts 338 of 338 Regions in Lean (Idealized Models; the Checker Itself Is Not Proved)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · 5', title: 'Kernel-Checked Proofs of Five Known Counterexamples (KCBS, Magic, Word-6, BCC QCA, I3322)', repo: 'forge', path: 'docs/research/forge_falsifier_wave2_receipt.md' },
+          { kind: 'AUDIT', tag: 'BENCHMARK · 16 OF 20', title: 'AI Benchmark: 16 of 20 Tasks After Three Rounds, 8 of 8 Planted False Proofs Caught, No Gain on Unseen Tasks', repo: 'forge', path: 'docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md' },
+          { kind: 'AUDIT', tag: 'MEASURED AGAIN', title: 'Five Measurements Repeated on 2026-12-28 (CMS Dimuons, GW250114, Dark Energy, Hardware Faults, Flavour Physics)', repo: 'forge', path: 'docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md' },
           { kind: 'DR', tag: 'DR-20261223-49DF', title: 'PhysProof 12-Hour Flagship Expedition: 4-Repo Epistemic Audit & Primary Literature Synthesis', repo: 'physproof', path: 'docs/research/DR-20261223-49DF_physproof_12h_flagship_expedition.md' },
           { kind: 'AUDIT', tag: 'TAUCETI · 7/7', title: 'TauCeti Tier-1 (T1-1..T1-7) Lean v4.37.0 Module-Mode PR Readiness Receipt (PhysProof#32)', repo: 'forge', path: 'docs/research/2026-12-23_tauceti_t1_pr_readiness_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W2', title: 'PhysProof-Bench Wave 2 Receipt: Pure-CIC_0 Anti-propext Lift (4->0 Leaks), ForgeSIM Ablation, 8 Real Frontier Obligations & 10/10 Traps Killed', repo: 'forge', path: 'docs/research/2026-12-23_physproof_bench_wave2_receipt.md' },
@@ -1223,6 +1247,9 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'AUDIT', tag: 'CONTROL · 338 REGIONS', title: 'Neural Control with a Smaller Safe Set: the Checker Accepts 338 of 338 Regions in Lean (Idealized Models; the Checker Itself Is Not Proved)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
+          { kind: 'AUDIT', tag: 'FALSIFIER · 5', title: 'Kernel-Checked Proofs of Five Known Counterexamples (KCBS, Magic, Word-6, BCC QCA, I3322)', repo: 'forge', path: 'docs/research/forge_falsifier_wave2_receipt.md' },
+          { kind: 'AUDIT', tag: 'BENCHMARK · 16 OF 20', title: 'AI Benchmark: 16 of 20 Tasks After Three Rounds, 8 of 8 Planted False Proofs Caught, No Gain on Unseen Tasks', repo: 'forge', path: 'docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W2', title: 'PhysProof-Bench Wave 2 Receipt: 47/47 Dual-Kernel CIC_0 Closures (0 propext Leaks), 8 Frontier Obligations & 10/10 Fake-Green Traps Killed', repo: 'forge', path: 'docs/research/2026-12-23_physproof_bench_wave2_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCH · W1', title: 'Expedition #4 Receipt: PhysProof-Bench Anti-Goodhart 3-Axis Arena (Dual-Kernel nanoda_lib + noetheron.wasm, 7/7 Fake-Green Traps Killed)', repo: 'forge', path: 'docs/research/2026-12-22_physproof_bench_arena_receipt.md' },
           { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },

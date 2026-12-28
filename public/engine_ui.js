@@ -2563,13 +2563,13 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     addKv(
       kv,
       'WAVE 3 EPISTEMIC CANARIES & AUDIT DISTILLER',
-      `Alpha-Renaming Canary ${sim.canaryParity} · Live Stock Lean ${dated(sim.canarySolved, sim.canaryDay)} · Audit Distiller ${sim.auditCatches} catches (${sim.auditCovered} covered · ${sim.auditOpenGaps} open P8 gaps)`,
+      `Alpha-Renaming Canary ${sim.canaryParity} · Live Stock Lean ${dated(sim.canarySolved, sim.canaryDay)} · Audit Distiller ${sim.auditCatches} catches (${sim.auditCovered} covered · ${sim.auditOpenGaps} open P8 gaps; no finding has its code stored, so none can be tested; until 2026-12-27 matching words counted as covered)`,
       'eng-b-c'
     );
     addKv(
       kv,
       'FRONTIER BURNDOWN · BRIDGE · NANODA FAST-PATH',
-      `Real Frontier ${sim.frontierTotal} (${sim.frontierSorries} sorry + ${sim.frontierAxioms} axioms; ${sim.frontierProtected} perm protected) · Bridge ${sim.skeletonsToForge} sys->forge / ${dated(`${sim.skeletonsToSystem} forge->sys CIC₀ seeds`, sim.bridgeDay)} · nanoda_lib Fast-Path ${sim.fastpathReady ? 'READY' : 'PENDING'} ${dated(`(${sim.fastpathDecls} decls, ${sim.fastpathAxioms} axioms)`, sim.fastpathDay)}`,
+      `Real Frontier ${sim.frontierTotal} (${sim.frontierSorries} sorry + ${sim.frontierAxioms} axioms; ${sim.frontierProtected} perm protected) · Bridge ${sim.skeletonsToForge} sys->forge (whole keywords only since 2026-12-27) / ${dated(`${sim.skeletonsToSystem} forge->sys CIC₀ seeds`, sim.bridgeDay)} · nanoda_lib Fast-Path ${sim.fastpathReady ? 'READY' : 'PENDING'} ${dated(`(${sim.fastpathDecls} decls, ${sim.fastpathAxioms} axioms)`, sim.fastpathDay)}`,
       'eng-b-c'
     );
     card.append(kv);

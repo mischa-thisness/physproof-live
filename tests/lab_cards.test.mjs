@@ -140,8 +140,9 @@ test('the numbers on the cards are those of the data files', () => {
   has('quest', `${quest.solved.length} solved · ${quest.blockers.length} blockers`, `${quest.cu_budget.spent_cu} of ${quest.cu_budget.cap_cu}`);
   assert.deepEqual(figs.WAVES.map((row) => [...row]), quest.waves.map(({ id }) => [quest.solved.filter((s) => s.wave === id).length, quest.blockers.filter((s) => s.wave === id).length]));
   const { c2, c3a, c4, ctrl } = data('lab-sweep');
-  has('sweep', `${count(c3a.dimuon_pairs)} dimuons`, `${c2.events_done} black hole mergers`, `${c4.models_done} cosmological models`, `${c3a.files_done} of ${c3a.files_total} CMS`, `21 of ${ctrl.leaves_total}`);
-  assert.equal(c3a.mc_trials_done, 2.5e8);
+  has('sweep', `${count(c3a.dimuon_pairs)} dimuons`, `${c2.events_done} black hole mergers`, `${c4.models_done} cosmological models`, `${c3a.files_done} of ${c3a.files_total} CMS`, `${ctrl.leaves_checked_by_lean} of ${ctrl.leaves_total}`);
+  const masses = c3a.observed_cls_grid.cls_95_g_curve;
+  has('sweep', `${masses.filter((pt) => pt.excluded_020).length} of ${masses.length} masses excluded`);
   assert.deepEqual([...figs.DIMUONS], c3a.spectrum_counts.slice(0, figs.DIMUONS.length));
   const bayes = exhibit('almost-discovery');
   const best = Math.max(...bayes.models.map((m) => m.raw_log_b10));

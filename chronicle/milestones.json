@@ -25,6 +25,102 @@
   },
   "milestones": [
     {
+      "id": "forge-wave3-full-leaf-and-remeasurements",
+      "short_label": "Control & new measurements",
+      "date_utc": "2026-12-28T19:13:39Z",
+      "title": "338 control regions checked in Lean, and five measurements repeated",
+      "summary": "In a new experiment with a smaller safe set, Lean's kernel confirms that a checker accepts all 338 regions of three neural controllers. That the checker is right is not proved, and the models are idealized. We also repeated five measurements. Collider data exclude 17 of 55 masses for the tested coupling, without a significant excess. For the black hole signal GW250114 the uncertainty of the initial area is missing. The preference for changing dark energy disappears if the nearby supernovae are off by about 0.044 magnitudes compared with the distant ones, in one direction. Of 81 planted hardware faults, simulation found 77; the other four were only flagged by a comparison tool. One check timed out, so no certificate was issued. In flavour physics one of two methods passes, the report as a whole does not. New as well: kernel-checked proofs of five known counterexamples, and an AI that solves 16 of 20 tasks after three rounds.",
+      "commits": {
+        "physproof": "17292d60d399a1403adf0d6f02f094bdc6ab06db",
+        "physproof_system": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
+        "physproof_live": "83f292da116e0f79731232a4788a82616b7a288d"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.120",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed. In physproof-forge, Lean v4.37.0 compiles the 43 control files and the five counterexamples without axioms, and 16 of the 20 benchmark proofs. That the control checker is right is not proved. The measurements have no Lean proof.",
+        "escape_hatches": 0,
+        "print_axioms": "The control files, the five counterexamples and the 8 library-free benchmark proofs use no axioms. The measurements have no Lean proof."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2171,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The GPU sweep with the new data (#lab/sweep)",
+          "target": "sweep"
+        },
+        {
+          "kind": "article",
+          "label": "Report on the 338 control regions",
+          "repo": "forge",
+          "target": "docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Report on the five known counterexamples",
+          "repo": "forge",
+          "target": "docs/research/forge_falsifier_wave2_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Report on the AI benchmark",
+          "repo": "forge",
+          "target": "docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Report on the repeated measurements",
+          "repo": "forge",
+          "target": "docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "338 control regions checked in Lean, five measurements repeated.",
+        "text": "The checker accepts every region of three idealized control models. That the checker is right is not proved. Collider data exclude 17 of 55 masses, with no significant excess. The hardware check got no certificate, and the flavour fit does not pass as a whole."
+      }
+    },
+    {
       "id": "speed-limit-and-consistency",
       "short_label": "Antiparticles and order",
       "date_utc": "2026-12-28T17:25:00Z",
