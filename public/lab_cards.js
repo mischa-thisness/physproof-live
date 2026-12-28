@@ -44,10 +44,10 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
-  ['MATHEMATICS', ['pi', 'zeta', 'exhibits/folklore-shattered']],
+  ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
   ['MACHINES & SILICON', ['core', 'silicon', 'exhibits/broken-chips', 'exhibits/signed-byte-fix', 'exhibits/neural-to-cmos-envelope']],
   ['DATA & GUARDS', ['v2', 'quest', 'sweep', 'exhibits/almost-discovery', 'exhibits/cheat-the-kernel']],
 ]);
@@ -64,6 +64,24 @@ export const CARDS = Object.freeze({
     SCOPE: 'f bijective on ℝ⁴; neither continuity nor linearity assumed',
     'NOT COVERED': '1+1 (false there), 2+1, open subsets, curved spacetimes',
     INTERACT: 'apply a map, count the pairs whose order changes',
+  }],
+  sprinkle: ['Mean action of sprinkled causal sets', 'S = N − 2N₀ + 4N₁ − 2N₂', 'E[S] = 1 − e^(−ρV)  → 1', 'c-pure', 'proved', 'special', {
+    LEAN: 'bdAction2d_flat_diamond_continuum_limit · 3 standard axioms',
+    SCOPE: 'Poisson sprinklings of a flat 1+1D causal diamond, mean value only',
+    'NOT COVERED': 'variance, single sprinklings, curvature, higher dimensions',
+    INTERACT: 'sprinkle points, pick a pair, average many sprinklings',
+  }],
+  sixj: ['Wigner 6j symbols & the pentagon', '{6j}{6j} = Σ (−1)^S (2x+1) {6j}{6j}{6j}', 'Biedenharn–Elliott, all SU(2) spins', 'c-pure', 'proved', 'whole', {
+    LEAN: 'wigner6j_biedenharn_elliott · 3 standard axioms',
+    SCOPE: 'no hypotheses; with orthogonality and the 24 tetrahedral symmetries',
+    'NOT COVERED': 'Ponzano–Regge asymptotics, Regge symmetries, back-coupling',
+    INTERACT: 'set six spins, scan one edge, drop the phase and watch the identity fail',
+  }],
+  foam: ['Spin foam boundaries & gluing', 'Z(a,c) = Σ_b Z₁(a,b)·Z₂(b,c)', 'eval(g·h) = eval(h) for all g', 'c-pure', 'proved', 'clauses', {
+    LEAN: 'boundarySpinNetwork_gaugeTransform · 3 standard axioms',
+    SCOPE: 'finite labelled 2-complexes with a collared boundary; amplitudes are supplied',
+    'NOT COVERED': 'amplitudes derived from the labels, equivalence of foams, any model of quantum gravity',
+    INTERACT: 'turn three holonomies, change frames at both vertices, glue two foams',
   }],
   'exhibits/holographic-qutrit-wedge': ['[[3,1,2]]₃ qutrit erasure code', 'ρ₁ = I₃/3,  any two shares recover |ψ⟩', '1 share: 0 bits · any 2: 100 %', 'c-pure', 'proved', 'special', {
     LEAN: 'three_qutrit_cic0_certificate · 0 axioms',
@@ -166,6 +184,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'uniform key; one block here, ε ≤ L/p for L blocks; no assumption on computing power',
     'NOT COVERED': 'three or more messages under one key',
     INTERACT: 'keys k₁ and k₂, message m, Rényi order α',
+  }],
+  posets: ['Counting labelled partial orders', '2^⌊n²/4⌋ ≤ Pₙ ≤ n!·Tₙ', 'log₂ Pₙ = n²/4 + o(n²)', 'c-pure', 'proved', 'clauses', {
+    LEAN: 'kleitman_rothschild_leading_order · 3 standard axioms',
+    SCOPE: 'leading order; Tₙ counts triangle-free graphs; P₀ … P₃ = 1, 1, 3, 19 in Lean',
+    'NOT COVERED': 'the 3n/2 term, the three-layer theorem, an error rate',
+    INTERACT: 'draw an order, read its code, move along n',
   }],
   pi: ['Normality of π', '16ᵏπ mod 1 equidistributed ⇔ π normal in base 16', '8 of 9 targets proved · normality open', 'c-sorry', 'open', '', {
     DATA: '10⁷ decimal digits: χ² = 2.784, p = 0.972',

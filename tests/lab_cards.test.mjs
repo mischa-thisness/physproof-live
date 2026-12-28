@@ -93,6 +93,13 @@ test('the numbers on the cards are those of the data files', () => {
   has('exhibits/three-ym-traps', `${ym.retired_axioms_count} axioms retired`);
   assert.deepEqual(figs.CREUTZ.map((row) => [...row]), ym.beta_points.map((b) => [b.beta, b.creutz_2x2, b.creutz_2x2_err]));
 
+  const orders = fs.readFileSync(path.join(PUB, '..', 'crates', 'physproof-posets', 'src', 'lib.rs'), 'utf8').match(/const LIT_P: \[u128; 19\] = \[([^\]]*)\]/)[1].match(/\d+/g).map(Number);
+  assert.deepEqual([...figs.POSET_RATIO], orders.slice(1).map((n, i) => Number((Math.log2(n) / (i + 1) ** 2).toFixed(3))));
+  has('posets', `P₀ … P₃ = ${orders.slice(0, 4).join(', ')}`);
+  for (const [page, ...parts] of [['foam', "'thetaSpinNetwork.eval 1 = 3"], ['sprinkle', 'E[S] = 1 − e^(−r)', '|C| − 2N₀ + 4N₁ − 2N₂'], ['sixj', 'beyond the 24 tetrahedral ones'], ['posets', 'Pₙ ≤ n! · Tₙ', 'log₂ Pₙ − n²/4 = o(n²)']]) {
+    for (const part of parts) assert.ok(text(`lab_${page}.js`).includes(part), `#lab/${page} says ${part}`);
+  }
+
   assert.deepEqual(figs.KERR_FITS.map((row) => [...row]), exhibit('kerr-spin-paradox').ringdown_rows.map((r) => [r.chi, r.factor_lo]));
   assert.deepEqual(figs.SHIFTS.map((row) => [...row]), exhibit('dark-energy').fixed_shifts.map((s) => [s.delta_m_mag, s.d2]));
   has('exhibits/dark-energy', Math.abs(exhibit('dark-energy').dm_crit_2sigma_lo).toFixed(3));

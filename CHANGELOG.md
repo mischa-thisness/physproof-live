@@ -8,13 +8,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **Card List of the Labs (`public/lab_cards.js`, `public/lab_figs.js`, `tests/lab_cards.test.mjs`):** `#lab` opens one vertical list in place of the row of buttons. The 13 exhibits stand in it as labs, next to the pages on the same subject, so there are 32 labs in six groups. Each card has a drawing, the main formula, the main result, its status, the theorem behind it and its limits. The status is one of PROVED (19), DATA IN KERNEL (5), OPEN (3) and NO LEAN PROOF (5), never higher than on the page of the lab, and the buttons above the list filter by it. The tests compare the numbers on the cards with the data files.
+- **Card List of the Labs (`public/lab_cards.js`, `public/lab_figs.js`, `tests/lab_cards.test.mjs`):** `#lab` opens one vertical list in place of the row of buttons. The 13 exhibits stand in it as labs, next to the pages on the same subject, so there are 36 labs in six groups. Each card has a drawing, the main formula, the main result, its status, the theorem behind it and its limits. The status is one of PROVED (23), DATA IN KERNEL (5), OPEN (3) and NO LEAN PROOF (5), never higher than on the page of the lab, and the buttons above the list filter by it. The tests compare the numbers on the cards with the data files.
 - **List Beside an Open Lab (`public/lab.js`, `public/lab.css`):** with a lab open the list stands to its left, wide or as drawings only. On phones a bar leads back to the list and on to the lab before and after.
 - **Pages Without a Card:** a page that has a row in `RESULT_PAGES` but no record in `lab_cards.js` appears at the end under NEW, with its icon, title and badge.
 
 ### Changed
 - **Addresses:** `#lab` and `#exhibits` open the list. The Bell test is at `#lab/bell`; its old address `#lab/hensen2015_e4`, `#exhibits/<slug>` and all others keep working.
 - **Exhibits (`public/exhibits_ui.js`):** their own list, header and filters are gone, because the card list does that work.
+
+## [0.19.109] - 2026-12-27
+
+### Added
+- **Four Lab Pages for Proved Results (`public/lab_{sixj,foam,sprinkle,posets}.{js,css,wasm}`, `crates/physproof-{sixj,foam,sprinkle,posets}/`):** each page keeps apart what is proved in Lean, what is only a numerical illustration and what is not covered. All theorems were in `PhysProof` before this release.
+  - `#lab/sixj`: exact SU(2) Wigner 6j symbols on a tetrahedron, the Biedenharn–Elliott identity term by term, and the recoupling matrix. Not covered: Ponzano–Regge asymptotics.
+  - `#lab/foam`: boundary networks, gauge invariance and gluing of labelled spin foams on the SU(2) theta network with spins 1/2, 1/2, 1. Not covered: amplitudes derived from the labels, or any model of quantum gravity.
+  - `#lab/sprinkle`: Poisson sprinklings of a flat 1+1D causal diamond and the mean Benincasa–Dowker action `1 − exp(−ρV)`. Not covered: variance, single sprinklings, curvature, higher dimensions.
+  - `#lab/posets`: labelled partial orders, their codes, and `log₂ Pₙ = n²/4 + o(n²)`. Not covered: the `3n/2` term and the three-layer theorem.
+- **Journal Entry (`chronicle/milestones.json`):** the four results in plain words, with links to the pages. `scripts/chronicle_build.py` accepts links to them.
+
+### Changed
+- **Count of WebAssembly Programs (`TRUST.md`, `scripts/gate15_trust_parity.py`):** `wasm_cores` is 20 instead of 16. It is still an exact count, and `TRUST.md` names the four new programs. Each loads only when its page is opened, and none checks a proof. Mischa approved adding programs.
+
+### Fixed
+- **Black Hole Page (`public/lab_bits.js`):** bars and points no longer cross the labels of the limit, the threshold and small values. The page now says in plain words that the idea isn't refuted. Its browser test waits for the stylesheet before it compares drawings.
 
 ## [0.19.108] - 2026-12-27
 

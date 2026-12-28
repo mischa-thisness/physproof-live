@@ -82,13 +82,13 @@ test('#lab/bits loads nothing before the tab is opened, keeps to the rules of th
     'Bekenstein 1974, Mukhanov 1986; not ours',
     'nobody outside the project has checked it, no Lean proof covers it',
     'limit from a preprint without peer review',
-    'a freshly merged black hole may wash the echo out',
+    'the idea isn’t refuted: a freshly merged black hole may wash the echo out',
     'Then GW250114 says nothing about whole bits.',
     'The comparison with GW250114 was added afterwards.',
     'Constant reflection at spin 0.9, failed',
     '10.1007/BF02762768', '2610.12429', '2105.11140', '10.1088/1361-6382/ac4618', '2602.11039',
   ]) assert.ok(page.includes(said), said);
-  assert.doesNotMatch(page + text('lab.js').match(/key: 'bits'[\s\S]*?\] \},/)[0], /refuted|ruled out|disproved|breakthrough|\bnovel\b|PP-\d/i);
+  assert.doesNotMatch(page.replace('isn’t refuted', '') + text('lab.js').match(/key: 'bits'[\s\S]*?\] \},/)[0], /refuted|ruled out|disproved|breakthrough|\bnovel\b|PP-\d/i);
 });
 
 for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['phone', 375, 812, true]]) {
@@ -110,9 +110,22 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
     await cdp.evalJs(`(async () => {
       window.until = async (ready, tries = 400) => { for (let i = 0; i < tries && !ready(); i++) await new Promise((r) => setTimeout(r, 25)); return Boolean(ready()); };
       window.get = (id) => document.getElementById(id);
+      // Texts of the two charts with bars that a bar, a point or another text runs through.
+      window.crossed = () => ['wb-train', 'wb-estimate'].flatMap((id) => {
+        const texts = [...get(id).querySelectorAll('text')];
+        const marks = [...get(id).querySelectorAll('.wb-stem path, .wb-stem circle, .wb-bar, circle.wb-dot'), ...texts];
+        return texts.flatMap((n) => {
+          const p = n.getBoundingClientRect();
+          return marks.filter((m) => m !== n).map((m) => [m, m.getBoundingClientRect()])
+            .filter(([, q]) => p.left < q.right - 1 && q.left < p.right - 1 && p.top + 3 < q.bottom && q.top < p.bottom - 3)
+            .map(([m]) => id + ': ' + n.textContent + ' / ' + (m.textContent || m.tagName));
+        });
+      });
       window.frames2 = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
     })()`);
     assert.ok(await cdp.evalJs(`until(() => document.querySelector('#wb-comb .wb-now')?.getAttribute('d') && document.querySelector('#wb-estimate .wb-dot'))`));
+    // The drawings take their size from the stylesheet. A curve from before it arrives differs from every later one.
+    assert.ok(await cdp.evalJs(`until(() => get('lab-bits-css-link').sheet).then(async (ready) => { await frames2(); return ready; })`));
     const seen = await cdp.evalJs(`(async () => {
       const out = {};
       const numbers = () => [...get('wb-numbers').rows].map((row) => row.cells[1].textContent);
@@ -133,11 +146,18 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       out.early = [told(), get('wb-step-4').getAttribute('aria-pressed'), document.querySelectorAll('#wb-train .wb-limit').length];
       await press('wb-lisa');
       out.lisa = [numbers(), told(), get('wb-spin').value];
+      out.crossed = [];
+      for (const spin of [0, 0.6725, 0.9]) for (const width of [1, 2, 4, 5.7, 8]) {
+        await press('wb-event');
+        await set('wb-spin', spin);
+        await set('wb-width', width);
+        out.crossed.push(...crossed().map((what) => 'spin ' + spin + ', width ' + width + ', ' + what));
+      }
       await press('wb-event');
       out.back = numbers();
       return out;
     })()`);
-    assert.deepEqual(seen.start, [['11.2 Hz', '0.16', '60%, energy 37%', '89.6 ms', '× 5.63'], 'GW250114: r is 10 times the limit of 5.9%.', 1]);
+    assert.deepEqual(seen.start, [['11.2 Hz', '0.16', '60%, energy 37%', '89.6 ms', '× 5.63'], 'GW250114: r is 10 times the limit of 5.9%.', 2]);
     assert.equal(seen.flat, 1, 'without echoes the absorption is flat');
     assert.ok(seen.same);
     assert.deepEqual(seen.wide, ['GW250114: r is below the limit of 5.9%: no conflict.', 1]);
@@ -146,6 +166,7 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
     assert.match(seen.lisa[1], /^No measured limit for this black hole\./);
     assert.equal(seen.lisa[2], '0.7');
     assert.deepEqual(seen.back, seen.start[0]);
+    assert.deepEqual(seen.crossed, []);
 
     const end = await cdp.evalJs(`(async () => {
       const out = {};

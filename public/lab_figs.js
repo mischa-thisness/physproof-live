@@ -104,6 +104,8 @@ export const NOISE_CURVE = Object.freeze([[0.003, -26.32], [0.004, -16.27], [0.0
 export const SHIFTS = Object.freeze([[-0.04, 2.80562042], [-0.036, 3.6412073], [0, 18.81860981], [0.036, 47.83394186], [0.04, 51.92297162]]);
 export const BELL_COUNTS = Object.freeze([[46, 7], [63, 16], [46, 16], [10, 41]]);
 export const CREUTZ = Object.freeze([[0.00625, 7.0996, 0.6203], [0.02, 5.0925, 0.2665], [0.25, 2.7667, 0.0206], [0.5, 2.0883, 0.0129], [1, 1.4199, 0.007], [1.5, 0.9982, 0.0044], [2, 0.6021, 0.0021], [2.2, 0.4056, 0.0014], [2.3, 0.3187, 0.0014], [2.4, 0.2533, 0.0012], [2.5, 0.2113, 0.0009]]);
+/** log₂ Pₙ / n² for n = 1 … 18. */
+export const POSET_RATIO = Object.freeze([0, 0.396, 0.472, 0.486, 0.482, 0.472, 0.46, 0.448, 0.437, 0.426, 0.416, 0.406, 0.398, 0.39, 0.382, 0.375, 0.369, 0.363]);
 export const MODELS_TRIED = Object.freeze([2.8016, 0.4416, 0.4168, -0.0063]);
 export const FAULT_STAGE = Object.freeze([3, 3, 3, 3, 2, 1, 3, 3, 1, 2, 2, 2, 2, 2, 2]);
 export const DRIFT_ULP = Object.freeze([['FP16', 256], ['BF16', 64], ['FP32', 64], ['Q4.11', 0]]);
@@ -205,6 +207,101 @@ const FIGS = {
       [0.32, 0, 0.36, 0.42, 'Future of p', 'Events with Δt ≥ |Δx|: p ≼ q. A boost moves them along hyperbolas and never out of the cone. Two-dimensional slice, for illustration; the theorem needs three dimensions of space.', 'Everything that the event in the middle can still influence. Change to a moving observer and the points slide, but none crosses the edge.'],
       [0.32, 0.58, 0.36, 0.42, 'Past of p', 'Events with −Δt ≥ |Δx|: q ≼ p.', 'Everything that could have influenced the event in the middle.'],
       [0, 0.1, 0.32, 0.8, 'Elsewhere', '|Δx| > |Δt|: neither p ≼ q nor q ≼ p. Observers disagree on their order in time.', 'These events and the middle one cannot affect each other: a signal between them would have to outrun light.'],
+    ],
+  },
+
+  sprinkle: {
+    draw(g, p, W, H, t, s) {
+      const cx = s ? W / 2 : W * 0.23, cy = s ? H / 2 : H * 0.46, k = H * (s ? 0.44 : 0.4);
+      const rnd = seeded(31 + Math.floor(t * 1.2));
+      const points = Array.from({ length: s ? 14 : 26 }, () => [rnd(), rnd()]);
+      const at = ([u, v]) => [cx + (u - v) * k, cy - (u + v - 1) * k];
+      const before = (a, b) => a[0] < b[0] && a[1] < b[1];
+      const pairs = [0, 0, 0];
+      p.area([[0, 0], [1, 0], [1, 1], [0, 1]].map(at), C.neon, 0.07);
+      for (const a of points) for (const b of points) {
+        if (!before(a, b)) continue;
+        const between = points.filter((c) => before(a, c) && before(c, b)).length;
+        if (between < 3) pairs[between] += 1;
+        if (!between) p.line([at(a), at(b)], C.edge, 1);
+      }
+      p.line([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]].map(at), C.neon, 1.5);
+      for (const a of points) p.dot(...at(a), s ? 1.7 : 2.6, C.hi);
+      if (s) return;
+      p.text(cx, H * 0.97, `N = ${points.length} · S = ${String(points.length - 2 * pairs[0] + 4 * pairs[1] - 2 * pairs[2]).replace('-', '−')}`, C.ink, 'center');
+      const x = scale(0, 6, W * 0.54, W * 0.96), y = scale(0, 1, H * 0.8, H * 0.2);
+      p.line([[x(0), y(1)], [x(6), y(1)]], C.dim, 1, [2, 3]);
+      p.line([[x(0), y(0)], [x(6), y(0)]], C.edge, 1);
+      p.line(span(40, (f) => [x(6 * f), y(1 - Math.exp(-6 * f))]), C.ok, 1.8);
+      p.text(x(0), y(1) - 6, 'limit 1', C.dim);
+      p.text(x(6), y(0.5), '1 − e^(−ρV)', C.ok, 'right');
+      p.text(x(6), H * 0.97, 'ρV', C.dim, 'right');
+    },
+    parts: [
+      [0, 0.04, 0.46, 0.84, 'One sprinkling', '26 random points in a flat 1+1D causal diamond. Lines: pairs with nothing between them. S = N − 2N₀ + 4N₁ − 2N₂ is counted from this picture; single values scatter far around the mean, and no theorem here bounds that.', 'Points scattered at random over a piece of spacetime. A line means: the lower one can influence the upper one directly.'],
+      [0.52, 0.06, 0.48, 0.92, 'Mean action', 'E[S] = 1 − exp(−ρV) for Poisson sprinklings of density ρ in a diamond of volume V. Proved for every ρV ≥ 0; limit 1.', 'Average over all ways to scatter the points, and the result is this simple curve. Only the average is proved, not a single picture.'],
+    ],
+  },
+
+  sixj: {
+    draw(g, p, W, H, t, s) {
+      const cx = s ? W / 2 : W * 0.24, cy = H * 0.5, k = H * 0.43, a = 0.5 + t * 0.5;
+      const corner = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(([x, y, z]) => {
+        const X = x * Math.cos(a) + z * Math.sin(a), Z = z * Math.cos(a) - x * Math.sin(a);
+        return [cx + X * k * 0.7, cy - (y * 0.92 - Z * 0.38) * k * 0.7, Z];
+      });
+      const edges = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+      p.area([corner[0], corner[1], corner[2]], C.ok, 0.13);
+      edges.forEach(([i, j], n) => p.line([corner[i], corner[j]], n < 3 ? C.ok : C.live, corner[i][2] + corner[j][2] < 0 ? 1 : 1.9));
+      for (const c of corner) p.dot(c[0], c[1], s ? 1.8 : 3, C.hi);
+      if (s) return;
+      const px = W * 0.74, py = H * 0.5, r = H * 0.31;
+      const five = span(4, (_, i) => [px + r * 1.25 * Math.sin((i * TAU) / 5), py - r * Math.cos((i * TAU) / 5)]);
+      const [top, right, lowRight, lowLeft, left] = five;
+      p.line([left, top, right], C.ok, 2);
+      p.line([left, lowLeft, lowRight, right], C.live, 2);
+      for (const c of five) p.dot(...c, 3, C.hi);
+      const along = (path, u) => { const f = u * (path.length - 1), i = Math.min(path.length - 2, Math.floor(f)); return [0, 1].map((n) => path[i][n] + (path[i + 1][n] - path[i][n]) * (f - i)); };
+      if (t) for (const [path, colour] of [[[left, top, right], C.ok], [[left, lowLeft, lowRight, right], C.live]]) p.dot(...along(path, wave(t, 1.3)), 5, colour);
+      p.text(px, H * 0.1, '{6j}{6j}', C.ok, 'center');
+      p.text(px, py + 4, '=', C.ink, 'center');
+      p.text(px, H * 0.95, 'Σₓ ±(2x+1) {6j}{6j}{6j}', C.live, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.47, 0.96, 'Six spins on a tetrahedron', '{j₁ j₂ j₃; j₄ j₅ j₆}: one spin per edge, a triangle inequality per face. The 24 symmetries of the tetrahedron leave the symbol unchanged. The drawing is an illustration.', 'Six quantum spins sit on the edges of a pyramid and give one number. Turning the pyramid does not change it.'],
+      [0.5, 0.02, 0.5, 0.96, 'Pentagon identity', 'The five ways to bracket four spins. Two moves along the top or three along the bottom give the same matrix element: Biedenharn–Elliott, proved for all spins.', 'Two routes lead from one order of adding four spins to another. A short one and a long one, and both give the same answer.'],
+    ],
+  },
+
+  foam: {
+    draw(g, p, W, H, t, s) {
+      const cx = s ? W / 2 : W * 0.25, a = s ? W * 0.36 : W * 0.19, b = H * 0.11, top = H * 0.2, low = H * 0.8, seam = H * 0.5;
+      const gap = t ? H * 0.1 * (1 - wave(t, 1.1)) : 0;
+      const theta = (y, bend) => span(20, (f) => [cx - a * Math.cos(Math.PI * f), y + bend * b * Math.sin(Math.PI * f)]);
+      const sheets = [[-1, C.live], [0, C.open], [1, C.ok]];
+      for (const [from, to] of [[seam + gap, low + gap * 0.5], [top - gap * 0.5, seam - gap]]) {
+        for (const [bend, colour] of sheets) {
+          p.area([...theta(from, bend), ...theta(to, bend).reverse()], colour, 0.13);
+          p.line(theta(from, bend), colour, from === seam ? 1 : 1.5, from === seam ? [2, 3] : null);
+          p.line(theta(to, bend), colour, to === seam ? 1 : 1.5, to === seam ? [2, 3] : null);
+        }
+        for (const x of [cx - a, cx + a]) {
+          p.line([[x, from], [x, to]], C.edge, 1);
+          for (const y of [from, to]) p.dot(x, y, s ? 1.6 : 2.8, C.hi);
+        }
+      }
+      if (s) return;
+      const x = W * 0.54;
+      p.text(x, H * 0.17, 'spins ½, ½, 1', C.ink);
+      p.text(x, H * 0.36, 'eval(1) = 3', C.ok);
+      p.text(x, H * 0.52, 'eval(g·h) = eval(h)', C.ok);
+      p.text(x, H * 0.78, 'glued at the seam:', C.dim);
+      p.text(x, H * 0.93, 'Z = Z₁ · Z₂ (tables)', C.ink);
+    },
+    parts: [
+      [0, 0.02, 0.49, 0.96, 'Two foams glued along a network', 'Theta network with three edges, carried along three sheets. Dashed: the seam where source and target networks match. The Lean object is combinatorial and has no size or shape.', 'A little network of three lines moves through time and sweeps out three sheets. Two such pieces are joined where their edges fit.'],
+      [0.52, 0.05, 0.48, 0.52, 'Number on the boundary', 'Evaluation of the SU(2) theta network: 3 at the identity, unchanged under every gauge transformation if the vertex tensors are intertwiners.', 'The network carries one number. It does not depend on how anyone turns their measuring axes.'],
+      [0.52, 0.66, 0.48, 0.32, 'State sum of the glued foam', 'Z(a, c) = Σ_b Z₁(a, b) · Z₂(b, c), for amplitudes that are supplied from outside, not computed from the labels.', 'The table of the whole is the product of the tables of the parts.'],
     ],
   },
 
@@ -694,6 +791,32 @@ const FIGS = {
     parts: [
       [0, 0.05, 0.58, 0.9, 'Tags of all messages under one key', 't = (k₁·m + k₂) mod p, message m to the right, tag t upwards, with a small p = 61 so that single points show.', 'One secret key turns every message into a stamp. Change the key, and all stamps jump.'],
       [0.6, 0.05, 0.4, 0.9, 'Forging', 'Seeing one pair (m, t) leaves p keys possible, and each other pair (m′, t′) fits exactly one of them: success ≤ 1/p, for one block and a fresh key.', 'Whoever has seen one stamped message still has to guess the next stamp. With the real key size that is about one chance in two billion billion.'],
+    ],
+  },
+
+  posets: {
+    draw(g, p, W, H, t, s) {
+      const rnd = seeded(9 + Math.floor(t * 2)), half = 5;
+      const x0 = W * (s ? 0.08 : 0.04), step = ((s ? 0.84 : 0.38) * W) / (half - 1), up = H * (s ? 0.18 : 0.2), low = H * (s ? 0.82 : 0.72);
+      for (let i = 0; i < half; i++) for (let j = 0; j < half; j++) if (rnd() < 0.5) p.line([[x0 + i * step, low], [x0 + j * step, up]], C.live, s ? 1 : 1.3, null, 0.75);
+      for (let i = 0; i < half; i++) for (const y of [up, low]) p.dot(x0 + i * step, y, s ? 2 : 3.6, C.hi);
+      if (s) return;
+      p.text(x0, H * 0.94, 'n = 10: 2²⁵ of this kind', C.ink);
+      const x = scale(1, 18, W * 0.56, W * 0.95), y = scale(0.2, 0.5, H * 0.8, H * 0.22);
+      p.line([[x(1), y(0.25)], [x(18), y(0.25)]], C.ok, 1.6);
+      p.line([[x(1), y(0.2)], [x(18), y(0.2)]], C.edge, 1);
+      const points = POSET_RATIO.map((r, i) => [x(i + 1), y(r)]).slice(1);
+      p.line(points, C.live, 1.4);
+      for (const q of points) p.dot(...q, 2, C.live);
+      const n = t ? 2 + Math.floor(t * 5) % 17 : 18;
+      p.dot(...points[n - 2], 4.2, C.hi);
+      p.text(x(18), H * 0.13, `log₂ Pₙ / n² = ${POSET_RATIO[n - 1].toFixed(3)}`, C.ink, 'right');
+      p.text(x(1), y(0.25) - 6, 'limit ¼', C.ok);
+      p.text(x(18), H * 0.94, `n = ${n}`, C.dim, 'right');
+    },
+    parts: [
+      [0, 0.05, 0.47, 0.93, 'Orders with two rows', 'Any choice of lines between ⌊n/2⌋ lower and ⌈n/2⌉ upper elements is a partial order. That gives 2^⌊n²/4⌋ of them, the proved lower bound.', 'Draw arrows from the lower row to the upper row in any way you like, and you always get a valid order. That alone makes very many.'],
+      [0.5, 0.02, 0.5, 0.96, 'How fast the number grows', 'log₂ Pₙ / n² from the published counts up to n = 18 (OEIS A001035). The limit 1/4 is proved; the curve is an illustration and still at 0.363.', 'The curve has to come down to the green line in the end. The proof says that it does, not how soon.'],
     ],
   },
 
