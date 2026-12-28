@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27",
- "stamp": "Lean statements read at PhysProof 93c809c9, 27 December 2026",
+ "date": "2026-12-28",
+ "stamp": "Lean statements read at PhysProof 17292d60, 28 December 2026",
  "commits": {
-  "main": "93c809c9"
+  "main": "17292d60"
  },
  "links": [
   {
@@ -1225,10 +1225,10 @@
     {
      "name": "bits_to_geometry_unconditional_strong",
      "file": "PhysProof/Targets/PregeometryTarget.lean",
-     "line": 42,
+     "line": 43,
      "where": "main",
      "says": "takes the causal set as given and calls it the spacetime",
-     "mainLine": 42
+     "mainLine": 43
     }
    ],
    "exp": {

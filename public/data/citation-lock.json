@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-28T13:22:55Z",
+  "generated_at_utc": "2026-12-28T17:04:15Z",
   "sources": {
-    "references_bib_sha256": "80f30fffebc744791306b05c86e1b4e55815148d7bb45a52ea1a3398416b2c53",
-    "tag_registry_sha256": "81bed1b9cbb9e3a937a46c08418078642b911ca7da5113b30000321970576310",
+    "references_bib_sha256": "6c9c793e71e40be42b134a7fe8dacd681240401386bfad9798d1a3a5288d1808",
+    "tag_registry_sha256": "c5958a45d9bb6cf6b699035477889c652909cb65231567fb966d4da4ef0b16a0",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 491,
-    "total_canonical_entries": 709
+    "references_bib_count": 495,
+    "total_canonical_entries": 713
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -87,6 +87,7 @@
     "BratteliRobinson1997": "doi:10.1007/978-3-662-03444-6",
     "BravyiKitaev2005": "doi:10.1103/physreva.71.022316",
     "BrunettiFredenhagenVerch2003": "doi:10.1007/s00220-003-0815-7",
+    "BuchholzYngvason1994": "doi:10.1103/physrevlett.73.613",
     "BuckDowkerJubbSurya2015": "doi:10.1088/0264-9381/32/20/205004",
     "Burns2024PRyMordial": "doi:10.1140/epjc/s10052-024-12442-0",
     "Bursuc2025": "arxiv:2509.22908",
@@ -173,12 +174,14 @@
     "Fan2023ElectronGMinus2": "doi:10.1103/physrevlett.130.071801",
     "FawziRenner2015": "doi:10.1007/s00220-015-2466-x",
     "FewsterVerch2015": "doi:10.1007/978-3-319-21353-8_4",
+    "Feynman1987": "doi:10.1017/cbo9781107590076.002",
     "Fienga2011INPOP": "doi:10.1007/s10569-011-9377-8",
     "FlanaganMarolfWald2000": "doi:10.1103/physrevd.62.084035",
     "Fock1932": "doi:10.1007/bf01344458",
     "Folland2008": "manual:Folland2008",
     "FrancoPaull1983": "doi:10.1016/0166-218x(83)90017-3",
     "FrankLieb2013": "doi:10.1063/1.4838835",
+    "Fredenhagen1981": "doi:10.1007/bf01208291",
     "Fredenhagen1985Clustering": "doi:10.1007/bf01213409",
     "FrohlichMorchioStrocchi1981": "doi:10.1016/0550-3213(81)90448-x",
     "Gaudenzi2018": "doi:10.1038/s41567-018-0070-7",
@@ -217,6 +220,7 @@
     "HausladenWootters1994": "doi:10.1080/09500349414552221",
     "Hawking1971": "doi:10.1103/physrevlett.26.1344",
     "HawkingKingMcCarthy1976": "doi:10.1063/1.522874",
+    "Hegerfeldt1998": "doi:10.1002/(sici)1521-3889(199812)7:7/8<716::aid-andp716>3.0.co;2-t",
     "Hensen2015": "doi:10.1038/nature15759",
     "HernandezCuenca2022Cone": "doi:10.1007/jhep09(2022)190",
     "Hilbert1917": "manual:Hilbert1917",
@@ -4197,6 +4201,34 @@
       "semantic_match": false,
       "notes": "Synthetic 10.0000/ demo DOI banned by C2 and Gate 4"
     },
+    "doi:10.1002/(sici)1521-3889(199812)7:7/8<716::aid-andp716>3.0.co;2-t": {
+      "canonical_key": "doi:10.1002/(sici)1521-3889(199812)7:7/8<716::aid-andp716>3.0.co;2-t",
+      "kind": "doi",
+      "identifier": "10.1002/(sici)1521-3889(199812)7:7/8<716::aid-andp716>3.0.co;2-t",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Hegerfeldt1998"
+      ],
+      "files": [],
+      "source_sha256": "efcc1e58fbbe9e3eb7593dee8970c8956f2612c02ffd03e61d1740126ea4be30",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T15:42:24Z",
+      "resolved": {
+        "title": "Instantaneous spreading and Einstein causality in quantum theory",
+        "authors": [
+          "Hegerfeldt, G.C."
+        ],
+        "year": 1998,
+        "container": "Annalen der Physik"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1002/047174882x": {
       "canonical_key": "doi:10.1002/047174882x",
       "kind": "doi",
@@ -4981,6 +5013,34 @@
         ],
         "year": 1977,
         "container": "Journal of Soviet Mathematics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/bf01208291": {
+      "canonical_key": "doi:10.1007/bf01208291",
+      "kind": "doi",
+      "identifier": "10.1007/bf01208291",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Fredenhagen1981"
+      ],
+      "files": [],
+      "source_sha256": "1a00a7e6173d778fe74a2e53a1e2fdd3a7bc6d35aec7b21183eafdc1dc017e0f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T16:46:52Z",
+      "resolved": {
+        "title": "On the existence of antiparticles",
+        "authors": [
+          "Fredenhagen, Klaus"
+        ],
+        "year": 1981,
+        "container": "Communications in Mathematical Physics"
       },
       "semantic_match": true,
       "notes": ""
@@ -8077,6 +8137,34 @@
         ],
         "year": 2012,
         "container": "Cambridge University Press"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1017/cbo9781107590076.002": {
+      "canonical_key": "doi:10.1017/cbo9781107590076.002",
+      "kind": "doi",
+      "identifier": "10.1017/cbo9781107590076.002",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Feynman1987"
+      ],
+      "files": [],
+      "source_sha256": "c37764f34e270e2644f4db3c07173685240b032b4c6dd657ec285e4b65558444",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T15:42:17Z",
+      "resolved": {
+        "title": "The reason for antiparticles",
+        "authors": [
+          "Feynman, Richard P."
+        ],
+        "year": 1987,
+        "container": "Elementary Particles and the Laws of Physics"
       },
       "semantic_match": true,
       "notes": ""
@@ -15512,6 +15600,35 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1103/physrevlett.73.613": {
+      "canonical_key": "doi:10.1103/physrevlett.73.613",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.73.613",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BuchholzYngvason1994"
+      ],
+      "files": [],
+      "source_sha256": "8b7b7fc6f7837974d84c90bfb5d5619a4fbed39eea607446858bb02a7c2e89a0",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T15:42:17Z",
+      "resolved": {
+        "title": "There Are No Causality Problems for Fermi's Two-Atom System",
+        "authors": [
+          "Buchholz, Detlev",
+          "Yngvason, Jakob"
+        ],
+        "year": 1994,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1103/physrevlett.74.1259": {
       "canonical_key": "doi:10.1103/physrevlett.74.1259",
