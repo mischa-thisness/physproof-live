@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. The opposite charge of the adjoint field is an assumption (`unit_star`). The equal mass is the result. The module ChargedField has an example with a particle and an antiparticle."
+    "audit_notes": "Standard axioms only. The opposite charge of the adjoint field is an assumption (the field unit_star). The equal mass is the result. The module ChargedField has an example with a particle and an antiparticle."
   },
   "literature": {
     "bib_keys": [
