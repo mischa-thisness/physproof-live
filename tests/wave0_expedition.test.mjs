@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import v8 from 'node:v8';
 import vm from 'node:vm';
+import { hasCard } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -816,7 +817,7 @@ test('Wave 0 #lab/quest, room=lab, append-only /lab-quest.json, #lab/pi coexiste
   assert.ok(!indexHtml.includes('lab_quest'), 'index.html must NOT eager-load lab_quest assets (+0 B cold boot)');
   assert.ok(!appSrc.includes('lab_quest'), 'app.js must NOT eager-import lab_quest.js (+0 B cold boot)');
   assert.ok(appSrc.includes("h === '#lab/quest'") && appSrc.includes("h === '#lab/pi'"), 'app.js parseLabHash must route both #lab/pi and #lab/quest');
-  assert.ok(labSrc.includes("key: 'pi'") && labSrc.includes("key: 'quest'"), 'lab.js top sub-nav must preserve #lab/pi alongside #lab/quest');
+  assert.ok(hasCard('pi') && hasCard('quest'), 'the list of labs must preserve #lab/pi alongside #lab/quest');
   assert.ok(!/innerHTML\s*=/.test(questJs), 'lab_quest.js must never use innerHTML');
   const questCode = questJs.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.ok(!/\.style\.|setAttribute\(\s*['"]style['"]|style\s*=/.test(questCode), 'lab_quest.js must contain zero inline styles (strict CSP)');

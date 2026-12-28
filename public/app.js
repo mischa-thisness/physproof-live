@@ -1584,7 +1584,8 @@ async function ensureControlMounted() {
 }
 
 function parseLabHash(h) {
-  if (h === '#lab' || h === '#lab/hensen2015_e4' || h === '#lab/bell') return 'bell';
+  if (h === '#lab') return 'list';
+  if (h === '#lab/hensen2015_e4') return 'bell';
   if (/^#lab\/exhibits(?:\/[a-z0-9_-]+)?$/i.test(h)) return h.slice(5);
   if (h === '#lab/pi' || h === '#lab/quest' || h === '#lab/zeta' || /^#lab\/[a-z0-9_-]+$/.test(h)) return h.slice(5);
   return null;
@@ -1619,10 +1620,10 @@ async function ensureLabMounted(initialTab = null) {
   labLoading = true;
   try {
     const { mountLabCockpit } = await import(assetUrl('/lab.js'));
-    const tabAtMount = pendingLabTab || 'bell';
+    const tabAtMount = pendingLabTab || 'list';
     labController = await mountLabCockpit(labViewEl, {
       initialTab: tabAtMount,
-      onTabChange: (t) => { const nh = t === 'bell' ? '#lab' : `#lab/${t}`; if (currentMode === 'lab' && location.hash !== nh) history.replaceState(null, '', nh); },
+      onTabChange: (t) => { const nh = t === 'list' ? '#lab' : `#lab/${t}`; if (currentMode === 'lab' && location.hash !== nh) history.replaceState(null, '', nh); },
       onVerifyProof: (k) => ensureKernelDrawer(true, k),
       onOpenSource: (m, o) => openLeanViewer(m, o),
       onOpenLive: () => toggleLive(true, 'main'),
@@ -1669,7 +1670,7 @@ function switchView(mode, subTab = null) {
   else if (isSoc) { doneR(ensureSocMounted(), 'soc'); setHash('#soc'); }
   else if (mode === 'journal') { doneR(ensureJournalMounted(), 'journal'); setHash('#journal'); }
   else if (isControl) { doneR(ensureControlMounted(), 'control'); setHash('#control'); }
-  else if (mode === 'lab') { doneR(ensureLabMounted(subTab), 'lab'); const effTab = subTab || labController?.getActiveLab?.() || null; setHash(effTab && effTab !== 'bell' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab')); }
+  else if (mode === 'lab') { doneR(ensureLabMounted(subTab), 'lab'); const effTab = subTab || labController?.getActiveLab?.() || null; setHash(effTab && effTab !== 'list' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab')); }
   else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); setHash('#engine'); }
   else {
     window.__pplRouteReady?.('index');

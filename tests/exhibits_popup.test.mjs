@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { siblingDir } from './helpers/siblings.mjs';
+import { hasCard } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -253,11 +254,10 @@ test('Package 7 / Exhibits v2: inline #lab/exhibits section, cold-boot +0 B, str
   const workerTs = read('src/worker.ts');
   const wrangler = read('wrangler.jsonc');
 
-  // Front featured EXHIBITS tab + inline panel in #lab
-  assert.ok(labJs.includes('lab-tab-exhibits') && labJs.includes('lab-exhibits-panel'), 'lab.js must mount #lab-tab-exhibits and inline #lab-exhibits-panel');
+  // Every exhibit is a card among the labs, and opens in the inline panel in #lab
+  assert.ok(labJs.includes('lab-exhibits-panel'), 'lab.js must mount inline #lab-exhibits-panel');
+  for (const { slug } of JSON.parse(read('public/data/exhibits.json')).exhibits) assert.ok(hasCard(`exhibits/${slug}`), `${slug} needs a card in lab_cards.js`);
   assert.ok(labJs.includes('./exhibits_ui.js'), 'lab.js must lazily import ./exhibits_ui.js');
-  assert.ok(labJs.includes('lab-tab-sep'), 'lab.js must visually separate EXHIBITS from the 13 deep research labs');
-  assert.ok(labJs.indexOf('lab-tab-exhibits') < labJs.indexOf('lab-tab-bell'), 'EXHIBITS tab must sit at the front of #lab');
 
   // Zero cold-boot preload/script/link for exhibits assets
   assert.ok(!/exhibits_ui\.js|exhibits\.css|exhibits\.json|landauer_calc\.js/.test(html), 'index.html must not preload exhibits assets at cold boot');

@@ -46,7 +46,8 @@ const VIEWS = [
     own: /6h session|[\d,]+\/[\d,]+(?= pure)|(?<=^#ghud-pure \| ).*|[\d,]+n · [\d,]+e/g,
   },
   { hash: 'control', root: '#control-view', files: ['control-cert.json', 'phase2-controllers.json', 'proofs.json'], built: '.ctrl-proof-title' },
-  { hash: 'lab', root: '#lab-view', files: ['lab.json'], built: '.lab-svg-val' },
+  // The list under #lab loads no data. tests/lab_cards.test.mjs compares the figures on its cards with the files.
+  { hash: 'lab/bell', root: '.lab-main, .lab-loading', files: ['lab.json'], built: '.lab-svg-val' },
   { hash: 'lab/pi', root: '.lab-pi-panel', files: ['lab-pi.json'], built: '.pi-rung-num', own: /(?<=^\.lab-kv-v .*)[\d.]+ ms\b|(?<=^\.fbtn \| )PROVED/g },
   { hash: 'lab/quest', root: '.lab-quest-panel', files: ['lab-quest.json', 'proofs.json'], built: '.lq-kpi-v' },
   { hash: 'lab/zeta', root: '.lab-zeta-panel', files: ['lab-zeta.json'], built: '.zt-stage-num', own: /(?<=^\.(lab-kv-v|c-live) \| )[\d.]+ ms\b/g },
@@ -74,9 +75,7 @@ const VIEWS = [
     own: /(?<=OMNIBUS LEDGER )\(.*|\d+(?= PREDICTIONS$)|(?<=^\.(lv2-exp-name|vk-leg-val|lv2-chip-btn) \| ).*|(?<=^\.lv2-svg-lbl \| )\d+$/g,
   },
   { hash: 'verify', root: '#kernel-drawer', files: ['proofs.json'], built: '.k-sum', own: /\d+ with a size/g },
-  { hash: 'exhibits', root: '#lab-exhibits-panel', files: ['exhibits.json'], built: '.exh-idx' },
-  { hash: 'lab/exhibits', root: '#lab-exhibits-panel', files: ['exhibits.json'], built: '.exh-idx' },
-  ...['almost-discovery', 'dark-energy', 'eleven-broken-chips', 'signed-byte-fix', 'price-of-forgetting', 'three-ym-traps'].map((slug) => ({
+  ...['eleven-broken-chips', ...JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'exhibits.json'), 'utf8')).exhibits.map(({ slug }) => slug).filter((slug) => slug !== 'broken-chips')].map((slug) => ({
     hash: `exhibits/${slug}`,
     root: '#lab-exhibits-panel',
     files: ['exhibits.json'],
@@ -351,9 +350,9 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
     };
     await pressTabs('header');
     await press('#tab-lab');
-    await pressTabs('#lab-view');
+    for (const id of await cdp.evalJs(`[...document.querySelectorAll('#lab-view .lc-card')].map((card) => card.id)`)) await press(`#${id}`);
     for (const selector of [
-      '#ctrl-verify-all', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '#live-bar-main [data-lf-cat="dispatch"]', '#verify-toggle', '#lab-tab-exhibits', '#lab-exhibits-panel .exh-card', '#exh-back',
+      '#ctrl-verify-all', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '#live-bar-main [data-lf-cat="dispatch"]', '#verify-toggle', '.lc-fold', '.lc-back',
       '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '#hud-expand', '#hud-cell-pillars', '#pillars-close', '.vrow',
     ]) await press(selector);
     await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);

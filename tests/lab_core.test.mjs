@@ -9,6 +9,8 @@ import { PROGRAMS } from '../public/core64_programs.js';
 import { INSTRUCTIONS, ORIGIN, REGISTERS, assemble } from '../public/rv64_asm.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 import { startStaticServer } from './helpers/static_server.mjs';
+import { cardId } from '../public/lab_cards.js';
+import { hasCard } from './helpers/lab_module.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
 const bytes = (name) => fs.readFileSync(path.join(PUB, name));
@@ -333,13 +335,13 @@ test('#lab/core: a flipped bit is noticed, and cycles and instructions give the 
 test('#lab/core loads nothing before the tab is opened and keeps to the rules of the site', () => {
   const lab = text('lab.js');
   for (const name of ['index.html', 'app.js']) assert.ok(!/lab_core|core64|rv64_asm/.test(text(name)), `${name} must not mention the processor page`);
-  assert.ok(lab.includes('lab-tab-core') && lab.includes('./lab_core.js'));
+  assert.ok(hasCard('core') && lab.includes('./lab_core.js'));
   const js = ['lab_core.js', 'core64.js', 'core64_programs.js', 'rv64_asm.js'].map(text).join('\n');
   assert.ok(!/\.style\b|innerHTML|eval\(/.test(js), 'no inline styles, no innerHTML');
   assert.ok(!/^import /m.test(js), 'other modules are loaded with the version number');
   assert.ok(!text('lab_core.css').includes('@keyframes'));
   const tips = bytes('tips.wasm');
-  for (const key of ['lab-tab-core', 'lab.core.scope']) assert.ok(lab.includes(`'${key}'`) && tips.includes(`${key}\x1f`), `tips.wasm must explain ${key}`);
+  for (const key of ['lab-tab-core', 'lab.core.scope']) assert.ok((key === cardId('core') || lab.includes(`'${key}'`)) && tips.includes(`${key}\x1f`), `tips.wasm must explain ${key}`);
 });
 
 test('#lab/core in Chrome: type, step, run, flip a bit, and stand still afterwards', async (t) => {

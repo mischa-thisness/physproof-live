@@ -163,7 +163,7 @@ export const LAB_SUITE_CONFIG = {
     r2Key: null, // only a site release changes it
     assetPath: '/data/lab.json',
     publicPath: '/lab.json',
-    hashRoute: '/#lab',
+    hashRoute: '/#lab/bell',
     title: 'Track 3 v1 E4 Bell Test Lab (Hensen 2015)',
   },
   pi: {
@@ -177,7 +177,7 @@ export const LAB_SUITE_CONFIG = {
     r2Key: null, // only a site release changes it
     assetPath: '/data/lab-omnibus.json',
     publicPath: '/lab-omnibus.json',
-    hashRoute: '/#lab',
+    hashRoute: '/#lab/omnibus',
     title: 'Empirical Validation Omnibus (156 Predictions · 72 Refutations · 43 Bands)',
   },
   zeta: {

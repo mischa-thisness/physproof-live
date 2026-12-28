@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { loadTips } from './helpers/tips.mjs';
+import { hasCard } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -254,14 +255,11 @@ test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollov
   // +0 B cold boot & lazy import invariants (matches Gate 0 135 KB app.js hard cap)
   assert.ok(!appSrc.includes('lab_v2'), 'app.js must NOT eager-import lab_v2.js (+0 B cold boot on /)');
   assert.ok(appSrc.length <= 135_000, `app.js ${appSrc.length} B exceeded 135 KB Gate 0 cold-boot cap`);
-  assert.ok(labSrc.includes('lab-tab-v2') && labSrc.includes('./lab_v2.js'), 'lab.js must lazy-import ./lab_v2.js');
+  assert.ok(hasCard('v2') && labSrc.includes('./lab_v2.js'), 'lab.js must lazy-import ./lab_v2.js');
 
   // Full Labs 1-8 coexistence (#lab/pi, #lab/quest, #lab/zeta, #lab/v2 all preserved)
-  for (const id of [
-    'lab-tab-bell', 'lab-tab-landauer', 'lab-tab-crypto', 'lab-tab-spectral',
-    'lab-tab-pi', 'lab-tab-quest', 'lab-tab-zeta', 'lab-tab-v2',
-  ]) {
-    assert.ok(labSrc.includes(id), `lab.js missing tab ${id}`);
+  for (const name of ['bell', 'landauer', 'crypto', 'spectral', 'pi', 'quest', 'zeta', 'v2']) {
+    assert.ok(hasCard(name), `lab_cards.js missing card ${name}`);
   }
   assert.ok(palSrc.includes('#lab/v2') && palSrc.includes('#lab/bridges') && palSrc.includes('#lab/omnibus'));
   assert.ok(palSrc.includes('#lab/pi') && palSrc.includes('#lab/quest') && palSrc.includes('#lab/zeta'));

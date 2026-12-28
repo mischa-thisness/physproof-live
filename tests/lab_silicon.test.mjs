@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { hasCard } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const EMOJI_RE = /[\u{2600}-\u{27BF}\u{1F300}-\u{1FAFF}]/u;
@@ -261,7 +262,7 @@ test('#lab/silicon: manifest telemetry, +0 B cold boot, strict CSP, zero emoji &
 
   assert.ok(!htmlSrc.includes('lab_silicon.css') && !htmlSrc.includes('lab_silicon.js'), 'lab_silicon assets must stay strictly lazy (+0 B cold boot)');
   assert.ok(!appSrc.includes('lab_silicon.js') && !appSrc.includes('lab_silicon.css') && !appSrc.includes('lab-silicon.json'), 'app.js must not eagerly load #lab/silicon assets');
-  assert.ok(labSrc.includes('lab-tab-silicon') && labSrc.includes('./lab_silicon.js') && labSrc.includes('/lab-silicon.json'));
+  assert.ok(hasCard('silicon') && labSrc.includes('./lab_silicon.js') && labSrc.includes('/lab-silicon.json'));
   assert.ok(!EMOJI_RE.test(labSiSrc), 'public/lab_silicon.js must contain zero emojis');
   assert.ok(!EMOJI_RE.test(labSiCss), 'public/lab_silicon.css must contain zero emojis');
   assert.ok(labSiCss.includes('.si-lab-root') && labSiCss.includes('.si-kill-grid') && labSiCss.includes('.si-disp-card'));
@@ -319,7 +320,7 @@ test('#lab (ALL 9 Labs): exhaustive tips.wasm dual-layer tooltip parity, canvas 
 
   // 2. Every 'lab.*' key referenced in any lab file resolves 100% in KIND_KEY (3) with rich \x1e intuition
   const allLabFiles = fs.readdirSync(path.join(ROOT, 'public')).filter((f) => /^lab(_\w+)?\.js$/.test(f));
-  const withoutChips = ['lab_core.js', 'lab_magic.js', 'lab_ym.js']; // they show no Lean module names
+  const withoutChips = ['lab_cards.js', 'lab_core.js', 'lab_figs.js', 'lab_magic.js', 'lab_ym.js']; // they show no Lean module names
   const allKeys = new Set();
   const siliconKeys = new Set();
   for (const f of allLabFiles) {

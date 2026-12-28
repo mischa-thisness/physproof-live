@@ -15,7 +15,7 @@ export function createCommandPalette(actions) {
     ['VIEWS', 'Corpus Index (PPL3 Table)', '1', () => actions.switchView('index')],
     ['VIEWS', 'WebGPU Proof Graph', '2 / G', () => actions.switchView('graph')],
     ['VIEWS', 'Epistemic Chronicle (#journal)', '3 / J', () => actions.switchView('journal')],
-    ['VIEWS', 'Track 3 E4 Experimental Lab', '4 / E', () => actions.switchView('lab')],
+    ['VIEWS', 'Lab (Card List of All Labs and Exhibits)', '4 / E', () => actions.switchView('lab')],
     ['VIEWS', 'Symplectic & Neural Control Lab', '5 / C', () => actions.switchView('control')],
     ['VIEWS', 'Formally Modelled RISC-V OS Emulator', '6 / O', () => actions.switchView('riscv')],
     ['VIEWS', 'PhysProof-SoC Silicon Observatory', '7 / S', () => actions.switchView('soc')],

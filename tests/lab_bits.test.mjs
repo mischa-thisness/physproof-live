@@ -164,6 +164,7 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       await new Promise((r) => setTimeout(r, 400));
       out.changes = changes;
       get('lab-tab-cone').click();
+      for (let i = 0; i < 100 && !get('lab-tab-cone').classList.contains('active'); i += 1) await new Promise((r) => setTimeout(r, 20));
       out.left = document.querySelector('.lab-tb-title').dataset.tip ?? '';
       out.problems = problems;
       return out;

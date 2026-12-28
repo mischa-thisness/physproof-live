@@ -1,4 +1,4 @@
-/* PhysProof Live: #lab frame and the panels bell, landauer, crypto, spectral. Loaded with the view, never at boot. */
+/* PhysProof Live: #lab frame, the list of all labs (lab_cards.js) and the panels bell, landauer, crypto, spectral. Loaded with the view, never at boot. */
 @layer views{
 .lab-view{container-type:inline-size;flex:1 1 auto;min-height:0;overflow:hidden auto;background:var(--s0);padding:var(--gap) var(--pad) var(--sec);display:flex;flex-direction:column;gap:var(--pad)}
 .lab-loading{padding:28px;text-align:center;color:var(--ink-2);font-size:var(--fs)}
@@ -93,14 +93,78 @@
 .lab-stage-list{margin:0;padding:0;list-style:none;font-size:var(--fs-s);line-height:var(--lh)}
 .lab-stage-item{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 var(--pad);padding:4px 0;border-bottom:1px solid var(--rule-lo);color:var(--ink-1);overflow-wrap:anywhere}
 .lab-stage-k{color:var(--ink-2)}
-.lab-suite-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-.lab-suite-tab{display:inline-flex;align-items:center;gap:var(--gap);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);padding:0 var(--ctrl-x);color:var(--ink-1);white-space:nowrap}
-.lab-suite-tab:hover{border-color:var(--neon);color:var(--ink-0)}
-.lab-suite-tab.active{border-color:var(--neon);color:var(--neon);background:var(--s1)}
-.lab-tab-sep{width:1px;height:18px;margin:0 3px;background:var(--rule-hi);flex:0 0 1px}
 .lab-exhibits-panel{width:100%}
-/* Hold the icon slot until viz_kit.js supplies the icon, so tabs never re-wrap after first paint */
-.lab-suite-tab:not(:has(.lab-tab-ico))::before{content:"";flex:0 0 12px;width:12px;height:12px}
+/* The list of all labs: alone it fills the view, beside an open lab it is a column with its own scroll. */
+#lab-view[data-lab-mode]{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);gap:0;padding:0;overflow:hidden}
+#lab-view[data-lab-mode="open"][data-lab-list="wide"]{grid-template-columns:296px minmax(0,1fr)}
+#lab-view[data-lab-mode="open"][data-lab-list="slim"]{grid-template-columns:86px minmax(0,1fr)}
+.lab-main{container-type:inline-size;min-width:0;overflow:hidden auto;padding:var(--gap) var(--pad) var(--sec);display:flex;flex-direction:column;gap:var(--pad)}
+[data-lab-mode="list"] > .lab-main{display:none}
+.lab-main > .lab-toolbar{border-top:0;padding-top:0}
+.lc{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--s0)}
+.lc-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap);padding:var(--gap) var(--pad);border-bottom:1px solid var(--rule-hi)}
+.lc-count{margin:0 var(--pad) 0 0;font-size:var(--fs-l);font-weight:500;color:var(--ink-0);white-space:nowrap}
+.lc-legend{display:flex;flex-wrap:wrap;gap:4px}
+.lc-chip{gap:var(--gap)}
+.lc-chip[aria-pressed="true"]{border-color:var(--neon);color:var(--neon)}
+.lc-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:currentColor}
+.lc-dot:not([class*=" c-"]){color:var(--ink-2)}
+.lc-fold{margin-left:auto}
+.lc-list{flex:1 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:0 var(--pad) var(--sec)}
+.lc-theme{position:sticky;top:0;z-index:2;margin:0;padding:var(--pad) 0 var(--gap);display:flex;gap:var(--pad);background:var(--s0);color:var(--ink-1);font-size:var(--fs-s);font-weight:500;letter-spacing:.06em}
+.lc-n{color:var(--ink-2);font-weight:400}
+.lc-card{display:grid;grid-template-columns:clamp(240px,24cqw,480px) minmax(0,min(43cqw - 90px,600px)) minmax(0,1fr);gap:0 28px;padding:var(--pad) 0;border-top:1px solid var(--rule-hi);color:var(--ink-1);text-decoration:none}
+.lc-card:hover{background:var(--s1)}
+.lc-card:hover .lc-t{color:var(--neon)}
+.lc-card:focus-visible{outline:1px solid var(--neon);outline-offset:-1px}
+.lc-fig{position:relative;aspect-ratio:9/4;min-width:0;display:block}
+.lc-fig > canvas,.lc-spots{position:absolute;inset:0;width:100%;height:100%;font-family:var(--font);font-size:var(--fs-s)}
+.lc-spots rect{fill:transparent}
+.lc-spots rect:hover{fill:var(--neon);fill-opacity:.05}
+.lc-ico{position:absolute;inset:0;margin:auto;width:44px;height:44px;color:var(--ink-2)}
+.lc-b{display:flex;flex-direction:column;gap:var(--gap);min-width:0;padding-top:var(--gap)}
+.lc-h{display:flex;align-items:baseline;gap:var(--gap)}
+.lc-t{font-size:var(--fs-l);font-weight:500;line-height:1.3;color:var(--ink-0)}
+.lc-f{overflow-wrap:anywhere}
+.lc-r{font-size:var(--fs-xl);font-weight:500;line-height:1.3;color:var(--ink-0);overflow-wrap:anywhere}
+.lc-r.c-pure{color:var(--pure)}
+.lc-r.c-live{color:var(--live)}
+.lc-r.c-sorry{color:var(--sorry)}
+.lc-r.c-ax{color:var(--ax)}
+.lc-kv{display:flex;flex-direction:column;min-width:0;padding-top:var(--gap);font-size:var(--fs-s);line-height:var(--lh)}
+.lc-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 var(--pad);padding:3px 0;border-bottom:1px solid var(--rule-lo)}
+.lc-row:first-child{padding-top:0}
+.lc-k{color:var(--ink-2);letter-spacing:.04em}
+.lc-v{overflow-wrap:anywhere}
+.lc-v:not([class*=" c-"]){color:var(--ink-1)}
+.lc-bar{display:none;align-items:center;gap:4px}
+[data-lab-mode="open"][data-lab-list="none"] > .lc{display:none}
+[data-lab-mode="open"][data-lab-list="none"] .lc-bar{display:flex}
+.lc-next{flex:0 1 auto;min-width:0;margin-left:auto}
+.lc-next-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-lab-mode="open"]{
+  .lc{border-right:1px solid var(--rule-hi)}
+  :is(.lc-count,.lc-legend,.lc-f,.lc-kv){display:none}
+  .lc-list{padding:0 0 var(--sec)}
+  .lc-theme{padding:var(--pad) var(--pad) 4px}
+  .lc-card{grid-template-columns:70px minmax(0,1fr);gap:0 var(--pad);align-items:center;padding:5px var(--pad);border-top-color:var(--rule-lo);border-left:2px solid transparent}
+  .lc-card.active{border-left-color:var(--neon);background:var(--s2)}
+  .lc-card.active .lc-t{color:var(--neon)}
+  .lc-fig{aspect-ratio:8/5}
+  .lc-spots{display:none}
+  .lc-ico{width:24px;height:24px}
+  .lc-b{gap:1px;padding-top:0}
+  .lc-t{font-size:var(--fs-s);line-height:1.35;color:var(--ink-1)}
+  .lc-r{font-size:var(--fs-s);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+[data-lab-mode="open"][data-lab-list="slim"]{
+  :is(.lc-b,.lc-theme){display:none}
+  .lc-head{flex-direction:column;align-items:stretch}
+  .lc-back{padding:0}
+  .lc-fold{margin:0}
+  .lc-group + .lc-group{border-top:1px solid var(--rule-bright)}
+  .lc-card{grid-template-columns:minmax(0,1fr)}
+}
 .lab-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:var(--sec);align-items:start}
 @container (max-width:960px){
   .lab-grid,
@@ -115,9 +179,22 @@
 }
 }
 @layer responsive{
-@media (max-width:767px),(max-height:500px){
-  .lab-suite-tabs{flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:6px 26px 6px 0;margin-block:-6px;scroll-padding-inline:8px 26px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
-  .lab-suite-tab{flex:0 0 auto}
+/* No room for facts beside the text: they go under it. */
+@container (max-width:1180px){
+  [data-lab-mode="list"] .lc-card{grid-template-columns:clamp(220px,34cqw,360px) minmax(0,1fr);gap:var(--pad) 20px}
+  [data-lab-mode="list"] .lc-fig{grid-row:1/3}
+  [data-lab-mode="list"] .lc-kv{padding-top:0}
+}
+/* Phones: a small drawing beside title and result, no facts. */
+@container (max-width:700px){
+  [data-lab-mode="list"] .lc-card{grid-template-columns:104px minmax(0,1fr);gap:0 var(--pad);padding:var(--pad) 0;min-height:44px}
+  [data-lab-mode="list"] .lc-fig{aspect-ratio:8/5;align-self:start}
+  [data-lab-mode="list"] :is(.lc-row:not(:first-child),.lc-k,.lc-spots){display:none}
+  [data-lab-mode="list"] .lc-row{display:block;border:0;padding:3px 0 0}
+  [data-lab-mode="list"] .lc-b{gap:3px;padding-top:0}
+  [data-lab-mode="list"] .lc-r{font-size:var(--fs-l)}
+  .lc-head{flex:none;flex-wrap:nowrap;overflow-x:auto}
+  .lc-legend{flex-wrap:nowrap}
 }
 }
 /* Tables stack by the width of the pane, like .t-t on phones: 743px is the pane of a 767px window. */
