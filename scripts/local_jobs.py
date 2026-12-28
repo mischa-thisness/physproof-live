@@ -50,7 +50,7 @@ MODULE_RE = re.compile(r"[A-Z][\w']*(\.[\w'-]+)*")
 DRAFT = "Draft"
 CALC_MIN_CPU_S = 20.0  # a script counts as a calculation after this much processor time, if it keeps a core half busy
 MIN_BUSY_S = 5.0  # shorter work is not shown
-GAP_S = 10.0  # commands that follow each other this closely in one folder are one run
+GAP_S = 45.0  # commands that follow each other this closely in one folder are one run. What counts is the last result of each
 SAMPLE_S = 1.0
 FLUSH_S = 2.0
 GPU_S = 5.0
@@ -223,7 +223,8 @@ class Tracked:
     fd: int
     started: float  # in seconds since boot
     name: str | None  # of the file it compiles, "" for a draft. None for everything else
-    is_command: bool
+    path: str  # of that file. It stays here
+    command: str  # with its folder, if somebody started this process: it stays here too
     ended: float = 0.0
 
 
@@ -240,9 +241,9 @@ class Run:
     extra_drafts: int = 0
     tracked: dict[tuple, Tracked] = field(default_factory=dict)
     commands: dict[int, str] = field(default_factory=dict)  # what each process of the run is: a "build" or one "file"
-    codes: list[int | None] = field(default_factory=list)
+    codes: dict[str, int | None] = field(default_factory=dict)  # the last result of each command
+    files: dict[str, bool] = field(default_factory=dict)  # whether each file compiled when it was last tried
     done: int = 0
-    failed: int = 0
     run_id: str = ""
     is_known: bool = False  # the site has the machine's description
     samples: list[dict] = field(default_factory=list)
@@ -380,8 +381,8 @@ class Watch:
             return
         try:
             args, cwd = read_args(p.pid), os.readlink(f"/proc/{p.pid}/cwd")
-            name = None
-            if p.name == "lake" and "env" not in args:
+            name, path = None, ""
+            if p.name == "lake" and not any(a.endswith(".lean") for a in args[1:]):
                 names, drafts = targets_of(args, run.root, self.published)
                 run.names += [n for n in names if n not in run.names]
                 run.extra_drafts = max(run.extra_drafts, drafts)
@@ -394,7 +395,7 @@ class Watch:
                     return
                 if parent[1] != "build":
                     self.add_target(run, name, path)
-            run.tracked[key] = Tracked(os.pidfd_open(p.pid), p.start / TICKS, name, is_command)
+            run.tracked[key] = Tracked(os.pidfd_open(p.pid), p.start / TICKS, name, path, "\0".join([cwd, *args]) if is_command else "")
             run.commands[p.pid] = "file" if name is not None else "build"
         except OSError:  # it ended while we looked
             pass
@@ -419,15 +420,15 @@ class Watch:
                 del run.tracked[key]
                 run.last_busy = max(run.last_busy, t.ended)
                 run.commands.pop(key[0], None)
-                if t.is_command:
-                    run.codes.append(code)
+                if t.command:
+                    run.codes[t.command] = code
                 if t.name is not None and code is not None:
+                    run.files[t.path] = code == 0
                     self.file_done(run, t.name, t.ended - t.started, is_ok=code == 0)
 
     @staticmethod
     def file_done(run: Run, name: str, seconds: float, *, is_ok: bool) -> None:
         run.done += 1
-        run.failed += not is_ok
         # Written like a line of Lake, because that is what the site counts and colors.
         mark, word = ("✔", "Built") if is_ok else ("✖", "Building")
         run.say(f"{mark} [{run.done}/{run.done}] {word} {name or DRAFT} ({seconds:.1f}s)", "lean", name)
@@ -483,13 +484,15 @@ class Watch:
         })
 
     def finish(self, run: Run, *, is_cut_off: bool = False) -> None:
-        is_unknown = is_cut_off or not run.codes or None in run.codes
-        bad = next((c for c in run.codes if c), 0)
+        is_unknown = is_cut_off or not run.codes or None in run.codes.values()
+        bad = next((c for c in run.codes.values() if c), 0)
+        good_files = sum(run.files.values())
+        bad_files = len(run.files) - good_files
         status = "failed" if bad and not is_cut_off else telem.RESULT_UNKNOWN if is_unknown else "completed"
         said = {"failed": "ended with an error", "completed": "is done"}.get(status, "is no longer watched, so its result is not known")
-        files = f" {live_watch.plural(run.done - run.failed, 'file')} compiled" + (f", {run.failed} failed." if run.failed else ".") if run.done else ""
+        files = f" {live_watch.plural(good_files, 'file')} compiled" + (f", {bad_files} failed." if bad_files else ".") if run.files else ""
         run.say(f"{KINDS[run.kind]} on {self.machine()} {said} after {clock(run.busy_s())}.{files}")
-        summary = {"elapsed_s": round(run.busy_s(), 2), "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0, "modules_built": run.done - run.failed}
+        summary = {"elapsed_s": round(run.busy_s(), 2), "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0, "modules_built": good_files}
         if status != telem.RESULT_UNKNOWN:
             summary["exit_code"] = bad
         for wait in (0, 2, 5):  # nothing comes after this

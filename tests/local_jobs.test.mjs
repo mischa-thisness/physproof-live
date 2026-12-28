@@ -37,6 +37,11 @@ BIN = HOME / ".tools"; BIN.mkdir()
 (BIN / "lean").write_text("#!/bin/sh\\nsleep \${WAIT:-1}\\nexit \${CODE:-0}\\n")
 (BIN / "lake").write_text('#!/bin/sh\\nif [ "$1" = env ]; then shift; "$@"; exit $?; fi\\nshift\\nfor f in $FILES; do "${'$'}{0%/*}/lean" "$f" -o x; done\\nexit 0\\n')
 for f in ("lean", "lake"): (BIN / f).chmod(0o755)
+everything = lj.processes
+def of_this_test():  # a real build on this computer is none of its business
+    procs = everything()
+    return {pid: p for pid, p in procs.items() if pid == os.getpid() or any(a.pid == os.getpid() for a in lj.ancestors(p, procs))}
+lj.processes = of_this_test
 sent = []
 class Recorder:
     def post(self, batch):
@@ -118,6 +123,26 @@ answer({"sent": sent, "hasCodes": lj.exit_code(fd) == 1})`);
   if (!hasCodes) return;
   assert.equal(sent.at(-1).build.status, 'failed');
   assert.match(sent.at(-1).events.at(-1).text, /^Lean build on the Legion laptop ended with an error after \d+s\. 0 files compiled, 1 failed\.$/);
+});
+
+test('tries of the same file are one run, and its last result counts', { skip: !isLinux }, () => {
+  const { sent, hasCodes } = python(`
+file = ["lean", "PhysProof/A/HiddenIdea.lean"]
+first = start(OURS, *file, CODE="1", WAIT="0.6")
+fd = os.pidfd_open(first.pid)
+class Second:
+    p = None
+    def poll(self):
+        if first.poll() is None: return None
+        self.p = self.p or start(OURS, *file, WAIT="0.6")
+        return self.p.poll()
+watch(first, Second())
+answer({"sent": sent, "hasCodes": lj.exit_code(fd) == 1})`);
+  assert.equal(new Set(sent.map((b) => b.build.run_id)).size, 1);
+  assert.equal(sent.at(-1).build.target, '1 draft file: the Lean library');
+  if (!hasCodes) return;
+  assert.equal(sent.at(-1).build.status, 'completed');
+  assert.match(sent.at(-1).events.at(-1).text, / is done after \d+s\. 1 file compiled\.$/);
 });
 
 test('an editor, a download and a build with its own sender are left out, and a stopped watcher claims no result', { skip: !isLinux }, () => {
