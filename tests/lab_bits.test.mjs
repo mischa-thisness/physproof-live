@@ -124,6 +124,8 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       window.frames2 = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
     })()`);
     assert.ok(await cdp.evalJs(`until(() => document.querySelector('#wb-comb .wb-now')?.getAttribute('d') && document.querySelector('#wb-estimate .wb-dot'))`));
+    // The drawings take their size from the stylesheet. A curve from before it arrives differs from every later one.
+    assert.ok(await cdp.evalJs(`until(() => get('lab-bits-css-link').sheet).then(async (ready) => { await frames2(); return ready; })`));
     const seen = await cdp.evalJs(`(async () => {
       const out = {};
       const numbers = () => [...get('wb-numbers').rows].map((row) => row.cells[1].textContent);
