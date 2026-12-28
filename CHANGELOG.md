@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Five known counterexamples** now have kernel-checked proofs. **AI benchmark:** `16` of `20` tasks after three rounds (`6`, `12`, `16`), and no gain on unseen tasks.
   - The status file counts `1,093` tests in `110` files and `331` of `331` planted weakenings caught.
 - **Two Status Numbers Counted More Strictly (`public/engine_ui.js`):** "covered" went from `37` to `0` (`134` to `149` findings), because no finding has its code stored and so none can be tested. The old `37` came from matching words and was no evidence. The bridge went from `4` to `2`, because only whole keywords match now.
+- **Card on Goodhart Divergence (`#lab/all`):** `331` planted weakenings of the guards instead of `275`, as in the data of `physproof-forge`.
 - **Document List:** the four new reports are listed (`154` to `158`).
 
 ### Removed

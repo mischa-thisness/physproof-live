@@ -273,7 +273,7 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'no discovery: the result stays below the bar',
     INTERACT: 'number of models tried',
   }],
-  'exhibits/cheat-the-kernel': ['Goodhart divergence & Gate-0 exploits', 'countProxy x = x,  regimeValue x = 2 − x for x > 1', '6 exploits blocked · 275 mutants', 'c-pure', 'proved', 'toy', {
+  'exhibits/cheat-the-kernel': ['Goodhart divergence & Gate-0 exploits', 'countProxy x = x,  regimeValue x = 2 − x for x > 1', '6 exploits blocked · 331 mutants', 'c-pure', 'proved', 'toy', {
     LEAN: 'goodhart_divergence_cic0_certificate · 0 axioms',
     SCOPE: 'a hand-picked pair of functions',
     'NOT COVERED': 'real reward models; the exploits are tests, not theorems',
