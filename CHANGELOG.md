@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.113] - 2026-12-28
+
 ### Fixed
 - **Dossiers on Phones and Tablets (`public/lean_viewer.js`, `public/lean_viewer.css`):** below 1040 px the source view covered the dossier, and `DOSSIER` only switched it on and off underneath. Dossiers of `physproof-system`, such as the ones of the processor and the kernel, could not be seen there at all. `DOSSIER` now brings the dossier to the front. `SOURCE`, `×` and Escape lead back to the source.
 - **Keyboard Focus After a Diagram (`public/dossier_ui.js`):** a dossier is drawn again when its data arrives. If that happened around the time a diagram was open, its button was replaced and the focus was lost. The focus now returns to the button that is on the page.
