@@ -25,6 +25,93 @@
   },
   "milestones": [
     {
+      "id": "four-proofs-to-try",
+      "short_label": "Four proofs to try",
+      "date_utc": "2026-12-28T05:44:43Z",
+      "title": "Four proved results you can now try yourself",
+      "summary": "The lab has four new pages for results that Lean had already proved. First: six spins on the edges of a tetrahedron give one number, and two different ways of regrouping four spins always agree. Second: turning the frame of reference at the corners of a spin network leaves its number unchanged, if the tensors at the corners fit the spins. The page shows one small network. Third: scatter points at random over a diamond of flat spacetime with one space dimension. A count that serves as the action is on average 1 − e^(−N), where N is the expected number of points. A single scatter can be far off. Fourth: things can be put in an order that may leave some pairs undecided. For n things, the logarithm (base 2) of the number of such orders, divided by n², tends to 1/4. That is the leading part of a result by Kleitman and Rothschild from 1975. Each page says what is proved, what is only a computed picture and what isn't covered. No proof covers the programs that compute and draw, and none of this is a theory of quantum gravity.",
+      "commits": {
+        "physproof": "1a449326c2cd70925cd3091b02aa30c4535164eb",
+        "physproof_system": "26d66daf386e6a7df1757a158282393c8d313f2e",
+        "physproof_live": "39d4bfe2c2e71ec0cf6b8b15ae3a6b4f626a8be7"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.109",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean code changed. The four pages name theorems that were already in the library. Names, statements and hypotheses on the pages were compared with the library at this commit. No proof covers the programs behind the pages.",
+        "escape_hatches": 0,
+        "print_axioms": "Does not apply: this entry has no new theorem."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Six spins on a tetrahedron (#lab/sixj)",
+          "target": "sixj"
+        },
+        {
+          "kind": "lab",
+          "label": "Turn and glue a small spin foam (#lab/foam)",
+          "target": "foam"
+        },
+        {
+          "kind": "lab",
+          "label": "Scatter points in spacetime (#lab/sprinkle)",
+          "target": "sprinkle"
+        },
+        {
+          "kind": "lab",
+          "label": "Draw and count partial orders (#lab/posets)",
+          "target": "posets"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Four proved results you can now try yourself.",
+        "text": "Six spins on a tetrahedron, a small spin foam, random points in spacetime, and orders that leave pairs undecided. Each page says what Lean has proved, what is only a computed picture, and what is not covered."
+      }
+    },
+    {
       "id": "whole-bit-black-holes",
       "short_label": "Whole-bit horizons",
       "date_utc": "2026-12-27T23:36:14Z",
