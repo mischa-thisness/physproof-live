@@ -396,6 +396,14 @@ export function dieResultLines(manifest) {
   ];
 }
 
+/** What a run is doing right now, from its last feed message. Empty when no run is active: an old message is not the state of the chip. */
+export function liveStageText(events, session, before = '') {
+  if (!session?.active) return '';
+  const text = String(events?.at(-1)?.text ?? '');
+  if (!text) return before;
+  return text.length > 48 ? `${text.slice(0, 47)}…` : text;
+}
+
 /** The five stages of the conveyor. A stage whose figures are not in the manifest says so and shows none. */
 export function conveyorStages(manifest, { wasmBytes, die, liveStage } = {}) {
   const ax = manifest?.axiom_audit ?? {};
@@ -3378,13 +3386,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
   function ingestLiveEvents(events, session) {
     liveStreamActive = Boolean(session?.active);
-    if (Array.isArray(events) && events.length) {
-      const lastEv = events[events.length - 1];
-      if (lastEv?.text) {
-        liveStreamStage = String(lastEv.text).slice(0, 48);
-        renderConveyor();
-      }
-    }
+    const stage = liveStageText(events, session, liveStreamStage);
+    if (stage === liveStreamStage) return;
+    liveStreamStage = stage;
+    renderConveyor();
   }
 
   function focusBlock(blockId, targetView = 'block', targetLens = null) {

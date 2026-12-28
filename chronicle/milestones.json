@@ -25,6 +25,84 @@
   },
   "milestones": [
     {
+      "id": "timer-ends-the-first-programs-turn",
+      "short_label": "Timer and separation",
+      "date_utc": "2026-12-28T22:50:27Z",
+      "title": "A timer ends the first program’s turn, and the two programs stay separated",
+      "summary": "Two programs share one processor, and a small operating system keeps them apart. Until now the first program could keep the processor for itself forever. A new version of the system sets a timer before the first program starts. When the time is up, or earlier if that program makes an error, the system clears the registers and starts the second one. Lean proves this for any two programs. The second one always gets its turn, at the latest after about a million clock cycles. Neither can change the other’s memory. The second learns nothing about the first except one message and its check value. The first learns nothing about the second. This last part assumes that the timer goes off at the same instruction in both of the runs that are compared. The system confirms a message only if the first program sent it and it wasn’t changed. Memory and registers may hold anything at the start, apart from the system’s own code, because the system first clears the tables it uses. The limits: there is only one switch, from the first program to the second, and no way back, so programs don’t take turns yet. The proofs are about the processor as it is described in Lean. The Verilog, the form that hardware tools read, is only tested by simulation: 534 test programs with 103,662 steps gave no difference from the model, and all 34 planted faults were found. The program that prints the Verilog is not proved, the new system has never run on that Verilog, and no chip was made. Also not covered are what could be learned by timing the processor from outside, and an attacker who knows the two keys for the check value. They are fixed and public.",
+      "commits": {
+        "physproof": "d1f660fe4b852bc96d99badf6fcb1edc52094300",
+        "physproof_system": "db6d34d0739741b129a35c63937894a2ec02ed99",
+        "physproof_live": "9d978529fbb3446b7f1a917c8e02c45b5af9a715"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.123",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed. In physproof-system, the four packages build with Lean v4.37.0. A Gemini session wrote the proofs. A Claude session that had not written them read them and built them again before landing. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The main theorems use only propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2183,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The processor and what is proved about it (#lab/core)",
+          "target": "core"
+        },
+        {
+          "kind": "article",
+          "label": "Roadmap of the processor and its system, with what is still open",
+          "repo": "system",
+          "target": "docs/ROADMAP.md"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "A timer ends the first program’s turn, and the two programs stay separated.",
+        "text": "Proved in Lean for any two programs on the processor model: the second always gets its turn. There is one switch and no way back. The Verilog is only tested by simulation, and the new system has never run on it."
+      }
+    },
+    {
       "id": "quantum-chances-and-warm-vacuum",
       "short_label": "Chances and warmth",
       "date_utc": "2026-12-28T19:38:41Z",

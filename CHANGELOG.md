@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.123] - 2026-12-28
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the kernel with a timer in `physproof-system`: what is proved for any two programs, and the limits. There is one switch and no way back, the Verilog is only tested by simulation, and the kernel has never run on it.
+- **List on `#lab/core` (`public/lab_core.js`):** two rows, one for these theorems and one for the tests of the printed Verilog.
+
+### Fixed
+- **Chip Page (`public/soc_ui.js`):** the fifth box showed the last feed message even when its run had ended days ago, such as "48/48 kernel theorems" beside the current 54. It now shows a message only while a run is active, and a shortened message ends with "…".
+- **List on `#lab/core`:** the circuit with the timer has Verilog now; the row said that it had none.
+
 ## [0.19.122] - 2026-12-28
 
 ### Fixed
