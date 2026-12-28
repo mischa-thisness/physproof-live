@@ -114,15 +114,12 @@ function monteCarloPass(frames, name) {
   return {};
 }
 
-/** The points of the look-elsewhere curve that carry both the Monte Carlo tail and the Gross-Vitells bound. */
-const leeCurve = (c3) => (Array.isArray(c3?.lee_curve) ? c3.lee_curve : []).filter((pt) => has(pt.u, pt.p_gv, pt.p_mc));
+/** The coupling of the limit scan: the grid point next to 0.20. */
+const TESTED_G = 0.196;
 
-/** Whether the Monte Carlo tail stays below the Gross-Vitells bound at every loaded point. */
-function leeVerdict(c3) {
-  const curve = leeCurve(c3);
-  if (!curve.length) return 'NO VERDICT';
-  return curve.every((pt) => pt.p_mc <= pt.p_gv) ? '<= GV' : 'ABOVE GV!';
-}
+/** The masses of the scan with their observed CL_s at the tested coupling. */
+const observedScan = (c3) => (Array.isArray(c3?.observed_cls_grid?.cls_95_g_curve) ? c3.observed_cls_grid.cls_95_g_curve : [])
+  .filter((pt) => has(pt.mass_gev, pt.cls_at_020));
 
 /** The false-alarm rate of one scoring rule in the null calibration. */
 const nullFpr = (mdl, id) => (Array.isArray(mdl?.null_calibration) ? mdl.null_calibration : []).find((b) => b.id === id)?.fpr;
@@ -370,7 +367,9 @@ export function rolloutPhaseDrop(cfg, q0Init, v0Init, steps = 70) {
   const deadVerdict = deadEscapedAt > 0 ? `DIVERGED at step ${deadEscapedAt}` : vDeadEnd > v0 ? 'DIVERGING' : 'NOT DIVERGING';
   // Stabilized means: the run ended inside the small ball around the origin that the certificate allows.
   const ctrlVerdict = !has(ball) ? 'NO VERDICT' : vCtrlEnd <= ball ? 'STABILIZED' : 'NOT STABILIZED';
-  return { q0: q0Init, v0: v0Init, vInit: v0, vDeadEnd, vCtrlEnd, deadVerdict, ctrlVerdict, deadPts, ctrlPts };
+  // The proof covers starts with V up to r_safe_sq. Any other start is only a simulation.
+  const inSafeSet = has(cfg.r_safe_sq) ? v0 <= cfg.r_safe_sq : undefined;
+  return { q0: q0Init, v0: v0Init, inSafeSet, vInit: v0, vDeadEnd, vCtrlEnd, deadVerdict, ctrlVerdict, deadPts, ctrlPts };
 }
 
 /** How many Kerr events the run had logged by a frame. Undefined if the whole log never counts them. */
@@ -438,7 +437,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctrlMode: 'hardened',       // 'hardened' (Back-Substituting CROWN) | 'shortcut' (Naive IBP)
     mdlMode: 'hardened',        // 'hardened' (Prefix-Free .bdag + UnitChart) | 'shortcut' (Non-Kraft AST)
     ctrlSystem: 'quadrotor3d12d',
-    ctrlDrops: [{ q0: 0.58, v0: 0.42 }], // Pre-seeded live trajectory drop; user clicks add more!
+    ctrlDrops: [{ q0: 0.35, v0: 0.25 }], // Starts inside the checked safe set; clicks add more
     babPlotGeo: null,
   };
 
@@ -477,7 +476,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   const u2Card = tip(domEl('tr'), 'lab.sweep.pool_u2');
   const u2Val = domEl('td', 'lsw-pool-v is-violet', `U2 · ${MISSING}`);
-  const u2Sub = domEl('td', 'lsw-pool-s', 'C3a CERN CC0 CMS dimuon stream + MC LEE');
+  const u2Sub = domEl('td', 'lsw-pool-s', 'C3a CERN CC0 CMS dimuon stream');
   u2Card.append(domEl('th', 'lsw-pool-k', 'POOL U2 · COLLIDER GPU STREAM'), u2Val, u2Sub);
 
   const u3Card = tip(domEl('tr'), 'lab.sweep.pool_u3');
@@ -577,7 +576,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const t0Canvas = document.createElement('canvas');
   t0Canvas.className = 'lsw-canvas';
   t0Wrap.appendChild(t0Canvas);
-  const c2RightNote = domEl('div', 'lsw-readout', 'The evidence curve for the area law over all 50 mergers is withdrawn: its final areas came from general relativity itself, so the test was circular.');
+  const c2RightNote = domEl('div', 'lsw-readout', 'The bars leave out the uncertainty of the initial area, which is one fixed number, so they are too short for a verdict on the area law. The evidence curve over all 50 mergers is withdrawn: its final areas came from general relativity itself, so the test was circular.');
   c2BoxR.append(t0Wrap, c2RightNote);
   c2Dual.append(c2BoxL, c2BoxR);
   inst1.append(inst1Hdr, c2Kpis, c2Dual);
@@ -651,14 +650,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   c4Dual.append(c4BoxL, c4BoxR);
   inst2.append(inst2Hdr, c4Kpis, c4Dual);
 
-  // INSTRUMENT 3: C3a CERN CMS DIMUON CRYSTALLIZER & EXPECTED CL_s LIMIT
+  // INSTRUMENT 3: C3a CERN CMS DIMUON CRYSTALLIZER & CL_s LIMITS
   const inst3 = domEl('section', 'lsw-inst');
-  inst3.setAttribute('aria-label', 'Instrument 3: CERN CMS Dimuon Resonance Crystallizer and Expected CL_s Limit');
+  inst3.setAttribute('aria-label', 'Instrument 3: CERN CMS Dimuon Resonance Crystallizer and CL_s Limits');
   const inst3Hdr = domEl('div', 'lsw-inst-hdr');
   const inst3HL = domEl('div', 'lsw-inst-hleft');
   const c3PhaseEl = domEl('div', 'lsw-inst-sub', MISSING);
   inst3HL.append(
-    tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 3 · C3a CERN CMS DIMUON CRYSTALLIZER & EXPECTED CL_s LIMIT (U2 GPU)'), 'lab.sweep.c3a_spec'),
+    tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 3 · C3a CERN CMS DIMUON CRYSTALLIZER & CL_s LIMITS (U2 GPU)'), 'lab.sweep.c3a_spec'),
     c3PhaseEl
   );
   const inst3HR = domEl('div', 'lsw-inst-hright');
@@ -674,13 +673,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const c3Kpis = domEl('div', 'lsw-mini-kpis');
   const c3KpiFiles = domEl('span', 'lsw-mini-v is-violet', MISSING);
   const c3KpiPairs = domEl('span', 'lsw-mini-v is-cyan', MISSING);
-  const c3KpiMc = domEl('span', 'lsw-mini-v is-emerald', MISSING);
-  const c3KpiPglob = domEl('span', 'lsw-mini-v is-amber', MISSING);
+  const c3KpiExcluded = domEl('span', 'lsw-mini-v is-emerald', MISSING);
+  const c3KpiLocal = domEl('span', 'lsw-mini-v is-amber', MISSING);
   appendKpis(c3Kpis, [
     ['ROOT FILES STREAMED', c3KpiFiles],
     ['OPPOSITE-SIGN DIMUONS', c3KpiPairs],
-    ['GPU MC LEE TRIALS', c3KpiMc],
-    ['GROSS-VITELLS GLOBAL', c3KpiPglob],
+    ['MASSES EXCLUDED', c3KpiExcluded],
+    ['LARGEST LOCAL DEVIATION', c3KpiLocal],
   ]);
 
   const c3Dual = domEl('div', 'lsw-dual');
@@ -695,13 +694,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   c3BoxL.append(dimWrap, c3LeftReadout);
 
   const c3BoxR = domEl('div', 'lsw-chart-box');
-  const c3MetaR = domEl('span', 'lsw-chart-meta', 'Top: expected u1_b_minus_l limit, no observed counts | Bottom: Empirical MC vs Gross-Vitells');
-  c3BoxR.append(chartHdr('EXPECTED 95% CL_s LIMIT & GPU MC LEE CALIBRATION', 'lab.sweep.c3a_cls', c3MetaR));
+  const c3MetaR = domEl('span', 'lsw-chart-meta', 'Top: limit on the u1_b_minus_l coupling | Bottom: every tested mass');
+  c3BoxR.append(chartHdr('95% CL_s LIMITS, OBSERVED AND EXPECTED', 'lab.sweep.c3a_cls', c3MetaR));
   const clsWrap = domEl('div', 'lsw-canvas-wrap is-tall');
-  const clsLeeCanvas = document.createElement('canvas');
-  clsLeeCanvas.className = 'lsw-canvas';
-  clsWrap.appendChild(clsLeeCanvas);
-  const c3RightReadout = domEl('div', 'lsw-readout', 'The coupling limit that a background-only spectrum would give across a dense M_Z\' grid, and the look-elsewhere tail of the Monte Carlo trials against the Gross-Vitells bound.');
+  const clsCanvas = document.createElement('canvas');
+  clsCanvas.className = 'lsw-canvas';
+  clsWrap.appendChild(clsCanvas);
+  const c3RightReadout = domEl('div', 'lsw-readout', 'The coupling limit at each tested mass, from the observed counts and from the background alone.');
   c3BoxR.append(clsWrap, c3RightReadout);
   c3Dual.append(c3BoxL, c3BoxR);
 
@@ -731,11 +730,11 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const instCtrlHR = domEl('div', 'lsw-inst-hright');
   const ctrlStatusPill = domEl('span', 'lsw-pill is-cyan', `CTRL · ${MISSING}`);
   const ctrlKernelPill = tip(domEl('span', 'lsw-pill is-amber', `KERNEL AUTH = ${MISSING}`), 'lab.sweep.epistemic');
-  const ctrlLeanBtn = domEl('button', 'btn btn-xs', 'Wave3UnstableCtrlCert.lean');
+  // The 338 regions are checked by files of physproof-forge; the proof for the browser is the one of 2026-12-21 with 21 regions.
+  const ctrlLeanBtn = domEl('button', 'btn btn-xs', 'Wave3KernelReplayCore.lean');
   ctrlLeanBtn.type = 'button';
-  ctrlLeanBtn.dataset.leanMod = 'PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert';
-  ctrlLeanBtn.addEventListener('click', () => onOpenSource?.(ctrlLeanBtn.dataset.leanMod));
-  const ctrlWasmBtn = domEl('button', 'btn btn-xs lsw-wasm-btn', 'VERIFY IN WASM (#126)');
+  ctrlLeanBtn.addEventListener('click', () => onOpenSource?.('docs/research/wave3_certs/lean/Wave3KernelReplayCore.lean', { repo: 'forge', title: 'Wave3KernelReplayCore' }));
+  const ctrlWasmBtn = domEl('button', 'btn btn-xs lsw-wasm-btn', 'EARLIER PROOF IN WASM (#126, 21 REGIONS)');
   ctrlWasmBtn.type = 'button';
   ctrlWasmBtn.dataset.verifyKey = 'wave3_unstable_ctrl_cic0';
   ctrlWasmBtn.addEventListener('click', () => onVerifyProof?.('wave3_unstable_ctrl_cic0'));
@@ -1016,7 +1015,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.setLineDash([]);
       ctx.fillStyle = '#34d399';
       ctx.font = CHART_FONT;
-      ctx.fillText(`A_init = ${fmtInt(aBench)} km^2`, padL + 6, yBench - 4);
+      ctx.fillText(`A_init = ${fmtInt(aBench)} km^2, no error included`, padL + 6, yBench - 4);
     }
     if (!sweeps.length) drawMissing(ctx, `t0 SWEEP ${NOT_IN_FILE}`, padL + 14, padT + ph * 0.4);
 
@@ -1389,8 +1388,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     plotTitle(ctx, 'dimuon invariant mass m_mumu (GeV)', padL, h - 4, pw);
   }
 
-  function drawClsAndLee(slice) {
-    const p = prepCanvas(clsLeeCanvas);
+  function drawClsLimits(slice) {
+    const p = prepCanvas(clsCanvas);
     if (!p || !slice) return;
     const { ctx, w, h } = p;
     const padL = 50, padR = 14, padT = 22, padB = 22, midGap = 40;
@@ -1400,120 +1399,85 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const yBot0 = padT + hTop + midGap;
 
     const c3 = slice.doc.c3a || {};
-    // --- TOP: expected u1_b_minus_l 95% CL_s limit g_excl(M_Z'), from the rounded background instead of observed counts ---
+    // --- TOP: 95% CL_s limit on the u1_b_minus_l coupling: observed (red) and expected from the background alone (dashed) ---
     drawGrid(ctx, padL, padT, pw, hTop, 5, 3);
-    const curve = (Array.isArray(c3.cls_grid?.cls_95_g_curve) ? c3.cls_grid.cls_95_g_curve : [])
-      .filter((pt) => has(pt.mass_gev, pt.g_excl_95));
+    const limits = (grid, field) => (Array.isArray(grid?.cls_95_g_curve) ? grid.cls_95_g_curve : [])
+      .filter((pt) => has(pt.mass_gev, pt[field])).sort((a, b) => a.mass_gev - b.mass_gev);
+    const observed = limits(c3.observed_cls_grid, 'g_excl_95');
+    const expected = limits(c3.cls_grid, 'g_excl_95_expected');
     const mMin = 300, mMax = 3000, gMin = 0.0, gMax = 0.8;
     const toX1 = (m) => padL + ((Math.max(mMin, Math.min(mMax, m)) - mMin) / (mMax - mMin)) * pw;
     const toY1 = (g) => padT + hTop - ((Math.max(gMin, Math.min(gMax, g)) - gMin) / (gMax - gMin)) * hTop;
 
-    if (curve.length >= 2) {
-      const sorted = [...curve].sort((a, b) => a.mass_gev - b.mass_gev);
+    if (observed.length >= 2) {
       ctx.fillStyle = 'rgba(248, 113, 113, 0.16)';
       ctx.beginPath();
-      ctx.moveTo(toX1(sorted[0].mass_gev), padT);
-      for (const pt of sorted) ctx.lineTo(toX1(pt.mass_gev), toY1(pt.g_excl_95));
-      ctx.lineTo(toX1(sorted[sorted.length - 1].mass_gev), padT);
+      ctx.moveTo(toX1(observed[0].mass_gev), padT);
+      for (const pt of observed) ctx.lineTo(toX1(pt.mass_gev), toY1(pt.g_excl_95));
+      ctx.lineTo(toX1(observed[observed.length - 1].mass_gev), padT);
       ctx.closePath();
       ctx.fill();
 
       ctx.strokeStyle = '#f87171';
       ctx.lineWidth = 2;
-      tracePath(ctx, sorted, (pt) => toX1(pt.mass_gev), (pt) => toY1(pt.g_excl_95));
+      tracePath(ctx, observed, (pt) => toX1(pt.mass_gev), (pt) => toY1(pt.g_excl_95));
       ctx.stroke();
     } else {
       drawMissing(ctx, `CL_s CURVE ${NOT_IN_FILE}`, padL + 14, padT + hTop * 0.5);
     }
+    if (expected.length >= 2) {
+      ctx.strokeStyle = '#7d889c';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 3]);
+      tracePath(ctx, expected, (pt) => toX1(pt.mass_gev), (pt) => toY1(pt.g_excl_95_expected));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.fillStyle = '#f87171';
     ctx.font = CHART_FONT;
-    plotTitle(ctx, 'expected 95% CL_s limit on g · u1_b_minus_l · NO OBSERVED COUNTS', 8, padT - 8, pw + padL - 8);
+    plotTitle(ctx, '95% CL_s limit on g · u1_b_minus_l · observed (red), expected (dashed)', 8, padT - 8, pw + padL - 8);
     xTicks(ctx, [[toX1(300), '300'], [toX1(1000), '1000'], [toX1(2000), "2000 M_Z' (GeV)"], [toX1(3000), '3000']], padT + hTop + 14, padL, padL + pw);
     ctx.fillStyle = '#34d399';
-    ctx.fillText('NOT TESTED', padL + pw - 74, padT + hTop - 6);
+    ctx.fillText('NOT EXCLUDED', padL + pw - 88, padT + hTop - 6);
     ctx.fillStyle = '#7d889c';
     ctx.fillText('0.80', 10, padT + 9);
     ctx.fillText('0.40', 10, toY1(0.4) + 4);
     ctx.fillText('0.00', 10, padT + hTop);
 
-    // --- BOTTOM: Empirical GPU MC LEE Tail vs Gross-Vitells Upper Bound ---
+    // --- BOTTOM: observed CL_s of every mass at the tested coupling; below the line the mass is excluded ---
     drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
-    const lee = leeCurve(c3);
-    const uMaxAxis = 18.0;
-    const toX2 = (u) => padL + (Math.max(0, Math.min(uMaxAxis, u)) / uMaxAxis) * pw;
-    const toY2 = (pval) => {
-      const lp = Math.log10(Math.max(1e-5, Math.min(1, pval)));
+    const scan = observedScan(c3);
+    const toY2 = (cls) => {
+      const lp = Math.log10(Math.max(1e-5, Math.min(1, cls)));
       return yBot0 + hBot - ((lp + 5) / 5) * (hBot - 6);
     };
-
-    const isShort = state.c3aMode === 'shortcut';
-    if (lee.length >= 2) {
-      // Gross-Vitells upper bound (amber dashed)
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([4, 3]);
-      tracePath(ctx, lee, (pt) => toX2(pt.u), (pt) => toY2(pt.p_gv));
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Empirical GPU MC Exact Poisson LLR curve (emerald; ghosted when shortcut broken mode is active)
-      ctx.strokeStyle = isShort ? 'rgba(52, 211, 153, 0.45)' : '#34d399';
-      ctx.lineWidth = isShort ? 1.4 : 2.1;
-      if (isShort) ctx.setLineDash([3, 3]);
-      tracePath(ctx, lee, (pt) => toX2(pt.u), (pt) => toY2(pt.p_mc));
-      ctx.stroke();
-      ctx.setLineDash([]);
-    } else {
-      drawMissing(ctx, `LEE CURVE ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
-    }
-
-    // Linear Gaussian Score shortcut curve (crimson breach above Gross-Vitells ceiling!)
-    const gaussPts = (Array.isArray(c3.gaussian_lee_curve) ? c3.gaussian_lee_curve : []).filter((pt) => has(pt.u, pt.p_mc));
-    const showsShortcut = isShort && gaussPts.length >= 2;
-    if (isShort && !showsShortcut) {
-      drawMissing(ctx, `CURVE OF THE GAUSSIAN SCORE ${NOT_IN_FILE}`, padL + 6, yBot0 + hBot - 8);
-    }
-    if (showsShortcut) {
-      ctx.fillStyle = 'rgba(248, 113, 113, 0.16)';
-      tracePath(ctx, gaussPts, (pt) => toX2(pt.u), (pt) => toY2(pt.p_mc));
-      for (let idx = lee.length - 1; idx >= 0; idx--) {
-        ctx.lineTo(toX2(lee[idx].u), toY2(lee[idx].p_gv));
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(padL, toY2(0.05));
+    ctx.lineTo(padL + pw, toY2(0.05));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (scan.length) {
+      for (const pt of scan) {
+        ctx.fillStyle = pt.excluded_020 ? '#f87171' : '#34d399';
+        ctx.beginPath();
+        ctx.arc(toX1(pt.mass_gev), toY2(pt.cls_at_020), 2.6, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = '#f87171';
-      ctx.lineWidth = 2.3;
-      tracePath(ctx, gaussPts, (pt) => toX2(pt.u), (pt) => toY2(pt.p_mc));
-      ctx.stroke();
+    } else {
+      drawMissing(ctx, `CL_s SCAN ${NOT_IN_FILE}`, padL + 14, yBot0 + hBot * 0.5);
     }
-
-    const uObs = c3.u_max_obs;
     ctx.font = CHART_FONT;
-    if (has(uObs)) {
-      const xObs = toX2(uObs);
-      ctx.strokeStyle = '#38e8ff';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(xObs, yBot0);
-      ctx.lineTo(xObs, yBot0 + hBot);
-      ctx.stroke();
-      ctx.fillStyle = '#38e8ff';
-      ctx.fillText(`u_obs=${uObs.toFixed(2)}`, Math.min(padL + pw - 80, xObs + 4), yBot0 + 12);
-    }
     ctx.fillStyle = '#7d889c';
     ctx.fillText('10^0', 10, yBot0 + 10);
     ctx.fillText('10^-5', 6, yBot0 + hBot);
-    plotTitle(
-      ctx,
-      showsShortcut
-        ? 'global p(u) · Gaussian score (red) · Gross-Vitells bound (amber)'
-        : `global p(u) · Gross-Vitells bound (amber) · exact Poisson LLR (green) · ${fmtInt(c3.mc_trials_done)} MC trials`,
-      8,
-      yBot0 - 8,
-      pw + padL - 8
-    );
-    xTicks(ctx, [0, 6, 12, 18].map((u) => [toX2(u), u ? `${u}` : 'u = 0']), h - 7, padL, padL + pw);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('0.05', 10, toY2(0.05) + 4);
+    ctx.fillStyle = '#7d889c';
+    plotTitle(ctx, `CL_s at g = ${TESTED_G} · excluded below 0.05 (red) · not excluded (green)`, 8, yBot0 - 8, pw + padL - 8);
+    xTicks(ctx, [[toX1(300), '300'], [toX1(1000), '1000'], [toX1(2000), "2000 M_Z' (GeV)"], [toX1(3000), '3000']], h - 7, padL, padL + pw);
   }
 
   function getActiveCtrlSystem(doc) {
@@ -1678,7 +1642,8 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctrlLeftReadout.textContent =
         `DROP (q0=${fmtSigned(latestRoll.q0)}, v0=${fmtSigned(latestRoll.v0)}) on ${plantLabel(sysCfg)}: ` +
         `EXPORTED Q4.11 emerald V=${fmtNum(latestRoll.vInit, 3)} -> ${fmtNum(latestRoll.vCtrlEnd, 4)} (${latestRoll.ctrlVerdict}) vs ` +
-        `Dead-Stick u=0 crimson V=${fmtNum(latestRoll.vInit, 3)} -> ${fmtNum(latestRoll.vDeadEnd, 2)} (${latestRoll.deadVerdict}) · Click mosaic to drop!`;
+        `Dead-Stick u=0 crimson V=${fmtNum(latestRoll.vInit, 3)} -> ${fmtNum(latestRoll.vDeadEnd, 2)} (${latestRoll.deadVerdict}) · ` +
+        `${latestRoll.inSafeSet === undefined ? '' : latestRoll.inSafeSet ? 'Start inside the checked safe set · ' : 'Start outside the checked safe set: simulation only · '}Click mosaic to drop!`;
     } else if (state.ctrlDrops.length && !isIbp) {
       ctrlLeftReadout.textContent = `No trajectories: the plant or its exported controller is not in /lab-sweep.json.`;
     }
@@ -1987,19 +1952,20 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     c3BtpBar.className = c3Broken ? 'lsw-btp-bar is-broken' : 'lsw-btp-bar is-hardened';
     c3BtpHard.className = c3Broken ? 'btn btn-xs lsw-btp-btn' : 'btn btn-xs lsw-btp-btn is-hardened';
     c3BtpShort.className = c3Broken ? 'btn btn-xs lsw-btp-btn is-broken' : 'btn btn-xs lsw-btp-btn';
-    const c3Verdict = leeVerdict(c3);
+    const scan = observedScan(c3);
+    const local = c3.largest_local_deviation || {};
     c3BtpBadge.textContent = c3Broken
       ? `${fmtInt(gaussPass.hits)} / ${fmtInt(gaussPass.trials)} FAKE 5-SIGMA (${falseAlarmRatio})`
-      : `${fmtInt(exactPass.hits)} / ${fmtInt(exactPass.trials)} 5-SIGMA · MC TAIL ${c3Verdict}`;
-    c3BtpBadge.className = `lsw-pill ${c3Broken || c3Verdict === 'ABOVE GV!' ? 'is-rose' : c3Verdict === '<= GV' ? 'is-live' : 'is-amber'}`;
+      : `${fmtInt(exactPass.hits)} / ${fmtInt(exactPass.trials)} 5-SIGMA`;
+    c3BtpBadge.className = c3Broken ? 'lsw-pill is-rose' : 'lsw-pill is-live';
     c3PhaseEl.textContent = c3.phase || MISSING;
     c3KpiFiles.textContent = `${fmtInt(c3.files_done)} / ${fmtInt(c3.files_total)} (${fmtNum(c3.xrdcp_mb_s, 1)} MB/s)`;
     c3KpiPairs.textContent = fmtInt(c3.dimuon_pairs);
-    c3KpiMc.textContent = `${fmtInt(c3.mc_trials_done)} / ${fmtInt(c3.mc_trials_target)}`;
-    c3KpiPglob.textContent = c3Broken ? `p_MC(25)=${fmtExp(gaussRate)}` : `p_glob <= ${fmtNum(c3.p_global_gv, 4)}`;
+    c3KpiExcluded.textContent = scan.length ? `${fmtInt(scan.filter((pt) => pt.excluded_020).length)} / ${fmtInt(scan.length)} at g = ${TESTED_G}` : MISSING;
+    c3KpiLocal.textContent = `${fmtNum(local.z_local_sigma, 2)} sigma at ${fmtInt(local.mass_gev)} GeV`;
     c3RightReadout.textContent = c3Broken
-      ? `SHORTCUT ACTIVE (Linear Gaussian Score (N-B)/sqrt(B)): multi-TeV low-count Poisson discreteness breaks the Gaussian tail. It raised ${fmtInt(gaussPass.hits)} fake 5-sigma alarms in ${fmtInt(gaussPass.trials)} trials, ${falseAlarmRatio} as many as the exact count.`
-      : `HARDENED (Exact Discrete Poisson LLR q_0 = 2[N ln(N/B) - (N - B)]): ${fmtInt(exactPass.hits)} 5-sigma alarms in ${fmtInt(exactPass.trials)} trials (p_MC(25) = ${fmtExp(exactRate)}). MC tail against the Gross-Vitells bound at ${fmtInt(leeCurve(c3).length || undefined)} loaded points: ${c3Verdict}.`;
+      ? `SHORTCUT ACTIVE (Linear Gaussian Score (N-B)/sqrt(B)): multi-TeV low-count Poisson discreteness breaks the Gaussian tail. In the run of 2026-12-21 it raised ${fmtInt(gaussPass.hits)} fake 5-sigma alarms in ${fmtInt(gaussPass.trials)} trials, ${falseAlarmRatio} as many as the exact count.`
+      : c3.readout || MISSING;
 
     // CTRL-12D/16D/20D KPIs, Kernel Authority & Break-the-Physics UI state
     const ctrl = doc.ctrl || {};
@@ -2010,10 +1976,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ? `KERNEL AUTH = 1 · ${ctrl.lean_toolchain || MISSING} · ${fmtInt(ctrl.lean_axioms)} AXIOMS · ${fmtInt(ctrl.leaves_checked_by_lean)}/${fmtInt(ctrl.leaves_total)} LEAVES IN LEAN`
       : `KERNEL AUTH = ${fmtInt(kAuth)}${kAuth === 0 ? ' (OFF-KERNEL)' : ''}`;
     ctrlKernelPill.className = kAuth === 1 ? 'lsw-pill is-live' : 'lsw-pill is-amber';
-    if (ctrl.lean_module) {
-      ctrlLeanBtn.dataset.leanMod = ctrl.lean_module;
-      ctrlLeanBtn.textContent = `${String(ctrl.lean_module).split('.').pop()}.lean`;
-    }
     ctrlStatusPill.textContent = ctrlBroken ? 'CTRL · NAIVE IBP (EXPLODED)' : `CTRL · ${ctrl.status || MISSING}`;
     ctrlStatusPill.className = ctrlBroken ? 'lsw-pill is-rose' : (kAuth === 1 ? 'lsw-pill is-live' : 'lsw-pill is-cyan');
     ctrlBtpBar.className = ctrlBroken ? 'lsw-btp-bar is-broken' : 'lsw-btp-bar is-hardened';
@@ -2069,7 +2031,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     drawNssAndModelRace(slice);
     drawEllipsoidExplorer(slice);
     drawDimuonSpectrum(slice);
-    drawClsAndLee(slice);
+    drawClsLimits(slice);
     drawCtrlBab(slice);
     drawCtrlCegis(slice);
     drawMdlPareto(slice);
@@ -2169,8 +2131,6 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         c3a.events_scanned = packetNum(f.events) ?? c3a.events_scanned;
         c3a.dimuon_pairs = packetNum(f.pairs) ?? c3a.dimuon_pairs;
         c3a.xrdcp_mb_s = packetNum(f.mb_s) ?? c3a.xrdcp_mb_s;
-      } else if (pkt.kind === 'c3a_mc' && has(packetNum(f.trials))) {
-        state.doc.c3a.mc_trials_done = packetNum(f.trials);
       }
       renderAll();
     }

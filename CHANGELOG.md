@@ -8,11 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- **Observatory Staging for Unified `physproof-forge` (`public/data/forge-status.json`, `fixtures/engine.bin`, `fixtures/engine-nodes-4.bin`, `public/data/lab-sweep.json`, `public/docs_data.js`, `chronicle/milestones.json`):**
-  - Regenerated `public/data/forge-status.json` from verified `physproof-forge` (`1,093` tests across `110` files, `331/331` guard mutants killed across `64` modules, `kernel_authority = 0`).
-  - Staged Epoch-4 split `PPLE v1` (`fixtures/engine.bin` `47` episodes / `34` cells + `fixtures/engine-nodes-4.bin` `22` nodes, both passing `edge.wasm::validate_pple == 0`), binding `9` verified Class A closures (Wave 3 `338/338` full-leaf forward-invariant control + Wave 2 `5/5` triple-kernel falsifier disproofs + Bench W3 promoted `frontier_ym_plaquette_chebyshev_nat`) and `7` Class C empirical re-measurement receipts (`nanoda_ok` cleared).
-  - Updated `public/data/lab-sweep.json` from the 2026-12-28 re-measurement and Wave 3 `338/338` control payloads with zero withdrawn circular claims, separate expected/observed `C3a` `CL_s` limits (`57/57` CMS files, `40.5M` dimuons, `500k` MC), de-circularized `C2` `GW250114` sweeps (honestly disclosing negative `18M`/`20M` `rd220_221` lower 90% edges), symmetric `C4` FP64 `Union3+DESI` scan with live 4-chain NUTS split R-hat, and honest disclosures for `Metal-SMT` (`80/81` Yosys timeout on `mac61_drop_k2_pad`, killed by TB) and `18D SBI` (`affine_ensemble_5x` ID-FPR `0.0667 > 0.05` failure).
-  - Indexed the 4 new scrubbed `physproof-forge/docs/research/` receipts in `public/docs_data.js` (`154 -> 158` indexed documents) and added the corresponding plain-language journal milestone in `chronicle/milestones.json`.
+- **Results of `physproof-forge` of 2026-12-28 (`fixtures/engine.bin`, `fixtures/engine-nodes-4.bin`, `public/data/forge-status.json`, `public/data/lab-sweep.json`, `public/docs_data.js`, `chronicle/milestones.json`):**
+  - **Control:** a new experiment with a smaller safe set. Lean's kernel confirms that the checker accepts all `338` regions. That the checker is right is not proved. Idealized models only.
+  - **Collider data:** all `57` CMS files. `17` of `55` masses are excluded at `g = 0.196` (`300` to `902` and `1180` to `1272` GeV), without a significant excess. `#lab/sweep` now draws the observed and the expected limit.
+  - **GW250114:** the intervals leave out the uncertainty of the initial area, and the page says so. **Dark energy:** the preference disappears if the supernova brightness shifts by about `0.044` magnitudes.
+  - **Hardware faults:** simulation finds `77` of `81`, the equivalence tool flags `80`, together `81`. One check timed out, so no certificate was issued. **Flavour physics:** one of two methods passes, the report as a whole does not.
+  - **Five known counterexamples** now have kernel-checked proofs. **AI benchmark:** `16` of `20` tasks after three rounds (`6`, `12`, `16`), and no gain on unseen tasks.
+  - The status file counts `1,093` tests in `110` files and `331` of `331` planted weakenings caught.
+- **Two Status Numbers Counted More Strictly (`public/engine_ui.js`):** "covered" went from `37` to `0` (`134` to `149` findings), because a finding now counts only if the check really rejects the stored code. The bridge went from `4` to `2`, because only whole keywords match now. Nothing got worse; the old numbers were too kind.
+- **Document List:** the four new reports are listed (`154` to `158`).
+
+### Removed
+- **The Chance for a False Signal in the Collider Scan (`public/lab_sweep.js`, `public/data/lab-sweep.json`):** the curve, the bound and the number of simulated trials are gone. The simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed.
+
+### Fixed
+- **Hover Texts of `#lab/sweep` (`crates/physproof-tips/src/catalog.rs`):** they still said that the run read `8` of `57` files and that Lean checked `21` of `249` regions.
+- **Control Panel of `#lab/sweep` (`public/lab_sweep.js`):** the preset start point lay outside the checked safe set. It now lies inside, and a run that starts outside is marked as simulation only. The source button opens the file that holds the proof, and the browser check is named as what it is, the earlier proof with `21` regions.
 
 ## [0.19.117] - 2026-12-28
 

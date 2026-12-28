@@ -3,10 +3,10 @@
   "revision": 420,
   "run_id": "wave3-20261228-remeasured-live",
   "status": "COMPLETE",
-  "title": "Live Empirical GPU Observatory — 2026-12-28 Re-Measurement & Wave 3 338/338 Forward-Invariant Control",
-  "subtitle": "Honest 2026-12-28 FP64 & GPU re-measurement (C3a 57/57 CERN CMS, de-circularized C2 GW250114, symmetric C4 Union3+DESI, Metal-SMT 80/81 Yosys, 18D BOED+SBI) alongside 338/338 5-checker pure-CIC_0 model-only neural control.",
+  "title": "GPU sweep: measurements repeated on 2026-12-28, and 338 control regions checked in Lean",
+  "subtitle": "Collider data (57 of 57 CMS files), the black hole signal GW250114, dark energy (Union3 + DESI), hardware faults, flavour physics, and a neural controller with a smaller safe set.",
   "updated_at_utc": "2026-12-28T09:00:00Z",
-  "epistemic_notice": "Off-kernel empirical computations (C2, C3a, C4, MDL-596, Metal-SMT, 18D BOED/SBI) are Class C (kernel_authority = 0). Only Instrument 4's 338/338 discrete-time Q4.11 CROWN-BaB model-only control leaves carry independent pure-CIC_0 proofs across Lean v4.37.0, nanoda_lib, noetheron.wasm, con-ron, and con-leche (0 axioms, 0 sorry). All 2026-12-26 withdrawn circular claims remain absent.",
+  "epistemic_notice": "The measurements (C2, C3a, C4, MDL-596, hardware faults, flavour physics) were computed outside the proof kernel (class C, kernel_authority = 0). Only instrument 4 is checked in Lean: the kernel confirms that the checker accepts all 338 regions, for idealized models and a smaller safe set than on 2026-12-21. That the checker is right is not proved. The circular claims withdrawn on 2026-12-26 remain absent.",
   "budget": {
     "cu_cap_total": 80,
     "hours_cap": 6,
@@ -29,7 +29,7 @@
       "gpu_watts": 31.9,
       "stage": "COMPLETED: 30/30 Looped UTs + 500,000 null-calibration trials",
       "fallback_reason": "u1_g4_timeout; u1_l4_timeout",
-      "note": "0.00 CU spent on U1 during 2026-12-28 re-measurement (U1 returned H100/A100 503 & CPU sibling cap); retained 2026-12-21 MDL-596 completed run."
+      "note": "The repetition of 2026-12-28 used no units on U1, because no machine was free. Shown is the MDL-596 run of 2026-12-21."
     },
     "u2": {
       "slot": "U2",
@@ -44,7 +44,7 @@
       "sku": "T4 + CPU High-RAM FP64",
       "cu_spent": 2.1272,
       "elapsed_s": 10515,
-      "stage": "COMPLETED: 57/57 CMS (40.5M dimuons, 500k MC) + C2/C4 FP64 + Metal-SMT + 18D BOED/SBI",
+      "stage": "COMPLETED: 57/57 CMS files (40.5M dimuons) + C2/C4 in FP64 + hardware faults + flavour physics",
       "fallback_reason": "u2_l4_503; u2_h100_503; u2_a100_503",
       "teardown_verified": true
     },
@@ -52,7 +52,7 @@
       "pool": "U3",
       "sku": "Tesla T4 + Lean v4.37.0 High-RAM",
       "status": "COMPLETE",
-      "lane": "Instrument 4 · 12D/16D/20D Q4.11 338/338 Fwd-Inv CROWN-BaB -> 5-Checker CIC_0",
+      "lane": "Instrument 4 · 12D/16D/20D Q4.11 CROWN-BaB, 338 regions -> Lean v4.37.0",
       "cu_used": 0.1414,
       "elapsed_s": 612,
       "progress_pct": 100,
@@ -65,41 +65,41 @@
       "id": "w3-ctrl-20261228-15of15-fwdinv",
       "ts_utc": "2026-12-28T06:00:00Z",
       "lane": "CTRL",
-      "name": "wave3_15of15_preregistered_and_m5_tube_escape",
+      "name": "wave3_15of15_and_m5_tube_escape",
       "verdict": "KILLED",
-      "detail": "15/15 tamper mutants killed at pre-registered margins across 12D/16D/20D (incl. m5_tube_escape accepted by legacy CLF/CBF-only check and rejected by upgraded transverse-tube check); 338/338 leaves checked across 43 shards by 5 independent checkers (0 axioms)."
+      "detail": "15 of 15 planted faults were caught, at margins fixed before the run. One of them, m5_tube_escape, passes the old check and fails only the new one. The checker accepts 338 of 338 regions; that the checker is right is not proved."
     },
     {
       "id": "c2-20261228-4of4-neg-controls",
       "ts_utc": "2026-12-28T04:00:00Z",
       "lane": "C2",
-      "name": "gw250114_disjoint_malmquist_4of4_controls",
+      "name": "gw250114_4of4_controls",
       "verdict": "KILLED",
-      "detail": "4/4 live C2 controls PASS: full_imr_mode_rejected, full_imr_overlap_rejected, malmquist_blind_region_rejected, planted_delta_a_negative_rejected; zero circular GR remnant fits (18M/20M rd220_221 low-SNR lo90<0 disclosed)."
+      "detail": "4 of 4 planted faults were refused: the full signal as ringdown, overlapping data, the blind region of the detection weights, and a shrinking area. The initial area is one fixed number without its uncertainty."
     },
     {
       "id": "c4-20261228-desi-z233-transpose",
       "ts_utc": "2026-12-28T03:00:00Z",
       "lane": "C4",
-      "name": "desi_dr2_z233_transpose_and_symmetric_dmzp",
+      "name": "desi_dr2_z233_transpose",
       "verdict": "KILLED",
-      "detail": "Live DESI DR2 z=2.330 (DM, DH) transpose tripped the FRW guard fail-closed; symmetric 17-pt dM_zp scan shifted both w0wa and LCDM; live 4-chain FP64 NUTS split R-hat 0.9996-1.0012 (0 divergences)."
+      "detail": "Swapping the two DESI values at z = 2.330 was caught. The brightness scan shifts both models alike. Four chains, split R-hat 0.9996 to 1.0012, no divergences."
     },
     {
       "id": "metal-smt-20261228-6of6-forged-lrat",
       "ts_utc": "2026-12-28T02:30:00Z",
       "lane": "SOC",
-      "name": "metal_smt_forged_lrat_6of6_and_honest_80of81_yosys",
+      "name": "metal_smt_forged_lrat_6of6_and_81_rtl_faults",
       "verdict": "KILLED",
-      "detail": "1,000,000/1,000,000 metal-smt queries (0 errors, 537,573 binary LRAT checked) + 6/6 forged-LRAT killed. Honest 81-mutant RTL: 77/81 TB, 80/81 Yosys (1/81 mac61_drop_k2_pad 45.05s timeout killed by TB Test 4a; 81/81 union; strict 81/81 Yosys receipt gate preserved)."
+      "detail": "1,000,000 solver queries without an error, 537,573 of them with a checked proof; 6 of 6 forged proofs were refused. Of 81 planted hardware faults, simulation finds 77 and the equivalence tool flags 80, together 81. One check ran out of time (mac61_drop_k2_pad), so no certificate was issued."
     },
     {
       "id": "boed-20261228-4of4-faults-and-sbi-idfpr",
       "ts_utc": "2026-12-28T05:00:00Z",
       "lane": "W2P2",
-      "name": "18d_boed_4of4_faults_and_sbi_honest_idfpr_gate",
+      "name": "18d_boed_4of4_faults_and_sbi",
       "verdict": "KILLED",
-      "detail": "Live smelli==2.4.3 + CLASS FP64 (max_dchi2_drift=0.0) killed 4/4 planted faults (fp32_cov_collapse 5.65e8x, permuted_18d_cov, zeroed_charm_nuisance, shifted_chain_rhat). Live flavio==2.8.0 SBI: cfm_flow_matching 4/4 PASS (ID-FPR 0.0400), affine_ensemble_5x honestly failed ID-FPR (0.0667>0.05)."
+      "detail": "4 of 4 planted faults were caught. Of two methods for the flavour fit, one passes (cfm_flow_matching, false alarms 0.0400) and one does not (affine_ensemble_5x, 0.0667 against a limit of 0.05), so the report as a whole does not pass."
     },
     {
       "id": "mdl596_eq9_vs_eq10_kraft_canary",
@@ -149,7 +149,7 @@
       "malmquist_blind_region_rejected": true,
       "planted_delta_a_negative_rejected": true
     },
-    "late_low_snr_disclosure": "In the two-tone 220+221 model, late low-SNR start times t0=18M and t0=20M have positive medians (+81,210.67 and +40,280.34 km^2) whose lower 90% credible edges cross negative (-8,806.77 and -38,489.81 km^2), whereas 0M..15M and all 8/8 fundamental 220 sweeps stay strictly positive at 90% CI.",
+    "late_low_snr_disclosure": "With the overtone (220+221), the late start times 18M and 20M have positive medians (+81,210.67 and +40,280.34 km^2), but their lower 90% edges are negative (-8,806.77 and -38,489.81 km^2). The other 14 of 16 stay above zero. All of these intervals leave out the uncertainty of the initial area, so they are too short for a verdict on the area law.",
     "events": [
       {
         "a_init_km2": 237271.4,
@@ -1216,7 +1216,7 @@
   },
   "c3a": {
     "status": "COMPLETED",
-    "phase": "COMPLETED: 57/57 CC0 CERN files (40,488,557 dimuons) + 500,000/500,000 CUDA MC LEE trials",
+    "phase": "COMPLETED: 57/57 CC0 CERN files (40,488,557 dimuons)",
     "files_done": 57,
     "files_total": 57,
     "events_scanned": 94148416,
@@ -1224,12 +1224,6 @@
     "total_tight_dimuon_pairs": 12218734,
     "total_bytes_streamed": 88254727094,
     "xrdcp_mb_s": 32.01,
-    "mc_trials_done": 500000,
-    "mc_trials_target": 500000,
-    "p_global_gv": 1.0,
-    "p_global_gv_56bin": 0.724591,
-    "u_max_obs": 1.5034,
-    "u_max_56bin": 3.908931,
     "u1_lmu_ltau_status": "HOLD (0 valence-quark charges)",
     "spectrum_edges_gev": [
       2.0,
@@ -3104,58 +3098,14 @@
         }
       ]
     },
-    "lee_curve": [
-      {
-        "p_gv": 1.0,
-        "p_mc": 0.93158,
-        "u": 1.0
-      },
-      {
-        "p_gv": 1.0,
-        "p_mc": 0.87244,
-        "u": 1.5
-      },
-      {
-        "p_gv": 1.0,
-        "p_mc": 0.80221,
-        "u": 2.0
-      },
-      {
-        "p_gv": 0.998156,
-        "p_mc": 0.632602,
-        "u": 3.0
-      },
-      {
-        "p_gv": 0.364559,
-        "p_mc": 0.367752,
-        "u": 5.0
-      },
-      {
-        "p_gv": 0.133527,
-        "p_mc": 0.19495,
-        "u": 7.0
-      },
-      {
-        "p_gv": 0.048972,
-        "p_mc": 0.107876,
-        "u": 9.0
-      },
-      {
-        "p_gv": 0.010892,
-        "p_mc": 0.044824,
-        "u": 12.0
-      },
-      {
-        "p_gv": 0.002425,
-        "p_mc": 0.020786,
-        "u": 15.0
-      },
-      {
-        "p_gv": 0.00054,
-        "p_mc": 0.01022,
-        "u": 18.0
-      }
-    ]
+    "largest_local_deviation": {
+      "mass_gev": 1449.14,
+      "u_max": 3.908931,
+      "z_local_sigma": 1.9771,
+      "p_local": 0.02401507063580805
+    },
+    "look_elsewhere": "Left out: the simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed.",
+    "readout": "17 of 55 masses excluded for the tested coupling (g = 0.196): 300 to 902 and 1180 to 1272 GeV. No significant excess. The chance for a false signal anywhere in the scan is left out: the simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed."
   },
   "frames": [
     {
@@ -6349,25 +6299,25 @@
       "summary": "Wave 3 GPU->Lean v4.37.0 loop CLOSED (kernel_authority=1, 0 sorry, 0 axioms, 96s build): exact Python checker 249/249 leaves, Lean's kernel 21 of them, 12/12 tamper mutants killed, exact Q4.11 weights live for Click-to-Drop phase trajectories."
     },
     {
-      "id": "c3a-20261228-57of57-500k-mc",
+      "id": "c3a-20261228-57of57",
       "ts_utc": "2026-12-28T02:15:00Z",
       "lane": "C3a",
       "kind": "c3a_complete",
-      "summary": "2026-12-28 re-measure COMPLETE: 57/57 CC0 CERN CMS files (88.25 GB, 94,148,416 events, 40,488,557 dimuons) + 500,000/500,000 CUDA Poisson MC LEE; separate observed (17/55) and expected Asimov (19/55) CL_s limits; u1_lmu_ltau HOLD."
+      "summary": "Repeated on 2026-12-28: all 57 CC0 CMS files (88.25 GB, 94,148,416 events, 40,488,557 dimuons). 17 of 55 masses excluded at g = 0.196; 19 expected from the background alone. No significant excess. u1_lmu_ltau stays on HOLD."
     },
     {
       "id": "c2-c4-20261228-fp64-remeasure",
       "ts_utc": "2026-12-28T04:15:00Z",
       "lane": "C4",
       "kind": "fp64_remeasure",
-      "summary": "2026-12-28 strict-FP64 re-measure COMPLETE: C4 symmetric 17-pt dM_zp scan (dM_zp*=-0.07858 mag, live 4-chain NUTS split R-hat 0.9996-1.0012, DESI z=2.330 transpose PASS) + C2 16 live GW250114 sweeps (rd220_221 18M/20M lo90<0 disclosed, 0 circular GR fits)."
+      "summary": "Repeated on 2026-12-28 in FP64. Dark energy: the preference disappears if the supernova brightness shifts by about 0.044 magnitudes. GW250114: 16 start times, without the uncertainty of the initial area; at 18M and 20M with the overtone the lower edge is below zero."
     },
     {
       "id": "w3-ctrl-20261228-338of338-fwdinv",
       "ts_utc": "2026-12-28T06:00:00Z",
       "lane": "u3_ctrl",
       "kind": "KERNEL_VERIFIED",
-      "summary": "2026-12-28 Wave 3 full-leaf forward-invariant replay CLOSED (kernel_authority=1, 0 sorry, 0 axioms): 338/338 leaves across 12D/16D/20D in 43 shards + 3 rollups checked by Lean v4.37.0, nanoda_lib, noetheron.wasm, con-ron, and con-leche at pre-registered margins; 15/15 mutants killed incl. m5_tube_escape."
+      "summary": "A new experiment with a smaller safe set: Lean's kernel confirms that the checker accepts all 338 regions (12D, 16D, 20D; no axioms). That the checker is right is not proved. Idealized models only. 15 of 15 planted faults caught."
     }
   ],
   "mdl": {
@@ -8359,9 +8309,9 @@
     "leaves_total": 338,
     "mutants_killed": 15,
     "mutants_total": 15,
-    "phase": "Pre-registered forward-invariant CROWN: 12D Quad (110 leaves, 100.0%) · 16D MagLev (114 leaves, 100.0%) · 20D Orbital (114 leaves, 100.0%) · 15/15 mutants killed (incl. mutant_tube_escape) · 3-kernel pure-CIC_0 replay: 338 of 338 leaves",
+    "phase": "CROWN with margins fixed before the run: 12D Quad (110 leaves, 100.0%) · 16D MagLev (114 leaves, 100.0%) · 20D Orbital (114 leaves, 100.0%) · 15/15 mutants killed (incl. mutant_tube_escape) · checker accepts in Lean's kernel: 338 of 338 leaves",
     "preregistered_margins_locked": true,
-    "readout": "Exact integer Q4.11 Back-Substituting CROWN passes 338 of 338 leaves across 12D/16D/20D at pre-registered margins. Sharded pure-CIC_0 Lean v4.37.0, nanoda_lib, and noetheron.wasm check 338 of them. Every safe/ball leaf checks discrete-time CLF/CBF contraction, phase-slice containment, and per-DOF transverse-tube forward invariance at pre-registered margins. At the same pre-registered margins, naive IBP passes 0.0%/0.0%/0.0% of safe leaves (0.0%/0.0%/2.86% on CLF/CBF-only).",
+    "readout": "Exact integer Q4.11 Back-Substituting CROWN passes 338 of 338 leaves across 12D/16D/20D at margins fixed before the run, with a smaller safe set than on 2026-12-21. The kernels of Lean v4.37.0 and nanoda_lib confirm that the checker accepts 338 of them; an unsafe leaf only has to lie outside the safe set. On every safe/ball leaf the checker tests discrete-time CLF/CBF contraction, phase-slice containment and the transverse tube at margins fixed before the run. That the checker is right is not proved. At the same margins, naive IBP passes 0.0%/0.0%/0.0% of safe leaves (0.0%/0.0%/2.86% on CLF/CBF-only).",
     "status": "KERNEL_VERIFIED",
     "systems": {
       "maglev3d16d": {
@@ -14704,7 +14654,7 @@
     }
   },
   "empirical_remeasurement_20261228": {
-    "receipt_sha256": "66631127155077e54d6e1872194bc30a6290bed0749709695c1ebaa2057326c1",
+    "receipt_sha256": "104c057ea506cf2117768ce95abc8a3832f7413f736f8f958ac5fe4f5cd560c6",
     "trust_tier": "class_c_empirical_unverified_by_kernel",
     "kernel_authority": 0,
     "metal_smt_81_mutants": {
@@ -14713,17 +14663,19 @@
       "forged_lrat_killed": "6/6",
       "rtl_tb_killed": 77,
       "rtl_total": 81,
-      "yosys_non_equiv": 80,
       "yosys_timeout_mutant": "mac61_drop_k2_pad (45.05s timeout, killed by TB Test 4a in 123.7 ms)",
       "union_killed": 81,
-      "fail_closed_receipt_status": "REFUSED_HONESTLY_YOSYS_80_OF_81"
+      "fail_closed_receipt_status": "REFUSED_YOSYS_80_OF_81",
+      "yosys_flagged": 80,
+      "certificate_issued": false
     },
     "w2p2_18d_boed": {
       "fp64_boed_valid": true,
       "smelli_version": "2.4.3",
       "max_dchi2_drift_quarks": 0.0,
       "planted_faults_killed": "4/4",
-      "prospective_oed_sha256": "d6a5636759f6a5882fe99b94927c606641f4770c86a1a23685b83d5ce1faecbb"
+      "prospective_oed_sha256": "d6a5636759f6a5882fe99b94927c606641f4770c86a1a23685b83d5ce1faecbb",
+      "max_dchi2_drift_note": "A test drift of 0.0 only says that the same program gave the same numbers twice."
     },
     "w2p2_18d_sbi": {
       "flavio_version": "2.8.0",
@@ -14738,7 +14690,8 @@
         "max_abs_ecp_error": 0.03,
         "id_fpr": 0.06667,
         "gate_limit": 0.05
-      }
+      },
+      "report_verdict": "NOT_PASSED: one of two methods passes"
     },
     "strict_ood_forgesim": {
       "evolve_baseline": "2/12",
@@ -14752,10 +14705,16 @@
     "physproof_bench_w3": {
       "solved": "16/20",
       "sealed_heldout_solved": "9/10",
-      "cic0_dual_kernel_verified": "8/8",
       "live_false_green_catch_3axis": "8/8",
       "live_false_green_catch_stock_rc0": "1/8",
-      "planted_traps_killed": "10/10"
+      "planted_traps_killed": "10/10",
+      "solved_by_round": [
+        6,
+        12,
+        16
+      ],
+      "note": "16 of 20 after three rounds.",
+      "two_kernels_agree": "8/8"
     }
   }
 }

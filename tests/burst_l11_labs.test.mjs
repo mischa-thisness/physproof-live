@@ -185,7 +185,7 @@ test('sweep: the broken control mode keeps its explanation although a drop is on
 });
 
 test('sweep: past room events are no live packets and show once, also after a reconnect', async () => {
-  const event = (seq, trials) => ({ seq, ts: 1766304000000 + seq * 1000, text: `[SWEEP|c3a_mc] lane=C3a|trials=${trials}|summary=packet ${seq}` });
+  const event = (seq, pairs) => ({ seq, ts: 1766304000000 + seq * 1000, text: `[SWEEP|c3a_file] lane=C3a|files_done=57|pairs=${pairs}|summary=packet ${seq}` });
   const past = [event(1, 111), event(2, 222), event(3, 333)];
   await mountSweep((url) => (url.includes('log=live') ? JSON.stringify({ events: past.slice(1) }) : undefined), async (root, panel) => {
     const rows = () => [...root.walk()].filter((el) => /^packet \d+$/.test(el.own)).map((el) => el.own);
@@ -193,10 +193,10 @@ test('sweep: past room events are no live packets and show once, also after a re
     FakeSocket.all[0].send(hello);
     assert.deepEqual(rows(), ['packet 3', 'packet 2', 'packet 1']);
     assert.ok(having(root, '402 FRAMES · 0 LIVE WS'));
-    assert.ok(byText(root, '500,000 / 500,000'), 'an old packet must not replace the final figure');
+    assert.ok(byText(root, '40,488,557'), 'an old packet must not replace the final figure');
 
     FakeSocket.all[0].send({ type: 'batch', events: [event(4, 444)] });
-    assert.ok(having(root, '402 FRAMES · 1 LIVE WS') && byText(root, '444 / 500,000'));
+    assert.ok(having(root, '402 FRAMES · 1 LIVE WS') && byText(root, '444'));
 
     panel.setPaused(true);
     panel.setPaused(false);

@@ -26,22 +26,22 @@
   "milestones": [
     {
       "id": "forge-wave3-full-leaf-and-remeasurements",
-      "short_label": "Forge W3 & re-measure",
-      "date_utc": "2026-12-28T09:15:00Z",
-      "title": "Full-leaf control proofs, five disproofs, and honest re-measurements",
-      "summary": "The off-kernel discovery workbench completed five verification and re-measurement tracks while keeping kernel_authority = 0 (331 of 331 guard mutants killed across 64 modules; 1,093 tests across 110 files). First, Wave 3 neural control closes both the 2026-12-26 (21 of 249 subset) and 2026-12-27 (post-hoc margin and transverse-tube) audits: all 338 of 338 leaves across idealized discrete-time 12D quadrotor, 16D MagLev, and 20D orbital models pass pre-registered margins and per-DOF ellipsoidal transverse-tube forward invariance across 43 zero-axiom shards checked by Lean v4.37.0, nanoda_lib, noetheron.wasm, con-ron, and con-leche, killing 15 of 15 tamper mutants. Idealized discrete-time models only; no claim about continuous-time trajectories or physical hardware. Second, ForgeFalsifier Wave 2 discovered and rationally snapped 5 zero-shortcut pure-CIC_0 conjecture disproofs across KCBS contextuality, 2-qubit magic sub-multiplicativity, degree-6 PSD matrix words, 3D BCC QCA quadratic LIV, and tightened d >= 16 I3322, checked by nanoda_lib and stock Lean v4.37.0 with 7 of 7 tamper mutants killed. Third, sealing held-out rule leakage in strict OOD ForgeSIM gives 0 blind transfer gain (1 of 12 held-out before and after, -91.2% probes), while PhysProof-Bench Wave 3 solves 16 of 20 targets (9 of 10 held-out, 4 zero-axiom failures left unretried), catches 8 of 8 blinded flawed-proof probes vs 1 of 8 for stock Lean rc=0, and exercises promoted 3-kernel verification plus offline P8 saturation. Fourth, five withdrawn 2026-12-26 Class C runs were re-measured honestly: 57 of 57 CC0 CERN CMS files (40,488,557 dimuons, 500k MC LEE, separate observed and expected CL_s, U(1)_(L_mu-L_tau) HOLD); 1,000,000 metal-smt queries and 81 RTL mutants (77 of 81 TB, 80 of 81 Yosys with 1 timeout on mac61_drop_k2_pad killed by TB Test 4a, 81 of 81 union, strict receipt refusal preserved); de-circularized GW250114 sweeps (rd220_221 late 18M/20M lower 90% edges honestly cross negative at -8,807 and -38,490 km^2); symmetric FP64 Union3+DESI cosmology with live 4-chain NUTS split R-hat (0.9996-1.0012); and live smelli 2.4.3 + CLASS 18D BOED (0.0 drift, 4 of 4 faults killed) plus live flavio 2.8.0 18D SBI where cfm_flow_matching passes 4 of 4 gates while affine_ensemble_5x honestly fails the 0.05 ID-FPR gate at 0.0667. No PhysProof Lean library module or browser proof count changed here.",
+      "short_label": "Control & new measurements",
+      "date_utc": "2026-12-28T16:30:00Z",
+      "title": "338 control regions checked in Lean, and five measurements repeated",
+      "summary": "In a new experiment with a smaller safe set, Lean's kernel confirms that a checker accepts all 338 regions of three neural controllers. That the checker is right is not proved, and the models are idealized. We also repeated five measurements. Collider data exclude 17 of 55 masses for the tested coupling, without a significant excess. For the black hole signal GW250114 the uncertainty of the initial area is missing. The preference for changing dark energy disappears if the supernova brightness shifts by about 0.044 magnitudes. All 81 planted hardware faults were found, but one check timed out, so no certificate was issued. In flavour physics one of two methods passes, the report as a whole does not. New as well: kernel-checked proofs of five known counterexamples, and an AI that solves 16 of 20 tasks after three rounds.",
       "commits": {
         "physproof": "1a449326c2cd70925cd3091b02aa30c4535164eb",
-        "physproof_system": "69d519a01511be8e24aa74d1f72faf1e3a9c982b",
-        "physproof_live": "a6011a23bd5dc28bf073e7834a40c0c0a5490cb8"
+        "physproof_system": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
+        "physproof_live": "c1006135ffe7405f6eb0b31cdb2f502ad36a1864"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.110",
+      "worker_rev": "0.19.118",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "No PhysProof library Lean file changed. In physproof-forge, 43/43 Wave 3 control shards + 3 complete rollups passed Lean v4.37.0, nanoda_lib, noetheron.wasm, con-ron, and con-leche (0 axioms); 5/5 Wave 2 falsifier disproofs passed nanoda_lib and Lean v4.37.0 (0 axioms, 0 Nat shortcuts); 16/16 compiling Bench Wave 3 proofs passed independent blind 3-mode /lean-audit. Class C empirical re-measurements keep kernel_authority = 0 and preserve all fail-closed refusals.",
+        "lean_audit": "No file of the PhysProof library changed. In physproof-forge, Lean v4.37.0 compiles the 43 control files and the five counterexamples without axioms, and 16 of the 20 benchmark proofs. That the control checker is right is not proved. The measurements have no Lean proof.",
         "escape_hatches": 0,
-        "print_axioms": "Wave 3 control (43 shards + 3 rollups), Wave 2 falsifier (5 disproofs), and Bench Wave 3 CIC_0 (8 closures) all verified with 0 axioms; empirical re-measurements are Class C (no kernel proof)."
+        "print_axioms": "The control files, the five counterexamples and the 8 library-free benchmark proofs use no axioms. The measurements have no Lean proof."
       },
       "metrics": {
         "dual_b3_e3": 2,
@@ -86,38 +86,38 @@
       "links": [
         {
           "kind": "lab",
-          "label": "Updated empirical sweep & 338/338 control panel (#lab/sweep)",
+          "label": "The GPU sweep with the new data (#lab/sweep)",
           "target": "sweep"
         },
         {
           "kind": "article",
-          "label": "Wave 3 338/338 full-leaf forward-invariance receipt",
+          "label": "Report on the 338 control regions",
           "repo": "forge",
           "target": "docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md"
         },
         {
           "kind": "article",
-          "label": "ForgeFalsifier Wave 2 five-disproof receipt",
+          "label": "Report on the five known counterexamples",
           "repo": "forge",
           "target": "docs/research/forge_falsifier_wave2_receipt.md"
         },
         {
           "kind": "article",
-          "label": "PhysProof-Bench Wave 3 & strict OOD ForgeSIM receipt",
+          "label": "Report on the AI benchmark",
           "repo": "forge",
           "target": "docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md"
         },
         {
           "kind": "article",
-          "label": "Empirical & metal-mutant honest re-measurement receipt",
+          "label": "Report on the repeated measurements",
           "repo": "forge",
           "target": "docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md"
         }
       ],
       "feed": {
         "tag": "MEASURED",
-        "title": "Full control checks, five disproofs, and re-run experiments.",
-        "text": "Every region of three idealized control models now passes independent checks, alongside five mathematical disproofs and re-run collider, gravity, chip, and cosmology tests. Failures and model limits are stated openly; none of this certifies real hardware."
+        "title": "338 control regions checked in Lean, five measurements repeated.",
+        "text": "The checker accepts every region of three idealized control models. That the checker is right is not proved. Collider data exclude 17 of 55 masses, with no significant excess. The hardware check got no certificate, and the flavour fit does not pass as a whole."
       }
     },
     {

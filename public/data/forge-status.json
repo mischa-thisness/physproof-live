@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-28T09:23:23Z",
-  "head_sha": "cbed22b3c41ffdb1b9b99478aea5a998e285a09e",
-  "head_sha_short": "cbed22b3c41f",
-  "head_commit_iso": "2026-12-28T01:16:20-08:00",
+  "generated_at_utc": "2026-12-28T16:51:23Z",
+  "head_sha": "224b5747542539b5982004d617ccee309f21ea68",
+  "head_sha_short": "224b57475425",
+  "head_commit_iso": "2026-12-28T08:48:37-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -71,7 +71,7 @@
     "forge_sim_schema": "physproof-forge-sim/v1",
     "system_sim_schema": "physproof-system-sim/v1",
     "source_commits": {
-      "physproof-forge": "cbed22b3c41ffdb1b9b99478aea5a998e285a09e",
+      "physproof-forge": "224b5747542539b5982004d617ccee309f21ea68",
       "physproof-system": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
       "PhysProof": "1a449326c2cd70925cd3091b02aa30c4535164eb"
     },
@@ -404,7 +404,7 @@
     {
       "path": "campaigns/overnight_combo_a_sweep.py",
       "name": "overnight_combo_a_sweep",
-      "loc": 1850,
+      "loc": 1856,
       "summary": "Overnight Combo A Live Empirical GPU Observatory Sweep (U1: C2+C4 FP64, U2: C3a CERN GPU)."
     },
     {
@@ -476,7 +476,7 @@
     {
       "path": "campaigns/wave3_kernel_replay_loop.py",
       "name": "wave3_kernel_replay_loop",
-      "loc": 4422,
+      "loc": 4424,
       "summary": ""
     },
     {
