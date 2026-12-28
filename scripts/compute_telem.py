@@ -215,6 +215,19 @@ def probe_nvidia_gpu() -> dict[str, Any]:
         return {}
 
 
+def linux_family() -> str:
+    """The product line of a Linux computer, if it is one of ours. Never its serial number or its name in the network."""
+    for path in ("/sys/class/dmi/id/product_family", "/proc/device-tree/model"):
+        try:
+            text = Path(path).read_text(encoding="utf-8", errors="ignore").lower()
+        except OSError:
+            continue
+        for word, family in (("legion", "Lenovo Legion"), ("macbook", "MacBook")):
+            if word in text:
+                return family
+    return ""
+
+
 class LocalSystemSampler:
     """Zero-dependency native 500ms sampler for Windows (Win32 ctypes/PDH), macOS, and Linux."""
 
@@ -523,7 +536,9 @@ class LocalSystemSampler:
             host["ram_avail_gb"] = round(avail, 2)
             host["swap_total_gb"] = round(swap, 1)
             host["distro"] = "Linux"
-            host["kernel"] = f"Linux {platform.release()}"
+            host["kernel"] = "Linux " + ".".join(platform.release().split(".")[:2])
+            if family := linux_family():
+                host["runtime_tier"] = f"{family} (Linux)"
 
         # Disk free/total for the workspace drive (no paths exposed!)
         try:
@@ -562,7 +577,8 @@ class LocalSystemSampler:
             host["edge_colo"] = cf["edge_colo"]
         if cf.get("country"):
             host["country"] = cf["country"]
-        host["gcp_region"] = f"Local ({cf['edge_colo']})" if cf.get("edge_colo") else "Local Workstation"
+        if include_edge:
+            host["gcp_region"] = f"Local ({cf['edge_colo']})" if cf.get("edge_colo") else "Local Workstation"
         return host
 
     def sample(self) -> dict[str, Any]:
