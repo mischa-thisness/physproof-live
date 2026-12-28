@@ -25,6 +25,84 @@
   },
   "milestones": [
     {
+      "id": "the-chips-multiplier-works-in-steps",
+      "short_label": "Multiplier in steps",
+      "date_utc": "2026-12-28T23:51:34Z",
+      "title": "The chip’s multiplier now works in five steps, and the layout runs faster",
+      "summary": "A small part of our chip design computes check values, which show whether a message was changed. Its multiplier did everything in one clock cycle, and that one long cycle slowed the whole demo tile down. The new multiplier splits the work into five steps. Lean proves that the result is exactly the same as before, whatever was left in the circuit from earlier work: after the start signal and five more clock cycles the right value is there, as long as the inputs are held still. It also proves that the signals “busy” and “done” never depend on the secret keys or the message, so the number of clock cycles gives nothing away. In the layout that free tools make for a 130-nanometer process, the tile’s highest clock goes from 28.94 to 46.77 MHz. The price is size: 6,329 placed cells instead of 5,692. The tile still misses its target of 50 MHz. The tests of the chip parts grew too. Lean now computes 1,601 test cases with their right answers, and the printed circuit passes all of them in simulation. We also planted 448 single faults in the circuit: the tests found 442 and missed 6. Those six change nothing that can be seen from outside the circuit; that is our reading of it, not a proof. The limits: the proofs are about the description of the circuit in Lean. The program that prints it as Verilog is not proved, and nothing is proved about the layout. The clock is computed by a tool, not measured. The demo tile uses fixed, public keys. No chip was made.",
+      "commits": {
+        "physproof": "d1f660fe4b852bc96d99badf6fcb1edc52094300",
+        "physproof_system": "ad6635ebe1f06d466a03c50cb5264572cc66ac12",
+        "physproof_live": "079476814e879cb35f2d59c8638d1634be5a899c"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.124",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed. In physproof-system, the packages silicon and integration build with Lean v4.37.0. A Gemini session wrote the proofs. A Claude session that had not written them read them and built them again before landing. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The main theorems use only propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2183,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "soc",
+          "label": "The chip page with the newest layout (#soc)",
+          "target": "pp_vault_gate"
+        },
+        {
+          "kind": "article",
+          "label": "Roadmap of the chip, with what is still open",
+          "repo": "system",
+          "target": "docs/ROADMAP.md"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "The chip’s multiplier now works in five steps, and the layout runs faster.",
+        "text": "Lean proves the same result as before, with a timing that never depends on the keys. The computed clock of the demo tile goes from 28.94 to 46.77 MHz, still short of 50. The layout is not proved, and no chip was made."
+      }
+    },
+    {
       "id": "timer-ends-the-first-programs-turn",
       "short_label": "Timer and separation",
       "date_utc": "2026-12-28T22:50:27Z",

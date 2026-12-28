@@ -1,9 +1,9 @@
 {
   "note": "Written by physproof-live/scripts/docs_gate.py. Do not edit.",
-  "measured_on_top_of": "9d978529fbb3446b7f1a917c8e02c45b5af9a715",
+  "measured_on_top_of": "079476814e879cb35f2d59c8638d1634be5a899c",
   "facts": {
     "version": {
-      "value": "0.19.123",
+      "value": "0.19.124",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['version'])\""
     },
     "browser_proofs": {

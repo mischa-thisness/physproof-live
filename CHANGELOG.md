@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.124] - 2026-12-28
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the multiplier in steps in `physproof-system`: what is proved, the new computed clock of the demo tile (46.77 MHz, target 50), 442 of 448 planted faults found, and the limits.
+
+### Changed
+- **Texts about the Layout (`public/glossary_data.js`, `crates/physproof-tips`, `README.md`):** they no longer repeat cell count, size and clock, which change with every layout. `#soc` shows them from the newest run. The texts say that the tile misses its 50 MHz target, that nothing is proved about the layout, and that it has not been made.
+- **Chip Page (`public/soc_ui.js`):** the count of the multiplier's cells works with the names of the old and of the new multiplier.
+
 ## [0.19.123] - 2026-12-28
 
 ### Added

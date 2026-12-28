@@ -838,7 +838,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   const DIE_MOD_NAMES = {
     1: 'pp_vault_gate (Vault CE/WE)',
     2: 'pp_pmp_lock_byte (PMP L=1)',
-    3: 'pp_mac61_unit (Mersenne-61 MAC)',
+    3: 'Mersenne-61 MAC',
     4: 'tt_um_physproof_guard (Wrapper/FF)',
     5: 'OpenROAD CTS / IO Buffer',
     6: 'SKY130 Tap / Decap / Diode',
@@ -1341,7 +1341,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         ppa.textContent = `DEMO TILE, NEVER MADE · ${dieTiming(sky)} · ${shown(sky.ppls_cell_count)} placed cells (${shown(sky.active_logic_cells)} logic · ${shown(sky.sequential_ff_count)} FF · ${shown(bd.cts_and_io)} CTS/IO · ${shown(bd.physical_taps_decaps)} taps/decaps) · ${shown(sky.routed_nets)} nets · setup slack ${shown(sky.setup_wns_ns)} ns · GDS ${(sky.gds_size_bytes ? (sky.gds_size_bytes / 1024).toFixed(1) + ' KB' : '—')} (${(sky.gds_sha256 || '').slice(0, 10)})`;
         const modLine = document.createElement('div');
         modLine.className = 'g-mod-meta';
-        modLine.textContent = `RTL PROVENANCE: pp_vault_gate=${shown(bd.pp_vault_gate)} · pp_pmp_lock_byte=${shown(bd.pp_pmp_lock_byte)} · pp_mac61_unit=${shown(bd.pp_mac61_unit)} · wrapper=${shown(bd.wrapper_logic)} · Scroll to zoom (1×–16×), drag to pan, double-click to reset`;
+        modLine.textContent = `RTL PROVENANCE: pp_vault_gate=${shown(bd.pp_vault_gate)} · pp_pmp_lock_byte=${shown(bd.pp_pmp_lock_byte)} · ${'pp_mac61_seq' in bd ? 'pp_mac61_seq' : 'pp_mac61_unit'}=${shown(bd.pp_mac61_seq ?? bd.pp_mac61_unit)} · wrapper=${shown(bd.wrapper_logic)} · Scroll to zoom (1×–16×), drag to pan, double-click to reset`;
         frag.append(sub, ppa, modLine);
       } else if (dieData) {
         const sub = document.createElement('div');
