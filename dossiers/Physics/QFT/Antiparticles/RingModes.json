@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Filling or emptying one mode of a Fermi field is a bounded operation, and operations on different modes anticommute.",
-    "formal_envelope": "One mode for each whole number. A state assigns an amplitude to every finite set of filled modes. Energy and charge are sums over the filled modes.",
+    "formal_envelope": "One mode for each whole number, negative ones included. A state assigns an amplitude to every finite set of filled modes. Energy and charge are sums over the filled modes.",
     "proof_engine": "Adds or removes one element of a finite set, with a sign that counts the filled modes below it."
   },
   "epistemic_audit": {

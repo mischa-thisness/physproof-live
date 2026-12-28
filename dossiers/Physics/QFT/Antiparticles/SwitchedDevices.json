@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Alice's device starts excited and Bob's device starts in its lower level. Each touches the field for a moment. Without the opposite charge, Bob can find his device excited before light arrives, but only if Alice has used her device.",
-    "paper_vs_kernel_trap": "The theorem doesn't say how likely the early reading is, only that it is above zero. It assumes that no opposite charge exists. If the speed limit holds, the module QuietBeforeLight shows the contrary.",
+    "paper_vs_kernel_trap": "The theorem doesn't say how likely the early reading is, only that it is above zero. It assumes that no opposite charge exists. If operations that light can't connect commute or anticommute, the module QuietBeforeLight shows the contrary.",
     "key_equation_ascii": "0 < P(Bob's device excited at t) for some 0 < t < distance",
     "glossary_anchors": [
       "fock-ccr-car-reeh-schlieder"

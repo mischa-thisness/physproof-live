@@ -84,7 +84,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Alice and Bob stand on opposite sides of a ring. Each device acts only where it stands, and at the start Alice's excited device changes nothing in Bob's. There are no antiparticles. Before light can come around, Bob can already find his device excited, but only if Alice has used hers.",
+    "physical_picture": "Alice and Bob stand on opposite sides of a ring. At the start their devices are independent: Alice's excited device changes nothing in Bob's. There are no antiparticles. Before light can come around, Bob can already find his device excited, but only if Alice has used hers.",
     "paper_vs_kernel_trap": "Independence at one moment is not the speed limit, which asks for it at all times until light can arrive. The theorem doesn't say how likely the early reading is, only that it is above zero for weak pulses.",
     "key_equation_ascii": "at t = 0: B A* = - A* B;  P(Bob's device excited at t) > 0 for some 0 < t < distance",
     "glossary_anchors": [
