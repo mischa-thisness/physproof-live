@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Predicted helium film jump per kelvin: 3.491 x 10^-9 g/cm^2. Stored 1978 value: 3.50(46), unconfirmed.",
+    "plain_thesis": "Predicted helium film jump per kelvin: 3.491 x 10^-9 g/cm^2. Measured in 1978: 3.50, within 13 percent.",
     "formal_envelope": "Two wrong predictions must fail.",
     "proof_engine": "Bounds pi between two decimals."
   },
@@ -24,11 +24,12 @@
       "PhysProof.bkt_wrong_stiffness_double_refuted",
       "PhysProof.bkt_wrong_stiffness_half_refuted"
     ],
-    "audit_notes": "Tests one number. The 1978 papers could not be opened, so it is not confirmed that they print 3.50(46). The theorem's name says E3; this page stays at E0 until the value is confirmed."
+    "audit_notes": "Tests one number. The paper (J. Phys. Colloques 39, page C6-340) prints 3.50 x 10^-9 g/cm2K = 13 %; the equals sign is read as plus or minus. The theorem's name says E3; that grade stands on the page BKTUniversalJump."
   },
   "literature": {
     "bib_keys": [
       "BishopReppy1978",
+      "BishopReppy1978LT15",
       "NelsonKosterlitz1977",
       "PhysProof2026"
     ],
@@ -39,8 +40,8 @@
         "role": "Prediction"
       },
       "direct_formalized_source": {
-        "bib_key": "BishopReppy1978",
-        "ref": "PRL 40, 1727; LT15, C6-339",
+        "bib_key": "BishopReppy1978LT15",
+        "ref": "J. Phys. Colloques 39, C6-340",
         "role": "Measurement"
       },
       "modern_refinements": []
