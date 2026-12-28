@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.RingWorlds",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "On a ring with antiparticles, a sender that starts excited changes nothing in a two-level receiver until light can arrive. If the antiparticle part is struck out, two such devices send a signal that beats light.",
+    "formal_envelope": "Free Fermi particles that run one way around a ring at the speed of light. Instant pulses, the field in the vacuum; for the early signal, weak pulses and a receiver that starts in its lower level.",
+    "proof_engine": "Applies the two theorems on switched devices to both fields."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Antiparticles.RingWorlds.withoutAntiparticles_no_opposite"
+    ],
+    "audit_notes": "Standard axioms only. Without antiparticles the devices keep only the modes of positive frequency, and every mode counts as charge plus one."
+  },
+  "literature": {
+    "bib_keys": [
+      "BuchholzYngvason1994",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BuchholzYngvason1994",
+        "ref": "Phys. Rev. Lett. 73, 613 (1994)",
+        "role": "A change in the reading waits for light"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BuchholzYngvason1994",
+        "ref": "Phys. Rev. Lett. 73, 613 (1994)",
+        "role": "A change in the reading waits for light"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper argues for relativistic field theories in general. Here one field is small enough to check both sides completely.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A toy model on a ring.",
+      "where_idealization_breaks": [
+        "Mass, more dimensions and interaction."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two rings carry the same waves. On the first the devices act with their antiparticle part, and Bob's device ignores Alice until light can arrive. On the second this part is missing, and Bob's device can react early.",
+    "paper_vs_kernel_trap": "The devices on the second ring are not the same operators as on the first: a part of them is struck out, and the rest already reaches around the ring at time zero. The module SharpRing answers this with devices that are independent at the start.",
+    "key_equation_ascii": "with antiparticles: no early change;  without: P(Bob) > 0 at some t < distance",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Antiparticle part of the devices",
+      "formal_binder": "mode k := if 0 ≤ k then lower k else raise k",
+      "what_breaks_if_dropped": "If it is struck out, the speed limit fails and two devices beat light.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.RingWorlds.ring_without_antiparticles",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.RingWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.RingWorlds.ring_devices_without_antiparticles_beat_light",
+    "informal_claim": "On a ring without antiparticles, two two-level devices that are switched on weakly for a moment send a signal that beats light.",
+    "key_tactic_idioms": [
+      "Filter.Eventually",
+      "HasSum"
+    ],
+    "anti_goodhart_lesson": "Test a general theorem on one example that meets all its premises.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for a field with mass on a line."
+}

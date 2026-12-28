@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.SharpRing",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "On a ring without antiparticles, the operations of devices at separate places anticommute exactly at time zero. Two such devices, with two levels each, still send a signal that beats light.",
+    "formal_envelope": "Free Fermi particles of charge plus one on a ring, no energy below zero. Instant weak pulses; the field starts in the vacuum, the sender in its upper level, the receiver in its lower one.",
+    "proof_engine": "Separate supports make the overlap at time zero vanish. Half a turn later the influence is not zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Antiparticles.SharpRing.no_opposite"
+    ],
+    "audit_notes": "Standard axioms only. The place of a device is the support of its function. `ring_with_sharp_places` shows that the operations anticommute at time zero, `devices_unlinked_at_start` that an excited sender then changes nothing in the receiver. This answers two objections: that the devices overlap from the start, and that an amplitude is not yet a reading of a device."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hegerfeldt1998",
+      "BuchholzYngvason1994",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "A response comes at once or never"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "Sharp places and a lowest energy lead to spreading at once"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "BuchholzYngvason1994",
+          "ref": "Phys. Rev. Lett. 73, 613 (1994)",
+          "role": "Defines a signal as a change in the reading"
+        }
+      ]
+    },
+    "hypothesis_delta": "Hegerfeldt treats a particle in a box. Here two devices with two levels act on a field, and their independence at time zero is a theorem.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A toy model on a ring.",
+      "where_idealization_breaks": [
+        "Mass, more dimensions and interaction."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Alice and Bob stand on opposite sides of a ring. Each device acts only where it stands, and at the start Alice's excited device changes nothing in Bob's. There are no antiparticles. Before light can come around, Bob can already find his device excited, but only if Alice has used hers.",
+    "paper_vs_kernel_trap": "Independence at one moment is not the speed limit, which asks for it at all times until light can arrive. The theorem doesn't say how likely the early reading is, only that it is above zero for weak pulses.",
+    "key_equation_ascii": "at t = 0: B A* = - A* B;  P(Bob's device excited at t) > 0 for some 0 < t < distance",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Devices without an antiparticle part",
+      "formal_binder": "mode := lower",
+      "what_breaks_if_dropped": "With the antiparticle part, an excited sender changes nothing in a receiver on the ring until light can arrive.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.RingWorlds.ring_devices_with_antiparticles_wait_for_light",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.RingWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.SharpRing.sharp_devices_without_antiparticles_beat_light",
+    "informal_claim": "On a ring without antiparticles, two two-level devices in separate places, switched on weakly for a moment, send a signal that beats light.",
+    "key_tactic_idioms": [
+      "HasSum",
+      "integral_eq_zero_of_ae"
+    ],
+    "anti_goodhart_lesson": "Look for one example that answers all objections at once.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute how likely the early reading is at each moment before light arrives."
+}
