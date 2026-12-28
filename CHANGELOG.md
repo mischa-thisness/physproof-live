@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Five Lab Pages (`#lab/cone`, `#lab/ym`, `#lab/foam`, `#lab/noise`, `#lab/posets`):** the pictures are fitted to a new size one frame after the browser reports it. Before, they changed their own size during the report, and the browser logged "ResizeObserver loop completed with undelivered notifications". `tests/watched_sizes.test.mjs` checks this for every lab, and `tests/lab_cards.test.mjs` no longer ignores the message.
+- **Running Build in `#telemetry` (`public/live_ui.js`):** the page could stay on an ended build while another one was running, if it heard of the ended one before it asked for figures. It now asks for the newest build, unless the reader chose one or the one on the page is still running.
+- **Dossiers on Narrow Screens (`public/lean_viewer.js`):** OPEN #OS, OPEN #SOC and GRAPH in a dossier in front of the source view now leave the source view, which covered the opened page.
+- **Helium Film Measurement of 1978 (`BKTBishopReppyTest`, `BKTUniversalJump`):** the page now says that the stored value, 3.50 with an error of 13 percent, is printed in the paper, and names that paper. The evidence grades are unchanged.
+
 ## [0.19.117] - 2026-12-28
 
 ### Added

@@ -676,7 +676,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     refresh();
   });
 
-  const watcher = new ResizeObserver(() => {
+  function fitFigure() {
     const [width, tall] = [figure.clientWidth, figure.clientHeight];
     if (!width) return;
     if (width !== size.width || tall !== size.height) {
@@ -684,6 +684,12 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       drawFrame();
     }
     refresh();
+  }
+  // In the next frame: a new size inside the callback is reported as an error.
+  let fitting = 0;
+  const watcher = new ResizeObserver(() => {
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(fitFigure);
   });
   for (const node of [figure, histogramBox, chartBox]) watcher.observe(node);
   restart();

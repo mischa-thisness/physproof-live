@@ -959,8 +959,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   container.replaceChildren(root);
 
   const sizes = new Map([picture, arcs, matrix, chart, histogram].map((node) => [node, { w: 0, h: 0 }]));
-  const observer = new ResizeObserver((entries) => {
-    for (const { target } of entries) {
+  function fitPictures() {
+    for (const target of sizes.keys()) {
       const { clientWidth, clientHeight } = target;
       const old = sizes.get(target);
       if (!clientWidth || (old.w === clientWidth && old.h === clientHeight)) continue;
@@ -969,6 +969,12 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       resized.add(target);
     }
     if (resized.size) refresh();
+  }
+  // In the next frame: a new size inside the callback is reported as an error.
+  let fitting = 0;
+  const observer = new ResizeObserver(() => {
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(fitPictures);
   });
   for (const node of sizes.keys()) observer.observe(node);
 
@@ -996,6 +1002,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     },
     destroy() {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(fitting);
       clearTimeout(timer);
       observer.disconnect();
     },
