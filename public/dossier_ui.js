@@ -1,12 +1,13 @@
 // PhysProof Live — Lazy Module Dossier & 3-Zone Split-Trust Renderer
 // Loaded strictly on demand via import(assetUrl('/dossier_ui.js')) when inspecting a module.
 
-const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }, { appendRichSpan }, plainTexts, { visualForModule }] = await Promise.all([
+const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }, { appendRichSpan }, plainTexts, { visualForModule }, { paperAt }] = await Promise.all([
   import(`./counts_generated.js${new URL(import.meta.url).search}`),
   import(`./figures.js${new URL(import.meta.url).search}`),
   import(`./rich_span.js${new URL(import.meta.url).search}`),
   import(`./plain_texts.js${new URL(import.meta.url).search}`),
   import(`./dossier_visuals.js${new URL(import.meta.url).search}`),
+  import(`./papers.js${new URL(import.meta.url).search}`),
 ]);
 
 const FLAG_TRANS_TAINT = 32;
@@ -1064,6 +1065,15 @@ export function createDossierUi(ctx) {
           const row = labelled('md-line', 'READ', 'lab-t', '', '', 'dossier.lineage');
           const [scheme, ...rest] = String(rf.id).split(':');
           row.lastChild.append(extLink(`${scheme === 'arxiv' ? 'https://arxiv.org/abs/' : 'https://doi.org/'}${encodeURI(rest.join(':'))}`, `${rf.citation} ↗`, 'st-link'));
+          sec.append(row);
+        }
+        const paper = paperAt(m.path);
+        if (paper) {
+          const row = labelled('md-line', 'PAPER', 'lab-t', '', '');
+          row.lastChild.append(
+            extLink(paper.pdf, `${paper.title} (PDF) ↗`, 'st-link'), ' · ', extLink(paper.zip, 'data and code (ZIP) ↗', 'st-link'),
+            el('div', 'md-prose-sub', `${paper.why} ${paper.state}`),
+          );
           sec.append(row);
         }
         if (parity) {

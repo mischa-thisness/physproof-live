@@ -2,9 +2,10 @@
 // Zero cold-boot bytes; strict CSP (zero inline styles, zero HTML injection); 0 Hz idle RAF settling;
 // every numeric figure and status verdict comes strictly from /exhibits.json or landauer_calc.js.
 
-const [{ computeLandauerHeat }, { MISSING, add, fig, fixed, has, loadProofs, plain, verdict }] = await Promise.all([
+const [{ computeLandauerHeat }, { MISSING, add, fig, fixed, has, loadProofs, plain, verdict }, { paperAt }] = await Promise.all([
   import(`./landauer_calc.js${new URL(import.meta.url).search}`),
   import(`./figures.js${new URL(import.meta.url).search}`),
+  import(`./papers.js${new URL(import.meta.url).search}`),
 ]);
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -309,6 +310,19 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     right.append(renderClosures(ex), renderRecord(ex));
     const texts = notes.filter(Boolean);
     if (texts.length) right.append(panel('BOUNDARY', 'exh.boundary', null, ...texts.map((t) => el('p', 'exh-note', t))));
+    const paper = paperAt(`lab/exhibits/${ex.slug}`);
+    if (paper) {
+      const file = (text, href) => {
+        const a = el('a', 'exh-src-link', `${text} ↗`);
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        return a;
+      };
+      const files = el('div', 'exh-list');
+      files.append(file(`${paper.title} (PDF)`, paper.pdf), file('Data and code (ZIP)', paper.zip));
+      right.append(panel('RELATED DRAFT PAPER', '', null, files, el('p', 'exh-note', `${paper.why} ${paper.state}`)));
+    }
     if (links.length) right.append(row(...links));
     cols.append(left, right);
     wrap.append(head, cols);

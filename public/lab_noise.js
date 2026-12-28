@@ -2,6 +2,7 @@
 // All arithmetic is in crates/physproof-noise; this file only draws and listens.
 
 const VERSION = new URL(import.meta.url).search;
+const { paperAt } = await import(`./papers.js${VERSION}`);
 const COUNT_MODULE = 'PhysProof.Foundations.Pregeometry.PoissonCount';
 const assetUrl = (path) => `${path}${VERSION}`;
 
@@ -122,6 +123,17 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     item.append(el('b', '', label), ` ${text}`);
     kind.append(item);
   }
+  const link = (label, href) => {
+    const node = el('a', 'cd-link', `${label} ↗`);
+    node.href = href;
+    node.target = '_blank';
+    node.rel = 'noopener';
+    return node;
+  };
+  const paper = paperAt('lab/noise');
+  const own = el('p', 'cd-paper');
+  own.id = 'cd-paper';
+  own.append(el('b', '', 'DRAFT PAPER'), ' ', link(`${paper.title} (PDF)`, paper.pdf), ' · ', link('data and code (ZIP)', paper.zip), el('span', 'cd-note', `${paper.why} ${paper.state}`));
 
   /* Picture */
 
@@ -350,13 +362,6 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     section.append(list);
     return section;
   };
-  const link = (label, href) => {
-    const node = el('a', 'cd-link', `${label} ↗`);
-    node.href = href;
-    node.target = '_blank';
-    node.rel = 'noopener';
-    return node;
-  };
   const plan = facts('PLAN, FIXED 2026-12-27 BEFORE ANY DATA WERE LOADED', [
     ['Hypothesis H1', 'Λ has mean zero and is Poisson noise of the number of spacetime elements, about ±1/√V: Model 1 of Ahmed, Dodelson, Greene and Sorkin.'],
     ['Data', 'DESI DR2 BAO and Pantheon+ at z > 0.01. Both distance scales are integrated out in both models.'],
@@ -408,7 +413,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     return node;
   };
   const root = el('div', 'cd-root');
-  root.append(kind, main, evidence, pair(correction, others), pair(plan, scope), pair(deviations, sources));
+  root.append(kind, own, main, evidence, pair(correction, others), pair(plan, scope), pair(deviations, sources));
   container.replaceChildren(root);
 
   /* Drawing */

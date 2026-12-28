@@ -2,6 +2,7 @@
 // Every status, theorem and source comes from lab_chain.json; the page computes only how far a signal gets.
 
 const VERSION = new URL(import.meta.url).search;
+const { paperAt } = await import(`./papers.js${VERSION}`);
 const REPO = 'https://github.com/mischa-thisness/PhysProof/blob/';
 
 const NOT_LANDED = 'compiled and reviewed, not in the library yet';
@@ -552,6 +553,12 @@ export async function mountLabPanel(container, { data = null, onOpenSource = nul
     }
     if (DEMOS[id]) detail.append(DEMOS[id]());
     if (l.exp.text) detail.append(block(`EXPERIMENT · ${EXPERIMENT[l.exp.kind]}`, el('p', 'ch-p', l.exp.text), ...(l.exp.src.length ? [sources(l.exp.src)] : [])));
+    const paper = paperAt(`lab/chain/${id}`);
+    if (paper) {
+      const files = el('p', 'ch-p');
+      files.append(outside(`${paper.title} (PDF)`, paper.pdf), ' · ', outside('data and code (ZIP)', paper.zip));
+      detail.append(block('OUR DRAFT PAPER', files, el('p', 'ch-src', `${paper.why} ${paper.state}`)));
+    }
     if (l.lit.length) detail.append(block('SOURCES', sources(l.lit)));
     const plain = el('details', 'ch-plain');
     plain.append(el('summary', 'lab-t', 'PLAIN WORDS'), el('p', 'ch-p', l.plain));

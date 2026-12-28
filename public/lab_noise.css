@@ -4,6 +4,9 @@
 .cd-root *{min-width:0}
 .cd-kind{display:flex;flex-wrap:wrap;gap:3px 20px;list-style:none;font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1)}
 .cd-kind b{font-weight:500;color:var(--sorry)}
+.cd-paper{font-size:var(--fs);line-height:var(--lh);color:var(--ink-1)}
+.cd-paper b{font-size:var(--fs-s);font-weight:500;color:var(--sorry)}
+.cd-paper .cd-note{display:block}
 .cd-title{font-size:var(--fs);font-weight:500;letter-spacing:.02em;color:var(--ink-0)}
 .cd-formula{overflow-wrap:anywhere;white-space:pre-wrap}
 .cd-verdict{font-size:var(--fs);line-height:var(--lh);color:var(--ink-0)}
