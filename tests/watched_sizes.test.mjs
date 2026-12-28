@@ -71,6 +71,8 @@ test('no lab changes the size of an element while it is told about that size', {
         if (!isTold && i % 10 === 9) await page.evalJs(`[...document.querySelectorAll('.lv2-lens-btn')][${(i - 9) / 10}]?.click()`);
       }
       assert.ok(isTold, `${key}: ${own} was never told about a size`);
+      // By now a chart may show the results of a calculation that were missing at first.
+      for (const width of [1100, 1280]) { await wait(600); await resize(width, 900); }
       await wait(200);
       letIn();
       await wait(500);

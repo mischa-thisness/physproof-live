@@ -777,13 +777,19 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   expected = w.exp(2.3 * TEN);
   w.grid_reset(1);
   w.tip_reset(1);
-  const watcher = new ResizeObserver(() => {
+  let fitting = 0;
+  function fit() {
     const [width, height] = [figure.clientWidth, figure.clientHeight];
     if (width !== size.width || height !== size.height) {
       size = { width, height };
       drawBase();
     }
     if (!paused) drawResults();
+  }
+  // In the next frame: a new size inside the callback is reported as an error.
+  const watcher = new ResizeObserver(() => {
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(fit);
   });
   watcher.observe(figure);
   watcher.observe(charts);
