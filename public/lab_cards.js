@@ -125,7 +125,7 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'that the tail bounds every LHV model (Elkouss–Wehner), event selection, closing of the loopholes',
     INTERACT: 'edit the counts, break the rules, replay the proof in the browser',
   }],
-  antiparticles: ['Antiparticles & the speed limit', 'no signal faster than light ∧ E ≥ E₀ ∧ charge delivered ⇒ charge −1 exists', 'only with 2 conditions', 'c-pure', 'proved', '', {
+  antiparticles: ['Antiparticles & the speed limit', 'no signal faster than light ∧ E ≥ E₀ ∧ charge delivered ⇒ charge −1 exists', 'only with 2 conditions', 'c-pure', 'proved', 'clauses', {
     LEAN: 'oppositeCharge_of_noSignal_lowestEnergy_delivers · 3 standard axioms',
     SCOPE: 'abstract theory with energy, charge, vacuum and devices at places; one example world for each condition left out',
     'NOT COVERED': 'that nature obeys the conditions; neutral particles; equal mass beyond finitely many Bose fields',

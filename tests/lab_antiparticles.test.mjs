@@ -82,6 +82,10 @@ test('#lab/antiparticles keeps to the rules of the site and says what is not pro
   assert.match(page, /That nature obeys the conditions/);
   assert.match(page, /That does not include the electron/);
   assert.match(page, /Neutral particles: nothing here says that they need a partner/);
+  // The names of the final proof. Three of them have entries in the headline ledger.
+  for (const name of ['oppositeCharge_of_noSignal_lowestEnergy_delivers', 'switched_devices_beat_light_of_no_oppositeCharge_lowestEnergy_delivery', 'antiparticle_same_mass_of_finite_bose_fields']) assert.ok(page.includes(`['${name}', `), name);
+  assert.doesNotMatch(page, /antiparticles_exist|faster_than_light_signal|ring_devices_(wait|beat)|the same two devices/, 'names and words of earlier drafts');
+  assert.match(page, /the change is above 0 already at t = 0/);
   assert.match(page, /\[propext, Classical\.choice, Quot\.sound\]/);
   assert.doesNotMatch(page, /\bnovel\b|\bnew result\b|\bunique\b|breakthrough|first (formal|machine|ever|proof)|PP-\d|—/i);
 });
