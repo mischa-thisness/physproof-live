@@ -89,7 +89,13 @@ export interface BuildSampleInput {
   net_rx_mbs?: number;
   net_tx_mbs?: number;
   load1?: number;
+  /** Only from a computer whose graphics card was measured. Missing is not 0. */
+  gpu_pct?: number;
+  gpu_mem_gb?: number;
 }
+
+type GpuFigures = 'gpu_pct' | 'gpu_mem_gb';
+type BuildSampleRow = Required<Omit<BuildSampleInput, GpuFigures>> & Pick<BuildSampleInput, GpuFigures> & { seq: number };
 
 export interface BuildModuleInput {
   ts?: number;
@@ -174,7 +180,7 @@ export interface BuildSnapshot {
   finished_at: number;
   host: BuildHostInfo;
   summary: BuildSummaryInfo;
-  samples: Array<Required<BuildSampleInput> & { seq: number }>;
+  samples: BuildSampleRow[];
   total_samples?: number;
   samples_downsampled?: boolean;
   tally?: BuildTally;
@@ -219,7 +225,7 @@ export interface BuildDelta {
   finished_at: number;
   host?: BuildHostInfo;
   summary?: BuildSummaryInfo;
-  samples: Array<Required<BuildSampleInput> & { seq: number }>;
+  samples: BuildSampleRow[];
   total_samples?: number;
   samples_downsampled?: boolean;
   tally?: BuildTally;
@@ -306,6 +312,14 @@ export function extractLeanModulesFromText(text: string): string[] {
   return [...out];
 }
 
+/** The figures of the graphics card that were measured. A computer without one, and every older sample, has none. */
+function gpuFigures(pct: unknown, gb: unknown): Pick<BuildSampleInput, GpuFigures> {
+  const out: Pick<BuildSampleInput, GpuFigures> = {};
+  if (typeof pct === 'number' && Number.isFinite(pct)) out.gpu_pct = pct;
+  if (typeof gb === 'number' && Number.isFinite(gb)) out.gpu_mem_gb = gb;
+  return out;
+}
+
 const DISPATCH_EVENT_RE = /^\s*\[DISPATCH(?:\|[a-z0-9_-]+)?\]/i;
 
 export function isDispatchEventText(text: string): boolean {
@@ -369,7 +383,7 @@ const MAX_CHUNKS_PER_SYNC = 25;
 const ROLLUP_BATCH_CHUNKS = 20;
 const MAX_ROLLUPS_PER_SYNC = 2;
 const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
-const SCHEMA_VER = '4';
+const SCHEMA_VER = '5';
 const BUILD_STALE_MS = 10 * 60 * 1000;
 const MAX_RUN_SUMMARIES = 50;
 const MAX_RUNS_PER_PAGE = 200; // on request, in /?log=builds. The messages of a room have at most MAX_RUN_SUMMARIES.
@@ -585,6 +599,13 @@ export class LiveTraceRoom extends DurableObject<Env> {
         }
         if (!brCols.includes('last_ram_used_gb')) {
           this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN last_ram_used_gb REAL');
+        }
+        const bsCols = this.ctx.storage.sql
+          .exec<{ name: string }>('PRAGMA table_info(build_samples)')
+          .toArray()
+          .map((c) => c.name);
+        for (const col of ['gpu_pct', 'gpu_mem_gb']) {
+          if (!bsCols.includes(col)) this.ctx.storage.sql.exec(`ALTER TABLE build_samples ADD COLUMN ${col} REAL`);
         }
         // v3: full totals per build. Runs that already exist are counted later, one per alarm, so that this upgrade
         // stays short: the room cannot answer anyone until it finishes.
@@ -1378,11 +1399,14 @@ export class LiveTraceRoom extends DurableObject<Env> {
         net_rx_mbs: number;
         net_tx_mbs: number;
         load1: number;
+        gpu_pct: number | null;
+        gpu_mem_gb: number | null;
       }>(
-        'SELECT seq, ts, cpu_pct, ram_used_gb, ram_total_gb, disk_r_mbs, disk_w_mbs, net_rx_mbs, net_tx_mbs, load1 FROM build_samples WHERE run_id = ? ORDER BY seq ASC',
+        'SELECT seq, ts, cpu_pct, ram_used_gb, ram_total_gb, disk_r_mbs, disk_w_mbs, net_rx_mbs, net_tx_mbs, load1, gpu_pct, gpu_mem_gb FROM build_samples WHERE run_id = ? ORDER BY seq ASC',
         latest.run_id
       )
-      .toArray();
+      .toArray()
+      .map(({ gpu_pct, gpu_mem_gb, ...rest }): BuildSampleRow => ({ ...rest, ...gpuFigures(gpu_pct, gpu_mem_gb) }));
 
     const modRows = this.ctx.storage.sql
       .exec<{
@@ -1600,10 +1624,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
         const netRx = num(smp.net_rx_mbs);
         const netTx = num(smp.net_tx_mbs);
         const load1 = num(smp.load1);
+        const gpu = gpuFigures(smp.gpu_pct, smp.gpu_mem_gb);
         const row = this.ctx.storage.sql
           .exec<{ seq: number }>(
-            `INSERT INTO build_samples (run_id, ts, cpu_pct, ram_used_gb, ram_total_gb, disk_r_mbs, disk_w_mbs, net_rx_mbs, net_tx_mbs, load1)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING seq`,
+            `INSERT INTO build_samples (run_id, ts, cpu_pct, ram_used_gb, ram_total_gb, disk_r_mbs, disk_w_mbs, net_rx_mbs, net_tx_mbs, load1, gpu_pct, gpu_mem_gb)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING seq`,
             runId,
             tsVal,
             cpuPct,
@@ -1613,7 +1638,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
             diskW,
             netRx,
             netTx,
-            load1
+            load1,
+            gpu.gpu_pct ?? null,
+            gpu.gpu_mem_gb ?? null
           )
           .one();
         insertedSamples.push({
@@ -1627,6 +1654,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
           net_rx_mbs: netRx,
           net_tx_mbs: netTx,
           load1,
+          ...gpu,
         });
       }
     }

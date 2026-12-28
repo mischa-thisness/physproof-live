@@ -82,6 +82,9 @@ test('curves: over the whole run, a missing value is no zero, and files are coun
 test('places: Colab with its pool, or one of our own computers', () => {
   assert.equal(placeOf({ provider: 'Google Colab', compute_pool: 'U2', cpu_cores: 8 }), 'Colab U2 · 8 cores');
   assert.equal(placeOf({ provider: 'Local Workstation', cpu_cores: 24 }), 'Local · 24 cores');
+  const legion = { provider: 'Local Workstation', machine_type: 'local-legion-24c-62gb-rtx5090', runtime_tier: 'Lenovo Legion (Linux)', cpu_cores: 24 };
+  assert.equal(placeOf(legion), 'Legion · 24 cores');
+  assert.equal(placeOf({ ...legion, machine_type: 'local-macbook-12c-17gb', runtime_tier: 'MacBook (Linux)', cpu_cores: 12 }), 'MacBook · 12 cores');
   assert.equal(placeOf({}), '');
 });
 

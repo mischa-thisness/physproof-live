@@ -14,6 +14,7 @@ export function downsampleBuildSamplesForWire<
     disk_w_mbs?: number;
     net_rx_mbs?: number;
     net_tx_mbs?: number;
+    gpu_pct?: number;
   }
 >(
   samples: T[],
@@ -32,7 +33,8 @@ export function downsampleBuildSamplesForWire<
     (s.disk_r_mbs || 0) +
     (s.disk_w_mbs || 0) +
     (s.net_rx_mbs || 0) +
-    (s.net_tx_mbs || 0);
+    (s.net_tx_mbs || 0) +
+    (s.gpu_pct || 0);
   const out: T[] = [samples[0]];
   for (let b = 0; b < buckets; b++) {
     const lo = 1 + Math.floor((b * headCount) / buckets);

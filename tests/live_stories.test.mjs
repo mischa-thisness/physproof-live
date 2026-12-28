@@ -101,8 +101,8 @@ test('builds: only an error line makes one failed, and short ones of a day share
   assert.equal(out[0].body, '2,280 files in 1 h 38 min.');
   assert.ok(!/fail/i.test(out[2].title + out[2].body), 'a stopped build is not called failed');
   assert.equal(out[4].title, '2 short builds.');
-  assert.deepEqual([out[4].tech, out[4].built], [['Σ 2 runs < 100 built, < 10 min', '5 files · 1 completed · 1 ended early'], undefined], 'the sum stands in the text, not alone in a column');
-  assert.equal(out[4].body, '1 finished, 1 ended early. 5 files compiled altogether.');
+  assert.deepEqual([out[4].tech, out[4].built], [['Σ 2 runs < 100 built, < 10 min', '5 files · 1 completed · 1 not completed'], undefined], 'the sum stands in the text, not alone in a column');
+  assert.equal(out[4].body, '1 finished, 1 did not. 5 files compiled altogether.');
 });
 
 test('a build at work that has a row above the list is not in it a second time, and its result is', () => {

@@ -46,13 +46,15 @@
 .lm-tape .is-ours{background:var(--pure)}.lm-tape .is-lib{background:#2f6f8f}.lm-tape .is-gap{background:var(--sorry)}
 .lm-tape .is-new{animation:live-throb 1.2s ease-in-out infinite}
 .lm-nums{margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
-/* Four charts over the same span of time: speed, processor, memory, traffic */
+/* Charts over the same span of time: speed, processor, memory, graphics card if it is measured, traffic */
 .lm-gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:2px 0 3px}
+/* Five don't fit side by side in a narrow card */
+.lm-gauges.lm-has-gpu{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
 .lm-gauge-hdr{display:flex;justify-content:space-between;gap:4px;overflow:hidden;white-space:nowrap;color:var(--ink-2)}
 .lm-gauge svg{display:block;width:100%;height:20px;border-bottom:1px solid var(--rule-hi)}
 .lm-gauge path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .lm-gauge .is-area{fill:currentColor;fill-opacity:.2;stroke:none}
-.is-pace svg{color:var(--pure)}.is-cpu svg{color:var(--live)}.is-ram svg{color:#a78bfa}.is-io svg{color:var(--ink-1)}
+.is-pace svg{color:var(--pure)}.is-cpu svg{color:var(--live)}.is-ram svg{color:#a78bfa}.lm-gauge.is-gpu svg{color:#fb923c}.is-io svg{color:var(--ink-1)}
 .lm-file,.lm-more p{margin:0;color:var(--ink-2)}
 .lm-file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lm-mod{display:inline;margin:0;padding:0;border:0;background:none;color:var(--live);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}

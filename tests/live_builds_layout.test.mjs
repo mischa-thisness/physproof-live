@@ -30,10 +30,10 @@ const AT_WORK = (run_id, provider, minutes, more = {}) => ({
 });
 for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
   test(`LIVE in Chrome, ${width} pixels wide: every build at work has its own card with its charts, on Colab, on our own computers and of a room that is closed`, async (t) => {
-    const [colab, local, os] = [AT_WORK('one', 'Google Colab', 60), AT_WORK('two', 'Local Workstation', 20, { compute_pool: '' }), AT_WORK('three', 'Google Colab', 10, { compute_pool: 'U3' })];
+    const [colab, local, os] = [AT_WORK('one', 'Google Colab', 60), AT_WORK('two', 'Local Workstation', 20, { compute_pool: '', runtime_tier: 'Lenovo Legion (Linux)' }), AT_WORK('three', 'Google Colab', 10, { compute_pool: 'U3' })];
     const main = LIVE['?message=main'];
     const { build } = main;
-    const full = (run) => ({ build: { ...build, ...run, host: { provider: run.provider, compute_pool: run.compute_pool, cpu_cores: 6, ram_total_gb: 44 }, samples: build.samples.map((x, i) => ({ ...x, ts: run.started_at + (i + 1) * 60_000 })) } });
+    const full = (run) => ({ build: { ...build, ...run, host: { provider: run.provider, compute_pool: run.compute_pool, runtime_tier: run.runtime_tier, cpu_cores: 6, ram_total_gb: 44 }, samples: build.samples.map((x, i) => ({ ...x, ts: run.started_at + (i + 1) * 60_000, ...(run === local ? { gpu_pct: 30 + i, gpu_mem_gb: 2 } : {}) })) } });
     const cdp = await openLive(t, width, height, {
       answers: {
         '?message=main': { ...main, build: { ...build, recent_runs: [colab, local, ...build.recent_runs] } },
@@ -47,18 +47,20 @@ for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
     await cdp.evalJs(openRooms(['main', 'soc', 'telemetry']));
     const seen = await cdp.evalJs(`(async () => {
       const cards = () => [...document.querySelectorAll('#live-machines .lm-row.is-on')];
-      for (let i = 0; i < 100 && !(cards().length === 3 && cards().every((c) => c.querySelectorAll('path.is-line').length === 4)); i++) await new Promise((r) => setTimeout(r, 50));
+      for (let i = 0; i < 100 && !(cards().length === 3 && cards().every((c) => c.querySelectorAll('path.is-line').length === c.querySelectorAll('.lm-gauge').length)); i++) await new Promise((r) => setTimeout(r, 50));
       return {
         cards: cards().map((c) => [c.querySelector('.lm-name').textContent, c.querySelector('.lm-place').textContent, ...[...c.querySelectorAll('.lm-gauge')].map((g) => g.firstChild.firstChild.textContent), c.querySelectorAll('path.is-line').length]),
+        cut: cards().flatMap((c) => [...c.querySelectorAll('.lm-gauge-hdr')].filter((h) => h.scrollWidth > h.clientWidth + 1).map((h) => h.textContent)),
         columns: new Set(cards().map((c) => Math.round(c.getBoundingClientRect().left))).size,
         ended: [...document.querySelectorAll('#live-machines .lm-row:not(.is-on)')].map((c) => c.querySelectorAll('.lm-gauge').length),
       };
     })()`);
     const gauges = ['PACE', 'CPU', 'RAM', 'I/O', 4];
     assert.deepEqual(seen.cards, [
-      ['PhysProof.Test.one', 'Colab U2 · 6 cores', ...gauges], ['PhysProof.Test.two', 'Local · 6 cores', ...gauges], ['PhysProof.Test.three', 'Colab U3 · 6 cores', ...gauges],
+      ['PhysProof.Test.one', 'Colab U2 · 6 cores', ...gauges], ['PhysProof.Test.two', 'Legion · 6 cores', 'PACE', 'CPU', 'RAM', 'GPU', 'I/O', 5], ['PhysProof.Test.three', 'Colab U3 · 6 cores', ...gauges],
     ]);
     assert.equal(seen.columns, columns);
+    assert.deepEqual(seen.cut, [], 'every figure is there in full');
     assert.ok(seen.ended.every((n) => n === 0), 'a build that ended is one line while others are at work');
     for (const room of ROOMS) {
       assert.deepEqual((await cdp.evalJs(openRooms([room]))).map((r) => r.room), [room]);
@@ -66,6 +68,21 @@ for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
     }
   });
 }
+
+test('LIVE in Chrome: a build on our own computer says how it ended, and one on Colab needs an error line for that', async (t) => {
+  const main = LIVE['?message=main'];
+  const told = {};
+  const ended = (run_id, provider, status, exit_code) => ({ ...AT_WORK(run_id, provider, 5), status, exit_code, updated_at: main.build.updated_at + 60_000, finished_at: main.build.updated_at + 60_000 });
+  const pairs = [[ended('bad', 'Local Workstation', 'failed', 1), ended('cut', 'Local Workstation', 'failed', 143)], [ended('lost', 'Local Workstation', 'ended'), ended('cloud', 'Google Colab', 'failed', 1)]];
+  for (const runs of pairs) { // only the newest that ended are shown
+    const [latest] = runs;
+    const build = { ...main.build, ...latest, host: { provider: latest.provider }, summary: { exit_code: latest.exit_code }, recent_runs: runs };
+    const cdp = await openLive(t, 1440, 900, { answers: { '?message=main': { ...main, build }, '?log=builds&room=main': { room: 'main', total_runs: 2, runs, latest: build } } });
+    if (!cdp) return;
+    Object.assign(told, await cdp.evalJs(`Object.fromEntries([...document.querySelectorAll('#live-machines .lm-head')].map((h) => [h.dataset.lmKey, h.querySelector('.lm-state').textContent.split(' · ')[0]]))`));
+  }
+  assert.deepEqual(told, { bad: 'failed', cut: 'ended early', lost: 'result not known', cloud: 'ended early' });
+});
 
 test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothing of an entry or a machine is cut off', async (t) => {
   const name = 'Epistemic Council of the Library';

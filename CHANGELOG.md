@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.114] - 2026-12-28
+
+### Added
+- **Builds on Our Own Computers Show by Themselves (`scripts/local_jobs.py`):** a service on the Legion finds every run of Lean, Rust, a solver or a simulator in the four repositories and sends it to the live feed and to `#telemetry`, whoever started it. Files that are not on GitHub's `main` are only counted, as drafts. No folder, command or computer name is sent. Quick repeated tries are one entry, and the last result of each file counts.
+- **Graphics Card (`src/live_trace_room.ts`, `public/live_machines.js`, `public/build_telemetry_ui.js`):** a build on a computer that measures its graphics card shows the load and the memory of the card, as a small chart in the live feed and as a chart and a table row in `#telemetry`. Runs without this measurement show no graphics card at all, not a zero.
+
+### Changed
+- **Our Own Computers by Name:** the page says `Legion` or `MacBook` where it said `Local`. The headings of `#telemetry` no longer call every build computer Google Colab, and the logo in the heading belongs to the run below it.
+- **How a Build Ended:** a build on our own computer with an error is now called `failed`, not `ended early`, because its exit code is known there. If the result was not recorded, the page says so instead of `no signal`. The daily sum of short builds says how many were not completed.
+
+### Fixed
+- **Labels in Words (`public/build_telemetry_ui.js`):** `#telemetry` cut a label such as `7 draft files: the Lean library` into single words and offered each as a link to a Lean file.
+
 ## [0.19.113] - 2026-12-28
 
 ### Fixed

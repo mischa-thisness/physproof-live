@@ -51,3 +51,18 @@ print(json.dumps(out))`);
   assert.deepEqual([after.session_id, after.active, after.active_module, after.updated_at], ['build', true, 'PhysProof.All', before.updated_at]);
   assert.equal((await room.getEventsPage({ kind: 'thinking' })).events.at(-1).module, 'note:open-axioms');
 });
+
+test('a room from before the graphics card was measured takes its figures, and a missing one stays missing', async () => {
+  const sample = (ts, more = {}) => ({ ts, cpu_pct: 50, ram_used_gb: 9, ram_total_gb: 62, disk_r_mbs: 0, disk_w_mbs: 1, net_rx_mbs: 0, net_tx_mbs: 0, load1: 3, ...more });
+  const send = (room, samples) => room.ingest({ build: { run_id: 'local-1', status: 'running', target: 'PhysProof.All', samples } });
+  const { room: before, db } = await openLiveRoom();
+  await send(before, [sample(T0)]);
+  for (const col of ['gpu_pct', 'gpu_mem_gb']) db.exec(`ALTER TABLE build_samples DROP COLUMN ${col}`);
+  db.exec("UPDATE archive_state SET v = '4' WHERE k = 'schema_ver'");
+
+  const { room } = await openLiveRoom({}, db);
+  await send(room, [sample(T0 + 1000, { gpu_pct: 0, gpu_mem_gb: 1.5 }), sample(T0 + 2000, { gpu_pct: null })]);
+  const { samples } = await room.getBuildSnapshot('local-1', { full: true });
+  assert.deepEqual(samples.map((s) => [s.cpu_pct, s.gpu_pct, s.gpu_mem_gb]), [[50, undefined, undefined], [50, 0, 1.5], [50, undefined, undefined]]);
+  assert.ok(!('gpu_pct' in samples[0]), 'and takes no room in the message');
+});

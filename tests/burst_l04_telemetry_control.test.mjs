@@ -53,6 +53,28 @@ test('telemetry page in Chrome: a run without samples does not show the charts o
   assert.deepEqual(await cdp.evalJs(texts), ['—', '—', '—'], 'pointing at the empty chart does not bring the old figures back');
 });
 
+test('telemetry page in Chrome: a build on the Legion shows its graphics card and its own name, and one on Colab neither', { skip: noChrome }, async (t) => {
+  const answer = '?log=builds&room=main&run_id=run-b';
+  const { build } = LIVE[answer];
+  const host = { ...build.host, provider: 'Local Workstation', runtime_tier: 'Lenovo Legion (Linux)', machine_type: 'local-legion-24c-62gb-rtx5090', compute_pool: '', cpu_cores: 24 };
+  const samples = (build.samples.length ? build.samples : LIVE['?message=telemetry'].build.samples).map((s, i) => ({ ...s, gpu_pct: 10 + i, gpu_mem_gb: 1.5 }));
+  const own = { ...build, host, samples, target: 'PhysProof.All + 2 draft files' };
+  const { cdp, until } = await openPage(t, '#telemetry', { ...LIVE, [answer]: { room: 'main', build: own } }, FAKE_SOCKETS);
+  const look = `(() => ({
+    chart: document.getElementById('build-spark-gpu').getClientRects().length,
+    row: [...document.querySelectorAll('.build-res tbody th')].map((h) => h.textContent).includes('GPU'),
+    machine: document.querySelector('#build-spec-grid .sk').textContent,
+    logo: document.querySelector('.tel-sec-hdr [data-brand]').dataset.brand,
+  }))()`;
+  await until(`/\\d/.test(document.getElementById('sp-cpu-val').textContent) && [...document.getElementById('build-run-select').options].some((o) => o.value === 'run-b')`, 'the first run should be shown');
+  assert.deepEqual(await cdp.evalJs(look), { chart: 0, row: false, machine: 'GOOGLE COLAB TIER / MACHINE', logo: '' });
+  await cdp.evalJs(`(() => { const s = document.getElementById('build-run-select'); s.value = 'run-b'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await until(`/\\d %/.test(document.getElementById('sp-gpu-val').textContent)`, 'the graphics card should be shown');
+  assert.deepEqual(await cdp.evalJs(look), { chart: 1, row: true, machine: 'OUR OWN COMPUTER', logo: 'legion' });
+  assert.deepEqual(await cdp.evalJs(`[...document.querySelectorAll('.build-target-chips > *')].map((c) => [c.tagName, c.textContent])`), [['BUTTON', 'PhysProof.All'], ['SPAN', '2 draft files']], 'words are no link to a file');
+  assert.equal(await cdp.evalJs(`document.documentElement.scrollWidth > innerWidth`), false);
+});
+
 test('telemetry page in Chrome: modules that came while a filter hid them do not glow later as new', { skip: noChrome }, async (t) => {
   const now = Date.now();
   const module = (id) => ({ ...LIVE['?message=telemetry'].build.modules[0], id, ts: now - 60_000 + id * 1000, module: `PhysProof.Test.M${id}` });

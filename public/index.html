@@ -820,7 +820,7 @@
         <div class="tel-scope-left">
           <span class="tel-cohort-lbl" data-tip-key="tel.scope_lbl">TELEMETRY</span>
           <div id="tel-scope-group" class="flag-group tel-scope-group" role="tablist" aria-label="Split Cloud Compute and Web Telemetry">
-            <button id="tel-scope-compute" class="fbtn active" data-tel-scope="compute" type="button" role="tab" aria-selected="true">CLOUD COMPUTE</button>
+            <button id="tel-scope-compute" class="fbtn active" data-tel-scope="compute" type="button" role="tab" aria-selected="true">COMPUTE</button>
             <button id="tel-scope-web" class="fbtn" data-tel-scope="web" type="button" role="tab" aria-selected="false">WEB &amp; EDGE</button>
           </div>
         </div>
@@ -885,19 +885,19 @@
       </div>
       <div id="tel-chart-deck" class="tel-chart-deck tel-web-block" hidden aria-label="Telemetry Header Stats Histograms and Distributions"></div>
 
-      <!-- Full-Width Hero Google Colab Build Rig & Lean 4 Compile Telemetry -->
-      <section id="tel-colab-hero" class="tel-colab-hero tel-compute-block" aria-label="Google Colab Build Rig and Lean 4 Compile Telemetry">
+      <!-- The computers that build PhysProof: Google Colab and our own -->
+      <section id="tel-colab-hero" class="tel-colab-hero tel-compute-block" aria-label="Build computers and Lean 4 compile telemetry">
         <div class="tel-sec-hdr">
-          <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY</span>
+          <span>BUILD COMPUTERS &amp; LEAN 4 COMPILE TELEMETRY</span>
           <span class="tel-hdr-actions">
-            <button id="build-compare-toggle" class="btn btn-xs" type="button" aria-pressed="false" title="Stack active and recent Google Colab compute machines vertically with live sparklines and bottleneck diagnostics">STACK RUNS</button>
+            <button id="build-compare-toggle" class="btn btn-xs" type="button" aria-pressed="false" title="Stack active and recent build computers vertically with live sparklines and bottleneck diagnostics">STACK RUNS</button>
             <label class="sr-only" for="build-run-select">Historical build run</label>
             <select id="build-run-select" class="sel sel-xs" aria-label="Select historical build run"></select>
             <span id="build-run-badge" class="badge">NO RUN</span>
           </span>
         </div>
         <div id="build-panel" class="build-panel" data-no-samples>
-          <div id="build-instance-tabs" class="build-inst-tabs" role="tablist" aria-label="Active Google Colab instances">
+          <div id="build-instance-tabs" class="build-inst-tabs" role="tablist" aria-label="Computers at work">
             <div class="build-inst-summary">runs: —</div>
           </div>
           <div id="build-compare-grid" class="build-fleet-stack" hidden aria-label="Stacked Cloud Compute Machines"></div>
@@ -911,6 +911,11 @@
               <div class="spark-hdr"><span>MEMORY (GB)</span><span id="sp-ram-val" class="c-pure">—</span></div>
               <canvas id="build-spark-ram" class="build-canvas" width="380" height="58"></canvas>
               <div id="sp-ram-axis" class="rig-spark-axis" aria-label="Memory chart time scale"></div>
+            </div>
+            <div class="spark-box is-gpu-box">
+              <div class="spark-hdr"><span>GRAPHICS CARD %</span><span id="sp-gpu-val">—</span></div>
+              <canvas id="build-spark-gpu" class="build-canvas" width="380" height="58"></canvas>
+              <div id="sp-gpu-axis" class="rig-spark-axis" aria-label="Graphics card chart time scale"></div>
             </div>
             <div class="spark-box">
               <div class="spark-hdr"><span>DISK + NET IO (MB/s)</span><span id="sp-io-val" class="c-sorry">—</span></div>

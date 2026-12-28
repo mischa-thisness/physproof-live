@@ -72,7 +72,7 @@ test('telemetry in Chrome: two pages, and an address without one opens the machi
       return [location.hash, document.querySelectorAll('#tel-scope-group button').length, document.querySelector('#tel-scope-group .active').textContent.trim(), shown('.tel-compute-block'), shown('.tel-web-block')];
     })()`);
   };
-  const compute = ['#telemetry/compute', 2, 'CLOUD COMPUTE', true, false];
+  const compute = ['#telemetry/compute', 2, 'COMPUTE', true, false];
   const web = ['#telemetry/web', 2, 'WEB & EDGE', false, true];
   assert.deepEqual(await state('#telemetry'), compute);
   assert.deepEqual(await state('#telemetry/web'), web);

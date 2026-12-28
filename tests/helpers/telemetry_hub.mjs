@@ -2,8 +2,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import './worker.mjs'; // resolves the imports that Wrangler resolves
 
-async function open(Durable, env) {
-  const db = new DatabaseSync(':memory:');
+async function open(Durable, env, db = new DatabaseSync(':memory:')) {
   const exec = (text, ...values) => {
     if (!values.length && /;\s*\S/.test(text)) {
       db.exec(text);
@@ -32,9 +31,10 @@ export async function openTelemetryHub(env = {}) {
   return { hub: object, db };
 }
 
-export async function openLiveRoom(env = {}) {
+/** `oldDb` is a room that an earlier version of the code has left. */
+export async function openLiveRoom(env = {}, oldDb = undefined) {
   globalThis.WebSocketRequestResponsePair ||= class {};
   const { LiveTraceRoom } = await import('../../src/live_trace_room.ts');
-  const { object, db } = await open(LiveTraceRoom, env);
+  const { object, db } = await open(LiveTraceRoom, env, oldDb);
   return { room: object, db };
 }

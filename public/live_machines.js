@@ -183,10 +183,15 @@ export function curveOf(values, startTs, endTs, { top = 0, sum = false } = {}) {
   return ats.map((at) => [at / (CURVE_POINTS - 1), (points.get(at) || 0) / limit]);
 }
 
-/** Where a build runs: `Colab U2 · 8 cores`, `Local · 24 cores`. */
+const isLocal = (host) => /\blocal\b|workstation/i.test(`${host?.provider || ''} ${host?.machine_type || ''}`);
+
+/** One of our own computers by the name people know it by. */
+export const ownName = (host) => `${host?.runtime_tier || ''} ${host?.machine_type || ''}`.match(/legion|macbook/i)?.[0].toLowerCase().replace('legion', 'Legion').replace('macbook', 'MacBook') || 'Local';
+
+/** Where a build runs: `Colab U2 · 8 cores`, `Legion · 24 cores`. */
 export function placeOf(host) {
   const provider = String(host?.provider || '');
-  const name = /colab/i.test(provider) ? 'Colab' : /\blocal\b|workstation/i.test(`${provider} ${host?.machine_type || ''}`) ? 'Local' : provider;
+  const name = /colab/i.test(provider) ? 'Colab' : isLocal(host) ? ownName(host) : provider;
   return [[name, host?.compute_pool].filter(Boolean).join(' '), host?.cpu_cores ? `${host.cpu_cores} cores` : ''].filter(Boolean).join(' · ');
 }
 
@@ -227,12 +232,20 @@ export function createLiveMachines(root, d) {
     };
   }
 
+  /**
+   * "failed" needs an error line, because a Colab build that was stopped or ran out of time is recorded as failed too.
+   * Our own computers record the exit code itself, and there a stopped build has one from 124 on.
+   */
+  const foundError = (m) => {
+    const code = Number(m.snap?.summary?.exit_code ?? m.run.exit_code);
+    return isLocal(m.host) && code > 0 && code < 124;
+  };
+
   const elapsed = (m, nowMs) => (m.running ? nowMs : m.endTs) - m.startTs;
 
   function statusText(m, nowMs) {
     if (m.running) return m.built > 0 ? '' : 'starting'; // its clock, in green, says that it runs
-    // "failed" only with an error line in hand: a build that was stopped or ran out of time is recorded as failed too.
-    const what = m.state === 'completed' ? 'completed' : m.state !== 'failed' ? 'no signal' : m.failed ? 'failed' : 'ended early';
+    const what = m.state === 'completed' ? 'completed' : m.state === 'ended' ? 'result not known' : m.state !== 'failed' ? 'no signal' : m.failed || foundError(m) ? 'failed' : 'ended early';
     return `${what} · ${clockText(elapsed(m, nowMs))} · ${agoText(nowMs - m.endTs)}`;
   }
 
@@ -273,9 +286,10 @@ export function createLiveMachines(root, d) {
     const cu = cuOf(m);
     const usd = (elapsed(m, Date.now()) / 3600000) * cu * usdPerCu;
     add('Machine', [
-      [h.provider, h.gcp_region].filter(Boolean).join(' in '),
+      isLocal(h) ? h.runtime_tier || ownName(h) : [h.provider, h.gcp_region].filter(Boolean).join(' in '),
       h.cpu_cores ? `${h.cpu_cores} cores${Number.isFinite(cpu) ? ` at ${fig(cpu, fixed(0, '%'))}` : ''}` : '',
       h.ram_total_gb ? `${Number.isFinite(ram) ? `${fig(ram, fixed(0))} of ` : ''}${fig(h.ram_total_gb, fixed(0))} GB memory` : '',
+      Number.isFinite(smp?.gpu_pct) ? `${String(h.accelerator || 'graphics card').replace(/ \(.*/, '')} at ${fig(smp.gpu_pct, fixed(0, '%'))}` : '',
       cu ? `about ${usd < 0.995 ? `${Math.max(1, Math.round(usd * 100))} cents` : `$${usd.toFixed(2)}`} so far` : '',
     ].filter(Boolean).join(', ') + '.');
     if (m.seen?.model && !makeWhoNode(m.seen.model)?.classList.contains('ev-mdl-logo')) add('Started by', `${m.seen.model}.`);
@@ -308,7 +322,7 @@ export function createLiveMachines(root, d) {
     return nums;
   }
 
-  /** Four small charts over the same span of time, each with its newest value. They keep their place while they are empty. */
+  /** Small charts over the same span of time, each with its newest value. They keep their place while they are empty. */
   function gaugesNode(m, nowMs) {
     const samples = m.snap?.samples || [];
     const last = samples.at(-1);
@@ -320,11 +334,13 @@ export function createLiveMachines(root, d) {
     const over = (pick, how) => curveOf(samples.map((x) => [x.ts, pick(x)]), m.startTs, end, how);
     // Only from a count in the record: the list of files may be cut or still on its way.
     const rate = filesPerHour(m.tally?.built || m.run.module_count, elapsed(m, nowMs));
-    const box = node('div', 'lm-gauges');
+    const gpu = samples.findLast((x) => Number.isFinite(x.gpu_pct))?.gpu_pct; // only our own computers measure it
+    const box = node('div', `lm-gauges${gpu === undefined ? '' : ' lm-has-gpu'}`);
     for (const [name, value, points, tip, label] of [
       ['PACE', rate ? `${rate.toLocaleString('en-US')}/h` : MISSING, curveOf(m.modules.map((x) => [x.ts, 1]), m.startTs, end, { sum: true }), 'machines.pace', 'Modules finished over the run'],
       ['CPU', fig(cpu, fixed(0, '%')), over((x) => x.cpu_pct, { top: 100 }), 'tel.res.cpu', 'Processor use over the run'],
       ['RAM', `${fig(ram, fixed(0))}${ramTop ? `/${ramTop.toFixed(0)}` : ''} GB`, over((x) => x.ram_used_gb, { top: ramTop }), 'tel.res.ram', 'Memory over the run'],
+      ...(gpu === undefined ? [] : [['GPU', fig(gpu, fixed(0, '%')), over((x) => x.gpu_pct, { top: 100 }), 'tel.res.gpu', 'Graphics card use over the run']]),
       ['I/O', fig(traffic(last), fixed(0, ' MB/s')), over(traffic), 'machines.io', 'Disk and network traffic over the run'],
     ]) {
       const gauge = node('div', `lm-gauge is-${name.replace('/', '').toLowerCase()}`);
@@ -337,6 +353,9 @@ export function createLiveMachines(root, d) {
     return box;
   }
 
+  /** Our own computers name a file only once GitHub has it, so a build of drafts has no list of files. */
+  const hasOnlyDrafts = (m) => m.built > 0 && Boolean(m.snap) && !m.modules.length && isLocal(m.host);
+
   const newest = (m, isWanted) => m.modules.findLast((x) => isWanted(x.module))?.module;
 
   /** The newest file of ours, or of a library while there is none. */
@@ -348,7 +367,7 @@ export function createLiveMachines(root, d) {
     }
     const lib = newest(m, () => true);
     if (lib) return moduleLine(lib, lib, libraryNote(lib), 'is-lib');
-    return node('div', 'lm-file', m.built ? 'module list not loaded' : m.running ? 'set-up: toolchain, lake cache' : '0 modules built');
+    return node('div', 'lm-file', hasOnlyDrafts(m) ? 'drafts, named once they are on GitHub' : m.built ? 'module list not loaded' : m.running ? 'set-up: toolchain, lake cache' : '0 modules built');
   }
 
   /** `full` builds have their figures in sight. The others, which ended, are one line and a tape. */
@@ -380,7 +399,7 @@ export function createLiveMachines(root, d) {
     box.append(head);
     let per = 1;
     // Also before the list of files is loaded, so that the row doesn't grow when it comes.
-    if (m.built) {
+    if (m.built && !hasOnlyDrafts(m)) {
       const tape = tapeNode(m);
       per = tape.per;
       box.append(tape.bar);

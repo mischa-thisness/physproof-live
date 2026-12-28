@@ -5,8 +5,15 @@
 const { MISSING, add, checkedAxioms, customAxioms, fig, fixed, plain, sumOf } = await import(`./figures.js${new URL(import.meta.url).search}`);
 
 const isCustom = (m) => Boolean(customAxioms(checkedAxioms(m))?.length);
+const isModule = (name) => /^[A-Za-z_][\w'.]*$/.test(name);
 /** The names in a build's target, such as `PhysProof.All + PhysProof.RootGates`. */
-const targetNames = (target) => String(target || '').split(/[\s+]+/).filter(Boolean);
+const targetNames = (target) => {
+  const parts = String(target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '').split(/\s*\+\s*/).filter(Boolean);
+  return parts.flatMap((part) => {
+    const words = part.split(/\s+/).filter(Boolean);
+    return words.every(isModule) ? words : [part]; // a label in words, such as `2 draft files: the Lean library`
+  });
+};
 
 /** Values for a line chart. A missing one leaves a gap; null would draw a 0. */
 const line = (samples, pick) => samples.map((s) => pick(s) ?? NaN);
@@ -29,7 +36,6 @@ export function createBuildTelemetryDeck(d) {
     el,
     SVG_NS,
     createTelIcon,
-    createColabLogoSvg,
     resolveMachineBrand,
     createMachineBrandLogoSvg,
     classifyMachineSpec,
@@ -69,9 +75,13 @@ export function createBuildTelemetryDeck(d) {
 
   const buildRunSelectEl = el('build-run-select');
   const colabHeroHdrSpan = document.querySelector('#tel-colab-hero .tel-sec-hdr > span:first-child');
-  if (colabHeroHdrSpan && createColabLogoSvg && !colabHeroHdrSpan.querySelector('.colab-logo-svg')) {
-    const logo = createColabLogoSvg('colab-logo-svg tel-colab-hero-logo');
-    colabHeroHdrSpan.insertBefore(logo, colabHeroHdrSpan.firstChild);
+  /** The logo in the heading belongs to the run below it. */
+  function showHeroLogo(brand) {
+    if (!colabHeroHdrSpan || colabHeroHdrSpan.dataset.brand === brand) return;
+    colabHeroHdrSpan.dataset.brand = brand;
+    colabHeroHdrSpan.querySelector('.tel-colab-hero-logo')?.remove();
+    const logo = createMachineBrandLogoSvg?.(brand, `${brand}-logo-svg tel-colab-hero-logo`);
+    if (logo) colabHeroHdrSpan.prepend(logo);
   }
   const buildRunBadgeEl = el('build-run-badge');
   const buildPanelEl = el('build-panel');
@@ -87,12 +97,15 @@ export function createBuildTelemetryDeck(d) {
   const buildSparkCpuEl = el('build-spark-cpu');
   const buildSparkRamEl = el('build-spark-ram');
   const buildSparkIoEl = el('build-spark-io');
+  const buildSparkGpuEl = el('build-spark-gpu');
   const spCpuValEl = el('sp-cpu-val');
+  const spGpuValEl = el('sp-gpu-val');
   const spRamValEl = el('sp-ram-val');
   const spIoValEl = el('sp-io-val');
   const spCpuAxisEl = el('sp-cpu-axis');
   const spRamAxisEl = el('sp-ram-axis');
   const spIoAxisEl = el('sp-io-axis');
+  const spGpuAxisEl = el('sp-gpu-axis');
 
   // Green only for a run that says it finished without an error
   const runBadge = (st) =>
@@ -118,7 +131,7 @@ export function createBuildTelemetryDeck(d) {
 
   function syncBuildInstanceTabs(build) {
     const runs = Array.isArray(build?.recent_runs) ? build.recent_runs : [];
-    const archivedText = `0 LIVE · ${runs.length || build?.total_runs ? `${fig(totalRunsOf(build))} archived` : 'awaiting active Colab instances'}`;
+    const archivedText = `0 LIVE · ${runs.length || build?.total_runs ? `${fig(totalRunsOf(build))} archived` : 'no build yet'}`;
     const curId = getSelectedBuildRunId() || build?.run_id || '';
     const liveRuns = runs
       .filter((r) => effectiveRunStatus(r) === 'running')
@@ -490,7 +503,7 @@ export function createBuildTelemetryDeck(d) {
     const startMs = build.started_at || (first?.ts || 0);
     const endMs = build.finished_at || build.updated_at || (last?.ts || 0);
     const an = analyzeComputeBuild(build);
-    const { elapsedS, cpu, ram, load, disk, net, io } = an;
+    const { elapsedS, cpu, ram, load, disk, net, io, gpu } = an;
     const { cuPerHr, estCu, estUsd } = an.economics;
 
     const okMods = mods.filter((m) => m.status === 'ok').length;
@@ -503,7 +516,10 @@ export function createBuildTelemetryDeck(d) {
       buildRunBadgeEl.className = runBadge(effBuildStatus);
     }
 
+    showHeroLogo(resolveMachineBrand?.({ ...h, run_id: build.run_id }) || '');
     buildPanelEl?.toggleAttribute('data-no-samples', !samples.length);
+    const hasGpu = gpu.peak !== undefined;
+    buildSparkGpuEl?.closest('.build-sparks').classList.toggle('has-gpu', hasGpu);
     if (samples.length) {
       const telAxis = computeSparkTimeAxis(samples, startMs, endMs);
       const tsAll = samples.map((x) => Number(x.ts || 0));
@@ -567,6 +583,16 @@ export function createBuildTelemetryDeck(d) {
       bindTelScrub(buildSparkCpuEl, cpuSeriesList, 100, '100%', spCpuValEl, cpuTxt, scrubText((s) => `CPU ${fig(s.cpu_pct, fixed(1, '%'))} · load ${fig(s.load1, fixed(2))}`));
       bindTelScrub(buildSparkRamEl, ramSeriesList, ram.cap, ramTop, spRamValEl, ramTxt, scrubText((s) => `RAM ${fig(s.ram_used_gb, fixed(2))}/${fig(ram.cap, fixed(1))} GB`));
       bindTelScrub(buildSparkIoEl, ioSeriesList, 0, ioTop, spIoValEl, ioTxt, scrubText((s) => `disk ${fig(diskRate(s), fixed(1))} · net ${fig(netRate(s), fixed(1))} MB/s`));
+      if (hasGpu) {
+        const gpuText = (s) => [fig(s.gpu_pct, fixed(0, ' %')), Number.isFinite(s.gpu_mem_gb) ? `${s.gpu_mem_gb.toFixed(1)} GB` : ''].filter(Boolean).join(' · ');
+        const gpuTxt = gpuText(samples.findLast((s) => Number.isFinite(s.gpu_pct)));
+        spGpuValEl.textContent = gpuTxt;
+        spGpuValEl.title = gpuTxt;
+        const gpuSeriesList = [{ vals: line(samples, (s) => s.gpu_pct), color: '#fb923c' }];
+        drawSparkline(buildSparkGpuEl, gpuSeriesList, 100, isRunning, { timestamps: tsAll, yTopLabel: '100%' });
+        renderSparkTimeAxis(spGpuAxisEl, telAxis, isRunning);
+        bindTelScrub(buildSparkGpuEl, gpuSeriesList, 100, '100%', spGpuValEl, gpuTxt, scrubText((s) => `GPU ${gpuText(s)}`));
+      }
     } else {
       // A run without samples must not keep the charts and figures of the run shown before it
       for (const [canvas, valEl, axisEl] of [
@@ -589,6 +615,7 @@ export function createBuildTelemetryDeck(d) {
         ['cpu', 'CPU', '%', fig(cpu.avg, one), fig(cpu.p50, one), fig(cpu.p90, one), fig(cpu.p99, one), fig(cpu.peak, one), '100', `${fig(cpu.satPct, fixed(0, ' %'))} of samples ≥ 80 %`],
         ['load', 'LOAD 1M', 'runnable', '', fig(load.p50, two), fig(load.p90, two), '', fig(load.peak, two), plain(an.cores), `${fig(load.loadPerCorePeak, two)} / core at peak`],
         ['ram', 'RAM', 'GB', fig(ram.avg, two), fig(ram.p50, two), fig(ram.p90, two), fig(ram.p99, two), fig(ram.peak, two), fig(ram.cap, two), `${fig(ram.headroomGb, two)} GB free at peak · ${fig(ram.slopeMbPerMin, (mb) => `${mb > 0 ? '+' : ''}${mb.toFixed(0)}`)} MB/min`],
+        ...(gpu.peak === undefined ? [] : [['gpu', 'GPU', '%', fig(gpu.avg, one), fig(gpu.p50, one), fig(gpu.p90, one), fig(gpu.p99, one), fig(gpu.peak, one), '100', `${fig(gpu.peakMemGb, one)} GB graphics memory at peak`]]),
         ['disk', 'DISK R + W', 'MB/s', '', '', fig(disk.p90Mbs, one), '', fig(disk.peakMbs, one), '', `Σ ${size(disk.totalMb)} · peak R ${fig(disk.readPeak, one)} W ${fig(disk.writePeak, one)}`],
         ['net', 'NET RX + TX', 'MB/s', '', '', fig(net.p90Mbs, one), '', fig(net.peakMbs, one), '', `Σ ${size(net.totalMb)}`],
       ];
@@ -674,9 +701,10 @@ export function createBuildTelemetryDeck(d) {
         const stateTag = specGeo.stateName && !String(zoneLoc).toLowerCase().includes(specGeo.stateName.toLowerCase())
           ? `, ${specGeo.stateName}`
           : '';
+        const isOwn = specMach.kind === 'workstation';
         const specs = [
           [
-            'GOOGLE COLAB TIER / MACHINE',
+            isOwn ? 'OUR OWN COMPUTER' : 'GOOGLE COLAB TIER / MACHINE',
             `${h.provider || '—'}${h.compute_pool ? ` (${h.compute_pool})` : ''} · ${h.runtime_tier || '—'} · ${h.machine_type || '—'}`,
             specMach.icon,
             specMach.tone,
@@ -710,7 +738,7 @@ export function createBuildTelemetryDeck(d) {
             '',
             false,
           ],
-          [
+          isOwn ? ['LOCATION / NETWORK', 'not sent', 'globe', '', false] : [
             'GCP ZONE / ASN / EGRESS',
             `${zoneLoc}${stateTag} (${h.country || specGeo.country || '—'}) · ${h.asn || '—'} ${h.as_org || ''} · CF ${h.edge_colo || '—'}${h.egress_rtt_ms != null ? ` · ${h.egress_rtt_ms}ms / ${h.egress_mbps ?? '—'} Mbps` : ''}`,
             'globe',
@@ -755,13 +783,15 @@ export function createBuildTelemetryDeck(d) {
         const chips = document.createElement('div');
         chips.className = 'build-target-chips';
         for (const tg of rawTargets) {
-          const ch = document.createElement('button');
+          const isLink = isModule(tg);
+          const ch = document.createElement(isLink ? 'button' : 'span');
+          chips.appendChild(ch);
+          ch.append(createTelIcon('target', 'tel-ico-sm is-cpu'), document.createTextNode(tg));
+          if (!isLink) continue;
           ch.type = 'button';
           ch.className = 'build-target-chip is-clickable';
-          ch.append(createTelIcon('target', 'tel-ico-sm is-cpu'), document.createTextNode(tg));
           ch.title = `Requested root lake build target ${tg} — click to open in beautified Lean 4 Viewer`;
           ch.addEventListener('click', () => ctx.openLeanViewer?.(tg));
-          chips.appendChild(ch);
         }
         tgtCell.append(tK, chips);
         frag.appendChild(tgtCell);
@@ -1063,7 +1093,7 @@ export function createBuildTelemetryDeck(d) {
       refs.specTxt.hidden = !specStr;
       refs.specTxt.title = specStr;
 
-      const geoLabel = mergedHost.gcp_region || mergedHost.gcp_zone || shortColabGeo(mergedHost) || 'Colab';
+      const geoLabel = mergedHost.gcp_region || mergedHost.gcp_zone || shortColabGeo(mergedHost) || (mach.kind === 'workstation' ? 'our own computer' : 'Colab');
       const nextGeoKey = `${mergedHost.country || ''}|${mergedHost.gcp_zone || ''}|${mergedHost.gcp_region || ''}|${mergedHost.edge_colo || ''}|${geoLabel}`;
       if (refs.geoKey !== nextGeoKey) {
         refs.geoKey = nextGeoKey;
@@ -1585,7 +1615,7 @@ export function createBuildTelemetryDeck(d) {
 
         const tdTgt = document.createElement('td');
         const tgts = targetNames(r.target || 'PhysProof');
-        tdTgt.textContent = tgts.map((t) => t.split('.').slice(-1)[0]).join(' + ');
+        tdTgt.textContent = tgts.map((t) => (isModule(t) ? t.split('.').at(-1) : t)).join(' + ');
         tdTgt.title = r.target || 'PhysProof';
 
         const tdMods = document.createElement('td');

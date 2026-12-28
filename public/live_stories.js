@@ -132,14 +132,14 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove 
       id: `r${r.run_id}`, ts, model: seen?.model, ref: rawTarget(r), built: builtOf(r), ms: ts - r.started_at,
       // A run recorded as failed without an error line was stopped or timed out, so say that no such line is here.
       tech: [
-        done ? 'completed' : bad ? `✖ ${bad}` : state === 'failed' ? 'failed' : 'no signal',
+        done ? 'completed' : bad ? `✖ ${bad}` : state === 'failed' ? 'failed' : state === 'ended' ? 'result not recorded' : 'no signal',
         joined(done || bad || state !== 'failed' ? '' : 'no ✖ line', r.tally?.cached ? `${num(r.tally.cached)} cached` : '', r.tally?.warn ? `${num(r.tally.warn)} warn` : '', r.cpu_cores ? `${r.cpu_cores} cores` : ''),
       ],
       tag: done ? (isGate(r.target) ? 'CHECKED' : 'BUILT') : bad ? 'FAILED' : 'STOPPED',
       title: done ? `${name} ${isGate(r.target) ? 'passed' : 'compiled'}.`
-        : bad ? `${name} failed at ${plainName(bad)}.` : state === 'failed' ? `${name} ended early.` : `${name} went silent.`,
+        : bad ? `${name} failed at ${plainName(bad)}.` : state === 'failed' ? `${name} ended early.` : state === 'ended' ? `${name} ended.` : `${name} went silent.`,
       // A build that was stopped or ran out of time is recorded as failed too, so "failed" needs an error line.
-      body: done ? `${files} in ${time}.` : `After ${time}, with ${files} compiled.${bad || state !== 'failed' ? '' : ' That can also mean that somebody stopped it.'}`,
+      body: done ? `${files} in ${time}.` : `After ${time}, with ${files} compiled.${bad || state !== 'failed' ? '' : ' That can also mean that somebody stopped it.'}${state === 'ended' ? ' The result was not recorded.' : ''}`,
       more: [
         ['Run', `${r.run_id}`],
         ...(where ? [['Machine', `${[r.provider, where].filter(Boolean).join(', ')}.`]] : []),
@@ -149,8 +149,8 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove 
   }
   for (const [day, s] of short) {
     out.push({
-      id: `s${day}`, ts: s.ts, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(plural(s.files, 'file'), `${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} ended early` : '')], tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
-      body: `${s.ended ? `${num(s.n - s.ended)} finished, ${num(s.ended)} ended early. ` : ''}${plural(s.files, 'file')} compiled${s.n > 1 ? ' altogether' : ''}.`,
+      id: `s${day}`, ts: s.ts, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(plural(s.files, 'file'), `${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} not completed` : '')], tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
+      body: `${s.ended ? `${num(s.n - s.ended)} finished, ${num(s.ended)} did not. ` : ''}${plural(s.files, 'file')} compiled${s.n > 1 ? ' altogether' : ''}.`,
     });
   }
   return out;

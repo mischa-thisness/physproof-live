@@ -83,7 +83,7 @@ const [
     createClaudeLogoSvg,
     resolveActorLogoSpec,
   },
-  { createLiveMachines, createLineNotes, createRoomPulse },
+  { createLiveMachines, createLineNotes, createRoomPulse, ownName },
   { STORY_FILTERS, createLineStories, createStoryList },
   { VISIT_FILTERS, createVisitSource },
   { fillFeedBar },
@@ -1311,6 +1311,8 @@ export function analyzeComputeBuild(build) {
   const loads = [];
   const disks = [];
   const nets = [];
+  const gpus = [];
+  const gpuMems = [];
   const reads = [];
   const writes = [];
   const num = (v) => (Number.isFinite(v) ? v : NaN);
@@ -1332,6 +1334,8 @@ export function analyzeComputeBuild(build) {
     const c = keep(cpus, num(s.cpu_pct));
     keep(rams, num(s.ram_used_gb));
     keep(loads, num(s.load1));
+    keep(gpus, num(s.gpu_pct));
+    keep(gpuMems, num(s.gpu_mem_gb));
     const dTot = keep(disks, keep(reads, num(s.disk_r_mbs)) + keep(writes, num(s.disk_w_mbs)));
     const nTot = keep(nets, num(s.net_rx_mbs) + num(s.net_tx_mbs));
     const io = dTot + nTot;
@@ -1362,6 +1366,7 @@ export function analyzeComputeBuild(build) {
   const sCpu = sampleSub(cpus);
   const sRam = sampleSub(rams);
   const sLoad = sampleSub(loads);
+  const sGpu = sampleSub(gpus);
   const sDisk = sampleSub(disks);
   const sNet = sampleSub(nets);
 
@@ -1538,6 +1543,14 @@ export function analyzeComputeBuild(build) {
       p90: calcQuantile(sLoad, 0.9),
       peak: peakLoad,
       loadPerCorePeak: ratioOf(peakLoad, cores),
+    },
+    gpu: {
+      avg: avgOf(gpus),
+      p50: calcQuantile(sGpu, 0.5),
+      p90: calcQuantile(sGpu, 0.9),
+      p99: calcQuantile(sGpu, 0.99),
+      peak: peakOf(gpus),
+      peakMemGb: peakOf(gpuMems),
     },
     disk: {
       totalMb: totalDiskMb,
@@ -3800,6 +3813,8 @@ function shortColabHw(r) {
   const cpu = String(r?.cpu_model || '');
   const cores = r?.cpu_cores ? `${r.cpu_cores}c` : '';
   if (isLocal) {
+    const own = ownName(r);
+    if (own !== 'Local') return `${own}${cores ? ` ${cores}` : ''}`;
     const mu = cpu.match(/\b(Ultra\s*\d+|Ryzen\s*\d+|Core\s*i\d|M[1-5](?:\s*(?:Max|Ultra|Pro))?)\b/i);
     if (mu) return `${mu[1].replace(/\s+/g, ' ')}${cores ? ` ${cores}` : ''}`;
     return `Local${cores ? ` ${cores}` : ''}`;
