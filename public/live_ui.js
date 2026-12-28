@@ -7930,7 +7930,10 @@ export function createLiveUi(ctx) {
       renderBuildTelemetry(activeSnap, Boolean(selectedBuildRunId));
     }
     if (!activeSnap?.samples || !hasFullRuns) {
-      const reqRunId = activeSnap?.samples ? '' : selectedBuildRunId;
+      // An ended run that the page only follows may no longer be the newest, so then it asks for the newest one.
+      const followed = [latestBuild, ...(latestBuild?.recent_runs || [])].find((r) => r?.run_id === selectedBuildRunId);
+      const isWanted = isRunChosen || effectiveRunStatus(followed) === 'running';
+      const reqRunId = activeSnap?.samples || !isWanted ? '' : selectedBuildRunId;
       const bUrl = reqRunId
         ? `/?log=builds&room=main&run_id=${encodeURIComponent(reqRunId)}`
         : '/?log=builds&room=main';

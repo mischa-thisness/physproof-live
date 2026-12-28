@@ -965,11 +965,17 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
 
   /** The charts are drawn in CSS pixels, so a new width needs a new drawing. */
   let drawnWidth = 0;
-  const resized = new ResizeObserver(() => {
+  function fitCharts() {
     if (!manifestState.ok || widthOf(areaSvgHost) === drawnWidth) return;
     drawnWidth = widthOf(areaSvgHost);
     renderAreaSection();
     renderGribovSection();
+  }
+  // In the next frame: a new size inside the callback is reported as an error.
+  let fitting = 0;
+  const resized = new ResizeObserver(() => {
+    cancelAnimationFrame(fitting);
+    fitting = requestAnimationFrame(fitCharts);
   });
   resized.observe(areaSvgHost);
 
@@ -1009,6 +1015,7 @@ export async function mountYmLabPanel(container, { onOpenSource, onVerifyProof }
     },
     destroy() {
       paused = true;
+      cancelAnimationFrame(fitting);
       resized.disconnect();
     },
   };

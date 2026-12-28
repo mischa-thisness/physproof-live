@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.ChargedField",
+  "fingerprints": {
+    "decl_sig_sha256": "6de62d48d1403462ffd81f60e0e99bf9e0ca087b9b187113b9c06a51c2725793",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The free charged scalar field in four dimensions carries a charge. It has a particle of charge plus one and a particle of charge minus one with the same mass.",
+    "formal_envelope": "Free fields of any mass above zero, made of two neutral fields of the same mass.",
+    "proof_engine": "The charge rotates the two neutral parts into each other. One quantum of the field lies on the mass shell and has a definite charge."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. In the library's convention momenta are frequencies, so the parameter m stands for the mass 2 pi m."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964",
+      "ReedSimon1975",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT theorem for fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Fock space of a free field"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The library had this field, but not its charge. Here the charge is built as a family of rotations that satisfies FieldCharge.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free fields: the particles do not interact.",
+      "where_idealization_breaks": [
+        "Interactions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Take two kinds of neutral particle with the same mass and mix them. One mixture is a particle of charge plus one, the other is its antiparticle. Turning the two kinds into each other is what the charge does.",
+    "paper_vs_kernel_trap": "The particles here are free, so this is an example of the theorem on equal masses, not a model of a real particle.",
+    "key_equation_ascii": "phi = phi_1 + i phi_2,  [Q, phi] = phi,  [Q, phi*] = -phi*",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "fock-ccr-car-reeh-schlieder"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Equal masses of the two neutral parts",
+      "formal_binder": "massShellMeasure m hm",
+      "what_breaks_if_dropped": "With different masses the rotation would not commute with time evolution, and the charge would not be conserved.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.ChargedField.hasParticle",
+    "informal_claim": "The free charged scalar field has a particle and an antiparticle of the same mass.",
+    "key_tactic_idioms": [
+      "module",
+      "LinearIsometry"
+    ],
+    "anti_goodhart_lesson": "Give an example that meets every premise of a theorem, so that it can't be empty.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for the free Dirac field."
+}

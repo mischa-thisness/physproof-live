@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.SharpPlaces",
+  "fingerprints": {
+    "decl_sig_sha256": "b19af8c1fc4e1fddef2d2d493cb686807ab20834da16df7516bd03d32efe3a5d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A world without antiparticles in which devices at separate places are exactly independent at time zero. A signal still beats light in it.",
+    "formal_envelope": "Free Bose particles on a line with no energy below zero. Every wave has charge plus one, and a device is exactly the wave packet that labels it.",
+    "proof_engine": "At time zero the overlaps are integrals over separate supports. At time three the overlap of two test packets is not zero, and the main theorem gives the early signal."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Antiparticles.FourWorlds.world_with_sharp_places"
+    ],
+    "audit_notes": "Standard axioms only. This answers the objection that a signal is early only because the devices overlap from the start."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hegerfeldt1998",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "A response comes at once or never"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "Sharp places and a lowest energy lead to spreading at once"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Hegerfeldt treats a particle in a box. Here the devices of a field theory are localized, and independence at time zero is a theorem.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A toy model in one dimension.",
+      "where_idealization_breaks": [
+        "Interactions, three dimensions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Alice and Bob each have a device that sits exactly where its label says. At the start neither can influence the other. Before light can arrive, Bob's device can already click because of Alice.",
+    "paper_vs_kernel_trap": "Independence holds at one moment. That it then also holds until light can arrive is what fails here. The devices have unbounded operators; the module SharpRing has an example with bounded ones.",
+    "key_equation_ascii": "at t = 0: B A* = A* B;  at some 0 < t < distance: B(t) A* vacuum != 0",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Devices without an antiparticle part",
+      "formal_binder": "antiparticle _ := 0",
+      "what_breaks_if_dropped": "With an antiparticle part in every device the early response can cancel, and the speed limit can hold.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.FourWorlds.world_with_antiparticles",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.FourWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.FourWorlds.world_with_sharp_places",
+    "informal_claim": "In a toy world with a lowest energy and a delivered charge, but no opposite charge, devices that are independent at time zero still send an early signal.",
+    "key_tactic_idioms": [
+      "integral_congr_ae",
+      "filter_upwards"
+    ],
+    "anti_goodhart_lesson": "Answer the likeliest objection with a second example.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show the same in three dimensions, for a field with mass."
+}

@@ -25,6 +25,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Hover Texts of `#lab/sweep` (`crates/physproof-tips/src/catalog.rs`):** they still said that the run read `8` of `57` files and that Lean checked `21` of `249` regions.
 - **Control Panel of `#lab/sweep` (`public/lab_sweep.js`):** the preset start point lay outside the checked safe set. It now lies inside, and a run that starts outside is marked as simulation only. The source button opens the file that holds the proof, and the browser check is named as what it is, the earlier proof with `21` regions.
 
+## [0.19.119] - 2026-12-28
+
+### Fixed
+- **Nine Lab Pages (`#lab/cone`, `#lab/ym`, `#lab/foam`, `#lab/noise`, `#lab/posets`, `#lab/sprinkle`, `#lab/regime`, and through `public/lab_kit.js` `#lab/antiparticles` and `#lab/influence`):** the pictures are fitted to a new size one frame after the browser reports it. Before, they changed their own size during the report, and the browser logged "ResizeObserver loop completed with undelivered notifications". `tests/watched_sizes.test.mjs` checks this for every lab, and `tests/lab_cards.test.mjs` no longer ignores the message.
+- **Running Build in `#telemetry` (`public/live_ui.js`):** the page could stay on an ended build while another one was running, if it heard of the ended one before it asked for figures. It now asks for the newest build, unless the reader chose one or the one on the page is still running.
+- **Dossiers on Narrow Screens (`public/lean_viewer.js`):** OPEN #OS, OPEN #SOC and GRAPH in a dossier in front of the source view now leave the source view, which covered the opened page.
+- **Helium Film Measurement of 1978 (`BKTBishopReppyTest`, `BKTUniversalJump`):** the page now says that the stored value, 3.50 with an error of 13 percent, is printed in the paper, and names that paper. The evidence grades are unchanged.
+
+## [0.19.118] - 2026-12-28
+### Added
+- **Two Lab Pages for Two Proofs (`public/lab_{antiparticles,influence}.{js,css,wasm}`, `public/lab_kit.{js,css}`, `crates/physproof-{antiparticles,influence}/`):** each page keeps apart what is proved in Lean, what is only computed in the browser and what is not covered.
+  - `#lab/antiparticles`: a sender and a distant receiver in four worlds, and what the receiver reads before light can arrive. "Antiparticles exist, because without them information could travel faster than light" is disproved as a general law. It holds if there is also a lowest energy and a conserved charge that one device can deliver to another. Not covered: that nature obeys these conditions, neutral particles, equal mass in general.
+  - `#lab/influence`: networks of two to four events that send one bit each. Three events can influence each other in a circle without a contradiction, so consistency alone gives no order. If all influences can also be active in one situation, there are no loops. An ordinary selector switch already breaks this second condition. Who can influence whom is given, not derived. The page sorts all 4,096 networks of three events: 744 are consistent, 488 of them meet both conditions, and none of these has a loop.
+- **Rust Cores:** 22 instead of 20, one for each of the two pages. Neither checks a proof.
+- **Pages of the New Lean Files (`dossiers/`, `plain/`):** 14 module pages for the proofs about antiparticles and the speed of light, and two for the order of events from consistency, with plain texts. Two older pages, on the PCT theorem and on the charged free field, point to the new proofs.
+- **Journal Entry (`chronicle/milestones.json`):** one for both proofs, what they show and what they leave out.
+
+### Changed
+- **Map, Link B1 (`public/data/lab-chain.json`):** the first step of the causal road is no longer missing but a special case. It holds for classical signals and given influences, if every set of choices has exactly one outcome and all influences can be at work at once. The second condition is strong, and the map says so beside it. The road now stops at B6.
+- **Page Data (`public/data/`):** from the full build with both new proofs.
+
 ## [0.19.117] - 2026-12-28
 
 ### Added

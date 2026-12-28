@@ -256,7 +256,7 @@ test('#lab in the browser: list, open lab, way back, filter, keys, phone', { ski
       await cdp.evalJs(`location.hash = '#lab/cone'; until(() => active() === 'cone')`);
       await cdp.evalJs(`document.getElementById('tab-index').click(); document.getElementById('tab-lab').click()`);
       assert.deepEqual(await now(), ['open', 'cone', '#lab/cone']);
-      assert.deepEqual(await cdp.evalJs('problems.filter((p) => !/ResizeObserver loop/.test(p))'), []);
+      assert.deepEqual(await cdp.evalJs('problems'), []);
     }
   });
 

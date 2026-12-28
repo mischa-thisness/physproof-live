@@ -626,6 +626,14 @@ const RESULT_PAGES = Object.freeze([
     tip: ['How many partial orders are there?', 'LEADING ORDER PROVED IN LEAN',
       'Labelled partial orders on Fin n, their code by linear extension and cover graph, the two-layer family, and log₂ Pₙ = n²/4 + o(n²). Not covered: the 3n/2 term and the three-layer theorem.',
       'Draw an order, see how it is encoded, and see how fast the number of possible orders grows.'] },
+  { key: 'antiparticles', label: '23 WHY ANTIPARTICLES', badge: 'ONLY WITH TWO CONDITIONS · PROVED IN LEAN', title: 'Opposite Charge from the Speed Limit, a Lowest Energy and a Charge That Can Be Sent',
+    tip: ['Do antiparticles exist because of the speed limit?', 'PROVED IN LEAN, BOTH WAYS',
+      'As a general law disproved by two explicit worlds with SpeedLimit and without the opposite charge. Proved: if no signal beats light, the energy has a lowest value and a conserved charge can be delivered, a state of the opposite charge exists. Not covered: that nature obeys the conditions, neutral particles, equal mass in general.',
+      'One device sends a charge, a distant one waits for it. Take the antiparticles away and see what the receiver reads before light could arrive.'] },
+  { key: 'influence', label: '24 ORDER FROM CONSISTENCY', badge: 'WITH TWO CONDITIONS · PROVED IN LEAN', title: 'Networks of Events: One Outcome for Every Reaction, and When That Forbids Loops',
+    tip: ['Can an order of events come from consistency?', 'PROVED IN LEAN, WITH TWO CONDITIONS',
+      'Who can influence whom is given. If all influences can be active in one situation and every event reads finitely many others, exactly one outcome for every choice of reactions ⇔ no loops of influence and a finite past for every event. Consistency alone is not enough: three events can influence each other in a circle and stay consistent.',
+      'Wire up a few events that send each other bits. See when every way of reacting gives exactly one history, and when that rules out circles.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

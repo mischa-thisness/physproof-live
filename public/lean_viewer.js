@@ -1424,6 +1424,7 @@ export function createLeanViewer(ctx = {}) {
   // Below 1040 px the source view and the dossier don't fit side by side: one of them lies in front.
   const narrowMq = window.matchMedia('(max-width: 1039px)');
   let dossierFront = false;
+  let justLeftFront = false;
   narrowMq.addEventListener('change', () => syncPairedDock());
 
   function syncPairedDock() {
@@ -1446,7 +1447,13 @@ export function createLeanViewer(ctx = {}) {
     dossierBtn.classList.toggle('active', shown);
     dossierBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
     if (wasFront && !dossierFront && !drawerEl.hidden) dossierBtn.focus({ preventScroll: true });
+    if (wasFront && !dossierOpen) {
+      justLeftFront = true;
+      queueMicrotask(() => { justLeftFront = false; });
+    }
   }
+  // A button of the dossier in front that opens another view closes the dossier first. The source must not cover that view.
+  window.addEventListener('ppl:view-change', () => { if (justLeftFront && !drawerEl.hidden) close(); });
 
   function openPairedDossierFor(target) {
     if (!target) return;

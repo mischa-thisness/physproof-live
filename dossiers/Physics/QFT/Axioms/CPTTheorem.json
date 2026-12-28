@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reflect space, reverse time and replace every field by its adjoint: a local relativistic theory with positive energy looks the same afterwards. Physicists conclude from it that a particle and its antiparticle have the same mass and lifetime. That conclusion is not proved here.",
+    "physical_picture": "Reflect space, reverse time and replace every field by its adjoint: a local relativistic theory with positive energy looks the same afterwards. Physicists conclude from it that a particle and its antiparticle have the same mass and lifetime. The module Antiparticles.EqualMass proves the part about the mass, if the fields carry the charge. Equal lifetimes are not proved.",
     "paper_vs_kernel_trap": "The theorem covers Bose fields only, so not the electron. It starts from a Wightman theory and does not construct one. An earlier axiom asked the operator to keep the whole common domain and was false.",
     "key_equation_ascii": "Theta phi_a(f) v = sum_b T(a*, b) phi_b(f(-x)) Theta v",
     "glossary_anchors": [

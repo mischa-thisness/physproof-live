@@ -67,7 +67,11 @@ test('telemetry page in Chrome: the page goes to a build that starts, also if it
     '?log=builds&room=main&run_id=run-c': { room: 'main', build: { ...c, recent_runs: runs } },
     '?log=builds&room=main&run_id=run-d': { room: 'main', build: { ...d, recent_runs: [d, { ...c, status: 'completed' }, ...hello.build.recent_runs] } },
   };
-  const { cdp, until } = await openPage(t, '#telemetry', live, FAKE_SOCKETS);
+  // WEB asks for no build. So the ended run is known before COMPUTE asks for figures, which by address happens only at times.
+  const { cdp, until } = await openPage(t, '#telemetry/web', live, FAKE_SOCKETS);
+  await until(`document.getElementById('telemetry-view')?.dataset.snapshot === 'here'`, 'the first message should be drawn');
+  await sleep(300);
+  await cdp.evalJs(`document.getElementById('tel-scope-compute').click()`);
   const shown = `(document.getElementById('build-run-select').value + ' ' + document.getElementById('sp-cpu-val').textContent)`;
   await until(`${shown}.startsWith('run-c 33')`, 'the run at work should be shown with its figures');
   const news = (run_id, status) => cdp.evalJs(`window.__sockets.telemetry.dispatchEvent(new MessageEvent('message', { data: ${JSON.stringify(JSON.stringify({ type: 'build_delta', build_delta: { run_id, status, updated_at: now + 1000, finished_at: status === 'running' ? 0 : now + 1000, samples: [], modules: [] } }))} }))`);

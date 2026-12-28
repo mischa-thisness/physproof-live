@@ -325,7 +325,8 @@ test('#lab (ALL 9 Labs): exhaustive tips.wasm dual-layer tooltip parity, canvas 
   const siliconKeys = new Set();
   for (const f of allLabFiles) {
     const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
-    if (!withoutChips.includes(f)) assert.ok(src.includes('dataset.leanMod'), `public/${f} must wire data-lean-mod hover chips`);
+    // Pages built with lab_kit.js get their chips from kit.sources.
+    if (!withoutChips.includes(f)) assert.ok(src.includes('dataset.leanMod') || /kit\.sources\(\[/.test(src), `public/${f} must wire data-lean-mod hover chips`);
     assert.ok(!/\.style\.|innerHTML\s*=/.test(src), `public/${f} must keep strict CSP (0 .style., 0 innerHTML)`);
     for (const m of src.matchAll(/'(lab\.[a-z0-9_.]+)'/g)) {
       allKeys.add(m[1]);
