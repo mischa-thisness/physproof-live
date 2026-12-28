@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Results of `physproof-forge` of 2026-12-28 (`fixtures/engine.bin`, `fixtures/engine-nodes-4.bin`, `public/data/forge-status.json`, `public/data/lab-sweep.json`, `public/docs_data.js`, `chronicle/milestones.json`):**
   - **Control:** a new experiment with a smaller safe set. Lean's kernel confirms that the checker accepts all `338` regions. That the checker is right is not proved. Idealized models only.
-  - **Collider data:** all `57` CMS files. `17` of `55` masses are excluded at `g = 0.196` (`300` to `902` and `1180` to `1272` GeV), without a significant excess. `#lab/sweep` now draws the observed and the expected limit.
+  - **Collider data:** all `57` CMS files. `17` of `55` masses are excluded at `g = 0.196` (`300` to `902` and `1180` to `1272` GeV), without a significant excess. The scan errs on the cautious side: at `1000` GeV and `g = 0.20` its formula gives `27.05` signal events, the reference value is `39.12`. `#lab/sweep` now draws the observed and the expected limit.
   - **GW250114:** the intervals leave out the uncertainty of the initial area, and the page says so. **Dark energy:** the preference disappears if the supernova brightness shifts by about `0.044` magnitudes.
   - **Hardware faults:** simulation finds `77` of `81`, the equivalence tool flags `80`, together `81`. One check timed out, so no certificate was issued. **Flavour physics:** one of two methods passes, the report as a whole does not.
   - **Five known counterexamples** now have kernel-checked proofs. **AI benchmark:** `16` of `20` tasks after three rounds (`6`, `12`, `16`), and no gain on unseen tasks.

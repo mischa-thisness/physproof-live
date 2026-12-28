@@ -3105,7 +3105,7 @@
       "p_local": 0.02401507063580805
     },
     "look_elsewhere": "Left out: the simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed.",
-    "readout": "17 of 55 masses excluded for the tested coupling (g = 0.196): 300 to 902 and 1180 to 1272 GeV. No significant excess. The chance for a false signal anywhere in the scan is left out: the simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed."
+    "readout": "17 of 55 masses excluded for the tested coupling (g = 0.196): 300 to 902 and 1180 to 1272 GeV. No significant excess. The scan errs on the cautious side: at 1000 GeV and g = 0.20 its formula gives 27.05 signal events, the reference value is 39.12. The chance for a false signal anywhere in the scan is left out: the simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed."
   },
   "frames": [
     {
