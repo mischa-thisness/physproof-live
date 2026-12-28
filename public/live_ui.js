@@ -4161,7 +4161,7 @@ export function createLiveUi(ctx) {
       }
     } else if (dest.kind === 'lab') {
       const tab = dest.target || 'bell';
-      history.replaceState(null, '', tab === 'bell' ? '#lab' : `#lab/${encodeURIComponent(tab)}`);
+      history.replaceState(null, '', `#lab/${encodeURIComponent(tab)}`);
       ctx.switchView('lab', tab);
     } else if (dest.kind === 'soc') {
       const blk = dest.target && dest.target !== 'soc' && dest.target !== 'true' ? dest.target : null;

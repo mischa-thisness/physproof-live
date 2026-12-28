@@ -290,6 +290,20 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       out.entry = get('sj-cell').textContent !== entry;
       await press('sj-load');
       out.loaded = get('sj-cell').textContent.includes(get('sj-exact').textContent.slice(2));
+      // In every proved example and from many sides: the labels keep off each other and off the note, and nothing leaves the drawing.
+      out.crowded = [];
+      const solid = get('sj-solid');
+      for (const id of [...document.querySelectorAll('[id^="sj-val-"]')].map((n) => n.id)) {
+        await press(id);
+        for (let turn = 0; turn < 12; turn++) {
+          const frame = solid.getBoundingClientRect();
+          const notes = [...solid.children].filter((n) => n.matches('text') && n.textContent).map((n) => n.getBoundingClientRect());
+          const boxes = [...solid.querySelectorAll('.sj-tag rect')].map((n) => n.getBoundingClientRect()).concat(notes);
+          const apart = (p, q) => p.right <= q.left || q.right <= p.left || p.bottom <= q.top || q.bottom <= p.top;
+          if (boxes.length !== 6 + notes.length || !notes.length || boxes.some((p, i) => p.left < frame.left || p.right > frame.right || p.top < frame.top || p.bottom > frame.bottom || boxes.slice(0, i).some((q) => !apart(p, q)))) out.crowded.push(id + ' ' + turn);
+          await key('sj-solid', turn % 4 === 3 ? 'ArrowUp' : 'ArrowLeft');
+        }
+      }
       get('lab-view').scrollTop = 0;
       const view = get('lab-view');
       out.overflow = view.scrollWidth - view.clientWidth;
@@ -321,6 +335,7 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
     assert.deepEqual(seen.matrix, ['yes, 6 × 6', 36]);
     assert.equal(seen.overflow, 0);
     assert.deepEqual(seen.clipped, []);
+    assert.deepEqual(seen.crowded, [], 'no label of the tetrahedron covers another or is cut off');
     assert.deepEqual(seen.tips, [], 'every control has a rollover');
     assert.deepEqual(seen.small, [], 'no text below 11 px');
     assert.deepEqual(seen.problems, []);

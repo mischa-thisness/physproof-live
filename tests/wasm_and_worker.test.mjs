@@ -8,6 +8,7 @@ import test from 'node:test';
 import { disassembleRv64 } from '../public/riscv_ui.js';
 import { STORY_FILTERS } from '../public/live_stories.js';
 import { classifyTelemetryActor, isBotTelemetrySession } from '../src/actor_classify.ts';
+import { hasCard } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA_DIR = process.env.PHYSPROOF_DATA_DIR
@@ -4057,7 +4058,7 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
   // 4. Multi-select Live rooms, 24h+date timestamps, CSS 3-line clamp with zero text truncation, & 4-tab Multi-Lab
   assert.ok(liveSrc.includes('activeRooms') && liveSrc.includes('fmtDateClock(') && liveSrc.includes('is-clamped') && liveSrc.includes('detectSemanticIntel'));
   assert.ok(cssSrc.includes('.live-streams[data-cols="2"]') && cssSrc.includes('.ev-body.is-clamped'));
-  assert.ok(labSrc.includes('lab-suite-tabs') && labSrc.includes('LANDAUER') && labSrc.includes('MAC61') && labSrc.includes('SPECTRAL GAP'));
+  assert.ok(labSrc.includes('mountLabCards') && ['bell', 'landauer', 'crypto', 'spectral'].every(hasCard));
   assert.ok(!/\.style\.|innerHTML\s*=/.test(labSrc), 'public/lab.js must maintain zero inline styles and zero innerHTML');
 
   // 5. v0.17.3 Lazy Markdown Document Viewer (TRUST.md, README.md, SKILL.md, cross-doc Lean/MD navigation)
@@ -4831,7 +4832,7 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
   assert.ok(appSrc.length <= 132_000, `public/app.js (${appSrc.length} B) exceeds 132 KB guardrail`);
   assert.ok(cssSrc.length <= 160_000, `public/app.css (${cssSrc.length} B) exceeds 160 KB guardrail`);
   assert.ok(appSrc.includes('function parseLabHash(') && appSrc.includes("'#lab/pi'") && appSrc.includes("'#lab/hensen2015_e4'"));
-  assert.ok(labSrc.includes('lab-tab-pi') && labSrc.includes('./lab_pi.js'));
+  assert.ok(hasCard('pi') && labSrc.includes('./lab_pi.js'));
   assert.ok(!/\.style\.|innerHTML\s*=/.test(labPiSrc) && !labPiSrc.includes('⚡'), 'public/lab_pi.js must maintain zero inline styles, zero innerHTML, and zero ⚡');
   assert.ok(labPiSrc.includes('FREE f64 SHADOW DRIFT') && labPiSrc.includes('`./ui_wasm.js${new URL(import.meta.url).search}`'));
   assert.ok(labPiCss.includes('.pi-lab-root') && labPiCss.includes('.pi-st-falsified') && labPiCss.includes('.pi-st-proved'));

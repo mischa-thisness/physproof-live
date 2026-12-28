@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Card List of the Labs (`public/lab_cards.js`, `public/lab_figs.js`, `tests/lab_cards.test.mjs`):** one vertical list takes the place of the row of buttons. The 13 exhibits stand in it as labs, next to the pages on the same subject, so there are 36 labs in six groups. Each card has a drawing, the main formula, the main result, its status, the theorem behind it and its limits. The status is one of PROVED (23), DATA IN KERNEL (5), OPEN (3) and NO LEAN PROOF (5), never higher than on the page of the lab, and the buttons above the list filter by it. The tests compare the numbers on the cards with the data files.
+- **List Beside an Open Lab (`public/lab.js`, `public/lab.css`):** with a lab open the list stands to its left, wide or as drawings only. On phones a bar leads back to the list and on to the lab before and after.
+- **Pages Without a Card:** a page that has a row in `RESULT_PAGES` but no record in `lab_cards.js` appears at the end under NEW, with its icon, title and badge.
+
+### Changed
+- **Start of the Lab:** `#lab` opens the first lab, the map from information to gravity, with the list beside it. On phones, where both don't fit, it opens the list. `← LABS` leads to the full list at `#lab/all`. One constant in `public/lab_cards.js`, `OPEN_FIRST`, changes this.
+- **Addresses:** `#exhibits` opens the full list. The Bell test is at `#lab/bell`; its old address `#lab/hensen2015_e4`, `#exhibits/<slug>` and all others keep working.
+- **Exhibits (`public/exhibits_ui.js`):** their own list, header and filters are gone, because the card list does that work.
+
+### Fixed
+- **Tetrahedron on `#lab/sixj` (`public/lab_sixj.js`):** on a phone the note about a missing Euclidean tetrahedron was cut off; it now takes two lines. In slim shapes such as the examples −1/2 and 1/2 the labels of the edges covered each other. A label without room on its edge now stands beside it, joined by a thin line. Volumes below 1 show three decimals instead of `0.0`.
+
 ## [0.19.110] - 2026-12-27
 
 ### Fixed

@@ -184,9 +184,10 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       watch.observe(root, { subtree: true, childList: true, attributes: true, characterData: true });
       await new Promise((r) => setTimeout(r, 400));
       out.changes = changes;
+      out.problems = [...problems]; // of this page, not of the next one
       get('lab-tab-cone').click();
+      for (let i = 0; i < 100 && !get('lab-tab-cone').classList.contains('active'); i += 1) await new Promise((r) => setTimeout(r, 20));
       out.left = document.querySelector('.lab-tb-title').dataset.tip ?? '';
-      out.problems = problems;
       return out;
     })()`);
     assert.equal(end.overflow, 0);

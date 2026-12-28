@@ -635,6 +635,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   const loadingBanner = domEl('div', 'lab-loading', 'LOADING /lab.json · ZERO DO RPCS · ZERO 4TU BUNDLED…');
   rootEl.appendChild(loadingBanner);
+  const listCode = Promise.all([import(`./lab_cards.js${new URL(import.meta.url).search}`), import(`./viz_kit.js${new URL(import.meta.url).search}`)]);
+  listCode.catch(() => {}); // reported below, where it is awaited
 
   let manifest = null;
   try {
@@ -667,6 +669,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   // Dedicated lazy Web Worker for nanoda_lib verification inside Panel 1
   let labVerifySeq = 0;
+
+  // The open lab: toolbar and panels. The list of all labs stands before it.
+  const labMain = domEl('div', 'lab-main');
 
   // === Top Toolbar ===
   const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
@@ -704,31 +709,6 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   tbRight.append(btnSource, btnIndex, btnGraph, jsonLink);
   toolbar.append(tbLeft, tbRight);
 
-  // === Multi-Lab Suite Tab Strip (#37) ===
-  const labTabBar = domEl('div', 'lab-suite-tabs');
-  labTabBar.setAttribute('role', 'tablist');
-  labTabBar.setAttribute('aria-label', 'PhysProof Experimental Verification Laboratories');
-  const pageTab = ({ key, label, front = false }) => ({ id: `lab-tab-${key}`, key, icon: `lab-${key}`, label, featured: front });
-  const labTabsSpec = [
-    { id: 'lab-tab-exhibits', key: 'exhibits', icon: 'lab-exhibits', label: 'EXHIBITS · 13', featured: true },
-    ...RESULT_PAGES.filter(({ front }) => front).map(pageTab),
-    { id: 'lab-tab-bell', key: 'bell', icon: 'lab-bell', label: '1 BELL · E4' },
-    { id: 'lab-tab-landauer', key: 'landauer', icon: 'lab-landauer', label: '2 LANDAUER · PP-0027' },
-    { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3 MAC61 · PP-0136' },
-    { id: 'lab-tab-spectral', key: 'spectral', icon: 'lab-spectral', label: '4 SHADOW & GAP · PP-0032' },
-    { id: 'lab-tab-pi', key: 'pi', icon: 'lab-pi', label: '5 π · NORMALITY' },
-    { id: 'lab-tab-quest', key: 'quest', icon: 'lab-quest', label: '6 QUEST · 4 WAVES' },
-    { id: 'lab-tab-zeta', key: 'zeta', icon: 'lab-zeta', label: '7 ZETA & CHAOS' },
-    { id: 'lab-tab-v2', key: 'v2', icon: 'lab-v2', label: '8 LAB v2 · 5 LENSES' },
-    { id: 'lab-tab-silicon', key: 'silicon', icon: 'lab-silicon', label: '9 SILICON · CIC₀' },
-    { id: 'lab-tab-sweep', key: 'sweep', icon: 'lab-sweep', label: '10 GPU SWEEP' },
-    { id: 'lab-tab-gap', key: 'gap', icon: 'lab-gap', label: '11 UNDECIDABLE GAP · PP-0253' },
-    { id: 'lab-tab-magic', key: 'magic', icon: 'lab-magic', label: '12 MAGIC · FARKAS' },
-    { id: 'lab-tab-ym', key: 'ym', icon: 'lab-ym', label: '13 YANG-MILLS · GRIBOV' },
-    { id: 'lab-tab-core', key: 'core', icon: 'soc', label: '14 CORE64 · RV64IM' },
-    { id: 'lab-tab-cone', key: 'cone', icon: 'lab-cone', label: '15 CAUSAL ORDER · O↑(1,3)' },
-    ...RESULT_PAGES.filter(({ front }) => !front).map(pageTab),
-  ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
     campaigns: 'campaigns',
@@ -743,9 +723,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (title) Object.assign(node.dataset, { tipTitle: title, tipTag: tag, tip: texts.join('\x1e') });
     else for (const name of ['tip', 'tipTitle', 'tipTag']) delete node.dataset[name];
   };
-  const labTabBtns = new Map();
   const labPanels = new Map();
-  let activeLabKey = 'bell';
+  let activeLabKey = 'list';
   let activeV2Lens = 'campaigns';
   let activeExhibitSlug = '';
   let exhibitsLabController = null;
@@ -1028,15 +1007,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
             openLeanViewer: onOpenSource,
             ensureKernelDrawer: (open, k) => { if (open !== false) onVerifyProof?.(k); },
             switchView: (view, sub) => {
-              if (view === 'lab') setActiveLab(sub || 'bell', true);
+              if (view === 'lab') setActiveLab(sub, true);
               else onSwitchView?.(view, sub);
             },
-            onSlugChange: (nextSlug) => {
-              activeExhibitSlug = nextSlug || '';
-              if (typeof onTabChange === 'function' && activeLabKey === 'exhibits') {
-                onTabChange(activeExhibitSlug ? `exhibits/${activeExhibitSlug}` : 'exhibits');
-              }
-            },
+            onShow: (exhibit) => { if (activeLabKey === 'exhibits') tbBadge.textContent = exhibit.scope_badge; },
           });
           syncChildLabPause();
         } catch (err) {
@@ -1089,7 +1063,6 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   // Badge, title, rollover and data file of each tab.
   const TAB_HEAD = {
-    exhibits: ['EXHIBITS · 13', 'Statement, Result, Kernel Certificate, Scope', 'lab.exhibits.charter', '/exhibits.json'],
     bell: ['E4 RAW-DATA LAB', manifest.title || 'Loophole-Free Bell Test', 'lab.bell.p_binom', '/lab.json'],
     landauer: ['THERMODYNAMICS · LANDAUER', 'Landauer Erasure Bound & SKY130 Switching Energy', 'lab.landauer.emin', '/lab.json'],
     crypto: ['ITS CRYPTO · VERIFIED', 'MAC61, Rényi Privacy Amplification & Constant-Time Multiplier', 'lab.crypto.tag', '/lab.json'],
@@ -1110,12 +1083,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const V2_FILES = { omnibus: '/lab-omnibus.json', campaigns: '/lab-campaigns.json', telemetry: '/lab-quest.json' };
 
   function syncToolbarForTab(key) {
-    const [badge, title, tipKey, file] = TAB_HEAD[key];
+    const exhibit = key === 'exhibits' && `exh.${activeExhibitSlug}`;
+    const [badge, title, tipKey, file] = exhibit ? ['EXHIBIT', labCards.titleOf(`exhibits/${activeExhibitSlug}`), exhibit, '/exhibits.json'] : TAB_HEAD[key];
     toolbar.dataset.lab = key;
     tbBadge.textContent = badge;
     tbBadge.dataset.tipKey = tipKey;
     tbTitle.textContent = title;
-    tbTitle.dataset.tipKey = `lab.title.${key}`;
+    tbTitle.dataset.tipKey = exhibit || `lab.title.${key}`;
     for (const node of [tbBadge, tbTitle]) setPageTip(node, resultPages.get(key));
     for (const el of [causalPill, btnSource, btnIndex, btnGraph]) el.hidden = key !== 'bell';
     jsonLink.hidden = !file;
@@ -1124,16 +1098,6 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     jsonLink.textContent = `${href.slice(1).toUpperCase()} ↗`;
     jsonLink.dataset.tipLive = `Active manifest shard: ${jsonLink.href}`;
   }
-
-  // Phones: the tab row scrolls sideways, so centre the selected tab. Never scrolls the page.
-  function revealActiveTab() {
-    const b = labTabBtns.get(activeLabKey);
-    if (!b || labTabBar.scrollWidth <= labTabBar.clientWidth) return;
-    const r = b.getBoundingClientRect();
-    const t = labTabBar.getBoundingClientRect();
-    labTabBar.scrollLeft += r.left + r.width / 2 - (t.left + t.width / 2);
-  }
-  document.getElementById('lab-css-link')?.addEventListener('load', revealActiveTab, { once: true });
 
   // Does nothing for a tab that is there or loading, and tries a tab that failed to load again.
   function mountTab(key) {
@@ -1152,63 +1116,26 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (key === 'v2') ensureV2LabMounted(activeV2Lens);
   }
 
+  /** Opens a lab beside the list, or the list alone for `all`, `exhibits` and unknown names. `list` is the address `#lab`: the first lab, or the list where both don't fit. */
   function setActiveLab(key, notify = true) {
-    const rawKey = String(key || 'bell');
-    const isExh = rawKey === 'exhibits' || rawKey.startsWith('exhibits/');
-    const exhSlug = rawKey.startsWith('exhibits/') ? rawKey.slice(9) : '';
-    const v2LensTarget = Object.prototype.hasOwnProperty.call(V2_LENS_ALIASES, rawKey) ? V2_LENS_ALIASES[rawKey] : null;
-    const target = isExh ? 'exhibits' : (v2LensTarget ? 'v2' : (labTabBtns.has(rawKey) ? rawKey : 'bell'));
+    const first = !key || key === 'list' ? labCards.start() : '';
+    const rawKey = first || String(key || 'list');
+    const slug = rawKey.startsWith('exhibits/') ? labCards.resolve(rawKey.toLowerCase()).slice(9) : '';
+    const lens = Object.hasOwn(V2_LENS_ALIASES, rawKey) ? V2_LENS_ALIASES[rawKey] : null;
+    const target = slug ? 'exhibits' : lens ? 'v2' : labCards.resolve(rawKey) || (rawKey === 'list' ? 'list' : 'all');
     activeLabKey = target;
-    if (isExh) activeExhibitSlug = exhSlug;
-    if (v2LensTarget) activeV2Lens = v2LensTarget;
-    for (const [k, b] of labTabBtns.entries()) {
-      const on = k === target;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    activeExhibitSlug = slug;
+    if (lens) activeV2Lens = lens;
+    for (const [k, panel] of labPanels.entries()) panel.hidden = k !== target;
+    labCards.show(slug ? `exhibits/${slug}` : target);
+    if (labPanels.has(target)) {
+      syncToolbarForTab(target);
+      labMain.scrollTop = 0;
+      mountTab(target);
     }
-    revealActiveTab();
-    for (const [k, panel] of labPanels.entries()) {
-      panel.hidden = k !== target;
-    }
-    syncToolbarForTab(target);
-    mountTab(target);
     syncChildLabPause();
-    if (notify && typeof onTabChange === 'function') {
-      const routeOut = isExh
-        ? (activeExhibitSlug ? `exhibits/${activeExhibitSlug}` : 'exhibits')
-        : (v2LensTarget && rawKey !== 'v2' ? rawKey : target);
-      onTabChange(routeOut);
-    }
+    if (notify || first) onTabChange?.(slug ? `exhibits/${slug}` : lens ? rawKey : target);
   }
-  for (const t of labTabsSpec) {
-    const b = domEl('button', `fbtn lab-suite-tab${t.featured ? ' lab-suite-tab-exhibits' : ''}${t.key === 'bell' ? ' active' : ''}`, t.label);
-    b.type = 'button';
-    b.id = t.id;
-    b.dataset.labIcon = t.icon;
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', t.key === 'bell' ? 'true' : 'false');
-    b.addEventListener('click', () => setActiveLab(t.key, true));
-    setPageTip(b, RESULT_PAGES.find(({ key }) => key === t.key));
-    labTabBtns.set(t.key, b);
-    labTabBar.appendChild(b);
-    if (t.featured) {
-      const sep = domEl('span', 'lab-tab-sep');
-      sep.setAttribute('aria-hidden', 'true');
-      labTabBar.appendChild(sep);
-    }
-  }
-  import(assetUrl('./viz_kit.js'))
-    .then((vk) => {
-      if (!vk?.createObsIcon) return;
-      for (const t of labTabsSpec) {
-        const b = labTabBtns.get(t.key);
-        if (b && !b.querySelector('.lab-tab-ico')) {
-          b.prepend(vk.createObsIcon(t.icon, 'lab-tab-ico'));
-        }
-      }
-      revealActiveTab();
-    })
-    .catch(() => {});
 
   // === 2x2 Cockpit Grid ===
   const grid = domEl('div', 'lab-grid');
@@ -2112,22 +2039,27 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('cone', conePanel);
   for (const { key, panel } of resultPages.values()) labPanels.set(key, panel);
 
-  rootEl.append(labTabBar, toolbar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel, conePanel, ...[...resultPages.values()].map(({ panel }) => panel));
-  setActiveLab(initialTab || 'bell', false);
+  labMain.append(toolbar, exhibitsPanel, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel, magicPanel, ymPanel, corePanel, conePanel, ...[...resultPages.values()].map(({ panel }) => panel));
+  const [{ mountLabCards }, { createObsIcon }] = await listCode;
+  const labCards = await mountLabCards(rootEl, labMain, { pages: RESULT_PAGES, setPageTip, createIcon: createObsIcon });
+  rootEl.append(labMain);
+  setActiveLab(initialTab, false);
 
   return {
     setLabTab(key) {
       setActiveLab(key, false);
     },
     getActiveLab() {
-      return activeLabKey;
+      return activeLabKey === 'exhibits' ? `exhibits/${activeExhibitSlug}` : activeLabKey;
     },
     setPaused(nextPaused) {
       labViewPaused = Boolean(nextPaused);
+      labCards.setPaused(labViewPaused);
       if (!labViewPaused) mountTab(activeLabKey);
       syncChildLabPause();
     },
     destroy() {
+      labCards.destroy();
       if (exhibitsLabController) {
         exhibitsLabController.destroy?.();
         exhibitsLabController = null;

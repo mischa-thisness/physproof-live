@@ -203,13 +203,13 @@ const RTL_FAULT_STAGE = Object.freeze({
 /** Returns the faulty stage of an RTL mutant (1 to 3), or null if it isn't known. */
 export const rtlFaultStage = (mutant) => RTL_FAULT_STAGE[mutant?.num] ?? null;
 
-export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKernelDrawer, switchView, onSlugChange } = {}) {
+/** Shows one exhibit. The list of them is the card list of #lab (lab_cards.js), and `onShow` gets the record for the toolbar above. */
+export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKernelDrawer, switchView, onShow } = {}) {
   const pop = host;
   let payload = null;
   let proofs = new Map();
   let loadP = null;
   let activeSlug = '';
-  let activePillar = 'all';
   let isPaused = false;
   const teardowns = new Set();
 
@@ -333,41 +333,6 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     return box;
   }
 
-  function selectExhibit(nextSlug) {
-    runTeardowns();
-    activeSlug = resolveSlug(nextSlug);
-    onSlugChange?.(activeSlug);
-    render();
-    if (typeof window !== 'undefined' && pop?.scrollIntoView) {
-      const top = pop.getBoundingClientRect?.().top ?? 0;
-      if (top < 0) pop.scrollIntoView({ block: 'start', behavior: 'auto' });
-    }
-  }
-
-  function makeHeader(currentEx = null) {
-    const all = Array.isArray(payload?.exhibits) ? payload.exhibits : [];
-    // The toolbar above shows the title of the list; the heading stays for screen readers.
-    if (!currentEx) return el('h2', 'sr-only', `EXHIBITS${all.length ? ` · ${all.length}` : ''}`);
-    const hdr = el('div', 'exh-hdr');
-    const back = mkButton('btn', `← ALL (${all.length})`, () => selectExhibit(''));
-    back.id = 'exh-back';
-    hdr.append(back, tip(el('h2', 'exh-title', `${currentEx.index} · ${currentEx.title}`), `exh.${currentEx.slug}`));
-    const idx = all.findIndex((e) => e.slug === currentEx.slug);
-    if (idx >= 0 && all.length > 1) {
-      const step = (ex, text, what) => {
-        const b = mkButton('btn', text, () => selectExhibit(ex.slug));
-        b.setAttribute('aria-label', `${what} exhibit: ${ex.title}`);
-        return b;
-      };
-      const prev = all[(idx - 1 + all.length) % all.length];
-      const next = all[(idx + 1) % all.length];
-      const stepper = el('div', 'exh-stepper');
-      stepper.append(step(prev, `← ${prev.index}`, 'Previous'), el('span', 'lab-t', `${idx + 1} / ${all.length}`), step(next, `${next.index} →`, 'Next'));
-      hdr.append(stepper);
-    }
-    return hdr;
-  }
-
   // Helper for 0 Hz idle bounded animation loops with automatic visibilitychange + teardown pause.
   function startBoundedAnim(stepFn) {
     if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
@@ -402,45 +367,6 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     };
     teardowns.add(stop);
     return stop;
-  }
-
-  function renderList() {
-    runTeardowns();
-    pop.textContent = '';
-    const all = payload.exhibits || [];
-    const hdr = makeHeader();
-    const bar = el('div', 'exh-row exh-filters');
-    const pillars = new Map([['all', `ALL ${all.length}`]]);
-    for (const ex of all) if (ex.pillar && !pillars.has(ex.pillar)) pillars.set(ex.pillar, ex.pillar_label || ex.pillar);
-    for (const [pid, lbl] of pillars) {
-      const b = mkToggle(pid === activePillar, lbl, () => {
-        activePillar = pid;
-        renderList();
-        pop.querySelector(`[data-exh-pillar="${pid}"]`)?.focus();
-      });
-      b.dataset.exhPillar = pid;
-      bar.append(b);
-    }
-    const shown = activePillar === 'all'
-      ? all
-      : all.filter((ex) => ex.pillar === activePillar || (Array.isArray(ex.pillars) && ex.pillars.includes(activePillar)));
-
-    const heads = [['#'], ['EXHIBIT'], ['STATEMENT', 'exh.col.statement'], ['RESULT', 'exh.col.result'], ['CERTIFICATE', 'exh.closures'], ['SCOPE', 'exh.col.scope']];
-    const tbl = table(heads, shown.map((ex) => {
-      const certs = (ex.verify_keys || []).map((k) => proofs.get(k)?.decl || k);
-      const cert = certs.length ? certs[0].split('.').pop() + (certs.length > 1 ? ` +${certs.length - 1}` : '') : MISSING;
-      return [[ex.index, 'exh-idx'], [''], [statementOf(ex), 'exh-st'], [ex.metric, toneClass(ex.tone)], [cert, 'exh-cert'], [ex.scope_badge, 'exh-scope']];
-    }));
-    tbl.classList.add('exh-index');
-    [...tbl.tBodies[0].rows].forEach((tr, i) => {
-      const ex = shown[i];
-      const open = mkButton('exh-card', ex.title, () => selectExhibit(ex.slug));
-      open.dataset.exhibitSlug = ex.slug;
-      tip(open, `exh.${ex.slug}`);
-      tr.cells[1].append(open);
-      tr.addEventListener('click', (e) => { if (!e.target.closest('button')) selectExhibit(ex.slug); });
-    });
-    pop.append(hdr, bar, tbl);
   }
 
   // 01: the Bayes factor of each model against the number of models tried
@@ -1382,7 +1308,6 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
   function renderDetail(ex) {
     runTeardowns();
     pop.textContent = '';
-    pop.append(makeHeader(ex));
     const slug = ex.slug;
     if (slug === 'almost-discovery') pop.append(renderAlmostDiscovery(ex));
     else if (slug === 'dark-energy') pop.append(renderDarkEnergy(ex));
@@ -1403,15 +1328,14 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     if (!pop) return;
     if (!payload) {
       pop.textContent = '';
-      pop.append(makeHeader(), el('p', 'lab-t', '/exhibits.json …'));
+      pop.append(el('p', 'lab-t', '/exhibits.json …'));
       return;
     }
-    const target = resolveSlug(activeSlug);
-    const found = target
-      ? payload.exhibits.find((e) => e.slug === target || (Array.isArray(e.aliases) && e.aliases.includes(activeSlug)))
-      : null;
-    if (found) renderDetail(found);
-    else renderList();
+    const found = payload.exhibits.find((e) => e.slug === activeSlug);
+    if (found) {
+      onShow?.(found);
+      renderDetail(found);
+    } else pop.replaceChildren(el('p', 'c-ax', `/exhibits.json has no exhibit ${activeSlug}`));
   }
 
   async function ensureLoaded() {
@@ -1446,17 +1370,10 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     if (!payload) render(); // the loading note; the exhibit itself is drawn once, below
     try {
       await ensureLoaded();
-      const matched = activeSlug
-        ? payload.exhibits.find((e) => e.slug === activeSlug || (Array.isArray(e.aliases) && e.aliases.includes(activeSlug)))
-        : null;
-      if (activeSlug && !matched) {
-        activeSlug = '';
-        onSlugChange?.('');
-      }
       render();
     } catch (err) {
       pop.textContent = '';
-      pop.append(makeHeader(), el('p', 'c-ax', `/exhibits.json could not be loaded: ${err.message || err}`));
+      pop.append(el('p', 'c-ax', `/exhibits.json could not be loaded: ${err.message || err}`));
     }
   }
 

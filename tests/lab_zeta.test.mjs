@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { hasCard } from './helpers/lab_module.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -132,7 +133,7 @@ test('v0.18.7 #lab/zeta: manifest schema, +0 B cold boot, strict CSP, routing & 
   assert.ok(!htmlSrc.includes('lab_zeta.css') && !htmlSrc.includes('lab_zeta.js'), 'lab_zeta assets must stay strictly lazy (+0 B cold boot)');
   assert.ok(!appSrc.includes('lab_zeta.js') && !appSrc.includes('lab_zeta.css') && !appSrc.includes('lab-zeta.json'), 'app.js must not eagerly load #lab/zeta assets');
   assert.ok(appSrc.includes("'#lab/zeta'") && appSrc.includes("'#lab/pi'") && appSrc.includes("'#lab/quest'"));
-  assert.ok(labSrc.includes('lab-tab-zeta') && labSrc.includes('./lab_zeta.js') && labSrc.includes('./lab_pi.js') && labSrc.includes('./lab_quest.js'));
+  assert.ok(hasCard('zeta') && labSrc.includes('./lab_zeta.js') && labSrc.includes('./lab_pi.js') && labSrc.includes('./lab_quest.js'));
   assert.ok(palSrc.includes("'#lab/zeta'"));
   assert.ok(!/\.style\.|innerHTML\s*=/.test(labZetaSrc) && !labZetaSrc.includes('⚡'), 'public/lab_zeta.js must have zero inline styles, zero innerHTML, and zero ⚡');
   assert.ok(labZetaCss.includes('.zt-lab-root') && labZetaCss.includes('.zt-unseen-badge') && labZetaCss.includes('.zt-atlas-foot .zt-pill'));

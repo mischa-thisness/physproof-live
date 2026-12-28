@@ -22,7 +22,7 @@ export function viewUrl(view, hash, labTab = '') {
   const root = VIEWS[view];
   if (!root) return '/';
   if (hash === root || hash.startsWith(`${root}/`)) return `/${hash}`;
-  return view === 'lab' && labTab && labTab !== 'bell' ? `/${root}/${labTab}` : `/${root}`;
+  return view === 'lab' && labTab ? `/${root}/${labTab}` : `/${root}`;
 }
 
 let started = false;
@@ -55,7 +55,7 @@ export function initPhoneNav() {
     const open = phone.matches && anyOpen;
     if (open && baseUrl === null) {
       const openUrl = location.href;
-      const labTab = $('.lab-suite-tab.active')?.id.replace(/^lab-tab-/, '') || '';
+      const labTab = $('.lc-card.active')?.dataset.lab || '';
       history.replaceState(null, '', viewUrl(returnTo || view, location.hash, labTab));
       baseUrl = location.href;
       history.pushState(null, '', openUrl);

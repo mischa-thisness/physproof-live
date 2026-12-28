@@ -921,7 +921,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
         else if (k === 'os') onOpenRiscv?.();
         else if (k === 'engine') location.hash = '#engine';
-        else if (k === 'lab') location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`;
+        else if (k === 'lab') location.hash = `#lab/${lk.target}`;
       });
     }
     return btn;

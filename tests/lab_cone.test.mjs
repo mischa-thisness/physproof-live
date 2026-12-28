@@ -6,6 +6,8 @@ import test from 'node:test';
 import { EVENTS, NO_CHANGE, REACH, boost, compareWithList, extraEvents, freeField, influence, moveBack, moveEvent, readList } from '../public/light_cone.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 import { startStaticServer } from './helpers/static_server.mjs';
+import { cardId } from '../public/lab_cards.js';
+import { hasCard } from './helpers/lab_module.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
 const text = (name) => fs.readFileSync(path.join(PUB, name), 'utf8');
@@ -108,7 +110,7 @@ test('#lab/cone: the numbers in the text are right', () => {
 test('#lab/cone loads nothing before the tab is opened and keeps to the rules of the site', () => {
   const lab = text('lab.js');
   for (const name of ['index.html', 'app.js']) assert.ok(!/lab_cone|light_cone/.test(text(name)), `${name} must not mention this page`);
-  assert.ok(lab.includes('lab-tab-cone') && lab.includes('./lab_cone.js'));
+  assert.ok(hasCard('cone') && lab.includes('./lab_cone.js'));
   const js = ['lab_cone.js', 'light_cone.js'].map(text).join('\n');
   assert.ok(!/\.style\b|innerHTML|eval\(/.test(js), 'no inline styles, no innerHTML');
   assert.ok(!/^import /m.test(js), 'other modules are loaded with the version number');
@@ -120,7 +122,7 @@ test('#lab/cone loads nothing before the tab is opened and keeps to the rules of
   const tips = fs.readFileSync(path.join(PUB, 'tips.wasm'));
   const explained = (key) => assert.ok(tips.includes(`${key}\x1f`), `tips.wasm must explain ${key}`);
   for (const key of ['lab-tab-cone', 'lab.cone.scope']) {
-    assert.ok(lab.includes(`'${key}'`));
+    assert.ok(key === cardId('cone') || lab.includes(`'${key}'`));
     explained(key);
   }
   const keys = new Set(page.match(/lab\.cone\.\w+/g));

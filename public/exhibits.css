@@ -1,9 +1,7 @@
 /* Exhibits (#lab/exhibits, #exhibits): layout and chart strokes only. Loaded when the panel opens. */
 @layer views{
 .exh-panel{display:flex;flex-direction:column;gap:var(--pad);min-width:0;padding:var(--gap) 0}
-.exh-hdr,.exh-fx,.exh-h,.exh-row,.exh-stepper{display:flex;align-items:center;gap:var(--gap);flex-wrap:wrap;min-width:0}
-.exh-title{margin:0;color:var(--ink-0);font-size:var(--fs-l);font-weight:500;line-height:var(--lh)}
-.exh-stepper{margin-left:auto}
+.exh-fx,.exh-h,.exh-row{display:flex;align-items:center;gap:var(--gap);flex-wrap:wrap;min-width:0}
 .exh-fx,.exh-h{justify-content:space-between}
 .exh-panel h3,.exh-panel p{margin:0}
 .exh-detail,.exh-col{display:flex;flex-direction:column;gap:var(--sec);min-width:0}
@@ -30,10 +28,8 @@
 
 .exh-card{padding:0;border:0;background:none;color:var(--ink-0);font:inherit;text-align:left;cursor:pointer}
 .exh-card:hover,.is-sel .exh-card{color:var(--neon)}
-.exh-idx,.exh-scope{color:var(--ink-2)}
-.exh-st{color:var(--ink-0)}
+.exh-idx{color:var(--ink-2)}
 .exh-cert{color:var(--ink-1);overflow-wrap:anywhere}
-.exh-index tbody tr{cursor:pointer}
 
 .exh-slider{flex:1 1 180px;min-width:140px;height:var(--ctrl-h);margin:0;accent-color:var(--neon);cursor:pointer}
 .exh-sl{min-width:96px;color:var(--ink-1);font-size:var(--fs-s)}
@@ -59,10 +55,8 @@
 .exh-d-live{fill:var(--live)}.exh-d-ok{fill:var(--pure)}.exh-d-bad{fill:var(--ax)}.exh-d-warn{fill:var(--sorry)}.exh-d-dim{fill:var(--ink-3)}
 .exh-svg circle.is-sel{stroke:var(--ink-0);stroke-width:2}
 
-@media (min-width:1200px){.exh-index .exh-cert{white-space:nowrap}}
-@media (max-width:1100px){.exh-cols{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:1000px){.exh-cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){
-.exh-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
 .exh-two{grid-template-columns:minmax(0,1fr)}
 .exh-kv{grid-template-columns:fit-content(38%) minmax(0,1fr)}
 .exh-kv-sub{grid-column:2}
@@ -74,8 +68,8 @@
 .exh-panel .exh-pm .btn{height:auto;min-height:var(--ctrl-h);white-space:pre-wrap}
 @media (max-width:767px){
 .exh-panel .t-t td[data-h]:not(:first-child)::before{content:attr(data-h);display:block;color:var(--ink-2)}
-.exh-panel .exh-index tr,.exh-panel .exh-mutants tr{grid-template-columns:28px minmax(0,1fr);gap:2px 0}
-.exh-panel :is(.exh-index,.exh-mutants) tr > *{grid-column:2}
-.exh-panel :is(.exh-index,.exh-mutants) tr > :first-child{grid-column:1}
-.exh-panel :is(.exh-index,.exh-mutants) td[data-h]:not(:first-child)::before{content:none}
+.exh-panel .exh-mutants tr{grid-template-columns:28px minmax(0,1fr);gap:2px 0}
+.exh-panel .exh-mutants tr > *{grid-column:2}
+.exh-panel .exh-mutants tr > :first-child{grid-column:1}
+.exh-panel .exh-mutants td[data-h]:not(:first-child)::before{content:none}
 }
