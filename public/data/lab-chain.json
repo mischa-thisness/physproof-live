@@ -1,8 +1,8 @@
 {
- "date": "2026-12-27",
- "stamp": "Lean statements read at PhysProof 93c809c9, 27 December 2026",
+ "date": "2026-12-28",
+ "stamp": "Lean statements read at PhysProof 17292d60, 28 December 2026",
  "commits": {
-  "main": "93c809c9"
+  "main": "17292d60"
  },
  "links": [
   {
@@ -1186,19 +1186,49 @@
    "a": "Information rules",
    "b": "Causal order",
    "claim": "bits ⟹ a partial order of events",
-   "status": "missing",
-   "scope": "",
-   "theorems": [],
-   "assumes": [],
-   "gap": "bits_to_geometry_unconditional_strong takes the causal set and calls it the spacetime: same points, dimension 4 by definition, volume = number of points.",
+   "status": "special",
+   "scope": "classical signals, given influences, consistent; proved if all influences can be at work at once",
+   "theorems": [
+    {
+     "name": "consistent_iff_pastFinite_order",
+     "file": "PhysProof/Foundations/Pregeometry/CausalOrderFromBits.lean",
+     "line": 324,
+     "where": "main",
+     "says": "under the extra rule and finite reading: consistent exactly if there is no loop and every event has only finitely many in its past",
+     "mainLine": 324
+    },
+    {
+     "name": "causalSetOfBits_lt_iff",
+     "file": "PhysProof/Foundations/Pregeometry/CausalOrderFromBits.lean",
+     "line": 368,
+     "where": "main",
+     "says": "the order as a causal set, for countably many events",
+     "mainLine": 368
+    },
+    {
+     "name": "consistent_with_active_circle",
+     "file": "PhysProof/Foundations/Pregeometry/CausalOrderFromBitsLimits.lean",
+     "line": 117,
+     "where": "main",
+     "says": "without the extra rule: consistent, with three events in a circle",
+     "mainLine": 117
+    }
+   ],
+   "assumes": [
+    "The events are given, and with them who can influence whom",
+    "Every event chooses freely how to answer, and every set of choices has exactly one outcome",
+    "The extra rule: there is a situation in which all influences are at work at once",
+    "Each event reads the signals of finitely many others"
+   ],
+   "gap": "That consistency alone is enough: it isn’t, because three events can influence each other in a circle and still leave exactly one outcome. That nature obeys the extra rule. Anything about random or quantum signals. That the order looks like a spacetime. The extra rule is strong: it fails already in an ordered network of four events in which one signal only decides which of two others is heard. It also excludes every consistent case in which the direction of influence depends on the signals. In general relativity the causal structure isn’t fixed, so whether the rule fits there is open.",
    "near": [
     {
      "name": "bits_to_geometry_unconditional_strong",
      "file": "PhysProof/Targets/PregeometryTarget.lean",
-     "line": 42,
+     "line": 43,
      "where": "main",
-     "says": "",
-     "mainLine": 42
+     "says": "takes the causal set as given and calls it the spacetime",
+     "mainLine": 43
     }
    ],
    "exp": {
@@ -1207,10 +1237,13 @@
     "src": []
    },
    "lit": [
+    "bw16",
+    "tb23",
+    "hardy07",
     "blms"
    ],
    "tested": [],
-   "plain": "The other road: instead of heat, start from which event can influence which. How such an order grows out of information is not shown."
+   "plain": "The other road: instead of heat, start from which event can influence which. If events choose freely, every set of choices has exactly one outcome, and all influences can be at work at once, then cause and effect form an order without loops. Who can influence whom is put in by hand, and the last condition is a strong one."
   },
   {
    "id": "B2",
@@ -1676,7 +1709,7 @@
   "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. The steps that join the two, and join both to nature, are not among them.",
   "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, was done by others on paper and is not in this library.",
   "Accept published papers and four assumptions as well, and the upper road does reach Einstein’s equation. The four assumptions are the price: the rule that turns quantum states into chances; a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the third.",
-  "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture.",
+  "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture. Its first step is proved only under a strong extra condition.",
   "Neither road yet gives a confirmed number that differs from the physics we already have."
  ],
  "sources": {
@@ -1919,6 +1952,21 @@
    "label": "Zhu et al. 2025",
    "url": "https://arxiv.org/abs/2504.00781",
    "note": ""
+  },
+  "bw16": {
+   "label": "Baumeler, Wolf 2016",
+   "url": "https://doi.org/10.1088/1367-2630/18/1/013036",
+   "note": "three events in a circle, with exactly one outcome for every set of choices"
+  },
+  "tb23": {
+   "label": "Tselentis, Baumeler 2023",
+   "url": "https://doi.org/10.1103/PRXQuantum.4.040307",
+   "note": "for finitely many events, that consistency and the extra rule exclude loops follows shortly from their Theorem 5"
+  },
+  "hardy07": {
+   "label": "Hardy 2007",
+   "url": "https://arxiv.org/abs/gr-qc/0608043",
+   "note": "general relativity as a theory whose causal structure isn’t fixed"
   }
  }
 }

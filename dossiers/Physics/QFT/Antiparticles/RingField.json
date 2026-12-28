@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.RingField",
+  "fingerprints": {
+    "decl_sig_sha256": "62dde36a9d4c50e490b50b5fdcad5ba59d201eb1f094a56915f1cfac8e8ebdc7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A Fermi field on a ring gives a charged theory with a lowest energy. If every mode has full weight, operations of devices that light can't connect anticommute.",
+    "formal_envelope": "Waves run one way around a ring at the speed of light, with frequencies 2 pi (k + 1/2) / T. A device is a continuous function on the ring, placed at its support.",
+    "proof_engine": "Fourier coefficients turn time evolution into a shift around the ring, and Parseval's identity turns a separation of supports into a zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The half in the frequencies means that a wave changes its sign after one turn."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1997",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1997",
+        "ref": "Volume 2",
+        "role": "Operators that create and annihilate particles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BratteliRobinson1997",
+        "ref": "Volume 2",
+        "role": "Anticommuting fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The book treats general systems of Fermi particles. This is one example on a ring, small enough to check completely.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib has Fourier series on a circle, not this field.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One dimension, waves in one direction, no mass, no interaction.",
+      "where_idealization_breaks": [
+        "Mass, more dimensions and interaction."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A charge runs around a ring at the speed of light. A device covers an arc of the ring. If no wave is left out, two devices on separate arcs can't influence each other until the charge has had time to run across the gap.",
+    "paper_vs_kernel_trap": "The speed limit is proved for full weights only. If the modes with negative frequency are struck out, it fails.",
+    "key_equation_ascii": "psi(f) psi(g)* + psi(g)* psi(f) = integral of g conj(f)",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Full weight of every mode",
+      "formal_binder": "(hw : ∀ k, F.modes.weight k = 1)",
+      "what_breaks_if_dropped": "If the modes with negative frequency are struck out, the speed limit fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.RingWorlds.ring_without_antiparticles",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.RingWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.RingField.speedLimit_of_full_weight",
+    "informal_claim": "The Fermi field on a ring obeys the speed limit if every mode has full weight.",
+    "key_tactic_idioms": [
+      "AddCircle.fourierCoeff",
+      "HasSum"
+    ],
+    "anti_goodhart_lesson": "Use the whole set of modes when a sum has to vanish outside the reach of light.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add waves that run the other way, to get a field with mass."
+}

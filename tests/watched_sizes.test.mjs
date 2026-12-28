@@ -35,9 +35,14 @@ const NOTE_CHANGES = `(() => {
 })()`;
 
 test('no lab changes the size of an element while it is told about that size', { skip: chromeBin ? false : 'No local Chromium/Chrome binary available', timeout: 300_000 }, async (t) => {
-  const watching = fs.readdirSync(PUB).filter((name) => /^lab_(?!cards)\w+\.js$/.test(name) && fs.readFileSync(path.join(PUB, name), 'utf8').includes('new ResizeObserver('));
+  const text = (name) => fs.readFileSync(path.join(PUB, name), 'utf8');
+  const files = fs.readdirSync(PUB).filter((name) => /^lab_(?!cards)\w+\.js$/.test(name));
   const queue = THEMES.flatMap(([, keys]) => keys);
-  assert.deepEqual(watching.filter((name) => !queue.includes(name.slice(4, -3))), [], 'each of these files belongs to one page');
+  // The file whose observer watches the pictures of a page: its own, or the one that several pages share.
+  const watcher = new Map(files.filter((name) => text(name).includes('kit.sized(')).map((name) => [name.slice(4, -3), 'lab_kit.js']));
+  for (const name of files) if (text(name).includes('new ResizeObserver(') && name !== 'lab_kit.js') watcher.set(name.slice(4, -3), name);
+  assert.ok([...watcher.values()].includes('lab_kit.js'), 'pages use the shared observer');
+  assert.deepEqual([...watcher.keys()].filter((key) => !queue.includes(key)), [], 'each of these files belongs to one page');
   const found = {};
   await Promise.all([1, 2, 3].map(async () => {
     // One browser for each row of pages: a page behind another one is told nothing.
@@ -56,8 +61,8 @@ test('no lab changes the size of an element while it is told about that size', {
       await page.send('Page.addScriptToEvaluateOnNewDocument', { source: NOTE_CHANGES });
       await page.send('Page.navigate', { url: `http://127.0.0.1:${port}/#lab/${key}` });
       // Without its style sheet, a picture has the size that its own attributes give it. The sheet comes once the lab was told of that.
-      const own = `lab_${key}.js`;
-      let isTold = !watching.includes(own);
+      const own = watcher.get(key);
+      let isTold = !own;
       if (isTold) await wait(1500);
       for (let i = 0; i < 200 && !isTold; i++) {
         await wait(100);

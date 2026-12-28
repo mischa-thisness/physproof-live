@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.QuietBeforeLight",
+  "fingerprints": {
+    "decl_sig_sha256": "fb59d360f723a20ec3309a17bf58ffcdcb9bf018bbdbb0ffeaa87810f4c4ce1d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If operations that light can't connect commute or anticommute, a sender that starts excited changes nothing in the receiver's state until light can arrive, for pulses of any strength.",
+    "formal_envelope": "Two-level devices with bounded operators and instant pulses. The sender starts in its upper level, the field in the vacuum, the receiver in any state of its two levels.",
+    "proof_engine": "The receiver's operator passes through the sender's pulse up to a sign. Because charge is conserved, the terms in which the sign would matter are zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The speed limit means that operations which light can't connect commute or anticommute. The theorem compares the receiver's 2x2 state with and without the sender's pulse; `deviceState_excited` identifies the reading as one entry of it. `influence_is_change_of_rate` shows for bounded operators that the influence in the main theorem is half the second derivative of the receiver's rate in the sender's strength, at strength zero. If it is not zero, the reading changes for every small enough strength of the sender and then every small enough strength of the receiver, neither of them zero (`reading_changes_of_influence`)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BuchholzYngvason1994",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BuchholzYngvason1994",
+        "ref": "Phys. Rev. Lett. 73, 613 (1994)",
+        "role": "A change in the reading waits for light"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BuchholzYngvason1994",
+        "ref": "Phys. Rev. Lett. 73, 613 (1994)",
+        "role": "A change in the reading waits for light"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper argues in general terms for quantum field theory. Here the sender and the receiver are two-level devices, and the equality is exact at every strength.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pulses that last no time, devices with bounded operators.",
+      "where_idealization_breaks": [
+        "Devices that stay switched on.",
+        "Bose fields, whose operators are unbounded."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Bob's device may click by itself, because the vacuum of a theory with antiparticles need not be silent for it. What Alice does changes nothing in it until light can arrive.",
+    "paper_vs_kernel_trap": "The reading need not be zero before light arrives. Only the change caused by the sender is zero. The sender has to start in its upper level. If operations only anticommute and it could start in a superposition of its levels, the receiver's state could change early even with antiparticles, which is not proved here. For such charges these superpositions are not allowed.",
+    "key_equation_ascii": "state(Bob, Alice on) = state(Bob, Alice off) for |t| < distance",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict speed limit",
+      "formal_binder": "(hS : T.SpeedLimit)",
+      "what_breaks_if_dropped": "On the ring without antiparticles the reading changes before light can arrive.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.RingWorlds.ring_devices_without_antiparticles_beat_light",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.RingWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.ChargedTheory.receiver_waits_for_light_of_speedLimit",
+    "informal_claim": "If operations that light can't connect commute or anticommute, the receiver's state is the same with and without the pulse of an excited sender until light can arrive.",
+    "key_tactic_idioms": [
+      "NormedSpace.exp",
+      "ContinuousLinearMap.ext"
+    ],
+    "anti_goodhart_lesson": "Compare the receiver with and without the sender, not its reading with zero.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow devices that stay switched on for a finite time."
+}

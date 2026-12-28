@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.RingModes",
+  "fingerprints": {
+    "decl_sig_sha256": "5099929c135e604096aab2d441fb08430c12476850e901865a246b71bfe163fd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Filling or emptying one mode of a Fermi field is a bounded operation, and operations on different modes anticommute.",
+    "formal_envelope": "One mode for each whole number, negative ones included. A state assigns an amplitude to every finite set of filled modes. Energy and charge are sums over the filled modes.",
+    "proof_engine": "Adds or removes one element of a finite set, with a sign that counts the filled modes below it."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. Used for the worlds on a ring, where devices need bounded operators."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1997",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1997",
+        "ref": "Volume 2",
+        "role": "Operators that create and annihilate particles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BratteliRobinson1997",
+        "ref": "Volume 2",
+        "role": "Anticommutation relations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The book works over any Hilbert space of waves. Here the waves are numbered, which is enough for a ring.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib has Clifford algebras, not this Fock space.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Modes numbered by whole numbers.",
+      "where_idealization_breaks": [
+        "A continuum of waves needs another construction."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each mode is a seat that is empty or taken. Lowering empties a seat, raising fills it. The sign makes the order of two such operations matter by a factor of minus one.",
+    "paper_vs_kernel_trap": "The operators here act on states with any finite number of filled modes, and on their limits. No energy or charge is fixed yet: both are chosen later as weights.",
+    "key_equation_ascii": "a_j a*_k + a*_k a_j = 1 if j = k, else 0",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sign that counts the filled modes below",
+      "formal_binder": "sign k S",
+      "what_breaks_if_dropped": "Without the sign, operations on different modes would commute instead of anticommute.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.RingWorld.lower_raise",
+    "informal_claim": "Emptying one numbered mode and filling another anticommute. For the same mode, the two orders add up to one.",
+    "key_tactic_idioms": [
+      "Finset.prod",
+      "split_ifs"
+    ],
+    "anti_goodhart_lesson": "Check the relations for equal and for different modes separately.",
+    "difficulty_tier": "undergrad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Let any ordered set number the modes."
+}

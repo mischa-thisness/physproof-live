@@ -1,6 +1,6 @@
 {
   "schema": "ppl-counts-v1",
-  "version": "0.19.117",
+  "version": "0.19.118",
   "toolchain": "leanprover/lean4:v4.37.0",
   "lean_version": "4.37.0",
   "lean_minor": "4.37",
@@ -13,8 +13,8 @@
   "predictions": 156,
   "refutations": 72,
   "bands": 43,
-  "citations": 701,
-  "citations_verified": 653,
+  "citations": 713,
+  "citations_verified": 665,
   "citations_manual": 47,
   "citations_banned_control": 1,
   "glossary_terms": 222,

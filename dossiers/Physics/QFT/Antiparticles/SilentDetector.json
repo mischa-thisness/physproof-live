@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.SilentDetector",
+  "fingerprints": {
+    "decl_sig_sha256": "29c1e117b9e58d56884a24436d86d463eef00c7aea9ba92d8807275d1e2aa421",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If energy has a lowest value, an amplitude that is zero during some stretch of time is zero at all times.",
+    "formal_envelope": "Any energy operator, given by its spectral measure, with no energies below some value. The amplitude is a matrix element, or a bounded operator applied to the state as it evolves.",
+    "proof_engine": "Continues the amplitude into half of the complex time plane, glues it to zero along the interval and applies the identity theorem."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The state is arbitrary, and nothing is approximated."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hegerfeldt1998",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "A response comes at once or never"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "A response comes at once or never"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Feynman1987",
+          "ref": "pages 1-60",
+          "role": "Uses the same step for a particle's amplitude"
+        }
+      ]
+    },
+    "hypothesis_delta": "Hegerfeldt shows for a positive operator that its mean value is zero at all times or nonzero at almost all times. Here silence during one interval is enough for silence at all times.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib, which has the identity theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Energies bounded below.",
+      "where_idealization_breaks": [
+        "Energies that go down without limit."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The amplitude for a click is a sum of waves whose energies lie above a floor. Such a sum can vanish at single moments. It can't stay zero for a while and then wake up.",
+    "paper_vs_kernel_trap": "The theorem excludes silence during an interval, not zeros at single moments. It says nothing about the size of an early amplitude, which can be far too small to notice.",
+    "key_equation_ascii": "H >= E0 and <u, exp(itH) v> = 0 for a < t < b imply <u, exp(itH) v> = 0 for all t",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Lowest energy",
+      "formal_binder": "(hE : EnergyAbove E E₀)",
+      "what_breaks_if_dropped": "With energies that go down without limit, an amplitude can be zero until light arrives and nonzero later.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.FourWorlds.world_without_lowestEnergy",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.FourWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.expOp_eq_zero",
+    "informal_claim": "If energy is bounded below, a detector amplitude that vanishes during an interval vanishes at all times.",
+    "key_tactic_idioms": [
+      "AnalyticOnNhd",
+      "identity theorem"
+    ],
+    "anti_goodhart_lesson": "A chance that is exactly zero for a while is zero for good, so exact silence at the start is a strong assumption.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that the amplitude is nonzero at almost all times, as Hegerfeldt does."
+}

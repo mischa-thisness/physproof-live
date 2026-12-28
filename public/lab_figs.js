@@ -98,7 +98,7 @@ function seeded(seed) {
 
 // --- numbers behind the drawings; tests/lab_cards.test.mjs compares them with the published data ---
 export const ROAD = Object.freeze(['literature', 'assumed', 'proved', 'proved', 'assumed', 'literature', 'literature', 'assumed', 'proved', 'proved', 'assumed', 'proved', 'literature', 'missing']);
-export const BRANCH = Object.freeze(['missing', 'missing', 'conjecture', 'proved', 'special', 'missing']);
+export const BRANCH = Object.freeze(['special', 'missing', 'conjecture', 'proved', 'special', 'missing']);
 export const KERR_FITS = Object.freeze([[0.8029, 1.5961], [0.7704, 1.6375], [0.6086, 1.7934], [0.6225, 1.7826], [0.5651, 1.825], [0.7242, 1.6895], [0.6699, 1.7424], [0.6078, 1.794]]);
 export const NOISE_CURVE = Object.freeze([[0.004, -17.27], [0.005, -12.73], [0.006, -10.76], [0.007, -9.68], [0.008, -9.4], [0.009, -9.31], [0.01, -9.96], [0.011, -9.8], [0.012, -10.34], [0.013, -10.24], [0.014, -11.2], [0.016, -11.18]]);
 export const SHIFTS = Object.freeze([[-0.04, 2.80562042], [-0.036, 3.6412073], [0, 18.81860981], [0.036, 47.83394186], [0.04, 51.92297162]]);
@@ -106,6 +106,13 @@ export const BELL_COUNTS = Object.freeze([[46, 7], [63, 16], [46, 16], [10, 41]]
 export const CREUTZ = Object.freeze([[0.00625, 7.0996, 0.6203], [0.02, 5.0925, 0.2665], [0.25, 2.7667, 0.0206], [0.5, 2.0883, 0.0129], [1, 1.4199, 0.007], [1.5, 0.9982, 0.0044], [2, 0.6021, 0.0021], [2.2, 0.4056, 0.0014], [2.3, 0.3187, 0.0014], [2.4, 0.2533, 0.0012], [2.5, 0.2113, 0.0009]]);
 /** log₂ Pₙ / n² for n = 1 … 18. */
 export const POSET_RATIO = Object.freeze([0, 0.396, 0.472, 0.486, 0.482, 0.472, 0.46, 0.448, 0.437, 0.426, 0.416, 0.406, 0.398, 0.39, 0.382, 0.375, 0.369, 0.363]);
+/** Chance in % that the receiver of #lab/antiparticles clicks without antiparticles, t = 0, 0.1 … 1, D = 3, full pulses. Light arrives at 1. */
+export const EARLY_CLICKS = Object.freeze([0.21, 0.247, 0.292, 0.348, 0.419, 0.511, 0.632, 0.795, 1.019, 1.341, 1.826]);
+/** Influences i → j of the circle of three that are active in situation a, as pairs. Event j receives ¬a(j+1) ∧ a(j+2). */
+export function circleActive(a) {
+  const sent = (i) => (a >> (i % 3)) & 1;
+  return [0, 1, 2].flatMap((j) => [...(sent(j + 2) ? [[(j + 1) % 3, j]] : []), ...(sent(j + 1) ? [] : [[(j + 2) % 3, j]])]);
+}
 export const MODELS_TRIED = Object.freeze([2.8016, 0.4416, 0.4168, -0.0063]);
 export const FAULT_STAGE = Object.freeze([3, 3, 3, 3, 2, 1, 3, 3, 1, 2, 2, 2, 2, 2, 2]);
 export const DRIFT_ULP = Object.freeze([['FP16', 256], ['BF16', 64], ['FP32', 64], ['Q4.11', 0]]);
@@ -207,6 +214,55 @@ const FIGS = {
       [0.32, 0, 0.36, 0.42, 'Future of p', 'Events with Δt ≥ |Δx|: p ≼ q. A boost moves them along hyperbolas and never out of the cone. Two-dimensional slice, for illustration; the theorem needs three dimensions of space.', 'Everything that the event in the middle can still influence. Change to a moving observer and the points slide, but none crosses the edge.'],
       [0.32, 0.58, 0.36, 0.42, 'Past of p', 'Events with −Δt ≥ |Δx|: q ≼ p.', 'Everything that could have influenced the event in the middle.'],
       [0, 0.1, 0.32, 0.8, 'Elsewhere', '|Δx| > |Δt|: neither p ≼ q nor q ≼ p. Observers disagree on their order in time.', 'These events and the middle one cannot affect each other: a signal between them would have to outrun light.'],
+    ],
+  },
+
+  influence: {
+    draw(g, p, W, H, t, s) {
+      const cx = s ? W / 2 : W * 0.22, cy = H * (s ? 0.56 : 0.55), k = H * (s ? 0.42 : 0.38), r = s ? 4 : 11;
+      const at = (i) => [cx + k * 1.1 * Math.sin((TAU * i) / 3), cy - k * Math.cos((TAU * i) / 3)];
+      const a = Math.floor(t * 1.2) % 8;
+      const active = circleActive(a);
+      const on = (i, j) => active.some(([x, y]) => x === i && y === j);
+      const loop = a === 0 || a === 7;
+      const edges = [0, 1, 2].flatMap((i) => [1, 2].map((d) => [i, (i + d) % 3]));
+      for (const [i, j] of edges) {
+        const [[ax, ay], [bx, by]] = [at(i), at(j)];
+        const [mx, my] = [(ax + bx) / 2 + (by - ay) * 0.2, (ay + by) / 2 - (bx - ax) * 0.2];
+        const curve = span(16, (f) => [(1 - f) ** 2 * ax + 2 * f * (1 - f) * mx + f * f * bx, (1 - f) ** 2 * ay + 2 * f * (1 - f) * my + f * f * by]);
+        const cut = curve.filter(([x, y]) => Math.hypot(x - ax, y - ay) > r + 1 && Math.hypot(x - bx, y - by) > r + (s ? 2 : 4));
+        const lit = on(i, j);
+        const colour = lit ? (loop ? C.open : C.neon) : C.edge;
+        p.line(cut, colour, lit ? (s ? 1.6 : 2) : 1, lit ? null : [2, 3]);
+        const [[ux, uy], [vx, vy]] = [cut.at(-2), cut.at(-1)];
+        const n = Math.hypot(vx - ux, vy - uy), [dx, dy] = [(vx - ux) / n, (vy - uy) / n], h = s ? 3 : 5;
+        p.area([[vx + dx * h, vy + dy * h], [vx - dy * h * 0.7, vy + dx * h * 0.7], [vx + dy * h * 0.7, vy - dx * h * 0.7]], colour, 1);
+      }
+      for (const i of [0, 1, 2]) {
+        const [x, y] = at(i);
+        if (s) { p.dot(x, y, 2.6, C.hi); continue; }
+        p.dot(x, y, r, '#000');
+        p.ring(x, y, r, (a >> i) & 1 ? C.hi : C.dim, 1.4);
+        p.text(x, y + 4, 'ABC'[i], C.hi, 'center');
+      }
+      if (s) return;
+      const x0 = W * 0.6, wide = (W * 0.97 - x0) / 8, y0 = H * 0.2, high = (H * 0.6) / 6, size = Math.min(wide, high) - 3;
+      p.box(x0 + a * wide, y0 - 2, wide, 6 * high + 2, C.rule);
+      for (let b = 0; b < 8; b++) {
+        const lit = circleActive(b);
+        edges.forEach(([i, j], row) => {
+          const [x, y] = [x0 + b * wide + (wide - size) / 2, y0 + row * high + (high - size) / 2];
+          if (lit.some(([u, v]) => u === i && v === j)) p.box(x, y, size, size, C.neon);
+          else p.line([[x, y], [x + size, y], [x + size, y + size], [x, y + size], [x, y]], C.edge, 1);
+        });
+      }
+      edges.forEach(([i, j], row) => p.text(x0 - 6, y0 + (row + 0.5) * high + 4, `${'ABC'[i]}→${'ABC'[j]}`, C.dim, 'right'));
+      p.text(W * 0.97, H * 0.13, `active: ${active.length} of 6`, C.ink, 'right');
+      p.text(W * 0.97, H * 0.94, 'never all 6 at once', C.open, 'right');
+    },
+    parts: [
+      [0, 0.02, 0.45, 0.96, 'Circle of three', 'A receives ¬B ∧ C, B receives ¬C ∧ A, C receives ¬A ∧ B. Every choice of reactions has exactly one outcome (circleRule_consistent), and each event influences both others.', 'Three events that influence each other in a circle, and still nothing ever contradicts itself. So consistency alone doesn’t give an order.'],
+      [0.47, 0.02, 0.53, 0.96, 'Who is active when', 'Rows: the six influences. Columns: the eight situations 000 … 111. No column is full, so the extra condition fails (circleRule_not_jointlyActive).', 'Lit squares are influences that matter in that case. If one column were full, the theorem would rule out the circle.'],
     ],
   },
 
@@ -481,6 +537,41 @@ const FIGS = {
     parts: [
       [0.03, 0.08, 0.42, 0.8, 'Four correlations', '(same − different)/all for each pair of settings, from the counts (46,7), (63,16), (46,16), (10,41) of Fig. 4a.', 'How often two far-away electrons gave matching answers, for each pair of questions. One pair of questions has to come out the other way round.'],
       [0.48, 0.2, 0.52, 0.6, 'CHSH value', 'S = E₀₀ + E₀₁ + E₁₀ − E₁₁ = 2.4225. Local models: S ≤ 2. Quantum limit: 2√2.', 'If both sides had agreed on their answers beforehand, the point could not pass 2 on average. It did, in 245 trials.'],
+    ],
+  },
+
+  antiparticles: {
+    draw(g, p, W, H, t, s) {
+      const left = s ? 2 : W * 0.02, right = s ? W - 2 : W * 0.46, low = H * (s ? 0.94 : 0.84), high = H * 0.06;
+      const x = scale(-2, 7, left, right), y = scale(0, 5, low, high);
+      const time = t ? (t * 0.45) % 1.4 : 0.5;
+      const at = ([u, v]) => [x(u), y(v)];
+      for (const reach of [1.2, 2.4, 4.5]) p.area([[x(1), y(0)], [x(6), y(5)], [x(7), y(5)], [x(7), y(Math.max(0, 6 - reach))], [x(Math.min(7, 1 + reach)), y(0)]], C.bad, 0.16);
+      p.area([[-1, 0], [1, 0], [6, 5], [4, 5]].map(at), C.neon, 0.55);
+      p.line([[1, 0], [6, 5]].map(at), C.hi, 1, [3, 3]);
+      p.line([[x(3), low], [x(3), high]], C.edge, 1);
+      p.line([[x(-1), low], [x(1), low]], C.hi, s ? 2.5 : 4);
+      const now = Math.min(time, 1);
+      p.line([[x(2), y(now)], [x(4), y(now)]], C.open, s ? 2.5 : 4);
+      if (s) return;
+      p.text(left, H * 0.97, 'sender', C.ink);
+      p.text(x(2.2), H * 0.97, 'receiver', C.open);
+      const u = scale(0, 1, W * 0.58, W * 0.96), v = scale(0, 2, H * 0.8, H * 0.2);
+      p.line([[u(0), v(0)], [u(1), v(0)]], C.ok, 1.8);
+      p.line([[u(1), H * 0.8], [u(1), H * 0.14]], C.hi, 1, [3, 3]);
+      const points = EARLY_CLICKS.map((c, i) => [u(i / 10), v(c)]);
+      p.area([...points, [u(1), v(0)], [u(0), v(0)]], C.bad, 0.16);
+      p.line(points, C.bad, 1.8);
+      const i = Math.min(9, Math.floor(now * 10)), f = now * 10 - i;
+      const chance = EARLY_CLICKS[i] * (1 - f) + EARLY_CLICKS[i + 1] * f;
+      p.dot(u(now), v(chance), 4, C.hi);
+      p.dot(u(now), v(0), 3.2, C.ok);
+      p.text(u(0), H * 0.13, `without: ${chance.toFixed(2)} %`, C.bad);
+      p.text(u(0), H * 0.95, 'with: 0', C.ok);
+    },
+    parts: [
+      [0, 0.02, 0.48, 0.96, 'Sender, receiver and light', 'Space across, time upwards, light speed 1. Blue: the charge, moving at light speed. Dashed: light from the sender’s nearest edge. Red: places that no light can have reached yet.', 'The sender gives off a charge. The receiver stands at a distance. In the red region, nothing from the sender should make a difference.'],
+      [0.52, 0.02, 0.48, 0.96, 'What the sender changes before light', 'Without and with antiparticles: P(click | sender acts) − P(click | sender idle) for 0 ≤ t ≤ 1, D = 3, full pulses. Red: world without antiparticles, computed. Green: with antiparticles, exactly 0 by the speed limit.', 'Without antiparticles, the receiver sometimes clicks before light could tell it anything. With them, the sender makes no difference at all before that moment.'],
     ],
   },
 

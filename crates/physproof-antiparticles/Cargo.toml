@@ -1,0 +1,16 @@
+[package]
+name = "physproof-antiparticles"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Bare-metal Rust no_std WebAssembly core of #lab/antiparticles: click chances of a distant receiver in four worlds of right-moving charges, before and after light can arrive."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
