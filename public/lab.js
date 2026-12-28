@@ -596,7 +596,7 @@ function drawMulCycles(svg, W, H, runs) {
 const RESULT_PAGES = Object.freeze([
   { key: 'chain', core: false, front: true, json: '/data/lab-chain.json', label: 'INFORMATION TO GRAVITY', badge: 'CHAIN · 14 LINKS', title: 'From Information to Einstein’s Equation, Link by Link',
     tip: ['Can gravity be derived from information?', 'MAP OF THE PROOFS',
-      'Every link from operational axioms through quantum states, entropy, horizons and the Clausius relation to G + Λg = 8πG T, with its status: proved in the library, compiled but not in the library yet, literature, assumed, conjecture or missing.',
+      'Every link from operational axioms through quantum states, entropy, horizons and the Clausius relation to G + Λg = 8πG T, with its status: proved in the library, proved for a special case, compiled but not in the library yet, literature, assumed, conjecture or missing.',
       'The road from rules about information to gravity, with every step marked for what it is. Send a light along it and see where it stops. It is not a derivation of gravity from information.'] },
   { key: 'noise', label: '16 COUNTING NOISE · Λ(z)', badge: 'DATA TEST · ln B = −10.6', title: 'Dark Energy as Counting Noise, Against DESI DR2 and Pantheon+',
     tip: ['Is dark energy counting noise?', 'OWN DATA TEST',

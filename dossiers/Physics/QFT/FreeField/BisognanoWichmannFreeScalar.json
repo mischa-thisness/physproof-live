@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An observer with constant acceleration never sees beyond a horizon, so only a wedge of spacetime can send them signals. Move two measurements in the wedge along the accelerated path and compare them in the vacuum. The result behaves as in a warm bath: going on by the imaginary time 2π/κ swaps the order of the two measurements. That is the exact condition for heat (KMS), and the temperature is ħκ/2π.",
+    "physical_picture": "An observer with constant acceleration never sees beyond a horizon. The wedge is the part of spacetime that can both send them signals and get signals from them. Move two measurements in the wedge along the accelerated path and compare them in the vacuum. The result behaves as in a warm bath: going on by the imaginary time 2π/κ swaps the order of the two measurements. That is the exact condition for heat (KMS), and the temperature is ħκ/2π.",
     "paper_vs_kernel_trap": "`rindler_unruh_kms_temperature` says that vacuum correlations meet the KMS condition for boosts. It doesn’t say that a thermometer shows this temperature: there is no detector in the file. The step from here to every tiny horizon in curved spacetime, which derivations of gravity need, is an extra assumption.",
     "key_equation_ascii": "T = hbar kappa / (2 pi),  <a b(tau + i 2 pi/kappa)> = <b(tau) a>",
     "glossary_anchors": [

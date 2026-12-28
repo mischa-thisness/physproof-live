@@ -391,7 +391,7 @@
     "cew"
    ],
    "tested": [],
-   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many. The library now has an entropy that compares two states and covers both kinds. It has not been worked out for a patch of space yet."
+   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many. The library now has an entropy that compares two states and covers both kinds, as long as neither state gives any outcome the chance 0. It has not been worked out for a patch of space yet."
   },
   {
    "id": "L09",
@@ -1683,7 +1683,7 @@
     "L08"
    ],
    "title": "Matrices and regions",
-   "text": "Sᵥₙ and qRelativeEnt take finite matrices. A region of a field has no density matrix; its entropy is infinite. Araki’s relative entropy covers both kinds of algebra, and for invertible density matrices it equals qRelativeEnt.",
+   "text": "Sᵥₙ and qRelativeEnt take finite matrices. A region of a field has no density matrix; its entropy is infinite. Araki’s relative entropy covers both kinds of algebra, for faithful states, and for invertible density matrices it equals qRelativeEnt.",
    "fix": "Work it out for a region of the free field, and prove that it is finite there."
   },
   {
@@ -1693,9 +1693,8 @@
     "L09"
    ],
    "title": "Two flows that never meet",
-   "text": "CanonicalTomita has the modular flow of an abstract vector. The free field has boosts. For a wedge of flat spacetime the two are the same flow.",
-   "fix": "Done for the free scalar field with mass above 0 (BisognanoWichmannFreeScalar). Other fields stay open.",
-   "closed": true
+   "text": "CanonicalTomita builds a modular flow for any cyclic and separating vector. For a wedge of flat spacetime and the free scalar field with mass above 0, the boosts are proved to be a modular flow of the vacuum (BisognanoWichmannFreeScalar). That there is only one such flow is a textbook fact; no theorem here says it.",
+   "fix": "Prove that an algebra and a vector have only one modular flow. Other fields stay open."
   },
   {
    "id": "J04",
@@ -1763,7 +1762,7 @@
   "Can gravity be derived from information? The page draws the two known roads and marks every step for what it is. Press SEND SIGNAL: the light runs as far as the steps you accept will carry it.",
   "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Three more are proved for a special case only: the rule for chances in finite systems (L02), the warmth of one simple field in flat space (L09), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the eight.",
   "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, was done by others on paper and is not in this library.",
-  "Accept published papers, the special cases and three assumptions as well, and the upper road does reach Einstein’s equation. The three assumptions are the price: a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the second. The special cases have a price too: that chances add up and depend only on the outcome is assumed, not explained.",
+  "Accept published papers, the special cases and three assumptions as well, and the upper road does reach Einstein’s equation. The three assumptions are the price: a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example the rule for chances also for fields. And that chances add up and depend only on the outcome is assumed, not explained.",
   "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture. Its first step is proved only under a strong extra condition.",
   "Neither road yet gives a confirmed number that differs from the physics we already have."
  ],

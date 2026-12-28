@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "A region of a quantum field has no density matrix, and its entropy is infinite. How well two states can be told apart still makes sense. This number says it, and it covers matrices and fields.",
     "paper_vs_kernel_trap": "That the number isn’t negative is built into its type. The content is `arakiRelativeEntropy_eq_zero_iff`: 0 only if all expectation values agree.",
-    "key_equation_ascii": "S(psi | phi) = -<psi, log(Delta) psi>",
+    "key_equation_ascii": "S(psi | phi) = -<psi, log(Delta) psi>  (proved for bounded spectral support)",
     "glossary_anchors": [
       "tomita-takesaki",
       "holographic-entropy"

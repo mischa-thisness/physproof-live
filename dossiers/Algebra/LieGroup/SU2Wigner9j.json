@@ -81,8 +81,7 @@
     "paper_vs_kernel_trap": "A sign appears for odd swaps if the sum of the nine labels, as spins, is odd. `wigner9j_symmetry_group_72` keeps track of it.",
     "key_equation_ascii": "(c+1)(f+1)(g+1)(h+1) {9j}^2 <= 1",
     "glossary_anchors": [
-      "mathlib4",
-      "causal-set-pregeometry"
+      "mathlib4"
     ]
   },
   "counterfactuals": [

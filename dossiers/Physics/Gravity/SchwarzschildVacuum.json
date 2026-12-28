@@ -85,8 +85,7 @@
     "paper_vs_kernel_trap": "`schwarzschild_solves_vacuum_einstein` does not say that light bends or that planets move in a certain way. That would need the paths in this metric, and they are not derived. It also doesn’t say that every round mass has this metric outside.",
     "key_equation_ascii": "ds^2 = -(1 - r_s/r) dt^2 + dr^2/(1 - r_s/r) + r^2 dOmega^2  =>  Ric = 0, G = 0",
     "glossary_anchors": [
-      "mathlib4",
-      "causal-set-pregeometry"
+      "mathlib4"
     ],
     "try_it": "Take r_s = 2 and r = 4. The factor for time is 1 - 2/4 = 1/2. `schwarzschild_witness_at_r4` finds 1/32 for one Christoffel symbol and 1/2 for one component of the curvature, so space is bent there, and still the Einstein tensor is 0."
   },

@@ -179,8 +179,8 @@ const FIGS = {
       p.text(W * 0.3, H * 0.97, 'discrete causal order', C.dim);
     },
     parts: [
-      [0, 0.16, 1, 0.5, 'Main road, 14 links', 'Solid green: proved in Lean. Blue: literature. Dotted amber: assumed. Broken red: missing. Order L01, L02, L03, L06 … L18 as on the page.', 'Each piece of the line is one step of the argument from information to gravity. Only the thick green pieces have been checked by the computer; the broken red piece is a hole.'],
-      [0.28, 0.68, 0.68, 0.32, 'Side road through causal order', 'Six links from a discrete partial order towards the same equation: three missing, one conjecture, one proved, one special case.', 'A second route that starts from bare cause and effect. Half of it does not exist yet.'],
+      [0, 0.16, 1, 0.5, 'Main road, 14 links', 'Thick green: proved in Lean. Thin green: proved for a special case. Blue: literature. Dotted amber: assumed. Broken red: missing. Order L01, L02, L03, L06 … L18 as on the page.', 'Each piece of the line is one step of the argument from information to gravity. The thick green pieces are proved in full, the thin green ones for a special case only; the broken red piece is a hole.'],
+      [0.28, 0.68, 0.68, 0.32, 'Side road through causal order', 'Six links from a discrete partial order towards the same equation: two missing, one conjecture, one proved, two special cases.', 'A second route that starts from bare cause and effect. Half of it is not proved yet.'],
     ],
   },
 

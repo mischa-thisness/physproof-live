@@ -57,7 +57,7 @@ export function chainLine(map) {
     return `<span data-s="${kind}">${n} ${kind === 'proved' ? `OF ${road.length} ` : ''}${KINDS[kind][0]}</span>`;
   });
   return [
-    `      <a id="chain-line" class="chain-line" href="#lab/chain" data-tip-title="From information to gravity" data-tip-tag="LAB" data-tip="${road.length} links from operational axioms to Einstein’s equation and beyond, each with its status.&#30;How far does the road from rules about information to gravity carry? Every step is marked for what it is: proved, taken from papers, assumed or missing. Point at one line to see which step it is.">`,
+    `      <a id="chain-line" class="chain-line" href="#lab/chain" data-tip-title="From information to gravity" data-tip-tag="LAB" data-tip="${road.length} links from operational axioms to Einstein’s equation and beyond, each with its status.&#30;How far does the road from rules about information to gravity carry? Every step is marked for what it is: proved, proved for a special case, taken from papers, assumed or missing. Point at one line to see which step it is.">`,
     '        <span class="cl-t">INFORMATION TO GRAVITY</span>',
     '        <span class="cl-road" aria-hidden="true">',
     ...marks,
