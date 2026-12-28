@@ -187,7 +187,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   ]);
   const limits = kit.list('NOT COVERED', '', [
     'Who can influence whom is given, not derived. The theorem doesn’t say where events or influences come from.',
-    'That nature obeys the extra condition. It fails wherever a signal decides who is listened to, as in the selector switch.',
+    'That nature obeys the extra condition. It fails, for example, where one signal decides which of two others is heard, as in the selector switch.',
     'Quantum signals and signals with chance in them.',
     'That the order looks like the one of a spacetime: nothing here gives distances, a dimension or a speed of light.',
   ]);
