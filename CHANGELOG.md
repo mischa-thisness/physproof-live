@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.111] - 2026-12-28
+
 ### Added
 - **Card List of the Labs (`public/lab_cards.js`, `public/lab_figs.js`, `tests/lab_cards.test.mjs`):** one vertical list takes the place of the row of buttons. The 13 exhibits stand in it as labs, next to the pages on the same subject, so there are 36 labs in six groups. Each card has a drawing, the main formula, the main result, its status, the theorem behind it and its limits. The status is one of PROVED (23), DATA IN KERNEL (5), OPEN (3) and NO LEAN PROOF (5), never higher than on the page of the lab, and the buttons above the list filter by it. The tests compare the numbers on the cards with the data files.
 - **List Beside an Open Lab (`public/lab.js`, `public/lab.css`):** with a lab open the list stands to its left, wide or as drawings only. On phones a bar leads back to the list and on to the lab before and after.

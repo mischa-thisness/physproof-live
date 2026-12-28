@@ -25,6 +25,83 @@
   },
   "milestones": [
     {
+      "id": "lab-card-list",
+      "short_label": "Lab as a list",
+      "date_utc": "2026-12-28T09:20:23Z",
+      "title": "The Lab is one list of cards, and it starts with the map from information to gravity",
+      "summary": "The row of buttons above the labs is gone. In its place there is one list of 36 cards in six groups: 23 labs, and the 13 exhibits, which had a list of their own before. Each card has a drawing, the main result, a status and its limits. The status says how much is proved. 23 cards show a result with a Lean proof. On 14 of these the card says that the proof covers only a part, a special case or a toy model. 5 cards show published data whose statistics were checked in Lean, 3 are open, and 5 have no Lean proof. Tests make sure that no card claims more than the page of its lab. The Lab now opens with the first lab, the map from information to gravity, and the list stands beside it. On a phone it opens with the list. The Bell test used to come first and now has the address #lab/bell. Old addresses still work. On the page about 6j symbols, the labels of the tetrahedron no longer cover each other, and on a phone its note is no longer cut off.",
+      "commits": {
+        "physproof": "1a449326c2cd70925cd3091b02aa30c4535164eb",
+        "physproof_system": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
+        "physproof_live": "7df8084e52fa2129e0bce1b84e724f6d441dcd81"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.111",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean code changed. Tests compare the status of each card with the page of its lab, and its numbers with the data files. No result got a higher status through this change.",
+        "escape_hatches": 0,
+        "print_axioms": "Does not apply: this entry has no new theorem."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The first lab, with the list beside it (#lab/chain)",
+          "target": "chain"
+        },
+        {
+          "kind": "lab",
+          "label": "The Bell test at its new address (#lab/bell)",
+          "target": "bell"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "The Lab is now one list of cards.",
+        "text": "Each of the 36 labs and exhibits has a drawing, its main result and a status that says how much is proved. The Lab opens with the map from information to gravity. The Bell test moved to its own address."
+      }
+    },
+    {
       "id": "dark-energy-test-corrected",
       "short_label": "Dark energy, corrected",
       "date_utc": "2026-12-28T07:19:27Z",

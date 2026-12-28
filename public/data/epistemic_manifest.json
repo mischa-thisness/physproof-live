@@ -16,7 +16,7 @@
     {
       "name": "physproof-system:TRUST.md",
       "digest": {
-        "sha256": "5794309b568a4700f45866c976248ecc8b158bac25db751c1d5b6d4ce77427c5"
+        "sha256": "87b97c58cd2947a3c91a1d5754c0c5a0b16d929459471c939fc17933649cb2e4"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "479e0d44ab389bb76741fcb570a1490fa5e4604877126d79bbf94bce32206bac"
+        "sha256": "391643c5850bbb8b889b56268de2c9b44820c862c18488c58a04845e05bd6814"
       }
     }
   ],
@@ -65,9 +65,9 @@
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
         "physproof_sha": "1a449326c2cd70925cd3091b02aa30c4535164eb",
-        "system_sha": "69d519a01511be8e24aa74d1f72faf1e3a9c982b",
+        "system_sha": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
         "forge_sha": "49c99636c512b0a814611719756af11f3ac8dd8c",
-        "live_sha": "f7b4be09e549cf906cdf4ac859f2453f3546de2a"
+        "live_sha": "7df8084e52fa2129e0bce1b84e724f6d441dcd81"
       },
       "resolvedDependencies": [
         {
@@ -85,7 +85,7 @@
         {
           "uri": "pkg:physproof/physproof-system:TRUST.md",
           "digest": {
-            "sha256": "5794309b568a4700f45866c976248ecc8b158bac25db751c1d5b6d4ce77427c5"
+            "sha256": "87b97c58cd2947a3c91a1d5754c0c5a0b16d929459471c939fc17933649cb2e4"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "479e0d44ab389bb76741fcb570a1490fa5e4604877126d79bbf94bce32206bac"
+            "sha256": "391643c5850bbb8b889b56268de2c9b44820c862c18488c58a04845e05bd6814"
           }
         }
       ]
@@ -253,7 +253,7 @@
         },
         "system": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "5794309b568a4700f45866c976248ecc8b158bac25db751c1d5b6d4ce77427c5",
+          "trust_md_sha256": "87b97c58cd2947a3c91a1d5754c0c5a0b16d929459471c939fc17933649cb2e4",
           "ratchets_count": 9,
           "contract_pins": {
             "pinned_sha": "687cbd4fad11a6fc150630eeca0f548406d3a4dc",
@@ -272,7 +272,7 @@
             "system_closures": "46",
             "wasm_roms": "9",
             "ledger_roms": "10",
-            "qemu_roms": "12"
+            "qemu_roms": "13"
           }
         },
         "live": {
