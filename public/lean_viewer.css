@@ -867,6 +867,15 @@ button.docs-col:hover { color: var(--neon); }
 .md-vis-m-stage{padding:6px}
 }
 }
+/* DOSSIER on narrow screens: it covers the source view. In this layer, because app.css places the dossier for phones here. */
+@layer responsive {
+  @media (max-width: 1039px) {
+    body.is-lv-dossier-front .mod-dossier { position: fixed; top: var(--dock-top); right: 0; bottom: var(--dock-bottom); left: 0; width: 100%; max-height: none; z-index: 65; }
+  }
+  @media (max-width: 767px) {
+    body.is-lv-dossier-front .mod-dossier { top: 0; bottom: 0; border-top: 0; }
+  }
+}
 /* Outside the layer, because the shared .t-t and .pn rules that these adjust are outside it too. */
 .md-wide thead th{white-space:normal}
 .md-edges .r{white-space:nowrap}

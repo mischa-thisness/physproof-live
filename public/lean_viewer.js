@@ -1421,6 +1421,11 @@ export function createLeanViewer(ctx = {}) {
     return -1;
   }
 
+  // Below 1040 px the source view and the dossier don't fit side by side: one of them lies in front.
+  const narrowMq = window.matchMedia('(max-width: 1039px)');
+  let dossierFront = false;
+  narrowMq.addEventListener('change', () => syncPairedDock());
+
   function syncPairedDock() {
     const dEl = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
     const liveEl = document.getElementById('live-pane');
@@ -1429,12 +1434,18 @@ export function createLeanViewer(ctx = {}) {
     const isMax = drawerEl.classList.contains('is-maximized');
     const paired = !drawerEl.hidden && !isMax && dossierOpen;
     const liveDocked = !drawerEl.hidden && !isMax && liveOpen;
+    const wasFront = dossierFront;
+    dossierFront = dossierFront && paired && narrowMq.matches;
+    const shown = paired && (dossierFront || !narrowMq.matches);
     document.body.classList.toggle('has-lv-dossier', paired);
+    document.body.classList.toggle('is-lv-dossier-front', dossierFront);
+    drawerEl.inert = dossierFront;
     document.body.classList.toggle('has-lv-live', liveDocked);
     const kind = drawerEl.dataset.viewerKind || 'lean';
     dossierBtn.hidden = (kind === 'md' || kind === 'glossary') && !dossierOpen;
-    dossierBtn.classList.toggle('active', paired);
-    dossierBtn.setAttribute('aria-pressed', paired ? 'true' : 'false');
+    dossierBtn.classList.toggle('active', shown);
+    dossierBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+    if (wasFront && !dossierFront && !drawerEl.hidden) dossierBtn.focus({ preventScroll: true });
   }
 
   function openPairedDossierFor(target) {
@@ -1467,7 +1478,16 @@ export function createLeanViewer(ctx = {}) {
     return glossaryCtl?.getActiveTerm?.() || curSource?.term || lastGlossaryTerm || '';
   }
 
+  /** Escape: from the dossier in front back to the source, otherwise out of the source view. */
+  function back() {
+    if (!dossierFront) { close(); return; }
+    dossierFront = false;
+    syncPairedDock();
+    dossierBtn.focus({ preventScroll: true });
+  }
+
   function close() {
+    dossierFront = false;
     if (curSource?.kind === 'glossary') {
       const activeT = getActiveGlossaryTerm();
       if (activeT) lastGlossaryTerm = activeT;
@@ -2134,7 +2154,7 @@ export function createLeanViewer(ctx = {}) {
   dossierBtn.addEventListener('click', () => {
     const dEl = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
     const dossierOpen = Boolean(dEl && !dEl.hidden);
-    if (dossierOpen) {
+    if (dossierOpen && !narrowMq.matches) {
       ctx.closeModuleDossier?.();
       syncPairedDock();
       return;
@@ -2143,8 +2163,10 @@ export function createLeanViewer(ctx = {}) {
       drawerEl.classList.remove('is-maximized');
       maxBtn.textContent = 'EXPAND';
     }
-    if (lastPairedTarget) openPairedDossierFor(lastPairedTarget);
-    else syncPairedDock();
+    if (lastPairedTarget && !dossierOpen) openPairedDossierFor(lastPairedTarget);
+    dossierFront = narrowMq.matches;
+    syncPairedDock();
+    if (dossierFront) document.getElementById('md-close')?.focus({ preventScroll: true });
   });
   maxBtn.addEventListener('click', () => {
     const isMax = drawerEl.classList.toggle('is-maximized');
@@ -2163,6 +2185,7 @@ export function createLeanViewer(ctx = {}) {
   let openAbortCtl = null;
   async function open(modPath, opts = {}) {
     abortPendingOpen();
+    dossierFront = false; // a link in the dossier leads to the source
     const reqId = openSeq;
     const wasDrawerHidden = drawerEl.hidden;
     const dElBefore = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
@@ -2503,5 +2526,5 @@ export function createLeanViewer(ctx = {}) {
     }
   }
 
-  return { open, close, isOpen, syncPairedDock, getActiveGlossaryTerm, getLastGlossaryTerm: () => lastGlossaryTerm };
+  return { open, close, back, isOpen, syncPairedDock, getActiveGlossaryTerm, getLastGlossaryTerm: () => lastGlossaryTerm };
 }

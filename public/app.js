@@ -1989,7 +1989,7 @@ function wireEvents() {
       if (!e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); el('graph-follow')?.click(); return; }
     }
     if (e.key === 'Escape') {
-      if (leanViewer?.isOpen()) leanViewer.close();
+      if (leanViewer?.isOpen()) leanViewer.back();
       else if (paletteCtl?.isOpen()) paletteCtl.close();
       else if (frameManager?.isMenuOpen()) frameManager.closeMenu(true);
       else if (provPop && !provPop.hidden) setProvOpen(false, true);

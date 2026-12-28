@@ -31,7 +31,21 @@ export function createDossierUi(ctx) {
   const moduleEntryCache = new Map(); // modPath -> { entry, head_sha } (LRU <= 48, prevents multi-MB heap pinning)
   let dossierCssLoaded = false;
   let visualModal = null;
-  let visualModalReturnEl = null;
+  let visualModalReturnId = ''; // the diagram, not its button: a dossier is drawn again when its data arrives, and the button is then a new one
+
+  /** The button of a diagram as it stands on the page now. */
+  const visualButton = (id, host = document) => [...(host.querySelectorAll?.('.md-vis-btn') || [])].find((b) => b.dataset.vis === id && b.getClientRects().length > 0);
+  function returnFocusToVisual() {
+    if (visualModalReturnId) visualButton(visualModalReturnId)?.focus();
+    visualModalReturnId = '';
+  }
+  /** Draws a dossier anew. The keyboard focus stays on the button of its diagram. */
+  function replaceBody(body, content) {
+    const held = document.activeElement?.dataset?.vis;
+    const inside = held && body.contains(document.activeElement);
+    body.replaceChildren(content);
+    if (inside) visualButton(held, body)?.focus({ preventScroll: true });
+  }
 
   function ensureVisualModal() {
     if (visualModal) return visualModal;
@@ -67,8 +81,7 @@ export function createDossierUi(ctx) {
       setZoom(false);
       if (typeof dlg.close === 'function' && dlg.open) dlg.close();
       else dlg.removeAttribute?.('open');
-      visualModalReturnEl?.focus?.();
-      visualModalReturnEl = null;
+      returnFocusToVisual();
     };
     zoomBtn.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
     img.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
@@ -77,15 +90,14 @@ export function createDossierUi(ctx) {
     dlg.addEventListener('keydown', (ev) => { if (ev?.key === 'Escape') ev.stopPropagation(); });
     dlg.addEventListener('close', () => {
       setZoom(false);
-      visualModalReturnEl?.focus?.();
-      visualModalReturnEl = null;
+      returnFocusToVisual();
     });
     document.body?.appendChild(dlg);
     visualModal = { dlg, titleEl, capEl, img, rawLink, setZoom, close };
     return visualModal;
   }
 
-  function openVisualModal(vis, triggerEl = null) {
+  function openVisualModal(vis) {
     const modal = ensureVisualModal();
     const url = ctx.assetUrl(vis.src);
     modal.titleEl.textContent = vis.title;
@@ -94,7 +106,7 @@ export function createDossierUi(ctx) {
     modal.img.alt = vis.title;
     modal.rawLink.href = url;
     modal.setZoom(false);
-    visualModalReturnEl = triggerEl;
+    visualModalReturnId = vis.id;
     if (typeof modal.dlg.showModal === 'function') modal.dlg.showModal();
     else modal.dlg.setAttribute('open', '');
   }
@@ -106,6 +118,7 @@ export function createDossierUi(ctx) {
     sec.firstChild.append(el('span', 'md-chip is-pure', 'CLICK TO EXPAND ⤢'));
     const btn = el('button', 'md-vis-btn', null, 'dossier.visual');
     btn.type = 'button';
+    btn.dataset.vis = vis.id;
     btn.setAttribute('aria-label', `Expand vector diagram: ${vis.title}`);
     const img = el('img', 'md-vis-thumb');
     img.src = ctx.assetUrl(vis.src);
@@ -117,7 +130,7 @@ export function createDossierUi(ctx) {
     const bar = el('span', 'md-vis-bar');
     bar.append(el('span', 'md-vis-cap', vis.caption), el('span', 'md-vis-cta', 'EXPAND ⤢'));
     btn.append(img, bar);
-    btn.addEventListener('click', () => openVisualModal(vis, btn));
+    btn.addEventListener('click', () => openVisualModal(vis));
     sec.append(btn);
     host.append(sec);
   }
@@ -1145,7 +1158,7 @@ export function createDossierUi(ctx) {
       }
 
       appendRecentTraces(flow, m.path);
-      mdBodyEl.replaceChildren(frag);
+      replaceBody(mdBodyEl, frag);
 
       // Read only after the page stands: who imports it, its distance to zero Mathlib, and what a discharge would unlock.
       if (!shardMod && !missingFile) return;
@@ -1388,7 +1401,7 @@ export function createDossierUi(ctx) {
     // Recent live traces on this module if present
     appendRecentTraces(flow, modPath);
 
-    mdBodyEl.replaceChildren(frag);
+    replaceBody(mdBodyEl, frag);
   }
 
   return {
