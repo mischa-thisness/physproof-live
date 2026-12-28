@@ -19,7 +19,7 @@ import { ASSETS } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function makeTier12MockEnv(crc32 = { index: '9f29fca0', shard: 'e80dfa75', shard4: '40f0797f' }) {
+function makeTier12MockEnv(crc32 = { index: '9f29fca0', shard: 'e80dfa75', shard4: 'e73921db' }) {
   const engineBin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine.bin'));
   const shard3Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-3.bin'));
   const shard4Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-4.bin'));

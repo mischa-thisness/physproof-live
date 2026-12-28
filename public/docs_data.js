@@ -547,8 +547,8 @@ export const DOC_META = Object.freeze({
     summary: 'An AI solves 16 of 20 proof tasks after three rounds of repair (6, then 12, then 16). The extra checks catch 8 of 8 planted false proofs, plain Lean 1 of 8. On unseen tasks the learned rules bring no gain (1 of 12 before and after).',
   },
   'forge:docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md': {
-    date: '2026-12-28', docType: 'receipt', signal: 'Measured again · class C', words: 4697,
-    summary: 'Five measurements repeated after the audit of 2026-12-26. Collider: 17 of 55 masses excluded for the tested coupling, no significant excess. Dark energy: the preference disappears if the supernova brightness shifts by about 0.044 magnitudes. GW250114: without the uncertainty of the initial area. Hardware faults: 77 of 81 by simulation, 80 of 81 by the equivalence tool, together 81, no certificate issued. Flavour physics: one of two methods passes, the report as a whole does not.',
+    date: '2026-12-28', docType: 'receipt', signal: 'Measured again · class C', words: 4854,
+    summary: 'Five measurements repeated after the audit of 2026-12-26. Collider: 17 of 55 masses excluded for the tested coupling, no significant excess. Dark energy: the preference disappears if the nearby supernovae are off by about 0.044 magnitudes compared with the distant ones, in one direction. GW250114: without the uncertainty of the initial area. Hardware faults: of 81, simulation found 77; the other four were only flagged by a comparison tool. No certificate issued. Flavour physics: one of two methods passes, the report as a whole does not.',
   },
   'forge:docs/research/2026-12-23_physproof_bench_wave2_receipt.md': {
     date: '2026-12-23', docType: 'receipt', signal: 'Arena W2 · 10/10 Traps', words: 1217,

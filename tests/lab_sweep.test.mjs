@@ -38,7 +38,7 @@ test('The sweep results hold nothing that the run did not measure', () => {
   const tested = observed.g_values.reduce((best, g) => (Math.abs(g - 0.2) < Math.abs(best - 0.2) ? g : best));
   assert.ok(page.includes(`TESTED_G = ${tested};`) && readout.includes(`(g = ${tested})`), `the tested coupling is ${tested}`);
   assert.ok(readout.startsWith('17 of 55 masses excluded') && readout.includes('No significant excess') && reason.startsWith('Left out'));
-  assert.ok(readout.includes('27.05 signal events, the reference value is 39.12'), 'the signal formula of the scan stands beside its reference value');
+  assert.ok(readout.includes('27.05 and 5.78 signal events, the reference values are 39.12 and 6.85'), 'the signal formula of the scan stands beside its reference value');
   assert.equal(doc.ctrl.leaves_checked_by_lean, 338);
   assert.equal(doc.ctrl.leaves_total, 338);
   assert.equal(doc.ctrl.forward_invariance_checked, true);

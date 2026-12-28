@@ -2563,7 +2563,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     addKv(
       kv,
       'WAVE 3 EPISTEMIC CANARIES & AUDIT DISTILLER',
-      `Alpha-Renaming Canary ${sim.canaryParity} · Live Stock Lean ${dated(sim.canarySolved, sim.canaryDay)} · Audit Distiller ${sim.auditCatches} catches (${sim.auditCovered} covered · ${sim.auditOpenGaps} open P8 gaps; since 2026-12-27 a catch counts as covered only if the check rejects the stored code)`,
+      `Alpha-Renaming Canary ${sim.canaryParity} · Live Stock Lean ${dated(sim.canarySolved, sim.canaryDay)} · Audit Distiller ${sim.auditCatches} catches (${sim.auditCovered} covered · ${sim.auditOpenGaps} open P8 gaps; no finding has its code stored, so none can be tested; until 2026-12-27 matching words counted as covered)`,
       'eng-b-c'
     );
     addKv(

@@ -91,7 +91,7 @@
       "lane": "SOC",
       "name": "metal_smt_forged_lrat_6of6_and_81_rtl_faults",
       "verdict": "KILLED",
-      "detail": "1,000,000 solver queries without an error, 537,573 of them with a checked proof; 6 of 6 forged proofs were refused. Of 81 planted hardware faults, simulation finds 77 and the equivalence tool flags 80, together 81. One check ran out of time (mac61_drop_k2_pad), so no certificate was issued."
+      "detail": "1,000,000 solver queries without an error, 537,573 of them with a checked proof; 6 of 6 forged proofs were refused. Of 81 planted hardware faults, simulation found 77; the other four were only flagged by a comparison tool. One check timed out (mac61_drop_k2_pad), so no certificate was issued."
     },
     {
       "id": "boed-20261228-4of4-faults-and-sbi-idfpr",
@@ -3105,7 +3105,7 @@
       "p_local": 0.02401507063580805
     },
     "look_elsewhere": "Left out: the simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed.",
-    "readout": "17 of 55 masses excluded for the tested coupling (g = 0.196): 300 to 902 and 1180 to 1272 GeV. No significant excess. The scan errs on the cautious side: at 1000 GeV and g = 0.20 its formula gives 27.05 signal events, the reference value is 39.12. The chance for a false signal anywhere in the scan is left out: the simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed."
+    "readout": "17 of 55 masses excluded for the tested coupling (g = 0.196): 300 to 902 and 1180 to 1272 GeV. No significant excess. Between 902 and 1180 GeV slightly more events were seen than expected, and the signal formula is low there. That is no sign of a new particle. At 1000 and 1500 GeV the scan errs on the cautious side: for g = 0.20 its formula gives 27.05 and 5.78 signal events, the reference values are 39.12 and 6.85. The chance for a false signal anywhere in the scan is left out: the simulation let the background vary by 2% and the formula took it as known, so the two answered different questions and disagreed."
   },
   "frames": [
     {
@@ -6310,7 +6310,7 @@
       "ts_utc": "2026-12-28T04:15:00Z",
       "lane": "C4",
       "kind": "fp64_remeasure",
-      "summary": "Repeated on 2026-12-28 in FP64. Dark energy: the preference disappears if the supernova brightness shifts by about 0.044 magnitudes. GW250114: 16 start times, without the uncertainty of the initial area; at 18M and 20M with the overtone the lower edge is below zero."
+      "summary": "Repeated on 2026-12-28 in FP64. Dark energy: the preference disappears if the nearby supernovae are off by about 0.044 magnitudes compared with the distant ones, in one direction. GW250114: 16 start times, without the uncertainty of the initial area; at 18M and 20M with the overtone the lower edge is below zero."
     },
     {
       "id": "w3-ctrl-20261228-338of338-fwdinv",
@@ -14675,7 +14675,7 @@
       "max_dchi2_drift_quarks": 0.0,
       "planted_faults_killed": "4/4",
       "prospective_oed_sha256": "d6a5636759f6a5882fe99b94927c606641f4770c86a1a23685b83d5ce1faecbb",
-      "max_dchi2_drift_note": "A test drift of 0.0 only says that the same program gave the same numbers twice."
+      "max_dchi2_drift_note": "Two calculations on the same data and the same covariance agree to 6 decimals. This checks the arithmetic and is no independent evidence."
     },
     "w2p2_18d_sbi": {
       "flavio_version": "2.8.0",

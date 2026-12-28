@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-28T16:51:23Z",
-  "head_sha": "224b5747542539b5982004d617ccee309f21ea68",
-  "head_sha_short": "224b57475425",
-  "head_commit_iso": "2026-12-28T08:48:37-08:00",
+  "generated_at_utc": "2026-12-28T17:40:07Z",
+  "head_sha": "153a99bd4fd1d73385ad81adfb092b58a094aae7",
+  "head_sha_short": "153a99bd4fd1",
+  "head_commit_iso": "2026-12-28T09:37:21-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -71,7 +71,7 @@
     "forge_sim_schema": "physproof-forge-sim/v1",
     "system_sim_schema": "physproof-system-sim/v1",
     "source_commits": {
-      "physproof-forge": "224b5747542539b5982004d617ccee309f21ea68",
+      "physproof-forge": "153a99bd4fd1d73385ad81adfb092b58a094aae7",
       "physproof-system": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
       "PhysProof": "1a449326c2cd70925cd3091b02aa30c4535164eb"
     },

@@ -10,12 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Results of `physproof-forge` of 2026-12-28 (`fixtures/engine.bin`, `fixtures/engine-nodes-4.bin`, `public/data/forge-status.json`, `public/data/lab-sweep.json`, `public/docs_data.js`, `chronicle/milestones.json`):**
   - **Control:** a new experiment with a smaller safe set. Lean's kernel confirms that the checker accepts all `338` regions. That the checker is right is not proved. Idealized models only.
-  - **Collider data:** all `57` CMS files. `17` of `55` masses are excluded at `g = 0.196` (`300` to `902` and `1180` to `1272` GeV), without a significant excess. The scan errs on the cautious side: at `1000` GeV and `g = 0.20` its formula gives `27.05` signal events, the reference value is `39.12`. `#lab/sweep` now draws the observed and the expected limit.
-  - **GW250114:** the intervals leave out the uncertainty of the initial area, and the page says so. **Dark energy:** the preference disappears if the supernova brightness shifts by about `0.044` magnitudes.
-  - **Hardware faults:** simulation finds `77` of `81`, the equivalence tool flags `80`, together `81`. One check timed out, so no certificate was issued. **Flavour physics:** one of two methods passes, the report as a whole does not.
+  - **Collider data:** all `57` CMS files. `17` of `55` masses are excluded at `g = 0.196` (`300` to `902` and `1180` to `1272` GeV), without a significant excess. At `1000` and `1500` GeV the scan errs on the cautious side: for `g = 0.20` its formula gives `27.05` and `5.78` signal events, the reference values are `39.12` and `6.85`. The gap from `902` to `1180` GeV is explained on the page and is no sign of a new particle. `#lab/sweep` now draws the observed and the expected limit.
+  - **GW250114:** the intervals leave out the uncertainty of the initial area, and the page says so. **Dark energy:** the preference disappears if the nearby supernovae are off by about `0.044` magnitudes compared with the distant ones, in one direction.
+  - **Hardware faults:** of `81`, simulation found `77`; the other four were only flagged by a comparison tool. One check timed out, so no certificate was issued. **Flavour physics:** one of two methods passes, the report as a whole does not.
   - **Five known counterexamples** now have kernel-checked proofs. **AI benchmark:** `16` of `20` tasks after three rounds (`6`, `12`, `16`), and no gain on unseen tasks.
   - The status file counts `1,093` tests in `110` files and `331` of `331` planted weakenings caught.
-- **Two Status Numbers Counted More Strictly (`public/engine_ui.js`):** "covered" went from `37` to `0` (`134` to `149` findings), because a finding now counts only if the check really rejects the stored code. The bridge went from `4` to `2`, because only whole keywords match now. Nothing got worse; the old numbers were too kind.
+- **Two Status Numbers Counted More Strictly (`public/engine_ui.js`):** "covered" went from `37` to `0` (`134` to `149` findings), because no finding has its code stored and so none can be tested. The old `37` came from matching words and was no evidence. The bridge went from `4` to `2`, because only whole keywords match now.
 - **Document List:** the four new reports are listed (`154` to `158`).
 
 ### Removed
