@@ -15,13 +15,14 @@ const targetNames = (target) => {
   });
 };
 
-/** Runs that were recorded with a wrong result, and why. The record stays as it is, and the page says what is wrong with it. */
+/** Runs that were recorded with a wrong or misleading result, and why. The record stays as it is, and the page says what is wrong with it. */
 const NO_SETTINGS = 'BroadcastCircuit is not broken. This was our own test run, without the settings of the project. Compiled again from main on 28 December, the file has no error.';
 const CORRECTED = {
   'local-1798463238-09fe': NO_SETTINGS,
   'local-1798463282-1e20': NO_SETTINGS,
   'local-1798463930-7e4d': 'Nothing was compiled here. This was a test of the program that finds our builds, and PhysProof.A.One is a made-up name.',
   'local-1798464571-7e36': 'No file is broken. This was a trial of the computer: some steps only asked what was left to compile, and a time limit stopped one file. That file has compiled without an error since.',
+  'local-1798466718-234c': 'Nothing in the site is broken. This was a style check that the project does not use. All parts of the Rust code compile.',
   'local-1798463307-3141': 'DiagonalEnergy is not broken. This was our own test run, and a file that it imports was not compiled there. Compiled again from main on 28 December, it has no error.',
 };
 const stateText = (runId, state) => `${state.toUpperCase()}${CORRECTED[runId] ? ' · CORRECTED' : ''}`;

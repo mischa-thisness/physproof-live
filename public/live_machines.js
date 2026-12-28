@@ -183,6 +183,9 @@ export function curveOf(values, startTs, endTs, { top = 0, sum = false } = {}) {
   return ats.map((at) => [at / (CURVE_POINTS - 1), (points.get(at) || 0) / limit]);
 }
 
+/** Rust, solvers, simulators and calculations, which finish no Lean files. Only our own computers send them, under these names. */
+const hasNoFiles = (m) => /^(Rust build|Solver run|Simulated machine|Calculation): /.test(m.run.target || '');
+
 const isLocal = (host) => /\blocal\b|workstation/i.test(`${host?.provider || ''} ${host?.machine_type || ''}`);
 
 /** One of our own computers by the name people know it by. */
@@ -245,7 +248,7 @@ export function createLiveMachines(root, d) {
   const elapsed = (m, nowMs) => (m.running ? nowMs : m.endTs) - m.startTs;
 
   function statusText(m, nowMs) {
-    if (m.running) return m.built > 0 ? '' : 'starting'; // its clock, in green, says that it runs
+    if (m.running) return m.built > 0 || hasNoFiles(m) ? '' : 'starting'; // its clock, in green, says that it runs
     const what = m.state === 'completed' ? 'completed' : m.state === 'stopped' ? 'stopped' : m.state === 'ended' ? 'result not known' : m.state !== 'failed' ? 'no signal' : m.failed || foundError(m) ? 'failed' : 'ended early';
     return `${what} · ${clockText(elapsed(m, nowMs))} · ${agoText(nowMs - m.endTs)}`;
   }
@@ -338,7 +341,7 @@ export function createLiveMachines(root, d) {
     const gpu = samples.findLast((x) => Number.isFinite(x.gpu_pct))?.gpu_pct; // only our own computers measure it
     const box = node('div', `lm-gauges${gpu === undefined ? '' : ' lm-has-gpu'}`);
     for (const [name, value, points, tip, label] of [
-      ['PACE', rate ? `${rate.toLocaleString('en-US')}/h` : MISSING, curveOf(m.modules.map((x) => [x.ts, 1]), m.startTs, end, { sum: true }), 'machines.pace', 'Modules finished over the run'],
+      ...(hasNoFiles(m) ? [] : [['PACE', rate ? `${rate.toLocaleString('en-US')}/h` : MISSING, curveOf(m.modules.map((x) => [x.ts, 1]), m.startTs, end, { sum: true }), 'machines.pace', 'Modules finished over the run']]),
       ['CPU', fig(cpu, fixed(0, '%')), over((x) => x.cpu_pct, { top: 100 }), 'tel.res.cpu', 'Processor use over the run'],
       ['RAM', `${fig(ram, fixed(0))}${ramTop ? `/${ramTop.toFixed(0)}` : ''} GB`, over((x) => x.ram_used_gb, { top: ramTop }), 'tel.res.ram', 'Memory over the run'],
       ...(gpu === undefined ? [] : [['GPU', fig(gpu, fixed(0, '%')), over((x) => x.gpu_pct, { top: 100 }), 'tel.res.gpu', 'Graphics card use over the run']]),
@@ -368,7 +371,7 @@ export function createLiveMachines(root, d) {
     }
     const lib = newest(m, () => true);
     if (lib) return moduleLine(lib, lib, libraryNote(lib), 'is-lib');
-    return node('div', 'lm-file', hasOnlyDrafts(m) ? 'drafts, named once they are on GitHub' : m.built ? 'module list not loaded' : m.running ? 'set-up: toolchain, lake cache' : '0 modules built');
+    return node('div', 'lm-file', hasOnlyDrafts(m) ? 'drafts, named once they are on GitHub' : m.built ? 'module list not loaded' : !m.running ? '0 modules built' : isLocal(m.host) ? 'no file finished yet' : 'set-up: toolchain, lake cache');
   }
 
   /** `full` builds have their figures in sight. The others, which ended, are one line and a tape. */
@@ -405,7 +408,8 @@ export function createLiveMachines(root, d) {
       per = tape.per;
       box.append(tape.bar);
     }
-    if (full || open) box.append(numbersNode(m, nowMs), gaugesNode(m, nowMs), newestNode(m));
+    if ((full || open) && hasNoFiles(m)) box.append(gaugesNode(m, nowMs));
+    else if (full || open) box.append(numbersNode(m, nowMs), gaugesNode(m, nowMs), newestNode(m));
     if (open) box.append(moreNode(m, per));
     return box;
   }

@@ -53,6 +53,34 @@ test('telemetry page in Chrome: a run without samples does not show the charts o
   assert.deepEqual(await cdp.evalJs(texts), ['—', '—', '—'], 'pointing at the empty chart does not bring the old figures back');
 });
 
+test('telemetry page in Chrome: the page goes to a build that starts, also if it opened on a run without figures, and stays on one that the reader chose', { skip: noChrome }, async (t) => {
+  const hello = LIVE['?message=telemetry'];
+  const { samples, modules, ...light } = hello.build;
+  const now = hello.build.updated_at + 60_000;
+  const at = (run_id, cpu) => ({ ...hello.build, run_id, status: 'running', target: 'Rust build: this site', started_at: now, updated_at: now, finished_at: 0, samples: samples.map((x) => ({ ...x, cpu_pct: cpu })), modules: [] });
+  const c = at('run-c', 33), d = at('run-d', 66);
+  const runs = [c, ...hello.build.recent_runs];
+  // The first message names an ended run without its figures, and what the page then asks for is already the next run.
+  const live = {
+    ...LIVE, '?message=telemetry': { ...hello, build: light }, '?message=main': { ...LIVE['?message=main'], build: light },
+    '?log=builds&room=main': { room: 'main', total_runs: 58, runs, latest: { ...c, recent_runs: runs } },
+    '?log=builds&room=main&run_id=run-c': { room: 'main', build: { ...c, recent_runs: runs } },
+    '?log=builds&room=main&run_id=run-d': { room: 'main', build: { ...d, recent_runs: [d, { ...c, status: 'completed' }, ...hello.build.recent_runs] } },
+  };
+  const { cdp, until } = await openPage(t, '#telemetry', live, FAKE_SOCKETS);
+  const shown = `(document.getElementById('build-run-select').value + ' ' + document.getElementById('sp-cpu-val').textContent)`;
+  await until(`${shown}.startsWith('run-c 33')`, 'the run at work should be shown with its figures');
+  const news = (run_id, status) => cdp.evalJs(`window.__sockets.telemetry.dispatchEvent(new MessageEvent('message', { data: ${JSON.stringify(JSON.stringify({ type: 'build_delta', build_delta: { run_id, status, updated_at: now + 1000, finished_at: status === 'running' ? 0 : now + 1000, samples: [], modules: [] } }))} }))`);
+  await news('run-c', 'completed');
+  await news('run-d', 'running');
+  await until(`${shown}.startsWith('run-d 66')`, 'the next run should take its place');
+  await cdp.evalJs(`(() => { const s = document.getElementById('build-run-select'); s.value = 'run-c'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await until(`${shown}.startsWith('run-c 33')`, 'the chosen run should be shown');
+  await news('run-d', 'running');
+  await sleep(600);
+  assert.match(await cdp.evalJs(shown), /^run-c 33/);
+});
+
 test('telemetry page in Chrome: a build on the Legion shows its graphics card and its own name, and one on Colab neither', { skip: noChrome }, async (t) => {
   const id = 'local-1798463238-09fe'; // recorded as failed by mistake, so the page corrects it
   const live = JSON.parse(JSON.stringify(LIVE).replaceAll('run-b', id));

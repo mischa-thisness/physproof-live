@@ -69,6 +69,20 @@ for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
   });
 }
 
+test('LIVE in Chrome: a Rust build has gauges, but no words about Lean files', async (t) => {
+  const main = LIVE['?message=main'];
+  const on = { ...AT_WORK('rust', 'Local Workstation', 1), target: 'Rust build: this site', tally: { built: 0 }, module_count: 0 };
+  const build = { ...main.build, ...on, host: { provider: 'Local Workstation' }, modules: [], recent_runs: [on] };
+  const cdp = await openLive(t, 1440, 900, { rows: false, answers: { '?message=main': { ...main, build }, '?log=builds&room=main': { room: 'main', total_runs: 1, runs: [on], latest: build } } });
+  if (!cdp) return;
+  const text = await cdp.evalJs(`(async () => {
+    for (let i = 0; i < 100 && !document.querySelector('#live-machines .lm-gauge'); i++) await new Promise((r) => setTimeout(r, 50));
+    return document.querySelector('#live-machines .lm-row').innerText;
+  })()`);
+  assert.match(text, /Rust build: this site[^]*CPU[^]*RAM/);
+  assert.doesNotMatch(text, /starting|built|PACE|toolchain|file/);
+});
+
 test('LIVE in Chrome: a build on our own computer says how it ended, and one on Colab needs an error line for that', async (t) => {
   const main = LIVE['?message=main'];
   const told = {};

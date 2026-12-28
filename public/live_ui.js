@@ -4197,6 +4197,7 @@ export function createLiveUi(ctx) {
   const expandedBodyKeys = new Set();
   let currentRenderedBuild = null;
   let selectedBuildRunId = '';
+  let isRunChosen = false; // by the reader. Until then #telemetry follows the work: see followWork()
   let buildFetchSeq = 0;
   let buildRenderTimer = null;
   let buildRenderDirty = false;
@@ -7621,9 +7622,9 @@ export function createLiveUi(ctx) {
       renderBuildTelemetry(build, true);
       return;
     }
-    if (!pendingBuildSnap || !selectedBuildRunId || build.run_id === selectedBuildRunId || pendingBuildSnap.run_id !== selectedBuildRunId) {
-      pendingBuildSnap = build;
-    }
+    // News of other runs don't push out news of the run on the page, unless that one has ended and the page follows the work.
+    const isOnPage = pendingBuildSnap?.run_id === selectedBuildRunId && (isRunChosen || effectiveRunStatus(pendingBuildSnap) === 'running');
+    if (!pendingBuildSnap || !selectedBuildRunId || build.run_id === selectedBuildRunId || !isOnPage) pendingBuildSnap = build;
     tellMachines(build, 'main');
     buildRenderDirty = true;
     if (!isPageVisible() || (ctx.getCurrentMode() !== 'telemetry' && livePaneEl.hidden)) return;
@@ -7647,7 +7648,7 @@ export function createLiveUi(ctx) {
         if (!fetched.recent_runs?.length && curLatest?.recent_runs?.length) fetched.recent_runs = curLatest.recent_runs;
         addTotalRuns(fetched);
         putBuildSnapshot(fetched.run_id, fetched);
-        if (!selectedBuildRunId || selectedBuildRunId === fetched.run_id) scheduleBuildTelemetryRender(fetched, false);
+        if (!isRunChosen || selectedBuildRunId === fetched.run_id) scheduleBuildTelemetryRender(fetched, false);
         else if (currentRenderedBuild || curLatest) syncBuildInstanceTabs(currentRenderedBuild || curLatest);
         if (!livePaneEl.hidden) machines.render(fetched);
         mainLiveRoom.addRuns(fetched);
@@ -7702,6 +7703,7 @@ export function createLiveUi(ctx) {
 
   async function selectBuildRun(runId) {
     if (!runId) return;
+    isRunChosen = true;
     selectedBuildRunId = runId;
     const cached = buildSnapshotsByRunId.get(runId);
     const latestBuild = ctx.getLatestBuild();
@@ -7821,6 +7823,18 @@ export function createLiveUi(ctx) {
     }
   }
 
+  /** Until the reader picks a run, the page shows the one that is at work, or else the newest. */
+  function followWork(build) {
+    if (isRunChosen || !build.run_id) return;
+    const isOn = (r) => effectiveRunStatus(r) === 'running';
+    const runs = [build, ...(Array.isArray(build.recent_runs) ? build.recent_runs : [])];
+    const cur = selectedBuildRunId && (buildSnapshotsByRunId.get(selectedBuildRunId) || runs.find((r) => r.run_id === selectedBuildRunId));
+    if (cur && isOn(cur)) return;
+    const [first] = runs.filter(isOn).sort((a, b) => (a.started_at || 0) - (b.started_at || 0));
+    if (first) selectedBuildRunId = first.run_id;
+    else if (!cur || (build.started_at || 0) > (cur.started_at || 0)) selectedBuildRunId = build.run_id;
+  }
+
   function renderBuildTelemetry(build, fromHistorySelect = false) {
     if (!build) return;
     const latestBuild = ctx.getLatestBuild();
@@ -7841,12 +7855,7 @@ export function createLiveUi(ctx) {
     if (!fromHistorySelect) {
       ctx.setLatestBuild(build);
       ctx.syncIndexLivePresetChrome();
-      if (!selectedBuildRunId && build.run_id) {
-        const liveRuns = (Array.isArray(build.recent_runs) ? build.recent_runs : [])
-          .filter((r) => effectiveRunStatus(r) === 'running')
-          .sort((a, b) => (a.started_at || 0) - (b.started_at || 0));
-        selectedBuildRunId = liveRuns.length ? liveRuns[0].run_id : build.run_id;
-      }
+      followWork(build);
       if (selectedBuildRunId && selectedBuildRunId !== build.run_id) {
         const refBuild = buildSnapshotsByRunId.get(selectedBuildRunId) || currentRenderedBuild || build;
         if (
@@ -7859,8 +7868,10 @@ export function createLiveUi(ctx) {
         syncBuildInstanceTabs(refBuild);
         syncBuildRunSelector(refBuild);
         syncBuildFleetStack(refBuild);
-        if (!currentRenderedBuild) {
-          selectBuildRun(selectedBuildRunId);
+        if (!isRunChosen && currentRenderedBuild?.run_id !== selectedBuildRunId) {
+          const known = buildSnapshotsByRunId.get(selectedBuildRunId);
+          if (Array.isArray(known?.samples)) renderBuildTelemetry(known, true);
+          else loadBuildRun(selectedBuildRunId);
         }
         return;
       }
@@ -7928,8 +7939,8 @@ export function createLiveUi(ctx) {
         .then((doc) => {
           const snap = buildIn(doc);
           if (!snap) return;
-          if (selectedBuildRunId && selectedBuildRunId !== (reqRunId || snap.run_id)) return;
-          renderBuildTelemetry(snap, Boolean(reqRunId));
+          if (isRunChosen && selectedBuildRunId !== (reqRunId || snap.run_id)) return;
+          renderBuildTelemetry(snap, isRunChosen && Boolean(reqRunId));
         })
         .catch(() => {});
     }
