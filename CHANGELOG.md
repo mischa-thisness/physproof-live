@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.122] - 2026-12-28
+
 ### Fixed
 - **Special Cases in the Line on the Front Page (`public/app.css`):** the three links that became special cases in 0.19.121 had no colour in the line "Information to gravity" and looked like gaps. They are green and dashed now, as on the map. A browser test fails for any link without a colour.
 - **Drag in the Diagram of `#lab/posets` (`public/lab_posets.js`):** on a busy computer the browser can take the pointer capture from the diagram while the button is still down. The page then dropped the drag, and no relation was added. The window now follows the drag until the button is released, and the diagram takes the capture back.
