@@ -179,7 +179,7 @@ test('#lab in the browser: list, open lab, way back, filter, keys, phone', { ski
   };
 
   await t.test('desktop', async () => {
-    const cdp = await open('#lab');
+    const cdp = await open('#lab/all');
     const seen = await cdp.evalJs(`(async () => {
       const out = {};
       const list = document.querySelector('.lc-list');
@@ -231,9 +231,32 @@ test('#lab in the browser: list, open lab, way back, filter, keys, phone', { ski
     assert.deepEqual(seen.filter, [keys.filter((key) => CARDS[key][4] === 'open'), `3 OF ${keys.length} LABS`, 'true']);
     assert.equal(seen.all, keys.length);
     assert.deepEqual(seen.opened, [true, true, 'page']);
-    assert.deepEqual(seen.back, ['#lab', true, '']);
+    assert.deepEqual(seen.back, ['#lab/all', true, '']);
     assert.deepEqual([seen.key, seen.still, seen.moves, seen.rests], [true, true, true, true]);
     assert.deepEqual(seen.problems, []);
+  });
+
+  await t.test('the start opens the first lab where the list fits beside it, and the list on phones', async () => {
+    const first = THEMES[0][1][0];
+    for (const [width, height, expected] of [[1440, 900, 'open'], [768, 1024, 'open'], [390, 844, 'list']]) {
+      const cdp = await open('#lab', width, height);
+      const now = () => cdp.evalJs('[mode(), active(), location.hash]');
+      const start = expected === 'open' ? ['open', first, `#lab/${first}`] : ['list', '', '#lab'];
+      assert.deepEqual(await now(), start, `${width} px`);
+      if (expected === 'list') continue;
+      assert.ok(await cdp.evalJs(`until(() => document.getElementById('lab-${first}-panel').childElementCount)`), 'the first lab loads');
+      // The way to the full list, by button and by address, and the tab LAB comes back to where the reader was.
+      await cdp.evalJs(`document.querySelector('.lc-back').click(); until(() => mode() === 'list')`);
+      assert.deepEqual(await now(), ['list', '', '#lab/all']);
+      await cdp.evalJs(`document.getElementById('tab-index').click(); document.getElementById('tab-lab').click()`);
+      assert.deepEqual(await now(), ['list', '', '#lab/all']);
+      await cdp.evalJs(`location.hash = '#lab'; until(() => mode() === 'open')`);
+      assert.deepEqual(await now(), start);
+      await cdp.evalJs(`location.hash = '#lab/cone'; until(() => active() === 'cone')`);
+      await cdp.evalJs(`document.getElementById('tab-index').click(); document.getElementById('tab-lab').click()`);
+      assert.deepEqual(await now(), ['open', 'cone', '#lab/cone']);
+      assert.deepEqual(await cdp.evalJs('problems.filter((p) => !/ResizeObserver loop/.test(p))'), []);
+    }
   });
 
   await t.test('addresses', async () => {

@@ -1116,24 +1116,25 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (key === 'v2') ensureV2LabMounted(activeV2Lens);
   }
 
-  /** Opens a lab beside the list, or the list alone for `list`, `exhibits` and unknown names. */
+  /** Opens a lab beside the list, or the list alone for `all`, `exhibits` and unknown names. `list` is the address `#lab`: the first lab, or the list where both don't fit. */
   function setActiveLab(key, notify = true) {
-    const rawKey = String(key || 'list');
+    const first = !key || key === 'list' ? labCards.start() : '';
+    const rawKey = first || String(key || 'list');
     const slug = rawKey.startsWith('exhibits/') ? labCards.resolve(rawKey.toLowerCase()).slice(9) : '';
     const lens = Object.hasOwn(V2_LENS_ALIASES, rawKey) ? V2_LENS_ALIASES[rawKey] : null;
-    const target = slug ? 'exhibits' : lens ? 'v2' : labCards.resolve(rawKey) || 'list';
+    const target = slug ? 'exhibits' : lens ? 'v2' : labCards.resolve(rawKey) || (rawKey === 'list' ? 'list' : 'all');
     activeLabKey = target;
     activeExhibitSlug = slug;
     if (lens) activeV2Lens = lens;
     for (const [k, panel] of labPanels.entries()) panel.hidden = k !== target;
     labCards.show(slug ? `exhibits/${slug}` : target);
-    if (target !== 'list') {
+    if (labPanels.has(target)) {
       syncToolbarForTab(target);
       labMain.scrollTop = 0;
       mountTab(target);
     }
     syncChildLabPause();
-    if (notify) onTabChange?.(slug ? `exhibits/${slug}` : lens ? rawKey : target);
+    if (notify || first) onTabChange?.(slug ? `exhibits/${slug}` : lens ? rawKey : target);
   }
 
   // === 2x2 Cockpit Grid ===

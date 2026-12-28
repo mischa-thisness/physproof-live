@@ -212,14 +212,14 @@ export const LAB_SUITE_CONFIG = {
     r2Key: null, // only a site release changes it
     assetPath: '/data/lab-campaigns.json',
     publicPath: '/lab-campaigns.json',
-    hashRoute: '/#lab',
+    hashRoute: '/#lab/campaigns',
     title: 'Empirical Grounding Colab-GPU Campaigns & Measure Bridges',
   },
   v2: {
     r2Key: null, // only a site release changes it
     assetPath: '/data/lab-v2.json',
     publicPath: '/lab-v2.json',
-    hashRoute: '/#lab',
+    hashRoute: '/#lab/v2',
     title: 'Experimental Verification Multi-Lab v2 Master Index',
   },
 } as const;

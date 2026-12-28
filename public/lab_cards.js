@@ -275,6 +275,9 @@ export const ALIASES = Object.freeze({ 'exhibits/eleven-broken-chips': 'exhibits
 const slugOf = (key) => (key.startsWith('exhibits/') ? key.slice(9) : '');
 export const cardId = (key) => `lab-tab-${key.replace('/', '-')}`;
 
+/** What `#lab` opens where the list fits beside a lab: the first lab of the list. With false it opens the list alone, as on phones and under `#lab/all`. */
+const OPEN_FIRST = true;
+
 /** Keys in the order of the list. A page of lab.js that has no place yet comes last, under NEW. */
 export function orderedThemes(pages = []) {
   const placed = new Set(THEMES.flatMap(([, keys]) => keys));
@@ -284,7 +287,7 @@ export function orderedThemes(pages = []) {
 
 /**
  * Builds the list in front of `main` inside `host`. `pages` are the rows of RESULT_PAGES, `setPageTip` writes their rollover, `createIcon` draws an icon by name.
- * `show('')` fills the page with the list, `show(key)` opens a lab beside it.
+ * `show('')` fills the page with the list, `show(key)` opens a lab beside it. `start()` is the lab to open for `#lab`, or '' for the list.
  */
 export async function mountLabCards(host, main, { pages = [], setPageTip, createIcon } = {}) {
   const { drawFigure, figureParts, hasFigure } = await import(`./lab_figs.js${new URL(import.meta.url).search}`);
@@ -415,8 +418,8 @@ export async function mountLabCards(host, main, { pages = [], setPageTip, create
   // Head: how many labs, the legend, and with a lab open the way back and the switch between list and drawings.
   const head = el('header', 'lc-head');
   const back = el('a', 'btn lc-back', '← LABS');
-  back.href = '#lab';
-  explain(back, 'All labs', '#lab', 'Back to the full list. Its position is kept.', 'Returns to the list where you left it.');
+  back.href = '#lab/all';
+  explain(back, 'All labs', '#lab/all', 'Back to the full list. Its position is kept.', 'Returns to the list where you left it.');
   const count = el('h2', 'lc-count');
   const legend = el('div', 'lc-legend');
   const fold = el('button', 'btn lc-fold');
@@ -472,10 +475,11 @@ export async function mountLabCards(host, main, { pages = [], setPageTip, create
   // The list beside an open lab: with words, or drawings only. Narrow windows start with drawings only, and phones have no room for it.
   let choice = '';
   try { choice = localStorage.getItem('ppl_lab_list') || ''; } catch { /* storage is off */ }
+  const hasRoom = () => (host.clientWidth || window.innerWidth) >= 700;
   function applyFold() {
     if (!host.clientWidth) return; // hidden behind another view: keep the layout, so that it doesn't jump on the way back
     const slim = choice ? choice === 'slim' : host.clientWidth < 1180;
-    host.dataset.labList = host.clientWidth < 700 ? 'none' : slim ? 'slim' : 'wide';
+    host.dataset.labList = !hasRoom() ? 'none' : slim ? 'slim' : 'wide';
     fold.textContent = slim ? '»' : '«';
     fold.setAttribute('aria-label', slim ? 'Show names in the list' : 'Show drawings only');
     fold.setAttribute('aria-expanded', String(!slim));
@@ -500,7 +504,7 @@ export async function mountLabCards(host, main, { pages = [], setPageTip, create
   // Where the list has no room, a bar leads back to it and on to the neighbours.
   const bar = el('div', 'lc-bar');
   const barBack = el('a', 'btn', '← LABS');
-  barBack.href = '#lab';
+  barBack.href = '#lab/all';
   const previous = el('a', 'btn lc-prev', '‹');
   const next = el('a', 'btn lc-next');
   bar.append(barBack, previous, next);
@@ -560,6 +564,7 @@ export async function mountLabCards(host, main, { pages = [], setPageTip, create
 
   return {
     show,
+    start: () => (OPEN_FIRST && hasRoom() ? order[0] : ''),
     /** The key of a card for a name in an address, or '' if there is none. */
     resolve: (name) => { const key = ALIASES[name] ?? name; return cards.has(key) ? key : ''; },
     titleOf,
