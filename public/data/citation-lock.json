@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-27T22:02:41Z",
+  "generated_at_utc": "2026-12-28T13:22:55Z",
   "sources": {
-    "references_bib_sha256": "4fdf85ce3444eebcb04ca80538c5ba311dbaf89ec4ce93600b2419084c167eea",
-    "tag_registry_sha256": "408ac41b1e842639704a578512164ea45b9d5063279be66ad607270e8bdcf424",
+    "references_bib_sha256": "80f30fffebc744791306b05c86e1b4e55815148d7bb45a52ea1a3398416b2c53",
+    "tag_registry_sha256": "81bed1b9cbb9e3a937a46c08418078642b911ca7da5113b30000321970576310",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 486,
-    "total_canonical_entries": 701
+    "references_bib_count": 491,
+    "total_canonical_entries": 709
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -50,6 +50,8 @@
     "BarrettCrane1998": "doi:10.1063/1.532254",
     "Bartolomei2020AnyonCollisions": "doi:10.1126/science.aaz5601",
     "BatteriesLean": "manual:BatteriesLean",
+    "Baumeler2019": "doi:10.1088/1361-6382/ab4973",
+    "BaumelerWolf2016": "doi:10.1088/1367-2630/18/1/013036",
     "Bausch2020SpectralGap1D": "doi:10.1103/physrevx.10.031038",
     "Bayes1763": "doi:10.1098/rstl.1763.0053",
     "Bekenstein1973": "doi:10.1103/physrevd.7.2333",
@@ -151,6 +153,7 @@
     "DiPernaLions1989": "doi:10.2307/1971423",
     "DoplicherHaagRoberts1971": "doi:10.1007/bf01877742",
     "DouglasBochner2026": "manual:DouglasBochner2026",
+    "Dourdent2026": "arxiv:2609.39735",
     "Duda2013": "doi:10.48550/arxiv.1311.2540",
     "Dupuis2021": "doi:10.1109/tit.2023.3301812",
     "DurhuusFrohlich1980": "doi:10.1007/bf01222514",
@@ -384,6 +387,7 @@
     "ReehSchlieder1961": "doi:10.1007/bf02787889",
     "Regge1961": "doi:10.1007/bf02733251",
     "Ren2017": "doi:10.1038/nature23675",
+    "Richard2013": "arxiv:1302.6346",
     "RideoutSorkin2000": "doi:10.1103/physrevd.61.024002",
     "Riechers2021Landauer": "doi:10.1103/physreva.104.012214",
     "RieffelVanDaele1977": "doi:10.2140/pjm.1977.69.187",
@@ -442,6 +446,7 @@
     "Toyabe2010": "doi:10.1038/nphys1821",
     "Tran2021PowerLawLR": "doi:10.1103/physrevlett.127.160401",
     "Treves1967": "manual:Treves1967",
+    "TselentisBaumeler2023": "doi:10.1103/prxquantum.4.040307",
     "Tsirelson1980": "doi:10.1007/bf00417500",
     "Turing1936": "doi:10.1112/plms/s2-42.1.230",
     "VanVu2021WassersteinLandauer": "doi:10.1103/physrevlett.126.010601",
@@ -965,6 +970,33 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1302.6346": {
+      "canonical_key": "arxiv:1302.6346",
+      "kind": "arxiv",
+      "identifier": "1302.6346",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Richard2013"
+      ],
+      "files": [],
+      "source_sha256": "47d9ce7d73fc1eaf143ea061ea269e7ef9c24324fdd826e233a17495d2415171",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-28T13:22:55Z",
+      "resolved": {
+        "title": "Fixed point theorems for Boolean networks expressed in terms of forbidden subnetworks",
+        "authors": [
+          "Adrien Richard"
+        ],
+        "year": 2013,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1305.3182": {
       "canonical_key": "arxiv:1305.3182",
       "kind": "arxiv",
@@ -1402,6 +1434,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1507.01714": {
+      "canonical_key": "arxiv:1507.01714",
+      "kind": "arxiv",
+      "identifier": "1507.01714",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BaumelerWolf2016"
+      ],
+      "files": [],
+      "source_sha256": "8dd6debf64c7a99d7efcb8c7269b7aa5b0e306eb516801d28a77e3b0e9dc1fee",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-28T13:22:55Z",
+      "resolved": {
+        "title": "The space of logically consistent classical processes without causal order",
+        "authors": [
+          "Ämin Baumeler",
+          "Stefan Wolf"
+        ],
+        "year": 2015,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1509.07127": {
       "canonical_key": "arxiv:1509.07127",
       "kind": "arxiv",
@@ -1517,6 +1577,37 @@
           "Earl T. Campbell"
         ],
         "year": 2016,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1703.00779": {
+      "canonical_key": "arxiv:1703.00779",
+      "kind": "arxiv",
+      "identifier": "1703.00779",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Baumeler2019"
+      ],
+      "files": [],
+      "source_sha256": "3026b314cb7e86703eeec1da84ccb50de1e199a2e774694ee10371be992ced22",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-28T13:22:55Z",
+      "resolved": {
+        "title": "Reversible time travel with freedom of choice",
+        "authors": [
+          "Ämin Baumeler",
+          "Fabio Costa",
+          "Timothy C. Ralph",
+          "Stefan Wolf",
+          "Magdalena Zych"
+        ],
+        "year": 2017,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -2225,6 +2316,34 @@
         "authors": [
           "Refik Mansuroglu",
           "Hanno Sahlmann"
+        ],
+        "year": 2022,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2210.12796": {
+      "canonical_key": "arxiv:2210.12796",
+      "kind": "arxiv",
+      "identifier": "2210.12796",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "TselentisBaumeler2023"
+      ],
+      "files": [],
+      "source_sha256": "7a367c6b89f9cdcc4fe9a4b67228408d323e7da1e3ab01e5ff4729b23b01c649",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-28T13:22:55Z",
+      "resolved": {
+        "title": "Admissible Causal Structures and Correlations",
+        "authors": [
+          "Eleftherios-Ermis Tselentis",
+          "Ämin Baumeler"
         ],
         "year": 2022,
         "container": "arXiv"
@@ -3216,6 +3335,39 @@
         "authors": [
           "Alejandro José Soto Franco",
           "Kobe Marshall-Stevens"
+        ],
+        "year": 2026,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2609.39735": {
+      "canonical_key": "arxiv:2609.39735",
+      "kind": "arxiv",
+      "identifier": "2609.39735",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Dourdent2026"
+      ],
+      "files": [],
+      "source_sha256": "0b4e998f33e4cc30956aec4017ccf5aabc744ccb55594f5ae3afc6a8f6b55a5b",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-28T13:22:55Z",
+      "resolved": {
+        "title": "What makes a causal loop consistent?",
+        "authors": [
+          "Hippolyte Dourdent",
+          "Andreas Leitherer",
+          "Emanuel-Cristian Boghiu",
+          "Kyrylo Simonov",
+          "Ravi Kunjwal",
+          "Antonio Acín"
         ],
         "year": 2026,
         "container": "arXiv"
@@ -10468,6 +10620,38 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1088/1361-6382/ab4973": {
+      "canonical_key": "doi:10.1088/1361-6382/ab4973",
+      "kind": "doi",
+      "identifier": "10.1088/1361-6382/ab4973",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Baumeler2019"
+      ],
+      "files": [],
+      "source_sha256": "06b994da5f44d7fb271d76d717244739873f359489f5470ccb35284198626d2f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T13:22:55Z",
+      "resolved": {
+        "title": "Reversible time travel with freedom of choice",
+        "authors": [
+          "Baumeler, Ämin",
+          "Costa, Fabio",
+          "Ralph, Timothy C",
+          "Wolf, Stefan",
+          "Zych, Magdalena"
+        ],
+        "year": 2019,
+        "container": "Classical and Quantum Gravity"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1088/1367-2630/10/7/073033": {
       "canonical_key": "doi:10.1088/1367-2630/10/7/073033",
       "kind": "doi",
@@ -10585,6 +10769,35 @@
           "Wolf, Michael M"
         ],
         "year": 2014,
+        "container": "New Journal of Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1088/1367-2630/18/1/013036": {
+      "canonical_key": "doi:10.1088/1367-2630/18/1/013036",
+      "kind": "doi",
+      "identifier": "10.1088/1367-2630/18/1/013036",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BaumelerWolf2016"
+      ],
+      "files": [],
+      "source_sha256": "4683476b3b41735389d0aad497080387005cd73c5d1bcc07234180e5bb962062",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T13:22:55Z",
+      "resolved": {
+        "title": "The space of logically consistent classical processes without causal order",
+        "authors": [
+          "Baumeler, Ämin",
+          "Wolf, Stefan"
+        ],
+        "year": 2016,
         "container": "New Journal of Physics"
       },
       "semantic_match": true,
@@ -16075,6 +16288,35 @@
           "Spekkens, Robert W."
         ],
         "year": 2021,
+        "container": "PRX Quantum"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/prxquantum.4.040307": {
+      "canonical_key": "doi:10.1103/prxquantum.4.040307",
+      "kind": "doi",
+      "identifier": "10.1103/prxquantum.4.040307",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "TselentisBaumeler2023"
+      ],
+      "files": [],
+      "source_sha256": "0326a66835f9aeafc851a2851f53f68a5e50c372adef22fb6d640a6880c3c114",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T13:22:55Z",
+      "resolved": {
+        "title": "Admissible Causal Structures and Correlations",
+        "authors": [
+          "Tselentis, Eleftherios-Ermis",
+          "Baumeler, Ämin"
+        ],
+        "year": 2023,
         "container": "PRX Quantum"
       },
       "semantic_match": true,

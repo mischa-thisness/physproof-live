@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CausalOrderFromBits",
+  "fingerprints": {
+    "decl_sig_sha256": "4e74d629a8f38809bf9054f3af87fba69a2ba8d3a68fd5791c9070bb12e955cf",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If all influences can be at work at once, exactly one consistent outcome for all free choices means an order of events without loops.",
+    "formal_envelope": "Deterministic classical signals; each event reads finitely many others; who can influence whom is given.",
+    "proof_engine": "Takes a smallest set of events in which each hears another, and finds free choices with two outcomes."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.CausalOrderFromBits.loop_has_inactive_influence",
+      "PhysProof.Pregeometry.CausalOrderFromBits.no_causal_loop"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaumelerWolf2016",
+      "TselentisBaumeler2023",
+      "Baumeler2019",
+      "Dourdent2026",
+      "Richard2013",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaumelerWolf2016",
+        "ref": "The space of logically consistent classical processes without causal order",
+        "role": "Events with free choices and exactly one consistent outcome"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CausalOrderFromBits",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "For finitely many events the absence of loops follows shortly from Theorem 5 of Tselentis and Baumeler (2023). Here infinitely many events are allowed, and each one has a finite past.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Deterministic classical signals; each event reads finitely many others; who can influence whom is given.",
+      "where_idealization_breaks": [
+        "That nature obeys the extra rule is not shown. It fails already in ordered networks where a signal only decides who is listened to.",
+        "Random and quantum signals are not covered.",
+        "The order need not look like a spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each event receives signals from others, chooses freely how to answer, and sends one signal. Consistent means that every set of choices has exactly one outcome.",
+    "paper_vs_kernel_trap": "Who can influence whom is put in, not derived. The theorem `consistent_iff_pastFinite_order` only says when these influences form an order.",
+    "key_equation_ascii": "consistent <-> no loop and finite pasts",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All influences can be at work at once",
+      "formal_binder": "(hact : JointlyActive ω)",
+      "what_breaks_if_dropped": "Three events can influence each other in a circle and still leave exactly one outcome for every set of choices.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.CausalOrderFromBits.consistent_with_active_circle",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CausalOrderFromBitsLimits"
+    },
+    {
+      "hypothesis_label": "Each event reads finitely many others",
+      "formal_binder": "(hfin : ReadsFinitelyMany ω)",
+      "what_breaks_if_dropped": "An event could hear infinitely many others, and its past would be infinite.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CausalOrderFromBits.consistent_iff_pastFinite_order",
+    "informal_claim": "If some situation has all influences at work at once and each event reads finitely many others, then every set of free choices has exactly one outcome iff the influences form no loop and every event has a finite past.",
+    "key_tactic_idioms": [
+      "obtain",
+      "by_contra",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Say what was put in before you call an order emergent.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a weaker rule that also holds in ordered networks with a selector switch."
+}

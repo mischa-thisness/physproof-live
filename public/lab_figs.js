@@ -98,7 +98,7 @@ function seeded(seed) {
 
 // --- numbers behind the drawings; tests/lab_cards.test.mjs compares them with the published data ---
 export const ROAD = Object.freeze(['literature', 'assumed', 'proved', 'proved', 'assumed', 'literature', 'literature', 'assumed', 'proved', 'proved', 'assumed', 'proved', 'literature', 'missing']);
-export const BRANCH = Object.freeze(['missing', 'missing', 'conjecture', 'proved', 'special', 'missing']);
+export const BRANCH = Object.freeze(['special', 'missing', 'conjecture', 'proved', 'special', 'missing']);
 export const KERR_FITS = Object.freeze([[0.8029, 1.5961], [0.7704, 1.6375], [0.6086, 1.7934], [0.6225, 1.7826], [0.5651, 1.825], [0.7242, 1.6895], [0.6699, 1.7424], [0.6078, 1.794]]);
 export const NOISE_CURVE = Object.freeze([[0.004, -17.27], [0.005, -12.73], [0.006, -10.76], [0.007, -9.68], [0.008, -9.4], [0.009, -9.31], [0.01, -9.96], [0.011, -9.8], [0.012, -10.34], [0.013, -10.24], [0.014, -11.2], [0.016, -11.18]]);
 export const SHIFTS = Object.freeze([[-0.04, 2.80562042], [-0.036, 3.6412073], [0, 18.81860981], [0.036, 47.83394186], [0.04, 51.92297162]]);
