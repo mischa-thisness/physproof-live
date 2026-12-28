@@ -15,6 +15,15 @@ const targetNames = (target) => {
   });
 };
 
+/** Runs that were recorded with a wrong result, and why. The record stays as it is, and the page says what is wrong with it. */
+const NO_SETTINGS = 'BroadcastCircuit is not broken. This was our own test run, without the settings of the project. Compiled again from main on 28 December, the file has no error.';
+const CORRECTED = {
+  'local-1798463238-09fe': NO_SETTINGS,
+  'local-1798463282-1e20': NO_SETTINGS,
+  'local-1798463307-3141': 'DiagonalEnergy is not broken. This was our own test run, and a file that it imports was not compiled there. Compiled again from main on 28 December, it has no error.',
+};
+const stateText = (runId, state) => `${state.toUpperCase()}${CORRECTED[runId] ? ' · CORRECTED' : ''}`;
+
 /** Values for a line chart. A missing one leaves a gap; null would draw a 0. */
 const line = (samples, pick) => samples.map((s) => pick(s) ?? NaN);
 const diskRate = (s) => add(s.disk_r_mbs, s.disk_w_mbs);
@@ -169,7 +178,7 @@ export function createBuildTelemetryDeck(d) {
           btn.className = `build-inst-tab${isActive ? ' active' : ''}`;
           btn.dataset.runId = r.run_id;
           btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-          btn.title = `${r.run_id} · ${st.toUpperCase()} · ${mach.shortKind} ${hw}${geo ? ` · ${geo}` : ''} · target: ${r.target || 'PhysProof'}`;
+          btn.title = `${r.run_id} · ${stateText(r.run_id, st)} · ${mach.shortKind} ${hw}${geo ? ` · ${geo}` : ''} · target: ${r.target || 'PhysProof'}`;
 
           const top = document.createElement('span');
           top.className = 'bit-top';
@@ -273,7 +282,7 @@ export function createBuildTelemetryDeck(d) {
       const when = r.started_at ? fmtDateClock(r.started_at, false) : '';
       const smps = r.sample_count != null ? ` · ${r.sample_count}s` : '';
       const geo = r.edge_colo ? ` · ${r.edge_colo}` : '';
-      opt.textContent = `${r.run_id} (${effectiveRunStatus(r).toUpperCase()}${geo}${smps} · ${when})`;
+      opt.textContent = `${r.run_id} (${stateText(r.run_id, effectiveRunStatus(r))}${geo}${smps} · ${when})`;
       if (r.run_id === curId) opt.selected = true;
       frag.appendChild(opt);
     }
@@ -512,7 +521,7 @@ export function createBuildTelemetryDeck(d) {
     const customAxMods = mods.filter(isCustom).length;
 
     if (buildRunBadgeEl) {
-      buildRunBadgeEl.textContent = [effBuildStatus.toUpperCase(), elapsedS > 0 ? fmtDurationS(elapsedS) : ''].filter(Boolean).join(' · ');
+      buildRunBadgeEl.textContent = [stateText(build.run_id, effBuildStatus), elapsedS > 0 ? fmtDurationS(elapsedS) : ''].filter(Boolean).join(' · ');
       buildRunBadgeEl.className = runBadge(effBuildStatus);
     }
 
@@ -703,6 +712,7 @@ export function createBuildTelemetryDeck(d) {
           : '';
         const isOwn = specMach.kind === 'workstation';
         const specs = [
+          ...(CORRECTED[build.run_id] ? [['CORRECTION', CORRECTED[build.run_id], 'target', '', false]] : []),
           [
             isOwn ? 'OUR OWN COMPUTER' : 'GOOGLE COLAB TIER / MACHINE',
             `${h.provider || '—'}${h.compute_pool ? ` (${h.compute_pool})` : ''} · ${h.runtime_tier || '—'} · ${h.machine_type || '—'}`,
@@ -1067,7 +1077,7 @@ export function createBuildTelemetryDeck(d) {
       refs.card.className = `build-stack-card${isSelected ? ' is-selected' : ''}${isLive ? ' is-live' : ''}`;
       refs.dot.className = isLive ? 'dot streaming' : 'dot';
       refs.stBadge.className = runBadge(st);
-      refs.stBadge.textContent = st.toUpperCase();
+      refs.stBadge.textContent = stateText(r.run_id, st);
 
       const brand = resolveMachineBrand?.(mergedHost) || '';
       const machLabel = mergedHost.machine_type ? `${mach.shortKind} · ${mergedHost.machine_type}` : `${mach.shortKind} · ${shortColabHw(mergedHost)}`;
@@ -1532,7 +1542,7 @@ export function createBuildTelemetryDeck(d) {
                 : '';
         rect.setAttribute('class', `btl-bar ${stCls}${item.run_id === curId ? ' is-cur' : ''}`);
         const tip = document.createElementNS(SVG_NS, 'title');
-        tip.textContent = `${item.run_id} (${item.status.toUpperCase()}) · ${fmtDurationS(item.elapsedS)} · ${plain(item.mods)} mods · target: ${item.target || 'PhysProof'} — click to inspect`;
+        tip.textContent = `${item.run_id} (${stateText(item.run_id, item.status)}) · ${fmtDurationS(item.elapsedS)} · ${plain(item.mods)} mods · target: ${item.target || 'PhysProof'} — click to inspect`;
         rect.appendChild(tip);
         rect.addEventListener('click', () => selectBuildRun(item.run_id));
         svg.appendChild(rect);
@@ -1590,7 +1600,7 @@ export function createBuildTelemetryDeck(d) {
         const tdRun = document.createElement('td');
         const stSpan = document.createElement('span');
         stSpan.className = runBadge(st);
-        stSpan.textContent = st.toUpperCase();
+        stSpan.textContent = stateText(r.run_id, st);
         const idTxt = document.createElement('span');
         idTxt.className = 'bfr-id';
         idTxt.textContent = ` ${shortRunId(r.run_id)}`;

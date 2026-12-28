@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **How a Build Ended:** a build on our own computer with an error is now called `failed`, not `ended early`, because its exit code is known there. If the result was not recorded, the page says so instead of `no signal`. The daily sum of short builds says how many were not completed.
 
 ### Fixed
+- **Three Builds That Did Not Fail (`public/build_telemetry_ui.js`):** the first test runs of the new watcher recorded `BroadcastCircuit` twice and `DiagonalEnergy` once as failed, because the runs were set up wrongly. Both files compile from `main` without an error. The record is kept, and `#telemetry` marks the three runs as corrected and says why.
 - **Labels in Words (`public/build_telemetry_ui.js`):** `#telemetry` cut a label such as `7 draft files: the Lean library` into single words and offered each as a link to a Lean file.
 
 ## [0.19.113] - 2026-12-28

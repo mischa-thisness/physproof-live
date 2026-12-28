@@ -54,23 +54,26 @@ test('telemetry page in Chrome: a run without samples does not show the charts o
 });
 
 test('telemetry page in Chrome: a build on the Legion shows its graphics card and its own name, and one on Colab neither', { skip: noChrome }, async (t) => {
-  const answer = '?log=builds&room=main&run_id=run-b';
-  const { build } = LIVE[answer];
+  const id = 'local-1798463238-09fe'; // recorded as failed by mistake, so the page corrects it
+  const live = JSON.parse(JSON.stringify(LIVE).replaceAll('run-b', id));
+  const answer = `?log=builds&room=main&run_id=${id}`;
+  const { build } = live[answer];
   const host = { ...build.host, provider: 'Local Workstation', runtime_tier: 'Lenovo Legion (Linux)', machine_type: 'local-legion-24c-62gb-rtx5090', compute_pool: '', cpu_cores: 24 };
-  const samples = (build.samples.length ? build.samples : LIVE['?message=telemetry'].build.samples).map((s, i) => ({ ...s, gpu_pct: 10 + i, gpu_mem_gb: 1.5 }));
+  const samples = (build.samples.length ? build.samples : live['?message=telemetry'].build.samples).map((s, i) => ({ ...s, gpu_pct: 10 + i, gpu_mem_gb: 1.5 }));
   const own = { ...build, host, samples, target: 'PhysProof.All + 2 draft files' };
-  const { cdp, until } = await openPage(t, '#telemetry', { ...LIVE, [answer]: { room: 'main', build: own } }, FAKE_SOCKETS);
+  const { cdp, until } = await openPage(t, '#telemetry', { ...live, [answer]: { room: 'main', build: own } }, FAKE_SOCKETS);
   const look = `(() => ({
     chart: document.getElementById('build-spark-gpu').getClientRects().length,
     row: [...document.querySelectorAll('.build-res tbody th')].map((h) => h.textContent).includes('GPU'),
-    machine: document.querySelector('#build-spec-grid .sk').textContent,
+    cells: [...document.querySelectorAll('#build-spec-grid .sk')].slice(0, 2).map((k) => k.textContent),
+    corrected: /CORRECTED/.test(document.getElementById('build-run-badge').textContent),
     logo: document.querySelector('.tel-sec-hdr [data-brand]').dataset.brand,
   }))()`;
-  await until(`/\\d/.test(document.getElementById('sp-cpu-val').textContent) && [...document.getElementById('build-run-select').options].some((o) => o.value === 'run-b')`, 'the first run should be shown');
-  assert.deepEqual(await cdp.evalJs(look), { chart: 0, row: false, machine: 'GOOGLE COLAB TIER / MACHINE', logo: '' });
-  await cdp.evalJs(`(() => { const s = document.getElementById('build-run-select'); s.value = 'run-b'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await until(`/\\d/.test(document.getElementById('sp-cpu-val').textContent) && [...document.getElementById('build-run-select').options].some((o) => o.value === '${id}')`, 'the first run should be shown');
+  assert.deepEqual(await cdp.evalJs(look), { chart: 0, row: false, cells: ['GOOGLE COLAB TIER / MACHINE', 'CPU MODEL / ARCH / CORES'], corrected: false, logo: '' });
+  await cdp.evalJs(`(() => { const s = document.getElementById('build-run-select'); s.value = '${id}'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   await until(`/\\d %/.test(document.getElementById('sp-gpu-val').textContent)`, 'the graphics card should be shown');
-  assert.deepEqual(await cdp.evalJs(look), { chart: 1, row: true, machine: 'OUR OWN COMPUTER', logo: 'legion' });
+  assert.deepEqual(await cdp.evalJs(look), { chart: 1, row: true, cells: ['CORRECTION', 'OUR OWN COMPUTER'], corrected: true, logo: 'legion' });
   assert.deepEqual(await cdp.evalJs(`[...document.querySelectorAll('.build-target-chips > *')].map((c) => [c.tagName, c.textContent])`), [['BUTTON', 'PhysProof.All'], ['SPAN', '2 draft files']], 'words are no link to a file');
   assert.equal(await cdp.evalJs(`document.documentElement.scrollWidth > innerWidth`), false);
 });
