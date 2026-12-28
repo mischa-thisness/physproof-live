@@ -101,7 +101,7 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'the area theorem, the fits themselves',
     INTERACT: 'spin χ against area at fixed mass',
   }],
-  noise: ['Dark energy as counting noise', 'Var ΔS = ΔV,  x = x₀ + (8πα/3) S/V', 'ln B = −10.4, against the noise', 'c-ax', 'none', '', {
+  noise: ['Dark energy as counting noise', 'Var ΔS = ΔV,  x = x₀ + (8πα/3) S/V', 'ln B = −10.6, against the noise', 'c-ax', 'none', '', {
     DATA: 'DESI DR2 and Pantheon+ distances; plan fixed before any data were loaded',
     SCOPE: 'Everpresent Λ, Model 1 of Ahmed et al. 2004, mean zero',
     'NOT COVERED': 'other versions, discrete spacetime as such; not checked outside the project',

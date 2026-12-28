@@ -2,6 +2,7 @@
 //!
 //! A port of `scripts/counting_noise_test.py`, the script behind the published result. Same grid, same quadrature, same
 //! likelihoods and the same sampler; `tests/lab_noise.test.mjs` compares the two. Ordinary floating-point code, no proof covers it.
+//! The published numbers use steps half as long and ten times as many histories.
 //!
 //! Units: c = 1, `H_m^2 = Omega_m H0^2`. `E^2(a) = a^-3 + a_eq a^-4 + x(a)`, `x = x0 + (8 pi alpha / 3) S / V`.
 #![no_std]
@@ -16,12 +17,16 @@ fn panic(_: &core::panic::PanicInfo) -> ! {
 
 const A_EQ: f64 = 1.0 / 3400.0;
 const A_START: f64 = 1e-4;
-const STEP: f64 = 0.02;
+/// Step of the random walk in ln a, and spacing of the nodes at which distances are compared with data.
+const STEP: f64 = 0.01;
+const NODE: f64 = STEP * PER_NODE as f64;
+const PER_NODE: usize = 2;
 /// Steps in ln a from A_START to today.
-const STEPS: usize = 461;
+const STEPS: usize = 921;
 /// One normal number for the start, one per step.
 const NORMALS: usize = STEPS + 1;
-/// The last steps, up to redshift 4.3. Index 0 of a late array is today.
+/// The last nodes, up to redshift 4.3. Node k is at ln(1+z) = k NODE. In `distance`, `Z_LATE`, `LN_Z` and `ln_ratio` index 0
+/// stands for NODE / 2 and not for today: H today depends on a random number that enters no distance.
 const LATE: usize = 83;
 const BAO: usize = 13;
 const SN: usize = 61;
@@ -216,13 +221,13 @@ fn volume(eta: f64, m: &[f64; 4]) -> f64 {
     4.0 * PI / 3.0 * (eta * eta * eta * m[0] - 3.0 * eta * eta * m[1] + 3.0 * eta * m[2] - m[3])
 }
 
-/// Result of one history: comoving distance on the late grid, H today, x at the end of every step.
+/// Result of one history: comoving distance to the nodes, H today, x at the nodes.
 #[derive(Clone, Copy)]
 struct History {
     distance: [f64; LATE + 1],
     e_today: f64,
     x: [f64; LATE + 1],
-    /// Late index after which H^2 turned negative; -1 if the history reaches today, LATE + 1 if it ended before the late grid.
+    /// Last node before H^2 turned negative; -1 if the history reaches today, LATE + 1 if it ended before the late grid.
     crash: i32,
 }
 const NO_HISTORY: History = History { distance: [0.0; LATE + 1], e_today: 1.0, x: [0.0; LATE + 1], crash: -1 };
@@ -276,10 +281,13 @@ fn simulate(alpha: f64, x0: f64, normals: &[f32; NORMALS], out: &mut History) {
     let nodes = unsafe { &NODES };
     out.crash = -1;
     for i in 0..STEPS {
-        let k = STEPS - i;
-        if k <= LATE {
+        let left = STEPS - i;
+        let k = left.div_ceil(PER_NODE);
+        if k <= LATE && left % PER_NODE == 0 {
             out.distance[k] = s.eta;
             out.x[k] = s.x;
+        } else if left == PER_NODE / 2 {
+            out.distance[0] = s.eta;
         }
         if !advance(&mut s, &nodes[i], beta, x0, normals[i + 1] as f64) {
             out.crash = k.min(LATE + 1) as i32;
@@ -293,7 +301,6 @@ fn simulate(alpha: f64, x0: f64, normals: &[f32; NORMALS], out: &mut History) {
         return;
     }
     out.e_today = sqrt(e2);
-    out.distance[0] = s.eta;
     for k in 0..=LATE {
         out.distance[k] = s.eta - out.distance[k];
     }
@@ -305,20 +312,26 @@ fn constant(omega_m: f64, out: &mut History) {
     const W: [f64; 4] = [0.362_683_783_378_362, 0.313_706_645_877_887_3, 0.222_381_034_453_374_48, 0.101_228_536_290_376_26];
     let x = 1.0 / omega_m - 1.0 - A_EQ;
     out.crash = -1;
-    out.distance[0] = 0.0;
     out.x = [x; LATE + 1];
     out.e_today = sqrt(1.0 + A_EQ + x);
-    let half = exp(-STEP / 2.0);
-    let shift = [exp(-STEP / 2.0 * T[0]), exp(-STEP / 2.0 * T[1]), exp(-STEP / 2.0 * T[2]), exp(-STEP / 2.0 * T[3])];
-    for k in 0..LATE {
-        let middle = half / (1.0 + unsafe { Z_LATE[k] });
+    // Distance covered between the scale factors middle * exp(-half) and middle * exp(half).
+    let piece = |middle: f64, half: f64, shift: &[f64; 4]| {
         let mut sum = 0.0;
         for i in 0..4 {
             for a in [middle * shift[i], middle / shift[i]] {
                 sum += W[i] / (a * sqrt(matter(a) + x));
             }
         }
-        out.distance[k + 1] = out.distance[k] + STEP / 2.0 * sum;
+        half * sum
+    };
+    let shifts = |half: f64| T.map(|t| exp(-half * t));
+    let (between, whole, quarter) = (exp(-NODE), shifts(NODE / 2.0), shifts(NODE / 4.0));
+    out.distance[0] = piece(exp(-NODE / 4.0), NODE / 4.0, &quarter);
+    out.distance[1] = out.distance[0] + piece(exp(-NODE * 0.75), NODE / 4.0, &quarter);
+    let mut middle = exp(-NODE * 1.5);
+    for k in 1..LATE {
+        out.distance[k + 1] = out.distance[k] + piece(middle, NODE / 2.0, &whole);
+        middle *= between;
     }
 }
 
@@ -340,8 +353,7 @@ const NO_FIT: Fit = Fit { chi2_bao: 0.0, chi2_sn: 0.0, ln_l: 0.0, scale: 0.0, of
 
 fn compare(h: &History, fit: &mut Fit) {
     let d = unsafe { &DATA };
-    fit.ln_ratio[0] = -ln(h.e_today);
-    for k in 1..=SN {
+    for k in 0..=SN {
         fit.ln_ratio[k] = ln(h.distance[k]) - unsafe { LN_Z[k] };
     }
     for j in 0..BAO {
@@ -502,7 +514,7 @@ pub extern "C" fn number_of(slot: u32) -> u32 {
 pub extern "C" fn crash_of(slot: u32) -> i32 {
     kept(slot).history.crash
 }
-/// x at the nodes of the late grid; before a crash only the entries above `crash_of` are set.
+/// x at the nodes, index 0 is today; before a crash only the entries above `crash_of` are set.
 #[unsafe(no_mangle)]
 pub extern "C" fn x_ptr(slot: u32) -> *const f64 {
     kept(slot).history.x.as_ptr()
@@ -513,7 +525,7 @@ pub extern "C" fn fit_of(slot: u32, which: u32) -> f64 {
     let d = kept(slot);
     [d.fit.chi2_bao, d.fit.chi2_sn, excess(&d.fit), d.fit.ln_l, d.history.e_today, d.history.distance[60]][which as usize % 6]
 }
-/// Differences from the best constant at the nodes of the late grid, each model at its own best scale:
+/// Differences from the best constant at the nodes, each model at its own best scale:
 /// 62 supernova magnitudes, then 62 ratios of transverse BAO distances minus 1.
 #[unsafe(no_mangle)]
 pub extern "C" fn curve(slot: u32) -> *const f64 {
@@ -579,7 +591,7 @@ pub extern "C" fn constant_of(which: u32) -> f64 {
 const PARTICLES: usize = 1000;
 const MOVES: usize = 12;
 /// Noise since redshift 3.
-const RECENT: usize = 69;
+const RECENT: usize = 138;
 /// Stops looking for completed histories after this many.
 const MOST_TRIES: u32 = 400_000;
 
@@ -803,8 +815,8 @@ pub extern "C" fn init() {
             *node = Node { base1: matter(a1), base2: matter(a2), base_end: matter(a_end), inv1: 1.0 / a1, inv2: 1.0 / a2, w1: fourth(a1), w2: fourth(a2) };
         }
         for k in 0..=LATE {
-            Z_LATE[k] = exp(STEP * k as f64) - 1.0;
-            LN_Z[k] = if k > 0 { ln(Z_LATE[k]) } else { 0.0 };
+            Z_LATE[k] = exp(NODE * if k > 0 { k as f64 } else { 0.5 }) - 1.0;
+            LN_Z[k] = ln(Z_LATE[k]);
         }
         // Matter and radiation only up to A_START: trapezoidal rule on 4,001 points, as in the script.
         let eta = |i: usize| {
@@ -829,7 +841,7 @@ pub extern "C" fn init() {
         constant(0.3, &mut REFERENCE.history);
         for j in 0..BAO {
             let (z, low, high) = (DATA.z[j], DATA.low[j], DATA.high[j]);
-            let u = ln(1.0 + z) / STEP;
+            let u = ln(1.0 + z) / NODE;
             Z_AT[j] = (u as usize, u - (u as usize) as f64);
             let mut total = 0.0;
             for k in 0..LATE {

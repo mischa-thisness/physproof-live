@@ -104,7 +104,7 @@ test('the numbers on the cards are those of the data files', () => {
   assert.deepEqual(figs.SHIFTS.map((row) => [...row]), exhibit('dark-energy').fixed_shifts.map((s) => [s.delta_m_mag, s.d2]));
   has('exhibits/dark-energy', Math.abs(exhibit('dark-energy').dm_crit_2sigma_lo).toFixed(3));
   for (const [alpha, value] of figs.NOISE_CURVE) assert.ok(text('lab_noise.js').includes(`[${alpha}, ${value}`), `ln B at α = ${alpha}`);
-  assert.ok(text('lab.js').includes('ln B = −10.4'));
+  assert.ok(text('lab.js').includes('ln B = −10.6'));
 
   const bound = (kelvin) => 1.380649e-23 * Math.LN2 * kelvin;
   const gate = exhibit('price-of-forgetting');

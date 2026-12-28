@@ -25,6 +25,78 @@
   },
   "milestones": [
     {
+      "id": "dark-energy-test-corrected",
+      "short_label": "Dark energy, corrected",
+      "date_utc": "2026-12-28T07:19:27Z",
+      "title": "Our dark energy test had a flaw. Its verdict stays",
+      "summary": "On 27 December we published our own test of the idea that dark energy is the noise in a count of spacetime grains. The calculation had a flaw. We found it when we wrote the test a second time from scratch. It took the distance of the nearest supernovae partly from the expansion rate today. In the calculation that rate depends on a random number that no other distance depends on, so the noise could fit these supernovae for free. The time steps were too coarse as well, and that counted against the noise by a similar amount. The two errors nearly cancelled. With the supernovae of Pantheon+ a constant dark energy is now favoured by about 40,000 to 1 (ln B = -10.6). Before, we said 30,000 to 1 (-10.4). With the supernovae of DES-Dovekie the result is -10.3, before -10.6. With Union3 it is -5.7, before -5.9. With Pantheon+ and three numbers from the cosmic microwave background it is -16.0, before -15.7. The threshold for \"strongly disfavoured\", -5, was fixed before any data were loaded and hasn't changed, and neither has the verdict. The test counts against this one version of the idea only. Nobody outside the project has checked it, and no theorem in Lean covers it. The page now also names four earlier public tests by others, which its first version left out.",
+      "commits": {
+        "physproof": "1a449326c2cd70925cd3091b02aa30c4535164eb",
+        "physproof_system": "69d519a01511be8e24aa74d1f72faf1e3a9c982b",
+        "physproof_live": "f7b4be09e549cf906cdf4ac859f2453f3546de2a"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.110",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean code changed, and no Lean proof covers this test. A second program, written from scratch, gave the new numbers. A new test of the page fails if the flaw comes back. No person outside the project has checked the calculation.",
+        "escape_hatches": 0,
+        "print_axioms": "Does not apply: this entry has no new theorem."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2155,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "What was wrong, and the new numbers (#lab/noise)",
+          "target": "noise"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Our dark energy test had a flaw. Its verdict stays.",
+        "text": "The noise could fit the nearest supernovae for free, and the time steps were too coarse. The two errors nearly cancelled: a constant dark energy wins by about 40,000 to 1, not 30,000. Nobody outside the project has checked it."
+      }
+    },
+    {
       "id": "four-proofs-to-try",
       "short_label": "Four proofs to try",
       "date_utc": "2026-12-28T05:44:43Z",
@@ -1287,7 +1359,7 @@
       "short_label": "Counting noise, tested",
       "date_utc": "2026-12-27T08:45:00Z",
       "title": "Dark energy as counting noise misses the measured distances",
-      "summary": "Suppose spacetime is made of countable grains. Then their number in any region fluctuates like a random count, and in one model, written down by Ahmed, Dodelson, Greene and Sorkin in 2004, this fluctuation is the dark energy. We compared the model with the distances measured by DESI (second data release) and with the supernovae of Pantheon+. The data favour a dark energy that never changes by about 30,000 to 1 (ln B = -10.4). The plan, with -5 as the threshold for \"strongly disfavoured\", was fixed before any data were loaded; the page lists where the calculation departed from it. With two other supernova collections in place of Pantheon+ the result is -10.6 and -5.9. This is our own test, and nobody outside the project has checked it. It counts against this one version, not against a grainy spacetime, and noise on top of a constant part stays open. It is a data test, not a proof: no theorem in Lean covers the model, the data or the code. On the new lab page you can draw random universes, compare them with the measurements and repeat the main calculation in your browser.",
+      "summary": "Suppose spacetime is made of countable grains. Then their number in any region fluctuates like a random count, and in one model, written down by Ahmed, Dodelson, Greene and Sorkin in 2004, this fluctuation is the dark energy. We compared the model with the distances measured by DESI (second data release) and with the supernovae of Pantheon+. The data favour a dark energy that never changes by about 40,000 to 1 (ln B = -10.6). The plan, with -5 as the threshold for \"strongly disfavoured\", was fixed before any data were loaded; the page lists where the calculation departed from it. With two other supernova collections in place of Pantheon+ the result is -10.3 and -5.7. Corrected on 28 December 2026: the first version gave the model one free number for the nearest supernovae and used time steps that were too coarse. The two errors nearly cancelled; it had said -10.4, -10.6 and -5.9. Others had published tests with the same main conclusion before us, and the page now names them. This is our own test, and nobody outside the project has checked it. It counts against this one version, not against a grainy spacetime, and noise on top of a constant part stays open. It is a data test, not a proof: no theorem in Lean covers the model, the data or the code. On the new lab page you can draw random universes, compare them with the measurements and repeat the main calculation in your browser.",
       "commits": {
         "physproof": "ce93dd778d80be45de1a01343a0764154fa44d20",
         "physproof_system": "00565d0d7ae281a30d96ddac757b3bc01e17dfd7",
@@ -1351,7 +1423,7 @@
       "feed": {
         "tag": "MEASURED",
         "title": "Dark energy as counting noise misses the measured distances.",
-        "text": "In one model, dark energy is the noise in a count of spacetime grains. In our own test, with the rule fixed beforehand, a constant wins by about 30,000 to 1. It counts against this one version only, and nobody outside has checked it."
+        "text": "In one model, dark energy is the noise in a count of spacetime grains. In our own test, with the rule fixed beforehand, a constant wins by about 40,000 to 1. It counts against this one version only, and nobody outside has checked it."
       }
     },
     {

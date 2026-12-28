@@ -100,7 +100,7 @@ function seeded(seed) {
 export const ROAD = Object.freeze(['literature', 'assumed', 'proved', 'proved', 'assumed', 'literature', 'literature', 'assumed', 'proved', 'proved', 'assumed', 'proved', 'literature', 'missing']);
 export const BRANCH = Object.freeze(['missing', 'missing', 'conjecture', 'proved', 'special', 'missing']);
 export const KERR_FITS = Object.freeze([[0.8029, 1.5961], [0.7704, 1.6375], [0.6086, 1.7934], [0.6225, 1.7826], [0.5651, 1.825], [0.7242, 1.6895], [0.6699, 1.7424], [0.6078, 1.794]]);
-export const NOISE_CURVE = Object.freeze([[0.003, -26.32], [0.004, -16.27], [0.005, -11.92], [0.006, -9.44], [0.007, -9.39], [0.008, -9.18], [0.009, -9.14], [0.01, -9.69], [0.011, -9.16], [0.012, -10.65], [0.013, -10.46], [0.014, -10.22], [0.015, -12.03], [0.016, -11.94]]);
+export const NOISE_CURVE = Object.freeze([[0.004, -17.27], [0.005, -12.73], [0.006, -10.76], [0.007, -9.68], [0.008, -9.4], [0.009, -9.31], [0.01, -9.96], [0.011, -9.8], [0.012, -10.34], [0.013, -10.24], [0.014, -11.2], [0.016, -11.18]]);
 export const SHIFTS = Object.freeze([[-0.04, 2.80562042], [-0.036, 3.6412073], [0, 18.81860981], [0.036, 47.83394186], [0.04, 51.92297162]]);
 export const BELL_COUNTS = Object.freeze([[46, 7], [63, 16], [46, 16], [10, 41]]);
 export const CREUTZ = Object.freeze([[0.00625, 7.0996, 0.6203], [0.02, 5.0925, 0.2665], [0.25, 2.7667, 0.0206], [0.5, 2.0883, 0.0129], [1, 1.4199, 0.007], [1.5, 0.9982, 0.0044], [2, 0.6021, 0.0021], [2.2, 0.4056, 0.0014], [2.3, 0.3187, 0.0014], [2.4, 0.2533, 0.0012], [2.5, 0.2113, 0.0009]]);
@@ -409,7 +409,7 @@ const FIGS = {
       p.line([[x(0.0025), y(-5)], [x(0.0165), y(-5)]], C.ok, 1, [3, 3]);
       p.line(NOISE_CURVE.map(([a, b]) => [x(a), y(b)]), C.bad, 1.6);
       for (const [a, b] of NOISE_CURVE) p.dot(x(a), y(b), s ? 1.2 : 2.2, C.bad);
-      const i = t ? Math.floor(t * 4) % NOISE_CURVE.length : 6;
+      const i = t ? Math.floor(t * 4) % NOISE_CURVE.length : 5;
       const [a, b] = NOISE_CURVE[i];
       p.line([[x(a), y(-5)], [x(a), y(b)]], C.hi, 1, [2, 2]);
       p.dot(x(a), y(b), s ? 2.4 : 4, C.hi);
@@ -421,7 +421,7 @@ const FIGS = {
     },
     parts: [
       [0.1, 0.05, 0.9, 0.2, 'Fixed threshold', 'ln B = −5, set before any data were loaded. Below it the plan calls the model disfavoured.', 'The line was drawn before looking. Everything under it counts as a miss.'],
-      [0.1, 0.27, 0.9, 0.7, 'Evidence against strength of the noise', 'ln B of everpresent Λ (Model 1 of Ahmed et al. 2004) over a constant Λ at each fixed α, DESI DR2 + Pantheon+. Averaged over α as planned: −10.4.', 'Every point is thousands of random universes compared with the measured distances. Whatever strength you pick, a plain constant fits far better.'],
+      [0.1, 0.27, 0.9, 0.7, 'Evidence against strength of the noise', 'ln B of everpresent Λ (Model 1 of Ahmed et al. 2004) over a constant Λ at each fixed α, DESI DR2 + Pantheon+. Averaged over α as planned: −10.6.', 'Every point is thousands of random universes compared with the measured distances. Whatever strength you pick, a plain constant fits far better.'],
     ],
   },
 
