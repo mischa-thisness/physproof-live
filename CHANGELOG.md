@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Drag in the Diagram of `#lab/posets` (`public/lab_posets.js`):** on a busy computer the browser can take the pointer capture from the diagram while the button is still down. The page then dropped the drag, and no relation was added. The window now follows the drag until the button is released, and the diagram takes the capture back.
+
 ## [0.19.121] - 2026-12-28
 ### Added
 - **Pages of the New Lean Files (`dossiers/`, `plain/`):** twelve module pages with plain texts: the rule for quantum chances (Busch, Gleason), Schwarzschild's metric, the condition for heat along an accelerated path with two files of tools, trees under a rule about sizes, relative entropy, 9j symbols, a Hamiltonian from decay rates, and two small files about matrices.

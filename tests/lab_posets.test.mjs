@@ -275,6 +275,20 @@ test('#lab/posets in Chrome: edit by pointer, touch and keyboard, then stand sti
     assert.equal(await cdp.evalJs(`value('po-pairs')`), '12');
 
     await cdp.evalJs(`get('po-hasse').scrollIntoView({ block: 'center' }); press('po-preset-0').then(() => true)`);
+    // Under load this browser sometimes gives the picture the capture and takes it back during the same drag. Here the page is told so
+    // at the first move of every drag. A real loss can't be had each time: with the mouse, the browser often gives no capture at all.
+    const loseCapture = () => cdp.evalJs(`(() => {
+      window.lost = 0;
+      const picture = get('po-hasse');
+      addEventListener('pointerdown', () => {
+        // On the window and after the page's own listener, so that the page can't take it back before.
+        addEventListener('pointermove', ({ pointerId, pointerType }) => {
+          if (picture.hasPointerCapture(pointerId)) picture.releasePointerCapture(pointerId);
+          picture.dispatchEvent(new PointerEvent('lostpointercapture', { bubbles: true, pointerId, pointerType, buttons: 1 }));
+          lost += 1;
+        }, { once: true });
+      });
+    })()`);
     const drag = async (x, y) => {
       const [a, b] = await cdp.evalJs(`[centre(${x}), centre(${y})]`);
       const points = [0, 0.3, 0.6, 1].map((s) => ({ x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s }));
@@ -292,6 +306,28 @@ test('#lab/posets in Chrome: edit by pointer, touch and keyboard, then stand sti
     assert.deepEqual((await drag(0, 3)).slice(0, 2), ['1', '1']);
     assert.deepEqual(await drag(3, 5), ['3', '2', '3 < 5 added. 1 more pair by transitivity.']);
     assert.deepEqual(await drag(5, 0), ['3', '2', '5 < 0 refused, it closes a cycle: 0 < 3 < 5 holds, and antisymmetry would give 5 = 0.']);
+
+    await cdp.evalJs(`press('po-preset-0').then(() => true)`);
+    await loseCapture();
+    const without = await drag(0, 3);
+    assert.deepEqual(without, ['1', '1', '0 < 3 added.'], 'the drag goes on without the capture');
+    assert.deepEqual((await drag(3, 5)).slice(0, 2), ['3', '2']);
+    assert.equal(await cdp.evalJs('lost'), 2, 'the capture was lost in both drags');
+    if (!mobile) {
+      const [a, b] = await cdp.evalJs('[centre(1), centre(4)]');
+      const mouse = (type, point, buttons) => cdp.send('Input.dispatchMouseEvent', { type, buttons, button: type === 'mouseMoved' ? 'none' : 'left', clickCount: type === 'mouseMoved' ? 0 : 1, ...point });
+      const click = async (point) => {
+        await mouse('mousePressed', point, 1);
+        await mouse('mouseReleased', point, 0);
+        return cdp.evalJs(`frames().then(() => [value('po-pairs'), value('po-message')])`);
+      };
+      await mouse('mousePressed', a, 1);
+      await mouse('mouseMoved', { x: a.x + 30, y: a.y }, 1);
+      // Released outside the window, where the page isn't told: the mouse comes back without a button. Then a click is only a click.
+      await mouse('mouseMoved', b, 0);
+      assert.deepEqual(await click(b), ['3', '4 < ? Select the larger element.'], 'such a drag has ended and adds nothing');
+      assert.deepEqual(await click(b), ['3', 'Selection cancelled.']);
+    }
 
     const seen = await cdp.evalJs(`(async () => {
       const seen = {};
