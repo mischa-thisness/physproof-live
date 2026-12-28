@@ -198,14 +198,14 @@ function recordBuiltDurationFromEvent(ev) {
   return false;
 }
 
-const BUILD_STALE_MS = 5 * 60 * 1000;
+const BUILD_STALE_MS = 5 * 60_000;
 function effectiveRunStatus(r) {
   if (!r) return 'done';
   if (r.status === 'running') {
     const last = Number(r.updated_at || r.started_at || 0);
     if (last > 0 && Date.now() - last > BUILD_STALE_MS) return 'stalled';
   }
-  return r.status || 'no status';
+  return r.status === 'ended' && (r.summary || r).exit_code > 0 ? 'stopped' : r.status || 'no status';
 }
 
 const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8');

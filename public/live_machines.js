@@ -235,6 +235,7 @@ export function createLiveMachines(root, d) {
   /**
    * "failed" needs an error line, because a Colab build that was stopped or ran out of time is recorded as failed too.
    * Our own computers record the exit code itself, and there a stopped build has one from 124 on.
+   * Newer entries of them say "ended", with that code if the build was stopped and without one if nobody knows its result.
    */
   const foundError = (m) => {
     const code = Number(m.snap?.summary?.exit_code ?? m.run.exit_code);
@@ -245,7 +246,7 @@ export function createLiveMachines(root, d) {
 
   function statusText(m, nowMs) {
     if (m.running) return m.built > 0 ? '' : 'starting'; // its clock, in green, says that it runs
-    const what = m.state === 'completed' ? 'completed' : m.state === 'ended' ? 'result not known' : m.state !== 'failed' ? 'no signal' : m.failed || foundError(m) ? 'failed' : 'ended early';
+    const what = m.state === 'completed' ? 'completed' : m.state === 'stopped' ? 'stopped' : m.state === 'ended' ? 'result not known' : m.state !== 'failed' ? 'no signal' : m.failed || foundError(m) ? 'failed' : 'ended early';
     return `${what} · ${clockText(elapsed(m, nowMs))} · ${agoText(nowMs - m.endTs)}`;
   }
 

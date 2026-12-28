@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.115] - 2026-12-28
+
+### Fixed
+- **Stopped Is Not Failed (`scripts/local_jobs.py`, `public/app.js`, `public/live_machines.js`, `public/live_stories.js`):** a build on our own computer that a time limit or a person stopped was recorded as failed, and so was the file at work at that moment. It is now shown as stopped. A file with an error still makes the run failed, and so does a build that was killed, because Linux also does that when the memory is full.
+- **Questions Are Not Builds (`scripts/local_jobs.py`):** `lake build --no-build` only asks what is left to compile. Its answer "something is" was recorded as a failed build. These runs are now left out.
+- **Tests Stay Out of the Feed (`tests/local_jobs.test.mjs`):** the service took the made-up builds of its own tests for real ones.
+- **Two More Builds That Did Not Fail (`public/build_telemetry_ui.js`):** `#telemetry` marks them as corrected and says why, like the three before. The record is kept.
+
 ## [0.19.114] - 2026-12-28
 
 ### Added

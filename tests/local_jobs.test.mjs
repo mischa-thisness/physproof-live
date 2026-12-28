@@ -40,7 +40,7 @@ for f in ("lean", "lake"): (BIN / f).chmod(0o755)
 everything = lj.processes
 def of_this_test():  # a real build on this computer is none of its business
     procs = everything()
-    return {pid: p for pid, p in procs.items() if pid == os.getpid() or any(a.pid == os.getpid() for a in lj.ancestors(p, procs))}
+    return {pid: p for pid, p in procs.items() if any(a.pid == os.getpid() for a in lj.ancestors(p, procs))}
 lj.processes = of_this_test
 sent = []
 class Recorder:
@@ -62,11 +62,13 @@ def watch(*procs, seconds=8):
 def texts(): return [e["text"] for b in sent for e in b["events"]]
 def answer(x): print("ANSWER " + json.dumps(x))
 `;
+// The service of this computer takes a program with `local_jobs.py` among its words for a sender, and leaves out what it starts.
+// Without that, these made-up builds would stand in the public feed.
 function python(code) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'local-jobs-'));
   try {
     const env = { PATH: process.env.PATH, HOME: home, PYTHONDONTWRITEBYTECODE: '1', PYTHONIOENCODING: 'utf-8' };
-    const run = spawnSync('python3', ['-c', HEAD + code], { encoding: 'utf8', env, timeout: 60_000 });
+    const run = spawnSync('python3', ['-c', HEAD + code, 'local_jobs.py'], { encoding: 'utf8', env, timeout: 60_000 });
     const line = run.stdout.split('\n').findLast((l) => l.startsWith('ANSWER '));
     assert.ok(line, run.stderr);
     return JSON.parse(line.slice(7));
@@ -145,9 +147,35 @@ answer({"sent": sent, "hasCodes": lj.exit_code(fd) == 1})`);
   assert.match(sent.at(-1).events.at(-1).text, / is done after \d+s\. 1 file compiled\.$/);
 });
 
-test('an editor, a download and a build with its own sender are left out, and a stopped watcher claims no result', { skip: !isLinux }, () => {
+test('a build that was stopped did not fail, unless a file has an error', { skip: !isLinux }, () => {
+  const runs = python(`
+import signal
+def stopped(sig, second="0"):
+    del sent[:]
+    p = start(OURS, "lake", "build", "PhysProof.A.One", FILES="PhysProof/A/One.lean PhysProof/A/Two.lean", CODE=second, WAIT="0.8")
+    # like \`timeout\`, which stops the command and everything that it has started
+    until = time.monotonic() + 1.3
+    w = lj.Watch(Recorder(), Sampler(), gpu=lambda: {})
+    while time.monotonic() < until: w.step(); w.wait()
+    children = [c.pid for c in of_this_test().values() if c.ppid == p.pid]
+    for pid in [p.pid, *children]: os.kill(pid, sig)
+    fd = os.pidfd_open(p.pid); p.wait(); code = lj.exit_code(fd)
+    until = time.monotonic() + 6
+    while time.monotonic() < until and w.runs: w.step(); w.wait()
+    b = sent[-1]
+    return [code, b["build"]["status"], b["build"]["summary"].get("exit_code"), [m["status"] for x in sent for m in x["build"]["modules"]], b["events"][-1]["text"].split(" laptop ")[1].split(" after ")[0]]
+answer([stopped(signal.SIGTERM), stopped(signal.SIGTERM, "1"), stopped(signal.SIGKILL)])`);
+  if (runs[0][0] == null) return; // before Linux 6.15, as above
+  assert.deepEqual(runs, [
+    [143, 'ended', 143, ['ok'], 'was stopped before its end'],
+    [143, 'failed', 143, ['failed'], 'ended with an error'],
+    [137, 'failed', 137, ['ok', 'failed'], 'ended with an error'],
+  ]);
+});
+
+test('an editor, a download, a question what is left to compile and a build with its own sender are left out, and a stopped watcher claims no result', { skip: !isLinux }, () => {
   assert.deepEqual(python(`
-w = watch(start(OURS, "lean", "--server"), start(OURS, "lake", "exe", "cache", "get", FILES=""), seconds=2)
+w = watch(start(OURS, "lean", "--server"), start(OURS, "lake", "exe", "cache", "get", FILES=""), start(OURS, "lake", "build", "--no-build", "PhysProof.A.One", FILES="", CODE="3"), seconds=2)
 out = [len(sent)]
 sender = HOME / "compute_telem.py"
 sender.write_text("import subprocess, sys; subprocess.run(sys.argv[1:])")

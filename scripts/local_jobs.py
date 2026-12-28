@@ -45,7 +45,7 @@ AREAS = {
     "physproof-forge": "the research tools",
 }
 SENDERS = {"compute_telem.py", "colab_profiled_build.py", "local_jobs.py", "physproof_streamd.py"}
-NO_BUILD_RE = re.compile(rb"\0(serve|--server|--worker|cache)(\0|$)")  # the Lean of an editor, and downloads
+NO_BUILD_RE = re.compile(rb"\0(serve|--server|--worker|cache|--no-build)(\0|$)")  # the Lean of an editor, downloads, and asking what is left to compile
 MODULE_RE = re.compile(r"[A-Z][\w']*(\.[\w'-]+)*")
 DRAFT = "Draft"
 CALC_MIN_CPU_S = 20.0  # a script counts as a calculation after this much processor time, if it keeps a core half busy
@@ -61,6 +61,9 @@ MAX_NAMES = 12
 MAX_WAITING = 5000
 
 TICKS = os.sysconf("SC_CLK_TCK")
+# Results of work that was stopped: by `timeout`, a closed terminal, Ctrl+C or `kill`. Not 137, which is also how Linux ends
+# a program when the memory is full: that is a failure.
+STOPPED = {124, 129, 130, 143}
 PIDFD_GET_INFO = (3 << 30) | (64 << 16) | (0xFF << 8) | 11  # _IOWR(0xFF, 11, struct pidfd_info), its first 64 bytes
 PIDFD_INFO_EXIT = 1 << 3
 
@@ -422,7 +425,7 @@ class Watch:
                 run.commands.pop(key[0], None)
                 if t.command:
                     run.codes[t.command] = code
-                if t.name is not None and code is not None:
+                if t.name is not None and code is not None and code not in STOPPED:  # a stopped file has no result
                     run.files[t.path] = code == 0
                     self.file_done(run, t.name, t.ended - t.started, is_ok=code == 0)
 
@@ -484,17 +487,26 @@ class Watch:
         })
 
     def finish(self, run: Run, *, is_cut_off: bool = False) -> None:
-        is_unknown = is_cut_off or not run.codes or None in run.codes.values()
-        bad = next((c for c in run.codes.values() if c), 0)
+        is_unknown = not run.codes or None in run.codes.values()
         good_files = sum(run.files.values())
         bad_files = len(run.files) - good_files
-        status = "failed" if bad and not is_cut_off else telem.RESULT_UNKNOWN if is_unknown else "completed"
-        said = {"failed": "ended with an error", "completed": "is done"}.get(status, "is no longer watched, so its result is not known")
+        bad = next((c for c in run.codes.values() if c and c not in STOPPED), 0)
+        stopped = next((c for c in run.codes.values() if c in STOPPED), 0)
+        if is_cut_off:
+            status, said = telem.RESULT_UNKNOWN, "is no longer watched, so its result is not known"
+        elif bad or (stopped and bad_files):
+            status, said = "failed", "ended with an error"
+        elif stopped:  # the page reads "ended" with an exit code as stopped
+            status, said = telem.RESULT_UNKNOWN, "was stopped before its end"
+        elif is_unknown:
+            status, said = telem.RESULT_UNKNOWN, "is no longer watched, so its result is not known"
+        else:
+            status, said = "completed", "is done"
         files = f" {live_watch.plural(good_files, 'file')} compiled" + (f", {bad_files} failed." if bad_files else ".") if run.files else ""
         run.say(f"{KINDS[run.kind]} on {self.machine()} {said} after {clock(run.busy_s())}.{files}")
         summary = {"elapsed_s": round(run.busy_s(), 2), "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0, "modules_built": good_files}
-        if status != telem.RESULT_UNKNOWN:
-            summary["exit_code"] = bad
+        if status != telem.RESULT_UNKNOWN or (stopped and not is_cut_off):
+            summary["exit_code"] = bad or stopped
         for wait in (0, 2, 5):  # nothing comes after this
             time.sleep(wait)
             if self.ship(run, status=status, summary=summary):

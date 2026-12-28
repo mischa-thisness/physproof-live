@@ -73,7 +73,7 @@ test('LIVE in Chrome: a build on our own computer says how it ended, and one on 
   const main = LIVE['?message=main'];
   const told = {};
   const ended = (run_id, provider, status, exit_code) => ({ ...AT_WORK(run_id, provider, 5), status, exit_code, updated_at: main.build.updated_at + 60_000, finished_at: main.build.updated_at + 60_000 });
-  const pairs = [[ended('bad', 'Local Workstation', 'failed', 1), ended('cut', 'Local Workstation', 'failed', 143)], [ended('lost', 'Local Workstation', 'ended'), ended('cloud', 'Google Colab', 'failed', 1)]];
+  const pairs = [[ended('bad', 'Local Workstation', 'failed', 1), ended('cut', 'Local Workstation', 'failed', 143)], [ended('lost', 'Local Workstation', 'ended'), ended('cloud', 'Google Colab', 'failed', 1)], [ended('halted', 'Local Workstation', 'ended', 143)]];
   for (const runs of pairs) { // only the newest that ended are shown
     const [latest] = runs;
     const build = { ...main.build, ...latest, host: { provider: latest.provider }, summary: { exit_code: latest.exit_code }, recent_runs: runs };
@@ -81,7 +81,7 @@ test('LIVE in Chrome: a build on our own computer says how it ended, and one on 
     if (!cdp) return;
     Object.assign(told, await cdp.evalJs(`Object.fromEntries([...document.querySelectorAll('#live-machines .lm-head')].map((h) => [h.dataset.lmKey, h.querySelector('.lm-state').textContent.split(' · ')[0]]))`));
   }
-  assert.deepEqual(told, { bad: 'failed', cut: 'ended early', lost: 'result not known', cloud: 'ended early' });
+  assert.deepEqual(told, { bad: 'failed', cut: 'ended early', lost: 'result not known', cloud: 'ended early', halted: 'stopped' });
 });
 
 test('LIVE on a phone in Chrome: whoever has no logo is named in full, and nothing of an entry or a machine is cut off', async (t) => {
