@@ -211,6 +211,14 @@ test('all 10 flagship OLED vector visuals exist, obey strict CSP, and wire click
   const [stage] = all(dlg, (n) => n.className === 'md-vis-m-stage');
   fullImg.listeners.click();
   assert.equal(stage.classList.contains('is-zoomed'), true, 'clicking expanded SVG toggles zoom');
+  let escStopped = false;
+  let enterStopped = false;
+  dlg.listeners.keydown({ key: 'Enter', stopPropagation() { enterStopped = true; } });
+  dlg.listeners.keydown({ key: 'Escape', stopPropagation() { escStopped = true; } });
+  assert.equal(enterStopped, false, 'non-Escape keys still propagate');
+  assert.equal(escStopped, true, 'Escape stops propagation so the dossier behind the modal stays open');
+  const css = fs.readFileSync(path.join(PUBLIC, 'lean_viewer.css'), 'utf8');
+  assert.match(css, /\.md-vis-m-stage\.is-zoomed\s+\.md-vis-m-img\{[^}]*flex-shrink:\s*0[^}]*width:\s*1536px/, 'zoomed modal image keeps flex-shrink:0 at 1536px');
   const [closeBtn] = all(dlg, (n) => n.tag === 'button' && n.textContent === 'CLOSE ×');
   closeBtn.listeners.click();
   assert.equal(dlg.open, false, 'CLOSE button closes expansion modal');

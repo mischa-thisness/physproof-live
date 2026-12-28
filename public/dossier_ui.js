@@ -74,6 +74,7 @@ export function createDossierUi(ctx) {
     img.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
     closeBtn.addEventListener('click', close);
     dlg.addEventListener('click', (ev) => { if (ev?.target === dlg) close(); });
+    dlg.addEventListener('keydown', (ev) => { if (ev?.key === 'Escape') ev.stopPropagation(); });
     dlg.addEventListener('close', () => {
       setZoom(false);
       visualModalReturnEl?.focus?.();

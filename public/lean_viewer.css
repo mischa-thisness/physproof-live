@@ -857,7 +857,7 @@ button.docs-col:hover { color: var(--neon); }
 .md-vis-m-stage{flex:1 1 auto;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:12px;background:var(--s0)}
 .md-vis-m-img{display:block;max-width:100%;max-height:78dvh;width:auto;height:auto;background:var(--s0);cursor:zoom-in}
 .md-vis-m-stage.is-zoomed{align-items:flex-start;justify-content:flex-start}
-.md-vis-m-stage.is-zoomed .md-vis-m-img{max-width:none;max-height:none;width:1536px;height:auto;cursor:zoom-out}
+.md-vis-m-stage.is-zoomed .md-vis-m-img{flex-shrink:0;max-width:none;max-height:none;width:1536px;height:auto;cursor:zoom-out}
 .md-vis-m-cap{padding:8px 14px;border-top:1px solid var(--rule-lo);background:var(--s1);color:var(--ink-2);font-size:var(--fs-s);line-height:1.4}
 .g-embedded-dossier > .md-path,.g-embedded-dossier > .md-actions{display:none}
 @media (max-width:767px){
