@@ -2648,7 +2648,7 @@ define_pool![
     ("\x03", "\x01", "dossier.statement", "Statement", "MODULE",
       "Key equation, claim, and signature of the headline declaration.\x1eWhat this file proves: first as a formula, then in words, then as the exact line that the computer checked."),
     ("\x03", "\x01", "dossier.visual", "Vector diagram", "VISUAL",
-      "Source-verified SVG technical graphic for this module; click to expand full-screen with zoom and raw SVG view.\x1eA scalable diagram drawn from the exact numbers and structure of this file. Click it to open a larger view."),
+      "SVG diagram for this module using Lean parameters plus labelled simulations or schematic sketches where noted; click to expand with zoom and raw SVG view.\x1eA scalable diagram of this file\u{2019}s numbers and structure, with simulated curves or schematic sketches labelled where used. Click it to open a larger view."),
     ("\x03", "\x00", "dossier.signature", "Lean signature", "LEAN",
       "Text of the declaration up to :=, read from the source at the published commit.\x1eThe claim in the language of the proof checker. Brackets hold the conditions; after the colon that follows them comes the result."),
     ("\x03", "\x00", "dossier.method", "Range and method", "STATEMENT",

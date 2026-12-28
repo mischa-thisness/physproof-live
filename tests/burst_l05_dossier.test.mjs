@@ -226,7 +226,8 @@ test('all 10 flagship OLED vector visuals exist, obey strict CSP, and wire click
     assert.ok(img?.src?.includes(expectedSvg), `${relPath} external dossier renders ${expectedSvg}`);
   }
 
-  // Unmapped module renders zero visual buttons
+  // Unmapped modules (including OddPrimeStabilizerWeyl) render zero visual buttons
+  assert.equal(visualForModule('PhysProof.Physics.Quantum.Contextuality.OddPrimeStabilizerWeyl'), null);
   const plainPage = await drawModule('PhysProof.Foundations.InformationThermodynamics.LandauerErasure', 'Foundations');
   assert.equal(all(plainPage, (n) => n.className === 'md-vis-btn').length, 0);
 });

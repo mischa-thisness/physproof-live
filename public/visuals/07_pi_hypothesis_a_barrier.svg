@@ -70,7 +70,7 @@
 <text x="100.0" y="514.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">distℤ(yₙ₊₁ − 16ⁿα) &lt; 1 / (64(n+1)²)</text>
 <line x1="478.0" y1="74.0" x2="478.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="502.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Chaotic map xₙ₊₁ = {16 xₙ + kick(n+1)} on [0, 1)</text>
-<text x="502.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">First 60 iterations · both orbits have irrational limit and no finite attractor</text>
+<text x="502.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">First 60 iterations · both follow {16ⁿ α} with α irrational (no limit)</text>
 <text x="542.0" y="124.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">BBP π orbit (Hypothesis A open: equidistribution ⇒ base-16 normal)</text>
 <line x1="542.0" y1="294.0" x2="912.0" y2="294.0" stroke="#131924" stroke-width="1.0"/>
 <text x="534.0" y="297.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>

@@ -2,8 +2,8 @@
 <rect width="960" height="640" fill="#000000"/>
 <text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Local horizon Clausius heat and conservation are equivalent to Einstein's equation</text>
 <line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
-<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Local null generator &amp; Raychaudhuri focusing (ClausiusHorizon)</text>
-<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Single null geodesic ODE per direction k (g(k,k) = 0) · no 2D surface mesh</text>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Schematic local null generator &amp; Raychaudhuri focusing</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Single null ODE per direction k · S = A/(4Għ) &amp; T = ħκ/(2π) assumed inputs</text>
 <defs><marker id="arr9n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr9r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
 <line x1="110.0" y1="388.0" x2="376.0" y2="122.0" stroke="#1F2735" stroke-width="1.2"/>
 <line x1="434.0" y1="400.0" x2="158.0" y2="124.0" stroke="#1F2735" stroke-width="1.2"/>
@@ -23,7 +23,7 @@
 <text x="164.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ(λ), tangent k</text>
 <path d="M 420 354 Q 338 232 420 120" fill="none" stroke="#F87171" stroke-width="1.7" stroke-dasharray="4 3"/>
 <text x="390.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Rindler boost</text>
-<text x="390.0" y="234.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">T = ħκ / (2π)</text>
+<text x="390.0" y="234.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">T = ħκ/(2π) (input)</text>
 <line x1="268.0" y1="370.0" x2="196.0" y2="326.0" stroke="#F87171" stroke-width="1.8" marker-end="url(#arr9r)"/>
 <line x1="240.0" y1="404.0" x2="164.0" y2="364.0" stroke="#F87171" stroke-width="1.8" marker-end="url(#arr9r)"/>
 <line x1="210.0" y1="434.0" x2="134.0" y2="396.0" stroke="#F87171" stroke-width="1.8" marker-end="url(#arr9r)"/>
@@ -32,12 +32,12 @@
 <line x1="36.0" y1="490.0" x2="454.0" y2="490.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="36.0" y="513.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Raychaudhuri focusing ODE (Picard-Lindelöf witness):</text>
 <text x="36.0" y="532.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#38BDF8">dθ/dλ = −θ²/2 − R(k, k)   ·   dA/dλ = θ · A</text>
-<text x="36.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Leading-order Clausius law (η = 1 / (4Għ)):</text>
+<text x="36.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Clausius law (assumed inputs: S = A/4Għ, T = ħκ/2π, not derived):</text>
 <text x="36.0" y="575.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#F87171">δQ(ε) − T · η · (A(0) − A(−ε)) = o(ε²)</text>
 <text x="36.0" y="597.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Expanding to O(ε²) matches R(k,k) = (2π / ħη) T(k,k) = 8πG T(k,k)</text>
 <line x1="482.0" y1="74.0" x2="482.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="506.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Bidirectional equivalence on connected 4D patch U</text>
-<text x="506.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">einstein_equation_iff_clausius_and_conservation (0 axioms)</text>
+<text x="506.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">einstein_equation_iff_clausius_and_conservation (standard axioms only)</text>
 <line x1="506.0" y1="122.0" x2="924.0" y2="122.0" stroke="#38BDF8" stroke-width="2.0"/>
 <text x="715.0" y="145.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Einstein Field Equation (some constant Λ ∈ ℝ)</text>
 <text x="715.0" y="166.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">Rμν − ½ R gμν + Λ gμν = 8πG Tμν   on U</text>
@@ -54,8 +54,8 @@
 <text x="830.0" y="233.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Lorentzian null cone</text>
 <text x="830.0" y="247.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">fixes Ric − 8πGT = f·g</text>
 <text x="830.0" y="266.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Bianchi + ∇·T = 0</text>
-<text x="830.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">gives grad(f + ½R) = 0</text>
-<text x="830.0" y="299.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Connected U ⇒ const Λ</text>
+<text x="830.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">gives grad(f − ½R) = 0</text>
+<text x="830.0" y="299.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Connected U ⇒ Λ = −a</text>
 <line x1="506.0" y1="328.0" x2="924.0" y2="328.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="715.0" y="350.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">Null-cone equation + conservation</text>
 <text x="715.0" y="369.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">∀ x ∈ U, ∀ null k:  R(k, k) = 8πG T(k, k)   ∧   ∇·T = 0</text>

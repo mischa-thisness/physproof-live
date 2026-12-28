@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
 <rect width="960" height="640" fill="#000000"/>
-<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Verified RV64IM circuit matches the ISA in ≤ 75 cycles and locks mul/div to 68 cycles</text>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Verified RV64IM Lean model matches ISA in ≤ 75 cycles and locks mul/div to 68 cycles</text>
 <line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
-<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Proven per-instruction cycle bounds (core_step &amp; core_muldiv)</text>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Per-instruction cycle bounds (core_step &amp; core_muldiv)</text>
 <line x1="230.0" y1="104.0" x2="230.0" y2="276.0" stroke="#131924" stroke-width="1.0"/>
 <text x="230.0" y="292.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
 <line x1="317.3" y1="104.0" x2="317.3" y2="276.0" stroke="#131924" stroke-width="1.0"/>
@@ -29,7 +29,7 @@
 <text x="218.0" y="172.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="end">Bare ALU / branch / CSR</text>
 <rect x="230.0" y="160" width="34.9" height="17" fill="#38BDF8"/>
 <rect x="264.9" y="165.5" width="620.1" height="6" fill="#1E2634"/>
-<text x="274.9" y="172.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">3–4 cyc typical · ≤ 75 proven</text>
+<text x="274.9" y="172.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">3–4 cyc typical (tested) · ≤ 75 proven</text>
 <text x="218.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="end">MUL / DIV (Bare mode)</text>
 <rect x="230.0" y="198" width="593.9" height="17" fill="#38BDF8"/>
 <text x="526.9" y="210.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#000000" text-anchor="middle">68 cyc exact · 0 operand timing leak</text>
@@ -74,7 +74,7 @@
 <text x="219.9" y="584.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PMP5 Domain B Data (4 KB · locked NX)</text>
 <line x1="498.0" y1="340.0" x2="498.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="520.0" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Whole-program refinement &amp; Stage-3 boot</text>
-<text x="520.0" y="368.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">core64_correct &amp; baseline_boots (0 axioms, 0 sorry)</text>
+<text x="520.0" y="368.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">core64_correct &amp; baseline_boots (standard axioms only, 0 sorry)</text>
 <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C5CEDB"/></marker><marker id="arr2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
 <line x1="648.0" y1="415.0" x2="779.0" y2="415.0" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arr2b)"/>
 <text x="717.5" y="406.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#38BDF8" text-anchor="middle">core.run c s  (n ≤ c ≤ 75n)</text>
@@ -90,8 +90,8 @@
 <text x="845.0" y="419.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Circuit at cyc c</text>
 <text x="590.0" y="519.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">ISA modelOf s</text>
 <text x="845.0" y="519.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">ISA step n</text>
-<line x1="520.0" y1="548.0" x2="924.0" y2="548.0" stroke="#1F2735" stroke-width="1.0"/>
-<text x="520.0" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Stage-3 microkernel boot proof (355 ISA steps):</text>
-<text x="520.0" y="587.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Boots within ≤ 26,625 cycles (75 × 355), emits expected UART,</text>
-<text x="520.0" y="603.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">traps Dom B vault read, and preserves canary <tspan font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' fill="#FBBF24">0xA5</tspan> forever.</text>
+<line x1="520.0" y1="540.0" x2="924.0" y2="540.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Stage-3 boot (355 ISA steps, ≤ 26,625 cyc · canary 0xA5 kept):</text>
+<text x="520.0" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Scope: Lean RTL model (printed Verilog is tested); one kernel</text>
+<text x="520.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">image, regs &amp; RAM start at 0, and no interrupts.</text>
 </svg>

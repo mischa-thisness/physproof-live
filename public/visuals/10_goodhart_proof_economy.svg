@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
 <rect width="960" height="640" fill="#000000"/>
-<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Proxy optimization tracks true value on [0, S] then collapses unboundedly beyond S</text>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Example piecewise objective tracks proxy on [0, S] then collapses unboundedly beyond S</text>
 <line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
-<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Pure-CIC₀ Goodhart divergence phase diagram (S = 100)</text>
-<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact integer functions: countProxy(x) = x · regimeValue(100, x) = x if x ≤ 100 else 200 − x</text>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Pure-CIC₀ Goodhart divergence example (S = 100)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">One example function: countProxy(x) = x · regimeValue(100, x) = x if x ≤ 100 else 200 − x</text>
 <rect x="88.0" y="126.0" width="126.2" height="436.0" fill="#34D399" fill-opacity="0.07"/>
 <rect x="214.2" y="126.0" width="126.2" height="436.0" fill="#F87171" fill-opacity="0.06"/>
 <line x1="88.0" y1="535.6" x2="618.0" y2="535.6" stroke="#131924" stroke-width="1.0"/>
@@ -39,11 +39,13 @@
 <line x1="88.0" y1="562.0" x2="88.0" y2="126.0" stroke="#4B5870" stroke-width="1.1"/>
 <text x="353.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Optimization effort / count x (S = 100, 2S = 200)</text>
 <text x="44.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44 344)">Score / value (exact integer units)</text>
-<text x="151.1" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Natural [0, S]</text>
-<text x="151.1" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">AlignedOn holds</text>
-<text x="277.3" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">Extended [S, 2S]</text>
-<text x="277.3" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">No faithful proxy</text>
-<text x="447.6" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">Unbounded decoupling (x &gt; 2S)</text>
+<path d="M90.0 146.0 V140.0 H338.4 V146.0" stroke="#F87171" stroke-width="1.2" fill="none"/>
+<text x="214.2" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Extended [0, 2S]: faithful proxy has no max</text>
+<text x="151.1" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Natural [0, S]</text>
+<text x="151.1" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">AlignedOn holds</text>
+<text x="277.3" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">Past peak (S, 2S]</text>
+<text x="277.3" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">Value falls to 0</text>
+<text x="447.6" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Unbounded decoupling (x &gt; 2S)</text>
 <polygon points="214.2,337.4 592.8,139.2 592.8,535.6" fill="#F87171" fill-opacity="0.08"/>
 <line x1="88.0" y1="403.5" x2="214.2" y2="337.4" stroke="#34D399" stroke-width="3.2"/>
 <line x1="214.2" y1="337.4" x2="605.4" y2="132.6" stroke="#F87171" stroke-width="2.2" stroke-dasharray="6 3"/>
@@ -59,7 +61,7 @@
 <circle cx="592.8" cy="535.6" r="4.8" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
 <text x="582.8" y="549.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Cliff witness (400, −200)</text>
 <circle cx="592.8" cy="139.2" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.5"/>
-<text x="580.8" y="155.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Proxy P(400) = +400</text>
+<text x="580.8" y="161.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Proxy P(400) = +400</text>
 <text x="401.0" y="226.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round" transform="rotate(-28 401.0 226.4)">countProxy P(x) = x</text>
 <text x="428.7" y="439.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round" transform="rotate(28 428.7 439.8)">regimeValue V(x) = 200 − x</text>
 <line x1="646.0" y1="74.0" x2="646.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>

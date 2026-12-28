@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
 <rect width="960" height="640" fill="#000000"/>
-<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Erasing 1-to-0 bits in a 64-bit register bounds thermal bath heat across repo layers</text>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Erasing uniform-prior bits in a 64-bit register bounds heat in a thermal bath</text>
 <line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
-<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Hardware bit-plane transition (PhysProofSoC.LandauerTile → PhysProof.LandauerSiliconBridge)</text>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Hardware bit-plane transition (assumes fair-coin prior on erased bits; 56 lanes untouched)</text>
 <text x="36.0" y="114.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">old</text>
 <text x="36.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">new</text>
 <text x="36.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">lane</text>
@@ -327,10 +327,10 @@
 <text x="912.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
 <rect x="906.6" y="154" width="11.2" height="5" fill="#34D399"/>
 <path d="M68.0 166 V172 H810.2 V166" stroke="#4B5870" stroke-width="1" fill="none"/>
-<text x="439.1" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">56 idle lanes (Uᵢ = id · bathHeat = 0)</text>
+<text x="439.1" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">56 untouched lanes (assumed Uᵢ = id · bathHeat = 0)</text>
 <path d="M821.2 166 V172 H917.8 V166" stroke="#34D399" stroke-width="1.4" fill="none"/>
-<text x="917.8" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end">8 erased lanes (1→0 · 0x00FF → 0)</text>
-<text x="917.8" y="202.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Uniform subspace |S| = 2⁸ = 256 · H = 8 ln 2</text>
+<text x="917.8" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end">8 erased lanes (example mask 0x00FF → 0)</text>
+<text x="917.8" y="202.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Assumes fair-coin prior on these 8 bits · H = 8 ln 2</text>
 <line x1="36.0" y1="218.0" x2="924.0" y2="218.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="36.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Per-bit Reeb-Wolf bound vs. erasure error ε</text>
 <text x="36.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact curve βQ/k ≥ ln 2 − Hb(ε) and swapBank witness at ε = 1/4</text>
