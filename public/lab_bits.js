@@ -115,6 +115,13 @@ function marked(className, d, ...texts) {
   return tip(group, ...texts);
 }
 const label = (x, y, text, anchor = 'start', className = 'wb-tick') => svg('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': anchor, class: className }, text);
+/** The name of a line above the drawing, where nothing crosses it, after a short piece of that line. Same rollover as the line. */
+function key(right, name, lineClass, textClass, ...texts) {
+  const group = svg('g');
+  const start = right - 7.4 * name.length;
+  group.append(svg('path', { class: lineClass, d: `M${(start - 24).toFixed(1)} 8h18` }), label(start, 12, name, 'start', textClass));
+  return tip(group, ...texts);
+}
 
 export async function mountLabPanel(container, { onOpenSource } = {}) {
   addStylesheet();
@@ -137,7 +144,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['OLD IDEA', 'Bekenstein 1974, Mukhanov 1986; not ours'],
     ['OWN CALCULATION', 'echo strength and delay; nobody outside the project has checked it, no Lean proof covers it'],
     ['IN TROUBLE', 'one black hole, limit from a preprint without peer review'],
-    ['OPEN', 'a freshly merged black hole may wash the echo out'],
+    ['OPEN', 'the idea isn’t refuted: a freshly merged black hole may wash the echo out'],
   ]) {
     const item = el('li');
     item.append(el('b', '', name), ` ${text}`);
@@ -202,14 +209,20 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       nodes.push(k
         ? tip(stem, `Echo ${k}`, counted ? 'IN THE SUM' : 'NOT IN THE SUM', `Amplitude r^${k} = ${percent(strength)} at the horizon after ${scaled(k * time, TIME)}.`, k === 1 ? 'The first wave that comes back. This is the one that was searched for.' : `The wave has been thrown back ${k} times and is weaker each time.`)
         : tip(stem, 'Wave that falls in', 'START', 'Amplitude 1 at the horizon, time 0.', 'The wave that arrives at the horizon first. All echoes are compared with it.'));
-      if (k && (k < 3 || strength > 0.12)) nodes.push(label(x(k) + 7, Math.max(top + 4, y(strength) + 1), percent(strength), 'start', 'wb-value'));
+      if (k && (k < 3 || strength > 0.12)) {
+        const text = percent(strength);
+        const fits = x(1) - x(0) > 14 + 7 * text.length;
+        nodes.push(fits
+          ? label(x(k) + 7, Math.max(top + 4, y(strength) + 1), text, 'start', 'wb-value')
+          : label(x(k), Math.min(y(strength), y(EVENT.limit)) - (k % 2 ? 8 : 22), text, 'middle', 'wb-value'));
+      }
       nodes.push(label(x(k), bottom + 15, k ? `${k}t` : '0', 'middle'));
     }
     nodes.push(label(0, 12, 'amplitude at the horizon'), label(right, H - 4, `t = ${scaled(time, TIME)}`, 'end'));
     if (isEvent() && time * 1000 >= EVENT.delays[0] && time * 1000 <= EVENT.delays[1]) {
       const d = `M${(x(1) - 26).toFixed(1)} ${y(EVENT.limit).toFixed(1)}H${(x(1) + 26).toFixed(1)}`;
-      nodes.push(marked('wb-limit', d, 'Limit from GW250114', 'MEASURED', `|R| < ${EVENT.limit} at 90% for delays of ${EVENT.delays.join(' to ')} ms, ${EVENT.looser} with another prior: arXiv:2610.12429, a preprint.`, 'The first echo should end below this bar. For whole bits with the published line width it does not.'));
-      nodes.push(label(x(1) + 30, y(EVENT.limit) - 3, 'limit 5.9%', 'start', 'wb-limit-name'));
+      const texts = ['Limit from GW250114', 'MEASURED', `|R| < ${EVENT.limit} at 90% for delays of ${EVENT.delays.join(' to ')} ms, ${EVENT.looser} with another prior: arXiv:2610.12429, a preprint.`, 'The first echo should end below this bar. For whole bits with the published line width it does not.'];
+      nodes.push(marked('wb-limit', d, ...texts), key(right, 'limit 5.9%', 'wb-limit', 'wb-limit-name', ...texts));
     }
     return nodes;
   });
@@ -381,8 +394,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     const nodes = [];
     for (const v of [1, 10, 100]) nodes.push(svg('path', { class: 'wb-grid', d: `M${left} ${y(v).toFixed(1)}H${right}` }), label(left - 6, y(v) + 4, String(v), 'end'));
     nodes.push(label(0, 12, 'SNR of the difference'), label(right, H - 4, 'spin a', 'end'));
-    nodes.push(marked('wb-threshold', `M${left} ${y(LISA_NEEDS).toFixed(1)}H${right}`, 'Threshold', 'FIXED BEFOREHAND', `SNR ≥ ${LISA_NEEDS} and a phase difference of at least 1 rad, written down before any inspiral was computed.`, 'Above this line, the difference would stand out clearly.'));
-    nodes.push(label(x(0.15), y(LISA_NEEDS) - 5, 'threshold 5', 'middle'));
+    const texts = ['Threshold', 'FIXED BEFOREHAND', `SNR ≥ ${LISA_NEEDS} and a phase difference of at least 1 rad, written down before any inspiral was computed.`, 'Above this line, the difference would stand out clearly.'];
+    nodes.push(marked('wb-threshold', `M${left} ${y(LISA_NEEDS).toFixed(1)}H${right}`, ...texts), key(right, `threshold ${LISA_NEEDS}`, 'wb-threshold', 'wb-tick', ...texts));
     for (const [spin, sharp, wide] of LISA) {
       nodes.push(label(x(spin), bottom + 15, String(spin), 'middle'));
       for (const [value, className, shift, name] of [[sharp, 'wb-dot', -7, 'published width'], [wide, 'wb-dot is-wide', 7, 'width × 5.63']]) {
