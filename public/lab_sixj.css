@@ -34,6 +34,7 @@
 .sj-edge.is-behind .sj-edge-line{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 4}
 .sj-edge.is-selected .sj-edge-line{stroke:var(--neon);stroke-width:2}
 .sj-vertex{fill:var(--ink-0)}
+.sj-lead{stroke:var(--ink-2);stroke-width:1;pointer-events:none}
 .sj-tag{cursor:pointer}
 .sj-tag rect{fill:#000000;stroke:var(--rule-hi)}
 .sj-tag text{fill:var(--ink-0);font-size:var(--fs)}

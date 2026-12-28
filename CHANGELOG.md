@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Addresses:** `#lab` and `#exhibits` open the list. The Bell test is at `#lab/bell`; its old address `#lab/hensen2015_e4`, `#exhibits/<slug>` and all others keep working.
 - **Exhibits (`public/exhibits_ui.js`):** their own list, header and filters are gone, because the card list does that work.
 
+### Fixed
+- **Tetrahedron on `#lab/sixj` (`public/lab_sixj.js`):** on a phone the note about a missing Euclidean tetrahedron was cut off; it now takes two lines. In slim shapes such as the examples −1/2 and 1/2 the labels of the edges covered each other. A label without room on its edge now stands beside it, joined by a thin line. Volumes below 1 show three decimals instead of `0.0`.
+
 ## [0.19.109] - 2026-12-27
 
 ### Added

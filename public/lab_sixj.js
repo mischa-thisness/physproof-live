@@ -100,6 +100,41 @@ export function exactText(raw) {
   return { closed: `${minus}${top}${den === '1' ? '' : ` / ${den}`}`, root: `${minus}√(${p}${q === '1' ? '' : ` / ${q}`})` };
 }
 
+const TAG_H = 22;
+const ALONG = [0.5, 0.4, 0.6, 0.3, 0.7, 0.22, 0.78];
+const ASIDE = [0, 20, -20, 34, -34, 48, -48, 64, -64, 84, -84];
+/** Where the labels of the edges go: on their edge if there is room, otherwise beside it, never on each other. `from` is the point on the edge. */
+export function placeTags(edges, widths, corners, [w, h, top]) {
+  const choices = edges.map(([p, q], i) => {
+    const long = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+    const broad = widths[i];
+    return ALONG.flatMap((t) => ASIDE.map((off) => {
+      const from = { x: p.x + t * (q.x - p.x), y: p.y + t * (q.y - p.y) };
+      const [x, y] = [from.x - (off * (q.y - p.y)) / long, from.y + (off * (q.x - p.x)) / long];
+      const fits = x - broad / 2 > 2 && x + broad / 2 < w - 2 && y - TAG_H / 2 > top && y + TAG_H / 2 < h - 2;
+      const hidden = corners.filter((c) => Math.abs(c.x - x) < broad / 2 + 2 && Math.abs(c.y - y) < TAG_H / 2 + 2).length;
+      return { x, y, from, broad, cost: 20 * Math.abs(t - 0.5) + (off ? 12 + 0.3 * Math.abs(off) : 0) + 20 * hidden + (fits ? 0 : 400) };
+    }));
+  });
+  const covers = (a, b) => [0, 0.4, 0.7].filter((t) => Math.abs(b.from.x + t * (b.x - b.from.x) - a.x) < a.broad / 2 + 2 && Math.abs(b.from.y + t * (b.y - b.from.y) - a.y) < TAG_H / 2 + 2).length;
+  const clash = (a, b) => {
+    const [x, y] = [(a.broad + b.broad) / 2 + 4 - Math.abs(a.x - b.x), TAG_H + 4 - Math.abs(a.y - b.y)];
+    return (x > 0 && y > 0 ? 200 + Math.min(x, y) : 0) + 30 * (covers(a, b) + covers(b, a));
+  };
+  const spots = [];
+  for (let pass = 0; pass < 4; pass++) {
+    choices.forEach((list, i) => {
+      let least = Infinity;
+      for (const one of list) {
+        let cost = one.cost;
+        for (let k = 0; k < edges.length && cost < least; k++) if (k !== i && spots[k]) cost += clash(one, spots[k]);
+        if (cost < least) [least, spots[i]] = [cost, one];
+      }
+    });
+  }
+  return spots;
+}
+
 async function loadKernel() {
   const answer = await fetch(assetUrl('/lab_sixj.wasm'));
   if (!answer.ok) throw new Error(`lab_sixj.wasm HTTP ${answer.status}`);
@@ -216,12 +251,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const vertexDots = FACES.map(() => svg('circle', { class: 'sj-vertex', r: 2.5 }));
   const edgeTags = EDGES.map((name, i) => {
     const group = svg('g', { class: 'sj-tag' });
-    group.append(svg('rect', { x: -31, y: -11, width: 62, height: 22 }), svg('text', { 'text-anchor': 'middle', y: 4.5 }));
+    group.append(svg('rect', { y: -11, height: 22 }), svg('text', { 'text-anchor': 'middle', y: 4.5 }));
     group.addEventListener('click', () => chooseEdge(i, true));
     return group;
   });
-  const shapeNote = svg('text', { class: 'sj-axis', x: 10, y: 18 });
-  solid.append(...facePaths, ...edgeLines, ...vertexDots, ...edgeTags, shapeNote);
+  const leads = svg('path', { class: 'sj-lead' });
+  const shapeNote = [18, 34].map((y) => svg('text', { class: 'sj-axis', x: 10, y }));
+  solid.append(...facePaths, ...edgeLines, ...vertexDots, leads, ...edgeTags, ...shapeNote);
 
   const symbol = el('div', 'sj-symbol');
   symbol.setAttribute('role', 'group');
@@ -690,38 +726,35 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     solid.setAttribute('viewBox', `0 0 ${w} ${h}`);
     u.set(six);
     const flags = kernel.view(yaw, pitch);
-    const unit = Math.min(w / 2, h / 2 - 14) * 0.95;
-    const points = [0, 1, 2, 3].map((i) => ({ x: w / 2 + unit * f[3 * i], y: h / 2 + 11 - unit * f[3 * i + 1] }));
-    const volume = f[12];
+    const note = flags & 1 ? [`edge lengths j + 1/2, V = ${f[12].toFixed(f[12] < 1 ? 3 : 1)}`, ''] : w < 460 ? ['no Euclidean tetrahedron', 'with lengths j + 1/2, drawn regular'] : ['no Euclidean tetrahedron with lengths j + 1/2, drawn regular', ''];
+    shapeNote.forEach((line, i) => put(line, note[i]));
+    const top = note[1] ? 40 : 24; // the figure starts below the note
+    const unit = Math.min(w / 2, (h - top - 4) / 2) * 0.95;
+    const points = [0, 1, 2, 3].map((i) => ({ x: w / 2 + unit * f[3 * i], y: (h + top - 2) / 2 - unit * f[3 * i + 1] }));
     const place = (i) => `${px(points[i].x)} ${px(points[i].y)}`;
     FACES.forEach((corners, i) => {
       facePaths[i].setAttribute('d', `M${corners.map(place).join('L')}Z`);
       facePaths[i].classList.toggle('is-away', Boolean(flags & (1 << (7 + i))));
     });
-    const taken = [];
+    const words = EDGES.map((name, i) => `${name} = ${spin(six[i])}`);
+    const spots = placeTags(EDGE_ENDS.map((ends) => ends.map((i) => points[i])), words.map((word) => 8 * word.length + 6), points, [w, h, top]);
     EDGE_ENDS.forEach(([p, q], i) => {
-      const behind = Boolean(flags & (1 << (1 + i)));
       const line = `M${place(p)}L${place(q)}`;
       for (const node of edgeLines[i].childNodes) node.setAttribute('d', line);
-      edgeLines[i].classList.toggle('is-behind', behind);
+      edgeLines[i].classList.toggle('is-behind', Boolean(flags & (1 << (1 + i))));
       edgeLines[i].classList.toggle('is-selected', i === edge);
+      const [box, label] = edgeTags[i].childNodes;
       edgeTags[i].classList.toggle('is-selected', i === edge);
-      const at = (t) => ({ x: points[p].x + t * (points[q].x - points[p].x), y: points[p].y + t * (points[q].y - points[p].y) });
-      const room = (spot) => Math.min(1, ...taken.map((other) => Math.max(Math.abs(spot.x - other.x) / 66, Math.abs(spot.y - other.y) / 26)));
-      const spot = [0.5, 0.4, 0.6, 0.3, 0.7, 0.22, 0.78].map(at).reduce((best, one) => (room(one) > room(best) + 1e-9 ? one : best));
-      taken.push(spot);
-      edgeTags[i].setAttribute('transform', `translate(${px(spot.x)} ${px(spot.y)})`);
-      const words = `${EDGES[i]} = ${spin(six[i])}`;
-      put(edgeTags[i].lastChild, words);
-      const broad = 8 * words.length + 6;
-      edgeTags[i].firstChild.setAttribute('x', -broad / 2);
-      edgeTags[i].firstChild.setAttribute('width', broad);
+      edgeTags[i].setAttribute('transform', `translate(${px(spots[i].x)} ${px(spots[i].y)})`);
+      put(label, words[i]);
+      box.setAttribute('x', -spots[i].broad / 2);
+      box.setAttribute('width', spots[i].broad);
     });
+    leads.setAttribute('d', spots.map(({ x, y, from }) => `M${px(from.x)} ${px(from.y)}L${px(x)} ${px(y)}`).join(''));
     points.forEach(({ x, y }, i) => {
       vertexDots[i].setAttribute('cx', px(x));
       vertexDots[i].setAttribute('cy', px(y));
     });
-    put(shapeNote, flags & 1 ? `edge lengths j + 1/2, V = ${volume.toFixed(1)}` : 'no Euclidean tetrahedron with lengths j + 1/2, drawn regular');
   }
 
   function drawScan() {
