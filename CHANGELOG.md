@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Dark Energy Test, Corrected Numbers (`#lab/noise`):** the first version read the distance of supernovae below z = 0.02 partly off H today, which depends on a random number that enters no other distance. This favoured the noise by about one unit of ln B with Pantheon+. Steps of 0.02 in ln a were too coarse and counted against it by a similar amount. A second program, written anew, gives ln B = −10.6 with Pantheon+ (was −10.4), −10.3 with DES (−10.6), −5.7 with Union3 (−5.9) and −16.0 with three CMB numbers (−15.7), all against a constant Λ. The threshold, −5, and the verdict are the same.
+  - `scripts/counting_noise_test.py` and `crates/physproof-noise` no longer have the flaw and use steps of 0.01. A new test in `tests/lab_noise.test.mjs` fails if the flaw comes back.
+  - The page says what was wrong and names four earlier tests by others. The tab, the journal entry and the map from information to gravity (`lab-chain.json`) have the new numbers.
+
 ## [0.19.109] - 2026-12-27
 
 ### Added

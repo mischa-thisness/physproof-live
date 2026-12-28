@@ -29,10 +29,10 @@ test('#lab/noise: the constant Λ gives the numbers of the analysis script', () 
 });
 
 test('#lab/noise: histories from fixed random numbers equal those of the analysis script', () => {
-  assert.equal(reference.histories.length, 48);
+  assert.equal(reference.histories.length, 56);
   for (const { alpha, x0, k, completed, chi2, ln_l: lnL, e_today: today, distance } of reference.histories) {
-    const input = new Float32Array(w.memory.buffer, w.input_ptr(), 462);
-    for (let i = 0; i < 462; i++) input[i] = 1.4 * Math.sin(12.9898 * (k + 1) * (i + 1));
+    const input = new Float32Array(w.memory.buffer, w.input_ptr(), 922);
+    for (let i = 0; i < 922; i++) input[i] = 1.4 * Math.sin(12.9898 * (k + 1) * (i + 1));
     const slot = w.evaluate(alpha, x0);
     const name = `α = ${alpha}, x₀ = ${x0}, pattern ${k}`;
     assert.equal(w.crash_of(slot) < 0, completed, name);
@@ -46,6 +46,20 @@ test('#lab/noise: histories from fixed random numbers equal those of the analysi
   }
 });
 
+test('#lab/noise: the supernovae do not depend on a random number that enters no distance', () => {
+  // The first version read ln(D/z) at z = 0 off H today, which the last random number alone can change.
+  const seen = [-2, 0, 2].map((last) => {
+    const input = new Float32Array(w.memory.buffer, w.input_ptr(), 922);
+    for (let i = 0; i < 922; i++) input[i] = 1.4 * Math.sin(12.9898 * (i + 1));
+    input[921] = last;
+    const slot = w.evaluate(0.004, 0);
+    assert.ok(w.crash_of(slot) < 0);
+    return [w.fit_of(slot, 4), w.fit_of(slot, 0), w.fit_of(slot, 1), w.fit_of(slot, 3)];
+  });
+  assert.ok(new Set(seen.map(([today]) => today)).size === 3, 'H today differs');
+  for (const row of seen) assert.deepEqual(row.slice(1), seen[0].slice(1), 'χ² and ln L do not');
+});
+
 test('#lab/noise: normal numbers have the moments of a normal distribution', () => {
   w.reset(5);
   const n = 2_000_000;
@@ -56,8 +70,8 @@ test('#lab/noise: normal numbers have the moments of a normal distribution', () 
 });
 
 test('#lab/noise: the share of completed histories is the published one', () => {
-  // Das, Nasiri, Yazdi: 99.9% at α = 0.005 and 32.3% at 0.010. The test measured 99.7% and 32.7%.
-  for (const [alpha, low, high] of [[0.005, 0.99, 1], [0.01, 0.31, 0.355]]) {
+  // Das, Nasiri, Yazdi: 99.9% at α = 0.005 and 32.3% at 0.010. The test measured 99.8% and 30.4% with steps half as long as here.
+  for (const [alpha, low, high] of [[0.005, 0.99, 1], [0.01, 0.295, 0.34]]) {
     w.reset(11);
     w.draw(alpha, 0, 8000);
     const share = w.tally(1) / w.tally(0);
@@ -75,23 +89,24 @@ test('#lab/noise: the share of completed histories is the published one', () => 
 test('#lab/noise: the evidence ratio agrees with the result of the test', () => {
   const page = text('lab_noise.js');
   const curve = JSON.parse(`[${page.match(/TEST_CURVE = Object\.freeze\(\[([\s\S]*?),\n\]\)/)[1]}]`);
-  assert.equal(curve.length, 16);
+  assert.equal(curve.length, 14);
   const [alpha, expected] = curve.find(([a]) => a === 0.009);
   w.evidence_start(alpha, 3);
   let phase = 1;
   while (phase === 1 || phase === 2) phase = w.evidence_work(1000);
   assert.equal(phase, 3);
-  assert.ok(Math.abs(w.evidence_of(4) - expected) < 2.5, `ln B = ${w.evidence_of(4)}, the test has ${expected}, runs scatter by about 0.6`);
+  assert.ok(Math.abs(w.evidence_of(4) - expected) < 2.5, `ln B = ${w.evidence_of(4)}, the test has ${expected}, runs scatter by about 0.5`);
 
-  // The mean over the prior, with the value at 0.016 for larger α, gives the headline within the scatter.
+  // The mean over the prior, without the negligible part below 0.002 and with the value at 0.016 for larger α, gives the headline within the scatter.
   let sum = 0;
   for (let i = 0; i < 2400; i++) {
     const a = 0.001 + (0.024 * (i + 0.5)) / 2400;
+    if (a < curve[0][0]) continue;
     const right = curve.findIndex(([b]) => b >= a);
     const [[a0, b0], [a1, b1]] = right < 0 ? [curve.at(-1), [1, curve.at(-1)[1]]] : [curve[right - 1], curve[right]];
     sum += Math.exp(b0 + ((b1 - b0) * (a - a0)) / (a1 - a0)) / 2400;
   }
-  assert.ok(Math.abs(Math.log(sum) + 10.4) < 0.2, `averaged ln B = ${Math.log(sum)}`);
+  assert.ok(Math.abs(Math.log(sum) + 10.6) < 0.05, `averaged ln B = ${Math.log(sum)}`);
 });
 
 test('#lab/noise loads nothing before the tab is opened, keeps to the rules of the site and says what it is', () => {
@@ -108,6 +123,7 @@ test('#lab/noise loads nothing before the tab is opened, keeps to the rules of t
     'counts against Model 1 of Ahmed et al. 2004, not against discrete spacetime',
     'The result does not count against causal sets or discrete spacetime as such.',
     'was fixed before any data were loaded',
+    'CORRECTED 2026-12-28', 'EARLIER TESTS BY OTHERS', 'Not the first', '10.5281/zenodo.21870908',
     'R. D. Sorkin', '10.1103/tr6y-kpc6', '10.3847/1538-4357/ac8e04', '10.1103/PhysRevD.69.103523',
   ]) assert.ok(page.includes(said), said);
   assert.doesNotMatch(page, /refuted|ruled out|disproved|breakthrough|\bnovel\b|PP-\d/i);

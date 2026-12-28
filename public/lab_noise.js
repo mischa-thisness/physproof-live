@@ -8,7 +8,7 @@ const assetUrl = (path) => `${path}${VERSION}`;
 const SLOTS = 48; // histories kept in the core, plus the closest one in the next slot
 const CLOSEST = SLOTS;
 const CONSTANT = SLOTS + 1; // any slot beyond the kept ones is the best constant
-const STEP = 0.02; // of the core's grid in ln a
+const STEP = 0.02; // in ln a between the nodes that the core reports, two of its own steps
 const SEEN = 69; // last node of the picture
 const END = Math.log(4) / STEP; // right edge of the picture, redshift 3
 const SN_SEEN = 60; // last node that supernovae or BAO reach
@@ -19,11 +19,11 @@ const BLOCK = 10_000;
 const SLICE_MS = 8;
 const REDRAW_MS = 200;
 
-/** Result of the test: alpha, mean ln B of up to three runs, standard deviation between the runs (0 for a single run). */
+/** Result of the test: alpha, ln B with B averaged over two runs, half the difference of the two (0 for a single run). */
 export const TEST_CURVE = Object.freeze([
-  [0.001, -312.94, 0], [0.002, -69.95, 0], [0.003, -26.32, 0], [0.004, -16.27, 0.51], [0.005, -11.92, 0.29], [0.006, -9.44, 0.41],
-  [0.007, -9.39, 0.19], [0.008, -9.18, 0.84], [0.009, -9.14, 0.3], [0.01, -9.69, 0.13], [0.011, -9.16, 1.07], [0.012, -10.65, 0.22],
-  [0.013, -10.46, 0.89], [0.014, -10.22, 0.96], [0.015, -12.03, 0.54], [0.016, -11.94, 0],
+  [0.002, -64.74, 0.22], [0.003, -30.25, 0.05], [0.004, -17.27, 0.11], [0.005, -12.73, 0.1], [0.006, -10.76, 0.01], [0.007, -9.68, 0.09],
+  [0.008, -9.40, 0.14], [0.009, -9.31, 0.02], [0.01, -9.96, 0.19], [0.011, -9.80, 0.09], [0.012, -10.34, 0.13], [0.013, -10.24, 0.31],
+  [0.014, -11.20, 0.16], [0.016, -11.18, 0],
 ]);
 
 function el(tag, className = '', text = null) {
@@ -116,6 +116,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['DATA TEST', 'no Lean proof covers it'],
     ['OWN TEST', 'plan fixed before any data were loaded; nobody outside the project has checked it'],
     ['ONE VERSION', 'counts against Model 1 of Ahmed et al. 2004, not against discrete spacetime'],
+    ['CORRECTED 2026-12-28', 'the first version had a flaw, described below; the verdict is the same'],
   ]) {
     const item = el('li');
     item.append(el('b', '', label), ` ${text}`);
@@ -215,7 +216,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const drawOne = tip(button('cd-one', 'DRAW ONE', () => {
     selected = w.draw(alpha, share * xConstant, 1);
     refresh();
-  }), 'Draw one history', 'CONTROL', 'One realization: 462 independent normal numbers, 461 steps of 0.02 in ln a from a = 10⁻⁴ to today.', 'Rolls the dice once and shows the resulting universe.');
+  }), 'Draw one history', 'CONTROL', 'One realization: 922 independent normal numbers, 921 steps of 0.01 in ln a from a = 10⁻⁴ to today.', 'Rolls the dice once and shows the resulting universe.');
   const drawMany = tip(button('cd-many', `DRAW ${whole(BLOCK)}`, () => {
     toDraw += BLOCK;
     drawTally();
@@ -274,7 +275,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
   const evidence = panel('EVIDENCE RATIO AGAINST A CONSTANT Λ');
   const chart = svg('svg', { class: 'cd-evidence', id: 'cd-evidence', role: 'img', 'aria-label': 'Logarithm of the evidence ratio against noise strength, with the thresholds fixed in advance' });
-  const chartBox = tip(el('div', 'cd-chart'), 'ln B against α', 'RESULT', 'B = Z(noise)/Z(constant), Z the likelihood averaged over the prior: over all completed histories at fixed α, and over Ω_m uniform on [0.01, 1] for the constant. Amber: the test, mean and scatter of up to three runs. Cyan rings: runs of this browser. Values below −20 for α < 0.004 are outside the chart. Bands: the verdicts fixed in advance.', 'One number per noise strength. At zero both ideas explain the data equally well. At −9, the constant explains them about 8,000 times better.');
+  const chartBox = tip(el('div', 'cd-chart'), 'ln B against α', 'RESULT', 'B = Z(noise)/Z(constant), Z the likelihood averaged over the prior: over all completed histories at fixed α, and over Ω_m uniform on [0.01, 1] for the constant. Amber: the test, two runs of 10,240 histories at each α, with bars that span both; one smaller run at 0.016. Cyan rings: runs of this browser. Values below −20 for α < 0.004 are outside the chart. Bands: the verdicts fixed in advance.', 'One number per noise strength. At zero both ideas explain the data equally well. At −9, the constant explains them about 8,000 times better.');
   chartBox.append(chart);
   const runButton = tip(button('cd-run', '', () => {
     if (w.evidence_of(0) === 1 || w.evidence_of(0) === 2) w.evidence_stop();
@@ -284,7 +285,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     }
     drawEvidence();
     wake();
-  }), 'Repeat the test here', 'CONTROL', 'Tempered sequential Monte Carlo over the 462 random numbers: 1,000 completed histories, reweighted from prior to posterior, 12 preconditioned Crank–Nicolson moves per temperature. Same algorithm as the test, new random numbers. Runs scatter by about 0.6.', 'Your browser repeats the central calculation of the test with fresh random numbers. It takes some seconds and adds a point to the chart.');
+  }), 'Repeat the test here', 'CONTROL', 'Tempered sequential Monte Carlo over the 922 random numbers: 1,000 completed histories, reweighted from prior to posterior, 12 preconditioned Crank–Nicolson moves per temperature. Same algorithm as the test, with a tenth of its histories and steps twice as long. Runs scatter by about 0.5.', 'Your browser repeats the central calculation of the test with fresh random numbers. It takes some seconds and adds a point to the chart.');
   const progress = el('span', 'cd-progress');
   progress.id = 'cd-progress';
   progress.setAttribute('role', 'status');
@@ -304,10 +305,10 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   resultTop.append(resultHead);
   const resultBody = el('tbody');
   for (const [label, average, best, strict, technical, plain] of [
-    ['DESI DR2 + Pantheon+ (primary)', '−10.4', '−8.8', '−11.2', 'The combination named in the plan. e^10.4 ≈ 33,000. Threshold for “strongly disfavoured”: −5.', 'The main result: the constant is favoured by about 30,000 to 1.'],
-    ['DESI DR2 + DES-Dovekie', '−10.6', '−9.9', '−12.3', 'Pantheon+ exchanged for the recalibrated five-year sample of the Dark Energy Survey.', 'The same test with another collection of exploding stars gives the same answer.'],
-    ['DESI DR2 + Union3', '−5.9', '−4.6', '−7.0', 'Pantheon+ exchanged for Union3, given in 22 bins. The best single α alone stays above −5.', 'A third collection says the same, but less strongly.'],
-    ['Primary + two CMB numbers', '−15.7', '−13.6', '−16.4', 'Adds the acoustic angle and the matter density, and grants the model a normal early universe.', 'With the afterglow of the big bang included, the idea does even worse.'],
+    ['DESI DR2 + Pantheon+ (primary)', '−10.6', '−9.3', '−11.6', 'The combination named in the plan. e^10.6 ≈ 40,000. Threshold for “strongly disfavoured”: −5.', 'The main result: the constant is favoured by about 40,000 to 1.'],
+    ['DESI DR2 + DES-Dovekie', '−10.3', '−9.3', '−11.5', 'Pantheon+ exchanged for the recalibrated five-year sample of the Dark Energy Survey.', 'The same test with another collection of exploding stars gives the same answer.'],
+    ['DESI DR2 + Union3', '−5.7', '−4.7', '−6.9', 'Pantheon+ exchanged for Union3, given in 22 bins. The best single α alone stays above −5.', 'A third collection says the same, but less strongly.'],
+    ['Primary + three CMB numbers', '−16.0', '−14.4', '−17.1', 'Adds the acoustic angle and the densities of baryons and matter, and grants the model a normal early universe.', 'With the afterglow of the big bang included, the idea does even worse.'],
   ]) {
     const row = el('tr');
     const name = el('th', '', label);
@@ -324,13 +325,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const chartSide = el('div', 'cd-left');
   chartSide.append(chartBox, runRow);
   const resultSide = el('div', 'cd-left');
-  const verdict = el('p', 'cd-verdict', 'Counting noise with mean zero as the whole of dark energy is strongly disfavoured: ln B = −10.4 against a constant Λ, about 30,000 to 1. The threshold for this verdict, −5, was fixed before any data were loaded.');
+  const verdict = el('p', 'cd-verdict', 'Counting noise with mean zero as the whole of dark energy is strongly disfavoured: ln B = −10.6 against a constant Λ, about 40,000 to 1. The threshold for this verdict, −5, was fixed before any data were loaded.');
   verdict.id = 'cd-verdict';
   resultSide.append(
     verdict,
     results,
-    el('p', 'cd-note', 'α uniform on [0.001, 0.025], completed histories only; strict: ended histories count as failures. Above α = 0.016 too few histories complete (3 of 200,000 at 0.020); there the value at 0.016 was used. Counting that range as zero gives −10.5.'),
-    el('p', 'cd-note', 'Constant plus noise (H1b) is not excluded: α < 0.0031 at 95%, x₀ free. The data show no preference for noise there: ln B peaks at +1.2 for α = 0.001.')
+    el('p', 'cd-note', 'α uniform on [0.001, 0.025], completed histories only; strict: ended histories count as failures. Above α = 0.014 fewer than 0.4% of the histories complete; there the value at 0.014 was used. Counting that range as zero gives −10.9.'),
+    el('p', 'cd-note', 'Constant plus noise (H1b) is not excluded: α < 0.0032 at 95%, x₀ free. The data show no preference for noise there: ln B peaks at +1.2 near α = 0.001 and is −1.5 averaged over α.')
   );
   const evidenceStage = el('div', 'cd-pair');
   evidenceStage.append(chartSide, resultSide);
@@ -361,20 +362,33 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['Data', 'DESI DR2 BAO and Pantheon+ at z > 0.01. Both distance scales are integrated out in both models.'],
     ['Verdicts', 'ln B > 3: favours the noise. −3 to 3: undecided. −5 to −3: disfavoured. Below −5: strongly disfavoured.'],
     ['Known before', 'Das, Nasiri and Yazdi (2023) had compared the model with supernovae and the CMB: 16 of 90,000 histories fitted Pantheon+ with SH0ES better than constant Λ. In a separate run of 100,000, none fitted the CMB as well.'],
-    ['Checks', 'Published Ω_m of DESI and DES reproduced with constant Λ. Fake data made with either model: the right one won in all four cases. Step halved and doubled.'],
+    ['Checks', 'Published Ω_m of DESI and DES reproduced with constant Λ. Fake data made with either model: the right one won in all 18 cases. Steps from 0.02 down to 0.00125. At α = 0.008 the sampler agrees with 500 million histories drawn without it.'],
   ]);
   const deviations = facts('DEVIATIONS FROM THE PLAN', [
     ['Sampler', 'Plain Monte Carlo left about two effective histories. The tempered sampler replaced it.'],
     ['Line of sight', 'D_H is averaged over each tracer’s redshift range. A first version did this wrongly; the constant-Λ check found it before the model met real data.'],
-    ['α > 0.016', 'Not computed.'],
-    ['Afterwards', 'α ≥ 0.05 was looked at after the result. There ln B is below −30.'],
+    ['α > 0.014', 'Computed only at 0.016, with fewer histories: ln B = −11.2.'],
+    ['Afterwards', 'α ≥ 0.05 was looked at after the first result. At 0.1 and 0.2 ln B is about −30 or lower.'],
+  ]);
+  const correction = facts('CORRECTED 2026-12-28, AFTER THE FIRST RESULT', [
+    ['What was wrong', 'This page and the test took the distance of the nearest supernovae, z < 0.02, partly from the expansion rate today. In the calculation that rate depends on one random number that no other distance depends on. So the noise could fit these supernovae for free, which favoured it by about one unit of ln B with Pantheon+.'],
+    ['Also changed', 'Steps of 0.02 in ln a were too coarse. That counted against the noise by a similar amount, so the averages hardly moved.'],
+    ['Before → now', 'Pantheon+ −10.4 → −10.6, DES −10.6 → −10.3, Union3 −5.9 → −5.7, with CMB −15.7 → −16.0. At the best single α, Pantheon+ −8.8 → −9.3. The threshold and the verdict are the same.'],
+    ['How it was found', 'The test was written a second time from scratch, and the two programs were compared.'],
+  ]);
+  const others = facts('EARLIER TESTS BY OTHERS', [
+    ['Not the first', 'These tests of Model 1 with DESI DR2 were public before ours, and the first version of this page did not name them. As far as we could find, none is peer reviewed. The first three reach the same main conclusion.'],
+    ['Simon, Aug 2026', ['Six of 90,000 histories fit Pantheon+ with SH0ES better than constant Λ. All six fail once cosmic chronometers and DESI DR2 are added: ', link('doi', 'https://doi.org/10.5281/zenodo.21870908')]],
+    ['Natsume, Oct 2026', ['None of 550,000 histories fits DESI DR2 together with Pantheon+. Shows that the share of completed histories depends on the time step: ', link('GitHub', 'https://github.com/blackhole174290/everpresent-lambda-desi')]],
+    ['Jacala, Dec 2026', ['DESI DR2 alone, plan written in advance: a constant is preferred. Constant plus noise stays open below α = 0.0029: ', link('GitHub', 'https://github.com/rdnjm/substrate-gravity-tests')]],
+    ['Adamini, Dec 2026', ['Plain versions fail; proposes others in which the noise is coupled to structure. We have not tested those: ', link('GitHub', 'https://github.com/nicolasadamini/causal-set-gravity-lambda')]],
   ]);
   const lean = button('cd-lean', 'POISSON COUNT IN LEAN', () => onOpenSource?.(COUNT_MODULE));
   lean.dataset.leanMod = COUNT_MODULE;
   const scope = facts('WHAT THE RESULT DOES NOT SAY', [
     ['Discrete spacetime', 'The result does not count against causal sets or discrete spacetime as such.'],
     ['Other rules', 'Noise that differs from place to place and other random processes were not tested. A mean other than zero is H1b, which stays open.'],
-    ['This page', 'Repeats the primary test in floating-point arithmetic. The core is a port of the test’s own script and is compared with it on fixed random numbers. The supernova bins are for the eye; χ² uses all 1,590 values.'],
+    ['This page', 'Repeats the primary test in floating-point arithmetic, with steps of 0.01 in ln a. The core is a port of the project’s script counting_noise_test.py and is compared with it on fixed random numbers. The numbers in the table come from a second program, written anew, with steps of 0.005. Averaged over eight runs at each α from 0.004 to 0.014, the two differ by at most 0.6 in ln B. The supernova bins are for the eye; χ² uses all 1,590 values.'],
     ['Lean', 'No theorem in PhysProof covers the model, the data or this code. Proved is only the law of the count it starts from: for Poisson N in a volume V at density ρ, ⟨N⟩ = ⟨(N − ρV)²⟩ = ρV (expected_count, count_variance).'],
   ]);
   const leanRow = el('div', 'cd-row');
@@ -394,7 +408,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     return node;
   };
   const root = el('div', 'cd-root');
-  root.append(kind, main, evidence, pair(plan, scope), pair(deviations, sources));
+  root.append(kind, main, evidence, pair(correction, others), pair(plan, scope), pair(deviations, sources));
   container.replaceChildren(root);
 
   /* Drawing */
