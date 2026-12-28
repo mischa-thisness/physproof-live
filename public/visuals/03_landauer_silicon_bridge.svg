@@ -1,0 +1,414 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Erasing 1-to-0 bits in a 64-bit register bounds thermal bath heat across repo layers</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Hardware bit-plane transition (PhysProofSoC.LandauerTile → PhysProof.LandauerSiliconBridge)</text>
+<text x="36.0" y="114.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">old</text>
+<text x="36.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">new</text>
+<text x="36.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">lane</text>
+<rect x="68.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="73.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="68.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="73.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="68.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="80.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="85.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="80.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="85.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="80.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="92.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="98.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="92.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="98.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="92.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="104.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="110.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="104.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="110.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="104.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="116.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="122.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="116.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="122.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="116.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="129.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="134.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="129.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="134.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="129.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="141.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="146.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="141.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="146.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="141.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="153.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="159.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="153.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="159.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="153.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="175.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="181.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="175.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="181.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="175.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="187.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="193.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="187.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="193.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="187.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="200.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="205.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="200.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="205.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="200.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="212.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="217.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="212.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="217.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="212.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="224.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="230.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="224.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="230.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="224.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="236.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="242.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="236.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="242.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="236.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="248.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="254.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="248.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="254.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="248.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="261.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="266.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="261.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="266.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="261.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="283.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="288.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="283.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="288.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="283.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="295.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="301.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="295.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="301.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="295.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="307.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="313.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="307.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="313.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="307.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="319.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="325.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="319.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="325.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="319.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="332.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="337.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="332.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="337.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="332.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="344.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="349.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="344.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="349.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="344.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="356.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="362.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="356.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="362.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="356.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="368.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="374.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="368.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="374.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="368.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="390.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="396.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="390.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="396.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="390.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="403.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="408.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="403.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="408.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="403.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="415.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="420.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="415.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="420.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="415.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="427.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="433.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="427.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="433.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="427.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="439.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="445.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="439.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="445.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="439.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="451.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="457.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="451.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="457.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="451.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="464.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="469.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="464.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="469.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="464.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="476.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="481.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="476.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="481.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="476.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="498.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="504.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="498.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="504.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="498.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="510.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="516.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="510.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="516.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="510.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="522.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="528.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="522.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="528.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="522.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="535.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="540.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="535.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="540.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="535.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="547.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="552.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="547.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="552.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="547.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="559.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="565.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="559.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="565.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="559.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="571.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="577.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="571.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="577.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="571.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="583.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="589.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="583.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="589.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="583.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="606.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="611.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="606.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="611.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="606.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="618.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="623.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="618.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="623.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="618.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="630.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="636.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="630.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="636.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="630.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="642.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="648.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="642.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="648.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="642.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="654.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="660.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="654.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="660.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="654.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="667.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="672.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="667.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="672.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="667.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="679.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="684.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="679.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="684.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="679.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="691.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="697.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="691.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="697.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="691.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="713.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="719.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="713.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="719.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="713.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="725.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="731.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="725.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="731.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="725.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="738.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="743.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="738.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="743.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="738.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="750.2" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="755.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="750.2" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="755.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="750.2" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="762.4" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="768.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="762.4" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="768.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="762.4" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="774.6" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="780.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="774.6" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="780.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="774.6" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="786.8" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="792.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="786.8" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="792.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="786.8" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="799.0" y="102" width="11.2" height="16" fill="#0C1018"/>
+<text x="804.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="799.0" y="126" width="11.2" height="16" fill="#0C1018"/>
+<text x="804.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#4B5870" text-anchor="middle">0</text>
+<rect x="799.0" y="154" width="11.2" height="5" fill="#1F2735"/>
+<rect x="821.2" y="102" width="11.2" height="16" fill="#34D399"/>
+<text x="826.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#000000" text-anchor="middle">1</text>
+<rect x="821.2" y="126" width="11.2" height="16" fill="#064E3B"/>
+<text x="826.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
+<rect x="821.2" y="154" width="11.2" height="5" fill="#34D399"/>
+<rect x="833.4" y="102" width="11.2" height="16" fill="#34D399"/>
+<text x="839.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#000000" text-anchor="middle">1</text>
+<rect x="833.4" y="126" width="11.2" height="16" fill="#064E3B"/>
+<text x="839.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
+<rect x="833.4" y="154" width="11.2" height="5" fill="#34D399"/>
+<rect x="845.6" y="102" width="11.2" height="16" fill="#34D399"/>
+<text x="851.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#000000" text-anchor="middle">1</text>
+<rect x="845.6" y="126" width="11.2" height="16" fill="#064E3B"/>
+<text x="851.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
+<rect x="845.6" y="154" width="11.2" height="5" fill="#34D399"/>
+<rect x="857.8" y="102" width="11.2" height="16" fill="#34D399"/>
+<text x="863.4" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#000000" text-anchor="middle">1</text>
+<rect x="857.8" y="126" width="11.2" height="16" fill="#064E3B"/>
+<text x="863.4" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
+<rect x="857.8" y="154" width="11.2" height="5" fill="#34D399"/>
+<rect x="870.0" y="102" width="11.2" height="16" fill="#34D399"/>
+<text x="875.6" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#000000" text-anchor="middle">1</text>
+<rect x="870.0" y="126" width="11.2" height="16" fill="#064E3B"/>
+<text x="875.6" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
+<rect x="870.0" y="154" width="11.2" height="5" fill="#34D399"/>
+<rect x="882.2" y="102" width="11.2" height="16" fill="#34D399"/>
+<text x="887.8" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#000000" text-anchor="middle">1</text>
+<rect x="882.2" y="126" width="11.2" height="16" fill="#064E3B"/>
+<text x="887.8" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
+<rect x="882.2" y="154" width="11.2" height="5" fill="#34D399"/>
+<rect x="894.4" y="102" width="11.2" height="16" fill="#34D399"/>
+<text x="900.0" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#000000" text-anchor="middle">1</text>
+<rect x="894.4" y="126" width="11.2" height="16" fill="#064E3B"/>
+<text x="900.0" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
+<rect x="894.4" y="154" width="11.2" height="5" fill="#34D399"/>
+<rect x="906.6" y="102" width="11.2" height="16" fill="#34D399"/>
+<text x="912.2" y="113.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#000000" text-anchor="middle">1</text>
+<rect x="906.6" y="126" width="11.2" height="16" fill="#064E3B"/>
+<text x="912.2" y="137.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#34D399" text-anchor="middle">0</text>
+<rect x="906.6" y="154" width="11.2" height="5" fill="#34D399"/>
+<path d="M68.0 166 V172 H810.2 V166" stroke="#4B5870" stroke-width="1" fill="none"/>
+<text x="439.1" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">56 idle lanes (Uᵢ = id · bathHeat = 0)</text>
+<path d="M821.2 166 V172 H917.8 V166" stroke="#34D399" stroke-width="1.4" fill="none"/>
+<text x="917.8" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end">8 erased lanes (1→0 · 0x00FF → 0)</text>
+<text x="917.8" y="202.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Uniform subspace |S| = 2⁸ = 256 · H = 8 ln 2</text>
+<line x1="36.0" y1="218.0" x2="924.0" y2="218.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Per-bit Reeb-Wolf bound vs. erasure error ε</text>
+<text x="36.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact curve βQ/k ≥ ln 2 − Hb(ε) and swapBank witness at ε = 1/4</text>
+<line x1="84.0" y1="562.0" x2="476.0" y2="562.0" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="565.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="84.0" y1="494.0" x2="476.0" y2="494.0" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="497.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.2</text>
+<line x1="84.0" y1="426.0" x2="476.0" y2="426.0" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="429.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.4</text>
+<line x1="84.0" y1="358.0" x2="476.0" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="361.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.6</text>
+<line x1="84.0" y1="290.0" x2="476.0" y2="290.0" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="293.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.8</text>
+<line x1="84.0" y1="562.0" x2="84.0" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="84.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.0</text>
+<line x1="162.4" y1="562.0" x2="162.4" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="162.4" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.1</text>
+<line x1="240.8" y1="562.0" x2="240.8" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="280.0" y1="562.0" x2="280.0" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="280.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.25</text>
+<line x1="319.2" y1="562.0" x2="319.2" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="397.6" y1="562.0" x2="397.6" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="397.6" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.4</text>
+<line x1="476.0" y1="562.0" x2="476.0" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="476.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="84.0" y1="562.0" x2="476.0" y2="562.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="84.0" y1="562.0" x2="84.0" y2="290.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="280.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Per-lane erasure error ε</text>
+<text x="48.0" y="426.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 48 426)">Dimensionless heat per bit (βQ / k, nats)</text>
+<path d="M84.0 562.0 L 84.0 326.3 L 87.9 337.0 L 91.8 345.4 L 95.8 352.8 L 99.7 359.7 L 103.6 366.1 L 107.5 372.1 L 111.4 377.9 L 115.4 383.4 L 119.3 388.7 L 123.2 393.8 L 127.1 398.7 L 131.0 403.5 L 135.0 408.1 L 138.9 412.6 L 142.8 416.9 L 146.7 421.1 L 150.6 425.2 L 154.6 429.2 L 158.5 433.1 L 162.4 436.9 L 166.3 440.5 L 170.2 444.1 L 174.2 447.7 L 178.1 451.1 L 182.0 454.4 L 185.9 457.7 L 189.8 460.9 L 193.8 464.0 L 197.7 467.1 L 201.6 470.1 L 205.5 473.0 L 209.4 475.8 L 213.4 478.6 L 217.3 481.3 L 221.2 484.0 L 225.1 486.6 L 229.0 489.2 L 233.0 491.6 L 236.9 494.1 L 240.8 496.5 L 244.7 498.8 L 248.6 501.1 L 252.6 503.3 L 256.5 505.5 L 260.4 507.6 L 264.3 509.7 L 268.2 511.7 L 272.2 513.7 L 276.1 515.6 L 280.0 517.5 L 283.9 519.4 L 287.8 521.2 L 291.8 522.9 L 295.7 524.6 L 299.6 526.3 L 303.5 527.9 L 307.4 529.5 L 311.4 531.1 L 315.3 532.6 L 319.2 534.0 L 323.1 535.4 L 327.0 536.8 L 331.0 538.2 L 334.9 539.5 L 338.8 540.7 L 342.7 542.0 L 346.6 543.1 L 350.6 544.3 L 354.5 545.4 L 358.4 546.5 L 362.3 547.5 L 366.2 548.5 L 370.2 549.5 L 374.1 550.4 L 378.0 551.3 L 381.9 552.1 L 385.8 552.9 L 389.8 553.7 L 393.7 554.4 L 397.6 555.2 L 401.5 555.8 L 405.4 556.5 L 409.4 557.1 L 413.3 557.6 L 417.2 558.2 L 421.1 558.7 L 425.0 559.1 L 429.0 559.5 L 432.9 559.9 L 436.8 560.3 L 440.7 560.6 L 444.6 560.9 L 448.6 561.2 L 452.5 561.4 L 456.4 561.6 L 460.3 561.7 L 464.2 561.8 L 468.2 561.9 L 472.1 562.0 L 476.0 562.0 L 476.0 562.0 Z" fill="#34D399" fill-opacity="0.11"/>
+<polyline points="84.0,326.3 87.9,337.0 91.8,345.4 95.8,352.8 99.7,359.7 103.6,366.1 107.5,372.1 111.4,377.9 115.4,383.4 119.3,388.7 123.2,393.8 127.1,398.7 131.0,403.5 135.0,408.1 138.9,412.6 142.8,416.9 146.7,421.1 150.6,425.2 154.6,429.2 158.5,433.1 162.4,436.9 166.3,440.5 170.2,444.1 174.2,447.7 178.1,451.1 182.0,454.4 185.9,457.7 189.8,460.9 193.8,464.0 197.7,467.1 201.6,470.1 205.5,473.0 209.4,475.8 213.4,478.6 217.3,481.3 221.2,484.0 225.1,486.6 229.0,489.2 233.0,491.6 236.9,494.1 240.8,496.5 244.7,498.8 248.6,501.1 252.6,503.3 256.5,505.5 260.4,507.6 264.3,509.7 268.2,511.7 272.2,513.7 276.1,515.6 280.0,517.5 283.9,519.4 287.8,521.2 291.8,522.9 295.7,524.6 299.6,526.3 303.5,527.9 307.4,529.5 311.4,531.1 315.3,532.6 319.2,534.0 323.1,535.4 327.0,536.8 331.0,538.2 334.9,539.5 338.8,540.7 342.7,542.0 346.6,543.1 350.6,544.3 354.5,545.4 358.4,546.5 362.3,547.5 366.2,548.5 370.2,549.5 374.1,550.4 378.0,551.3 381.9,552.1 385.8,552.9 389.8,553.7 393.7,554.4 397.6,555.2 401.5,555.8 405.4,556.5 409.4,557.1 413.3,557.6 417.2,558.2 421.1,558.7 425.0,559.1 429.0,559.5 432.9,559.9 436.8,560.3 440.7,560.6 444.6,560.9 448.6,561.2 452.5,561.4 456.4,561.6 460.3,561.7 464.2,561.8 468.2,561.9 472.1,562.0 476.0,562.0" fill="none" stroke="#34D399" stroke-width="2.2"/>
+<text x="170.2" y="521.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Forbidden by Landauer</text>
+<circle cx="84.0" cy="326.3" r="4.2" fill="#34D399"/>
+<text x="93.0" y="321.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ln 2 ≈ 0.693 nats (ε = 0)</text>
+<line x1="280.0" y1="517.5" x2="280.0" y2="468.6" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="3 2"/>
+<circle cx="280.0" cy="517.5" r="3.6" fill="#34D399"/>
+<circle cx="280.0" cy="468.6" r="4.6" fill="#FBBF24"/>
+<text x="289.0" y="464.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">swapEraser: ln 3 / 4 ≈ 0.275</text>
+<text x="289.0" y="479.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">2.10× above floor at ε = 1/4</text>
+<text x="289.0" y="521.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Floor: 0.131 nats</text>
+<line x1="518.0" y1="234.0" x2="518.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="540.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Whole-register heat scaling (0 to 64 bits)</text>
+<text x="540.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">bitErasures · ln 2 ≤ bitToggles · ln 2 ≤ 64 ln 2</text>
+<line x1="584.0" y1="562.0" x2="902.0" y2="562.0" stroke="#131924" stroke-width="1.0"/>
+<text x="576.0" y="565.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="584.0" y1="494.0" x2="902.0" y2="494.0" stroke="#131924" stroke-width="1.0"/>
+<text x="576.0" y="497.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">12</text>
+<line x1="584.0" y1="426.0" x2="902.0" y2="426.0" stroke="#131924" stroke-width="1.0"/>
+<text x="576.0" y="429.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">24</text>
+<line x1="584.0" y1="358.0" x2="902.0" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="576.0" y="361.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">36</text>
+<line x1="584.0" y1="290.0" x2="902.0" y2="290.0" stroke="#131924" stroke-width="1.0"/>
+<text x="576.0" y="293.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">48</text>
+<line x1="584.0" y1="562.0" x2="584.0" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="584.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="623.8" y1="562.0" x2="623.8" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="623.8" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="663.5" y1="562.0" x2="663.5" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="663.5" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">16</text>
+<line x1="743.0" y1="562.0" x2="743.0" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="743.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">32</text>
+<line x1="822.5" y1="562.0" x2="822.5" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="822.5" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">48</text>
+<line x1="902.0" y1="562.0" x2="902.0" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="902.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">64</text>
+<line x1="584.0" y1="562.0" x2="902.0" y2="562.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="584.0" y1="562.0" x2="584.0" y2="290.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="743.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Erased 1→0 bits in 64-bit register (k)</text>
+<line x1="584.0" y1="562.0" x2="902.0" y2="310.6" stroke="#34D399" stroke-width="2.1"/>
+<circle cx="902.0" cy="310.6" r="3.8" fill="#34D399"/>
+<text x="896.0" y="301.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">64 ln 2 ≈ 44.4 (ε = 0)</text>
+<line x1="584.0" y1="562.0" x2="902.0" y2="462.4" stroke="#FBBF24" stroke-width="2.1"/>
+<text x="898.0" y="455.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">swapBank: 17.6</text>
+<line x1="584.0" y1="562.0" x2="902.0" y2="514.6" stroke="#8B97AC" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="898.0" y="507.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ε = 1/4 floor: 8.4</text>
+<line x1="623.8" y1="562.0" x2="623.8" y2="549.5" stroke="#FBBF24" stroke-width="1.0" stroke-dasharray="2 2"/>
+<circle cx="623.8" cy="549.5" r="4.6" fill="#FBBF24"/>
+<line x1="623.8" y1="544.5" x2="623.8" y2="393.3" stroke="#FBBF24" stroke-width="1.0"/>
+<text x="613.8" y="369.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0x00FF → 0 witness</text>
+<text x="613.8" y="384.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k = 8 · βQ = 2 ln 3 ≈ 2.20 nats</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Every B-bit silicon observer loops within 2ᴮ steps while Busy Beaver outruns every bound</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Tight 3-bit RV64I witness (counterLoopSoc · locked PMP)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">2-instruction U-mode ROM: <tspan font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' fill="#EEF2F8">addi x1, x1, 1</tspan> · <tspan font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' fill="#EEF2F8">jal x0, -4</tspan></text>
+<defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#818CF8"/></marker><marker id="arr4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="248.0" y="322.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8" text-anchor="middle">B = 3 observable bits</text>
+<text x="248.0" y="339.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#8B97AC" text-anchor="middle">(x1[1:0], pc[2])</text>
+<text x="248.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8 = 2³ distinct states</text>
+<text x="248.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4 RTL cycles per step</text>
+<text x="248.0" y="392.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">Loops at t = 8 (cyc 32)</text>
+<path d="M278.9 199.3 A148.0 148.0 0 0 1 328.5 219.8" fill="none" stroke="#818CF8" stroke-width="1.4" marker-end="url(#arr4)"/>
+<text x="311.1" y="194.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">addi</text>
+<path d="M372.2 263.5 A148.0 148.0 0 0 1 392.7 313.1" fill="none" stroke="#818CF8" stroke-width="1.4" marker-end="url(#arr4)"/>
+<text x="400.4" y="283.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">jal</text>
+<path d="M392.7 374.9 A148.0 148.0 0 0 1 372.2 424.5" fill="none" stroke="#818CF8" stroke-width="1.4" marker-end="url(#arr4)"/>
+<text x="400.4" y="410.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">addi</text>
+<path d="M328.5 468.2 A148.0 148.0 0 0 1 278.9 488.7" fill="none" stroke="#818CF8" stroke-width="1.4" marker-end="url(#arr4)"/>
+<text x="311.1" y="499.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">jal</text>
+<path d="M217.1 488.7 A148.0 148.0 0 0 1 167.5 468.2" fill="none" stroke="#818CF8" stroke-width="1.4" marker-end="url(#arr4)"/>
+<text x="184.9" y="499.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">addi</text>
+<path d="M123.8 424.5 A148.0 148.0 0 0 1 103.3 374.9" fill="none" stroke="#818CF8" stroke-width="1.4" marker-end="url(#arr4)"/>
+<text x="95.6" y="410.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">jal</text>
+<path d="M103.3 313.1 A148.0 148.0 0 0 1 123.8 263.5" fill="none" stroke="#818CF8" stroke-width="1.4" marker-end="url(#arr4)"/>
+<text x="95.6" y="283.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">addi</text>
+<path d="M167.5 219.8 A148.0 148.0 0 0 1 217.1 199.3" fill="none" stroke="#F87171" stroke-width="2.1" marker-end="url(#arr4r)"/>
+<text x="184.9" y="194.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">t=8 close</text>
+<circle cx="248.0" cy="196.0" r="24" fill="#161B33" stroke="#818CF8" stroke-width="2.0"/>
+<text x="248.0" y="194.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="700" fill="#818CF8" text-anchor="middle">000</text>
+<text x="248.0" y="207.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">t=0 · c=0</text>
+<circle cx="352.7" cy="239.3" r="24" fill="#0C1018" stroke="#818CF8" stroke-width="1.4"/>
+<text x="352.7" y="237.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="700" fill="#818CF8" text-anchor="middle">011</text>
+<text x="352.7" y="250.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">t=1 · c=4</text>
+<circle cx="396.0" cy="344.0" r="24" fill="#0C1018" stroke="#818CF8" stroke-width="1.4"/>
+<text x="396.0" y="342.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="700" fill="#818CF8" text-anchor="middle">010</text>
+<text x="396.0" y="355.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">t=2 · c=8</text>
+<circle cx="352.7" cy="448.7" r="24" fill="#0C1018" stroke="#818CF8" stroke-width="1.4"/>
+<text x="352.7" y="446.7" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="700" fill="#818CF8" text-anchor="middle">101</text>
+<text x="352.7" y="459.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">t=3 · c=12</text>
+<circle cx="248.0" cy="492.0" r="24" fill="#0C1018" stroke="#818CF8" stroke-width="1.4"/>
+<text x="248.0" y="490.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="700" fill="#818CF8" text-anchor="middle">100</text>
+<text x="248.0" y="503.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">t=4 · c=16</text>
+<circle cx="143.3" cy="448.7" r="24" fill="#0C1018" stroke="#818CF8" stroke-width="1.4"/>
+<text x="143.3" y="446.7" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="700" fill="#818CF8" text-anchor="middle">111</text>
+<text x="143.3" y="459.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">t=5 · c=20</text>
+<circle cx="100.0" cy="344.0" r="24" fill="#0C1018" stroke="#818CF8" stroke-width="1.4"/>
+<text x="100.0" y="342.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="700" fill="#818CF8" text-anchor="middle">110</text>
+<text x="100.0" y="355.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">t=6 · c=24</text>
+<circle cx="143.3" cy="239.3" r="24" fill="#2A1215" stroke="#F87171" stroke-width="2.0"/>
+<text x="143.3" y="237.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="700" fill="#F87171" text-anchor="middle">001</text>
+<text x="143.3" y="250.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">t=7 · c=28</text>
+<text x="248.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Hits 001 for the first time at t = 7 = 2³ − 1 (cycle 28)</text>
+<text x="248.0" y="584.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Sharpness witness: no shorter cycle bound than 2ᴮ exists</text>
+<line x1="496.0" y1="74.0" x2="496.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Silicon horizon 4·2ᴮ vs. Busy Beaver BBFuelSize(B)</text>
+<text x="520.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Log₁₀ RTL cycle scale · BBFuelSize overtakes every computable watchdog</text>
+<line x1="576.0" y1="528.0" x2="912.0" y2="528.0" stroke="#131924" stroke-width="1.0"/>
+<text x="568.0" y="531.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁰</text>
+<line x1="576.0" y1="463.3" x2="912.0" y2="463.3" stroke="#131924" stroke-width="1.0"/>
+<text x="568.0" y="466.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁴</text>
+<line x1="576.0" y1="398.7" x2="912.0" y2="398.7" stroke="#131924" stroke-width="1.0"/>
+<text x="568.0" y="402.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁸</text>
+<line x1="576.0" y1="334.0" x2="912.0" y2="334.0" stroke="#131924" stroke-width="1.0"/>
+<text x="568.0" y="337.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10¹²</text>
+<line x1="576.0" y1="269.3" x2="912.0" y2="269.3" stroke="#131924" stroke-width="1.0"/>
+<text x="568.0" y="272.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10¹⁶</text>
+<line x1="576.0" y1="204.7" x2="912.0" y2="204.7" stroke="#131924" stroke-width="1.0"/>
+<text x="568.0" y="208.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10²⁰</text>
+<line x1="576.0" y1="140.0" x2="912.0" y2="140.0" stroke="#131924" stroke-width="1.0"/>
+<text x="568.0" y="143.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10²⁴</text>
+<line x1="576.0" y1="528.0" x2="576.0" y2="533.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="576.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="660.0" y1="528.0" x2="660.0" y2="533.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="660.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">16</text>
+<line x1="744.0" y1="528.0" x2="744.0" y2="533.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="744.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">32</text>
+<line x1="828.0" y1="528.0" x2="828.0" y2="533.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="828.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">48</text>
+<line x1="912.0" y1="528.0" x2="912.0" y2="533.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="912.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">64</text>
+<line x1="576.0" y1="528.0" x2="912.0" y2="528.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="576.0" y1="528.0" x2="576.0" y2="140.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="744.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Observable state width B (bits)</text>
+<text x="526.0" y="334.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 526 334)">RTL cycles (log₁₀ scale)</text>
+<line x1="576.0" y1="518.3" x2="912.0" y2="206.8" stroke="#818CF8" stroke-width="2.2"/>
+<circle cx="591.8" cy="503.7" r="4.5" fill="#818CF8"/>
+<text x="649.5" y="505.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">B = 3 → 32 cyc (witness)</text>
+<line x1="596.8" y1="503.7" x2="645.3" y2="502.9" stroke="#818CF8" stroke-width="1.0"/>
+<circle cx="912.0" cy="206.8" r="3.8" fill="#818CF8"/>
+<text x="906.8" y="230.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">4·2⁶⁴ ≈ 7.4×10¹⁹</text>
+<polyline points="586.5,497.8 597.0,477.4 607.5,461.4 618.0,447.2 628.5,434.0 639.0,421.5 649.5,409.4 660.0,397.6 670.5,386.0 681.0,374.7 691.5,363.5 702.0,352.4 712.5,341.4 723.0,330.5 733.5,319.7 744.0,309.0 754.5,298.3 765.0,287.7 775.5,277.1 786.0,266.6 796.5,256.1 807.0,245.7 817.5,235.3 828.0,224.9 838.5,214.5 849.0,204.2 859.5,193.9 870.0,183.6 880.5,173.3 891.0,163.0 901.5,152.8 912.0,143.2" fill="none" stroke="#8B97AC" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="749.2" y="304.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round" transform="rotate(-38 749.2 304.9)">Any computable watchdog w(B)</text>
+<polyline points="597.0,513.2 598.7,511.3 600.5,509.1 602.2,506.4 603.9,503.3 605.7,499.8 607.4,495.8 609.1,491.4 610.8,486.5 612.6,481.2 614.3,475.4 616.0,469.2 617.8,462.4 619.5,455.3 621.2,447.6 623.0,439.5 624.7,430.9 626.4,421.8 628.1,412.2 629.9,402.1 631.6,391.6 633.3,380.5 635.1,369.0 636.8,356.9 638.5,344.4 640.3,331.3 642.0,317.8 643.7,303.7 645.4,289.1 647.2,274.1 648.9,258.5 650.6,242.4 652.4,225.8 654.1,208.6 655.8,191.0 657.6,172.8 659.3,154.1" fill="none" stroke="#F87171" stroke-width="2.2"/>
+<line x1="629.5" y1="528.0" x2="629.5" y2="416.4" stroke="#F87171" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="629.5" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">N</text>
+<text x="681.0" y="162.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">BBFuelSize(B)</text>
+<text x="681.0" y="185.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(schematic, uncomputable)</text>
+<text x="681.0" y="211.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">∀ B ≥ N: 4·2ᴮ &lt; BBFuelSize(B)</text>
+<text x="744.0" y="592.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Reachability: any reachable state appears in t &lt; 2ᴮ steps</text>
+</svg>

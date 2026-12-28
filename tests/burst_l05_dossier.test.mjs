@@ -9,10 +9,18 @@ const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'publ
 const readData = (name) => JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8'));
 
 function node(tag = '#fragment') {
+  const attrs = {};
   const el = {
-    tag, className: '', dataset: {}, style: { setProperty() {} }, childNodes: [], listeners: {}, own: '',
-    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
-    setAttribute() {},
+    tag, className: '', dataset: {}, style: { setProperty() {} }, childNodes: [], listeners: {}, own: '', attrs,
+    classList: {
+      set: new Set(),
+      add(c) { this.set.add(c); },
+      remove(c) { this.set.delete(c); },
+      toggle(c, force) { const on = force === undefined ? !this.set.has(c) : Boolean(force); if (on) this.set.add(c); else this.set.delete(c); return on; },
+      contains(c) { return this.set.has(c); },
+    },
+    setAttribute(k, v) { attrs[k] = String(v); if (k === 'open') el.open = true; },
+    removeAttribute(k) { delete attrs[k]; if (k === 'open') el.open = false; },
     remove() {},
     prepend(...kids) { el.childNodes.unshift(...kids); },
     get firstChild() { return el.childNodes[0]; },
@@ -43,6 +51,7 @@ const all = (el, match, out = []) => {
 
 globalThis.document = {
   head: node('head'),
+  body: node('body'),
   getElementById: () => null,
   createElement: node,
   createElementNS: (_ns, tag) => node(tag),
@@ -164,4 +173,60 @@ test('TRUST.md links to the contract of the repo of the file', () => {
   for (const [repo, slug] of [['physproof', 'PhysProof'], ['system', 'physproof-system'], ['live', 'physproof-live'], ['forge', 'physproof-forge']]) {
     assert.deepEqual(drawSource(repo, 'A/B.lean').links, [`https://github.com/mischa-thisness/${slug}/blob/main/TRUST.md`]);
   }
+});
+
+test('all 10 flagship OLED vector visuals exist, obey strict CSP, and wire clickable modal expansions into their dossiers', async () => {
+  const { DOSSIER_VISUALS, visualForModule } = await import('../public/dossier_visuals.js');
+  const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
+  assert.equal(DOSSIER_VISUALS.length, 10);
+
+  for (const vis of DOSSIER_VISUALS) {
+    const svgPath = path.join(PUBLIC, vis.src.replace(/^\/+/, ''));
+    assert.ok(fs.existsSync(svgPath), `Missing SVG asset: ${vis.src}`);
+    const svg = fs.readFileSync(svgPath, 'utf8');
+    assert.ok(svg.includes('fill="#000000"'), `${vis.id} must use pure OLED #000000 ground`);
+    assert.ok(!/<style\b/i.test(svg) && !/\bstyle=/.test(svg) && !/<script\b/i.test(svg), `${vis.id} must have 0 inline styles/scripts for strict CSP`);
+    assert.ok(!/&(?!amp;|lt;|gt;|quot;|apos;|#[0-9]+;|#x[0-9a-fA-F]+;)/.test(svg), `${vis.id} must have 0 unescaped XML ampersands`);
+    for (const [, inner] of svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)) {
+      const stripped = inner.replace(/<\/?tspan\b[^>]*>/g, '');
+      assert.ok(!/</.test(stripped), `${vis.id} must have 0 unescaped '<' inside <text>: ${stripped}`);
+    }
+    assert.equal(visualForModule(vis.modules[0])?.id, vis.id);
+    assert.equal(visualForModule('', vis.relPaths[0])?.id, vis.id);
+  }
+
+  // Test PhysProof module dossier rendering + clickable expansion modal
+  globalThis.document.body.childNodes = [];
+  const page = await drawModule('PhysProof.Targets.NeuralControl.DuffingCert.Theorem', 'Targets');
+  const [visBtn] = all(page, (n) => n.tag === 'button' && n.className === 'md-vis-btn');
+  assert.ok(visBtn, 'DuffingCert.Theorem dossier renders clickable vector visual button');
+  const [thumb] = all(visBtn, (n) => n.tag === 'img' && n.className === 'md-vis-thumb');
+  assert.ok(thumb?.src?.includes('06_duffing_neural_crown_592.svg'), 'thumb links to Duffing SVG');
+
+  visBtn.listeners.click();
+  const [dlg] = all(globalThis.document.body, (n) => n.tag === 'dialog' && n.className === 'md-vis-modal');
+  assert.ok(dlg?.open, 'clicking visual button opens expansion modal');
+  const [fullImg] = all(dlg, (n) => n.tag === 'img' && n.className === 'md-vis-m-img');
+  assert.equal(fullImg.src, thumb.src);
+  const [stage] = all(dlg, (n) => n.className === 'md-vis-m-stage');
+  fullImg.listeners.click();
+  assert.equal(stage.classList.contains('is-zoomed'), true, 'clicking expanded SVG toggles zoom');
+  const [closeBtn] = all(dlg, (n) => n.tag === 'button' && n.textContent === 'CLOSE ×');
+  closeBtn.listeners.click();
+  assert.equal(dlg.open, false, 'CLOSE button closes expansion modal');
+
+  // Test external physproof-system module dossiers (Cmos0 & Core64Correct)
+  for (const [relPath, expectedSvg] of [
+    ['silicon/PhysProofSoC/Cmos0.lean', '01_cmos0_transistor_spine.svg'],
+    ['silicon/PhysProofSoC/Core64Correct.lean', '02_core64_verified_processor.svg'],
+  ]) {
+    const { ui, mdBodyEl } = uiFor([]);
+    ui.renderExternalModuleDossier({ repo: 'system', relPath, modPath: relPath.replace(/^silicon\//, '').replace(/\.lean$/, '').replaceAll('/', '.') });
+    const [img] = all(mdBodyEl, (n) => n.tag === 'img' && n.className === 'md-vis-thumb');
+    assert.ok(img?.src?.includes(expectedSvg), `${relPath} external dossier renders ${expectedSvg}`);
+  }
+
+  // Unmapped module renders zero visual buttons
+  const plainPage = await drawModule('PhysProof.Foundations.InformationThermodynamics.LandauerErasure', 'Foundations');
+  assert.equal(all(plainPage, (n) => n.className === 'md-vis-btn').length, 0);
 });

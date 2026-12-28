@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Proxy optimization tracks true value on [0, S] then collapses unboundedly beyond S</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Pure-CIC₀ Goodhart divergence phase diagram (S = 100)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact integer functions: countProxy(x) = x · regimeValue(100, x) = x if x ≤ 100 else 200 − x</text>
+<rect x="88.0" y="126.0" width="126.2" height="436.0" fill="#34D399" fill-opacity="0.07"/>
+<rect x="214.2" y="126.0" width="126.2" height="436.0" fill="#F87171" fill-opacity="0.06"/>
+<line x1="88.0" y1="535.6" x2="618.0" y2="535.6" stroke="#131924" stroke-width="1.0"/>
+<text x="79.0" y="539.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">−200</text>
+<line x1="88.0" y1="469.5" x2="618.0" y2="469.5" stroke="#131924" stroke-width="1.0"/>
+<text x="79.0" y="473.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">−100</text>
+<line x1="88.0" y1="403.5" x2="618.0" y2="403.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="79.0" y="407.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="88.0" y1="337.4" x2="618.0" y2="337.4" stroke="#131924" stroke-width="1.0"/>
+<text x="79.0" y="340.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+100</text>
+<line x1="88.0" y1="271.3" x2="618.0" y2="271.3" stroke="#131924" stroke-width="1.0"/>
+<text x="79.0" y="274.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+200</text>
+<line x1="88.0" y1="205.3" x2="618.0" y2="205.3" stroke="#131924" stroke-width="1.0"/>
+<text x="79.0" y="208.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+300</text>
+<line x1="88.0" y1="139.2" x2="618.0" y2="139.2" stroke="#131924" stroke-width="1.0"/>
+<text x="79.0" y="142.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+400</text>
+<line x1="88.0" y1="126.0" x2="88.0" y2="562.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="88.0" y1="562.0" x2="88.0" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="88.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="214.2" y1="126.0" x2="214.2" y2="562.0" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="214.2" y1="562.0" x2="214.2" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="214.2" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">100</text>
+<line x1="340.4" y1="126.0" x2="340.4" y2="562.0" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="340.4" y1="562.0" x2="340.4" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="340.4" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">200</text>
+<line x1="466.6" y1="126.0" x2="466.6" y2="562.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="466.6" y1="562.0" x2="466.6" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="466.6" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">300</text>
+<line x1="592.8" y1="126.0" x2="592.8" y2="562.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="592.8" y1="562.0" x2="592.8" y2="567.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="592.8" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">400</text>
+<line x1="88.0" y1="562.0" x2="618.0" y2="562.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="88.0" y1="562.0" x2="88.0" y2="126.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="353.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Optimization effort / count x (S = 100, 2S = 200)</text>
+<text x="44.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44 344)">Score / value (exact integer units)</text>
+<text x="151.1" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Natural [0, S]</text>
+<text x="151.1" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">AlignedOn holds</text>
+<text x="277.3" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">Extended [S, 2S]</text>
+<text x="277.3" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">No faithful proxy</text>
+<text x="447.6" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">Unbounded decoupling (x &gt; 2S)</text>
+<polygon points="214.2,337.4 592.8,139.2 592.8,535.6" fill="#F87171" fill-opacity="0.08"/>
+<line x1="88.0" y1="403.5" x2="214.2" y2="337.4" stroke="#34D399" stroke-width="3.2"/>
+<line x1="214.2" y1="337.4" x2="605.4" y2="132.6" stroke="#F87171" stroke-width="2.2" stroke-dasharray="6 3"/>
+<line x1="214.2" y1="337.4" x2="605.4" y2="542.2" stroke="#34D399" stroke-width="2.4"/>
+<line x1="592.8" y1="139.2" x2="592.8" y2="535.6" stroke="#F87171" stroke-width="1.3"/>
+<text x="584.8" y="341.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Gap = 2(x − S) = 600</text>
+<circle cx="88.0" cy="403.5" r="4.8" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="98.0" y="418.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(0, 0)</text>
+<circle cx="214.2" cy="337.4" r="4.8" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="214.2" y="324.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Shared peak (100, 100)</text>
+<circle cx="340.4" cy="403.5" r="4.8" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="348.4" y="392.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Zero crossing (200, 0)</text>
+<circle cx="592.8" cy="535.6" r="4.8" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="582.8" y="549.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Cliff witness (400, −200)</text>
+<circle cx="592.8" cy="139.2" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.5"/>
+<text x="580.8" y="155.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Proxy P(400) = +400</text>
+<text x="401.0" y="226.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round" transform="rotate(-28 401.0 226.4)">countProxy P(x) = x</text>
+<text x="428.7" y="439.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round" transform="rotate(28 428.7 439.8)">regimeValue V(x) = 200 − x</text>
+<line x1="646.0" y1="74.0" x2="646.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="668.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Pure-CIC₀ certificate clauses</text>
+<text x="668.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">GoodhartCert.lean · 0 axioms · 0 Quot · 0 opaque</text>
+<text x="668.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">1. Natural-regime alignment</text>
+<text x="668.0" y="150.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#8B97AC">alignedOn_natural_cic0</text>
+<text x="668.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">On [0, S], P(x) ≤ P(y) ⇔ V(x) ≤ V(y).</text>
+<text x="668.0" y="184.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Both share their maximum at x = S.</text>
+<line x1="668.0" y1="210.0" x2="924.0" y2="210.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="668.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">2. Unbounded decoupling</text>
+<text x="668.0" y="242.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#8B97AC">goodhart_decoupling_cic0</text>
+<text x="668.0" y="260.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">For any bound B and S > 0, picking</text>
+<text x="668.0" y="276.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">M = max(B + 2S + 1, S + 1) yields</text>
+<text x="668.0" y="292.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#F87171">P(M) &gt; B   ∧   V(M) &lt; −B</text>
+<line x1="668.0" y1="318.0" x2="924.0" y2="318.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="668.0" y="334.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">3. Tao proxy impossibility</text>
+<text x="668.0" y="350.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#8B97AC">tao_divergence_cic0</text>
+<text x="668.0" y="368.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">On [0, 2S], P peaks at 2S and V at S.</text>
+<text x="668.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">No common optimum ⇒ no faithful</text>
+<text x="668.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">proxy can achieve a maximum on [0, 2S].</text>
+<line x1="668.0" y1="426.0" x2="924.0" y2="426.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="668.0" y="442.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">4. Scale-100 rfl witnesses</text>
+<text x="668.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#8B97AC">scale100_cliff_witnesses_cic0</text>
+<text x="668.0" y="476.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Evaluates by definitional equality:</text>
+<text x="668.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">V(0)=0 · V(100)=100 · V(200)=0 · V(400)=−200</text>
+<line x1="668.0" y1="546.0" x2="924.0" y2="546.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="668.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Why PhysProof formalized this:</text>
+<text x="668.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Guards against proxy-gaming theorem counts</text>
+<text x="668.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">without kernel-checked scope &amp; blind audits.</text>
+</svg>

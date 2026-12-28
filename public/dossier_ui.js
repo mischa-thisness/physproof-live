@@ -1,11 +1,12 @@
 // PhysProof Live — Lazy Module Dossier & 3-Zone Split-Trust Renderer
 // Loaded strictly on demand via import(assetUrl('/dossier_ui.js')) when inspecting a module.
 
-const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }, { appendRichSpan }, plainTexts] = await Promise.all([
+const [{ COUNTS }, { MISSING, buildText, customAxioms, fig, fixed, has, percentOf, plain, sumOf }, { appendRichSpan }, plainTexts, { visualForModule }] = await Promise.all([
   import(`./counts_generated.js${new URL(import.meta.url).search}`),
   import(`./figures.js${new URL(import.meta.url).search}`),
   import(`./rich_span.js${new URL(import.meta.url).search}`),
   import(`./plain_texts.js${new URL(import.meta.url).search}`),
+  import(`./dossier_visuals.js${new URL(import.meta.url).search}`),
 ]);
 
 const FLAG_TRANS_TAINT = 32;
@@ -29,6 +30,96 @@ export function createDossierUi(ctx) {
   const dossierShardCache = new Map(); // areaSlug -> Promise<shardDoc | null> (LRU <= 2, evicts null failures)
   const moduleEntryCache = new Map(); // modPath -> { entry, head_sha } (LRU <= 48, prevents multi-MB heap pinning)
   let dossierCssLoaded = false;
+  let visualModal = null;
+  let visualModalReturnEl = null;
+
+  function ensureVisualModal() {
+    if (visualModal) return visualModal;
+    const dlg = el('dialog', 'md-vis-modal');
+    dlg.setAttribute('aria-label', 'Expanded vector diagram');
+    const hdr = el('div', 'md-vis-m-hdr');
+    const titleEl = el('div', 'md-vis-m-title');
+    const ctrls = el('div', 'md-vis-m-ctrls');
+    const zoomBtn = el('button', 'btn md-vis-m-btn', 'ZOOM 1.6×');
+    zoomBtn.type = 'button';
+    const rawLink = extLink('#', 'RAW SVG ↗', 'btn md-vis-m-btn');
+    const closeBtn = el('button', 'btn md-vis-m-btn', 'CLOSE ×');
+    closeBtn.type = 'button';
+    ctrls.append(zoomBtn, rawLink, closeBtn);
+    hdr.append(titleEl, ctrls);
+
+    const stage = el('div', 'md-vis-m-stage');
+    const img = el('img', 'md-vis-m-img');
+    img.width = 960;
+    img.height = 640;
+    img.decoding = 'async';
+    stage.append(img);
+
+    const capEl = el('div', 'md-vis-m-cap');
+    dlg.append(hdr, stage, capEl);
+
+    const setZoom = (on) => {
+      stage.classList.toggle('is-zoomed', on);
+      zoomBtn.textContent = on ? 'FIT VIEW' : 'ZOOM 1.6×';
+      zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    const close = () => {
+      setZoom(false);
+      if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+      else dlg.removeAttribute?.('open');
+      visualModalReturnEl?.focus?.();
+      visualModalReturnEl = null;
+    };
+    zoomBtn.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
+    img.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
+    closeBtn.addEventListener('click', close);
+    dlg.addEventListener('click', (ev) => { if (ev?.target === dlg) close(); });
+    dlg.addEventListener('close', () => {
+      setZoom(false);
+      visualModalReturnEl?.focus?.();
+      visualModalReturnEl = null;
+    });
+    document.body?.appendChild(dlg);
+    visualModal = { dlg, titleEl, capEl, img, rawLink, setZoom, close };
+    return visualModal;
+  }
+
+  function openVisualModal(vis, triggerEl = null) {
+    const modal = ensureVisualModal();
+    const url = ctx.assetUrl(vis.src);
+    modal.titleEl.textContent = vis.title;
+    modal.capEl.textContent = vis.caption;
+    modal.img.src = url;
+    modal.img.alt = vis.title;
+    modal.rawLink.href = url;
+    modal.setZoom(false);
+    visualModalReturnEl = triggerEl;
+    if (typeof modal.dlg.showModal === 'function') modal.dlg.showModal();
+    else modal.dlg.setAttribute('open', '');
+  }
+
+  function appendVisualPanel(host, modPath, relPath = '') {
+    const vis = visualForModule(modPath, relPath);
+    if (!vis) return;
+    const sec = panel('VECTOR DIAGRAM', 'dossier.visual', 'is-visual');
+    sec.firstChild.append(el('span', 'md-chip is-pure', 'CLICK TO EXPAND ⤢'));
+    const btn = el('button', 'md-vis-btn', null, 'dossier.visual');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', `Expand vector diagram: ${vis.title}`);
+    const img = el('img', 'md-vis-thumb');
+    img.src = ctx.assetUrl(vis.src);
+    img.alt = vis.title;
+    img.width = 960;
+    img.height = 640;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const bar = el('span', 'md-vis-bar');
+    bar.append(el('span', 'md-vis-cap', vis.caption), el('span', 'md-vis-cta', 'EXPAND ⤢'));
+    btn.append(img, bar);
+    btn.addEventListener('click', () => openVisualModal(vis, btn));
+    sec.append(btn);
+    host.append(sec);
+  }
 
   function ensureDossierCss() {
     if (dossierCssLoaded || typeof document === 'undefined') return;
@@ -612,6 +703,9 @@ export function createDossierUi(ctx) {
         if (method) st.append(el('p', 'md-prose-sub', method, 'dossier.method'));
         flow.append(st);
       }
+
+      // ---------- VECTOR DIAGRAM: clickable full-resolution OLED expansion ----------
+      appendVisualPanel(flow, m.path);
 
       // ---------- KERNEL: what the proofs assume, with the fingerprints of the axiom closure and of the signatures ----------
       const kernel = panel('KERNEL · ASSUMPTIONS', 'dossier.sec.contract', 'md-contract');
@@ -1255,6 +1349,7 @@ export function createDossierUi(ctx) {
       matchingProofs.length > 0 ? 'c-pure' : 'c-live'
     );
     flow.append(contractCard, metrics);
+    appendVisualPanel(flow, modPath, relPath);
 
     // Quick actions (nanoda_lib Wasm verify + layer cockpit jump)
     const acts = el('div', 'md-actions');

@@ -2647,6 +2647,8 @@ define_pool![
       "Adds or removes this build run from the stacked multi-machine sparkline panel above for direct side-by-side comparison.\x1eAdds this run to the comparison above, or removes it."),
     ("\x03", "\x01", "dossier.statement", "Statement", "MODULE",
       "Key equation, claim, and signature of the headline declaration.\x1eWhat this file proves: first as a formula, then in words, then as the exact line that the computer checked."),
+    ("\x03", "\x01", "dossier.visual", "Vector diagram", "VISUAL",
+      "Source-verified SVG technical graphic for this module; click to expand full-screen with zoom and raw SVG view.\x1eA scalable diagram drawn from the exact numbers and structure of this file. Click it to open a larger view."),
     ("\x03", "\x00", "dossier.signature", "Lean signature", "LEAN",
       "Text of the declaration up to :=, read from the source at the published commit.\x1eThe claim in the language of the proof checker. Brackets hold the conditions; after the colon that follows them comes the result."),
     ("\x03", "\x00", "dossier.method", "Range and method", "STATEMENT",
