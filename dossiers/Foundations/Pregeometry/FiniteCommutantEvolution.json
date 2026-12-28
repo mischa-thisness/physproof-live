@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "A matrix that commutes with a whole set stays fixed in time if the Hamiltonian is in this set.",
-    "formal_envelope": "Finite complex matrices. A is any set of matrices, H is in A, and O commutes with all of A.",
+    "formal_envelope": "Finite complex matrices. A is any set of matrices, H is in A, and O commutes with every matrix in the set.",
     "proof_engine": "O commutes with H, so it passes through the exponential of H."
   },
   "epistemic_audit": {

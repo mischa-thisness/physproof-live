@@ -124,5 +124,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Do the same for algebras with several blocks, where central projections label the blocks."
+  "open_next_step": "Do the same for algebras with several blocks, where each block has its own central projection."
 }

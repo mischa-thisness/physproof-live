@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "From three levels on, chances for projections that add up come from one density matrix.",
-    "formal_envelope": "Systems with finitely many levels, at least three. A `ProjectionMeasure` gives each projection, that is each subspace of the Hilbert space, a chance that is not negative, gives 1 to the whole space, and adds up for projections that are orthogonal to each other.",
+    "formal_envelope": "Systems with finitely many levels, at least three. A `ProjectionMeasure` gives each projection, that is each subspace of the Hilbert space, a chance that is not negative, gives 1 to the whole space, and adds up for orthogonal projections.",
     "proof_engine": "On the unit sphere in three real dimensions, a function whose values add up to the same number on every set of three perpendicular directions is a quadratic form. This is carried over to complex planes, then to every dimension, and read as a trace."
   },
   "epistemic_audit": {

@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. `lift_segalUnitaryGroup` shows that a reflection that is antiunitary turns the sign of t around."
+    "audit_notes": "Standard axioms only. `lift_segalUnitaryGroup` shows that an antiunitary reflection changes the sign of t."
   },
   "literature": {
     "bib_keys": [
