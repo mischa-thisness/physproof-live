@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.BuschTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "03d9a96f5349c032c71dac4478a041a2e256e8992980b820f1ae25af93f47db8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If chances add up and depend on the effect alone, one density matrix gives them all, as tr(ρE).",
+    "formal_envelope": "Quantum systems with finitely many levels. An effect is a matrix between 0 and 1 that stands for one outcome of a measurement. An `EffectMeasure` gives each effect a chance that is not negative, gives 1 to the certain effect, and adds up whenever two effects add up to an effect.",
+    "proof_engine": "Additivity gives monotonicity, then scaling by fractions and by real numbers. So the chances extend to a linear function on Hermitian matrices, and such a function is a trace with one matrix. Positivity and the value 1 make it a density matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.nonadditive_breaks_born_rule",
+      "PhysProof.ItFromBit.effectMeasure_fin_zero_isEmpty"
+    ],
+    "audit_notes": "Standard axioms only. Both directions are proved: `busch_bijection` says that density matrices and such chances match one to one. For dimension 0 there are no such chances at all, so nothing is claimed there."
+  },
+  "literature": {
+    "bib_keys": [
+      "Busch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Busch2003",
+        "ref": "Phys. Rev. Lett. 91, 120403 (2003)",
+        "role": "States the theorem for effects, for any Hilbert space"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Busch2003",
+        "ref": "finite-dimensional case",
+        "role": "The proof here is written for matrices"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Busch treats any Hilbert space and countably many summands. Here the dimension is finite and sums have two summands at a time.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has trace and positive matrices, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional quantum theory. Mathematics about chances, not a measurement.",
+      "where_idealization_breaks": [
+        "Fields and other systems with infinitely many levels are not covered.",
+        "If the chance of an outcome depended on the rest of the measurement, the theorem would say nothing."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A measurement has outcomes, and each stands for a matrix E between 0 and 1. Suppose somebody hands out chances to these matrices by any rule at all, as long as chances add up and the chance of E is the same in every measurement that contains it. Then there is one quantum state behind the rule, and the chance is tr(ρE). The Born rule is the case where E is a projection.",
+    "paper_vs_kernel_trap": "`busch_born_rule` does not derive chances from nothing. That each outcome has a chance, that chances add up, and that the chance depends on E alone are the hypotheses, packed into the structure `EffectMeasure`. That nature keeps to them is a physical assumption.",
+    "key_equation_ascii": "mu(E1 + E2) = mu(E1) + mu(E2), mu(1) = 1  =>  mu(E) = tr(rho E)",
+    "glossary_anchors": [
+      "mathlib4",
+      "quantum-darwinism"
+    ],
+    "try_it": "Take ρ = [[3/4, 1/4], [1/4, 1/4]] and the effect E = [[1/2, 1/2], [1/2, 1/2]], the outcome \"plus\". Then tr(ρE) = 3/8 + 1/8 + 1/8 + 1/8 = 3/4. This is the example in `qubit_busch_positive_witness`."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Chances add up",
+      "formal_binder": "(μ : EffectMeasure d)",
+      "what_breaks_if_dropped": "The square of tr(E)/2 on two levels lies between 0 and 1 and grows with E, but no density matrix gives it.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.nonadditive_breaks_born_rule",
+      "witness_module": "PhysProof.Foundations.ItFromBit.BuschTheorem"
+    },
+    {
+      "hypothesis_label": "Finitely many levels",
+      "formal_binder": "[Fintype d]",
+      "what_breaks_if_dropped": "The proof uses matrices and finite traces. Busch’s own theorem covers more, but it is not proved here.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.1,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.busch_born_rule",
+    "informal_claim": "For every way to give chances to effects on a finite-dimensional system that adds up and gives 1 to the certain effect, exactly one density matrix ρ gives all chances as tr(ρE).",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A theorem named after the Born rule is worth only as much as its hypotheses are weaker than the rule. Look for the rule itself among them.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the same for infinitely many levels, where sums have to be countable."
+}

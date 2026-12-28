@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.FunctionalIntegral.OSMultiModeHamiltonian",
+  "fingerprints": {
+    "decl_sig_sha256": "a673dc8c72674640cdb9b2997de0635004eaa08e87dba90b6260181e1cc1e7fc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "From K different decay rates the reconstruction gives K energies, equal to these rates.",
+    "formal_envelope": "K decay rates m_k in Euclidean (imaginary) time, all different and at least 0, each with a weight w_k above 0.",
+    "proof_engine": "Maps the reconstructed space onto K numbers and reads off the flow in time."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ReflPos.MultiMode.degenerate_two_mode_collapses"
+    ],
+    "audit_notes": "Standard axioms only. The gap is sharp in the example with two levels."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31, 83 (1973)",
+        "role": "Gets a quantum theory from correlations in imaginary time"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "the method, for a toy model",
+        "role": "The model with K modes is our own"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A model with finitely many energies, not a field theory.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No reconstruction theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Toy model with finitely many energies.",
+      "where_idealization_breaks": [
+        "No field, no space and no interaction.",
+        "Yang-Mills theory isn’t touched."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Correlations that die off in imaginary time tell which energies a system has: each rate is an energy. The file does this for finitely many rates and gets the system back.",
+    "paper_vs_kernel_trap": "`multiMode_spectral_mass_gap` finds the gap that was put in with the rates. It is a test of the method, not evidence for a mass gap in nature.",
+    "key_equation_ascii": "sum_k w_k exp(-m_k t)  =>  H e_k = m_k e_k",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Rates all different",
+      "formal_binder": "(hinj : Function.Injective m)",
+      "what_breaks_if_dropped": "Two equal rates give one level, not two.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ReflPos.MultiMode.degenerate_two_mode_collapses",
+      "witness_module": "PhysProof.Analysis.FunctionalIntegral.OSMultiModeHamiltonian"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ReflPos.MultiMode.multiMode_hamiltonian_eigenvec",
+    "informal_claim": "For different rates m_k at least 0 with positive weights, the reconstructed Hamiltonian has an eigenvector with eigenvalue m_k for every k.",
+    "key_tactic_idioms": [
+      "simp",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "A gap that is an input isn’t a discovery.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Let the number of modes grow without bound."
+}

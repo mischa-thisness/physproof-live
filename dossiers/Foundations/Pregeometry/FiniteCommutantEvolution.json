@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FiniteCommutantEvolution",
+  "fingerprints": {
+    "decl_sig_sha256": "8f3effb09a38fd29a3b2edbe891315c7e7e35d66d562e3325fb61ab5ee870035",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A matrix that commutes with a whole set stays fixed in time if the Hamiltonian is in this set.",
+    "formal_envelope": "Finite complex matrices. A is any set of matrices, H is in A, and O commutes with every matrix in the set.",
+    "proof_engine": "O commutes with H, so it passes through the exponential of H."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Foundations.Pregeometry.FiniteCommutantEvolution.dropped_commutant_breaks_invariance",
+      "PhysProof.Foundations.Pregeometry.FiniteCommutantEvolution.degenerate_ground_space_not_scalar"
+    ],
+    "audit_notes": "Standard axioms only. An elementary fact with two controls."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "this library",
+        "role": "Elementary statement with examples"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "this library",
+        "role": "Written for this library"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "No published theorem is claimed. The two hypotheses are the whole content.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and exponentials.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite matrices only.",
+      "where_idealization_breaks": [
+        "No gravity: that a real Hamiltonian lies in the algebra of a boundary is assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In some models of gravity the energy can be read off at the boundary. If so, whatever commutes with everything at the boundary can’t change in time. The file shows this step for matrices.",
+    "paper_vs_kernel_trap": "`commutant_heisenberg_invariant` assumes that H is in A. That is the physical claim, and it isn’t proved here.",
+    "key_equation_ascii": "H in A, [O, A] = 0  =>  exp(iHt) O exp(-iHt) = O",
+    "glossary_anchors": [
+      "mathlib4",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "O commutes with all of A",
+      "formal_binder": "(hO : O ∈ commutant A_bdy)",
+      "what_breaks_if_dropped": "A matrix outside the commutant changes in time in the example with 4 × 4 matrices.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.Pregeometry.FiniteCommutantEvolution.dropped_commutant_breaks_invariance",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FiniteCommutantEvolution"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.Pregeometry.FiniteCommutantEvolution.commutant_heisenberg_invariant",
+    "informal_claim": "If H lies in a set of matrices and O commutes with the whole set, then O stays the same under the time evolution by H.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "If the proof is two lines, say so, and show what each hypothesis does.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Look for a model in which H in A is a result."
+}

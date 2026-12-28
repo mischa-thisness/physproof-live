@@ -1,8 +1,8 @@
 {
  "date": "2026-12-28",
- "stamp": "Lean statements read at PhysProof 17292d60, 28 December 2026",
+ "stamp": "Lean statements read at PhysProof d1f660fe, 28 December 2026",
  "commits": {
-  "main": "17292d60"
+  "main": "d1f660fe"
  },
  "links": [
   {
@@ -63,24 +63,41 @@
    "a": "Quantum states",
    "b": "Probabilities",
    "claim": "p(i) = |⟨i|ψ⟩|²",
-   "status": "assumed",
-   "scope": "",
+   "status": "special",
+   "scope": "finite systems, if chances add up and depend only on the outcome itself",
    "theorems": [
     {
-     "name": "born_rule_equal_coefficients",
-     "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-     "line": 507,
+     "name": "busch_born_rule",
+     "file": "PhysProof/Foundations/ItFromBit/BuschTheorem.lean",
+     "line": 540,
      "where": "main",
-     "says": "equal amplitudes have equal probability, from a symmetry assumption",
-     "mainLine": 507
+     "says": "for effects, matrices between 0 and 1: exactly one density matrix gives all chances, as tr(ρE)",
+     "mainLine": 540
+    },
+    {
+     "name": "gleason_born_rule",
+     "file": "PhysProof/Foundations/ItFromBit/GleasonTheorem.lean",
+     "line": 3771,
+     "where": "main",
+     "says": "the same for projections, from three levels on",
+     "mainLine": 3771
+    },
+    {
+     "name": "gleason_fails_dim_two",
+     "file": "PhysProof/Foundations/ItFromBit/GleasonTheorem.lean",
+     "line": 4080,
+     "where": "main",
+     "says": "with two levels there are chances that no density matrix gives",
+     "mainLine": 4080
     }
    ],
    "assumes": [
-    "bornProbability is a definition",
-    "FineGrainingAxiom already contains p(i) = c·|aᵢ|²",
-    "the bound on algorithmic probability has the Born probabilities among its hypotheses (h_born)"
+    "Every outcome of a measurement stands for a matrix between 0 and 1 (an effect), or for a projection",
+    "The chance of an outcome depends on this matrix alone, not on the other outcomes of the measurement",
+    "Chances add up",
+    "Finitely many levels; for projections at least three"
    ],
-   "gap": "One theorem is named as a derivation of the Born rule, another compares the rule with algorithmic probability. Both carry it, up to normalisation, in their hypotheses. Gleason’s theorem is not here. Proved here: if states are density matrices and chances respect mixing, every chance has the form tr(Aρ) with 0 ≤ A ≤ 1. What stays assumed is that chances respect mixing, and which A belongs to which measurement.",
+   "gap": "That nature keeps to these rules; they are assumed. Systems with infinitely many levels. Which matrix belongs to which measurement stays an input. Two older theorems here are named after the Born rule, but carry it in their hypotheses, up to normalisation.",
    "near": [
     {
      "name": "ItFromBit.quantum_questions_are_effects",
@@ -91,11 +108,19 @@
      "mainLine": 225
     },
     {
+     "name": "born_rule_equal_coefficients",
+     "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+     "line": 507,
+     "where": "main",
+     "says": "equal amplitudes have equal probability, from a symmetry assumption",
+     "mainLine": 507
+    },
+    {
      "name": "born_rule_from_envariance",
      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
      "line": 537,
      "where": "main",
-     "says": "",
+     "says": "FineGrainingAxiom, its hypothesis, already contains p(i) = c·|aᵢ|²",
      "mainLine": 537
     },
     {
@@ -103,7 +128,7 @@
      "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
      "line": 59,
      "where": "main",
-     "says": "",
+     "says": "has the Born probabilities among its hypotheses (h_born)",
      "mainLine": 59
     }
    ],
@@ -116,7 +141,7 @@
    "tested": [
     "H2"
    ],
-   "plain": "The Born rule turns a quantum state into chances. Here it is put in by hand. One theorem sounds as if it derives the rule, but the rule is already hidden in what it assumes."
+   "plain": "The Born rule turns a quantum state into chances. For systems with finitely many levels it follows from two simpler rules: chances add up, and a chance depends only on the outcome itself. That nature keeps to these two rules is still put in by hand."
   },
   {
    "id": "L03",
@@ -345,7 +370,7 @@
    "scope": "states of finite energy",
    "theorems": [],
    "assumes": [],
-   "gap": "In field theory the entropy of a region is infinite; differences and Araki’s relative entropy make sense. Not here: the library has entropy for matrices and local algebras for the field, and nothing between them.",
+   "gap": "In field theory the entropy of a region is infinite; differences and Araki’s relative entropy make sense. The library has Araki’s relative entropy for faithful states, and the algebra of a wedge for the free field. Not here: this entropy worked out for a region of the field, and a proof that it is finite there.",
    "near": [
     {
      "name": "CyclicSeparatingData.toStandardModularData",
@@ -366,7 +391,7 @@
     "cew"
    ],
    "tested": [],
-   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many. The two notions do not plug into each other, and nobody has built the adapter in this library."
+   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many. The library now has an entropy that compares two states and covers both kinds, as long as neither state gives any outcome the chance 0. It has not been worked out for a patch of space yet."
   },
   {
    "id": "L09",
@@ -374,17 +399,35 @@
    "a": "Entropy of a region",
    "b": "Horizon temperature",
    "claim": "T = ħκ/2π  (vacuum on a wedge is KMS for the boost)",
-   "status": "literature",
-   "scope": "flat spacetime, half-space",
-   "theorems": [],
+   "status": "special",
+   "scope": "free scalar field with mass above 0, half-space (wedge) of flat 4D spacetime",
+   "theorems": [
+    {
+     "name": "rindler_unruh_kms_temperature",
+     "file": "PhysProof/Physics/QFT/FreeField/BisognanoWichmannFreeScalar.lean",
+     "line": 3579,
+     "where": "main",
+     "says": "along the accelerated motion the vacuum meets the condition for heat (KMS) at T = ħκ/2π",
+     "mainLine": 3579
+    },
+    {
+     "name": "bisognano_wichmann_modular_flow",
+     "file": "PhysProof/Physics/QFT/FreeField/BisognanoWichmannFreeScalar.lean",
+     "line": 3519,
+     "where": "main",
+     "says": "the modular flow of the wedge is the boost",
+     "mainLine": 3519
+    }
+   ],
    "assumes": [
+    "One free scalar field with mass above 0, in its vacuum, in flat spacetime",
     "Local thermal equilibrium at every point of a curved spacetime is an extra assumption, not covered by the theorem"
    ],
-   "gap": "Not here. Modular flow (CanonicalTomita) and boosts (free field) both exist in the library; no theorem says that they agree.",
+   "gap": "Fields without mass or with interactions, curved spacetime and black holes. That a thermometer carried along would show this temperature: there is no detector here. The proof uses the algebra of the wedge; no entropy of the region is worked out.",
    "near": [],
    "exp": {
     "kind": "none",
-    "text": "The Unruh effect has not been observed directly. Laboratory simulations test the mathematics, not gravity or the vacuum.",
+    "text": "No direct observation of the Unruh effect is generally accepted. Laboratory simulations test the mathematics, not gravity or the vacuum.",
     "src": [
      "unruhsim"
     ]
@@ -394,7 +437,7 @@
     "cew"
    ],
    "tested": [],
-   "plain": "Someone who accelerates through empty space should feel warmth. In flat space this is a theorem. Nobody has measured it directly, because the acceleration needed is enormous."
+   "plain": "Someone who accelerates through empty space should feel warmth. For a simple field with mass, in flat space only, the computer has checked the mathematics: along the accelerated path, empty space meets the condition for heat at exactly this temperature. The acceleration needed is enormous, and no direct observation is generally accepted."
   },
   {
    "id": "L10",
@@ -475,7 +518,7 @@
    "assumes": [
     "T := κ/2π and S := A/4 by definition"
    ],
-   "gap": "A consistency check of the two definitions on one family of metrics. That Schwarzschild solves Einstein’s equation is not proved here.",
+   "gap": "A consistency check of the two definitions on one family of metrics. That Schwarzschild solves Einstein’s equation in the empty space outside is proved in L17.",
    "near": [],
    "exp": {
     "kind": "indirect",
@@ -798,20 +841,31 @@
    "a": "Einstein’s equation",
    "b": "Measured gravity",
    "claim": "Ric − ½Rg + Λg = 8πG T  ⟹  β = γ = 1, orbits, waves",
-   "status": "literature",
-   "scope": "here: β = γ = 1 for the Schwarzschild metric, put in by hand",
+   "status": "special",
+   "scope": "empty space outside one round mass, Λ = 0",
    "theorems": [
+    {
+     "name": "schwarzschild_solves_vacuum_einstein",
+     "file": "PhysProof/Physics/Gravity/SchwarzschildVacuum.lean",
+     "line": 927,
+     "where": "main",
+     "says": "the Schwarzschild metric solves the equation for empty space, outside r_s",
+     "mainLine": 927
+    },
     {
      "name": "ppn_coefficients_unique",
      "file": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
      "line": 320,
      "where": "main",
-     "says": "",
+     "says": "β = γ = 1 for the Schwarzschild metric",
      "mainLine": 320
     }
    ],
-   "assumes": [],
-   "gap": "No theorem here says that Schwarzschild solves the equation, so the measured numbers test the metric, not our derivation.",
+   "assumes": [
+    "Empty space outside the mass, and no cosmological constant",
+    "The metric is written down and then checked; it is not derived from the equation"
+   ],
+   "gap": "That every round mass has this metric outside (Birkhoff). Light paths, orbits and gravitational waves are not derived from the metric here, so the measured numbers test the metric, not our derivation.",
    "near": [],
    "exp": {
     "kind": "tested",
@@ -825,7 +879,7 @@
     "love"
    ],
    "tested": [],
-   "plain": "Einstein’s equation has passed every test so far. That supports the end of the chain. It says little about the chain, because other routes lead to the same equation."
+   "plain": "Einstein’s equation has passed every test so far. The computer has checked that the known formula for space and time outside a round mass solves the equation in empty space. How light and planets move there, and gravitational waves, are not covered. The tests support the end of the chain. They say little about the chain, because other routes lead to the same equation."
   },
   {
    "id": "L18",
@@ -1629,8 +1683,8 @@
     "L08"
    ],
    "title": "Matrices and regions",
-   "text": "Sᵥₙ and qRelativeEnt take finite matrices. A region of a field has no density matrix; its entropy is infinite.",
-   "fix": "Araki’s relative entropy for von Neumann algebras, with qRelativeEnt as the matrix case."
+   "text": "Sᵥₙ and qRelativeEnt take finite matrices. A region of a field has no density matrix; its entropy is infinite. Araki’s relative entropy covers both kinds of algebra, for faithful states, and for invertible density matrices it equals qRelativeEnt.",
+   "fix": "Work it out for a region of the free field, and prove that it is finite there."
   },
   {
    "id": "J03",
@@ -1639,8 +1693,8 @@
     "L09"
    ],
    "title": "Two flows that never meet",
-   "text": "CanonicalTomita has the modular flow of an abstract vector. The free field has boosts. No theorem says that the vacuum is cyclic and separating for a wedge, or that its modular flow is the boost.",
-   "fix": "Bisognano–Wichmann for the free field."
+   "text": "CanonicalTomita builds a modular flow for any cyclic and separating vector. For a wedge of flat spacetime and the free scalar field with mass above 0, the boosts are proved to be a modular flow of the vacuum (BisognanoWichmannFreeScalar). That there is only one such flow is a textbook fact; no theorem here says it.",
+   "fix": "Prove that an algebra and a vector have only one modular flow. Other fields stay open."
   },
   {
    "id": "J04",
@@ -1706,9 +1760,9 @@
  ],
  "plain": [
   "Can gravity be derived from information? The page draws the two known roads and marks every step for what it is. Press SEND SIGNAL: the light runs as far as the steps you accept will carry it.",
-  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. The steps that join the two, and join both to nature, are not among them.",
+  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Three more are proved for a special case only: the rule for chances in finite systems (L02), the warmth of one simple field in flat space (L09), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the eight.",
   "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, was done by others on paper and is not in this library.",
-  "Accept published papers and four assumptions as well, and the upper road does reach Einstein’s equation. The four assumptions are the price: the rule that turns quantum states into chances; a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the third.",
+  "Accept published papers, the special cases and three assumptions as well, and the upper road does reach Einstein’s equation. The three assumptions are the price: a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example the rule for chances also for fields. And that chances add up and depend only on the outcome is assumed, not explained.",
   "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture. Its first step is proved only under a strong extra condition.",
   "Neither road yet gives a confirmed number that differs from the physics we already have."
  ],

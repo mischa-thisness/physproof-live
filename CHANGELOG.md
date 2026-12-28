@@ -10,6 +10,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Drag in the Diagram of `#lab/posets` (`public/lab_posets.js`):** on a busy computer the browser can take the pointer capture from the diagram while the button is still down. The page then dropped the drag, and no relation was added. The window now follows the drag until the button is released, and the diagram takes the capture back.
 
+## [0.19.121] - 2026-12-28
+### Added
+- **Pages of the New Lean Files (`dossiers/`, `plain/`):** twelve module pages with plain texts: the rule for quantum chances (Busch, Gleason), Schwarzschild's metric, the condition for heat along an accelerated path with two files of tools, trees under a rule about sizes, relative entropy, 9j symbols, a Hamiltonian from decay rates, and two small files about matrices.
+- **Journal Entry (`chronicle/milestones.json`):** one for all five headlines, what they show and what they leave out.
+
+### Changed
+- **Map, Links L02, L09 and L17 (`public/data/lab-chain.json`):** the rule for chances, the temperature of a horizon and measured gravity are special cases now, each with its limits beside it. 5 of 14 links are proved in full, as before. The road to Einstein's equation needs three assumptions instead of four, and two of the special cases.
+- **Map, Texts Beside Them:** L08, L11 and one of the joints said that something was missing which is now in the library. Another joint says what is still missing between modular flows and boosts: a proof that there is only one such flow. The summary says what accepting a special case means, and legends and rollovers name special cases.
+- **Page Data (`public/data/`):** from the full build with the new proofs.
+
+### Fixed
+- **Drawing of the Map on the Lab Card (`public/lab_figs.js`):** the side road has two missing links and two special cases, not three and one.
+
 ## [0.19.120] - 2026-12-28
 
 ### Changed

@@ -97,7 +97,7 @@ function seeded(seed) {
 }
 
 // --- numbers behind the drawings; tests/lab_cards.test.mjs compares them with the published data ---
-export const ROAD = Object.freeze(['literature', 'assumed', 'proved', 'proved', 'assumed', 'literature', 'literature', 'assumed', 'proved', 'proved', 'assumed', 'proved', 'literature', 'missing']);
+export const ROAD = Object.freeze(['literature', 'special', 'proved', 'proved', 'assumed', 'literature', 'special', 'assumed', 'proved', 'proved', 'assumed', 'proved', 'special', 'missing']);
 export const BRANCH = Object.freeze(['special', 'missing', 'conjecture', 'proved', 'special', 'missing']);
 export const KERR_FITS = Object.freeze([[0.8029, 1.5961], [0.7704, 1.6375], [0.6086, 1.7934], [0.6225, 1.7826], [0.5651, 1.825], [0.7242, 1.6895], [0.6699, 1.7424], [0.6078, 1.794]]);
 export const NOISE_CURVE = Object.freeze([[0.004, -17.27], [0.005, -12.73], [0.006, -10.76], [0.007, -9.68], [0.008, -9.4], [0.009, -9.31], [0.01, -9.96], [0.011, -9.8], [0.012, -10.34], [0.013, -10.24], [0.014, -11.2], [0.016, -11.18]]);
@@ -179,8 +179,8 @@ const FIGS = {
       p.text(W * 0.3, H * 0.97, 'discrete causal order', C.dim);
     },
     parts: [
-      [0, 0.16, 1, 0.5, 'Main road, 14 links', 'Solid green: proved in Lean. Blue: literature. Dotted amber: assumed. Broken red: missing. Order L01, L02, L03, L06 … L18 as on the page.', 'Each piece of the line is one step of the argument from information to gravity. Only the thick green pieces have been checked by the computer; the broken red piece is a hole.'],
-      [0.28, 0.68, 0.68, 0.32, 'Side road through causal order', 'Six links from a discrete partial order towards the same equation: three missing, one conjecture, one proved, one special case.', 'A second route that starts from bare cause and effect. Half of it does not exist yet.'],
+      [0, 0.16, 1, 0.5, 'Main road, 14 links', 'Thick green: proved in Lean. Thin green: proved for a special case. Blue: literature. Dotted amber: assumed. Broken red: missing. Order L01, L02, L03, L06 … L18 as on the page.', 'Each piece of the line is one step of the argument from information to gravity. The thick green pieces are proved in full, the thin green ones for a special case only; the broken red piece is a hole.'],
+      [0.28, 0.68, 0.68, 0.32, 'Side road through causal order', 'Six links from a discrete partial order towards the same equation: two missing, one conjecture, one proved, two special cases.', 'A second route that starts from bare cause and effect. Half of it is not proved yet.'],
     ],
   },
 

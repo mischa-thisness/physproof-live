@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-28T17:04:15Z",
+  "generated_at_utc": "2026-12-28T18:46:37Z",
   "sources": {
-    "references_bib_sha256": "6c9c793e71e40be42b134a7fe8dacd681240401386bfad9798d1a3a5288d1808",
-    "tag_registry_sha256": "c5958a45d9bb6cf6b699035477889c652909cb65231567fb966d4da4ef0b16a0",
+    "references_bib_sha256": "144b026e977434548be9675d8175ca6add5353143e4395a50b5610b375cae953",
+    "tag_registry_sha256": "9bd41011a052e5b1b797004bfe9aaa41f84e7dd9510bebc2779dd04eab0b57df",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 495,
-    "total_canonical_entries": 713
+    "references_bib_count": 501,
+    "total_canonical_entries": 721
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -28,6 +28,7 @@
     "AmbjornLoll1998": "doi:10.1016/s0550-3213(98)00692-0",
     "Anshu2023NLTS": "doi:10.1145/3564246.3585114",
     "AnshuAradGosset2022": "doi:10.1007/s00220-022-04381-2",
+    "Araki1975": "doi:10.2977/prims/1195191148",
     "Arnold1989": "doi:10.1007/978-1-4757-2063-1",
     "ArtsteinAvidanKarasevOstrover2014": "doi:10.1215/00127094-2794999",
     "Aspect1982": "doi:10.1103/physrevlett.49.91",
@@ -91,6 +92,7 @@
     "BuckDowkerJubbSurya2015": "doi:10.1088/0264-9381/32/20/205004",
     "Burns2024PRyMordial": "doi:10.1140/epjc/s10052-024-12442-0",
     "Bursuc2025": "arxiv:2509.22908",
+    "Busch2003": "doi:10.1103/physrevlett.91.120403",
     "ButtazzoDePascaleGoriGiorgi2012": "doi:10.1103/physreva.85.062502",
     "CHSH1969": "doi:10.1103/physrevlett.23.880",
     "CODATA2018": "doi:10.1103/revmodphys.93.025010",
@@ -123,6 +125,7 @@
     "Connes1999": "doi:10.1007/s000290050042",
     "Conway1990": "doi:10.1007/978-1-4757-4383-8",
     "Cook1971": "doi:10.1145/800157.805047",
+    "Cooperman2014": "doi:10.1103/physrevd.90.124053",
     "CorreiaFaisal2026": "arxiv:2612.27195",
     "CoverThomas2006": "doi:10.1002/047174882x",
     "Creutz1983": "doi:10.1017/9781009290395",
@@ -194,6 +197,7 @@
     "Givens1954": "manual:Givens1954",
     "Glaser2013CausalSetAction": "doi:10.1103/physrevd.88.124026",
     "GlasseyStrauss1986": "doi:10.1007/bf00250732",
+    "Gleason1957": "doi:10.1512/iumj.1957.6.56050",
     "GlimmJaffe1987": "doi:10.1007/978-1-4612-4728-9",
     "Godel1931": "doi:10.1007/bf01700692",
     "Gogioso2023": "doi:10.4204/eptcs.397.9",
@@ -404,6 +408,7 @@
     "Schmidhuber2009": "arxiv:0812.4360",
     "Schmudgen2012": "doi:10.1007/978-94-007-4753-1",
     "Schrodinger1935": "doi:10.1017/s0305004100013554",
+    "Schwarzschild1916": "arxiv:physics/9905030",
     "Schwindt1999": "doi:10.1103/physreva.60.4285",
     "SciLean2024": "manual:SciLean2024",
     "Shalm2015": "doi:10.1103/physrevlett.115.250402",
@@ -453,6 +458,7 @@
     "TselentisBaumeler2023": "doi:10.1103/prxquantum.4.040307",
     "Tsirelson1980": "doi:10.1007/bf00417500",
     "Turing1936": "doi:10.1112/plms/s2-42.1.230",
+    "Unruh1976": "doi:10.1103/physrevd.14.870",
     "VanVu2021WassersteinLandauer": "doi:10.1103/physrevlett.126.010601",
     "VaradarajanRideout2006": "doi:10.1103/physrevd.73.104021",
     "Varshalovich1988": "doi:10.1142/0270",
@@ -1228,6 +1234,33 @@
           "Alessandro Bisio",
           "Giacomo Mauro D'Ariano",
           "Paolo Perinotti"
+        ],
+        "year": 2014,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1410.0632": {
+      "canonical_key": "arxiv:1410.0632",
+      "kind": "arxiv",
+      "identifier": "1410.0632",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Cooperman2014"
+      ],
+      "files": [],
+      "source_sha256": "8e7425c35a85be02f43bde7f2fb9ad942e3cd274898a72f63f9a28d90560028c",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-28T17:15:12Z",
+      "resolved": {
+        "title": "Scale-dependent homogeneity measures for causal dynamical triangulations",
+        "authors": [
+          "Joshua H. Cooperman"
         ],
         "year": 2014,
         "container": "arXiv"
@@ -3989,6 +4022,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:physics/9905030": {
+      "canonical_key": "arxiv:physics/9905030",
+      "kind": "arxiv",
+      "identifier": "physics/9905030",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Schwarzschild1916"
+      ],
+      "files": [],
+      "source_sha256": "f1d8dec5bc304f7b384a000f917d5cc4811b251baa8b998f12799602f3ca7924",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-28T18:31:00Z",
+      "resolved": {
+        "title": "On the gravitational field of a mass point according to Einstein's theory",
+        "authors": [
+          "K. Schwarzschild"
+        ],
+        "year": 1999,
+        "container": "arXiv"
+      },
+      "semantic_match": false,
+      "notes": "year_delta(1916 vs 1999)"
+    },
     "arxiv:quant-ph/0101012": {
       "canonical_key": "arxiv:quant-ph/0101012",
       "kind": "arxiv",
@@ -4180,6 +4241,33 @@
       },
       "semantic_match": true,
       "notes": ""
+    },
+    "arxiv:quant-ph/9909073": {
+      "canonical_key": "arxiv:quant-ph/9909073",
+      "kind": "arxiv",
+      "identifier": "quant-ph/9909073",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Busch2003"
+      ],
+      "files": [],
+      "source_sha256": "75bffbb16bc76d83c77518f0f07abffffff03b77ac99f209ed08a8d170fe445e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-28T18:31:00Z",
+      "resolved": {
+        "title": "Quantum states and generalized observables: a simple proof of Gleason's theorem",
+        "authors": [
+          "P. Busch"
+        ],
+        "year": 1999,
+        "container": "arXiv"
+      },
+      "semantic_match": false,
+      "notes": "year_delta(2003 vs 1999)"
     },
     "doi:10.0000/physproof.empirical-discharge.demo": {
       "canonical_key": "doi:10.0000/physproof.empirical-discharge.demo",
@@ -9751,6 +9839,7 @@
       "kind": "doi",
       "identifier": "10.1063/1.522605",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -12908,6 +12997,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevd.14.870": {
+      "canonical_key": "doi:10.1103/physrevd.14.870",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.14.870",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Unruh1976"
+      ],
+      "files": [],
+      "source_sha256": "b125955b0078ae1b82c3e984bd960c6608d77e48f2c4bb710abd3d7f27d8e4fd",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T18:31:00Z",
+      "resolved": {
+        "title": "Notes on black-hole evaporation",
+        "authors": [
+          "Unruh, W. G."
+        ],
+        "year": 1976,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevd.15.2738": {
       "canonical_key": "doi:10.1103/physrevd.15.2738",
       "kind": "doi",
@@ -13429,6 +13546,34 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1103/physrevd.90.124053": {
+      "canonical_key": "doi:10.1103/physrevd.90.124053",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.90.124053",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Cooperman2014"
+      ],
+      "files": [],
+      "source_sha256": "6e8db3e3b8bcaae850839e2759b038405f00f6bc85d93103591ade97b28a9e74",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T17:15:12Z",
+      "resolved": {
+        "title": "Scale-dependent homogeneity measures for causal dynamical triangulations",
+        "authors": [
+          "Cooperman, Joshua H."
+        ],
+        "year": 2014,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1103/physrevd.91.033006": {
       "canonical_key": "doi:10.1103/physrevd.91.033006",
@@ -16014,6 +16159,34 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1103/physrevlett.91.120403": {
+      "canonical_key": "doi:10.1103/physrevlett.91.120403",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.91.120403",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Busch2003"
+      ],
+      "files": [],
+      "source_sha256": "f2228032f2b8db43ee33d2fb28f61216ba4a0e8bc1a4a34a36593d32586dde51",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T18:31:00Z",
+      "resolved": {
+        "title": "Quantum States and Generalized Observables: A Simple Proof of Gleason’s Theorem",
+        "authors": [
+          "Busch, P."
+        ],
+        "year": 2003,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.94.081801": {
       "canonical_key": "doi:10.1103/physrevlett.94.081801",
       "kind": "doi",
@@ -18442,6 +18615,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1512/iumj.1957.6.56050": {
+      "canonical_key": "doi:10.1512/iumj.1957.6.56050",
+      "kind": "doi",
+      "identifier": "10.1512/iumj.1957.6.56050",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Gleason1957"
+      ],
+      "files": [],
+      "source_sha256": "f7899fb8f72ee5b0f54eec0aaf7ba30a036a3ed560d789db83002f1f1db66722",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T18:31:00Z",
+      "resolved": {
+        "title": "Measures on the Closed Subspaces of a Hilbert Space",
+        "authors": [
+          "Gleason, Andrew"
+        ],
+        "year": 1957,
+        "container": "Indiana University Mathematics Journal"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1515/9781400884186": {
       "canonical_key": "doi:10.1515/9781400884186",
       "kind": "doi",
@@ -18945,6 +19146,34 @@
         ],
         "year": 2020,
         "container": "Princeton University Press"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.2977/prims/1195191148": {
+      "canonical_key": "doi:10.2977/prims/1195191148",
+      "kind": "doi",
+      "identifier": "10.2977/prims/1195191148",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Araki1975"
+      ],
+      "files": [],
+      "source_sha256": "29379a955561340e531cf2dc139a596766fa8a599c22a0af0bb7031ef19d1ed7",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-28T18:31:00Z",
+      "resolved": {
+        "title": "Relative Entropy of States of von Neumann Algebras",
+        "authors": [
+          "Araki, Huzihiro"
+        ],
+        "year": 1975,
+        "container": "Publications of the Research Institute for Mathematical Sciences"
       },
       "semantic_match": true,
       "notes": ""

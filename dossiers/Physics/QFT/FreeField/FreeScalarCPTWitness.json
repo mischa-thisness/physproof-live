@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect the Fock CPT witness to Bisognano-Wichmann modular conjugation."
+  "open_next_step": "Build the CPT operator of a free field with spin."
 }

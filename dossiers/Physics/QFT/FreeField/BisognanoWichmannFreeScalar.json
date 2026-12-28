@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.BisognanoWichmannFreeScalar",
+  "fingerprints": {
+    "decl_sig_sha256": "6506bd88c8fa1352d6b1cd558cb38e2523229d53dbc673438520c17c4ed82871",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Seen from a wedge of flat spacetime, the vacuum of a free scalar field with mass is thermal for boosts, at ħκ/2π.",
+    "formal_envelope": "Free scalar field with mass m > 0 in flat 4D spacetime, in its vacuum. The wedge is the set of points with |t| < x. κ is the acceleration in units with c = 1, and temperature is in units with Boltzmann’s constant 1.",
+    "proof_engine": "One-particle functions from the wedge extend to complex boosts, up to half a turn. A theorem of Longo and Borchers type then shows that boosts and a reflection are the modular data of the wedge, and the condition for heat follows."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.BisognanoWichmannFreeScalar.wedge_vacuum_not_tracial_neg_control",
+      "PhysProof.Physics.QFT.FreeField.BisognanoWichmannFreeScalar.wedge_kms_nonconstant_witness"
+    ],
+    "audit_notes": "Standard axioms only. Beyond the temperature the file proves that the modular flow is the boost by -2πt, that the modular conjugation is CPT times a half turn, and Haag duality: what commutes with the wedge is the opposite wedge."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Unruh1976"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "J. Math. Phys. 16, 985 (1975)",
+        "role": "Modular data of a wedge are boosts and a reflection"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Unruh1976",
+        "ref": "Phys. Rev. D 14, 870 (1976)",
+        "role": "Reads the same fact as a temperature for an accelerated observer"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bisognano and Wichmann treat a scalar field under general axioms, also with interactions. Here it is one free field with mass above 0.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Hilbert spaces and unbounded operators, no modular theory of a field.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field in flat spacetime. The temperature is a property of correlations, not a measured value. No direct observation of the effect is generally accepted.",
+      "where_idealization_breaks": [
+        "Fields without mass or with interactions are not covered.",
+        "Curved spacetime and black holes are not covered.",
+        "There is no model of a thermometer or another detector."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An observer with constant acceleration never sees beyond a horizon. The wedge is the part of spacetime that can both send them signals and get signals from them. Move two measurements in the wedge along the accelerated path and compare them in the vacuum. The result behaves as in a warm bath: going on by the imaginary time 2π/κ swaps the order of the two measurements. That is the exact condition for heat (KMS), and the temperature is ħκ/2π.",
+    "paper_vs_kernel_trap": "`rindler_unruh_kms_temperature` says that vacuum correlations meet the KMS condition for boosts. It doesn’t say that a thermometer shows this temperature: there is no detector in the file. The step from here to every tiny horizon in curved spacetime, which derivations of gravity need, is an extra assumption.",
+    "key_equation_ascii": "T = hbar kappa / (2 pi),  <a b(tau + i 2 pi/kappa)> = <b(tau) a>",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki",
+      "cpt-theorem"
+    ],
+    "try_it": "For the acceleration of free fall on Earth, 9.81 m/s², T = ħκ/(2πck_B) is about 4·10⁻²⁰ kelvin. That is far too cold to notice."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Mass above 0",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "The one-particle space here is built for m > 0. The case without mass is not covered.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Only measurements in the wedge",
+      "formal_binder": "(ha : a ∈ wedgeVN m hm)",
+      "what_breaks_if_dropped": "The theorem is about the algebra of the wedge. The state is not the same in both orders: with m = 1 some a and b in the wedge have different values for ab and ba.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.FreeField.BisognanoWichmannFreeScalar.wedge_vacuum_not_tracial_neg_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.BisognanoWichmannFreeScalar"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.05,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.BisognanoWichmannFreeScalar.rindler_unruh_kms_temperature",
+    "informal_claim": "For the free scalar field with mass m > 0, vacuum correlations of two operators of the wedge satisfy the KMS condition for boosts with inverse temperature 2π/κ, so that T = ħκ/2π.",
+    "key_tactic_idioms": [
+      "refine",
+      "simp",
+      "continuity"
+    ],
+    "anti_goodhart_lesson": "A thermal condition can hold for a trivial reason. The file shows two operators for which the order matters, so the condition says something.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for a field without mass, and work out the relative entropy of a wedge."
+}

@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeRegions",
+  "fingerprints": {
+    "decl_sig_sha256": "f3a7346b8ed8e54df8b1fcfe6ba341fcc2b5ca6c460eefa50182ac679fb4e1a8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a tree meets the three-region rule and the step is at most half the radius, it is an endless line with short twigs.",
+    "formal_envelope": "A region of radius r is all sites at most r links from a site. The rule asks for homogeneity: the largest region of radius r + s plus twice the largest of radius r - s is below three times the smallest of radius r.",
+    "proof_engine": "Go s links out along three branches of a site. The regions of radius r there fit into one of radius r + s, and any two share only sites within r - s. That contradicts the rule. A second count shows that long branches never end."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ThreeRegions.not_threeRegionRule_of_isTree_of_finite"
+    ],
+    "audit_notes": "Standard axioms only. `regionSize` gives 0 for an infinite region. That can't help a connected network: by `finite_region_of_threeRegionRule` the rule itself makes every region finite. The rule was fixed before a computer test on simulated shapes, which is not part of the library. It failed that test, because it turned away two uneven three-dimensional networks. The theorem doesn't change this result."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cooperman2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cooperman2014",
+        "ref": "Phys. Rev. D 90, 124053 (2014)",
+        "role": "Compares region sizes between places to measure evenness"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Cooperman2014",
+        "ref": "idea only",
+        "role": "The rule and the proof are our own elementary count, possibly known before"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Cooperman measures how much region sizes differ in simulated spacetimes. Here one strict inequality between three radii is assumed, and the network is a tree.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has trees, distances and products of graphs, not this rule.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Fixed links, no matter, no gravity and no time. Mathematics about networks, not a measurement.",
+      "where_idealization_breaks": [
+        "In an endless network with chance in it, some region is always unusually large or small, so a rule about every region can fail there.",
+        "Networks that are neither trees nor a tree times another network are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Stand at a junction and walk s links out along three branches. The regions of radius r around the end points all fit into one region of radius r + s around the junction, and any two of them share only sites within r - s of it. That makes the one region too big for `ThreeRegionRule`. So no such junction exists, and what is left is a line with short twigs. The flat square grid meets the rule too.",
+    "paper_vs_kernel_trap": "`exists_endlessLine_forall_dist_lt_of_threeRegionRule` doesn't explain why space has three dimensions. The line has one dimension and the square grid two, and both pass. It also doesn't say that real space obeys the rule: the rule failed its planned test, because it turned away two uneven three-dimensional networks that it should have accepted.",
+    "key_equation_ascii": "max B(r + s) + 2 max B(r - s) < 3 min B(r), 2s <= r",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ],
+    "try_it": "Take r = 2 and s = 1. On the line the regions have 7, 3 and 5 sites, and 7 + 2 * 3 = 13 is below 15. In the tree with three links at every site they have 22, 4 and 10, and 22 + 2 * 4 = 30 is not below 30."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Step at most half the radius",
+      "formal_binder": "(hs : 2 * s ≤ r)",
+      "what_breaks_if_dropped": "For a step above half the radius and at most the radius, a finite path of r + 1 sites is a tree that meets the rule, and it contains no endless line.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ThreeRegions.path_threeRegionRule",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeRegions"
+    },
+    {
+      "hypothesis_label": "The network is a tree",
+      "formal_binder": "(hG : G.IsTree)",
+      "what_breaks_if_dropped": "The flat square grid meets the rule and is no line with twigs.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ThreeRegions.squareGrid_threeRegionRule",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeRegions"
+    },
+    {
+      "hypothesis_label": "The rule",
+      "formal_binder": "(h : ThreeRegionRule G r s)",
+      "what_breaks_if_dropped": "A finite tree has no endless line at all, and by `not_threeRegionRule_of_isTree_of_finite` it breaks the rule for every step up to half the radius.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ThreeRegions.not_threeRegionRule_of_isTree_of_finite",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeRegions"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ThreeRegions.exists_endlessLine_forall_dist_lt_of_threeRegionRule",
+    "informal_claim": "A tree that meets the three-region rule for some r and s with 2s at most r contains an endless line, and every site is fewer than s links from it.",
+    "key_tactic_idioms": [
+      "omega",
+      "choose",
+      "Set.ncard_le_ncard"
+    ],
+    "anti_goodhart_lesson": "A rule that throws out the wrong shapes explains nothing by itself. Check which other shapes it lets through and which good ones it throws out by mistake.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Ask for the same count at typical places instead of every place, so that uneven spaces aren't turned away. That would be a new rule with a new test."
+}
