@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "In a Wightman theory with finitely many Bose fields that carry the charge, a particle of charge q and mass m exists exactly when a particle of charge -q and mass m exists.",
-    "formal_envelope": "Finitely many Bose fields that satisfy HermitianCyclicFields, and an uncharged vacuum. Each field has a fixed charge that Lorentz transformations respect, and its adjoint has the opposite charge. A particle is a state of exactly this charge and mass.",
+    "formal_envelope": "Finitely many Bose fields that include their adjoints and lead from the vacuum as close to any state as you like (HermitianCyclicFields), and an uncharged vacuum. Each field has a fixed charge that Lorentz transformations respect, and its adjoint has the opposite charge. A particle is a state of exactly this charge and mass.",
     "proof_engine": "The PCT operator turns a state of charge q into one of charge -q and keeps its distribution of energy and momentum."
   },
   "epistemic_audit": {
@@ -27,6 +27,7 @@
     "bib_keys": [
       "Jost1957",
       "StreaterWightman1964",
+      "Fredenhagen1981",
       "Feynman1987"
     ],
     "lineage": {
@@ -40,9 +41,15 @@
         "ref": "Section 4-3",
         "role": "PCT theorem for fields"
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "Fredenhagen1981",
+          "ref": "Commun. Math. Phys. 79, 141 (1981)",
+          "role": "By its abstract, every particle of a massive theory has a unique antiparticle"
+        }
+      ]
     },
-    "hypothesis_delta": "Physicists draw this conclusion from the PCT theorem. Here the charge and the mass shell are explicit, and the charges of the fields are part of the assumptions.",
+    "hypothesis_delta": "Physicists draw this conclusion from the PCT theorem. Here the charge and the mass shell are explicit, and the charges of the fields are part of the assumptions. By its abstract, Fredenhagen's paper doesn't assume that fields create the particles; this theorem does.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not in Mathlib.",
@@ -77,7 +84,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "The PCT operator is a mirror. It turns every state into one with the opposite charge and the same energy and momentum. So the partner of a particle can be neither heavier nor lighter.",
+    "physical_picture": "The PCT operator is a mirror. It turns every state into one with the opposite charge and the same distribution of energy and momentum. So the partner of a particle can be neither heavier nor lighter.",
     "paper_vs_kernel_trap": "The theorem covers Bose fields only, so not the electron. It starts from a Wightman theory and doesn't construct one. It says nothing about equal lifetimes. The mirror state exists for every state of the theory, not only for single particles.",
     "key_equation_ascii": "HasParticle(q, m) <=> HasParticle(-q, m)",
     "glossary_anchors": [

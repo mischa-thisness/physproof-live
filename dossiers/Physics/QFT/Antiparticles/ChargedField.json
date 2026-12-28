@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The books take the charge of this field for granted. Here it is built as a family of rotations that satisfies FieldCharge.",
+    "hypothesis_delta": "The library had this field, but not its charge. Here the charge is built as a family of rotations that satisfies FieldCharge.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not in Mathlib.",

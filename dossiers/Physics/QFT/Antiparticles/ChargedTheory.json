@@ -29,7 +29,8 @@
     "bib_keys": [
       "Feynman1987",
       "Hegerfeldt1998",
-      "BuchholzYngvason1994"
+      "BuchholzYngvason1994",
+      "Fredenhagen1981"
     ],
     "lineage": {
       "origin": {
@@ -47,6 +48,11 @@
           "bib_key": "BuchholzYngvason1994",
           "ref": "Phys. Rev. Lett. 73, 613 (1994)",
           "role": "No local detector is silent in the vacuum; changes wait for light"
+        },
+        {
+          "bib_key": "Fredenhagen1981",
+          "ref": "Commun. Math. Phys. 79, 141 (1981)",
+          "role": "By its abstract, every particle of a massive theory has a unique antiparticle"
         }
       ]
     },
@@ -96,7 +102,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Speed limit",
+      "hypothesis_label": "No signal beats light",
       "formal_binder": "(hN : ¬ T.FasterThanLightSignal)",
       "what_breaks_if_dropped": "A world with a lowest energy and a delivered charge can lack the opposite charge. A signal then beats light in it.",
       "witness_kind": "kernel_theorem",
