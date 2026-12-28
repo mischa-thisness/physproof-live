@@ -21,7 +21,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 
 /** What stands behind the result on a card. The chips above the list are the legend, and they filter it. */
 export const STATUS = Object.freeze({
-  proved: ['PROVED', 'c-pure', 'A Lean theorem states the result, and the kernel has checked its proof. The word after it is the grade in the headline ledger.', 'Checked line by line by a small program that accepts no gaps. “Special case” means that a narrower statement was proved than the name suggests.'],
+  proved: ['PROVED', 'c-pure', 'A Lean theorem states the result, and the kernel has checked its proof. The word after it is the grade in the headline ledger.', 'Checked line by line by a small program that accepts no gaps. “Clauses” means that named parts of the published result are proved, “special case” that a narrower statement is.'],
   data: ['DATA IN KERNEL', 'c-live', 'Published counts or fitted numbers enter Lean, and the kernel checks the statistic. Tallies and fits made outside it are not proved.', 'Real measurements went in, and the arithmetic on them is checked. Whether the measurement itself was right is not.'],
   open: ['OPEN', 'c-sorry', 'Some steps are proved, the result itself is not.', 'Work in progress or a famous unsolved problem. The card says how far it got.'],
   none: ['NO LEAN PROOF', '', 'Computed or tested outside Lean. No theorem covers the result.', 'An experiment, a simulation or a test. It can be right, but nothing here has been proved.'],
@@ -77,7 +77,7 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'Ponzano–Regge asymptotics, Regge symmetries, back-coupling',
     INTERACT: 'set six spins, scan one edge, drop the phase and watch the identity fail',
   }],
-  foam: ['Spin foam boundaries & gluing', 'Z(a,c) = Σ_b Z₁(a,b)·Z₂(b,c)', 'eval(g·h) = eval(h) for all g', 'c-pure', 'proved', 'clauses', {
+  foam: ['Spin foam boundaries & gluing', 'Z(a,c) = Σ_b Z₁(a,b)·Z₂(b,c)', 'eval (g·h) = eval h  for all g', 'c-pure', 'proved', 'clauses', {
     LEAN: 'boundarySpinNetwork_gaugeTransform · 3 standard axioms',
     SCOPE: 'finite labelled 2-complexes with a collared boundary; amplitudes are supplied',
     'NOT COVERED': 'amplitudes derived from the labels, equivalence of foams, any model of quantum gravity',

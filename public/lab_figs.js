@@ -293,8 +293,8 @@ const FIGS = {
       if (s) return;
       const x = W * 0.54;
       p.text(x, H * 0.17, 'spins ½, ½, 1', C.ink);
-      p.text(x, H * 0.36, 'eval(1) = 3', C.ok);
-      p.text(x, H * 0.52, 'eval(g·h) = eval(h)', C.ok);
+      p.text(x, H * 0.36, 'eval 1 = 3', C.ok);
+      p.text(x, H * 0.52, 'eval (g·h) = eval h', C.ok);
       p.text(x, H * 0.78, 'glued at the seam:', C.dim);
       p.text(x, H * 0.93, 'Z = Z₁ · Z₂ (tables)', C.ink);
     },
