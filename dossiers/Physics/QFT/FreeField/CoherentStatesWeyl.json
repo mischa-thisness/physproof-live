@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.CoherentStatesWeyl",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Weyl operators move coherent states of a free field to coherent states.",
+    "formal_envelope": "Any one-particle Hilbert space and its Bose Fock space. The vectors here are exponential vectors, not normalised.",
+    "proof_engine": "Sums the exponential series over the number of particles."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. `lift_segalUnitaryGroup` shows that a reflection that is antiunitary turns the sign of t around."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Fock1932"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fock1932",
+        "ref": "Z. Phys. 75, 622 (1932)",
+        "role": "Space with any number of particles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Section X.7",
+        "role": "Free fields and Weyl operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Textbook facts, stated for exponential vectors of any one-particle space.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has exponentials and tensor powers, no Fock space.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free Bose fields; no interaction.",
+      "where_idealization_breaks": [
+        "Exponential vectors have norm exp(‖w‖²/2), not 1."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A coherent state is the quantum state that comes closest to a classical wave. A Weyl operator adds a classical wave to it. The file shows that the result is again such a state, with a known factor.",
+    "paper_vs_kernel_trap": "In `segalUnitaryGroup_expVec` the state moves by itf, with the factor i. Without it one gets the wrong direction in phase space.",
+    "key_equation_ascii": "<e(u), e(v)> = exp <u, v>",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real parameter",
+      "formal_binder": "(t : ℝ)",
+      "what_breaks_if_dropped": "For a complex parameter the operators aren’t unitary, and the formula isn’t claimed.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.1,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.CoherentStatesWeyl.segalUnitaryGroup_expVec",
+    "informal_claim": "The Weyl operator of f at time t sends the exponential vector of w to a number times the exponential vector of w + itf.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Check the factor i on one example before using a formula from a book.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use these vectors to compare states of a region by relative entropy."
+}

@@ -55,7 +55,7 @@ export const THEMES = Object.freeze([
 /** Title, statement, result, its colour, status, grade, facts. Every number is on the page of the lab; tests/lab_cards.test.mjs compares them with the data files. */
 export const CARDS = Object.freeze({
   chain: ['Information → Einstein equation', 'G + Λg = 8πG T', '5 of 14 links proved', 'c-sorry', 'open', '', {
-    SCOPE: '4 links from the literature · 4 assumed · 1 missing',
+    SCOPE: '3 special cases · 2 links from the literature · 3 assumed · 1 missing',
     'NOT COVERED': 'not a derivation of gravity from information',
     INTERACT: 'choose which statuses count, send a signal along the road, see where it stops',
   }],

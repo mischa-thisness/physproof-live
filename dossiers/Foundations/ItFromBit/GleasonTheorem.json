@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.GleasonTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "From three levels on, chances for projections that add up come from one density matrix.",
+    "formal_envelope": "Systems with finitely many levels, at least three. A `ProjectionMeasure` gives each projection, that is each subspace of the Hilbert space, a chance that is not negative, gives 1 to the whole space, and adds up for projections that are orthogonal to each other.",
+    "proof_engine": "On the unit sphere in three real dimensions, a function whose values add up to the same number on every set of three perpendicular directions is a quadratic form. This is carried over to complex planes, then to every dimension, and read as a trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.gleason_fails_dim_two",
+      "PhysProof.ItFromBit.nonadditive_proj_breaks_gleason"
+    ],
+    "audit_notes": "Standard axioms only. `gleason_bijection` gives both directions. The proof for three real dimensions, `gleason_real3`, takes a route of its own. The function is assumed to be not negative; it is not assumed to be continuous."
+  },
+  "literature": {
+    "bib_keys": [
+      "Gleason1957",
+      "Busch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Gleason1957",
+        "ref": "J. Math. Mech. 6, 885 (1957)",
+        "role": "Proves the theorem, for real and complex Hilbert spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Gleason1957",
+        "ref": "finite-dimensional complex case",
+        "role": "The statement; the steps of the proof are our own"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Gleason also covers infinite dimension with countable sums. Here the dimension is finite and at least 3.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has spheres, projections and traces, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional quantum theory with at least three levels. Mathematics about chances, not a measurement.",
+      "where_idealization_breaks": [
+        "With two levels the statement is false.",
+        "Fields and other systems with infinitely many levels are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A sharp yes-or-no question about a quantum system is a projection. Give every such question a chance, and ask only that the chances of questions that exclude each other add up. With three or more levels each direction belongs to many measurements at once, and this ties all chances together so tightly that only the Born rule is left. With two levels each direction has one partner only, and there is room for other rules.",
+    "paper_vs_kernel_trap": "`gleason_born_rule` assumes that the chance of a projection is the same in every measurement that contains it. That is part of the type `ProjectionMeasure`, not a line in the proof. Theories with hidden variables that give this up are not touched. The hypothesis on the dimension can’t be dropped either.",
+    "key_equation_ascii": "mu(P1 + P2) = mu(P1) + mu(P2) if P1 P2 = 0, d >= 3  =>  mu(P) = tr(rho P)",
+    "glossary_anchors": [
+      "mathlib4",
+      "quantum-darwinism"
+    ],
+    "try_it": "With two levels let z be the height of a direction on the sphere. The rule (1 + z³)/2 gives 1/2 + z³/2 for a direction and 1/2 - z³/2 for the opposite one, so the two add up to 1. The Born rule gives (1 + az + …)/2, a straight line in z, never a cube."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least three levels",
+      "formal_binder": "(hd : 3 ≤ Fintype.card d)",
+      "what_breaks_if_dropped": "With two levels, (1 + z³)/2 on the sphere of directions gives chances that add up, and no density matrix gives them.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.gleason_fails_dim_two",
+      "witness_module": "PhysProof.Foundations.ItFromBit.GleasonTheorem"
+    },
+    {
+      "hypothesis_label": "Chances add up",
+      "formal_binder": "(μ : ProjectionMeasure d)",
+      "what_breaks_if_dropped": "The square of tr(P)/3 on three levels lies between 0 and 1, but no density matrix gives it.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.nonadditive_proj_breaks_gleason",
+      "witness_module": "PhysProof.Foundations.ItFromBit.GleasonTheorem"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.1,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.gleason_born_rule",
+    "informal_claim": "For every way to give chances to projections in finite dimension at least 3 that adds up for orthogonal ones, exactly one density matrix ρ gives all chances as tr(ρP).",
+    "key_tactic_idioms": [
+      "obtain",
+      "nlinarith",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "State the case where the theorem fails and prove that too. For two levels the counterexample shows that the hypothesis does real work.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Carry the proof to infinitely many levels."
+}

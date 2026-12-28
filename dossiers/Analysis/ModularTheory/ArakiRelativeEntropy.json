@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.ArakiRelativeEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Araki’s relative entropy compares two faithful states, and it is 0 exactly if they agree.",
+    "formal_envelope": "Two unit vectors, each cyclic and separating for one von Neumann algebra. The value is a limit of values with a cut-off and may be infinite.",
+    "proof_engine": "Builds the relative modular operator from its graph, then compares u with exp(u) - 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Analysis.ModularTheory.ArakiRelativeEntropy.unnormalized_relative_graph_neg_control"
+    ],
+    "audit_notes": "Standard axioms only. For invertible density matrices it equals `qRelativeEnt`."
+  },
+  "literature": {
+    "bib_keys": [
+      "Araki1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Araki1975",
+        "ref": "Publ. RIMS 11, 809 (1975)",
+        "role": "Defines relative entropy for von Neumann algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Araki1975",
+        "ref": "faithful states only",
+        "role": "Definition with a cut-off"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Araki’s formula with the logarithm is proved here only for bounded spectral support.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No relative modular operator.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Faithful states, given by vectors.",
+      "where_idealization_breaks": [
+        "When the value is finite in general is not proved.",
+        "No region of a field is worked out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A region of a quantum field has no density matrix, and its entropy is infinite. How well two states can be told apart still makes sense. This number says it, and it covers matrices and fields.",
+    "paper_vs_kernel_trap": "That the number isn’t negative is built into its type. The content is `arakiRelativeEntropy_eq_zero_iff`: 0 only if all expectation values agree.",
+    "key_equation_ascii": "S(psi | phi) = -<psi, log(Delta) psi>",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit vectors",
+      "formal_binder": "norm_phi : ‖phi‖ = 1",
+      "what_breaks_if_dropped": "With a longer second vector the same formula can fall below 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Analysis.ModularTheory.ArakiRelativeEntropy.unnormalized_relative_graph_neg_control",
+      "witness_module": "PhysProof.Analysis.ModularTheory.ArakiRelativeEntropy"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.ModularTheory.ArakiRelativeEntropy.arakiRelativeEntropy_eq_zero_iff",
+    "informal_claim": "The relative entropy of two faithful states is 0 exactly if they give all operators of the algebra the same expectation value.",
+    "key_tactic_idioms": [
+      "refine",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "If a type rules out negative values, \"never negative\" is no result.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Work it out for a wedge of the free field."
+}

@@ -38,11 +38,13 @@ test('#lab/chain: each road is one line, and what is put in by hand stays marked
   const { main, causal } = map.road;
   for (let i = 1; i < main.length; i++) assert.equal(link.get(main[i]).a, link.get(main[i - 1]).b, `${main[i - 1]} to ${main[i]}`);
   for (let i = 1; i < causal.length; i++) assert.equal(link.get(causal[i]).a, link.get(causal[i - 1]).b, `${causal[i - 1]} to ${causal[i]}`);
-  // The Born rule, spacetime, the Clausius relation with S = A/4G, and conservation of energy.
-  assert.deepEqual(main.filter((id) => link.get(id).status === 'assumed'), ['L02', 'L07', 'L10', 'L19']);
+  // Spacetime, the Clausius relation with S = A/4G, and conservation of energy. The Born rule, the warm vacuum and measured gravity are special cases.
+  assert.deepEqual(main.filter((id) => link.get(id).status === 'assumed'), ['L07', 'L10', 'L19']);
+  assert.deepEqual(main.filter((id) => link.get(id).status === 'special'), ['L02', 'L09', 'L17']);
+  assert.equal(main.filter((id) => link.get(id).status === 'proved').length, 5);
   assert.equal(link.get('L18').status, 'missing');
   const plain = map.plain.join(' ');
-  for (const said of ['four assumptions', 'It does not show that space itself is made of information.', 'Neither road yet gives a confirmed number']) assert.ok(plain.includes(said), said);
+  for (const said of ['three assumptions', 'It does not show that space itself is made of information.', 'Neither road yet gives a confirmed number']) assert.ok(plain.includes(said), said);
   assert.doesNotMatch(JSON.stringify(map), /breakthrough|\bnovel\b|first in Lean/i);
 });
 
@@ -119,7 +121,7 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
       await cdp.evalJs(`chip('compiled').click()`);
     }
     const all = await cdp.evalJs('verdict()');
-    assert.match(all, /reaches EINSTEIN’S EQUATION on 5 proved \+ .*4 assumed, and stops at L18 \(missing\)/);
+    assert.match(all, /reaches EINSTEIN’S EQUATION on 5 proved \+ .*3 assumed, and stops at L18 \(missing\)/);
     assert.match(all, /ORDER: stops at B6/);
 
     const seen = await cdp.evalJs(`(async () => {

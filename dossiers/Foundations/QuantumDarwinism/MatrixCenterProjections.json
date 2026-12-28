@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.MatrixCenterProjections",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A projection that commutes with every matrix is 0 or 1.",
+    "formal_envelope": "Complex n × n matrices with n at least 1, the observables of a quantum system with n levels.",
+    "proof_engine": "Mathlib knows that the centre consists of multiples of 1. Such a multiple is its own square only for 0 and 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Foundations.QuantumDarwinism.MatrixCenterProjections.noncentral_orthogonal_projections_exist",
+      "PhysProof.Foundations.QuantumDarwinism.MatrixCenterProjections.scalar_three_central_not_idempotent"
+    ],
+    "audit_notes": "Standard axioms only. A short consequence of a Mathlib theorem, with two controls."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181 (2009)",
+        "role": "How classical facts arise from quantum systems; background only"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zurek2009",
+        "ref": "background only",
+        "role": "The statement is standard algebra"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Standard algebra; Zurek’s paper does not state it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the centre of the matrix ring, used here.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All matrices of one size.",
+      "where_idealization_breaks": [
+        "Smaller algebras can have more central projections."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A classical fact about a system would be a yes-or-no question that disturbs nothing. If all matrices count as possible measurements, only \"always yes\" and \"always no\" are left.",
+    "paper_vs_kernel_trap": "`central_idempotent_eq_zero_or_one` is about the full matrix algebra. It doesn’t explain how classical facts arise when an environment limits what can be measured.",
+    "key_equation_ascii": "P^2 = P, [P, all] = 0  =>  P = 0 or P = 1",
+    "glossary_anchors": [
+      "mathlib4",
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "P commutes with every matrix",
+      "formal_binder": "(hC : P ∈ Set.center (Matrix n n ℂ))",
+      "what_breaks_if_dropped": "The two projections on the axes are neither 0 nor 1.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.QuantumDarwinism.MatrixCenterProjections.noncentral_orthogonal_projections_exist",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.MatrixCenterProjections"
+    },
+    {
+      "hypothesis_label": "P is its own square",
+      "formal_binder": "(hP : IsIdempotentElem P)",
+      "what_breaks_if_dropped": "Three times 1 commutes with everything and is neither 0 nor 1.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.QuantumDarwinism.MatrixCenterProjections.scalar_three_central_not_idempotent",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.MatrixCenterProjections"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.2,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.QuantumDarwinism.MatrixCenterProjections.central_idempotent_eq_zero_or_one",
+    "informal_claim": "In the algebra of complex n × n matrices with n at least 1, an idempotent that commutes with every matrix is 0 or 1.",
+    "key_tactic_idioms": [
+      "rcases",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Say when a result is a short step from a library theorem.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for algebras with several blocks, where central projections label the blocks."
+}

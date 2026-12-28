@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.BorelSpectralBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a closed real subspace is small enough, invariant and dense, then it is the whole standard subspace.",
+    "formal_envelope": "A self-adjoint generator given by its spectral measure, and a reflection that commutes with its unitary group.",
+    "proof_engine": "Smears vectors with Gaussians and extends functions to a strip."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The module supplies steps for the Bisognano-Wichmann theorem."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Lecture Notes in Mathematics 128",
+        "role": "Modular theory and the KMS condition"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "textbook treatment",
+        "role": "Orientation; the proof is our own"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Stated for generators given by a spectral measure on the line.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has bounded spectral theory, no modular theory.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract operators; no field yet.",
+      "where_idealization_breaks": [
+        "Without invariance or density the conclusion isn’t claimed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "To find the modular flow of a region one guesses it and has to show that nothing is missing. This is the tool for that: a real subspace that fits the guess, moves along with it and spans everything is already all of it.",
+    "paper_vs_kernel_trap": "`borel_kms_strip_of_standardModularData` takes modular data as given. It doesn’t find them for a concrete region.",
+    "key_equation_ascii": "K closed, U(t) K = K, K + iK dense, K in graph(J D^(1/2))  =>  K = all",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "operator-spectral-foundations"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Invariant under the flow",
+      "formal_binder": "(hKinv : ∀ (t : ℝ) (x : H), x ∈ K → (borelRealSpectralCalculus E).unitary t x ∈ K)",
+      "what_breaks_if_dropped": "The proof averages over the flow, so it needs K to stay in place.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.ModularTheory.BorelSpectralBridge.longo_borchers_standard_subspace_eq",
+    "informal_claim": "A closed real subspace inside the graph of the half-power, invariant under the flow and with dense complex span, contains every vector of that graph.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Name what a tool assumes; the hard part may sit in the assumptions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use it for fields other than the free scalar one."
+}

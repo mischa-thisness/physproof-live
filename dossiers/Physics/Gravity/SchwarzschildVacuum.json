@@ -1,0 +1,142 @@
+{
+  "module": "PhysProof.Physics.Gravity.SchwarzschildVacuum",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Outside the radius r_s, Schwarzschild’s metric solves Einstein’s equation for empty space.",
+    "formal_envelope": "Four dimensions, the usual coordinates t, r, θ, φ, with r > r_s, 0 < θ < π and r_s at least 0. The cosmological constant is 0. The curvature is computed from the metric by its Christoffel symbols and their derivatives.",
+    "proof_engine": "First the Ricci tensor is worked out for every static round metric with two free functions A(r) and B(r). Then A = 1 - r_s/r and B = 1/A are put in, and every component cancels."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.SchwarzschildVacuum.negative_mass_breaks_isMetricOn",
+      "PhysProof.Physics.Gravity.SchwarzschildVacuum.perturbed_grr_breaks_ricci_flat",
+      "PhysProof.Physics.Gravity.SchwarzschildVacuum.perturbed_gtt_breaks_ricci_flat"
+    ],
+    "audit_notes": "Standard axioms only. Space outside is really curved: `schwarzschild_curved_of_pos` finds a component of the curvature that is never 0 for r_s > 0. The bridges to the older files on light, orbits and black-hole entropy compare formulas; they derive no path from the metric."
+  },
+  "literature": {
+    "bib_keys": [
+      "Schwarzschild1916",
+      "Will2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Schwarzschild1916",
+        "ref": "Sitzungsber. Preuss. Akad. Wiss. (1916)",
+        "role": "Finds the metric outside a round mass"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schwarzschild1916",
+        "ref": "in the coordinates used today",
+        "role": "The metric is written down and checked, not derived"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Schwarzschild solves the equation and finds the metric. Here the metric is given, and the theorem says that it is a solution.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives and matrices, no curvature of a metric in coordinates.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Empty space outside one round mass that has no charge and does not spin. No measured number is compared here.",
+      "where_idealization_breaks": [
+        "At and inside r_s these coordinates fail.",
+        "Matter, charge, spin and a cosmological constant are left out.",
+        "That no other round solution exists (Birkhoff) is not proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Around a star or a black hole, clocks run slower and radial distances are longer than the coordinates say. Schwarzschild’s metric puts this into two factors, 1 - r_s/r for time and its inverse for the radius. Empty space must obey Einstein’s equation with nothing on the right-hand side. The file computes the curvature of this metric and finds exactly that: Ricci tensor and Einstein tensor are 0 everywhere outside r_s, although space there is curved.",
+    "paper_vs_kernel_trap": "`schwarzschild_solves_vacuum_einstein` does not say that light bends or that planets move in a certain way. That would need the paths in this metric, and they are not derived. It also doesn’t say that every round mass has this metric outside.",
+    "key_equation_ascii": "ds^2 = -(1 - r_s/r) dt^2 + dr^2/(1 - r_s/r) + r^2 dOmega^2  =>  Ric = 0, G = 0",
+    "glossary_anchors": [
+      "mathlib4",
+      "causal-set-pregeometry"
+    ],
+    "try_it": "Take r_s = 2 and r = 4. The factor for time is 1 - 2/4 = 1/2. `schwarzschild_witness_at_r4` finds 1/32 for one Christoffel symbol and 1/2 for one component of the curvature, so space is bent there, and still the Einstein tensor is 0."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "r_s is not negative",
+      "formal_binder": "(hr_s : 0 ≤ r_s)",
+      "what_breaks_if_dropped": "For r_s = -1 the region contains r = 0, and there the formula is no metric.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.SchwarzschildVacuum.negative_mass_breaks_isMetricOn",
+      "witness_module": "PhysProof.Physics.Gravity.SchwarzschildVacuum"
+    },
+    {
+      "hypothesis_label": "The radial factor",
+      "formal_binder": "(schwarzschildMetric r_s)",
+      "what_breaks_if_dropped": "With another radial factor, at r = 4 with r_s = 2, one component of the Ricci tensor is 1/2 instead of 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.SchwarzschildVacuum.perturbed_grr_breaks_ricci_flat",
+      "witness_module": "PhysProof.Physics.Gravity.SchwarzschildVacuum"
+    },
+    {
+      "hypothesis_label": "The time factor",
+      "formal_binder": "(schwarzschildMetric r_s)",
+      "what_breaks_if_dropped": "With another time factor the Ricci tensor is not 0 at the same point.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.SchwarzschildVacuum.perturbed_gtt_breaks_ricci_flat",
+      "witness_module": "PhysProof.Physics.Gravity.SchwarzschildVacuum"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.SchwarzschildVacuum.schwarzschild_solves_vacuum_einstein",
+    "informal_claim": "For r_s at least 0, the Einstein tensor of the Schwarzschild metric is 0 at every point with r > r_s and 0 < θ < π.",
+    "key_tactic_idioms": [
+      "field_simp",
+      "ring",
+      "fin_cases"
+    ],
+    "anti_goodhart_lesson": "A metric that solves the vacuum equation could be flat space in disguise. Prove that some curvature is left.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that every round solution of the vacuum equation is this one, and derive light paths from the metric."
+}
