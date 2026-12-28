@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.SwitchedDevices",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If energy has a lowest value and a charge can be delivered, but no opposite charge exists, two devices with two levels each, switched on for a moment, send a signal that beats light.",
+    "formal_envelope": "Devices whose operators are bounded, and instant pulses, both weak but not zero. The sender starts in its upper level, the receiver in its lower one, the field in the vacuum.",
+    "proof_engine": "To first order a pulse gives the amplitude of the main theorem, which is not zero at some early moment."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. Without the sender the reading is zero at every time and strength. With it, the reading is positive at some moment before light could arrive, for every small enough sender strength and then every small enough receiver strength."
+  },
+  "literature": {
+    "bib_keys": [
+      "BuchholzYngvason1994",
+      "Hegerfeldt1998",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BuchholzYngvason1994",
+        "ref": "Phys. Rev. Lett. 73, 613 (1994)",
+        "role": "Defines a signal as a change in the reading"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "A response comes at once or never"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers discuss two atoms. Here both devices have exactly two levels, and the field theory is any ChargedTheory with bounded devices.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pulses that last no time, devices with bounded operators.",
+      "where_idealization_breaks": [
+        "Devices that stay switched on.",
+        "Bose fields, whose operators are unbounded."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Alice's device starts excited and Bob's device starts in its lower level. Each touches the field for a moment. Without the opposite charge, Bob can find his device excited before light arrives, but only if Alice has used her device.",
+    "paper_vs_kernel_trap": "The theorem doesn't say how likely the early reading is, only that it is above zero. It assumes that no opposite charge exists. If the speed limit holds, the module QuietBeforeLight shows the contrary.",
+    "key_equation_ascii": "0 < P(Bob's device excited at t) for some 0 < t < distance",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No opposite charge",
+      "formal_binder": "(hO : ¬ T.OppositeChargeExists)",
+      "what_breaks_if_dropped": "On the ring with antiparticles the sender changes nothing in such a receiver until light can arrive.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.RingWorlds.ring_devices_with_antiparticles_wait_for_light",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.RingWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.ChargedTheory.switched_devices_beat_light_of_no_oppositeCharge_lowestEnergy_delivery",
+    "informal_claim": "With a lowest energy and a charge that can be delivered, but no opposite charge, two switched two-level devices with bounded operators send a signal that beats light.",
+    "key_tactic_idioms": [
+      "HasDerivAt",
+      "NormedSpace.exp"
+    ],
+    "anti_goodhart_lesson": "Turn an amplitude into a reading of a device before calling it information.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow devices that stay switched on for a finite time."
+}

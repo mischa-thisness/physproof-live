@@ -1,0 +1,157 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.ChargedTheory",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If no signal beats light, energy has a lowest value, and one device can send a conserved charge that a distant device receives, then a state of the opposite charge exists.",
+    "formal_envelope": "Any quantum theory with an uncharged vacuum that does not change with time, a conserved charge, and devices at given places that add or take away one unit of it. The two operations of a device are adjoint to each other. The particles may interact.",
+    "proof_engine": "Without the opposite charge the receiver is silent in the vacuum. A lowest energy then lets it respond to the sender at some moment of every stretch of time, also before light arrives. That would be a signal."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Antiparticles.ChargedTheory.no_earlyInfluence_of_speedLimit"
+    ],
+    "audit_notes": "Standard axioms only. Delivery means that the sender changes the receiver's click rate at second order in its strength; `influence_second_order` shows this for a pulse expanded to second order; for bounded operators, `influence_is_change_of_rate` in QuietBeforeLight derives it from the pulse itself. `oppositeCharge_of_delay_lowestEnergy_influence` is the argument for a single pair of devices: the speed of light is replaced by any stretch of time in which the sender can't make a silent receiver click. The state of opposite charge may be heavy or consist of several particles. For equal mass see the module EqualMass."
+  },
+  "literature": {
+    "bib_keys": [
+      "Feynman1987",
+      "Hegerfeldt1998",
+      "BuchholzYngvason1994"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Feynman1987",
+        "ref": "pages 1-60",
+        "role": "Argues from positive energies to antiparticles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "Gives the step from a lowest energy to a response at once"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "BuchholzYngvason1994",
+          "ref": "Phys. Rev. Lett. 73, 613 (1994)",
+          "role": "No local detector is silent in the vacuum; changes wait for light"
+        }
+      ]
+    },
+    "hypothesis_delta": "Feynman argues from the order of events for different observers. Here the premise is that no signal beats light, and nothing else from special relativity is assumed. So the theorem gives the opposite charge, not an equal mass.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "An exact speed limit, devices with sharp places, an exactly conserved charge, no gravity.",
+      "where_idealization_breaks": [
+        "A charge with a far-reaching field, such as electric charge, can't be made by a device in a box alone.",
+        "Theories without sharp places can have particles alone."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Alice's device adds one unit of charge. Bob's device takes one away and clicks. If no state of opposite charge exists, Bob's device can't click in the vacuum. If energy also has a lowest value, a particle from Alice that can reach Bob at all lets his device click at some moments of every time interval, even before light arrives. That is a signal. With the opposite charge, Bob's device can click without Alice, and the early change can cancel.",
+    "paper_vs_kernel_trap": "The common sentence that antiparticles exist because nothing beats light is wrong as a general law. The module FourWorlds has worlds without the opposite charge in which the speed limit holds. The lowest energy and the delivery are needed as well. The result is a state of opposite charge, not a particle of equal mass. What nature does is settled by experiment.",
+    "key_equation_ascii": "no signal beats light, H >= E0 and delivery of charge imply Q x = -x for some x != 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "fock-ccr-car-reeh-schlieder"
+    ],
+    "try_it": "Look for a charge without a partner: exactly conserved, and with no state of the opposite charge. If devices in sharp places can send and receive it, and gravity plays no part, the theorem says that a signal can beat light or that energy has no lowest value."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Speed limit",
+      "formal_binder": "(hN : ¬ T.FasterThanLightSignal)",
+      "what_breaks_if_dropped": "A world with a lowest energy and a delivered charge can lack the opposite charge. A signal then beats light in it.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.FourWorlds.world_without_speedLimit",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.FourWorlds"
+    },
+    {
+      "hypothesis_label": "Lowest energy",
+      "formal_binder": "(hE : T.LowestEnergy)",
+      "what_breaks_if_dropped": "If energies go down without limit, the speed limit and the delivery can hold without any opposite charge.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.FourWorlds.world_without_lowestEnergy",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.FourWorlds"
+    },
+    {
+      "hypothesis_label": "Delivered charge",
+      "formal_binder": "(hD : T.Delivers)",
+      "what_breaks_if_dropped": "Charges that never leave their place need no opposite charge.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.FourWorlds.world_without_delivery",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.FourWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.ChargedTheory.oppositeCharge_of_noSignal_lowestEnergy_delivers",
+    "informal_claim": "If no signal beats light, energy is bounded below and a charge can be delivered, then some device can absorb a unit of it in the vacuum, and this leaves a state of the opposite charge.",
+    "key_tactic_idioms": [
+      "by_contra",
+      "obtain",
+      "LinearMap.congr_fun"
+    ],
+    "anti_goodhart_lesson": "Before proving a famous because, look for worlds in which the premise holds and the conclusion fails.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Build a ChargedTheory from a Wightman theory, so that this theorem and the one on equal masses share their premises.",
+  "history": "Anderson's paper on the positive electron appeared in 1933. Feynman gave his argument from positive energies in a lecture published in 1987.",
+  "further_reading": [
+    {
+      "citation": "Borchert et al. 2022, antiproton-to-proton charge-mass ratio",
+      "id": "doi:10.1038/s41586-021-04203-w"
+    },
+    {
+      "citation": "Ahmadi et al. 2018, 1S-2S transition in antihydrogen",
+      "id": "doi:10.1038/s41586-018-0017-2"
+    }
+  ]
+}

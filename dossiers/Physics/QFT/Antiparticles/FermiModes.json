@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.FermiModes",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A square-summable mixture of anticommuting modes is a bounded operator, and it anticommutes with the adjoint of another such mixture up to a number.",
+    "formal_envelope": "Any family of bounded modes that anticommute, each with a weight of at most one, and coefficients whose squares have a finite sum.",
+    "proof_engine": "Bounds finite mixtures through their exchange relation and passes to the limit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. A weight of zero describes a mode that has been struck out, as in the ring world without antiparticles."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1997",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1997",
+        "ref": "Volume 2",
+        "role": "Operators that create and annihilate particles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BratteliRobinson1997",
+        "ref": "Volume 2",
+        "role": "Bounded field operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The book gives every mode the weight one. Smaller weights are allowed here, so that the same lemma covers a field without its antiparticle part.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Coefficients with a finite sum of squares.",
+      "where_idealization_breaks": [
+        "Bose modes, whose mixtures are unbounded."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A device touches many modes at once, each with its own strength. If the squares of the strengths add up to a finite number, the device acts as one bounded operation.",
+    "paper_vs_kernel_trap": "The mixture uses the conjugates of the coefficients, so scaling a device by a complex number scales the mixture by its conjugate.",
+    "key_equation_ascii": "a(f) a(g)* + a(g)* a(f) = sum_k conj(f_k) g_k w_k",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Square-summable coefficients",
+      "formal_binder": "(ha : Summable fun k => ‖a k‖ ^ 2)",
+      "what_breaks_if_dropped": "The sum over the modes need not converge, and then the mixture has no meaning.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.FermiModes.smear_star_smear",
+    "informal_claim": "A square-summable mixture of anticommuting modes anticommutes with the adjoint of another one up to a number.",
+    "key_tactic_idioms": [
+      "Summable",
+      "HasSum"
+    ],
+    "anti_goodhart_lesson": "Allow the degenerate case in the lemma if an example needs it.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that with all weights one the norm of a mixture is the square root of the sum of squares."
+}

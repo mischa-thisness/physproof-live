@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.EqualMass",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In a Wightman theory with finitely many Bose fields that carry the charge, a particle of charge q and mass m exists exactly when a particle of charge -q and mass m exists.",
+    "formal_envelope": "Finitely many Bose fields that satisfy HermitianCyclicFields, and an uncharged vacuum. Each field has a fixed charge that Lorentz transformations respect, and its adjoint has the opposite charge. A particle is a state of exactly this charge and mass.",
+    "proof_engine": "The PCT operator turns a state of charge q into one of charge -q and keeps its distribution of energy and momentum."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The opposite charge of the adjoint field is an assumption (`unit_star`). The equal mass is the result. The module ChargedField has an example with a particle and an antiparticle."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jost1957",
+      "StreaterWightman1964",
+      "Feynman1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jost1957",
+        "ref": "Helv. Phys. Acta 30, 409 (1957)",
+        "role": "First proof of the PCT theorem from general axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT theorem for fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Physicists draw this conclusion from the PCT theorem. Here the charge and the mass shell are explicit, and the charges of the fields are part of the assumptions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finitely many Bose fields that commute at spacelike separation.",
+      "where_idealization_breaks": [
+        "Fermi fields, such as the electron's.",
+        "Charges with a far-reaching field."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The PCT operator is a mirror. It turns every state into one with the opposite charge and the same energy and momentum. So the partner of a particle can be neither heavier nor lighter.",
+    "paper_vs_kernel_trap": "The theorem covers Bose fields only, so not the electron. It starts from a Wightman theory and doesn't construct one. It says nothing about equal lifetimes. The mirror state exists for every state of the theory, not only for single particles.",
+    "key_equation_ascii": "HasParticle(q, m) <=> HasParticle(-q, m)",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ],
+    "try_it": "Test it: compare the charge-to-mass ratios of proton and antiproton. Experiments at CERN find them equal to within 16 parts in a trillion. Protons are fermions, so the theorem proved here does not cover them. The general PCT theorem does."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Opposite charge of the adjoint field",
+      "formal_binder": "unit_star (α : FI) : unit (hF.starIndex α) = -unit α",
+      "what_breaks_if_dropped": "Without it, the proof doesn't give the mirror state the opposite charge.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.FieldCharge.antiparticle_same_mass_of_finite_bose_fields",
+    "informal_claim": "In a Wightman theory with finitely many charged Bose fields, particles of charge q and -q have the same masses.",
+    "key_tactic_idioms": [
+      "LinearIsometry",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Say which part of a result is in the set-up and which part is proved.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Cover anticommuting fields, so that the electron is included.",
+  "history": "Jost proved the PCT theorem from general axioms in 1957.",
+  "further_reading": [
+    {
+      "citation": "Borchert et al. 2022, antiproton-to-proton charge-mass ratio",
+      "id": "doi:10.1038/s41586-021-04203-w"
+    },
+    {
+      "citation": "Ahmadi et al. 2018, 1S-2S transition in antihydrogen",
+      "id": "doi:10.1038/s41586-018-0017-2"
+    }
+  ]
+}

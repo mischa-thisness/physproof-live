@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Antiparticles.FourWorlds",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Four toy worlds of free charges on a line. One has antiparticles and meets all three conditions. Each of the others has no opposite charge and lacks exactly one condition.",
+    "formal_envelope": "Free Bose particles on the real line. A device is a smooth, rapidly decreasing function, and its place is the support of this function.",
+    "proof_engine": "Fourier transforms turn waves that run to the right into shifts, so that overlaps vanish until two supports meet."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Antiparticles.FourWorlds.not_ae_zero"
+    ],
+    "audit_notes": "Standard axioms only. In the worlds without antiparticles every wave counts as charge plus one. In the world where charges never move, each of them costs the energy one, and no device elsewhere ever finds it."
+  },
+  "literature": {
+    "bib_keys": [
+      "Feynman1987",
+      "Hegerfeldt1998"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Feynman1987",
+        "ref": "pages 1-60",
+        "role": "Argues from positive energies to antiparticles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hegerfeldt1998",
+        "ref": "Ann. Phys. 510, 716 (1998)",
+        "role": "Lists ways to keep the speed limit"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The sources argue in general terms. These worlds are explicit, and each property is a theorem about them.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Toy models: free particles in one dimension.",
+      "where_idealization_breaks": [
+        "Interactions, three dimensions, gravity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In the first world the antiparticle part cancels every early response. Without this part a signal beats light. In the third world energies go down without limit, in the fourth the charges never move. In both the speed limit holds, although there are no antiparticles.",
+    "paper_vs_kernel_trap": "These worlds show that each condition is needed. They are not models of nature. In the second world a device can reach farther than its support; the module SharpPlaces answers this with devices that are independent at time zero.",
+    "key_equation_ascii": "speed limit + lowest energy + delivery: any two hold without the opposite charge, all three do not",
+    "glossary_anchors": [
+      "fock-ccr-car-reeh-schlieder",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Antiparticle part of every device",
+      "formal_binder": "antiparticle := mirrored",
+      "what_breaks_if_dropped": "If it is struck out and every wave counts as charge plus one, a signal beats light.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Antiparticles.FourWorlds.world_without_speedLimit",
+      "witness_module": "PhysProof.Physics.QFT.Antiparticles.FourWorlds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Antiparticles.FourWorlds.world_with_antiparticles",
+    "informal_claim": "A world of free charges with antiparticles meets the speed limit, the lowest energy and the delivery.",
+    "key_tactic_idioms": [
+      "Real.fourier",
+      "filter_upwards"
+    ],
+    "anti_goodhart_lesson": "Show with an example that each hypothesis is needed.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find an example with interaction for each case."
+}

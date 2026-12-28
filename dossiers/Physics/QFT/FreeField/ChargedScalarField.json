@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Standard axioms only. One model that satisfies the law; other theories are not covered."
+    "audit_notes": "Standard axioms only. One model that satisfies the law; other theories are not covered. The module Antiparticles.ChargedField adds the charge and shows that the two particles have the same mass."
   },
   "literature": {
     "bib_keys": [
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add the charge operator and show that the PCT operator reverses it."
+  "open_next_step": "Do the same for the free Dirac field."
 }
