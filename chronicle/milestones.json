@@ -25,6 +25,84 @@
   },
   "milestones": [
     {
+      "id": "two-programs-take-turns",
+      "short_label": "Programs take turns",
+      "date_utc": "2026-12-29T20:41:10Z",
+      "title": "Two programs now take turns on our processor, and stay separated",
+      "summary": "Two programs share one processor, and our small operating system now lets them take turns. When a timer goes off, the system stores the registers of the running program, switches to the other one and continues it exactly where it stopped. Lean proves this for any two programs and any number of switches. No program can keep the processor for itself: its turn ends soon after 8,192 clock cycles, even if it never stops. Neither can change the other’s memory or the system’s own tables. What a program learns about the other is shown by comparing two runs. If the timer goes off at the same steps of the watched program in both, the first program learns nothing about the second, and the second learns only the message that the first one sends, and when it arrives. Without that assumption, this isn’t proved. The system confirms a message only if the first program sent it and it wasn’t changed. This system and the two before it also ran on the printed Verilog, in simulation: 7 test runs with 88,966 steps showed no difference from the model, and all 7 planted errors were found. The limits: what a program learns is compared from instruction to instruction, not in clock time. The two keys are fixed and public, so a confirmation is worth nothing against somebody who knows them. The serial output isn’t compared: somebody who watches that line sees when messages are sent and checked. The processor in this proof doesn’t store old address lookups, as many real ones do. Nothing ran on real hardware.",
+      "commits": {
+        "physproof": "73b377d0ff1b3e8ad36b8f93e77877e211d57cf0",
+        "physproof_system": "33e2d1b84a6d2ef6c40f84a51c054cb28530198b",
+        "physproof_live": "091c6c70c19a08e8a6acb8f916d63c3b5b00bf64"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.128",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed. In physproof-system, the four packages build with Lean v4.37.0. A Gemini session wrote the proofs. Two Claude sessions that had not written them read them, and one built them again, before landing. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The main theorems use only propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2183,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The processor and what is proved about it (#lab/core)",
+          "target": "core"
+        },
+        {
+          "kind": "article",
+          "label": "Roadmap of the processor and its system, with what is still open",
+          "repo": "system",
+          "target": "docs/ROADMAP.md"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "Two programs now take turns on our processor, and stay separated.",
+        "text": "Proved in Lean for any two programs and any number of switches. That they learn nothing extra about each other is proved only if the timer goes off at the same steps in both compared runs. Tested in simulation, not on real hardware."
+      }
+    },
+    {
       "id": "verilog-text-matches-the-design",
       "short_label": "Verilog text proved",
       "date_utc": "2026-12-29T19:54:36Z",

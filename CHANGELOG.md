@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.128] - 2026-12-29
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the small operating system that lets two programs take turns, what is proved about it, and its limits.
+- **Rows "Programs Take Turns" and "Kernels on the Printed Verilog" in the List of Claims (`public/lab_core.js`, `#lab/core`):** the first proved, with the assumption about the timer; the second tested in simulation.
+
+### Changed
+- **Texts about the Kernel with the Timer (`public/lab_core.js`):** they no longer say that it has not run on the printed Verilog, or that no kernel switches back and forth.
+
 ## [0.19.127] - 2026-12-29
 
 ### Added
