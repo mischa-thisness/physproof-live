@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.129] - 2026-12-29
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** two programs that take turns learn nothing extra about each other, now without the assumption about the timer, and what is still not covered.
+
+### Changed
+- **Row "Programs Take Turns" in the List of Claims (`public/lab_core.js`, `#lab/core`):** without the assumption about the timer; the condition on the mailbox and the comparison as far as both runs get are named.
+
 ### Fixed
 - **Counts of Agents' Steps in the Live Feed (`scripts/live_watch.py`):** a command that starts by going to a working copy of one of the four repositories counts for that repository, if it goes nowhere else after that. Before, its relative paths were read from the folder in which the session started, so most of them were taken for another project and left out. Only numbers are sent, as before.
 
