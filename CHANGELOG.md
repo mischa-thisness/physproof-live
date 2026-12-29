@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.130] - 2026-12-29
+
 ### Added
+- **Journal Entry (`chronicle/milestones.json`):** a picture for every module with a numbered theorem, how they were checked, and what they are not.
 - **Dark Vector Diagrams for All 280 Headline `PP-XXXX` Module Dossiers (`public/visuals/011..278_*.svg`, `public/dossier_visuals.js`, `tests/burst_l05_dossier.test.mjs`):** added 268 bespoke, zero-inline-CSS `#000000` OLED vector diagrams (`960×640`), checked by AI readers against the Lean files, covering every remaining `PP-XXXX` headline module across all nine pillars (`278` total diagrams including the first ten flagships; `290` mapped modules, `100%` of all `280` unique `PP-XXXX` modules and `356` tags). Each diagram states the Lean theorem hypotheses, scope grades (`whole`, `clauses`, `special_case`, `toy_model`, `refutes`), evidence grades (`E4`, `E3.5`, `E3`, `E0`), trust surface (`Pure CIC₀`, standard axioms, custom axioms, or open `sorry`), and explicit OpenAI math library (Apache-2.0) credit where proofs are re-exported or adapted, with `+0 B` cold-boot impact and strict CSP compliance.
 
 ## [0.19.129] - 2026-12-29

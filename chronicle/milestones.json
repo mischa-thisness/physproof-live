@@ -25,6 +25,79 @@
   },
   "milestones": [
     {
+      "id": "pictures-for-modules",
+      "short_label": "Pictures for modules",
+      "date_utc": "2026-12-29T23:21:01Z",
+      "title": "A picture for every numbered module",
+      "summary": "The library has 356 numbered theorems in 280 modules. Until now, ten pages of the site had a picture. Now each of these 280 modules has one: 268 new pictures, and some modules share one. Open a module in the index and the picture is on its page; a click makes it larger. Each picture shows what the theorem says: as a drawing, a curve or a table, with the names of the theorems in Lean. It also says how far the theorem goes. If it covers only a special case, if something is assumed, or if it is a toy model, that is written in the picture. Curves marked as exact are calculated from the formula; drawings marked as schematic or illustrative only show the idea. About 40 pictures show theorems from OpenAI’s mathematics library, and name it. A picture is an explanation, not a proof: only the Lean file counts. Gemini drew the pictures and compared them with the Lean files. A Claude session looked at all of them and recalculated some of the numbers. It found one wrong drawing, two inaccurate numbers and some wording that claimed too much; these are corrected. No person outside the project has checked them. The numbers in the pictures are fixed: when a module changes later, its picture has to be drawn again.",
+      "commits": {
+        "physproof": "73b377d0ff1b3e8ad36b8f93e77877e211d57cf0",
+        "physproof_system": "8dc0c95298183b53193dec56a2019c4e1841bd16",
+        "physproof_live": "50d78686620efaf8adb40e4bb0dc44ae7c92f6b0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.130",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed. Gemini drew the pictures. A Claude session that had not drawn them compared all titles and limits with the recorded scope of each theorem, checked the theorem names against the sources and looked at every picture. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "Not affected: no theorem changed."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2183,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "All numbered theorems in one table",
+          "repo": "physproof",
+          "target": "docs/ATLAS.md"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "A picture for every numbered module.",
+        "text": "268 new pictures: each of the 280 modules with a numbered theorem has one now. They show what is proved, and also what is assumed or not covered. A picture explains; only the Lean file proves."
+      }
+    },
+    {
       "id": "timer-assumption-gone",
       "short_label": "No timer assumption",
       "date_utc": "2026-12-29T22:22:05Z",
