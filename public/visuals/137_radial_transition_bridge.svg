@@ -93,4 +93,5 @@
 <text x="498.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Two distinct supporting slopes at 17p/4 ± r/2 force a kink</text>
 <text x="498.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">in the concave Legendre dual f(β) → first-order phase transition</text>
 <text x="498.0" y="580.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24">IsCanonicalFreeEnergy φ (5p/3) f  ∧  StrictTemperatureCorner f β_c</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proof: OpenAI math library (Apache-2.0), re-exported here</text>
 </svg>

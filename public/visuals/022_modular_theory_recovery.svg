@@ -95,4 +95,5 @@
 <text x="550.0" y="541.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">K = 4 ‖T‖² Q(s) / γ + 1  ⇒  ‖T‖² K⁻² Q(s) ≤ γ/4</text>
 <text x="550.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#34D399">Survival floor</text>
 <text x="550.0" y="579.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">phaseMean ‖T(v_e ξ)‖² ≥ γ/4  ⇒  ∃ e, ‖T(v_e ξ)‖ ≥ √γ/2</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proof: adapted from OpenAI math library (Apache-2.0)</text>
 </svg>

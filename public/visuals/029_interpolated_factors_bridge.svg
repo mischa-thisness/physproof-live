@@ -61,7 +61,7 @@
 <text x="299.5" y="321.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">t = 1/√2: L(F₂)ᵗ ≅ L(F₃)</text>
 <text x="36.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Asymp. floor r' → 1⁺ as t → ∞ (all curves stay strictly in (1, ∞)).</text>
 <text x="36.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">With ℱ(L(Fᵣ)) = (0, ∞), every corner L(Fᵣ)ᵗ is ALSO isomorphic back to L(Fᵣ),</text>
-<text x="36.0" y="577.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF">collapsing the entire continuum {L(Fᵣ) : 1 &lt; r ≤ ∞} into one isomorphism class!</text>
+<text x="36.0" y="577.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF">all {L(Fᵣ) : 1 &lt; r ≤ ∞} lie in one isomorphism class (OpenAI library proof).</text>
 <line x1="530.0" y1="74.0" x2="530.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="552.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Free-group factor isomorphism collapse</text>
 <text x="552.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">InterpolatedFactorsBridge.lean · PP-0189 · Standard axioms</text>
@@ -92,7 +92,7 @@
 <text x="552.0" y="264.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399">1. Universal isomorphism (PP-0189)</text>
 <text x="552.0" y="279.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">interpolated_free_group_factors_all_isomorphic</text>
 <text x="552.0" y="295.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">∀ valid models m, n : Model,  Nonempty (m.Iso n)</text>
-<text x="552.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Settles the free-group factor isomorphism problem for all r ∈ (1, ∞].</text>
+<text x="552.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">All L(Fᵣ) (r &gt; 1) are isomorphic (free-group factor; OpenAI library).</text>
 <line x1="552.0" y1="358.0" x2="924.0" y2="358.0" stroke="#2DD4BF" stroke-width="1.8"/>
 <text x="552.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#2DD4BF">2. Full positive fundamental group</text>
 <text x="552.0" y="391.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">interpolated_free_group_factor_fundamental_group_eq_pos</text>
@@ -104,4 +104,5 @@
 <text x="552.0" y="519.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">∀ r > 1, t > 0, τ(p) = t :  corner(L(Fᵣ), p) ≅ L(F_{1+(r−1)/t²})</text>
 <text x="552.0" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Normal tracial equivalence of normalized corner trace &amp; topology.</text>
 <text x="552.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">Trust: Whole · Standard axioms only · 0 sorry</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proof: OpenAI math library (Apache-2.0), re-exported here</text>
 </svg>

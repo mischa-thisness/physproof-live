@@ -173,32 +173,32 @@
 <line x1="476.0" y1="74.0" x2="476.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Constructive separation: Borel normality vs. ML-randomness</text>
 <text x="500.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): borelNormal_and_not_computableMLRandom_witness (PP-0174)</text>
-<circle cx="616.0" cy="294.0" r="104.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.7"/>
-<circle cx="818.0" cy="294.0" r="92.0" fill="#C084FC" fill-opacity="0.1" stroke="#C084FC" stroke-width="1.7"/>
-<ellipse cx="718.0" cy="304.0" rx="166.0" ry="66.0" fill="#34D399" fill-opacity="0.11" stroke="#34D399" stroke-width="1.9"/>
-<text x="718.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">Strictly disjoint (Computable ∩ ML-Random = ∅)</text>
-<text x="616.0" y="182.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Computable reals</text>
-<text x="818.0" y="194.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ML-Random</text>
-<line x1="718.0" y1="370.0" x2="718.0" y2="396.0" stroke="#34D399" stroke-width="1.2" stroke-dasharray="2 2"/>
-<text x="718.0" y="409.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Base-2 Borel Normal</text>
-<circle cx="646.0" cy="298.0" r="6.0" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
-<text x="646.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">α₂,₃ = stoneham 2 3</text>
-<text x="646.0" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">PROVED WITNESS</text>
-<circle cx="606.0" cy="232.0" r="4.0" fill="#38BDF8"/>
-<text x="606.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ℚ (non-normal)</text>
-<circle cx="616.0" cy="356.1" r="4.5" fill="#FBBF24" stroke="#000000" stroke-width="1.1"/>
-<text x="616.0" y="376.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">π (normal? open)</text>
-<circle cx="828.0" cy="308.0" r="5.2" fill="#C084FC" stroke="#000000" stroke-width="1.2"/>
-<text x="828.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ML-random s</text>
-<line x1="500.0" y1="424.0" x2="924.0" y2="424.0" stroke="#1F2735" stroke-width="1.0"/>
-<text x="500.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">4 simultaneous properties verified for α₂,₃ (PP-0174):</text>
-<text x="500.0" y="476.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">1. Irrational (stoneham 2 3)</text>
-<text x="724.0" y="476.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Direct rational-approx contradiction</text>
-<text x="500.0" y="502.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">2. IsBorelNormal 2 (stoneham 2 3)</text>
-<text x="724.0" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Stoneham-Bailey-Crandall proof</text>
-<text x="500.0" y="528.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">3. Computable (baseDigit 2 α₂,₃)</text>
-<text x="724.0" y="528.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Explicit rfindOpt floor algorithm</text>
-<text x="500.0" y="554.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">4. ¬ComputableMLRandom α₂,₃</text>
-<text x="724.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Computable streams fail ML-test</text>
-<text x="500.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Refutes conflating statistical Borel normality with algorithmic randomness</text>
+<circle cx="602.0" cy="278.0" r="92.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.7"/>
+<ellipse cx="764.0" cy="282.0" rx="148.0" ry="104.0" fill="#34D399" fill-opacity="0.1" stroke="#34D399" stroke-width="1.9"/>
+<circle cx="824.0" cy="282.0" r="64.0" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-width="1.7"/>
+<text x="712.0" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">Strictly disjoint (Computable ∩ ML-Random = ∅)</text>
+<text x="602.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Computable reals</text>
+<text x="764.0" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Base-2 Borel Normal</text>
+<text x="824.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ML-Random</text>
+<text x="824.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">inclusion: known, not proved here</text>
+<circle cx="658.0" cy="278.0" r="6.0" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<text x="658.0" y="298.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">α₂,₃ = stoneham 2 3</text>
+<text x="658.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">PROVED WITNESS</text>
+<circle cx="564.0" cy="238.0" r="4.0" fill="#38BDF8"/>
+<text x="564.0" y="224.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ℚ (non-normal)</text>
+<circle cx="640.0" cy="338.8" r="4.5" fill="#FBBF24" stroke="#000000" stroke-width="1.1"/>
+<text x="640.0" y="357.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">π (normal? open)</text>
+<circle cx="824.0" cy="286.0" r="5.2" fill="#C084FC" stroke="#000000" stroke-width="1.2"/>
+<text x="824.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ML-random s</text>
+<line x1="500.0" y1="404.0" x2="924.0" y2="404.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="430.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">4 simultaneous properties verified for α₂,₃ (PP-0174):</text>
+<text x="500.0" y="460.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">1. Irrational (stoneham 2 3)</text>
+<text x="724.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Direct rational-approx contradiction</text>
+<text x="500.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">2. IsBorelNormal 2 (stoneham 2 3)</text>
+<text x="724.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Stoneham-Bailey-Crandall proof</text>
+<text x="500.0" y="516.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">3. Computable (baseDigit 2 α₂,₃)</text>
+<text x="724.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Explicit rfindOpt floor algorithm</text>
+<text x="500.0" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">4. ¬ComputableMLRandom α₂,₃</text>
+<text x="724.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Computable streams fail ML-test</text>
+<text x="500.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Refutes conflating statistical Borel normality with algorithmic randomness</text>
 </svg>

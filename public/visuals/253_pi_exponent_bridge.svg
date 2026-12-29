@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
 <rect width="960" height="640" fill="#000000"/>
-<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Exact μ(π) = 2 settles Flint-Hills convergence and sharpens {nπ} discrepancy to O(N⁻¹⁺η)</text>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Exact μ(π) = 2 implies Flint-Hills convergence and sharpens {nπ} discrepancy to O(N⁻¹⁺η)</text>
 <line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Irrationality measure μ(π) = 2 exact (PP-0170)</text>
 <text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): ∀ ν > 2, ∃ Q ≥ 2, ∀ q ≥ Q, |π − p/q| ≥ q⁻ν  (sSup = 2)</text>
@@ -311,9 +311,9 @@
 <line x1="446.1" y1="536.0" x2="446.1" y2="527.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
 <line x1="447.1" y1="536.0" x2="447.1" y2="443.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
 <line x1="448.0" y1="536.0" x2="448.0" y2="527.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
-<text x="87.9" y="315.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=3 (a₃ ≈ 1.85)</text>
-<text x="109.5" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=22 (22/7 spike)</text>
-<text x="398.3" y="295.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=355 (355/113 spike, a₃₅₅ ≈ 24.9)</text>
+<text x="87.9" y="315.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=3 (a₃ = 1.86)</text>
+<text x="109.5" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=22 (22/7, a₂₂ = 1.20)</text>
+<text x="398.3" y="295.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=355 (355/113, a₃₅₅ = 24.60)</text>
 <text x="263.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Index n (1 to 400)</text>
 <text x="40.0" y="411.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 40 411)">Term 1 / (n³ sin² n) (log₁₀)</text>
 <text x="36.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0170..0172 · PiExponentBridge.lean</text>
@@ -369,4 +369,5 @@
 <text x="500.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• Total digit algorithm: ∃ C₀, totalBaseDigit b 3 C₀ computablePi n = baseDigit</text>
 <line x1="500.0" y1="558.0" x2="924.0" y2="558.0" stroke="#FBBF24" stroke-width="1.1" stroke-dasharray="4 3"/>
 <text x="500.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Not verified (PP-0171): matching Ω(N⁻¹) lower bound &amp; explicit constant A(η).</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proof: OpenAI math library (Apache-2.0), re-exported &amp; extended here</text>
 </svg>

@@ -80,4 +80,5 @@
 <text x="550.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#34D399">5. Global iff (modular_covariance_iff)</text>
 <text x="550.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Iterate σ_{n·(t/n)} via sigma_add_time + apply −t:</text>
 <text x="550.0" y="554.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#EEF2F8">∀ t ∈ ℝ,  σₜ(a) ∈ M  ⇔  a ∈ M</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proof: adapted from OpenAI math library (Apache-2.0)</text>
 </svg>

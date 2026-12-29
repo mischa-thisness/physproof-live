@@ -2047,8 +2047,8 @@ export const DOSSIER_VISUALS = [
   {
     id: "pi-exponent-bridge",
     src: "/visuals/253_pi_exponent_bridge.svg",
-    title: "Exact μ(π) = 2 settles Flint-Hills convergence and sharpens {nπ} discrepancy to O(N⁻¹⁺η)",
-    caption: "Whole theorems (standard axioms): μ(π) = 2 gives Flint-Hills summability, O(N⁻¹⁺η) discrepancy for {nπ} (lower bound & explicit A(η) open), and linear TMD defeat.",
+    title: "Exact μ(π) = 2 implies Flint-Hills convergence and sharpens {nπ} discrepancy to O(N⁻¹⁺η)",
+    caption: "Whole theorems (standard axioms; OpenAI math library re-exported & extended): μ(π) = 2 gives Flint-Hills summability, O(N⁻¹⁺η) {nπ} discrepancy & linear TMD defeat.",
     modules: ["PhysProof.NumberTheory.Pi.PiExponentBridge"],
     relPaths: ["PhysProof/NumberTheory/Pi/PiExponentBridge.lean"],
   },

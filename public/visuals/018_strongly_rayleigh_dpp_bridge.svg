@@ -132,4 +132,5 @@
 <text x="854.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#8B97AC" text-anchor="start">g ·</text>
 <text x="532.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proves: Φ(g·u) = g·Φ(u), Φ_*(iidUnitLabels Γ) = μ, and μ is</text>
 <text x="532.0" y="583.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Γ-invariant. (Every translation-invariant DPP on Γ is a Bernoulli factor.)</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proof: OpenAI math library (Apache-2.0), re-exported here</text>
 </svg>

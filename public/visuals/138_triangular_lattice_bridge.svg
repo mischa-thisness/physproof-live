@@ -123,4 +123,5 @@
 <text x="506.0" y="520.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399">⇒  latticeEnergy g ≤ energy g C   ∧   latticeEnergy g = energy g A₂</text>
 <text x="506.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Includes all inverse power laws r⁻²ˢ (s > 1) and Yukawa/Gaussian cores</text>
 <text x="506.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Cohn-Kumar-Miller-Radchenko-Viazovska-style universal optimality in 2D</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proof: OpenAI math library (Apache-2.0), re-exported here</text>
 </svg>

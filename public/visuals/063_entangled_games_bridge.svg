@@ -83,4 +83,5 @@
 <rect x="590.0" y="534.0" width="152.0" height="20.0" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="4 3"/>
 <text x="750.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">δ⁵ = 2⁻⁵ = 0.0313  (unverified)</text>
 <text x="490.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Both strategy-wise thresholdProbability and supremum thresholdValue obey the δ¹³ bound.</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proof: OpenAI math library (Apache-2.0), re-exported here</text>
 </svg>

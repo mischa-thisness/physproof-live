@@ -76,4 +76,5 @@
 <text x="504.0" y="526.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Note: uses engineered forcing f(ν), not unforced physical law.</text>
 <line x1="36.0" y1="574.0" x2="924.0" y2="574.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#FBBF24">TOY MODEL (PP-0016, standard axioms): four separate verified facts in one file; no unified link between them or to physical law is proved.</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Clause 4 (Navier-Stokes Turing) uses OpenAI math library (Apache-2.0)</text>
 </svg>

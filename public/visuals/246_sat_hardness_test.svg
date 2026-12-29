@@ -172,4 +172,5 @@
 <text x="540.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Special case (PP-0280): 0/200 counts are typed-in inputs;</text>
 <text x="540.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">model W with replacement; bears NOT on P vs NP.</text>
 <text x="540.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also bridges OAI limitingCenter 3 ≤ 26/5 = 5.2 (standard axioms).</text>
+<text x="36.0" y="624.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Asymptotic SAT threshold bounds from OpenAI math library (Apache-2.0)</text>
 </svg>
