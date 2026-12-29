@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="arr-cyn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Refutation: diagonal map defeats unrestricted fixed points for fuel-bounded BF</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Diagonal refutation of unrestricted SRT (PP-0123)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">bf_unrestrictedSRT_false : ¬ ∀ F : List UInt8 → List UInt8, ∃ c, ∀ x, bfInterp c x = bfInterp (F c) x</text>
+<text x="36.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">Adversarial map on probeInput = encodeUnary [0, 2]:</text>
+<text x="36.0" y="146.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#F87171">srtDiagonal(c) :=  if bfInterp c probeInput = []  then gapCode  else []</text>
+<text x="36.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Program c</text>
+<text x="174.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">bfInterp c probe</text>
+<text x="302.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">F(c) = srtDiag(c)</text>
+<text x="422.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">bfInterp (F c) probe</text>
+<line x1="36.0" y1="182.0" x2="524.0" y2="182.0" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="36.0" y="189.0" width="488.0" height="26.0" fill="#0C1018" fill-opacity="0.45"/>
+<text x="42.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">c₀ = []</text>
+<text x="174.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C5CEDB">[]</text>
+<text x="302.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">gapCode (102 B)</text>
+<text x="422.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">[1]</text>
+<rect x="36.0" y="221.0" width="488.0" height="26.0" fill="#0C1018" fill-opacity="0.45"/>
+<text x="42.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">c₁ = gapCode</text>
+<text x="174.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C5CEDB">[1]</text>
+<text x="302.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">[]</text>
+<text x="422.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">[]</text>
+<rect x="36.0" y="253.0" width="488.0" height="26.0" fill="#0C1018" fill-opacity="0.45"/>
+<text x="42.0" y="270.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">c₂ = non-halting</text>
+<text x="174.0" y="270.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C5CEDB">[] (fuel cutoff)</text>
+<text x="302.0" y="270.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">gapCode</text>
+<text x="422.0" y="270.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">[1]</text>
+<rect x="36.0" y="285.0" width="488.0" height="26.0" fill="#F87171" fill-opacity="0.14"/>
+<text x="42.0" y="302.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">c* (claimed FP)</text>
+<text x="174.0" y="302.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">y = bfInterp c* p</text>
+<text x="302.0" y="302.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">flips [] ↔ [1]</text>
+<text x="422.0" y="302.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">≠ y  (⊥)</text>
+<line x1="36.0" y1="326.0" x2="524.0" y2="326.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exhaustive case split on any candidate fixed point c</text>
+<circle cx="110.0" cy="412.0" r="18.0" fill="#111724" stroke="#C5CEDB" stroke-width="1.4"/>
+<text x="110.0" y="416.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">c</text>
+<line x1="128.0" y1="404.0" x2="210.0" y2="376.0" stroke="#F87171" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="218.0" y="374.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#EEF2F8">Case 1: bfInterp c probe = []</text>
+<text x="218.0" y="391.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">⇒ F(c) = gapCode ⇒ bfInterp (F c) probe = [1]</text>
+<text x="218.0" y="406.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171">⇒ [] = [1]   (refuted by decide)</text>
+<line x1="128.0" y1="420.0" x2="210.0" y2="448.0" stroke="#F87171" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="218.0" y="446.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#EEF2F8">Case 2: bfInterp c probe ≠ []</text>
+<text x="218.0" y="463.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">⇒ F(c) = [] ⇒ bfInterp (F c) probe = []</text>
+<text x="218.0" y="478.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171">⇒ bfInterp c probe = []   (contradicts case)</text>
+<line x1="36.0" y1="504.0" x2="524.0" y2="504.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="526.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Scope boundary: Kleene's recursion theorem is NOT contradicted</text>
+<text x="36.0" y="545.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• srtDiagonal is a Lean function List UInt8 → List UInt8 (not proved BF-computable).</text>
+<text x="36.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Every BF run is totalized by fuel cutoff 25·|input| + 1200 (.getD [] on timeout).</text>
+<text x="36.0" y="579.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• A step-limited total language cannot express all computable maps.</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · RichWitness.lean</text>
+<line x1="548.0" y1="74.0" x2="548.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="570.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Fuel policy: bfFuelPolicy(n) = 25n + 1200</text>
+<text x="570.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Totalizes bfInterp; cuts off non-halting programs to []</text>
+<line x1="612.0" y1="286.0" x2="912.0" y2="286.0" stroke="#131924" stroke-width="1.0"/>
+<text x="606.0" y="289.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="612.0" y1="254.0" x2="912.0" y2="254.0" stroke="#131924" stroke-width="1.0"/>
+<text x="606.0" y="257.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">500</text>
+<line x1="612.0" y1="222.0" x2="912.0" y2="222.0" stroke="#131924" stroke-width="1.0"/>
+<text x="606.0" y="225.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1000</text>
+<line x1="612.0" y1="190.0" x2="912.0" y2="190.0" stroke="#131924" stroke-width="1.0"/>
+<text x="606.0" y="193.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1500</text>
+<line x1="612.0" y1="158.0" x2="912.0" y2="158.0" stroke="#131924" stroke-width="1.0"/>
+<text x="606.0" y="161.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2000</text>
+<line x1="612.0" y1="126.0" x2="912.0" y2="126.0" stroke="#131924" stroke-width="1.0"/>
+<text x="606.0" y="129.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2500</text>
+<line x1="612.0" y1="286.0" x2="612.0" y2="290.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="612.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="687.0" y1="286.0" x2="687.0" y2="290.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="687.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="762.0" y1="286.0" x2="762.0" y2="290.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="762.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">20</text>
+<line x1="837.0" y1="286.0" x2="837.0" y2="290.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="837.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">30</text>
+<line x1="912.0" y1="286.0" x2="912.0" y2="290.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="912.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">40</text>
+<line x1="612.0" y1="286.0" x2="912.0" y2="286.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="612.0" y1="126.0" x2="612.0" y2="286.0" stroke="#4B5870" stroke-width="1.1"/>
+<polygon points="612.0,209.2 912.0,145.2 912.0,126.0 612.0,126.0" fill="#F87171" fill-opacity="0.09"/>
+<polygon points="612.0,209.2 912.0,145.2 912.0,286.0 612.0,286.0" fill="#38BDF8" fill-opacity="0.07"/>
+<line x1="612.0" y1="209.2" x2="912.0" y2="145.2" stroke="#38BDF8" stroke-width="2.2"/>
+<text x="762.0" y="137.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">Cutoff → .getD []</text>
+<text x="792.0" y="205.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">Halting gapCode runs</text>
+<text x="762.0" y="319.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Encoded input length |input| (bytes)</text>
+<line x1="570.0" y1="336.0" x2="924.0" y2="336.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="570.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Non-degenerate A1Rich witness (gapCode)</text>
+<text x="570.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">gapCode.length = 102 bytes · bfInterp_gapCode_closure</text>
+<text x="570.0" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">gapCode</text>
+<text x="676.0" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">[0]</text>
+<line x1="816.0" y1="405.0" x2="858.0" y2="405.0" stroke="#38BDF8" stroke-width="1.3" marker-end="url(#arr-cyn)"/>
+<text x="868.0" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#38BDF8">[0]</text>
+<text x="676.0" y="422.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">hasGap = false</text>
+<text x="570.0" y="448.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">gapCode</text>
+<text x="676.0" y="448.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">[0, 2]  (probe)</text>
+<line x1="816.0" y1="445.0" x2="858.0" y2="445.0" stroke="#38BDF8" stroke-width="1.3" marker-end="url(#arr-cyn)"/>
+<text x="868.0" y="448.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#38BDF8">[1]</text>
+<text x="676.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">hasGap = true</text>
+<text x="570.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">gapCode</text>
+<text x="676.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">[0, 5, 7]</text>
+<line x1="816.0" y1="485.0" x2="858.0" y2="485.0" stroke="#38BDF8" stroke-width="1.3" marker-end="url(#arr-cyn)"/>
+<text x="868.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#38BDF8">[1]</text>
+<text x="676.0" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">hasGap = true</text>
+<text x="570.0" y="528.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#FBBF24">[]  (empty)</text>
+<text x="676.0" y="528.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">[0, 2]  (probe)</text>
+<line x1="816.0" y1="525.0" x2="858.0" y2="525.0" stroke="#FBBF24" stroke-width="1.3" marker-end="url(#arr-amb)"/>
+<text x="868.0" y="528.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#FBBF24">[]</text>
+<text x="676.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">empty prog</text>
+<line x1="570.0" y1="566.0" x2="924.0" y2="566.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="570.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Separates Rich from legacy stub:</text>
+<text x="570.0" y="603.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">stub_fails_A1Rich (constant f = []) · NonDegenerate holds for BF.</text>
+</svg>

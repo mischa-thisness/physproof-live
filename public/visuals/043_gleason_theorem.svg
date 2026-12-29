@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Gleason's theorem forces Born's rule for d ≥ 3 and fails sharply at d = 2</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Interlocking orthonormal triads on S² ⊂ ℝ³ (d ≥ 3)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">RealFrameFunction: f(b₀) + f(b₁) + f(b₂) = w · Cooke-Keane-Moran proof</text>
+<circle cx="236.0" cy="314.0" r="146.0" fill="#0C1018" stroke="#4B5870" stroke-width="1.3"/>
+<polyline points="358.1,284.3 364.6,288.4 370.2,292.6 374.7,297.1 378.1,301.6 380.5,306.2 381.8,310.9 381.9,315.7 381.0,320.4 378.9,325.0 375.8,329.6 371.6,334.1 366.4,338.4 360.1,342.5 353.0,346.4 344.9,350.1 336.0,353.5 326.4,356.5 316.0,359.3 305.1,361.7 293.6,363.8 281.7,365.4 269.4,366.7 256.9,367.6 244.2,368.1 231.5,368.1 218.8,367.8 206.2,367.0 193.9,365.9 181.9,364.3 170.2,362.4 159.1,360.0 148.6,357.4 138.7,354.4 129.6,351.1 121.3,347.5 113.9,343.7 107.4,339.6 101.8,335.4 97.3,330.9 93.9,326.4 91.5,321.8 90.2,317.1 90.1,312.3 91.0,307.6 93.1,303.0 96.2,298.4 100.4,293.9 105.6,289.6 111.9,285.5 119.0,281.6 127.1,277.9 136.0,274.5 145.6,271.5 156.0,268.7 166.9,266.3 178.4,264.2 190.3,262.6 202.6,261.3 215.1,260.4 227.8,259.9 240.5,259.9 253.2,260.2 265.8,261.0 278.1,262.1 290.1,263.7 301.8,265.6 312.9,268.0 323.4,270.6 333.3,273.6 342.4,276.9 350.7,280.5 358.1,284.3" fill="none" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="3 3"/>
+<polyline points="358.1,284.3 363.1,280.1 367.1,276.1 370.1,272.4 372.0,269.0 373.0,266.0 372.9,263.3 371.7,261.0 369.5,259.1 366.3,257.6 362.2,256.6 357.0,256.0 350.9,255.8 344.0,256.1 336.2,256.8 327.7,258.0 318.5,259.6 308.6,261.6 298.2,264.0 287.3,266.7 276.1,269.9 264.5,273.4 252.7,277.1 240.8,281.2 228.8,285.5 216.9,290.0 205.2,294.7 193.6,299.6 182.4,304.6 171.6,309.6 161.3,314.7 151.6,319.8 142.5,324.8 134.1,329.7 126.5,334.5 119.8,339.2 113.9,343.7 108.9,347.9 104.9,351.9 101.9,355.6 100.0,359.0 99.0,362.0 99.1,364.7 100.3,367.0 102.5,368.9 105.7,370.4 109.8,371.4 115.0,372.0 121.1,372.2 128.0,371.9 135.8,371.2 144.3,370.0 153.5,368.4 163.4,366.4 173.8,364.0 184.7,361.3 195.9,358.1 207.5,354.6 219.3,350.9 231.2,346.8 243.2,342.5 255.1,338.0 266.8,333.3 278.4,328.4 289.6,323.4 300.4,318.4 310.7,313.3 320.4,308.2 329.5,303.2 337.9,298.3 345.5,293.5 352.2,288.8 358.1,284.3" fill="none" stroke="#C084FC" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity="0.55"/>
+<polyline points="316.0,359.3 315.7,347.3 314.8,335.1 313.3,322.7 311.2,310.2 308.5,297.8 305.3,285.4 301.5,273.3 297.3,261.5 292.6,250.2 287.4,239.3 281.9,228.9 276.0,219.2 269.8,210.3 263.4,202.1 256.7,194.8 249.9,188.3 243.0,182.9 236.0,178.4 229.0,175.0 222.1,172.6 215.3,171.3 208.6,171.1 202.2,172.0 196.0,173.9 190.1,177.0 184.6,181.0 179.4,186.1 174.7,192.1 170.5,199.1 166.7,207.0 163.5,215.6 160.8,225.1 158.7,235.2 157.2,245.8 156.3,257.1 156.0,268.7 156.3,280.7 157.2,292.9 158.7,305.3 160.8,317.8 163.5,330.2 166.7,342.6 170.5,354.7 174.7,366.5 179.4,377.8 184.6,388.7 190.1,399.1 196.0,408.8 202.2,417.7 208.6,425.9 215.3,433.2 222.1,439.7 229.0,445.1 236.0,449.6 243.0,453.0 249.9,455.4 256.7,456.7 263.4,456.9 269.8,456.0 276.0,454.1 281.9,451.0 287.4,447.0 292.6,441.9 297.3,435.9 301.5,428.9 305.3,421.0 308.5,412.4 311.2,402.9 313.3,392.8 314.8,382.2 315.7,370.9 316.0,359.3" fill="none" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.45"/>
+<line x1="236.0" y1="314.0" x2="358.1" y2="284.3" stroke="#C084FC" stroke-width="2.0"/>
+<circle cx="358.1" cy="284.3" r="4.5" fill="#C084FC"/>
+<text x="370.1" y="300.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C084FC" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₀ (shared)</text>
+<line x1="236.0" y1="314.0" x2="316.0" y2="359.3" stroke="#C084FC" stroke-width="2.0"/>
+<circle cx="316.0" cy="359.3" r="4.5" fill="#C084FC"/>
+<text x="330.0" y="364.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₁</text>
+<line x1="236.0" y1="314.0" x2="236.0" y2="178.4" stroke="#C084FC" stroke-width="2.0"/>
+<circle cx="236.0" cy="178.4" r="4.5" fill="#C084FC"/>
+<text x="236.0" y="166.4" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₂ (+Z)</text>
+<line x1="236.0" y1="314.0" x2="298.2" y2="264.0" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5 2"/>
+<circle cx="298.2" cy="264.0" r="4.2" fill="#38BDF8"/>
+<text x="312.2" y="260.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">u₁</text>
+<line x1="236.0" y1="314.0" x2="185.7" y2="180.1" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5 2"/>
+<circle cx="185.7" cy="180.1" r="4.2" fill="#38BDF8"/>
+<text x="169.7" y="174.1" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">u₂</text>
+<circle cx="236.0" cy="314.0" r="3.0" fill="#C5CEDB"/>
+<line x1="36.0" y1="488.0" x2="456.0" y2="488.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Why d ≥ 3 locks in Born's rule (gleason_real3 → complex lift):</text>
+<text x="36.0" y="532.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Orthogonal triads share axes across S²: f(e₁)+f(e₂) = f(u₁)+f(u₂).</text>
+<text x="36.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">In d = 2, orthogonal pairs are isolated antipodes with zero overlap.</text>
+<text x="36.0" y="570.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C084FC">d ≥ 3: ∃! ρ : MState d, μ(P) = Re Tr(ρ P)  (gleason_born_rule)</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0431 · Grade: special_case (finite d ≥ 3; assumptions put in)</text>
+<line x1="476.0" y1="74.0" x2="476.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Sharp failure at d = 2: cubicFrameDimTwo counterexample</text>
+<text x="500.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">f(v) = (1 + z³)/2 with z = |v₀|² − |v₁|² obeys f(z) + f(−z) = 1, yet is non-quadratic</text>
+<line x1="548.0" y1="134.0" x2="548.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-1.0</text>
+<line x1="638.5" y1="134.0" x2="638.5" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="638.5" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-0.5</text>
+<line x1="729.0" y1="134.0" x2="729.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="729.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="819.5" y1="134.0" x2="819.5" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="819.5" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">+0.5</text>
+<line x1="910.0" y1="134.0" x2="910.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="910.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">+1.0</text>
+<line x1="548.0" y1="344.0" x2="910.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="540.0" y="347.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="548.0" y1="291.5" x2="910.0" y2="291.5" stroke="#131924" stroke-width="1.0"/>
+<text x="540.0" y="295.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.25</text>
+<line x1="548.0" y1="239.0" x2="910.0" y2="239.0" stroke="#131924" stroke-width="1.0"/>
+<text x="540.0" y="242.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="548.0" y1="186.5" x2="910.0" y2="186.5" stroke="#131924" stroke-width="1.0"/>
+<text x="540.0" y="190.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.75</text>
+<line x1="548.0" y1="134.0" x2="910.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<text x="540.0" y="137.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="548.0" y1="344.0" x2="910.0" y2="134.0" stroke="#C084FC" stroke-width="1.8" stroke-dasharray="5 3"/>
+<line x1="671.1" y1="272.6" x2="692.8" y2="299.9" stroke="#C084FC" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="696.4" y="308.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Born linear: (1+z)/2</text>
+<polyline points="548.0,344.0 551.6,337.8 555.2,331.9 558.9,326.2 562.5,320.8 566.1,315.5 569.7,310.6 573.3,305.8 577.0,301.2 580.6,296.9 584.2,292.8 587.8,288.8 591.4,285.1 595.1,281.5 598.7,278.2 602.3,275.0 605.9,272.0 609.5,269.2 613.2,266.5 616.8,264.0 620.4,261.7 624.0,259.5 627.6,257.4 631.3,255.5 634.9,253.8 638.5,252.1 642.1,250.6 645.7,249.2 649.4,247.9 653.0,246.8 656.6,245.7 660.2,244.8 663.8,243.9 667.5,243.1 671.1,242.4 674.7,241.8 678.3,241.3 681.9,240.8 685.6,240.5 689.2,240.1 692.8,239.8 696.4,239.6 700.0,239.4 703.7,239.3 707.3,239.2 710.9,239.1 714.5,239.1 718.1,239.0 721.8,239.0 725.4,239.0 729.0,239.0 732.6,239.0 736.2,239.0 739.9,239.0 743.5,238.9 747.1,238.9 750.7,238.8 754.3,238.7 758.0,238.6 761.6,238.4 765.2,238.2 768.8,237.9 772.4,237.5 776.1,237.2 779.7,236.7 783.3,236.2 786.9,235.6 790.5,234.9 794.2,234.1 797.8,233.2 801.4,232.3 805.0,231.2 808.6,230.1 812.3,228.8 815.9,227.4 819.5,225.9 823.1,224.2 826.7,222.5 830.4,220.6 834.0,218.5 837.6,216.3 841.2,214.0 844.8,211.5 848.5,208.8 852.1,206.0 855.7,203.0 859.3,199.8 862.9,196.5 866.6,192.9 870.2,189.2 873.8,185.2 877.4,181.1 881.0,176.8 884.7,172.2 888.3,167.4 891.9,162.5 895.5,157.2 899.1,151.8 902.8,146.1 906.4,140.2 910.0,134.0" fill="none" stroke="#F87171" stroke-width="2.3"/>
+<text x="645.7" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">cubicFrameDimTwo</text>
+<circle cx="910.0" cy="134.0" r="4.0" fill="#EEF2F8"/>
+<circle cx="548.0" cy="344.0" r="4.0" fill="#EEF2F8"/>
+<line x1="819.5" y1="186.5" x2="819.5" y2="225.9" stroke="#FBBF24" stroke-width="2.2"/>
+<circle cx="819.5" cy="186.5" r="4.5" fill="#C084FC"/>
+<circle cx="819.5" cy="225.9" r="4.8" fill="#F87171"/>
+<text x="809.5" y="178.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Born avg = 3/4</text>
+<text x="829.5" y="241.1" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">f(v±) = 9/16</text>
+<text x="829.5" y="260.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gap = −3/16</text>
+<line x1="548.0" y1="134.0" x2="548.0" y2="344.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="548.0" y1="344.0" x2="910.0" y2="344.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="729.0" y="379.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Bloch coordinate z = |v₀|² − |v₁|² ∈ [−1, 1]</text>
+<line x1="500.0" y1="404.0" x2="924.0" y2="404.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact dimension threshold &amp; Lean controls</text>
+<circle cx="510.0" cy="454.0" r="4.5" fill="#F87171"/>
+<text x="524.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171">d = 2  gleason_fails_dim_two</text>
+<text x="524.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">cubicProjMeasureDimTwo has no ρ ∈ MState 2</text>
+<circle cx="510.0" cy="498.0" r="4.5" fill="#34D399"/>
+<text x="524.0" y="502.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399">d = 3  qutrit_gleason_positive_witness</text>
+<text x="524.0" y="518.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Coherent qutrit ρ₀₁ = 1/4 gives μ(P₊) = 5/8</text>
+<circle cx="510.0" cy="542.0" r="4.5" fill="#FBBF24"/>
+<text x="524.0" y="546.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#FBBF24">d = 3  nonadditive_proj_breaks_gleason</text>
+<text x="524.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">((Tr P)/3)² gives 3 × (1/9) = 1/3 ≠ 1</text>
+<text x="500.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · infinite dimension excluded · noncontextuality assumed</text>
+</svg>

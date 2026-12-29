@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">No early signaling, an energy floor, and charge delivery force opposite-charge states</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr98c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr98p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr98r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Spacetime causality &amp; Hegerfeldt early-click obstruction</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic (x, t) · place a &amp; place b separated by dist ≥ τ > 0</text>
+<polygon points="155.2,474.0 474.0,164.3 474.0,126.0 80.0,126.0 80.0,453.1 101.5,474.0" fill="#38BDF8" fill-opacity="0.08"/>
+<rect x="320.0" y="313.9" width="121.8" height="160.1" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.1" stroke-dasharray="4 2"/>
+<rect x="320.0" y="126.0" width="121.8" height="187.9" fill="#34D399" fill-opacity="0.1" stroke="#34D399" stroke-width="1.1"/>
+<rect x="101.5" y="126.0" width="53.7" height="348.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.1"/>
+<line x1="155.2" y1="474.0" x2="474.0" y2="164.3" stroke="#38BDF8" stroke-width="2.0"/>
+<line x1="101.5" y1="474.0" x2="80.0" y2="453.1" stroke="#38BDF8" stroke-width="1.6"/>
+<line x1="80.0" y1="313.9" x2="474.0" y2="313.9" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="72.0" y="317.4" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24" text-anchor="end">t = τ</text>
+<text x="72.0" y="477.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC" text-anchor="end">t = 0</text>
+<text x="72.0" y="152.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">time t</text>
+<line x1="80.0" y1="474.0" x2="474.0" y2="474.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="80.0" y1="126.0" x2="80.0" y2="474.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="128.4" y="491.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Sender a</text>
+<text x="380.9" y="491.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Receiver b</text>
+<line x1="155.2" y1="506.0" x2="320.0" y2="506.0" stroke="#FBBF24" stroke-width="1.4"/>
+<line x1="155.2" y1="501.0" x2="155.2" y2="511.0" stroke="#FBBF24" stroke-width="1.4"/>
+<line x1="320.0" y1="501.0" x2="320.0" y2="511.0" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="237.6" y="521.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="middle">dist(p, q) ≥ τ > 0 (Apart a b)</text>
+<circle cx="128.4" cy="474.0" r="5.0" fill="#38BDF8" stroke="#000000" stroke-width="1.3"/>
+<line x1="137.3" y1="470.5" x2="180.3" y2="463.6" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="183.9" y="465.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#38BDF8" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">emit a Ω (q=+1)</text>
+<circle cx="380.9" cy="209.5" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.3"/>
+<text x="380.9" y="171.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Delivers:</text>
+<text x="380.9" y="193.9" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">influence ≠ 0</text>
+<circle cx="380.9" cy="390.5" r="5.5" fill="#F87171" stroke="#000000" stroke-width="1.3"/>
+<path d="M 135.5 467.0 Q 244.8 411.4 368.3 390.5" fill="none" stroke="#F87171" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr98r)"/>
+<text x="380.9" y="333.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">OutOfReach</text>
+<text x="380.9" y="352.2" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0 &lt; t &lt; τ</text>
+<text x="380.9" y="416.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">FTL click > 0!</text>
+<text x="380.9" y="439.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(absorb b Ω = 0)</text>
+<text x="284.2" y="327.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Light cone |x| = t</text>
+<text x="36.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">If no opposite charge exists, receiver b is silent in vacuum (absorb b Ω = 0).</text>
+<text x="36.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#F87171">Then Hegerfeldt analyticity (EnergyAbove E₀) forces click > 0 inside (0, τ)!</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · PP-0426 · Feynman (1987) / Hegerfeldt (1998)</text>
+<line x1="496.0" y1="74.0" x2="496.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="518.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Trilemma forcing opposite-charge states</text>
+<text x="518.0" y="98.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">oppositeCharge_of_noSignal_lowestEnergy_delivers</text>
+<polygon points="720.0,158.0 576.0,294.0 864.0,294.0" fill="#34D399" fill-opacity="0.05" stroke="#1F2735" stroke-width="1.2"/>
+<line x1="720.0" y1="168.0" x2="720.0" y2="212.0" stroke="#38BDF8" stroke-width="1.7" marker-end="url(#arr98c)"/>
+<line x1="610.0" y1="282.0" x2="672.0" y2="254.0" stroke="#38BDF8" stroke-width="1.7" marker-end="url(#arr98c)"/>
+<line x1="830.0" y1="282.0" x2="768.0" y2="254.0" stroke="#38BDF8" stroke-width="1.7" marker-end="url(#arr98c)"/>
+<text x="720.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">1. ¬ FasterThanLightSignal</text>
+<text x="720.0" y="143.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(implied by SpeedLimit)</text>
+<text x="576.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">2. LowestEnergy</text>
+<text x="576.0" y="324.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC" text-anchor="middle">EnergyAbove E E₀</text>
+<text x="864.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">3. Delivers</text>
+<text x="864.0" y="324.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC" text-anchor="middle">∃ t>0, influence ≠ 0</text>
+<circle cx="720.0" cy="244.0" r="32.0" fill="#000000" stroke="#34D399" stroke-width="1.8"/>
+<text x="720.0" y="240.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399" text-anchor="middle">absorb d Ω</text>
+<text x="720.0" y="255.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399" text-anchor="middle">≠ 0 (q=−1)</text>
+<line x1="518.0" y1="344.0" x2="924.0" y2="344.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="518.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Why a dark vacuum click carries opposite charge</text>
+<text x="518.0" y="386.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#38BDF8">emit_charge:   e^(isQ) (emit d x)   = e^(+is) · emit d (e^(isQ) x)</text>
+<text x="518.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#34D399">absorb_charge: e^(isQ) (absorb d x) = e^(−is) · absorb d (e^(isQ) x)</text>
+<text x="518.0" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">Since e^(isQ) Ω = Ω, a nonzero dark click absorb b Ω ≠ 0 satisfies:</text>
+<text x="518.0" y="442.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">e^(isQ) (absorb b Ω) = e^(−is) · (absorb b Ω)  [OppositeCharge]</text>
+<text x="518.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also proved: neutral_of_emit_eq_absorb (emit = absorb ⇒ emit = 0).</text>
+<line x1="518.0" y1="484.0" x2="924.0" y2="484.0" stroke="#F87171" stroke-width="1.5"/>
+<text x="518.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Scope boundary (grade: clauses)</text>
+<text x="518.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Proves opposite-charge state existence from the 3 hypotheses;</text>
+<text x="518.0" y="539.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  does NOT prove that physical nature satisfies those axioms.</text>
+<text x="518.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• The state absorb d Ω need not be a single particle and need not</text>
+<text x="518.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  have equal mass (equal mass is proved separately in EqualMass.lean).</text>
+<text x="518.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Gravity and charges with long-range fields are excluded.</text>
+</svg>

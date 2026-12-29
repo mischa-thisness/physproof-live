@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Neutral Coulomb atom ionization deficit scales as a·m^(7/3) in three limits</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr131t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker><marker id="arr131a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="arr131c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Three limit regimes in the (m, Z) parameter plane</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">ionization(m, Z) = E(Z, Z − m) − E(Z, Z) · deficit 1 ≤ m &lt; Z</text>
+<polygon points="78.0,456.0 78.0,128.0 444.0,128.0" fill="#2DD4BF" fill-opacity="0.07"/>
+<polygon points="78.0,456.0 78.0,128.0 231.7,128.0" fill="#2DD4BF" fill-opacity="0.11"/>
+<line x1="78.0" y1="456.0" x2="444.0" y2="128.0" stroke="#4B5870" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="78.0" y1="456.0" x2="444.0" y2="456.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="374.0" x2="444.0" y2="374.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="292.0" x2="444.0" y2="292.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="210.0" x2="444.0" y2="210.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="128.0" x2="444.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="128.0" x2="78.0" y2="456.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="169.5" y1="128.0" x2="169.5" y2="456.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="261.0" y1="128.0" x2="261.0" y2="456.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="352.5" y1="128.0" x2="352.5" y2="456.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="444.0" y1="128.0" x2="444.0" y2="456.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="456.0" x2="444.0" y2="456.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="78.0" y1="128.0" x2="78.0" y2="456.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="78.0" y1="456.0" x2="78.0" y2="460.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="473.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="169.5" y1="456.0" x2="169.5" y2="460.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="169.5" y="473.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">25</text>
+<line x1="261.0" y1="456.0" x2="261.0" y2="460.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="261.0" y="473.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">50</text>
+<line x1="352.5" y1="456.0" x2="352.5" y2="460.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="352.5" y="473.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">75</text>
+<line x1="444.0" y1="456.0" x2="444.0" y2="460.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="444.0" y="473.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">100</text>
+<line x1="73.5" y1="456.0" x2="78.0" y2="456.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="459.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="73.5" y1="374.0" x2="78.0" y2="374.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="377.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">25</text>
+<line x1="73.5" y1="292.0" x2="78.0" y2="292.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="295.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">50</text>
+<line x1="73.5" y1="210.0" x2="78.0" y2="210.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="213.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">75</text>
+<line x1="73.5" y1="128.0" x2="78.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">100</text>
+<line x1="96.3" y1="410.1" x2="96.3" y2="164.1" stroke="#38BDF8" stroke-width="2.0" marker-end="url(#arr131c)"/>
+<text x="107.3" y="219.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">1. TF fixed m</text>
+<text x="107.3" y="242.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Z → ∞</text>
+<polyline points="143.9,383.8 146.8,382.6 149.7,380.0 152.7,376.5 155.6,372.1 158.5,367.1 161.4,361.4 164.4,355.2 167.3,348.3 170.2,341.0 173.2,333.1 176.1,324.8 179.0,315.9 181.9,306.7 184.9,296.9 187.8,286.8 190.7,276.2 193.7,265.3 196.6,253.9 199.5,242.2 202.4,230.1 205.4,217.6 208.3,204.7 211.2,191.5 214.2,178.0 217.1,164.1" fill="none" stroke="#2DD4BF" stroke-width="2.4" marker-end="url(#arr131t)"/>
+<text x="228.1" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">2. Joint quantum</text>
+<text x="228.1" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">m → ∞, Z/m → ∞</text>
+<line x1="96.3" y1="144.4" x2="279.3" y2="144.4" stroke="#FBBF24" stroke-width="2.0" stroke-dasharray="5 2" marker-end="url(#arr131a)"/>
+<text x="290.3" y="148.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">3. Iterated</text>
+<text x="341.5" y="298.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Forbidden: m ≥ Z</text>
+<text x="341.5" y="321.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(more electrons removed</text>
+<text x="341.5" y="341.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">than nuclear charge Z)</text>
+<text x="261.0" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Removed electron deficit m</text>
+<text x="40.0" y="292.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 40 292)">Nuclear charge Z</text>
+<line x1="36.0" y1="504.0" x2="456.0" y2="504.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="526.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Thomas-Fermi energy functional (exact in OAI.CoulombAtom):</text>
+<text x="36.0" y="546.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#2DD4BF">E_TF(Z, ρ) = c_TF ∫ ρ^(5/3) − Z ∫ ρ/|x| + ½ ∬ ρ(x)ρ(y)/|x−y|</text>
+<text x="36.0" y="566.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">c_TF = (3/10)(3π²)^(2/3) ≈ 2.8712  ·  MainStatement: ∃ a > 0</text>
+<text x="36.0" y="588.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0223 · neutral_atom_ionization_deficit_limit</text>
+<line x1="476.0" y1="74.0" x2="476.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Universal m^(7/3) power-law scaling vs. reference exponents</text>
+<text x="500.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact slope 7/3 ≈ 2.333 · normalized by positive coefficient a > 0</text>
+<line x1="548.0" y1="344.0" x2="916.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="300.4" x2="916.0" y2="300.4" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="256.8" x2="916.0" y2="256.8" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="213.2" x2="916.0" y2="213.2" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="169.6" x2="916.0" y2="169.6" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="126.0" x2="916.0" y2="126.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="126.0" x2="548.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="732.0" y1="126.0" x2="732.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="916.0" y1="126.0" x2="916.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="344.0" x2="916.0" y2="344.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="548.0" y1="126.0" x2="548.0" y2="344.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="548.0" y1="344.0" x2="548.0" y2="348.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="548.0" y="361.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁰</text>
+<line x1="732.0" y1="344.0" x2="732.0" y2="348.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="732.0" y="361.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10¹</text>
+<line x1="916.0" y1="344.0" x2="916.0" y2="348.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="916.0" y="361.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10²</text>
+<line x1="543.5" y1="344.0" x2="548.0" y2="344.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="347.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁰</text>
+<line x1="543.5" y1="300.4" x2="548.0" y2="300.4" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="303.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10¹</text>
+<line x1="543.5" y1="256.8" x2="548.0" y2="256.8" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="260.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10²</text>
+<line x1="543.5" y1="213.2" x2="548.0" y2="213.2" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="216.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10³</text>
+<line x1="543.5" y1="169.6" x2="548.0" y2="169.6" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="173.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁴</text>
+<line x1="543.5" y1="126.0" x2="548.0" y2="126.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="129.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁵</text>
+<line x1="548.0" y1="344.0" x2="916.0" y2="256.8" stroke="#4B5870" stroke-width="1.4" stroke-dasharray="3 3"/>
+<text x="905.0" y="267.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">m¹</text>
+<line x1="548.0" y1="344.0" x2="916.0" y2="169.6" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="905.0" y="196.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end">m²</text>
+<line x1="548.0" y1="344.0" x2="916.0" y2="140.5" stroke="#2DD4BF" stroke-width="2.5"/>
+<polyline points="695.2,262.6 805.6,262.6 805.6,201.6" fill="none" stroke="#2DD4BF" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text x="814.8" y="230.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">slope 7/3</text>
+<text x="741.2" y="193.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">I(m, Z)/a ~ m^(7/3)</text>
+<text x="732.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Electron deficit m (log₁₀ scale)</text>
+<text x="502.0" y="235.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 502 235)">I(m, Z) / a (log₁₀)</text>
+<line x1="500.0" y1="392.0" x2="924.0" y2="392.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="415.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Ionization deficit near neutrality N = Z − m (schematic)</text>
+<text x="500.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">TF energy flattens at neutrality (dE/dN = 0); removing m electrons costs ~ a·m^(7/3)</text>
+<line x1="544.0" y1="566.0" x2="910.0" y2="566.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="544.0" y1="452.0" x2="544.0" y2="566.0" stroke="#4B5870" stroke-width="1.1"/>
+<polyline points="544.0,462.0 548.5,465.8 552.9,469.4 557.4,473.0 561.9,476.5 566.3,479.9 570.8,483.3 575.3,486.5 579.7,489.7 584.2,492.8 588.7,495.8 593.1,498.7 597.6,501.5 602.1,504.3 606.5,507.0 611.0,509.6 615.5,512.1 619.9,514.6 624.4,516.9 628.9,519.2 633.3,521.5 637.8,523.6 642.3,525.7 646.7,527.7 651.2,529.6 655.7,531.5 660.1,533.3 664.6,535.0 669.1,536.6 673.5,538.2 678.0,539.7 682.5,541.1 686.9,542.5 691.4,543.8 695.9,545.1 700.3,546.2 704.8,547.3 709.3,548.4 713.7,549.4 718.2,550.3 722.7,551.2 727.1,552.0 731.6,552.7 736.1,553.4 740.5,554.1 745.0,554.7 749.5,555.2 753.9,555.7 758.4,556.1 762.9,556.5 767.3,556.8 771.8,557.1 776.3,557.3 780.7,557.5 785.2,557.7 789.7,557.8 794.1,557.9 798.6,558.0 803.1,558.0 807.5,558.0 910.0,558.0" fill="none" stroke="#2DD4BF" stroke-width="2.2"/>
+<line x1="807.5" y1="460.0" x2="807.5" y2="566.0" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 2"/>
+<line x1="638.9" y1="524.1" x2="638.9" y2="558.0" stroke="#FBBF24" stroke-width="1.6"/>
+<circle cx="638.9" cy="524.1" r="3.6" fill="#FBBF24"/>
+<circle cx="807.5" cy="558.0" r="3.6" fill="#2DD4BF"/>
+<text x="630.9" y="545.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ΔE ~ a·m^(7/3)</text>
+<text x="807.5" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="middle">N = Z (neutral)</text>
+<text x="638.9" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">N = Z − m</text>
+<text x="902.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">flat tail (N > Z)</text>
+<text x="712.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">limsup &amp; liminf (Z→∞) of I(m,Z)/m^(7/3) both tend to a > 0 as m → ∞</text>
+</svg>

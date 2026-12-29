@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Dark Vector Diagrams for All 280 Headline `PP-XXXX` Module Dossiers (`public/visuals/011..278_*.svg`, `public/dossier_visuals.js`, `tests/burst_l05_dossier.test.mjs`):** added 268 bespoke, source-verified, zero-inline-CSS `#000000` OLED vector diagrams (`960×640`) covering every remaining `PP-XXXX` headline module across all nine pillars (`278` total diagrams including the first ten flagships; `303` mapped modules, `100%` of all `280` unique `PP-XXXX` modules and `356` tags). Each diagram preserves the exact Lean theorem hypotheses, scope grades (`whole`, `clauses`, `special_case`, `toy_model`, `refutes`), evidence grades (`E4`, `E3.5`, `E3`, `E0`), and trust surface (`Pure CIC₀`, standard axioms, custom axioms, or open `sorry`), with `+0 B` cold-boot impact and strict CSP compliance.
+
 ## [0.19.129] - 2026-12-29
 
 ### Added

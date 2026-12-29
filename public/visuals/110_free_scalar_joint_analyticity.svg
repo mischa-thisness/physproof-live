@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">4D polydisc analyticity yields free-scalar Reeh-Schlieder and EoW rigidity</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a110c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a110p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a110v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Edge-of-the-Wedge complex continuation domain in ℂ⁴</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic (Re z⁰, Im z⁰) slice · futureTube ∪ pastTube ∪ ⋃ patchBall is connected</text>
+<polygon points="56.0,128.0 448.0,128.0 448.0,294.0 56.0,294.0" fill="#38BDF8" fill-opacity="0.1"/>
+<polygon points="56.0,350.0 448.0,350.0 448.0,514.0 56.0,514.0" fill="#C084FC" fill-opacity="0.1"/>
+<line x1="48.0" y1="322.0" x2="456.0" y2="322.0" stroke="#4B5870" stroke-width="1.3"/>
+<line x1="252.0" y1="520.0" x2="252.0" y2="120.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="454.0" y="338.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Re z (ℝ⁴)</text>
+<text x="260.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Im z⁰</text>
+<line x1="154.0" y1="322.0" x2="360.0" y2="322.0" stroke="#34D399" stroke-width="4.0"/>
+<circle cx="194.0" cy="322.0" r="52.0" fill="#34D399" fill-opacity="0.11" stroke="#34D399" stroke-width="1.4" stroke-dasharray="3 2"/>
+<circle cx="194.0" cy="322.0" r="3.0" fill="#34D399"/>
+<circle cx="256.0" cy="322.0" r="58.0" fill="#34D399" fill-opacity="0.11" stroke="#34D399" stroke-width="1.4" stroke-dasharray="3 2"/>
+<circle cx="256.0" cy="322.0" r="3.0" fill="#34D399"/>
+<circle cx="318.0" cy="322.0" r="50.0" fill="#34D399" fill-opacity="0.11" stroke="#34D399" stroke-width="1.4" stroke-dasharray="3 2"/>
+<circle cx="318.0" cy="322.0" r="3.0" fill="#34D399"/>
+<circle cx="256.0" cy="322.0" r="29.0" fill="none" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="256.0" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">r = patchRadius / 2</text>
+<text x="68.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">futureTube  (Im z ∈ V₊)</text>
+<text x="68.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">⟨Ω, A U(z) B Ω⟩ analytic</text>
+<text x="68.0" y="482.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">pastTube  (Im z ∈ V₋)</text>
+<text x="68.0" y="498.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">⟨Ω, B U(−z) A Ω⟩ analytic</text>
+<text x="256.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Real open spacelike window W ⊂ int(localityDomain O V)</text>
+<text x="256.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">[A, α_x(B)] = 0 on W glues upper &amp; lower boundary values</text>
+<line x1="36.0" y1="534.0" x2="468.0" y2="534.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Connected gluing: isConnected_continuationDomain</text>
+<text x="36.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Agreement on any nonempty open W ⊂ int(localityDomain O V) fixes</text>
+<text x="36.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">truncated correlations across the whole complex domain &amp; all x ∈ ℝ⁴.</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Three pure-kernel pillars (standard axioms only)</text>
+<text x="516.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Zero project axioms · 0 sorry · exact 4D torus Cauchy integral</text>
+<line x1="516.0" y1="118.0" x2="924.0" y2="118.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="516.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">1. 4D Polydisc Cauchy-Goursat (PP-0128 · whole)</text>
+<text x="516.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#C5CEDB">analyticOnNhd_of_differentiableOn : IsOpen U → DifferentiableOn ℂ f U</text>
+<text x="516.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">⇒ AnalyticOnNhd ℂ f U via (S¹)⁴ torus Haar integral (cauchyKernel).</text>
+<text x="516.0" y="192.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="500" fill="#38BDF8">‖polydiscCoeff(z₀, r, α)‖ ≤ ‖A‖ · ‖B‖ / r^|α|   (∀ α : Fin 4 → ℕ)</text>
+<line x1="516.0" y1="214.0" x2="924.0" y2="214.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="516.0" y="234.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">2. Free-Scalar Reeh-Schlieder (PP-0129 · clauses)</text>
+<text x="516.0" y="252.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#C5CEDB">local_reeh_schlieder : IsOpen O → O.Nonempty → DenseRange(A ↦ A Ω)</text>
+<circle cx="556.0" cy="294.0" r="22.0" fill="#34D399" fill-opacity="0.1" stroke="#34D399" stroke-width="1.3"/>
+<circle cx="556.0" cy="294.0" r="10.0" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="556.0" y="297.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">U</text>
+<text x="588.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">U = B(x₀, ε/2) ⊂ O</text>
+<line x1="588.0" y1="298.0" x2="694.0" y2="298.0" stroke="#34D399" stroke-width="1.4" marker-end="url(#a110p)"/>
+<text x="706.0" y="290.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Analytic continuation of</text>
+<text x="706.0" y="305.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#34D399">⟨u, chainOp(ls) Ω⟩ = 0 ⇒ u = 0</text>
+<text x="516.0" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Every nonempty open O ⊂ ℝ⁴ has ℛ(O)Ω dense in ScalarFockSpace m.</text>
+<line x1="516.0" y1="358.0" x2="924.0" y2="358.0" stroke="#C084FC" stroke-width="2.0"/>
+<text x="516.0" y="378.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">3. Edge-of-the-Wedge Rigidity (PP-0130 · clauses)</text>
+<text x="516.0" y="396.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#C5CEDB">continuation_eqOn_of_real_open (O, V bounded, Aᵢ ∈ ℛ(O), Bᵢ ∈ ℛ(V))</text>
+<text x="516.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Truncated ⟨A₁ α_x(B₁)⟩_T = ⟨A₂ α_x(B₂)⟩_T on open W ⊂ int(loc(O,V))</text>
+<text x="516.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC">⇒ equal on continuationDomain O V, and for all x ∈ ℝ⁴ (both orderings).</text>
+<line x1="516.0" y1="464.0" x2="924.0" y2="464.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Scope boundaries (clauses):</text>
+<text x="516.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• PP-0128 is general (whole) for any open U ⊂ ℂ⁴.</text>
+<text x="516.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• PP-0129 covers 4D massive free scalar only; general interacting</text>
+<text x="516.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  Wightman Reeh-Schlieder &amp; wedge separating property not verified here.</text>
+<text x="516.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• PP-0130 covers bounded observables in bounded O, V with spacelike W;</text>
+<text x="516.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  unbounded fields, n-point functions &amp; interacting QFT not verified.</text>
+</svg>

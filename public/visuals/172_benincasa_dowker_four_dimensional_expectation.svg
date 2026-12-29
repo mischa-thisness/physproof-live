@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Mean 4D Benincasa-Dowker operator over Poisson sprinklings converges to flat □ φ</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a172t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Schematic 4D past light cone J⁻(x) &amp; sprinkled causal layers</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Event4 = ℝ × ℝ³ (1 spatial axis suppressed) · vol(I(y,x)) = (π/24)(Δt² − ‖Δx‖²)²</text>
+<circle cx="252.0" cy="327.0" r="185.0" fill="#0C1018" fill-opacity="0.45" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="44.0" y="161.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Bounding region B(0, R)</text>
+<text x="44.0" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">R = 3B + 3‖x‖ (ContainsPastOf)</text>
+<polygon points="252.0,190.4 104.6,422.4 399.4,426.0" fill="#2DD4BF" fill-opacity="0.07"/>
+<line x1="252.0" y1="190.4" x2="104.6" y2="422.4" stroke="#2DD4BF" stroke-width="1.5"/>
+<line x1="252.0" y1="190.4" x2="399.4" y2="426.0" stroke="#2DD4BF" stroke-width="1.5"/>
+<polyline points="377.7,399.9 384.7,403.9 390.4,408.1 394.7,412.4 397.7,416.9 399.2,421.4 399.4,426.0 398.1,430.5 395.4,435.0 391.4,439.4 386.0,443.6 379.3,447.6 371.3,451.4 362.3,455.0 352.1,458.2 341.1,461.2 329.1,463.7 316.4,465.9 303.1,467.7 289.3,469.1 275.1,470.0 260.7,470.5 246.2,470.5 231.8,470.1 217.6,469.3 203.7,468.0 190.3,466.3 177.4,464.2 165.3,461.7 154.0,458.9 143.7,455.7 134.4,452.2 126.3,448.4 119.3,444.4 113.6,440.2 109.3,435.9 106.3,431.4 104.8,426.9 104.6,422.4 105.9,417.8 108.6,413.3 112.6,409.0 118.0,404.7 124.7,400.7 132.7,396.9 141.7,393.3 151.9,390.1 162.9,387.2 174.9,384.6 187.6,382.4 200.9,380.6 214.7,379.3 228.9,378.3 243.3,377.8 257.8,377.8 272.2,378.2 286.4,379.0 300.3,380.3 313.7,382.0 326.6,384.1 338.7,386.6 350.0,389.5 360.3,392.7 369.6,396.1 377.7,399.9" fill="none" stroke="#2DD4BF" stroke-width="1.2" stroke-opacity="0.65"/>
+<polyline points="313.8,297.1 317.2,299.1 320.0,301.2 322.1,303.3 323.6,305.5 324.4,307.7 324.4,310.0 323.8,312.2 322.5,314.4 320.5,316.5 317.8,318.6 314.6,320.6 310.7,322.5 306.2,324.2 301.2,325.8 295.8,327.2 289.9,328.5 283.7,329.6 277.1,330.5 270.3,331.1 263.4,331.6 256.3,331.8 249.2,331.9 242.1,331.7 235.1,331.2 228.3,330.6 221.7,329.8 215.4,328.7 209.4,327.5 203.9,326.1 198.8,324.6 194.2,322.8 190.2,321.0 186.8,319.0 184.0,317.0 181.9,314.8 180.4,312.6 179.6,310.4 179.6,308.2 180.2,305.9 181.5,303.7 183.5,301.6 186.2,299.5 189.4,297.5 193.3,295.7 197.8,293.9 202.8,292.3 208.2,290.9 214.1,289.6 220.3,288.5 226.9,287.7 233.7,287.0 240.6,286.5 247.7,286.3 254.8,286.3 261.9,286.5 268.9,286.9 275.7,287.5 282.3,288.4 288.6,289.4 294.6,290.6 300.1,292.0 305.2,293.6 309.8,295.3 313.8,297.1" fill="none" stroke="#2DD4BF" stroke-width="0.9" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+<polygon points="295.8,350.4 298.6,347.8 300.5,345.7 301.5,344.2 301.6,343.6 300.7,344.1 299.0,345.6 296.3,348.2 292.8,351.8 288.4,356.3 283.4,361.4 277.8,366.9 271.6,372.6 265.0,378.0 258.0,382.9 250.9,387.0 243.7,390.0 236.6,391.8 229.6,392.2 223.0,391.2 216.7,388.8 211.0,385.2 205.8,380.6 201.4,375.2 197.7,369.3 194.9,363.3 193.0,357.4 192.0,352.0 191.9,347.3 192.7,343.5 194.5,340.9 197.2,339.5 200.7,339.2 205.0,340.0 210.1,341.7 215.7,344.2 221.9,347.1 228.5,350.3 235.4,353.4 242.6,356.2 249.8,358.5 256.9,360.0 263.8,360.8 270.5,360.6 276.8,359.7 282.5,358.0 287.7,355.7 292.1,353.1 295.8,350.4" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="4 2"/>
+<text x="161.7" y="417.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">supp(φ) compact</text>
+<polygon points="252.0,190.4 250.9,276.1 272.0,354.1 291.0,265.2" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" stroke-width="1.2"/>
+<circle cx="272.0" cy="354.1" r="4.2" fill="#FBBF24"/>
+<line x1="278.0" y1="355.1" x2="366.0" y2="356.1" stroke="#FBBF24" stroke-width="1.1"/>
+<text x="370.0" y="353.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">y ∈ I⁻(x)</text>
+<text x="370.0" y="367.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(k intervening)</text>
+<circle cx="263.9" cy="231.9" r="3.2" fill="#2DD4BF"/>
+<circle cx="235.3" cy="241.9" r="3.2" fill="#2DD4BF"/>
+<circle cx="259.1" cy="241.7" r="3.2" fill="#2DD4BF"/>
+<circle cx="233.9" cy="298.3" r="3.2" fill="#38BDF8"/>
+<circle cx="287.7" cy="296.9" r="3.2" fill="#38BDF8"/>
+<circle cx="227.1" cy="275.0" r="3.2" fill="#38BDF8"/>
+<circle cx="208.2" cy="335.5" r="3.2" fill="#FBBF24"/>
+<circle cx="286.2" cy="334.5" r="3.2" fill="#FBBF24"/>
+<circle cx="297.7" cy="331.2" r="3.2" fill="#FBBF24"/>
+<circle cx="245.9" cy="394.2" r="3.2" fill="#F87171"/>
+<circle cx="288.8" cy="371.3" r="3.2" fill="#F87171"/>
+<circle cx="191.6" cy="393.9" r="3.2" fill="#F87171"/>
+<circle cx="252.0" cy="190.4" r="5.5" fill="#EEF2F8" stroke="#2DD4BF" stroke-width="2.0"/>
+<text x="264.0" y="194.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Evaluation point x</text>
+<text x="36.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Causal layers inside I⁻(x):  k=0 (links) · k=1 · k=2 · k=3  (k ≥ 4 weight = 0)</text>
+<text x="36.0" y="578.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB">Layer weight in Poisson mean:  ρ · φ(y) · (ρV)ᵏ/k! · e^(−ρV)</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic 2+1D slice of Event4 = ℝ × ℝ³</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact 4D Benincasa-Dowker layer coefficients</text>
+<text x="516.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Normalized by 4/√6 ≈ 1.633 · inside sprinkledOperator (with leading minus)</text>
+<line x1="562.0" y1="352.8" x2="912.0" y2="352.8" stroke="#131924" stroke-width="1.0"/>
+<text x="554.0" y="356.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-10</text>
+<line x1="562.0" y1="314.7" x2="912.0" y2="314.7" stroke="#131924" stroke-width="1.0"/>
+<text x="554.0" y="318.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-5</text>
+<line x1="562.0" y1="276.6" x2="912.0" y2="276.6" stroke="#4B5870" stroke-width="1.1"/>
+<text x="554.0" y="280.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="562.0" y1="238.6" x2="912.0" y2="238.6" stroke="#131924" stroke-width="1.0"/>
+<text x="554.0" y="242.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+5</text>
+<line x1="562.0" y1="200.5" x2="912.0" y2="200.5" stroke="#131924" stroke-width="1.0"/>
+<text x="554.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+10</text>
+<line x1="562.0" y1="162.5" x2="912.0" y2="162.5" stroke="#131924" stroke-width="1.0"/>
+<text x="554.0" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+15</text>
+<line x1="562.0" y1="132.0" x2="562.0" y2="368.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="584.0" y1="276.6" x2="584.0" y2="284.3" stroke="#C5CEDB" stroke-width="4.0"/>
+<circle cx="584.0" cy="284.3" r="5.0" fill="#C5CEDB"/>
+<text x="584.0" y="300.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">−1</text>
+<text x="584.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">φ(x)</text>
+<line x1="646.8" y1="276.6" x2="646.8" y2="269.0" stroke="#2DD4BF" stroke-width="4.0"/>
+<circle cx="646.8" cy="269.0" r="5.0" fill="#2DD4BF"/>
+<text x="646.8" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">+1</text>
+<text x="646.8" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">L₀ (k=0)</text>
+<line x1="709.6" y1="276.6" x2="709.6" y2="345.2" stroke="#F87171" stroke-width="4.0"/>
+<circle cx="709.6" cy="345.2" r="5.0" fill="#F87171"/>
+<text x="709.6" y="361.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">−9</text>
+<text x="709.6" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">L₁ (k=1)</text>
+<line x1="772.4" y1="276.6" x2="772.4" y2="154.8" stroke="#2DD4BF" stroke-width="4.0"/>
+<circle cx="772.4" cy="154.8" r="5.0" fill="#2DD4BF"/>
+<text x="772.4" y="143.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">+16</text>
+<text x="772.4" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">L₂ (k=2)</text>
+<line x1="835.2" y1="276.6" x2="835.2" y2="337.5" stroke="#F87171" stroke-width="4.0"/>
+<circle cx="835.2" cy="337.5" r="5.0" fill="#F87171"/>
+<text x="835.2" y="353.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">−8</text>
+<text x="835.2" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">L₃ (k=3)</text>
+<circle cx="898.0" cy="276.6" r="3.6" fill="#0C1018" stroke="#8B97AC" stroke-width="1.4"/>
+<text x="898.0" y="265.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0</text>
+<text x="898.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">k ≥ 4</text>
+<text x="737.0" y="403.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Multipliers of (4/√6)√ρ  (moments of order −½, 0, ½ cancel)</text>
+<line x1="516.0" y1="422.0" x2="924.0" y2="422.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#2DD4BF">Main theorem (PP-0352 · standard axioms only)</text>
+<text x="516.0" y="468.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#EEF2F8">lim_{ρ→∞} ∫ sprinkledOperator ρ φ x dℙ_ρ = □φ(x)</text>
+<text x="516.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Hypotheses: φ ∈ C^∞(Event4), HasCompactSupport φ,</text>
+<text x="516.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">finite-volume region satisfying ContainsPastOf region φ x.</text>
+<line x1="516.0" y1="524.0" x2="924.0" y2="524.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Scope boundary (grade: special_case)</text>
+<text x="516.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Flat 4D Minkowski spacetime &amp; Poisson ensemble mean only.</text>
+<text x="516.0" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: curved spacetimes, full BD action integral,</text>
+<text x="516.0" y="597.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">or fluctuations of individual causal sets around the mean.</text>
+</svg>

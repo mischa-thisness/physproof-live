@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Zero-axiom integer check audits one Osiris dual point and records six Zenodo QPU archives</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Six recorded Zenodo QPU archives (5 parsed, 1 unparsed)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">c5VerifiedArchives · 0 B bundled raw data · blocked IDs: 11399276, 23298119</text>
+<text x="184.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">IBM Heron (20768087)</text>
+<rect x="192.0" y="128.0" width="204.8" height="16.0" fill="#38BDF8" fill-opacity="0.72"/>
+<text x="402.8" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">164,864 · ε = 0.0055</text>
+<text x="184.0" y="170.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Osiris ibm_fez (24031814)</text>
+<rect x="192.0" y="159.0" width="167.5" height="16.0" fill="#34D399" fill-opacity="0.72"/>
+<text x="365.5" y="170.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">18,432 · ε = 0.0246</text>
+<text x="184.0" y="201.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">IBM GeoPump (23339851)</text>
+<rect x="192.0" y="190.0" width="167.1" height="16.0" fill="#38BDF8" fill-opacity="0.72"/>
+<text x="365.1" y="201.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">18,000 · ε = 0.0166</text>
+<text x="184.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Trapped Ion (17817109)</text>
+<rect x="192.0" y="221.0" width="149.4" height="16.0" fill="#38BDF8" fill-opacity="0.72"/>
+<text x="347.4" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">6,400 · ε = 0.0278</text>
+<text x="184.0" y="263.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">QuEra (14641262)</text>
+<rect x="192.0" y="252.0" width="117.8" height="16.0" fill="#38BDF8" fill-opacity="0.72"/>
+<text x="315.8" y="263.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">1,000 · ε = 0.0704</text>
+<text x="184.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">Shadows (23683180)</text>
+<rect x="192.0" y="283.0" width="18.0" height="16.0" fill="#F87171" fill-opacity="0.25" stroke="#F87171" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="216.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">0 shots · unparsed (1.05 GB)</text>
+<text x="36.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Recorded summaries: Heron 6,032,412 / 31,051,776 syndrome ones;</text>
+<text x="36.0" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">QuEra 946/1,000 perfect loads (mean diff 781400 − 780147 = 1253).</text>
+<line x1="36.0" y1="362.0" x2="496.0" y2="362.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Recorded Trapped-Ion distance correlations (trappedIonCorrByDist)</text>
+<text x="36.0" y="403.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">8 distance bins (×10⁻⁶) · verified endpoint decay: 265,937 &lt; 860,938</text>
+<line x1="86.0" y1="424.0" x2="86.0" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="86.0" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">d=0</text>
+<line x1="141.7" y1="424.0" x2="141.7" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="141.7" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">d=1</text>
+<line x1="197.4" y1="424.0" x2="197.4" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="197.4" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">d=2</text>
+<line x1="253.1" y1="424.0" x2="253.1" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="253.1" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">d=3</text>
+<line x1="308.9" y1="424.0" x2="308.9" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="308.9" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">d=4</text>
+<line x1="364.6" y1="424.0" x2="364.6" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="364.6" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">d=5</text>
+<line x1="420.3" y1="424.0" x2="420.3" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="420.3" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">d=6</text>
+<line x1="476.0" y1="424.0" x2="476.0" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="476.0" y="575.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">d=7</text>
+<line x1="86.0" y1="560.0" x2="476.0" y2="560.0" stroke="#131924" stroke-width="1.0"/>
+<text x="78.0" y="563.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="86.0" y1="517.1" x2="476.0" y2="517.1" stroke="#131924" stroke-width="1.0"/>
+<text x="78.0" y="520.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.3</text>
+<line x1="86.0" y1="474.1" x2="476.0" y2="474.1" stroke="#131924" stroke-width="1.0"/>
+<text x="78.0" y="477.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.6</text>
+<line x1="86.0" y1="431.2" x2="476.0" y2="431.2" stroke="#131924" stroke-width="1.0"/>
+<text x="78.0" y="434.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.9</text>
+<line x1="86.0" y1="424.0" x2="86.0" y2="560.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="86.0" y1="560.0" x2="476.0" y2="560.0" stroke="#4B5870" stroke-width="1.1"/>
+<circle cx="86.0" cy="436.7" r="4.0" fill="#34D399"/>
+<circle cx="141.7" cy="515.4" r="4.0" fill="#38BDF8"/>
+<circle cx="197.4" cy="516.3" r="4.0" fill="#38BDF8"/>
+<circle cx="253.1" cy="513.9" r="4.0" fill="#38BDF8"/>
+<circle cx="308.9" cy="519.0" r="4.0" fill="#38BDF8"/>
+<circle cx="364.6" cy="515.2" r="4.0" fill="#38BDF8"/>
+<circle cx="420.3" cy="519.2" r="4.0" fill="#38BDF8"/>
+<circle cx="476.0" cy="521.9" r="4.0" fill="#34D399"/>
+<polyline points="86.0,436.7 141.7,515.4 197.4,516.3 253.1,513.9 308.9,519.0 364.6,515.2 420.3,519.2 476.0,521.9" fill="none" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="100.0" y="434.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">head = 0.861</text>
+<text x="470.0" y="509.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">last = 0.266</text>
+<text x="281.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Distance index (Zenodo 17817109 summary vector)</text>
+<line x1="518.0" y1="74.0" x2="518.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="542.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Osiris integer 2×2 determinant &amp; Hoeffding checks</text>
+<text x="542.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">dephasingBlockDet(806, z) = 4 · 806 · (z − 806) · integer scale ×10⁴</text>
+<line x1="594.0" y1="130.0" x2="594.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="594.0" y="359.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">750</text>
+<line x1="642.7" y1="130.0" x2="642.7" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="642.7" y="359.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">806</text>
+<line x1="724.5" y1="130.0" x2="724.5" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="724.5" y="359.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">900</text>
+<line x1="856.8" y1="130.0" x2="856.8" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="856.8" y="359.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1052</text>
+<line x1="594.0" y1="302.8" x2="916.0" y2="302.8" stroke="#131924" stroke-width="1.0"/>
+<text x="586.0" y="306.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="594.0" y1="237.0" x2="916.0" y2="237.0" stroke="#131924" stroke-width="1.0"/>
+<text x="586.0" y="240.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+4e5</text>
+<line x1="594.0" y1="171.2" x2="916.0" y2="171.2" stroke="#131924" stroke-width="1.0"/>
+<text x="586.0" y="174.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+8e5</text>
+<line x1="594.0" y1="130.0" x2="594.0" y2="344.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="594.0" y1="344.0" x2="916.0" y2="344.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="594.0" y1="302.8" x2="916.0" y2="302.8" stroke="#4B5870" stroke-width="1.3"/>
+<rect x="642.7" y="130.0" width="273.3" height="172.8" fill="#34D399" fill-opacity="0.08"/>
+<rect x="594.0" y="302.8" width="48.7" height="41.2" fill="#F87171" fill-opacity="0.14"/>
+<line x1="594.0" y1="332.6" x2="907.3" y2="141.5" stroke="#38BDF8" stroke-width="2.3"/>
+<circle cx="856.8" cy="172.3" r="5.6" fill="#34D399"/>
+<text x="844.8" y="150.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">z = 1052 (PASS)</text>
+<text x="844.8" y="165.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">det = +793,104</text>
+<circle cx="641.9" cy="303.4" r="5.2" fill="#F87171" stroke="#EEF2F8" stroke-width="1.0"/>
+<line x1="647.9" y1="311.4" x2="707.1" y2="325.9" stroke="#F87171" stroke-width="1.2"/>
+<text x="710.6" y="325.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">z = 805: det = −3,224 (FAIL)</text>
+<text x="755.0" y="374.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Integer dual diagonal zNum (pNum = 806, den = 10000)</text>
+<line x1="542.0" y1="396.0" x2="924.0" y2="396.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="542.0" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Three-basis Hoeffding integer check (6,144 shots/basis)</text>
+<text x="542.0" y="440.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">• Slack ε = 123/5000 = 0.0246:   PASS (true)</text>
+<text x="542.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">• Tighter ε = 28/10000 &amp; ε = 0:  REJECTED (false)</text>
+<text x="542.0" y="476.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Shot balance: 9 × 2048 = 3 × 6144 = 18,432; ×4 = 73,728</text>
+<line x1="542.0" y1="498.0" x2="924.0" y2="498.0" stroke="#FBBF24" stroke-width="1.8"/>
+<text x="542.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24">SCOPE BOUNDARY (special_case · Pure CIC₀ 0 axioms)</text>
+<text x="542.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• NO quantum channel, diamond norm, SDP, or probability bound is in</text>
+<text x="550.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">this theorem statement (for the channel SDP, see DiamondSDP / PP-0310).</text>
+<text x="542.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Counts were reduced outside Lean (Class C); Shadows archive unparsed.</text>
+</svg>

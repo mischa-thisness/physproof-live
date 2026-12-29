@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Toy model: three-channel cost hits AM-GM minimum in τ and yields a finite Pareto optimum</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Defined three-channel dissipation vs. layer duration τ</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Toy model formula · exact AM-GM floor attained at τ* = w / √(R_reg · P_hold · μ)</text>
+<line x1="90.0" y1="506.0" x2="504.0" y2="506.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="506.0" x2="90.0" y2="506.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="509.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="90.0" y1="445.3" x2="504.0" y2="445.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="445.3" x2="90.0" y2="445.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="448.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="90.0" y1="384.7" x2="504.0" y2="384.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="384.7" x2="90.0" y2="384.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="388.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.0 E*</text>
+<line x1="90.0" y1="324.0" x2="504.0" y2="324.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="324.0" x2="90.0" y2="324.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="327.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.5</text>
+<line x1="90.0" y1="263.3" x2="504.0" y2="263.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="263.3" x2="90.0" y2="263.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="266.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2.0</text>
+<line x1="90.0" y1="202.7" x2="504.0" y2="202.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="202.7" x2="90.0" y2="202.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="206.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2.5</text>
+<line x1="90.0" y1="142.0" x2="504.0" y2="142.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="142.0" x2="90.0" y2="142.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="145.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">3.0</text>
+<line x1="122.7" y1="506.0" x2="122.7" y2="142.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.7" y1="506.0" x2="122.7" y2="511.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="122.7" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5 τ*</text>
+<line x1="177.2" y1="506.0" x2="177.2" y2="142.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="177.2" y1="506.0" x2="177.2" y2="511.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="177.2" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1.0 τ*</text>
+<line x1="286.1" y1="506.0" x2="286.1" y2="142.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="286.1" y1="506.0" x2="286.1" y2="511.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="286.1" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.0 τ*</text>
+<line x1="395.1" y1="506.0" x2="395.1" y2="142.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="395.1" y1="506.0" x2="395.1" y2="511.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="395.1" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3.0 τ*</text>
+<line x1="504.0" y1="506.0" x2="504.0" y2="142.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="504.0" y1="506.0" x2="504.0" y2="511.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="504.0" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4.0 τ*</text>
+<line x1="90.0" y1="506.0" x2="504.0" y2="506.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="90.0" y1="506.0" x2="90.0" y2="142.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="297.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Layer duration τ / τ*  (where τ* = w / √(R_reg · P_hold · μ))</text>
+<text x="44.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44 324)">Normalized energy  E / E_floor</text>
+<rect x="90.0" y="472.0" width="414.0" height="34.0" fill="#8B97AC" fill-opacity="0.1"/>
+<line x1="90.0" y1="472.0" x2="504.0" y2="472.0" stroke="#8B97AC" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="411.4" y1="455.0" x2="411.4" y2="472.0" stroke="#8B97AC" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="497.5" y="447.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Ch. A: erasure floor (= 0 for perms)</text>
+<polyline points="92.2,230.2 95.6,265.0 99.1,292.0 102.6,313.6 106.0,331.2 109.5,345.9 112.9,358.2 116.4,368.9 119.9,378.0 123.3,386.1 126.8,393.2 130.2,399.5 133.7,405.1 137.2,410.2 140.6,414.7 144.1,418.9 147.5,422.7 151.0,426.2 154.5,429.4 157.9,432.3 161.4,435.1 164.9,437.6 168.3,440.0 171.8,442.2 175.2,444.2 178.7,446.2 182.2,448.0 185.6,449.7 189.1,451.3 192.5,452.8 196.0,454.3 199.5,455.6 202.9,456.9 206.4,458.2 209.8,459.3 213.3,460.4 216.8,461.5 220.2,462.5 223.7,463.5 227.1,464.4 230.6,465.3 234.1,466.1 237.5,467.0 241.0,467.7 244.4,468.5 247.9,469.2 251.4,469.9 254.8,470.6 258.3,471.2 261.8,471.8 265.2,472.4 268.7,473.0 272.1,473.6 275.6,474.1 279.1,474.7 282.5,475.2 286.0,475.6 289.4,476.1 292.9,476.6 296.4,477.0 299.8,477.5 303.3,477.9 306.7,478.3 310.2,478.7 313.7,479.1 317.1,479.4 320.6,479.8 324.0,480.2 327.5,480.5 331.0,480.8 334.4,481.2 337.9,481.5 341.3,481.8 344.8,482.1 348.3,482.4 351.7,482.7 355.2,483.0 358.7,483.2 362.1,483.5 365.6,483.8 369.0,484.0 372.5,484.3 376.0,484.5 379.4,484.8 382.9,485.0 386.3,485.2 389.8,485.4 393.3,485.7 396.7,485.9 400.2,486.1 403.6,486.3 407.1,486.5 410.6,486.7 414.0,486.9 417.5,487.1 420.9,487.3 424.4,487.4 427.9,487.6 431.3,487.8 434.8,488.0 438.2,488.1 441.7,488.3 445.2,488.5 448.6,488.6 452.1,488.8 455.6,488.9 459.0,489.1 462.5,489.2 465.9,489.4 469.4,489.5 472.9,489.7 476.3,489.8 479.8,489.9 483.2,490.1 486.7,490.2 490.2,490.3 493.6,490.5 497.1,490.6 500.5,490.7 504.0,490.8" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5 3"/>
+<polyline points="92.2,492.7 95.6,490.7 99.1,488.8 102.6,486.9 106.0,484.9 109.5,483.0 112.9,481.1 116.4,479.2 119.9,477.2 123.3,475.3 126.8,473.4 130.2,471.5 133.7,469.5 137.2,467.6 140.6,465.7 144.1,463.7 147.5,461.8 151.0,459.9 154.5,458.0 157.9,456.0 161.4,454.1 164.9,452.2 168.3,450.3 171.8,448.3 175.2,446.4 178.7,444.5 182.2,442.5 185.6,440.6 189.1,438.7 192.5,436.8 196.0,434.8 199.5,432.9 202.9,431.0 206.4,429.1 209.8,427.1 213.3,425.2 216.8,423.3 220.2,421.4 223.7,419.4 227.1,417.5 230.6,415.6 234.1,413.6 237.5,411.7 241.0,409.8 244.4,407.9 247.9,405.9 251.4,404.0 254.8,402.1 258.3,400.2 261.8,398.2 265.2,396.3 268.7,394.4 272.1,392.4 275.6,390.5 279.1,388.6 282.5,386.7 286.0,384.7 289.4,382.8 292.9,380.9 296.4,379.0 299.8,377.0 303.3,375.1 306.7,373.2 310.2,371.2 313.7,369.3 317.1,367.4 320.6,365.5 324.0,363.5 327.5,361.6 331.0,359.7 334.4,357.8 337.9,355.8 341.3,353.9 344.8,352.0 348.3,350.1 351.7,348.1 355.2,346.2 358.7,344.3 362.1,342.3 365.6,340.4 369.0,338.5 372.5,336.6 376.0,334.6 379.4,332.7 382.9,330.8 386.3,328.9 389.8,326.9 393.3,325.0 396.7,323.1 400.2,321.1 403.6,319.2 407.1,317.3 410.6,315.4 414.0,313.4 417.5,311.5 420.9,309.6 424.4,307.7 427.9,305.7 431.3,303.8 434.8,301.9 438.2,299.9 441.7,298.0 445.2,296.1 448.6,294.2 452.1,292.2 455.6,290.3 459.0,288.4 462.5,286.5 465.9,284.5 469.4,282.6 472.9,280.7 476.3,278.7 479.8,276.8 483.2,274.9 486.7,273.0 490.2,271.0 493.6,269.1 497.1,267.2 500.5,265.3 504.0,263.3" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 3"/>
+<polyline points="92.2,216.9 95.6,249.8 99.1,274.8 102.6,294.5 106.0,310.1 109.5,322.9 112.9,333.3 116.4,342.0 119.9,349.3 123.3,355.4 126.8,360.5 130.2,364.9 133.7,368.6 137.2,371.8 140.6,374.4 144.1,376.6 147.5,378.5 151.0,380.1 154.5,381.3 157.9,382.4 161.4,383.2 164.9,383.8 168.3,384.2 171.8,384.5 175.2,384.6 178.7,384.7 182.2,384.5 185.6,384.3 189.1,384.0 192.5,383.6 196.0,383.1 199.5,382.6 202.9,381.9 206.4,381.2 209.8,380.5 213.3,379.7 216.8,378.8 220.2,377.9 223.7,376.9 227.1,375.9 230.6,374.9 234.1,373.8 237.5,372.7 241.0,371.5 244.4,370.4 247.9,369.2 251.4,367.9 254.8,366.7 258.3,365.4 261.8,364.1 265.2,362.8 268.7,361.4 272.1,360.0 275.6,358.6 279.1,357.2 282.5,355.8 286.0,354.4 289.4,352.9 292.9,351.5 296.4,350.0 299.8,348.5 303.3,347.0 306.7,345.5 310.2,343.9 313.7,342.4 317.1,340.8 320.6,339.3 324.0,337.7 327.5,336.1 331.0,334.5 334.4,332.9 337.9,331.3 341.3,329.7 344.8,328.1 348.3,326.5 351.7,324.8 355.2,323.2 358.7,321.5 362.1,319.9 365.6,318.2 369.0,316.5 372.5,314.8 376.0,313.2 379.4,311.5 382.9,309.8 386.3,308.1 389.8,306.4 393.3,304.7 396.7,303.0 400.2,301.2 403.6,299.5 407.1,297.8 410.6,296.1 414.0,294.3 417.5,292.6 420.9,290.8 424.4,289.1 427.9,287.4 431.3,285.6 434.8,283.8 438.2,282.1 441.7,280.3 445.2,278.6 448.6,276.8 452.1,275.0 455.6,273.2 459.0,271.5 462.5,269.7 465.9,267.9 469.4,266.1 472.9,264.3 476.3,262.6 479.8,260.8 483.2,259.0 486.7,257.2 490.2,255.4 493.6,253.6 497.1,251.8 500.5,250.0 504.0,248.2" fill="none" stroke="#EEF2F8" stroke-width="2.5"/>
+<line x1="90.0" y1="384.7" x2="504.0" y2="384.7" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="177.2" y1="506.0" x2="177.2" y2="384.7" stroke="#34D399" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle cx="177.2" cy="384.7" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<line x1="182.6" y1="388.3" x2="262.1" y2="408.9" stroke="#34D399" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="497.5" y="410.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">AM-GM min E* = 2(Rₜ+2)w√(R_reg P_hold / μ)</text>
+<text x="117.2" y="305.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Ch. B: L·w²/(μτ)</text>
+<text x="433.2" y="321.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Ch. C: L·R·P·τ</text>
+<text x="346.0" y="236.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">dynamicDissipation = B + C</text>
+<text x="36.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Cauchy-Schwarz also proved: uniform τ minimizes ∑ w²/(μ τᵢ) for fixed total τ_total.</text>
+<text x="36.0" y="595.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">System permutations (perm × id_B) give exact bathHeat = 0 (bennett_reversible_channelA_zero).</text>
+<line x1="526.0" y1="74.0" x2="526.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Finite (E_dyn, mdlBits) Pareto optimum</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">finite_thermo_mdl_pareto_optimum · illustrative discrete grid</text>
+<line x1="594.0" y1="368.0" x2="912.0" y2="368.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="590.0" y1="368.0" x2="594.0" y2="368.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="586.0" y="371.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="594.0" y1="248.0" x2="912.0" y2="248.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="590.0" y1="248.0" x2="594.0" y2="248.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="586.0" y="251.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">m</text>
+<line x1="594.0" y1="128.0" x2="912.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="590.0" y1="128.0" x2="594.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="586.0" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">mdlBits</text>
+<line x1="594.0" y1="368.0" x2="594.0" y2="373.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="594.0" y="385.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="753.0" y1="368.0" x2="753.0" y2="373.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="753.0" y="385.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">M₀/λ</text>
+<line x1="912.0" y1="368.0" x2="912.0" y2="373.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="912.0" y="385.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">E_dyn</text>
+<line x1="594.0" y1="368.0" x2="912.0" y2="368.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="594.0" y1="368.0" x2="594.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="753.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Dynamic dissipation E_dyn(Rₜ, Rₛ, τ)</text>
+<text x="552.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 552 248)">mdlBits(Rₜ, Rₛ) (free ≥ 0)</text>
+<rect x="778.4" y="128.0" width="133.6" height="240.0" fill="#F87171" fill-opacity="0.08"/>
+<line x1="778.4" y1="128.0" x2="778.4" y2="368.0" stroke="#F87171" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="845.2" y="161.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">Diverges in Rₜ, Rₛ</text>
+<text x="845.2" y="185.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">E_dyn > M₀ / λ</text>
+<polyline points="629.0,171.2 651.2,238.4 679.9,281.6 718.0,308.0 756.2,315.2" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="3 2"/>
+<circle cx="629.0" cy="171.2" r="3.4" fill="#8B97AC"/>
+<circle cx="651.2" cy="238.4" r="3.4" fill="#8B97AC"/>
+<circle cx="679.9" cy="281.6" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="718.0" cy="308.0" r="3.4" fill="#8B97AC"/>
+<circle cx="756.2" cy="315.2" r="3.4" fill="#8B97AC"/>
+<circle cx="670.3" cy="204.8" r="3.4" fill="#8B97AC"/>
+<circle cx="702.1" cy="245.6" r="3.4" fill="#8B97AC"/>
+<circle cx="740.3" cy="272.0" r="3.4" fill="#8B97AC"/>
+<circle cx="759.4" cy="224.0" r="3.4" fill="#8B97AC"/>
+<line x1="606.7" y1="220.9" x2="778.4" y2="363.4" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="679.9" y1="288.6" x2="679.9" y2="333.2" stroke="#34D399" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text x="679.9" y="345.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Minimal (Rₜ*, Rₛ*, τ*)</text>
+<text x="651.2" y="188.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">m + λ·E = min</text>
+<line x1="548.0" y1="424.0" x2="924.0" y2="424.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">TOY MODEL SCOPE CAVEATS (PP-0246)</text>
+<text x="548.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Heat is a defined algebraic formula, not derived</text>
+<text x="548.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  from a physical stochastic process.</text>
+<text x="548.0" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• wMin is a free positive real (no W₂ metric).</text>
+<text x="548.0" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• nErase appears identically on both sides of the</text>
+<text x="548.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  erasure inequality; mdlBits is any function ≥ 0.</text>
+<text x="548.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">• No neural or algorithmic encoder is defined here.</text>
+<text x="548.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Grade: toy_model · standard axioms only.</text>
+</svg>

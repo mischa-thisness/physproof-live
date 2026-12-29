@@ -175,33 +175,70 @@ test('TRUST.md links to the contract of the repo of the file', () => {
   }
 });
 
-test('all 10 flagship OLED vector visuals exist, obey strict CSP, and wire clickable modal expansions into their dossiers', async () => {
+test('all 278 OLED vector visuals exist, cover 100% of PP-tagged modules, obey strict CSP, and wire clickable modal expansions into their dossiers', async () => {
   const { DOSSIER_VISUALS, visualForModule } = await import('../public/dossier_visuals.js');
   const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
-  assert.equal(DOSSIER_VISUALS.length, 10);
+  const VIS_DIR = path.join(PUBLIC, 'visuals');
+  assert.equal(DOSSIER_VISUALS.length, 278);
 
+  const seenIds = new Set();
+  const seenSrcs = new Set();
+  const seenMods = new Set();
   for (const vis of DOSSIER_VISUALS) {
+    assert.ok(!seenIds.has(vis.id), `Duplicate visual id: ${vis.id}`);
+    assert.ok(!seenSrcs.has(vis.src), `Duplicate visual src: ${vis.src}`);
+    seenIds.add(vis.id);
+    seenSrcs.add(vis.src);
+    assert.ok(vis.title && vis.title.length <= 115, `${vis.id} title missing or too long`);
+    assert.ok(vis.caption && vis.caption.length <= 175, `${vis.id} caption missing or too long`);
+
     const svgPath = path.join(PUBLIC, vis.src.replace(/^\/+/, ''));
     assert.ok(fs.existsSync(svgPath), `Missing SVG asset: ${vis.src}`);
     const svg = fs.readFileSync(svgPath, 'utf8');
     assert.ok(svg.includes('fill="#000000"'), `${vis.id} must use pure OLED #000000 ground`);
+    assert.ok(svg.includes('viewBox="0 0 960 640"'), `${vis.id} must use 960x640 viewBox`);
     assert.ok(!/<style\b/i.test(svg) && !/\bstyle=/.test(svg) && !/<script\b/i.test(svg), `${vis.id} must have 0 inline styles/scripts for strict CSP`);
+    assert.ok(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(svg), `${vis.id} must have 0 external URLs`);
     assert.ok(!/&(?!amp;|lt;|gt;|quot;|apos;|#[0-9]+;|#x[0-9a-fA-F]+;)/.test(svg), `${vis.id} must have 0 unescaped XML ampersands`);
     for (const [, inner] of svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)) {
       const stripped = inner.replace(/<\/?tspan\b[^>]*>/g, '');
       assert.ok(!/</.test(stripped), `${vis.id} must have 0 unescaped '<' inside <text>: ${stripped}`);
     }
-    assert.equal(visualForModule(vis.modules[0])?.id, vis.id);
+    for (const m of vis.modules) {
+      assert.ok(!seenMods.has(m), `Duplicate module visual mapping: ${m}`);
+      seenMods.add(m);
+      assert.equal(visualForModule(m)?.id, vis.id);
+    }
     assert.equal(visualForModule('', vis.relPaths[0])?.id, vis.id);
   }
 
-  // Test PhysProof module dossier rendering + clickable expansion modal
+  // Exact 1:1 parity between public/visuals/*.svg and DOSSIER_VISUALS (no orphans)
+  const diskSvgs = new Set(fs.readdirSync(VIS_DIR).filter((f) => f.endsWith('.svg')).map((f) => `/visuals/${f}`));
+  assert.deepEqual(diskSvgs, seenSrcs, 'public/visuals/*.svg must match DOSSIER_VISUALS 1:1 with zero orphans');
+
+  // 100% coverage of every unique PP-XXXX tagged module in tags.json
+  const tagsDoc = readData('tags.json');
+  const taggedMods = [...new Set(tagsDoc.tags.map((t) => t.module).filter(Boolean))];
+  const missingTagged = taggedMods.filter((m) => !visualForModule(m));
+  assert.deepEqual(missingTagged, [], 'every PP-XXXX tagged module must have a curated OLED vector diagram');
+
+  // Test PhysProof module dossier rendering + clickable expansion modal (flagship + newly added pillar modules)
   globalThis.document.body.childNodes = [];
   const page = await drawModule('PhysProof.Targets.NeuralControl.DuffingCert.Theorem', 'Targets');
   const [visBtn] = all(page, (n) => n.tag === 'button' && n.className === 'md-vis-btn');
   assert.ok(visBtn, 'DuffingCert.Theorem dossier renders clickable vector visual button');
   const [thumb] = all(visBtn, (n) => n.tag === 'img' && n.className === 'md-vis-thumb');
   assert.ok(thumb?.src?.includes('06_duffing_neural_crown_592.svg'), 'thumb links to Duffing SVG');
+
+  for (const [mod, area, expectedSvg] of [
+    ['PhysProof.Analysis.UnboundedOperator.StonesTheorem', 'Analysis', '035_stones_theorem.svg'],
+    ['PhysProof.Targets.RiemannHypothesis', 'Targets', '258_riemann_hypothesis.svg'],
+    ['PhysProof.Validation.RawData.CosmologyLDLCert', 'Validation', '219_cosmology_ldl_cert.svg'],
+  ]) {
+    const p = await drawModule(mod, area);
+    const [img] = all(p, (n) => n.tag === 'img' && n.className === 'md-vis-thumb');
+    assert.ok(img?.src?.includes(expectedSvg), `${mod} dossier renders ${expectedSvg}`);
+  }
 
   visBtn.listeners.click();
   const [dlg] = all(globalThis.document.body, (n) => n.tag === 'dialog' && n.className === 'md-vis-modal');
@@ -234,8 +271,8 @@ test('all 10 flagship OLED vector visuals exist, obey strict CSP, and wire click
     assert.ok(img?.src?.includes(expectedSvg), `${relPath} external dossier renders ${expectedSvg}`);
   }
 
-  // Unmapped modules (including OddPrimeStabilizerWeyl) render zero visual buttons
-  assert.equal(visualForModule('PhysProof.Physics.Quantum.Contextuality.OddPrimeStabilizerWeyl'), null);
+  // Unmapped helper modules still render zero visual buttons
+  assert.equal(visualForModule('PhysProof.Foundations.InformationThermodynamics.LandauerErasure'), null);
   const plainPage = await drawModule('PhysProof.Foundations.InformationThermodynamics.LandauerErasure', 'Foundations');
   assert.equal(all(plainPage, (n) => n.className === 'md-vis-btn').length, 0);
 });

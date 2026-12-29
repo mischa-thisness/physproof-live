@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="pmC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="pmR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="pmG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#8B97AC"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Every two-qubit trace-one operator scores 6 on the Peres-Mermin square, beating NCHV by 2</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Two-qubit Pauli square pmOp (Fin 3 × Fin 3 → M₄(ℂ))</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Each entry Hermitian, involutory (A² = I); rows &amp; columns commute pairwise</text>
+<rect x="58.0" y="130.0" width="96.0" height="64.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.3"/>
+<text x="106.0" y="162.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">σX ⊗ I</text>
+<text x="106.0" y="180.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(0,0)</text>
+<rect x="162.0" y="130.0" width="96.0" height="64.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="1.0"/>
+<text x="210.0" y="162.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">I ⊗ σX</text>
+<text x="210.0" y="180.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(0,1)</text>
+<rect x="266.0" y="130.0" width="96.0" height="64.0" fill="#F87171" fill-opacity="0.09" stroke="#F87171" stroke-width="1.3"/>
+<text x="314.0" y="162.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">σX ⊗ σX</text>
+<text x="314.0" y="180.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(0,2)</text>
+<line x1="372.0" y1="162.0" x2="400.0" y2="162.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#pmC)"/>
+<text x="408.0" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">+I₄</text>
+<rect x="58.0" y="202.0" width="96.0" height="64.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="1.0"/>
+<text x="106.0" y="234.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">I ⊗ σZ</text>
+<text x="106.0" y="252.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(1,0)</text>
+<rect x="162.0" y="202.0" width="96.0" height="64.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.3"/>
+<text x="210.0" y="234.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">σZ ⊗ I</text>
+<text x="210.0" y="252.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(1,1)</text>
+<rect x="266.0" y="202.0" width="96.0" height="64.0" fill="#F87171" fill-opacity="0.09" stroke="#F87171" stroke-width="1.3"/>
+<text x="314.0" y="234.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">σZ ⊗ σZ</text>
+<text x="314.0" y="252.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(1,2)</text>
+<line x1="372.0" y1="234.0" x2="400.0" y2="234.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#pmC)"/>
+<text x="408.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">+I₄</text>
+<rect x="58.0" y="274.0" width="96.0" height="64.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="1.0"/>
+<text x="106.0" y="306.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">σX ⊗ σZ</text>
+<text x="106.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(2,0)</text>
+<rect x="162.0" y="274.0" width="96.0" height="64.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="1.0"/>
+<text x="210.0" y="306.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">σZ ⊗ σX</text>
+<text x="210.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(2,1)</text>
+<rect x="266.0" y="274.0" width="96.0" height="64.0" fill="#F87171" fill-opacity="0.09" stroke="#F87171" stroke-width="1.3"/>
+<text x="314.0" y="306.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12.0" font-weight="600" fill="#F87171" text-anchor="middle">σY ⊗ σY</text>
+<text x="314.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(2,2)</text>
+<line x1="372.0" y1="306.0" x2="400.0" y2="306.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#pmC)"/>
+<text x="408.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">+I₄</text>
+<line x1="148.0" y1="188.0" x2="168.0" y2="208.0" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="3 2"/>
+<text x="172.0" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">{·,·} = 0</text>
+<line x1="106.0" y1="348.0" x2="106.0" y2="376.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#pmC)"/>
+<text x="106.0" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">+I₄</text>
+<line x1="210.0" y1="348.0" x2="210.0" y2="376.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#pmC)"/>
+<text x="210.0" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">+I₄</text>
+<line x1="314.0" y1="348.0" x2="314.0" y2="376.0" stroke="#F87171" stroke-width="1.8" marker-end="url(#pmR)"/>
+<text x="314.0" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">−I₄</text>
+<line x1="36.0" y1="418.0" x2="468.0" y2="418.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="442.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Algebraic parity obstruction (no_deterministic_nchv)</text>
+<text x="36.0" y="466.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Classical ±1 assignment v(r,c) ∈ {−1, +1} must satisfy:</text>
+<text x="36.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8">∏ᵣ rowProd(v,r) = ∏ᵣ,c v(r,c) = ∏c colProd(v,c)</text>
+<text x="36.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">Quantum contexts demand:  (+1)³ = +1   vs   (+1)²(−1) = −1</text>
+<text x="36.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#38BDF8">Witness operator sum:  pmWitnessOp = R₀+R₁+R₂+C₀+C₁−C₂ = 6·I₄</text>
+<text x="36.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">Pure CIC₀ companion (PeresMerminCert, 0 axioms):</text>
+<text x="36.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Gaussian-integer Mat4 proof of pmWitnessMat = 6·I₄ and nchvScore ≤ 4</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Scope: whole (Cabello 2008 / Peres-Mermin 1990) · standard axioms only</text>
+<line x1="488.0" y1="74.0" x2="488.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">State-independent contextuality separation (score 0..6)</text>
+<text x="512.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">quantum_beats_probabilistic_nchv · exact gap ≥ +2 for all Tr(ρ) = 1</text>
+<line x1="562.0" y1="128.0" x2="562.0" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="562.0" y="329.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="675.3" y1="128.0" x2="675.3" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="675.3" y="329.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="788.7" y1="128.0" x2="788.7" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="788.7" y="329.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="845.3" y1="128.0" x2="845.3" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="845.3" y="329.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="902.0" y1="128.0" x2="902.0" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="902.0" y="329.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="562.0" y1="128.0" x2="562.0" y2="314.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="562.0" y1="314.0" x2="902.0" y2="314.0" stroke="#4B5870" stroke-width="1.1"/>
+<rect x="788.7" y="128.0" width="113.3" height="186.0" fill="#38BDF8" fill-opacity="0.11"/>
+<line x1="788.7" y1="128.0" x2="788.7" y2="314.0" stroke="#F87171" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="845.3" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Gap ≥ +2</text>
+<text x="554.0" y="176.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Det. NCHV</text>
+<line x1="562.0" y1="172.0" x2="788.7" y2="172.0" stroke="#F87171" stroke-width="3.0"/>
+<circle cx="788.7" cy="172.0" r="5.0" fill="#F87171"/>
+<text x="780.7" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">≤ 4 (attained by v ≡ +1)</text>
+<text x="554.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Mixture Σpₗvₗ</text>
+<line x1="562.0" y1="214.0" x2="788.7" y2="214.0" stroke="#F87171" stroke-width="3.0"/>
+<circle cx="788.7" cy="214.0" r="5.0" fill="#F87171"/>
+<text x="780.7" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">≤ 4 (any finite Λ)</text>
+<text x="554.0" y="260.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">State |00⟩</text>
+<line x1="562.0" y1="256.0" x2="902.0" y2="256.0" stroke="#38BDF8" stroke-width="3.0"/>
+<circle cx="902.0" cy="256.0" r="5.0" fill="#38BDF8"/>
+<text x="894.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">= 6 (exact)</text>
+<text x="554.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Mixed I₄/4</text>
+<line x1="562.0" y1="298.0" x2="902.0" y2="298.0" stroke="#38BDF8" stroke-width="3.0"/>
+<circle cx="902.0" cy="298.0" r="5.0" fill="#38BDF8"/>
+<text x="894.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">= 6 (any Tr ρ = 1)</text>
+<text x="732.0" y="347.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Witness expectation ⟨R₀+R₁+R₂+C₀+C₁−C₂⟩</text>
+<line x1="512.0" y1="368.0" x2="924.0" y2="368.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="392.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Sharpness &amp; hypothesis controls (all proved in Lean)</text>
+<circle cx="520.0" cy="417.0" r="3.5" fill="#C5CEDB"/>
+<text x="532.0" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">5 of 6 contexts satisfiable</text>
+<text x="924.0" y="420.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="end">classical_five_contexts_satisfiable</text>
+<text x="532.0" y="438.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">v(r,c) = +1 satisfies R₀,R₁,R₂,C₀,C₁ and scores exactly 4</text>
+<circle cx="520.0" cy="479.0" r="3.5" fill="#34D399"/>
+<text x="532.0" y="482.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">Contextual split hits all 6</text>
+<text x="924.0" y="482.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="end">contextual_assignment_satisfies_all_six</text>
+<text x="532.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">vRow ≡ +1, vCol(2,2) = −1 (differs only at (2,2)) satisfies all 6</text>
+<circle cx="520.0" cy="541.0" r="3.5" fill="#FBBF24"/>
+<text x="532.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Dichotomic ±1 is necessary</text>
+<text x="924.0" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="end">dichotomic_hypothesis_necessary</text>
+<text x="532.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Unbounded v(r,c) = 2 achieves nchvScore = 32 > 4</text>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Riemann ζ is negative on (−2, 1) and reflects off-line zeros into four distinct points</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Critical strip 0 &lt; Re s &lt; 1 &amp; 4-fold symmetry quartet</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): offLine_criticalZero_four_distinct · collapses to 2 points on Re s = 1/2</text>
+<rect x="152.2" y="128.0" width="217.6" height="368.0" fill="#38BDF8" fill-opacity="0.06"/>
+<line x1="76.0" y1="456.4" x2="446.0" y2="456.4" stroke="#131924" stroke-width="1.0"/>
+<line x1="76.0" y1="312.0" x2="446.0" y2="312.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="76.0" y1="167.6" x2="446.0" y2="167.6" stroke="#131924" stroke-width="1.0"/>
+<line x1="76.0" y1="496.0" x2="446.0" y2="496.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="76.0" y1="128.0" x2="76.0" y2="496.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="152.2" y1="496.0" x2="152.2" y2="500.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="152.2" y="513.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="261.0" y1="496.0" x2="261.0" y2="500.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="261.0" y="513.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1/2</text>
+<line x1="369.8" y1="496.0" x2="369.8" y2="500.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="369.8" y="513.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="71.5" y1="456.4" x2="76.0" y2="456.4" stroke="#4B5870" stroke-width="1.1"/>
+<text x="67.5" y="459.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">−14.1</text>
+<line x1="71.5" y1="312.0" x2="76.0" y2="312.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="67.5" y="315.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="71.5" y1="167.6" x2="76.0" y2="167.6" stroke="#4B5870" stroke-width="1.1"/>
+<text x="67.5" y="171.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+14.1</text>
+<line x1="76.0" y1="312.0" x2="446.0" y2="312.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="152.2" y1="128.0" x2="152.2" y2="496.0" stroke="#4B5870" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="369.8" y1="128.0" x2="369.8" y2="496.0" stroke="#4B5870" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="261.0" y1="128.0" x2="261.0" y2="496.0" stroke="#34D399" stroke-width="1.8"/>
+<line x1="152.2" y1="312.0" x2="369.8" y2="312.0" stroke="#38BDF8" stroke-width="3.0"/>
+<text x="295.8" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ζ(σ) &lt; 0</text>
+<text x="295.8" y="341.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">⇒ Im s ≠ 0</text>
+<polygon points="330.6,214.9 191.4,214.9 191.4,409.1 330.6,409.1" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="330.6" cy="214.9" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="191.4" cy="214.9" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="191.4" cy="409.1" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="330.6" cy="409.1" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<text x="325.6" y="203.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">s (off-line)</text>
+<text x="191.4" y="203.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">1 − s̄</text>
+<text x="191.4" y="427.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">1 − s</text>
+<text x="330.6" y="427.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">s̄</text>
+<circle cx="261.0" cy="167.6" r="4.6" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<text x="271.0" y="171.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">½ + i t  (1 − s̄ = s)</text>
+<circle cx="261.0" cy="456.4" r="4.6" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<text x="271.0" y="459.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">½ − i t</text>
+<text x="261.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Re s</text>
+<text x="40.0" y="312.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 40 312)">Im s</text>
+<text x="36.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Also proved: conj_mem_iff, one_sub_mem_iff, one_sub_conj_mem_iff</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Hardy Z bridge: Z(0) ≤ −1; ∃ t, Z(t) ≥ 0 ⇔ ∃ zero on Re s = 1/2</text>
+<text x="36.0" y="592.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0326 &amp; PP-0327 · ZetaZeroSymmetry.lean</text>
+<line x1="476.0" y1="74.0" x2="476.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact real-axis graph of ζ(σ) on (−3.6, 1.8)</text>
+<text x="500.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): ζ(σ) &lt; 0 on (−2, 1) · fails below −2 via ζ(−3) = +1/120</text>
+<rect x="657.0" y="261.1" width="204.4" height="182.9" fill="#38BDF8" fill-opacity="0.1"/>
+<line x1="548.0" y1="427.4" x2="916.0" y2="427.4" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="360.8" x2="916.0" y2="360.8" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="294.3" x2="916.0" y2="294.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="261.1" x2="916.0" y2="261.1" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="194.5" x2="916.0" y2="194.5" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="128.0" x2="916.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="588.9" y1="128.0" x2="588.9" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="657.0" y1="128.0" x2="657.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="725.2" y1="128.0" x2="725.2" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="793.3" y1="128.0" x2="793.3" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="861.5" y1="128.0" x2="861.5" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="444.0" x2="916.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="548.0" y1="128.0" x2="548.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="588.9" y1="444.0" x2="588.9" y2="448.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="588.9" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-3</text>
+<line x1="657.0" y1="444.0" x2="657.0" y2="448.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="657.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-2</text>
+<line x1="725.2" y1="444.0" x2="725.2" y2="448.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="725.2" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-1</text>
+<line x1="793.3" y1="444.0" x2="793.3" y2="448.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="793.3" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="861.5" y1="444.0" x2="861.5" y2="448.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="861.5" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="543.5" y1="427.4" x2="548.0" y2="427.4" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="430.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-5</text>
+<line x1="543.5" y1="360.8" x2="548.0" y2="360.8" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="364.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-3</text>
+<line x1="543.5" y1="294.3" x2="548.0" y2="294.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="297.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-1</text>
+<line x1="543.5" y1="261.1" x2="548.0" y2="261.1" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="264.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="543.5" y1="194.5" x2="548.0" y2="194.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+2</text>
+<line x1="543.5" y1="128.0" x2="548.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+4</text>
+<line x1="548.0" y1="261.1" x2="916.0" y2="261.1" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="861.5" y1="128.0" x2="861.5" y2="444.0" stroke="#F87171" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polyline points="548.0,260.9 549.7,260.9 551.4,260.9 553.1,260.9 554.7,260.9 556.4,260.9 558.1,260.9 559.8,260.9 561.5,260.9 563.2,260.9 564.9,260.9 566.6,260.9 568.2,260.8 569.9,260.8 571.6,260.8 573.3,260.8 575.0,260.8 576.7,260.8 578.4,260.8 580.0,260.8 581.7,260.8 583.4,260.8 585.1,260.8 586.8,260.8 588.5,260.8 590.2,260.8 591.9,260.8 593.5,260.8 595.2,260.8 596.9,260.8 598.6,260.8 600.3,260.8 602.0,260.8 603.7,260.7 605.3,260.7 607.0,260.7 608.7,260.7 610.4,260.7 612.1,260.7 613.8,260.8 615.5,260.8 617.1,260.8 618.8,260.8 620.5,260.8 622.2,260.8 623.9,260.8 625.6,260.8 627.3,260.8 629.0,260.8 630.6,260.8 632.3,260.8 634.0,260.8 635.7,260.8 637.4,260.8 639.1,260.9 640.8,260.9 642.4,260.9 644.1,260.9 645.8,260.9 647.5,260.9 649.2,260.9 650.9,261.0 652.6,261.0 654.3,261.0 655.9,261.0 657.6,261.1 659.3,261.1 661.0,261.1 662.7,261.1 664.4,261.2 666.1,261.2 667.7,261.2 669.4,261.3 671.1,261.3 672.8,261.4 674.5,261.4 676.2,261.4 677.9,261.5 679.6,261.5 681.2,261.6 682.9,261.6 684.6,261.7 686.3,261.7 688.0,261.8 689.7,261.8 691.4,261.9 693.0,262.0 694.7,262.0 696.4,262.1 698.1,262.2 699.8,262.3 701.5,262.3 703.2,262.4 704.9,262.5 706.5,262.6 708.2,262.7 709.9,262.8 711.6,262.9 713.3,263.0 715.0,263.1 716.7,263.2 718.3,263.3 720.0,263.4 721.7,263.6 723.4,263.7 725.1,263.8 726.8,264.0 728.5,264.1 730.1,264.2 731.8,264.4 733.5,264.6 735.2,264.7 736.9,264.9 738.6,265.1 740.3,265.3 742.0,265.5 743.6,265.7 745.3,265.9 747.0,266.1 748.7,266.3 750.4,266.6 752.1,266.8 753.8,267.1 755.4,267.3 757.1,267.6 758.8,267.9 760.5,268.2 762.2,268.5 763.9,268.8 765.6,269.2 767.3,269.5 768.9,269.9 770.6,270.3 772.3,270.7 774.0,271.1 775.7,271.5 777.4,272.0 779.1,272.5 780.7,273.0 782.4,273.5 784.1,274.1 785.8,274.7 787.5,275.3 789.2,275.9 790.9,276.6 792.6,277.3 794.2,278.1 795.9,278.9 797.6,279.7 799.3,280.6 801.0,281.6 802.7,282.6 804.4,283.7 806.0,284.8 807.7,286.0 809.4,287.3 811.1,288.7 812.8,290.2 814.5,291.8 816.2,293.6 817.9,295.4 819.5,297.4 821.2,299.6 822.9,302.0 824.6,304.7 826.3,307.5 828.0,310.7 829.7,314.2 831.3,318.2 833.0,322.6 834.7,327.5 836.4,333.2 838.1,339.6 839.8,347.1 841.5,355.8 843.2,366.2 844.8,378.6 846.5,393.9 848.2,413.1 849.9,437.9" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
+<polyline points="881.7,129.1 882.4,132.6 883.0,135.8 883.7,138.9 884.3,141.7 885.0,144.5 885.6,147.0 886.2,149.5 886.9,151.8 887.5,154.0 888.2,156.0 888.8,158.0 889.5,159.9 890.1,161.7 890.8,163.5 891.4,165.1 892.1,166.7 892.7,168.2 893.4,169.6 894.0,171.0 894.7,172.4 895.3,173.7 895.9,174.9 896.6,176.1 897.2,177.2 897.9,178.3 898.5,179.4 899.2,180.4 899.8,181.4 900.5,182.4 901.1,183.3 901.8,184.2 902.4,185.1 903.1,185.9 903.7,186.7 904.4,187.5 905.0,188.3 905.7,189.0 906.3,189.8 906.9,190.5 907.6,191.1 908.2,191.8 908.9,192.4 909.5,193.1 910.2,193.7 910.8,194.2 911.5,194.8 912.1,195.4 912.8,195.9 913.4,196.5 914.1,197.0 914.7,197.5 915.4,198.0 916.0,198.4" fill="none" stroke="#34D399" stroke-width="2.2"/>
+<circle cx="588.9" cy="260.8" r="4.2" fill="#F87171" stroke="#000000" stroke-width="1.1"/>
+<text x="588.9" y="236.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ζ(−3) = +1/120</text>
+<circle cx="657.0" cy="261.1" r="4.2" fill="#FBBF24" stroke="#000000" stroke-width="1.1"/>
+<text x="657.0" y="281.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ζ(−2) = 0</text>
+<circle cx="725.2" cy="263.8" r="4.2" fill="#38BDF8" stroke="#000000" stroke-width="1.1"/>
+<text x="725.2" y="247.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ζ(−1) = −1/12</text>
+<circle cx="827.4" cy="309.6" r="4.2" fill="#34D399" stroke="#000000" stroke-width="1.1"/>
+<text x="815.4" y="327.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Z(0) = ζ(½) ≈ −1.46 ≤ −1</text>
+<text x="855.5" y="154.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">pole s = 1</text>
+<text x="759.3" y="380.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Proved negative: σ ∈ (−2, 1)</text>
+<text x="759.3" y="405.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">reflection 25.4.1 on (−2, 0)</text>
+<text x="732.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Real argument σ</text>
+<line x1="500.0" y1="492.0" x2="924.0" y2="492.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Sharpness &amp; counterexamples proved in module:</text>
+<text x="500.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• reflection_iff_needs_both_bounds: s = −2 vs. 1 − s = 3 breaks 1-sided iff</text>
+<text x="500.0" y="552.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">• negativity_fails_below_neg_two: witness σ = −3 gives ζ(−3) = 1/120 > 0</text>
+<text x="500.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• criticalZeros_inter_abs_im_le_finite: finitely many zeros with |Im s| ≤ T</text>
+<text x="500.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• forall_re_eq_half_iff_forall_re_le_half: Re s ≤ 1/2 ∀ zeros ⇔ RH</text>
+</svg>

@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Dobrushin-Sokal and Gruber-Kunz criteria yield convergent Mayer series and nonzero Z</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Abstract lattice polymer gas on finite region Λ ⊆ X</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic: compatible disjoint polymers vs. overlapping excluded pairs (P ∩ Q ≠ ∅)</text>
+<line x1="86.0" y1="156.0" x2="130.0" y2="156.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="156.0" x2="86.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="86.0" cy="156.0" r="2.2" fill="#4B5870"/>
+<line x1="130.0" y1="156.0" x2="174.0" y2="156.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="130.0" y1="156.0" x2="130.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="130.0" cy="156.0" r="2.2" fill="#4B5870"/>
+<line x1="174.0" y1="156.0" x2="218.0" y2="156.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="156.0" x2="174.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="174.0" cy="156.0" r="2.2" fill="#4B5870"/>
+<line x1="218.0" y1="156.0" x2="262.0" y2="156.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="218.0" y1="156.0" x2="218.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="218.0" cy="156.0" r="2.2" fill="#4B5870"/>
+<line x1="262.0" y1="156.0" x2="306.0" y2="156.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="262.0" y1="156.0" x2="262.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="262.0" cy="156.0" r="2.2" fill="#4B5870"/>
+<line x1="306.0" y1="156.0" x2="350.0" y2="156.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="306.0" y1="156.0" x2="306.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="306.0" cy="156.0" r="2.2" fill="#4B5870"/>
+<line x1="350.0" y1="156.0" x2="394.0" y2="156.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="350.0" y1="156.0" x2="350.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="350.0" cy="156.0" r="2.2" fill="#4B5870"/>
+<line x1="394.0" y1="156.0" x2="394.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="394.0" cy="156.0" r="2.2" fill="#4B5870"/>
+<line x1="86.0" y1="200.0" x2="130.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="200.0" x2="86.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="86.0" cy="200.0" r="2.2" fill="#4B5870"/>
+<line x1="130.0" y1="200.0" x2="174.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="130.0" y1="200.0" x2="130.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="130.0" cy="200.0" r="2.2" fill="#4B5870"/>
+<line x1="174.0" y1="200.0" x2="218.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="200.0" x2="174.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="174.0" cy="200.0" r="2.2" fill="#4B5870"/>
+<line x1="218.0" y1="200.0" x2="262.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="218.0" y1="200.0" x2="218.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="218.0" cy="200.0" r="2.2" fill="#4B5870"/>
+<line x1="262.0" y1="200.0" x2="306.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="262.0" y1="200.0" x2="262.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="262.0" cy="200.0" r="2.2" fill="#4B5870"/>
+<line x1="306.0" y1="200.0" x2="350.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="306.0" y1="200.0" x2="306.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="306.0" cy="200.0" r="2.2" fill="#4B5870"/>
+<line x1="350.0" y1="200.0" x2="394.0" y2="200.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="350.0" y1="200.0" x2="350.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="350.0" cy="200.0" r="2.2" fill="#4B5870"/>
+<line x1="394.0" y1="200.0" x2="394.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="394.0" cy="200.0" r="2.2" fill="#4B5870"/>
+<line x1="86.0" y1="244.0" x2="130.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="244.0" x2="86.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="86.0" cy="244.0" r="2.2" fill="#4B5870"/>
+<line x1="130.0" y1="244.0" x2="174.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="130.0" y1="244.0" x2="130.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="130.0" cy="244.0" r="2.2" fill="#4B5870"/>
+<line x1="174.0" y1="244.0" x2="218.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="244.0" x2="174.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="174.0" cy="244.0" r="2.2" fill="#4B5870"/>
+<line x1="218.0" y1="244.0" x2="262.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="218.0" y1="244.0" x2="218.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="218.0" cy="244.0" r="2.2" fill="#4B5870"/>
+<line x1="262.0" y1="244.0" x2="306.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="262.0" y1="244.0" x2="262.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="262.0" cy="244.0" r="2.2" fill="#4B5870"/>
+<line x1="306.0" y1="244.0" x2="350.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="306.0" y1="244.0" x2="306.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="306.0" cy="244.0" r="2.2" fill="#4B5870"/>
+<line x1="350.0" y1="244.0" x2="394.0" y2="244.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="350.0" y1="244.0" x2="350.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="350.0" cy="244.0" r="2.2" fill="#4B5870"/>
+<line x1="394.0" y1="244.0" x2="394.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="394.0" cy="244.0" r="2.2" fill="#4B5870"/>
+<line x1="86.0" y1="288.0" x2="130.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="288.0" x2="86.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="86.0" cy="288.0" r="2.2" fill="#4B5870"/>
+<line x1="130.0" y1="288.0" x2="174.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="130.0" y1="288.0" x2="130.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="130.0" cy="288.0" r="2.2" fill="#4B5870"/>
+<line x1="174.0" y1="288.0" x2="218.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="288.0" x2="174.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="174.0" cy="288.0" r="2.2" fill="#4B5870"/>
+<line x1="218.0" y1="288.0" x2="262.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="218.0" y1="288.0" x2="218.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="218.0" cy="288.0" r="2.2" fill="#4B5870"/>
+<line x1="262.0" y1="288.0" x2="306.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="262.0" y1="288.0" x2="262.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="262.0" cy="288.0" r="2.2" fill="#4B5870"/>
+<line x1="306.0" y1="288.0" x2="350.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="306.0" y1="288.0" x2="306.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="306.0" cy="288.0" r="2.2" fill="#4B5870"/>
+<line x1="350.0" y1="288.0" x2="394.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="350.0" y1="288.0" x2="350.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="350.0" cy="288.0" r="2.2" fill="#4B5870"/>
+<line x1="394.0" y1="288.0" x2="394.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="394.0" cy="288.0" r="2.2" fill="#4B5870"/>
+<line x1="86.0" y1="332.0" x2="130.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="332.0" x2="86.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="86.0" cy="332.0" r="2.2" fill="#4B5870"/>
+<line x1="130.0" y1="332.0" x2="174.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="130.0" y1="332.0" x2="130.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="130.0" cy="332.0" r="2.2" fill="#4B5870"/>
+<line x1="174.0" y1="332.0" x2="218.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="332.0" x2="174.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="174.0" cy="332.0" r="2.2" fill="#4B5870"/>
+<line x1="218.0" y1="332.0" x2="262.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="218.0" y1="332.0" x2="218.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="218.0" cy="332.0" r="2.2" fill="#4B5870"/>
+<line x1="262.0" y1="332.0" x2="306.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="262.0" y1="332.0" x2="262.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="262.0" cy="332.0" r="2.2" fill="#4B5870"/>
+<line x1="306.0" y1="332.0" x2="350.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="306.0" y1="332.0" x2="306.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="306.0" cy="332.0" r="2.2" fill="#4B5870"/>
+<line x1="350.0" y1="332.0" x2="394.0" y2="332.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="350.0" y1="332.0" x2="350.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="350.0" cy="332.0" r="2.2" fill="#4B5870"/>
+<line x1="394.0" y1="332.0" x2="394.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="394.0" cy="332.0" r="2.2" fill="#4B5870"/>
+<line x1="86.0" y1="376.0" x2="130.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="86.0" cy="376.0" r="2.2" fill="#4B5870"/>
+<line x1="130.0" y1="376.0" x2="174.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="130.0" cy="376.0" r="2.2" fill="#4B5870"/>
+<line x1="174.0" y1="376.0" x2="218.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="174.0" cy="376.0" r="2.2" fill="#4B5870"/>
+<line x1="218.0" y1="376.0" x2="262.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="218.0" cy="376.0" r="2.2" fill="#4B5870"/>
+<line x1="262.0" y1="376.0" x2="306.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="262.0" cy="376.0" r="2.2" fill="#4B5870"/>
+<line x1="306.0" y1="376.0" x2="350.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="306.0" cy="376.0" r="2.2" fill="#4B5870"/>
+<line x1="350.0" y1="376.0" x2="394.0" y2="376.0" stroke="#131924" stroke-width="1.0"/>
+<circle cx="350.0" cy="376.0" r="2.2" fill="#4B5870"/>
+<circle cx="394.0" cy="376.0" r="2.2" fill="#4B5870"/>
+<rect x="69.0" y="139.0" width="34.0" height="34.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6" rx="6.0"/>
+<rect x="113.0" y="139.0" width="34.0" height="34.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6" rx="6.0"/>
+<rect x="113.0" y="183.0" width="34.0" height="34.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6" rx="6.0"/>
+<rect x="245.0" y="139.0" width="34.0" height="34.0" fill="#2DD4BF" fill-opacity="0.24" stroke="#2DD4BF" stroke-width="1.6" rx="6.0"/>
+<rect x="289.0" y="139.0" width="34.0" height="34.0" fill="#2DD4BF" fill-opacity="0.24" stroke="#2DD4BF" stroke-width="1.6" rx="6.0"/>
+<rect x="333.0" y="139.0" width="34.0" height="34.0" fill="#2DD4BF" fill-opacity="0.24" stroke="#2DD4BF" stroke-width="1.6" rx="6.0"/>
+<rect x="289.0" y="183.0" width="34.0" height="34.0" fill="#2DD4BF" fill-opacity="0.24" stroke="#2DD4BF" stroke-width="1.6" rx="6.0"/>
+<rect x="69.0" y="271.0" width="34.0" height="34.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6" rx="6.0"/>
+<rect x="69.0" y="315.0" width="34.0" height="34.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6" rx="6.0"/>
+<rect x="113.0" y="315.0" width="34.0" height="34.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6" rx="6.0"/>
+<rect x="157.0" y="315.0" width="34.0" height="34.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6" rx="6.0"/>
+<rect x="333.0" y="271.0" width="34.0" height="34.0" fill="#2DD4BF" fill-opacity="0.24" stroke="#2DD4BF" stroke-width="1.6" rx="6.0"/>
+<rect x="333.0" y="315.0" width="34.0" height="34.0" fill="#2DD4BF" fill-opacity="0.24" stroke="#2DD4BF" stroke-width="1.6" rx="6.0"/>
+<rect x="377.0" y="315.0" width="34.0" height="34.0" fill="#2DD4BF" fill-opacity="0.24" stroke="#2DD4BF" stroke-width="1.6" rx="6.0"/>
+<rect x="157.0" y="227.0" width="34.0" height="34.0" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.6" rx="6.0"/>
+<rect x="201.0" y="227.0" width="34.0" height="34.0" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.6" rx="6.0"/>
+<rect x="201.0" y="271.0" width="34.0" height="34.0" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.6" rx="6.0"/>
+<rect x="201.0" y="227.0" width="34.0" height="34.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.6" stroke-dasharray="4 2" rx="6.0"/>
+<rect x="245.0" y="227.0" width="34.0" height="34.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.6" stroke-dasharray="4 2" rx="6.0"/>
+<rect x="245.0" y="271.0" width="34.0" height="34.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.6" stroke-dasharray="4 2" rx="6.0"/>
+<circle cx="218.0" cy="244.0" r="7.0" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<text x="218.0" y="247.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#000000" text-anchor="middle">×</text>
+<text x="108.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">Polymer P₁ (w(P₁))</text>
+<text x="306.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="middle">Compatible P₂</text>
+<text x="234.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Overlap x ∈ P ∩ Q (forbidden)</text>
+<line x1="36.0" y1="424.0" x2="444.0" y2="424.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Gruber-Kunz criterion (hGK, Dobrushin pair r &lt; 1, α):</text>
+<text x="36.0" y="468.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#2DD4BF">∀ x ∈ X:  ∑_{P ∋ x} ‖w(P)‖ · ∏_{z ∈ P} (1 + α(z)) ≤ α(x)</text>
+<text x="36.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Dobrushin-Sokal simple-potential criterion (hDS):</text>
+<text x="36.0" y="512.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">∀ x ∈ X:  ‖z(x)‖ · dobrushinProd(V, α, x) ≤ r(x) &lt; 1</text>
+<text x="36.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also includes Kotecký-Preiss local bounds &amp; pressure monotonicity.</text>
+<text x="36.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Scope caveat: abstract lattice &amp; polymer gases; no gauge theory.</text>
+<text x="36.0" y="586.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0337 &amp; PP-0338 · Neumann (arXiv:2606.29404)</text>
+<line x1="472.0" y1="74.0" x2="472.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact partition-function sandwich &amp; zero-free guarantee</text>
+<text x="496.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): gruber_kunz_polymer_convergence (every finite-weight Λ)</text>
+<line x1="514.0" y1="198.0" x2="910.0" y2="198.0" stroke="#4B5870" stroke-width="1.4"/>
+<rect x="570.0" y="186.0" width="272.0" height="24.0" fill="#2DD4BF" fill-opacity="0.14" stroke="#2DD4BF" stroke-width="1.1" stroke-dasharray="3 2"/>
+<line x1="514.0" y1="190.0" x2="514.0" y2="206.0" stroke="#F87171" stroke-width="1.8"/>
+<circle cx="514.0" cy="198.0" r="3.2" fill="#F87171"/>
+<text x="514.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">0</text>
+<text x="514.0" y="176.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">excluded</text>
+<line x1="570.0" y1="190.0" x2="570.0" y2="206.0" stroke="#38BDF8" stroke-width="1.8"/>
+<circle cx="570.0" cy="198.0" r="3.2" fill="#38BDF8"/>
+<text x="570.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">∏(1−r_x)</text>
+<text x="570.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">lower prod</text>
+<line x1="640.0" y1="190.0" x2="640.0" y2="206.0" stroke="#C5CEDB" stroke-width="1.8"/>
+<circle cx="640.0" cy="198.0" r="3.2" fill="#C5CEDB"/>
+<text x="640.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB" text-anchor="middle">Z_ℝ(−‖w‖)</text>
+<text x="640.0" y="176.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">real min</text>
+<line x1="712.0" y1="190.0" x2="712.0" y2="206.0" stroke="#34D399" stroke-width="1.8"/>
+<circle cx="712.0" cy="198.0" r="4.2" fill="#34D399"/>
+<text x="712.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">‖Z(w, Λ)‖</text>
+<text x="712.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">complex |Z|</text>
+<line x1="780.0" y1="190.0" x2="780.0" y2="206.0" stroke="#C5CEDB" stroke-width="1.8"/>
+<circle cx="780.0" cy="198.0" r="3.2" fill="#C5CEDB"/>
+<text x="780.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB" text-anchor="middle">Z_ℝ(‖w‖)</text>
+<text x="780.0" y="176.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">real max</text>
+<line x1="842.0" y1="190.0" x2="842.0" y2="206.0" stroke="#38BDF8" stroke-width="1.8"/>
+<circle cx="842.0" cy="198.0" r="3.2" fill="#38BDF8"/>
+<text x="842.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">∏(1+r_x)</text>
+<text x="842.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">upper prod</text>
+<line x1="910.0" y1="190.0" x2="910.0" y2="206.0" stroke="#8B97AC" stroke-width="1.8"/>
+<circle cx="910.0" cy="198.0" r="3.2" fill="#8B97AC"/>
+<text x="910.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#8B97AC" text-anchor="middle">∞</text>
+<text x="910.0" y="176.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">finite</text>
+<text x="712.0" y="268.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#34D399" text-anchor="middle">Z(w, Λ) = exp(Mayer(w, Λ))   ∧   Z(w, Λ) ≠ 0</text>
+<line x1="496.0" y1="294.0" x2="924.0" y2="294.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact uniform bounds proved by both engines</text>
+<line x1="496.0" y1="336.0" x2="924.0" y2="336.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="496.0" y="356.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#38BDF8">PP-0337 · dobrushin_sokal_convergence</text>
+<text x="496.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Effective activity: ∀ Λ (x ∉ Λ),  ‖z_eff(V, z, Λ, x)‖ ≤ r(x) &lt; 1</text>
+<text x="496.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Reduced Ursell series (n(x) = 0):  ∑ |z|^{δ_x+n}/n! · |φ^T| ≤ r(x)</text>
+<text x="496.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Full Ursell series &amp; correlation:  ‖z(x)·ρ_Λ(x)‖ ≤ α(x)</text>
+<text x="496.0" y="436.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Partition identity:  volPartitionFun V z Λ = exp(volMayerSeries) ≠ 0</text>
+<line x1="496.0" y1="462.0" x2="924.0" y2="462.0" stroke="#2DD4BF" stroke-width="1.8"/>
+<text x="496.0" y="482.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#2DD4BF">PP-0338 · gruber_kunz_polymer_convergence</text>
+<text x="496.0" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Mayer absolute bound:  ‖Mayer(w, Λ)‖ ≤ −Mayer_ℝ(−‖w‖, Λ)</text>
+<text x="496.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Site-wise log bound:  ≤ ∑_{x ∈ Λ} (−log(1 − r(x))) &lt; ∞</text>
+<text x="496.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Zero-free identity:  polymerPartitionFun w Λ = exp(Mayer) ≠ 0</text>
+<line x1="496.0" y1="566.0" x2="924.0" y2="566.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Unconditional analyticity of log Z inside the Dobrushin-Sokal / Gruber-Kunz polydisc</text>
+</svg>

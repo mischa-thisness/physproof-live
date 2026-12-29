@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Pure-CIC₀ Q20 Picard-Taylor margin and Simplex gate trap Lyapunov trajectories</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr148r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="arr148p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr148c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Lean witness trajectory quadrotorWitnessVSeq (Q20, scale 2²⁰)</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Even steps propose rogue ΔV = +400,000 (rejected → fallback); odd steps admit safe neural ΔV</text>
+<rect x="86.0" y="126.0" width="474.0" height="31.9" fill="#F87171" fill-opacity="0.07"/>
+<rect x="86.0" y="157.9" width="474.0" height="2.6" fill="#FBBF24" fill-opacity="0.18"/>
+<rect x="86.0" y="467.4" width="474.0" height="20.6" fill="#34D399" fill-opacity="0.13"/>
+<line x1="86.0" y1="488.0" x2="560.0" y2="488.0" stroke="#4B5870" stroke-width="0.9"/>
+<text x="78.0" y="491.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="86.0" y1="405.5" x2="560.0" y2="405.5" stroke="#131924" stroke-width="0.9"/>
+<text x="78.0" y="409.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.25</text>
+<line x1="86.0" y1="323.0" x2="560.0" y2="323.0" stroke="#131924" stroke-width="0.9"/>
+<text x="78.0" y="326.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.50</text>
+<line x1="86.0" y1="240.4" x2="560.0" y2="240.4" stroke="#131924" stroke-width="0.9"/>
+<text x="78.0" y="243.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.75</text>
+<line x1="86.0" y1="157.9" x2="560.0" y2="157.9" stroke="#131924" stroke-width="0.9"/>
+<text x="78.0" y="161.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.00</text>
+<line x1="86.0" y1="126.0" x2="86.0" y2="488.0" stroke="#131924" stroke-width="0.8"/>
+<line x1="86.0" y1="488.0" x2="86.0" y2="493.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="86.0" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="193.7" y1="126.0" x2="193.7" y2="488.0" stroke="#131924" stroke-width="0.8"/>
+<line x1="193.7" y1="488.0" x2="193.7" y2="493.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="193.7" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="301.5" y1="126.0" x2="301.5" y2="488.0" stroke="#131924" stroke-width="0.8"/>
+<line x1="301.5" y1="488.0" x2="301.5" y2="493.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="301.5" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="409.2" y1="126.0" x2="409.2" y2="488.0" stroke="#131924" stroke-width="0.8"/>
+<line x1="409.2" y1="488.0" x2="409.2" y2="493.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="409.2" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">15</text>
+<line x1="473.8" y1="126.0" x2="473.8" y2="488.0" stroke="#131924" stroke-width="0.8"/>
+<line x1="473.8" y1="488.0" x2="473.8" y2="493.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="473.8" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">18</text>
+<line x1="560.0" y1="126.0" x2="560.0" y2="488.0" stroke="#131924" stroke-width="0.8"/>
+<line x1="560.0" y1="488.0" x2="560.0" y2="493.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="560.0" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">22</text>
+<line x1="86.0" y1="126.0" x2="86.0" y2="488.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="86.0" y1="488.0" x2="560.0" y2="488.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="323.0" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">ZOH step k  (h = 1/16, h² = 1/256)</text>
+<text x="40.0" y="307.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 40 307.0)">Lyapunov level V / 2²⁰</text>
+<line x1="86.0" y1="157.9" x2="560.0" y2="157.9" stroke="#F87171" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="556.0" y="151.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">vMax = 1,048,576 (1.0) · ε_ODE = 8,192</text>
+<line x1="86.0" y1="467.4" x2="560.0" y2="467.4" stroke="#34D399" stroke-width="1.4"/>
+<text x="94.0" y="460.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">vTarget = 65,536 (1/16) — trapped ∀ k ≥ 18</text>
+<line x1="86.0" y1="204.7" x2="107.5" y2="129.1" stroke="#F87171" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arr148r)"/>
+<text x="116.2" y="140.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Unfiltered rogue +400k > vMax</text>
+<polyline points="86.0,204.7 107.5,215.0 129.1,225.3 150.6,235.6 172.2,246.0 193.7,256.3 215.3,266.6 236.8,276.9 258.4,287.2 279.9,297.5 301.5,307.8 323.0,318.2 344.5,328.5 366.1,338.8 387.6,349.1 409.2,359.4 430.7,369.7 452.3,380.0 473.8,390.4" fill="none" stroke="#8B97AC" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="312.2" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Outer bound V₀ − k·ρ</text>
+<polyline points="86.0,204.7 107.5,217.6 129.1,235.6 150.6,248.5 172.2,266.6 193.7,279.5 215.3,297.5 236.8,310.4 258.4,328.5 279.9,341.4 301.5,359.4 323.0,372.3 344.5,390.4 366.1,403.3 387.6,421.3 409.2,434.2 430.7,452.3 452.3,465.1 473.8,483.2 495.4,477.7 516.9,477.7 538.5,477.7 560.0,477.7" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="86.0" cy="204.7" r="3.6" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="107.5" cy="217.6" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="129.1" cy="235.6" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="150.6" cy="248.5" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="172.2" cy="266.6" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="193.7" cy="279.5" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="215.3" cy="297.5" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="236.8" cy="310.4" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="258.4" cy="328.5" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="279.9" cy="341.4" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="301.5" cy="359.4" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="323.0" cy="372.3" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="344.5" cy="390.4" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="366.1" cy="403.3" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="387.6" cy="421.3" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="409.2" cy="434.2" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="430.7" cy="452.3" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="452.3" cy="465.1" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="473.8" cy="483.2" r="3.6" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="495.4" cy="477.7" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="516.9" cy="477.7" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="538.5" cy="477.7" r="2.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="560.0" cy="477.7" r="2.8" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="473.8" cy="483.2" r="5.2" fill="none" stroke="#34D399" stroke-width="1.6"/>
+<line x1="473.8" y1="475.2" x2="473.8" y2="425.0" stroke="#34D399" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="556.0" y="419.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k = 18: V = 15,264 ≤ vTarget</text>
+<line x1="36.0" y1="544.0" x2="560.0" y2="544.0" stroke="#1F2735" stroke-width="1.0"/>
+<circle cx="48.0" cy="564.0" r="4.0" fill="#FBBF24"/>
+<text x="58.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Fallback u_fb selected (rogue +400k blocked)</text>
+<circle cx="310.0" cy="564.0" r="4.0" fill="#34D399"/>
+<text x="320.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Safe neural u_nn admitted</text>
+<text x="36.0" y="590.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">Exact Q20 margins: ε_ODE(quadrotor6d) = 8,192 (1/128) · ε_ODE(acrobot4d) = 6,144 (3/512)</text>
+<text x="36.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Picard-Taylor bound: dev ≤ ⌈L·F / (2·256·2²⁰)⌉, ε_ODE = ⌈G·dev / 2²⁰⌉ + ⌈H·F² / (2·256·2⁴⁰)⌉</text>
+<line x1="582.0" y1="74.0" x2="582.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="604.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Why ε_ODE matters: borderline control test</text>
+<text x="604.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">quadrotor6d_and_acrobot4d_simplex_controls (rfl, 0 axioms)</text>
+<line x1="626.0" y1="212.0" x2="916.0" y2="212.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="761.0" y1="124.0" x2="761.0" y2="168.0" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="761.0" y1="186.0" x2="761.0" y2="218.0" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="761.0" y="118.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">−ρ = −32,768</text>
+<text x="604.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Safe NN (−65,536 + 8,192)</text>
+<rect x="642.2" y="150.0" width="29.7" height="12.0" fill="#FBBF24" fill-opacity="0.6"/>
+<circle cx="671.9" cy="156.0" r="4.0" fill="#34D399"/>
+<text x="679.9" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">−57,344 ✓ ADMIT</text>
+<text x="604.0" y="180.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Borderline (−36,000): ε=0 vs +8,192</text>
+<rect x="749.2" y="188.0" width="29.7" height="12.0" fill="#F87171" fill-opacity="0.45" stroke="#F87171" stroke-width="1.0"/>
+<circle cx="749.2" cy="194.0" r="3.8" fill="#8B97AC"/>
+<circle cx="778.9" cy="194.0" r="4.2" fill="#F87171"/>
+<text x="786.9" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">−27,808 ✗ REJECT</text>
+<line x1="642.2" y1="212.0" x2="642.2" y2="217.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="642.2" y="229.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">−65k</text>
+<line x1="761.0" y1="212.0" x2="761.0" y2="217.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="761.0" y="229.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">−32.8k</text>
+<line x1="879.8" y1="212.0" x2="879.8" y2="217.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="879.8" y="229.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="604.0" y1="248.0" x2="924.0" y2="248.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="604.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Two-regime runtime Simplex switching law</text>
+<line x1="604.0" y1="288.0" x2="604.0" y2="354.0" stroke="#38BDF8" stroke-width="3.0"/>
+<text x="616.0" y="298.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">Outer regime (V > vTarget):</text>
+<text x="616.0" y="316.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Admit u_nn iff ΔV(u_nn) + ε_ODE ≤ −ρ;</text>
+<text x="616.0" y="333.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">else switch to certified fallback u_fb.</text>
+<text x="616.0" y="350.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">Guarantees Vₖ + k·ρ ≤ V₀ &amp; V_inter ≤ vMax.</text>
+<line x1="604.0" y1="370.0" x2="604.0" y2="436.0" stroke="#34D399" stroke-width="3.0"/>
+<text x="616.0" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Target-ball regime (V ≤ vTarget):</text>
+<text x="616.0" y="398.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Admit u_nn iff V + ΔV(u_nn) + ε_ODE ≤ vTarget;</text>
+<text x="616.0" y="415.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">else switch to target-trapping fallback u_fb.</text>
+<text x="616.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Guarantees ∀ m, Vₖ₊ₘ ≤ vTarget (forward trap).</text>
+<line x1="604.0" y1="456.0" x2="924.0" y2="456.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="604.0" y="476.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Trust &amp; PP-0260 clauses scope:</text>
+<text x="604.0" y="495.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• Pure CIC₀: 0 axioms, 0 Quot, 0 opaque (Init-only).</text>
+<text x="604.0" y="513.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Proves exact integer Picard-Taylor remainder algebra</text>
+<text x="604.0" y="529.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  and abstract two-regime switching invariants.</text>
+<text x="604.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• NOT verified: real HasDerivAt Picard-Lindelöf ODEs,</text>
+<text x="604.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">  [0, h] tube/ZOH drift, concrete plant f(x,u)/V(x) for</text>
+<text x="604.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">  deltaVSeq, standalone quadrotor/acrobot params, HW.</text>
+<text x="604.0" y="602.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">Decl: simplex_envelope0_headline_bundle</text>
+</svg>

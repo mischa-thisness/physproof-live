@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Yang-Mills target splits finite-lattice gap from open continuum Clay axiom</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a127p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a127r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="a127a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a127c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399">Proved without YM axiom: finite-lattice Perron-Frobenius gap</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">yang_mills_lattice_mass_gap · ∀ compact simple G, unitary ρ, finite (d, L, β)</text>
+<circle cx="136.0" cy="224.0" r="76.0" fill="#34D399" fill-opacity="0.05" stroke="#1F2735" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="136.0" cy="224.0" r="48.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.6"/>
+<line x1="50.0" y1="224.0" x2="86.0" y2="224.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="186.0" y1="224.0" x2="228.0" y2="224.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="136.0" y1="138.0" x2="136.0" y2="198.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="136.0" y1="240.0" x2="136.0" y2="310.0" stroke="#4B5870" stroke-width="1.0"/>
+<circle cx="212.0" cy="224.0" r="5.5" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<text x="216.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">‖T‖ > 0</text>
+<text x="216.0" y="212.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">unique Ω > 0</text>
+<text x="136.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ψ ⊥ Ω:</text>
+<text x="136.0" y="230.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="500" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">‖Tψ‖ ≤ e⁻Δ‖T‖‖ψ‖</text>
+<line x1="184.0" y1="250.0" x2="212.0" y2="250.0" stroke="#34D399" stroke-width="1.6"/>
+<text x="204.0" y="266.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gap Δ > 0</text>
+<text x="298.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Proved clauses:</text>
+<text x="298.0" y="172.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• ‖T‖ > 0 (strictly pos)</text>
+<text x="298.0" y="190.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• ∃ Ω, ‖Ω‖ = 1, Ω > 0 a.e.</text>
+<text x="298.0" y="208.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• T Ω = ‖T‖ · Ω (simple)</text>
+<text x="298.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• ∃ Δ > 0 on {Ω}ᗮ</text>
+<text x="298.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Finite box (d, L, β) only;</text>
+<text x="298.0" y="265.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Δ may vanish as L → ∞.</text>
+<line x1="36.0" y1="338.0" x2="466.0" y2="338.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">Proved necessity of bounded-below action (no YM axiom)</text>
+<text x="36.0" y="377.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171">constructive_yang_mills_existence_unbounded_action_yields_false</text>
+<line x1="76.0" y1="444.0" x2="444.0" y2="444.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="122.0" y1="396.0" x2="122.0" y2="524.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="76.0" y1="478.0" x2="444.0" y2="478.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="130.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Any lower bound C</text>
+<line x1="90.0" y1="420.0" x2="396.0" y2="510.0" stroke="#F87171" stroke-width="2.3"/>
+<circle cx="370.0" cy="503.0" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.4"/>
+<text x="364.0" y="521.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">φ ≡ 1 − C ⇒ S(φ) = C − 1 &lt; C ⇒ False!</text>
+<text x="226.0" y="418.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">S(φ) = −φ(0) (unbounded below)</text>
+<text x="36.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Also proved: yang_mills_it_from_bit (if qft.hasMassGap Δ with Δ > 1,</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">any embedded finite spectrum with 0 &amp; e ≥ 2 inherits FiniteSpectrumHasGap).</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#F87171" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="516.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24">Continuum Clay target entries (ALL toy_model / conditional)</text>
+<text x="516.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">4D continuum Yang-Mills existence &amp; mass gap is OPEN — NOT proved!</text>
+<line x1="516.0" y1="122.0" x2="924.0" y2="122.0" stroke="#FBBF24" stroke-width="1.8"/>
+<text x="516.0" y="142.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#FBBF24">PP-0001 · yang_mills_existence_and_mass_gap</text>
+<text x="516.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">Grade: toy_model · Identity restatement of its own hypotheses:</text>
+<text x="516.0" y="177.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Takes (qft, hnt, Δ > 0, hgap, hcl) as inputs and returns them.</text>
+<text x="516.0" y="193.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Arbitrary classicalAction — no Yang-Mills action tie.</text>
+<line x1="516.0" y1="218.0" x2="924.0" y2="218.0" stroke="#F87171" stroke-width="2.0"/>
+<text x="516.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">PP-0002 · yang_mills_existence_and_mass_gap_of_axiom</text>
+<text x="516.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">Grade: toy_model · Rests directly on custom frontier axiom:</text>
+<text x="516.0" y="274.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171">axiom constructive_yang_mills_existence_axiom (G) :</text>
+<text x="516.0" y="290.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171">  WilsonContinuum.YangMillsMassGapFields G</text>
+<text x="516.0" y="308.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Applies os_reconstruction_family to assumed continuum fields.</text>
+<line x1="516.0" y1="332.0" x2="924.0" y2="332.0" stroke="#FBBF24" stroke-width="1.8"/>
+<text x="516.0" y="352.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">PP-0003 · exists_gapped_wightmanTheory_yangMillsFieldContent</text>
+<text x="516.0" y="370.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">Grade: toy_model · Free scalar witness (NOT Yang-Mills!):</text>
+<text x="516.0" y="388.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#38BDF8">(freeScalarField 1 one_pos).constantMultiplet (Fin 4 × Fin (lieDim G))</text>
+<text x="516.0" y="406.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Copies 4D free massive scalar (m=1) identically to all 4·dim(G) slots.</text>
+<text x="516.0" y="422.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Zero gauge interaction, zero Wilson action, zero 3D theory.</text>
+<line x1="516.0" y1="452.0" x2="924.0" y2="452.0" stroke="#F87171" stroke-width="1.4"/>
+<text x="516.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Kernel trust surface (2 custom project axioms, 0 sorry):</text>
+<text x="516.0" y="494.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#F87171">1. PhysProof.constructive_yang_mills_existence_axiom  (Clay gap assumed)</text>
+<text x="516.0" y="512.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#FBBF24">2. PhysProof.compact_simple_classification  (Lie dimension classification)</text>
+<text x="516.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: OPE, perturbation theory past 2-pt shape, limit uniqueness,</text>
+<text x="516.0" y="552.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">one theory for all orders, dependent field spins, or Clay continuum gap.</text>
+<text x="516.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">assert_not_axiom confirms _of_existence &amp; unbounded refutation omit YM axiom.</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-pur" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Clauses: asymptotic evaln compiler exists, yet no computable finder nears Kc</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Clause 1: Idealized asymptotic compiler existence</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Given halting e₀ on finite S &amp; dataset D on S, ∃ R_t₀, R_s₀:</text>
+<rect x="88.0" y="126.0" width="392.0" height="248.0" fill="#0C1018" fill-opacity="0.45"/>
+<rect x="224.0" y="126.0" width="256.0" height="150.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.4"/>
+<line x1="224.0" y1="126.0" x2="224.0" y2="374.0" stroke="#34D399" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="88.0" y1="276.0" x2="480.0" y2="276.0" stroke="#34D399" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="88.0" y1="374.0" x2="480.0" y2="374.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="88.0" y1="126.0" x2="88.0" y2="374.0" stroke="#4B5870" stroke-width="1.2"/>
+<circle cx="224.0" cy="276.0" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="232.0" y="291.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(R_t₀, R_s₀)</text>
+<text x="352.0" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">∀ R_t ≥ R_t₀, R_s ≥ R_s₀</text>
+<text x="352.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">∃ e_opt halting within (R_t, R_s)</text>
+<text x="352.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">E = canonicalEncoder (R_t + 2 layers)</text>
+<text x="352.0" y="226.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399" text-anchor="middle">L_prefix(z) + NLL(g, D) = C_twoPart_T</text>
+<text x="352.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Schematic resource plane</text>
+<text x="154.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Insufficient</text>
+<text x="154.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">time / tape</text>
+<text x="224.0" y="390.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399" text-anchor="middle">R_t₀</text>
+<text x="80.0" y="279.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399" text-anchor="end">R_s₀</text>
+<text x="284.0" y="406.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Time bound R_t  (layers = R_t + 2)</text>
+<text x="44.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44 250)">Tape space bound R_s</text>
+<line x1="36.0" y1="426.0" x2="496.0" y2="426.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact two-part MDL decomposition attained by e_opt</text>
+<rect x="36.0" y="464.0" width="178.0" height="24.0" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.2"/>
+<text x="125.0" y="480.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="500" fill="#34D399" text-anchor="middle">prefixCodeLength(z)</text>
+<rect x="214.0" y="464.0" width="186.0" height="24.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="307.0" y="480.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="500" fill="#38BDF8" text-anchor="middle">datasetNLL(g, D)</text>
+<text x="412.0" y="480.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#EEF2F8">= C_twoPart_T</text>
+<text x="36.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Critical scope caveat (model abstraction):</text>
+<text x="36.0" y="532.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Each layer of canonicalEncoder calls Code.evaln directly;</text>
+<text x="36.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  no trained transformer weights or gradient descent are proved.</text>
+<text x="36.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">• Uncomputability of C_twoPart_T itself is NOT proved here.</text>
+<text x="36.0" y="584.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">• 3 permanent sorries remain in CompressionIntelligence.lean.</text>
+<text x="36.0" y="604.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry in this bridge module · PP-0244</text>
+<line x1="520.0" y1="74.0" x2="520.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="544.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Clauses 2–3: No computable additive-k Kc finder</text>
+<text x="544.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">For every k ∈ ℕ, any computable g exceeds Kc(x) + k infinitely often</text>
+<line x1="584.0" y1="374.0" x2="910.0" y2="374.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="584.0" y1="132.0" x2="584.0" y2="374.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="584.0" y1="172.0" x2="910.0" y2="172.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="584.0" y1="222.0" x2="910.0" y2="222.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="584.0" y1="272.0" x2="910.0" y2="272.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="584.0" y1="322.0" x2="910.0" y2="322.0" stroke="#131924" stroke-width="1.0"/>
+<polygon points="584.0,332.0 607.3,318.0 630.6,304.0 653.9,310.0 677.1,290.0 700.4,276.0 723.7,286.0 747.0,268.0 770.3,258.0 793.6,270.0 816.9,252.0 840.1,240.0 863.4,248.0 886.7,234.0 910.0,224.0 910.0,190.0 886.7,200.0 863.4,214.0 840.1,206.0 816.9,218.0 793.6,236.0 770.3,224.0 747.0,234.0 723.7,252.0 700.4,242.0 677.1,256.0 653.9,276.0 630.6,270.0 607.3,284.0 584.0,298.0" fill="#F87171" fill-opacity="0.11"/>
+<polyline points="584.0,332.0 607.3,318.0 630.6,304.0 653.9,310.0 677.1,290.0 700.4,276.0 723.7,286.0 747.0,268.0 770.3,258.0 793.6,270.0 816.9,252.0 840.1,240.0 863.4,248.0 886.7,234.0 910.0,224.0" fill="none" stroke="#34D399" stroke-width="2.0"/>
+<polyline points="584.0,298.0 607.3,284.0 630.6,270.0 653.9,276.0 677.1,256.0 700.4,242.0 723.7,252.0 747.0,234.0 770.3,224.0 793.6,236.0 816.9,218.0 840.1,206.0 863.4,214.0 886.7,200.0 910.0,190.0" fill="none" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polyline points="584.0,312.0 607.3,292.0 630.6,284.0 653.9,272.0 677.1,238.0 700.4,248.0 723.7,246.0 747.0,206.0 770.3,222.0 793.6,230.0 816.9,180.0 840.1,198.0 863.4,174.0 886.7,186.0 910.0,152.0" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+<circle cx="677.1" cy="238.0" r="3.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="747.0" cy="206.0" r="3.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="816.9" cy="180.0" r="3.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="863.4" cy="174.0" r="3.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="910.0" cy="152.0" r="3.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<text x="908.0" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Computable g(x)</text>
+<text x="677.1" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Kc(x) + k ceiling</text>
+<text x="908.0" y="290.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Uncomputable Kc(x)</text>
+<line x1="863.4" y1="277.0" x2="886.7" y2="238.0" stroke="#34D399" stroke-width="0.9" stroke-dasharray="2 2"/>
+<text x="594.0" y="148.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic: breaches ∀ k</text>
+<text x="747.0" y="392.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Target string / code index x ∈ ℕ</text>
+<text x="556.0" y="253.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 556 253)">Code length (bits)</text>
+<line x1="544.0" y1="412.0" x2="924.0" y2="412.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="544.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Four conjuncts proved in dichotomy theorem</text>
+<circle cx="555.0" cy="459.0" r="8.5" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.2"/>
+<text x="555.0" y="462.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">1</text>
+<text x="572.0" y="462.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB">∃ R_t₀, R_s₀ → canonicalEncoder hits C_twoPart_T</text>
+<circle cx="555.0" cy="492.0" r="8.5" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.2"/>
+<text x="555.0" y="495.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">2</text>
+<text x="572.0" y="495.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB">∀ k, ¬∃ computable g : bitLen(g x) ≤ bitLen(Kc x) + k</text>
+<circle cx="555.0" cy="525.0" r="8.5" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.2"/>
+<text x="555.0" y="528.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">3</text>
+<text x="572.0" y="528.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB">∀ k, ¬∃ computable g : natPrefixLen(g x) ≤ natPrefixLen(Kc x) + k</text>
+<circle cx="555.0" cy="558.0" r="8.5" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="555.0" y="561.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">4</text>
+<text x="572.0" y="561.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#FBBF24">classifyEntropyClaim .optimalCompressorIsIdeal = .permanentGap</text>
+<text x="544.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">compressionPermanentGaps.length = 3  (rfl)</text>
+</svg>

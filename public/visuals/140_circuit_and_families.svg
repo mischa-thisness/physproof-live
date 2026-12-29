@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Bounded-depth grid edge circuits cap |I(F : G∪H | rest)| by min(2D, box side) ln q · ∂</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">7×7 grid partition: proper box R × S &amp; edge-gate circuit</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic: F ⊆ R × S (cyan), H covers outside + every row/col (violet), G (teal)</text>
+<rect x="67.0" y="137.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="115.0" y="137.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="163.0" y="137.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="211.0" y="137.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="259.0" y="137.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="307.0" y="137.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="355.0" y="137.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="67.0" y="185.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="115.0" y="185.0" width="42.0" height="42.0" fill="#38BDF8" fill-opacity="0.34" stroke="#38BDF8" stroke-width="1.2" rx="3.0"/>
+<rect x="163.0" y="185.0" width="42.0" height="42.0" fill="#38BDF8" fill-opacity="0.34" stroke="#38BDF8" stroke-width="1.2" rx="3.0"/>
+<rect x="211.0" y="185.0" width="42.0" height="42.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="1.2" rx="3.0"/>
+<rect x="259.0" y="185.0" width="42.0" height="42.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="1.2" rx="3.0"/>
+<rect x="307.0" y="185.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="355.0" y="185.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="67.0" y="233.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="115.0" y="233.0" width="42.0" height="42.0" fill="#38BDF8" fill-opacity="0.34" stroke="#38BDF8" stroke-width="1.2" rx="3.0"/>
+<rect x="163.0" y="233.0" width="42.0" height="42.0" fill="#38BDF8" fill-opacity="0.34" stroke="#38BDF8" stroke-width="1.2" rx="3.0"/>
+<rect x="211.0" y="233.0" width="42.0" height="42.0" fill="#38BDF8" fill-opacity="0.34" stroke="#38BDF8" stroke-width="1.2" rx="3.0"/>
+<rect x="259.0" y="233.0" width="42.0" height="42.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="1.2" rx="3.0"/>
+<rect x="307.0" y="233.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="355.0" y="233.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="67.0" y="281.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="115.0" y="281.0" width="42.0" height="42.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="1.2" rx="3.0"/>
+<rect x="163.0" y="281.0" width="42.0" height="42.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="1.2" rx="3.0"/>
+<rect x="211.0" y="281.0" width="42.0" height="42.0" fill="#2DD4BF" fill-opacity="0.34" stroke="#2DD4BF" stroke-width="1.2" rx="3.0"/>
+<rect x="259.0" y="281.0" width="42.0" height="42.0" fill="#2DD4BF" fill-opacity="0.34" stroke="#2DD4BF" stroke-width="1.2" rx="3.0"/>
+<rect x="307.0" y="281.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="355.0" y="281.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="67.0" y="329.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="115.0" y="329.0" width="42.0" height="42.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="1.2" rx="3.0"/>
+<rect x="163.0" y="329.0" width="42.0" height="42.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="1.2" rx="3.0"/>
+<rect x="211.0" y="329.0" width="42.0" height="42.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="1.2" rx="3.0"/>
+<rect x="259.0" y="329.0" width="42.0" height="42.0" fill="#2DD4BF" fill-opacity="0.34" stroke="#2DD4BF" stroke-width="1.2" rx="3.0"/>
+<rect x="307.0" y="329.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="355.0" y="329.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="67.0" y="377.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="115.0" y="377.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="163.0" y="377.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="211.0" y="377.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="259.0" y="377.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="307.0" y="377.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="355.0" y="377.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="67.0" y="425.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="115.0" y="425.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="163.0" y="425.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="211.0" y="425.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="259.0" y="425.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="307.0" y="425.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="355.0" y="425.0" width="42.0" height="42.0" fill="#C084FC" fill-opacity="0.17" stroke="#C084FC" stroke-width="1.2" rx="3.0"/>
+<rect x="111.0" y="181.0" width="194.0" height="194.0" fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-dasharray="5 3"/>
+<text x="312.0" y="188.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">box R×S</text>
+<rect x="200.0" y="202.0" width="16.0" height="8.0" fill="#FBBF24" stroke="#000000" stroke-width="1.0" rx="2.0"/>
+<rect x="248.0" y="250.0" width="16.0" height="8.0" fill="#FBBF24" stroke="#000000" stroke-width="1.0" rx="2.0"/>
+<rect x="132.0" y="270.0" width="8.0" height="16.0" fill="#FBBF24" stroke="#000000" stroke-width="1.0" rx="2.0"/>
+<rect x="180.0" y="270.0" width="8.0" height="16.0" fill="#FBBF24" stroke="#000000" stroke-width="1.0" rx="2.0"/>
+<rect x="104.0" y="202.0" width="16.0" height="8.0" fill="#FBBF24" stroke="#000000" stroke-width="1.0" rx="2.0"/>
+<text x="136.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">F</text>
+<text x="280.0" y="306.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">G</text>
+<text x="88.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle">H</text>
+<text x="184.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">rest</text>
+<line x1="36.0" y1="492.0" x2="444.0" y2="492.0" stroke="#1F2735" stroke-width="1.0"/>
+<rect x="42.0" y="506.0" width="14.0" height="10.0" fill="#FBBF24" rx="2.0"/>
+<text x="64.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">2-site EdgeGate (≤ D uses per grid edge)</text>
+<text x="42.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Conditioner = (F ∪ G ∪ H)ᶜ (every remaining site on grid)</text>
+<text x="42.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Not verified: other conditioning regions; here CMI = plain I(F : G∪H)</text>
+<text x="42.0" y="580.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0322 · CircuitAndFamilies.lean</text>
+<line x1="476.0" y1="74.0" x2="476.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact prefactor min(2D, |S|, |R|) · ln q vs. edge depth D</text>
+<text x="500.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): example q = 2, box min(|S|, |R|) = 8 (crossover at D = 4)</text>
+<line x1="550.0" y1="366.0" x2="916.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="318.4" x2="916.0" y2="318.4" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="270.8" x2="916.0" y2="270.8" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="223.2" x2="916.0" y2="223.2" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="175.6" x2="916.0" y2="175.6" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="128.0" x2="916.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="128.0" x2="550.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="595.8" y1="128.0" x2="595.8" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="641.5" y1="128.0" x2="641.5" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="687.2" y1="128.0" x2="687.2" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="733.0" y1="128.0" x2="733.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="778.8" y1="128.0" x2="778.8" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="824.5" y1="128.0" x2="824.5" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="870.2" y1="128.0" x2="870.2" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="916.0" y1="128.0" x2="916.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="366.0" x2="916.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="550.0" y1="128.0" x2="550.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="550.0" y1="366.0" x2="550.0" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="550.0" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="595.8" y1="366.0" x2="595.8" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="595.8" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="641.5" y1="366.0" x2="641.5" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="641.5" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="687.2" y1="366.0" x2="687.2" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="687.2" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="733.0" y1="366.0" x2="733.0" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="733.0" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="778.8" y1="366.0" x2="778.8" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="778.8" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="824.5" y1="366.0" x2="824.5" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="824.5" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="870.2" y1="366.0" x2="870.2" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="870.2" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">7</text>
+<line x1="916.0" y1="366.0" x2="916.0" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="916.0" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="545.5" y1="366.0" x2="550.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="369.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="545.5" y1="318.4" x2="550.0" y2="318.4" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="321.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2 ln q</text>
+<line x1="545.5" y1="270.8" x2="550.0" y2="270.8" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="274.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">4 ln q</text>
+<line x1="545.5" y1="223.2" x2="550.0" y2="223.2" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="226.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">6 ln q</text>
+<line x1="545.5" y1="175.6" x2="550.0" y2="175.6" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="179.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">8 ln q</text>
+<line x1="545.5" y1="128.0" x2="550.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10 ln q</text>
+<line x1="550.0" y1="366.0" x2="778.8" y2="128.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="4 3" stroke-opacity="0.75"/>
+<line x1="550.0" y1="175.6" x2="916.0" y2="175.6" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="4 3" stroke-opacity="0.75"/>
+<polyline points="550.0,366.0 733.0,175.6 916.0,175.6" fill="none" stroke="#38BDF8" stroke-width="2.8"/>
+<circle cx="550.0" cy="366.0" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="595.8" cy="318.4" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="641.5" cy="270.8" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="687.2" cy="223.2" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="733.0" cy="175.6" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="778.8" cy="175.6" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="824.5" cy="175.6" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="870.2" cy="175.6" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="916.0" cy="175.6" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="733.0" cy="175.6" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<text x="648.4" y="287.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Circuit bound 2D ln q</text>
+<text x="831.4" y="160.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Box cap min(|S|,|R|) ln q</text>
+<text x="739.9" y="214.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Crossover 2D = min(|S|,|R|)</text>
+<text x="733.0" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Max edge uses D in gate list gs</text>
+<text x="502.0" y="247.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 502 247)">Prefactor / Σ∂</text>
+<line x1="500.0" y1="418.0" x2="924.0" y2="418.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="442.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact theorem statement (PP-0322)</text>
+<text x="500.0" y="464.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">|I(⋃_k f_k : ⋃_l g_l ∪ ⋃_m h_m | (F ∪ G ∪ H)ᶜ)|</text>
+<text x="500.0" y="484.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">  ≤ min(2D, |S|, |R|) · ln q · (∑∂f_k + ∑∂g_l + ∑∂h_m)</text>
+<text x="500.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Proof combines via le_min_mul_mul:</text>
+<text x="500.0" y="532.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">1. Edge-circuit entropy bound:  S(A) ≤ (2D ln q) · ∂A  (from productGround)</text>
+<text x="500.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">2. Proper-box &amp; everyLine dichotomy bound on finite unions</text>
+<text x="500.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Tightness witness in file: 2×2 bellGridState with F = {(0,0)}, H = Fᶜ</text>
+</svg>

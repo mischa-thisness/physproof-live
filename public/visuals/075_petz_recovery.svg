@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="prC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="prP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="prR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">A channel preserves relative entropy if and only if the Petz map exactly recovers the state</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Forward channel T &amp; canonical Petz recovery map R(σ, T)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Finite dim, full-rank states &amp; images (ρ, σ, Tρ, Tσ > 0) · R(σ, T)(Tσ) = σ always</text>
+<rect x="52.0" y="134.0" width="152.0" height="124.0" fill="#111724" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="128.0" y="158.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="middle">Input Space Mₘ(ℂ)</text>
+<circle cx="96.0" cy="196.0" r="5.5" fill="#34D399"/>
+<text x="110.0" y="200.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399">σ > 0 (ref)</text>
+<circle cx="96.0" cy="228.0" r="5.5" fill="#38BDF8"/>
+<text x="110.0" y="232.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">ρ > 0 (state)</text>
+<rect x="308.0" y="134.0" width="152.0" height="124.0" fill="#111724" stroke="#8B97AC" stroke-width="1.3"/>
+<text x="384.0" y="158.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">Output Space Mₙ(ℂ)</text>
+<circle cx="350.0" cy="196.0" r="5.5" fill="#34D399"/>
+<text x="364.0" y="200.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399">T(σ) > 0</text>
+<circle cx="350.0" cy="228.0" r="5.5" fill="#38BDF8"/>
+<text x="364.0" y="232.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">T(ρ) > 0</text>
+<path d="M 206 168 Q 256 138 302 168" fill="none" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#prC)"/>
+<text x="256.0" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">CPTP channel T</text>
+<path d="M 306 232 Q 256 268 210 232" fill="none" stroke="#34D399" stroke-width="2.2" marker-end="url(#prP)"/>
+<text x="256.0" y="274.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Petz map R(σ, T)</text>
+<text x="256.0" y="304.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#EEF2F8" text-anchor="middle">R(σ,T)(Y) = σ¹/² · T†((Tσ)⁻¹/² Y (Tσ)⁻¹/²) · σ¹/²</text>
+<line x1="36.0" y1="326.0" x2="464.0" y2="326.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="250.0" y="350.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">petz_exact_recovery_iff (PP-0273)</text>
+<text x="250.0" y="374.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">D(T(ρ) ‖ T(σ)) = D(ρ ‖ σ)   ⇔   R(σ,T)(T(ρ)) = ρ</text>
+<line x1="36.0" y1="392.0" x2="464.0" y2="392.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="418.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Rotated Petz family &amp; tripartite Markov specialization:</text>
+<text x="36.0" y="440.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Rotated Petz R⁽ᵗ⁾ (t ∈ ℝ): unitary σⁱᵗ/² / (Tσ)⁻ⁱᵗ/² conjugation,</text>
+<text x="44.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">recovers σ for every t, and −2 ln sup_t F(ρ, R⁽ᵗ⁾(Tρ)) ≤ ΔD.</text>
+<text x="36.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">• Tripartite SSA (ssa_exact_recovery_iff):</text>
+<text x="44.0" y="496.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">I(A:C|B) = 0  ⇔  Petz recovery from ρ(AB) rebuilds ρ(ABC) exactly.</text>
+<text x="36.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Fawzi–Renner rotated bound: −2 ln sup_t F ≤ I(A:C|B).</text>
+<text x="36.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Clauses scope (PP-0273): finite dimension and full-rank states/images only.</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Not verified: infinite-dim von Neumann algebras or rank-deficient states.</text>
+<line x1="488.0" y1="74.0" x2="488.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Verified 1-qubit Bloch-disk witnesses (σ = I/2 at origin)</text>
+<text x="512.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact positive witness vs strict-DPI negative control proved in Lean</text>
+<circle cx="620.0" cy="224.0" r="88.0" fill="#0C1018" stroke="#1F2735" stroke-width="1.3"/>
+<line x1="532.0" y1="224.0" x2="708.0" y2="224.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="620.0" y1="136.0" x2="620.0" y2="312.0" stroke="#131924" stroke-width="1.0"/>
+<text x="620.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">+Z</text>
+<text x="720.0" y="228.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">+X</text>
+<circle cx="620.0" cy="224.0" r="4.0" fill="#C5CEDB"/>
+<circle cx="620.0" cy="180.0" r="5.2" fill="#38BDF8"/>
+<text x="612.0" y="176.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ρ (3/4,1/4)</text>
+<circle cx="664.0" cy="224.0" r="5.2" fill="#34D399"/>
+<text x="664.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">HρH†</text>
+<path d="M 626.0 180.0 A 44.0 44.0 0 0 1 664.0 218.0" fill="none" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#prC)"/>
+<path d="M 656.96 218.0 A 36.96 36.96 0 0 0 626.0 187.04" fill="none" stroke="#34D399" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#prP)"/>
+<text x="736.0" y="158.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399">Unitary witness (PASS)</text>
+<text x="736.0" y="176.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#8B97AC">petz_exact_recovery_unitary_witness</text>
+<text x="736.0" y="200.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• T = Hadamard conjugation</text>
+<text x="736.0" y="218.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">• D(Tρ ‖ Tσ) = D(ρ ‖ σ)</text>
+<text x="736.0" y="236.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">• R(σ,T)(Tρ) = ρ  (exact)</text>
+<text x="736.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">• Root fidelity F = 1</text>
+<line x1="512.0" y1="344.0" x2="924.0" y2="344.0" stroke="#1F2735" stroke-width="1.0"/>
+<circle cx="620.0" cy="474.0" r="88.0" fill="#0C1018" stroke="#1F2735" stroke-width="1.3"/>
+<line x1="532.0" y1="474.0" x2="708.0" y2="474.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="620.0" y1="386.0" x2="620.0" y2="562.0" stroke="#131924" stroke-width="1.0"/>
+<text x="620.0" y="378.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">+Z</text>
+<text x="720.0" y="478.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">+X</text>
+<circle cx="664.0" cy="474.0" r="5.2" fill="#38BDF8"/>
+<text x="664.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ρ (ρ₀₁=¼)</text>
+<line x1="658.0" y1="474.0" x2="628.0" y2="474.0" stroke="#F87171" stroke-width="2.0" marker-end="url(#prR)"/>
+<circle cx="620.0" cy="474.0" r="5.5" fill="#F87171"/>
+<text x="612.0" y="490.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">T(ρ) = σ = I/2</text>
+<text x="736.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">Dephasing control (FAIL)</text>
+<text x="736.0" y="414.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.6" font-weight="500" fill="#8B97AC">petz_dephasing_strict_dpi_negative_control</text>
+<text x="736.0" y="438.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• T = complete Z-dephasing</text>
+<text x="736.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• T(ρ) = T(σ) = I/2 (coherence lost)</text>
+<text x="736.0" y="476.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">• ∀ t, R⁽ᵗ⁾(Tρ) = σ ≠ ρ</text>
+<text x="736.0" y="496.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">• D(Tρ ‖ Tσ) ≠ D(ρ ‖ σ)</text>
+<text x="736.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Strict information loss blocks</text>
+<text x="736.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">every rotated Petz map.</text>
+</svg>

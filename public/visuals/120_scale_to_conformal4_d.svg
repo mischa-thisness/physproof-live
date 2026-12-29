@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">4D conformal currents, 15D so(4,2) Lie algebra, and 1-point virial improvement</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a120v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a120p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a120c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#C084FC">Complete 15D so(4,2) Lie algebra (so42Basis15)</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">6×6 metric η₄₂ = diag(−,+,+,+,+,−) · linear independence, span &amp; Jacobi verified</text>
+<line x1="96.0" y1="152.0" x2="444.0" y2="152.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="88.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC" text-anchor="end">Δ = +1</text>
+<line x1="96.0" y1="246.0" x2="444.0" y2="246.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="88.0" y="250.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC" text-anchor="end">Δ = 0</text>
+<line x1="96.0" y1="340.0" x2="444.0" y2="340.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="88.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC" text-anchor="end">Δ = −1</text>
+<circle cx="154.0" cy="152.0" r="16.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="154.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#38BDF8" text-anchor="middle">P₀</text>
+<circle cx="220.0" cy="152.0" r="16.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="220.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#38BDF8" text-anchor="middle">P₁</text>
+<circle cx="286.0" cy="152.0" r="16.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="286.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#38BDF8" text-anchor="middle">P₂</text>
+<circle cx="352.0" cy="152.0" r="16.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="352.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#38BDF8" text-anchor="middle">P₃</text>
+<text x="420.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">4 gens</text>
+<ellipse cx="202.0" cy="246.0" rx="78.0" ry="22.0" fill="#C084FC" fill-opacity="0.16" stroke="#C084FC" stroke-width="1.6"/>
+<text x="202.0" y="250.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="500" fill="#C084FC" text-anchor="middle">M_μν (so(3,1), 6 gens)</text>
+<circle cx="356.0" cy="246.0" r="20.0" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.8"/>
+<text x="356.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.0" font-weight="600" fill="#34D399" text-anchor="middle">D</text>
+<text x="420.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC">6 + 1</text>
+<circle cx="154.0" cy="340.0" r="16.0" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="154.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#FBBF24" text-anchor="middle">K₀</text>
+<circle cx="220.0" cy="340.0" r="16.0" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="220.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#FBBF24" text-anchor="middle">K₁</text>
+<circle cx="286.0" cy="340.0" r="16.0" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="286.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#FBBF24" text-anchor="middle">K₂</text>
+<circle cx="352.0" cy="340.0" r="16.0" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="352.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#FBBF24" text-anchor="middle">K₃</text>
+<text x="420.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">4 gens</text>
+<line x1="356.0" y1="224.0" x2="356.0" y2="174.0" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#a120c)"/>
+<text x="364.0" y="202.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8">[D, P] = +P</text>
+<line x1="356.0" y1="268.0" x2="356.0" y2="318.0" stroke="#FBBF24" stroke-width="1.5" marker-end="url(#a120v)"/>
+<text x="364.0" y="298.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#FBBF24">[D, K] = −K</text>
+<path d="M 136 334 Q 100 246 136 158" fill="none" stroke="#C084FC" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#a120v)"/>
+<text x="110.0" y="296.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C084FC" text-anchor="end">[K,P]</text>
+<line x1="36.0" y1="378.0" x2="466.0" y2="378.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">Verified brackets &amp; Jacobi (so42_full_15d_...):</text>
+<text x="36.0" y="420.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">[P_μ, P_ν] = 0,   [K_μ, K_ν] = 0,   [M_μν, D] = 0</text>
+<text x="36.0" y="439.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">[K_μ, P_ν] = 2 η_μν D − 2 M_μν  (all 15×15×15 Jacobi = 0)</text>
+<text x="36.0" y="464.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Current divergence identities (StressTensor4D):</text>
+<text x="36.0" y="484.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">∂·j_D = Tr(T),   ∂·K_α(x) = 2(η_α x_α) Tr(T)</text>
+<text x="36.0" y="504.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">Virial improvement:  ∂·(j_D − V) = 0  ⇔  Tr(T) = ∂·V</text>
+<text x="36.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">6×6 signature η₄₂:</text>
+<rect x="148.0" y="522.0" width="40.0" height="20.0" fill="#F87171" fill-opacity="0.16" stroke="#F87171" stroke-width="1.1"/>
+<text x="168.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" text-anchor="middle">−1</text>
+<rect x="196.0" y="522.0" width="40.0" height="20.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="216.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8" text-anchor="middle">+1</text>
+<rect x="244.0" y="522.0" width="40.0" height="20.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="264.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8" text-anchor="middle">+1</text>
+<rect x="292.0" y="522.0" width="40.0" height="20.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="312.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8" text-anchor="middle">+1</text>
+<rect x="340.0" y="522.0" width="40.0" height="20.0" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-width="1.1"/>
+<text x="360.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399" text-anchor="middle">+1</text>
+<rect x="388.0" y="522.0" width="40.0" height="20.0" fill="#F87171" fill-opacity="0.16" stroke="#F87171" stroke-width="1.1"/>
+<text x="408.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" text-anchor="middle">−1</text>
+<text x="36.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Card(SO42Pair) = 15 · so42Basis15_linearIndependent &amp; _span</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact 4D stress-tensor witnesses &amp; virial improvement</text>
+<text x="516.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): EM radiation, Λ negative control, &amp; free-scalar harmonic jet</text>
+<line x1="598.0" y1="126.0" x2="598.0" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="598.0" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="633.7" y1="126.0" x2="633.7" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="633.7" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="669.4" y1="126.0" x2="669.4" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="669.4" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="705.1" y1="126.0" x2="705.1" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="705.1" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="740.9" y1="126.0" x2="740.9" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="740.9" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="598.0" y1="126.0" x2="598.0" y2="316.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="598.0" y1="316.0" x2="748.0" y2="316.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="590.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end">EM radiation</text>
+<rect x="598.0" y="137.0" width="107.1" height="9.0" fill="#8B97AC" fill-opacity="0.45"/>
+<rect x="598.0" y="149.0" width="3.0" height="11.0" fill="#34D399" fill-opacity="0.88"/>
+<text x="758.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">T⁰⁰ = 3, Tr = 0 (conformal)</text>
+<text x="590.0" y="196.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">Cosmo. Λ</text>
+<rect x="598.0" y="181.0" width="35.7" height="9.0" fill="#8B97AC" fill-opacity="0.45"/>
+<rect x="598.0" y="193.0" width="142.9" height="11.0" fill="#F87171" fill-opacity="0.88"/>
+<text x="758.0" y="196.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">T⁰⁰ = −1, Tr = 4, ∂·K₀ = −8 (fails!)</text>
+<text x="590.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="end">Scalar base</text>
+<rect x="598.0" y="225.0" width="71.4" height="9.0" fill="#8B97AC" fill-opacity="0.45"/>
+<rect x="598.0" y="237.0" width="142.9" height="11.0" fill="#FBBF24" fill-opacity="0.88"/>
+<text x="758.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">T⁰⁰ = 2, Tr = 4 = ∂∂L</text>
+<text x="590.0" y="284.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end">Improved T̃</text>
+<rect x="598.0" y="269.0" width="47.6" height="9.0" fill="#8B97AC" fill-opacity="0.45"/>
+<rect x="598.0" y="281.0" width="3.0" height="11.0" fill="#38BDF8" fill-opacity="0.88"/>
+<text x="758.0" y="284.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">T̃⁰⁰ = 4/3, T̃²² = 2/3, Tr = 0</text>
+<text x="516.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Gray bar: |T⁰⁰|  ·  Colored bar: Minkowski trace Tr(T) = ∑ η_μ T(μ, μ)</text>
+<line x1="516.0" y1="364.0" x2="924.0" y2="364.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="516.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">Polchinski 1-point jet improvement (PolchinskiVirialJet)</text>
+<text x="516.0" y="406.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="500" fill="#EEF2F8">δT_μν = ½(∂_μ∂^α L_να + ∂_ν∂^α L_μα − □L_μν − η_μν ∂^α∂^β L_αβ)</text>
+<text x="516.0" y="424.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="500" fill="#EEF2F8">        − ⅙(∂_μ∂_ν Tr(L) − η_μν □ Tr(L))</text>
+<text x="516.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Proved: T̃ = T + δT is symmetric, conserved (∂·δT = 0),</text>
+<text x="516.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">and traceless (Tr(T̃) = 0 ⇒ ∂·j_D = 0, ∂·K_α = 0).</text>
+<line x1="516.0" y1="488.0" x2="924.0" y2="488.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="508.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Clauses boundary (standard axioms only, 0 sorry):</text>
+<text x="516.0" y="528.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• One-point jets: trace = ∂∂L is an assumed field of PolchinskiVirialJet;</text>
+<text x="516.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  no spacetime fields T(x), L(x) and no derivative link between δT and dDeltaT.</text>
+<text x="516.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• General 4D scale ⇒ conformal implication, Noether charges, and</text>
+<text x="516.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  QFT/RG a-theorem are NOT verified.</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Random k-SAT has a sharp limiting threshold for all k ≥ 3 and Θ(n) variance for k ≥ 4</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Sharp limiting threshold for every k ≥ 3 (PP-0194)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">fixed_clause_limiting_threshold · schematic finite-n sharpening around αₖ</text>
+<line x1="86.0" y1="444.0" x2="470.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="444.0" x2="86.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="447.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="86.0" y1="288.0" x2="470.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="288.0" x2="86.0" y2="288.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="291.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="86.0" y1="132.0" x2="470.0" y2="132.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="132.0" x2="86.0" y2="132.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="135.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.0</text>
+<line x1="86.0" y1="444.0" x2="86.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="86.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="182.0" y1="444.0" x2="182.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="182.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5 αₖ</text>
+<line x1="278.0" y1="444.0" x2="278.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="278.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">αₖ</text>
+<line x1="374.0" y1="444.0" x2="374.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="374.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1.5 αₖ</text>
+<line x1="470.0" y1="444.0" x2="470.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="470.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2 αₖ</text>
+<line x1="86.0" y1="444.0" x2="470.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="86.0" y1="444.0" x2="86.0" y2="132.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="278.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Clause density c = m / n  (relative to limitingCenter k)</text>
+<text x="46.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 46 288)">properSATProbability(n, k, ⌊c·n⌋)</text>
+<rect x="86.0" y="132.0" width="192.0" height="312.0" fill="#38BDF8" fill-opacity="0.06"/>
+<rect x="278.0" y="132.0" width="192.0" height="312.0" fill="#F87171" fill-opacity="0.06"/>
+<polyline points="86.0,135.4 90.8,135.8 95.6,136.3 100.4,136.8 105.2,137.3 110.0,138.0 114.8,138.7 119.6,139.4 124.4,140.3 129.2,141.3 134.0,142.3 138.8,143.5 143.6,144.8 148.4,146.3 153.2,147.9 158.0,149.7 162.8,151.6 167.6,153.8 172.4,156.2 177.2,158.9 182.0,161.7 186.8,164.9 191.6,168.4 196.4,172.2 201.2,176.3 206.0,180.7 210.8,185.5 215.6,190.7 220.4,196.2 225.2,202.2 230.0,208.5 234.8,215.1 239.6,222.2 244.4,229.6 249.2,237.3 254.0,245.2 258.8,253.5 263.6,261.9 268.4,270.5 273.2,279.2 278.0,288.0 282.8,296.8 287.6,305.5 292.4,314.1 297.2,322.5 302.0,330.8 306.8,338.7 311.6,346.4 316.4,353.8 321.2,360.9 326.0,367.5 330.8,373.8 335.6,379.8 340.4,385.3 345.2,390.5 350.0,395.3 354.8,399.7 359.6,403.8 364.4,407.6 369.2,411.1 374.0,414.3 378.8,417.1 383.6,419.8 388.4,422.2 393.2,424.4 398.0,426.3 402.8,428.1 407.6,429.7 412.4,431.2 417.2,432.5 422.0,433.7 426.8,434.7 431.6,435.7 436.4,436.6 441.2,437.3 446.0,438.0 450.8,438.7 455.6,439.2 460.4,439.7 465.2,440.2 470.0,440.6" fill="none" stroke="#8B97AC" stroke-width="1.4" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+<polyline points="86.0,132.0 90.8,132.0 95.6,132.0 100.4,132.0 105.2,132.0 110.0,132.0 114.8,132.0 119.6,132.0 124.4,132.0 129.2,132.1 134.0,132.1 138.8,132.1 143.6,132.1 148.4,132.2 153.2,132.2 158.0,132.3 162.8,132.4 167.6,132.6 172.4,132.7 177.2,133.0 182.0,133.3 186.8,133.7 191.6,134.2 196.4,134.9 201.2,135.8 206.0,137.0 210.8,138.5 215.6,140.5 220.4,143.1 225.2,146.4 230.0,150.7 234.8,156.2 239.6,163.1 244.4,171.7 249.2,182.3 254.0,195.0 258.8,209.9 263.6,227.1 268.4,246.1 273.2,266.7 278.0,288.0 282.8,309.3 287.6,329.9 292.4,348.9 297.2,366.1 302.0,381.0 306.8,393.7 311.6,404.3 316.4,412.9 321.2,419.8 326.0,425.3 330.8,429.6 335.6,432.9 340.4,435.5 345.2,437.5 350.0,439.0 354.8,440.2 359.6,441.1 364.4,441.8 369.2,442.3 374.0,442.7 378.8,443.0 383.6,443.3 388.4,443.4 393.2,443.6 398.0,443.7 402.8,443.8 407.6,443.8 412.4,443.9 417.2,443.9 422.0,443.9 426.8,443.9 431.6,444.0 436.4,444.0 441.2,444.0 446.0,444.0 450.8,444.0 455.6,444.0 460.4,444.0 465.2,444.0 470.0,444.0" fill="none" stroke="#C5CEDB" stroke-width="1.4" stroke-dasharray="5 2" stroke-opacity="0.75"/>
+<polyline points="86.0,132.0 90.8,132.0 95.6,132.0 100.4,132.0 105.2,132.0 110.0,132.0 114.8,132.0 119.6,132.0 124.4,132.0 129.2,132.0 134.0,132.0 138.8,132.0 143.6,132.0 148.4,132.0 153.2,132.0 158.0,132.0 162.8,132.0 167.6,132.0 172.4,132.0 177.2,132.0 182.0,132.0 186.8,132.0 191.6,132.0 196.4,132.0 201.2,132.0 206.0,132.0 210.8,132.0 215.6,132.0 220.4,132.1 225.2,132.1 230.0,132.3 234.8,132.6 239.6,133.1 244.4,134.3 249.2,136.6 254.0,141.1 258.8,149.9 263.6,166.0 268.4,193.7 273.2,235.5 278.0,288.0 282.8,340.5 287.6,382.3 292.4,410.0 297.2,426.1 302.0,434.9 306.8,439.4 311.6,441.7 316.4,442.9 321.2,443.4 326.0,443.7 330.8,443.9 335.6,443.9 340.4,444.0 345.2,444.0 350.0,444.0 354.8,444.0 359.6,444.0 364.4,444.0 369.2,444.0 374.0,444.0 378.8,444.0 383.6,444.0 388.4,444.0 393.2,444.0 398.0,444.0 402.8,444.0 407.6,444.0 412.4,444.0 417.2,444.0 422.0,444.0 426.8,444.0 431.6,444.0 436.4,444.0 441.2,444.0 446.0,444.0 450.8,444.0 455.6,444.0 460.4,444.0 465.2,444.0 470.0,444.0" fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-opacity="0.95"/>
+<line x1="86.0" y1="132.0" x2="278.0" y2="132.0" stroke="#34D399" stroke-width="2.4"/>
+<line x1="278.0" y1="444.0" x2="470.0" y2="444.0" stroke="#F87171" stroke-width="2.4"/>
+<line x1="278.0" y1="444.0" x2="278.0" y2="132.0" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="278.0" cy="288.0" r="4.5" fill="#000000" stroke="#FBBF24" stroke-width="1.8"/>
+<text x="172.4" y="181.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c &lt; αₖ: lim → 1</text>
+<text x="383.6" y="387.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c > αₖ: lim → 0</text>
+<text x="301.0" y="244.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">No assertion</text>
+<text x="301.0" y="269.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">at c = αₖ</text>
+<line x1="36.0" y1="502.0" x2="474.0" y2="502.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact first-moment cap U(k) = ln 2 / (−ln(1 − 2⁻ᵏ)):</text>
+<text x="42.0" y="548.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#38BDF8">k=3: 5.19</text>
+<text x="150.0" y="548.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#C5CEDB">k=4: 10.74</text>
+<text x="258.0" y="548.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#C5CEDB">k=5: 21.83</text>
+<text x="366.0" y="548.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#C5CEDB">k=6: 44.01</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Bounds proved: 0 &lt; limitingCenter k ≤ 2ᵏ + 1.</text>
+<text x="36.0" y="592.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">PP-0194 grade: whole · standard axioms.</text>
+<line x1="496.0" y1="74.0" x2="496.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Clause-stream threshold variance scaling (PP-0195)</text>
+<text x="520.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">sat_threshold_variance_scaling · exact asymptotic rates (log-log schematic)</text>
+<line x1="576.0" y1="444.0" x2="912.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="444.0" x2="576.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="447.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="576.0" y1="366.0" x2="912.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="366.0" x2="576.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="369.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">3</text>
+<line x1="576.0" y1="288.0" x2="912.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="288.0" x2="576.0" y2="288.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="291.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">6</text>
+<line x1="576.0" y1="210.0" x2="912.0" y2="210.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="210.0" x2="576.0" y2="210.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="213.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">9</text>
+<line x1="576.0" y1="132.0" x2="912.0" y2="132.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="132.0" x2="576.0" y2="132.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="135.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">12</text>
+<line x1="576.0" y1="444.0" x2="576.0" y2="132.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="576.0" y1="444.0" x2="576.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="576.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10¹</text>
+<line x1="688.0" y1="444.0" x2="688.0" y2="132.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="688.0" y1="444.0" x2="688.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="688.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10²</text>
+<line x1="800.0" y1="444.0" x2="800.0" y2="132.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="800.0" y1="444.0" x2="800.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="800.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10³</text>
+<line x1="912.0" y1="444.0" x2="912.0" y2="132.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="912.0" y1="444.0" x2="912.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="912.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁴</text>
+<line x1="576.0" y1="444.0" x2="912.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="576.0" y1="444.0" x2="576.0" y2="132.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="744.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Variables n (log₁₀ scale)</text>
+<text x="534.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 534 288)">Normalized variance  Var / n  (schematic)</text>
+<rect x="576.0" y="334.8" width="336.0" height="67.6" fill="#34D399" fill-opacity="0.14"/>
+<line x1="576.0" y1="402.4" x2="912.0" y2="402.4" stroke="#34D399" stroke-width="2.0"/>
+<line x1="576.0" y1="334.8" x2="912.0" y2="334.8" stroke="#34D399" stroke-width="2.0"/>
+<polygon points="576.0,334.8 576.0,345.3 584.4,340.1 592.8,334.9 601.2,329.8 609.6,324.6 618.0,319.4 626.4,314.3 634.8,309.1 643.2,303.9 651.6,298.8 660.0,293.6 668.4,288.5 676.8,283.3 685.2,278.1 693.6,273.0 702.0,267.8 710.4,262.6 718.8,257.5 727.2,252.3 735.6,247.1 744.0,242.0 752.4,236.8 760.8,231.7 769.2,226.5 777.6,221.3 786.0,216.2 794.4,211.0 802.8,205.8 811.2,200.7 819.6,195.5 828.0,190.3 836.4,185.2 844.8,180.0 853.2,174.9 861.6,169.7 870.0,164.5 878.4,159.4 886.8,154.2 895.2,149.0 903.6,143.9 912.0,138.7 912.0,334.8" fill="#FBBF24" fill-opacity="0.12"/>
+<polyline points="576.0,345.3 584.4,340.1 592.8,334.9 601.2,329.8 609.6,324.6 618.0,319.4 626.4,314.3 634.8,309.1 643.2,303.9 651.6,298.8 660.0,293.6 668.4,288.5 676.8,283.3 685.2,278.1 693.6,273.0 702.0,267.8 710.4,262.6 718.8,257.5 727.2,252.3 735.6,247.1 744.0,242.0 752.4,236.8 760.8,231.7 769.2,226.5 777.6,221.3 786.0,216.2 794.4,211.0 802.8,205.8 811.2,200.7 819.6,195.5 828.0,190.3 836.4,185.2 844.8,180.0 853.2,174.9 861.6,169.7 870.0,164.5 878.4,159.4 886.8,154.2 895.2,149.0 903.6,143.9 912.0,138.7" fill="none" stroke="#FBBF24" stroke-width="2.2"/>
+<text x="783.2" y="359.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k ≥ 4: exact Θ(n) band</text>
+<text x="783.2" y="388.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c·n ≤ Var ≤ C·n  (ell = 1)</text>
+<text x="589.4" y="161.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k = 3 upper: Var/n ≤ C·ln(e·n)</text>
+<text x="589.4" y="190.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">extra log n factor (not proved needed)</text>
+<line x1="520.0" y1="502.0" x2="924.0" y2="502.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Capped hitting time T_B = min(H, ⌊B·n⌋):</text>
+<text x="520.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Upper bound Var(T_B) ≤ C·n·ell(k,n) holds ∀ B > 0</text>
+<text x="520.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#F87171">• Lower bound Var(T_B) ≥ c·n requires B > U(k)!</text>
+<text x="520.0" y="582.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0195 clauses: no lower bound for B ≤ U(k);</text>
+<text x="520.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">k = 3 log-factor tightness remains open.</text>
+</svg>

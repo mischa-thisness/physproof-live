@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a213c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a213v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a213r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Coordinate Raychaudhuri identity K(θ) = −tr((∇K)²) − Ric(K, K) holds in any dimension</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Geodesic congruence K &amp; focusing terms (Schematic)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">IsGeodesicField g K U: ∑_b K^b ∇_b K^a = 0 · expansion θ = ∑_a ∇_a K^a</text>
+<ellipse cx="106.0" cy="224.0" rx="18.0" ry="56.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.5"/>
+<ellipse cx="246.0" cy="224.0" rx="16.0" ry="42.0" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="3 2" transform="rotate(14 246 224)"/>
+<ellipse cx="382.0" cy="224.0" rx="10.0" ry="22.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6"/>
+<path d="M 106 170.0 Q 246 185.0 382 203.0" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.72"/>
+<path d="M 106 197.0 Q 246 204.5 382 213.5" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.72"/>
+<path d="M 106 224.0 Q 246 224.0 382 224.0" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-opacity="1.0" marker-end="url(#a213c)"/>
+<path d="M 106 251.0 Q 246 243.5 382 234.5" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.72"/>
+<path d="M 106 278.0 Q 246 263.0 382 245.0" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.72"/>
+<line x1="246.0" y1="134.0" x2="246.0" y2="168.0" stroke="#C084FC" stroke-width="1.8" marker-end="url(#a213v)"/>
+<line x1="246.0" y1="314.0" x2="246.0" y2="280.0" stroke="#C084FC" stroke-width="1.8" marker-end="url(#a213v)"/>
+<text x="246.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle">Curvature focusing  −Ric(K, K)</text>
+<text x="246.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Velocity gradient  −tr((∇K)²)</text>
+<text x="106.0" y="296.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Cross-section</text>
+<text x="382.0" y="264.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">K(θ) &lt; 0</text>
+<line x1="456.0" y1="74.0" x2="456.0" y2="344.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="480.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact coordinate proof architecture (raychaudhuri_algebra)</text>
+<text x="480.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Zero abstract manifold machinery: pure finite sums + Schwarz &amp; Christoffel symmetry</text>
+<line x1="480.0" y1="124.0" x2="614.0" y2="124.0" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="547.0" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Symmetry 1</text>
+<text x="547.0" y="159.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#EEF2F8" text-anchor="middle">Γᵃ_{bc} = Γᵃ_{cb}</text>
+<text x="547.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(christoffel_symm)</text>
+<line x1="547.0" y1="182.0" x2="702.0" y2="212.0" stroke="#38BDF8" stroke-width="1.2"/>
+<line x1="632.0" y1="124.0" x2="766.0" y2="124.0" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="699.0" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Symmetry 2</text>
+<text x="699.0" y="159.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#EEF2F8" text-anchor="middle">∂_a ∂_b Kᶜ = ∂_b ∂_a Kᶜ</text>
+<text x="699.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(pd_comm)</text>
+<line x1="699.0" y1="182.0" x2="702.0" y2="212.0" stroke="#38BDF8" stroke-width="1.2"/>
+<line x1="784.0" y1="124.0" x2="918.0" y2="124.0" stroke="#C084FC" stroke-width="1.6"/>
+<text x="851.0" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle">Geodesic diff</text>
+<text x="851.0" y="159.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#EEF2F8" text-anchor="middle">∂_a(∑ Kᵇ ∇_b Kᵃ) = 0</text>
+<text x="851.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(h2 in Lean)</text>
+<line x1="851.0" y1="182.0" x2="702.0" y2="212.0" stroke="#C084FC" stroke-width="1.2"/>
+<line x1="500.0" y1="218.0" x2="906.0" y2="218.0" stroke="#C084FC" stroke-width="1.8"/>
+<text x="703.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">Set N_{ab} := ∑_c Γᵃ_{bc} Kᶜ   (N_{ab} = ∑_b Kᵇ Γᵃ_{bc} by Γ symmetry)</text>
+<text x="703.0" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Differentiate θ = ∑ (∂_a Kᵃ + N_{aa}) along K; cancel ∑ Kᵇ ∂_a ∂_b Kᵃ via h2</text>
+<text x="703.0" y="276.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C084FC" text-anchor="middle">Collect commutator [∂, Γ] + Γ·Γ  =  ricci_contraction_algebra  =  Ric(K, K)</text>
+<line x1="703.0" y1="286.0" x2="703.0" y2="314.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#a213c)"/>
+<text x="703.0" y="334.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#38BDF8" text-anchor="middle">∑_b Kᵇ ∂_b θ  =  −∑_{a,b} (∇_b Kᵃ)(∇_a Kᵇ)  −  ∑_{b,d} Ric_{bd} Kᵇ Kᵈ</text>
+<line x1="36.0" y1="356.0" x2="924.0" y2="356.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Lean coordinate definitions (PhysProof.CoordinateCurvature)</text>
+<line x1="36.0" y1="400.0" x2="310.0" y2="400.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="36.0" y="420.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">covDeriv g K a b x</text>
+<text x="36.0" y="440.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">∇_b Kᵃ = ∂_b Kᵃ + ∑_c Γᵃ_{bc} Kᶜ</text>
+<text x="36.0" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Covariant derivative matrix Bᵃ_b</text>
+<line x1="338.0" y1="400.0" x2="612.0" y2="400.0" stroke="#34D399" stroke-width="1.8"/>
+<text x="338.0" y="420.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399">fieldExpansion g K x</text>
+<text x="338.0" y="440.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">θ = ∑_a ∇_a Kᵃ = tr(∇K)</text>
+<text x="338.0" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Divergence / expansion scalar</text>
+<line x1="640.0" y1="400.0" x2="914.0" y2="400.0" stroke="#C084FC" stroke-width="1.8"/>
+<text x="640.0" y="420.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C084FC">gradientTraceSq g K x</text>
+<text x="640.0" y="440.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">tr((∇K)²) = ∑_{a,b} (∇_b Kᵃ)(∇_a Kᵇ)</text>
+<text x="640.0" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Splits into θ²/(d−1) + σ² − ω²</text>
+<line x1="36.0" y1="484.0" x2="924.0" y2="484.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="508.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">How ricci_contraction_algebra reorganizes the 4 Ricci terms:</text>
+<text x="36.0" y="528.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC">Ric(K, K) = ∑ Kᵇ (∂_a Γᵃ_{bc}) Kᶜ  −  ∑ Kᵇ (∂_b Γᵃ_{ac}) Kᶜ  +  ∑ Γᵃ_{ae} (K·N_e)  −  ∑ N_{ae} N_{ea}</text>
+<text x="36.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="400" fill="#8B97AC">Matching −(P + N)² = −(P² + 2 PN + N²) eliminates every mixed Christoffel-derivative product.</text>
+<line x1="36.0" y1="566.0" x2="924.0" y2="566.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">Scope: whole (PP-0403) · Any finite dimension ι, any nondegenerate metric signature · Standard axioms only · 0 sorry</text>
+<text x="924.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Used directly by LightBeamHorizon</text>
+</svg>

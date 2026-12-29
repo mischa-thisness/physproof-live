@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Saha-Sinha parametric series equals π for every λ > 0 and recovers Madhava-Leibniz as λ → ∞</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr254a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="arr254c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr254p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact partial-sum error |S_N(λ) − π| across λ > 0 (log₁₀)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact computed S_N(λ) = 4 + ∑_{n=1}^N origTerm(λ, n) vs. Madhava-Leibniz (λ → ∞)</text>
+<line x1="82.0" y1="498.7" x2="512.0" y2="498.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="428.1" x2="512.0" y2="428.1" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="357.5" x2="512.0" y2="357.5" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="286.9" x2="512.0" y2="286.9" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="216.3" x2="512.0" y2="216.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="145.7" x2="512.0" y2="145.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="128.0" x2="82.0" y2="534.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="172.5" y1="128.0" x2="172.5" y2="534.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="285.7" y1="128.0" x2="285.7" y2="534.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="398.8" y1="128.0" x2="398.8" y2="534.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="512.0" y1="128.0" x2="512.0" y2="534.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="534.0" x2="512.0" y2="534.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="82.0" y1="128.0" x2="82.0" y2="534.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="82.0" y1="534.0" x2="82.0" y2="538.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="172.5" y1="534.0" x2="172.5" y2="538.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="172.5" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="285.7" y1="534.0" x2="285.7" y2="538.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="285.7" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="398.8" y1="534.0" x2="398.8" y2="538.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="398.8" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">15</text>
+<line x1="512.0" y1="534.0" x2="512.0" y2="538.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="512.0" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">20</text>
+<line x1="77.5" y1="498.7" x2="82.0" y2="498.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="73.5" y="502.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻¹⁰</text>
+<line x1="77.5" y1="428.1" x2="82.0" y2="428.1" stroke="#4B5870" stroke-width="1.1"/>
+<text x="73.5" y="431.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁸</text>
+<line x1="77.5" y1="357.5" x2="82.0" y2="357.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="73.5" y="361.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁶</text>
+<line x1="77.5" y1="286.9" x2="82.0" y2="286.9" stroke="#4B5870" stroke-width="1.1"/>
+<text x="73.5" y="290.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁴</text>
+<line x1="77.5" y1="216.3" x2="82.0" y2="216.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="73.5" y="219.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻²</text>
+<line x1="77.5" y1="145.7" x2="82.0" y2="145.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="73.5" y="149.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁰</text>
+<polyline points="82.0,157.1 104.6,162.9 127.3,167.1 149.9,170.5 172.5,173.2 195.2,175.6 217.8,177.6 240.4,179.4 263.1,181.0 285.7,182.4 308.3,183.8 330.9,185.0 353.6,186.1 376.2,187.2 398.8,188.2 421.5,189.1 444.1,190.0 466.7,190.8 489.4,191.6 512.0,192.3" fill="none" stroke="#F87171" stroke-width="2.0" stroke-dasharray="5 3"/>
+<text x="502.9" y="156.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Madhava-Leibniz (λ → ∞): O(1/N)</text>
+<polyline points="82.0,202.2 104.6,225.1 127.3,240.4 149.9,251.9 172.5,261.2 195.2,268.9 217.8,275.6 240.4,281.4 263.1,286.5 285.7,291.2 308.3,295.4 330.9,299.2 353.6,302.8 376.2,306.1 398.8,309.2 421.5,312.1 444.1,314.8 466.7,317.4 489.4,319.9 512.0,322.2" fill="none" stroke="#FBBF24" stroke-width="2.3"/>
+<circle cx="82.0" cy="202.2" r="2.7" fill="#FBBF24"/>
+<circle cx="149.9" cy="251.9" r="2.7" fill="#FBBF24"/>
+<circle cx="217.8" cy="275.6" r="2.7" fill="#FBBF24"/>
+<circle cx="285.7" cy="291.2" r="2.7" fill="#FBBF24"/>
+<circle cx="353.6" cy="302.8" r="2.7" fill="#FBBF24"/>
+<circle cx="421.5" cy="312.1" r="2.7" fill="#FBBF24"/>
+<circle cx="489.4" cy="319.9" r="2.7" fill="#FBBF24"/>
+<text x="502.9" y="305.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">λ = 1</text>
+<polyline points="82.0,163.7 104.6,190.0 127.3,229.2 149.9,271.8 172.5,266.6 195.2,277.0 217.8,289.9 240.4,303.4 263.1,317.5 285.7,332.3 308.3,348.9 330.9,371.2 353.6,395.9 376.2,380.0 398.8,378.9 421.5,380.8 444.1,383.9 466.7,387.5 489.4,391.4 512.0,395.4" fill="none" stroke="#38BDF8" stroke-width="2.3"/>
+<circle cx="82.0" cy="163.7" r="2.7" fill="#38BDF8"/>
+<circle cx="149.9" cy="271.8" r="2.7" fill="#38BDF8"/>
+<circle cx="217.8" cy="289.9" r="2.7" fill="#38BDF8"/>
+<circle cx="285.7" cy="332.3" r="2.7" fill="#38BDF8"/>
+<circle cx="353.6" cy="395.9" r="2.7" fill="#38BDF8"/>
+<circle cx="421.5" cy="380.8" r="2.7" fill="#38BDF8"/>
+<circle cx="489.4" cy="391.4" r="2.7" fill="#38BDF8"/>
+<text x="502.9" y="414.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">λ = 5</text>
+<polyline points="82.0,158.4 104.6,167.6 127.3,178.3 149.9,191.7 172.5,209.8 195.2,237.5 217.8,273.6 240.4,277.5 263.1,323.6 285.7,314.3 308.3,347.2 330.9,350.4 353.6,368.0 376.2,395.4 398.8,394.6 421.5,420.2 444.1,434.3 466.7,438.0 489.4,459.5 512.0,485.9" fill="none" stroke="#34D399" stroke-width="2.3"/>
+<circle cx="82.0" cy="158.4" r="2.7" fill="#34D399"/>
+<circle cx="149.9" cy="191.7" r="2.7" fill="#34D399"/>
+<circle cx="217.8" cy="273.6" r="2.7" fill="#34D399"/>
+<circle cx="285.7" cy="314.3" r="2.7" fill="#34D399"/>
+<circle cx="353.6" cy="368.0" r="2.7" fill="#34D399"/>
+<circle cx="421.5" cy="420.2" r="2.7" fill="#34D399"/>
+<circle cx="489.4" cy="459.5" r="2.7" fill="#34D399"/>
+<text x="502.9" y="506.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">λ = 25</text>
+<polyline points="82.0,157.4 104.6,164.1 127.3,169.8 149.9,175.5 172.5,181.4 195.2,188.0 217.8,195.3 240.4,203.6 263.1,213.2 285.7,224.5 308.3,237.9 330.9,254.5 353.6,277.6 376.2,327.2 398.8,304.8 421.5,315.1 444.1,338.7 466.7,359.4 489.4,357.4 512.0,375.0" fill="none" stroke="#C084FC" stroke-width="2.3"/>
+<circle cx="82.0" cy="157.4" r="2.7" fill="#C084FC"/>
+<circle cx="149.9" cy="175.5" r="2.7" fill="#C084FC"/>
+<circle cx="217.8" cy="195.3" r="2.7" fill="#C084FC"/>
+<circle cx="285.7" cy="224.5" r="2.7" fill="#C084FC"/>
+<circle cx="353.6" cy="277.6" r="2.7" fill="#C084FC"/>
+<circle cx="421.5" cy="315.1" r="2.7" fill="#C084FC"/>
+<circle cx="489.4" cy="357.4" r="2.7" fill="#C084FC"/>
+<text x="321.9" y="221.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">λ = 100</text>
+<text x="297.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Partial-sum truncation order N</text>
+<text x="40.0" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 40 331)">Absolute error |S_N(λ) − π| (log₁₀)</text>
+<text x="297.0" y="592.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">Intermediate λ accelerates rapidly while λ → ∞ at fixed N recovers slow Leibniz!</text>
+<line x1="536.0" y1="74.0" x2="536.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="560.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Commutative (N, λ) limit square</text>
+<text x="560.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): sahaSinha_madhavaLeibniz_limit_bridge</text>
+<line x1="682.0" y1="162.0" x2="790.0" y2="162.0" stroke="#FBBF24" stroke-width="2.0" marker-end="url(#arr254a)"/>
+<text x="739.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">λ → ∞ (fixed N)</text>
+<line x1="626.0" y1="190.0" x2="626.0" y2="300.0" stroke="#38BDF8" stroke-width="2.0" marker-end="url(#arr254c)"/>
+<text x="616.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end">N → ∞</text>
+<text x="616.0" y="255.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end">∀ λ > 0</text>
+<line x1="852.0" y1="190.0" x2="852.0" y2="300.0" stroke="#F87171" stroke-width="2.0" marker-end="url(#arr254a)"/>
+<text x="862.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">N → ∞</text>
+<text x="862.0" y="255.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Leibniz</text>
+<line x1="654.0" y1="326.0" x2="824.0" y2="326.0" stroke="#34D399" stroke-width="2.2"/>
+<text x="739.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">same limit (exact)</text>
+<text x="626.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#38BDF8" text-anchor="middle">S_N(λ)</text>
+<text x="626.0" y="177.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC" text-anchor="middle">4 + ∑ origTerm</text>
+<text x="852.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24" text-anchor="middle">L_N</text>
+<text x="852.0" y="177.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC" text-anchor="middle">4 ∑ (−1)ⁿ/(2n+1)</text>
+<circle cx="626.0" cy="326.0" r="18.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.5"/>
+<text x="626.0" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399" text-anchor="middle">π</text>
+<circle cx="852.0" cy="326.0" r="18.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.5"/>
+<text x="852.0" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399" text-anchor="middle">π</text>
+<line x1="560.0" y1="376.0" x2="924.0" y2="376.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="560.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact ascending Pochhammer term (origTerm)</text>
+<text x="560.0" y="424.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">a_n(λ) = (1/n!) · (1/(n+λ) − 4/(2n+1))</text>
+<text x="560.0" y="443.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">       · ((2n+1)² / (4(n+λ)) − n)_{n−1}</text>
+<text x="560.0" y="468.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Proof engine (SahaSinhaSeries.lean):</text>
+<text x="560.0" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Finite Rosengren cutoff identity matches Wallis product ratio → π</text>
+<text x="560.0" y="503.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Absolute summability proved for every real λ > 0 (incl. rational λ)</text>
+<text x="560.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• As λ → ∞, (−n)_{n−1} = (−1)ⁿ⁻¹ n! cancels 1/n! ⇒ Madhava-Leibniz</text>
+<line x1="560.0" y1="540.0" x2="924.0" y2="540.0" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="560.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Not verified: −1 &lt; Re(λ) ≤ 0, complex λ, string-amplitude derivation.</text>
+<text x="560.0" y="580.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0166 · sahaSinha_tsum_eq_pi</text>
+</svg>

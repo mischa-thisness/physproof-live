@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Constructed octonion automorphism group G2 is compact simple with trivial center</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr87a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="arr87c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Fano plane PG(2, 2): octonion multiplication table fixed by G₂</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">G₂ = Aut(𝕆) preserves all 7 associative oriented triples eᵢ·eⱼ = eₖ</text>
+<line x1="248.0" y1="188.0" x2="104.2" y2="437.0" stroke="#FBBF24" stroke-width="1.8"/>
+<line x1="104.2" y1="437.0" x2="391.8" y2="437.0" stroke="#FBBF24" stroke-width="1.8"/>
+<line x1="391.8" y1="437.0" x2="248.0" y2="188.0" stroke="#FBBF24" stroke-width="1.8"/>
+<line x1="248.0" y1="188.0" x2="248.0" y2="437.0" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.85"/>
+<line x1="104.2" y1="437.0" x2="319.9" y2="312.5" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.85"/>
+<line x1="391.8" y1="437.0" x2="176.1" y2="312.5" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.85"/>
+<circle cx="248.0" cy="354.0" r="83.0" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-dasharray="5 3"/>
+<line x1="212.5" y1="249.5" x2="206.5" y2="259.9" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#arr87a)"/>
+<line x1="140.6" y1="374.0" x2="134.6" y2="384.4" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#arr87a)"/>
+<line x1="175.3" y1="437.0" x2="187.3" y2="437.0" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#arr87a)"/>
+<line x1="319.1" y1="437.0" x2="331.1" y2="437.0" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#arr87a)"/>
+<line x1="356.2" y1="375.5" x2="350.2" y2="365.1" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#arr87a)"/>
+<line x1="284.3" y1="251.0" x2="278.3" y2="240.6" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#arr87a)"/>
+<line x1="248.0" y1="271.3" x2="248.0" y2="283.3" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr87c)"/>
+<line x1="176.4" y1="395.4" x2="186.8" y2="389.4" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr87c)"/>
+<line x1="319.6" y1="395.4" x2="309.2" y2="389.4" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr87c)"/>
+<circle cx="248.0" cy="188.0" r="7.5" fill="#000000" stroke="#FBBF24" stroke-width="2.0"/>
+<circle cx="248.0" cy="188.0" r="3.0" fill="#FBBF24"/>
+<text x="248.0" y="170.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₁</text>
+<circle cx="104.2" cy="437.0" r="7.5" fill="#000000" stroke="#FBBF24" stroke-width="2.0"/>
+<circle cx="104.2" cy="437.0" r="3.0" fill="#FBBF24"/>
+<text x="86.2" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₂</text>
+<circle cx="391.8" cy="437.0" r="7.5" fill="#000000" stroke="#FBBF24" stroke-width="2.0"/>
+<circle cx="391.8" cy="437.0" r="3.0" fill="#FBBF24"/>
+<text x="409.8" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₄</text>
+<circle cx="176.1" cy="312.5" r="7.5" fill="#000000" stroke="#38BDF8" stroke-width="2.0"/>
+<circle cx="176.1" cy="312.5" r="3.0" fill="#38BDF8"/>
+<text x="156.1" y="308.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₃</text>
+<circle cx="248.0" cy="437.0" r="7.5" fill="#000000" stroke="#38BDF8" stroke-width="2.0"/>
+<circle cx="248.0" cy="437.0" r="3.0" fill="#38BDF8"/>
+<text x="248.0" y="459.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₆</text>
+<circle cx="319.9" cy="312.5" r="7.5" fill="#000000" stroke="#38BDF8" stroke-width="2.0"/>
+<circle cx="319.9" cy="312.5" r="3.0" fill="#38BDF8"/>
+<text x="339.9" y="308.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₅</text>
+<circle cx="248.0" cy="354.0" r="7.5" fill="#000000" stroke="#EEF2F8" stroke-width="2.0"/>
+<circle cx="248.0" cy="354.0" r="3.0" fill="#EEF2F8"/>
+<text x="266.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e₇</text>
+<text x="248.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">7 imaginary octonion units · dim(G₂) = 14 · rank = 2</text>
+<text x="248.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Automorphisms act faithfully on Im(𝕆) ≅ ℝ⁷ preserving cross product u × v</text>
+<text x="248.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Illustrative Fano-plane multiplication schematic (Cartan 1914 / Baez 2002)</text>
+<line x1="488.0" y1="74.0" x2="488.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="510.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact G₂ root star &amp; constructive group witnesses</text>
+<text x="510.0" y="98.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#8B97AC">G₂_compactSimple_constructed · zero custom axioms</text>
+<circle cx="612.0" cy="204.0" r="48.0" fill="none" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="612.0" cy="204.0" r="83.1" fill="none" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="612.0" y1="204.0" x2="660.0" y2="204.0" stroke="#38BDF8" stroke-width="1.6"/>
+<circle cx="660.0" cy="204.0" r="3.0" fill="#38BDF8"/>
+<line x1="612.0" y1="204.0" x2="684.0" y2="162.4" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="684.0" cy="162.4" r="3.4" fill="#FBBF24"/>
+<line x1="612.0" y1="204.0" x2="636.0" y2="162.4" stroke="#38BDF8" stroke-width="1.6"/>
+<circle cx="636.0" cy="162.4" r="3.0" fill="#38BDF8"/>
+<line x1="612.0" y1="204.0" x2="612.0" y2="120.9" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="612.0" cy="120.9" r="3.4" fill="#FBBF24"/>
+<line x1="612.0" y1="204.0" x2="588.0" y2="162.4" stroke="#38BDF8" stroke-width="1.6"/>
+<circle cx="588.0" cy="162.4" r="3.0" fill="#38BDF8"/>
+<line x1="612.0" y1="204.0" x2="540.0" y2="162.4" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="540.0" cy="162.4" r="3.4" fill="#FBBF24"/>
+<line x1="612.0" y1="204.0" x2="564.0" y2="204.0" stroke="#38BDF8" stroke-width="1.6"/>
+<circle cx="564.0" cy="204.0" r="3.0" fill="#38BDF8"/>
+<line x1="612.0" y1="204.0" x2="540.0" y2="245.6" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="540.0" cy="245.6" r="3.4" fill="#FBBF24"/>
+<line x1="612.0" y1="204.0" x2="588.0" y2="245.6" stroke="#38BDF8" stroke-width="1.6"/>
+<circle cx="588.0" cy="245.6" r="3.0" fill="#38BDF8"/>
+<line x1="612.0" y1="204.0" x2="612.0" y2="287.1" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="612.0" cy="287.1" r="3.4" fill="#FBBF24"/>
+<line x1="612.0" y1="204.0" x2="636.0" y2="245.6" stroke="#38BDF8" stroke-width="1.6"/>
+<circle cx="636.0" cy="245.6" r="3.0" fill="#38BDF8"/>
+<line x1="612.0" y1="204.0" x2="684.0" y2="245.6" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="684.0" cy="245.6" r="3.4" fill="#FBBF24"/>
+<circle cx="612.0" cy="204.0" r="2.5" fill="#EEF2F8"/>
+<text x="612.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">12 roots (6 short + 6 long · 30°)</text>
+<text x="724.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Explicit Lean witnesses</text>
+<text x="724.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Non-abelian pair:</text>
+<text x="724.0" y="172.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">cycleAut · halfTurnAut</text>
+<text x="724.0" y="188.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">≠ halfTurnAut · cycleAut</text>
+<line x1="724.0" y1="202.0" x2="924.0" y2="202.0" stroke="#131924" stroke-width="0.8"/>
+<text x="724.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Trivial center Z(G₂) = ⊥:</text>
+<text x="724.0" y="236.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">gradingAut ≠ 1</text>
+<text x="724.0" y="252.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">gradingAut ∉ Z(G₂)</text>
+<line x1="724.0" y1="266.0" x2="924.0" y2="266.0" stroke="#131924" stroke-width="0.8"/>
+<text x="724.0" y="284.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">assert_not_axiom:</text>
+<text x="724.0" y="299.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">no axiom G₂ instance</text>
+<line x1="510.0" y1="324.0" x2="924.0" y2="324.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="510.0" y="346.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">All 7 CompactSimpleLieGroup fields constructed</text>
+<circle cx="518.0" cy="368.5" r="3.6" fill="#34D399"/>
+<text x="530.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">topGroup</text>
+<text x="924.0" y="372.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8" text-anchor="end">Octonion.instIsTopologicalGroupAut</text>
+<line x1="510.0" y1="382.0" x2="924.0" y2="382.0" stroke="#131924" stroke-width="0.7"/>
+<circle cx="518.0" cy="398.5" r="3.6" fill="#34D399"/>
+<text x="530.0" y="402.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">compact</text>
+<text x="924.0" y="402.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8" text-anchor="end">Octonion.instCompactSpaceAut</text>
+<line x1="510.0" y1="412.0" x2="924.0" y2="412.0" stroke="#131924" stroke-width="0.7"/>
+<circle cx="518.0" cy="428.5" r="3.6" fill="#34D399"/>
+<text x="530.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">connected</text>
+<text x="924.0" y="432.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8" text-anchor="end">Octonion.aut_connected</text>
+<line x1="510.0" y1="442.0" x2="924.0" y2="442.0" stroke="#131924" stroke-width="0.7"/>
+<circle cx="518.0" cy="458.5" r="3.6" fill="#34D399"/>
+<text x="530.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">t2</text>
+<text x="924.0" y="462.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8" text-anchor="end">Octonion.instT2SpaceAut</text>
+<line x1="510.0" y1="472.0" x2="924.0" y2="472.0" stroke="#131924" stroke-width="0.7"/>
+<circle cx="518.0" cy="488.5" r="3.6" fill="#34D399"/>
+<text x="530.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">non_abelian</text>
+<text x="924.0" y="492.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8" text-anchor="end">Octonion.not_commutative</text>
+<line x1="510.0" y1="502.0" x2="924.0" y2="502.0" stroke="#131924" stroke-width="0.7"/>
+<circle cx="518.0" cy="518.5" r="3.6" fill="#FBBF24"/>
+<text x="530.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">simple</text>
+<text x="924.0" y="522.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#FBBF24" text-anchor="end">Octonion.normal_connected_eq_bot_or_top</text>
+<line x1="510.0" y1="532.0" x2="924.0" y2="532.0" stroke="#131924" stroke-width="0.7"/>
+<circle cx="518.0" cy="548.5" r="3.6" fill="#34D399"/>
+<text x="530.0" y="552.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">noSmallSubgroups</text>
+<text x="924.0" y="552.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8" text-anchor="end">Octonion.noSmallSubgroups</text>
+<text x="510.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · PP-0299 · G₂_center_eq_bot_constructed</text>
+</svg>

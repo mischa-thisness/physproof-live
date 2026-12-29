@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Strong mixing on a probability space forces measure preservation and all-order mixing</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a16t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker><marker id="a16a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a16m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#8B97AC"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Multi-time separation layout (MixingOfOrder μ T k)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">As all gaps g₀, g₁, …, g_{k−2} → ∞, pullback intersections factorize</text>
+<line x1="54.0" y1="172.0" x2="496.0" y2="172.0" stroke="#4B5870" stroke-width="1.4" marker-end="url(#a16m)"/>
+<line x1="74.0" y1="162.0" x2="74.0" y2="182.0" stroke="#2DD4BF" stroke-width="2.0"/>
+<circle cx="74.0" cy="172.0" r="4.5" fill="#2DD4BF"/>
+<text x="74.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#2DD4BF" text-anchor="middle">A₀</text>
+<text x="74.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">t₀ = 0</text>
+<path d="M 82.0 134.0 Q 130.0 120.0 178.0 134.0" fill="none" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="130.0" y="123.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">g₀ → ∞</text>
+<line x1="186.0" y1="162.0" x2="186.0" y2="182.0" stroke="#2DD4BF" stroke-width="2.0"/>
+<circle cx="186.0" cy="172.0" r="4.5" fill="#2DD4BF"/>
+<text x="186.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#2DD4BF" text-anchor="middle">T⁻ᵗ¹A₁</text>
+<text x="186.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">t₁ = g₀</text>
+<path d="M 194.0 134.0 Q 249.0 120.0 304.0 134.0" fill="none" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="249.0" y="123.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">g₁ → ∞</text>
+<line x1="312.0" y1="162.0" x2="312.0" y2="182.0" stroke="#2DD4BF" stroke-width="2.0"/>
+<circle cx="312.0" cy="172.0" r="4.5" fill="#2DD4BF"/>
+<text x="312.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#2DD4BF" text-anchor="middle">T⁻ᵗ²A₂</text>
+<text x="312.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">t₂ = g₀+g₁</text>
+<path d="M 320.0 134.0 Q 377.0 120.0 434.0 134.0" fill="none" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="377.0" y="123.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">g₂ → ∞</text>
+<line x1="442.0" y1="162.0" x2="442.0" y2="182.0" stroke="#2DD4BF" stroke-width="2.0"/>
+<circle cx="442.0" cy="172.0" r="4.5" fill="#2DD4BF"/>
+<text x="442.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#2DD4BF" text-anchor="middle">T⁻ᵗ³A₃</text>
+<text x="442.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">t₃ = ∑gⱼ</text>
+<text x="275.0" y="224.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">μ( ⋂_{i&lt;k} T^{−layoutTime(g,i)} Aᵢ )  ⟶  ∏_{i&lt;k} μ(Aᵢ)</text>
+<line x1="36.0" y1="248.0" x2="506.0" y2="248.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Schematic filamentation under Tⁿ (probability space Ω)</text>
+<rect x="42.0" y="290.0" width="132.0" height="126.0" fill="#0C1018" stroke="#1F2735" stroke-width="1.1"/>
+<rect x="52.0" y="302.0" width="54.0" height="52.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.1"/>
+<rect x="110.0" y="356.0" width="52.0" height="48.0" fill="#2DD4BF" fill-opacity="0.28" stroke="#2DD4BF" stroke-width="1.3"/>
+<text x="79.0" y="332.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">A₀</text>
+<text x="136.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="middle">A₁</text>
+<text x="108.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#EEF2F8" text-anchor="middle">Order k = 2 (t = 0)</text>
+<text x="108.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Blob A₀, target A₁</text>
+<rect x="206.0" y="290.0" width="132.0" height="126.0" fill="#0C1018" stroke="#1F2735" stroke-width="1.1"/>
+<rect x="216.0" y="302.0" width="54.0" height="52.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.1"/>
+<polygon points="208.0,300.0 336.0,292.0 336.0,298.0 208.0,308.0" fill="#2DD4BF" fill-opacity="0.3"/>
+<polygon points="208.0,324.0 336.0,308.0 336.0,316.0 208.0,332.0" fill="#2DD4BF" fill-opacity="0.3"/>
+<polygon points="208.0,348.0 336.0,332.0 336.0,340.0 208.0,356.0" fill="#2DD4BF" fill-opacity="0.3"/>
+<polygon points="208.0,372.0 336.0,356.0 336.0,364.0 208.0,380.0" fill="#2DD4BF" fill-opacity="0.3"/>
+<polygon points="208.0,396.0 336.0,380.0 336.0,388.0 208.0,404.0" fill="#2DD4BF" fill-opacity="0.3"/>
+<text x="272.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#EEF2F8" text-anchor="middle">Large gap g₀</text>
+<text x="272.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">T⁻ᵍ⁰ A₁ shreds across A₀</text>
+<rect x="370.0" y="290.0" width="132.0" height="126.0" fill="#0C1018" stroke="#1F2735" stroke-width="1.1"/>
+<rect x="380.0" y="302.0" width="54.0" height="52.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.1"/>
+<line x1="373.0" y1="296.0" x2="499.0" y2="291.0" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="373.0" y1="309.5" x2="499.0" y2="304.5" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="373.0" y1="323.0" x2="499.0" y2="318.0" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="373.0" y1="336.5" x2="499.0" y2="331.5" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="373.0" y1="350.0" x2="499.0" y2="345.0" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="373.0" y1="363.5" x2="499.0" y2="358.5" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="373.0" y1="377.0" x2="499.0" y2="372.0" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="373.0" y1="390.5" x2="499.0" y2="385.5" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="373.0" y1="404.0" x2="499.0" y2="399.0" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="0.55"/>
+<line x1="378.0" y1="293.0" x2="386.0" y2="413.0" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.45"/>
+<line x1="397.0" y1="293.0" x2="405.0" y2="413.0" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.45"/>
+<line x1="416.0" y1="293.0" x2="424.0" y2="413.0" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.45"/>
+<line x1="435.0" y1="293.0" x2="443.0" y2="413.0" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.45"/>
+<line x1="454.0" y1="293.0" x2="462.0" y2="413.0" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.45"/>
+<line x1="473.0" y1="293.0" x2="481.0" y2="413.0" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.45"/>
+<line x1="492.0" y1="293.0" x2="500.0" y2="413.0" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.45"/>
+<text x="436.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#EEF2F8" text-anchor="middle">Gaps g₀, g₁ → ∞</text>
+<text x="436.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">k-fold independence</text>
+<line x1="36.0" y1="466.0" x2="506.0" y2="466.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">No separate measure-preservation hypothesis required:</text>
+<text x="36.0" y="508.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#2DD4BF">measurePreserving_of_isMixing:</text>
+<text x="36.0" y="526.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="400" fill="#C5CEDB">Setting A = Ω in IsMixing yields two limits for μ(T⁻¹B):</text>
+<text x="36.0" y="545.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">μ(T⁻ⁿ(T⁻¹B)) = μ(T⁻⁽¹⁺ⁿ⁾B)  →  both μ(T⁻¹B) and μ(B)</text>
+<text x="36.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Hausdorff limit uniqueness forces μ(T⁻¹B) = μ(B) for all measurable B.</text>
+<text x="36.0" y="588.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="500" fill="#2DD4BF">Trust: Whole · Standard axioms only · 0 sorry · PP-0184</text>
+<line x1="528.0" y1="74.0" x2="528.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="550.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Strong-induction architecture (k ∈ ℕ)</text>
+<text x="550.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Bridge handles k &lt; 3; OAI Rokhlin core closes k ≥ 3</text>
+<line x1="550.0" y1="126.0" x2="924.0" y2="126.0" stroke="#FBBF24" stroke-width="1.8"/>
+<text x="550.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#FBBF24">Input: IsMixing μ T</text>
+<text x="550.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">μ(A ∩ T⁻ⁿB) → μ(A)μ(B) as |n| → ∞</text>
+<line x1="737.0" y1="170.0" x2="737.0" y2="188.0" stroke="#FBBF24" stroke-width="1.5" marker-end="url(#a16t)"/>
+<line x1="550.0" y1="194.0" x2="924.0" y2="194.0" stroke="#2DD4BF" stroke-width="1.8"/>
+<text x="550.0" y="212.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#2DD4BF">Derived: MeasurePreserving T μ μ</text>
+<text x="550.0" y="228.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Automatic from A = Ω shift invariance</text>
+<line x1="737.0" y1="238.0" x2="737.0" y2="256.0" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#a16t)"/>
+<line x1="550.0" y1="262.0" x2="924.0" y2="262.0" stroke="#C5CEDB" stroke-width="1.8"/>
+<text x="550.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#C5CEDB">Base cases: k = 0, 1, 2</text>
+<text x="550.0" y="296.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">mixingOfOrder_of_lt_three (empty, single, pair)</text>
+<line x1="737.0" y1="306.0" x2="737.0" y2="324.0" stroke="#C5CEDB" stroke-width="1.5" marker-end="url(#a16t)"/>
+<line x1="550.0" y1="330.0" x2="924.0" y2="330.0" stroke="#2DD4BF" stroke-width="1.8"/>
+<text x="550.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#2DD4BF">Induction step: k ≥ 3  (SequentialMixing)</text>
+<text x="550.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proper rectangles J ⊊ Fin k factor by IH → full k-tuple</text>
+<line x1="737.0" y1="374.0" x2="737.0" y2="392.0" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#a16t)"/>
+<line x1="550.0" y1="398.0" x2="924.0" y2="398.0" stroke="#34D399" stroke-width="1.8"/>
+<text x="550.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399">Conclusion: ∀ k : ℕ, MixingOfOrder μ T k</text>
+<text x="550.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">mixing_all_finite_orders (all finite orders)</text>
+<line x1="550.0" y1="462.0" x2="924.0" y2="462.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="550.0" y="482.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">Schematic convergence |μ(⋂ T⁻ᵗⁱ Aᵢ) − ∏ μ(Aᵢ)|</text>
+<line x1="576.0" y1="586.0" x2="912.0" y2="586.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="576.0" y1="496.0" x2="576.0" y2="586.0" stroke="#4B5870" stroke-width="1.1"/>
+<polyline points="576.0,535.3 581.7,544.6 587.4,551.5 593.1,556.1 598.8,558.5 604.5,559.2 610.2,558.5 615.9,557.2 621.6,555.5 627.3,554.0 632.9,552.9 638.6,552.6 644.3,553.0 650.0,554.4 655.7,556.5 661.4,559.1 667.1,562.2 672.8,565.5 678.5,568.7 684.2,571.7 689.9,574.4 695.6,576.5 701.3,578.1 707.0,579.2 712.7,579.8 718.4,580.0 724.1,579.9 729.8,579.6 735.5,579.3 741.2,578.9 746.8,578.7 752.5,578.6 758.2,578.6 763.9,578.9 769.6,579.3 775.3,579.9 781.0,580.6 786.7,581.3 792.4,582.1 798.1,582.7 803.8,583.3 809.5,583.8 815.2,584.2 820.9,584.5 826.6,584.6 832.3,584.7 838.0,584.7 843.7,584.6 849.4,584.5 855.1,584.4 860.7,584.4 866.4,584.3 872.1,584.4 877.8,584.4 883.5,584.5 889.2,584.6 894.9,584.8 900.6,584.9 906.3,585.1 912.0,585.3" fill="none" stroke="#2DD4BF" stroke-width="1.6"/>
+<polyline points="576.0,548.8 581.7,550.5 587.4,550.0 593.1,548.0 598.8,544.9 604.5,541.4 610.2,538.1 615.9,535.4 621.6,533.9 627.3,533.6 632.9,534.6 638.6,537.0 644.3,540.6 650.0,545.0 655.7,549.9 661.4,554.9 667.1,559.8 672.8,564.1 678.5,567.6 684.2,570.2 689.9,571.9 695.6,572.7 701.3,572.6 707.0,571.9 712.7,570.8 718.4,569.5 724.1,568.3 729.8,567.2 735.5,566.6 741.2,566.4 746.8,566.7 752.5,567.5 758.2,568.8 763.9,570.4 769.6,572.2 775.3,574.1 781.0,575.9 786.7,577.6 792.4,578.9 798.1,580.0 803.8,580.7 809.5,581.0 815.2,581.0 820.9,580.8 826.6,580.4 832.3,579.9 838.0,579.4 843.7,579.0 849.4,578.8 855.1,578.7 860.7,578.8 866.4,579.0 872.1,579.5 877.8,580.1 883.5,580.7 889.2,581.4 894.9,582.1 900.6,582.8 906.3,583.3 912.0,583.7" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 2"/>
+<polyline points="576.0,540.9 581.7,536.3 587.4,531.3 593.1,526.4 598.8,522.4 604.5,519.6 610.2,518.5 615.9,519.2 621.6,521.7 627.3,525.7 632.9,530.9 638.6,537.0 644.3,543.3 650.0,549.4 655.7,555.0 661.4,559.5 667.1,562.7 672.8,564.6 678.5,565.2 684.2,564.5 689.9,562.9 695.6,560.6 701.3,558.0 707.0,555.4 712.7,553.2 718.4,551.7 724.1,551.0 729.8,551.2 735.5,552.4 741.2,554.3 746.8,557.0 752.5,560.1 758.2,563.3 763.9,566.6 769.6,569.5 775.3,571.9 781.0,573.7 786.7,574.8 792.4,575.2 798.1,574.9 803.8,574.2 809.5,573.0 815.2,571.7 820.9,570.3 826.6,569.1 832.3,568.3 838.0,567.9 843.7,567.9 849.4,568.4 855.1,569.4 860.7,570.7 866.4,572.3 872.1,574.0 877.8,575.7 883.5,577.2 889.2,578.5 894.9,579.5 900.6,580.1 906.3,580.4 912.0,580.3" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="2 2"/>
+<text x="908.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">k=2 (teal) · k=3 (amber) · k=4 (cyan)</text>
+<text x="744.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Minimum time gap  minⱼ gⱼ  →  ∞  (illustrative)</text>
+</svg>

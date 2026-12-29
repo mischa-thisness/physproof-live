@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a224p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a224c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a224r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Pure-CIC₀ cell-probe kernel: clean-state compilation, 2ᵏ ≤ V floor, and ternary gap</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">1. Clean-state tree compiler</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Pure CIC₀ (0 axioms, 0 Quot) · compileReadOnly0</text>
+<text x="106.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB" text-anchor="middle">MutProbeTree0</text>
+<text x="106.0" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">budget L = 3</text>
+<rect x="48.0" y="154.0" width="116.0" height="28.0" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.2" rx="3.0"/>
+<text x="106.0" y="172.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="middle">read addr 0</text>
+<line x1="106.0" y1="182.0" x2="106.0" y2="208.0" stroke="#4B5870" stroke-width="1.2" marker-end="url(#a224p)"/>
+<rect x="48.0" y="210.0" width="116.0" height="28.0" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-width="1.2" rx="3.0"/>
+<text x="106.0" y="228.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#FBBF24" text-anchor="middle">write 0 := 1</text>
+<line x1="106.0" y1="238.0" x2="106.0" y2="264.0" stroke="#4B5870" stroke-width="1.2" marker-end="url(#a224p)"/>
+<rect x="48.0" y="266.0" width="116.0" height="28.0" fill="#F87171" fill-opacity="0.12" stroke="#F87171" stroke-width="1.2" rx="3.0"/>
+<text x="106.0" y="284.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171" text-anchor="middle">read addr 0</text>
+<line x1="106.0" y1="294.0" x2="106.0" y2="320.0" stroke="#4B5870" stroke-width="1.2" marker-end="url(#a224p)"/>
+<rect x="48.0" y="322.0" width="116.0" height="28.0" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.2" rx="3.0"/>
+<text x="106.0" y="340.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="middle">read addr 1</text>
+<line x1="106.0" y1="350.0" x2="106.0" y2="376.0" stroke="#4B5870" stroke-width="1.2" marker-end="url(#a224p)"/>
+<rect x="48.0" y="378.0" width="116.0" height="28.0" fill="#C5CEDB" fill-opacity="0.12" stroke="#C5CEDB" stroke-width="1.2" rx="3.0"/>
+<text x="106.0" y="396.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB" text-anchor="middle">done (eq)</text>
+<line x1="170.0" y1="272.0" x2="206.0" y2="272.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#a224p)"/>
+<text x="188.0" y="260.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">cache</text>
+<text x="264.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">ReadOnlyTree0</text>
+<text x="264.0" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">roDepth0 = 2</text>
+<rect x="212.0" y="174.0" width="104.0" height="28.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.4" rx="3.0"/>
+<text x="264.0" y="192.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399" text-anchor="middle">probe 0</text>
+<line x1="264.0" y1="202.0" x2="264.0" y2="262.0" stroke="#34D399" stroke-width="1.4" marker-end="url(#a224p)"/>
+<rect x="212.0" y="264.0" width="104.0" height="28.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.4" rx="3.0"/>
+<text x="264.0" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399" text-anchor="middle">probe 1</text>
+<line x1="264.0" y1="292.0" x2="264.0" y2="352.0" stroke="#34D399" stroke-width="1.4" marker-end="url(#a224p)"/>
+<rect x="212.0" y="354.0" width="104.0" height="28.0" fill="#EEF2F8" fill-opacity="0.14" stroke="#EEF2F8" stroke-width="1.4" rx="3.0"/>
+<text x="264.0" y="372.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">leaf ans</text>
+<text x="272.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="400" fill="#FBBF24" text-anchor="start">write+read</text>
+<text x="272.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="400" fill="#34D399" text-anchor="start">folded out!</text>
+<line x1="36.0" y1="428.0" x2="316.0" y2="428.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Certified invariants (compileReadOnly0):</text>
+<text x="36.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Sound: evalReadOnly0 = evalMutAnswer0</text>
+<text x="36.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Shallow: roDepth0 ≤ L (witness: 2 ≤ 3)</text>
+<text x="36.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• Read-once: NoReprobe0 [] holds</text>
+<text x="36.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Depth-1 reduction → OneProbeScheme0</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Special case: finitary d=1 &amp; clean-state.</text>
+<text x="36.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">No amortized bounds or >1 write amp.</text>
+<line x1="332.0" y1="74.0" x2="332.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="352.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">2. Cluster bound 2ᵏ ≤ V &amp; ternary gap</text>
+<text x="352.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">pigeonhole0 + oneProbe_ternary_capacity_separation</text>
+<text x="396.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">U = 5 queries</text>
+<text x="596.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">S = 4 cells (V = 3)</text>
+<line x1="412.0" y1="154.0" x2="574.0" y2="168.0" stroke="#F87171" stroke-width="1.8"/>
+<circle cx="396.0" cy="154.0" r="12.0" fill="#2A1215" stroke="#F87171" stroke-width="1.4"/>
+<text x="396.0" y="158.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171" text-anchor="middle">x₀</text>
+<line x1="412.0" y1="192.0" x2="574.0" y2="168.0" stroke="#F87171" stroke-width="1.8"/>
+<circle cx="396.0" cy="192.0" r="12.0" fill="#2A1215" stroke="#F87171" stroke-width="1.4"/>
+<text x="396.0" y="196.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171" text-anchor="middle">x₁</text>
+<line x1="412.0" y1="230.0" x2="574.0" y2="214.0" stroke="#4B5870" stroke-width="1.2"/>
+<circle cx="396.0" cy="230.0" r="12.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.4"/>
+<text x="396.0" y="234.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="middle">x₂</text>
+<line x1="412.0" y1="268.0" x2="574.0" y2="260.0" stroke="#4B5870" stroke-width="1.2"/>
+<circle cx="396.0" cy="268.0" r="12.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.4"/>
+<text x="396.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="middle">x₃</text>
+<line x1="412.0" y1="306.0" x2="574.0" y2="306.0" stroke="#4B5870" stroke-width="1.2"/>
+<circle cx="396.0" cy="306.0" r="12.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.4"/>
+<text x="396.0" y="310.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="middle">x₄</text>
+<rect x="574.0" y="155.0" width="46.0" height="26.0" fill="#2A1215" stroke="#F87171" stroke-width="1.5" rx="3.0"/>
+<text x="597.0" y="172.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171" text-anchor="middle">c₀</text>
+<rect x="574.0" y="201.0" width="46.0" height="26.0" fill="#0C1018" stroke="#34D399" stroke-width="1.2" rx="3.0"/>
+<text x="597.0" y="218.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399" text-anchor="middle">c₁</text>
+<rect x="574.0" y="247.0" width="46.0" height="26.0" fill="#0C1018" stroke="#34D399" stroke-width="1.2" rx="3.0"/>
+<text x="597.0" y="264.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399" text-anchor="middle">c₂</text>
+<rect x="574.0" y="293.0" width="46.0" height="26.0" fill="#0C1018" stroke="#34D399" stroke-width="1.2" rx="3.0"/>
+<text x="597.0" y="310.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399" text-anchor="middle">c₃</text>
+<text x="494.0" y="146.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">shared cell (k=2)</text>
+<line x1="352.0" y1="344.0" x2="646.0" y2="344.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="352.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Why global capacity 3⁴ > 2⁵ still fails d = 1:</text>
+<text x="352.0" y="392.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Global state space (U=5, S=4, V=3):</text>
+<rect x="352.0" y="400.0" width="96.0" height="16.0" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="454.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">2⁵ = 32 predicates</text>
+<rect x="352.0" y="422.0" width="243.0" height="16.0" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.1"/>
+<text x="474.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">3⁴ = 81 memory states (> 32)</text>
+<text x="352.0" y="466.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Local collision on cell c₀ (k = 2 queries):</text>
+<rect x="352.0" y="474.0" width="180.0" height="16.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.2"/>
+<text x="538.0" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">2² = 4 patterns</text>
+<rect x="352.0" y="496.0" width="135.0" height="16.0" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="494.0" y="508.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#FBBF24">V = 3 values  ⇒  4 ≰ 3!</text>
+<line x1="352.0" y1="534.0" x2="646.0" y2="534.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="352.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">Sharp positive witness (witnessPack4_complete):</text>
+<text x="352.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">U=2, S=1, V=4: 2² ≤ 4 packs 2 bits into 1 Fin 4 cell.</text>
+<text x="352.0" y="592.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC">oneProbe_word_lt_four_incomplete_of_lt: V≤3 ∧ S&lt;U fails.</text>
+<line x1="666.0" y1="74.0" x2="666.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="684.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">3. Unit per-flip cell floor</text>
+<text x="684.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">witnessScheme0 (U=3, S=2, V=2)</text>
+<text x="686.0" y="158.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8">m₀</text>
+<rect x="718.0" y="142.0" width="36.0" height="26.0" fill="#0C1018" fill-opacity="1.0" stroke="#4B5870" stroke-width="1.2" rx="2.0"/>
+<text x="736.0" y="159.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">0</text>
+<rect x="760.0" y="142.0" width="36.0" height="26.0" fill="#0C1018" fill-opacity="1.0" stroke="#4B5870" stroke-width="1.2" rx="2.0"/>
+<text x="778.0" y="159.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">0</text>
+<text x="808.0" y="159.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">init</text>
+<line x1="757.0" y1="170.0" x2="757.0" y2="218.0" stroke="#34D399" stroke-width="1.4" marker-end="url(#a224p)"/>
+<text x="808.0" y="196.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">Δcells = 1</text>
+<text x="686.0" y="240.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8">m₁</text>
+<rect x="718.0" y="224.0" width="36.0" height="26.0" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.2" rx="2.0"/>
+<text x="736.0" y="241.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">1</text>
+<rect x="760.0" y="224.0" width="36.0" height="26.0" fill="#0C1018" fill-opacity="1.0" stroke="#4B5870" stroke-width="1.2" rx="2.0"/>
+<text x="778.0" y="241.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">0</text>
+<text x="808.0" y="241.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">x₀ flips</text>
+<line x1="757.0" y1="252.0" x2="757.0" y2="300.0" stroke="#34D399" stroke-width="1.4" marker-end="url(#a224p)"/>
+<text x="808.0" y="278.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">Δcells = 1</text>
+<text x="686.0" y="322.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8">m₂</text>
+<rect x="718.0" y="306.0" width="36.0" height="26.0" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.2" rx="2.0"/>
+<text x="736.0" y="323.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">1</text>
+<rect x="760.0" y="306.0" width="36.0" height="26.0" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="778.0" y="323.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">1</text>
+<text x="808.0" y="323.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">x₁ flips</text>
+<line x1="757.0" y1="334.0" x2="757.0" y2="382.0" stroke="#34D399" stroke-width="1.4" marker-end="url(#a224p)"/>
+<text x="808.0" y="360.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">Δcells = 1</text>
+<text x="686.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8">m₃</text>
+<rect x="718.0" y="388.0" width="36.0" height="26.0" fill="#0C1018" fill-opacity="1.0" stroke="#4B5870" stroke-width="1.2" rx="2.0"/>
+<text x="736.0" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">0</text>
+<rect x="760.0" y="388.0" width="36.0" height="26.0" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="778.0" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">1</text>
+<text x="808.0" y="405.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">x₀ flips</text>
+<text x="736.0" y="132.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">c₀</text>
+<text x="778.0" y="132.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">c₁</text>
+<line x1="684.0" y1="444.0" x2="924.0" y2="444.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="684.0" y="468.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399">oneProbe_trace_cellChanges_ge_epochs</text>
+<text x="684.0" y="490.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB">EpochFlipsFrom0 q m₀ rest</text>
+<text x="684.0" y="510.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399">  ⇒  rest.length ≤ traceCellChanges</text>
+<text x="684.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Witness: 3 epochs, traceChanges = 3</text>
+<text x="684.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact 1 cell mutation per answer flip.</text>
+<text x="684.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#34D399">All 21 theorems: assert_zero_axioms</text>
+</svg>

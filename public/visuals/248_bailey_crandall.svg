@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">BBP base-16 series links π to a chaotic map whose equidistribution implies base-2 normality</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr248c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr248p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact BBP rational integral: ∫₀¹ f(t) dt = π</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): f(t) = 16(4 − 2t³ − t⁴ − t⁵) / (16 − t⁸) → geometric expansion in t⁸/16</text>
+<line x1="76.0" y1="294.0" x2="448.0" y2="294.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="76.0" y1="256.7" x2="448.0" y2="256.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="76.0" y1="219.3" x2="448.0" y2="219.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="76.0" y1="182.0" x2="448.0" y2="182.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="76.0" y1="144.7" x2="448.0" y2="144.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="76.0" y1="294.0" x2="448.0" y2="294.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="76.0" y1="126.0" x2="76.0" y2="294.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="76.0" y1="294.0" x2="76.0" y2="298.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="76.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="169.0" y1="294.0" x2="169.0" y2="298.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="169.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.25</text>
+<line x1="262.0" y1="294.0" x2="262.0" y2="298.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="262.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.50</text>
+<line x1="355.0" y1="294.0" x2="355.0" y2="298.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="355.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.75</text>
+<line x1="448.0" y1="294.0" x2="448.0" y2="298.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="448.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="71.5" y1="294.0" x2="76.0" y2="294.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="67.5" y="297.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="71.5" y1="256.7" x2="76.0" y2="256.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="67.5" y="260.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="71.5" y1="219.3" x2="76.0" y2="219.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="67.5" y="222.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="71.5" y1="182.0" x2="76.0" y2="182.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="67.5" y="185.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">3</text>
+<line x1="71.5" y1="144.7" x2="76.0" y2="144.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="67.5" y="148.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">4</text>
+<polygon points="76.0,294.0 76.0,144.7 79.8,144.7 83.5,144.7 87.3,144.7 91.0,144.7 94.8,144.7 98.5,144.7 102.3,144.7 106.1,144.7 109.8,144.7 113.6,144.7 117.3,144.8 121.1,144.8 124.8,144.8 128.6,144.9 132.4,144.9 136.1,145.0 139.9,145.1 143.6,145.2 147.4,145.3 151.2,145.4 154.9,145.5 158.7,145.6 162.4,145.7 166.2,145.9 169.9,146.1 173.7,146.2 177.5,146.4 181.2,146.7 185.0,146.9 188.7,147.2 192.5,147.4 196.2,147.7 200.0,148.0 203.8,148.4 207.5,148.8 211.3,149.1 215.0,149.6 218.8,150.0 222.5,150.5 226.3,151.0 230.1,151.5 233.8,152.1 237.6,152.7 241.3,153.3 245.1,154.0 248.8,154.7 252.6,155.4 256.4,156.2 260.1,157.0 263.9,157.9 267.6,158.8 271.4,159.8 275.2,160.8 278.9,161.8 282.7,162.9 286.4,164.1 290.2,165.3 293.9,166.5 297.7,167.9 301.5,169.2 305.2,170.7 309.0,172.2 312.7,173.7 316.5,175.3 320.2,177.0 324.0,178.8 327.8,180.6 331.5,182.5 335.3,184.5 339.0,186.6 342.8,188.7 346.5,190.9 350.3,193.2 354.1,195.6 357.8,198.1 361.6,200.7 365.3,203.3 369.1,206.1 372.8,209.0 376.6,211.9 380.4,215.0 384.1,218.2 387.9,221.5 391.6,224.9 395.4,228.4 399.2,232.1 402.9,235.9 406.7,239.8 410.4,243.9 414.2,248.1 417.9,252.5 421.7,257.0 425.5,261.7 429.2,266.6 433.0,271.7 436.7,276.9 440.5,282.4 444.2,288.1 448.0,294.0 448.0,294.0" fill="#38BDF8" fill-opacity="0.14"/>
+<polyline points="76.0,144.7 79.8,144.7 83.5,144.7 87.3,144.7 91.0,144.7 94.8,144.7 98.5,144.7 102.3,144.7 106.1,144.7 109.8,144.7 113.6,144.7 117.3,144.8 121.1,144.8 124.8,144.8 128.6,144.9 132.4,144.9 136.1,145.0 139.9,145.1 143.6,145.2 147.4,145.3 151.2,145.4 154.9,145.5 158.7,145.6 162.4,145.7 166.2,145.9 169.9,146.1 173.7,146.2 177.5,146.4 181.2,146.7 185.0,146.9 188.7,147.2 192.5,147.4 196.2,147.7 200.0,148.0 203.8,148.4 207.5,148.8 211.3,149.1 215.0,149.6 218.8,150.0 222.5,150.5 226.3,151.0 230.1,151.5 233.8,152.1 237.6,152.7 241.3,153.3 245.1,154.0 248.8,154.7 252.6,155.4 256.4,156.2 260.1,157.0 263.9,157.9 267.6,158.8 271.4,159.8 275.2,160.8 278.9,161.8 282.7,162.9 286.4,164.1 290.2,165.3 293.9,166.5 297.7,167.9 301.5,169.2 305.2,170.7 309.0,172.2 312.7,173.7 316.5,175.3 320.2,177.0 324.0,178.8 327.8,180.6 331.5,182.5 335.3,184.5 339.0,186.6 342.8,188.7 346.5,190.9 350.3,193.2 354.1,195.6 357.8,198.1 361.6,200.7 365.3,203.3 369.1,206.1 372.8,209.0 376.6,211.9 380.4,215.0 384.1,218.2 387.9,221.5 391.6,224.9 395.4,228.4 399.2,232.1 402.9,235.9 406.7,239.8 410.4,243.9 414.2,248.1 417.9,252.5 421.7,257.0 425.5,261.7 429.2,266.6 433.0,271.7 436.7,276.9 440.5,282.4 444.2,288.1 448.0,294.0" fill="none" stroke="#38BDF8" stroke-width="2.3"/>
+<text x="250.8" y="232.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Exact area = π</text>
+<text x="250.8" y="258.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.2" font-weight="500" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">F(t) = 2 ln(2−t²) − 2 ln(t²−2t+2) + 4 arctan(t−1)</text>
+<circle cx="448.0" cy="294.0" r="3.4" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<line x1="440.6" y1="213.7" x2="448.0" y2="288.8" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text x="440.6" y="206.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">f(1) = 0</text>
+<line x1="36.0" y1="326.0" x2="456.0" y2="326.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="350.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Shadowing distance dist_ℤ(x_{n+1} − 16ⁿ π) (log₁₀)</text>
+<text x="36.0" y="367.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): bounded by baileyCrandallTail(n+1) ≤ 8 / (15 (n + 2)²)</text>
+<line x1="80.0" y1="542.0" x2="448.0" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="507.3" x2="448.0" y2="507.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="472.7" x2="448.0" y2="472.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="438.0" x2="448.0" y2="438.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="403.3" x2="448.0" y2="403.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="542.0" x2="448.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="80.0" y1="386.0" x2="80.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="80.0" y1="542.0" x2="80.0" y2="546.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="80.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="172.0" y1="542.0" x2="172.0" y2="546.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="172.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="264.0" y1="542.0" x2="264.0" y2="546.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="264.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">12</text>
+<line x1="356.0" y1="542.0" x2="356.0" y2="546.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="356.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">18</text>
+<line x1="448.0" y1="542.0" x2="448.0" y2="546.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="448.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">24</text>
+<line x1="75.5" y1="542.0" x2="80.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="71.5" y="545.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁵</text>
+<line x1="75.5" y1="507.3" x2="80.0" y2="507.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="71.5" y="510.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁴</text>
+<line x1="75.5" y1="472.7" x2="80.0" y2="472.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="71.5" y="476.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻³</text>
+<line x1="75.5" y1="438.0" x2="80.0" y2="438.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="71.5" y="441.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻²</text>
+<line x1="75.5" y1="403.3" x2="80.0" y2="403.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="71.5" y="406.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻¹</text>
+<polyline points="80.0,399.0 95.3,411.2 110.7,419.9 126.0,426.6 141.3,432.1 156.7,436.7 172.0,440.7 187.3,444.3 202.7,447.5 218.0,450.3 233.3,453.0 248.7,455.4 264.0,457.6 279.3,459.7 294.7,461.6 310.0,463.4 325.3,465.2 340.7,466.8 356.0,468.3 371.3,469.8 386.7,471.2 402.0,472.5 417.3,473.8 432.7,475.1 448.0,476.2" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-dasharray="4 3"/>
+<polyline points="80.0,440.9 95.3,457.6 110.7,468.2 126.0,476.0 141.3,482.1 156.7,487.3 172.0,491.6 187.3,495.4 202.7,498.8 218.0,501.9 233.3,504.6 248.7,507.2 264.0,509.5 279.3,511.7 294.7,513.7 310.0,515.6 325.3,517.3 340.7,519.0 356.0,520.6 371.3,522.1 386.7,523.6 402.0,524.9 417.3,526.3 432.7,527.5 448.0,528.7" fill="none" stroke="#34D399" stroke-width="2.2"/>
+<circle cx="80.0" cy="440.9" r="2.8" fill="#34D399"/>
+<circle cx="126.0" cy="476.0" r="2.8" fill="#34D399"/>
+<circle cx="172.0" cy="491.6" r="2.8" fill="#34D399"/>
+<circle cx="218.0" cy="501.9" r="2.8" fill="#34D399"/>
+<circle cx="264.0" cy="509.5" r="2.8" fill="#34D399"/>
+<circle cx="310.0" cy="515.6" r="2.8" fill="#34D399"/>
+<circle cx="356.0" cy="520.6" r="2.8" fill="#34D399"/>
+<circle cx="402.0" cy="524.9" r="2.8" fill="#34D399"/>
+<circle cx="448.0" cy="528.7" r="2.8" fill="#34D399"/>
+<text x="441.9" y="418.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Upper bound 8 / (15(n+2)²)</text>
+<text x="441.9" y="495.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Exact tail T(n+1) ~ 1/(64(n+2)²)</text>
+<text x="264.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Orbit step n</text>
+<text x="36.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0164 (BBP) &amp; PP-0165 (Bailey-Crandall)</text>
+<line x1="476.0" y1="74.0" x2="476.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Unconditional normality reduction chain (Bailey-Crandall)</text>
+<text x="500.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): unconditional chain from BBP to base-2 normality (Hyp. A stays open)</text>
+<line x1="500.0" y1="122.0" x2="924.0" y2="122.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="500.0" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">1. Exact base-16 BBP identity (PP-0164 · bbp_pi_identity)</text>
+<text x="500.0" y="159.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">π = ∑_{k≥0} 16⁻ᵏ (4/(8k+1) − 2/(8k+4) − 1/(8k+5) − 1/(8k+6))</text>
+<text x="500.0" y="177.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Split 16ⁿ π = partial sum + baileyCrandallTail(n + 1)</text>
+<line x1="500.0" y1="230.0" x2="924.0" y2="230.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="500.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">2. Chaotic map orbit (baileyCrandallOrbit)</text>
+<text x="500.0" y="267.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">x₀ = 0,   x_{n+1} = { 16 x_n + R(n + 1) } ∈ [0, 1)</text>
+<text x="500.0" y="285.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">R(n) = (120n² − 89n + 16) / ((8n−7)(2n−1)(8n−3)(4n−1))</text>
+<line x1="500.0" y1="338.0" x2="924.0" y2="338.0" stroke="#34D399" stroke-width="1.8"/>
+<text x="500.0" y="356.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">3. Uniform Weyl-sum coupling (baileyCrandall_weyl_sum_diff_le)</text>
+<text x="500.0" y="375.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">‖W_N(h; x) − W_N(h; 16ⁿπ)‖ ≤ 16 π h / (15 N) → 0</text>
+<text x="500.0" y="393.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">⇒  IsEquidistributedModOne x  ⇔  IsEquidistributedModOne (16ⁿπ)</text>
+<line x1="500.0" y1="446.0" x2="924.0" y2="446.0" stroke="#34D399" stroke-width="1.8"/>
+<text x="500.0" y="464.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">4. Wall equivalence &amp; power-base descent (PP-0165)</text>
+<text x="500.0" y="483.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">IsEquidistributedModOne x  ⇔  IsBorelNormal 16 π</text>
+<text x="500.0" y="501.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">16 = 2⁴  ⇒  IsBorelNormal 2 π  (base-2 Borel normality of π)</text>
+<line x1="712.0" y1="194.0" x2="712.0" y2="224.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr248c)"/>
+<line x1="712.0" y1="302.0" x2="712.0" y2="332.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr248p)"/>
+<line x1="712.0" y1="410.0" x2="712.0" y2="440.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr248p)"/>
+<line x1="500.0" y1="526.0" x2="924.0" y2="526.0" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="500.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Conditional implication vs. open conjecture:</text>
+<text x="500.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">The reduction (equidistributed orbit ⇒ base-2 normal π) is proved</text>
+<text x="500.0" y="582.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">unconditionally; proving that x_n is equidistributed remains OPEN.</text>
+</svg>

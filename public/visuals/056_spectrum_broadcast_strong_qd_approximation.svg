@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a56v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a56c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a56p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Strong Quantum Darwinism defects bound trace distance to a 3-fragment SBS state</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Two-leg isometric SBS approximation (strongQD_isometricSBS_approximation)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Choose optimal admissible pointer U achieving commonPointerLoss L_ptr &amp; local PGM Stinespring dilations V = V₁⊗V₂⊗V₃</text>
+<polygon points="146.0,224.0 480.0,148.0 812.0,224.0" fill="#C084FC" fill-opacity="0.05"/>
+<line x1="146.0" y1="224.0" x2="480.0" y2="148.0" stroke="#38BDF8" stroke-width="2.2"/>
+<line x1="480.0" y1="148.0" x2="812.0" y2="224.0" stroke="#C084FC" stroke-width="2.2"/>
+<line x1="146.0" y1="224.0" x2="812.0" y2="224.0" stroke="#34D399" stroke-width="2.2" stroke-dasharray="6 3"/>
+<circle cx="146.0" cy="224.0" r="6.5" fill="#38BDF8" stroke="#000000" stroke-width="1.5"/>
+<circle cx="480.0" cy="148.0" r="6.5" fill="#C084FC" stroke="#000000" stroke-width="1.5"/>
+<circle cx="812.0" cy="224.0" r="6.5" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="146.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#38BDF8" text-anchor="middle">V ρ V†  (dilated state)</text>
+<text x="146.0" y="261.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Arbitrary finite S⊗F₁⊗F₂⊗F₃</text>
+<text x="480.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C084FC" text-anchor="middle">V (pointerDephase ρ_U) V†  (dephased CQ state)</text>
+<text x="812.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399" text-anchor="middle">σ_SBS  (FixedPointerSBS3)</text>
+<text x="812.0" y="261.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">∑ᵢ pᵢ |i⟩⟨i|_S ⊗ ρᵢ¹ ⊗ ρᵢ² ⊗ ρᵢ³</text>
+<text x="278.0" y="160.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Leg 1 ≤ √(dephasingGap)</text>
+<text x="686.0" y="162.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Leg 2 ≤ √(I_cond^Q) + √(localHolevoDeficit)</text>
+<text x="480.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">TrDist(V ρ V†, σ_SBS)  ≤  √(2 (I_cond + L_ptr))  +  √(Δ_WQD + L_ptr)</text>
+<text x="480.0" y="272.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">Identities: dephasingGap + I_cond^Q = I_cond + L_ptr  ·  localHolevoDeficit = Δ_WQD + L_ptr</text>
+<line x1="36.0" y1="294.0" x2="924.0" y2="294.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="320.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Three Strong-QD defects across 4 verified Lean control states</text>
+<text x="36.0" y="337.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact values in nats (scale 0..0.75) · zero defects ⇔ exact SBS (strongQD_zero_defects_iff)</text>
+<line x1="176.0" y1="356.0" x2="176.0" y2="546.0" stroke="#131924" stroke-width="1.0"/>
+<text x="176.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.00</text>
+<line x1="292.7" y1="356.0" x2="292.7" y2="546.0" stroke="#131924" stroke-width="1.0"/>
+<text x="292.7" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.25</text>
+<line x1="409.3" y1="356.0" x2="409.3" y2="546.0" stroke="#131924" stroke-width="1.0"/>
+<text x="409.3" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.50</text>
+<line x1="526.0" y1="356.0" x2="526.0" y2="546.0" stroke="#131924" stroke-width="1.0"/>
+<text x="526.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.75</text>
+<text x="166.0" y="383.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="end">mixedTriple</text>
+<rect x="176.0" y="368.0" width="2.0" height="7.5" fill="#FBBF24" fill-opacity="0.25"/>
+<rect x="176.0" y="378.0" width="2.0" height="7.5" fill="#38BDF8" fill-opacity="0.25"/>
+<rect x="176.0" y="388.0" width="2.0" height="7.5" fill="#C084FC" fill-opacity="0.25"/>
+<text x="184.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">TrDist = 0 (exact SBS)</text>
+<text x="166.0" y="428.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8" text-anchor="end">twoPairState</text>
+<rect x="176.0" y="413.0" width="11.9" height="7.5" fill="#FBBF24" fill-opacity="0.82"/>
+<rect x="176.0" y="423.0" width="23.9" height="7.5" fill="#38BDF8" fill-opacity="0.82"/>
+<rect x="176.0" y="433.0" width="11.9" height="7.5" fill="#C084FC" fill-opacity="0.82"/>
+<text x="207.9" y="429.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">All > 0, bound &lt; 1</text>
+<text x="166.0" y="473.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#FBBF24" text-anchor="end">zxState*</text>
+<rect x="176.0" y="458.0" width="102.7" height="7.5" fill="#FBBF24" fill-opacity="0.82"/>
+<rect x="176.0" y="468.0" width="2.0" height="7.5" fill="#38BDF8" fill-opacity="0.25"/>
+<rect x="176.0" y="478.0" width="2.0" height="7.5" fill="#C084FC" fill-opacity="0.25"/>
+<text x="284.7" y="466.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">> 0 (L_ptr blocks SBS)</text>
+<text x="186.0" y="484.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">discord = 0 on all 3 frags</text>
+<text x="166.0" y="518.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171" text-anchor="end">bellSpectators</text>
+<rect x="176.0" y="503.0" width="323.5" height="7.5" fill="#FBBF24" fill-opacity="0.82"/>
+<rect x="176.0" y="513.0" width="2.0" height="7.5" fill="#38BDF8" fill-opacity="0.25"/>
+<rect x="176.0" y="523.0" width="323.5" height="7.5" fill="#C084FC" fill-opacity="0.82"/>
+<text x="186.0" y="519.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">L_ptr = Δ_WQD = ln 2 · I_cond = 0 (blocks SBS)</text>
+<line x1="176.0" y1="356.0" x2="176.0" y2="546.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="176.0" y1="546.0" x2="526.0" y2="546.0" stroke="#4B5870" stroke-width="1.2"/>
+<rect x="176.0" y="578.0" width="10.0" height="8.0" fill="#FBBF24"/>
+<text x="190.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">L_ptr</text>
+<rect x="244.0" y="578.0" width="10.0" height="8.0" fill="#38BDF8"/>
+<text x="258.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">I_cond</text>
+<rect x="318.0" y="578.0" width="10.0" height="8.0" fill="#C084FC"/>
+<text x="332.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC">Δ_WQD</text>
+<text x="388.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">*zxState bar illustrative (>0)</text>
+<line x1="556.0" y1="308.0" x2="556.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="580.0" y="320.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Three Strong-QD defects &amp; scope</text>
+<text x="580.0" y="350.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">L_ptr = commonPointerLoss ρ</text>
+<text x="580.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Min ∑ₖ projectiveLoss(Fₖ, U) over admissible U</text>
+<text x="580.0" y="394.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">I_cond = conditionalTotalCorrelation</text>
+<text x="580.0" y="410.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Conditional inter-fragment correlation given S</text>
+<text x="580.0" y="438.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC">Δ_WQD = weakQDDeficit ρ</text>
+<text x="580.0" y="454.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">∑ₖ (S(ρ_S) − I(S : Fₖ)) ≥ 0  (via weak_monotonicity)</text>
+<line x1="580.0" y1="488.0" x2="924.0" y2="488.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="580.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Original-dim special case (strongQD_original_dim_approximation):</text>
+<text x="580.0" y="526.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">When localHolevoDeficit = 0, no isometric dilation is needed.</text>
+<text x="580.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Clauses scope (not verified): 3-fragment finite-dim state only;</text>
+<text x="580.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">arbitrary N-fragment scaling &amp; infinite-dim SBS excluded.</text>
+<text x="580.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0127 · Grade: clauses · Standard axioms only</text>
+</svg>

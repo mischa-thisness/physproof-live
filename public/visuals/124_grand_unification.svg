@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Conditional GUT conjunctions pair proved SU(5)/Spin(10) algebra with YM axiom</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a124p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a124c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a124r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399">Proved algebraic core: Baez-Huerta square &amp; anomaly freedom</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Pure-kernel Lie algebra (independent of Clay YM axiom)</text>
+<line x1="236.0" y1="308.0" x2="148.0" y2="248.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#a124p)"/>
+<line x1="268.0" y1="308.0" x2="356.0" y2="248.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#a124p)"/>
+<line x1="148.0" y1="224.0" x2="236.0" y2="164.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#a124p)"/>
+<line x1="356.0" y1="224.0" x2="268.0" y2="164.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#a124p)"/>
+<circle cx="252.0" cy="152.0" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<text x="252.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Spin(10)</text>
+<text x="252.0" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">chiral 16 = 10 ⊕ 5̄ ⊕ 1</text>
+<circle cx="132.0" cy="236.0" r="5.2" fill="#38BDF8" stroke="#000000" stroke-width="1.4"/>
+<text x="120.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end">SU(5)</text>
+<text x="120.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">dim 24 · 5̄⊕10</text>
+<circle cx="372.0" cy="236.0" r="5.2" fill="#38BDF8" stroke="#000000" stroke-width="1.4"/>
+<text x="384.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="start">Pati-Salam</text>
+<text x="384.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="start">SU(4)×SU(2)²</text>
+<circle cx="252.0" cy="320.0" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<text x="252.0" y="338.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">SM / ℤ₆</text>
+<text x="252.0" y="353.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">vevStabilizer ≃* SM</text>
+<text x="252.0" y="232.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">inclSU5 ∘ inclSM =</text>
+<text x="252.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">inclPS ∘ betaPlus</text>
+<text x="252.0" y="261.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(commutes exactly)</text>
+<line x1="36.0" y1="372.0" x2="468.0" y2="372.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Additional proved clauses bundled in PP-0011..0014:</text>
+<text x="36.0" y="416.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8">• SU(5) cubic anomaly:  Tr(5̄; X,Y,Z) + Tr(10; X,Y,Z) = 0</text>
+<text x="36.0" y="433.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  with nonvacuous witness ∃ X, Tr(5̄; X,X,X) ≠ 0 (repDim 5 &amp; 10).</text>
+<text x="36.0" y="454.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Spin(10) spinor:  2^(10/2 − 1) = 16, Spin10SpinorAnomalyFreeHolds.</text>
+<text x="36.0" y="475.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Brainfuck gap detector (PP-0014):  ≤ 95-instr unary AST decides</text>
+<text x="36.0" y="491.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  FiniteSpectrumHasGap on lists of integers given linear fuel.</text>
+<text x="36.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Finite-dim Casini bound (BekensteinVerificationBoundHolds):</text>
+<text x="36.0" y="528.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">  S(ρ) − S(σ) ≤ 2πR (⟨H⟩_ρ − ⟨H⟩_σ)  + qubit negative control (−H).</text>
+<text x="36.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Note: R is a positive real parameter (no area, radius, or gravity proved).</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="516.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">ASSUMED BY AXIOM: Yang-Mills mass gap (toy model)</text>
+<text x="516.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">File header: "listed next to a YM mass gap that is assumed. No unification is proved."</text>
+<line x1="516.0" y1="120.0" x2="924.0" y2="120.0" stroke="#F87171" stroke-width="2.2"/>
+<text x="720.0" y="142.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#F87171" text-anchor="middle">AXIOM: constructive_yang_mills_existence_axiom</text>
+<text x="720.0" y="159.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#FBBF24" text-anchor="middle">+ custom axiom: compact_simple_classification</text>
+<line x1="516.0" y1="172.0" x2="924.0" y2="172.0" stroke="#F87171" stroke-width="1.0"/>
+<line x1="580.0" y1="174.0" x2="580.0" y2="218.0" stroke="#F87171" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#a124r)"/>
+<ellipse cx="580.0" cy="240.0" rx="32.0" ry="16.0" fill="#F87171" fill-opacity="0.16" stroke="#F87171" stroke-width="1.5"/>
+<text x="580.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">SU(3)</text>
+<text x="580.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#F87171" text-anchor="middle">HasYMFields</text>
+<text x="580.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">PP-0013/14</text>
+<line x1="720.0" y1="174.0" x2="720.0" y2="218.0" stroke="#F87171" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#a124r)"/>
+<ellipse cx="720.0" cy="240.0" rx="32.0" ry="16.0" fill="#F87171" fill-opacity="0.16" stroke="#F87171" stroke-width="1.5"/>
+<text x="720.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">SU(5)</text>
+<text x="720.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#F87171" text-anchor="middle">HasYMFields</text>
+<text x="720.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">PP-0011/13</text>
+<line x1="860.0" y1="174.0" x2="860.0" y2="218.0" stroke="#F87171" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#a124r)"/>
+<ellipse cx="860.0" cy="240.0" rx="32.0" ry="16.0" fill="#F87171" fill-opacity="0.16" stroke="#F87171" stroke-width="1.5"/>
+<text x="860.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">Spin(10)</text>
+<text x="860.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#F87171" text-anchor="middle">HasYMFields</text>
+<text x="860.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">PP-0012/13</text>
+<line x1="622.0" y1="240.0" x2="678.0" y2="240.0" stroke="#1F2735" stroke-width="1.2" stroke-dasharray="2 2"/>
+<line x1="644.0" y1="234.0" x2="656.0" y2="246.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="644.0" y1="246.0" x2="656.0" y2="234.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="762.0" y1="240.0" x2="818.0" y2="240.0" stroke="#1F2735" stroke-width="1.2" stroke-dasharray="2 2"/>
+<line x1="784.0" y1="234.0" x2="796.0" y2="246.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="784.0" y1="246.0" x2="796.0" y2="234.0" stroke="#F87171" stroke-width="1.8"/>
+<text x="720.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">Independent axiom calls — nothing relates the three gaps!</text>
+<line x1="516.0" y1="326.0" x2="924.0" y2="326.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Audit of all 4 tagged theorems (grade: toy_model):</text>
+<text x="520.0" y="374.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">PP-0011</text>
+<text x="580.0" y="374.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#C5CEDB">su5_..._with_mass_gap_axiom</text>
+<text x="580.0" y="388.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Algebra proved; YM gap = axiom</text>
+<text x="520.0" y="410.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">PP-0012</text>
+<text x="580.0" y="410.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#C5CEDB">grand_unified_proof_spin10_...</text>
+<text x="580.0" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">BH square proved; YM gap = axiom</text>
+<text x="520.0" y="446.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">PP-0013</text>
+<text x="580.0" y="446.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#C5CEDB">mass_gap_universality_...</text>
+<text x="580.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Applies YM axiom to 3 groups</text>
+<text x="520.0" y="482.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">PP-0014</text>
+<text x="580.0" y="482.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#C5CEDB">grand_unified_bootstrap_...</text>
+<text x="580.0" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Separate list: axiom + SU5 + BF + Casini</text>
+<line x1="516.0" y1="522.0" x2="924.0" y2="522.0" stroke="#FBBF24" stroke-width="1.8"/>
+<text x="516.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Explicitly NOT verified (no physical unification):</text>
+<text x="516.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">No running couplings, no OPE, no perturbation theory past 2-pt shape,</text>
+<text x="516.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">no limit uniqueness, no particle-content derivation, no Clay proof.</text>
+</svg>

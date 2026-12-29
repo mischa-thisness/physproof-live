@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Without opposite charge, two weakly switched bounded devices signal faster than light</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr100r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="arr100c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr100a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Operational Fermi two-device protocol (WithDevice H = H ⊕ H)</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Bounded operators A, B matching absorb b &amp; emit a · weak unitary pulses exp(−iεG)</text>
+<polygon points="152.0,458.0 392.0,224.0 392.0,142.0 152.0,142.0" fill="#38BDF8" fill-opacity="0.06"/>
+<line x1="152.0" y1="458.0" x2="444.0" y2="172.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="268.0" y="290.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round" transform="rotate(-44 268 290)">Light front t = τ</text>
+<line x1="152.0" y1="476.0" x2="152.0" y2="142.0" stroke="#4B5870" stroke-width="1.5"/>
+<line x1="392.0" y1="476.0" x2="392.0" y2="384.0" stroke="#4B5870" stroke-width="1.5"/>
+<line x1="392.0" y1="292.0" x2="392.0" y2="142.0" stroke="#4B5870" stroke-width="1.5"/>
+<text x="152.0" y="494.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Sender device a</text>
+<text x="392.0" y="494.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">Receiver device b</text>
+<line x1="50.0" y1="458.0" x2="472.0" y2="458.0" stroke="#1F2735" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="50.0" y1="224.0" x2="472.0" y2="224.0" stroke="#1F2735" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="42.0" y="461.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="start">t = 0</text>
+<text x="42.0" y="227.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8" text-anchor="start">t = τ</text>
+<line x1="130.0" y1="434.0" x2="174.0" y2="434.0" stroke="#38BDF8" stroke-width="2.2"/>
+<line x1="130.0" y1="460.0" x2="174.0" y2="460.0" stroke="#C5CEDB" stroke-width="1.8"/>
+<line x1="152.0" y1="438.0" x2="152.0" y2="455.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr100c)"/>
+<text x="125.0" y="438.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="end">|↑⟩</text>
+<text x="125.0" y="464.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#8B97AC" text-anchor="end">|↓⟩</text>
+<text x="120.0" y="410.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Pulse ε:</text>
+<text x="120.0" y="424.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">sent B ε Ω</text>
+<rect x="322.0" y="292.0" width="142.0" height="92.0" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-width="1.2" stroke-dasharray="4 2"/>
+<line x1="370.0" y1="322.0" x2="414.0" y2="322.0" stroke="#F87171" stroke-width="2.2"/>
+<line x1="370.0" y1="350.0" x2="414.0" y2="350.0" stroke="#C5CEDB" stroke-width="1.8"/>
+<line x1="392.0" y1="346.0" x2="392.0" y2="327.0" stroke="#F87171" stroke-width="2.0" marker-end="url(#arr100r)"/>
+<text x="420.0" y="326.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171">|↑⟩</text>
+<text x="420.0" y="354.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#8B97AC">|↓⟩</text>
+<text x="392.0" y="308.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0 &lt; t &lt; τ !</text>
+<text x="392.0" y="374.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Pulse ε': excited > 0</text>
+<path d="M 176.0 446.0 Q 252 416 320.0 340.0" fill="none" stroke="#F87171" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr100r)"/>
+<text x="276.0" y="434.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">OutOfReach a b t</text>
+<text x="276.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">beats light!</text>
+<text x="240.0" y="146.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Sender OFF (ε = 0): excited = 0 ∀ t, ε'</text>
+<line x1="36.0" y1="514.0" x2="478.0" y2="514.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Two-clause operational theorem:</text>
+<text x="36.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#34D399">1. switched_devices_silent: receiver never clicks in vacuum (A Ω = 0).</text>
+<text x="36.0" y="572.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171">2. ∃ t ∈ (0, τ), ∀ᶠ ε ∈ 𝓝[≠]0, ∀ᶠ ε' ∈ 𝓝[≠]0: excited > 0!</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · PP-0427 · Hegerfeldt (1998) / Buchholz–Yngvason</text>
+<line x1="498.0" y1="74.0" x2="498.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Weak-pulse excitation neighborhood near ε = ε' = 0</text>
+<text x="520.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic leading response (eventually_ne_zero via HasDerivAt at 0)</text>
+<rect x="671.4" y="124.0" width="129.2" height="190.0" fill="#F87171" fill-opacity="0.07"/>
+<line x1="671.4" y1="124.0" x2="671.4" y2="314.0" stroke="#F87171" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="800.6" y1="124.0" x2="800.6" y2="314.0" stroke="#F87171" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="566.0" y1="314.0" x2="906.0" y2="314.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="560.0" y="317.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="566.0" y1="219.0" x2="906.0" y2="219.0" stroke="#131924" stroke-width="1.0"/>
+<text x="560.0" y="222.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="566.0" y1="124.0" x2="906.0" y2="124.0" stroke="#131924" stroke-width="1.0"/>
+<text x="560.0" y="127.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">‖Ω‖²=1</text>
+<line x1="736.0" y1="124.0" x2="736.0" y2="314.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="566.0" y1="314.0" x2="906.0" y2="314.0" stroke="#4B5870" stroke-width="1.1"/>
+<polyline points="566.0,165.7 570.2,168.1 574.5,170.8 578.8,173.8 583.0,177.1 587.2,180.7 591.5,184.5 595.8,188.5 600.0,192.8 604.2,197.3 608.5,201.9 612.8,206.7 617.0,211.7 621.2,216.7 625.5,221.8 629.8,227.0 634.0,232.3 638.2,237.5 642.5,242.8 646.8,248.0 651.0,253.2 655.2,258.2 659.5,263.2 663.8,268.1 668.0,272.8 672.2,277.4 676.5,281.7 680.8,285.9 685.0,289.8 689.2,293.5 693.5,296.9 697.8,300.1 702.0,302.9 706.2,305.5 710.5,307.7 714.8,309.6 719.0,311.2 723.2,312.4 727.5,313.3 731.8,313.8 736.0,314.0 740.2,313.8 744.5,313.3 748.8,312.4 753.0,311.2 757.2,309.6 761.5,307.7 765.8,305.5 770.0,302.9 774.2,300.1 778.5,296.9 782.8,293.5 787.0,289.8 791.2,285.9 795.5,281.7 799.8,277.4 804.0,272.8 808.2,268.1 812.5,263.2 816.8,258.2 821.0,253.2 825.2,248.0 829.5,242.8 833.8,237.5 838.0,232.3 842.2,227.0 846.5,221.8 850.8,216.7 855.0,211.7 859.2,206.7 863.5,201.9 867.8,197.3 872.0,192.8 876.2,188.5 880.5,184.5 884.8,180.7 889.0,177.1 893.2,173.8 897.5,170.8 901.8,168.1 906.0,165.7" fill="none" stroke="#F87171" stroke-width="2.3"/>
+<circle cx="736.0" cy="314.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.3"/>
+<line x1="736.0" y1="234.2" x2="736.0" y2="306.0" stroke="#34D399" stroke-width="1.2"/>
+<text x="736.0" y="222.8" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ε = 0: excited = 0</text>
+<text x="736.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">𝓝[≠](0): excited > 0</text>
+<text x="906.0" y="118.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end">Upper bound: excited ≤ ‖x‖² (excited_le)</text>
+<text x="736.0" y="332.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Sender pulse strength ε (illustrative curve for fixed small ε' ≠ 0)</text>
+<line x1="520.0" y1="348.0" x2="924.0" y2="348.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="370.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact unitary pulse &amp; coupling definitions</text>
+<text x="522.0" y="392.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8">pulse G ε</text>
+<text x="628.0" y="392.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">exp(−i·ε·G)  (unitary since IsSelfAdjoint G)</text>
+<text x="522.0" y="414.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8">coupling A</text>
+<text x="628.0" y="414.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">(z₁, z₂) ↦ (A* z₂, A z₁)  on WithDevice K</text>
+<text x="522.0" y="436.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8">sent B ε Ω</text>
+<text x="628.0" y="436.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">pulse (coupling B*) ε (up Ω)</text>
+<text x="522.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8">excited A ε x</text>
+<text x="628.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">‖(pulse (coupling A) ε (down x)).snd‖² ≤ ‖x‖²</text>
+<line x1="520.0" y1="484.0" x2="924.0" y2="484.0" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="520.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Scope caveats (grade: clauses)</text>
+<text x="520.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Weak short pulses (∀ᶠ ε, ε' ∈ 𝓝[≠]0) only; strong pulses and</text>
+<text x="520.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  continuously switched-on devices are not covered.</text>
+<text x="520.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Starting levels fixed (up sender, down receiver); signal size</text>
+<text x="520.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  is shown > 0 without a quantitative lower bound.</text>
+<text x="520.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">• Requires bounded A, B : H →L[ℂ] H (full free Bose fields unbounded).</text>
+</svg>

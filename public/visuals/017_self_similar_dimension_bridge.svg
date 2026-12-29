@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Self-similar probability measures on ℝ have lower Hausdorff dimension min(1, h / χ)</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact entropy-to-Lyapunov dimension curve on ℝ</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">dim_H(μ) = min(1, h / χ) — exact saturation kink at h / χ = 1</text>
+<rect x="90.0" y="134.0" width="188.2" height="310.0" fill="#38BDF8" fill-opacity="0.06"/>
+<rect x="278.2" y="134.0" width="225.8" height="310.0" fill="#34D399" fill-opacity="0.06"/>
+<line x1="90.0" y1="134.0" x2="90.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="90.0" y="459.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.0</text>
+<line x1="184.1" y1="134.0" x2="184.1" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="184.1" y="459.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="278.2" y1="134.0" x2="278.2" y2="444.0" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="278.2" y="459.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1.0</text>
+<line x1="372.3" y1="134.0" x2="372.3" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="372.3" y="459.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1.5</text>
+<line x1="466.4" y1="134.0" x2="466.4" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="466.4" y="459.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.0</text>
+<line x1="90.0" y1="444.0" x2="504.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="82.0" y="447.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.00</text>
+<line x1="90.0" y1="378.3" x2="504.0" y2="378.3" stroke="#131924" stroke-width="1.0"/>
+<text x="82.0" y="381.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.25</text>
+<line x1="90.0" y1="312.6" x2="504.0" y2="312.6" stroke="#131924" stroke-width="1.0"/>
+<text x="82.0" y="316.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.50</text>
+<line x1="90.0" y1="247.0" x2="504.0" y2="247.0" stroke="#131924" stroke-width="1.0"/>
+<text x="82.0" y="250.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.75</text>
+<line x1="90.0" y1="181.3" x2="504.0" y2="181.3" stroke="#131924" stroke-width="1.0"/>
+<text x="82.0" y="184.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.00</text>
+<line x1="90.0" y1="444.0" x2="504.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="90.0" y1="134.0" x2="90.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="297.0" y="477.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Entropy-rate / Lyapunov ratio  h / χ</text>
+<text x="48.0" y="289.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 48 289.0)">Lower Hausdorff dimension  dim_H(μ)</text>
+<line x1="278.2" y1="181.3" x2="312.1" y2="134.0" stroke="#4B5870" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="90.0" y1="444.0" x2="278.2" y2="181.3" stroke="#38BDF8" stroke-width="3.0"/>
+<line x1="278.2" y1="181.3" x2="504.0" y2="181.3" stroke="#34D399" stroke-width="3.0"/>
+<text x="176.6" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Fractal regime (h &lt; χ)</text>
+<text x="391.1" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Ambient saturation (h ≥ χ)</text>
+<circle cx="175.7" cy="324.3" r="5.0" fill="#38BDF8" stroke="#000000" stroke-width="1.4"/>
+<text x="185.7" y="336.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Biased Cantor (0.2, 0.8)</text>
+<text x="185.7" y="349.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">≈ 0.455</text>
+<circle cx="208.7" cy="278.2" r="5.0" fill="#38BDF8" stroke="#000000" stroke-width="1.4"/>
+<text x="198.7" y="268.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Cantor (r=1/3)</text>
+<text x="198.7" y="281.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">log₂2/log₂3 ≈ 0.631</text>
+<circle cx="278.2" cy="181.3" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<text x="270.2" y="167.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Lebesgue [0,1] (r=1/2)</text>
+<text x="270.2" y="180.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">kink (1, 1)</text>
+<circle cx="392.8" cy="181.3" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<text x="392.8" y="203.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Overlapping IFS (h/χ > 1)</text>
+<text x="392.8" y="216.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">capped at dim ℝ = 1</text>
+<line x1="36.0" y1="498.0" x2="504.0" y2="498.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="518.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">Self-similar contraction support on ℝ (middle-thirds Cantor levels 0–4):</text>
+<rect x="36.0" y="532.0" width="468.0" height="7.5" fill="#38BDF8" fill-opacity="0.35"/>
+<rect x="36.0" y="547.0" width="156.0" height="7.5" fill="#38BDF8" fill-opacity="0.49"/>
+<rect x="348.0" y="547.0" width="156.0" height="7.5" fill="#38BDF8" fill-opacity="0.49"/>
+<rect x="36.0" y="562.0" width="52.0" height="7.5" fill="#38BDF8" fill-opacity="0.63"/>
+<rect x="140.0" y="562.0" width="52.0" height="7.5" fill="#38BDF8" fill-opacity="0.63"/>
+<rect x="348.0" y="562.0" width="52.0" height="7.5" fill="#38BDF8" fill-opacity="0.63"/>
+<rect x="452.0" y="562.0" width="52.0" height="7.5" fill="#38BDF8" fill-opacity="0.63"/>
+<rect x="36.0" y="577.0" width="17.3" height="7.5" fill="#38BDF8" fill-opacity="0.77"/>
+<rect x="70.7" y="577.0" width="17.3" height="7.5" fill="#38BDF8" fill-opacity="0.77"/>
+<rect x="140.0" y="577.0" width="17.3" height="7.5" fill="#38BDF8" fill-opacity="0.77"/>
+<rect x="174.7" y="577.0" width="17.3" height="7.5" fill="#38BDF8" fill-opacity="0.77"/>
+<rect x="348.0" y="577.0" width="17.3" height="7.5" fill="#38BDF8" fill-opacity="0.77"/>
+<rect x="382.7" y="577.0" width="17.3" height="7.5" fill="#38BDF8" fill-opacity="0.77"/>
+<rect x="452.0" y="577.0" width="17.3" height="7.5" fill="#38BDF8" fill-opacity="0.77"/>
+<rect x="486.7" y="577.0" width="17.3" height="7.5" fill="#38BDF8" fill-opacity="0.77"/>
+<rect x="36.0" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="47.6" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="70.7" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="82.2" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="140.0" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="151.6" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="174.7" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="186.2" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="348.0" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="359.6" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="382.7" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="394.2" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="452.0" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="463.6" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="486.7" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<rect x="498.2" y="592.0" width="5.8" height="7.5" fill="#38BDF8" fill-opacity="0.91"/>
+<text x="504.0" y="611.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">μ = ∑ wᵢ · (Sᵢ)_* μ  (no separation hypothesis needed!)</text>
+<line x1="528.0" y1="74.0" x2="528.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="550.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Formal IFS &amp; walk-entropy objects</text>
+<text x="550.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">SelfSimilarDimensionBridge.lean · PP-0185</text>
+<text x="737.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Random-walk IFS tree  (finite ι, 0 &lt; |rᵢ| &lt; 1)</text>
+<line x1="737.0" y1="150.0" x2="652.0" y2="194.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.65"/>
+<line x1="737.0" y1="150.0" x2="822.0" y2="194.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.65"/>
+<line x1="652.0" y1="194.0" x2="606.0" y2="238.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.65"/>
+<line x1="652.0" y1="194.0" x2="696.0" y2="238.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.65"/>
+<line x1="822.0" y1="194.0" x2="778.0" y2="238.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.65"/>
+<line x1="822.0" y1="194.0" x2="868.0" y2="238.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.65"/>
+<circle cx="737.0" cy="150.0" r="4.2" fill="#34D399"/>
+<text x="737.0" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">x₀</text>
+<circle cx="652.0" cy="194.0" r="4.2" fill="#38BDF8"/>
+<text x="642.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">r₀x+b₀</text>
+<circle cx="822.0" cy="194.0" r="4.2" fill="#38BDF8"/>
+<text x="832.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="start">r₁x+b₁</text>
+<circle cx="606.0" cy="238.0" r="4.2" fill="#38BDF8"/>
+<text x="606.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">w₀²</text>
+<circle cx="696.0" cy="238.0" r="4.2" fill="#38BDF8"/>
+<text x="696.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">w₀w₁</text>
+<circle cx="778.0" cy="238.0" r="4.2" fill="#38BDF8"/>
+<text x="778.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">w₁w₀</text>
+<circle cx="868.0" cy="238.0" r="4.2" fill="#38BDF8"/>
+<text x="868.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">w₁²</text>
+<line x1="550.0" y1="272.0" x2="924.0" y2="272.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="550.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#38BDF8">1. Self-similar system S : System ι</text>
+<text x="550.0" y="310.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">0 &lt; |rᵢ| &lt; 1,  wᵢ > 0,  ∑ wᵢ = 1,  μ = ∑ wᵢ (Sᵢ)_* μ</text>
+<text x="550.0" y="346.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#38BDF8">2. Random-walk entropy rate h</text>
+<text x="550.0" y="362.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">h = inf_{n ≥ 0} walkEntropy(n + 1) / (n + 1)</text>
+<text x="550.0" y="398.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#FBBF24">3. Lyapunov contraction exponent χ</text>
+<text x="550.0" y="414.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">χ = − ∑ᵢ wᵢ · log₂ |rᵢ|  > 0</text>
+<text x="550.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399">4. Lower Hausdorff dimension</text>
+<text x="550.0" y="466.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">dim_H(μ) = inf { dim_H(E) : Measurable E, μ(E) > 0 }</text>
+<text x="550.0" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399">5. Exact theorem (entropy_rate_dimension)</text>
+<text x="550.0" y="518.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">dim_H(μ) = ENNReal.ofReal (min 1 (h / χ))</text>
+<line x1="550.0" y1="560.0" x2="924.0" y2="560.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="550.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Works even with exact overlaps — walkEntropy</text>
+<text x="550.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">collapses coincident words automatically. (Standard axioms)</text>
+</svg>

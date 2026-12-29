@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Q4.11 tree soundness proves finite-time Duffing entry and links undamped step to Verlet</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr166c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr166p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr166a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact integer-to-real soundness lifting (Aff2Contains → ℝ²)</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Every Q4.11 affine form c₀ + cₓ·dx + cᵥ·dv ± err encloses the true real Duffing ZOH map</text>
+<rect x="40.0" y="124.0" width="464.0" height="38.0" fill="#111724" stroke="#38BDF8" stroke-width="1.2" rx="3.0"/>
+<text x="52.0" y="139.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#38BDF8">evalMLPAff_sound</text>
+<text x="52.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Q4.11 ReLU MLP bounds → real evalMLPReal + clampReal</text>
+<line x1="272.0" y1="162.0" x2="272.0" y2="176.0" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr166c)"/>
+<rect x="40.0" y="178.0" width="464.0" height="38.0" fill="#111724" stroke="#2DD4BF" stroke-width="1.2" rx="3.0"/>
+<text x="52.0" y="193.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#2DD4BF">duffingZOHStepAff_sound</text>
+<text x="52.0" y="209.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">∇V(x) = 2x + 3x² + x³ → real duffingZOHStepReal</text>
+<line x1="272.0" y1="216.0" x2="272.0" y2="230.0" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#arr166c)"/>
+<rect x="40.0" y="232.0" width="464.0" height="38.0" fill="#111724" stroke="#34D399" stroke-width="1.2" rx="3.0"/>
+<text x="52.0" y="247.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#34D399">checkCertTree_sound</text>
+<text x="52.0" y="263.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Leaf partition: insideBall ∨ V > sublevelC ∨ (ΔV ≤ −η ∧ in domain)</text>
+<line x1="36.0" y1="290.0" x2="508.0" y2="290.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="312.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">PP-0146 (clauses): zoh_practical_stability — finite-time ball entry</text>
+<text x="36.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic descent from z₀ ∈ domain with V(z₀) ≤ sublevelC: enters spec.ball at finite step k</text>
+<rect x="76.0" y="350.0" width="265.4" height="192.0" fill="#38BDF8" fill-opacity="0.05"/>
+<rect x="341.4" y="350.0" width="162.6" height="192.0" fill="#FBBF24" fill-opacity="0.06"/>
+<line x1="341.4" y1="350.0" x2="341.4" y2="542.0" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="76.0" y1="350.0" x2="76.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="76.0" y1="542.0" x2="504.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="76.0" y1="374.0" x2="504.0" y2="374.0" stroke="#8B97AC" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="82.0" y="368.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">V = sublevelC</text>
+<text x="68.0" y="545.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<text x="40.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 40 446.0)">V(zⱼ) ≥ 0</text>
+<text x="290.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Discrete iterate j (closedLoopStep^[j] z₀)</text>
+<line x1="76.0" y1="386.0" x2="389.4" y2="542.0" stroke="#8B97AC" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="226.0" y="418.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">V(zⱼ) ≤ V(z₀) − j·η</text>
+<polyline points="76.0,386.0 120.2,412.0 164.5,438.0 208.7,466.0 252.9,494.0 297.1,512.0 341.4,524.0" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="76.0" cy="386.0" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="120.2" cy="412.0" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="164.5" cy="438.0" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="208.7" cy="466.0" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="252.9" cy="494.0" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="297.1" cy="512.0" r="3.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="341.4" cy="524.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<text x="341.4" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Entry step k</text>
+<text x="353.4" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">zₖ ∈ spec.ball</text>
+<polyline points="341.4,524.0 386.4,508.0 436.4,514.0 492.0,502.0" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="422.7" y="442.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">Post-entry (j > k):</text>
+<text x="422.7" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">NOT in PP-0146!</text>
+<text x="422.7" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">Needs checkBallTrap</text>
+<text x="422.7" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(see all_time thm)</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proof by contradiction: avoiding ball forever drives V(z_N) ≤ V₀ − N·η &lt; 0, contradicting V ≥ 0.</text>
+<line x1="530.0" y1="74.0" x2="530.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="554.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">PP-0145 (special_case): undamped ZOH = Störmer-Verlet</text>
+<text x="554.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">duffingZOHStepReal_eq_stormerVerlet · standard axioms only</text>
+<line x1="554.0" y1="120.0" x2="924.0" y2="120.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="554.0" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">General 2D Duffing ZOH step (duffingZOHStepReal):</text>
+<text x="554.0" y="162.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#EEF2F8">v½   = γ·v  − (h/2)·∇V(x)  + (h/2)·u</text>
+<text x="554.0" y="180.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#EEF2F8">x'   = x    + h·v½</text>
+<text x="554.0" y="198.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#EEF2F8">v'   = γ·v½ − (h/2)·∇V(x') + (h/2)·u</text>
+<line x1="739.0" y1="212.0" x2="739.0" y2="272.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#arr166p)"/>
+<text x="750.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Special case hypotheses:</text>
+<text x="750.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">1. γ = 1  (undamped, qScale)</text>
+<text x="750.0" y="263.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">2. u = 0  (zero control)</text>
+<text x="750.0" y="278.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">3. toReal(h/2) = toReal(h)/2 (even h)</text>
+<line x1="554.0" y1="294.0" x2="924.0" y2="294.0" stroke="#34D399" stroke-width="1.8"/>
+<text x="554.0" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Exact Störmer-Verlet step (PhysProof.Symplectic):</text>
+<text x="554.0" y="336.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">v½ = v  − (h/2)·∇V(x)      [Kick h/2]</text>
+<text x="554.0" y="354.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">x' = x  + h·v½             [Drift h]</text>
+<text x="554.0" y="372.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">v' = v½ − (h/2)·∇V(x')     [Kick h/2]</text>
+<text x="554.0" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#EEF2F8">Identical pointwise equality for all (x, v) ∈ ℝ²!</text>
+<line x1="554.0" y1="422.0" x2="924.0" y2="422.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="554.0" y="444.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Scope caveats (not verified):</text>
+<line x1="554.0" y1="460.0" x2="554.0" y2="524.0" stroke="#FBBF24" stroke-width="2.5"/>
+<text x="566.0" y="471.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">PP-0145 (special_case):</text>
+<text x="566.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Does NOT cover damped (γ &lt; 1, e.g. certified γ = 127/128)</text>
+<text x="566.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">or controlled (u ≠ 0) steps, nor error vs the exact ODE flow.</text>
+<text x="566.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Strictly the undamped uncontrolled splitting identity.</text>
+<line x1="554.0" y1="536.0" x2="554.0" y2="600.0" stroke="#38BDF8" stroke-width="2.5"/>
+<text x="566.0" y="547.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">PP-0146 (clauses):</text>
+<text x="566.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proves finite-time target-box entry for the 2D Duffing split map.</text>
+<text x="566.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Post-entry trapping requires checkBallTrap (proved separately in</text>
+<text x="566.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">zoh_practical_stability_all_time); ODE/inter-sample error open.</text>
+</svg>

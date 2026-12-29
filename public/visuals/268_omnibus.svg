@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-cyn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Omnibus checks 156 stored intervals, 72 refutations, 43 bands, and 11 CIC₀ certs</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">1. Seven chunks of validationRegistry (length = 156)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0124 (validation_omnibus_conj): each stored measurement lies in its stored band</text>
+<rect x="36.0" y="118.0" width="52.6" height="28.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="63.0" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">17</text>
+<text x="63.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">CM/BBN</text>
+<rect x="90.1" y="118.0" width="97.1" height="28.0" fill="#2DD4BF" fill-opacity="0.14" stroke="#2DD4BF" stroke-width="1.1"/>
+<text x="139.3" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">31</text>
+<text x="139.3" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">Cosmo/GW</text>
+<rect x="188.6" y="118.0" width="68.4" height="28.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="223.6" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">22</text>
+<text x="223.6" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">QCD/Bell</text>
+<rect x="258.6" y="118.0" width="93.9" height="28.0" fill="#2DD4BF" fill-opacity="0.14" stroke="#2DD4BF" stroke-width="1.1"/>
+<text x="306.3" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">30</text>
+<text x="306.3" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">EW/H-spec</text>
+<rect x="353.9" y="118.0" width="52.6" height="28.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="381.0" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">17</text>
+<text x="381.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">Zoo/QG</text>
+<rect x="408.0" y="118.0" width="71.6" height="28.0" fill="#2DD4BF" fill-opacity="0.14" stroke="#2DD4BF" stroke-width="1.1"/>
+<text x="444.6" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">23</text>
+<text x="444.6" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">QInfo</text>
+<rect x="481.1" y="118.0" width="49.4" height="28.0" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="506.6" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">16</text>
+<text x="506.6" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">SAT/Audit</text>
+<text x="36.0" y="184.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Prior-regime audit split: 10 ExplicitlyAudited (8 ConditionalBranch + 2 DirectPriorFree) · 146 UnauditedLegacy</text>
+<line x1="36.0" y1="204.0" x2="532.0" y2="204.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">2. Four formal registries verified in Omnibus.lean</text>
+<text x="172.0" y="261.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="end">validationRegistry</text>
+<rect x="182.0" y="250.0" width="212.0" height="16.0" fill="#38BDF8" fill-opacity="0.72"/>
+<text x="402.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">156  interval consistent</text>
+<text x="172.0" y="293.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="end">refutationRegistry</text>
+<rect x="182.0" y="282.0" width="97.8" height="16.0" fill="#F87171" fill-opacity="0.72"/>
+<text x="287.8" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">72  ¬ consistentWith rivalBand</text>
+<text x="172.0" y="325.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="end">bandRegistry</text>
+<rect x="182.0" y="314.0" width="58.4" height="16.0" fill="#2DD4BF" fill-opacity="0.72"/>
+<text x="248.4" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF">43  auxiliary band claims</text>
+<text x="172.0" y="357.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="end">e4CertificateRegistry</text>
+<rect x="182.0" y="346.0" width="8.0" height="16.0" fill="#34D399"/>
+<rect x="191.0" y="346.0" width="48.0" height="16.0" fill="#38BDF8"/>
+<rect x="240.0" y="346.0" width="32.0" height="16.0" fill="#FBBF24"/>
+<text x="280.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">11  (1 E4 · 6 E3.5 · 4 E3)</text>
+<line x1="36.0" y1="386.0" x2="532.0" y2="386.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="410.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">3. Compile-time meta-gates (assert_omnibus_complete)</text>
+<text x="36.0" y="426.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Inspects Lean environment; blocks unregistered tests &amp; denominator inflation</text>
+<rect x="36.0" y="448.0" width="134.0" height="46.0" fill="#111724" stroke="#4B5870" stroke-width="1.2"/>
+<text x="103.0" y="468.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">All Validation.*</text>
+<text x="103.0" y="484.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC" text-anchor="middle">TestablePrediction</text>
+<line x1="170.0" y1="464.0" x2="244.0" y2="456.0" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr-cyn)"/>
+<line x1="170.0" y1="474.0" x2="244.0" y2="514.0" stroke="#F87171" stroke-width="1.4" marker-end="url(#arr-red)"/>
+<line x1="170.0" y1="482.0" x2="244.0" y2="566.0" stroke="#F87171" stroke-width="1.4" marker-end="url(#arr-red)"/>
+<text x="254.0" y="459.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">156 Registered (priorRegime admissible)</text>
+<text x="254.0" y="475.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Type-level bar on GlobalFit / HistoricalBench</text>
+<text x="254.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">56 nonMeasuredExperiments (ratchet ≤ 56)</text>
+<text x="254.0" y="528.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Theory constants, SI definitions, proposals excluded</text>
+<text x="254.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">13 repeatedExperiments (ratchet ≤ 13)</text>
+<text x="254.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Duplicate datasets barred from double-counting</text>
+<text x="36.0" y="604.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also bundles pi_lab_pillar_omnibus (13 π-lab theorems) · 0 sorry</text>
+<line x1="552.0" y1="74.0" x2="552.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="574.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">11 Pure-CIC₀ certs in e4CertificateRegistry</text>
+<text x="574.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">assert_raw_omnibus_complete verifies 0 axioms, 0 Quot, 0 opaque</text>
+<rect x="574.0" y="115.0" width="36.0" height="17.0" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.0"/>
+<text x="592.0" y="127.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#34D399" text-anchor="middle">E4</text>
+<text x="618.0" y="127.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">hensen2015_bell_e4</text>
+<text x="924.0" y="127.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">MicroKernel</text>
+<rect x="574.0" y="143.0" width="36.0" height="17.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="592.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">E3.5</text>
+<text x="618.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">nist2015_bell_four_holdouts</text>
+<text x="924.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">NistBell2015Cert</text>
+<rect x="574.0" y="171.0" width="36.0" height="17.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="592.0" y="183.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">E3.5</text>
+<text x="618.0" y="183.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">c3a_cms_dimuon_bg_free</text>
+<text x="924.0" y="183.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">CmsDimuonBMinusLCert</text>
+<rect x="574.0" y="199.0" width="36.0" height="17.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="592.0" y="211.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">E3.5</text>
+<text x="618.0" y="211.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">c3a_cms_dimuon_drell_yan_e35</text>
+<text x="924.0" y="211.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">CmsDimuonBMinusLCert</text>
+<rect x="574.0" y="227.0" width="36.0" height="17.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="592.0" y="239.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">E3.5</text>
+<text x="618.0" y="239.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">c4_cosmology_ldlt_e35</text>
+<text x="924.0" y="239.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">CosmologyLDLCert</text>
+<rect x="574.0" y="255.0" width="36.0" height="17.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="592.0" y="267.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">E3.5</text>
+<text x="618.0" y="267.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">c2_lvk_kerr_area_e35</text>
+<text x="924.0" y="267.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">LvkKerrAreaCert</text>
+<rect x="574.0" y="283.0" width="36.0" height="17.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="592.0" y="295.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">E3.5</text>
+<text x="618.0" y="295.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">c5_qpu_dual_sdp_e35</text>
+<text x="924.0" y="295.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">QpuShotCert</text>
+<rect x="574.0" y="311.0" width="36.0" height="17.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.0"/>
+<text x="592.0" y="323.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#FBBF24" text-anchor="middle">E3</text>
+<text x="618.0" y="323.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">landauer_raw_trajectory</text>
+<text x="924.0" y="323.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">LandauerRawTrajectoryCert</text>
+<rect x="574.0" y="339.0" width="36.0" height="17.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.0"/>
+<text x="592.0" y="351.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#FBBF24" text-anchor="middle">E3</text>
+<text x="618.0" y="351.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">alpha_recoil_tabletop</text>
+<text x="924.0" y="351.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">AlphaRecoilTabletopCert</text>
+<rect x="574.0" y="367.0" width="36.0" height="17.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.0"/>
+<text x="592.0" y="379.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#FBBF24" text-anchor="middle">E3</text>
+<text x="618.0" y="379.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">neutrino_oscillation_poisson</text>
+<text x="924.0" y="379.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">NeutrinoOscillationPoissonCert</text>
+<rect x="574.0" y="395.0" width="36.0" height="17.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.0"/>
+<text x="592.0" y="407.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#FBBF24" text-anchor="middle">E3</text>
+<text x="618.0" y="407.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">storz_superconducting_bell</text>
+<text x="924.0" y="407.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">StorzSuperconductingBellCert</text>
+<line x1="574.0" y1="438.0" x2="924.0" y2="438.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="574.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">What 156 checks prove — and do NOT prove</text>
+<text x="574.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Example stored bands in bandRegistry / Omnibus:</text>
+<text x="574.0" y="500.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">proton_mass_mev</text>
+<text x="736.0" y="500.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24">[900, 980] MeV</text>
+<text x="924.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">wide typed-in band</text>
+<text x="574.0" y="519.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">z_boson_mass</text>
+<text x="736.0" y="519.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24">[88, 95] GeV</text>
+<text x="924.0" y="519.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">wide typed-in band</text>
+<text x="574.0" y="538.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">electron_ae_measured</text>
+<text x="736.0" y="538.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">[1159, 1160]×10⁻⁶</text>
+<text x="924.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">narrow QED window</text>
+<line x1="574.0" y1="554.0" x2="924.0" y2="554.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="574.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Caveat: most intervals are typed in (some wide) or limits/counts;</text>
+<text x="574.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Omnibus verifies interval membership, not derivation of physical laws.</text>
+</svg>

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Positive-contraction kernels define unique DPPs and equivariant i.i.d. Bernoulli factors</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a18c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a18r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Determinantal repulsion vs. independent Poisson</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Exact 2-point law P(i, j ∈ X) = Kᵢᵢ Kⱼⱼ − |Kᵢⱼ|²  (illustrative sinc kernel on ℤ)</text>
+<line x1="82.0" y1="128.0" x2="82.0" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="82.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="183.5" y1="128.0" x2="183.5" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="183.5" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="285.0" y1="128.0" x2="285.0" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="285.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="386.5" y1="128.0" x2="386.5" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="386.5" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="488.0" y1="128.0" x2="488.0" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="488.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="82.0" y1="314.0" x2="488.0" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<text x="75.0" y="317.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="82.0" y1="233.1" x2="488.0" y2="233.1" stroke="#131924" stroke-width="1.0"/>
+<text x="75.0" y="236.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="82.0" y1="152.3" x2="488.0" y2="152.3" stroke="#131924" stroke-width="1.0"/>
+<text x="75.0" y="155.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.0</text>
+<line x1="82.0" y1="314.0" x2="488.0" y2="314.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="82.0" y1="128.0" x2="82.0" y2="314.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="285.0" y="343.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Separation  ρ · |i − j|  (discrete sine-kernel example)</text>
+<line x1="82.0" y1="152.3" x2="488.0" y2="152.3" stroke="#4B5870" stroke-width="1.4" stroke-dasharray="5 3"/>
+<polygon points="82.0,152.3 82.0,314.0 85.4,313.4 88.8,311.6 92.2,308.7 95.5,304.8 98.9,299.7 102.3,293.8 105.7,287.0 109.1,279.5 112.5,271.4 115.8,262.9 119.2,254.0 122.6,244.9 126.0,235.8 129.4,226.7 132.8,217.8 136.1,209.2 139.5,201.1 142.9,193.4 146.3,186.4 149.7,179.9 153.1,174.2 156.4,169.1 159.8,164.7 163.2,161.1 166.6,158.2 170.0,155.9 173.4,154.2 176.7,153.1 180.1,152.5 183.5,152.3 186.9,152.4 190.3,152.9 193.7,153.6 197.0,154.4 200.4,155.3 203.8,156.2 207.2,157.1 210.6,157.9 214.0,158.6 217.3,159.2 220.7,159.6 224.1,159.8 227.5,159.9 230.9,159.8 234.2,159.5 237.6,159.2 241.0,158.6 244.4,158.1 247.8,157.4 251.2,156.7 254.5,156.0 257.9,155.3 261.3,154.6 264.7,154.0 268.1,153.5 271.5,153.0 274.9,152.7 278.2,152.5 281.6,152.3 285.0,152.3 288.4,152.3 291.8,152.4 295.1,152.6 298.5,152.9 301.9,153.1 305.3,153.4 308.7,153.7 312.1,154.0 315.4,154.3 318.8,154.5 322.2,154.7 325.6,154.8 329.0,154.9 332.4,154.9 335.8,154.9 339.1,154.8 342.5,154.6 345.9,154.5 349.3,154.2 352.7,154.0 356.1,153.7 359.4,153.5 362.8,153.2 366.2,153.0 369.6,152.8 373.0,152.6 376.3,152.4 379.7,152.3 383.1,152.3 386.5,152.3 389.9,152.3 393.3,152.3 396.7,152.4 400.0,152.5 403.4,152.7 406.8,152.8 410.2,153.0 413.6,153.1 416.9,153.2 420.3,153.4 423.7,153.5 427.1,153.5 430.5,153.6 433.9,153.6 437.2,153.6 440.6,153.6 444.0,153.5 447.4,153.4 450.8,153.3 454.2,153.2 457.6,153.0 460.9,152.9 464.3,152.8 467.7,152.7 471.1,152.5 474.5,152.4 477.8,152.4 481.2,152.3 484.6,152.3 488.0,152.3 488.0,152.3" fill="#F87171" fill-opacity="0.11"/>
+<polyline points="82.0,314.0 85.4,313.4 88.8,311.6 92.2,308.7 95.5,304.8 98.9,299.7 102.3,293.8 105.7,287.0 109.1,279.5 112.5,271.4 115.8,262.9 119.2,254.0 122.6,244.9 126.0,235.8 129.4,226.7 132.8,217.8 136.1,209.2 139.5,201.1 142.9,193.4 146.3,186.4 149.7,179.9 153.1,174.2 156.4,169.1 159.8,164.7 163.2,161.1 166.6,158.2 170.0,155.9 173.4,154.2 176.7,153.1 180.1,152.5 183.5,152.3 186.9,152.4 190.3,152.9 193.7,153.6 197.0,154.4 200.4,155.3 203.8,156.2 207.2,157.1 210.6,157.9 214.0,158.6 217.3,159.2 220.7,159.6 224.1,159.8 227.5,159.9 230.9,159.8 234.2,159.5 237.6,159.2 241.0,158.6 244.4,158.1 247.8,157.4 251.2,156.7 254.5,156.0 257.9,155.3 261.3,154.6 264.7,154.0 268.1,153.5 271.5,153.0 274.9,152.7 278.2,152.5 281.6,152.3 285.0,152.3 288.4,152.3 291.8,152.4 295.1,152.6 298.5,152.9 301.9,153.1 305.3,153.4 308.7,153.7 312.1,154.0 315.4,154.3 318.8,154.5 322.2,154.7 325.6,154.8 329.0,154.9 332.4,154.9 335.8,154.9 339.1,154.8 342.5,154.6 345.9,154.5 349.3,154.2 352.7,154.0 356.1,153.7 359.4,153.5 362.8,153.2 366.2,153.0 369.6,152.8 373.0,152.6 376.3,152.4 379.7,152.3 383.1,152.3 386.5,152.3 389.9,152.3 393.3,152.3 396.7,152.4 400.0,152.5 403.4,152.7 406.8,152.8 410.2,153.0 413.6,153.1 416.9,153.2 420.3,153.4 423.7,153.5 427.1,153.5 430.5,153.6 433.9,153.6 437.2,153.6 440.6,153.6 444.0,153.5 447.4,153.4 450.8,153.3 454.2,153.2 457.6,153.0 460.9,152.9 464.3,152.8 467.7,152.7 471.1,152.5 474.5,152.4 477.8,152.4 481.2,152.3 484.6,152.3 488.0,152.3" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
+<circle cx="82.0" cy="314.0" r="4.5" fill="#F87171"/>
+<line x1="87.1" y1="310.8" x2="151.0" y2="291.4" stroke="#F87171" stroke-width="1.1"/>
+<text x="155.1" y="286.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Pauli / DPP repulsion hole: g₂(0) = 0</text>
+<text x="340.8" y="144.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Independent (Poisson) baseline = 1</text>
+<text x="249.5" y="200.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">g₂(r) = 1 − sinc²(r) ≤ 1</text>
+<line x1="36.0" y1="362.0" x2="488.0" y2="362.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Illustrative binary configurations on a 2D index grid</text>
+<rect x="38.0" y="396.0" width="210.0" height="152.0" fill="#0C1018" stroke="#1F2735" stroke-width="1.1"/>
+<rect x="276.0" y="396.0" width="210.0" height="152.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.1"/>
+<circle cx="63.2" cy="420.3" r="3.6" fill="#8B97AC"/>
+<circle cx="69.5" cy="427.9" r="3.6" fill="#8B97AC"/>
+<circle cx="77.9" cy="423.4" r="3.6" fill="#8B97AC"/>
+<circle cx="138.8" cy="417.3" r="3.6" fill="#8B97AC"/>
+<circle cx="210.2" cy="429.4" r="3.6" fill="#8B97AC"/>
+<circle cx="218.6" cy="435.5" r="3.6" fill="#8B97AC"/>
+<circle cx="88.4" cy="481.1" r="3.6" fill="#8B97AC"/>
+<circle cx="96.8" cy="488.7" r="3.6" fill="#8B97AC"/>
+<circle cx="155.6" cy="469.0" r="3.6" fill="#8B97AC"/>
+<circle cx="161.9" cy="476.6" r="3.6" fill="#8B97AC"/>
+<circle cx="170.3" cy="470.5" r="3.6" fill="#8B97AC"/>
+<circle cx="222.8" cy="505.4" r="3.6" fill="#8B97AC"/>
+<circle cx="67.4" cy="525.2" r="3.6" fill="#8B97AC"/>
+<circle cx="126.2" cy="529.8" r="3.6" fill="#8B97AC"/>
+<circle cx="132.5" cy="522.2" r="3.6" fill="#8B97AC"/>
+<circle cx="197.6" cy="526.7" r="3.6" fill="#8B97AC"/>
+<circle cx="305.4" cy="418.8" r="3.8" fill="#38BDF8"/>
+<circle cx="305.4" cy="418.8" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="355.8" cy="421.8" r="3.8" fill="#38BDF8"/>
+<circle cx="355.8" cy="421.8" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="410.4" cy="417.3" r="3.8" fill="#38BDF8"/>
+<circle cx="410.4" cy="417.3" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="458.7" cy="423.4" r="3.8" fill="#38BDF8"/>
+<circle cx="458.7" cy="423.4" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="309.6" cy="458.3" r="3.8" fill="#38BDF8"/>
+<circle cx="309.6" cy="458.3" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="362.1" cy="455.3" r="3.8" fill="#38BDF8"/>
+<circle cx="362.1" cy="455.3" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="416.7" cy="459.8" r="3.8" fill="#38BDF8"/>
+<circle cx="416.7" cy="459.8" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="462.9" cy="462.9" r="3.8" fill="#38BDF8"/>
+<circle cx="462.9" cy="462.9" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="303.3" cy="496.3" r="3.8" fill="#38BDF8"/>
+<circle cx="303.3" cy="496.3" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="353.7" cy="493.3" r="3.8" fill="#38BDF8"/>
+<circle cx="353.7" cy="493.3" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="406.2" cy="499.4" r="3.8" fill="#38BDF8"/>
+<circle cx="406.2" cy="499.4" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="454.5" cy="496.3" r="3.8" fill="#38BDF8"/>
+<circle cx="454.5" cy="496.3" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="313.8" cy="529.8" r="3.8" fill="#38BDF8"/>
+<circle cx="313.8" cy="529.8" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="366.3" cy="528.2" r="3.8" fill="#38BDF8"/>
+<circle cx="366.3" cy="528.2" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="418.8" cy="531.3" r="3.8" fill="#38BDF8"/>
+<circle cx="418.8" cy="531.3" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<circle cx="462.9" cy="528.2" r="3.8" fill="#38BDF8"/>
+<circle cx="462.9" cy="528.2" r="11.0" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.25"/>
+<text x="143.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Independent i.i.d. (clusters &amp; gaps)</text>
+<text x="381.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">Repulsive DPP (negative association)</text>
+<text x="36.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">Law: ∀ finite A ⊆ I,  P(∀ i ∈ A, Xᵢ = 1) = det(K|_{A×A})</text>
+<text x="36.0" y="611.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · PP-0186 (arbitrary index set I)</text>
+<line x1="510.0" y1="74.0" x2="510.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="532.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Kernel contraction condition &amp; counterexample</text>
+<text x="532.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">PositiveContractionKernel K: Hermitian &amp; 0 ≤ c* K|_S c ≤ ‖c‖²</text>
+<line x1="552.0" y1="174.0" x2="908.0" y2="174.0" stroke="#4B5870" stroke-width="1.3"/>
+<rect x="604.7" y="158.0" width="131.9" height="32.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="670.7" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Admissible: 0 ≤ K ≤ I</text>
+<text x="670.7" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">∃! determinantal law μ</text>
+<line x1="604.7" y1="154.0" x2="604.7" y2="194.0" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="604.7" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="736.6" y1="154.0" x2="736.6" y2="194.0" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="736.6" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="868.4" y1="154.0" x2="868.4" y2="194.0" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="868.4" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<circle cx="868.4" cy="174.0" r="6.0" fill="#F87171"/>
+<text x="868.4" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">Refuted witness: K = (2)</text>
+<text x="868.4" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">det(K) = 2 > 1 impossible</text>
+<text x="532.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#F87171">countable_positive_contraction_dpp_exists_unique_needs_positiveContraction:</text>
+<text x="532.0" y="263.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">On I = Unit with K()() = 2, any determinantal law would satisfy</text>
+<text x="532.0" y="279.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">P(X() = true) = det[2] = 2 ≤ 1 — direct contradiction.</text>
+<line x1="532.0" y1="306.0" x2="924.0" y2="306.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="532.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Equivariant i.i.d. Bernoulli factor on countable Γ</text>
+<text x="532.0" y="347.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">translation_invariant_kernel_dpp_factor (K(g·x, g·y) = K(x, y))</text>
+<line x1="554.0" y1="386.0" x2="678.0" y2="386.0" stroke="#EEF2F8" stroke-width="1.8"/>
+<text x="616.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">Γ → [0, 1]</text>
+<text x="616.0" y="419.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">i.i.d. unit labels</text>
+<line x1="782.0" y1="386.0" x2="906.0" y2="386.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="844.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Γ → Bool</text>
+<text x="844.0" y="419.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">DPP law μ</text>
+<line x1="554.0" y1="496.0" x2="678.0" y2="496.0" stroke="#EEF2F8" stroke-width="1.8"/>
+<text x="616.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">Γ → [0, 1]</text>
+<text x="616.0" y="529.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">leftTranslate g u</text>
+<line x1="782.0" y1="496.0" x2="906.0" y2="496.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="844.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Γ → Bool</text>
+<text x="844.0" y="529.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">leftTranslate g x</text>
+<line x1="684.0" y1="402.0" x2="776.0" y2="402.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#a18c)"/>
+<line x1="684.0" y1="512.0" x2="776.0" y2="512.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#a18c)"/>
+<line x1="616.0" y1="428.0" x2="616.0" y2="486.0" stroke="#8B97AC" stroke-width="1.5" marker-end="url(#a18c)"/>
+<line x1="844.0" y1="428.0" x2="844.0" y2="486.0" stroke="#8B97AC" stroke-width="1.5" marker-end="url(#a18c)"/>
+<text x="730.0" y="392.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Φ (measurable)</text>
+<text x="730.0" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Φ</text>
+<text x="606.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#8B97AC" text-anchor="end">g ·</text>
+<text x="854.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#8B97AC" text-anchor="start">g ·</text>
+<text x="532.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proves: Φ(g·u) = g·Φ(u), Φ_*(iidUnitLabels Γ) = μ, and μ is</text>
+<text x="532.0" y="583.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Γ-invariant. (Every translation-invariant DPP on Γ is a Bernoulli factor.)</text>
+</svg>

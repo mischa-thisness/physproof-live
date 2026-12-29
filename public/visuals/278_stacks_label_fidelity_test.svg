@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Refutation: 5 of 24 sampled StacksFrontier labels overstate scope (κ = 15/17)</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Hash-ordered sample of 32 AxiomMath/Stacks tags (5ed82d14)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0125 · two AI review passes (2026-11-07 &amp; 2026-11-12) · all 32 statements judged sound</text>
+<text x="36.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">StacksFrontier sample (n = 24, unreviewed tier)</text>
+<rect x="36.0" y="140.0" width="34.0" height="24.0" fill="#F87171" fill-opacity="0.78" stroke="#F87171" stroke-width="1.0"/>
+<text x="53.0" y="155.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="600" fill="#000000" text-anchor="middle">BOTH</text>
+<rect x="75.0" y="140.0" width="34.0" height="24.0" fill="#F87171" fill-opacity="0.78" stroke="#F87171" stroke-width="1.0"/>
+<text x="92.0" y="155.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="600" fill="#000000" text-anchor="middle">BOTH</text>
+<rect x="114.0" y="140.0" width="34.0" height="24.0" fill="#F87171" fill-opacity="0.78" stroke="#F87171" stroke-width="1.0"/>
+<text x="131.0" y="155.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="600" fill="#000000" text-anchor="middle">BOTH</text>
+<rect x="153.0" y="140.0" width="34.0" height="24.0" fill="#F87171" fill-opacity="0.78" stroke="#F87171" stroke-width="1.0"/>
+<text x="170.0" y="155.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="600" fill="#000000" text-anchor="middle">BOTH</text>
+<rect x="192.0" y="140.0" width="34.0" height="24.0" fill="#F87171" fill-opacity="0.78" stroke="#F87171" stroke-width="1.0"/>
+<text x="209.0" y="155.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="600" fill="#000000" text-anchor="middle">BOTH</text>
+<rect x="231.0" y="140.0" width="34.0" height="24.0" fill="#FBBF24" fill-opacity="0.78" stroke="#FBBF24" stroke-width="1.0"/>
+<text x="248.0" y="155.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="600" fill="#000000" text-anchor="middle">1/2</text>
+<rect x="36.0" y="169.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="75.0" y="169.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="114.0" y="169.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="153.0" y="169.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="192.0" y="169.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="231.0" y="169.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="36.0" y="198.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="75.0" y="198.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="114.0" y="198.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="153.0" y="198.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="192.0" y="198.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="231.0" y="198.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="36.0" y="227.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="75.0" y="227.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="114.0" y="227.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="153.0" y="227.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="192.0" y="227.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="231.0" y="227.0" width="34.0" height="24.0" fill="#111724" fill-opacity="0.9" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="36.0" y="260.0" width="10.0" height="10.0" fill="#F87171" fill-opacity="0.78"/>
+<text x="52.0" y="269.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">5/24 (20.8%) both passes</text>
+<rect x="192.0" y="260.0" width="10.0" height="10.0" fill="#FBBF24" fill-opacity="0.78"/>
+<text x="208.0" y="269.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">1 disputed (6/24 = 25% either)</text>
+<text x="306.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">StacksCore sample (n = 8)</text>
+<rect x="306.0" y="140.0" width="34.0" height="24.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.0"/>
+<rect x="345.0" y="140.0" width="34.0" height="24.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.0"/>
+<rect x="384.0" y="140.0" width="34.0" height="24.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.0"/>
+<rect x="423.0" y="140.0" width="34.0" height="24.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.0"/>
+<rect x="306.0" y="169.0" width="34.0" height="24.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.0"/>
+<rect x="345.0" y="169.0" width="34.0" height="24.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.0"/>
+<rect x="384.0" y="169.0" width="34.0" height="24.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.0"/>
+<rect x="423.0" y="169.0" width="34.0" height="24.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.0"/>
+<text x="306.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">0 / 8 flagged in either pass</text>
+<text x="306.0" y="224.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not statistically distinct from 5/24</text>
+<line x1="36.0" y1="286.0" x2="518.0" y2="286.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="308.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">Inter-pass agreement on Frontier (n = 24): Cohen's κ = 15/17 ≈ 0.882</text>
+<text x="140.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Pass B: Yes</text>
+<text x="204.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Pass B: No</text>
+<text x="104.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Pass A: Yes</text>
+<text x="104.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Pass A: No</text>
+<rect x="112.0" y="336.0" width="58.0" height="26.0" fill="#F87171" fill-opacity="0.3" stroke="#4B5870" stroke-width="0.9"/>
+<text x="141.0" y="353.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">5</text>
+<rect x="176.0" y="336.0" width="58.0" height="26.0" fill="#111724" fill-opacity="0.7" stroke="#4B5870" stroke-width="0.9"/>
+<text x="205.0" y="353.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">0</text>
+<rect x="112.0" y="366.0" width="58.0" height="26.0" fill="#FBBF24" fill-opacity="0.3" stroke="#4B5870" stroke-width="0.9"/>
+<text x="141.0" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">1</text>
+<rect x="176.0" y="366.0" width="58.0" height="26.0" fill="#38BDF8" fill-opacity="0.16" stroke="#4B5870" stroke-width="0.9"/>
+<text x="205.0" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">18</text>
+<text x="258.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">Observed agree = 23/24 (95.8%)</text>
+<text x="258.0" y="362.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">Proved: κ = 15/17 > 88/100</text>
+<text x="258.0" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Same model family; NOT a sampling CI</text>
+<line x1="36.0" y1="408.0" x2="518.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Corpus tier scale disparity: 480× &lt; Frontier / Core &lt; 483×</text>
+<text x="36.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Log₁₀ lines of Lean · reviewed share ∈ (1/500, 1/400) ≈ 0.207%</text>
+<line x1="138.0" y1="464.0" x2="138.0" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="138.0" y1="542.0" x2="138.0" y2="546.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="138.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10³</text>
+<line x1="211.2" y1="464.0" x2="211.2" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="211.2" y1="542.0" x2="211.2" y2="546.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="211.2" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁴</text>
+<line x1="284.4" y1="464.0" x2="284.4" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="284.4" y1="542.0" x2="284.4" y2="546.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="284.4" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁵</text>
+<line x1="357.6" y1="464.0" x2="357.6" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="357.6" y1="542.0" x2="357.6" y2="546.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="357.6" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁶</text>
+<line x1="430.8" y1="464.0" x2="430.8" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="430.8" y1="542.0" x2="430.8" y2="546.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="430.8" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁷</text>
+<line x1="504.0" y1="464.0" x2="504.0" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="504.0" y1="542.0" x2="504.0" y2="546.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="504.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁸</text>
+<line x1="138.0" y1="542.0" x2="504.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="130.0" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399" text-anchor="end">StacksCore</text>
+<rect x="138.0" y="472.0" width="115.1" height="18.0" fill="#34D399" fill-opacity="0.75"/>
+<text x="261.1" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#34D399">37,374 lines (0.21%)</text>
+<text x="130.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171" text-anchor="end">StacksFrontier</text>
+<rect x="138.0" y="506.0" width="311.5" height="18.0" fill="#F87171" fill-opacity="0.75"/>
+<text x="443.5" y="519.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#000000" text-anchor="end">18,018,675 lines (482.1×)</text>
+<text x="36.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact line-count bracket proved via stacksFidelity_unreviewed_to_reviewed_line_ratio.</text>
+<line x1="536.0" y1="74.0" x2="536.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="558.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Three corpora above 15% (distinct definitions)</text>
+<text x="558.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">stacksFidelity_three_corpora_above_fifteen_percent (exact ℚ)</text>
+<line x1="582.0" y1="134.0" x2="582.0" y2="304.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="582.0" y1="304.0" x2="582.0" y2="308.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="582.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0%</text>
+<line x1="637.0" y1="134.0" x2="637.0" y2="304.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="637.0" y1="304.0" x2="637.0" y2="308.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="637.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5%</text>
+<line x1="692.0" y1="134.0" x2="692.0" y2="304.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="692.0" y1="304.0" x2="692.0" y2="308.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="692.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10%</text>
+<line x1="747.0" y1="134.0" x2="747.0" y2="304.0" stroke="#F87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="747.0" y1="304.0" x2="747.0" y2="308.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="747.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">15%</text>
+<line x1="802.0" y1="134.0" x2="802.0" y2="304.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="802.0" y1="304.0" x2="802.0" y2="308.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="802.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">20%</text>
+<line x1="857.0" y1="134.0" x2="857.0" y2="304.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="857.0" y1="304.0" x2="857.0" y2="308.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="857.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">25%</text>
+<line x1="912.0" y1="134.0" x2="912.0" y2="304.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="912.0" y1="304.0" x2="912.0" y2="308.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="912.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">30%</text>
+<line x1="582.0" y1="304.0" x2="912.0" y2="304.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="747.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">15% threshold</text>
+<text x="582.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">PhysProof (2a36cb2d5)</text>
+<rect x="582.0" y="152.0" width="199.0" height="18.0" fill="#38BDF8" fill-opacity="0.72"/>
+<text x="787.0" y="165.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">18.1%</text>
+<text x="586.0" y="181.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">123 / 680 = 18.09% (spec-level)</text>
+<text x="582.0" y="200.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">StacksFrontier sample</text>
+<rect x="582.0" y="208.0" width="229.2" height="18.0" fill="#F87171" fill-opacity="0.72"/>
+<rect x="811.2" y="208.0" width="45.8" height="18.0" fill="#FBBF24" fill-opacity="0.35" stroke="#FBBF24" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="863.0" y="221.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#F87171">20.8% (25%)</text>
+<text x="586.0" y="237.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">5 / 24 = 20.83% (6/24 = 25% either)</text>
+<text x="582.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Vericoding (arXiv:2509)</text>
+<rect x="582.0" y="264.0" width="264.0" height="18.0" fill="#FBBF24" fill-opacity="0.72"/>
+<text x="852.0" y="277.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">24.0%</text>
+<text x="586.0" y="293.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">9% weak + 15% poor = 24.00%</text>
+<text x="558.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Caveat: label overstatement ≠ spec failure; sample rates only.</text>
+<line x1="558.0" y1="366.0" x2="924.0" y2="366.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="558.0" y="390.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact refutation &amp; limits (stacksFidelityAnchoringScope)</text>
+<text x="558.0" y="416.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">stacksFidelity_falsifies_label_means_scope:</text>
+<text x="558.0" y="434.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">(hT : T → overstated_agreed = 0) → ¬ T   [Lean proves 5 ≠ 0]</text>
+<text x="558.0" y="454.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Also checks 5 ∈ [2, 12] and 6 ∈ [2, 12] (TestablePrediction band).</text>
+<line x1="558.0" y1="472.0" x2="924.0" y2="472.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="558.0" y="494.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Explicitly NOT verified or claimed:</text>
+<text x="558.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Count 5/24 is typed in from 2 AI passes (same model family);</text>
+<text x="558.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  no human mathematician checked any sampled item.</text>
+<text x="558.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• No population-wide rate > 15% is inferred from n = 24.</text>
+<text x="558.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Not claimed that any sampled Lean theorem is false (all 32 sound).</text>
+<text x="558.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Nothing was compiled; kernel acceptance is Axiom Math's claim.</text>
+<text x="558.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · StacksLabelFidelityTest.lean</text>
+</svg>

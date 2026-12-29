@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Continuous characteristic functionals on Hilbert-nuclear spaces extend to WeakDual laws</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a15v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a15c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a15m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#8B97AC"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Bochner-Minlos lifting pipeline (Minlos.lean)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Hypotheses: IsHilbertNuclear E, SeparableSpace E, Continuous μ.charFn</text>
+<line x1="36.0" y1="132.0" x2="488.0" y2="132.0" stroke="#C5CEDB" stroke-width="2.0"/>
+<text x="36.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB">1. Cylindrical marginals  μ : CylindricalMeasure E</text>
+<text x="36.0" y="169.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="400" fill="#C5CEDB">Consistent finite-dimensional laws on ℝⁿ via x₁,…,xₙ ∈ E</text>
+<text x="36.0" y="186.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">Characteristic functional  μ.charFn : E → ℂ  (continuous)</text>
+<line x1="262.0" y1="198.0" x2="262.0" y2="234.0" stroke="#C5CEDB" stroke-width="1.8" marker-end="url(#a15c)"/>
+<line x1="36.0" y1="242.0" x2="488.0" y2="242.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="36.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">2. Kolmogorov algebraic extension  ν : Measure (E → ℝ)</text>
+<text x="36.0" y="279.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="400" fill="#C5CEDB">μ.exists_extendsAlg supplies probability law on raw dual E → ℝ</text>
+<text x="36.0" y="296.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">∫ exp(i ∑ sⱼ ω(xⱼ)) dν = μ.charFn(∑ sⱼ xⱼ)   [ExtendsAlg ν μ]</text>
+<line x1="262.0" y1="308.0" x2="262.0" y2="344.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#a15v)"/>
+<line x1="36.0" y1="352.0" x2="488.0" y2="352.0" stroke="#C084FC" stroke-width="2.0"/>
+<text x="36.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">3. Hilbert-nuclear continuity projection  measurableProjection</text>
+<text x="36.0" y="389.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="400" fill="#C5CEDB">Nuclear HS embeddings concentrate ν a.e. on continuous functionals</text>
+<text x="36.0" y="406.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">∀ᵐ ω ∂ν,  (measurableProjection ω : E →L[ℝ] ℝ)(x) = ω(x)</text>
+<line x1="262.0" y1="418.0" x2="262.0" y2="454.0" stroke="#C084FC" stroke-width="1.8" marker-end="url(#a15v)"/>
+<line x1="36.0" y1="462.0" x2="488.0" y2="462.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="36.0" y="482.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">4. Pushforward Radon/Borel law  ν* = ν.map measurableProjection</text>
+<text x="36.0" y="499.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="400" fill="#C5CEDB">IsProbabilityMeasure ν*  on  WeakDual ℝ E  (continuous dual E')</text>
+<text x="36.0" y="516.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">CylindricalMeasure.Extends ν* μ   [minlos_extension, PP-0330]</text>
+<line x1="36.0" y1="548.0" x2="488.0" y2="548.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#EEF2F8">Not verified in this module (scope caveats):</text>
+<text x="36.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Nuclear spaces that are not countably Hilbert (e.g. test space D(ℝⁿ))</text>
+<text x="36.0" y="603.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Uniqueness of ν on WeakDual ℝ E, and the Bochner positive-definite step</text>
+<line x1="510.0" y1="74.0" x2="510.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="532.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Nontriviality witness: minlos_gaussianLine</text>
+<text x="532.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Exact characteristic functional φ(t) = e^(−t²/2) separates ν from δ₀</text>
+<line x1="576.0" y1="134.0" x2="576.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="576.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-3</text>
+<line x1="632.0" y1="134.0" x2="632.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="632.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-2</text>
+<line x1="688.0" y1="134.0" x2="688.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="688.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-1</text>
+<line x1="744.0" y1="134.0" x2="744.0" y2="344.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="744.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="800.0" y1="134.0" x2="800.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="800.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="856.0" y1="134.0" x2="856.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="856.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="912.0" y1="134.0" x2="912.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="912.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="576.0" y1="344.0" x2="912.0" y2="344.0" stroke="#131924" stroke-width="1.0"/>
+<text x="569.0" y="347.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.00</text>
+<line x1="576.0" y1="298.3" x2="912.0" y2="298.3" stroke="#131924" stroke-width="1.0"/>
+<text x="569.0" y="301.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.25</text>
+<line x1="576.0" y1="252.7" x2="912.0" y2="252.7" stroke="#131924" stroke-width="1.0"/>
+<text x="569.0" y="256.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.50</text>
+<line x1="576.0" y1="207.0" x2="912.0" y2="207.0" stroke="#131924" stroke-width="1.0"/>
+<text x="569.0" y="210.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.75</text>
+<line x1="576.0" y1="161.4" x2="912.0" y2="161.4" stroke="#131924" stroke-width="1.0"/>
+<text x="569.0" y="164.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.00</text>
+<line x1="576.0" y1="344.0" x2="912.0" y2="344.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="576.0" y1="134.0" x2="576.0" y2="344.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="744.0" y="374.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Test coordinate t ∈ ℝ  (IsHilbertNuclear ℝ)</text>
+<line x1="576.0" y1="161.4" x2="912.0" y2="161.4" stroke="#F87171" stroke-width="1.6" stroke-dasharray="5 3"/>
+<polygon points="576.0,344.0 576.0,342.0 578.8,341.6 581.6,341.3 584.4,340.9 587.2,340.4 590.0,339.8 592.8,339.2 595.6,338.5 598.4,337.8 601.2,336.9 604.0,336.0 606.8,334.9 609.6,333.7 612.4,332.5 615.2,331.0 618.0,329.5 620.8,327.8 623.6,325.9 626.4,323.9 629.2,321.7 632.0,319.3 634.8,316.7 637.6,314.0 640.4,311.0 643.2,307.9 646.0,304.5 648.8,301.0 651.6,297.2 654.4,293.2 657.2,289.1 660.0,284.7 662.8,280.2 665.6,275.5 668.4,270.6 671.2,265.6 674.0,260.4 676.8,255.1 679.6,249.7 682.4,244.3 685.2,238.8 688.0,233.2 690.8,227.7 693.6,222.2 696.4,216.8 699.2,211.4 702.0,206.2 704.8,201.1 707.6,196.2 710.4,191.5 713.2,187.0 716.0,182.8 718.8,179.0 721.6,175.4 724.4,172.2 727.2,169.4 730.0,167.0 732.8,165.0 735.6,163.4 738.4,162.3 741.2,161.6 744.0,161.4 746.8,161.6 749.6,162.3 752.4,163.4 755.2,165.0 758.0,167.0 760.8,169.4 763.6,172.2 766.4,175.4 769.2,179.0 772.0,182.8 774.8,187.0 777.6,191.5 780.4,196.2 783.2,201.1 786.0,206.2 788.8,211.4 791.6,216.8 794.4,222.2 797.2,227.7 800.0,233.2 802.8,238.8 805.6,244.3 808.4,249.7 811.2,255.1 814.0,260.4 816.8,265.6 819.6,270.6 822.4,275.5 825.2,280.2 828.0,284.7 830.8,289.1 833.6,293.2 836.4,297.2 839.2,301.0 842.0,304.5 844.8,307.9 847.6,311.0 850.4,314.0 853.2,316.7 856.0,319.3 858.8,321.7 861.6,323.9 864.4,325.9 867.2,327.8 870.0,329.5 872.8,331.0 875.6,332.5 878.4,333.7 881.2,334.9 884.0,336.0 886.8,336.9 889.6,337.8 892.4,338.5 895.2,339.2 898.0,339.8 900.8,340.4 903.6,340.9 906.4,341.3 909.2,341.6 912.0,342.0 912.0,344.0" fill="#38BDF8" fill-opacity="0.1"/>
+<polyline points="576.0,342.0 578.8,341.6 581.6,341.3 584.4,340.9 587.2,340.4 590.0,339.8 592.8,339.2 595.6,338.5 598.4,337.8 601.2,336.9 604.0,336.0 606.8,334.9 609.6,333.7 612.4,332.5 615.2,331.0 618.0,329.5 620.8,327.8 623.6,325.9 626.4,323.9 629.2,321.7 632.0,319.3 634.8,316.7 637.6,314.0 640.4,311.0 643.2,307.9 646.0,304.5 648.8,301.0 651.6,297.2 654.4,293.2 657.2,289.1 660.0,284.7 662.8,280.2 665.6,275.5 668.4,270.6 671.2,265.6 674.0,260.4 676.8,255.1 679.6,249.7 682.4,244.3 685.2,238.8 688.0,233.2 690.8,227.7 693.6,222.2 696.4,216.8 699.2,211.4 702.0,206.2 704.8,201.1 707.6,196.2 710.4,191.5 713.2,187.0 716.0,182.8 718.8,179.0 721.6,175.4 724.4,172.2 727.2,169.4 730.0,167.0 732.8,165.0 735.6,163.4 738.4,162.3 741.2,161.6 744.0,161.4 746.8,161.6 749.6,162.3 752.4,163.4 755.2,165.0 758.0,167.0 760.8,169.4 763.6,172.2 766.4,175.4 769.2,179.0 772.0,182.8 774.8,187.0 777.6,191.5 780.4,196.2 783.2,201.1 786.0,206.2 788.8,211.4 791.6,216.8 794.4,222.2 797.2,227.7 800.0,233.2 802.8,238.8 805.6,244.3 808.4,249.7 811.2,255.1 814.0,260.4 816.8,265.6 819.6,270.6 822.4,275.5 825.2,280.2 828.0,284.7 830.8,289.1 833.6,293.2 836.4,297.2 839.2,301.0 842.0,304.5 844.8,307.9 847.6,311.0 850.4,314.0 853.2,316.7 856.0,319.3 858.8,321.7 861.6,323.9 864.4,325.9 867.2,327.8 870.0,329.5 872.8,331.0 875.6,332.5 878.4,333.7 881.2,334.9 884.0,336.0 886.8,336.9 889.6,337.8 892.4,338.5 895.2,339.2 898.0,339.8 900.8,340.4 903.6,340.9 906.4,341.3 909.2,341.6 912.0,342.0" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
+<line x1="800.0" y1="233.2" x2="800.0" y2="161.4" stroke="#C084FC" stroke-width="2.0"/>
+<circle cx="800.0" cy="233.2" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="800.0" cy="161.4" r="4.6" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<text x="808.4" y="154.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">charFn(δ₀)(t) ≡ 1</text>
+<text x="810.1" y="197.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gap at t = 1:</text>
+<text x="810.1" y="223.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e^(−1/2) ≈ 0.607 ≠ 1</text>
+<text x="584.4" y="285.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">φ(t) = e^(−t²/2)</text>
+<line x1="532.0" y1="396.0" x2="924.0" y2="396.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="532.0" y="418.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Schematic Gel'fand-Minlos rigging (countably Hilbert)</text>
+<line x1="540.0" y1="446.0" x2="622.0" y2="446.0" stroke="#C084FC" stroke-width="2.0"/>
+<line x1="540.0" y1="490.0" x2="622.0" y2="490.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="581.0" y="464.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#C084FC" text-anchor="middle">E</text>
+<text x="581.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">nuclear</text>
+<line x1="654.0" y1="446.0" x2="748.0" y2="446.0" stroke="#38BDF8" stroke-width="2.0"/>
+<line x1="654.0" y1="490.0" x2="748.0" y2="490.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="701.0" y="464.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#38BDF8" text-anchor="middle">H_q →_HS H_p</text>
+<text x="701.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">∑ sₙ² &lt; ∞</text>
+<line x1="782.0" y1="446.0" x2="916.0" y2="446.0" stroke="#34D399" stroke-width="2.0"/>
+<line x1="782.0" y1="490.0" x2="916.0" y2="490.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="849.0" y="464.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#34D399" text-anchor="middle">WeakDual ℝ E</text>
+<text x="849.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">support of ν*</text>
+<line x1="624.0" y1="468.0" x2="650.0" y2="468.0" stroke="#8B97AC" stroke-width="1.5" marker-end="url(#a15c)"/>
+<line x1="750.0" y1="468.0" x2="778.0" y2="468.0" stroke="#8B97AC" stroke-width="1.5" marker-end="url(#a15v)"/>
+<text x="532.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#EEF2F8">Why Hilbert-Schmidt matters:</text>
+<text x="532.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">In an infinite-dim Hilbert space H alone, the standard</text>
+<text x="532.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Gaussian cylinder law has measure 0 on H itself. Nuclear</text>
+<text x="532.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Hilbert-Schmidt step-down forces tightness in WeakDual ℝ E.</text>
+<text x="532.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">Trust: Standard axioms only · 0 sorry · assert_pure_kernel</text>
+</svg>

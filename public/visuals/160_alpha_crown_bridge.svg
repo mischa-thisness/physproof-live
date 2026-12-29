@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Asymmetric α-CROWN ReLU relaxation is sound over ℝ in 20-bit fixed-point arithmetic</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact asymmetric α-CROWN envelope on crossing interval [l, u] = [−1, 1.5]</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Free lower slope α ∈ [0, 1] decouples lower bound from upper secant λ = u/(u−l) + Q20 slack</text>
+<line x1="80.0" y1="444.6" x2="520.0" y2="444.6" stroke="#131924" stroke-width="1.0"/>
+<text x="72.0" y="448.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-0.5</text>
+<line x1="80.0" y1="376.8" x2="520.0" y2="376.8" stroke="#4B5870" stroke-width="1.0"/>
+<text x="72.0" y="380.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="80.0" y1="309.0" x2="520.0" y2="309.0" stroke="#131924" stroke-width="1.0"/>
+<text x="72.0" y="312.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="80.0" y1="241.2" x2="520.0" y2="241.2" stroke="#131924" stroke-width="1.0"/>
+<text x="72.0" y="244.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="80.0" y1="173.4" x2="520.0" y2="173.4" stroke="#131924" stroke-width="1.0"/>
+<text x="72.0" y="176.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.5</text>
+<line x1="116.7" y1="126.0" x2="116.7" y2="492.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="116.7" y1="492.0" x2="116.7" y2="497.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="116.7" y="509.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-1</text>
+<line x1="190.0" y1="126.0" x2="190.0" y2="492.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="190.0" y1="492.0" x2="190.0" y2="497.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="190.0" y="509.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-0.5</text>
+<line x1="263.3" y1="126.0" x2="263.3" y2="492.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="263.3" y1="492.0" x2="263.3" y2="497.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="263.3" y="509.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="336.7" y1="126.0" x2="336.7" y2="492.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="336.7" y1="492.0" x2="336.7" y2="497.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="336.7" y="509.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="410.0" y1="126.0" x2="410.0" y2="492.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="410.0" y1="492.0" x2="410.0" y2="497.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="410.0" y="509.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="483.3" y1="126.0" x2="483.3" y2="492.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="483.3" y1="492.0" x2="483.3" y2="497.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="483.3" y="509.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1.5</text>
+<polygon points="116.7,376.8 483.3,173.4 483.3,164.0 116.7,367.3" fill="#FBBF24" fill-opacity="0.22"/>
+<polygon points="116.7,376.8 483.3,173.4 483.3,275.1 116.7,444.6" fill="#38BDF8" fill-opacity="0.08"/>
+<line x1="116.7" y1="126.0" x2="116.7" y2="492.0" stroke="#8B97AC" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="483.3" y1="126.0" x2="483.3" y2="492.0" stroke="#8B97AC" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="116.7" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">l = −1</text>
+<text x="483.3" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">u = +1.5</text>
+<line x1="116.7" y1="376.8" x2="483.3" y2="173.4" stroke="#FBBF24" stroke-width="2.2"/>
+<line x1="116.7" y1="367.3" x2="483.3" y2="164.0" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="4 2"/>
+<line x1="116.7" y1="458.1" x2="483.3" y2="254.8" stroke="#F87171" stroke-width="1.7" stroke-dasharray="5 3"/>
+<line x1="116.7" y1="376.8" x2="483.3" y2="376.8" stroke="#34D399" stroke-width="2.4"/>
+<line x1="116.7" y1="444.6" x2="483.3" y2="275.1" stroke="#2DD4BF" stroke-width="1.6"/>
+<line x1="116.7" y1="492.0" x2="483.3" y2="203.9" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="3 3"/>
+<polyline points="116.7,376.8 263.3,376.8 483.3,173.4" fill="none" stroke="#EEF2F8" stroke-width="2.8"/>
+<circle cx="263.3" cy="376.8" r="4.0" fill="#EEF2F8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="483.3" cy="173.4" r="4.0" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<line x1="80.0" y1="126.0" x2="80.0" y2="492.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="80.0" y1="492.0" x2="520.0" y2="492.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="300.0" y="527.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Pre-activation y ∈ [toReal l, toReal u]</text>
+<text x="40.0" y="309.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 40 309.0)">Post-activation</text>
+<line x1="236.9" y1="222.2" x2="236.9" y2="299.5" stroke="#FBBF24" stroke-width="1.0" stroke-dasharray="3 2"/>
+<text x="236.9" y="214.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Upper secant λy + b_sec + lamSlack</text>
+<text x="418.8" y="262.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ReLU(y)</text>
+<text x="398.3" y="365.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">α = 0 lower (beats chord on [−1,1]!)</text>
+<text x="427.6" y="319.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">α = 0.5</text>
+<text x="181.2" y="466.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Symmetric chord λ·y (looser)</text>
+<line x1="36.0" y1="544.0" x2="520.0" y2="544.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact Q20 integer upper-secant rounding (qScale = 2²⁰ = 1,048,576):</text>
+<text x="36.0" y="586.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">lam = ⌊u·S/(u−l)⌋ · secIntercept = ⌈−l·u/(u−l)⌉ · lamSlack = ⌈u/S⌉</text>
+<text x="36.0" y="606.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Guarantees max(y, 0) ≤ toReal(lam)·y + toReal(secIntercept) + toReal(lamSlack).</text>
+<line x1="544.0" y1="74.0" x2="544.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="568.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Three neuron regimes &amp; Q20 alpha validation</text>
+<text x="568.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0156 (clauses): affReLUWithAlpha_sound · standard axioms</text>
+<line x1="568.0" y1="124.0" x2="568.0" y2="166.0" stroke="#34D399" stroke-width="3.0"/>
+<text x="580.0" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#34D399">Active (0 ≤ l): exact identity pass-through</text>
+<text x="580.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">affReLUWithAlpha returns some b unchanged (max y 0 = y).</text>
+<line x1="568.0" y1="184.0" x2="568.0" y2="226.0" stroke="#8B97AC" stroke-width="3.0"/>
+<text x="580.0" y="196.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#8B97AC">Inactive (u ≤ 0): exact zero collapse</text>
+<text x="580.0" y="215.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">affReLUWithAlpha returns some (Aff2Bounds.const 0).</text>
+<line x1="568.0" y1="244.0" x2="568.0" y2="286.0" stroke="#38BDF8" stroke-width="3.0"/>
+<text x="580.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#38BDF8">Crossing (l &lt; 0 &lt; u): asymmetric Aff2Bounds ⟨lo, hi⟩</text>
+<text x="580.0" y="275.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">loAff = affScale α b.lo (free α ∈ [0, 2²⁰]); hiAff = upper secant.</text>
+<line x1="568.0" y1="304.0" x2="568.0" y2="346.0" stroke="#F87171" stroke-width="3.0"/>
+<text x="580.0" y="316.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#F87171">Invalid slope guard: α &lt; 0 or α > qScale → none</text>
+<text x="580.0" y="335.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proved rejected: α = −1 and α = qScale + 1 return none (decide).</text>
+<line x1="568.0" y1="368.0" x2="924.0" y2="368.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="568.0" y="390.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Proved real soundness &amp; regression witnesses:</text>
+<text x="568.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">• affReLUWithAlpha_sound (PP-0156):</text>
+<text x="578.0" y="429.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB">Aff2BoundsContains b dx dv y ∧ |dx|≤rx ∧ |dv|≤rv ∧</text>
+<text x="578.0" y="444.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399">affReLUWithAlpha rx rv b α = some out ⇒ contains (max y 0).</text>
+<text x="568.0" y="466.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• checkAlphaReLUWitness_sound: lifts minLo/maxHi check to ℝ.</text>
+<text x="568.0" y="483.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• alpha_zero_slope_beats_symmetric_chord_lower on [−1, 1].</text>
+<text x="568.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• alpha_wide_interval_upper_sound_regression on [−1, 10].</text>
+<line x1="568.0" y1="522.0" x2="924.0" y2="522.0" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="568.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">PP-0156 scope caveat (clauses — NOT verified):</text>
+<text x="568.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• One ReLU neuron, two affine inputs (dx, dv), 20 fractional bits.</text>
+<text x="568.0" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• Multi-layer joint α-optimization convergence and arbitrary-dim</text>
+<text x="568.0" y="597.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">  general tensor α-CROWN are NOT verified here.</text>
+</svg>

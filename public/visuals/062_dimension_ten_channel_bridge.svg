@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="dC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="dR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="dA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="dG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#8B97AC"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">A trace-preserving PPT channel on M₂₁(ℂ) whose square is not entanglement-breaking</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Channel Θ = theta 10 Φ₁ Φ₂ on Space 10 ≃ Fin 21</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Space 10 = (Fin 10 ⊕ Fin 10) ⊕ Unit · swaps 10D blocks and routes defect to 1D flag</text>
+<rect x="58.0" y="152.0" width="148.0" height="102.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="132.0" y="188.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Block 0 (W₀)</text>
+<text x="132.0" y="210.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">Fin 10 (10D)</text>
+<text x="132.0" y="230.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">M₁₀(ℂ) sector</text>
+<rect x="284.0" y="152.0" width="148.0" height="102.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="358.0" y="188.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Block 1 (W₁)</text>
+<text x="358.0" y="210.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">Fin 10 (10D)</text>
+<text x="358.0" y="230.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">M₁₀(ℂ) sector</text>
+<rect x="186.0" y="344.0" width="120.0" height="54.0" fill="#FBBF24" fill-opacity="0.1" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="246.0" y="368.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24" text-anchor="middle">Flag (Unit)</text>
+<text x="246.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1D trace sink</text>
+<path d="M 206.0 178.0 Q 245 128.0 278.0 178.0" fill="none" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#dC)"/>
+<text x="245.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c₁ · Φ₁ (PPT, 36 Kraus)</text>
+<path d="M 284.0 228.0 Q 245 280.0 212.0 228.0" fill="none" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#dC)"/>
+<text x="245.0" y="274.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c₂ · Φ₂ (PPT, 36 Kraus)</text>
+<line x1="134.0" y1="258.0" x2="210.0" y2="338.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#dA)"/>
+<text x="116.0" y="308.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Tr(defect(Φ₁)·X₀₀)</text>
+<line x1="360.0" y1="258.0" x2="282.0" y2="338.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#dA)"/>
+<text x="376.0" y="308.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Tr(defect(Φ₂)·X₁₁)</text>
+<path d="M 306.0 360.0 C 352.0 348.0 352.0 392.0 310.0 382.0" fill="none" stroke="#FBBF24" stroke-width="1.4" marker-end="url(#dA)"/>
+<text x="348.0" y="374.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">id₁</text>
+<line x1="36.0" y1="424.0" x2="464.0" y2="424.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Why one step Θ is PPT and trace-preserving</text>
+<text x="36.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Output-transpose symmetry:  T ∘ Φ₁ = Φ₁  and  T ∘ Φ₂ = Φ₂</text>
+<text x="36.0" y="494.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Both Φ₁, Φ₂ are CP ⇒ both are PPT (T ∘ Φᵢ = Φᵢ is CP)</text>
+<text x="36.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">• Scaling c₁, c₂ > 0 makes defects I − cᵢ Φᵢ†(I) ≽ 0</text>
+<text x="36.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">• Sending trace defects to Flag makes Θ TracePreserving</text>
+<text x="36.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Coordinate relabeling Space 10 ≃ Fin 21 preserves PPT, TP, ¬EB</text>
+<text x="36.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">exists_ppt_channel_non_eb_square · standard axioms only · whole</text>
+<line x1="488.0" y1="74.0" x2="488.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Two steps Θ² = Θ ∘ Θ expose an entangled 10×10 corner</text>
+<text x="512.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic Choi matrix J(Θ²) ∈ M₄₄₁(ℂ) and W₀ ⊗ W₀ corner compression</text>
+<text x="530.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">B₀</text>
+<circle cx="530.0" cy="140.0" r="16.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.4"/>
+<line x1="548.0" y1="140.0" x2="622.0" y2="140.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#dC)"/>
+<text x="588.0" y="130.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">c₁ Φ₁</text>
+<text x="644.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">B₁</text>
+<circle cx="644.0" cy="140.0" r="16.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.4"/>
+<line x1="662.0" y1="140.0" x2="736.0" y2="140.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#dC)"/>
+<text x="702.0" y="130.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">c₂ Φ₂</text>
+<text x="758.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">B₀</text>
+<circle cx="758.0" cy="140.0" r="16.0" fill="#F87171" fill-opacity="0.18" stroke="#F87171" stroke-width="1.6"/>
+<line x1="776.0" y1="140.0" x2="796.0" y2="140.0" stroke="#F87171" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="860.0" y="138.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#F87171" text-anchor="middle">c₁ c₂ (Φ₂ ∘ Φ₁)</text>
+<text x="860.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">diagonal block of Θ²</text>
+<rect x="532.0" y="184.0" width="196.0" height="196.0" fill="#0C1018" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="625.3" y1="184.0" x2="625.3" y2="380.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="718.7" y1="184.0" x2="718.7" y2="380.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="532.0" y1="277.3" x2="728.0" y2="277.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="532.0" y1="370.7" x2="728.0" y2="370.7" stroke="#1F2735" stroke-width="1.0"/>
+<rect x="533.0" y="185.0" width="91.3" height="91.3" fill="#F87171" fill-opacity="0.26" stroke="#F87171" stroke-width="2.0"/>
+<text x="578.7" y="226.7" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c₁c₂·J(Φ₂∘Φ₁)</text>
+<text x="578.7" y="242.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">¬ Separable</text>
+<text x="672.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">B₁ block</text>
+<text x="630.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">J(Θ²) on (10 ⊕ 10 ⊕ 1)²</text>
+<text x="752.0" y="200.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB">1. Assume EB(Θ²)</text>
+<text x="752.0" y="215.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">⇒ J(Θ²) separable</text>
+<line x1="758.0" y1="220.0" x2="758.0" y2="234.0" stroke="#8B97AC" stroke-width="1.1" marker-end="url(#dG)"/>
+<text x="752.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB">2. Corner W₀⊗W₀</text>
+<text x="752.0" y="263.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">preserves separability</text>
+<line x1="758.0" y1="268.0" x2="758.0" y2="282.0" stroke="#8B97AC" stroke-width="1.1" marker-end="url(#dG)"/>
+<text x="752.0" y="296.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB">3. c₁·c₂ > 0</text>
+<text x="752.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">scale drop preserves sep.</text>
+<line x1="758.0" y1="316.0" x2="758.0" y2="330.0" stroke="#8B97AC" stroke-width="1.1" marker-end="url(#dG)"/>
+<text x="752.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">4. Contradiction!</text>
+<text x="752.0" y="359.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">compositeChoi ¬Sep.</text>
+<line x1="512.0" y1="424.0" x2="924.0" y2="424.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">Refutation of the PPT² conjecture in d = 21</text>
+<text x="512.0" y="474.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8">∃ Θ : Map (Fin 21) (Fin 21),</text>
+<text x="524.0" y="494.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">PPT Θ  ∧  TracePreserving Θ  ∧  ¬ EntanglementBreaking (Θ ∘ Θ)</text>
+<text x="512.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Corner identity (channel_choi_corner):</text>
+<text x="512.0" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">(W₀ ⊗ W₀)† · J(Θ²) · (W₀ ⊗ W₀) = (c₁·c₂) • compositeChoi</text>
+<text x="512.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Proved unconditionally (OpenAI Math 2026 bridge; zero custom axioms).</text>
+</svg>

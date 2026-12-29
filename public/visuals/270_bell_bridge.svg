@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-pur" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr-cyn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">E4 bridge replays Hensen 2015 Fig. 4a (n = 245): S = 2.4225 and LHV Ville p ≤ 0.191</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Hensen et al. (2015) Fig. 4a raw counts (n = 245, k = 196 wins)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">E4 printed outcome counts · S = 39/53 + 47/79 + 30/62 + 31/51 = 2.4225 > 2</text>
+<text x="104.0" y="138.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8" text-anchor="end">ab = (0, 0)</text>
+<rect x="114.0" y="126.0" width="143.8" height="18.0" fill="#34D399" fill-opacity="0.78"/>
+<rect x="259.8" y="126.0" width="21.9" height="18.0" fill="#F87171" fill-opacity="0.55"/>
+<text x="120.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#000000">46 W</text>
+<text x="289.6" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">7 L  (n=53)</text>
+<text x="524.0" y="139.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="end">+0.736</text>
+<text x="104.0" y="174.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8" text-anchor="end">ab = (0, 1)</text>
+<rect x="114.0" y="162.0" width="196.9" height="18.0" fill="#34D399" fill-opacity="0.78"/>
+<rect x="312.9" y="162.0" width="50.0" height="18.0" fill="#F87171" fill-opacity="0.55"/>
+<text x="120.0" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#000000">63 W</text>
+<text x="370.9" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">16 L  (n=79)</text>
+<text x="524.0" y="175.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="end">+0.595</text>
+<text x="104.0" y="210.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8" text-anchor="end">ab = (1, 0)</text>
+<rect x="114.0" y="198.0" width="143.8" height="18.0" fill="#34D399" fill-opacity="0.78"/>
+<rect x="259.8" y="198.0" width="50.0" height="18.0" fill="#F87171" fill-opacity="0.55"/>
+<text x="120.0" y="211.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#000000">46 W</text>
+<text x="317.8" y="211.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">16 L  (n=62)</text>
+<text x="524.0" y="211.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="end">+0.484</text>
+<text x="104.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8" text-anchor="end">ab = (1, 1)</text>
+<rect x="114.0" y="234.0" width="128.1" height="18.0" fill="#34D399" fill-opacity="0.78"/>
+<rect x="244.1" y="234.0" width="31.2" height="18.0" fill="#F87171" fill-opacity="0.55"/>
+<text x="120.0" y="247.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#000000">41 W</text>
+<text x="283.4" y="247.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">10 L  (n=51)</text>
+<text x="524.0" y="247.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="end">+0.608</text>
+<text x="524.0" y="114.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">CHSH term</text>
+<line x1="114.0" y1="272.0" x2="524.0" y2="272.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="114.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Total: 196 wins / 49 losses (80.0% win rate)  ·  |S_LHV| ≤ 2 &lt; 2.4225</text>
+<line x1="36.0" y1="306.0" x2="528.0" y2="306.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Finset binomial tail: Bin(245, ξ = 300013 / 400000)</text>
+<text x="36.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">hensen2015_elkouss_wehner_real_p_le: ∑_{j=196}^{245} P(j) ≤ 0.039175</text>
+<line x1="82.0" y1="540.0" x2="520.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="543.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.00</text>
+<line x1="82.0" y1="487.1" x2="520.0" y2="487.1" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="490.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.02</text>
+<line x1="82.0" y1="434.2" x2="520.0" y2="434.2" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="437.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.04</text>
+<line x1="82.0" y1="381.2" x2="520.0" y2="381.2" stroke="#131924" stroke-width="1.0"/>
+<text x="76.0" y="384.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.06</text>
+<line x1="110.3" y1="540.0" x2="110.3" y2="544.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="110.3" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">160</text>
+<line x1="216.2" y1="540.0" x2="216.2" y2="544.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="216.2" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">175</text>
+<line x1="279.8" y1="540.0" x2="279.8" y2="544.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="279.8" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">184</text>
+<line x1="364.6" y1="540.0" x2="364.6" y2="544.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="364.6" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">196</text>
+<line x1="463.5" y1="540.0" x2="463.5" y2="544.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="463.5" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">210</text>
+<rect x="79.5" y="539.9" width="5.0" height="0.1" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="86.6" y="539.9" width="5.0" height="0.1" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="93.6" y="539.8" width="5.0" height="0.2" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="100.7" y="539.7" width="5.0" height="0.3" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="107.8" y="539.5" width="5.0" height="0.5" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="114.8" y="539.3" width="5.0" height="0.7" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="121.9" y="538.8" width="5.0" height="1.2" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="128.9" y="538.2" width="5.0" height="1.8" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="136.0" y="537.4" width="5.0" height="2.6" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="143.1" y="536.1" width="5.0" height="3.9" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="150.1" y="534.4" width="5.0" height="5.6" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="157.2" y="532.0" width="5.0" height="8.0" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="164.3" y="528.9" width="5.0" height="11.1" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="171.3" y="524.8" width="5.0" height="15.2" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="178.4" y="519.6" width="5.0" height="20.4" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="185.5" y="513.2" width="5.0" height="26.8" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="192.5" y="505.4" width="5.0" height="34.6" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="199.6" y="496.1" width="5.0" height="43.9" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="206.7" y="485.5" width="5.0" height="54.5" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="213.7" y="473.7" width="5.0" height="66.3" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="220.8" y="460.9" width="5.0" height="79.1" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="227.9" y="447.5" width="5.0" height="92.5" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="234.9" y="433.9" width="5.0" height="106.1" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="242.0" y="420.9" width="5.0" height="119.1" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="249.0" y="408.9" width="5.0" height="131.1" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="256.1" y="398.8" width="5.0" height="141.2" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="263.2" y="391.0" width="5.0" height="149.0" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="270.2" y="386.1" width="5.0" height="153.9" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="277.3" y="384.4" width="5.0" height="155.6" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="284.4" y="386.0" width="5.0" height="154.0" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="291.4" y="391.0" width="5.0" height="149.0" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="298.5" y="398.9" width="5.0" height="141.1" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="305.6" y="409.4" width="5.0" height="130.6" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="312.6" y="421.8" width="5.0" height="118.2" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="319.7" y="435.5" width="5.0" height="104.5" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="326.8" y="449.7" width="5.0" height="90.3" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="333.8" y="463.8" width="5.0" height="76.2" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="340.9" y="477.2" width="5.0" height="62.8" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="347.9" y="489.5" width="5.0" height="50.5" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="355.0" y="500.4" width="5.0" height="39.6" fill="#38BDF8" fill-opacity="0.3"/>
+<rect x="362.1" y="509.7" width="5.0" height="30.3" fill="#34D399" fill-opacity="0.85"/>
+<rect x="369.1" y="517.4" width="5.0" height="22.6" fill="#34D399" fill-opacity="0.85"/>
+<rect x="376.2" y="523.5" width="5.0" height="16.5" fill="#34D399" fill-opacity="0.85"/>
+<rect x="383.3" y="528.3" width="5.0" height="11.7" fill="#34D399" fill-opacity="0.85"/>
+<rect x="390.3" y="531.9" width="5.0" height="8.1" fill="#34D399" fill-opacity="0.85"/>
+<rect x="397.4" y="534.6" width="5.0" height="5.4" fill="#34D399" fill-opacity="0.85"/>
+<rect x="404.5" y="536.5" width="5.0" height="3.5" fill="#34D399" fill-opacity="0.85"/>
+<rect x="411.5" y="537.8" width="5.0" height="2.2" fill="#34D399" fill-opacity="0.85"/>
+<rect x="418.6" y="538.6" width="5.0" height="1.4" fill="#34D399" fill-opacity="0.85"/>
+<rect x="425.7" y="539.2" width="5.0" height="0.8" fill="#34D399" fill-opacity="0.85"/>
+<rect x="432.7" y="539.5" width="5.0" height="0.5" fill="#34D399" fill-opacity="0.85"/>
+<rect x="439.8" y="539.7" width="5.0" height="0.3" fill="#34D399" fill-opacity="0.85"/>
+<rect x="446.9" y="539.8" width="5.0" height="0.2" fill="#34D399" fill-opacity="0.85"/>
+<rect x="453.9" y="539.9" width="5.0" height="0.1" fill="#34D399" fill-opacity="0.85"/>
+<rect x="461.0" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<rect x="468.0" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<rect x="475.1" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<rect x="482.2" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<rect x="489.2" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<rect x="496.3" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<rect x="503.4" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<rect x="510.4" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<rect x="517.5" y="540.0" width="5.0" height="0.0" fill="#34D399" fill-opacity="0.85"/>
+<line x1="278.1" y1="368.0" x2="278.1" y2="540.0" stroke="#4B5870" stroke-width="1.1" stroke-dasharray="3 2"/>
+<line x1="364.6" y1="368.0" x2="364.6" y2="540.0" stroke="#34D399" stroke-width="1.6"/>
+<line x1="82.0" y1="540.0" x2="520.0" y2="540.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="82.0" y1="368.0" x2="82.0" y2="540.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="274.1" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">μ = 183.8</text>
+<text x="370.6" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k = 196 wins</text>
+<text x="370.6" y="400.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Tail ≤ 0.039175</text>
+<text x="301.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">CHSH wins j out of 245 trials (ξ = 0.7500325 at τ = 1.08×10⁻⁵)</text>
+<text x="36.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Note: EW theorem (that this tail bounds LHV) is an input, not proved in Lean.</text>
+<line x1="544.0" y1="74.0" x2="544.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Mathlib ℝ bridge (PP-0035 &amp; PP-0152)</text>
+<text x="566.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Links Init-only MicroKernel to MeasureTheory &amp; BellTheorem</text>
+<text x="566.0" y="130.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">1. 16 LHV vertices → BellTheorem.chsh_pointwise</text>
+<text x="566.0" y="147.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB">lhvVertex_winCount_le_three_via_chsh_pointwise (PP-0152):</text>
+<text x="566.0" y="164.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">S(v) = 2·wins(v) − 4  ∧  |S(v)| ≤ 2  ⇒  wins(v) ≤ 3</text>
+<line x1="586.0" y1="188.0" x2="916.0" y2="188.0" stroke="#F87171" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="580.0" y="191.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">3</text>
+<line x1="586.0" y1="224.0" x2="916.0" y2="224.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="580.0" y="227.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="596.0" y1="224.0" x2="596.0" y2="188.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="596.0" cy="188.0" r="3.0" fill="#38BDF8"/>
+<line x1="616.4" y1="224.0" x2="616.4" y2="188.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="616.4" cy="188.0" r="3.0" fill="#38BDF8"/>
+<line x1="636.8" y1="224.0" x2="636.8" y2="212.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="636.8" cy="212.0" r="3.0" fill="#8B97AC"/>
+<line x1="657.2" y1="224.0" x2="657.2" y2="212.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="657.2" cy="212.0" r="3.0" fill="#8B97AC"/>
+<line x1="677.6" y1="224.0" x2="677.6" y2="188.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="677.6" cy="188.0" r="3.0" fill="#38BDF8"/>
+<line x1="698.0" y1="224.0" x2="698.0" y2="212.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="698.0" cy="212.0" r="3.0" fill="#8B97AC"/>
+<line x1="718.4" y1="224.0" x2="718.4" y2="188.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="718.4" cy="188.0" r="3.0" fill="#38BDF8"/>
+<line x1="738.8" y1="224.0" x2="738.8" y2="212.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="738.8" cy="212.0" r="3.0" fill="#8B97AC"/>
+<line x1="759.2" y1="224.0" x2="759.2" y2="212.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="759.2" cy="212.0" r="3.0" fill="#8B97AC"/>
+<line x1="779.6" y1="224.0" x2="779.6" y2="188.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="779.6" cy="188.0" r="3.0" fill="#38BDF8"/>
+<line x1="800.0" y1="224.0" x2="800.0" y2="212.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="800.0" cy="212.0" r="3.0" fill="#8B97AC"/>
+<line x1="820.4" y1="224.0" x2="820.4" y2="188.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="820.4" cy="188.0" r="3.0" fill="#38BDF8"/>
+<line x1="840.8" y1="224.0" x2="840.8" y2="212.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="840.8" cy="212.0" r="3.0" fill="#8B97AC"/>
+<line x1="861.2" y1="224.0" x2="861.2" y2="212.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="861.2" cy="212.0" r="3.0" fill="#8B97AC"/>
+<line x1="881.6" y1="224.0" x2="881.6" y2="188.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="881.6" cy="188.0" r="3.0" fill="#38BDF8"/>
+<line x1="902.0" y1="224.0" x2="902.0" y2="188.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="902.0" cy="188.0" r="3.0" fill="#38BDF8"/>
+<text x="750.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">All 16 vertices v ∈ Bool⁴: 8 achieve 3 wins, 8 achieve 1 win</text>
+<line x1="566.0" y1="256.0" x2="924.0" y2="256.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">2. DyadicLBInt → ℚ → ℝ anytime Ville bound</text>
+<text x="566.0" y="298.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">hensen2015_ville_wealth_real_bounds (proved for LHV mixtures):</text>
+<text x="566.0" y="317.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">5.2367  ≤  W_LB  ≤  (1092/1024)¹⁹⁶ · (819/1024)⁴⁹ ≈ 5.2368</text>
+<text x="566.0" y="336.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">⇒  1 / W_LB ≤ 0.1910  (anytime LHV Ville p ≤ 0.1910)</text>
+<line x1="584.0" y1="376.0" x2="904.0" y2="376.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="637.3" y1="366.0" x2="637.3" y2="386.0" stroke="#F87171" stroke-width="1.4"/>
+<rect x="637.3" y="370.0" width="226.0" height="12.0" fill="#34D399" fill-opacity="0.45"/>
+<circle cx="863.3" cy="376.0" r="4.5" fill="#34D399" stroke="#000000" stroke-width="1.3"/>
+<text x="637.3" y="398.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">LHV E[W] ≤ 1</text>
+<text x="863.3" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">W ≥ 5.2367</text>
+<text x="863.3" y="398.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">p ≤ 0.1910</text>
+<line x1="566.0" y1="418.0" x2="924.0" y2="418.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="442.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">3. E4DischargeCore provenance &amp; inputs</text>
+<text x="566.0" y="468.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Evidence tier</text>
+<text x="660.0" y="468.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#34D399">E4RawKernel (printed Fig. 4a counts)</text>
+<text x="566.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Provenance</text>
+<text x="660.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">DOI 10.1038/nature15759 · 0 B bundled</text>
+<text x="566.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Kernel inputs</text>
+<text x="660.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">RNG bias τ = 1.08×10⁻⁵, event heralding</text>
+<text x="566.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Unverified</text>
+<text x="660.0" y="540.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">heraldingFilterKernelChecked = false</text>
+<text x="566.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Unverified</text>
+<text x="660.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#F87171">Elkouss-Wehner thm &amp; hardware loopholes</text>
+<text x="566.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · BellBridge.lean</text>
+</svg>

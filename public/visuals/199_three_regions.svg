@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">The three-region size rule forces infinite trees into lines with short twigs</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Passing tree: endless line γ : ℤ → V with twigs &lt; s</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">exists_endlessLine_forall_dist_lt_of_threeRegionRule (2s ≤ r)</text>
+<ellipse cx="240.0" cy="204.0" rx="142.0" ry="62.0" fill="#38BDF8" fill-opacity="0.06" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="4 3"/>
+<ellipse cx="240.0" cy="204.0" rx="92.0" ry="42.0" fill="#38BDF8" fill-opacity="0.09" stroke="#38BDF8" stroke-width="1.3"/>
+<ellipse cx="240.0" cy="204.0" rx="48.0" ry="25.0" fill="#38BDF8" fill-opacity="0.14" stroke="#C5CEDB" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text x="388.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">B(x, r+s)</text>
+<text x="148.0" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">B(z, r)</text>
+<text x="240.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">B(y, r−s)</text>
+<line x1="42.0" y1="204.0" x2="438.0" y2="204.0" stroke="#38BDF8" stroke-width="2.4"/>
+<line x1="108.0" y1="204.0" x2="108.0" y2="178.0" stroke="#38BDF8" stroke-width="1.5"/>
+<circle cx="108.0" cy="178.0" r="3.6" fill="#000000" stroke="#38BDF8" stroke-width="1.5"/>
+<line x1="152.0" y1="204.0" x2="152.0" y2="232.0" stroke="#38BDF8" stroke-width="1.5"/>
+<circle cx="152.0" cy="232.0" r="3.6" fill="#000000" stroke="#38BDF8" stroke-width="1.5"/>
+<line x1="240.0" y1="204.0" x2="240.0" y2="228.0" stroke="#38BDF8" stroke-width="1.5"/>
+<circle cx="240.0" cy="228.0" r="3.6" fill="#000000" stroke="#38BDF8" stroke-width="1.5"/>
+<line x1="328.0" y1="204.0" x2="328.0" y2="176.0" stroke="#38BDF8" stroke-width="1.5"/>
+<circle cx="328.0" cy="176.0" r="3.6" fill="#000000" stroke="#38BDF8" stroke-width="1.5"/>
+<line x1="372.0" y1="204.0" x2="372.0" y2="228.0" stroke="#38BDF8" stroke-width="1.5"/>
+<circle cx="372.0" cy="228.0" r="3.6" fill="#000000" stroke="#38BDF8" stroke-width="1.5"/>
+<circle cx="64.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="108.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="152.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="196.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="240.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="284.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="328.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="372.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="416.0" cy="204.0" r="4.6" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<text x="240.0" y="286.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8" text-anchor="middle">Rule: |B(x, r+s)| + 2·|B(y, r−s)| &lt; 3·|B(z, r)|</text>
+<text x="240.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Every vertex has dist(x, γ i) &lt; s · finite trees fail for 2s ≤ r</text>
+<line x1="476.0" y1="74.0" x2="476.0" y2="318.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">Refuted: three arms of length s in any tree</text>
+<text x="500.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">not_threeBranches_of_isTree_of_threeRegionRule (inclusion-exclusion)</text>
+<circle cx="640.0" cy="206.0" r="92.0" fill="#F87171" fill-opacity="0.05" stroke="#F87171" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="640.0" cy="206.0" r="30.0" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.2"/>
+<line x1="640.0" y1="206.0" x2="640.0" y2="140.0" stroke="#F87171" stroke-width="2.2"/>
+<circle cx="640.0" cy="140.0" r="24.0" fill="#F87171" fill-opacity="0.08" stroke="#F87171" stroke-width="1.0" stroke-dasharray="2 2"/>
+<circle cx="640.0" cy="140.0" r="4.5" fill="#F87171"/>
+<text x="640.0" y="130.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">a</text>
+<line x1="640.0" y1="206.0" x2="582.8" y2="239.0" stroke="#F87171" stroke-width="2.2"/>
+<circle cx="582.8" cy="239.0" r="24.0" fill="#F87171" fill-opacity="0.08" stroke="#F87171" stroke-width="1.0" stroke-dasharray="2 2"/>
+<circle cx="582.8" cy="239.0" r="4.5" fill="#F87171"/>
+<text x="570.7" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">b</text>
+<line x1="640.0" y1="206.0" x2="697.2" y2="239.0" stroke="#F87171" stroke-width="2.2"/>
+<circle cx="697.2" cy="239.0" r="24.0" fill="#F87171" fill-opacity="0.08" stroke="#F87171" stroke-width="1.0" stroke-dasharray="2 2"/>
+<circle cx="697.2" cy="239.0" r="4.5" fill="#F87171"/>
+<text x="709.3" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c</text>
+<circle cx="640.0" cy="206.0" r="4.8" fill="#EEF2F8"/>
+<text x="652.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">m</text>
+<text x="754.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">dist(m, a)=dist(m, b)=dist(m, c)=s</text>
+<text x="754.0" y="170.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Pairwise intersections lie in K:</text>
+<text x="754.0" y="188.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171">B(a,r) ∩ B(b,r) ⊆ B(m, r−s)</text>
+<text x="754.0" y="212.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Hence by counting:</text>
+<text x="754.0" y="230.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">|B(a,r)|+|B(b,r)|+|B(c,r)|</text>
+<text x="754.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171">≤ |B(m,r+s)| + 2|B(m,r−s)|</text>
+<text x="754.0" y="268.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Contradicts ThreeRegionRule!</text>
+<text x="754.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also forbids trees in G □ H.</text>
+<line x1="36.0" y1="330.0" x2="924.0" y2="330.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Passing non-tree: 2D square grid ℤ □ ℤ obeys the rule</text>
+<text x="36.0" y="370.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">regionSize_squareGrid: |B(x, r)| = (r+1)² + r² · squareGrid_threeRegionRule (0 &lt; s, 2s ≤ r)</text>
+<line x1="96.0" y1="410.0" x2="122.0" y2="410.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="410.0" x2="96.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="436.0" x2="122.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="436.0" x2="96.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="462.0" x2="122.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="462.0" x2="96.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="488.0" x2="122.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="488.0" x2="96.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="514.0" x2="122.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="514.0" x2="96.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="540.0" x2="122.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="540.0" x2="96.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="96.0" y1="566.0" x2="122.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="410.0" x2="148.0" y2="410.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="410.0" x2="122.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="436.0" x2="148.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="436.0" x2="122.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="462.0" x2="148.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="462.0" x2="122.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="488.0" x2="148.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="488.0" x2="122.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="514.0" x2="148.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="514.0" x2="122.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="540.0" x2="148.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="540.0" x2="122.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="122.0" y1="566.0" x2="148.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="410.0" x2="174.0" y2="410.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="410.0" x2="148.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="436.0" x2="174.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="436.0" x2="148.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="462.0" x2="174.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="462.0" x2="148.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="488.0" x2="174.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="488.0" x2="148.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="514.0" x2="174.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="514.0" x2="148.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="540.0" x2="174.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="540.0" x2="148.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="148.0" y1="566.0" x2="174.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="410.0" x2="200.0" y2="410.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="410.0" x2="174.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="436.0" x2="200.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="436.0" x2="174.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="462.0" x2="200.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="462.0" x2="174.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="488.0" x2="200.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="488.0" x2="174.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="514.0" x2="200.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="514.0" x2="174.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="540.0" x2="200.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="540.0" x2="174.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="174.0" y1="566.0" x2="200.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="410.0" x2="226.0" y2="410.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="410.0" x2="200.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="436.0" x2="226.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="436.0" x2="200.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="462.0" x2="226.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="462.0" x2="200.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="488.0" x2="226.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="488.0" x2="200.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="514.0" x2="226.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="514.0" x2="200.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="540.0" x2="226.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="540.0" x2="200.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="200.0" y1="566.0" x2="226.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="410.0" x2="252.0" y2="410.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="410.0" x2="226.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="436.0" x2="252.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="436.0" x2="226.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="462.0" x2="252.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="462.0" x2="226.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="488.0" x2="252.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="488.0" x2="226.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="514.0" x2="252.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="514.0" x2="226.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="540.0" x2="252.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="540.0" x2="226.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="226.0" y1="566.0" x2="252.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="252.0" y1="410.0" x2="252.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="252.0" y1="436.0" x2="252.0" y2="462.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="252.0" y1="462.0" x2="252.0" y2="488.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="252.0" y1="488.0" x2="252.0" y2="514.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="252.0" y1="514.0" x2="252.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="252.0" y1="540.0" x2="252.0" y2="566.0" stroke="#131924" stroke-width="1.0"/>
+<polygon points="174.0,410.0 252.0,488.0 174.0,566.0 96.0,488.0" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 2"/>
+<polygon points="174.0,436.0 226.0,488.0 174.0,540.0 122.0,488.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.6"/>
+<circle cx="96.0" cy="488.0" r="2.5" fill="#8B97AC"/>
+<circle cx="122.0" cy="462.0" r="2.5" fill="#8B97AC"/>
+<circle cx="122.0" cy="488.0" r="3.6" fill="#38BDF8"/>
+<circle cx="122.0" cy="514.0" r="2.5" fill="#8B97AC"/>
+<circle cx="148.0" cy="436.0" r="2.5" fill="#8B97AC"/>
+<circle cx="148.0" cy="462.0" r="3.6" fill="#38BDF8"/>
+<circle cx="148.0" cy="488.0" r="3.6" fill="#38BDF8"/>
+<circle cx="148.0" cy="514.0" r="3.6" fill="#38BDF8"/>
+<circle cx="148.0" cy="540.0" r="2.5" fill="#8B97AC"/>
+<circle cx="174.0" cy="410.0" r="2.5" fill="#8B97AC"/>
+<circle cx="174.0" cy="436.0" r="3.6" fill="#38BDF8"/>
+<circle cx="174.0" cy="462.0" r="3.6" fill="#38BDF8"/>
+<circle cx="174.0" cy="488.0" r="3.6" fill="#38BDF8"/>
+<circle cx="174.0" cy="514.0" r="3.6" fill="#38BDF8"/>
+<circle cx="174.0" cy="540.0" r="3.6" fill="#38BDF8"/>
+<circle cx="174.0" cy="566.0" r="2.5" fill="#8B97AC"/>
+<circle cx="200.0" cy="436.0" r="2.5" fill="#8B97AC"/>
+<circle cx="200.0" cy="462.0" r="3.6" fill="#38BDF8"/>
+<circle cx="200.0" cy="488.0" r="3.6" fill="#38BDF8"/>
+<circle cx="200.0" cy="514.0" r="3.6" fill="#38BDF8"/>
+<circle cx="200.0" cy="540.0" r="2.5" fill="#8B97AC"/>
+<circle cx="226.0" cy="462.0" r="2.5" fill="#8B97AC"/>
+<circle cx="226.0" cy="488.0" r="3.6" fill="#38BDF8"/>
+<circle cx="226.0" cy="514.0" r="2.5" fill="#8B97AC"/>
+<circle cx="252.0" cy="488.0" r="2.5" fill="#8B97AC"/>
+<circle cx="174.0" cy="488.0" r="4.6" fill="#EEF2F8"/>
+<text x="290.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">Exact Manhattan ball count:</text>
+<text x="290.0" y="432.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#EEF2F8">|B(x, r)| = (r+1)² + r²</text>
+<text x="290.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">r=0: 1 · r=1: 5 · r=2: 13 · r=3: 25</text>
+<text x="290.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Check (r=2, s=1):</text>
+<text x="290.0" y="498.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">|B(3)| + 2|B(1)| = 25 + 10 = 35</text>
+<text x="290.0" y="514.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">&lt; 3·|B(2)| = 39  ✓</text>
+<text x="290.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">1D line ℤ also passes: |B(r)| = 2r+1</text>
+<text x="290.0" y="558.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">2(r+s)+1 + 2(2(r−s)+1) = 6r−2s+3 &lt; 6r+3</text>
+<line x1="520.0" y1="342.0" x2="520.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="544.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Finite path threshold &amp; open 3D dimension question</text>
+<text x="544.0" y="370.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">exists_path_threeRegionRule_iff: ∃ n, Rule(P_{n+1}, r, s) ⇔ s ≤ r &lt; 2s</text>
+<polygon points="562.0,506.0 784.0,506.0 784.0,411.0" fill="#38BDF8" fill-opacity="0.14"/>
+<polygon points="562.0,506.0 784.0,411.0 784.0,392.0 695.2,392.0" fill="#FBBF24" fill-opacity="0.14"/>
+<line x1="562.0" y1="506.0" x2="784.0" y2="506.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="562.0" y1="392.0" x2="562.0" y2="506.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="562.0" y1="506.0" x2="784.0" y2="411.0" stroke="#38BDF8" stroke-width="1.6"/>
+<line x1="562.0" y1="506.0" x2="695.2" y2="392.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="778.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">2s ≤ r: infinite only</text>
+<text x="734.0" y="405.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">s ≤ r &lt; 2s:</text>
+<text x="722.0" y="418.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">finite P_{r+1}</text>
+<text x="704.0" y="430.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">passes</text>
+<text x="784.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">r</text>
+<text x="554.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">s</text>
+<text x="800.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Scope: clauses</text>
+<text x="800.0" y="422.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0429 · Std axioms</text>
+<text x="800.0" y="444.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Not verified:</text>
+<text x="800.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">That physical space</text>
+<text x="800.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">obeys this rule.</text>
+<text x="800.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">1D line &amp; 2D grid</text>
+<text x="800.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">pass; 3D stays open.</text>
+<text x="544.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Two uneven 3D test networks failed the rule outside Lean;</text>
+<text x="544.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">the rule does not single out dimension 3.</text>
+<text x="544.0" y="588.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.2" font-weight="500" fill="#C5CEDB">line_threeRegionRule · squareGrid_threeRegionRule · path_threeRegionRule</text>
+</svg>

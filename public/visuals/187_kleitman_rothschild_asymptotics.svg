@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Labeled partial orders on n elements satisfy log₂(Pₙ) / n² → 1/4 asymptotically</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Asymptotic sandwich for log₂(Pₙ) / n²  (Exact Lean bounds)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Bipartite lower bound ⌊n/2⌋⌈n/2⌉/n² &amp; n! overhead log₂(n!)/n² → 0 squeezing onto 1/4</text>
+<line x1="88.0" y1="486.0" x2="520.0" y2="486.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="80.0" y="489.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="88.0" y1="428.9" x2="520.0" y2="428.9" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="432.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.1</text>
+<line x1="88.0" y1="371.8" x2="520.0" y2="371.8" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="375.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.2</text>
+<line x1="88.0" y1="343.3" x2="520.0" y2="343.3" stroke="#34D399" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="80.0" y="346.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end">1/4</text>
+<line x1="88.0" y1="314.7" x2="520.0" y2="314.7" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="318.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.3</text>
+<line x1="88.0" y1="257.6" x2="520.0" y2="257.6" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="261.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.4</text>
+<line x1="88.0" y1="200.5" x2="520.0" y2="200.5" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="88.0" y1="143.4" x2="520.0" y2="143.4" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="146.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.6</text>
+<line x1="88.0" y1="132.0" x2="88.0" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="132.3" y1="132.0" x2="132.3" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="132.3" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="187.7" y1="132.0" x2="187.7" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="187.7" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="243.1" y1="132.0" x2="243.1" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="243.1" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">15</text>
+<line x1="298.5" y1="132.0" x2="298.5" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="298.5" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">20</text>
+<line x1="353.8" y1="132.0" x2="353.8" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="353.8" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">25</text>
+<line x1="409.2" y1="132.0" x2="409.2" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="409.2" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">30</text>
+<line x1="464.6" y1="132.0" x2="464.6" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="464.6" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">35</text>
+<line x1="520.0" y1="132.0" x2="520.0" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<text x="520.0" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">40</text>
+<line x1="88.0" y1="132.0" x2="88.0" y2="486.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="304.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Number of labeled elements n</text>
+<text x="44.0" y="309.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44 309.0)">Bits per pair:  log₂(·) / n²</text>
+<polygon points="99.1,200.5 110.2,179.3 121.2,179.6 132.3,185.5 143.4,192.7 154.5,199.9 165.5,206.8 176.6,213.1 187.7,218.8 198.8,224.1 209.8,228.9 220.9,233.3 232.0,237.4 243.1,241.1 254.2,244.6 265.2,247.8 276.3,250.7 287.4,253.5 298.5,256.1 309.5,258.5 320.6,260.8 331.7,262.9 342.8,264.9 353.8,266.8 364.9,268.6 376.0,270.3 387.1,271.9 398.2,273.5 409.2,274.9 420.3,276.3 431.4,277.7 442.5,278.9 453.5,280.1 464.6,281.3 475.7,282.4 486.8,283.5 497.8,284.5 508.9,285.5 520.0,286.5 520.0,343.3 508.9,343.4 497.8,343.3 486.8,343.4 475.7,343.3 464.6,343.4 453.5,343.3 442.5,343.4 431.4,343.3 420.3,343.4 409.2,343.3 398.2,343.4 387.1,343.3 376.0,343.5 364.9,343.3 353.8,343.5 342.8,343.3 331.7,343.5 320.6,343.3 309.5,343.6 298.5,343.3 287.4,343.7 276.3,343.3 265.2,343.8 254.2,343.3 243.1,343.9 232.0,343.3 220.9,344.1 209.8,343.3 198.8,344.4 187.7,343.3 176.6,345.0 165.5,343.3 154.5,346.2 143.4,343.3 132.3,349.0 121.2,343.3 110.2,359.1 99.1,343.3" fill="#34D399" fill-opacity="0.09"/>
+<polyline points="99.1,200.5 110.2,179.3 121.2,179.6 132.3,185.5 143.4,192.7 154.5,199.9 165.5,206.8 176.6,213.1 187.7,218.8 198.8,224.1 209.8,228.9 220.9,233.3 232.0,237.4 243.1,241.1 254.2,244.6 265.2,247.8 276.3,250.7 287.4,253.5 298.5,256.1 309.5,258.5 320.6,260.8 331.7,262.9 342.8,264.9 353.8,266.8 364.9,268.6 376.0,270.3 387.1,271.9 398.2,273.5 409.2,274.9 420.3,276.3 431.4,277.7 442.5,278.9 453.5,280.1 464.6,281.3 475.7,282.4 486.8,283.5 497.8,284.5 508.9,285.5 520.0,286.5" fill="none" stroke="#FBBF24" stroke-width="1.9" stroke-dasharray="5 3"/>
+<polyline points="88.0,486.0 99.1,343.3 110.2,359.1 121.2,343.3 132.3,349.0 143.4,343.3 154.5,346.2 165.5,343.3 176.6,345.0 187.7,343.3 198.8,344.4 209.8,343.3 220.9,344.1 232.0,343.3 243.1,343.9 254.2,343.3 265.2,343.8 276.3,343.3 287.4,343.7 298.5,343.3 309.5,343.6 320.6,343.3 331.7,343.5 342.8,343.3 353.8,343.5 364.9,343.3 376.0,343.5 387.1,343.3 398.2,343.4 409.2,343.3 420.3,343.4 431.4,343.3 442.5,343.4 453.5,343.3 464.6,343.4 475.7,343.3 486.8,343.4 497.8,343.3 508.9,343.4 520.0,343.3" fill="none" stroke="#34D399" stroke-width="2.3"/>
+<polyline points="88.0,486.0 99.1,343.3 110.2,322.0 121.2,322.4 132.3,328.3 143.4,335.5 154.5,342.7 165.5,349.5 176.6,355.8 187.7,361.6 198.8,366.8 209.8,371.7 220.9,376.1 232.0,380.1 243.1,383.9 254.2,387.3 265.2,390.5 276.3,393.5 287.4,396.2 298.5,398.8 309.5,401.2 320.6,403.5 331.7,405.6 342.8,407.7 353.8,409.6 364.9,411.4 376.0,413.1 387.1,414.7 398.2,416.2 409.2,417.7 420.3,419.1 431.4,420.4 442.5,421.7 453.5,422.9 464.6,424.0 475.7,425.2 486.8,426.2 497.8,427.3 508.9,428.3 520.0,429.2" fill="none" stroke="#38BDF8" stroke-width="1.7" stroke-dasharray="3 3"/>
+<circle cx="88.0" cy="486.0" r="4.2" fill="#EEF2F8" stroke="#FBBF24" stroke-width="1.5"/>
+<circle cx="99.1" cy="259.8" r="4.2" fill="#EEF2F8" stroke="#FBBF24" stroke-width="1.5"/>
+<circle cx="110.2" cy="216.5" r="4.2" fill="#EEF2F8" stroke="#FBBF24" stroke-width="1.5"/>
+<circle cx="121.2" cy="208.6" r="4.2" fill="#EEF2F8" stroke="#FBBF24" stroke-width="1.5"/>
+<line x1="124.2" y1="204.6" x2="160.0" y2="163.4" stroke="#EEF2F8" stroke-width="1.0"/>
+<text x="165.5" y="161.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Exact P₁..P₄ = 1, 3, 19, 219</text>
+<text x="342.8" y="229.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Upper: ¼ + log₂(n!)/n² + o(1)</text>
+<text x="387.1" y="323.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Limit 1/4  (kleitman_rothschild_leading_order)</text>
+<text x="320.6" y="380.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Lower: ⌊n/2⌋⌈n/2⌉/n² ≥ (n²−1)/(4n²)</text>
+<text x="364.9" y="437.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Factorial tax log₂(n!)/n² → 0</text>
+<text x="36.0" y="560.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">Little-o form (kleitman_rothschild_isLittleO):  log₂(Pₙ) − n²/4 = o(n²)</text>
+<text x="36.0" y="582.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Fintype bridge: ties Pₙ to Fintype.card (PartialOrder (Fin n)).</text>
+<line x1="544.0" y1="74.0" x2="544.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="568.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399">Lower bound: 2-layer bipartite posets</text>
+<text x="568.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">kleitman_rothschild_card_lower_bound:  2^(⌊n/2⌋⌈n/2⌉) ≤ Pₙ</text>
+<line x1="612.0" y1="183.0" x2="612.0" y2="139.0" stroke="#34D399" stroke-width="1.5"/>
+<line x1="612.0" y1="183.0" x2="672.0" y2="139.0" stroke="#34D399" stroke-width="1.5"/>
+<line x1="612.0" y1="183.0" x2="732.0" y2="139.0" stroke="#34D399" stroke-width="1.5"/>
+<line x1="672.0" y1="183.0" x2="612.0" y2="139.0" stroke="#1F2735" stroke-width="0.9" stroke-dasharray="2 2"/>
+<line x1="672.0" y1="183.0" x2="672.0" y2="139.0" stroke="#34D399" stroke-width="1.5"/>
+<line x1="672.0" y1="183.0" x2="732.0" y2="139.0" stroke="#1F2735" stroke-width="0.9" stroke-dasharray="2 2"/>
+<line x1="732.0" y1="183.0" x2="612.0" y2="139.0" stroke="#34D399" stroke-width="1.5"/>
+<line x1="732.0" y1="183.0" x2="672.0" y2="139.0" stroke="#1F2735" stroke-width="0.9" stroke-dasharray="2 2"/>
+<line x1="732.0" y1="183.0" x2="732.0" y2="139.0" stroke="#34D399" stroke-width="1.5"/>
+<circle cx="612.0" cy="188.0" r="4.5" fill="#38BDF8"/>
+<circle cx="612.0" cy="134.0" r="4.5" fill="#34D399"/>
+<circle cx="672.0" cy="188.0" r="4.5" fill="#38BDF8"/>
+<circle cx="672.0" cy="134.0" r="4.5" fill="#34D399"/>
+<circle cx="732.0" cy="188.0" r="4.5" fill="#38BDF8"/>
+<circle cx="732.0" cy="134.0" r="4.5" fill="#34D399"/>
+<text x="768.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">⌈n/2⌉ top</text>
+<text x="768.0" y="165.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Each pair (u, v)</text>
+<text x="768.0" y="181.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">independently ∈ {0, 1}</text>
+<text x="768.0" y="197.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">⇒ 2^(⌊n/2⌋⌈n/2⌉) posets</text>
+<line x1="568.0" y1="222.0" x2="924.0" y2="222.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="568.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24">Upper bound: linear extension × triangle-free graph</text>
+<text x="568.0" y="266.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#FBBF24">Pₙ  ≤  n!  ·  triangleFreeCount(n)</text>
+<text x="568.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">1. Every poset has a linear extension (≤ n! orderings)</text>
+<text x="568.0" y="312.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">   log₂(n!) ≤ n log₂ n ≤ (ε/2) n² eventually</text>
+<text x="568.0" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">2. Cover (Hasse) graph is triangle-free (no a &lt; b &lt; c + a→c)</text>
+<text x="568.0" y="354.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">   log₂(TFₙ) ≤ (1/4 + ε/2) n²  (Erdős-Kleitman-Rothschild)</text>
+<text x="568.0" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">3. Combining both bounds:</text>
+<text x="568.0" y="400.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">(¼ − ε) n²  ≤  log₂(Pₙ)  ≤  (¼ + ε) n²   (∀ n ≥ N₀)</text>
+<line x1="640.0" y1="468.0" x2="672.0" y2="430.0" stroke="#FBBF24" stroke-width="1.5"/>
+<line x1="672.0" y1="430.0" x2="704.0" y2="468.0" stroke="#FBBF24" stroke-width="1.5"/>
+<line x1="640.0" y1="468.0" x2="704.0" y2="468.0" stroke="#F87171" stroke-width="1.6" stroke-dasharray="3 2"/>
+<circle cx="640.0" cy="468.0" r="4.0" fill="#EEF2F8"/>
+<circle cx="672.0" cy="430.0" r="4.0" fill="#EEF2F8"/>
+<circle cx="704.0" cy="468.0" r="4.0" fill="#EEF2F8"/>
+<text x="722.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Transitive edge forbids K₃</text>
+<text x="722.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">in cover graph (Mantel ≤ n²/4)</text>
+<line x1="568.0" y1="492.0" x2="924.0" y2="492.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="568.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24">Scope boundary (PP-0380 · grade: clauses)</text>
+<text x="568.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Leading-order asymptotics log₂ Pₙ = n²/4 + o(n²) only.</text>
+<text x="568.0" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: refined +3n/2 + O(log n) term, 3-layer poset</text>
+<text x="568.0" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">dominance, unlabeled posets, or polynomial o(n²) rate.</text>
+<text x="568.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Trust: standard axioms only (0 sorry, 0 custom axioms)</text>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a243c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a243a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a243p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Toy model: fuel-bounded interpreter (not a transformer) reaches two-part MDL optimum</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Stand-in (Rₜ + 2)-layer encoder (canonicalEncoder)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#F87171">Toy model: NOT a transformer — no attention or MLP weights</text>
+<text x="36.0" y="128.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">PromptTape Rₛ : Fin Rₛ → {−, 0, +}  (invariant to suffix)</text>
+<rect x="40.0" y="138.0" width="42.0" height="26.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="61.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="middle">−</text>
+<rect x="88.0" y="138.0" width="42.0" height="26.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="109.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="middle">−</text>
+<rect x="136.0" y="138.0" width="42.0" height="26.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.2" rx="2.0"/>
+<text x="157.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#FBBF24" text-anchor="middle">+</text>
+<rect x="184.0" y="138.0" width="42.0" height="26.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="205.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="middle">+</text>
+<rect x="232.0" y="138.0" width="42.0" height="26.0" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="253.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="middle">−</text>
+<rect x="280.0" y="138.0" width="42.0" height="26.0" fill="#8B97AC" fill-opacity="0.05" stroke="#8B97AC" stroke-width="0.9" rx="2.0"/>
+<text x="301.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="328.0" y="138.0" width="42.0" height="26.0" fill="#8B97AC" fill-opacity="0.05" stroke="#8B97AC" stroke-width="0.9" rx="2.0"/>
+<text x="349.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#8B97AC" text-anchor="middle">+</text>
+<rect x="376.0" y="138.0" width="42.0" height="26.0" fill="#8B97AC" fill-opacity="0.05" stroke="#8B97AC" stroke-width="0.9" rx="2.0"/>
+<text x="397.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#8B97AC" text-anchor="middle">−</text>
+<rect x="424.0" y="138.0" width="42.0" height="26.0" fill="#8B97AC" fill-opacity="0.05" stroke="#8B97AC" stroke-width="0.9" rx="2.0"/>
+<text x="445.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<path d="M 40 170 V175 H274 V170" fill="none" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="157.0" y="188.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">active prefixEncode z (len 2|z|+1)</text>
+<path d="M 280 170 V175 H466 V170" fill="none" stroke="#8B97AC" stroke-width="1.0"/>
+<text x="373.0" y="188.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">free suffix (ignored)</text>
+<line x1="252.0" y1="196.0" x2="252.0" y2="214.0" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#a243c)"/>
+<rect x="46.0" y="218.0" width="412.0" height="48.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.3" rx="4.0"/>
+<text x="60.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">Layer 0 · loadLayer</text>
+<text x="444.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="end">fuelUsed := 0</text>
+<text x="60.0" y="255.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">decodeSelfDelimitingTape → programIndex := bitsToNat z</text>
+<line x1="252.0" y1="266.0" x2="252.0" y2="290.0" stroke="#FBBF24" stroke-width="1.5" marker-end="url(#a243a)"/>
+<rect x="46.0" y="294.0" width="412.0" height="78.0" fill="#FBBF24" fill-opacity="0.1" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="5 3" rx="4.0"/>
+<text x="60.0" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Layers 1 .. Rₜ · sharedLoopLayer (iterated Rₜ times)</text>
+<text x="60.0" y="333.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">Runs Code.evaln (fuelUsed + 1) (ofNat e) (encode x)</text>
+<text x="60.0" y="351.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#F87171">Caveat: reruns the whole program from scratch each 'layer'!</text>
+<path d="M 458 318 H476 V348 H460" fill="none" stroke="#FBBF24" stroke-width="1.4" marker-end="url(#a243a)"/>
+<line x1="252.0" y1="372.0" x2="252.0" y2="396.0" stroke="#34D399" stroke-width="1.5" marker-end="url(#a243p)"/>
+<rect x="46.0" y="400.0" width="412.0" height="54.0" fill="#34D399" fill-opacity="0.1" stroke="#34D399" stroke-width="1.3" rx="4.0"/>
+<text x="60.0" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Layer Rₜ + 1 · readoutLayer  (total numLayers = Rₜ + 2)</text>
+<text x="60.0" y="439.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">if halted then avgHardmax [1, 0] [logitSlots y, 0] else none</text>
+<line x1="36.0" y1="474.0" x2="476.0" y2="474.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Proved stand-in results (finite input set S):</text>
+<text x="36.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Thm 1: ∀ Rₜ ≥ Rₜ₀, Rₛ ≥ Rₛ₀, ∃ e_opt achieving</text>
+<text x="36.0" y="533.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">  prefixCodeLength z + datasetNLL g D = C_twoPart_T</text>
+<text x="36.0" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">• Thm 2: exact product-Rademacher ELBO = 2|z|+1 + NLL</text>
+<text x="36.0" y="571.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">  (discrete_theorem2_variational_free_bit_mdl).</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Grade: toy_model · standard axioms (+ CIC₀ TM2→Ternary).</text>
+<line x1="496.0" y1="74.0" x2="496.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Table 2 ablation &amp; Elias-gamma upgrade (exact curves)</text>
+<text x="520.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Fixed |z| = 8, c_T = 0 · prompt bits vs. tape capacity Rₛ (log₂ scale)</text>
+<line x1="576.0" y1="444.0" x2="912.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="444.0" x2="576.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="447.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="576.0" y1="366.5" x2="912.0" y2="366.5" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="366.5" x2="576.0" y2="366.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="370.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">6</text>
+<line x1="576.0" y1="289.0" x2="912.0" y2="289.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="289.0" x2="576.0" y2="289.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="292.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">12</text>
+<line x1="576.0" y1="211.5" x2="912.0" y2="211.5" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="211.5" x2="576.0" y2="211.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="215.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">18</text>
+<line x1="576.0" y1="134.0" x2="912.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="134.0" x2="576.0" y2="134.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="137.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">24</text>
+<line x1="576.0" y1="444.0" x2="576.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="576.0" y1="444.0" x2="576.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="576.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="688.0" y1="444.0" x2="688.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="688.0" y1="444.0" x2="688.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="688.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">64</text>
+<line x1="800.0" y1="444.0" x2="800.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="800.0" y1="444.0" x2="800.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="800.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">512</text>
+<line x1="912.0" y1="444.0" x2="912.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="912.0" y1="444.0" x2="912.0" y2="449.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="912.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4096</text>
+<line x1="576.0" y1="444.0" x2="912.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="576.0" y1="444.0" x2="576.0" y2="134.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="744.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Prompt tape capacity Rₛ (log₂ scale)</text>
+<text x="534.0" y="289.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 534 289)">Prompt description bits</text>
+<line x1="576.0" y1="340.7" x2="912.0" y2="340.7" stroke="#34D399" stroke-width="2.2"/>
+<text x="908.0" y="332.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Row 1 Free-bit: |z| = 8</text>
+<line x1="576.0" y1="250.2" x2="912.0" y2="250.2" stroke="#38BDF8" stroke-width="2.2"/>
+<text x="908.0" y="242.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Elias-γ header: 15 bits (flat!)</text>
+<polyline points="576.0,299.7 581.7,298.0 587.4,296.2 593.1,294.4 598.8,292.6 604.5,290.7 610.2,288.9 615.9,287.0 621.6,285.2 627.3,283.3 632.9,281.4 638.6,279.5 644.3,277.6 650.0,275.7 655.7,273.8 661.4,271.9 667.1,270.0 672.8,268.0 678.5,266.1 684.2,264.2 689.9,262.2 695.6,260.3 701.3,258.3 707.0,256.4 712.7,254.4 718.4,252.5 724.1,250.5 729.8,248.6 735.5,246.6 741.2,244.7 746.8,242.7 752.5,240.7 758.2,238.8 763.9,236.8 769.6,234.9 775.3,232.9 781.0,230.9 786.7,229.0 792.4,227.0 798.1,225.0 803.8,223.1 809.5,221.1 815.2,219.1 820.9,217.2 826.6,215.2 832.3,213.2 838.0,211.3 843.7,209.3 849.4,207.3 855.1,205.4 860.7,203.4 866.4,201.4 872.1,199.4 877.8,197.5 883.5,195.5 889.2,193.5 894.9,191.6 900.6,189.6 906.3,187.6 912.0,185.7" fill="none" stroke="#FBBF24" stroke-width="2.3"/>
+<text x="837.3" y="158.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Row 2 Uniform: |z|+log₂(Rₛ+1)</text>
+<line x1="738.0" y1="444.0" x2="738.0" y2="250.2" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="3 2"/>
+<circle cx="738.0" cy="250.2" r="4.6" fill="#38BDF8"/>
+<text x="744.0" y="294.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Rₛ ≥ 2(|z|+1)² = 162:</text>
+<text x="744.0" y="312.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Elias-γ beats Row 2!</text>
+<line x1="520.0" y1="502.0" x2="924.0" y2="502.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Other Table 2 ablation rows (table2_ablation_hierarchy):</text>
+<text x="520.0" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">• Row 3 (MLP storage): depth Rₜ + Rₛ + 2 > Rₜ + 2</text>
+<text x="520.0" y="562.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">• Row 4 (unshared): (Rₜ + 2)·W_layer → ∞ with Rₜ</text>
+<text x="520.0" y="584.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• Elias-γ Kraft sum: ∑' w, 2⁻(|w|+γ(|w|)) ≤ 1 proved.</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a58p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a58r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">A strictly classical mediator preserves separability; a quantum one entangles</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Classical mediator: local steps preserve separability</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Assumes σ separable, ρ₀ = σ ⊗ τ, no direct A–B coupling, IsClassicalMediator before each step</text>
+<line x1="76.0" y1="148.0" x2="444.0" y2="148.0" stroke="#34D399" stroke-width="1.8"/>
+<line x1="76.0" y1="203.8" x2="444.0" y2="203.8" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="76.0" y1="208.2" x2="444.0" y2="208.2" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="76.0" y1="264.0" x2="444.0" y2="264.0" stroke="#34D399" stroke-width="1.8"/>
+<text x="68.0" y="152.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#34D399" text-anchor="end">A</text>
+<text x="68.0" y="210.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#FBBF24" text-anchor="end">G</text>
+<text x="68.0" y="268.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#34D399" text-anchor="end">B</text>
+<rect x="120.0" y="136.0" width="54.0" height="82.0" fill="#111724" stroke="#34D399" stroke-width="1.5"/>
+<text x="147.0" y="181.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399" text-anchor="middle">T₁(A,G)</text>
+<line x1="210.0" y1="192.0" x2="210.0" y2="220.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="210.0" y="184.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#FBBF24" text-anchor="middle">ρ_{k≠l}=0</text>
+<rect x="244.0" y="194.0" width="54.0" height="82.0" fill="#111724" stroke="#34D399" stroke-width="1.5"/>
+<text x="271.0" y="239.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399" text-anchor="middle">T₂(B,G)</text>
+<line x1="324.0" y1="192.0" x2="324.0" y2="220.0" stroke="#FBBF24" stroke-width="1.6"/>
+<rect x="348.0" y="136.0" width="54.0" height="82.0" fill="#111724" stroke="#34D399" stroke-width="1.5"/>
+<text x="375.0" y="181.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399" text-anchor="middle">T₃(A,G)</text>
+<text x="450.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Sep</text>
+<text x="450.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Tr_G</text>
+<text x="450.0" y="268.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">(A,B)</text>
+<text x="258.0" y="304.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="middle">Result: (run steps (σ ⊗ τ)).traceRight.IsSeparable  ✓</text>
+<line x1="486.0" y1="74.0" x2="486.0" y2="324.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Quantum mediator witness (quantum_mediator_entangles)</text>
+<text x="512.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Same local-step shape, coherent mediator G ⇒ exact Bell state Ket.MES (Fin 2)</text>
+<line x1="568.0" y1="148.0" x2="864.0" y2="148.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="568.0" y1="206.0" x2="864.0" y2="206.0" stroke="#38BDF8" stroke-width="2.0"/>
+<line x1="568.0" y1="264.0" x2="864.0" y2="264.0" stroke="#F87171" stroke-width="1.8"/>
+<text x="560.0" y="152.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8" text-anchor="end">A |+⟩</text>
+<text x="560.0" y="210.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8" text-anchor="end">G |0⟩</text>
+<text x="560.0" y="268.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8" text-anchor="end">B |0⟩</text>
+<line x1="648.0" y1="148.0" x2="648.0" y2="216.0" stroke="#38BDF8" stroke-width="1.8"/>
+<circle cx="648.0" cy="148.0" r="5.0" fill="#38BDF8"/>
+<circle cx="648.0" cy="206.0" r="10.0" fill="#000000" stroke="#38BDF8" stroke-width="1.8"/>
+<line x1="641.0" y1="206.0" x2="655.0" y2="206.0" stroke="#38BDF8" stroke-width="1.5"/>
+<line x1="648.0" y1="199.0" x2="648.0" y2="213.0" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="648.0" y="132.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" text-anchor="middle">copyPerm (CNOT)</text>
+<text x="726.0" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">G coherent!</text>
+<text x="726.0" y="224.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(|00⟩+|11⟩)/√2</text>
+<line x1="796.0" y1="206.0" x2="796.0" y2="264.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="790.0" y1="200.0" x2="802.0" y2="212.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="790.0" y1="212.0" x2="802.0" y2="200.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="790.0" y1="258.0" x2="802.0" y2="270.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="790.0" y1="270.0" x2="802.0" y2="258.0" stroke="#F87171" stroke-width="1.8"/>
+<text x="796.0" y="286.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171" text-anchor="middle">swapPerm (SWAP)</text>
+<text x="872.0" y="152.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171">Bell |Φ⁺⟩</text>
+<text x="872.0" y="210.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#8B97AC">|0⟩</text>
+<text x="872.0" y="268.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">on (A,B)</text>
+<text x="716.0" y="304.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171" text-anchor="middle">Result: ¬IsSeparable  (quantum_steps_not_classical)  ✗</text>
+<line x1="36.0" y1="336.0" x2="924.0" y2="336.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Proof invariant: block-diagonal matrix in productCone(a, b)</text>
+<text x="36.0" y="379.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">IsClassicalMediator zeroes all k ≠ l blocks, so Kraus steps preserve each block ∈ productCone</text>
+<rect x="60.0" y="400.0" width="53.0" height="53.0" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.4"/>
+<text x="86.5" y="424.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">B₀</text>
+<text x="86.5" y="440.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">∈ Cone</text>
+<rect x="116.0" y="400.0" width="53.0" height="53.0" fill="#0C1018" stroke="#131924" stroke-width="0.9"/>
+<text x="142.5" y="432.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="172.0" y="400.0" width="53.0" height="53.0" fill="#0C1018" stroke="#131924" stroke-width="0.9"/>
+<text x="198.5" y="432.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="60.0" y="456.0" width="53.0" height="53.0" fill="#0C1018" stroke="#131924" stroke-width="0.9"/>
+<text x="86.5" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="116.0" y="456.0" width="53.0" height="53.0" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.4"/>
+<text x="142.5" y="480.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">B₁</text>
+<text x="142.5" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">∈ Cone</text>
+<rect x="172.0" y="456.0" width="53.0" height="53.0" fill="#0C1018" stroke="#131924" stroke-width="0.9"/>
+<text x="198.5" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="60.0" y="512.0" width="53.0" height="53.0" fill="#0C1018" stroke="#131924" stroke-width="0.9"/>
+<text x="86.5" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="116.0" y="512.0" width="53.0" height="53.0" fill="#0C1018" stroke="#131924" stroke-width="0.9"/>
+<text x="142.5" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="172.0" y="512.0" width="53.0" height="53.0" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.4"/>
+<text x="198.5" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">B₂</text>
+<text x="198.5" y="552.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">∈ Cone</text>
+<text x="144.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">ρ on (A×B)×G: off-diag = 0</text>
+<text x="254.0" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">1. Block update (block_first):</text>
+<text x="254.0" y="440.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#EEF2F8">B'_k = ∑_{μ,l} (K_{kl}⊗I) B_l (K_{kl}⊗I)†</text>
+<text x="254.0" y="468.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">2. Cone closure (conj_first/second_mem):</text>
+<text x="254.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8">B_l ∈ productCone ⇒ B'_k ∈ productCone</text>
+<text x="254.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">3. Trace out G + compactness (Carathéodory):</text>
+<text x="254.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#FBBF24">Tr_G(ρ) = ∑_k B_k ∈ convexHull(product)</text>
+<text x="254.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">isClosed_separable ⇒ closure stays separable!</text>
+<line x1="510.0" y1="352.0" x2="510.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="534.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact equivalence &amp; physical scope caveats</text>
+<text x="534.0" y="390.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">locallyClassicallyMediated_iff_isSeparable:</text>
+<text x="534.0" y="412.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#EEF2F8">LocallyClassicallyMediated ρ  ⇔  ρ.IsSeparable</text>
+<text x="534.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Also closed under limits (isSeparable_of_mem_closure_...).</text>
+<line x1="534.0" y1="456.0" x2="924.0" y2="456.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="534.0" y="478.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Clauses scope (not verified):</text>
+<text x="534.0" y="498.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Finite dimensions a, b, g &amp; discrete step-by-step CPTP list.</text>
+<text x="534.0" y="514.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Assumes zero direct A–B coupling &amp; strictly classical G</text>
+<text x="534.0" y="531.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  before every step (no residual coherence).</text>
+<text x="534.0" y="547.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Continuous-time master equations, infinite dim, and nearly</text>
+<text x="534.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  classical mediators are NOT covered.</text>
+<text x="534.0" y="580.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">• Whether gravity fits this mediator model (BMV) is disputed.</text>
+<text x="36.0" y="604.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0394 · isSeparable_of_classical_mediator_same_universe · Clauses · Standard axioms only</text>
+</svg>

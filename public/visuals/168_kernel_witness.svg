@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Exact integer dual-witness replay certifies ℝⁿ ℓ₂-ball SDP-CROWN bounds to 1-LSB precision</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr168c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr168p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr168r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Zero-division rational dual-witness replay bridge (∀ dim n)</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0155 (whole): checkRatBallWitness_sound lifts Init-only integer check to ℝⁿ</text>
+<rect x="40.0" y="122.0" width="444.0" height="62.0" fill="#111724" stroke="#8B97AC" stroke-width="1.1" stroke-dasharray="4 3" rx="3.0"/>
+<text x="54.0" y="141.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB">1. Untrusted solver emits RatBallWitness n (integers only)</text>
+<text x="54.0" y="159.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">scale S > 0 · c, x̂, g : Fin n → ℤ · rhoSqNum · λ = λN/λD · m = mN/mD</text>
+<text x="54.0" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Zero floating-point numbers · zero kernel authority until replayed</text>
+<line x1="262.0" y1="184.0" x2="262.0" y2="212.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr168c)"/>
+<rect x="40.0" y="216.0" width="444.0" height="118.0" fill="#111724" stroke="#38BDF8" stroke-width="1.5" rx="3.0"/>
+<text x="54.0" y="236.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">2. Init-only checker checkRatBallWitness (RatKernel.lean)</text>
+<text x="54.0" y="256.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="500" fill="#C5CEDB">Guard: S > 0 ∧ λN > 0 ∧ λD > 0 ∧ mD > 0</text>
+<text x="54.0" y="276.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">intPhi(i) = min(min(λD(cᵢ−gᵢ)−λN·x̂ᵢ,  λD·gᵢ+λN·x̂ᵢ),  0)</text>
+<text x="54.0" y="298.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Cross-multiplied integer test (0 divisions, exact decide):</text>
+<text x="54.0" y="318.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">mD·(λN²·(ρ²_num − ∑ x̂ᵢ²) + ∑ Φᵢ²)  ≤  −2·mN·λN·λD·S²</text>
+<line x1="262.0" y1="334.0" x2="262.0" y2="366.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr168p)"/>
+<rect x="40.0" y="370.0" width="444.0" height="128.0" fill="#34D399" fill-opacity="0.06" stroke="#34D399" stroke-width="1.6" rx="3.0"/>
+<text x="54.0" y="392.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">3. checkRatBallWitness_sound (KernelWitness.lean, PP-0155)</text>
+<text x="54.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#EEF2F8">If checkRatBallWitness w = true, then ∀ ρ ∈ ℝ, ∀ x : Fin n → ℝ:</text>
+<text x="54.0" y="434.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB">ρ² = ρ²_num / S²   ∧   ∑ (xᵢ − x̂ᵢ/S)² ≤ ρ²</text>
+<text x="54.0" y="456.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#34D399">⇒   ∑ (gᵢ/S)·xᵢ + mN/mD  ≤  ∑ (cᵢ/S)·ReLU(xᵢ)</text>
+<text x="54.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proves mN/mD ≤ sdpH(c/S, x̂/S, g/S, ρ, λN/λD) then invokes sdpCrown_ball_lb.</text>
+<line x1="36.0" y1="526.0" x2="488.0" y2="526.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Key algebraic bridge lemmas in KernelWitness.lean:</text>
+<text x="36.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• sumFin_eq_finset_sum: links recursive Init sumFin to Mathlib ∑ i : Fin n</text>
+<text x="36.0" y="585.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• sdpPhi cR xhR gR lamR i = (intPhi w i : ℝ) / (λD · S) exact scaling</text>
+<text x="36.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• Standard axioms only · 0 sorry · holds for arbitrary dimension n : ℕ.</text>
+<line x1="510.0" y1="74.0" x2="510.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="534.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact 4-neuron witness &amp; 1-LSB tamper rejection</text>
+<text x="534.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">witness4NeuronSdp (S = 2048, c = −1, g = −½, x̂ = 0, ρ = 1, λ = 1)</text>
+<rect x="548.0" y="124.0" width="273.0" height="90.0" fill="#34D399" fill-opacity="0.07"/>
+<rect x="821.0" y="124.0" width="91.0" height="90.0" fill="#F87171" fill-opacity="0.1"/>
+<line x1="821.0" y1="120.0" x2="821.0" y2="214.0" stroke="#34D399" stroke-width="2.0"/>
+<line x1="548.0" y1="214.0" x2="912.0" y2="214.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="593.5" y1="209.0" x2="593.5" y2="219.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="593.5" y="234.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-2.0</text>
+<line x1="707.2" y1="209.0" x2="707.2" y2="219.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="707.2" y="234.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-1.5</text>
+<line x1="821.0" y1="209.0" x2="821.0" y2="219.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="821.0" y="234.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-1.0</text>
+<circle cx="593.5" cy="214.0" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.4"/>
+<text x="593.5" y="196.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">Box/chord</text>
+<text x="593.5" y="182.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">−4/2 = −2.0</text>
+<circle cx="821.0" cy="214.0" r="5.6" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="813.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end">SDP witness: −1.0 ✓</text>
+<circle cx="832.4" cy="214.0" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.4"/>
+<line x1="832.4" y1="208.0" x2="868.8" y2="168.0" stroke="#F87171" stroke-width="1.2"/>
+<text x="868.8" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">1-LSB tamper ✗</text>
+<text x="868.8" y="160.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171" text-anchor="middle">−2047/2048</text>
+<line x1="604.9" y1="172.0" x2="809.6" y2="172.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr168p)"/>
+<text x="707.2" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">beats −2 by +1.0 (4-neuron witness)</text>
+<line x1="534.0" y1="276.0" x2="924.0" y2="276.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="534.0" y="300.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact integer LHS ≤ RHS verification (decide)</text>
+<line x1="534.0" y1="318.0" x2="534.0" y2="424.0" stroke="#34D399" stroke-width="3.0"/>
+<text x="546.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Valid: witness4NeuronSdp  (margin = −1 / 1)</text>
+<text x="546.0" y="350.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB">xhatSq = 0   ·   intPhi = (−1024) × 4   ·   phiSq = 4,194,304</text>
+<text x="546.0" y="370.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">LHS = 1 · (1² · 4,194,304 + 4,194,304)  =  8,388,608</text>
+<text x="546.0" y="388.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">RHS = −2 · (−1) · 1 · 1 · 2048²         =  8,388,608</text>
+<text x="546.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">LHS ≤ RHS holds with EXACT equality (0 slack) ⇒ true ✓</text>
+<line x1="534.0" y1="444.0" x2="534.0" y2="554.0" stroke="#F87171" stroke-width="3.0"/>
+<text x="546.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Tampered: witness4Neuron1LsbTamper  (−2047 / 2048)</text>
+<text x="546.0" y="476.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Shifts margin upward by +1/2048 (+1 LSB = +0.000488):</text>
+<text x="546.0" y="496.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">LHS = 2048 · 8,388,608  =  17,179,869,184</text>
+<text x="546.0" y="514.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">RHS = 2 · 2047 · 2048²  =  17,171,480,576</text>
+<text x="546.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">LHS − RHS = +8,388,608 > 0 ⇒ REJECTED (false) ✗</text>
+<line x1="534.0" y1="574.0" x2="924.0" y2="574.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="534.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">Decls: checkRatBallWitness_sound · sdpCrown_4neuron_beats_chord_and_alpha</text>
+</svg>

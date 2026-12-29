@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Uniform σ-strip 1D slices on T⁴ yield a holomorphic extension on |Im zᵢ| &lt; σ/8</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a12c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a12r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="a12m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#8B97AC"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Cauchy strip shift vs. 4D joint holomorphicity tube</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">1D slice strip |Im z| ≤ σ (σ = 1) vs. guaranteed joint tube |Im zᵢ| &lt; σ/8</text>
+<rect x="86.0" y="168.0" width="364.0" height="272.0" fill="#38BDF8" fill-opacity="0.06"/>
+<rect x="86.0" y="287.0" width="364.0" height="34.0" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.1"/>
+<line x1="86.0" y1="168.0" x2="450.0" y2="168.0" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="4 3" stroke-opacity="0.8"/>
+<text x="78.0" y="171.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+σ</text>
+<line x1="86.0" y1="236.0" x2="450.0" y2="236.0" stroke="#131924" stroke-width="1.0"/>
+<text x="78.0" y="239.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+σ/2</text>
+<line x1="86.0" y1="304.0" x2="450.0" y2="304.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="307.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0 (ℝ)</text>
+<line x1="86.0" y1="406.0" x2="450.0" y2="406.0" stroke="#131924" stroke-width="1.0"/>
+<text x="78.0" y="409.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">−3σ/4</text>
+<line x1="86.0" y1="440.0" x2="450.0" y2="440.0" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="4 3" stroke-opacity="0.8"/>
+<text x="78.0" y="443.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">−σ</text>
+<line x1="126.4" y1="134.0" x2="126.4" y2="474.0" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="126.4" y="489.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Re z = 0</text>
+<line x1="396.1" y1="134.0" x2="396.1" y2="474.0" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="396.1" y="489.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Re z = 1</text>
+<rect x="126.4" y="168.0" width="269.6" height="136.0" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
+<line x1="126.4" y1="283.6" x2="126.4" y2="188.4" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#a12c)"/>
+<line x1="396.1" y1="188.4" x2="396.1" y2="283.6" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#a12c)"/>
+<text x="261.3" y="208.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Periodic sides cancel:</text>
+<text x="261.3" y="230.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">F(1 + it) = F(it)  ⇒  ∫₀¹ shifts to ±iσ</text>
+<text x="261.3" y="300.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">smallStrip σ : |Im zᵢ| &lt; σ/8  (holomorphic, ‖ext‖ ≤ C)</text>
+<circle cx="261.3" cy="406.0" r="5.5" fill="#F87171"/>
+<text x="261.3" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">full_product_strip_control (zᵢ = −3i/4, σ = 1)</text>
+<text x="261.3" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">mFourier(1,1,1,1): |Im zᵢ| &lt; 1 yet ‖ext‖ = exp(6π) > exp(2π) = C</text>
+<line x1="36.0" y1="514.0" x2="466.0" y2="514.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Tensor-power sharpening (norm_extension_le):</text>
+<text x="36.0" y="555.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Apply geometric bound to gᴺ (slices bounded by Cᴺ):</text>
+<text x="36.0" y="574.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">‖ext(g, z)‖ᴺ = ‖ext(gᴺ, z)‖ ≤ K(σ) · Cᴺ  (∀ N)</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Letting N → ∞ eliminates K(σ) = ((1+exp(−πσ/4))/(1−exp(−πσ/4)))⁴ ⇒ ‖ext‖ ≤ C.</text>
+<text x="36.0" y="611.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Note: σ/8 optimality not verified; real equality is separate theorem extension_real.</text>
+<line x1="488.0" y1="74.0" x2="488.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="510.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Fourier decay vs. imaginary-tube growth</text>
+<text x="510.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Log₁₀ envelope vs. ℓ¹ frequency ‖n‖₁ = ∑|nᵢ| for σ = 1, C = 1</text>
+<line x1="562.0" y1="134.0" x2="562.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<text x="562.0" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="649.5" y1="134.0" x2="649.5" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<text x="649.5" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="737.0" y1="134.0" x2="737.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<text x="737.0" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="824.5" y1="134.0" x2="824.5" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<text x="824.5" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="912.0" y1="134.0" x2="912.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<text x="912.0" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="562.0" y1="366.0" x2="912.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<text x="555.0" y="369.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁸</text>
+<line x1="562.0" y1="327.3" x2="912.0" y2="327.3" stroke="#131924" stroke-width="1.0"/>
+<text x="555.0" y="330.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁶</text>
+<line x1="562.0" y1="288.7" x2="912.0" y2="288.7" stroke="#131924" stroke-width="1.0"/>
+<text x="555.0" y="292.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁴</text>
+<line x1="562.0" y1="250.0" x2="912.0" y2="250.0" stroke="#131924" stroke-width="1.0"/>
+<text x="555.0" y="253.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻²</text>
+<line x1="562.0" y1="211.3" x2="912.0" y2="211.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="555.0" y="214.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁰</text>
+<line x1="562.0" y1="172.7" x2="912.0" y2="172.7" stroke="#131924" stroke-width="1.0"/>
+<text x="555.0" y="176.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10²</text>
+<line x1="562.0" y1="134.0" x2="912.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<text x="555.0" y="137.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁴</text>
+<line x1="562.0" y1="366.0" x2="912.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="562.0" y1="134.0" x2="562.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="737.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Frequency ℓ¹ norm  ‖n‖₁ = |n₀| + |n₁| + |n₂| + |n₃|</text>
+<polyline points="562.0,211.3 572.9,209.7 583.9,208.0 594.8,206.4 605.8,204.7 616.7,203.1 627.6,201.4 638.6,199.8 649.5,198.1 660.4,196.5 671.4,194.8 682.3,193.2 693.2,191.5 704.2,189.9 715.1,188.3 726.1,186.6 737.0,185.0 747.9,183.3 758.9,181.7 769.8,180.0 780.8,178.4 791.7,176.7 802.6,175.1 813.6,173.4 824.5,171.8 835.4,170.1 846.4,168.5 857.3,166.8 868.2,165.2 879.2,163.5 890.1,161.9 901.1,160.2 912.0,158.6" fill="none" stroke="#F87171" stroke-width="1.9" stroke-dasharray="5 3"/>
+<polyline points="562.0,211.3 572.9,214.6 583.9,217.9 594.8,221.2 605.8,224.5 616.7,227.8 627.6,231.1 638.6,234.4 649.5,237.7 660.4,241.0 671.4,244.3 682.3,247.6 693.2,250.9 704.2,254.2 715.1,257.5 726.1,260.8 737.0,264.1 747.9,267.4 758.9,270.7 769.8,274.0 780.8,277.3 791.7,280.6 802.6,283.9 813.6,287.2 824.5,290.5 835.4,293.8 846.4,297.1 857.3,300.4 868.2,303.7 879.2,307.0 890.1,310.3 901.1,313.5 912.0,316.8" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+<polyline points="562.0,211.3 572.9,213.0 583.9,214.6 594.8,216.3 605.8,217.9 616.7,219.6 627.6,221.2 638.6,222.9 649.5,224.5 660.4,226.2 671.4,227.8 682.3,229.5 693.2,231.1 704.2,232.8 715.1,234.4 726.1,236.1 737.0,237.7 747.9,239.4 758.9,241.0 769.8,242.7 780.8,244.3 791.7,246.0 802.6,247.6 813.6,249.3 824.5,250.9 835.4,252.5 846.4,254.2 857.3,255.8 868.2,257.5 879.2,259.1 890.1,260.8 901.1,262.4 912.0,264.1" fill="none" stroke="#34D399" stroke-width="2.2"/>
+<polygon points="562.0,211.3 562.0,211.3 572.9,213.0 583.9,214.6 594.8,216.3 605.8,217.9 616.7,219.6 627.6,221.2 638.6,222.9 649.5,224.5 660.4,226.2 671.4,227.8 682.3,229.5 693.2,231.1 704.2,232.8 715.1,234.4 726.1,236.1 737.0,237.7 747.9,239.4 758.9,241.0 769.8,242.7 780.8,244.3 791.7,246.0 802.6,247.6 813.6,249.3 824.5,250.9 835.4,252.5 846.4,254.2 857.3,255.8 868.2,257.5 879.2,259.1 890.1,260.8 901.1,262.4 912.0,264.1 912.0,211.3" fill="#34D399" fill-opacity="0.07"/>
+<text x="907.6" y="148.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">‖wave n z‖ ≤ exp(πσ/4 · ‖n‖₁)</text>
+<text x="907.6" y="241.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Net term ≤ C·exp(−πσ/4 · ‖n‖₁)</text>
+<text x="907.6" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">‖cₙ(g)‖ ≤ C·exp(−πσ/2 · ‖n‖₁)</text>
+<line x1="510.0" y1="412.0" x2="924.0" y2="412.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="510.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact 4-step decay budget (σ > 0, C ≥ 0)</text>
+<text x="510.0" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#38BDF8">1D slice bound</text>
+<text x="924.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="end">Fubini + Cauchy</text>
+<text x="510.0" y="473.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">‖cₙ(g)‖ ≤ C · exp(−2πσ |nᵢ|)</text>
+<text x="510.0" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#38BDF8">Max-coord (d=4)</text>
+<text x="924.0" y="496.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="end">norm_mFourierCoeff</text>
+<text x="510.0" y="511.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">‖n‖₁ ≤ 4 maxᵢ |nᵢ|  ⇒  rate 2πσ/4 = πσ/2</text>
+<text x="510.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#34D399">Tube |Im zᵢ|&lt;σ/8</text>
+<text x="924.0" y="534.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="end">summable_terms</text>
+<text x="510.0" y="549.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">wave factor exp(+πσ/4 · ‖n‖₁)  ⇒  net πσ/4</text>
+<text x="510.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#34D399">Derivative series</text>
+<text x="924.0" y="572.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC" text-anchor="end">hasFDerivAt_extension</text>
+<text x="510.0" y="587.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">‖n‖₁ · w(πσ/4) ≤ (8/πσ) · w(πσ/8)</text>
+</svg>

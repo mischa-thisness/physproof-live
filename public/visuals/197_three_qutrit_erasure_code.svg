@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a197v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a197p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a197r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Three-qutrit GF(3) code recovers any erased share while one share reveals nothing</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Isometric encoder from bulk qutrit + reference R</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">encoder†·encoder = I₃ · parity constraint x₂ − x₁ − x₀ = 0 (mod 3)</text>
+<circle cx="248.0" cy="214.0" r="86.0" fill="#C084FC" fill-opacity="0.05" stroke="#1F2735" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="100.0" y1="214.0" x2="230.0" y2="214.0" stroke="#34D399" stroke-width="2.2" stroke-dasharray="5 3"/>
+<circle cx="82.0" cy="214.0" r="18.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.8"/>
+<text x="82.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399" text-anchor="middle">R</text>
+<text x="82.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">Reference</text>
+<text x="162.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Bell pair |Φ⁺₃⟩</text>
+<line x1="248.0" y1="214.0" x2="248.0" y2="128.0" stroke="#F87171" stroke-width="2.0" stroke-dasharray="4 3"/>
+<line x1="248.0" y1="214.0" x2="173.5" y2="257.0" stroke="#C084FC" stroke-width="2.0"/>
+<line x1="248.0" y1="214.0" x2="322.5" y2="257.0" stroke="#C084FC" stroke-width="2.0"/>
+<circle cx="248.0" cy="214.0" r="18.0" fill="#C084FC" fill-opacity="0.22" stroke="#C084FC" stroke-width="2.0"/>
+<text x="248.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">a</text>
+<text x="248.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Bulk qutrit</text>
+<circle cx="248.0" cy="128.0" r="10.0" fill="#000000" stroke="#F87171" stroke-width="1.8" stroke-dasharray="2 2"/>
+<line x1="243.0" y1="123.0" x2="253.0" y2="133.0" stroke="#F87171" stroke-width="1.8"/>
+<line x1="253.0" y1="123.0" x2="243.0" y2="133.0" stroke="#F87171" stroke-width="1.8"/>
+<text x="248.0" y="112.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Share 0: s (erased)</text>
+<circle cx="173.5" cy="257.0" r="10.0" fill="#C084FC" stroke="#000000" stroke-width="1.5"/>
+<text x="119.5" y="277.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Share 1: a+s</text>
+<circle cx="322.5" cy="257.0" r="10.0" fill="#C084FC" stroke="#000000" stroke-width="1.5"/>
+<text x="376.5" y="277.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Share 2: a+2s</text>
+<path d="M 183.5 267.0 Q 248.0 322.0 312.5 267.0" fill="none" stroke="#34D399" stroke-width="1.7"/>
+<text x="248.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">Any 2 shares decode ρ ⊗ (I₃/3)  (recoverReference_erasure)</text>
+<line x1="456.0" y1="74.0" x2="456.0" y2="344.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="478.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact GF(3) codewords encodeTriple (a, s) = (s, a+s, a+2s)</text>
+<text x="478.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Logical a = x₁ − x₀ (mod 3) · verified in both Mathlib and Pure CIC₀ (ThreeQutritCodeCert)</text>
+<text x="594.0" y="120.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">ancilla s = 0</text>
+<text x="718.0" y="120.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">ancilla s = 1</text>
+<text x="842.0" y="120.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">ancilla s = 2</text>
+<text x="520.0" y="149.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="end">a = 0</text>
+<rect x="535.0" y="131.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.07" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="594.0" y="149.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|0, 0, 0⟩</text>
+<rect x="659.0" y="131.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.07" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="718.0" y="149.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|1, 1, 2⟩</text>
+<rect x="783.0" y="131.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.07" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="842.0" y="149.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|2, 2, 1⟩</text>
+<text x="520.0" y="183.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="end">a = 1</text>
+<rect x="535.0" y="165.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.11000000000000001" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="594.0" y="183.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|0, 1, 1⟩</text>
+<rect x="659.0" y="165.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.11000000000000001" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="718.0" y="183.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|1, 2, 0⟩</text>
+<rect x="783.0" y="165.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.11000000000000001" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="842.0" y="183.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|2, 0, 2⟩</text>
+<text x="520.0" y="217.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="end">a = 2</text>
+<rect x="535.0" y="199.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.15000000000000002" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="594.0" y="217.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|0, 2, 2⟩</text>
+<rect x="659.0" y="199.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.15000000000000002" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="718.0" y="217.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|1, 0, 1⟩</text>
+<rect x="783.0" y="199.0" width="118.0" height="28.0" fill="#C084FC" fill-opacity="0.15000000000000002" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<text x="842.0" y="217.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">|2, 1, 0⟩</text>
+<text x="478.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Exact 2-of-3 decoders (two_shard_exact_recovery, Pure CIC₀):</text>
+<text x="478.0" y="278.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Drop share 0  (keep b, c):</text>
+<text x="662.0" y="278.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">a = 2b − c,   s = c − b</text>
+<text x="478.0" y="299.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Drop share 1  (keep a₀, c):</text>
+<text x="662.0" y="299.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">a = c − 2a₀,  s = a₀</text>
+<text x="478.0" y="320.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Drop share 2  (keep a₀, b):</text>
+<text x="662.0" y="320.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">a = b − a₀,   s = a₀</text>
+<line x1="36.0" y1="358.0" x2="924.0" y2="358.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Single-share reduced state: zero information</text>
+<text x="36.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">single_share_uniform &amp; no_single_share_decoder (∀ k ∈ Fin 3)</text>
+<rect x="56.0" y="424.0" width="43.0" height="43.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.2"/>
+<text x="77.5" y="449.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#F87171" text-anchor="middle">1/3</text>
+<rect x="102.0" y="424.0" width="43.0" height="43.0" fill="#0C1018" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.9"/>
+<text x="123.5" y="449.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="148.0" y="424.0" width="43.0" height="43.0" fill="#0C1018" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.9"/>
+<text x="169.5" y="449.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="56.0" y="470.0" width="43.0" height="43.0" fill="#0C1018" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.9"/>
+<text x="77.5" y="495.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="102.0" y="470.0" width="43.0" height="43.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.2"/>
+<text x="123.5" y="495.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#F87171" text-anchor="middle">1/3</text>
+<rect x="148.0" y="470.0" width="43.0" height="43.0" fill="#0C1018" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.9"/>
+<text x="169.5" y="495.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="56.0" y="516.0" width="43.0" height="43.0" fill="#0C1018" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.9"/>
+<text x="77.5" y="541.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="102.0" y="516.0" width="43.0" height="43.0" fill="#0C1018" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.9"/>
+<text x="123.5" y="541.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="148.0" y="516.0" width="43.0" height="43.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.2"/>
+<text x="169.5" y="541.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#F87171" text-anchor="middle">1/3</text>
+<text x="124.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">ρ_k = I₃ / 3 for every input ρ</text>
+<text x="220.0" y="444.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Basis states |0⟩⟨0| and |1⟩⟨1|</text>
+<text x="220.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="400" fill="#8B97AC">yield identical 1-share marginals:</text>
+<text x="220.0" y="482.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">Tr_{¬k}(encode |0⟩) = Tr_{¬k}(encode |1⟩)</text>
+<text x="220.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">⇒ No map D can recover ρ from</text>
+<text x="220.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">any single boundary qutrit.</text>
+<text x="220.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Pure CIC₀ scaled-3 proof:</text>
+<text x="220.0" y="563.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">no_single_shard_decoder_cic0 (0 axioms)</text>
+<line x1="476.0" y1="370.0" x2="476.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Reference entanglement coherence preserved</text>
+<text x="500.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">recovered_bell_coherence vs independent_noise_no_coherence</text>
+<line x1="640.0" y1="426.0" x2="640.0" y2="508.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="640.0" y1="508.0" x2="890.0" y2="508.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="640.0" y1="426.0" x2="640.0" y2="508.0" stroke="#131924" stroke-width="1.0"/>
+<text x="640.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="750.0" y1="426.0" x2="750.0" y2="508.0" stroke="#131924" stroke-width="1.0"/>
+<text x="750.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1/6</text>
+<line x1="860.0" y1="426.0" x2="860.0" y2="508.0" stroke="#131924" stroke-width="1.0"/>
+<text x="860.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1/3</text>
+<text x="630.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399" text-anchor="end">Recovered R×Q</text>
+<rect x="640.0" y="437.0" width="220.0" height="18.0" fill="#34D399" fill-opacity="0.8"/>
+<text x="866.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">1/3</text>
+<text x="630.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#8B97AC" text-anchor="end">Noise (I/3)⊗(I/3)</text>
+<rect x="640.0" y="475.0" width="4.0" height="18.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="652.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">0 (exact)</text>
+<line x1="500.0" y1="540.0" x2="924.0" y2="540.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Scope: special_case (PP-0318) · [[3,1,2]]₃ code only</text>
+<text x="500.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: infinite hyperbolic pentagon tiling or continuum AdS/CFT RT.</text>
+<text x="500.0" y="592.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Trust: Standard axioms (ErasureCode) + Pure CIC₀ 0-axiom cert (CodeCert).</text>
+</svg>

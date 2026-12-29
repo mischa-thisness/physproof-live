@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a55p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a55r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">N independent environment records crush coherence as (2√(ε(1−ε)))ᴺ</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Normalized coherence ceiling vs number of environment copies N</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Independent copies multiply overlap η(ε) = 2√(ε(1−ε)); repeated copies stay stuck at η(ε)¹</text>
+<line x1="96.0" y1="134.0" x2="96.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="96.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="171.3" y1="134.0" x2="171.3" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="171.3" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="246.7" y1="134.0" x2="246.7" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="246.7" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="322.0" y1="134.0" x2="322.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="322.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">12</text>
+<line x1="397.3" y1="134.0" x2="397.3" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="397.3" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">16</text>
+<line x1="472.7" y1="134.0" x2="472.7" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="472.7" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">20</text>
+<line x1="548.0" y1="134.0" x2="548.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">24</text>
+<line x1="96.0" y1="134.0" x2="548.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="137.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="96.0" y1="185.7" x2="548.0" y2="185.7" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="189.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻¹</text>
+<line x1="96.0" y1="237.3" x2="548.0" y2="237.3" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="240.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻²</text>
+<line x1="96.0" y1="289.0" x2="548.0" y2="289.0" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="292.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻³</text>
+<line x1="96.0" y1="340.7" x2="548.0" y2="340.7" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="344.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁴</text>
+<line x1="96.0" y1="392.3" x2="548.0" y2="392.3" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="395.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁵</text>
+<line x1="96.0" y1="444.0" x2="548.0" y2="444.0" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="447.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁶</text>
+<line x1="114.8" y1="137.2" x2="548.0" y2="137.2" stroke="#F87171" stroke-width="2.3"/>
+<circle cx="114.8" cy="137.2" r="3.2" fill="#F87171"/>
+<circle cx="171.3" cy="137.2" r="3.2" fill="#F87171"/>
+<circle cx="246.7" cy="137.2" r="3.2" fill="#F87171"/>
+<circle cx="322.0" cy="137.2" r="3.2" fill="#F87171"/>
+<circle cx="397.3" cy="137.2" r="3.2" fill="#F87171"/>
+<circle cx="472.7" cy="137.2" r="3.2" fill="#F87171"/>
+<circle cx="548.0" cy="137.2" r="3.2" fill="#F87171"/>
+<text x="350.2" y="127.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Dependent copies (ε=0.25): flat at η¹ = 0.866</text>
+<polyline points="96.0,134.0 114.8,136.8 133.7,139.6 152.5,142.4 171.3,145.2 190.2,148.0 209.0,150.8 227.8,153.6 246.7,156.4 265.5,159.2 284.3,162.0 303.2,164.9 322.0,167.7 340.8,170.5 359.7,173.3 378.5,176.1 397.3,178.9 416.2,181.7 435.0,184.5 453.8,187.3 472.7,190.1 491.5,192.9 510.3,195.7 529.2,198.5 548.0,201.3" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 3"/>
+<polyline points="96.0,134.0 114.8,137.2 133.7,140.5 152.5,143.7 171.3,146.9 190.2,150.1 209.0,153.4 227.8,156.6 246.7,159.8 265.5,163.0 284.3,166.3 303.2,169.5 322.0,172.7 340.8,176.0 359.7,179.2 378.5,182.4 397.3,185.6 416.2,188.9 435.0,192.1 453.8,195.3 472.7,198.6 491.5,201.8 510.3,205.0 529.2,208.2 548.0,211.5" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+<text x="538.6" y="223.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Independent ε=0.25 (ηᴺ)</text>
+<text x="453.8" y="177.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">exp(−2(½−ε)²N)</text>
+<polyline points="96.0,134.0 114.8,141.2 133.7,148.4 152.5,155.5 171.3,162.7 190.2,169.9 209.0,177.1 227.8,184.3 246.7,191.4 265.5,198.6 284.3,205.8 303.2,213.0 322.0,220.2 340.8,227.3 359.7,234.5 378.5,241.7 397.3,248.9 416.2,256.1 435.0,263.2 453.8,270.4 472.7,277.6 491.5,284.8 510.3,292.0 529.2,299.1 548.0,306.3" fill="none" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polyline points="96.0,134.0 114.8,145.5 133.7,156.9 152.5,168.4 171.3,179.8 190.2,191.3 209.0,202.8 227.8,214.2 246.7,225.7 265.5,237.2 284.3,248.6 303.2,260.1 322.0,271.5 340.8,283.0 359.7,294.5 378.5,305.9 397.3,317.4 416.2,328.9 435.0,340.3 453.8,351.8 472.7,363.2 491.5,374.7 510.3,386.2 529.2,397.6 548.0,409.1" fill="none" stroke="#34D399" stroke-width="2.4"/>
+<circle cx="96.0" cy="134.0" r="3.6" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="171.3" cy="179.8" r="3.6" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="246.7" cy="225.7" r="3.6" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="322.0" cy="271.5" r="3.6" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="397.3" cy="317.4" r="3.6" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="472.7" cy="363.2" r="3.6" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<circle cx="548.0" cy="409.1" r="3.6" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<text x="374.7" y="358.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Independent ε=0.10 (0.60ᴺ)</text>
+<line x1="96.0" y1="237.3" x2="548.0" y2="237.3" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 3"/>
+<circle cx="367.0" cy="237.3" r="4.5" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<text x="375.0" y="252.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Converse cap N ≤ 14.4</text>
+<line x1="96.0" y1="134.0" x2="96.0" y2="444.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="96.0" y1="444.0" x2="548.0" y2="444.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="322.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Number of environment record copies N</text>
+<text x="44.0" y="289.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44 289.0)">Normalized coherence |ρᵢⱼ| / √(pᵢpⱼ)</text>
+<line x1="36.0" y1="504.0" x2="556.0" y2="504.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="528.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Converse (copies_le_of_coherence): observing |ρᵢⱼ| ≥ C·√(pᵢpⱼ) forces</text>
+<text x="36.0" y="550.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#FBBF24">N ≤ ln(1/C) / (2 (½ − ε)²)   for ε &lt; 1/2, C > 0</text>
+<text x="36.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Proved via noisyOverlap_le_exp: 2√(ε(1−ε)) ≤ exp(−2(½−ε)²).</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0401 · norm_reduced_le_of_independent_records · Clauses · Standard axioms</text>
+<line x1="574.0" y1="74.0" x2="574.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="598.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Why conditional independence is decisive</text>
+<text x="598.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact factor diagrams of the two Lean sharpness witnesses</text>
+<text x="598.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">1. IndependentRecords  (attains η(ε)ᴺ)</text>
+<circle cx="636.0" cy="204.0" r="18.0" fill="#111724" stroke="#34D399" stroke-width="1.6"/>
+<text x="636.0" y="208.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="middle">S (i)</text>
+<line x1="655.0" y1="204.0" x2="740.0" y2="160.0" stroke="#34D399" stroke-width="1.5" marker-end="url(#a55p)"/>
+<rect x="742.0" y="150.0" width="48.0" height="20.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.1"/>
+<text x="766.0" y="163.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">E₁</text>
+<text x="800.0" y="163.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">× η(ε)</text>
+<line x1="655.0" y1="204.0" x2="740.0" y2="190.0" stroke="#34D399" stroke-width="1.5" marker-end="url(#a55p)"/>
+<rect x="742.0" y="180.0" width="48.0" height="20.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.1"/>
+<text x="766.0" y="193.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">E₂</text>
+<text x="800.0" y="193.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">× η(ε)</text>
+<line x1="655.0" y1="204.0" x2="740.0" y2="220.0" stroke="#34D399" stroke-width="1.5" marker-end="url(#a55p)"/>
+<rect x="742.0" y="210.0" width="48.0" height="20.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.1"/>
+<text x="766.0" y="223.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">E₃</text>
+<text x="800.0" y="223.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">× η(ε)</text>
+<line x1="655.0" y1="204.0" x2="740.0" y2="250.0" stroke="#34D399" stroke-width="1.5" marker-end="url(#a55p)"/>
+<rect x="742.0" y="240.0" width="48.0" height="20.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.1"/>
+<text x="766.0" y="253.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">E_N</text>
+<text x="800.0" y="253.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">× η(ε)</text>
+<text x="598.0" y="280.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">P(x | i) = ∏ₖ qₖ(xₖ)  ⇒  overlap = ∏ₖ ηₖ ≤ η(ε)ᴺ</text>
+<line x1="598.0" y1="302.0" x2="924.0" y2="302.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="598.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">2. Repeated copies  (stuck at η(ε)¹)</text>
+<circle cx="636.0" cy="400.0" r="18.0" fill="#111724" stroke="#F87171" stroke-width="1.6"/>
+<text x="636.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171" text-anchor="middle">S (i)</text>
+<line x1="655.0" y1="400.0" x2="702.0" y2="400.0" stroke="#F87171" stroke-width="2.0" marker-end="url(#a55r)"/>
+<rect x="704.0" y="387.0" width="38.0" height="26.0" fill="#F87171" fill-opacity="0.18" stroke="#F87171" stroke-width="1.4"/>
+<text x="723.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">y</text>
+<line x1="742.0" y1="400.0" x2="800.0" y2="356.0" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+<rect x="800.0" y="347.0" width="44.0" height="18.0" fill="#111724" stroke="#F87171" stroke-width="1.0"/>
+<text x="822.0" y="359.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" text-anchor="middle">y</text>
+<line x1="742.0" y1="400.0" x2="800.0" y2="386.0" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+<rect x="800.0" y="377.0" width="44.0" height="18.0" fill="#111724" stroke="#F87171" stroke-width="1.0"/>
+<text x="822.0" y="389.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" text-anchor="middle">y</text>
+<line x1="742.0" y1="400.0" x2="800.0" y2="416.0" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+<rect x="800.0" y="407.0" width="44.0" height="18.0" fill="#111724" stroke="#F87171" stroke-width="1.0"/>
+<text x="822.0" y="419.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" text-anchor="middle">y</text>
+<line x1="742.0" y1="400.0" x2="800.0" y2="446.0" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+<rect x="800.0" y="437.0" width="44.0" height="18.0" fill="#111724" stroke="#F87171" stroke-width="1.0"/>
+<text x="822.0" y="449.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" text-anchor="middle">y</text>
+<text x="598.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">All N slots clone one noisy bit y: marginal err = ε,</text>
+<text x="598.0" y="490.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">yet |ρ₀₁| = √(p₀p₁) · η(ε)¹ for every N > 0!</text>
+<line x1="598.0" y1="514.0" x2="924.0" y2="514.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="598.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Clauses scope (not verified):</text>
+<text x="598.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Finite system/environment + conditional independence assumed.</text>
+<text x="598.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Does not prove environments create independent records,</text>
+<text x="598.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  decoherence timescales, or empirical fit to data.</text>
+</svg>

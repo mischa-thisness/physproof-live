@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Complex forward-tube continuation yields an antiunitary PCT reflection for Bose fields</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr101v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="arr101c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr101p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Complexified forward tube Tₙ &amp; Jost reflection x → −x</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic complex spacetime slice (Re z, Im z) · wightman_forward_tube_analyticity</text>
+<polygon points="262.0,326.0 72.0,160.0 452.0,160.0" fill="#C084FC" fill-opacity="0.11" stroke="#C084FC" stroke-width="1.3"/>
+<polygon points="262.0,326.0 72.0,476.0 452.0,476.0" fill="#38BDF8" fill-opacity="0.06" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="52.0" y1="326.0" x2="474.0" y2="326.0" stroke="#4B5870" stroke-width="1.3"/>
+<line x1="262.0" y1="128.0" x2="262.0" y2="492.0" stroke="#4B5870" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="474.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Re z = x</text>
+<text x="262.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Im(zₖ − zₖ₊₁) ∈ V⁺  (orderedTube n)</text>
+<path d="M 394.0 318.0 C 382.0 186.0, 142.0 186.0, 130.0 318.0" fill="none" stroke="#C084FC" stroke-width="2.4" marker-end="url(#arr101v)"/>
+<text x="262.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Complex Lorentz continuation Λ(z)</text>
+<text x="262.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">entire boost matrices assumed</text>
+<line x1="394.0" y1="284.0" x2="394.0" y2="319.0" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr101c)"/>
+<line x1="130.0" y1="284.0" x2="130.0" y2="319.0" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr101c)"/>
+<circle cx="394.0" cy="326.0" r="5.2" fill="#38BDF8" stroke="#000000" stroke-width="1.3"/>
+<circle cx="130.0" cy="326.0" r="5.2" fill="#C084FC" stroke="#000000" stroke-width="1.3"/>
+<text x="394.0" y="354.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">x  (φ_α(f))</text>
+<text x="130.0" y="354.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">−x  (totalReflect f)</text>
+<text x="386.0" y="300.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ε → 0⁺</text>
+<line x1="36.0" y1="514.0" x2="476.0" y2="514.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Holomorphic boundary limit (WightmanForwardTubeProperty):</text>
+<text x="36.0" y="554.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8">∫ F(tubeApproach ε x) ∏ fᵢ(xᵢ) dx  →  W(α, f)  as ε → 0⁺</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Translation-invariant F on orderedTube n bridges W(x₁..xₙ) to W(−xₙ..−x₁).</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · PP-0008 · Jost (1957) / Streater–Wightman §4-3</text>
+<line x1="494.0" y1="74.0" x2="494.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Antiunitary involution Θ (IsPCTOperator hF Θ)</text>
+<text x="516.0" y="98.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#8B97AC">cpt_theorem_unconditional / jost_cpt_theorem · Θ² = I, ⟪Θx, Θy⟫ = ⟪y, x⟫</text>
+<line x1="516.0" y1="124.0" x2="924.0" y2="124.0" stroke="#34D399" stroke-width="1.5"/>
+<text x="520.0" y="141.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">1. vacuum_fixed</text>
+<text x="520.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">Θ Ω = Ω</text>
+<line x1="516.0" y1="166.0" x2="924.0" y2="166.0" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="520.0" y="183.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">2. poincare_reversal</text>
+<text x="520.0" y="198.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">Θ U(a, A) v = U(−a, A) (Θ v)</text>
+<line x1="516.0" y1="208.0" x2="924.0" y2="208.0" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="520.0" y="225.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">3. domain_stable</text>
+<text x="520.0" y="240.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">v ∈ vacuumDomain ⇒ Θ v ∈ vacuumDomain</text>
+<line x1="516.0" y1="250.0" x2="924.0" y2="250.0" stroke="#C084FC" stroke-width="1.5"/>
+<text x="520.0" y="267.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">4. field_reflection</text>
+<text x="520.0" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">Θ φ_α(f) v = Σ_β M_{α*,β} φ_β(totalReflect f) (Θ v)</text>
+<line x1="516.0" y1="304.0" x2="924.0" y2="304.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Mass-gap PVM invariance (cpt_preserves_mass_gap)</text>
+<text x="516.0" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Stone's theorem on U(t e₀): Θ e^(itH) = e^(−itH) Θ ⇒ Θ P(S) Θ = P(S)</text>
+<line x1="532.0" y1="404.0" x2="912.0" y2="404.0" stroke="#4B5870" stroke-width="1.5" marker-end="url(#arr101c)"/>
+<circle cx="550.0" cy="404.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.3"/>
+<text x="550.0" y="424.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399" text-anchor="middle">0 (Ω)</text>
+<rect x="556.0" y="390.0" width="108.0" height="28.0" fill="#0C1018" stroke="#1F2735" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="610.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">mass gap (0, Δ)</text>
+<rect x="664.0" y="386.0" width="96.0" height="36.0" fill="#C084FC" fill-opacity="0.24" stroke="#C084FC" stroke-width="1.5"/>
+<text x="712.0" y="378.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC" text-anchor="middle">[Δ, Δ + ε]</text>
+<text x="712.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">Θ-invariant</text>
+<rect x="766.0" y="394.0" width="128.0" height="20.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="664.0" y="438.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C084FC" text-anchor="middle">Δ</text>
+<text x="760.0" y="438.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C084FC" text-anchor="middle">Δ + ε</text>
+<text x="906.0" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">H spectrum</text>
+<text x="516.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">P([Δ,Δ+ε]) v = v  ⇒  ‖Θv‖ = ‖v‖  ∧  P([Δ,Δ+ε])(Θv) = Θv</text>
+<line x1="516.0" y1="482.0" x2="924.0" y2="482.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="516.0" y="502.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Scope caveat (grade: special_case — Bose fields only)</text>
+<text x="516.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#F87171">• Bose fields only: NO Fermi fields / half-integer spin.</text>
+<text x="516.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Assumes full locality &amp; entire complex boost matrices (stronger</text>
+<text x="516.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  than textbook weak local commutativity; converse not proved).</text>
+<text x="516.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Field reflection law proved on vacuumDomain (finitely many fields).</text>
+<text x="516.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Theorem name cpt_theorem_unconditional still takes hF : HermitianCyclicFields</text>
+</svg>

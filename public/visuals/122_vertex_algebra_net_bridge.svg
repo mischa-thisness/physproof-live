@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Strongly rational unitary VOAs construct irreducible chiral conformal nets</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a122v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a122p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a122c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Chiral conformal net on the compactified light ray S¹</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic S¹ interval net · intervalAlgebra U : I ↦ 𝒜(I) ⊂ B(ℋ_V)</text>
+<circle cx="250.0" cy="294.0" r="114.0" fill="none" stroke="#1F2735" stroke-width="2.0"/>
+<circle cx="250.0" cy="294.0" r="94.0" fill="none" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<polyline points="226.3,182.5 221.1,183.7 216.0,185.2 211.0,186.9 206.1,188.8 201.2,191.0 196.5,193.3 191.9,195.9 187.4,198.8 183.0,201.8 178.8,205.0 174.7,208.4 170.8,212.0 167.1,215.8 163.5,219.7 160.2,223.8 157.0,228.1 154.0,232.5 151.3,237.0 148.7,241.7 146.4,246.4 144.3,251.3 142.4,256.3 140.8,261.3 139.4,266.4 138.2,271.6 137.3,276.8 136.6,282.1 136.2,287.4 136.0,292.7 136.1,298.0 136.4,303.3 136.9,308.6 137.7,313.8 138.8,319.0 140.1,324.1 141.6,329.2" fill="none" stroke="#C084FC" stroke-width="5.5"/>
+<polyline points="285.2,402.4 290.2,400.7 295.2,398.7 300.0,396.5 304.7,394.0 309.3,391.4 313.7,388.5 318.1,385.4 322.3,382.2 326.3,378.7 330.1,375.1 333.8,371.3 337.3,367.3 340.6,363.1 343.8,358.8 346.7,354.4 349.4,349.8 351.9,345.2 354.1,340.4 356.2,335.5 358.0,330.5 359.6,325.4 360.9,320.3 362.0,315.1 362.9,309.9 363.5,304.6 363.9,299.3 364.0,294.0 363.9,288.7 363.5,283.4 362.9,278.1 362.0,272.9 360.9,267.7 359.6,262.6 358.0,257.5 356.2,252.5 354.1,247.6" fill="none" stroke="#34D399" stroke-width="5.5"/>
+<circle cx="226.3" cy="182.5" r="4.5" fill="#000000" stroke="#C084FC" stroke-width="2.0"/>
+<circle cx="141.6" cy="329.2" r="4.5" fill="#000000" stroke="#C084FC" stroke-width="2.0"/>
+<circle cx="285.2" cy="402.4" r="4.5" fill="#000000" stroke="#34D399" stroke-width="2.0"/>
+<circle cx="354.1" cy="247.6" r="4.5" fill="#000000" stroke="#34D399" stroke-width="2.0"/>
+<text x="128.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">I₁ ⊂ S¹</text>
+<text x="128.0" y="226.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">𝒜(I₁) = {Y(v,f)}''</text>
+<text x="372.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">I₂ ⊂ S¹</text>
+<text x="372.0" y="378.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">𝒜(I₂) = {Y(w,g)}''</text>
+<polyline points="352.4,214.0 349.1,209.9 345.7,206.0 342.1,202.2 338.3,198.6 334.4,195.1 330.4,191.8 326.2,188.7 321.9,185.7 317.5,182.9 313.0,180.3 308.4,177.9 303.7,175.6 298.9,173.6 294.0,171.7 289.1,170.0 284.1,168.5 279.0,167.3 273.9,166.2 268.8,165.4 263.6,164.7" fill="none" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#a122c)"/>
+<text x="330.0" y="180.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Möbius / Diff₊(S¹)</text>
+<text x="250.0" y="264.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">I₁ ∩ I₂ = ∅</text>
+<text x="250.0" y="284.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">⇓  CKLW strong locality</text>
+<text x="250.0" y="306.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">𝒜(I₁) ⊆ 𝒜(I₂)'</text>
+<text x="250.0" y="328.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#C084FC" text-anchor="middle">‖Y(v,f)ψ‖ ≤ C‖(1+L₀)ᵏψ‖</text>
+<text x="250.0" y="345.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(polynomial energy bounds)</text>
+<line x1="36.0" y1="466.0" x2="466.0" y2="466.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">CFT-type unitary VOA grading:  V = ⨁ₙ Vₙ  (n ≥ 0, dim V₀ = 1)</text>
+<rect x="64.0" y="534.0" width="26.0" height="10.0" fill="#C084FC" fill-opacity="0.25" stroke="#C084FC" stroke-width="1.1"/>
+<text x="77.0" y="559.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">V₀</text>
+<rect x="132.0" y="529.0" width="26.0" height="15.0" fill="#C084FC" fill-opacity="0.35" stroke="#C084FC" stroke-width="1.1"/>
+<text x="145.0" y="559.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">V₁</text>
+<rect x="200.0" y="524.0" width="26.0" height="20.0" fill="#C084FC" fill-opacity="0.45" stroke="#C084FC" stroke-width="1.1"/>
+<text x="213.0" y="559.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">V₂</text>
+<rect x="268.0" y="519.0" width="26.0" height="25.0" fill="#C084FC" fill-opacity="0.55" stroke="#C084FC" stroke-width="1.1"/>
+<text x="281.0" y="559.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">V₃</text>
+<rect x="336.0" y="514.0" width="26.0" height="30.0" fill="#C084FC" fill-opacity="0.65" stroke="#C084FC" stroke-width="1.1"/>
+<text x="349.0" y="559.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">V₄</text>
+<rect x="404.0" y="509.0" width="26.0" height="35.0" fill="#C084FC" fill-opacity="0.75" stroke="#C084FC" stroke-width="1.1"/>
+<text x="417.0" y="559.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">V₅</text>
+<text x="36.0" y="584.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">L₀ eigenvalue n ≥ 0 · inner product from U : A.UnitaryStructure</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Lean theorem bridge (PP-0205 · clauses)</text>
+<text x="516.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">strongly_rational_voa_conformal_net → OAI.MinimalVertex.main</text>
+<line x1="516.0" y1="120.0" x2="924.0" y2="120.0" stroke="#C084FC" stroke-width="2.0"/>
+<text x="516.0" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">Hypotheses (4 structural requirements on V, A, U):</text>
+<text x="522.0" y="164.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">A : CFTTypeVOA V</text>
+<text x="532.0" y="179.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">ℕ-graded VOA with V₀ = ℂ·Ω on complex Hilbert V</text>
+<text x="522.0" y="200.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">U : A.UnitaryStructure</text>
+<text x="532.0" y="215.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">invariant positive-definite Hermitian form</text>
+<text x="522.0" y="236.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">hSimple : A.IsSimple</text>
+<text x="532.0" y="251.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">simple vertex operator algebra (no proper ideals)</text>
+<text x="522.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">hSR : A.IsStronglyRational</text>
+<text x="532.0" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">rational, C₂-cofinite, self-contragredient, CFT-type</text>
+<line x1="718.0" y1="314.0" x2="718.0" y2="344.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#a122p)"/>
+<line x1="516.0" y1="350.0" x2="924.0" y2="350.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="516.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Three proved consequents (standard axioms only, 0 sorry):</text>
+<circle cx="524.0" cy="394.5" r="3.8" fill="#C084FC"/>
+<text x="536.0" y="398.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C084FC">1. A.PolynomialEnergyBounds</text>
+<text x="536.0" y="413.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Smeared vertex operators are polynomially L₀-bounded.</text>
+<circle cx="524.0" cy="436.5" r="3.8" fill="#38BDF8"/>
+<text x="536.0" y="440.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8">2. CKLWStrongLocal U hSR.2.2</text>
+<text x="536.0" y="455.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Disjoint-interval smeared fields strongly commute.</text>
+<circle cx="524.0" cy="478.5" r="3.8" fill="#34D399"/>
+<text x="536.0" y="482.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399">3. IrreducibleConformalNetStructure</text>
+<text x="536.0" y="497.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">intervalAlgebra U forms an irreducible chiral net.</text>
+<line x1="516.0" y1="534.0" x2="924.0" y2="534.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Clauses scope (PP-0205):</text>
+<text x="516.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Applies strictly to strongly rational simple unitary CFT-type VOAs.</text>
+<text x="516.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Non-rational, logarithmic, non-unitary, or non-CFT-type VOAs excluded.</text>
+</svg>

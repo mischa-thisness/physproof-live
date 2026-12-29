@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a245i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#818CF8"/></marker><marker id="a245p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a245r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Sorites backward induction in quantifier-free PRA proves T cannot prove Con_T</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Sorites induction ladder: Stage(0) → … → Stage(N* + 1)</text>
+<text x="36.0" y="100.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#818CF8">Stage(r): ∀ p : [r..N*] → [0..N*−1], T ⊢ ¬(dayConjFrom r p (x₀) = 0)</text>
+<line x1="190.0" y1="446.0" x2="138.0" y2="420.0" stroke="#818CF8" stroke-width="1.8" marker-end="url(#a245i)"/>
+<rect x="44.0" y="446.0" width="168.0" height="54.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.8" rx="4.0"/>
+<text x="54.0" y="465.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Stage(0)</text>
+<text x="54.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">stage_zero (NO Con_T!)</text>
+<text x="54.0" y="494.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC">N*+1 days → N* progs ⇒ collision</text>
+<line x1="260.0" y1="366.0" x2="210.0" y2="340.0" stroke="#818CF8" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#a245i)"/>
+<rect x="114.0" y="366.0" width="168.0" height="54.0" fill="#818CF8" fill-opacity="0.08" stroke="#818CF8" stroke-width="1.3" rx="4.0"/>
+<text x="124.0" y="385.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8">Stage(1)</text>
+<text x="124.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">stage_step + Con_T</text>
+<text x="124.0" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC">Eliminates day 0 via K(0) > L*</text>
+<line x1="332.0" y1="286.0" x2="282.0" y2="260.0" stroke="#818CF8" stroke-width="1.8" marker-end="url(#a245i)"/>
+<rect x="186.0" y="286.0" width="168.0" height="54.0" fill="#818CF8" fill-opacity="0.08" stroke="#818CF8" stroke-width="1.3" rx="4.0"/>
+<text x="196.0" y="305.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8">Stage(r)</text>
+<text x="196.0" y="320.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">···  stage_all  ···</text>
+<text x="196.0" y="334.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC">r days dropped from dayConjFrom</text>
+<line x1="404.0" y1="206.0" x2="368.0" y2="180.0" stroke="#F87171" stroke-width="1.8" marker-end="url(#a245r)"/>
+<rect x="258.0" y="206.0" width="168.0" height="54.0" fill="#818CF8" fill-opacity="0.08" stroke="#818CF8" stroke-width="1.3" rx="4.0"/>
+<text x="268.0" y="225.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8">Stage(N*)</text>
+<text x="268.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">stage_step + Con_T</text>
+<text x="268.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC">Only day N* left in conjunction</text>
+<rect x="344.0" y="126.0" width="174.0" height="54.0" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.8" rx="4.0"/>
+<text x="354.0" y="145.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Stage(N*+1)</text>
+<text x="354.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">Empty conj = .zero!</text>
+<text x="354.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC">T ⊢ ¬(0=0) ⇒ Deriv falseFormula!</text>
+<text x="56.0" y="178.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">If T ⊢ Con_T:</text>
+<text x="56.0" y="196.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">climb N* + 1 steps</text>
+<text x="56.0" y="212.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#818CF8">where N* = 3^(L*+1)</text>
+<text x="56.0" y="232.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#F87171">⇒ T ⊢ 0 = 1 (⊥)!</text>
+<line x1="36.0" y1="524.0" x2="520.0" y2="524.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="550.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#818CF8">second_incompleteness : Thm conFormula → Thm falseFormula</text>
+<text x="36.0" y="572.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#F87171">not_thm_con : ¬ Thm conFormula   (by T_consistent)</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Con_T := ¬(thComb x₀ = ⌜0 = 1⌝) · avoids diagonal fixed-point lemma!</text>
+<line x1="542.0" y1="74.0" x2="542.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="564.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Single induction step engine (stage_step)</text>
+<text x="564.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Uses Con_T once + internal Chaitin (C) to advance r → r + 1</text>
+<circle cx="576.0" cy="140.0" r="12.0" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-width="1.3"/>
+<text x="576.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8" text-anchor="middle">1</text>
+<text x="598.0" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#818CF8">stage_step1 (foldCKUniv)</text>
+<text x="598.0" y="153.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">T ⊢ (Kᵣ(x₀) = 0) ⊃ (K(r) > L*)</text>
+<line x1="576.0" y1="152.0" x2="576.0" y2="172.0" stroke="#818CF8" stroke-width="1.2"/>
+<circle cx="576.0" cy="194.0" r="12.0" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-width="1.3"/>
+<text x="576.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8" text-anchor="middle">2</text>
+<text x="598.0" y="190.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#818CF8">Theorem 13 (substNumProofComb)</text>
+<text x="598.0" y="207.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">Internalizes proof term fComb(x₀)</text>
+<line x1="576.0" y1="206.0" x2="576.0" y2="226.0" stroke="#818CF8" stroke-width="1.2"/>
+<circle cx="576.0" cy="248.0" r="12.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.3"/>
+<text x="576.0" y="252.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">3</text>
+<text x="598.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">Internal MP + Σ₁-completeness</text>
+<text x="598.0" y="261.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">Kᵣ(x₀) = 0 ⇒ thComb(wComb x₀) = ⌜K(r) > L*⌝</text>
+<line x1="576.0" y1="260.0" x2="576.0" y2="280.0" stroke="#38BDF8" stroke-width="1.2"/>
+<circle cx="576.0" cy="302.0" r="12.0" fill="#C084FC" fill-opacity="0.16" stroke="#C084FC" stroke-width="1.3"/>
+<text x="576.0" y="306.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle">4</text>
+<text x="598.0" y="298.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C084FC">Internal Chaitin (GComb ∘ wComb)</text>
+<text x="598.0" y="315.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">Kᵣ(x₀) = 0 ⇒ thComb(hComb x₀) = ⌜0 = 1⌝</text>
+<line x1="576.0" y1="314.0" x2="576.0" y2="334.0" stroke="#C084FC" stroke-width="1.2"/>
+<circle cx="576.0" cy="356.0" r="12.0" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="1.3"/>
+<text x="576.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">5</text>
+<text x="598.0" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Single instantiation of Con_T</text>
+<text x="598.0" y="369.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">T ⊢ ¬(thComb(hComb x₀) = ⌜0 = 1⌝)</text>
+<line x1="576.0" y1="368.0" x2="576.0" y2="388.0" stroke="#FBBF24" stroke-width="1.2"/>
+<circle cx="576.0" cy="410.0" r="12.0" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-width="1.3"/>
+<text x="576.0" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">6</text>
+<text x="598.0" y="406.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">Contraposition (DerivCtx.negIntro)</text>
+<text x="598.0" y="423.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">T ⊢ ¬(Kᵣ(x₀) = 0)   [= Stage(r + 1)]</text>
+<line x1="564.0" y1="458.0" x2="924.0" y2="458.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="564.0" y="482.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Verified base witnesses:</text>
+<text x="564.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• witness_T_sound_and_nontrivial (¬Thm ⊥, 0=0 compiles)</text>
+<text x="564.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• witness_stage_zero (StageProp 0 via findCollision)</text>
+<text x="564.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Scope note (PP-0341, whole, standard axioms):</text>
+<text x="564.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proved for quantifier-free PRA theory T (weaker than PA);</text>
+<text x="564.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">nothing is proved here for PA or other theories.</text>
+<text x="564.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Source: Coquand arXiv:2606.12462 (Kritchman-Raz 2010).</text>
+</svg>

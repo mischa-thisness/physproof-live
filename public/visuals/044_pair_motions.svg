@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a44c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a44a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Local transitive turning and pair interaction single out the k = 3 Bloch ball</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Candidate odd-dimensional state balls Bᵏ (LevelTheory gives k = 2ʳ − 1)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Testing local continuous transitive turning (TurnsFirst/Second) + bipartite interaction (Interacts)</text>
+<line x1="92.0" y1="202.0" x2="204.0" y2="202.0" stroke="#C5CEDB" stroke-width="2.4"/>
+<circle cx="92.0" cy="202.0" r="5.0" fill="#EEF2F8"/>
+<circle cx="204.0" cy="202.0" r="5.0" fill="#EEF2F8"/>
+<text x="92.0" y="190.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">−1</text>
+<text x="204.0" y="190.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">+1</text>
+<text x="148.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">k = 1  (Classical bit)</text>
+<text x="148.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">✗ No continuous turning</text>
+<text x="148.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">so(1) = {0}; 2 isolated points</text>
+<circle cx="370.0" cy="202.0" r="56.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="2.2"/>
+<polyline points="416.8,190.6 420.4,193.0 423.2,195.5 425.0,198.1 425.9,200.8 425.8,203.5 424.8,206.2 422.9,208.9 420.0,211.4 416.3,213.7 411.8,215.8 406.5,217.7 400.7,219.4 394.3,220.7 387.5,221.7 380.4,222.4 373.2,222.7 365.8,222.7 358.6,222.3 351.5,221.6 344.8,220.5 338.5,219.2 332.7,217.5 327.6,215.6 323.2,213.4 319.6,211.0 316.8,208.5 315.0,205.9 314.1,203.2 314.2,200.5 315.2,197.8 317.1,195.1 320.0,192.6 323.7,190.3 328.2,188.2 333.5,186.3 339.3,184.6 345.7,183.3 352.5,182.3 359.6,181.6 366.8,181.3 374.2,181.3 381.4,181.7 388.5,182.4 395.2,183.5 401.5,184.8 407.3,186.5 412.4,188.4 416.8,190.6" fill="none" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="3 2" stroke-opacity="0.6"/>
+<polyline points="416.8,190.6 416.4,183.9 415.2,177.5 413.3,171.6 410.6,166.1 407.2,161.3 403.1,157.2 398.5,153.8 393.4,151.3 387.9,149.6 382.1,148.8 376.1,149.0 370.0,150.0 363.9,151.9 357.9,154.7 352.1,158.3 346.6,162.7 341.5,167.7 336.9,173.3 332.8,179.4 329.4,185.9 326.7,192.6 324.8,199.5 323.6,206.5 323.2,213.4 323.6,220.1 324.8,226.5 326.7,232.4 329.4,237.9 332.8,242.7 336.9,246.8 341.5,250.2 346.6,252.7 352.1,254.4 357.9,255.2 363.9,255.0 370.0,254.0 376.1,252.1 382.1,249.3 387.9,245.7 393.4,241.3 398.5,236.3 403.1,230.7 407.2,224.6 410.6,218.1 413.3,211.4 415.2,204.5 416.4,197.5 416.8,190.6" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.45"/>
+<polyline points="379.8,166.5 384.2,166.9 388.4,167.4 392.6,168.1 396.5,168.9 400.3,169.8 403.8,170.8 407.1,172.0 410.1,173.2 412.7,174.6 415.1,176.0 417.1,177.5 418.7,179.1 420.0,180.7 420.9,182.3 421.4,184.0 421.5,185.6" fill="none" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#a44a)"/>
+<circle cx="416.8" cy="190.6" r="3.0" fill="#38BDF8"/>
+<circle cx="400.7" cy="219.4" r="3.0" fill="#38BDF8"/>
+<circle cx="370.0" cy="150.0" r="3.0" fill="#38BDF8"/>
+<text x="370.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">k = 3  (Bloch 3-ball)</text>
+<text x="370.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">✓ Unique interacting solution</text>
+<text x="370.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">SO(3) + nonzero coupling</text>
+<circle cx="592.0" cy="202.0" r="56.0" fill="#0C1018" stroke="#4B5870" stroke-width="1.4"/>
+<line x1="592.0" y1="202.0" x2="592.0" y2="152.7" stroke="#4B5870" stroke-width="1.1"/>
+<circle cx="592.0" cy="152.7" r="2.8" fill="#8B97AC"/>
+<line x1="592.0" y1="202.0" x2="638.9" y2="186.8" stroke="#4B5870" stroke-width="1.1"/>
+<circle cx="638.9" cy="186.8" r="2.8" fill="#8B97AC"/>
+<line x1="592.0" y1="202.0" x2="621.0" y2="241.9" stroke="#4B5870" stroke-width="1.1"/>
+<circle cx="621.0" cy="241.9" r="2.8" fill="#8B97AC"/>
+<line x1="592.0" y1="202.0" x2="563.0" y2="241.9" stroke="#4B5870" stroke-width="1.1"/>
+<circle cx="563.0" cy="241.9" r="2.8" fill="#8B97AC"/>
+<line x1="592.0" y1="202.0" x2="545.1" y2="186.8" stroke="#4B5870" stroke-width="1.1"/>
+<circle cx="545.1" cy="186.8" r="2.8" fill="#8B97AC"/>
+<text x="592.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#8B97AC" text-anchor="middle">k = 5  (5-ball)</text>
+<text x="592.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">✗ Coupling forced to 0</text>
+<text x="592.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Turns locally, cannot entangle</text>
+<circle cx="814.0" cy="202.0" r="56.0" fill="#0C1018" stroke="#4B5870" stroke-width="1.4"/>
+<line x1="814.0" y1="202.0" x2="814.0" y2="152.7" stroke="#4B5870" stroke-width="1.0"/>
+<circle cx="814.0" cy="152.7" r="2.6" fill="#8B97AC"/>
+<line x1="814.0" y1="202.0" x2="852.5" y2="171.3" stroke="#4B5870" stroke-width="1.0"/>
+<circle cx="852.5" cy="171.3" r="2.6" fill="#8B97AC"/>
+<line x1="814.0" y1="202.0" x2="862.0" y2="213.0" stroke="#4B5870" stroke-width="1.0"/>
+<circle cx="862.0" cy="213.0" r="2.6" fill="#8B97AC"/>
+<line x1="814.0" y1="202.0" x2="835.4" y2="246.4" stroke="#4B5870" stroke-width="1.0"/>
+<circle cx="835.4" cy="246.4" r="2.6" fill="#8B97AC"/>
+<line x1="814.0" y1="202.0" x2="792.6" y2="246.4" stroke="#4B5870" stroke-width="1.0"/>
+<circle cx="792.6" cy="246.4" r="2.6" fill="#8B97AC"/>
+<line x1="814.0" y1="202.0" x2="766.0" y2="213.0" stroke="#4B5870" stroke-width="1.0"/>
+<circle cx="766.0" cy="213.0" r="2.6" fill="#8B97AC"/>
+<line x1="814.0" y1="202.0" x2="775.5" y2="171.3" stroke="#4B5870" stroke-width="1.0"/>
+<circle cx="775.5" cy="171.3" r="2.6" fill="#8B97AC"/>
+<text x="814.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#8B97AC" text-anchor="middle">k = 7  (2³ − 1 ball)</text>
+<text x="814.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">✗ Coupling forced to 0</text>
+<text x="814.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Ruled out by FlowAlgebra</text>
+<line x1="36.0" y1="338.0" x2="924.0" y2="338.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Pair correlation table &amp; flow generator (ReadByParts)</text>
+<text x="36.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">R.table ρ : (1 + k) × (1 + k) table · flow Φ(t) = exp(t · X)</text>
+<rect x="54.0" y="406.0" width="38.0" height="38.0" fill="#111724" stroke="#4B5870" stroke-width="1.2"/>
+<rect x="92.0" y="406.0" width="118.0" height="38.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="54.0" y="444.0" width="38.0" height="118.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="92.0" y="444.0" width="118.0" height="118.0" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="73.0" y="429.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#EEF2F8" text-anchor="middle">1</text>
+<text x="151.0" y="429.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#38BDF8" text-anchor="middle">bᵀ ∈ ℝᵏ</text>
+<text x="73.0" y="507.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#38BDF8" text-anchor="middle">a</text>
+<text x="151.0" y="499.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.8" font-weight="500" fill="#FBBF24" text-anchor="middle">C ∈ ℝᵏˣᵏ</text>
+<text x="151.0" y="517.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">pair correlations</text>
+<text x="132.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">R.table ρ (k+1 × k+1)</text>
+<text x="236.0" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">1. TurnsFirst / TurnsSecond</text>
+<text x="244.0" y="441.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">adjoin_first / adjoin_second = ⊤</text>
+<text x="244.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Local rotations generate all End(ℝᵏ).</text>
+<text x="236.0" y="484.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">2. Interacts ⇒ nonzero 4-form</text>
+<text x="244.0" y="501.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">q(ŵ, 1, x̂, ŷ) ≠ 0 ∨ q(1, ŵ, x̂, ŷ) ≠ 0</text>
+<text x="244.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Otherwise X splits as local sum.</text>
+<text x="236.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">3. FlowAlgebra.card_eq_three</text>
+<text x="244.0" y="561.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">Odd k + local spans + coupling ⇒ k = 3.</text>
+<line x1="486.0" y1="354.0" x2="486.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Assumed clauses &amp; epistemic boundary</text>
+<circle cx="520.0" cy="390.0" r="3.4" fill="#38BDF8"/>
+<text x="532.0" y="394.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">ball k</text>
+<text x="532.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Smallest system is a Euclidean k-ball (assumed)</text>
+<circle cx="520.0" cy="423.0" r="3.4" fill="#38BDF8"/>
+<text x="532.0" y="427.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">ReadByParts</text>
+<text x="532.0" y="441.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Pair states fixed by joint local questions (tomography)</text>
+<circle cx="520.0" cy="456.0" r="3.4" fill="#38BDF8"/>
+<text x="532.0" y="460.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">TurnsFirst/Second</text>
+<text x="532.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Continuous reversible local flows connect all pure states</text>
+<circle cx="520.0" cy="489.0" r="3.4" fill="#38BDF8"/>
+<text x="532.0" y="493.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">Interacts</text>
+<text x="532.0" y="507.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">At least one reversible pair flow creates correlations</text>
+<line x1="512.0" y1="530.0" x2="924.0" y2="530.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Not verified: that nature meets these clauses, that smallest</text>
+<text x="512.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">systems are balls, or that the pair equals full quantum theory.</text>
+<text x="512.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0415 · LevelTheory.three_questions · Clauses · Standard axioms only</text>
+</svg>

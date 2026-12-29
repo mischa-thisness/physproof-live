@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="chT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker><marker id="chC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="chG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#8B97AC"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Choi-Jamiolkowski isomorphism links finite CPTP channels, PSD Choi matrices, and Kraus sums</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Finite-dimensional Choi–Kraus–CPTP equivalence</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Linear superoperators MatrixMap dIn dOut ℂ · clean-room proofs in Channel.lean</text>
+<rect x="130.0" y="140.0" width="236.0" height="68.0" fill="#38BDF8" fill-opacity="0.11" stroke="#38BDF8" stroke-width="1.7"/>
+<text x="248.0" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#38BDF8" text-anchor="middle">CPTPMap dIn dOut</text>
+<text x="248.0" y="182.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">∀ k, (Φ ⊗ id_k)(X) ≽ 0</text>
+<text x="248.0" y="198.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#8B97AC" text-anchor="middle">Tr(Φ(X)) = Tr(X)</text>
+<rect x="40.0" y="358.0" width="176.0" height="76.0" fill="#2DD4BF" fill-opacity="0.12" stroke="#2DD4BF" stroke-width="1.8"/>
+<text x="128.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">Choi Matrix J(Φ)</text>
+<text x="128.0" y="400.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="middle">J(Φ) ≽ 0  (PP-0309)</text>
+<text x="128.0" y="418.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">Tr_left(J) = I · Tr(J) = |dIn|</text>
+<rect x="286.0" y="358.0" width="176.0" height="76.0" fill="#111724" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="374.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">Kraus Operators Kᵣ</text>
+<text x="374.0" y="400.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">Φ(X) = ∑ᵣ Kᵣ X Kᵣ†</text>
+<text x="374.0" y="418.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#8B97AC" text-anchor="middle">∑ᵣ Kᵣ† Kᵣ = I</text>
+<line x1="192.0" y1="212.0" x2="112.0" y2="352.0" stroke="#2DD4BF" stroke-width="1.9" marker-end="url(#chT)"/>
+<line x1="136.0" y1="354.0" x2="216.0" y2="214.0" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#chC)"/>
+<text x="112.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#2DD4BF" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">choi_PSD_of_CPTP</text>
+<text x="112.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">apply to |Ω⟩⟨Ω|</text>
+<text x="206.0" y="288.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">CPTP_of_choi_PSD_Tr</text>
+<line x1="218.0" y1="392.0" x2="282.0" y2="392.0" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#chT)"/>
+<text x="251.0" y="380.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#2DD4BF" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">√λᵣ · vᵣ</text>
+<text x="251.0" y="410.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">exists_kraus</text>
+<line x1="380.0" y1="354.0" x2="300.0" y2="214.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#chC)"/>
+<text x="382.0" y="274.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">of_kraus_CPTPMap</text>
+<text x="382.0" y="289.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Kᵣ ⊗ Iₖ PSD sum</text>
+<line x1="36.0" y1="466.0" x2="464.0" y2="466.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="490.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact linear bijection (choi_map_inv / map_choi_inv):</text>
+<text x="36.0" y="510.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#2DD4BF">of_choi_matrix (choi_matrix Φ) = Φ   ∧   choi_matrix (of_choi_matrix J) = J</text>
+<text x="36.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Clauses scope (PP-0309): headline tag verifies forward CPTP ⇒ J ≽ 0;</text>
+<text x="36.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">converse is MatrixMap.isCompletelyPositive_iff_choi_posSemidef (same file).</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified here: infinite-dimensional channels &amp; Stinespring dilation.</text>
+<line x1="488.0" y1="74.0" x2="488.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Block anatomy of J(Φ) &amp; partial trace Tr_left(J) = I</text>
+<text x="512.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">J(Φ)_{(i,x),(j,y)} = Φ(E_{xy})_{ij} · dIn×dIn blocks of size dOut×dOut</text>
+<rect x="530.0" y="130.0" width="70.0" height="70.0" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="565.0" y="163.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#2DD4BF" text-anchor="middle">Φ(E₀₀)</text>
+<text x="565.0" y="179.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">Tr = 1</text>
+<rect x="604.0" y="130.0" width="70.0" height="70.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="0.9"/>
+<text x="639.0" y="163.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">Φ(E₀₁)</text>
+<text x="639.0" y="179.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Tr = 0</text>
+<rect x="678.0" y="130.0" width="70.0" height="70.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="0.9"/>
+<text x="713.0" y="163.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">Φ(E₀₂)</text>
+<text x="713.0" y="179.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Tr = 0</text>
+<rect x="530.0" y="204.0" width="70.0" height="70.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="0.9"/>
+<text x="565.0" y="237.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">Φ(E₁₀)</text>
+<text x="565.0" y="253.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Tr = 0</text>
+<rect x="604.0" y="204.0" width="70.0" height="70.0" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="639.0" y="237.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#2DD4BF" text-anchor="middle">Φ(E₁₁)</text>
+<text x="639.0" y="253.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">Tr = 1</text>
+<rect x="678.0" y="204.0" width="70.0" height="70.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="0.9"/>
+<text x="713.0" y="237.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">Φ(E₁₂)</text>
+<text x="713.0" y="253.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Tr = 0</text>
+<rect x="530.0" y="278.0" width="70.0" height="70.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="0.9"/>
+<text x="565.0" y="311.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">Φ(E₂₀)</text>
+<text x="565.0" y="327.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Tr = 0</text>
+<rect x="604.0" y="278.0" width="70.0" height="70.0" fill="#0C1018" fill-opacity="0.7" stroke="#1F2735" stroke-width="0.9"/>
+<text x="639.0" y="311.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">Φ(E₂₁)</text>
+<text x="639.0" y="327.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Tr = 0</text>
+<rect x="678.0" y="278.0" width="70.0" height="70.0" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="713.0" y="311.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#2DD4BF" text-anchor="middle">Φ(E₂₂)</text>
+<text x="713.0" y="327.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">Tr = 1</text>
+<line x1="760.0" y1="239.0" x2="796.0" y2="239.0" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#chT)"/>
+<text x="776.0" y="229.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="middle">Tr_left</text>
+<rect x="808.0" y="182.0" width="32.0" height="32.0" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.1"/>
+<text x="824.0" y="203.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">1</text>
+<rect x="842.0" y="182.0" width="32.0" height="32.0" fill="#0C1018" fill-opacity="0.6" stroke="#1F2735" stroke-width="0.8"/>
+<text x="858.0" y="203.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="876.0" y="182.0" width="32.0" height="32.0" fill="#0C1018" fill-opacity="0.6" stroke="#1F2735" stroke-width="0.8"/>
+<text x="892.0" y="203.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="808.0" y="216.0" width="32.0" height="32.0" fill="#0C1018" fill-opacity="0.6" stroke="#1F2735" stroke-width="0.8"/>
+<text x="824.0" y="237.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="842.0" y="216.0" width="32.0" height="32.0" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.1"/>
+<text x="858.0" y="237.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">1</text>
+<rect x="876.0" y="216.0" width="32.0" height="32.0" fill="#0C1018" fill-opacity="0.6" stroke="#1F2735" stroke-width="0.8"/>
+<text x="892.0" y="237.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="808.0" y="250.0" width="32.0" height="32.0" fill="#0C1018" fill-opacity="0.6" stroke="#1F2735" stroke-width="0.8"/>
+<text x="824.0" y="271.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="842.0" y="250.0" width="32.0" height="32.0" fill="#0C1018" fill-opacity="0.6" stroke="#1F2735" stroke-width="0.8"/>
+<text x="858.0" y="271.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="876.0" y="250.0" width="32.0" height="32.0" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.1"/>
+<text x="892.0" y="271.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">1</text>
+<text x="859.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">I (TP iff)</text>
+<line x1="512.0" y1="376.0" x2="924.0" y2="376.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Verified CPTPMap combinator algebra</text>
+<circle cx="520.0" cy="427.0" r="3.0" fill="#38BDF8"/>
+<text x="532.0" y="430.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">compose (T ∘ₘ U)</text>
+<text x="684.0" y="430.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Closed composition; associative, unital</text>
+<circle cx="520.0" cy="459.0" r="3.0" fill="#38BDF8"/>
+<text x="532.0" y="462.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">prod (T ⊗ₖₘ U)</text>
+<text x="684.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Tensor product via Kronecker PSD &amp; TP</text>
+<circle cx="520.0" cy="491.0" r="3.0" fill="#38BDF8"/>
+<text x="532.0" y="494.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">ofUnitary / ofEquiv</text>
+<text x="684.0" y="494.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Isometric U X U† &amp; index relabeling</text>
+<circle cx="520.0" cy="523.0" r="3.0" fill="#38BDF8"/>
+<text x="532.0" y="526.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">traceLeft / traceRight</text>
+<text x="684.0" y="526.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Partial traces via canonical Kraus ops</text>
+<circle cx="520.0" cy="555.0" r="3.0" fill="#38BDF8"/>
+<text x="532.0" y="558.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">replacement σ</text>
+<text x="684.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Reset X ↦ Tr(X)·σ · Choi J = σ ⊗ I</text>
+</svg>

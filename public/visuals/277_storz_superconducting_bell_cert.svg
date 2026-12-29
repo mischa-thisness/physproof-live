@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Pure CIC₀ E3 check places Storz 2023 S = 2.0747 in (2, 2√2) with Hoeffding exp ≥ 137</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">CHSH correlation corridor: LHV ≤ 2 &lt; Quantum ≤ 2√2 &lt; PR-box</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0283 (E3 published S) · Tsirelson bracket 2.8284 &lt; 2√2 &lt; 2.8285 proved in CIC₀</text>
+<rect x="62.0" y="140.0" width="85.4" height="44.0" fill="#111724" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="147.4" y="140.0" width="282.8" height="44.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.1"/>
+<rect x="430.2" y="140.0" width="109.8" height="44.0" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.1"/>
+<line x1="147.4" y1="134.0" x2="147.4" y2="190.0" stroke="#EEF2F8" stroke-width="1.5"/>
+<line x1="430.2" y1="134.0" x2="430.2" y2="190.0" stroke="#F87171" stroke-width="1.5"/>
+<text x="104.7" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">LHV ≤ 2</text>
+<text x="288.8" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="middle">Quantum corridor (2, 2√2]</text>
+<text x="485.1" y="129.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">PR > 2√2</text>
+<circle cx="172.9" cy="162.0" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.4"/>
+<circle cx="147.4" cy="162.0" r="4.2" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="488.8" cy="162.0" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.3"/>
+<text x="147.4" y="129.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">2.0 (M1)</text>
+<text x="180.9" y="129.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Storz 2.0747</text>
+<text x="430.2" y="129.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">2√2 ≈ 2.8284</text>
+<text x="488.8" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">M2: PR 3.00</text>
+<line x1="143.9" y1="184.0" x2="86.0" y2="236.0" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="2 2"/>
+<line x1="178.1" y1="184.0" x2="518.0" y2="236.0" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="2 2"/>
+<rect x="129.2" y="240.0" width="388.8" height="32.0" fill="#38BDF8" fill-opacity="0.09"/>
+<line x1="129.2" y1="236.0" x2="129.2" y2="276.0" stroke="#F87171" stroke-width="1.5"/>
+<line x1="86.0" y1="256.0" x2="518.0" y2="256.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="129.2" y1="270.0" x2="129.2" y2="275.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="129.2" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.00</text>
+<line x1="215.6" y1="270.0" x2="215.6" y2="275.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="215.6" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.02</text>
+<line x1="302.0" y1="270.0" x2="302.0" y2="275.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="302.0" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.04</text>
+<line x1="388.4" y1="270.0" x2="388.4" y2="275.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="388.4" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.06</text>
+<line x1="474.8" y1="270.0" x2="474.8" y2="275.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="474.8" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.08</text>
+<circle cx="150.8" cy="256.0" r="4.2" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<text x="154.8" y="236.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">M3: 2.005 (1.5σ, fails)</text>
+<line x1="409.1" y1="256.0" x2="494.7" y2="256.0" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="409.1" y1="250.0" x2="409.1" y2="262.0" stroke="#34D399" stroke-width="1.5"/>
+<line x1="437.6" y1="256.0" x2="466.2" y2="256.0" stroke="#FBBF24" stroke-width="4.2"/>
+<circle cx="451.9" cy="256.0" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.4"/>
+<text x="451.9" y="236.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">2.0747 ± 0.0033 (+22.6σ)</text>
+<text x="403.1" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">S−3σ = 2.0648</text>
+<line x1="36.0" y1="306.0" x2="546.0" y2="306.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Hoeffding exponent 2N·((S_lo − 2)/8)² at N = 2²⁰ = 1,048,576</text>
+<text x="36.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact integer check: 137·80000² ≤ 2·1048576·648²  (exponent ≥ 137, NOT tail prob)</text>
+<line x1="88.0" y1="548.0" x2="532.0" y2="548.0" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="551.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="88.0" y1="507.1" x2="532.0" y2="507.1" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="510.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">50</text>
+<line x1="88.0" y1="466.2" x2="532.0" y2="466.2" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="469.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">100</text>
+<line x1="88.0" y1="435.9" x2="532.0" y2="435.9" stroke="#34D399" stroke-width="1.0" stroke-dasharray="3 2"/>
+<text x="80.0" y="439.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end">137</text>
+<line x1="88.0" y1="384.4" x2="532.0" y2="384.4" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="387.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">200</text>
+<line x1="88.0" y1="548.0" x2="88.0" y2="552.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="88.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.00</text>
+<line x1="199.0" y1="548.0" x2="199.0" y2="552.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="199.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.02</text>
+<line x1="310.0" y1="548.0" x2="310.0" y2="552.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="310.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.04</text>
+<line x1="421.0" y1="548.0" x2="421.0" y2="552.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="421.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.06</text>
+<line x1="532.0" y1="548.0" x2="532.0" y2="552.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="532.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2.08</text>
+<line x1="88.0" y1="548.0" x2="532.0" y2="548.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="88.0" y1="368.0" x2="88.0" y2="548.0" stroke="#4B5870" stroke-width="1.2"/>
+<polygon points="88.0,548.0 93.5,548.0 99.1,547.9 104.7,547.8 110.2,547.6 115.7,547.3 121.3,547.0 126.9,546.7 132.4,546.3 137.9,545.8 143.5,545.3 149.1,544.8 154.6,544.1 160.1,543.5 165.7,542.7 171.3,542.0 176.8,541.1 182.3,540.3 187.9,539.3 193.5,538.3 199.0,537.3 204.5,536.2 210.1,535.0 215.7,533.8 221.2,532.6 226.7,531.2 232.3,529.9 237.9,528.5 243.4,527.0 248.9,525.5 254.5,523.9 260.1,522.2 265.6,520.5 271.1,518.8 276.7,517.0 282.3,515.2 287.8,513.3 293.3,511.3 298.9,509.3 304.5,507.2 310.0,505.1 315.5,502.9 321.1,500.7 326.7,498.4 332.2,496.1 337.7,493.7 343.3,491.3 348.9,488.8 354.4,486.2 359.9,483.6 365.5,481.0 371.1,478.3 376.6,475.5 382.1,472.7 387.7,469.8 393.3,466.9 398.8,463.9 404.3,460.9 409.9,457.8 415.5,454.7 421.0,451.5 426.5,448.2 432.1,444.9 437.7,441.6 443.2,438.2 448.7,434.7 454.3,431.2 459.9,427.6 465.4,424.0 470.9,420.4 476.5,416.6 482.1,412.8 487.6,409.0 493.1,405.1 498.7,401.2 504.3,397.2 509.8,393.1 515.3,389.0 520.9,384.9 526.5,380.7 532.0,376.4 532.0,548.0 88.0,548.0" fill="#38BDF8" fill-opacity="0.1"/>
+<polyline points="88.0,548.0 93.5,548.0 99.1,547.9 104.7,547.8 110.2,547.6 115.7,547.3 121.3,547.0 126.9,546.7 132.4,546.3 137.9,545.8 143.5,545.3 149.1,544.8 154.6,544.1 160.1,543.5 165.7,542.7 171.3,542.0 176.8,541.1 182.3,540.3 187.9,539.3 193.5,538.3 199.0,537.3 204.5,536.2 210.1,535.0 215.7,533.8 221.2,532.6 226.7,531.2 232.3,529.9 237.9,528.5 243.4,527.0 248.9,525.5 254.5,523.9 260.1,522.2 265.6,520.5 271.1,518.8 276.7,517.0 282.3,515.2 287.8,513.3 293.3,511.3 298.9,509.3 304.5,507.2 310.0,505.1 315.5,502.9 321.1,500.7 326.7,498.4 332.2,496.1 337.7,493.7 343.3,491.3 348.9,488.8 354.4,486.2 359.9,483.6 365.5,481.0 371.1,478.3 376.6,475.5 382.1,472.7 387.7,469.8 393.3,466.9 398.8,463.9 404.3,460.9 409.9,457.8 415.5,454.7 421.0,451.5 426.5,448.2 432.1,444.9 437.7,441.6 443.2,438.2 448.7,434.7 454.3,431.2 459.9,427.6 465.4,424.0 470.9,420.4 476.5,416.6 482.1,412.8 487.6,409.0 493.1,405.1 498.7,401.2 504.3,397.2 509.8,393.1 515.3,389.0 520.9,384.9 526.5,380.7 532.0,376.4" fill="none" stroke="#38BDF8" stroke-width="2.3"/>
+<line x1="447.6" y1="548.0" x2="447.6" y2="435.4" stroke="#34D399" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle cx="447.6" cy="435.4" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="439.6" y="425.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(2.0648, 137.59 ≥ 137)</text>
+<text x="310.0" y="582.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Conservative CHSH lower bound S_lo = S − 3σ</text>
+<text x="42.0" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 42 458)">Hoeffding exponent 2Nε²</text>
+<text x="36.0" y="604.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Pure CIC₀ (0 axioms) · StorzSuperconductingBellCert.lean · DOI 10.1038/s41586-023-05885-0</text>
+<line x1="564.0" y1="74.0" x2="564.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="586.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">16-vertex LHV bound (Pure CIC₀)</text>
+<text x="586.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">chsh_deterministic_lhv_bound: ∀ a₀ a₁ b₀ b₁, −2 ≤ S_det ≤ 2</text>
+<line x1="606.0" y1="148.0" x2="916.0" y2="148.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="606.0" y1="128.0" x2="916.0" y2="128.0" stroke="#F87171" stroke-width="1.0" stroke-dasharray="3 2"/>
+<line x1="606.0" y1="168.0" x2="916.0" y2="168.0" stroke="#F87171" stroke-width="1.0" stroke-dasharray="3 2"/>
+<text x="600.0" y="131.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">+2</text>
+<text x="600.0" y="171.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">−2</text>
+<line x1="616.0" y1="148.0" x2="616.0" y2="128.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="616.0" cy="128.0" r="2.8" fill="#38BDF8"/>
+<line x1="635.6" y1="148.0" x2="635.6" y2="128.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="635.6" cy="128.0" r="2.8" fill="#38BDF8"/>
+<line x1="655.2" y1="148.0" x2="655.2" y2="168.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="655.2" cy="168.0" r="2.8" fill="#38BDF8"/>
+<line x1="674.8" y1="148.0" x2="674.8" y2="168.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="674.8" cy="168.0" r="2.8" fill="#38BDF8"/>
+<line x1="694.4" y1="148.0" x2="694.4" y2="128.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="694.4" cy="128.0" r="2.8" fill="#38BDF8"/>
+<line x1="714.0" y1="148.0" x2="714.0" y2="168.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="714.0" cy="168.0" r="2.8" fill="#38BDF8"/>
+<line x1="733.6" y1="148.0" x2="733.6" y2="128.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="733.6" cy="128.0" r="2.8" fill="#38BDF8"/>
+<line x1="753.2" y1="148.0" x2="753.2" y2="168.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="753.2" cy="168.0" r="2.8" fill="#38BDF8"/>
+<line x1="772.8" y1="148.0" x2="772.8" y2="168.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="772.8" cy="168.0" r="2.8" fill="#38BDF8"/>
+<line x1="792.4" y1="148.0" x2="792.4" y2="128.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="792.4" cy="128.0" r="2.8" fill="#38BDF8"/>
+<line x1="812.0" y1="148.0" x2="812.0" y2="168.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="812.0" cy="168.0" r="2.8" fill="#38BDF8"/>
+<line x1="831.6" y1="148.0" x2="831.6" y2="128.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="831.6" cy="128.0" r="2.8" fill="#38BDF8"/>
+<line x1="851.2" y1="148.0" x2="851.2" y2="168.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="851.2" cy="168.0" r="2.8" fill="#38BDF8"/>
+<line x1="870.8" y1="148.0" x2="870.8" y2="168.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="870.8" cy="168.0" r="2.8" fill="#38BDF8"/>
+<line x1="890.4" y1="148.0" x2="890.4" y2="128.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="890.4" cy="128.0" r="2.8" fill="#38BDF8"/>
+<line x1="910.0" y1="148.0" x2="910.0" y2="128.0" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="910.0" cy="128.0" r="2.8" fill="#38BDF8"/>
+<text x="760.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Every one of 16 Bool⁴ strategies evaluates to ±2 exactly</text>
+<line x1="586.0" y1="204.0" x2="924.0" y2="204.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="586.0" y="228.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Back-computed win table vs. LHV 3/4 wall</text>
+<text x="586.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">WARNING: worked back from S = 2.0747 — NOT observed counts!</text>
+<line x1="701.1" y1="262.0" x2="701.1" y2="344.0" stroke="#F87171" stroke-width="1.5" stroke-dasharray="3 2"/>
+<text x="701.1" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">LHV 75.0%</text>
+<rect x="620.0" y="274.0" width="156.8" height="20.0" fill="#FBBF24" fill-opacity="0.72"/>
+<text x="782.8" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#FBBF24">75.93% (796,223/2²⁰)</text>
+<text x="614.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end">From S</text>
+<rect x="620.0" y="310.0" width="81.1" height="20.0" fill="#F87171" fill-opacity="0.6"/>
+<text x="707.1" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">75.00% (M4 rejected)</text>
+<text x="614.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">LHV</text>
+<text x="586.0" y="360.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB">3 × 1,048,576 &lt; 4 × 796,223  (4 balanced bins of 262,144)</text>
+<line x1="586.0" y1="380.0" x2="924.0" y2="380.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="586.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">Four negative controls refuted</text>
+<text x="586.0" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• M1: S = 2.0000 (LHV boundary) → fails S > 2</text>
+<text x="586.0" y="442.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• M2: S = 3.0000 (PR-box) → fails S² &lt; 8 (9×10⁸ > 8×10⁸)</text>
+<text x="586.0" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• M3: S = 2.0050 (1.5σ noise) → fails 5σ check</text>
+<text x="586.0" y="478.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• M4: 786,432/2²⁰ (= 3/4) → fails 3N &lt; 4W</text>
+<line x1="586.0" y1="502.0" x2="924.0" y2="502.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="586.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Evidence grade: E3 (published S only)</text>
+<text x="586.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">• Not verified: observed outcome counts (absent from file),</text>
+<text x="586.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">  actual Hoeffding tail probability (only exponent ≥ 137 is</text>
+<text x="586.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">  checked), and non-i.i.d. memory or loophole effects.</text>
+<text x="586.0" y="598.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">storzEmpiricalTierCode = 3 · zeroBundledRawData = true</text>
+</svg>

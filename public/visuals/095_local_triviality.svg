@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Principal bundle paths subdivide inside local charts and compact covers shrink cleanly</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr95t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker><marker id="arr95a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="arr95p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">1. Finite path subdivision &amp; seam transitions (exists_subdivision_along_path · PP-0112)</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">For any continuous γ : ℝ → M, monotone 0 = t₀ ≤ t₁ ≤ … ≤ t_N = 1 puts γ([tₙ, tₙ₊₁]) ⊆ U(idx n)</text>
+<ellipse cx="134.0" cy="204.0" rx="74.0" ry="48.0" fill="#2DD4BF" fill-opacity="0.1" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="134.0" y="149.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#2DD4BF" text-anchor="middle">U(i₀)</text>
+<ellipse cx="246.0" cy="186.0" rx="78.0" ry="50.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.4"/>
+<text x="246.0" y="129.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8" text-anchor="middle">U(i₁)</text>
+<ellipse cx="360.0" cy="212.0" rx="76.0" ry="48.0" fill="#2DD4BF" fill-opacity="0.1" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="360.0" y="157.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#2DD4BF" text-anchor="middle">U(i₂)</text>
+<ellipse cx="468.0" cy="184.0" rx="70.0" ry="46.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.4"/>
+<text x="468.0" y="131.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8" text-anchor="middle">U(i₃)</text>
+<path d="M 86 218 C 142 186, 198 188, 250 190 C 308 192, 344 222, 412 204 C 446 195, 482 180, 514 176" fill="none" stroke="#EEF2F8" stroke-width="2.3"/>
+<circle cx="86.0" cy="218.0" r="4.0" fill="#EEF2F8" stroke="#000000" stroke-width="1.3"/>
+<text x="86.0" y="236.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ(t₀)</text>
+<circle cx="190.0" cy="192.0" r="4.8" fill="#FBBF24" stroke="#000000" stroke-width="1.3"/>
+<text x="190.0" y="210.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ(t₁)</text>
+<circle cx="304.0" cy="203.0" r="4.8" fill="#FBBF24" stroke="#000000" stroke-width="1.3"/>
+<text x="304.0" y="221.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ(t₂)</text>
+<circle cx="414.0" cy="202.0" r="4.8" fill="#FBBF24" stroke="#000000" stroke-width="1.3"/>
+<text x="414.0" y="190.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ(t₃)</text>
+<circle cx="514.0" cy="176.0" r="4.0" fill="#EEF2F8" stroke="#000000" stroke-width="1.3"/>
+<text x="514.0" y="194.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ(t₄)</text>
+<line x1="86.0" y1="294.0" x2="514.0" y2="294.0" stroke="#4B5870" stroke-width="1.5"/>
+<line x1="88.0" y1="294.0" x2="186.7" y2="294.0" stroke="#2DD4BF" stroke-width="4.0"/>
+<text x="137.4" y="312.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#2DD4BF" text-anchor="middle">idx(0)</text>
+<line x1="190.7" y1="294.0" x2="302.3" y2="294.0" stroke="#38BDF8" stroke-width="4.0"/>
+<text x="246.5" y="312.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" text-anchor="middle">idx(1)</text>
+<line x1="306.3" y1="294.0" x2="413.6" y2="294.0" stroke="#2DD4BF" stroke-width="4.0"/>
+<text x="359.9" y="312.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#2DD4BF" text-anchor="middle">idx(2)</text>
+<line x1="417.6" y1="294.0" x2="512.0" y2="294.0" stroke="#38BDF8" stroke-width="4.0"/>
+<text x="464.8" y="312.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" text-anchor="middle">idx(3)</text>
+<line x1="86.0" y1="288.0" x2="86.0" y2="300.0" stroke="#EEF2F8" stroke-width="1.6"/>
+<text x="86.0" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">0 = t₀</text>
+<line x1="188.7" y1="288.0" x2="188.7" y2="300.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="188.7" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="middle">t1</text>
+<line x1="304.3" y1="288.0" x2="304.3" y2="300.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="304.3" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="middle">t2</text>
+<line x1="415.6" y1="288.0" x2="415.6" y2="300.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="415.6" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="middle">t3</text>
+<line x1="514.0" y1="288.0" x2="514.0" y2="300.0" stroke="#EEF2F8" stroke-width="1.6"/>
+<text x="514.0" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">t_N = 1</text>
+<line x1="556.0" y1="114.0" x2="556.0" y2="326.0" stroke="#1F2735" stroke-width="0.9"/>
+<text x="576.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Transition cocycle on overlaps</text>
+<text x="576.0" y="144.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#FBBF24">seam_mem_overlap: γ(tₙ₊₁) ∈ U(iₙ) ∩ U(iₙ₊₁)</text>
+<text x="576.0" y="162.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#2DD4BF">coord₂(p) = coord₁(p) · g₁₂(π(p))</text>
+<text x="576.0" y="178.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">sect₁(x) = g₁₂(x) • sect₂(x)</text>
+<line x1="652.0" y1="224.0" x2="834.0" y2="224.0" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#arr95t)"/>
+<line x1="842.0" y1="238.0" x2="758.0" y2="292.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr95t)"/>
+<line x1="646.0" y1="238.0" x2="730.0" y2="292.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr95p)"/>
+<circle cx="634.0" cy="224.0" r="14.0" fill="#0C1018" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="634.0" y="228.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">e₁</text>
+<circle cx="854.0" cy="224.0" r="14.0" fill="#0C1018" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="854.0" y="228.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">e₂</text>
+<circle cx="744.0" cy="304.0" r="14.0" fill="#0C1018" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="744.0" y="308.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">e₃</text>
+<text x="744.0" y="214.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#2DD4BF" text-anchor="middle">g₁₂(x)</text>
+<text x="818.0" y="274.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">g₂₃(x)</text>
+<text x="670.0" y="274.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399" text-anchor="end">g₁₃ = g₁₂·g₂₃</text>
+<line x1="36.0" y1="344.0" x2="924.0" y2="344.0" stroke="#1F2735" stroke-width="1.2"/>
+<text x="36.0" y="368.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">2. Relatively compact cover shrinking (exists_relatively_compact_refinement · PP-0113)</text>
+<text x="36.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Assuming [T2Space M] [CompactSpace M]: Stacks 09UV refines open cover {Uᵢ} to {Vᵢ} with closure(Vᵢ) ⊆ Uᵢ</text>
+<ellipse cx="158.0" cy="488.0" rx="102.0" ry="72.0" fill="#2DD4BF" fill-opacity="0.05" stroke="#2DD4BF" stroke-width="1.3" stroke-dasharray="5 3"/>
+<ellipse cx="158.0" cy="488.0" rx="79.0" ry="54.0" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="2 2"/>
+<ellipse cx="158.0" cy="488.0" rx="72.0" ry="48.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.7"/>
+<text x="158.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">V₁</text>
+<text x="158.0" y="410.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#2DD4BF" text-anchor="middle">U₁</text>
+<ellipse cx="306.0" cy="496.0" rx="106.0" ry="74.0" fill="#2DD4BF" fill-opacity="0.05" stroke="#2DD4BF" stroke-width="1.3" stroke-dasharray="5 3"/>
+<ellipse cx="306.0" cy="496.0" rx="83.0" ry="56.0" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="2 2"/>
+<ellipse cx="306.0" cy="496.0" rx="76.0" ry="50.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.7"/>
+<text x="306.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">V₂</text>
+<text x="306.0" y="416.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#2DD4BF" text-anchor="middle">U₂</text>
+<ellipse cx="444.0" cy="478.0" rx="92.0" ry="68.0" fill="#2DD4BF" fill-opacity="0.05" stroke="#2DD4BF" stroke-width="1.3" stroke-dasharray="5 3"/>
+<ellipse cx="444.0" cy="478.0" rx="69.0" ry="50.0" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="2 2"/>
+<ellipse cx="444.0" cy="478.0" rx="62.0" ry="44.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.7"/>
+<text x="444.0" y="482.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">V₃</text>
+<text x="444.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#2DD4BF" text-anchor="middle">U₃</text>
+<text x="158.0" y="578.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="start">Vᵢ ⊆ closure(Vᵢ) ⊆ Uᵢ   (strict buffer inside each chart)</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">⋃ᵢ Vᵢ = M still covers compact Hausdorff base M (no gaps opened).</text>
+<line x1="556.0" y1="404.0" x2="924.0" y2="404.0" stroke="#34D399" stroke-width="1.5"/>
+<text x="576.0" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Preserved bundle data under restriction</text>
+<text x="576.0" y="448.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">LTB'.toPrincipalBundle = LTB.toPrincipalBundle</text>
+<text x="576.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Underlying principal G-bundle unchanged</text>
+<text x="576.0" y="484.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">∀ i, closure (LTB'.baseSet i) ⊆ LTB.baseSet i</text>
+<text x="576.0" y="498.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Stacks 09UV shrinking inclusion</text>
+<text x="576.0" y="520.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">∀ i p, (LTB'.triv i).coord p = (LTB.triv i).coord p</text>
+<text x="576.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Fiber group coordinates identical</text>
+<text x="576.0" y="556.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">∀ i x, (LTB'.triv i).sect x = (LTB.triv i).sect x</text>
+<text x="576.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Local sections &amp; transitions identical</text>
+<text x="576.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms · 0 sorry · PP-0112/113 · Stacks 09UV</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Verlet, Yoshida-4, implicit midpoint, and Cayley transforms preserve the 2-form ω</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr155c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr155p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr155r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="arr155a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Störmer-Verlet Kick-Drift-Kick preserves phase area dq ∧ dp</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Separable C² Hamiltonian H(q,p) = T(p) + V(q): each shear has unit Jacobian det = 1</text>
+<line x1="50.0" y1="194.0" x2="142.0" y2="194.0" stroke="#131924" stroke-width="0.9"/>
+<line x1="96.0" y1="148.0" x2="96.0" y2="240.0" stroke="#131924" stroke-width="0.9"/>
+<polygon points="73.5,216.5 118.5,216.5 118.5,171.5 73.5,171.5" fill="#C5CEDB" fill-opacity="0.18" stroke="#C5CEDB" stroke-width="1.8"/>
+<text x="96.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB" text-anchor="middle">z₀</text>
+<text x="96.0" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Area = 1</text>
+<line x1="144.0" y1="194.0" x2="172.0" y2="194.0" stroke="#4B5870" stroke-width="1.5" marker-end="url(#arr155c)"/>
+<line x1="174.0" y1="194.0" x2="266.0" y2="194.0" stroke="#131924" stroke-width="0.9"/>
+<line x1="220.0" y1="148.0" x2="220.0" y2="240.0" stroke="#131924" stroke-width="0.9"/>
+<polygon points="197.5,204.1 242.5,228.9 242.5,183.9 197.5,159.1" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="220.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Kick(h/2)</text>
+<text x="220.0" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">p − ½h∇V(q)</text>
+<line x1="268.0" y1="194.0" x2="296.0" y2="194.0" stroke="#4B5870" stroke-width="1.5" marker-end="url(#arr155c)"/>
+<line x1="298.0" y1="194.0" x2="390.0" y2="194.0" stroke="#131924" stroke-width="0.9"/>
+<line x1="344.0" y1="148.0" x2="344.0" y2="240.0" stroke="#131924" stroke-width="0.9"/>
+<polygon points="312.9,204.1 336.9,228.9 375.1,183.9 351.1,159.1" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-width="1.8"/>
+<text x="344.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">Drift(h)</text>
+<text x="344.0" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">q + h∇T(p)</text>
+<line x1="392.0" y1="194.0" x2="420.0" y2="194.0" stroke="#4B5870" stroke-width="1.5" marker-end="url(#arr155c)"/>
+<line x1="422.0" y1="194.0" x2="514.0" y2="194.0" stroke="#131924" stroke-width="0.9"/>
+<line x1="468.0" y1="148.0" x2="468.0" y2="240.0" stroke="#131924" stroke-width="0.9"/>
+<polygon points="436.9,187.0 460.9,224.9 499.1,201.0 475.1,163.1" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.8"/>
+<text x="468.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Kick(h/2)</text>
+<text x="468.0" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">det DΦ = 1</text>
+<line x1="36.0" y1="286.0" x2="520.0" y2="286.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="308.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Yoshida 3-stage symmetric composition (PP-0031, clauses)</text>
+<text x="36.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact algebraic weights: 2w₁ + w₀ = 1 and 2w₁³ + w₀³ = 0 (cancels O(h³) error)</text>
+<line x1="174.3" y1="344.0" x2="174.3" y2="506.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="174.3" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0h</text>
+<line x1="283.5" y1="344.0" x2="283.5" y2="506.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="283.5" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5h</text>
+<line x1="392.8" y1="344.0" x2="392.8" y2="506.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="392.8" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1h</text>
+<line x1="174.3" y1="372.0" x2="469.5" y2="372.0" stroke="#38BDF8" stroke-width="2.8" marker-end="url(#arr155c)"/>
+<circle cx="174.3" cy="372.0" r="3.8" fill="#EEF2F8"/>
+<text x="321.9" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Stage 1: SV(w₁h),  w₁ = +1.3512</text>
+<line x1="469.5" y1="422.0" x2="97.6" y2="422.0" stroke="#F87171" stroke-width="2.8" marker-end="url(#arr155r)"/>
+<line x1="469.5" y1="372.0" x2="469.5" y2="422.0" stroke="#4B5870" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="283.5" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">Stage 2 (backward): SV(w₀h),  w₀ = -1.7024</text>
+<line x1="97.6" y1="472.0" x2="392.8" y2="472.0" stroke="#34D399" stroke-width="2.8" marker-end="url(#arr155p)"/>
+<line x1="97.6" y1="422.0" x2="97.6" y2="472.0" stroke="#4B5870" stroke-width="1.0" stroke-dasharray="2 2"/>
+<circle cx="392.8" cy="472.0" r="4.4" fill="#34D399" stroke="#000000" stroke-width="1.3"/>
+<text x="244.2" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Stage 3: SV(w₁h) → net step 2w₁ + w₀ = 1.0000 h</text>
+<text x="36.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Also proved in Integrators.lean: stormerVerlet_symm_inv (Φ₋ₕ ∘ Φₕ = id)</text>
+<text x="36.0" y="567.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">and stormerVerlet_timeReversible (R ∘ Φₕ ∘ R ∘ Φₕ = id for odd ∇T).</text>
+<text x="36.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">PP-0031 caveat (clauses): proves C² symplecticity here; O(h⁴) error is in ShadowHamiltonian.</text>
+<line x1="544.0" y1="74.0" x2="544.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="568.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Implicit midpoint &amp; Cayley Sp(2n, ℝ) lift</text>
+<text x="568.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Four verified headlines · standard axioms only · 0 sorry</text>
+<rect x="568.0" y="122.0" width="152.0" height="74.0" fill="#111724" stroke="#38BDF8" stroke-width="1.3"/>
+<text x="644.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Lie algebra sp(2n)</text>
+<text x="644.0" y="164.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">AᵀJ + JA = 0</text>
+<text x="644.0" y="182.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">e.g. A = J·S (Sᵀ=S)</text>
+<line x1="720.0" y1="159.0" x2="772.0" y2="159.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#arr155p)"/>
+<text x="746.0" y="148.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">Cayley</text>
+<rect x="774.0" y="122.0" width="150.0" height="74.0" fill="#111724" stroke="#34D399" stroke-width="1.3"/>
+<text x="849.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Lie group Sp(2n)</text>
+<text x="849.0" y="164.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">MᵀJM = J</text>
+<text x="849.0" y="182.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">M = (I−½hA)⁻¹(I+½hA)</text>
+<line x1="568.0" y1="224.0" x2="568.0" y2="286.0" stroke="#34D399" stroke-width="3.0"/>
+<text x="580.0" y="236.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399">PP-0030 (whole): stormerVerlet_contDiff_isSymplectic</text>
+<text x="580.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">C² separable H = T(p) + V(q) on complete inner product space Q</text>
+<text x="580.0" y="272.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">⇒ Kick(h/2) ∘ Drift(h) ∘ Kick(h/2) preserves canonical ω.</text>
+<line x1="568.0" y1="316.0" x2="568.0" y2="378.0" stroke="#FBBF24" stroke-width="3.0"/>
+<text x="580.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#FBBF24">PP-0031 (clauses): yoshida4_contDiff_isSymplectic</text>
+<text x="580.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">3-stage Yoshida composition is symplectic for any C² (T, V).</text>
+<text x="580.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Clause note: 4th-order accuracy is not part of this statement.</text>
+<line x1="568.0" y1="408.0" x2="568.0" y2="470.0" stroke="#38BDF8" stroke-width="3.0"/>
+<text x="580.0" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#38BDF8">PP-0139 (whole): implicitMidpoint_isSymplecticAt</text>
+<text x="580.0" y="440.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Φ(z) − z = h·X(½(z + Φ(z))) is symplectic at z if Φ is</text>
+<text x="580.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">differentiable at z &amp; DX is inf. symplectic at midpoint (Φ assumed).</text>
+<line x1="568.0" y1="500.0" x2="568.0" y2="562.0" stroke="#2DD4BF" stroke-width="3.0"/>
+<text x="580.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#2DD4BF">PP-0140 (whole): cayley_transform_isSymplectic</text>
+<text x="580.0" y="532.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Whenever P_inv = (I − ½hA)⁻¹ exists &amp; AᵀJ + JA = 0,</text>
+<text x="580.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Cayley matrix P_inv·(I + ½hA) satisfies MᵀJM = J exactly.</text>
+<line x1="568.0" y1="578.0" x2="924.0" y2="578.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="568.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0139: existence/uniqueness of implicit step Φ for small h is assumed.</text>
+</svg>

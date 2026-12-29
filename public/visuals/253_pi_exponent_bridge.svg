@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Exact μ(π) = 2 settles Flint-Hills convergence and sharpens {nπ} discrepancy to O(N⁻¹⁺η)</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Irrationality measure μ(π) = 2 exact (PP-0170)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): ∀ ν > 2, ∃ Q ≥ 2, ∀ q ≥ Q, |π − p/q| ≥ q⁻ν  (sSup = 2)</text>
+<rect x="54.0" y="156.0" width="27.9" height="36.0" fill="#F87171" fill-opacity="0.1"/>
+<rect x="81.9" y="156.0" width="27.9" height="36.0" fill="#34D399" fill-opacity="0.14"/>
+<line x1="54.0" y1="174.0" x2="444.0" y2="174.0" stroke="#4B5870" stroke-width="1.3"/>
+<line x1="81.9" y1="170.0" x2="81.9" y2="178.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="81.9" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="137.6" y1="170.0" x2="137.6" y2="178.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="137.6" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="193.3" y1="170.0" x2="193.3" y2="178.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="193.3" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="249.0" y1="170.0" x2="249.0" y2="178.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="249.0" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="304.7" y1="170.0" x2="304.7" y2="178.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="304.7" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="360.4" y1="170.0" x2="360.4" y2="178.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="360.4" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">7</text>
+<line x1="416.1" y1="170.0" x2="416.1" y2="178.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="416.1" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="81.9" y1="146.0" x2="81.9" y2="178.0" stroke="#38BDF8" stroke-width="2.4"/>
+<circle cx="81.9" cy="174.0" r="5.2" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<text x="81.9" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">μ(π) = 2 (exact!)</text>
+<line x1="109.7" y1="152.0" x2="109.7" y2="192.0" stroke="#34D399" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="115.7" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">μ &lt; 5/2 ⇒ Flint-Hills</text>
+<circle cx="366.2" cy="174.0" r="4.0" fill="#FBBF24"/>
+<text x="366.2" y="158.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">7.103 (ZZ 2020)</text>
+<text x="394.2" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">7.606 (Salikhov)</text>
+<text x="67.9" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">Dirichlet ≥ 2</text>
+<line x1="36.0" y1="224.0" x2="456.0" y2="224.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Flint-Hills terms a_n = 1 / (n³ sin² n) (PP-0172)</text>
+<text x="36.0" y="265.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact computed stems (n = 1..400): convergent spikes at π-convergents n = 3, 22, 355</text>
+<line x1="78.0" y1="536.0" x2="448.0" y2="536.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="486.0" x2="448.0" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="436.0" x2="448.0" y2="436.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="386.0" x2="448.0" y2="386.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="336.0" x2="448.0" y2="336.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="286.0" x2="448.0" y2="286.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="536.0" x2="448.0" y2="536.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="78.0" y1="286.0" x2="78.0" y2="536.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="78.0" y1="536.0" x2="78.0" y2="540.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="169.8" y1="536.0" x2="169.8" y2="540.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="169.8" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">100</text>
+<line x1="262.5" y1="536.0" x2="262.5" y2="540.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="262.5" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">200</text>
+<line x1="355.3" y1="536.0" x2="355.3" y2="540.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="355.3" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">300</text>
+<line x1="448.0" y1="536.0" x2="448.0" y2="540.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="448.0" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">400</text>
+<line x1="73.5" y1="536.0" x2="78.0" y2="536.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="539.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁸</text>
+<line x1="73.5" y1="486.0" x2="78.0" y2="486.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="489.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁶</text>
+<line x1="73.5" y1="436.0" x2="78.0" y2="436.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="439.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁴</text>
+<line x1="73.5" y1="386.0" x2="78.0" y2="386.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="389.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻²</text>
+<line x1="73.5" y1="336.0" x2="78.0" y2="336.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="339.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁰</text>
+<line x1="73.5" y1="286.0" x2="78.0" y2="286.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="69.5" y="289.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10²</text>
+<line x1="78.0" y1="536.0" x2="78.0" y2="332.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="78.9" y1="536.0" x2="78.9" y2="356.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="79.9" y1="536.0" x2="79.9" y2="329.3" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="79.9" cy="329.3" r="3.6" fill="#FBBF24" stroke="#000000" stroke-width="0.9"/>
+<line x1="80.8" y1="536.0" x2="80.8" y2="375.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="81.7" y1="536.0" x2="81.7" y2="387.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="82.6" y1="536.0" x2="82.6" y2="366.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="83.6" y1="536.0" x2="83.6" y2="390.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="84.5" y1="536.0" x2="84.5" y2="403.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="85.4" y1="536.0" x2="85.4" y2="388.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="86.3" y1="536.0" x2="86.3" y2="397.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="87.3" y1="536.0" x2="87.3" y2="414.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="88.2" y1="536.0" x2="88.2" y2="403.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="89.1" y1="536.0" x2="89.1" y2="400.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="90.1" y1="536.0" x2="90.1" y2="421.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="91.0" y1="536.0" x2="91.0" y2="414.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="91.9" y1="536.0" x2="91.9" y2="399.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="92.8" y1="536.0" x2="92.8" y2="427.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="93.8" y1="536.0" x2="93.8" y2="423.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="94.7" y1="536.0" x2="94.7" y2="390.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="95.6" y1="536.0" x2="95.6" y2="431.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="96.5" y1="536.0" x2="96.5" y2="431.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="97.5" y1="536.0" x2="97.5" y2="334.0" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="97.5" cy="334.0" r="3.6" fill="#FBBF24" stroke="#000000" stroke-width="0.9"/>
+<line x1="98.4" y1="536.0" x2="98.4" y2="434.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="99.3" y1="536.0" x2="99.3" y2="437.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="100.3" y1="536.0" x2="100.3" y2="396.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="101.2" y1="536.0" x2="101.2" y2="436.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="102.1" y1="536.0" x2="102.1" y2="442.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="103.0" y1="536.0" x2="103.0" y2="416.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="104.0" y1="536.0" x2="104.0" y2="436.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="104.9" y1="536.0" x2="104.9" y2="446.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="105.8" y1="536.0" x2="105.8" y2="428.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="106.7" y1="536.0" x2="106.7" y2="436.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="107.7" y1="536.0" x2="107.7" y2="449.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="108.6" y1="536.0" x2="108.6" y2="437.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="109.5" y1="536.0" x2="109.5" y2="433.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="110.5" y1="536.0" x2="110.5" y2="452.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="111.4" y1="536.0" x2="111.4" y2="444.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="112.3" y1="536.0" x2="112.3" y2="428.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="113.2" y1="536.0" x2="113.2" y2="454.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="114.2" y1="536.0" x2="114.2" y2="449.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="115.1" y1="536.0" x2="115.1" y2="417.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="116.0" y1="536.0" x2="116.0" y2="455.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="116.9" y1="536.0" x2="116.9" y2="454.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="117.9" y1="536.0" x2="117.9" y2="371.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="119.7" y1="536.0" x2="119.7" y2="458.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="120.7" y1="536.0" x2="120.7" y2="416.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="121.6" y1="536.0" x2="121.6" y2="456.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="123.4" y1="536.0" x2="123.4" y2="434.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="124.4" y1="536.0" x2="124.4" y2="455.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="125.3" y1="536.0" x2="125.3" y2="464.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="126.2" y1="536.0" x2="126.2" y2="445.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="127.1" y1="536.0" x2="127.1" y2="453.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="129.0" y1="536.0" x2="129.0" y2="453.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="129.9" y1="536.0" x2="129.9" y2="449.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="130.9" y1="536.0" x2="130.9" y2="468.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="132.7" y1="536.0" x2="132.7" y2="443.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="134.6" y1="536.0" x2="134.6" y2="463.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="135.5" y1="536.0" x2="135.5" y2="432.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="136.4" y1="536.0" x2="136.4" y2="469.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="138.3" y1="536.0" x2="138.3" y2="393.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="140.1" y1="536.0" x2="140.1" y2="471.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="141.1" y1="536.0" x2="141.1" y2="426.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="142.0" y1="536.0" x2="142.0" y2="468.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="143.8" y1="536.0" x2="143.8" y2="445.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="145.7" y1="536.0" x2="145.7" y2="475.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="147.5" y1="536.0" x2="147.5" y2="464.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="149.4" y1="536.0" x2="149.4" y2="463.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="151.3" y1="536.0" x2="151.3" y2="478.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="153.1" y1="536.0" x2="153.1" y2="454.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="155.0" y1="536.0" x2="155.0" y2="473.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="155.9" y1="536.0" x2="155.9" y2="443.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="156.8" y1="536.0" x2="156.8" y2="479.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="158.7" y1="536.0" x2="158.7" y2="409.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="160.5" y1="536.0" x2="160.5" y2="480.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="161.5" y1="536.0" x2="161.5" y2="434.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="162.4" y1="536.0" x2="162.4" y2="477.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="164.2" y1="536.0" x2="164.2" y2="453.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="166.1" y1="536.0" x2="166.1" y2="484.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="167.9" y1="536.0" x2="167.9" y2="473.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="169.8" y1="536.0" x2="169.8" y2="471.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="171.7" y1="536.0" x2="171.7" y2="486.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="173.5" y1="536.0" x2="173.5" y2="462.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="175.4" y1="536.0" x2="175.4" y2="481.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="176.3" y1="536.0" x2="176.3" y2="451.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="177.2" y1="536.0" x2="177.2" y2="486.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="179.1" y1="536.0" x2="179.1" y2="421.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="180.9" y1="536.0" x2="180.9" y2="487.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="181.9" y1="536.0" x2="181.9" y2="439.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="182.8" y1="536.0" x2="182.8" y2="485.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="184.6" y1="536.0" x2="184.6" y2="459.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="186.5" y1="536.0" x2="186.5" y2="491.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="188.4" y1="536.0" x2="188.4" y2="480.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="190.2" y1="536.0" x2="190.2" y2="477.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="192.1" y1="536.0" x2="192.1" y2="492.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="193.9" y1="536.0" x2="193.9" y2="469.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="195.8" y1="536.0" x2="195.8" y2="486.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="197.6" y1="536.0" x2="197.6" y2="493.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="199.5" y1="536.0" x2="199.5" y2="431.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="201.3" y1="536.0" x2="201.3" y2="492.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="202.3" y1="536.0" x2="202.3" y2="443.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="203.2" y1="536.0" x2="203.2" y2="490.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="205.0" y1="536.0" x2="205.0" y2="464.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="206.9" y1="536.0" x2="206.9" y2="496.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="208.8" y1="536.0" x2="208.8" y2="485.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="210.6" y1="536.0" x2="210.6" y2="482.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="212.5" y1="536.0" x2="212.5" y2="498.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="214.3" y1="536.0" x2="214.3" y2="475.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="216.2" y1="536.0" x2="216.2" y2="491.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="218.0" y1="536.0" x2="218.0" y2="498.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="219.9" y1="536.0" x2="219.9" y2="439.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="221.7" y1="536.0" x2="221.7" y2="497.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="222.7" y1="536.0" x2="222.7" y2="445.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="223.6" y1="536.0" x2="223.6" y2="495.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="225.4" y1="536.0" x2="225.4" y2="468.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="227.3" y1="536.0" x2="227.3" y2="501.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="229.2" y1="536.0" x2="229.2" y2="490.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="231.0" y1="536.0" x2="231.0" y2="486.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="232.9" y1="536.0" x2="232.9" y2="502.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="234.7" y1="536.0" x2="234.7" y2="480.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="236.6" y1="536.0" x2="236.6" y2="496.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="238.4" y1="536.0" x2="238.4" y2="502.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="240.3" y1="536.0" x2="240.3" y2="446.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="242.1" y1="536.0" x2="242.1" y2="501.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="243.1" y1="536.0" x2="243.1" y2="447.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="244.0" y1="536.0" x2="244.0" y2="500.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="245.8" y1="536.0" x2="245.8" y2="471.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="247.7" y1="536.0" x2="247.7" y2="505.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="249.6" y1="536.0" x2="249.6" y2="495.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="251.4" y1="536.0" x2="251.4" y2="490.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="253.3" y1="536.0" x2="253.3" y2="506.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="255.1" y1="536.0" x2="255.1" y2="484.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="257.0" y1="536.0" x2="257.0" y2="499.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="258.8" y1="536.0" x2="258.8" y2="506.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="260.7" y1="536.0" x2="260.7" y2="453.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="262.5" y1="536.0" x2="262.5" y2="505.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="263.5" y1="536.0" x2="263.5" y2="448.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="264.4" y1="536.0" x2="264.4" y2="504.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="266.2" y1="536.0" x2="266.2" y2="474.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="268.1" y1="536.0" x2="268.1" y2="509.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="270.0" y1="536.0" x2="270.0" y2="499.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="271.8" y1="536.0" x2="271.8" y2="493.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="273.7" y1="536.0" x2="273.7" y2="510.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="275.5" y1="536.0" x2="275.5" y2="488.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="277.4" y1="536.0" x2="277.4" y2="503.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="279.2" y1="536.0" x2="279.2" y2="510.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="281.1" y1="536.0" x2="281.1" y2="459.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="282.9" y1="536.0" x2="282.9" y2="508.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="283.9" y1="536.0" x2="283.9" y2="448.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="284.8" y1="536.0" x2="284.8" y2="507.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="286.6" y1="536.0" x2="286.6" y2="476.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="288.5" y1="536.0" x2="288.5" y2="512.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="290.4" y1="536.0" x2="290.4" y2="502.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="292.2" y1="536.0" x2="292.2" y2="496.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="294.1" y1="536.0" x2="294.1" y2="513.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="295.9" y1="536.0" x2="295.9" y2="492.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="297.8" y1="536.0" x2="297.8" y2="506.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="299.6" y1="536.0" x2="299.6" y2="513.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="301.5" y1="536.0" x2="301.5" y2="464.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="303.3" y1="536.0" x2="303.3" y2="511.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="304.3" y1="536.0" x2="304.3" y2="447.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="305.2" y1="536.0" x2="305.2" y2="510.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="307.0" y1="536.0" x2="307.0" y2="478.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="308.9" y1="536.0" x2="308.9" y2="515.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="310.8" y1="536.0" x2="310.8" y2="505.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="312.6" y1="536.0" x2="312.6" y2="499.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="314.5" y1="536.0" x2="314.5" y2="516.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="316.3" y1="536.0" x2="316.3" y2="495.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="318.2" y1="536.0" x2="318.2" y2="508.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="320.0" y1="536.0" x2="320.0" y2="516.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="321.9" y1="536.0" x2="321.9" y2="468.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="323.7" y1="536.0" x2="323.7" y2="514.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="324.7" y1="536.0" x2="324.7" y2="445.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="325.6" y1="536.0" x2="325.6" y2="513.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="327.4" y1="536.0" x2="327.4" y2="480.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="329.3" y1="536.0" x2="329.3" y2="517.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="331.2" y1="536.0" x2="331.2" y2="508.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="333.0" y1="536.0" x2="333.0" y2="501.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="334.9" y1="536.0" x2="334.9" y2="519.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="336.7" y1="536.0" x2="336.7" y2="499.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="338.6" y1="536.0" x2="338.6" y2="511.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="340.4" y1="536.0" x2="340.4" y2="518.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="342.3" y1="536.0" x2="342.3" y2="473.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="344.1" y1="536.0" x2="344.1" y2="517.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="345.1" y1="536.0" x2="345.1" y2="441.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="346.0" y1="536.0" x2="346.0" y2="516.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="347.8" y1="536.0" x2="347.8" y2="482.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="349.7" y1="536.0" x2="349.7" y2="520.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="351.6" y1="536.0" x2="351.6" y2="511.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="353.4" y1="536.0" x2="353.4" y2="503.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="355.3" y1="536.0" x2="355.3" y2="521.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="357.1" y1="536.0" x2="357.1" y2="501.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="359.0" y1="536.0" x2="359.0" y2="513.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="360.8" y1="536.0" x2="360.8" y2="521.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="362.7" y1="536.0" x2="362.7" y2="477.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="364.5" y1="536.0" x2="364.5" y2="519.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="365.5" y1="536.0" x2="365.5" y2="435.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="366.4" y1="536.0" x2="366.4" y2="519.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="368.3" y1="536.0" x2="368.3" y2="483.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="370.1" y1="536.0" x2="370.1" y2="522.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="372.0" y1="536.0" x2="372.0" y2="514.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="373.8" y1="536.0" x2="373.8" y2="505.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="375.7" y1="536.0" x2="375.7" y2="524.1" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="377.5" y1="536.0" x2="377.5" y2="504.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="379.4" y1="536.0" x2="379.4" y2="515.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="381.2" y1="536.0" x2="381.2" y2="523.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="383.1" y1="536.0" x2="383.1" y2="481.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="384.9" y1="536.0" x2="384.9" y2="521.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="385.9" y1="536.0" x2="385.9" y2="422.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="386.8" y1="536.0" x2="386.8" y2="521.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="388.7" y1="536.0" x2="388.7" y2="484.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="390.5" y1="536.0" x2="390.5" y2="524.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="392.4" y1="536.0" x2="392.4" y2="516.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="394.2" y1="536.0" x2="394.2" y2="507.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="396.1" y1="536.0" x2="396.1" y2="526.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="397.9" y1="536.0" x2="397.9" y2="507.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="399.8" y1="536.0" x2="399.8" y2="517.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="401.6" y1="536.0" x2="401.6" y2="525.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="403.5" y1="536.0" x2="403.5" y2="484.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="405.3" y1="536.0" x2="405.3" y2="523.4" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="406.3" y1="536.0" x2="406.3" y2="301.2" stroke="#FBBF24" stroke-width="1.9"/>
+<circle cx="406.3" cy="301.2" r="3.6" fill="#FBBF24" stroke="#000000" stroke-width="0.9"/>
+<line x1="407.2" y1="536.0" x2="407.2" y2="523.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="409.1" y1="536.0" x2="409.1" y2="485.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="410.9" y1="536.0" x2="410.9" y2="526.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="412.8" y1="536.0" x2="412.8" y2="518.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="414.6" y1="536.0" x2="414.6" y2="508.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="416.5" y1="536.0" x2="416.5" y2="528.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="418.3" y1="536.0" x2="418.3" y2="509.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="420.2" y1="536.0" x2="420.2" y2="519.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="422.0" y1="536.0" x2="422.0" y2="527.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="423.9" y1="536.0" x2="423.9" y2="487.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="425.7" y1="536.0" x2="425.7" y2="525.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="426.7" y1="536.0" x2="426.7" y2="426.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="427.6" y1="536.0" x2="427.6" y2="525.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="429.5" y1="536.0" x2="429.5" y2="485.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="431.3" y1="536.0" x2="431.3" y2="528.7" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="433.2" y1="536.0" x2="433.2" y2="520.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="435.0" y1="536.0" x2="435.0" y2="510.3" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="436.9" y1="536.0" x2="436.9" y2="530.2" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="438.7" y1="536.0" x2="438.7" y2="511.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="440.6" y1="536.0" x2="440.6" y2="520.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="442.4" y1="536.0" x2="442.4" y2="529.9" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="444.3" y1="536.0" x2="444.3" y2="490.8" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="446.1" y1="536.0" x2="446.1" y2="527.0" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="447.1" y1="536.0" x2="447.1" y2="443.5" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<line x1="448.0" y1="536.0" x2="448.0" y2="527.6" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.55"/>
+<text x="87.9" y="315.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=3 (a₃ ≈ 1.85)</text>
+<text x="109.5" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=22 (22/7 spike)</text>
+<text x="398.3" y="295.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=355 (355/113 spike, a₃₅₅ ≈ 24.9)</text>
+<text x="263.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Index n (1 to 400)</text>
+<text x="40.0" y="411.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 40 411)">Term 1 / (n³ sin² n) (log₁₀)</text>
+<text x="36.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0170..0172 · PiExponentBridge.lean</text>
+<line x1="476.0" y1="74.0" x2="476.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Near-optimal {n π} discrepancy decay O(N⁻¹⁺η) (PP-0171)</text>
+<text x="500.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact exponents (Lean): dyadic spacing lifts N⁻¹/(3+2ε) to N⁻¹⁺η ∀ η > 0</text>
+<line x1="550.0" y1="386.0" x2="916.0" y2="386.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="300.0" x2="916.0" y2="300.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="214.0" x2="916.0" y2="214.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="128.0" x2="916.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="128.0" x2="550.0" y2="386.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="623.2" y1="128.0" x2="623.2" y2="386.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="696.4" y1="128.0" x2="696.4" y2="386.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="769.6" y1="128.0" x2="769.6" y2="386.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="842.8" y1="128.0" x2="842.8" y2="386.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="916.0" y1="128.0" x2="916.0" y2="386.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="550.0" y1="386.0" x2="916.0" y2="386.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="550.0" y1="128.0" x2="550.0" y2="386.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="550.0" y1="386.0" x2="550.0" y2="390.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="550.0" y="403.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10¹</text>
+<line x1="623.2" y1="386.0" x2="623.2" y2="390.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="623.2" y="403.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10²</text>
+<line x1="696.4" y1="386.0" x2="696.4" y2="390.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="696.4" y="403.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10³</text>
+<line x1="769.6" y1="386.0" x2="769.6" y2="390.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="769.6" y="403.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁴</text>
+<line x1="842.8" y1="386.0" x2="842.8" y2="390.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="842.8" y="403.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁵</text>
+<line x1="916.0" y1="386.0" x2="916.0" y2="390.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="916.0" y="403.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁶</text>
+<line x1="545.5" y1="386.0" x2="550.0" y2="386.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="389.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁶</text>
+<line x1="545.5" y1="300.0" x2="550.0" y2="300.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="303.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁴</text>
+<line x1="545.5" y1="214.0" x2="550.0" y2="214.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="217.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻²</text>
+<line x1="545.5" y1="128.0" x2="550.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="541.5" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁰</text>
+<line x1="550.0" y1="142.3" x2="916.0" y2="214.0" stroke="#FBBF24" stroke-width="2.0" stroke-dasharray="5 3"/>
+<polygon points="550.0,167.6 916.0,365.4 916.0,386.0 550.0,171.0" fill="#34D399" fill-opacity="0.16"/>
+<polyline points="550.0,167.6 916.0,365.4" fill="none" stroke="#34D399" stroke-width="2.5"/>
+<polyline points="550.0,171.0 916.0,386.0" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="905.0" y="161.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Power decay: O(N⁻¹/(³⁺²ε))</text>
+<text x="905.0" y="246.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Dyadic spacing: O(N⁻¹⁺η) ∀ η > 0</text>
+<text x="703.7" y="293.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">slope −1 limit</text>
+<text x="733.0" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Sample count N (log₁₀ scale)</text>
+<text x="502.0" y="257.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 502 257)">Discrepancy D_N (log₁₀)</text>
+<line x1="500.0" y1="438.0" x2="924.0" y2="438.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="462.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Unconditional Rung-2 package powered by μ(π) = 2</text>
+<text x="500.0" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">• Effective bound: ∀ ε > 0, ∃ C > 0, HasEffectiveIrrationalityBound π (2+ε) C</text>
+<text x="500.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Weyl sums: ‖∑_{n&lt;N} e(h n π)‖ ≤ h^(1+ε) / (2C)</text>
+<text x="500.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• Linear TMD defeat (∀ b ≥ 2): L ≤ 2n + K  (and (1+ε)n + K)</text>
+<text x="500.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• Total digit algorithm: ∃ C₀, totalBaseDigit b 3 C₀ computablePi n = baseDigit</text>
+<line x1="500.0" y1="558.0" x2="924.0" y2="558.0" stroke="#FBBF24" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="500.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Not verified (PP-0171): matching Ω(N⁻¹) lower bound &amp; explicit constant A(η).</text>
+</svg>

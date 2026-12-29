@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Both 16-dimensional complex chiral half-spinor representations of Spin(10) are irreducible</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr85c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr85p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr85a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">5-bit occupation hypercube Q₅ = 16₊ (even) ⊕ 16₋ (odd)</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">BasisIndex = Fin 5 → Bool · DiracSpace ≅ ℂ³² · parity preserves chirality</text>
+<line x1="74.0" y1="323.0" x2="148.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="74.0" y1="323.0" x2="148.0" y2="227.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="74.0" y1="323.0" x2="148.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="74.0" y1="323.0" x2="148.0" y2="418.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="74.0" y1="323.0" x2="148.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="132.0" x2="224.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="132.0" x2="224.0" y2="174.4" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="132.0" x2="224.0" y2="259.3" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="132.0" x2="224.0" y2="386.7" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="227.5" x2="224.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="227.5" x2="224.0" y2="216.9" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="227.5" x2="224.0" y2="301.8" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="227.5" x2="224.0" y2="429.1" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="132.0" x2="300.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="132.0" x2="300.0" y2="174.4" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="132.0" x2="300.0" y2="301.8" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="323.0" x2="224.0" y2="174.4" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="323.0" x2="224.0" y2="216.9" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="323.0" x2="224.0" y2="344.2" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="323.0" x2="224.0" y2="471.6" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="174.4" x2="300.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="174.4" x2="300.0" y2="216.9" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="174.4" x2="300.0" y2="344.2" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="216.9" x2="300.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="216.9" x2="300.0" y2="259.3" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="216.9" x2="300.0" y2="386.7" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="132.0" x2="376.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="132.0" x2="376.0" y2="227.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="418.5" x2="224.0" y2="259.3" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="418.5" x2="224.0" y2="301.8" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="418.5" x2="224.0" y2="344.2" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="418.5" x2="224.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="259.3" x2="300.0" y2="174.4" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="259.3" x2="300.0" y2="216.9" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="259.3" x2="300.0" y2="429.1" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="301.8" x2="300.0" y2="174.4" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="301.8" x2="300.0" y2="259.3" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="301.8" x2="300.0" y2="471.6" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="174.4" x2="376.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="174.4" x2="376.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="344.2" x2="300.0" y2="216.9" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="344.2" x2="300.0" y2="259.3" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="344.2" x2="300.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="216.9" x2="376.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="216.9" x2="376.0" y2="418.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="259.3" x2="376.0" y2="132.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="259.3" x2="376.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="376.0" y1="132.0" x2="450.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="514.0" x2="224.0" y2="386.7" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="514.0" x2="224.0" y2="429.1" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="514.0" x2="224.0" y2="471.6" stroke="#131924" stroke-width="0.7"/>
+<line x1="148.0" y1="514.0" x2="224.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="386.7" x2="300.0" y2="301.8" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="386.7" x2="300.0" y2="344.2" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="386.7" x2="300.0" y2="429.1" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="429.1" x2="300.0" y2="301.8" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="429.1" x2="300.0" y2="386.7" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="429.1" x2="300.0" y2="471.6" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="301.8" x2="376.0" y2="227.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="301.8" x2="376.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="471.6" x2="300.0" y2="344.2" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="471.6" x2="300.0" y2="386.7" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="471.6" x2="300.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="344.2" x2="376.0" y2="227.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="344.2" x2="376.0" y2="418.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="386.7" x2="376.0" y2="227.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="386.7" x2="376.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="376.0" y1="227.5" x2="450.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="514.0" x2="300.0" y2="429.1" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="514.0" x2="300.0" y2="471.6" stroke="#131924" stroke-width="0.7"/>
+<line x1="224.0" y1="514.0" x2="300.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="429.1" x2="376.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="429.1" x2="376.0" y2="418.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="471.6" x2="376.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="471.6" x2="376.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="376.0" y1="323.0" x2="450.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="514.0" x2="376.0" y2="418.5" stroke="#131924" stroke-width="0.7"/>
+<line x1="300.0" y1="514.0" x2="376.0" y2="514.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="376.0" y1="418.5" x2="450.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<line x1="376.0" y1="514.0" x2="450.0" y2="323.0" stroke="#131924" stroke-width="0.7"/>
+<path d="M 74.0 323.0 Q 149.0 332.8 224.0 386.7" fill="none" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#arr85a)"/>
+<text x="149.0" y="337.8" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ₀γ₈</text>
+<path d="M 224.0 386.7 Q 258.0 259.3 224.0 132.0" fill="none" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#arr85a)"/>
+<text x="241.0" y="253.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ₂γ₈</text>
+<path d="M 224.0 132.0 Q 300.0 157.8 376.0 227.5" fill="none" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#arr85a)"/>
+<text x="300.0" y="162.8" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ₄γ₈</text>
+<path d="M 376.0 227.5 Q 342.0 179.8 376.0 132.0" fill="none" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#arr85a)"/>
+<text x="359.0" y="173.8" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ₆γ₈</text>
+<circle cx="74.0" cy="323.0" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="148.0" cy="132.0" r="3.4" fill="#38BDF8"/>
+<circle cx="148.0" cy="227.5" r="3.4" fill="#38BDF8"/>
+<circle cx="224.0" cy="132.0" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="148.0" cy="323.0" r="3.4" fill="#38BDF8"/>
+<circle cx="224.0" cy="174.4" r="3.4" fill="#34D399"/>
+<circle cx="224.0" cy="216.9" r="3.4" fill="#34D399"/>
+<circle cx="300.0" cy="132.0" r="3.4" fill="#38BDF8"/>
+<circle cx="148.0" cy="418.5" r="3.4" fill="#38BDF8"/>
+<circle cx="224.0" cy="259.3" r="3.4" fill="#34D399"/>
+<circle cx="224.0" cy="301.8" r="3.4" fill="#34D399"/>
+<circle cx="300.0" cy="174.4" r="3.4" fill="#38BDF8"/>
+<circle cx="224.0" cy="344.2" r="3.4" fill="#34D399"/>
+<circle cx="300.0" cy="216.9" r="3.4" fill="#38BDF8"/>
+<circle cx="300.0" cy="259.3" r="3.4" fill="#38BDF8"/>
+<circle cx="376.0" cy="132.0" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="148.0" cy="514.0" r="3.4" fill="#38BDF8"/>
+<circle cx="224.0" cy="386.7" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="224.0" cy="429.1" r="3.4" fill="#34D399"/>
+<circle cx="300.0" cy="301.8" r="3.4" fill="#38BDF8"/>
+<circle cx="224.0" cy="471.6" r="3.4" fill="#34D399"/>
+<circle cx="300.0" cy="344.2" r="3.4" fill="#38BDF8"/>
+<circle cx="300.0" cy="386.7" r="3.4" fill="#38BDF8"/>
+<circle cx="376.0" cy="227.5" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="224.0" cy="514.0" r="3.4" fill="#34D399"/>
+<circle cx="300.0" cy="429.1" r="3.4" fill="#38BDF8"/>
+<circle cx="300.0" cy="471.6" r="3.4" fill="#38BDF8"/>
+<circle cx="376.0" cy="323.0" r="3.4" fill="#34D399"/>
+<circle cx="300.0" cy="514.0" r="3.4" fill="#38BDF8"/>
+<circle cx="376.0" cy="418.5" r="3.4" fill="#34D399"/>
+<circle cx="376.0" cy="514.0" r="3.4" fill="#34D399"/>
+<circle cx="450.0" cy="323.0" r="3.4" fill="#38BDF8"/>
+<text x="74.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">|s|=0</text>
+<text x="74.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(1)</text>
+<text x="148.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">|s|=1</text>
+<text x="148.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(5)</text>
+<text x="224.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">|s|=2</text>
+<text x="224.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(10)</text>
+<text x="300.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">|s|=3</text>
+<text x="300.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(10)</text>
+<text x="376.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">|s|=4</text>
+<text x="376.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(5)</text>
+<text x="450.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">|s|=5</text>
+<text x="450.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(1)</text>
+<text x="74.0" y="311.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">s = 00000</text>
+<text x="368.0" y="149.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">t = 01111</text>
+<circle cx="46.0" cy="578.0" r="3.8" fill="#34D399"/>
+<text x="56.0" y="581.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">chiral false (even: 1+10+5 = 16)</text>
+<circle cx="244.0" cy="578.0" r="3.8" fill="#38BDF8"/>
+<text x="254.0" y="581.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">chiral true (odd: 5+10+1 = 16)</text>
+<text x="36.0" y="604.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">routeIndex flips (bit k, bit 4) via pairSpin (evenIndex k) 8 ∈ Spin(10): parity invariant!</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="514.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Step 1: 5-stage diagonal bitFilter sieve inside N</text>
+<text x="514.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">basisPair k acts diagonally with pairPhase k s = −i (true) or +i (false)</text>
+<text x="574.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="end">v ∈ N\{0}</text>
+<rect x="582.0" y="122.0" width="152.0" height="18.0" fill="#C5CEDB" fill-opacity="0.25" stroke="#C5CEDB" stroke-width="1.1"/>
+<text x="742.0" y="135.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">32 · v s ≠ 0 (≤ 16 chiral)</text>
+<text x="574.0" y="173.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8" text-anchor="end">bitFilter 4</text>
+<rect x="582.0" y="160.0" width="76.0" height="18.0" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="666.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">16 · t₄ = s₄ · ½(I − λ₄ρ₄)</text>
+<text x="574.0" y="211.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8" text-anchor="end">bitFilter 3</text>
+<rect x="582.0" y="198.0" width="38.0" height="18.0" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="628.0" y="211.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC"> 8 · keeps t₃ = s₃</text>
+<text x="574.0" y="249.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8" text-anchor="end">bitFilter 2</text>
+<rect x="582.0" y="236.0" width="19.0" height="18.0" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="609.0" y="249.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC"> 4 · keeps t₂ = s₂</text>
+<text x="574.0" y="287.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8" text-anchor="end">bitFilter 1</text>
+<rect x="582.0" y="274.0" width="12.0" height="18.0" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="602.0" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC"> 2 · keeps t₁ = s₁</text>
+<text x="574.0" y="325.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399" text-anchor="end">bitFilter 0</text>
+<rect x="582.0" y="312.0" width="12.0" height="18.0" fill="#34D399" fill-opacity="0.85" stroke="#34D399" stroke-width="1.1"/>
+<text x="602.0" y="325.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB"> 1 · Pi.single s (v s) ∈ N</text>
+<text x="514.0" y="362.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="500" fill="#38BDF8">bitFilter s k v = 2⁻¹ · (v − pairPhase(k, s) · diracRep(basisPair k) v)</text>
+<text x="514.0" y="378.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Since N is Spin(10)-invariant, each filter stays in N ⇒ Pi.single s 1 ∈ N.</text>
+<line x1="514.0" y1="398.0" x2="924.0" y2="398.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="514.0" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Step 2: Double-bit routing spans all 16 basis vectors</text>
+<text x="514.0" y="440.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#FBBF24">diracRep(pairSpin i j) = γᵢ · γⱼ  (non-zero phase rawPhase² = 1)</text>
+<text x="514.0" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">route s t = [0,1,2,3].filter (s k ≠ t k): flipping (k, 4) fixes bits 0..3,</text>
+<text x="514.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">and equal parity forces bit 4 to match automatically (route_matches).</text>
+<line x1="514.0" y1="496.0" x2="924.0" y2="496.0" stroke="#34D399" stroke-width="1.6"/>
+<text x="514.0" y="518.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">chiralRep_isIrreducible (b : Bool) : IsIrreducible (chiralRep b)</text>
+<text x="514.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">Every nonzero Spin(10)-invariant W ≤ chiral b contains Pi.single s 1,</text>
+<text x="514.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">hence all 16 same-parity basis vectors ⇒ W = ⊤ (both b = false, true).</text>
+<text x="514.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · PP-0301 · Baez–Huerta (2010)</text>
+<text x="514.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Feeds Spin(10) 16-plet GUT anomaly-free theorem (PP-0009/AnomalyCancellation).</text>
+</svg>

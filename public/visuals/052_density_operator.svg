@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a52c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a52p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Strong subadditivity of von Neumann entropy in finite dimension</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Tripartite partial-trace lattice (TripartiteEntropy H_A H_B H_C)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC)  ⇔  S(A|BC) ≤ S(A|B)  ⇔  I(A:C|B) ≥ 0</text>
+<circle cx="204.0" cy="218.0" r="60.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.5"/>
+<circle cx="254.0" cy="174.0" r="60.0" fill="#34D399" fill-opacity="0.1" stroke="#34D399" stroke-width="1.5"/>
+<circle cx="304.0" cy="218.0" r="60.0" fill="#C084FC" fill-opacity="0.1" stroke="#C084FC" stroke-width="1.5"/>
+<text x="180.0" y="224.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">H_A</text>
+<text x="254.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">H_B</text>
+<text x="328.0" y="224.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">H_C</text>
+<line x1="254.0" y1="212.0" x2="254.0" y2="276.0" stroke="#C5CEDB" stroke-width="1.0" stroke-dasharray="2 2"/>
+<circle cx="254.0" cy="210.0" r="2.5" fill="#EEF2F8"/>
+<text x="254.0" y="290.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">I(A:C|B) ≥ 0</text>
+<line x1="228.0" y1="338.0" x2="154.0" y2="390.0" stroke="#38BDF8" stroke-width="1.7" marker-end="url(#a52c)"/>
+<line x1="280.0" y1="338.0" x2="354.0" y2="390.0" stroke="#38BDF8" stroke-width="1.7" marker-end="url(#a52c)"/>
+<line x1="154.0" y1="418.0" x2="230.0" y2="468.0" stroke="#34D399" stroke-width="1.7" marker-end="url(#a52p)"/>
+<line x1="354.0" y1="418.0" x2="278.0" y2="468.0" stroke="#34D399" stroke-width="1.7" marker-end="url(#a52p)"/>
+<text x="172.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end">traceRight (Tr_C)</text>
+<text x="336.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">ρ_BC_eq (Tr_A)</text>
+<text x="172.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end">traceLeft (Tr_A)</text>
+<text x="336.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Tr_C</text>
+<circle cx="254.0" cy="326.0" r="18.0" fill="#111724" stroke="#EEF2F8" stroke-width="1.5"/>
+<text x="254.0" y="330.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8" text-anchor="middle">ρ_ABC</text>
+<circle cx="132.0" cy="404.0" r="18.0" fill="#111724" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="132.0" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8" text-anchor="middle">ρ_AB</text>
+<circle cx="376.0" cy="404.0" r="18.0" fill="#111724" stroke="#C084FC" stroke-width="1.5"/>
+<text x="376.0" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C084FC" text-anchor="middle">ρ_BC</text>
+<circle cx="254.0" cy="482.0" r="18.0" fill="#111724" stroke="#34D399" stroke-width="1.5"/>
+<text x="254.0" y="486.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="middle">ρ_B</text>
+<line x1="36.0" y1="524.0" x2="464.0" y2="524.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="548.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.8" font-weight="500" fill="#34D399">S(ρ_ABC) + S(ρ_B)  ≤  S(ρ_AB) + S(ρ_BC)</text>
+<text x="36.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Quantum note: S(A|B) can be negative, yet S(A|BC) ≤ S(A|B) always holds.</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0103 · strongSubadditivity · Whole (finite dim) · Standard axioms only</text>
+<line x1="486.0" y1="74.0" x2="486.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="510.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Spectral entropy bounds: 0 ≤ S(ρ) ≤ ln(finrank H)</text>
+<text x="510.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">vonNeumannEntropy_zero_iff_pure (ρ² = ρ) &amp; Jensen concavity bound (ln d)</text>
+<line x1="556.0" y1="132.0" x2="556.0" y2="326.0" stroke="#131924" stroke-width="1.0"/>
+<text x="556.0" y="341.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="644.0" y1="132.0" x2="644.0" y2="326.0" stroke="#131924" stroke-width="1.0"/>
+<text x="644.0" y="341.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.25</text>
+<line x1="732.0" y1="132.0" x2="732.0" y2="326.0" stroke="#131924" stroke-width="1.0"/>
+<text x="732.0" y="341.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="820.0" y1="132.0" x2="820.0" y2="326.0" stroke="#131924" stroke-width="1.0"/>
+<text x="820.0" y="341.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.75</text>
+<line x1="908.0" y1="132.0" x2="908.0" y2="326.0" stroke="#131924" stroke-width="1.0"/>
+<text x="908.0" y="341.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="556.0" y1="326.0" x2="908.0" y2="326.0" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="329.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="556.0" y1="258.4" x2="908.0" y2="258.4" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="261.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="556.0" y1="190.8" x2="908.0" y2="190.8" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="194.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.0</text>
+<line x1="556.0" y1="232.3" x2="908.0" y2="232.3" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+<text x="904.0" y="226.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ln 2 = 0.69</text>
+<line x1="556.0" y1="177.5" x2="908.0" y2="177.5" stroke="#34D399" stroke-width="1.1" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+<text x="904.0" y="171.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ln 3 = 1.10</text>
+<line x1="556.0" y1="138.6" x2="908.0" y2="138.6" stroke="#8B97AC" stroke-width="1.1" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+<text x="904.0" y="132.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ln 4 = 1.39</text>
+<polygon points="556.0,326.0 556.0,326.0 560.4,316.9 564.8,310.2 569.2,304.4 573.6,299.2 578.0,294.4 582.4,290.0 586.8,285.9 591.2,282.1 595.6,278.5 600.0,275.1 604.4,271.9 608.8,268.9 613.2,266.0 617.6,263.3 622.0,260.8 626.4,258.4 630.8,256.1 635.2,253.9 639.6,251.9 644.0,250.0 648.4,248.2 652.8,246.5 657.2,244.9 661.6,243.4 666.0,242.0 670.4,240.8 674.8,239.6 679.2,238.5 683.6,237.5 688.0,236.6 692.4,235.7 696.8,235.0 701.2,234.4 705.6,233.8 710.0,233.4 714.4,233.0 718.8,232.7 723.2,232.5 727.6,232.3 732.0,232.3 736.4,232.3 740.8,232.5 745.2,232.7 749.6,233.0 754.0,233.4 758.4,233.8 762.8,234.4 767.2,235.0 771.6,235.7 776.0,236.6 780.4,237.5 784.8,238.5 789.2,239.6 793.6,240.8 798.0,242.0 802.4,243.4 806.8,244.9 811.2,246.5 815.6,248.2 820.0,250.0 824.4,251.9 828.8,253.9 833.2,256.1 837.6,258.4 842.0,260.8 846.4,263.3 850.8,266.0 855.2,268.9 859.6,271.9 864.0,275.1 868.4,278.5 872.8,282.1 877.2,285.9 881.6,290.0 886.0,294.4 890.4,299.2 894.8,304.4 899.2,310.2 903.6,316.9 908.0,326.0 908.0,326.0" fill="#38BDF8" fill-opacity="0.1"/>
+<polyline points="556.0,326.0 560.4,316.9 564.8,310.2 569.2,304.4 573.6,299.2 578.0,294.4 582.4,290.0 586.8,285.9 591.2,282.1 595.6,278.5 600.0,275.1 604.4,271.9 608.8,268.9 613.2,266.0 617.6,263.3 622.0,260.8 626.4,258.4 630.8,256.1 635.2,253.9 639.6,251.9 644.0,250.0 648.4,248.2 652.8,246.5 657.2,244.9 661.6,243.4 666.0,242.0 670.4,240.8 674.8,239.6 679.2,238.5 683.6,237.5 688.0,236.6 692.4,235.7 696.8,235.0 701.2,234.4 705.6,233.8 710.0,233.4 714.4,233.0 718.8,232.7 723.2,232.5 727.6,232.3 732.0,232.3 736.4,232.3 740.8,232.5 745.2,232.7 749.6,233.0 754.0,233.4 758.4,233.8 762.8,234.4 767.2,235.0 771.6,235.7 776.0,236.6 780.4,237.5 784.8,238.5 789.2,239.6 793.6,240.8 798.0,242.0 802.4,243.4 806.8,244.9 811.2,246.5 815.6,248.2 820.0,250.0 824.4,251.9 828.8,253.9 833.2,256.1 837.6,258.4 842.0,260.8 846.4,263.3 850.8,266.0 855.2,268.9 859.6,271.9 864.0,275.1 868.4,278.5 872.8,282.1 877.2,285.9 881.6,290.0 886.0,294.4 890.4,299.2 894.8,304.4 899.2,310.2 903.6,316.9 908.0,326.0" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+<circle cx="556.0" cy="326.0" r="4.8" fill="#34D399"/>
+<circle cx="908.0" cy="326.0" r="4.8" fill="#34D399"/>
+<circle cx="732.0" cy="232.3" r="4.8" fill="#38BDF8"/>
+<text x="732.0" y="250.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Max mixed I/2</text>
+<text x="577.1" y="307.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Pure: S = 0 ⇔ ρ² = ρ</text>
+<line x1="556.0" y1="132.0" x2="556.0" y2="326.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="556.0" y1="326.0" x2="908.0" y2="326.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="732.0" y="359.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Eigenvalue λ ∈ [0, 1] (d = 2 slice of ∑ −λᵢ ln λᵢ)</text>
+<line x1="510.0" y1="384.0" x2="924.0" y2="384.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="510.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Coordinate-free operator bridge (SSABridge)</text>
+<text x="512.0" y="434.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">toMState b ρ</text>
+<text x="512.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Maps DensityOperator H → MState ι via stdOrthonormalBasis</text>
+<text x="512.0" y="467.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">vonNeumannEntropy_eq_Sᵥₙ</text>
+<text x="512.0" y="481.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Matches eigenvalues via charpoly_toMatrix roots equality</text>
+<text x="512.0" y="500.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">toMState_traceRight / Left</text>
+<text x="512.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Preserves partial traces under tensor product bases</text>
+<text x="512.0" y="533.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#FBBF24">Corollaries proved</text>
+<text x="512.0" y="547.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Subadditivity S(AB) ≤ S(A)+S(B) &amp; Araki-Lieb triangle</text>
+<line x1="510.0" y1="566.0" x2="924.0" y2="566.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="510.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Not verified: infinite-dimensional Type I / III von Neumann algebra SSA.</text>
+</svg>

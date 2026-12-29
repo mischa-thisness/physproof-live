@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Causal order and one diamond volume fix a dense 4D Minkowski family up to Poincaré map</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a186c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a186p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a186a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Order fixes F up to dilation c; one diamond fixes c = 1</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic 4D Minkowski diamond (1 spatial axis suppressed) · vol(D(F p, F q)) = c⁴ vol(D(p, q))</text>
+<polygon points="248.0,152.0 105.7,308.1 248.0,468.0 390.3,311.9" fill="#FBBF24" fill-opacity="0.04"/>
+<line x1="248.0" y1="152.0" x2="105.7" y2="308.1" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="248.0" y1="152.0" x2="390.3" y2="311.9" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="248.0" y1="468.0" x2="105.7" y2="308.1" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="248.0" y1="468.0" x2="390.3" y2="311.9" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="369.4,285.2 376.1,289.3 381.6,293.6 385.8,298.0 388.7,302.6 390.2,307.2 390.3,311.9 389.1,316.5 386.5,321.1 382.6,325.6 377.4,329.9 370.9,334.0 363.2,337.9 354.5,341.5 344.7,344.9 334.0,347.9 322.4,350.5 310.2,352.7 297.3,354.6 284.0,356.0 270.3,356.9 256.4,357.4 242.4,357.5 228.5,357.1 214.8,356.2 201.4,354.9 188.4,353.1 176.0,351.0 164.3,348.4 153.4,345.5 143.4,342.2 134.5,338.7 126.6,334.8 119.9,330.7 114.4,326.4 110.2,322.0 107.3,317.4 105.8,312.8 105.7,308.1 106.9,303.5 109.5,298.9 113.4,294.4 118.6,290.1 125.1,286.0 132.8,282.1 141.5,278.5 151.3,275.1 162.0,272.1 173.6,269.5 185.8,267.3 198.7,265.4 212.0,264.0 225.7,263.1 239.6,262.6 253.6,262.5 267.5,262.9 281.2,263.8 294.6,265.1 307.6,266.9 320.0,269.0 331.7,271.6 342.6,274.5 352.6,277.8 361.5,281.3 369.4,285.2" fill="none" stroke="#FBBF24" stroke-width="1.1199999999999999" stroke-dasharray="5 4"/>
+<polygon points="248.0,207.7 155.8,308.8 248.0,412.3 340.2,311.2" fill="#34D399" fill-opacity="0.14"/>
+<line x1="248.0" y1="207.7" x2="155.8" y2="308.8" stroke="#34D399" stroke-width="2.0"/>
+<line x1="248.0" y1="207.7" x2="340.2" y2="311.2" stroke="#34D399" stroke-width="2.0"/>
+<line x1="248.0" y1="412.3" x2="155.8" y2="308.8" stroke="#34D399" stroke-width="2.0"/>
+<line x1="248.0" y1="412.3" x2="340.2" y2="311.2" stroke="#34D399" stroke-width="2.0"/>
+<polyline points="326.7,293.9 331.0,296.6 334.6,299.3 337.3,302.2 339.1,305.2 340.1,308.2 340.2,311.2 339.4,314.2 337.7,317.2 335.2,320.1 331.8,322.9 327.6,325.6 322.7,328.1 317.0,330.4 310.7,332.6 303.7,334.5 296.2,336.2 288.3,337.7 280.0,338.9 271.3,339.8 262.5,340.4 253.5,340.7 244.4,340.7 235.4,340.5 226.5,339.9 217.8,339.1 209.4,337.9 201.4,336.6 193.8,334.9 186.7,333.0 180.3,330.9 174.4,328.6 169.3,326.1 165.0,323.4 161.4,320.7 158.7,317.8 156.9,314.8 155.9,311.8 155.8,308.8 156.6,305.8 158.3,302.8 160.8,299.9 164.2,297.1 168.4,294.4 173.3,291.9 179.0,289.6 185.3,287.4 192.3,285.5 199.8,283.8 207.7,282.3 216.0,281.1 224.7,280.2 233.5,279.6 242.5,279.3 251.6,279.3 260.6,279.5 269.5,280.1 278.2,280.9 286.6,282.1 294.6,283.4 302.2,285.1 309.3,287.0 315.7,289.1 321.6,291.4 326.7,293.9" fill="none" stroke="#34D399" stroke-width="1.6"/>
+<circle cx="210.0" cy="342.0" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="227.0" cy="314.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="248.0" cy="226.3" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="237.1" cy="382.7" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="226.6" cy="298.8" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="241.8" cy="314.0" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="234.4" cy="381.6" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="240.0" cy="221.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="244.7" cy="355.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="254.1" cy="219.3" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="259.4" cy="224.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="253.6" cy="220.6" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="279.3" cy="250.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="209.4" cy="360.7" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="216.8" cy="258.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="217.9" cy="262.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="251.9" cy="376.2" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="235.9" cy="366.6" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="252.2" cy="385.2" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="297.9" cy="323.3" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="270.8" cy="247.7" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="297.8" cy="322.9" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="264.9" cy="300.7" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="206.1" cy="283.2" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="269.6" cy="245.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="280.0" cy="369.4" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="244.6" cy="395.8" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="244.1" cy="251.4" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="228.8" cy="277.7" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="232.6" cy="261.7" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="236.9" cy="383.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="277.6" cy="359.7" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="234.3" cy="386.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="232.1" cy="256.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="237.2" cy="395.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="291.2" cy="265.9" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="264.1" cy="267.3" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="244.1" cy="300.0" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="261.6" cy="235.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="314.2" cy="309.6" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="251.3" cy="271.8" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="272.1" cy="355.3" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="236.1" cy="290.6" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="275.3" cy="282.8" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="210.1" cy="340.9" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="252.6" cy="222.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="190.8" cy="296.8" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="234.5" cy="230.0" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="225.3" cy="344.0" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="267.1" cy="244.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="284.3" cy="256.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="248.1" cy="277.9" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="209.7" cy="298.6" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="261.4" cy="366.2" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="234.0" cy="263.4" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="232.2" cy="316.3" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="271.4" cy="246.6" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="249.6" cy="268.2" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="257.1" cy="355.2" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="227.6" cy="368.2" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="201.9" cy="351.6" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="240.4" cy="363.3" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="216.1" cy="317.9" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="228.5" cy="336.3" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="255.9" cy="401.0" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="262.0" cy="294.1" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="229.8" cy="308.9" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="251.0" cy="273.9" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="224.8" cy="378.5" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="240.8" cy="227.9" r="2.3" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="248.0" cy="207.7" r="5.0" fill="#34D399"/>
+<circle cx="248.0" cy="412.3" r="5.0" fill="#34D399"/>
+<text x="260.0" y="211.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">xⱼ (future tip)</text>
+<text x="260.0" y="416.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">xᵢ (past tip)</text>
+<line x1="248.0" y1="201.7" x2="248.0" y2="158.0" stroke="#FBBF24" stroke-width="1.7" marker-end="url(#a186a)"/>
+<text x="260.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Dilated c > 1: vol = c⁴ · V</text>
+<text x="126.0" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Dense family x</text>
+<text x="126.0" y="274.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(DenseRange x)</text>
+<line x1="36.0" y1="496.0" x2="456.0" y2="496.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Key volume-dilation lemma (volume_causalDiamond_lorentz_dilation):</text>
+<text x="36.0" y="540.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">vol(D(F p, F q)) = c⁴ |det L| vol(D(p, q)) = c⁴ vol(D(p, q))</text>
+<text x="36.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Since xᵢ ≪ xⱼ gives 0 &lt; vol(D) &lt; ∞, matching vol forces c⁴ = 1 ⇒ c = 1.</text>
+<text x="36.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Non-vacuity certified: exists_dense_limit_hypotheses constructs x ≠ y.</text>
+<line x1="478.0" y1="74.0" x2="478.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="502.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Two-step rigidity funnel (Zeeman + volume/density)</text>
+<text x="502.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">dense_same_order_unique_poincare_minkowski_of_diamond_density (PP-0356)</text>
+<line x1="502.0" y1="128.0" x2="924.0" y2="128.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="502.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">Step 1 · Dense causal order isomorphism</text>
+<text x="502.0" y="170.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">DenseRange x  ∧  DenseRange y  ∧  (xᵢ ≺ xⱼ ↔ yᵢ ≺ yⱼ)</text>
+<text x="502.0" y="189.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">⇒  ∃! causal iso F(v) = c · L v + a   (c > 0, L orthochronous Lorentz)</text>
+<line x1="713.0" y1="198.0" x2="713.0" y2="232.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#a186c)"/>
+<text x="724.0" y="219.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">+ ONE chronological diamond (xᵢ ≪ xⱼ)</text>
+<line x1="502.0" y1="240.0" x2="924.0" y2="240.0" stroke="#FBBF24" stroke-width="2.0"/>
+<text x="502.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Step 2 · Matching volume OR asymptotic count density</text>
+<text x="502.0" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB">Option A:  vol(D(xᵢ, xⱼ)) = vol(D(yᵢ, yⱼ))</text>
+<text x="502.0" y="302.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB">Option B:  diamondCount x (S N) i j / ρ N → vol(D(xᵢ, xⱼ))</text>
+<text x="502.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">           same order ⇒ equal counts ⇒ unique limit ⇒ equal volumes!</text>
+<line x1="713.0" y1="330.0" x2="713.0" y2="364.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#a186p)"/>
+<text x="724.0" y="351.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">|det L| = 1  ∧  c⁴ = 1  ⇒  c = 1</text>
+<line x1="502.0" y1="372.0" x2="924.0" y2="372.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="502.0" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Result · Unique Poincaré equivalence</text>
+<text x="502.0" y="414.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">∃! F : ℝ^{1,3} ≃ ℝ^{1,3},  IsPoincareMap F  ∧  ∀ k, F(x k) = y k</text>
+<text x="502.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Preserves full Minkowski inner product (IsPoincareMap.lorentzInner_sub).</text>
+<line x1="502.0" y1="464.0" x2="924.0" y2="464.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="502.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">What stays OPEN (PP-0356 · grade: special_case)</text>
+<text x="502.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">This proves the dense continuum limit in flat 4D Minkowski space only.</text>
+<text x="502.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">The Causal Set Hauptvermutung remains OPEN &amp; NOT VERIFIED:</text>
+<text x="502.0" y="549.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Locally finite discrete causal sets (not dense!)</text>
+<text x="502.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Finite sprinkling density ρ &lt; ∞ &amp; approximate isometries</text>
+<text x="502.0" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Curved Lorentzian manifolds beyond flat ℝ^{1,3}</text>
+<text x="502.0" y="604.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Trust: standard axioms only (0 sorry, 0 custom axioms)</text>
+</svg>

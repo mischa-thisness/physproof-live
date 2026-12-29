@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">The 2D triangular lattice minimizes energy for every completely monotone potential</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Density-one 2D triangular lattice A₂ &amp; coordination shells</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): triangularPoint(j, k) = √(2/√3) · (j + k/2, k√3/2)</text>
+<circle cx="246.0" cy="322.0" r="73.1" fill="none" stroke="#34D399" stroke-width="1.1" stroke-opacity="0.55"/>
+<circle cx="246.0" cy="322.0" r="126.6" fill="none" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="4 3" stroke-opacity="0.55"/>
+<circle cx="246.0" cy="322.0" r="146.1" fill="none" stroke="#FBBF24" stroke-width="1.1" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+<line x1="99.9" y1="322.0" x2="136.4" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="99.9" y1="322.0" x2="136.4" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="99.9" y1="322.0" x2="172.9" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="136.4" y1="258.7" x2="172.9" y2="195.4" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="136.4" y1="258.7" x2="172.9" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="136.4" y1="258.7" x2="209.5" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="172.9" y1="195.4" x2="209.5" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="172.9" y1="195.4" x2="246.0" y2="195.4" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="136.4" y1="385.3" x2="172.9" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="136.4" y1="385.3" x2="172.9" y2="448.6" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="136.4" y1="385.3" x2="209.5" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="172.9" y1="322.0" x2="209.5" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="172.9" y1="322.0" x2="209.5" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="172.9" y1="322.0" x2="246.0" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="209.5" y1="258.7" x2="246.0" y2="195.4" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="209.5" y1="258.7" x2="246.0" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="209.5" y1="258.7" x2="282.5" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="246.0" y1="195.4" x2="282.5" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="246.0" y1="195.4" x2="319.1" y2="195.4" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="172.9" y1="448.6" x2="209.5" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="172.9" y1="448.6" x2="246.0" y2="448.6" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="209.5" y1="385.3" x2="246.0" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="209.5" y1="385.3" x2="246.0" y2="448.6" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="209.5" y1="385.3" x2="282.5" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="246.0" y1="322.0" x2="282.5" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="246.0" y1="322.0" x2="282.5" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="246.0" y1="322.0" x2="319.1" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="282.5" y1="258.7" x2="319.1" y2="195.4" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="282.5" y1="258.7" x2="319.1" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="282.5" y1="258.7" x2="355.6" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="319.1" y1="195.4" x2="355.6" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="246.0" y1="448.6" x2="282.5" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="246.0" y1="448.6" x2="319.1" y2="448.6" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="282.5" y1="385.3" x2="319.1" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="282.5" y1="385.3" x2="319.1" y2="448.6" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="282.5" y1="385.3" x2="355.6" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="319.1" y1="322.0" x2="355.6" y2="258.7" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="319.1" y1="322.0" x2="355.6" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="319.1" y1="322.0" x2="392.1" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="355.6" y1="258.7" x2="392.1" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="319.1" y1="448.6" x2="355.6" y2="385.3" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="355.6" y1="385.3" x2="392.1" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<polygon points="282.5,300.9 246.0,279.8 209.5,300.9 209.5,343.1 246.0,364.2 282.5,343.1" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.6"/>
+<circle cx="99.9" cy="322.0" r="3.0" fill="#FBBF24"/>
+<circle cx="136.4" cy="258.7" r="3.3" fill="#38BDF8"/>
+<circle cx="172.9" cy="195.4" r="3.0" fill="#FBBF24"/>
+<circle cx="136.4" cy="385.3" r="3.3" fill="#38BDF8"/>
+<circle cx="172.9" cy="322.0" r="4.0" fill="#34D399"/>
+<circle cx="209.5" cy="258.7" r="4.0" fill="#34D399"/>
+<circle cx="246.0" cy="195.4" r="3.3" fill="#38BDF8"/>
+<circle cx="172.9" cy="448.6" r="3.0" fill="#FBBF24"/>
+<circle cx="209.5" cy="385.3" r="4.0" fill="#34D399"/>
+<circle cx="246.0" cy="322.0" r="5.2" fill="#EEF2F8" stroke="#34D399" stroke-width="1.6"/>
+<circle cx="282.5" cy="258.7" r="4.0" fill="#34D399"/>
+<circle cx="319.1" cy="195.4" r="3.0" fill="#FBBF24"/>
+<circle cx="246.0" cy="448.6" r="3.3" fill="#38BDF8"/>
+<circle cx="282.5" cy="385.3" r="4.0" fill="#34D399"/>
+<circle cx="319.1" cy="322.0" r="4.0" fill="#34D399"/>
+<circle cx="355.6" cy="258.7" r="3.3" fill="#38BDF8"/>
+<circle cx="319.1" cy="448.6" r="3.0" fill="#FBBF24"/>
+<circle cx="355.6" cy="385.3" r="3.3" fill="#38BDF8"/>
+<circle cx="392.1" cy="322.0" r="3.0" fill="#FBBF24"/>
+<text x="325.1" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">r₁² = 2/√3 (6)</text>
+<text x="366.6" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Shell 2 (6)</text>
+<text x="158.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Voronoi cell area = 1</text>
+<line x1="36.0" y1="514.0" x2="462.0" y2="514.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C5CEDB">DensityOne(C):  lim_{R→∞} |C ∩ B_R| / (π R²) = 1</text>
+<text x="36.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Bridge proves DensityOne(C) ⇒ LocallyFinite(C) directly</text>
+<text x="36.0" y="578.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0217 · triangular_lattice_universal_energy_minimum</text>
+<line x1="482.0" y1="74.0" x2="482.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="506.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Gaussian energy excess E_□(α) − E_△(α) > 0</text>
+<text x="506.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact numerical evaluation of ∑_{v ≠ 0} exp(−α ‖v‖²) on unit-density ℤ² vs. A₂</text>
+<line x1="556.0" y1="358.0" x2="916.0" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="556.0" y1="281.3" x2="916.0" y2="281.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="556.0" y1="204.7" x2="916.0" y2="204.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="556.0" y1="128.0" x2="916.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="573.1" y1="128.0" x2="573.1" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="658.9" y1="128.0" x2="658.9" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="744.6" y1="128.0" x2="744.6" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="830.3" y1="128.0" x2="830.3" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="916.0" y1="128.0" x2="916.0" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="556.0" y1="358.0" x2="916.0" y2="358.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="556.0" y1="128.0" x2="556.0" y2="358.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="573.1" y1="358.0" x2="573.1" y2="362.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="573.1" y="375.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="658.9" y1="358.0" x2="658.9" y2="362.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="658.9" y="375.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="744.6" y1="358.0" x2="744.6" y2="362.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="744.6" y="375.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="830.3" y1="358.0" x2="830.3" y2="362.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="830.3" y="375.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="916.0" y1="358.0" x2="916.0" y2="362.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="916.0" y="375.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="551.5" y1="358.0" x2="556.0" y2="358.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="547.5" y="361.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻³</text>
+<line x1="551.5" y1="281.3" x2="556.0" y2="281.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="547.5" y="284.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻²</text>
+<line x1="551.5" y1="204.7" x2="556.0" y2="204.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="547.5" y="208.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻¹</text>
+<line x1="551.5" y1="128.0" x2="556.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="547.5" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁰</text>
+<polyline points="624.8,129.0 628.8,130.9 632.9,132.8 636.9,134.7 640.9,136.6 645.0,138.5 649.0,140.4 653.1,142.2 657.1,144.1 661.2,145.9 665.2,147.8 669.3,149.6 673.3,151.5 677.3,153.3 681.4,155.2 685.4,157.0 689.5,158.8 693.5,160.7 697.6,162.5 701.6,164.3 705.7,166.1 709.7,168.0 713.8,169.8 717.8,171.6 721.8,173.4 725.9,175.2 729.9,177.1 734.0,178.9 738.0,180.7 742.1,182.5 746.1,184.3 750.2,186.2 754.2,188.0 758.2,189.8 762.3,191.6 766.3,193.4 770.4,195.2 774.4,197.1 778.5,198.9 782.5,200.7 786.6,202.5 790.6,204.3 794.7,206.1 798.7,208.0 802.7,209.8 806.8,211.6 810.8,213.4 814.9,215.2 818.9,217.0 823.0,218.8 827.0,220.7 831.1,222.5 835.1,224.3 839.1,226.1 843.2,227.9 847.2,229.7 851.3,231.5 855.3,233.4 859.4,235.2 863.4,237.0 867.5,238.8 871.5,240.6 875.6,242.4 879.6,244.2 883.6,246.1 887.7,247.9 891.7,249.7 895.8,251.5 899.8,253.3 903.9,255.1 907.9,256.9 912.0,258.8 916.0,260.6" fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="4 3"/>
+<polyline points="584.3,354.9 588.4,345.8 592.4,337.6 596.4,330.1 600.5,323.3 604.5,317.1 608.6,311.4 612.6,306.2 616.7,301.4 620.7,297.1 624.8,293.1 628.8,289.5 632.9,286.1 636.9,283.0 640.9,280.2 645.0,277.6 649.0,275.3 653.1,273.1 657.1,271.1 661.2,269.3 665.2,267.7 669.3,266.2 673.3,264.8 677.3,263.6 681.4,262.5 685.4,261.5 689.5,260.6 693.5,259.8 697.6,259.1 701.6,258.5 705.7,258.0 709.7,257.5 713.8,257.2 717.8,256.9 721.8,256.7 725.9,256.5 729.9,256.4 734.0,256.3 738.0,256.4 742.1,256.4 746.1,256.5 750.2,256.7 754.2,256.9 758.2,257.1 762.3,257.4 766.3,257.7 770.4,258.1 774.4,258.5 778.5,258.9 782.5,259.4 786.6,259.9 790.6,260.4 794.7,261.0 798.7,261.6 802.7,262.2 806.8,262.8 810.8,263.5 814.9,264.1 818.9,264.8 823.0,265.6 827.0,266.3 831.1,267.1 835.1,267.9 839.1,268.7 843.2,269.5 847.2,270.3 851.3,271.2 855.3,272.1 859.4,273.0 863.4,273.9 867.5,274.8 871.5,275.7 875.6,276.7 879.6,277.6 883.6,278.6 887.7,279.6 891.7,280.6 895.8,281.6 899.8,282.6 903.9,283.7 907.9,284.7 912.0,285.8 916.0,286.8" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+<text x="693.1" y="152.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">E_△(α) (triangular energy)</text>
+<text x="748.9" y="298.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">E_□(α) − E_△(α) > 0</text>
+<text x="748.9" y="318.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(strictly positive ∀ α > 0)</text>
+<text x="736.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Gaussian exponent α in g_α(t) = exp(−α t)</text>
+<text x="506.0" y="243.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 506 243)">Energy / excess (log₁₀)</text>
+<line x1="506.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="506.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Universal optimality lift (Universal.lean)</text>
+<text x="506.0" y="454.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">1. AdmissiblePotential g: smooth on (0, ∞), g ≥ 0, (−1)ʳ g⁽ʳ⁾ ≥ 0</text>
+<text x="506.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">2. Gaussian bound ∀ α > 0:  E_△(e⁻ᵅᵗ) ≤ E_C(e⁻ᵅᵗ)  (all density-1 C)</text>
+<text x="506.0" y="494.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">3. Bernstein integral lift:  g(t) = ∫₀^∞ e⁻ᵅᵗ dμ(α)  (μ ≥ 0)</text>
+<text x="506.0" y="520.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399">⇒  latticeEnergy g ≤ energy g C   ∧   latticeEnergy g = energy g A₂</text>
+<text x="506.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Includes all inverse power laws r⁻²ˢ (s > 1) and Yukawa/Gaussian cores</text>
+<text x="506.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Cohn-Kumar-Miller-Radchenko-Viazovska-style universal optimality in 2D</text>
+</svg>

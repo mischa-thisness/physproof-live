@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Clauses (E3, CIC₀): KamLAND (>5.6σ), Daya Bay (>5.1σ) deficits &amp; T2K integer tail check</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Reactor ν̄_e disappearance: observed / no-osc expected</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Zero mixing (sin²2θ = 0) or Δm² = 0 ⇒ survival = 1.000 (null wall)</text>
+<rect x="430.5" y="128.0" width="49.5" height="250.0" fill="#F87171" fill-opacity="0.07"/>
+<line x1="430.5" y1="122.0" x2="430.5" y2="378.0" stroke="#F87171" stroke-width="1.7"/>
+<text x="430.5" y="117.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">No-osc null = 1.00</text>
+<line x1="182.9" y1="128.0" x2="182.9" y2="378.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="182.9" y1="378.0" x2="182.9" y2="383.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="182.9" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.60</text>
+<line x1="244.8" y1="128.0" x2="244.8" y2="378.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="244.8" y1="378.0" x2="244.8" y2="383.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="244.8" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.70</text>
+<line x1="306.7" y1="128.0" x2="306.7" y2="378.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="306.7" y1="378.0" x2="306.7" y2="383.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="306.7" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.80</text>
+<line x1="368.6" y1="128.0" x2="368.6" y2="378.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="368.6" y1="378.0" x2="368.6" y2="383.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="368.6" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.90</text>
+<line x1="430.5" y1="128.0" x2="430.5" y2="378.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="430.5" y1="378.0" x2="430.5" y2="383.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="430.5" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">1.00</text>
+<line x1="152.0" y1="378.0" x2="480.0" y2="378.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="144.0" y="172.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="end">KamLAND 2005</text>
+<text x="144.0" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">258 / 365.2</text>
+<line x1="248.8" y1="174.0" x2="430.5" y2="174.0" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="2 2" stroke-opacity="0.6"/>
+<line x1="197.2" y1="174.0" x2="300.4" y2="174.0" stroke="#38BDF8" stroke-width="4.0"/>
+<circle cx="248.8" cy="174.0" r="5.2" fill="#38BDF8" stroke="#000000" stroke-width="1.5"/>
+<text x="248.8" y="159.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0.706 (> 3.4σ)</text>
+<text x="144.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="end">KamLAND 2008</text>
+<text x="144.0" y="263.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1609 / 2179.0</text>
+<line x1="268.6" y1="250.0" x2="430.5" y2="250.0" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="2 2" stroke-opacity="0.6"/>
+<line x1="240.1" y1="250.0" x2="297.1" y2="250.0" stroke="#38BDF8" stroke-width="4.0"/>
+<circle cx="268.6" cy="250.0" r="5.2" fill="#38BDF8" stroke="#000000" stroke-width="1.5"/>
+<text x="268.6" y="235.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0.738 (> 5.6σ)</text>
+<text x="144.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="end">Daya Bay EH3</text>
+<text x="144.0" y="339.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10,416 obs · R=0.940</text>
+<line x1="393.4" y1="326.0" x2="430.5" y2="326.0" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="2 2" stroke-opacity="0.6"/>
+<line x1="386.1" y1="326.0" x2="400.6" y2="326.0" stroke="#38BDF8" stroke-width="4.0"/>
+<circle cx="393.4" cy="326.0" r="5.2" fill="#38BDF8" stroke="#000000" stroke-width="1.5"/>
+<text x="331.5" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0.940 (> 5.1σ)</text>
+<circle cx="430.5" cy="250.0" r="4.5" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="430.5" cy="326.0" r="4.5" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<text x="435.4" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">M1 (2179)</text>
+<text x="435.4" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">M2 (1.000)</text>
+<text x="316.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Survival ratio R = Observed / Expected(no oscillation)</text>
+<line x1="36.0" y1="434.0" x2="492.0" y2="434.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Two-flavor null identities &amp; 4 refuted mutants (CIC₀)</text>
+<text x="36.0" y="476.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">• zero_mixing_implies_unit_survival: P_surv(0, φ) = 1, P_app = 0</text>
+<text x="36.0" y="494.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">• zero_mass_splitting_implies_unit_survival: P_surv(θ, 0) = 1</text>
+<text x="36.0" y="518.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Refuted controls (negControl_zero_mixing_hypotheses_rejected):</text>
+<text x="36.0" y="536.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171">  M1 KamLAND 2179 · M2 Daya Bay R=1.0 · M3 T2K obs=5</text>
+<text x="36.0" y="554.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171">  M4 Unphysical sin²2θ = 1.20 > 1 (isPhysicalOscParams = false)</text>
+<text x="36.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0284 · NeutrinoOscillationPoissonCert.lean · Pure CIC₀ (0 axioms)</text>
+<line x1="514.0" y1="74.0" x2="514.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="536.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">T2K 2014 ν_e appearance: 28 obs vs. 4.92 ± 0.55 bg</text>
+<text x="536.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Conservative integer upper backgrounds λ = 6 &amp; λ = 7 (> bg + 3σ = 6.57)</text>
+<line x1="588.0" y1="378.0" x2="912.0" y2="378.0" stroke="#131924" stroke-width="1.0"/>
+<text x="582.0" y="381.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻¹²</text>
+<line x1="588.0" y1="315.5" x2="912.0" y2="315.5" stroke="#131924" stroke-width="1.0"/>
+<text x="582.0" y="319.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁹</text>
+<line x1="588.0" y1="253.0" x2="912.0" y2="253.0" stroke="#131924" stroke-width="1.0"/>
+<text x="582.0" y="256.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁶</text>
+<line x1="588.0" y1="190.5" x2="912.0" y2="190.5" stroke="#131924" stroke-width="1.0"/>
+<text x="582.0" y="194.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻³</text>
+<line x1="588.0" y1="128.0" x2="912.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<text x="582.0" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="588.0" y1="378.0" x2="588.0" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="588.0" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="640.3" y1="378.0" x2="640.3" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="640.3" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="692.5" y1="378.0" x2="692.5" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="692.5" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="744.8" y1="378.0" x2="744.8" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="744.8" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">15</text>
+<line x1="797.0" y1="378.0" x2="797.0" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="797.0" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">20</text>
+<line x1="849.3" y1="378.0" x2="849.3" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="849.3" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">25</text>
+<line x1="880.6" y1="378.0" x2="880.6" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="880.6" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle">28</text>
+<line x1="588.0" y1="378.0" x2="912.0" y2="378.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="588.0" y1="128.0" x2="588.0" y2="378.0" stroke="#4B5870" stroke-width="1.2"/>
+<polyline points="588.0,191.3 598.5,173.7 608.9,162.4 619.4,154.7 629.8,149.7 640.3,146.6 650.7,145.2 661.2,145.2 671.6,146.4 682.1,148.7 692.5,151.9 703.0,156.0 713.4,160.9 723.9,166.5 734.3,172.8 744.8,179.7 755.2,187.1 765.7,195.2 776.1,203.7 786.6,212.8 797.0,222.3 807.5,232.2 817.9,242.6 828.4,253.3 838.8,264.5 849.3,276.0 859.7,287.9 870.2,300.1 880.6,312.6 891.1,325.5 901.5,338.6 912.0,352.1" fill="none" stroke="#C084FC" stroke-width="2.0"/>
+<polyline points="588.0,182.3 598.5,166.1 608.9,156.1 619.4,149.9 629.8,146.2 640.3,144.5 650.7,144.5 661.2,145.9 671.6,148.5 682.1,152.2 692.5,156.8 703.0,162.3 713.4,168.6 723.9,175.6 734.3,183.3 744.8,191.5 755.2,200.4 765.7,209.8 776.1,219.8 786.6,230.2 797.0,241.1 807.5,252.4 817.9,264.2 828.4,276.3 838.8,288.9 849.3,301.8 859.7,315.1 870.2,328.7 880.6,342.6 891.1,356.9 901.5,371.4" fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-dasharray="4 3"/>
+<line x1="880.6" y1="128.0" x2="880.6" y2="378.0" stroke="#C084FC" stroke-width="1.8"/>
+<circle cx="880.6" cy="312.6" r="4.8" fill="#C084FC" stroke="#000000" stroke-width="1.3"/>
+<circle cx="880.6" cy="342.6" r="4.8" fill="#38BDF8" stroke="#000000" stroke-width="1.3"/>
+<circle cx="640.3" cy="144.5" r="4.5" fill="#F87171" stroke="#000000" stroke-width="1.3"/>
+<text x="648.3" y="140.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">M3: k=5 (rejected)</text>
+<text x="770.9" y="159.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Pois(λ = 7)</text>
+<text x="739.5" y="198.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Pois(λ = 6)</text>
+<text x="874.6" y="146.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">T2K obs = 28</text>
+<text x="812.7" y="307.2" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">λ=7: &lt; 2×10⁻⁹</text>
+<line x1="815.8" y1="305.2" x2="874.4" y2="312.6" stroke="#C084FC" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="812.7" y="342.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">λ=6: &lt; 10⁻¹⁰</text>
+<line x1="815.8" y1="338.3" x2="874.4" y2="342.6" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="750.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Observed ν_e appearance events k (log₁₀ Poisson PMF)</text>
+<line x1="536.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="536.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Clauses scope &amp; E3 boundary (critical caveat)</text>
+<text x="536.0" y="476.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Checked integer ratio (K = 20 Taylor trunc.):</text>
+<text x="536.0" y="494.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#C084FC">λⁿ(n+1)K!·α_den &lt; α_num·n!(n+1−λ)·expTaylorNum(λ, K)</text>
+<text x="536.0" y="518.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">Not verified in Lean:</text>
+<text x="536.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Analytic proof that this integer inequality upper-bounds</text>
+<text x="536.0" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  the infinite Poisson tail P(Pois(λ) ≥ 28).</text>
+<text x="536.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• 3-flavor matter-effect global fits &amp; detector likelihoods.</text>
+<text x="536.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• Evidence grade: E3 (published totals; 0 B raw data).</text>
+</svg>

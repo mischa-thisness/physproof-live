@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a47t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker><marker id="a47a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Trace distance between diagonal density states equals total variation distance</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Diagonal trace norm collapse (traceNorm_diagonal_real)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Off-diagonal entries vanish, so √(Δ† Δ) acts entrywise via CFC.sqrt_unique</text>
+<rect x="46.0" y="132.0" width="32.0" height="32.0" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-width="1.2"/>
+<text x="62.0" y="152.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#2DD4BF" text-anchor="middle">+0.25</text>
+<rect x="80.0" y="132.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="96.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="114.0" y="132.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="130.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="148.0" y="132.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="164.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="182.0" y="132.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="198.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="46.0" y="166.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="62.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="80.0" y="166.0" width="32.0" height="32.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="96.0" y="186.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#FBBF24" text-anchor="middle">-0.10</text>
+<rect x="114.0" y="166.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="130.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="148.0" y="166.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="164.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="182.0" y="166.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="198.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="46.0" y="200.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="62.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="80.0" y="200.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="96.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="114.0" y="200.0" width="32.0" height="32.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="130.0" y="220.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#FBBF24" text-anchor="middle">-0.10</text>
+<rect x="148.0" y="200.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="164.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="182.0" y="200.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="198.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="46.0" y="234.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="62.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="80.0" y="234.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="96.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="114.0" y="234.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="130.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="148.0" y="234.0" width="32.0" height="32.0" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-width="1.2"/>
+<text x="164.0" y="254.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#2DD4BF" text-anchor="middle">+0.05</text>
+<rect x="182.0" y="234.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="198.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="46.0" y="268.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="62.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="80.0" y="268.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="96.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="114.0" y="268.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="130.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="148.0" y="268.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="164.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="182.0" y="268.0" width="32.0" height="32.0" fill="#FBBF24" fill-opacity="0.18" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="198.0" y="288.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#FBBF24" text-anchor="middle">-0.10</text>
+<text x="131.0" y="320.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C5CEDB" text-anchor="middle">Δ = diag(p − q)</text>
+<line x1="226.0" y1="217.0" x2="276.0" y2="217.0" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#a47t)"/>
+<text x="251.0" y="204.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#2DD4BF" text-anchor="middle">√(Δ†Δ)</text>
+<text x="251.0" y="234.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">CFC.sqrt</text>
+<rect x="286.0" y="132.0" width="32.0" height="32.0" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.2"/>
+<text x="302.0" y="152.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">0.25</text>
+<rect x="320.0" y="132.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="336.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="354.0" y="132.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="370.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="388.0" y="132.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="404.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="422.0" y="132.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="438.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="286.0" y="166.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="302.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="320.0" y="166.0" width="32.0" height="32.0" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.2"/>
+<text x="336.0" y="186.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">0.10</text>
+<rect x="354.0" y="166.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="370.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="388.0" y="166.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="404.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="422.0" y="166.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="438.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="286.0" y="200.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="302.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="320.0" y="200.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="336.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="354.0" y="200.0" width="32.0" height="32.0" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.2"/>
+<text x="370.0" y="220.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">0.10</text>
+<rect x="388.0" y="200.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="404.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="422.0" y="200.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="438.0" y="220.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="286.0" y="234.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="302.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="320.0" y="234.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="336.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="354.0" y="234.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="370.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="388.0" y="234.0" width="32.0" height="32.0" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.2"/>
+<text x="404.0" y="254.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">0.05</text>
+<rect x="422.0" y="234.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="438.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="286.0" y="268.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="302.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="320.0" y="268.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="336.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="354.0" y="268.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="370.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="388.0" y="268.0" width="32.0" height="32.0" fill="#0C1018" stroke="#131924" stroke-width="0.8"/>
+<text x="404.0" y="288.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#1F2735" text-anchor="middle">0</text>
+<rect x="422.0" y="268.0" width="32.0" height="32.0" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.2"/>
+<text x="438.0" y="288.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">0.10</text>
+<text x="371.0" y="320.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399" text-anchor="middle">|Δ| = diag(|p − q|)</text>
+<line x1="36.0" y1="352.0" x2="464.0" y2="352.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="378.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Metric properties proved in CQTraceDistance.lean</text>
+<text x="36.0" y="406.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">trDistance_ofClassical_eq_tvDist</text>
+<text x="36.0" y="421.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">TrDist(ρ_p, ρ_q) = ½ ∑ₓ |pₓ − qₓ| = TV(p, q)</text>
+<text x="36.0" y="442.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#2DD4BF">trDistance_ofClassical_le_one</text>
+<text x="36.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">0 ≤ TrDist(ρ_p, ρ_q) ≤ 1  (via ∑|p−q| ≤ ∑p+∑q = 2)</text>
+<text x="36.0" y="478.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C5CEDB">trDistance_ofClassical_triangle</text>
+<text x="36.0" y="493.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">TrDist(ρ_p, ρ_r) ≤ TrDist(ρ_p, ρ_q) + TrDist(ρ_q, ρ_r)</text>
+<text x="36.0" y="514.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#FBBF24">trDistance_pointDist_distinct</text>
+<text x="36.0" y="529.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">a ≠ b  ⇒  TrDist(δ_a, δ_b) = 1  (maximal separation)</text>
+<text x="36.0" y="550.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">trDistance_hashJoint_uniform_le</text>
+<text x="36.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Lifts Classical LHL directly into MState(K × Y)</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0159 · Grade: whole · Standard axioms only</text>
+<line x1="486.0" y1="74.0" x2="486.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Example distributions p, q and exact |pₓ − qₓ| discrepancy</text>
+<text x="512.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Illustrative 5-symbol pair: ∑|pₓ − qₓ| = 0.60 ⇒ TrDist = TV = 0.30</text>
+<line x1="556.0" y1="392.0" x2="910.0" y2="392.0" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="395.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="556.0" y1="335.6" x2="910.0" y2="335.6" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="339.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.1</text>
+<line x1="556.0" y1="279.1" x2="910.0" y2="279.1" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="282.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.2</text>
+<line x1="556.0" y1="222.7" x2="910.0" y2="222.7" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="226.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.3</text>
+<line x1="556.0" y1="166.2" x2="910.0" y2="166.2" stroke="#131924" stroke-width="1.0"/>
+<text x="548.0" y="169.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.4</text>
+<rect x="569.4" y="166.2" width="20.0" height="225.8" fill="#2DD4BF" fill-opacity="0.72"/>
+<rect x="593.4" y="307.3" width="20.0" height="84.7" fill="#FBBF24" fill-opacity="0.72"/>
+<line x1="591.4" y1="166.2" x2="591.4" y2="307.3" stroke="#34D399" stroke-width="2.2"/>
+<text x="591.4" y="158.2" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">|Δ|=0.25</text>
+<text x="591.4" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C5CEDB" text-anchor="middle">x₀</text>
+<rect x="640.2" y="250.9" width="20.0" height="141.1" fill="#2DD4BF" fill-opacity="0.72"/>
+<rect x="664.2" y="194.4" width="20.0" height="197.6" fill="#FBBF24" fill-opacity="0.72"/>
+<line x1="662.2" y1="194.4" x2="662.2" y2="250.9" stroke="#34D399" stroke-width="2.2"/>
+<text x="662.2" y="186.4" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">|Δ|=0.10</text>
+<text x="662.2" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C5CEDB" text-anchor="middle">x₁</text>
+<rect x="711.0" y="307.3" width="20.0" height="84.7" fill="#2DD4BF" fill-opacity="0.72"/>
+<rect x="735.0" y="250.9" width="20.0" height="141.1" fill="#FBBF24" fill-opacity="0.72"/>
+<line x1="733.0" y1="250.9" x2="733.0" y2="307.3" stroke="#34D399" stroke-width="2.2"/>
+<text x="733.0" y="242.9" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">|Δ|=0.10</text>
+<text x="733.0" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C5CEDB" text-anchor="middle">x₂</text>
+<rect x="781.8" y="307.3" width="20.0" height="84.7" fill="#2DD4BF" fill-opacity="0.72"/>
+<rect x="805.8" y="335.6" width="20.0" height="56.4" fill="#FBBF24" fill-opacity="0.72"/>
+<line x1="803.8" y1="307.3" x2="803.8" y2="335.6" stroke="#34D399" stroke-width="2.2"/>
+<text x="803.8" y="299.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">|Δ|=0.05</text>
+<text x="803.8" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C5CEDB" text-anchor="middle">x₃</text>
+<rect x="852.6" y="363.8" width="20.0" height="28.2" fill="#2DD4BF" fill-opacity="0.72"/>
+<rect x="876.6" y="307.3" width="20.0" height="84.7" fill="#FBBF24" fill-opacity="0.72"/>
+<line x1="874.6" y1="307.3" x2="874.6" y2="363.8" stroke="#34D399" stroke-width="2.2"/>
+<text x="874.6" y="299.3" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">|Δ|=0.10</text>
+<text x="874.6" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C5CEDB" text-anchor="middle">x₄</text>
+<line x1="556.0" y1="138.0" x2="556.0" y2="392.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="556.0" y1="392.0" x2="910.0" y2="392.0" stroke="#4B5870" stroke-width="1.2"/>
+<rect x="560.0" y="424.0" width="14.0" height="10.0" fill="#2DD4BF" fill-opacity="0.75"/>
+<text x="580.0" y="433.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF">p (∑pₓ = 1)</text>
+<rect x="672.0" y="424.0" width="14.0" height="10.0" fill="#FBBF24" fill-opacity="0.75"/>
+<text x="692.0" y="433.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">q (∑qₓ = 1)</text>
+<line x1="784.0" y1="429.0" x2="798.0" y2="429.0" stroke="#34D399" stroke-width="2.4"/>
+<text x="804.0" y="433.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">|pₓ − qₓ|</text>
+<line x1="512.0" y1="456.0" x2="924.0" y2="456.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="512.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact positive/negative mass balance</text>
+<rect x="556.0" y="502.0" width="160.0" height="22.0" fill="#2DD4BF" fill-opacity="0.55" stroke="#2DD4BF" stroke-width="1.2"/>
+<rect x="716.0" y="502.0" width="160.0" height="22.0" fill="#FBBF24" fill-opacity="0.55" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="636.0" y="517.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">∑(p−q)₊ = 0.30</text>
+<text x="796.0" y="517.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">∑(q−p)₊ = 0.30</text>
+<text x="716.0" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399" text-anchor="middle">½ · (0.30 + 0.30) = 0.30 = TrDist(ρ_p, ρ_q) = TV(p, q)</text>
+<text x="512.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Note: equality holds for commuting (diagonal) states; non-commuting</text>
+<text x="512.0" y="595.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">states require full singular values of ρ − σ.</text>
+</svg>

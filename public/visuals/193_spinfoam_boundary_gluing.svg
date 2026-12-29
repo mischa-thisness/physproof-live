@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Spinfoam gluing and cylinder lifts preserve boundary evaluations and compose state sums</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a193c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a193v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a193p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Boundary-matched gluing F₁ ∘_φ F₂ (PP-0389)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic cobordism · φ : BoundaryMatch F₁ F₂ identifies tgt(F₁) ≃ src(F₂)</text>
+<path d="M 128.0 446.0 C 156.0 396.0 156.0 344.0 140.0 294.0 L 356.0 294.0 C 340.0 344.0 340.0 396.0 368.0 446.0 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.6" fill-opacity="0.1"/>
+<path d="M 140.0 294.0 C 156.0 244.0 156.0 192.0 128.0 142.0 L 368.0 142.0 C 340.0 192.0 340.0 244.0 356.0 294.0 Z" fill="#C084FC" stroke="#C084FC" stroke-width="1.6" fill-opacity="0.1"/>
+<line x1="164.0" y1="446.0" x2="248.0" y2="372.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="248.0" y1="372.0" x2="172.0" y2="294.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="172.0" y1="294.0" x2="248.0" y2="218.0" stroke="#C084FC" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="248.0" y1="218.0" x2="164.0" y2="142.0" stroke="#C084FC" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="248.0" y1="458.0" x2="248.0" y2="372.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="248.0" y1="372.0" x2="248.0" y2="304.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="248.0" y1="304.0" x2="248.0" y2="218.0" stroke="#C084FC" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="248.0" y1="218.0" x2="248.0" y2="154.0" stroke="#C084FC" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="332.0" y1="446.0" x2="248.0" y2="372.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="248.0" y1="372.0" x2="324.0" y2="294.0" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="324.0" y1="294.0" x2="248.0" y2="218.0" stroke="#C084FC" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="248.0" y1="218.0" x2="332.0" y2="142.0" stroke="#C084FC" stroke-width="1.3" stroke-opacity="0.75"/>
+<ellipse cx="248.0" cy="446.0" rx="120.0" ry="22.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="2.0"/>
+<ellipse cx="248.0" cy="294.0" rx="108.0" ry="20.0" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="2.2" stroke-dasharray="5 3"/>
+<ellipse cx="248.0" cy="142.0" rx="120.0" ry="22.0" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-width="2.0"/>
+<circle cx="164.0" cy="446.0" r="4.2" fill="#38BDF8"/>
+<circle cx="248.0" cy="458.0" r="4.2" fill="#38BDF8"/>
+<circle cx="332.0" cy="446.0" r="4.2" fill="#38BDF8"/>
+<circle cx="172.0" cy="294.0" r="4.5" fill="#34D399"/>
+<circle cx="248.0" cy="304.0" r="4.5" fill="#34D399"/>
+<circle cx="324.0" cy="294.0" r="4.5" fill="#34D399"/>
+<circle cx="164.0" cy="142.0" r="4.2" fill="#C084FC"/>
+<circle cx="248.0" cy="154.0" r="4.2" fill="#C084FC"/>
+<circle cx="332.0" cy="142.0" r="4.2" fill="#C084FC"/>
+<circle cx="248.0" cy="372.0" r="5.0" fill="#38BDF8" stroke="#EEF2F8" stroke-width="1.2"/>
+<circle cx="248.0" cy="218.0" r="5.0" fill="#C084FC" stroke="#EEF2F8" stroke-width="1.2"/>
+<text x="384.0" y="146.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">tgt(F₁ ∘ F₂) ≃ tgt(F₂)</text>
+<text x="384.0" y="290.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Matched seam φ</text>
+<text x="384.0" y="306.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">tgt(F₁) ≃ src(F₂)</text>
+<text x="384.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">src(F₁ ∘ F₂) ≃ src(F₁)</text>
+<text x="116.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end">Foam F₁</text>
+<text x="116.0" y="222.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="end">Foam F₂</text>
+<line x1="36.0" y1="488.0" x2="514.0" y2="488.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">Outer evaluation invariance (glue_source_eval · glue_target_eval):</text>
+<text x="36.0" y="530.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#EEF2F8">(F₁.glue φ).sourceBoundary.eval h = F₁.sourceBoundary.eval (h ∘ inl)</text>
+<text x="36.0" y="548.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#C5CEDB">(F₁.glue φ).targetBoundary.eval h = F₂.targetBoundary.eval (h ∘ inr)</text>
+<text x="36.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">State-sum seam composition (seamContinuousAmplitude_comp):</text>
+<text x="36.0" y="592.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">A_{F₁ ∘ F₂}(a, c)  =  ∑_b  A₁(a, b) · A₂(b, c)</text>
+<line x1="536.0" y1="74.0" x2="536.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="560.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Cylinder spin foam Cyl(Ψ)  (PP-0390)</text>
+<text x="560.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Lifts any finite spin network Ψ to a 2-complex Ψ × I with 0 interior vertices</text>
+<polygon points="647.1,290.9 771.7,311.4 771.7,184.0 647.1,163.4" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="3 2"/>
+<polygon points="789.9,263.4 771.7,311.4 771.7,184.0 789.9,136.0" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.0" stroke-dasharray="3 2"/>
+<polygon points="647.1,290.9 789.9,263.4 789.9,136.0 647.1,163.4" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.6"/>
+<line x1="647.1" y1="290.9" x2="647.1" y2="163.4" stroke="#34D399" stroke-width="2.0" marker-end="url(#a193p)"/>
+<line x1="789.9" y1="263.4" x2="789.9" y2="136.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#a193p)"/>
+<line x1="771.7" y1="311.4" x2="771.7" y2="184.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#a193p)"/>
+<line x1="647.1" y1="290.9" x2="789.9" y2="263.4" stroke="#38BDF8" stroke-width="2.2"/>
+<line x1="647.1" y1="163.4" x2="789.9" y2="136.0" stroke="#C084FC" stroke-width="2.2"/>
+<line x1="789.9" y1="263.4" x2="771.7" y2="311.4" stroke="#38BDF8" stroke-width="2.2"/>
+<line x1="789.9" y1="136.0" x2="771.7" y2="184.0" stroke="#C084FC" stroke-width="2.2"/>
+<line x1="771.7" y1="311.4" x2="647.1" y2="290.9" stroke="#38BDF8" stroke-width="2.2"/>
+<line x1="771.7" y1="184.0" x2="647.1" y2="163.4" stroke="#C084FC" stroke-width="2.2"/>
+<circle cx="647.1" cy="290.9" r="4.5" fill="#38BDF8"/>
+<circle cx="647.1" cy="163.4" r="4.5" fill="#C084FC"/>
+<circle cx="789.9" cy="263.4" r="4.5" fill="#38BDF8"/>
+<circle cx="789.9" cy="136.0" r="4.5" fill="#C084FC"/>
+<circle cx="771.7" cy="311.4" r="4.5" fill="#38BDF8"/>
+<circle cx="771.7" cy="184.0" r="4.5" fill="#C084FC"/>
+<text x="803.9" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">target ≃ Ψ</text>
+<text x="803.9" y="267.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">source ≃ Ψ</text>
+<text x="635.1" y="227.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end">4-sided face</text>
+<text x="635.1" y="241.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">per edge e</text>
+<text x="738.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">InteriorVert = ∅  ·  every face is a 4-gon carrying Ψ.rep e</text>
+<line x1="560.0" y1="352.0" x2="924.0" y2="352.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="560.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">Verified cylinder lift identities:</text>
+<text x="560.0" y="396.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">(cylinderSpinFoam Ψ).sourceBoundary.eval = Ψ.eval</text>
+<text x="560.0" y="414.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB">(cylinderSpinFoam Ψ).targetBoundary.eval = Ψ.eval</text>
+<text x="560.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Unit state-sum (cylinder_toUnitFoam_amplitude_eq_ite):</text>
+<text x="560.0" y="452.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399">A_{Cyl(Ψ)}(a, b) = if a = b then 1 else 0  (Kronecker δ)</text>
+<line x1="560.0" y1="480.0" x2="924.0" y2="480.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="560.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24">Scope boundary (PP-0389, PP-0390 · clauses)</text>
+<text x="560.0" y="526.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proved: outer source &amp; target eval invariance under gluing</text>
+<text x="560.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">and cylinder lift, plus seam-continuous state-sum bridge.</text>
+<text x="560.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: PL embeddings, Baez Appendix B equivalence</text>
+<text x="560.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">moves, gluing associativity, or left/right cylinder unit laws.</text>
+<text x="560.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Trust: standard axioms only (0 sorry, 0 custom axioms)</text>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a217t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker><marker id="a217a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a217r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Zero-energy clock-system states generate Schrödinger evolution relative to the clock</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Timeless constraint state → relative Schrödinger time</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">totalConstraintHamiltonian_mulVec_eq_zero_iff: (H_C⊗I + I⊗H_S)|Ψ⟩ = 0 ⇔ H_C Ψ + Ψ H_Sᵀ = 0</text>
+<ellipse cx="244.0" cy="152.0" rx="188.0" ry="34.0" fill="#2DD4BF" fill-opacity="0.08" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="244.0" y="148.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">Timeless Joint State Ψ  (U_C(t) Ψ U_S(t)ᵀ = Ψ)</text>
+<text x="244.0" y="165.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">Entangled (not a rank-1 product a⊗b) · constant clockMass</text>
+<line x1="146.0" y1="186.0" x2="146.0" y2="222.0" stroke="#FBBF24" stroke-width="1.8" marker-end="url(#a217a)"/>
+<line x1="342.0" y1="186.0" x2="342.0" y2="222.0" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#a217t)"/>
+<circle cx="110.0" cy="260.0" r="28.0" fill="#111724" stroke="#FBBF24" stroke-width="1.6"/>
+<line x1="132.0" y1="260.0" x2="136.0" y2="260.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="129.1" y1="271.0" x2="132.5" y2="273.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="121.0" y1="279.1" x2="123.0" y2="282.5" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="110.0" y1="282.0" x2="110.0" y2="286.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="99.0" y1="279.1" x2="97.0" y2="282.5" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="90.9" y1="271.0" x2="87.5" y2="273.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="88.0" y1="260.0" x2="84.0" y2="260.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="90.9" y1="249.0" x2="87.5" y2="247.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="99.0" y1="240.9" x2="97.0" y2="237.5" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="110.0" y1="238.0" x2="110.0" y2="234.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="121.0" y1="240.9" x2="123.0" y2="237.5" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="129.1" y1="249.0" x2="132.5" y2="247.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="110.0" y1="260.0" x2="126.0" y2="248.0" stroke="#FBBF24" stroke-width="2.0"/>
+<circle cx="110.0" cy="260.0" r="2.5" fill="#FBBF24"/>
+<text x="148.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Clock state</text>
+<text x="148.0" y="266.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">c(t) = e^(−i H_C t) c₀</text>
+<line x1="268.0" y1="260.0" x2="306.0" y2="260.0" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#a217t)"/>
+<text x="287.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="middle">⟨c(t)|Ψ⟩</text>
+<text x="314.0" y="248.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF">Conditioned system</text>
+<text x="314.0" y="266.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#EEF2F8">|ψ_S(t)⟩ = e^(−i H_S t)|ψ_S(0)⟩</text>
+<text x="314.0" y="284.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#2DD4BF">d/dt |ψ_S(t)⟩ = −i H_S |ψ_S(t)⟩</text>
+<text x="36.0" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Proved for both unnormalized &amp; normalizedConditioned states (page_wootters_mechanism).</text>
+<line x1="482.0" y1="74.0" x2="482.0" y2="330.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="506.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Moreva two-time Kraus instrument (CP + TP)</text>
+<text x="506.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">P(H|V) = (1 + 2 cos²δ)/4  ·  P(V|V) = (1 + 2 sin²δ)/4</text>
+<line x1="556.0" y1="120.0" x2="556.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="556.0" y1="288.0" x2="556.0" y2="292.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="556.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="644.0" y1="120.0" x2="644.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="644.0" y1="288.0" x2="644.0" y2="292.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="644.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">π/4</text>
+<line x1="732.0" y1="120.0" x2="732.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="732.0" y1="288.0" x2="732.0" y2="292.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="732.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">π/2</text>
+<line x1="820.0" y1="120.0" x2="820.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="820.0" y1="288.0" x2="820.0" y2="292.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="820.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3π/4</text>
+<line x1="908.0" y1="120.0" x2="908.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="908.0" y1="288.0" x2="908.0" y2="292.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="908.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">π</text>
+<line x1="556.0" y1="288.0" x2="908.0" y2="288.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="552.0" y1="288.0" x2="556.0" y2="288.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="548.0" y="291.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.00</text>
+<line x1="556.0" y1="246.0" x2="908.0" y2="246.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="552.0" y1="246.0" x2="556.0" y2="246.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="548.0" y="249.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.25</text>
+<line x1="556.0" y1="204.0" x2="908.0" y2="204.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="552.0" y1="204.0" x2="556.0" y2="204.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="548.0" y="207.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.50</text>
+<line x1="556.0" y1="162.0" x2="908.0" y2="162.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="552.0" y1="162.0" x2="556.0" y2="162.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="548.0" y="165.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.75</text>
+<line x1="556.0" y1="120.0" x2="908.0" y2="120.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="552.0" y1="120.0" x2="556.0" y2="120.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="548.0" y="123.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.00</text>
+<line x1="556.0" y1="288.0" x2="908.0" y2="288.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="556.0" y1="120.0" x2="556.0" y2="288.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="732.0" y="320.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Clock phase delay δ</text>
+<text x="514.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 514.0 204.0)">Conditional prob</text>
+<polyline points="556.0,162.0 559.5,162.1 563.0,162.3 566.6,162.7 570.1,163.3 573.6,164.1 577.1,164.9 580.6,166.0 584.2,167.2 587.7,168.5 591.2,170.0 594.7,171.6 598.2,173.4 601.8,175.2 605.3,177.2 608.8,179.3 612.3,181.5 615.8,183.8 619.4,186.1 622.9,188.5 626.4,191.0 629.9,193.6 633.4,196.1 637.0,198.7 640.5,201.4 644.0,204.0 647.5,206.6 651.0,209.3 654.6,211.9 658.1,214.4 661.6,217.0 665.1,219.5 668.6,221.9 672.2,224.2 675.7,226.5 679.2,228.7 682.7,230.8 686.2,232.8 689.8,234.6 693.3,236.4 696.8,238.0 700.3,239.5 703.8,240.8 707.4,242.0 710.9,243.1 714.4,243.9 717.9,244.7 721.4,245.3 725.0,245.7 728.5,245.9 732.0,246.0 735.5,245.9 739.0,245.7 742.6,245.3 746.1,244.7 749.6,243.9 753.1,243.1 756.6,242.0 760.2,240.8 763.7,239.5 767.2,238.0 770.7,236.4 774.2,234.6 777.8,232.8 781.3,230.8 784.8,228.7 788.3,226.5 791.8,224.2 795.4,221.9 798.9,219.5 802.4,217.0 805.9,214.4 809.4,211.9 813.0,209.3 816.5,206.6 820.0,204.0 823.5,201.4 827.0,198.7 830.6,196.1 834.1,193.6 837.6,191.0 841.1,188.5 844.6,186.1 848.2,183.8 851.7,181.5 855.2,179.3 858.7,177.2 862.2,175.2 865.8,173.4 869.3,171.6 872.8,170.0 876.3,168.5 879.8,167.2 883.4,166.0 886.9,164.9 890.4,164.1 893.9,163.3 897.4,162.7 901.0,162.3 904.5,162.1 908.0,162.0" fill="none" stroke="#2DD4BF" stroke-width="2.3"/>
+<polyline points="556.0,246.0 559.5,245.9 563.0,245.7 566.6,245.3 570.1,244.7 573.6,243.9 577.1,243.1 580.6,242.0 584.2,240.8 587.7,239.5 591.2,238.0 594.7,236.4 598.2,234.6 601.8,232.8 605.3,230.8 608.8,228.7 612.3,226.5 615.8,224.2 619.4,221.9 622.9,219.5 626.4,217.0 629.9,214.4 633.4,211.9 637.0,209.3 640.5,206.6 644.0,204.0 647.5,201.4 651.0,198.7 654.6,196.1 658.1,193.6 661.6,191.0 665.1,188.5 668.6,186.1 672.2,183.8 675.7,181.5 679.2,179.3 682.7,177.2 686.2,175.2 689.8,173.4 693.3,171.6 696.8,170.0 700.3,168.5 703.8,167.2 707.4,166.0 710.9,164.9 714.4,164.1 717.9,163.3 721.4,162.7 725.0,162.3 728.5,162.1 732.0,162.0 735.5,162.1 739.0,162.3 742.6,162.7 746.1,163.3 749.6,164.1 753.1,164.9 756.6,166.0 760.2,167.2 763.7,168.5 767.2,170.0 770.7,171.6 774.2,173.4 777.8,175.2 781.3,177.2 784.8,179.3 788.3,181.5 791.8,183.8 795.4,186.1 798.9,188.5 802.4,191.0 805.9,193.6 809.4,196.1 813.0,198.7 816.5,201.4 820.0,204.0 823.5,206.6 827.0,209.3 830.6,211.9 834.1,214.4 837.6,217.0 841.1,219.5 844.6,221.9 848.2,224.2 851.7,226.5 855.2,228.7 858.7,230.8 862.2,232.8 865.8,234.6 869.3,236.4 872.8,238.0 876.3,239.5 879.8,240.8 883.4,242.0 886.9,243.1 890.4,243.9 893.9,244.7 897.4,245.3 901.0,245.7 904.5,245.9 908.0,246.0" fill="none" stroke="#FBBF24" stroke-width="2.3"/>
+<circle cx="556.0" cy="162.0" r="4.2" fill="#2DD4BF"/>
+<circle cx="732.0" cy="162.0" r="4.2" fill="#FBBF24"/>
+<text x="566.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">P(H|V): 0.75 → 0.25</text>
+<text x="732.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">P(V|V) peaks at 0.75</text>
+<line x1="36.0" y1="340.0" x2="924.0" y2="340.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Entangled evolution witnesses vs frozen product-state control</text>
+<text x="36.0" y="380.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">page_wootters_positive_witness (3×2) · parametric_witness (∀ n ≥ 2) · negative_controls</text>
+<line x1="86.0" y1="408.0" x2="86.0" y2="570.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="570.0" x2="86.0" y2="574.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="86.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="187.0" y1="408.0" x2="187.0" y2="570.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="187.0" y1="570.0" x2="187.0" y2="574.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="187.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">π/2</text>
+<line x1="288.0" y1="408.0" x2="288.0" y2="570.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="288.0" y1="570.0" x2="288.0" y2="574.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="288.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">π</text>
+<line x1="389.0" y1="408.0" x2="389.0" y2="570.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="389.0" y1="570.0" x2="389.0" y2="574.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="389.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3π/2</text>
+<line x1="490.0" y1="408.0" x2="490.0" y2="570.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="490.0" y1="570.0" x2="490.0" y2="574.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="490.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2π</text>
+<line x1="86.0" y1="570.0" x2="490.0" y2="570.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="570.0" x2="86.0" y2="570.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="573.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="86.0" y1="489.0" x2="490.0" y2="489.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="489.0" x2="86.0" y2="489.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="492.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="86.0" y1="408.0" x2="490.0" y2="408.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="408.0" x2="86.0" y2="408.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="411.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.0</text>
+<line x1="86.0" y1="570.0" x2="490.0" y2="570.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="86.0" y1="408.0" x2="86.0" y2="570.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="288.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Clock parameter t</text>
+<text x="44.0" y="489.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44.0 489.0)">readoutProb(t)</text>
+<line x1="86.0" y1="408.0" x2="490.0" y2="408.0" stroke="#F87171" stroke-width="2.2" stroke-dasharray="6 3"/>
+<polyline points="86.0,408.0 89.4,408.1 92.7,408.4 96.1,409.0 99.5,409.8 102.8,410.8 106.2,412.0 109.6,413.4 112.9,415.0 116.3,416.8 119.7,418.9 123.0,421.1 126.4,423.5 129.8,426.1 133.1,428.8 136.5,431.7 139.9,434.8 143.2,438.0 146.6,441.4 150.0,444.9 153.3,448.5 156.7,452.2 160.1,456.1 163.4,460.0 166.8,464.0 170.2,468.0 173.5,472.2 176.9,476.3 180.3,480.5 183.6,484.8 187.0,489.0 190.4,493.2 193.7,497.5 197.1,501.7 200.5,505.8 203.8,510.0 207.2,514.0 210.6,518.0 213.9,521.9 217.3,525.8 220.7,529.5 224.0,533.1 227.4,536.6 230.8,540.0 234.1,543.2 237.5,546.3 240.9,549.2 244.2,551.9 247.6,554.5 251.0,556.9 254.3,559.1 257.7,561.2 261.1,563.0 264.4,564.6 267.8,566.0 271.2,567.2 274.5,568.2 277.9,569.0 281.3,569.6 284.6,569.9 288.0,570.0 291.4,569.9 294.7,569.6 298.1,569.0 301.5,568.2 304.8,567.2 308.2,566.0 311.6,564.6 314.9,563.0 318.3,561.2 321.7,559.1 325.0,556.9 328.4,554.5 331.8,551.9 335.1,549.2 338.5,546.3 341.9,543.2 345.2,540.0 348.6,536.6 352.0,533.1 355.3,529.5 358.7,525.8 362.1,521.9 365.4,518.0 368.8,514.0 372.2,510.0 375.5,505.8 378.9,501.7 382.3,497.5 385.6,493.2 389.0,489.0 392.4,484.8 395.7,480.5 399.1,476.3 402.5,472.2 405.8,468.0 409.2,464.0 412.6,460.0 415.9,456.1 419.3,452.2 422.7,448.5 426.0,444.9 429.4,441.4 432.8,438.0 436.1,434.8 439.5,431.7 442.9,428.8 446.2,426.1 449.6,423.5 453.0,421.1 456.3,418.9 459.7,416.8 463.1,415.0 466.4,413.4 469.8,412.0 473.2,410.8 476.5,409.8 479.9,409.0 483.3,408.4 486.6,408.1 490.0,408.0" fill="none" stroke="#2DD4BF" stroke-width="2.3"/>
+<polyline points="86.0,408.0 89.4,408.4 92.7,409.8 96.1,412.0 99.5,415.0 102.8,418.9 106.2,423.5 109.6,428.8 112.9,434.8 116.3,441.4 119.7,448.5 123.0,456.1 126.4,464.0 129.8,472.2 133.1,480.5 136.5,489.0 139.9,497.5 143.2,505.8 146.6,514.0 150.0,521.9 153.3,529.5 156.7,536.6 160.1,543.2 163.4,549.2 166.8,554.5 170.2,559.1 173.5,563.0 176.9,566.0 180.3,568.2 183.6,569.6 187.0,570.0 190.4,569.6 193.7,568.2 197.1,566.0 200.5,563.0 203.8,559.1 207.2,554.5 210.6,549.2 213.9,543.2 217.3,536.6 220.7,529.5 224.0,521.9 227.4,514.0 230.8,505.8 234.1,497.5 237.5,489.0 240.9,480.5 244.2,472.2 247.6,464.0 251.0,456.1 254.3,448.5 257.7,441.4 261.1,434.8 264.4,428.8 267.8,423.5 271.2,418.9 274.5,415.0 277.9,412.0 281.3,409.8 284.6,408.4 288.0,408.0 291.4,408.4 294.7,409.8 298.1,412.0 301.5,415.0 304.8,418.9 308.2,423.5 311.6,428.8 314.9,434.8 318.3,441.4 321.7,448.5 325.0,456.1 328.4,464.0 331.8,472.2 335.1,480.5 338.5,489.0 341.9,497.5 345.2,505.8 348.6,514.0 352.0,521.9 355.3,529.5 358.7,536.6 362.1,543.2 365.4,549.2 368.8,554.5 372.2,559.1 375.5,563.0 378.9,566.0 382.3,568.2 385.6,569.6 389.0,570.0 392.4,569.6 395.7,568.2 399.1,566.0 402.5,563.0 405.8,559.1 409.2,554.5 412.6,549.2 415.9,543.2 419.3,536.6 422.7,529.5 426.0,521.9 429.4,514.0 432.8,505.8 436.1,497.5 439.5,489.0 442.9,480.5 446.2,472.2 449.6,464.0 453.0,456.1 456.3,448.5 459.7,441.4 463.1,434.8 466.4,428.8 469.8,423.5 473.2,418.9 476.5,415.0 479.9,412.0 483.3,409.8 486.6,408.4 490.0,408.0" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="4 2"/>
+<circle cx="86.0" cy="408.0" r="4.5" fill="#2DD4BF" stroke="#000000" stroke-width="1.2"/>
+<circle cx="187.0" cy="570.0" r="4.5" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="288.0" cy="570.0" r="4.5" fill="#2DD4BF" stroke="#000000" stroke-width="1.2"/>
+<text x="486.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Product state: P(t) ≡ 1 (frozen!)</text>
+<line x1="158.0" y1="559.0" x2="181.0" y2="568.0" stroke="#FBBF24" stroke-width="1.0" stroke-opacity="0.85"/>
+<text x="154.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">3×2: P(π/2)=0</text>
+<line x1="288.0" y1="542.0" x2="288.0" y2="564.0" stroke="#2DD4BF" stroke-width="1.0" stroke-opacity="0.85"/>
+<text x="288.0" y="537.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n×n: P(π)=0</text>
+<line x1="516.0" y1="354.0" x2="516.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="540.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Adversarial controls &amp; scope boundary</text>
+<text x="540.0" y="390.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Refuted negative controls (page_wootters_negative_controls):</text>
+<text x="540.0" y="410.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">1. Non-commuting σₓ (nonCommutingControlHS): violates</text>
+<text x="540.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">   H_tot|Ψ⟩ = 0 and fails the Schrödinger derivative at t = 0.</text>
+<text x="540.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">2. Zero-clock / product state: fails −i H_S derivative and</text>
+<text x="540.0" y="464.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">   freezes readoutProb(t) = 1 for all t ∈ ℝ.</text>
+<text x="540.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also in file: deSitter_turning_point (U(√(3/Λ)) = 0).</text>
+<line x1="540.0" y1="512.0" x2="924.0" y2="512.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="540.0" y="532.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Scope: clauses (PP-0271) · Standard axioms · 0 sorry</text>
+<text x="540.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Assumed: finite-dimensional clock &amp; system, H_int = 0.</text>
+<text x="540.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Not verified: infinite-dim clocks, clock-system interaction,</text>
+<text x="540.0" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">gravitational WDW PDE, or Hartle-Hawking no-boundary.</text>
+</svg>

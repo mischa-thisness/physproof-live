@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Shifted ReLU ramp differences equate Jordan parts on every closed half-space</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr144c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr144p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr144a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#4B5870"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Pointwise convergence of shifted ReLU differences Fₖ(s) → 1[0, ∞)(s)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact Lean lemmas: Fₖ(s) = ReLU(k·s + 1) − ReLU(k·s), dominated by |Fₖ(s)| ≤ 1 (DCT)</text>
+<rect x="78.0" y="199.2" width="442.0" height="212.9" fill="#38BDF8" fill-opacity="0.04"/>
+<rect x="325.5" y="146.0" width="194.5" height="298.0" fill="#34D399" fill-opacity="0.06"/>
+<line x1="78.0" y1="412.1" x2="520.0" y2="412.1" stroke="#4B5870" stroke-width="1.1"/>
+<text x="70.0" y="415.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="78.0" y1="305.6" x2="520.0" y2="305.6" stroke="#131924" stroke-width="0.9"/>
+<text x="70.0" y="309.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="78.0" y1="199.2" x2="520.0" y2="199.2" stroke="#131924" stroke-width="0.9"/>
+<text x="70.0" y="202.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.0</text>
+<line x1="148.7" y1="146.0" x2="148.7" y2="444.0" stroke="#131924" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="148.7" y1="444.0" x2="148.7" y2="449.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="148.7" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-1</text>
+<line x1="237.1" y1="146.0" x2="237.1" y2="444.0" stroke="#131924" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="237.1" y1="444.0" x2="237.1" y2="449.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="237.1" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-0.5</text>
+<line x1="325.5" y1="146.0" x2="325.5" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="325.5" y1="444.0" x2="325.5" y2="449.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="325.5" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="413.9" y1="146.0" x2="413.9" y2="444.0" stroke="#131924" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="413.9" y1="444.0" x2="413.9" y2="449.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="413.9" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="502.3" y1="146.0" x2="502.3" y2="444.0" stroke="#131924" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="502.3" y1="444.0" x2="502.3" y2="449.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="502.3" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="78.0" y1="146.0" x2="78.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="78.0" y1="444.0" x2="520.0" y2="444.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="299.0" y="479.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Half-space coordinate s = L(x) − c</text>
+<text x="42.0" y="295.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 42 295.0)">Fₖ(s)</text>
+<line x1="78.0" y1="199.2" x2="520.0" y2="199.2" stroke="#FBBF24" stroke-width="1.0" stroke-dasharray="5 3" stroke-opacity="0.8"/>
+<text x="86.0" y="192.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">DCT bound |Fₖ(s)| ≤ 1</text>
+<polyline points="78.0,412.1 148.7,412.1 325.5,199.2 520.0,199.2" fill="none" stroke="#8B97AC" stroke-width="1.4" stroke-opacity="0.75"/>
+<polyline points="78.0,412.1 237.1,412.1 325.5,199.2 520.0,199.2" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.65"/>
+<polyline points="78.0,412.1 290.2,412.1 325.5,199.2 520.0,199.2" fill="none" stroke="#38BDF8" stroke-width="1.9" stroke-opacity="0.88"/>
+<polyline points="78.0,412.1 316.7,412.1 325.5,199.2 520.0,199.2" fill="none" stroke="#2DD4BF" stroke-width="2.2" stroke-opacity="1.0"/>
+<line x1="78.0" y1="412.1" x2="325.5" y2="412.1" stroke="#34D399" stroke-width="2.4"/>
+<line x1="325.5" y1="199.2" x2="520.0" y2="199.2" stroke="#34D399" stroke-width="2.4"/>
+<circle cx="325.5" cy="199.2" r="4.2" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<circle cx="325.5" cy="412.1" r="3.8" fill="#000000" stroke="#34D399" stroke-width="1.5"/>
+<text x="191.2" y="373.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k = 1</text>
+<text x="258.3" y="348.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k = 2</text>
+<text x="295.5" y="314.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k = 5</text>
+<text x="306.1" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">k = 20</text>
+<text x="421.0" y="189.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Limit 1{L(x) ≥ c}</text>
+<text x="422.8" y="301.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">s ≥ 0: Fₖ(s) = 1 identically</text>
+<text x="192.9" y="250.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">s &lt; 0: Fₖ(s) = 0 for k ≥ −1/s</text>
+<line x1="36.0" y1="496.0" x2="524.0" y2="496.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="518.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact ridge decomposition (relu_ramp_diff_eq_reluRamp_sub):</text>
+<text x="36.0" y="538.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#38BDF8">Fₖ(x) = reluRamp(k·w, −kc + 1)(x) − reluRamp(k·w, −kc)(x)</text>
+<text x="36.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Annihilation ∫ Fₖ dP = ∫ Fₖ dN for every k ⇒ DCT limit P{L ≥ c} = N{L ≥ c}</text>
+<text x="36.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Hypotheses: compact K ⊂ ℝⁿ, Jordan parts P(Kᶜ) = N(Kᶜ) = 0, ∀ w b, ∫ reluRamp dμ = 0</text>
+<line x1="548.0" y1="74.0" x2="548.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="572.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Schematic Jordan mass balance on compact K ⊂ ℝⁿ</text>
+<text x="572.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic 2D slice of closed half-space S = {x | c ≤ L(x)}</text>
+<ellipse cx="738.0" cy="224.0" rx="128.0" ry="76.0" fill="#111724" stroke="#8B97AC" stroke-width="1.2" stroke-dasharray="4 3" transform="rotate(-12 738 224)"/>
+<polygon points="664.0,304.0 826.0,146.0 888.0,178.0 888.0,304.0" fill="#34D399" fill-opacity="0.1"/>
+<line x1="642.0" y1="314.0" x2="838.0" y2="134.0" stroke="#34D399" stroke-width="2.0"/>
+<line x1="744.0" y1="220.0" x2="796.0" y2="266.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr144p)"/>
+<text x="818.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">L(x) ≥ c</text>
+<text x="640.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">Compact K</text>
+<text x="638.0" y="306.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end">L(x) = c</text>
+<circle cx="758.0" cy="250.0" r="14.0" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.3"/>
+<text x="758.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">P</text>
+<circle cx="802.0" cy="210.0" r="14.0" fill="#FBBF24" fill-opacity="0.25" stroke="#FBBF24" stroke-width="1.3"/>
+<text x="802.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">N</text>
+<text x="742.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399" text-anchor="middle">Equal mass on every half-space: P(S) = N(S)</text>
+<line x1="572.0" y1="352.0" x2="924.0" y2="352.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="572.0" y="374.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Theorem ladder &amp; PP-0106 scope boundary</text>
+<line x1="572.0" y1="394.0" x2="572.0" y2="460.0" stroke="#34D399" stroke-width="3.0"/>
+<text x="584.0" y="405.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">PP-0106 (clauses): jordan_parts_eq_on_halfspace</text>
+<text x="584.0" y="423.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Proves P{c ≤ L(x)} = N{c ≤ L(x)} for all L ∈ (ℝⁿ)*, c ∈ ℝ</text>
+<text x="584.0" y="440.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">using ReLU ramp differences (not sigmoidal activation).</text>
+<text x="584.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · 0 custom axioms.</text>
+<line x1="572.0" y1="476.0" x2="572.0" y2="536.0" stroke="#38BDF8" stroke-width="3.0"/>
+<text x="584.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">Companion in file: relu_discriminatory_axiom</text>
+<text x="584.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">P.map L = N.map L ⇒ charFunDual equal ⇒ P = N.</text>
+<text x="584.0" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Combined with mutual singularity P ⟂ₘ N ⇒ μ = 0.</text>
+<line x1="572.0" y1="552.0" x2="924.0" y2="552.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="572.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Not verified in PP-0106:</text>
+<text x="572.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Original Cybenko (1989) sigmoidal Lemma 1; PP-0106</text>
+<text x="572.0" y="606.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">tags only the half-space step (ReLU μ = 0 is separate).</text>
+</svg>

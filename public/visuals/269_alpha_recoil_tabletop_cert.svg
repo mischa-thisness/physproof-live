@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Pure CIC₀ E3 check certifies > 5.4σ Rb-87 vs. Cs-133 tension and 3-way χ² > 31</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Published 1/α − 137.035999000 (units of 10⁻⁹)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">E3 published values · thick bar = ±1σ · thin whisker = ±3σ · ordering Cs &lt; a_e &lt; Rb</text>
+<rect x="434.3" y="124.0" width="53.2" height="306.0" fill="#C5CEDB" fill-opacity="0.08"/>
+<line x1="460.9" y1="124.0" x2="460.9" y2="430.0" stroke="#8B97AC" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="236.7" y1="124.0" x2="236.7" y2="430.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="236.7" y1="430.0" x2="236.7" y2="436.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="236.7" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">000</text>
+<line x1="300.0" y1="124.0" x2="300.0" y2="430.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="300.0" y1="430.0" x2="300.0" y2="436.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="300.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">050</text>
+<line x1="363.3" y1="124.0" x2="363.3" y2="430.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="363.3" y1="430.0" x2="363.3" y2="436.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="363.3" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">100</text>
+<line x1="426.7" y1="124.0" x2="426.7" y2="430.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="426.7" y1="430.0" x2="426.7" y2="436.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="426.7" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">150</text>
+<line x1="490.0" y1="124.0" x2="490.0" y2="430.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="490.0" y1="430.0" x2="490.0" y2="436.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="490.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">200</text>
+<line x1="553.3" y1="124.0" x2="553.3" y2="430.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="553.3" y1="430.0" x2="553.3" y2="436.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="553.3" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">250</text>
+<line x1="186.0" y1="430.0" x2="566.0" y2="430.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="376.0" y="468.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Last three digits of 1/α (137.035999___)</text>
+<text x="176.0" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="end">Cs-133 recoil</text>
+<text x="176.0" y="181.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Parker 2018 (046 ± 27)</text>
+<line x1="192.3" y1="168.0" x2="397.5" y2="168.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.5"/>
+<line x1="192.3" y1="164.0" x2="192.3" y2="172.0" stroke="#38BDF8" stroke-width="1.0" stroke-opacity="0.5"/>
+<line x1="397.5" y1="164.0" x2="397.5" y2="172.0" stroke="#38BDF8" stroke-width="1.0" stroke-opacity="0.5"/>
+<line x1="260.7" y1="168.0" x2="329.1" y2="168.0" stroke="#38BDF8" stroke-width="4.2"/>
+<circle cx="294.9" cy="168.0" r="5.2" fill="#38BDF8" stroke="#000000" stroke-width="1.5"/>
+<text x="176.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#2DD4BF" text-anchor="end">Electron a_e QED</text>
+<text x="176.0" y="253.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Fan 2023 (166 ± 15)</text>
+<line x1="389.9" y1="240.0" x2="503.9" y2="240.0" stroke="#2DD4BF" stroke-width="1.1" stroke-opacity="0.5"/>
+<line x1="389.9" y1="236.0" x2="389.9" y2="244.0" stroke="#2DD4BF" stroke-width="1.0" stroke-opacity="0.5"/>
+<line x1="503.9" y1="236.0" x2="503.9" y2="244.0" stroke="#2DD4BF" stroke-width="1.0" stroke-opacity="0.5"/>
+<line x1="427.9" y1="240.0" x2="465.9" y2="240.0" stroke="#2DD4BF" stroke-width="4.2"/>
+<circle cx="446.9" cy="240.0" r="5.2" fill="#2DD4BF" stroke="#000000" stroke-width="1.5"/>
+<text x="176.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB" text-anchor="end">CODATA 2022</text>
+<text x="176.0" y="325.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">World avg (177 ± 21)</text>
+<line x1="381.1" y1="312.0" x2="540.7" y2="312.0" stroke="#C5CEDB" stroke-width="1.1" stroke-opacity="0.5"/>
+<line x1="381.1" y1="308.0" x2="381.1" y2="316.0" stroke="#C5CEDB" stroke-width="1.0" stroke-opacity="0.5"/>
+<line x1="540.7" y1="308.0" x2="540.7" y2="316.0" stroke="#C5CEDB" stroke-width="1.0" stroke-opacity="0.5"/>
+<line x1="434.3" y1="312.0" x2="487.5" y2="312.0" stroke="#C5CEDB" stroke-width="4.2"/>
+<circle cx="460.9" cy="312.0" r="5.2" fill="#C5CEDB" stroke="#000000" stroke-width="1.5"/>
+<text x="176.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24" text-anchor="end">Rb-87 recoil</text>
+<text x="176.0" y="397.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Morel 2020 (206 ± 11)</text>
+<line x1="455.8" y1="384.0" x2="539.4" y2="384.0" stroke="#FBBF24" stroke-width="1.1" stroke-opacity="0.5"/>
+<line x1="455.8" y1="380.0" x2="455.8" y2="388.0" stroke="#FBBF24" stroke-width="1.0" stroke-opacity="0.5"/>
+<line x1="539.4" y1="380.0" x2="539.4" y2="388.0" stroke="#FBBF24" stroke-width="1.0" stroke-opacity="0.5"/>
+<line x1="483.7" y1="384.0" x2="511.5" y2="384.0" stroke="#FBBF24" stroke-width="4.2"/>
+<circle cx="497.6" cy="384.0" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.5"/>
+<path d="M 294.9 198 V 208 H 446.9 V 218" fill="none" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="370.9" y="203.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Δ = 120 (> 3.8σ)</text>
+<text x="408.9" y="282.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">a_e ↔ CODATA: 0.43σ (≤ 1σ)</text>
+<path d="M 446.9 254 V 356 H 497.6 V 368" fill="none" stroke="#FBBF24" stroke-width="1.1" stroke-dasharray="2 2"/>
+<text x="431.7" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Δ = 40 (> 2.1σ)</text>
+<path d="M 294.9 152 V 134 H 497.6 V 368" fill="none" stroke="#F87171" stroke-width="1.5"/>
+<text x="396.3" y="129.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Rb-87 vs. Cs-133: Δ = 160  (5.49σ > 5.4σ proved)</text>
+<line x1="36.0" y1="492.0" x2="572.0" y2="492.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Zero-axiom integer inequalities proved in Lean (no floats)</text>
+<text x="36.0" y="534.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">Rb vs Cs (>5.4σ):  54²·(11² + 27²) = 2,478,600  &lt;  100·160² = 2,560,000</text>
+<text x="36.0" y="552.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">Cs vs a_e (>3.8σ): 38²·(27² + 15²) = 1,377,576  &lt;  100·120² = 1,440,000</text>
+<text x="36.0" y="570.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#FBBF24">Rb vs a_e (>2.1σ): 21²·(11² + 15²) =   152,586  &lt;  100·40²  =   160,000</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0289 · AlphaRecoilTabletopCert.lean · Pure CIC₀ (0 axioms)</text>
+<line x1="596.0" y1="74.0" x2="596.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="618.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Global 3-way consistency χ² (2 dof)</text>
+<text x="618.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact rational ratio over Rb-87, Cs-133, and Fan 2023</text>
+<rect x="626.0" y="146.0" width="246.4" height="28.0" fill="#F87171" fill-opacity="0.25" stroke="#F87171" stroke-width="1.3"/>
+<line x1="872.3" y1="138.0" x2="872.3" y2="182.0" stroke="#34D399" stroke-width="1.6" stroke-dasharray="3 2"/>
+<line x1="626.0" y1="174.0" x2="912.0" y2="174.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="626.0" y1="174.0" x2="626.0" y2="179.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="626.0" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="705.4" y1="174.0" x2="705.4" y2="179.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="705.4" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="784.9" y1="174.0" x2="784.9" y2="179.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="784.9" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">20</text>
+<line x1="872.3" y1="174.0" x2="872.3" y2="179.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="872.3" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">31</text>
+<line x1="912.0" y1="174.0" x2="912.0" y2="179.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="912.0" y="192.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">36</text>
+<text x="868.3" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end">Certified floor: χ² > 31</text>
+<text x="749.1" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">χ² = 8,668,800 / 279,459 ≈ 31.02</text>
+<text x="618.0" y="214.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#34D399">Proved: 31 × 279,459 = 8,663,229 &lt; 8,668,800</text>
+<line x1="618.0" y1="236.0" x2="924.0" y2="236.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="618.0" y="260.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Adversarial negative controls refuted</text>
+<circle cx="628.0" cy="296.0" r="8.5" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.3"/>
+<text x="628.0" y="300.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">✕</text>
+<text x="646.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">Control 1: Zero-tension mutant</text>
+<text x="646.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Both Rb-87 &amp; Cs-133 shifted to 166</text>
+<text x="646.0" y="327.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">globalThreeWayChi2Num = 0 · 5.4σ check = false</text>
+<circle cx="628.0" cy="374.0" r="8.5" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.3"/>
+<text x="628.0" y="378.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">✕</text>
+<text x="646.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">Control 2: 10×-inflated σ mutant</text>
+<text x="646.0" y="389.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">σ(Rb) = 110, σ(Cs) = 270 (10× wider)</text>
+<text x="646.0" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">5.4σ tension &amp; 4-way check = false</text>
+<line x1="618.0" y1="452.0" x2="924.0" y2="452.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="618.0" y="476.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Evidence grade: E3 (published values)</text>
+<text x="618.0" y="496.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB">• alphaEmpiricalTierCode = 3 · zeroBundledRawData = true</text>
+<text x="618.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Inputs are the 4 published central values and</text>
+<text x="618.0" y="529.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">  uncertainties (Morel 2020, Parker 2018, Fan 2023, CODATA).</text>
+<text x="618.0" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">Not verified:</text>
+<text x="618.0" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Raw atom-interferometer fringe data or unpublished</text>
+<text x="618.0" y="584.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  experimental systematics.</text>
+<text x="618.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• Full 5-loop QED Feynman integral evaluation for a_e.</text>
+</svg>

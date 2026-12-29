@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Exact cubic traces cancel uniquely for SU(5) 5-bar plus 10 and vanish on Spin(10) 16</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr96p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact SU(N) cubic anomaly ratio A(Λ²□_N) = N − 4 vs A(□̄_N) = −1</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">cubicTrace_suAntisymRep proved for all X, Y, Z ∈ 𝔰𝔲(N) via ½(I − swap)</text>
+<line x1="84.0" y1="374.0" x2="470.0" y2="374.0" stroke="#131924" stroke-width="0.9"/>
+<text x="76.0" y="377.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-3</text>
+<line x1="84.0" y1="344.0" x2="470.0" y2="344.0" stroke="#131924" stroke-width="0.9"/>
+<text x="76.0" y="347.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-2</text>
+<line x1="84.0" y1="314.0" x2="470.0" y2="314.0" stroke="#131924" stroke-width="0.9"/>
+<text x="76.0" y="317.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-1</text>
+<line x1="84.0" y1="284.0" x2="470.0" y2="284.0" stroke="#4B5870" stroke-width="1.3"/>
+<text x="76.0" y="287.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="84.0" y1="254.0" x2="470.0" y2="254.0" stroke="#131924" stroke-width="0.9"/>
+<text x="76.0" y="257.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+1</text>
+<line x1="84.0" y1="224.0" x2="470.0" y2="224.0" stroke="#131924" stroke-width="0.9"/>
+<text x="76.0" y="227.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+2</text>
+<line x1="84.0" y1="194.0" x2="470.0" y2="194.0" stroke="#131924" stroke-width="0.9"/>
+<text x="76.0" y="197.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+3</text>
+<line x1="84.0" y1="164.0" x2="470.0" y2="164.0" stroke="#131924" stroke-width="0.9"/>
+<text x="76.0" y="167.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+4</text>
+<rect x="252.7" y="152.0" width="48.5" height="234.0" fill="#34D399" fill-opacity="0.1" stroke="#34D399" stroke-width="1.0" stroke-dasharray="3 3"/>
+<rect x="95.6" y="284.0" width="13.0" height="30.0" fill="#F87171" fill-opacity="0.8"/>
+<rect x="113.6" y="284.0" width="13.0" height="60.0" fill="#38BDF8" fill-opacity="0.6"/>
+<circle cx="111.6" cy="374.0" r="3.2" fill="#EEF2F8" stroke="#000000" stroke-width="1.2"/>
+<text x="111.6" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#C5CEDB" text-anchor="middle">SU(2)</text>
+<rect x="150.7" y="284.0" width="13.0" height="30.0" fill="#F87171" fill-opacity="0.8"/>
+<rect x="168.7" y="284.0" width="13.0" height="30.0" fill="#38BDF8" fill-opacity="0.6"/>
+<circle cx="166.7" cy="344.0" r="3.2" fill="#EEF2F8" stroke="#000000" stroke-width="1.2"/>
+<text x="166.7" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#C5CEDB" text-anchor="middle">SU(3)</text>
+<rect x="205.9" y="284.0" width="13.0" height="30.0" fill="#F87171" fill-opacity="0.8"/>
+<rect x="223.9" y="282.0" width="13.0" height="4.0" fill="#8B97AC"/>
+<circle cx="221.9" cy="314.0" r="3.2" fill="#EEF2F8" stroke="#000000" stroke-width="1.2"/>
+<text x="221.9" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#C5CEDB" text-anchor="middle">SU(4)</text>
+<rect x="261.0" y="284.0" width="13.0" height="30.0" fill="#F87171" fill-opacity="0.8"/>
+<rect x="279.0" y="254.0" width="13.0" height="30.0" fill="#34D399" fill-opacity="0.85"/>
+<circle cx="277.0" cy="284.0" r="4.6" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<text x="277.0" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#34D399" text-anchor="middle">SU(5)</text>
+<rect x="316.1" y="284.0" width="13.0" height="30.0" fill="#F87171" fill-opacity="0.8"/>
+<rect x="334.1" y="224.0" width="13.0" height="60.0" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="332.1" cy="254.0" r="3.2" fill="#EEF2F8" stroke="#000000" stroke-width="1.2"/>
+<text x="332.1" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#C5CEDB" text-anchor="middle">SU(6)</text>
+<rect x="371.3" y="284.0" width="13.0" height="30.0" fill="#F87171" fill-opacity="0.8"/>
+<rect x="389.3" y="194.0" width="13.0" height="90.0" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="387.3" cy="224.0" r="3.2" fill="#EEF2F8" stroke="#000000" stroke-width="1.2"/>
+<text x="387.3" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#C5CEDB" text-anchor="middle">SU(7)</text>
+<rect x="426.4" y="284.0" width="13.0" height="30.0" fill="#F87171" fill-opacity="0.8"/>
+<rect x="444.4" y="164.0" width="13.0" height="120.0" fill="#38BDF8" fill-opacity="0.85"/>
+<circle cx="442.4" cy="194.0" r="3.2" fill="#EEF2F8" stroke="#000000" stroke-width="1.2"/>
+<text x="442.4" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#C5CEDB" text-anchor="middle">SU(8)</text>
+<text x="277.0" y="131.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">UNIQUE ZERO</text>
+<text x="277.0" y="145.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#34D399" text-anchor="middle">−1 + (+1) = 0</text>
+<rect x="84.0" y="417.0" width="12.0" height="10.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="102.0" y="426.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">A(□̄_N) = −1</text>
+<rect x="198.0" y="417.0" width="12.0" height="10.0" fill="#38BDF8" fill-opacity="0.85"/>
+<text x="216.0" y="426.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">A(Λ²□_N) = N − 4</text>
+<circle cx="336.0" cy="422.0" r="4.0" fill="#34D399"/>
+<text x="346.0" y="426.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Total sum (N − 5)</text>
+<line x1="36.0" y1="444.0" x2="476.0" y2="444.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="466.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Non-vacuous SU(5) cubic trace witness (anomaly_cancels_su5)</text>
+<text x="36.0" y="486.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">su5AnomalyWitness X = diag(i, i, i, i, −4i) ∈ 𝔰𝔲(5):</text>
+<polygon points="118.0,506.0 74.0,578.0 162.0,578.0" fill="#34D399" fill-opacity="0.1" stroke="#34D399" stroke-width="1.5"/>
+<circle cx="118.0" cy="506.0" r="3.6" fill="#34D399"/>
+<text x="118.0" y="498.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">X</text>
+<circle cx="74.0" cy="578.0" r="3.6" fill="#34D399"/>
+<text x="62.0" y="582.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">X</text>
+<circle cx="162.0" cy="578.0" r="3.6" fill="#34D399"/>
+<text x="174.0" y="582.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">X</text>
+<text x="118.0" y="558.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399" text-anchor="middle">5̄ + 10</text>
+<text x="200.0" y="520.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171">cubicTrace(5̄, X,X,X) = −120 ≠ 0</text>
+<text x="200.0" y="538.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">cubicTrace(10, X,X,X) = +120 ≠ 0</text>
+<text x="200.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Sum = 0 for ALL X, Y, Z ∈ 𝔰𝔲(5)</text>
+<text x="200.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Neither 5̄ nor 10 is anomaly-free alone.</text>
+<text x="36.0" y="604.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · PP-0009, PP-0010 · Georgi–Glashow (1974)</text>
+<line x1="496.0" y1="74.0" x2="496.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="518.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Mixed gauge–gravitational &amp; hypercharge balance</text>
+<text x="518.0" y="98.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">su5HyperchargeGen Y = diag(−i/3, −i/3, −i/3, i/2, i/2) ∈ 𝔰𝔲(5)</text>
+<text x="518.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">1. SU(5) generator proof (gravitational_anomaly_cancels · PP-0010)</text>
+<text x="522.0" y="148.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">Tr(5̄, Y) + Tr(10, Y)</text>
+<text x="714.0" y="148.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399">= 0 + 0 = 0</text>
+<text x="522.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">su(5) traceless &amp; Tr(Λ²A) = (N−1)Tr(A)</text>
+<text x="522.0" y="180.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">Tr(5̄, Y³) + Tr(10, Y³)</text>
+<text x="714.0" y="180.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399">= 0</text>
+<text x="522.0" y="194.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Instance of anomaly_cancels_su5</text>
+<text x="522.0" y="212.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">Tr(5̄, Y²)</text>
+<text x="714.0" y="212.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8">= −5/6 ≠ 0</text>
+<text x="522.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Non-triviality control (non-zero Y)</text>
+<line x1="518.0" y1="248.0" x2="924.0" y2="248.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="518.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">2. Standard Model Weyl-fermion sums (separate theorems)</text>
+<text x="518.0" y="286.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#8B97AC">gravitational_anomaly_cancels' &amp; cubic_hypercharge_cancels_sm</text>
+<line x1="778.0" y1="298.0" x2="778.0" y2="434.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="638.0" y="311.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB" text-anchor="end">Q_L (3,2, +1/6)</text>
+<rect x="778.0" y="302.0" width="46.0" height="13.0" fill="#38BDF8" fill-opacity="0.75"/>
+<text x="830.0" y="311.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">+1</text>
+<text x="638.0" y="332.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB" text-anchor="end">u_R (3,1, +2/3)</text>
+<rect x="686.0" y="323.0" width="92.0" height="13.0" fill="#F87171" fill-opacity="0.75"/>
+<text x="680.0" y="332.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171" text-anchor="end">−2</text>
+<text x="638.0" y="353.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB" text-anchor="end">d_R (3,1, −1/3)</text>
+<rect x="778.0" y="344.0" width="46.0" height="13.0" fill="#38BDF8" fill-opacity="0.75"/>
+<text x="830.0" y="353.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">+1</text>
+<text x="638.0" y="374.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB" text-anchor="end">L_L (1,2, −1/2)</text>
+<rect x="732.0" y="365.0" width="46.0" height="13.0" fill="#F87171" fill-opacity="0.75"/>
+<text x="726.0" y="374.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171" text-anchor="end">−1</text>
+<text x="638.0" y="395.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB" text-anchor="end">e_R (1,1, −1)</text>
+<rect x="778.0" y="386.0" width="46.0" height="13.0" fill="#38BDF8" fill-opacity="0.75"/>
+<text x="830.0" y="395.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">+1</text>
+<text x="638.0" y="416.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB" text-anchor="end">ν_R (1,1,  0)</text>
+<text x="786.0" y="416.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">0</text>
+<text x="768.0" y="448.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#34D399" text-anchor="middle">Σ(±N_c N_w Y) = 0   ∧   Σ(±N_c N_w Y³) = 0</text>
+<text x="518.0" y="466.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Scope note: matching 5̄+10 to SM fermions is not proved in PP-0010.</text>
+<line x1="518.0" y1="486.0" x2="924.0" y2="486.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="518.0" y="508.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">3. Spin(10) chiral 16-plet (anomaly_cancels_spin10_spinor)</text>
+<text x="518.0" y="528.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">For both chiralities b ∈ {false, true} (dim 16, irreducible):</text>
+<text x="518.0" y="546.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#34D399">∀ A, B, C ∈ 𝔰𝔬(10),  Tr(ρ_b(A){ρ_b(B), ρ_b(C)}) = 0</text>
+<text x="518.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Quadratic non-vacuity control (spin10_anomaly_quadratic_control):</text>
+<text x="518.0" y="582.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC">Tr(ρ_b(Eᵢⱼ)²) = −4  (∀ i ≠ j ∈ Fin 10)</text>
+</svg>

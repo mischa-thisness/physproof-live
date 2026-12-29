@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="hdV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="hdP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="hdR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">For commuting finite matrix *-algebras, the Uhlmann property holds iff Haag duality holds</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Three-way equivalence cycle (assuming M_B ⊆ M_A')</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">van Luijk–Stottmeister–Wilming (2026) Thm 2 · finite matrix *-algebras M_A, M_B ⊆ M_d(ℂ)</text>
+<rect x="132.0" y="140.0" width="236.0" height="68.0" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-width="1.8"/>
+<text x="250.0" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#C084FC" text-anchor="middle">Haag Duality</text>
+<text x="250.0" y="182.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#C5CEDB" text-anchor="middle">M_B = commutant M_A  (M_A')</text>
+<text x="250.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">symmetric via M'' = M (double_commutant)</text>
+<rect x="286.0" y="348.0" width="192.0" height="80.0" fill="#111724" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="382.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8" text-anchor="middle">Exact Unitary Purification</text>
+<text x="382.0" y="392.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">SameMarginal M_A ψ φ ⇒</text>
+<text x="382.0" y="410.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8" text-anchor="middle">∃ U ∈ M_B unitary, U ψ = φ</text>
+<rect x="29.0" y="348.0" width="186.0" height="80.0" fill="#111724" stroke="#C084FC" stroke-width="1.5"/>
+<text x="122.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C084FC" text-anchor="middle">Uhlmann Property (PP-0416)</text>
+<text x="122.0" y="392.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">∀ ε > 0, ∃ isometry U ∈ M_B,</text>
+<text x="122.0" y="410.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC" text-anchor="middle">|⟨φ | U ψ⟩| ≥ 1 − ε</text>
+<line x1="306.0" y1="212.0" x2="366.0" y2="342.0" stroke="#C084FC" stroke-width="2.0" marker-end="url(#hdV)"/>
+<text x="356.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">haagDuality_implies_</text>
+<text x="356.0" y="286.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">exactUnitaryPurification</text>
+<line x1="284.0" y1="388.0" x2="221.0" y2="388.0" stroke="#C084FC" stroke-width="2.0" marker-end="url(#hdV)"/>
+<text x="250.5" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">exact ⇒</text>
+<text x="250.5" y="378.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ε-approx</text>
+<line x1="138.0" y1="344.0" x2="198.0" y2="214.0" stroke="#C084FC" stroke-width="2.0" marker-end="url(#hdV)"/>
+<text x="136.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">uhlmannProperty_</text>
+<text x="136.0" y="286.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">implies_haagDuality</text>
+<line x1="36.0" y1="464.0" x2="474.0" y2="464.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Both equivalences proved under Commutes M_A M_B:</text>
+<text x="36.0" y="508.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C084FC">uhlmannProperty_iff_haagDuality  ∧  exactUnitaryPurification_iff_haagDuality</text>
+<text x="36.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Special-case scope (NOT verified in Lean):</text>
+<text x="36.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Infinite dimensions (Type II / III von Neumann algebras, QFT),</text>
+<text x="36.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Uhlmann's fidelity formula for two different states, or physical Haag duality.</text>
+<line x1="496.0" y1="74.0" x2="496.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Bipartite witness vs superselection counterexample</text>
+<text x="520.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact positive &amp; negative matrix *-algebra models proved in Lean</text>
+<text x="520.0" y="132.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399">1. Bipartite witness: Haag duality HOLDS</text>
+<text x="520.0" y="148.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">bipartite_haagDuality_witness · ambient Mat(a×b, ℂ)</text>
+<rect x="528.0" y="162.0" width="168.0" height="108.0" fill="#111724" stroke="#34D399" stroke-width="1.6"/>
+<text x="612.0" y="184.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399" text-anchor="middle">M_A' = I_a ⊗ M_b</text>
+<rect x="544.0" y="196.0" width="136.0" height="62.0" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.4"/>
+<text x="612.0" y="222.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8" text-anchor="middle">M_B = I_a ⊗ M_b</text>
+<text x="612.0" y="242.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">Zero gap (M_B = M_A')</text>
+<text x="714.0" y="184.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">M_A = M_a ⊗ I_b</text>
+<text x="714.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Commutes: ✓</text>
+<text x="714.0" y="222.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">HaagDuality: ✓</text>
+<text x="714.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">ExactUnitary: ✓ (I ⊗ U_B)</text>
+<line x1="520.0" y1="288.0" x2="924.0" y2="288.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">2. Superselection sector: Haag duality FAILS</text>
+<text x="520.0" y="330.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#8B97AC">superselection_haagDuality_failure_counterexample · Mat(2, ℂ)</text>
+<rect x="528.0" y="344.0" width="168.0" height="136.0" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="612.0" y="366.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171" text-anchor="middle">scalarAlg' = M₂(ℂ)</text>
+<text x="612.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">off-diagonal sector missing</text>
+<rect x="576.0" y="396.0" width="32.0" height="32.0" fill="#111724" fill-opacity="0.9" stroke="#C5CEDB" stroke-width="1.1"/>
+<text x="592.0" y="417.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">u₀</text>
+<rect x="610.0" y="396.0" width="32.0" height="32.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.1"/>
+<text x="626.0" y="417.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171" text-anchor="middle">0</text>
+<rect x="576.0" y="430.0" width="32.0" height="32.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.1"/>
+<text x="592.0" y="451.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171" text-anchor="middle">0</text>
+<rect x="610.0" y="430.0" width="32.0" height="32.0" fill="#111724" fill-opacity="0.9" stroke="#C5CEDB" stroke-width="1.1"/>
+<text x="626.0" y="451.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#EEF2F8" text-anchor="middle">u₁</text>
+<text x="612.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">M_B = diagAlg</text>
+<text x="714.0" y="364.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#C5CEDB">M_A = ℂ·I (scalarAlg)</text>
+<text x="714.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Commutes: ✓  (M_B ⊊ M_A')</text>
+<text x="714.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">SameMarginal on |0⟩, |1⟩:</text>
+<text x="714.0" y="426.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#38BDF8">⟨0|cI|0⟩ = c = ⟨1|cI|1⟩</text>
+<text x="714.0" y="452.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Yet ∀ U ∈ diagAlg:</text>
+<text x="714.0" y="470.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171">⟨1|U|0⟩ = 0 &lt; 1 − ½!</text>
+<line x1="520.0" y1="512.0" x2="924.0" y2="512.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Obstruction: any diagonal U ∈ M_B preserves the |0⟩ / |1⟩ superselection</text>
+<text x="520.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">sectors, so |0⟩ cannot be rotated to |1⟩ (¬ UhlmannProperty, ¬ HaagDuality).</text>
+<text x="520.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">All 9 theorems verified with assert_pure_kernel (standard axioms only).</text>
+</svg>

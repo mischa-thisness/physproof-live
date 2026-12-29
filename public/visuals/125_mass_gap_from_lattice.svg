@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Lattice transfer contraction, no fixed-β scaling bound, and free-scalar toy witness</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a125c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a125r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="a125a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#38BDF8">Proved lattice transfer contraction &amp; eigenvalue-gap identity</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">TimesliceHilbert G N = L²(SpatialGaugeConfig) · β > 0, trace g ≤ n</text>
+<rect x="64.0" y="140.0" width="380.0" height="52.0" fill="#38BDF8" fill-opacity="0.07"/>
+<line x1="64.0" y1="166.0" x2="444.0" y2="166.0" stroke="#4B5870" stroke-width="1.3"/>
+<line x1="64.0" y1="160.0" x2="64.0" y2="172.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="64.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="159.0" y1="160.0" x2="159.0" y2="172.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="159.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.25</text>
+<line x1="254.0" y1="160.0" x2="254.0" y2="172.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="254.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="349.0" y1="160.0" x2="349.0" y2="172.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="349.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.75</text>
+<line x1="444.0" y1="160.0" x2="444.0" y2="172.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="444.0" y="186.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="444.0" y1="130.0" x2="444.0" y2="198.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="444.0" y="124.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end">‖T‖ ≤ 1 (proved)</text>
+<circle cx="398.4" cy="166.0" r="5.5" fill="#34D399" stroke="#000000" stroke-width="1.4"/>
+<circle cx="269.2" cy="166.0" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.4"/>
+<line x1="322.4" y1="146.0" x2="322.4" y2="186.0" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 2"/>
+<text x="398.4" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">λ₀</text>
+<text x="269.2" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">λ₁</text>
+<text x="322.4" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">c (assumed)</text>
+<text x="254.0" y="214.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB" text-anchor="middle">IF 0 &lt; λ₁ ≤ c &lt; λ₀:  Δ(a) = −(1/a) log(λ₁/λ₀) > 0  (lattice_massGap_pos)</text>
+<line x1="36.0" y1="236.0" x2="468.0" y2="236.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="258.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">Proved obstruction: fixed β cannot hold Δ(a) ≥ Δ₀ for all a > 0</text>
+<text x="36.0" y="274.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">lattice_massGap_uniform_hbound_unsatisfiable · pure kernel · Δ(a) = C / a</text>
+<line x1="84.0" y1="520.0" x2="456.0" y2="520.0" stroke="#131924" stroke-width="1.0"/>
+<text x="77.0" y="523.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="84.0" y1="446.0" x2="456.0" y2="446.0" stroke="#131924" stroke-width="1.0"/>
+<text x="77.0" y="449.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="84.0" y1="372.0" x2="456.0" y2="372.0" stroke="#131924" stroke-width="1.0"/>
+<text x="77.0" y="375.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="84.0" y1="298.0" x2="456.0" y2="298.0" stroke="#131924" stroke-width="1.0"/>
+<text x="77.0" y="301.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">3</text>
+<line x1="84.0" y1="298.0" x2="84.0" y2="520.0" stroke="#131924" stroke-width="1.0"/>
+<text x="84.0" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="158.4" y1="298.0" x2="158.4" y2="520.0" stroke="#131924" stroke-width="1.0"/>
+<text x="158.4" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="232.8" y1="298.0" x2="232.8" y2="520.0" stroke="#131924" stroke-width="1.0"/>
+<text x="232.8" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="307.2" y1="298.0" x2="307.2" y2="520.0" stroke="#131924" stroke-width="1.0"/>
+<text x="307.2" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="381.6" y1="298.0" x2="381.6" y2="520.0" stroke="#131924" stroke-width="1.0"/>
+<text x="381.6" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="456.0" y1="298.0" x2="456.0" y2="520.0" stroke="#131924" stroke-width="1.0"/>
+<text x="456.0" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="84.0" y1="520.0" x2="456.0" y2="520.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="84.0" y1="520.0" x2="84.0" y2="298.0" stroke="#4B5870" stroke-width="1.1"/>
+<rect x="84.0" y="446.0" width="372.0" height="74.0" fill="#F87171" fill-opacity="0.07"/>
+<line x1="84.0" y1="446.0" x2="456.0" y2="446.0" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="452.0" y="439.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Any uniform lower bound Δ₀ > 0</text>
+<polyline points="119.7,304.2 125.7,335.0 131.6,358.1 137.6,376.1 143.5,390.5 149.5,402.3 155.4,412.1 161.4,420.4 167.3,427.5 173.3,433.7 179.2,439.1 185.2,443.8 191.1,448.1 197.1,451.8 203.0,455.2 209.0,458.3 214.9,461.1 220.9,463.7 226.8,466.0 232.8,468.2 238.8,470.2 244.7,472.0 250.7,473.8 256.6,475.3 262.6,476.8 268.5,478.2 274.5,479.5 280.4,480.8 286.4,481.9 292.3,483.0 298.3,484.0 304.2,485.0 310.2,485.9 316.1,486.8 322.1,487.6 328.0,488.4 334.0,489.2 339.9,489.9 345.9,490.6 351.8,491.2 357.8,491.8 363.7,492.4 369.7,493.0 375.6,493.6 381.6,494.1 387.6,494.6 393.5,495.1 399.5,495.6 405.4,496.0 411.4,496.5 417.3,496.9 423.3,497.3 429.2,497.7 435.2,498.1 441.1,498.4 447.1,498.8 453.0,499.1" fill="none" stroke="#F87171" stroke-width="2.4"/>
+<line x1="262.6" y1="446.0" x2="262.6" y2="476.8" stroke="#F87171" stroke-width="1.4" stroke-dasharray="2 2"/>
+<circle cx="262.6" cy="476.8" r="5.0" fill="#F87171" stroke="#000000" stroke-width="1.4"/>
+<line x1="268.6" y1="472.8" x2="284.6" y2="458.8" stroke="#F87171" stroke-width="1.0"/>
+<text x="286.6" y="456.8" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">a* = (|C|+1)/Δ₀</text>
+<text x="286.6" y="471.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Δ(a*) = C/(|C|+1)·Δ₀ &lt; Δ₀</text>
+<text x="173.3" y="357.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Δ(a) = C / a</text>
+<text x="270.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Lattice spacing a > 0 (fixed β fails uniform bound; must tune β(a))</text>
+<text x="46.0" y="409.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 46 409.0)">Lattice mass gap Δ(a)</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="516.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24">TOY MODEL WITNESS: PP-0348 &amp; PP-0349 use NO lattice</text>
+<text x="516.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">exists_gapped_wightmanTheory_yangMillsFieldContent' &amp; _norm_pos</text>
+<line x1="516.0" y1="120.0" x2="924.0" y2="120.0" stroke="#FBBF24" stroke-width="2.0"/>
+<circle cx="576.0" cy="206.0" r="28.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="576.0" y="202.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Free scalar</text>
+<text x="576.0" y="216.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#EEF2F8" text-anchor="middle">m = 1, 4D</text>
+<line x1="606.0" y1="206.0" x2="704.0" y2="150.0" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#a125a)"/>
+<text x="714.0" y="154.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">(μ=0, a=0) → Φ_free</text>
+<line x1="606.0" y1="206.0" x2="704.0" y2="184.0" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#a125a)"/>
+<text x="714.0" y="188.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">(μ=1, a=0) → Φ_free</text>
+<line x1="606.0" y1="206.0" x2="704.0" y2="218.0" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#a125a)"/>
+<text x="714.0" y="222.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">   ⋮  copied identically</text>
+<line x1="606.0" y1="206.0" x2="704.0" y2="252.0" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#a125a)"/>
+<text x="714.0" y="256.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">(μ=3, a=d−1) → Φ_free</text>
+<text x="720.0" y="284.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#FBBF24" text-anchor="middle">constantMultiplet (Fin 4 × Fin (lieDim G))</text>
+<line x1="516.0" y1="304.0" x2="924.0" y2="304.0" stroke="#F87171" stroke-width="1.6"/>
+<text x="516.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Zero connection to the lattice definitions above:</text>
+<text x="516.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">✗  PP-0348/0349 never mention wilsonAction, transferMatrix, or a → 0.</text>
+<text x="516.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">✗  Positive-norm clause in PP-0349 follows trivially from nontriviality.</text>
+<text x="516.0" y="384.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">✗  operatorLogTransferMatrix is defined as fun _ => 0 (placeholder).</text>
+<text x="516.0" y="402.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">✗  wilsonAction_continuum_limit proves ∃ c, |c| ≤ a² via c = 0.</text>
+<line x1="516.0" y1="430.0" x2="924.0" y2="430.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="452.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">What IS genuinely proved in MassGapFromLattice.lean:</text>
+<text x="516.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• normalizedHaar_univ &amp; spatialHaarMeasure_isProbability</text>
+<text x="516.0" y="489.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• transferMatrix_memLp, transferMatrix_contraction (‖Tψ‖ ≤ ‖ψ‖)</text>
+<text x="516.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• transferMatrix_eigenvalue_le_one &amp; lattice_massGap_uniform_... refutation</text>
+<line x1="516.0" y1="528.0" x2="924.0" y2="528.0" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="516.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Axiom &amp; epistemic status (grade: toy_model):</text>
+<text x="516.0" y="567.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#FBBF24">Uses custom axiom PhysProof.compact_simple_classification (0 sorry).</text>
+<text x="516.0" y="585.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Continuum 4D Yang-Mills with a mass gap remains an OPEN problem.</text>
+</svg>

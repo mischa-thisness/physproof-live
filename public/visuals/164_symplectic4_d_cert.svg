@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Pure-CIC₀ 4D symplectic Verlet cert checks 763-box tiling, ball trap, and 1/758 decrease box</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr164c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr164p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Coupled 2-DOF nonlinear Verlet plant (q₁, q₂, p₁, p₂) · h = 3/16</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact Q20 parameters: ω₁² = 1.0, ω₂² = 2.25, κ = 0.8, α = 0.5, β = 0.25 · 4→8(ReLU)→1 Q4.11 MLP</text>
+<line x1="52.0" y1="138.0" x2="52.0" y2="194.0" stroke="#4B5870" stroke-width="2.2"/>
+<line x1="488.0" y1="138.0" x2="488.0" y2="194.0" stroke="#4B5870" stroke-width="2.2"/>
+<polyline points="52.0,166.0 60.0,166.0 64.2,158.0 72.6,174.0 81.0,158.0 89.4,174.0 97.8,158.0 106.2,174.0 114.6,158.0 123.0,174.0 131.4,158.0 139.8,174.0 144.0,166.0 152.0,166.0" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
+<polyline points="212.0,166.0 220.0,166.0 224.9,158.0 234.7,174.0 244.5,158.0 254.3,174.0 264.1,158.0 273.9,174.0 283.7,158.0 293.5,174.0 303.3,158.0 313.1,174.0 318.0,166.0 326.0,166.0" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+<polyline points="386.0,166.0 394.0,166.0 398.3,158.0 406.9,174.0 415.5,158.0 424.1,174.0 432.7,158.0 441.3,174.0 449.9,158.0 458.5,174.0 467.1,158.0 475.7,174.0 480.0,166.0 488.0,166.0" fill="none" stroke="#2DD4BF" stroke-width="1.6"/>
+<rect x="152.0" y="144.0" width="60.0" height="44.0" fill="#111724" stroke="#38BDF8" stroke-width="1.8" rx="4.0"/>
+<text x="182.0" y="170.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">q₁, p₁</text>
+<rect x="326.0" y="144.0" width="60.0" height="44.0" fill="#111724" stroke="#2DD4BF" stroke-width="1.8" rx="4.0"/>
+<text x="356.0" y="170.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">q₂, p₂</text>
+<text x="102.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">ω₁²=1, α=½</text>
+<text x="269.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">coupling κ = 0.8</text>
+<text x="437.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="middle">ω₂²=2.25, β=¼</text>
+<line x1="182.0" y1="212.0" x2="182.0" y2="190.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#arr164p)"/>
+<line x1="356.0" y1="212.0" x2="356.0" y2="190.0" stroke="#34D399" stroke-width="2.0" marker-end="url(#arr164p)"/>
+<line x1="182.0" y1="212.0" x2="356.0" y2="212.0" stroke="#34D399" stroke-width="1.5"/>
+<text x="269.0" y="228.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">Neural Q4.11 control u(z) (|u| ≤ 4) · b₁ = 2.5, b₂ = 1.25</text>
+<line x1="36.0" y1="248.0" x2="504.0" y2="248.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact 4-subtree partition in whitened (z₀, z₁) slice (checkTreeGeometry4 = true)</text>
+<text x="36.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Domain [−0.20, 0.20]⁴ · Ball [−0.055, 0.055]⁴ · root splits at z₀ = ±0.055, z₁ = −0.055</text>
+<rect x="84.0" y="306.0" width="94.2" height="260.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.1"/>
+<rect x="249.8" y="306.0" width="94.2" height="260.0" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.1"/>
+<rect x="178.2" y="471.8" width="71.5" height="94.2" fill="#2DD4BF" fill-opacity="0.14" stroke="#2DD4BF" stroke-width="1.1"/>
+<rect x="178.2" y="306.0" width="71.5" height="165.8" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-width="1.1"/>
+<rect x="178.2" y="400.2" width="71.5" height="71.5" fill="#34D399" fill-opacity="0.28" stroke="#34D399" stroke-width="2.0"/>
+<text x="131.1" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Sub0</text>
+<text x="131.1" y="436.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">215 leaves</text>
+<text x="131.1" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">213 dec · 2 out</text>
+<text x="296.9" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Sub3</text>
+<text x="296.9" y="436.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">230 leaves</text>
+<text x="296.9" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">228 dec · 2 out</text>
+<text x="214.0" y="349.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Sub2</text>
+<text x="214.0" y="364.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">220 (219+1)</text>
+<text x="214.0" y="440.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">ballZ</text>
+<text x="214.0" y="514.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">Sub1</text>
+<text x="214.0" y="529.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">98 dec</text>
+<text x="84.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">−0.20</text>
+<text x="178.2" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">−0.055</text>
+<text x="249.8" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">+0.055</text>
+<text x="344.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">+0.20</text>
+<text x="214.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Whitened coordinate z₀</text>
+<text x="48.0" y="436.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 48 436.0)">Coordinate z₁</text>
+<text x="368.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB">Exact leaf counts</text>
+<text x="368.0" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Sub0 (d=14)</text>
+<rect x="368.0" y="348.0" width="113.4" height="14.0" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="487.4" y="359.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">215</text>
+<text x="368.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Sub1 (d=12)</text>
+<rect x="368.0" y="402.0" width="51.7" height="14.0" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="425.7" y="413.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">98</text>
+<text x="368.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Sub2 (d=13)</text>
+<rect x="368.0" y="456.0" width="116.1" height="14.0" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="490.1" y="467.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">220</text>
+<text x="368.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Sub3 (d=14)</text>
+<rect x="368.0" y="510.0" width="121.4" height="14.0" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="495.4" y="521.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">230</text>
+<text x="368.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Total: 763 leaves</text>
+<text x="368.0" y="582.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">758 dec · 4 out · 1 ball</text>
+<text x="368.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Max tree depth = 16</text>
+<line x1="524.0" y1="74.0" x2="524.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Pure-CIC₀ certificate audit (PP-0292, special_case)</text>
+<text x="548.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">symplectic4d_crown_certificate · 0 axioms · 0 Quot · 0 opaque</text>
+<line x1="548.0" y1="120.0" x2="548.0" y2="300.0" stroke="#34D399" stroke-width="3.0"/>
+<text x="560.0" y="132.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Proved IN headline theorem (rfl / kernel replay):</text>
+<text x="560.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• Exact contraction ρ = 31/32, η = 10/2²⁰, cTrap = 18,874/2²⁰</text>
+<text x="560.0" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• Exact transformed Lyapunov Pz = TᵀPT &amp; checkSpecValid4 = true</text>
+<text x="560.0" y="196.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• Full 763-box tiling: checkTreeGeometry4 = true (IN headline!)</text>
+<text x="560.0" y="217.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• Tree stats: ⟨763, 758 dec, 4 out, 1 ball, depth 16⟩</text>
+<text x="560.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• Trap ball check: checkBallTrap4WithPz = true</text>
+<text x="560.0" y="259.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• 1 of 758 decrease boxes replayed (tightest leaf) + 1 out + 1 in</text>
+<text x="560.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• (Separate theorem symplectic_rep_leaves_ok checks 4 more leaves)</text>
+<line x1="548.0" y1="322.0" x2="924.0" y2="322.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">3 adversarial controller mutants rejected on tightest box</text>
+<rect x="548.0" y="356.0" width="372.0" height="24.0" fill="#F87171" fill-opacity="0.07" stroke="#F87171" stroke-width="0.8"/>
+<text x="558.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">M1: −1 LSB output bias</text>
+<text x="736.0" y="372.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">b2 = −512 (−2⁻¹¹)</text>
+<text x="910.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">false ✓</text>
+<rect x="548.0" y="388.0" width="372.0" height="24.0" fill="#F87171" fill-opacity="0.07" stroke="#F87171" stroke-width="0.8"/>
+<text x="558.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">M2: −1 LSB output weight</text>
+<text x="736.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">w_out[0] − 512</text>
+<text x="910.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">false ✓</text>
+<rect x="548.0" y="420.0" width="372.0" height="24.0" fill="#F87171" fill-opacity="0.07" stroke="#F87171" stroke-width="0.8"/>
+<text x="558.0" y="436.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">M3: Passive controller</text>
+<text x="736.0" y="436.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">zeroMLP4 (u ≡ 0)</text>
+<text x="910.0" y="436.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">false ✓</text>
+<line x1="548.0" y1="476.0" x2="924.0" y2="476.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="548.0" y="498.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">NOT verified by symplectic4d_crown_certificate:</text>
+<text x="548.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">• The other 757 of 758 decrease boxes in the 763-leaf tree</text>
+<text x="548.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  (only the tightest decrease box is replayed in the headline).</text>
+<text x="548.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#FBBF24">• Soundness of the integer Aff4 checker over real states ℝ⁴,</text>
+<text x="548.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#FBBF24">  and therefore any claim about continuous trajectories.</text>
+<text x="548.0" y="602.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">sublevelC = 37,749/2²⁰ (0.0360) · lamMin = 996,142/2²⁰</text>
+</svg>

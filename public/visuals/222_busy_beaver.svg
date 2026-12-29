@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a222v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a222r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="a222c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a222p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Fuel-size Busy Beaver dominates all computable bounds; B-bit machines loop &lt; 2ᴮ</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">1. Partrec.Code AST &amp; dominance</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0131 · BBFuelSize_eventually_gt</text>
+<line x1="166.0" y1="140.0" x2="106.0" y2="198.0" stroke="#C084FC" stroke-width="1.5"/>
+<line x1="166.0" y1="140.0" x2="226.0" y2="198.0" stroke="#C084FC" stroke-width="1.5"/>
+<line x1="226.0" y1="198.0" x2="192.0" y2="252.0" stroke="#38BDF8" stroke-width="1.3"/>
+<line x1="226.0" y1="198.0" x2="260.0" y2="252.0" stroke="#38BDF8" stroke-width="1.3"/>
+<line x1="260.0" y1="252.0" x2="260.0" y2="294.0" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="3 2"/>
+<circle cx="166.0" cy="140.0" r="18.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="166.0" y="144.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C084FC" text-anchor="middle">comp</text>
+<circle cx="106.0" cy="198.0" r="25.0" fill="#0C1018" stroke="#C084FC" stroke-width="1.4"/>
+<text x="106.0" y="195.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">cg</text>
+<text x="106.0" y="208.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.6" font-weight="400" fill="#8B97AC" text-anchor="middle">runMax f</text>
+<circle cx="226.0" cy="198.0" r="22.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.4"/>
+<text x="226.0" y="196.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8" text-anchor="middle">const</text>
+<text x="226.0" y="208.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="400" fill="#38BDF8" text-anchor="middle">m</text>
+<circle cx="192.0" cy="252.0" r="14.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="192.0" y="255.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">succ</text>
+<circle cx="260.0" cy="252.0" r="14.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="260.0" y="255.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">···</text>
+<circle cx="260.0" cy="304.0" r="14.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="260.0" y="307.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">zero</text>
+<text x="36.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact AST size accounting:</text>
+<text x="36.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">zero/succ/left/right = 1 · rfind' = 1+s</text>
+<text x="36.0" y="378.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8">constCode m = 2m + 1 (evals to m)</text>
+<text x="36.0" y="396.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C084FC">m = ⌊(k+2)/3⌋ ⇒ size(prog) ≤ k</text>
+<text x="36.0" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">for k ≥ 3·codeSize(cg) + 15:</text>
+<line x1="36.0" y1="434.0" x2="304.0" y2="434.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact dominance chain (Rado 1962 analog):</text>
+<text x="36.0" y="476.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171">f(k) &lt; BBOutSize(k) &lt; BBFuelSize(k+2)</text>
+<text x="36.0" y="498.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">∀ computable f: ∃ N, ∀ k ≥ N,</text>
+<text x="36.0" y="514.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#F87171">  f(k) &lt; BBFuelSize(k)</text>
+<text x="36.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">Corollary: ¬ Computable BBFuelSize</text>
+<text x="36.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">while time-bounded KT IS computable.</text>
+<text x="36.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Caveat: Nat.Partrec.Code fuel-size analog,</text>
+<text x="36.0" y="603.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">not standard n-state 2-symbol TM BB(n).</text>
+<line x1="324.0" y1="74.0" x2="324.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="344.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">2. KcFuel settling &amp; cosmic crossovers</text>
+<text x="344.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0132 · KcSettle x ≤ BBFuel (Kc x)</text>
+<line x1="388.0" y1="316.0" x2="636.0" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="384.0" y1="316.0" x2="388.0" y2="316.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="380.0" y="319.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="388.0" y1="264.0" x2="636.0" y2="264.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="384.0" y1="264.0" x2="388.0" y2="264.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="380.0" y="267.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Kc(x)</text>
+<line x1="388.0" y1="142.0" x2="636.0" y2="142.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="384.0" y1="142.0" x2="388.0" y2="142.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="380.0" y="145.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">const</text>
+<line x1="388.0" y1="316.0" x2="388.0" y2="321.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="388.0" y="333.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="518.0" y1="316.0" x2="518.0" y2="321.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="518.0" y="333.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">KcSettle</text>
+<line x1="584.0" y1="316.0" x2="584.0" y2="321.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="584.0" y="333.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">BBFuel(Kc)</text>
+<line x1="388.0" y1="316.0" x2="636.0" y2="316.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="388.0" y1="316.0" x2="388.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="512.0" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Evaluation fuel t (schematic scale)</text>
+<text x="352.0" y="222.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 352 222)">Program index KcFuel t x</text>
+<line x1="388.0" y1="264.0" x2="636.0" y2="264.0" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="518.0" y1="316.0" x2="518.0" y2="264.0" stroke="#C084FC" stroke-width="1.1" stroke-dasharray="3 2"/>
+<line x1="584.0" y1="316.0" x2="584.0" y2="134.0" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+<polyline points="394.0,142.0 436.0,142.0 436.0,186.0 480.0,186.0 480.0,224.0 518.0,224.0 518.0,264.0 636.0,264.0" fill="none" stroke="#C084FC" stroke-width="2.2"/>
+<circle cx="518.0" cy="264.0" r="4.2" fill="#C084FC"/>
+<circle cx="584.0" cy="264.0" r="4.2" fill="#F87171"/>
+<text x="442.0" y="164.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C084FC">KcFuel t x</text>
+<text x="551.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">settled:</text>
+<text x="551.0" y="182.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399" text-anchor="middle">KcFuel = Kc</text>
+<text x="344.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">No computable boredom time bounds KcSettle.</text>
+<text x="344.0" y="391.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Note: Kc is a Nat program index, not bit-length.</text>
+<line x1="344.0" y1="412.0" x2="640.0" y2="412.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="344.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Exact 2ᵏ crossovers exceeded by BBFuelSize(k)</text>
+<line x1="356.0" y1="496.0" x2="628.0" y2="496.0" stroke="#4B5870" stroke-width="1.5"/>
+<line x1="356.0" y1="490.0" x2="356.0" y2="502.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="356.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">k=0</text>
+<line x1="490.8" y1="490.0" x2="490.8" y2="502.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="490.8" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">k=228</text>
+<line x1="591.9" y1="490.0" x2="591.9" y2="502.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="591.9" y="484.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">k=399</text>
+<circle cx="490.8" cy="496.0" r="5.0" fill="#FBBF24"/>
+<line x1="490.8" y1="488.0" x2="490.8" y2="464.0" stroke="#FBBF24" stroke-width="1.1"/>
+<text x="490.8" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#FBBF24" text-anchor="middle">laptopLifetimeOps &lt; 2²²⁸</text>
+<circle cx="591.9" cy="496.0" r="5.0" fill="#F87171"/>
+<line x1="591.9" y1="504.0" x2="591.9" y2="538.0" stroke="#F87171" stroke-width="1.1"/>
+<text x="581.9" y="552.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#F87171" text-anchor="end">universeOps_lloyd2002 &lt; 2³⁹⁹</text>
+<text x="344.0" y="582.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#F87171">∃ N, ∀ k ≥ N: 2ᵏ &lt; BBFuelSize(k)</text>
+<text x="344.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">and ∀ c, eventually 2^(c·B) &lt; BBFuelSize(B)</text>
+<line x1="660.0" y1="74.0" x2="660.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="680.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">3. B-bit reachability &lt; 2ᴮ</text>
+<text x="680.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0133 · two_bit_counter_tight</text>
+<line x1="752.0" y1="162.0" x2="850.0" y2="162.0" stroke="#C084FC" stroke-width="1.6" marker-end="url(#a222v)"/>
+<line x1="878.0" y1="188.0" x2="878.0" y2="286.0" stroke="#C084FC" stroke-width="1.6" marker-end="url(#a222v)"/>
+<line x1="852.0" y1="314.0" x2="754.0" y2="314.0" stroke="#C084FC" stroke-width="1.6" marker-end="url(#a222v)"/>
+<line x1="726.0" y1="288.0" x2="726.0" y2="190.0" stroke="#F87171" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#a222r)"/>
+<text x="802.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle">step</text>
+<text x="896.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="start">step</text>
+<text x="802.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle">step</text>
+<text x="716.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">t=4 loop</text>
+<circle cx="726.0" cy="162.0" r="24.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="726.0" y="161.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12" font-weight="700" fill="#38BDF8" text-anchor="middle">00</text>
+<text x="726.0" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">t = 0</text>
+<circle cx="878.0" cy="162.0" r="24.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="878.0" y="161.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12" font-weight="700" fill="#38BDF8" text-anchor="middle">10</text>
+<text x="878.0" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">t = 1</text>
+<circle cx="878.0" cy="314.0" r="24.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="878.0" y="313.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12" font-weight="700" fill="#38BDF8" text-anchor="middle">01</text>
+<text x="878.0" y="327.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">t = 2</text>
+<circle cx="726.0" cy="314.0" r="24.0" fill="#2A1215" stroke="#F87171" stroke-width="1.8"/>
+<text x="726.0" y="313.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="12" font-weight="700" fill="#F87171" text-anchor="middle">11</text>
+<text x="726.0" y="327.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">t = 3</text>
+<text x="726.0" y="351.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="400" fill="#F87171" text-anchor="middle">= 2²−1 (tight)</text>
+<text x="802.0" y="234.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">B = 2 bits</text>
+<text x="802.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2² = 4 states</text>
+<line x1="680.0" y1="368.0" x2="924.0" y2="368.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="680.0" y="392.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">bitvec_machine_reachability_lt_two_pow</text>
+<text x="680.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">If step : (Fin B → Bool) → (Fin B → Bool)</text>
+<text x="680.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">ever reaches predicate P from s₀, then:</text>
+<text x="680.0" y="450.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#34D399">∃ t &lt; 2ᴮ,  P (step^[t] s₀)</text>
+<text x="680.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Orbit pigeonhole (finite_state_orbit_revisits):</text>
+<text x="680.0" y="490.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">∃ i &lt; j ≤ 2ᴮ with step^[i] s₀ = step^[j] s₀.</text>
+<text x="680.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Spectral gap stabilization corollary:</text>
+<text x="680.0" y="532.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Under CPW halting encoding, no computable</text>
+<text x="680.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">lattice size M(H) stabilizes gap decisions.</text>
+<text x="680.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Standard axioms only · 0 sorry</text>
+</svg>

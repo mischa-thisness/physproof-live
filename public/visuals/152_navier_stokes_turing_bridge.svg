@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Smooth forced 3D Navier-Stokes velocity fields simulate arbitrary finite machines</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr152c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr152p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr152r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Schematic 3D divergence-free flow X(M, w, t, x*) &amp; observer cube</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic geometry: compactly supported U(M, w) loads input on [0, 1], then runs 1-periodic cycles</text>
+<line x1="46.5" y1="398.5" x2="347.4" y2="335.6" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="347.4" y1="335.6" x2="505.5" y2="419.7" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="505.5" y1="419.7" x2="204.6" y2="482.6" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="204.6" y1="482.6" x2="46.5" y2="398.5" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="46.5" y1="172.3" x2="347.4" y2="109.4" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="347.4" y1="109.4" x2="505.5" y2="193.5" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="505.5" y1="193.5" x2="204.6" y2="256.4" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="204.6" y1="256.4" x2="46.5" y2="172.3" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="46.5" y1="398.5" x2="46.5" y2="172.3" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="347.4" y1="335.6" x2="347.4" y2="109.4" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="505.5" y1="419.7" x2="505.5" y2="193.5" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="204.6" y1="482.6" x2="204.6" y2="256.4" stroke="#1F2735" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polygon points="338.6,282.6 419.9,265.6 468.4,291.3 387.0,308.3" fill="#34D399" fill-opacity="0.1"/>
+<polygon points="338.6,201.1 419.9,184.1 468.4,209.9 387.0,226.9" fill="#34D399" fill-opacity="0.1"/>
+<polygon points="419.9,265.6 468.4,291.3 468.4,209.9 419.9,184.1" fill="#34D399" fill-opacity="0.1"/>
+<polygon points="468.4,291.3 387.0,308.3 387.0,226.9 468.4,209.9" fill="#34D399" fill-opacity="0.1"/>
+<line x1="338.6" y1="282.6" x2="419.9" y2="265.6" stroke="#34D399" stroke-width="1.5"/>
+<line x1="419.9" y1="265.6" x2="468.4" y2="291.3" stroke="#34D399" stroke-width="1.5"/>
+<line x1="468.4" y1="291.3" x2="387.0" y2="308.3" stroke="#34D399" stroke-width="1.5"/>
+<line x1="387.0" y1="308.3" x2="338.6" y2="282.6" stroke="#34D399" stroke-width="1.5"/>
+<line x1="338.6" y1="201.1" x2="419.9" y2="184.1" stroke="#34D399" stroke-width="1.5"/>
+<line x1="419.9" y1="184.1" x2="468.4" y2="209.9" stroke="#34D399" stroke-width="1.5"/>
+<line x1="468.4" y1="209.9" x2="387.0" y2="226.9" stroke="#34D399" stroke-width="1.5"/>
+<line x1="387.0" y1="226.9" x2="338.6" y2="201.1" stroke="#34D399" stroke-width="1.5"/>
+<line x1="338.6" y1="282.6" x2="338.6" y2="201.1" stroke="#34D399" stroke-width="1.5"/>
+<line x1="419.9" y1="265.6" x2="419.9" y2="184.1" stroke="#34D399" stroke-width="1.5"/>
+<line x1="468.4" y1="291.3" x2="468.4" y2="209.9" stroke="#34D399" stroke-width="1.5"/>
+<line x1="387.0" y1="308.3" x2="387.0" y2="226.9" stroke="#34D399" stroke-width="1.5"/>
+<text x="403.5" y="174.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">observer = (−1, 2)³</text>
+<circle cx="117.8" cy="352.0" r="4.8" fill="#38BDF8" stroke="#000000" stroke-width="1.4"/>
+<text x="89.8" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">fixedLabel (t = 0)</text>
+<polyline points="117.8,352.0 165.6,326.2 203.7,280.1 260.2,252.9 249.1,301.3 296.9,325.2 323.3,271.4 381.9,248.6 407.2,244.6" fill="none" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr152c)"/>
+<circle cx="407.2" cy="244.6" r="4.5" fill="#34D399" stroke="#000000" stroke-width="1.3"/>
+<text x="417.2" y="248.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Halts M w</text>
+<polyline points="117.8,352.0 173.8,375.8 226.2,382.3 213.4,355.0 148.2,340.8 158.5,346.9 207.7,351.4" fill="none" stroke="#F87171" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.85"/>
+<text x="221.4" y="369.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Non-halting: avoids observer</text>
+<line x1="36.0" y1="492.0" x2="524.0" y2="492.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Time structure of velocity field U(M, w, t, x):</text>
+<rect x="40.0" y="528.0" width="120.0" height="24.0" fill="#FBBF24" fill-opacity="0.16" stroke="#FBBF24" stroke-width="1.1"/>
+<text x="100.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">0 ≤ t ≤ 1: Load w</text>
+<rect x="160.0" y="528.0" width="114.0" height="24.0" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="217.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">Cycle 1: repeated M</text>
+<rect x="274.0" y="528.0" width="114.0" height="24.0" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="331.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">Cycle 2: repeated M</text>
+<rect x="388.0" y="528.0" width="114.0" height="24.0" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="445.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">Cycle 3: repeated M</text>
+<text x="36.0" y="574.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">Halting equivalence: (∃ t ≥ 0, X(M, w, t, fixedLabel) ∈ observer) ↔ Halts M w</text>
+<text x="36.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">CommonCompactSupport(U, f₀, f₁) · div U = 0 · U(0, x) = 0 · UniqueInComparison</text>
+<line x1="548.0" y1="74.0" x2="548.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="572.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Affine-viscosity forced 3D Navier-Stokes (∀ ν > 0)</text>
+<text x="572.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">forced_navier_stokes_turing_universal · PP-0200 (clauses)</text>
+<line x1="572.0" y1="120.0" x2="924.0" y2="120.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="748.0" y="146.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">∂ₜU + (U·∇)U = −∇p + ν·ΔU + f(ν)</text>
+<text x="748.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">with p ≡ 0,  div U = 0,  U(0, ·) = 0,  and</text>
+<text x="748.0" y="190.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#38BDF8" text-anchor="middle">f(ν) = f₀ + ν·f₁   (affine in every ν > 0)</text>
+<line x1="572.0" y1="206.0" x2="924.0" y2="206.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="572.0" y1="224.0" x2="572.0" y2="274.0" stroke="#38BDF8" stroke-width="3.0"/>
+<text x="584.0" y="236.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">f₀ = inertialCoefficient(U) = ∂ₜU + (U·∇)U</text>
+<text x="584.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Smooth, compactly supported, independent of viscosity ν.</text>
+<text x="584.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">EffectiveFamily U, f₀, f₁ (computable from (M, w)).</text>
+<line x1="572.0" y1="290.0" x2="572.0" y2="340.0" stroke="#34D399" stroke-width="3.0"/>
+<text x="584.0" y="302.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">f₁ = viscousCoefficient(U) = −ΔU</text>
+<text x="584.0" y="320.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Cancels ν·ΔU identically for every ν > 0 with zero pressure.</text>
+<text x="584.0" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">ComputableReal ν ⇒ EffectiveFieldIn ∅ f(ν).</text>
+<line x1="572.0" y1="356.0" x2="572.0" y2="412.0" stroke="#C084FC" stroke-width="3.0"/>
+<text x="584.0" y="368.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">Uniqueness &amp; comparison regularity</text>
+<text x="584.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Smooth, BoundedMixed, PeriodicAfterOne, and</text>
+<text x="584.0" y="402.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">UniqueInComparison ν f(ν) U for every positive viscosity ν.</text>
+<line x1="572.0" y1="434.0" x2="924.0" y2="434.0" stroke="#F87171" stroke-width="1.8"/>
+<text x="572.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">CRITICAL SCOPE BOUNDARY (clauses — NOT unforced NS):</text>
+<text x="572.0" y="478.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">• The PDE solution is driven by a prescribed smooth</text>
+<text x="572.0" y="495.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">  external body force f(ν) = f₀ + ν f₁ tuned to U.</text>
+<text x="572.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#F87171">• Does NOT prove Turing universality or finite-time</text>
+<text x="572.0" y="531.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#F87171">  blowup / regularity for UNFORCED (f ≡ 0) 3D Navier-Stokes.</text>
+<text x="572.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · OAI.BalancedTransport.</text>
+<text x="572.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">RealName oracle witness also proved for arbitrary real ν > 0.</text>
+</svg>

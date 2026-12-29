@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Toy model: Berry-Keating diagonal example, real H=xp dilation, BBM no-go, and 3 axioms</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Three operators analyzed in RiemannHypothesis.lean</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Pure-kernel theorems contrasting a toy diagonal model, real H = xp, and BBM no-go</text>
+<line x1="36.0" y1="122.0" x2="456.0" y2="122.0" stroke="#FBBF24" stroke-width="2.0"/>
+<text x="36.0" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">1. Diagonal toy model (PP-0019 · toy_model)</text>
+<text x="36.0" y="159.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">zetaDiagonalOperator on DiagH: point spectrum contains Im(z) by construction</text>
+<line x1="50.0" y1="194.0" x2="444.0" y2="194.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="113.9" y1="178.0" x2="113.9" y2="194.0" stroke="#FBBF24" stroke-width="1.8"/>
+<circle cx="113.9" cy="178.0" r="3.6" fill="#FBBF24"/>
+<line x1="190.6" y1="178.0" x2="190.6" y2="194.0" stroke="#FBBF24" stroke-width="1.8"/>
+<circle cx="190.6" cy="178.0" r="3.6" fill="#FBBF24"/>
+<line x1="235.0" y1="178.0" x2="235.0" y2="194.0" stroke="#FBBF24" stroke-width="1.8"/>
+<circle cx="235.0" cy="178.0" r="3.6" fill="#FBBF24"/>
+<line x1="295.2" y1="178.0" x2="295.2" y2="194.0" stroke="#FBBF24" stroke-width="1.8"/>
+<circle cx="295.2" cy="178.0" r="3.6" fill="#FBBF24"/>
+<line x1="323.2" y1="178.0" x2="323.2" y2="194.0" stroke="#FBBF24" stroke-width="1.8"/>
+<circle cx="323.2" cy="178.0" r="3.6" fill="#FBBF24"/>
+<line x1="374.9" y1="178.0" x2="374.9" y2="194.0" stroke="#FBBF24" stroke-width="1.8"/>
+<circle cx="374.9" cy="178.0" r="3.6" fill="#FBBF24"/>
+<text x="68.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">γ₁ ≈ 14.13</text>
+<text x="442.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">No converse · No H = xp · Does NOT prove RH</text>
+<line x1="36.0" y1="240.0" x2="456.0" y2="240.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="36.0" y="260.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#38BDF8">2. Real Berry-Keating dilation H = xp (pure kernel)</text>
+<text x="36.0" y="277.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Deficiency indices (0, 0) → essentially self-adjoint; Mellin-unitary to 2τ</text>
+<rect x="50.0" y="298.0" width="394.0" height="14.0" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="247.0" y="309.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">Continuous spectrum σ(H) = ℝ  (Mellin unitary ↔ 2τ multiplication)</text>
+<text x="36.0" y="330.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="500" fill="#38BDF8">berryKeating_dilation_essentiallySelfAdjoint ∧ berryKeating_dilation_mellin_unitary</text>
+<text x="36.0" y="346.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">No discrete zeta-zero eigenstates on L²(ℝ₊)</text>
+<line x1="36.0" y1="376.0" x2="456.0" y2="376.0" stroke="#F87171" stroke-width="2.0"/>
+<text x="36.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#F87171">3. Bender-Brody-Müller (BBM) formal operator no-go (pure kernel)</text>
+<text x="36.0" y="413.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">benderBrodyMuller_noGo: infinite deficiency &amp; no completed eigenstates on Re z = ½</text>
+<rect x="44.0" y="428.0" width="196.0" height="36.0" fill="#F87171" fill-opacity="0.12" stroke="#F87171" stroke-width="1.2" rx="4.0"/>
+<text x="142.0" y="444.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Deficiency indices:</text>
+<text x="142.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171" text-anchor="middle">n₊ ≥ ℵ₀   ∧   n₋ ≥ ℵ₀</text>
+<rect x="252.0" y="428.0" width="200.0" height="36.0" fill="#F87171" fill-opacity="0.12" stroke="#F87171" stroke-width="1.2" stroke-dasharray="4 2" rx="4.0"/>
+<text x="352.0" y="444.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">∀ self-adjoint H, Re z = 1/2:</text>
+<text x="352.0" y="458.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#F87171" text-anchor="middle">¬∃ Ψ, H Ψ = λ(z) Ψ</text>
+<text x="36.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Rules out every self-adjoint realization of the formal BBM core operator</text>
+<text x="36.0" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">from carrying completed BBM eigenstates on the critical line Re z = 1/2.</text>
+<line x1="36.0" y1="534.0" x2="456.0" y2="534.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Toy-model disclaimer (PP-0018 &amp; PP-0019):</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">PP-0018 (berryKeatingConjecture) literally restates its input bk; neither</text>
+<text x="36.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">tag constructs a quantized H = xp with exact zeta-zero spectrum.</text>
+<line x1="476.0" y1="74.0" x2="476.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="500.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Epistemic trust firewall: proved equivalences vs. 3 axioms</text>
+<text x="500.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact trust surface of PhysProof.Targets.RiemannHypothesis (0 sorry, 3 custom axioms)</text>
+<line x1="500.0" y1="124.0" x2="924.0" y2="124.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="500.0" y="144.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">PROVED IN PURE KERNEL (standard axioms only)</text>
+<text x="504.0" y="168.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8">re_pos_and_re_lt_one_of_riemannZeta_eq_zero</text>
+<text x="504.0" y="183.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Nontrivial zeros lie strictly inside 0 &lt; Re s &lt; 1</text>
+<text x="504.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8">BerryKeatingOperatorExistenceProperty ↔ RH</text>
+<text x="504.0" y="221.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Tautological bridge: Prop embeds ∀ z, z = 1/2 + i·Im(z)</text>
+<text x="504.0" y="244.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8">berryKeatingConjecture (PP-0018, toy_model)</text>
+<text x="504.0" y="259.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Restates input bk : BerryKeatingOperator H</text>
+<text x="504.0" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8">exists_operator_with_zetaZero_eigenvalues (PP-0019)</text>
+<text x="504.0" y="297.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Diagonal example on DiagH (no converse, no xp)</text>
+<line x1="500.0" y1="326.0" x2="924.0" y2="326.0" stroke="#F87171" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="712.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">EPISTEMIC FIREWALL — ASSUMED AXIOMS BELOW (NOT PROVED)</text>
+<text x="500.0" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">3 CUSTOM AXIOMS IN MODULE (open conjectures, NOT proved):</text>
+<rect x="500.0" y="364.0" width="424.0" height="44.0" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-width="1.1" stroke-dasharray="3 2" rx="4.0"/>
+<text x="510.0" y="380.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171">1. axiom riemann_hypothesis_axiom : _root_.RiemannHypothesis</text>
+<text x="510.0" y="397.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Assumes the Riemann Hypothesis outright; feeds berryKeatingOperatorExistenceProperty.</text>
+<rect x="500.0" y="418.0" width="424.0" height="44.0" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-width="1.1" stroke-dasharray="3 2" rx="4.0"/>
+<text x="510.0" y="434.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171">2. axiom MontgomeryPairCorrelationHolds.placeholder</text>
+<text x="510.0" y="451.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Inhabits opaque Prop MontgomeryPairCorrelationHolds (unproved conjecture).</text>
+<rect x="500.0" y="472.0" width="424.0" height="44.0" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-width="1.1" stroke-dasharray="3 2" rx="4.0"/>
+<text x="510.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171">3. axiom ConnesTraceFormulaHolds.placeholder</text>
+<text x="510.0" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Inhabits opaque Prop ConnesTraceFormulaHolds (unproved global trace formula).</text>
+<line x1="500.0" y1="548.0" x2="924.0" y2="548.0" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="500.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Status: RH, Berry-Keating H = xp quantization, Montgomery &amp; Connes</text>
+<text x="500.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">remain OPEN problems. Real xp &amp; BBM no-go are pure-kernel results.</text>
+</svg>

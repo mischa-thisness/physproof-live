@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Every unbounded self-adjoint operator has a unique Borel projection-valued spectral measure</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a33c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a33t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Spectrum vs. resolvent band &amp; symbol truncation</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Exact band-inverse symbol (t − l)⁻¹ outside (l−ε, l+ε) proves l ∈ σ(T) ⇔ ∀ε, E ≠ 0</text>
+<rect x="293.6" y="128.0" width="58.0" height="186.0" fill="#2DD4BF" fill-opacity="0.12"/>
+<line x1="293.6" y1="128.0" x2="293.6" y2="314.0" stroke="#2DD4BF" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="351.7" y1="128.0" x2="351.7" y2="314.0" stroke="#2DD4BF" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="80.0" y1="221.0" x2="502.0" y2="221.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="322.6" y1="128.0" x2="322.6" y2="314.0" stroke="#1F2735" stroke-width="1.0"/>
+<rect x="101.1" y="216.0" width="126.6" height="10.0" fill="#38BDF8" fill-opacity="0.45"/>
+<rect x="364.9" y="216.0" width="110.8" height="10.0" fill="#38BDF8" fill-opacity="0.45"/>
+<circle cx="269.9" cy="221.0" r="4.8" fill="#38BDF8"/>
+<polyline points="80.0,229.1 83.6,229.2 87.1,229.3 90.7,229.5 94.2,229.6 97.8,229.7 101.4,229.9 104.9,230.0 108.5,230.2 112.0,230.3 115.6,230.5 119.2,230.6 122.7,230.8 126.3,231.0 129.8,231.2 133.4,231.4 137.0,231.6 140.5,231.8 144.1,232.0 147.7,232.2 151.2,232.4 154.8,232.7 158.3,232.9 161.9,233.2 165.5,233.5 169.0,233.8 172.6,234.1 176.1,234.4 179.7,234.7 183.3,235.1 186.8,235.4 190.4,235.8 193.9,236.2 197.5,236.7 201.1,237.1 204.6,237.6 208.2,238.1 211.7,238.7 215.3,239.3 218.9,239.9 222.4,240.6 226.0,241.3 229.5,242.1 233.1,242.9 236.7,243.8 240.2,244.8 243.8,245.9 247.3,247.1 250.9,248.4 254.5,249.8 258.0,251.4 261.6,253.1 265.2,255.1 268.7,257.4 272.3,260.0 275.8,262.9 279.4,266.4 283.0,270.4 286.5,275.3 290.1,281.2 293.6,288.6" fill="none" stroke="#2DD4BF" stroke-width="2.2"/>
+<polyline points="351.7,153.4 354.2,158.7 356.7,163.3 359.2,167.3 361.7,170.7 364.2,173.8 366.7,176.4 369.2,178.8 371.7,181.0 374.2,182.9 376.7,184.7 379.2,186.3 381.7,187.8 384.2,189.1 386.7,190.4 389.2,191.5 391.8,192.6 394.3,193.6 396.8,194.5 399.3,195.4 401.8,196.2 404.3,197.0 406.8,197.7 409.3,198.4 411.8,199.0 414.3,199.6 416.8,200.2 419.3,200.7 421.8,201.2 424.3,201.7 426.8,202.2 429.3,202.6 431.8,203.0 434.3,203.4 436.9,203.8 439.4,204.2 441.9,204.5 444.4,204.9 446.9,205.2 449.4,205.5 451.9,205.8 454.4,206.1 456.9,206.4 459.4,206.7 461.9,206.9 464.4,207.2 466.9,207.4 469.4,207.6 471.9,207.9 474.4,208.1 476.9,208.3 479.4,208.5 482.0,208.7 484.5,208.9 487.0,209.1 489.5,209.2 492.0,209.4 494.5,209.6 497.0,209.7 499.5,209.9 502.0,210.1" fill="none" stroke="#2DD4BF" stroke-width="2.2"/>
+<line x1="293.6" y1="221.0" x2="351.7" y2="221.0" stroke="#2DD4BF" stroke-width="2.4"/>
+<circle cx="322.6" cy="221.0" r="4.2" fill="#2DD4BF"/>
+<text x="322.6" y="329.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">l ∈ resolventSet T</text>
+<text x="283.6" y="148.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">E(l−ε, l+ε) = 0</text>
+<text x="433.4" y="164.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">bandInvSym(t) = (t − l)⁻¹</text>
+<text x="433.4" y="177.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">bounded by ε⁻¹ ⇒ R = (T−l)⁻¹</text>
+<text x="164.4" y="204.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">σ(T) support (E ≠ 0)</text>
+<line x1="36.0" y1="344.0" x2="502.0" y2="344.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Unbounded integral T = ∫ λ dE(λ) via bounded truncations</text>
+<line x1="80.0" y1="460.0" x2="502.0" y2="460.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="291.0" y1="384.0" x2="291.0" y2="536.0" stroke="#4B5870" stroke-width="1.0"/>
+<line x1="90.6" y1="528.8" x2="491.4" y2="391.2" stroke="#8B97AC" stroke-width="1.2" stroke-dasharray="3 3"/>
+<polyline points="80.0,460.0 185.5,460.0 185.5,496.2 396.5,423.8 396.5,460.0 502.0,460.0" fill="none" stroke="#38BDF8" stroke-width="2.0"/>
+<polyline points="80.0,460.0 132.8,460.0 132.8,514.3 449.2,405.7 449.2,460.0 502.0,460.0" fill="none" stroke="#2DD4BF" stroke-width="1.7" stroke-dasharray="5 2"/>
+<text x="396.5" y="416.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">symTrunc id 2</text>
+<text x="449.2" y="397.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">symTrunc id 3 → idℂ</text>
+<text x="36.0" y="560.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="500" fill="#38BDF8">Domain:  x ∈ unbDomainB E idℂ  ⇔  ∫_ℝ λ² dμ_x(λ) &lt; ∞   (‖Tx‖² = ∫ λ² dμ_x)</text>
+<text x="36.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Strong Cauchy limit: offDiagOpB E (symTrunc id n) x → unbOpB E idℂ x  as n → ∞.</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Scope caveat: [Nontrivial H] assumed (0-dim case excluded); standard axioms only.</text>
+<line x1="524.0" y1="74.0" x2="524.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="546.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Unique Borel spectral representation</text>
+<text x="546.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">BorelGradeUnbounded.lean · PP-0101 · 1,920 LOC</text>
+<line x1="546.0" y1="126.0" x2="924.0" y2="126.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="735.0" y="146.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Unbounded self-adjoint operator T</text>
+<text x="735.0" y="163.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">T : UnboundedOperator H,  T.IsSelfAdjoint</text>
+<line x1="546.0" y1="174.0" x2="924.0" y2="174.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="666.0" y1="180.0" x2="666.0" y2="254.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#a33c)"/>
+<line x1="804.0" y1="258.0" x2="804.0" y2="184.0" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#a33t)"/>
+<text x="656.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end">∃! E (PP-0101)</text>
+<text x="656.0" y="230.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Cayley / bounded</text>
+<text x="656.0" y="243.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">transform lift</text>
+<text x="814.0" y="214.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#2DD4BF">unbOperatorB E idℂ</text>
+<text x="814.0" y="230.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">T = ∫ λ dE(λ)</text>
+<text x="814.0" y="243.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">self-adjoint ∀ E</text>
+<line x1="546.0" y1="264.0" x2="924.0" y2="264.0" stroke="#2DD4BF" stroke-width="2.0"/>
+<text x="735.0" y="284.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">Borel projection-valued measure E : BorelPVM H</text>
+<text x="735.0" y="301.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">E(∅)=0 · E(ℝ)=I · E(A∩B)=E(A)E(B) · σ-additive</text>
+<line x1="546.0" y1="314.0" x2="924.0" y2="314.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="546.0" y="338.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Kernel-verified positive &amp; negative controls:</text>
+<circle cx="554.0" cy="358.5" r="3.3" fill="#34D399"/>
+<text x="566.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#34D399">Identity Dirac control</text>
+<text x="566.0" y="377.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">idOp = unbOperatorB (dirac 1) idℂ</text>
+<circle cx="554.0" cy="401.5" r="3.3" fill="#38BDF8"/>
+<text x="566.0" y="405.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#38BDF8">Sign-separation control</text>
+<text x="566.0" y="420.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">idOp ≠ unbOperatorB (dirac (−1)) idℂ</text>
+<circle cx="554.0" cy="444.5" r="3.3" fill="#2DD4BF"/>
+<text x="566.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#2DD4BF">Spectral characterization</text>
+<text x="566.0" y="463.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">l ∈ σ(T)  ⇔  ∀ ε > 0, E((l−ε, l+ε)) ≠ 0</text>
+<circle cx="554.0" cy="487.5" r="3.3" fill="#F87171"/>
+<text x="566.0" y="491.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#F87171">Non-real symbol refutation</text>
+<text x="566.0" y="506.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">unbOperatorB (dirac 1) (i·idℂ) is NOT self-adjoint</text>
+<circle cx="554.0" cy="530.5" r="3.3" fill="#F87171"/>
+<text x="566.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#F87171">Off-domain inner guard</text>
+<text x="566.0" y="549.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">inner_unbOpB_y_arbitrary_false (y ∈ dom required)</text>
+<text x="546.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#34D399">Trust: Whole ([Nontrivial H]) · Standard axioms · 0 sorry</text>
+</svg>

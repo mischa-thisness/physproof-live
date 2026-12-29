@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="egT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2DD4BF"/></marker><marker id="egG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#8B97AC"/></marker><marker id="egA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Entangled parallel repetition decays exponentially as exp(−κ₀ δ¹³ k / (1 + log(|A||B|)))</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">k-fold parallel nonlocal game with shared entanglement</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic of RepeatedStrategy x y a b k · shared state |ψ⟩, local POVMs</text>
+<rect x="144.0" y="126.0" width="184.0" height="48.0" fill="#111724" stroke="#2DD4BF" stroke-width="1.4"/>
+<text x="236.0" y="146.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#2DD4BF" text-anchor="middle">Referee (G⊗ᵏ)</text>
+<text x="236.0" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">i.i.d. (xⱼ, yⱼ) ~ μ, j = 1..k</text>
+<rect x="48.0" y="250.0" width="144.0" height="72.0" fill="#2DD4BF" fill-opacity="0.09" stroke="#2DD4BF" stroke-width="1.5"/>
+<text x="120.0" y="274.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">Alice</text>
+<text x="120.0" y="294.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">POVM A(x₁..xₖ)</text>
+<text x="120.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">out a ∈ Fin(a+1)ᵏ</text>
+<rect x="280.0" y="250.0" width="144.0" height="72.0" fill="#2DD4BF" fill-opacity="0.09" stroke="#2DD4BF" stroke-width="1.5"/>
+<text x="352.0" y="274.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#2DD4BF" text-anchor="middle">Bob</text>
+<text x="352.0" y="294.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C5CEDB" text-anchor="middle">POVM B(y₁..yₖ)</text>
+<text x="352.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">out b ∈ Fin(b+1)ᵏ</text>
+<line x1="180.0" y1="174.0" x2="118.0" y2="244.0" stroke="#8B97AC" stroke-width="1.4" marker-end="url(#egG)"/>
+<text x="116.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB" text-anchor="end">x₁..xₖ</text>
+<line x1="142.0" y1="248.0" x2="204.0" y2="178.0" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#egT)"/>
+<text x="196.0" y="224.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#2DD4BF">a₁..aₖ</text>
+<line x1="292.0" y1="174.0" x2="354.0" y2="244.0" stroke="#8B97AC" stroke-width="1.4" marker-end="url(#egG)"/>
+<text x="358.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB">y₁..yₖ</text>
+<line x1="330.0" y1="248.0" x2="268.0" y2="178.0" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#egT)"/>
+<text x="276.0" y="224.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#2DD4BF" text-anchor="end">b₁..bₖ</text>
+<line x1="120.0" y1="324.0" x2="198.0" y2="366.0" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="352.0" y1="324.0" x2="274.0" y2="366.0" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="236.0" cy="372.0" r="26.0" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="236.0" y="370.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">|ψ⟩</text>
+<text x="236.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">‖ψ‖ = 1</text>
+<line x1="36.0" y1="418.0" x2="444.0" y2="418.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="442.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Threshold event &amp; carrying hypotheses</text>
+<text x="36.0" y="466.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#2DD4BF">Win count:  wins(G, x, y, a, b) ≥ (ω*(G) + δ) · k</text>
+<text x="36.0" y="490.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Required hypotheses (threshold_parallel_repetition):</text>
+<text x="36.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Non-trivial game: entangledValue G = ω*(G) &lt; 1</text>
+<text x="36.0" y="528.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Excess margin: 0 &lt; δ &lt; 1 − ω*(G)   and   k ≥ 1 rounds</text>
+<text x="36.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Universal constant: ∃ κ₀ > 0 independent of G, δ, k, |A|, |B|</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Not verified in Lean: explicit value for κ₀, and the tighter paper</text>
+<text x="36.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">exponent δ⁵ (released Lean theorem proves δ¹³).</text>
+<line x1="466.0" y1="74.0" x2="466.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="490.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exponential decay upper bound (illustrative κ₀·k scale)</text>
+<text x="490.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">log₁₀ P[wins ≥ (ω*+δ)k] ≤ −(κ₀ k / ln 10) · δ¹³ / (1 + ln(|A||B|))</text>
+<line x1="544.0" y1="128.0" x2="544.0" y2="382.0" stroke="#131924" stroke-width="1.0"/>
+<text x="544.0" y="397.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="636.0" y1="128.0" x2="636.0" y2="382.0" stroke="#131924" stroke-width="1.0"/>
+<text x="636.0" y="397.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5·10³</text>
+<line x1="728.0" y1="128.0" x2="728.0" y2="382.0" stroke="#131924" stroke-width="1.0"/>
+<text x="728.0" y="397.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10⁴</text>
+<line x1="820.0" y1="128.0" x2="820.0" y2="382.0" stroke="#131924" stroke-width="1.0"/>
+<text x="820.0" y="397.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1.5·10⁴</text>
+<line x1="912.0" y1="128.0" x2="912.0" y2="382.0" stroke="#131924" stroke-width="1.0"/>
+<text x="912.0" y="397.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2·10⁴</text>
+<line x1="544.0" y1="133.8" x2="912.0" y2="133.8" stroke="#131924" stroke-width="1.0"/>
+<text x="536.0" y="137.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁰</text>
+<line x1="544.0" y1="192.2" x2="912.0" y2="192.2" stroke="#131924" stroke-width="1.0"/>
+<text x="536.0" y="195.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻²</text>
+<line x1="544.0" y1="250.6" x2="912.0" y2="250.6" stroke="#131924" stroke-width="1.0"/>
+<text x="536.0" y="254.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁴</text>
+<line x1="544.0" y1="309.0" x2="912.0" y2="309.0" stroke="#131924" stroke-width="1.0"/>
+<text x="536.0" y="312.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁶</text>
+<line x1="544.0" y1="367.4" x2="912.0" y2="367.4" stroke="#131924" stroke-width="1.0"/>
+<text x="536.0" y="370.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁸</text>
+<line x1="544.0" y1="128.0" x2="544.0" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="544.0" y1="382.0" x2="912.0" y2="382.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="544.0" y1="133.8" x2="668.7" y2="373.2" stroke="#2DD4BF" stroke-width="2.0"/>
+<text x="666.1" y="350.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">δ=0.68, |A||B|=4</text>
+<line x1="544.0" y1="133.8" x2="818.3" y2="373.2" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="789.5" y="337.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">δ=0.64, |A||B|=4</text>
+<line x1="544.0" y1="133.8" x2="912.0" y2="282.4" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="904.3" y="298.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">δ=0.64, |A||B|=64</text>
+<line x1="544.0" y1="133.8" x2="912.0" y2="190.4" stroke="#8B97AC" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="904.3" y="207.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">δ=0.56, |A||B|=4</text>
+<text x="728.0" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Scaled parallel rounds κ₀ · k  (illustrative; κ₀ > 0 existential)</text>
+<text x="506.0" y="255.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 506.0 255.0)">Upper bound P</text>
+<line x1="490.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="490.0" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Margin exponent comparison: proved δ¹³ vs paper δ⁵</text>
+<text x="490.0" y="475.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Relative decay factor at δ = 0.5 (longer bar = faster decay per round)</text>
+<text x="580.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#2DD4BF" text-anchor="end">Proved (Lean)</text>
+<rect x="590.0" y="498.0" width="22.0" height="20.0" fill="#2DD4BF" fill-opacity="0.85"/>
+<text x="620.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#2DD4BF">δ¹³ = 2⁻¹³ ≈ 1.22×10⁻⁴  (proved in Lean)</text>
+<text x="580.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24" text-anchor="end">Paper rate</text>
+<rect x="590.0" y="534.0" width="152.0" height="20.0" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="750.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">δ⁵ = 2⁻⁵ = 0.0313  (unverified)</text>
+<text x="490.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Both strategy-wise thresholdProbability and supremum thresholdValue obey the δ¹³ bound.</text>
+</svg>

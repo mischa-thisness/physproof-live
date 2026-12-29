@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Dirac PVM at 1/3 refutes naive dyadic step-function L² convergence for Borel symbols</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">REFUTATION: Nested dyadic cells at θ = 1/3 = 0.010101…₂</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Exact Lean sequence t_k = d_k / 4^k  (d_{k+1} = 4 d_k + 1) approaches 1/3 strictly from below</text>
+<line x1="308.7" y1="124.0" x2="308.7" y2="344.0" stroke="#F87171" stroke-width="2.0" stroke-dasharray="4 2"/>
+<text x="308.7" y="119.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">θ = 1/3 (Dirac PVM atom)</text>
+<rect x="124.4" y="144.0" width="309.6" height="20.0" fill="#F87171" fill-opacity="0.18" stroke="#F87171" stroke-width="1.5"/>
+<circle cx="124.4" cy="154.0" r="4.5" fill="#F87171" stroke="#000000" stroke-width="1.1"/>
+<text x="62.0" y="140.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">t₁ = 1/4 = 0.2500  ·  f(t₁) = 1</text>
+<text x="506.0" y="158.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">k=1 (odd)</text>
+<rect x="262.6" y="196.0" width="138.2" height="20.0" fill="#8B97AC" fill-opacity="0.12" stroke="#8B97AC" stroke-width="1.5"/>
+<circle cx="262.6" cy="206.0" r="4.5" fill="#8B97AC" stroke="#000000" stroke-width="1.1"/>
+<text x="254.6" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">t₂ = 5/16 = 0.3125  ·  f(t₂) = 0</text>
+<text x="506.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">k=2 (even)</text>
+<rect x="297.1" y="248.0" width="34.6" height="20.0" fill="#F87171" fill-opacity="0.18" stroke="#F87171" stroke-width="1.5"/>
+<circle cx="297.1" cy="258.0" r="4.5" fill="#F87171" stroke="#000000" stroke-width="1.1"/>
+<text x="289.1" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">t₃ = 21/64 = 0.3281  ·  f(t₃) = 1</text>
+<text x="506.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">k=3 (odd)</text>
+<rect x="305.8" y="300.0" width="8.6" height="20.0" fill="#8B97AC" fill-opacity="0.12" stroke="#8B97AC" stroke-width="1.5"/>
+<circle cx="305.8" cy="310.0" r="4.5" fill="#8B97AC" stroke="#000000" stroke-width="1.1"/>
+<text x="297.8" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">t₄ = 85/256 = 0.3320  ·  f(t₄) = 0</text>
+<text x="506.0" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">k=4 (even)</text>
+<line x1="58.0" y1="344.0" x2="434.0" y2="344.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="124.4" y1="344.0" x2="124.4" y2="349.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="124.4" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1/4</text>
+<line x1="262.6" y1="344.0" x2="262.6" y2="349.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="262.6" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5/16</text>
+<line x1="308.7" y1="344.0" x2="308.7" y2="349.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="308.7" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">1/3</text>
+<line x1="400.8" y1="344.0" x2="400.8" y2="349.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="400.8" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3/8</text>
+<line x1="36.0" y1="384.0" x2="502.0" y2="384.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="406.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Weighted L² error stays pinned at 1 ≥ ε = 1/2 forever:</text>
+<text x="36.0" y="425.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="400" fill="#C5CEDB">Take n = 4i (even k = 2i)  and  m = 4i + 2 (odd k = 2i + 1):</text>
+<text x="36.0" y="444.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Dirac PVM selects ONLY cell k₀ containing 1/3 (‖E(I_{k₀}) 1‖² = 1)</text>
+<text x="36.0" y="461.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="500" fill="#F87171">• On that cell's left endpoint t_{2i+1}:  f(t_{2i+1}) = 1</text>
+<text x="36.0" y="478.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">• Coarse grid n = 4i evaluates at t_{2i}:  stepFun f n (t_{2i+1}) = f(t_{2i}) = 0</text>
+<text x="36.0" y="498.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">⇒  ∑ ‖f(val) − stepFun f n (val)‖² · ‖E(I) 1‖²  =  |1 − 0|² · 1  =  1  ≮  1/2 !</text>
+<line x1="36.0" y1="524.0" x2="502.0" y2="524.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#EEF2F8">Why the naive dyadic rule fails:</text>
+<text x="36.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">stepFun samples a Borel function pointwise at dyadic grid nodes —</text>
+<text x="36.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">which are NEVER equal to 1/3 (since 3 ∤ 2ⁿ) and can oscillate 0 ↔ 1</text>
+<text x="36.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">along a countable Borel set invisible to Lebesgue measure but hit by δ_{1/3}.</text>
+<line x1="524.0" y1="74.0" x2="524.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="546.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Companion refutation vs. valid Borel PVM</text>
+<text x="546.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">PVMIntegration.lean · PP-0119 (refutes) · Standard axioms</text>
+<line x1="588.0" y1="134.0" x2="588.0" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="588.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="652.8" y1="134.0" x2="652.8" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="652.8" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="717.6" y1="134.0" x2="717.6" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="717.6" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="782.4" y1="134.0" x2="782.4" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="782.4" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="847.2" y1="134.0" x2="847.2" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="847.2" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="912.0" y1="134.0" x2="912.0" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="912.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="588.0" y1="316.0" x2="912.0" y2="316.0" stroke="#131924" stroke-width="1.0"/>
+<text x="581.0" y="319.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="588.0" y1="243.2" x2="912.0" y2="243.2" stroke="#131924" stroke-width="1.0"/>
+<text x="581.0" y="246.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="588.0" y1="170.4" x2="912.0" y2="170.4" stroke="#131924" stroke-width="1.0"/>
+<text x="581.0" y="173.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1.0</text>
+<line x1="588.0" y1="316.0" x2="912.0" y2="316.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="588.0" y1="134.0" x2="588.0" y2="316.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="750.0" y="346.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Dyadic refinement level n  (cutoff N = 12, bad(t) = |t − 1/3|⁻¹)</text>
+<line x1="588.0" y1="170.4" x2="912.0" y2="170.4" stroke="#34D399" stroke-width="2.0" stroke-dasharray="5 3"/>
+<polyline points="588.0,170.4 620.4,170.4 652.8,170.4 685.2,170.4 717.6,316.0 750.0,316.0 782.4,316.0 814.8,316.0 847.2,316.0 879.6,316.0 912.0,316.0" fill="none" stroke="#F87171" stroke-width="2.4"/>
+<circle cx="588.0" cy="170.4" r="3.8" fill="#F87171"/>
+<circle cx="620.4" cy="170.4" r="3.8" fill="#F87171"/>
+<circle cx="652.8" cy="170.4" r="3.8" fill="#F87171"/>
+<circle cx="685.2" cy="170.4" r="3.8" fill="#F87171"/>
+<circle cx="717.6" cy="316.0" r="3.8" fill="#F87171"/>
+<circle cx="750.0" cy="316.0" r="3.8" fill="#F87171"/>
+<circle cx="782.4" cy="316.0" r="3.8" fill="#F87171"/>
+<circle cx="814.8" cy="316.0" r="3.8" fill="#F87171"/>
+<circle cx="847.2" cy="316.0" r="3.8" fill="#F87171"/>
+<circle cx="879.6" cy="316.0" r="3.8" fill="#F87171"/>
+<circle cx="912.0" cy="316.0" r="3.8" fill="#F87171"/>
+<circle cx="652.8" cy="170.4" r="5.5" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<text x="652.8" y="196.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">n=2, N=12: = 1 (control)</text>
+<text x="821.3" y="157.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">True Borel PVM → 1</text>
+<text x="821.3" y="295.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">stepApprox collapses to 0 ∀ 2ⁿ ≥ N!</text>
+<line x1="546.0" y1="366.0" x2="924.0" y2="366.0" stroke="#F87171" stroke-width="2.0"/>
+<text x="546.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#F87171">REFUTED: Naive dyadic step-function L² limit</text>
+<text x="546.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">weighted_stepFun_L2_convergence_refuted : … → False</text>
+<text x="546.0" y="421.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">dyadic_reading_refuted : … → False  (bad(t) = |t−1/3|⁻¹)</text>
+<text x="546.0" y="439.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Both fail because 3 ∤ 2ⁿ prevents dyadic grids from landing on 1/3.</text>
+<line x1="546.0" y1="464.0" x2="924.0" y2="464.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="546.0" y="484.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399">PROVED INSTEAD: Exact Borel PVM functional calculus</text>
+<text x="546.0" y="502.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399">pvmBorelOp_indicatorBdd_tendsto : (pvmBorelOp E 1_{|f|≤N}) x → x</text>
+<text x="546.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Uses monotone Borel sets {t : ‖f t‖ ≤ N} ↑ ℝ directly instead</text>
+<text x="546.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">of pointwise dyadic grids (full Borel spectral lift in PP-0101).</text>
+<line x1="546.0" y1="558.0" x2="924.0" y2="558.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="546.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Scope: Refutes naive dyadic axiom only · Standard axioms · 0 sorry</text>
+<text x="546.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also defined: ProjectionValuedMeasure4 (4D spacetime PVM marginals).</text>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a221c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a221p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a221a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a221g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#8B97AC"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Bayes codelength sits below variational ELBO; outer MDL bounds are assumed</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Four-level codelength sandwich (codelength_four_level_sandwich)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Middle inequality proved; both outer rungs enter as hypotheses</text>
+<line x1="76.0" y1="515.0" x2="76.0" y2="128.0" stroke="#4B5870" stroke-width="1.2" marker-end="url(#a221g)"/>
+<text x="52.0" y="322.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 52 322)">Description length (bits)</text>
+<line x1="90.0" y1="172.0" x2="478.0" y2="172.0" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="90.0" cy="172.0" r="4.5" fill="#000000" stroke="#FBBF24" stroke-width="1.8"/>
+<text x="104.0" y="163.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">twoPartHypLength M lik h₀</text>
+<text x="478.0" y="163.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#FBBF24" text-anchor="end">ASSUMED</text>
+<text x="104.0" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">−log₂ α(h₀) − log₂ L(f₀)</text>
+<text x="104.0" y="202.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Assumed ≥ ELBO by hβ_opt (one fixed h₀)</text>
+<line x1="90.0" y1="274.0" x2="478.0" y2="274.0" stroke="#34D399" stroke-width="2.0"/>
+<circle cx="90.0" cy="274.0" r="4.5" fill="#34D399" stroke="#34D399" stroke-width="1.8"/>
+<text x="104.0" y="265.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">variationalELBO M β lik</text>
+<text x="478.0" y="265.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#34D399" text-anchor="end">PROVED</text>
+<text x="104.0" y="289.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">KL₂(β ‖ α) + E_β[−log₂ L]</text>
+<text x="104.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Proved ≥ Bayes; gap = KL₂(β ‖ post) ≥ 0</text>
+<line x1="90.0" y1="376.0" x2="478.0" y2="376.0" stroke="#38BDF8" stroke-width="2.0"/>
+<circle cx="90.0" cy="376.0" r="4.5" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="104.0" y="367.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">bayesCodeLength M lik</text>
+<text x="478.0" y="367.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#38BDF8" text-anchor="end">PROVED</text>
+<text x="104.0" y="391.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">−log₂ ∑' h, α(h)·L(f_h)</text>
+<text x="104.0" y="406.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Countable sub-prob mixture (Z > 0, HasSum post = 1)</text>
+<line x1="90.0" y1="478.0" x2="478.0" y2="478.0" stroke="#F87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="90.0" cy="478.0" r="4.5" fill="#000000" stroke="#F87171" stroke-width="1.8"/>
+<text x="104.0" y="469.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">prefixComplexity − c_dom</text>
+<text x="478.0" y="469.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#F87171" text-anchor="end">ASSUMED</text>
+<text x="104.0" y="493.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">PriorDominatedBy (free ℝ field)</text>
+<text x="104.0" y="508.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Assumed ≤ Bayes via dom_bound; no link to K</text>
+<line x1="90.0" y1="247.0" x2="90.0" y2="199.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="104.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#FBBF24">≤  (by hβ_opt + dirac equiv)</text>
+<line x1="90.0" y1="349.0" x2="90.0" y2="301.0" stroke="#34D399" stroke-width="1.4"/>
+<text x="104.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#34D399">≤  (proved: KL₂(β ‖ post) ≥ 0)</text>
+<line x1="90.0" y1="451.0" x2="90.0" y2="403.0" stroke="#F87171" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="104.0" y="430.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#F87171">≤  (by dom.dom_bound)</text>
+<line x1="36.0" y1="534.0" x2="480.0" y2="534.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Three-level infimum sandwich (if family contains all Diracs):</text>
+<text x="36.0" y="572.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#38BDF8">bayesCodeLength  ≤  ⨅ φ, ELBO(φ)  ≤  twoPartOptLength</text>
+<text x="36.0" y="592.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">Not verified: any link to Kolmogorov K; global two-part opt in 4-level theorem.</text>
+<line x1="506.0" y1="74.0" x2="506.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="530.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Self-delimiting prefix code &amp; Kraft sum (CIC₀ + Mathlib)</text>
+<text x="530.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">prefixEncode w = 0^|w| 1 w · length 2|w|+1 · prefix-free (0 axioms)</text>
+<rect x="532.0" y="118.0" width="30.0" height="24.0" fill="#8B97AC" fill-opacity="0.14" stroke="#8B97AC" stroke-width="1.2" rx="2.0"/>
+<text x="547.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="566.0" y="118.0" width="30.0" height="24.0" fill="#8B97AC" fill-opacity="0.14" stroke="#8B97AC" stroke-width="1.2" rx="2.0"/>
+<text x="581.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="600.0" y="118.0" width="30.0" height="24.0" fill="#8B97AC" fill-opacity="0.14" stroke="#8B97AC" stroke-width="1.2" rx="2.0"/>
+<text x="615.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="634.0" y="118.0" width="30.0" height="24.0" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" stroke-width="1.2" rx="2.0"/>
+<text x="649.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#FBBF24" text-anchor="middle">1</text>
+<rect x="668.0" y="118.0" width="30.0" height="24.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="683.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#38BDF8" text-anchor="middle">1</text>
+<rect x="702.0" y="118.0" width="30.0" height="24.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="717.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#38BDF8" text-anchor="middle">0</text>
+<rect x="736.0" y="118.0" width="30.0" height="24.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2" rx="2.0"/>
+<text x="751.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11" font-weight="500" fill="#38BDF8" text-anchor="middle">1</text>
+<text x="582.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">unary |w|=3</text>
+<text x="649.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">sep</text>
+<text x="717.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">payload w</text>
+<text x="782.0" y="134.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#C5CEDB">len = 2·3+1 = 7</text>
+<text x="530.0" y="184.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C5CEDB">Exact Kraft mass by bitLen block Bₖ = [2ᵏ−1, 2ᵏ⁺¹−1)</text>
+<rect x="532.0" y="198.0" width="384.0" height="32.0" fill="#0C1018" stroke="#1F2735" stroke-width="1.0"/>
+<rect x="532.0" y="198.0" width="192.0" height="32.0" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="628.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#EEF2F8" text-anchor="middle">B₀: ½¹</text>
+<rect x="724.0" y="198.0" width="96.0" height="32.0" fill="#2DD4BF" fill-opacity="0.25" stroke="#2DD4BF" stroke-width="1.2"/>
+<text x="772.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#EEF2F8" text-anchor="middle">B₁: ½²</text>
+<rect x="820.0" y="198.0" width="48.0" height="32.0" fill="#34D399" fill-opacity="0.25" stroke="#34D399" stroke-width="1.2"/>
+<text x="844.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#EEF2F8" text-anchor="middle">B₂: ½³</text>
+<rect x="868.0" y="198.0" width="24.0" height="32.0" fill="#818CF8" fill-opacity="0.25" stroke="#818CF8" stroke-width="1.2"/>
+<rect x="892.0" y="198.0" width="12.0" height="32.0" fill="#C084FC" fill-opacity="0.25" stroke="#C084FC" stroke-width="1.2"/>
+<line x1="916.0" y1="192.0" x2="916.0" y2="236.0" stroke="#34D399" stroke-width="1.5" stroke-dasharray="3 2"/>
+<text x="532.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">0</text>
+<text x="724.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1/2</text>
+<text x="820.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3/4</text>
+<text x="916.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="end">1 (Kraft cap)</text>
+<text x="530.0" y="268.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB">∑ e ∈ Bₖ, 2⁻⁽²ᵏ⁺¹⁾ = 2ᵏ · 2⁻²ᵏ⁻¹ = 2⁻⁽ᵏ⁺¹⁾  ⇒  ∑' e, 2⁻ᴸ⁽ᵉ⁾ ≤ 1</text>
+<line x1="530.0" y1="294.0" x2="924.0" y2="294.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="530.0" y="320.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Resource-bounded convergence C_twoPart_TR → C_twoPart_T</text>
+<text x="530.0" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic staircase · exact attainment on finite set S once Rₜ ≥ Rₜ₀, Rₛ ≥ Rₛ₀</text>
+<line x1="576.0" y1="540.0" x2="912.0" y2="540.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="540.0" x2="576.0" y2="540.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="543.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="576.0" y1="486.0" x2="912.0" y2="486.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="486.0" x2="576.0" y2="486.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="489.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">C*</text>
+<line x1="576.0" y1="430.0" x2="912.0" y2="430.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="430.0" x2="576.0" y2="430.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="433.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">C₁</text>
+<line x1="576.0" y1="360.0" x2="912.0" y2="360.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="572.0" y1="360.0" x2="576.0" y2="360.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="568.0" y="363.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">⊤</text>
+<line x1="576.0" y1="540.0" x2="576.0" y2="545.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="576.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="644.0" y1="540.0" x2="644.0" y2="545.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="644.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">R₁</text>
+<line x1="702.0" y1="540.0" x2="702.0" y2="545.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="702.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">R₂</text>
+<line x1="762.0" y1="540.0" x2="762.0" y2="545.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="762.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">R₀</text>
+<line x1="912.0" y1="540.0" x2="912.0" y2="545.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="912.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">∞</text>
+<line x1="576.0" y1="540.0" x2="912.0" y2="540.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="576.0" y1="540.0" x2="576.0" y2="360.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="744.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Joint compute &amp; length budget (Rₜ, Rₛ)</text>
+<text x="536.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 536 450)">C_twoPart (EReal)</text>
+<line x1="576.0" y1="486.0" x2="912.0" y2="486.0" stroke="#34D399" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="770.0" y="476.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">C_twoPart_T (at e_opt)</text>
+<polyline points="598.0,374.0 644.0,374.0 644.0,430.0 702.0,430.0 702.0,458.0 762.0,458.0 762.0,486.0 912.0,486.0" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+<line x1="762.0" y1="540.0" x2="762.0" y2="486.0" stroke="#34D399" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="762.0" cy="486.0" r="4.5" fill="#34D399"/>
+<text x="770.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">(Rₜ₀, Rₛ₀) exact lock-in</text>
+<text x="654.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">C_twoPart_TR antitone</text>
+<text x="744.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">C_twoPart_TR_eventually_eq · standard axioms</text>
+</svg>

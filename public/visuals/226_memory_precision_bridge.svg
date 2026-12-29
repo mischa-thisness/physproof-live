@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a226i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#818CF8"/></marker><marker id="a226r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="a226a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Bounded-memory Gaussian streaming forces T ≥ c·d·log(1/ε) samples for ≥ 2/3 success</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Sample lower bound frontier (M ≤ d², ε ≤ 1/10, d ≥ d₀ ≥ 16)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic scaling in existential c > 0 · T ≥ c · d · log(1/ε) for worst-case ≥ 2/3</text>
+<line x1="90.0" y1="524.0" x2="516.0" y2="524.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="524.0" x2="90.0" y2="524.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="527.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="90.0" y1="429.5" x2="516.0" y2="429.5" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="429.5" x2="90.0" y2="429.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="433.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">3c</text>
+<line x1="90.0" y1="335.0" x2="516.0" y2="335.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="335.0" x2="90.0" y2="335.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="338.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">6c</text>
+<line x1="90.0" y1="240.5" x2="516.0" y2="240.5" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="240.5" x2="90.0" y2="240.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">9c</text>
+<line x1="90.0" y1="146.0" x2="516.0" y2="146.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="86.0" y1="146.0" x2="90.0" y2="146.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="82.0" y="149.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">12c</text>
+<line x1="90.0" y1="524.0" x2="90.0" y2="146.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="90.0" y1="524.0" x2="90.0" y2="529.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="90.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">ln 10</text>
+<line x1="205.0" y1="524.0" x2="205.0" y2="146.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="205.0" y1="524.0" x2="205.0" y2="529.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="205.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="311.5" y1="524.0" x2="311.5" y2="146.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="311.5" y1="524.0" x2="311.5" y2="529.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="311.5" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">7.5</text>
+<line x1="418.0" y1="524.0" x2="418.0" y2="146.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="418.0" y1="524.0" x2="418.0" y2="529.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="418.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="516.0" y1="524.0" x2="516.0" y2="146.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="516.0" y1="524.0" x2="516.0" y2="529.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="516.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">12.3</text>
+<line x1="90.0" y1="524.0" x2="516.0" y2="524.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="90.0" y1="524.0" x2="90.0" y2="146.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="303.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Precision demand log(1/ε)   (domain ε ≤ 1/10)</text>
+<text x="48.0" y="335.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 48 335)">Samples per dimension T / d</text>
+<polygon points="90.0,524.0 516.0,524.0 516.0,206.3 90.0,464.6" fill="#F87171" fill-opacity="0.11"/>
+<line x1="90.0" y1="464.6" x2="516.0" y2="206.3" stroke="#818CF8" stroke-width="2.5"/>
+<text x="354.1" y="369.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Forbidden for ≥ 2/3 success</text>
+<text x="354.1" y="391.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">on every signal ∈ Sphere d</text>
+<text x="239.1" y="234.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">Feasible sample regime</text>
+<text x="239.1" y="265.7" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#818CF8" text-anchor="middle">T ≥ c · d · log(1/ε)</text>
+<line x1="90.0" y1="500.8" x2="516.0" y2="400.0" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="388.2" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Cube-prior bound non-trivial</text>
+<text x="388.2" y="494.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">only while D^(4(B+1))·ε &lt; 1</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Note: d₀ ≥ 16, D ≥ e, and c > 0 are existential (not numerically pinned).</text>
+<line x1="544.0" y1="74.0" x2="544.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Noiseless Gaussian streaming protocol</text>
+<text x="566.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Policy d M T · RowLaw d T · angleTest ε on Sphere d</text>
+<rect x="568.0" y="128.0" width="84.0" height="52.0" fill="#818CF8" fill-opacity="0.14" stroke="#818CF8" stroke-width="1.4" rx="3.0"/>
+<text x="610.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#818CF8" text-anchor="middle">signal θ</text>
+<text x="610.0" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">∈ Sphere d</text>
+<line x1="652.0" y1="154.0" x2="684.0" y2="154.0" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a226i)"/>
+<rect x="688.0" y="128.0" width="114.0" height="52.0" fill="#111724" stroke="#FBBF24" stroke-width="1.4" rx="3.0"/>
+<text x="745.0" y="148.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24" text-anchor="middle">M-bit state</text>
+<text x="745.0" y="165.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">M ≤ d² · T steps</text>
+<line x1="802.0" y1="154.0" x2="834.0" y2="154.0" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a226i)"/>
+<rect x="838.0" y="128.0" width="84.0" height="52.0" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-width="1.4" rx="3.0"/>
+<text x="880.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#34D399" text-anchor="middle">angleTest</text>
+<text x="880.0" y="166.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">error ≤ ε</text>
+<text x="566.0" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Block decomposition B = BlockCount(T, ⌊d/8⌋) ≈ 8T/d:</text>
+<rect x="568.0" y="216.0" width="52.0" height="22.0" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-width="1.0" rx="2.0"/>
+<text x="594.0" y="231.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">blk 1</text>
+<rect x="626.0" y="216.0" width="52.0" height="22.0" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-width="1.0" rx="2.0"/>
+<text x="652.0" y="231.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">blk 2</text>
+<rect x="684.0" y="216.0" width="52.0" height="22.0" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-width="1.0" rx="2.0"/>
+<text x="710.0" y="231.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">blk 3</text>
+<rect x="742.0" y="216.0" width="52.0" height="22.0" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-width="1.0" rx="2.0"/>
+<text x="768.0" y="231.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">blk 4</text>
+<rect x="800.0" y="216.0" width="52.0" height="22.0" fill="#818CF8" fill-opacity="0.06" stroke="#818CF8" stroke-width="1.0" rx="2.0"/>
+<text x="826.0" y="231.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">blk 5</text>
+<rect x="858.0" y="216.0" width="52.0" height="22.0" fill="#818CF8" fill-opacity="0.06" stroke="#818CF8" stroke-width="1.0" rx="2.0"/>
+<text x="884.0" y="231.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">···</text>
+<line x1="566.0" y1="260.0" x2="924.0" y2="260.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8">1. CubePrior &amp; worst-case sample bound</text>
+<text x="566.0" y="304.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">memory_precision_cube_sample_lower_bound</text>
+<text x="566.0" y="326.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24">Success(CubePrior) ≤ min(1, D^((d/2)(B+1)) · ε^(d/8))</text>
+<text x="566.0" y="346.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#818CF8">Worst-case Pr(angleTest ε) ≥ 2/3  ⇒  T ≥ c·d·log(1/ε)</text>
+<text x="566.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Hypotheses: M ≤ d², 0 &lt; ε ≤ 1/10, d ≥ d₀ ≥ 16,</text>
+<text x="566.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">ModelAdmissible K ρ, probability measure ρ.</text>
+<line x1="566.0" y1="404.0" x2="924.0" y2="404.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="430.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">2. Sibling UniformSphere stream bound</text>
+<text x="566.0" y="448.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">memory_precision_sphere_stream_bound</text>
+<text x="566.0" y="470.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="500" fill="#38BDF8">Success(UnifSphere) ≤ min(1, (2ε·exp(C(1+M/d²)B'))^((d−1)/2))</text>
+<text x="566.0" y="490.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">where B' = BlockCount(T, (d−1)/8), arbitrary M, d ≥ d₀ > 0.</text>
+<line x1="566.0" y1="518.0" x2="924.0" y2="518.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Scope caveat (clauses, standard axioms):</text>
+<text x="566.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Success ceilings saturate at min(1, ·) once T is large;</text>
+<text x="566.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">constants d₀, D, c, C are existential only.</text>
+</svg>

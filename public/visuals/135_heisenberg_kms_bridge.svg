@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Quantum Heisenberg ferromagnets in d ≥ 3 admit ordered KMS states with ⟨S_z⟩ ≥ ℓ/8</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr135c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr135p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">3D cubic spin lattice ℤᵈ (d ≥ 3, spin magnitude ℓ ≥ 1)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic: cube-averaged Gibbs limits under vanishing field h_n = 1/(n+1) → 0⁺</text>
+<line x1="104.3" y1="393.5" x2="186.6" y2="377.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="104.3" y1="393.5" x2="153.7" y2="421.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="104.3" y1="393.5" x2="104.3" y2="303.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="104.3" y1="303.0" x2="186.6" y2="286.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="104.3" y1="303.0" x2="153.7" y2="330.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="104.3" y1="303.0" x2="104.3" y2="212.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="104.3" y1="212.5" x2="186.6" y2="196.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="104.3" y1="212.5" x2="153.7" y2="240.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="153.7" y1="421.0" x2="236.0" y2="404.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="153.7" y1="421.0" x2="203.0" y2="448.4" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="153.7" y1="421.0" x2="153.7" y2="330.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="153.7" y1="330.5" x2="236.0" y2="314.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="153.7" y1="330.5" x2="203.0" y2="357.9" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="153.7" y1="330.5" x2="153.7" y2="240.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="153.7" y1="240.0" x2="236.0" y2="223.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="153.7" y1="240.0" x2="203.0" y2="267.4" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="203.0" y1="448.4" x2="285.4" y2="432.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="203.0" y1="448.4" x2="203.0" y2="357.9" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="203.0" y1="357.9" x2="285.4" y2="341.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="203.0" y1="357.9" x2="203.0" y2="267.4" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="203.0" y1="267.4" x2="285.4" y2="251.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="186.6" y1="377.0" x2="269.0" y2="360.6" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="186.6" y1="377.0" x2="236.0" y2="404.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="186.6" y1="377.0" x2="186.6" y2="286.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="186.6" y1="286.5" x2="269.0" y2="270.1" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="186.6" y1="286.5" x2="236.0" y2="314.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="186.6" y1="286.5" x2="186.6" y2="196.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="186.6" y1="196.0" x2="269.0" y2="179.6" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="186.6" y1="196.0" x2="236.0" y2="223.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="236.0" y1="404.5" x2="318.3" y2="388.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="236.0" y1="404.5" x2="285.4" y2="432.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="236.0" y1="404.5" x2="236.0" y2="314.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="236.0" y1="314.0" x2="318.3" y2="297.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="236.0" y1="314.0" x2="285.4" y2="341.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="236.0" y1="314.0" x2="236.0" y2="223.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="236.0" y1="223.5" x2="318.3" y2="207.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="236.0" y1="223.5" x2="285.4" y2="251.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="285.4" y1="432.0" x2="367.7" y2="415.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="285.4" y1="432.0" x2="285.4" y2="341.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="285.4" y1="341.5" x2="367.7" y2="325.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="285.4" y1="341.5" x2="285.4" y2="251.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="285.4" y1="251.0" x2="367.7" y2="234.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="269.0" y1="360.6" x2="318.3" y2="388.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="269.0" y1="360.6" x2="269.0" y2="270.1" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="269.0" y1="270.1" x2="318.3" y2="297.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="269.0" y1="270.1" x2="269.0" y2="179.6" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="269.0" y1="179.6" x2="318.3" y2="207.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="318.3" y1="388.0" x2="367.7" y2="415.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="318.3" y1="388.0" x2="318.3" y2="297.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="318.3" y1="297.5" x2="367.7" y2="325.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="318.3" y1="297.5" x2="318.3" y2="207.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="318.3" y1="207.0" x2="367.7" y2="234.5" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="367.7" y1="415.5" x2="367.7" y2="325.0" stroke="#1F2735" stroke-width="1.1"/>
+<line x1="367.7" y1="325.0" x2="367.7" y2="234.5" stroke="#1F2735" stroke-width="1.1"/>
+<circle cx="104.3" cy="393.5" r="2.5" fill="#38BDF8"/>
+<line x1="104.3" y1="393.5" x2="104.3" y2="362.7" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="104.3" cy="303.0" r="2.5" fill="#38BDF8"/>
+<line x1="104.3" y1="303.0" x2="115.4" y2="270.0" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="104.3" cy="212.5" r="2.5" fill="#38BDF8"/>
+<line x1="104.3" y1="212.5" x2="110.2" y2="180.5" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="153.7" cy="421.0" r="2.5" fill="#38BDF8"/>
+<line x1="153.7" y1="421.0" x2="147.6" y2="391.4" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="153.7" cy="330.5" r="2.5" fill="#38BDF8"/>
+<line x1="153.7" y1="330.5" x2="142.6" y2="301.9" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="153.7" cy="240.0" r="2.5" fill="#38BDF8"/>
+<line x1="153.7" y1="240.0" x2="153.9" y2="209.1" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="203.0" cy="448.4" r="2.5" fill="#38BDF8"/>
+<line x1="203.0" y1="448.4" x2="213.4" y2="415.6" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="203.0" cy="357.9" r="2.5" fill="#38BDF8"/>
+<line x1="203.0" y1="357.9" x2="210.7" y2="325.6" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="203.0" cy="267.4" r="2.5" fill="#38BDF8"/>
+<line x1="203.0" y1="267.4" x2="196.7" y2="237.9" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="186.6" cy="377.0" r="2.5" fill="#38BDF8"/>
+<line x1="186.6" y1="377.0" x2="196.6" y2="344.3" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="186.6" cy="286.5" r="2.5" fill="#38BDF8"/>
+<line x1="186.6" y1="286.5" x2="183.7" y2="256.4" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="186.6" cy="196.0" r="2.5" fill="#38BDF8"/>
+<line x1="186.6" y1="196.0" x2="175.1" y2="167.6" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="236.0" cy="404.5" r="2.5" fill="#38BDF8"/>
+<line x1="236.0" y1="404.5" x2="230.6" y2="374.8" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="236.0" cy="314.0" r="3.8" fill="#34D399"/>
+<line x1="236.0" y1="314.0" x2="244.4" y2="281.5" stroke="#34D399" stroke-width="2.2" marker-end="url(#arr135p)"/>
+<circle cx="236.0" cy="223.5" r="2.5" fill="#38BDF8"/>
+<line x1="236.0" y1="223.5" x2="245.9" y2="190.8" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="285.4" cy="432.0" r="2.5" fill="#38BDF8"/>
+<line x1="285.4" y1="432.0" x2="284.5" y2="401.4" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="285.4" cy="341.5" r="2.5" fill="#38BDF8"/>
+<line x1="285.4" y1="341.5" x2="274.0" y2="312.9" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="285.4" cy="251.0" r="2.5" fill="#38BDF8"/>
+<line x1="285.4" y1="251.0" x2="280.2" y2="221.2" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="269.0" cy="360.6" r="2.5" fill="#38BDF8"/>
+<line x1="269.0" y1="360.6" x2="258.9" y2="331.8" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="269.0" cy="270.1" r="2.5" fill="#38BDF8"/>
+<line x1="269.0" y1="270.1" x2="260.8" y2="240.9" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="269.0" cy="179.6" r="2.5" fill="#38BDF8"/>
+<line x1="269.0" y1="179.6" x2="274.7" y2="147.7" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="318.3" cy="388.0" r="2.5" fill="#38BDF8"/>
+<line x1="318.3" y1="388.0" x2="329.9" y2="355.0" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="318.3" cy="297.5" r="2.5" fill="#38BDF8"/>
+<line x1="318.3" y1="297.5" x2="320.9" y2="266.3" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="318.3" cy="207.0" r="2.5" fill="#38BDF8"/>
+<line x1="318.3" y1="207.0" x2="308.2" y2="178.3" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="367.7" cy="415.5" r="2.5" fill="#38BDF8"/>
+<line x1="367.7" y1="415.5" x2="358.2" y2="386.6" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="367.7" cy="325.0" r="2.5" fill="#38BDF8"/>
+<line x1="367.7" y1="325.0" x2="371.5" y2="293.5" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<circle cx="367.7" cy="234.5" r="2.5" fill="#38BDF8"/>
+<line x1="367.7" y1="234.5" x2="379.2" y2="201.4" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr135c)"/>
+<text x="258.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">origin S_z(0)</text>
+<line x1="36.0" y1="488.0" x2="446.0" y2="488.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Spatial dimension gate (d ≥ 3 required for spontaneous order)</text>
+<rect x="44.0" y="524.0" width="86.0" height="26.0" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="87.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">d = 1</text>
+<rect x="144.0" y="524.0" width="86.0" height="26.0" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="187.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">d = 2</text>
+<rect x="244.0" y="524.0" width="86.0" height="26.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.2"/>
+<text x="287.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">d = 3</text>
+<rect x="344.0" y="524.0" width="86.0" height="26.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.2"/>
+<text x="387.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">d ≥ 4</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">d = 1, 2 outside theorem (Mermin-Wagner); d ≥ 3, ℓ ≥ 1 proved</text>
+<text x="36.0" y="592.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">Standard axioms only · PP-0203 · spontaneous_magnetization</text>
+<line x1="472.0" y1="74.0" x2="472.0" y2="604.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Low-temperature KMS spontaneous magnetization bound</text>
+<text x="496.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Exact (Lean): ∃ β₀ > 0, ∀ β ≥ β₀, ∃ TI β-KMS state ω with Re ω(S_z) ≥ ℓ/8</text>
+<line x1="548.0" y1="366.0" x2="916.0" y2="366.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="336.2" x2="916.0" y2="336.2" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="247.0" x2="916.0" y2="247.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="128.0" x2="916.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="548.0" y1="366.0" x2="916.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="548.0" y1="128.0" x2="548.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="548.0" y1="366.0" x2="548.0" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="548.0" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="621.6" y1="366.0" x2="621.6" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="621.6" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">high T</text>
+<line x1="695.2" y1="366.0" x2="695.2" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="695.2" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">β₀</text>
+<line x1="805.6" y1="366.0" x2="805.6" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="805.6" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">low T</text>
+<line x1="916.0" y1="366.0" x2="916.0" y2="370.5" stroke="#4B5870" stroke-width="1.1"/>
+<text x="916.0" y="383.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">β → ∞</text>
+<line x1="543.5" y1="366.0" x2="548.0" y2="366.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="369.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="543.5" y1="336.2" x2="548.0" y2="336.2" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="339.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">ℓ/8</text>
+<line x1="543.5" y1="247.0" x2="548.0" y2="247.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="250.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">ℓ/2</text>
+<line x1="543.5" y1="128.0" x2="548.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="539.5" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">ℓ</text>
+<rect x="695.2" y="128.0" width="220.8" height="208.2" fill="#34D399" fill-opacity="0.11"/>
+<line x1="695.2" y1="128.0" x2="695.2" y2="366.0" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="695.2" y1="336.2" x2="916.0" y2="336.2" stroke="#34D399" stroke-width="2.2"/>
+<polyline points="548.0,366.0 652.3,366.0 652.3,366.0 656.4,366.0 660.5,333.5 664.6,308.0 668.8,290.5 672.9,276.6 677.0,264.9 681.1,254.8 685.2,245.9 689.4,238.0 693.5,230.8 697.6,224.4 701.7,218.5 705.8,213.1 710.0,208.1 714.1,203.6 718.2,199.4 722.3,195.4 726.4,191.8 730.6,188.5 734.7,185.3 738.8,182.4 742.9,179.7 747.0,177.1 751.2,174.8 755.3,172.6 759.4,170.5 763.5,168.5 767.6,166.7 771.8,165.0 775.9,163.4 780.0,161.9 784.1,160.5 788.3,159.1 792.4,157.9 796.5,156.7 800.6,155.6 804.7,154.6 808.9,153.6 813.0,152.7 817.1,151.8 821.2,151.0 825.3,150.2 829.5,149.5 833.6,148.8 837.7,148.2 841.8,147.6 845.9,147.0 850.1,146.5 854.2,146.0 858.3,145.5 862.4,145.1 866.5,144.6 870.7,144.2 874.8,143.9 878.9,143.5 883.0,143.2 887.2,142.8 891.3,142.5 895.4,142.3 899.5,142.0 903.6,141.8 907.8,141.5 911.9,141.3 916.0,141.1" fill="none" stroke="#38BDF8" stroke-width="1.9" stroke-dasharray="4 2"/>
+<text x="811.7" y="175.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Illustrative ⟨S_z⟩(β)</text>
+<text x="811.7" y="313.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Proved: Re ω(S_z(0)) ≥ ℓ/8</text>
+<text x="619.1" y="242.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#8B97AC" text-anchor="middle">β &lt; β₀</text>
+<text x="619.1" y="266.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">unconstrained</text>
+<text x="732.0" y="394.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Inverse temperature β = 1 / (k_B T)</text>
+<text x="502.0" y="247.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 502 247)">⟨S_z(0)⟩</text>
+<line x1="496.0" y1="416.0" x2="924.0" y2="416.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="440.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact conclusions of spontaneous_magnetization (d ≥ 3, ℓ ≥ 1)</text>
+<text x="496.0" y="466.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#38BDF8">DynamicsConverges d ℓ</text>
+<text x="496.0" y="481.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Infinite-volume quantum Heisenberg automorphism group exists</text>
+<text x="496.0" y="500.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399">TranslationInvariant ω  ∧  IsKMS β ω</text>
+<text x="496.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Subsequential limit of cube-averaged finite-volume Gibbs states</text>
+<text x="496.0" y="534.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#34D399">Im ω(S_z(0)) = 0  ∧  Re ω(S_z(0)) ≥ ℓ/8</text>
+<text x="496.0" y="549.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Self-adjoint spin expectation stays strictly positive at zero field</text>
+<line x1="496.0" y1="566.0" x2="924.0" y2="566.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Clauses scope: critical β_c, critical exponents, and KMS uniqueness not verified.</text>
+</svg>

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Pure-CIC₀ 6D planar quadrotor cert checks ball trap, 1 of 15,679 decrease boxes, and 3 mutants</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr163c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr163p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Planar 6D quadrotor ZOH model (x, z, θ, vₓ, v_z, ω) · h = 1/8</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">6→12 (ReLU)→2 Q4.11 MLP (|u₁|, |u₂| ≤ 4) · domainZ [−0.115, 0.115]⁶ · ballZ [−0.04, 0.04]⁶</text>
+<line x1="185.8" y1="198.1" x2="330.2" y2="165.9" stroke="#38BDF8" stroke-width="3.2"/>
+<rect x="242.0" y="173.0" width="32.0" height="18.0" fill="#111724" stroke="#38BDF8" stroke-width="1.6" rx="3.0"/>
+<line x1="168.2" y1="194.1" x2="203.3" y2="186.2" stroke="#34D399" stroke-width="2.2"/>
+<line x1="312.7" y1="161.8" x2="347.8" y2="153.9" stroke="#34D399" stroke-width="2.2"/>
+<line x1="185.8" y1="190.1" x2="177.9" y2="155.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr163p)"/>
+<line x1="330.2" y1="157.9" x2="320.2" y2="113.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr163p)"/>
+<line x1="163.0" y1="182.0" x2="334.0" y2="182.0" stroke="#8B97AC" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="348.2" y="139.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">u₁ (thrust), u₂ (torque)</text>
+<text x="356.2" y="181.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">pitch θ, rate ω</text>
+<text x="171.8" y="146.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">planar (x, z)</text>
+<text x="171.8" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">velocities (vₓ, v_z)</text>
+<text x="40.0" y="228.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">2D planar model only (NOT 3D roll/yaw/gusts)</text>
+<line x1="36.0" y1="246.0" x2="514.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="268.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact 54-shard leaf profile parsed from Quadrotor6DCert.lean (16,726 leaves)</text>
+<text x="36.0" y="284.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">15,679 decrease (cyan) · 1,046 outsideSublevel (amber) · 1 trap ball (shard 28, emerald) · depth 24</text>
+<line x1="76.0" y1="542.0" x2="506.0" y2="542.0" stroke="#4B5870" stroke-width="0.9"/>
+<text x="68.0" y="545.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="76.0" y1="468.9" x2="506.0" y2="468.9" stroke="#131924" stroke-width="0.9"/>
+<text x="68.0" y="472.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">150</text>
+<line x1="76.0" y1="395.8" x2="506.0" y2="395.8" stroke="#131924" stroke-width="0.9"/>
+<text x="68.0" y="399.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">300</text>
+<line x1="76.0" y1="322.6" x2="506.0" y2="322.6" stroke="#131924" stroke-width="0.9"/>
+<text x="68.0" y="326.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">450</text>
+<rect x="76.8" y="375.3" width="6.4" height="166.7" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="76.8" y="359.7" width="6.4" height="15.6" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="84.8" y="412.8" width="6.4" height="129.2" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="84.8" y="402.1" width="6.4" height="10.7" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="92.7" y="406.0" width="6.4" height="136.0" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="92.7" y="394.3" width="6.4" height="11.7" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="100.7" y="416.7" width="6.4" height="125.3" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="100.7" y="406.0" width="6.4" height="10.7" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="108.7" y="379.7" width="6.4" height="162.3" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="108.7" y="357.2" width="6.4" height="22.4" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="116.6" y="399.2" width="6.4" height="142.8" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="116.6" y="384.1" width="6.4" height="15.1" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="124.6" y="427.4" width="6.4" height="114.6" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="124.6" y="418.2" width="6.4" height="9.3" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="132.5" y="392.3" width="6.4" height="149.7" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="132.5" y="378.2" width="6.4" height="14.1" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="140.5" y="397.2" width="6.4" height="144.8" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="140.5" y="381.1" width="6.4" height="16.1" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="148.5" y="409.9" width="6.4" height="132.1" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="148.5" y="399.6" width="6.4" height="10.2" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="156.4" y="422.6" width="6.4" height="119.4" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="156.4" y="411.4" width="6.4" height="11.2" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="164.4" y="398.2" width="6.4" height="143.8" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="164.4" y="386.5" width="6.4" height="11.7" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="172.4" y="403.6" width="6.4" height="138.4" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="172.4" y="385.5" width="6.4" height="18.0" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="180.3" y="387.9" width="6.4" height="154.1" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="180.3" y="372.3" width="6.4" height="15.6" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="188.3" y="430.4" width="6.4" height="111.6" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="188.3" y="421.1" width="6.4" height="9.3" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="196.2" y="381.6" width="6.4" height="160.4" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="196.2" y="367.5" width="6.4" height="14.1" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="204.2" y="427.9" width="6.4" height="114.1" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="204.2" y="422.1" width="6.4" height="5.9" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="212.2" y="439.6" width="6.4" height="102.4" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="212.2" y="435.2" width="6.4" height="4.4" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="220.1" y="425.5" width="6.4" height="116.5" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="220.1" y="418.7" width="6.4" height="6.8" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="228.1" y="441.1" width="6.4" height="100.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="228.1" y="436.2" width="6.4" height="4.9" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="236.1" y="426.9" width="6.4" height="115.0" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="236.1" y="420.1" width="6.4" height="6.8" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="244.0" y="442.1" width="6.4" height="99.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="244.0" y="437.2" width="6.4" height="4.9" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="252.0" y="334.3" width="6.4" height="207.7" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="252.0" y="324.1" width="6.4" height="10.2" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="259.9" y="438.2" width="6.4" height="103.8" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="267.9" y="423.1" width="6.4" height="118.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="275.9" y="423.5" width="6.4" height="118.5" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="275.9" y="422.1" width="6.4" height="1.5" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="283.8" y="416.2" width="6.4" height="125.8" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="283.8" y="415.7" width="6.4" height="0.5" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="291.8" y="341.6" width="6.4" height="200.4" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="299.8" y="355.3" width="6.4" height="186.7" fill="#38BDF8" fill-opacity="0.9"/>
+<rect x="307.7" y="341.6" width="6.4" height="200.4" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="315.7" y="419.6" width="6.4" height="122.4" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="315.7" y="418.2" width="6.4" height="1.5" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="323.7" y="411.8" width="6.4" height="130.2" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="323.7" y="411.3" width="6.4" height="0.5" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="331.6" y="440.1" width="6.4" height="101.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="339.6" y="423.5" width="6.4" height="118.5" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="347.5" y="332.4" width="6.4" height="209.6" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="347.5" y="325.1" width="6.4" height="7.3" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="355.5" y="335.3" width="6.4" height="206.7" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="355.5" y="327.5" width="6.4" height="7.8" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="363.5" y="337.7" width="6.4" height="204.3" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="363.5" y="329.9" width="6.4" height="7.8" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="371.4" y="337.7" width="6.4" height="204.3" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="371.4" y="330.4" width="6.4" height="7.3" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="379.4" y="422.1" width="6.4" height="119.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="379.4" y="412.8" width="6.4" height="9.3" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="387.4" y="390.9" width="6.4" height="151.1" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="387.4" y="376.7" width="6.4" height="14.1" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="395.3" y="379.7" width="6.4" height="162.3" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="395.3" y="357.2" width="6.4" height="22.4" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="403.3" y="400.1" width="6.4" height="141.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="403.3" y="385.0" width="6.4" height="15.1" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="411.2" y="407.5" width="6.4" height="134.5" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="411.2" y="395.8" width="6.4" height="11.7" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="419.2" y="419.1" width="6.4" height="122.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="419.2" y="408.4" width="6.4" height="10.7" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="427.2" y="385.0" width="6.4" height="157.0" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="427.2" y="369.4" width="6.4" height="15.6" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="435.1" y="415.2" width="6.4" height="126.7" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="435.1" y="404.5" width="6.4" height="10.7" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="443.1" y="429.9" width="6.4" height="112.1" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="443.1" y="420.6" width="6.4" height="9.3" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="451.1" y="383.6" width="6.4" height="158.4" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="451.1" y="369.4" width="6.4" height="14.1" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="459.0" y="405.5" width="6.4" height="136.5" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="459.0" y="387.5" width="6.4" height="18.0" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="467.0" y="391.4" width="6.4" height="150.6" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="467.0" y="375.8" width="6.4" height="15.6" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="474.9" y="424.0" width="6.4" height="118.0" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="474.9" y="412.8" width="6.4" height="11.2" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="482.9" y="403.1" width="6.4" height="138.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="482.9" y="391.4" width="6.4" height="11.7" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="490.9" y="400.1" width="6.4" height="141.9" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="490.9" y="384.1" width="6.4" height="16.1" fill="#FBBF24" fill-opacity="0.72"/>
+<rect x="498.8" y="411.4" width="6.4" height="130.7" fill="#38BDF8" fill-opacity="0.58"/>
+<rect x="498.8" y="401.1" width="6.4" height="10.2" fill="#FBBF24" fill-opacity="0.72"/>
+<circle cx="302.9" cy="349.3" r="4.2" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<text x="302.9" y="340.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">1 ball (Sub28)</text>
+<line x1="80.0" y1="542.0" x2="80.0" y2="547.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="80.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">S0</text>
+<line x1="159.6" y1="542.0" x2="159.6" y2="547.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="159.6" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">S10</text>
+<line x1="239.2" y1="542.0" x2="239.2" y2="547.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="239.2" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">S20</text>
+<line x1="318.9" y1="542.0" x2="318.9" y2="547.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="318.9" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">S30</text>
+<line x1="398.5" y1="542.0" x2="398.5" y2="547.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="398.5" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">S40</text>
+<line x1="502.0" y1="542.0" x2="502.0" y2="547.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="502.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">S53</text>
+<line x1="76.0" y1="308.0" x2="76.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="76.0" y1="542.0" x2="506.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="291.0" y="577.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6D CertTree6 shards (quadrotorSub0 .. quadrotorSub53)</text>
+<text x="38.0" y="425.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 38 425.0)">Leaves / shard</text>
+<text x="36.0" y="602.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC">sublevelC = 12,373/2²⁰ (0.0118) · cTrap = 11,325/2²⁰ (0.0108) · ρ = 31/32 · η = 8/2²⁰</text>
+<line x1="530.0" y1="74.0" x2="530.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="554.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Headline scope audit (PP-0291, special_case)</text>
+<text x="554.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">quadrotor6d_crown_certificate · Pure CIC₀ (0 axioms, 0 Quot)</text>
+<text x="554.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Decrease boxes kernel-replayed in headline: 1 of 15,679</text>
+<rect x="554.0" y="138.0" width="368.0" height="22.0" fill="#111724" stroke="#4B5870" stroke-width="1.0"/>
+<rect x="554.0" y="138.0" width="5.0" height="22.0" fill="#34D399" fill-opacity="0.95"/>
+<text x="566.0" y="153.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">1 tightest decrease box (+ 1 out + 1 in + ball trap)</text>
+<text x="918.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end">15,678 remaining decrease boxes NOT in headline</text>
+<line x1="554.0" y1="194.0" x2="554.0" y2="336.0" stroke="#34D399" stroke-width="3.0"/>
+<text x="566.0" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Verified IN quadrotor6d_crown_certificate:</text>
+<text x="566.0" y="226.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• ρ = 31/32, exact 6×6 P·T and Pz = TᵀPT, checkSpecValid6 = true</text>
+<text x="566.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• Ball trap: checkBallTrap6WithPtPz = true (ballZ ±0.04)</text>
+<text x="566.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• Tightest decrease leaf + 1 outside leaf + 1 inside leaf</text>
+<text x="566.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• Exact stats across 54 shards: ⟨16726, 15679, 1046, 1, 24⟩</text>
+<text x="566.0" y="298.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• (Tiling checkTreeGeometry6 is in separate theorem</text>
+<text x="566.0" y="316.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">   quadrotor_tree_geometry_ok; 4 extra rep leaves also separate)</text>
+<line x1="554.0" y1="354.0" x2="924.0" y2="354.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="554.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">3 altered controllers rejected on tightest 6D leaf</text>
+<rect x="554.0" y="387.0" width="370.0" height="22.0" fill="#F87171" fill-opacity="0.08" stroke="#F87171" stroke-width="0.8"/>
+<text x="564.0" y="401.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">+1 LSB thrust bias</text>
+<text x="730.0" y="401.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">b20 = +512</text>
+<text x="914.0" y="401.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">false ✓</text>
+<rect x="554.0" y="415.0" width="370.0" height="22.0" fill="#F87171" fill-opacity="0.08" stroke="#F87171" stroke-width="0.8"/>
+<text x="564.0" y="429.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">−1 LSB output weight</text>
+<text x="730.0" y="429.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">wOut1[5] = −512</text>
+<text x="914.0" y="429.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">false ✓</text>
+<rect x="554.0" y="443.0" width="370.0" height="22.0" fill="#F87171" fill-opacity="0.08" stroke="#F87171" stroke-width="0.8"/>
+<text x="564.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">Passive controller</text>
+<text x="730.0" y="457.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">zeroMLP6Out2 (u = 0)</text>
+<text x="914.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">false ✓</text>
+<line x1="554.0" y1="488.0" x2="924.0" y2="488.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="554.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">NOT verified by PP-0291 (special_case):</text>
+<text x="554.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8">• The other 15,678 decrease boxes; tiling is a separate thm.</text>
+<text x="554.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• Checker soundness for continuous real states ℝ⁶.</text>
+<text x="554.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• 3D attitude (roll/yaw), aerodynamic gusts, inter-sample ODE.</text>
+<text x="554.0" y="594.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">Decl: quadrotor6d_crown_certificate</text>
+</svg>

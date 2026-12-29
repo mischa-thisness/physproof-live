@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Euclidean EPRL weak simplicity holds on one face iff 2j± = (1 ± γ)j while strong fails</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a183v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a183p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Admissible (p, q) = (2j⁺, 2j⁻) qubit-block lattice</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Rays of constant Barbero-Immirzi γ = (p − q)/(p + q) ∈ [−1, 1] · |γ| > 1 uncovered</text>
+<rect x="88.0" y="134.0" width="356.0" height="342.0" fill="#C084FC" fill-opacity="0.05"/>
+<line x1="88.0" y1="134.0" x2="88.0" y2="476.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="88.0" y1="476.0" x2="444.0" y2="476.0" stroke="#131924" stroke-width="1.0"/>
+<text x="88.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<text x="78.0" y="479.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="147.3" y1="134.0" x2="147.3" y2="476.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="88.0" y1="419.0" x2="444.0" y2="419.0" stroke="#131924" stroke-width="1.0"/>
+<text x="147.3" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<text x="78.0" y="422.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="206.7" y1="134.0" x2="206.7" y2="476.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="88.0" y1="362.0" x2="444.0" y2="362.0" stroke="#131924" stroke-width="1.0"/>
+<text x="206.7" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<text x="78.0" y="365.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="266.0" y1="134.0" x2="266.0" y2="476.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="88.0" y1="305.0" x2="444.0" y2="305.0" stroke="#131924" stroke-width="1.0"/>
+<text x="266.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<text x="78.0" y="308.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">3</text>
+<line x1="325.3" y1="134.0" x2="325.3" y2="476.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="88.0" y1="248.0" x2="444.0" y2="248.0" stroke="#131924" stroke-width="1.0"/>
+<text x="325.3" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<text x="78.0" y="251.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">4</text>
+<line x1="384.7" y1="134.0" x2="384.7" y2="476.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="88.0" y1="191.0" x2="444.0" y2="191.0" stroke="#131924" stroke-width="1.0"/>
+<text x="384.7" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<text x="78.0" y="194.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">5</text>
+<line x1="444.0" y1="134.0" x2="444.0" y2="476.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="88.0" y1="134.0" x2="444.0" y2="134.0" stroke="#131924" stroke-width="1.0"/>
+<text x="444.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<text x="78.0" y="137.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">6</text>
+<line x1="88.0" y1="134.0" x2="88.0" y2="476.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="88.0" y1="476.0" x2="444.0" y2="476.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="266.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Left-block qubits p = 2j⁺ = (1 + γ) j</text>
+<text x="46.0" y="305.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 46 305.0)">Right-block qubits q = 2j⁻ = (1 − γ) j</text>
+<line x1="88.0" y1="476.0" x2="444.0" y2="134.0" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="88.0" y1="476.0" x2="444.0" y2="362.0" stroke="#34D399" stroke-width="2.2"/>
+<line x1="88.0" y1="476.0" x2="206.7" y2="134.0" stroke="#C084FC" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="88.0" y1="476.0" x2="444.0" y2="476.0" stroke="#8B97AC" stroke-width="1.2"/>
+<line x1="88.0" y1="476.0" x2="88.0" y2="134.0" stroke="#8B97AC" stroke-width="1.2"/>
+<text x="393.6" y="142.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ = 0 (Barrett-Crane)</text>
+<text x="438.1" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ = +½ (p = 3q)</text>
+<text x="212.6" y="156.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ = −½</text>
+<text x="168.1" y="466.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">γ = +1</text>
+<text x="96.9" y="145.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">γ = −1</text>
+<circle cx="88.0" cy="419.0" r="2.4" fill="#4B5870"/>
+<circle cx="88.0" cy="362.0" r="2.4" fill="#4B5870"/>
+<circle cx="88.0" cy="305.0" r="2.4" fill="#4B5870"/>
+<circle cx="88.0" cy="248.0" r="2.4" fill="#4B5870"/>
+<circle cx="88.0" cy="191.0" r="2.4" fill="#4B5870"/>
+<circle cx="88.0" cy="134.0" r="2.4" fill="#4B5870"/>
+<circle cx="147.3" cy="476.0" r="2.4" fill="#4B5870"/>
+<circle cx="147.3" cy="419.0" r="2.4" fill="#38BDF8"/>
+<circle cx="147.3" cy="362.0" r="2.4" fill="#4B5870"/>
+<circle cx="147.3" cy="305.0" r="2.4" fill="#4B5870"/>
+<circle cx="147.3" cy="248.0" r="2.4" fill="#4B5870"/>
+<circle cx="147.3" cy="191.0" r="2.4" fill="#4B5870"/>
+<circle cx="147.3" cy="134.0" r="2.4" fill="#4B5870"/>
+<circle cx="206.7" cy="476.0" r="2.4" fill="#4B5870"/>
+<circle cx="206.7" cy="419.0" r="2.4" fill="#4B5870"/>
+<circle cx="206.7" cy="362.0" r="2.4" fill="#38BDF8"/>
+<circle cx="206.7" cy="305.0" r="2.4" fill="#4B5870"/>
+<circle cx="206.7" cy="248.0" r="2.4" fill="#4B5870"/>
+<circle cx="206.7" cy="191.0" r="2.4" fill="#4B5870"/>
+<circle cx="206.7" cy="134.0" r="2.4" fill="#4B5870"/>
+<circle cx="266.0" cy="476.0" r="2.4" fill="#4B5870"/>
+<circle cx="266.0" cy="419.0" r="6.0" fill="#34D399"/>
+<circle cx="266.0" cy="362.0" r="2.4" fill="#4B5870"/>
+<circle cx="266.0" cy="305.0" r="2.4" fill="#38BDF8"/>
+<circle cx="266.0" cy="248.0" r="2.4" fill="#4B5870"/>
+<circle cx="266.0" cy="191.0" r="2.4" fill="#4B5870"/>
+<circle cx="266.0" cy="134.0" r="2.4" fill="#4B5870"/>
+<circle cx="325.3" cy="476.0" r="2.4" fill="#4B5870"/>
+<circle cx="325.3" cy="419.0" r="2.4" fill="#4B5870"/>
+<circle cx="325.3" cy="362.0" r="2.4" fill="#4B5870"/>
+<circle cx="325.3" cy="305.0" r="2.4" fill="#4B5870"/>
+<circle cx="325.3" cy="248.0" r="2.4" fill="#38BDF8"/>
+<circle cx="325.3" cy="191.0" r="2.4" fill="#4B5870"/>
+<circle cx="325.3" cy="134.0" r="2.4" fill="#4B5870"/>
+<circle cx="384.7" cy="476.0" r="2.4" fill="#4B5870"/>
+<circle cx="384.7" cy="419.0" r="2.4" fill="#4B5870"/>
+<circle cx="384.7" cy="362.0" r="2.4" fill="#4B5870"/>
+<circle cx="384.7" cy="305.0" r="2.4" fill="#4B5870"/>
+<circle cx="384.7" cy="248.0" r="2.4" fill="#4B5870"/>
+<circle cx="384.7" cy="191.0" r="2.4" fill="#38BDF8"/>
+<circle cx="384.7" cy="134.0" r="2.4" fill="#4B5870"/>
+<circle cx="444.0" cy="476.0" r="2.4" fill="#4B5870"/>
+<circle cx="444.0" cy="419.0" r="2.4" fill="#4B5870"/>
+<circle cx="444.0" cy="362.0" r="3.6" fill="#34D399"/>
+<circle cx="444.0" cy="305.0" r="2.4" fill="#4B5870"/>
+<circle cx="444.0" cy="248.0" r="2.4" fill="#4B5870"/>
+<circle cx="444.0" cy="191.0" r="2.4" fill="#4B5870"/>
+<circle cx="444.0" cy="134.0" r="2.4" fill="#38BDF8"/>
+<circle cx="266.0" cy="419.0" r="10.5" fill="none" stroke="#34D399" stroke-width="1.5"/>
+<line x1="274.0" y1="426.0" x2="304.6" y2="437.2" stroke="#34D399" stroke-width="1.1"/>
+<text x="356.2" y="444.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Witness (3, 1): j⁺=3/2, j⁻=½, j=2</text>
+<text x="356.2" y="460.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">half_barbero_immirzi_example</text>
+<text x="36.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">Outside p, q ≥ 0: |γ| > 1 is NOT covered by top-spin symmetrization.</text>
+<text x="36.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Symmetrizer P = symmetriser(p+q) projects onto total spin j = (p+q)/2</text>
+<text x="36.0" y="598.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#8B97AC">(symmetric_iff_casimir: L²ψ = j(j+1)ψ  ⇔  Pψ = ψ).</text>
+<line x1="472.0" y1="74.0" x2="472.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">One-face SO(4) qubit realization (p + q sites)</text>
+<text x="496.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">L = J⁺ + J⁻ (rotation) · K = J⁺ − J⁻ (boost) · [J⁺, J⁻] = 0</text>
+<line x1="516.0" y1="128.0" x2="656.0" y2="128.0" stroke="#C084FC" stroke-width="1.5"/>
+<text x="586.0" y="122.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle">leftBlock (p = 3 → J⁺)</text>
+<line x1="696.0" y1="128.0" x2="744.0" y2="128.0" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="720.0" y="122.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">right (q = 1 → J⁻)</text>
+<circle cx="536.0" cy="152.0" r="12.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="536.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">q₀</text>
+<circle cx="586.0" cy="152.0" r="12.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="586.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">q₁</text>
+<circle cx="636.0" cy="152.0" r="12.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="636.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">q₂</text>
+<circle cx="720.0" cy="152.0" r="12.0" fill="#111724" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="720.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">q₃</text>
+<text x="832.0" y="146.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#34D399" text-anchor="middle">P = (1/n!) Σ_π permOp π</text>
+<text x="838.0" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">P² = P, Pᴴ = P, [P, L] = 0</text>
+<line x1="496.0" y1="186.0" x2="924.0" y2="186.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="212.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399">Weak simplicity HOLDS iff 2j± = (1 ± γ)j (PP-0371)</text>
+<text x="496.0" y="234.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#34D399">P · Kₐ · P  =  γ · (P · Lₐ · P)      (∀ a ∈ {x, y, z})</text>
+<text x="496.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Between any top-spin states φ, ψ (L² = j(j+1)):</text>
+<text x="496.0" y="274.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="500" fill="#EEF2F8">⟨φ, Kₐ ψ⟩ = γ ⟨φ, Lₐ ψ⟩   (weak_simplicity_highest_spin)</text>
+<text x="496.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Key identity (boost_compress):  (p+q)(P Kₐ P) = (p−q)(P Lₐ P)</text>
+<line x1="496.0" y1="318.0" x2="924.0" y2="318.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#F87171">Strong simplicity FAILS for all p > 0, q > 0 (refuted!)</text>
+<text x="496.0" y="366.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#F87171">K_z · P  ≠  c · (L_z · P)      (∀ c ∈ ℂ, strong_simplicity_fails)</text>
+<text x="496.0" y="386.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#F87171">K_z  ≠  c · L_z                (∀ c ∈ ℂ, boost_ne_smul_rotation)</text>
+<text x="496.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Proof obstruction: comparing oneFlipped k (left) vs oneFlipped l</text>
+<text x="496.0" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">(right) shifts K_z by +2 while L_z stays invariant, forcing 2 = 0.</text>
+<text x="496.0" y="444.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Hence EPRL must compress K on BOTH sides by P (weak imposition).</text>
+<line x1="496.0" y1="470.0" x2="924.0" y2="470.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="496.0" y="494.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24">Scope boundary (grade: clauses · standard axioms)</text>
+<text x="496.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Verified: single-face Euclidean SO(4) kinematics for |γ| ≤ 1.</text>
+<text x="496.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: 4-valent intertwiners, EPRL vertex amplitude,</text>
+<text x="496.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">the γ > 1 sector, or the Lorentzian SL(2,ℂ) spinfoam model.</text>
+<text x="496.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">All 13 theorems kernel-pure (0 sorry, 0 custom axioms).</text>
+</svg>

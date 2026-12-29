@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a206i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#818CF8"/></marker><marker id="a206p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Contracted Bianchi identity div Ric = ½ grad R holds in any dimension and signature</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">From-scratch coordinate curvature pipeline</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Any finite type ι · any signature · det(g) ≠ 0</text>
+<line x1="36.0" y1="120.0" x2="376.0" y2="120.0" stroke="#EEF2F8" stroke-width="1.6"/>
+<text x="44.0" y="137.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">IsMetricOn g U</text>
+<text x="44.0" y="153.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">C^∞, gᵀ = g, det g ≠ 0 on open U</text>
+<line x1="206.0" y1="162.0" x2="206.0" y2="194.0" stroke="#EEF2F8" stroke-width="1.5" marker-end="url(#a206i)"/>
+<line x1="36.0" y1="198.0" x2="376.0" y2="198.0" stroke="#818CF8" stroke-width="1.1"/>
+<text x="44.0" y="215.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8">christoffel Γᵃ_{bc}</text>
+<text x="44.0" y="231.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">½ Σ gᵃᵈ (∂_b g_{cd} + ∂_c g_{bd} − ∂_d g_{bc})</text>
+<line x1="206.0" y1="240.0" x2="206.0" y2="272.0" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a206i)"/>
+<line x1="36.0" y1="276.0" x2="376.0" y2="276.0" stroke="#818CF8" stroke-width="1.1"/>
+<text x="44.0" y="293.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8">curv Rᵃ_{bcd} &amp; raisedCurv S^{ab}_{cd}</text>
+<text x="44.0" y="309.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">S_{cd}ᵀ = −S_{cd}  ·  S_{dc} = −S_{cd}  (double skew)</text>
+<line x1="206.0" y1="318.0" x2="206.0" y2="350.0" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a206i)"/>
+<line x1="36.0" y1="354.0" x2="376.0" y2="354.0" stroke="#818CF8" stroke-width="1.1"/>
+<text x="44.0" y="371.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#818CF8">second_bianchi  (cyclic e, c, d)</text>
+<text x="44.0" y="387.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">∇_e R^{ab}_{cd} + ∇_c R^{ab}_{de} + ∇_d R^{ab}_{ec} = 0</text>
+<line x1="206.0" y1="396.0" x2="206.0" y2="428.0" stroke="#818CF8" stroke-width="1.5" marker-end="url(#a206p)"/>
+<line x1="36.0" y1="432.0" x2="376.0" y2="432.0" stroke="#34D399" stroke-width="1.1"/>
+<text x="44.0" y="449.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Double contraction  a = c, b = d</text>
+<text x="44.0" y="465.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">9 summed terms t₁..t₉ = 0</text>
+<line x1="206.0" y1="474.0" x2="206.0" y2="506.0" stroke="#34D399" stroke-width="1.5" marker-end="url(#a206p)"/>
+<line x1="36.0" y1="510.0" x2="376.0" y2="510.0" stroke="#34D399" stroke-width="1.6"/>
+<text x="44.0" y="527.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">contracted_bianchi (PP-0402)</text>
+<text x="44.0" y="543.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#C5CEDB">divergence g (ricciMatrix g) e x = ½ · ∂_e R(x)</text>
+<text x="36.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also proved: IsMetricOn.first_bianchi · ricci_symm · trace_curv = 0</text>
+<text x="36.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">divergence_smul_metric: div(f·g) = ∂f  (key step for Λ·g conservation)</text>
+<line x1="404.0" y1="74.0" x2="404.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="428.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact 9-term cancellation in contracted_bianchi (t₁ + ⋯ + t₉ = 0)</text>
+<text x="428.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">S_{cd}^{ab} := raisedCurv g c d x a b · D_u := ∂_u S · contracted over (c, d)</text>
+<text x="559.0" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB" text-anchor="middle">Partial ∂S</text>
+<text x="705.0" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB" text-anchor="middle">Left Γ · S</text>
+<text x="851.0" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C5CEDB" text-anchor="middle">Right S · Γ</text>
+<text x="476.0" y="194.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Cycle (e,c,d)</text>
+<text x="476.0" y="282.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Cycle (c,d,e)</text>
+<text x="476.0" y="370.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">Cycle (d,e,c)</text>
+<rect x="490.0" y="150.0" width="138.0" height="80.0" fill="#FBBF24" fill-opacity="0.11" stroke="#FBBF24" stroke-width="1.3" rx="3.0"/>
+<text x="498.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">t₁</text>
+<text x="559.0" y="192.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">+∂_e R</text>
+<text x="559.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">scalar grad</text>
+<rect x="636.0" y="150.0" width="138.0" height="80.0" fill="#818CF8" fill-opacity="0.11" stroke="#818CF8" stroke-width="1.3" rx="3.0"/>
+<text x="644.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8">t₂</text>
+<text x="705.0" y="192.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">+Γᶠ_{de} Rᵈ_f</text>
+<text x="705.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">matches t₃</text>
+<rect x="782.0" y="150.0" width="138.0" height="80.0" fill="#818CF8" fill-opacity="0.11" stroke="#818CF8" stroke-width="1.3" rx="3.0"/>
+<text x="790.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8">t₃</text>
+<text x="851.0" y="192.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">+Γᶠ_{de} Rᵈ_f</text>
+<text x="851.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#818CF8" text-anchor="middle">matches t₂</text>
+<rect x="490.0" y="238.0" width="138.0" height="80.0" fill="#34D399" fill-opacity="0.11" stroke="#34D399" stroke-width="1.3" rx="3.0"/>
+<text x="498.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">t₄</text>
+<text x="559.0" y="280.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">−∂_d Rᵈ_e</text>
+<text x="559.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">matches t₇</text>
+<rect x="636.0" y="238.0" width="138.0" height="80.0" fill="#38BDF8" fill-opacity="0.11" stroke="#38BDF8" stroke-width="1.3" rx="3.0"/>
+<text x="644.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">t₅</text>
+<text x="705.0" y="280.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">−Γᵈ_{df} Rᶠ_e</text>
+<text x="705.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">matches t₉</text>
+<rect x="782.0" y="238.0" width="138.0" height="80.0" fill="#F87171" fill-opacity="0.06" stroke="#F87171" stroke-width="1.0" stroke-dasharray="3 2" rx="3.0"/>
+<text x="790.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">t₆</text>
+<text x="851.0" y="280.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#F87171" text-anchor="middle">= 0</text>
+<text x="851.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">skew × symm</text>
+<rect x="490.0" y="326.0" width="138.0" height="80.0" fill="#34D399" fill-opacity="0.11" stroke="#34D399" stroke-width="1.3" rx="3.0"/>
+<text x="498.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">t₇</text>
+<text x="559.0" y="368.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">−∂_d Rᵈ_e</text>
+<text x="559.0" y="390.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle">matches t₄</text>
+<rect x="636.0" y="326.0" width="138.0" height="80.0" fill="#F87171" fill-opacity="0.06" stroke="#F87171" stroke-width="1.0" stroke-dasharray="3 2" rx="3.0"/>
+<text x="644.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">t₈</text>
+<text x="705.0" y="368.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#F87171" text-anchor="middle">= 0</text>
+<text x="705.0" y="390.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">skew × symm</text>
+<rect x="782.0" y="326.0" width="138.0" height="80.0" fill="#38BDF8" fill-opacity="0.11" stroke="#38BDF8" stroke-width="1.3" rx="3.0"/>
+<text x="790.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">t₉</text>
+<text x="851.0" y="368.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="500" fill="#EEF2F8" text-anchor="middle">−Γᵈ_{df} Rᶠ_e</text>
+<text x="851.0" y="390.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle">matches t₅</text>
+<line x1="428.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="428.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Collecting the three doubled pairs and dropping t₆ = t₈ = 0:</text>
+<text x="428.0" y="480.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#34D399">∂_e R − 2·(∑ ∂_d Rᵈ_e + ∑ Γᵈ_{df} Rᶠ_e − ∑ Γᶠ_{de} Rᵈ_f) = 0</text>
+<text x="428.0" y="504.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#EEF2F8">⇔   divergence g (ricciMatrix g) e x = (1/2) · pd e (scalarCurvature g) x</text>
+<line x1="428.0" y1="526.0" x2="924.0" y2="526.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="428.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Why t₆ = t₈ = 0  (sum_antisymm_symm):</text>
+<text x="428.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">S_{de}^{cf} is antisymmetric in (c, f) while Γᵈ_{cf} = Γᵈ_{fc} is symmetric.</text>
+<text x="428.0" y="588.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">Scope: whole (PP-0402) · Standard axioms only · 0 sorry · exact in coordinates.</text>
+</svg>

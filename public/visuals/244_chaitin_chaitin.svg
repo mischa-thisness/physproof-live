@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a244v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a244c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a244a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a244r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Quantifier-free PRA theory T proves no Kolmogorov lower bound K(r) > L*</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Internalized proof transformer GComb (chaitin_internal_deriv)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Maps any T-proof w of K(r) > L* into a T-proof GComb(w) of 0 = 1</text>
+<rect x="94.0" y="122.0" width="368.0" height="50.0" fill="#F87171" fill-opacity="0.1" stroke="#F87171" stroke-width="1.4" stroke-dasharray="5 3" rx="4.0"/>
+<text x="278.0" y="143.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#F87171" text-anchor="middle">Suppose proof w: thComb w = ⌜K(r) > L*⌝</text>
+<text x="278.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">kolmGtFormula L* r : ¬(ckUniv(L*, r, x₁) = 0)</text>
+<line x1="278.0" y1="172.0" x2="278.0" y2="200.0" stroke="#C084FC" stroke-width="1.6" marker-end="url(#a244v)"/>
+<rect x="86.0" y="204.0" width="384.0" height="58.0" fill="#C084FC" fill-opacity="0.12" stroke="#C084FC" stroke-width="1.5" rx="4.0"/>
+<text x="278.0" y="224.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle">Program g* (code p* &lt; 3^(L*+1), progLen p* ≤ L*)</text>
+<text x="278.0" y="243.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">firstNonZeroComb g* finds least w₀ proving K(r₀) > L*, outputs s(r₀)</text>
+<line x1="180.0" y1="262.0" x2="146.0" y2="306.0" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#a244c)"/>
+<line x1="376.0" y1="262.0" x2="410.0" y2="306.0" stroke="#FBBF24" stroke-width="1.6" marker-end="url(#a244a)"/>
+<rect x="40.0" y="310.0" width="220.0" height="114.0" fill="#38BDF8" fill-opacity="0.09" stroke="#38BDF8" stroke-width="1.4" rx="4.0"/>
+<text x="150.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">Positive leg · dPos</text>
+<text x="150.0" y="349.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">evalU(p*, fuel) = s(r₀)</text>
+<text x="150.0" y="367.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8" text-anchor="middle">p* &lt; N* ⇒ ckUniv = 0</text>
+<text x="150.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">dSigma1Complete yields:</text>
+<text x="150.0" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8" text-anchor="middle">T ⊢ ckUniv(L*,r₀,fuel) = 0</text>
+<rect x="290.0" y="310.0" width="226.0" height="114.0" fill="#FBBF24" fill-opacity="0.09" stroke="#FBBF24" stroke-width="1.4" rx="4.0"/>
+<text x="403.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">Negative leg · dNeg</text>
+<text x="403.0" y="349.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">w₀ proves K(r₀) > L*</text>
+<text x="403.0" y="367.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="middle">mkSubstComb (x₁ := fuel)</text>
+<text x="403.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">dSubstFormKolmGt yields:</text>
+<text x="403.0" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#FBBF24" text-anchor="middle">T ⊢ ¬(ckUniv(L*,r₀,fuel) = 0)</text>
+<line x1="150.0" y1="424.0" x2="240.0" y2="464.0" stroke="#F87171" stroke-width="1.6" marker-end="url(#a244r)"/>
+<line x1="403.0" y1="424.0" x2="316.0" y2="464.0" stroke="#F87171" stroke-width="1.6" marker-end="url(#a244r)"/>
+<rect x="94.0" y="468.0" width="368.0" height="56.0" fill="#2A1215" stroke="#F87171" stroke-width="1.8" rx="4.0"/>
+<text x="278.0" y="490.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171" text-anchor="middle">mkExFalsoComb(dPos, dNeg) ⇒ thComb (GComb w) = ⌜0 = 1⌝</text>
+<text x="278.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8" text-anchor="middle">Contradicts T_consistent ⇒ ∀ r, ¬ Thm (kolmGtFormula L* r)</text>
+<text x="36.0" y="558.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC">Main theorem: chaitin_unprovable (r : Nat) : ¬ Thm (kolmGtFormula LStar r)</text>
+<text x="36.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Also internalized: chaitin_refute_of_con lifts Con_T to an object-level refutation.</text>
+<line x1="544.0" y1="74.0" x2="544.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Self-size budget: why progLen(p*) ≤ L*</text>
+<text x="566.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">linear_le_two_pow: ∀ K ≥ 12, 41·K + 40 ≤ 2ᴷ (exact plot)</text>
+<line x1="620.0" y1="364.0" x2="912.0" y2="364.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="616.0" y1="364.0" x2="620.0" y2="364.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="612.0" y="367.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10¹·⁵</text>
+<line x1="620.0" y1="285.3" x2="912.0" y2="285.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="616.0" y1="285.3" x2="620.0" y2="285.3" stroke="#4B5870" stroke-width="1.1"/>
+<text x="612.0" y="288.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10²·⁵</text>
+<line x1="620.0" y1="206.7" x2="912.0" y2="206.7" stroke="#131924" stroke-width="1.0"/>
+<line x1="616.0" y1="206.7" x2="620.0" y2="206.7" stroke="#4B5870" stroke-width="1.1"/>
+<text x="612.0" y="210.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10³·⁵</text>
+<line x1="620.0" y1="128.0" x2="912.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="616.0" y1="128.0" x2="620.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="612.0" y="131.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁴·⁵</text>
+<line x1="620.0" y1="364.0" x2="620.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="620.0" y1="364.0" x2="620.0" y2="369.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="620.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="703.4" y1="364.0" x2="703.4" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="703.4" y1="364.0" x2="703.4" y2="369.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="703.4" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="786.9" y1="364.0" x2="786.9" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="786.9" y1="364.0" x2="786.9" y2="369.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="786.9" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="870.3" y1="364.0" x2="870.3" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="870.3" y1="364.0" x2="870.3" y2="369.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="870.3" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">12</text>
+<line x1="912.0" y1="364.0" x2="912.0" y2="128.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="912.0" y1="364.0" x2="912.0" y2="369.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="912.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">14</text>
+<line x1="620.0" y1="364.0" x2="912.0" y2="364.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="620.0" y1="364.0" x2="620.0" y2="128.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="766.0" y="398.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Exponent K = 2·B + 12  (L* = 2ᴷ)</text>
+<text x="572.0" y="246.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 572 246)">AST / program length (log₁₀)</text>
+<polyline points="620.0,356.0 624.2,349.6 628.3,344.2 632.5,339.6 636.7,335.5 640.9,331.9 645.0,328.6 649.2,325.6 653.4,322.8 657.5,320.3 661.7,317.9 665.9,315.7 670.1,313.6 674.2,311.6 678.4,309.7 682.6,308.0 686.7,306.3 690.9,304.7 695.1,303.2 699.3,301.7 703.4,300.3 707.6,299.0 711.8,297.7 715.9,296.4 720.1,295.2 724.3,294.1 728.5,292.9 732.6,291.8 736.8,290.8 741.0,289.8 745.1,288.8 749.3,287.8 753.5,286.9 757.7,285.9 761.8,285.1 766.0,284.2 770.2,283.3 774.3,282.5 778.5,281.7 782.7,280.9 786.9,280.2 791.0,279.4 795.2,278.7 799.4,277.9 803.5,277.2 807.7,276.5 811.9,275.9 816.1,275.2 820.2,274.5 824.4,273.9 828.6,273.3 832.7,272.7 836.9,272.1 841.1,271.5 845.3,270.9 849.4,270.3 853.6,269.7 857.8,269.2 861.9,268.6 866.1,268.1 870.3,267.6 874.5,267.0 878.6,266.5 882.8,266.0 887.0,265.5 891.1,265.0 895.3,264.5 899.5,264.1 903.7,263.6 907.8,263.1 912.0,262.7" fill="none" stroke="#FBBF24" stroke-width="2.0"/>
+<polyline points="724.3,363.6 728.5,358.9 732.6,354.1 736.8,349.4 741.0,344.7 745.1,339.9 749.3,335.2 753.5,330.4 757.7,325.7 761.8,321.0 766.0,316.2 770.2,311.5 774.3,306.8 778.5,302.0 782.7,297.3 786.9,292.6 791.0,287.8 795.2,283.1 799.4,278.3 803.5,273.6 807.7,268.9 811.9,264.1 816.1,259.4 820.2,254.7 824.4,249.9 828.6,245.2 832.7,240.5 836.9,235.7 841.1,231.0 845.3,226.2 849.4,221.5 853.6,216.8 857.8,212.0 861.9,207.3 866.1,202.6 870.3,197.8 874.5,193.1 878.6,188.4 882.8,183.6 887.0,178.9 891.1,174.1 895.3,169.4 899.5,164.7 903.7,159.9 907.8,155.2 912.0,150.5" fill="none" stroke="#C084FC" stroke-width="2.4"/>
+<line x1="870.3" y1="364.0" x2="870.3" y2="197.8" stroke="#34D399" stroke-width="1.3" stroke-dasharray="3 2"/>
+<circle cx="870.3" cy="267.6" r="4.2" fill="#FBBF24"/>
+<circle cx="870.3" cy="197.8" r="4.5" fill="#C084FC"/>
+<text x="855.7" y="181.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">2¹² = 4096</text>
+<line x1="870.3" y1="272.6" x2="870.3" y2="297.9" stroke="#FBBF24" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="909.9" y="310.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">41·12+40 = 532</text>
+<text x="632.5" y="155.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">L* = 2ᴷ outruns</text>
+<text x="632.5" y="175.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">O(log₂ L*) binary const</text>
+<line x1="566.0" y1="422.0" x2="924.0" y2="422.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="448.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Theory scope &amp; attribution (PP-0340)</text>
+<text x="566.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Source: Coquand (arXiv:2606.12462), after Chaitin (1974).</text>
+<text x="566.0" y="490.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• Key trick: constBinComb L* encodes L* in O(log₂ L*) AST</text>
+<text x="566.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  nodes, guaranteeing progLen p* ≤ L* &amp; p* &lt; N* = 3^(L*+1).</text>
+<text x="566.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Scope note (whole, standard axioms):</text>
+<text x="566.0" y="552.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">T is quantifier-free primitive recursive arithmetic (PRA),</text>
+<text x="566.0" y="568.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">weaker than Peano Arithmetic (PA). Nothing is proved</text>
+<text x="566.0" y="584.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">here for PA or stronger formal systems.</text>
+</svg>

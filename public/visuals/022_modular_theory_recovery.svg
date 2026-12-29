@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Narrow-band modular averages recover uniformly bounded algebra elements on a 4× wider band</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a22a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a22v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact 1× → 2× → 4× spectral-band expansion</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Three-stage bounded recovery around spectral center s (δ_n → 0, 2δ_n ≤ 1)</text>
+<line x1="54.0" y1="344.0" x2="500.0" y2="344.0" stroke="#4B5870" stroke-width="1.3"/>
+<line x1="93.0" y1="128.0" x2="93.0" y2="350.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="93.0" y="365.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">s−4δ</text>
+<line x1="185.0" y1="128.0" x2="185.0" y2="350.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="185.0" y="365.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle">s−2δ</text>
+<line x1="231.0" y1="128.0" x2="231.0" y2="350.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="231.0" y="365.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">s−δ</text>
+<line x1="277.0" y1="128.0" x2="277.0" y2="350.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="277.0" y="365.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">s</text>
+<line x1="323.0" y1="128.0" x2="323.0" y2="350.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="323.0" y="365.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">s+δ</text>
+<line x1="369.0" y1="128.0" x2="369.0" y2="350.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="369.0" y="365.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle">s+2δ</text>
+<line x1="461.0" y1="128.0" x2="461.0" y2="350.0" stroke="#131924" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="461.0" y="365.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle">s+4δ</text>
+<rect x="231.0" y="150.0" width="92.0" height="34.0" fill="#C5CEDB" fill-opacity="0.18" stroke="#EEF2F8" stroke-width="1.6"/>
+<text x="277.0" y="171.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#EEF2F8" text-anchor="middle">1× : [s−δ, s+δ]</text>
+<text x="221.0" y="163.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#EEF2F8" text-anchor="end">1. Input hₙ ∈ H</text>
+<text x="221.0" y="178.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">‖hₙ‖ = 1 (unit)</text>
+<text x="333.0" y="171.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="start">δₙ → 0⁺</text>
+<rect x="185.0" y="212.0" width="184.0" height="42.0" fill="#C084FC" fill-opacity="0.15" stroke="#C084FC" stroke-width="1.6"/>
+<text x="277.0" y="230.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#C084FC" text-anchor="middle">2. Representative y ∈ M  (2× band)</text>
+<text x="277.0" y="245.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">‖y ξ‖ ≤ 2 · fixedMean(T-orbit) > γ</text>
+<rect x="93.0" y="280.0" width="368.0" height="44.0" fill="#FBBF24" fill-opacity="0.15" stroke="#FBBF24" stroke-width="2.0"/>
+<text x="277.0" y="298.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#FBBF24" text-anchor="middle">3. Recovered vⱼ = bandFilter(polarCutoff(phaseSum, K)) ∈ M</text>
+<text x="277.0" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">‖vⱼ‖ ≤ filterL1·K  ·  ‖T(vⱼ ξ)‖ ≥ √γ/2 = η > 0  ·  4× band</text>
+<line x1="277.0" y1="186.0" x2="277.0" y2="209.0" stroke="#C084FC" stroke-width="1.6" marker-end="url(#a22v)"/>
+<line x1="277.0" y1="256.0" x2="277.0" y2="277.0" stroke="#FBBF24" stroke-width="1.6" marker-end="url(#a22a)"/>
+<line x1="36.0" y1="392.0" x2="504.0" y2="392.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Required hypotheses (bounded_recovery, PP-0304):</text>
+<text x="36.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="400" fill="#C5CEDB">• StandardModularData S with ScalarCentralizer (M^σ = ℂ·1)</text>
+<text x="36.0" y="452.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="400" fill="#C5CEDB">• Free ultrafilter ω ≤ atTop defining modular time average fixedMean ω</text>
+<text x="36.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="400" fill="#C5CEDB">• Unit vectors ‖hₙ‖ = 1 on shrinking bands [s−δₙ, s+δₙ], δₙ → 0⁺</text>
+<text x="36.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="400" fill="#C5CEDB">• Positive response: limsupₙ fixedMean ω (t ↦ ‖T(Uₜ hₙ)‖²) > 0</text>
+<line x1="36.0" y1="514.0" x2="504.0" y2="514.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#FBBF24">Exact parameter choices in proof:</text>
+<text x="36.0" y="552.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#EEF2F8">γ = (limsup aₙ) / 8   ·   η = √γ / 2   ·   C = filterL1 · K</text>
+<text x="36.0" y="574.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: vⱼ ξ is NOT proved close to h_{nⱼ}; band is 4× wider</text>
+<text x="36.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">and η is merely positive. Modular data S are taken as an input.</text>
+<line x1="528.0" y1="74.0" x2="528.0" y2="616.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="550.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact 4th-moment envelope &amp; polar cutoff K</text>
+<text x="550.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#8B97AC">Exact Lean formula Q(s) = 26 + 16 · e^(s+1)  (log₁₀ scale)</text>
+<line x1="602.0" y1="134.0" x2="602.0" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="602.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-3</text>
+<line x1="646.3" y1="134.0" x2="646.3" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="646.3" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-2</text>
+<line x1="690.6" y1="134.0" x2="690.6" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="690.6" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">-1</text>
+<line x1="734.9" y1="134.0" x2="734.9" y2="358.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="734.9" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="779.1" y1="134.0" x2="779.1" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="779.1" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="823.4" y1="134.0" x2="823.4" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="823.4" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="867.7" y1="134.0" x2="867.7" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="867.7" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="912.0" y1="134.0" x2="912.0" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<text x="912.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="602.0" y1="337.9" x2="912.0" y2="337.9" stroke="#131924" stroke-width="1.0"/>
+<text x="595.0" y="341.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">26</text>
+<line x1="602.0" y1="283.3" x2="912.0" y2="283.3" stroke="#131924" stroke-width="1.0"/>
+<text x="595.0" y="286.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10²</text>
+<line x1="602.0" y1="227.3" x2="912.0" y2="227.3" stroke="#131924" stroke-width="1.0"/>
+<text x="595.0" y="230.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">400</text>
+<line x1="602.0" y1="190.0" x2="912.0" y2="190.0" stroke="#131924" stroke-width="1.0"/>
+<text x="595.0" y="193.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">10³</text>
+<line x1="602.0" y1="152.7" x2="912.0" y2="152.7" stroke="#131924" stroke-width="1.0"/>
+<text x="595.0" y="156.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">2500</text>
+<line x1="602.0" y1="358.0" x2="912.0" y2="358.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="602.0" y1="134.0" x2="602.0" y2="358.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="757.0" y="388.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Spectral band center  s ∈ ℝ</text>
+<line x1="602.0" y1="337.9" x2="912.0" y2="337.9" stroke="#C084FC" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polyline points="602.0,334.7 605.1,334.5 608.3,334.2 611.4,334.0 614.5,333.7 617.7,333.4 620.8,333.1 623.9,332.7 627.1,332.4 630.2,332.0 633.3,331.6 636.4,331.2 639.6,330.7 642.7,330.2 645.8,329.7 649.0,329.2 652.1,328.6 655.2,328.0 658.4,327.4 661.5,326.7 664.6,326.0 667.8,325.2 670.9,324.5 674.0,323.6 677.2,322.7 680.3,321.8 683.4,320.9 686.5,319.9 689.7,318.8 692.8,317.7 695.9,316.6 699.1,315.4 702.2,314.1 705.3,312.8 708.5,311.5 711.6,310.1 714.7,308.6 717.9,307.1 721.0,305.6 724.1,304.0 727.3,302.3 730.4,300.6 733.5,298.9 736.6,297.1 739.8,295.2 742.9,293.3 746.0,291.4 749.2,289.4 752.3,287.4 755.4,285.3 758.6,283.2 761.7,281.1 764.8,278.9 768.0,276.7 771.1,274.4 774.2,272.1 777.4,269.8 780.5,267.5 783.6,265.1 786.7,262.7 789.9,260.3 793.0,257.8 796.1,255.3 799.3,252.8 802.4,250.3 805.5,247.8 808.7,245.2 811.8,242.6 814.9,240.0 818.1,237.4 821.2,234.7 824.3,232.1 827.5,229.4 830.6,226.8 833.7,224.1 836.8,221.4 840.0,218.7 843.1,215.9 846.2,213.2 849.4,210.5 852.5,207.7 855.6,205.0 858.8,202.2 861.9,199.4 865.0,196.7 868.2,193.9 871.3,191.1 874.4,188.3 877.6,185.5 880.7,182.7 883.8,179.9 886.9,177.1 890.1,174.3 893.2,171.5 896.3,168.6 899.5,165.8 902.6,163.0 905.7,160.2 908.9,157.3 912.0,154.5" fill="none" stroke="#FBBF24" stroke-width="2.5"/>
+<circle cx="690.6" cy="318.5" r="4.4" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<text x="682.6" y="308.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">s=−1: 42.0</text>
+<circle cx="734.9" cy="298.1" r="4.4" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<text x="744.9" y="312.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">s=0: 69.5</text>
+<circle cx="823.4" cy="232.9" r="4.4" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<text x="813.4" y="222.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">s=2: 347.4</text>
+<text x="908.5" y="330.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">floor 26 (s → −∞)</text>
+<line x1="550.0" y1="404.0" x2="924.0" y2="404.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="550.0" y="426.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Cutoff &amp; fourth-moment error budget</text>
+<text x="550.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#C084FC">KMS adjoint bound</text>
+<text x="550.0" y="465.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">‖y* ξ‖² ≤ e^(s+1) ‖y ξ‖² ≤ 4 e^(s+1)</text>
+<text x="550.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#FBBF24">4th-moment bound</text>
+<text x="550.0" y="503.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">phaseMean ω((z*z)²) ≤ (4+1)² + 16 e^(s+1) + 1 = Q(s)</text>
+<text x="550.0" y="526.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#FBBF24">Polar cutoff K</text>
+<text x="550.0" y="541.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">K = 4 ‖T‖² Q(s) / γ + 1  ⇒  ‖T‖² K⁻² Q(s) ≤ γ/4</text>
+<text x="550.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#34D399">Survival floor</text>
+<text x="550.0" y="579.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">phaseMean ‖T(v_e ξ)‖² ≥ γ/4  ⇒  ∃ e, ‖T(v_e ξ)‖ ≥ √γ/2</text>
+</svg>

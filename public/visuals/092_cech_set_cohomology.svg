@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Down-set nerve Čech witnesses exhibit H0 gluing and nontrivial H1 and H2 classes</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr92p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr92c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr92r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<line x1="324.0" y1="74.0" x2="324.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="632.0" y1="74.0" x2="632.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#34D399">H⁰: Down-set gluing (clauses)</text>
+<text x="36.0" y="98.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">gluingProperty_holds · PP-0114</text>
+<line x1="102.0" y1="164.0" x2="164.0" y2="232.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr92p)"/>
+<line x1="242.0" y1="164.0" x2="180.0" y2="232.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#arr92p)"/>
+<circle cx="102.0" cy="154.0" r="14.0" fill="#0C1018" stroke="#34D399" stroke-width="1.5"/>
+<text x="102.0" y="158.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#34D399" text-anchor="middle">x₁</text>
+<text x="102.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">↓x₁</text>
+<circle cx="242.0" cy="154.0" r="14.0" fill="#0C1018" stroke="#34D399" stroke-width="1.5"/>
+<text x="242.0" y="158.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#34D399" text-anchor="middle">x₂</text>
+<text x="242.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">↓x₂</text>
+<circle cx="172.0" cy="242.0" r="14.0" fill="#0C1018" stroke="#34D399" stroke-width="1.5"/>
+<text x="172.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#34D399" text-anchor="middle">w</text>
+<text x="172.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">↓x₁ ∩ ↓x₂</text>
+<text x="172.0" y="294.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">Compatible: fam x₁ w = fam x₂ w</text>
+<text x="172.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">⇒ ∃ global c : V → A (unique on cover)</text>
+<line x1="36.0" y1="332.0" x2="312.0" y2="332.0" stroke="#1F2735" stroke-width="0.9"/>
+<text x="36.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">PairWitness.phantomFamily (obstruction)</text>
+<line x1="102.0" y1="414.0" x2="164.0" y2="476.0" stroke="#F87171" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#arr92r)"/>
+<line x1="242.0" y1="414.0" x2="180.0" y2="476.0" stroke="#F87171" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#arr92r)"/>
+<circle cx="102.0" cy="404.0" r="13.0" fill="#0C1018" stroke="#F87171" stroke-width="1.4"/>
+<text x="102.0" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#F87171" text-anchor="middle">x₁</text>
+<circle cx="242.0" cy="404.0" r="13.0" fill="#0C1018" stroke="#F87171" stroke-width="1.4"/>
+<text x="242.0" y="408.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#F87171" text-anchor="middle">x₂</text>
+<circle cx="172.0" cy="486.0" r="13.0" fill="#0C1018" stroke="#F87171" stroke-width="1.4"/>
+<text x="172.0" y="490.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#F87171" text-anchor="middle">w</text>
+<text x="102.0" y="385.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#34D399" text-anchor="middle">genuine</text>
+<text x="242.0" y="385.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171" text-anchor="middle">specified</text>
+<text x="172.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle">genuine ≠ specified at overlap w</text>
+<text x="172.0" y="530.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C5CEDB" text-anchor="middle">⇒ ¬ ∃ c, GluesTo edges2 tops2</text>
+<text x="36.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: general Grothendieck-site</text>
+<text x="36.0" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">sheafification or arbitrary topological covers.</text>
+<text x="36.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry</text>
+<text x="338.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#38BDF8">H¹: Hollow triangle in S₅ (special)</text>
+<text x="338.0" y="98.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">h1Nontrivial_triangle · PP-0115</text>
+<line x1="478.0" y1="146.0" x2="382.0" y2="304.0" stroke="#F87171" stroke-width="2.4"/>
+<line x1="382.0" y1="304.0" x2="574.0" y2="304.0" stroke="#38BDF8" stroke-width="1.8"/>
+<line x1="574.0" y1="304.0" x2="478.0" y2="146.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="478.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#8B97AC" text-anchor="middle">NO triple overlap</text>
+<text x="478.0" y="265.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#8B97AC" text-anchor="middle">no_common_abc</text>
+<circle cx="430.0" cy="225.0" r="9.5" fill="#000000" stroke="#F87171" stroke-width="1.4"/>
+<text x="430.0" y="228.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171" text-anchor="middle">p</text>
+<text x="414.0" y="219.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gW(a,b) = σ</text>
+<circle cx="478.0" cy="304.0" r="9.5" fill="#000000" stroke="#38BDF8" stroke-width="1.4"/>
+<text x="478.0" y="307.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" text-anchor="middle">q</text>
+<text x="478.0" y="328.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gW(b,c) = 1</text>
+<circle cx="526.0" cy="225.0" r="9.5" fill="#000000" stroke="#38BDF8" stroke-width="1.4"/>
+<text x="526.0" y="228.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" text-anchor="middle">r</text>
+<text x="542.0" y="219.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#38BDF8" text-anchor="start" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gW(a,c) = 1</text>
+<circle cx="478.0" cy="146.0" r="13.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="478.0" y="150.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#38BDF8" text-anchor="middle">a</text>
+<circle cx="382.0" cy="304.0" r="13.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="382.0" y="308.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#38BDF8" text-anchor="middle">b</text>
+<circle cx="574.0" cy="304.0" r="13.0" fill="#0C1018" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="574.0" y="308.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#38BDF8" text-anchor="middle">c</text>
+<line x1="338.0" y1="354.0" x2="620.0" y2="354.0" stroke="#1F2735" stroke-width="0.9"/>
+<text x="338.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Cocycle &amp; non-coboundary proof:</text>
+<text x="338.0" y="396.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171">σ = swap(genuine, specified) ∈ S₅ (σ² = 1)</text>
+<text x="338.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">• IsOneCocycle: triple overlap empty</text>
+<text x="338.0" y="432.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  on {a,b,c}; repeated pairs use σ² = 1.</text>
+<text x="338.0" y="454.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">• Not coboundary g(i,j) = h(i)h(j)⁻¹:</text>
+<text x="338.0" y="470.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">  g(b,c)=1 ⇒ h(b)=h(c)</text>
+<text x="338.0" y="486.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#38BDF8">  g(a,c)=1 ⇒ h(a)=h(c)</text>
+<text x="338.0" y="502.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#F87171">  ⇒ σ = g(a,b) = h(a)h(b)⁻¹ = 1  (✗)</text>
+<text x="338.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Special case: concrete S¹ nerve witness.</text>
+<text x="338.0" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">General CW/principal-bundle H¹ not proved.</text>
+<text x="646.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#C084FC">H²: Hollow tetrahedron (special)</text>
+<text x="646.0" y="98.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">h2Nontrivial_tetrahedron · PP-0116</text>
+<polygon points="786.0,128.0 686.3,273.2 852.2,259.0" fill="#F87171" fill-opacity="0.2" stroke="#F87171" stroke-width="1.7"/>
+<line x1="786.0" y1="128.0" x2="816.4" y2="296.5" stroke="#C084FC" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+<line x1="686.3" y1="273.2" x2="816.4" y2="296.5" stroke="#C084FC" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+<line x1="852.2" y1="259.0" x2="816.4" y2="296.5" stroke="#C084FC" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+<line x1="786.0" y1="128.0" x2="686.3" y2="273.2" stroke="#C084FC" stroke-width="1.8"/>
+<line x1="686.3" y1="273.2" x2="852.2" y2="259.0" stroke="#C084FC" stroke-width="1.8"/>
+<line x1="852.2" y1="259.0" x2="786.0" y2="128.0" stroke="#C084FC" stroke-width="1.8"/>
+<circle cx="786.0" cy="128.0" r="11.0" fill="#0C1018" stroke="#C084FC" stroke-width="1.5"/>
+<text x="786.0" y="131.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C084FC" text-anchor="middle">a</text>
+<circle cx="686.3" cy="273.2" r="11.0" fill="#0C1018" stroke="#C084FC" stroke-width="1.5"/>
+<text x="686.3" y="276.7" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C084FC" text-anchor="middle">b</text>
+<circle cx="852.2" cy="259.0" r="11.0" fill="#0C1018" stroke="#C084FC" stroke-width="1.5"/>
+<text x="852.2" y="262.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C084FC" text-anchor="middle">c</text>
+<circle cx="816.4" cy="296.5" r="11.0" fill="#0C1018" stroke="#C084FC" stroke-width="1.5"/>
+<text x="816.4" y="300.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="500" fill="#C084FC" text-anchor="middle">d</text>
+<text x="772.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">face p (a,b,c)</text>
+<text x="772.0" y="246.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">wT = σ</text>
+<text x="786.0" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Faces q(abd), r(acd), s(bcd): wT = 1 · no_common_abcd</text>
+<line x1="646.0" y1="354.0" x2="924.0" y2="354.0" stroke="#1F2735" stroke-width="0.9"/>
+<text x="646.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">2-coboundary contradiction:</text>
+<text x="646.0" y="395.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C084FC">w(abd)=w(acd)=w(bcd)=1 ⇒</text>
+<text x="646.0" y="411.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#C084FC">g(ab)g(bc)g(cd) = g(ac)g(cd)</text>
+<text x="646.0" y="427.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#F87171">⇒ g(ab)g(bc) = g(ac) ⇒ σ = 1 (✗)</text>
+<line x1="646.0" y1="454.0" x2="924.0" y2="454.0" stroke="#F87171" stroke-width="1.6"/>
+<text x="646.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">Critical scope caveat (ad hoc H²)</text>
+<text x="646.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">H2Nontrivial over a non-abelian group</text>
+<text x="646.0" y="508.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">is NOT true non-abelian H²: it can</text>
+<text x="646.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">hold on contractible covers too.</text>
+<text x="646.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#FBBF24">Only the abelian ℤ/2 = {1, σ}-valued</text>
+<text x="646.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#FBBF24">witness wT is genuinely topological.</text>
+<text x="646.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">PP-0114/115/116 · standard axioms</text>
+</svg>

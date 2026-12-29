@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="tfV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="tfP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="tfA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Toy model: 6-variable Q4.11 CROWN certificate checks 17,847-box tiling and 3 tampers</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">6-variable coupled toy dynamics &amp; 6 → 12 → 3 Q4.11 MLP</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">toffoliStepAff · Pure CIC₀ (0 axioms) · contraction ρ = 1015808 / 2²⁰ = 31/32</text>
+<rect x="60.0" y="134.0" width="88.0" height="36.0" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-width="1.4"/>
+<text x="104.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">(x₁, y₁)</text>
+<rect x="60.0" y="196.0" width="88.0" height="36.0" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-width="1.4"/>
+<text x="104.0" y="218.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">(x₂, y₂)</text>
+<rect x="60.0" y="258.0" width="88.0" height="36.0" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-width="1.4"/>
+<text x="104.0" y="280.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="500" fill="#EEF2F8" text-anchor="middle">(x₃, y₃)</text>
+<line x1="104.0" y1="170.0" x2="104.0" y2="196.0" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="112.0" y="187.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">j₁₂</text>
+<line x1="104.0" y1="232.0" x2="104.0" y2="258.0" stroke="#FBBF24" stroke-width="1.4"/>
+<text x="112.0" y="249.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">j₂₃</text>
+<path d="M 60 152 Q 36 214 60 276" fill="none" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 2"/>
+<text x="42.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">j₁₃</text>
+<circle cx="244.0" cy="136.0" r="4.2" fill="#C084FC" fill-opacity="0.75"/>
+<line x1="150.0" y1="152.0" x2="238.0" y2="136.0" stroke="#1F2735" stroke-width="0.8"/>
+<circle cx="244.0" cy="150.5" r="4.2" fill="#C084FC" fill-opacity="0.75"/>
+<circle cx="244.0" cy="165.0" r="4.2" fill="#C084FC" fill-opacity="0.75"/>
+<line x1="150.0" y1="152.0" x2="238.0" y2="165.0" stroke="#1F2735" stroke-width="0.8"/>
+<circle cx="244.0" cy="179.5" r="4.2" fill="#C084FC" fill-opacity="0.75"/>
+<circle cx="244.0" cy="194.0" r="4.2" fill="#C084FC" fill-opacity="0.75"/>
+<line x1="150.0" y1="214.0" x2="238.0" y2="194.0" stroke="#1F2735" stroke-width="0.8"/>
+<circle cx="244.0" cy="208.5" r="4.2" fill="#C084FC" fill-opacity="0.75"/>
+<circle cx="244.0" cy="223.0" r="4.2" fill="#38BDF8" fill-opacity="0.75"/>
+<line x1="150.0" y1="214.0" x2="238.0" y2="223.0" stroke="#1F2735" stroke-width="0.8"/>
+<circle cx="244.0" cy="237.5" r="4.2" fill="#38BDF8" fill-opacity="0.75"/>
+<circle cx="244.0" cy="252.0" r="4.2" fill="#38BDF8" fill-opacity="0.75"/>
+<line x1="150.0" y1="276.0" x2="238.0" y2="252.0" stroke="#1F2735" stroke-width="0.8"/>
+<circle cx="244.0" cy="266.5" r="4.2" fill="#38BDF8" fill-opacity="0.75"/>
+<circle cx="244.0" cy="281.0" r="4.2" fill="#38BDF8" fill-opacity="0.75"/>
+<line x1="150.0" y1="276.0" x2="238.0" y2="281.0" stroke="#1F2735" stroke-width="0.8"/>
+<circle cx="244.0" cy="295.5" r="4.2" fill="#38BDF8" fill-opacity="0.75"/>
+<text x="244.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle">12 ReLU</text>
+<rect x="330.0" y="137.0" width="56.0" height="30.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.4"/>
+<text x="358.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">u₁</text>
+<line x1="250.0" y1="144.0" x2="328.0" y2="152.0" stroke="#34D399" stroke-width="1.0" stroke-opacity="0.6"/>
+<rect x="330.0" y="199.0" width="56.0" height="30.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.4"/>
+<text x="358.0" y="218.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">u₂</text>
+<line x1="250.0" y1="198.0" x2="328.0" y2="214.0" stroke="#34D399" stroke-width="1.0" stroke-opacity="0.6"/>
+<rect x="330.0" y="261.0" width="56.0" height="30.0" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.4"/>
+<text x="358.0" y="280.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.5" font-weight="500" fill="#34D399" text-anchor="middle">u₃</text>
+<line x1="250.0" y1="252.0" x2="328.0" y2="276.0" stroke="#34D399" stroke-width="1.0" stroke-opacity="0.6"/>
+<text x="416.0" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">clamped</text>
+<text x="416.0" y="222.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#8B97AC">Q4.11</text>
+<line x1="36.0" y1="340.0" x2="470.0" y2="340.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">6D BaB certificate tree (toffoliCertTree, depth 24)</text>
+<text x="36.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Root split x₀ = ±54526 → 62 compiled pure-bisect subtrees toffoliSub0..61</text>
+<circle cx="248.0" cy="412.0" r="8.0" fill="#C084FC"/>
+<text x="262.0" y="416.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB">domainZ = [−188744, 188744]⁶</text>
+<line x1="248.0" y1="420.0" x2="110.0" y2="456.0" stroke="#C084FC" stroke-width="1.3"/>
+<circle cx="110.0" cy="460.0" r="5.5" fill="#C084FC"/>
+<text x="110.0" y="478.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">x₀ ≤ −54526</text>
+<line x1="248.0" y1="420.0" x2="248.0" y2="456.0" stroke="#C084FC" stroke-width="1.3"/>
+<circle cx="248.0" cy="460.0" r="5.5" fill="#38BDF8"/>
+<text x="248.0" y="478.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">|x₀| ≤ 54526 (core)</text>
+<line x1="248.0" y1="420.0" x2="386.0" y2="456.0" stroke="#C084FC" stroke-width="1.3"/>
+<circle cx="386.0" cy="460.0" r="5.5" fill="#C084FC"/>
+<text x="386.0" y="478.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">x₀ ≥ +54526</text>
+<line x1="58.0" y1="492.0" x2="58.0" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="70.6" y1="492.0" x2="70.6" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="83.2" y1="492.0" x2="83.2" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="95.8" y1="492.0" x2="95.8" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="108.4" y1="492.0" x2="108.4" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="121.0" y1="492.0" x2="121.0" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="133.6" y1="492.0" x2="133.6" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="146.2" y1="492.0" x2="146.2" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="158.8" y1="492.0" x2="158.8" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="171.4" y1="492.0" x2="171.4" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="184.0" y1="492.0" x2="184.0" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="196.6" y1="492.0" x2="196.6" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="209.2" y1="492.0" x2="209.2" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="221.8" y1="492.0" x2="221.8" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="234.4" y1="492.0" x2="234.4" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="247.0" y1="492.0" x2="247.0" y2="520.0" stroke="#34D399" stroke-width="3.0" stroke-opacity="0.65"/>
+<line x1="259.6" y1="492.0" x2="259.6" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="272.2" y1="492.0" x2="272.2" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="284.8" y1="492.0" x2="284.8" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="297.4" y1="492.0" x2="297.4" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="310.0" y1="492.0" x2="310.0" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="322.6" y1="492.0" x2="322.6" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="335.2" y1="492.0" x2="335.2" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="347.8" y1="492.0" x2="347.8" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="360.4" y1="492.0" x2="360.4" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="373.0" y1="492.0" x2="373.0" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="385.6" y1="492.0" x2="385.6" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="398.2" y1="492.0" x2="398.2" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="410.8" y1="492.0" x2="410.8" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="423.4" y1="492.0" x2="423.4" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<line x1="436.0" y1="492.0" x2="436.0" y2="520.0" stroke="#C084FC" stroke-width="2.2" stroke-opacity="0.65"/>
+<text x="248.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle">62 pre-verified geometry subtrees · 17,847 leaves · max depth 24</text>
+<text x="36.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Path-to-tree consistency: toffoli_sampled_paths_in_tree_ok matches</text>
+<text x="36.0" y="582.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">tightest → tag 2 (decrease), outside → tag 1, inside → tag 0 (ballZ ±54526).</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Leaf-count scale: full tiling vs kernel-checked decrease boxes</text>
+<text x="516.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Log₁₀ scale · toffoliCertTree.stats = ⟨17847, 15554, 2292, 1, 24⟩</text>
+<text x="632.0" y="141.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Total leaves</text>
+<rect x="640.0" y="130.0" width="251.4" height="17.0" fill="#C084FC" fill-opacity="0.72" stroke="#C084FC" stroke-width="1.1"/>
+<text x="885.4" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#000000" text-anchor="end">17,847 (geometry checked)</text>
+<text x="632.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Decrease leaves</text>
+<rect x="640.0" y="162.0" width="247.9" height="17.0" fill="#FBBF24" fill-opacity="0.3" stroke="#FBBF24" stroke-width="1.1"/>
+<text x="881.9" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#FBBF24" text-anchor="end">15,554 (15,553 off-kernel)</text>
+<text x="632.0" y="205.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Outside V > c</text>
+<rect x="640.0" y="194.0" width="198.7" height="17.0" fill="#8B97AC" fill-opacity="0.72" stroke="#8B97AC" stroke-width="1.1"/>
+<text x="832.7" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#000000" text-anchor="end">2,292 (c = 29687)</text>
+<text x="632.0" y="237.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Kernel rep paths</text>
+<rect x="640.0" y="226.0" width="43.3" height="17.0" fill="#38BDF8" fill-opacity="0.72" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="691.3" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8">5 (1 tightest + 4 rep)</text>
+<text x="632.0" y="269.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="end">Headline decrease</text>
+<rect x="640.0" y="258.0" width="13.6" height="17.0" fill="#34D399" fill-opacity="0.72" stroke="#34D399" stroke-width="1.1"/>
+<text x="661.6" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">1 (toffoliTightestPath)</text>
+<line x1="516.0" y1="294.0" x2="924.0" y2="294.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="316.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Adversarial tamper checks on tightest 6D leaf</text>
+<text x="516.0" y="333.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">checkLeafPath6WithPtPz ... toffoliTightestPath (Pure CIC₀, 0 axioms)</text>
+<circle cx="524.0" cy="355.0" r="3.8" fill="#34D399"/>
+<text x="536.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Nominal 6D controller</text>
+<text x="536.0" y="372.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">b20 = 512, wOut0[0] = 1968640</text>
+<text x="920.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="end">PASS (true)</text>
+<line x1="520.0" y1="379.0" x2="924.0" y2="379.0" stroke="#131924" stroke-width="0.9"/>
+<circle cx="524.0" cy="388.0" r="3.8" fill="#F87171"/>
+<text x="536.0" y="391.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">+1 LSB bias tamper</text>
+<text x="536.0" y="405.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">b20 := 1024 (+512 Q4.11 LSB)</text>
+<text x="920.0" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">REJECTED (false)</text>
+<line x1="520.0" y1="412.0" x2="924.0" y2="412.0" stroke="#131924" stroke-width="0.9"/>
+<circle cx="524.0" cy="421.0" r="3.8" fill="#F87171"/>
+<text x="536.0" y="424.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">+1 LSB weight tamper</text>
+<text x="536.0" y="438.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">wOut0[0]: 1968640 → 1969152</text>
+<text x="920.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">REJECTED (false)</text>
+<line x1="520.0" y1="445.0" x2="924.0" y2="445.0" stroke="#131924" stroke-width="0.9"/>
+<circle cx="524.0" cy="454.0" r="3.8" fill="#F87171"/>
+<text x="536.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Passive zero MLP</text>
+<text x="536.0" y="471.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="500" fill="#8B97AC">zeroMLP6Out3 (u₁ = u₂ = u₃ = 0)</text>
+<text x="920.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="end">REJECTED (false)</text>
+<line x1="520.0" y1="478.0" x2="924.0" y2="478.0" stroke="#131924" stroke-width="0.9"/>
+<line x1="516.0" y1="494.0" x2="924.0" y2="494.0" stroke="#FBBF24" stroke-width="1.8"/>
+<text x="516.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#FBBF24">TOY MODEL SCOPE BOUNDARY (grade: toy_model)</text>
+<text x="516.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• 15,553 of 15,554 decrease boxes are replayed off-kernel, not in Lean.</text>
+<text x="516.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#FBBF24">• Checker soundness for continuous real states is NOT proved here.</text>
+<text x="516.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171">• NO formal link from the 6-variable map to a Toffoli gate or Lindblad ODE.</text>
+<text x="516.0" y="590.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• Exact constants: ρ = 31/32, cTrap = 23223 ≤ sublevelC = 29687, Pt &amp; Pz exact.</text>
+</svg>

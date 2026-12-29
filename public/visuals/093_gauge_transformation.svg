@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Winding obstruction π3(SU(2)) ≅ Z forbids a continuous global slice on D3</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="arr93c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr93r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker><marker id="arr93a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Smooth SU(2) connections 𝒜 on D³ &amp; discrete winding fibers</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Boundary-trivial gauge group 𝒢₀ (g|_{∂D³} = 1) decomposes by π₃(SU(2)) ≅ ℤ</text>
+<line x1="96.0" y1="134.0" x2="96.0" y2="316.0" stroke="#1F2735" stroke-width="1.3"/>
+<line x1="174.0" y1="134.0" x2="174.0" y2="316.0" stroke="#1F2735" stroke-width="1.3"/>
+<line x1="174.0" y1="134.0" x2="174.0" y2="316.0" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.65"/>
+<line x1="252.0" y1="134.0" x2="252.0" y2="316.0" stroke="#1F2735" stroke-width="1.3"/>
+<line x1="252.0" y1="134.0" x2="252.0" y2="316.0" stroke="#FBBF24" stroke-width="1.8" stroke-opacity="0.65"/>
+<line x1="330.0" y1="134.0" x2="330.0" y2="316.0" stroke="#1F2735" stroke-width="1.3"/>
+<line x1="408.0" y1="134.0" x2="408.0" y2="316.0" stroke="#1F2735" stroke-width="1.3"/>
+<line x1="174.0" y1="266.0" x2="252.0" y2="194.0" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr93c)"/>
+<circle cx="174.0" cy="266.0" r="5.0" fill="#38BDF8" stroke="#000000" stroke-width="1.2"/>
+<circle cx="252.0" cy="194.0" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<text x="164.0" y="271.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">A₀ (flat)</text>
+<text x="258.0" y="179.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">A₁ = g₁•A₀</text>
+<text x="262.0" y="211.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="500" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">w(g₁) = +1</text>
+<text x="205.0" y="224.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">γ(t) affine</text>
+<path d="M 66 292 Q 140 278 214 274" fill="none" stroke="#F87171" stroke-width="2.2" stroke-dasharray="6 3"/>
+<path d="M 214 202 Q 310 198 442 184" fill="none" stroke="#F87171" stroke-width="2.2" stroke-dasharray="6 3"/>
+<line x1="214.0" y1="270.0" x2="214.0" y2="206.0" stroke="#F87171" stroke-width="1.5" stroke-dasharray="2 2"/>
+<text x="214.0" y="243.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">✗ jump</text>
+<text x="442.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end">Hypothetical slice S</text>
+<line x1="60.0" y1="326.0" x2="450.0" y2="326.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="255.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Gauge orbit space 𝒜 / 𝒢₀ (each fiber carries free action of 𝒢₀)</text>
+<line x1="36.0" y1="366.0" x2="474.0" y2="366.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="388.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Radial Grönwall bound keeps quaternions inside radius &lt; 2</text>
+<text x="36.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">su2Winding_eq_of_quat_dist_lt_two: ‖q₁(x) − q₂(x)‖ &lt; 2 ⇒ homotopic in S³</text>
+<circle cx="134.0" cy="504.0" r="68.0" fill="#38BDF8" fill-opacity="0.05" stroke="#38BDF8" stroke-width="1.4"/>
+<ellipse cx="134.0" cy="504.0" rx="68.0" ry="22.0" fill="none" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="101.0" y1="444.5" x2="178.0" y2="452.2" stroke="#34D399" stroke-width="2.0"/>
+<line x1="101.0" y1="444.5" x2="167.0" y2="563.5" stroke="#F87171" stroke-width="1.1" stroke-dasharray="3 3" stroke-opacity="0.65"/>
+<circle cx="134.0" cy="504.0" r="3.0" fill="#F87171"/>
+<circle cx="101.0" cy="444.5" r="4.5" fill="#38BDF8"/>
+<circle cx="178.0" cy="452.2" r="4.5" fill="#34D399"/>
+<circle cx="167.0" cy="563.5" r="3.8" fill="#F87171"/>
+<text x="93.0" y="438.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">q₁</text>
+<text x="186.0" y="448.2" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">q₂</text>
+<text x="146.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0 ∉ chord</text>
+<text x="157.0" y="575.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">−q₁ (d=2)</text>
+<text x="236.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Radial ODE along [N, x] ⊂ D³:</text>
+<text x="236.0" y="474.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#38BDF8">K = 12 · ‖dι‖ · B,  E = 12 · ‖dι‖ · δ</text>
+<text x="236.0" y="492.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#34D399">‖q₁ − q₂‖ ≤ gronwallBound(0, K, E, 1)</text>
+<text x="236.0" y="512.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">For δ small enough, bound &lt; 2:</text>
+<text x="236.0" y="528.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">normalized chord (1−t)q₁ + tq₂</text>
+<text x="236.0" y="543.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">never hits 0 ⇒ same winding in ℤ!</text>
+<text x="236.0" y="574.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#FBBF24">su2_pi_three_iso_int (PP-0339):</text>
+<text x="236.0" y="590.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#FBBF24">π₃(SU(2), 1) ≃* Multiplicative ℤ</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="610.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="514.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Proof by contradiction: gribov_no_global_gauge</text>
+<text x="514.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Assumes GribovAdmissibleTopology τ (connected ∧ τ ≤ c0Topology)</text>
+<line x1="514.0" y1="120.0" x2="924.0" y2="120.0" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="518.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">1. Suppose continuous slice sec : 𝒜 → S</text>
+<text x="518.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">gOf(A) • A = sec(A) uniquely (pointedGaugeAct_free)</text>
+<line x1="718.0" y1="161.0" x2="718.0" y2="175.0" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr93c)"/>
+<line x1="514.0" y1="178.0" x2="924.0" y2="178.0" stroke="#34D399" stroke-width="1.6"/>
+<text x="518.0" y="196.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">2. Local winding constancy via Grönwall</text>
+<text x="518.0" y="213.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">A₂ near A₁ in C⁰ ⇒ ‖q₁ − q₂‖ &lt; 2 ⇒ w(gOf(A₂)) = w(gOf(A₁))</text>
+<line x1="718.0" y1="219.0" x2="718.0" y2="233.0" stroke="#34D399" stroke-width="1.4" marker-end="url(#arr93c)"/>
+<line x1="514.0" y1="236.0" x2="924.0" y2="236.0" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="518.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">3. Connectedness forces global constancy</text>
+<text x="518.0" y="271.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">𝒜 connected &amp; ℤ discrete ⇒ A ↦ w(gOf(A)) is constant</text>
+<line x1="718.0" y1="277.0" x2="718.0" y2="291.0" stroke="#38BDF8" stroke-width="1.4" marker-end="url(#arr93c)"/>
+<line x1="514.0" y1="294.0" x2="924.0" y2="294.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="518.0" y="312.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">4. Shift flat A₀ by winding-1 map g₁</text>
+<text x="518.0" y="329.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">A₁ = g₁•A₀ ⇒ sec(A₁) = sec(A₀) ⇒ gOf(A₁)·g₁ = gOf(A₀)</text>
+<line x1="718.0" y1="335.0" x2="718.0" y2="349.0" stroke="#FBBF24" stroke-width="1.4" marker-end="url(#arr93c)"/>
+<line x1="514.0" y1="352.0" x2="924.0" y2="352.0" stroke="#F87171" stroke-width="1.6"/>
+<text x="518.0" y="370.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171">5. Contradiction in ℤ</text>
+<text x="518.0" y="387.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">w(gOf(A₁)) + 1 = w(gOf(A₀)) = w(gOf(A₁)) ⇒ 1 = 0  (⊥)</text>
+<line x1="514.0" y1="416.0" x2="924.0" y2="416.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="514.0" y="438.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Necessity &amp; contrast theorems (verified in Lean)</text>
+<text x="514.0" y="458.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399">• abelian_circle_pi_three_trivial: π₃(U(1)) = 1 (no U(1) obstruction)</text>
+<text x="514.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• gribov_connectedness_is_necessary: discrete τ = ⊥ admits a slice</text>
+<text x="514.0" y="490.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">• gribov_c0_upper_bound_is_necessary: indiscrete τ = ⊤ admits a slice</text>
+<line x1="514.0" y1="512.0" x2="924.0" y2="512.0" stroke="#FBBF24" stroke-width="1.6"/>
+<text x="514.0" y="532.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Scope note (PP-0256: special_case · PP-0339: whole)</text>
+<text x="514.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">Proved for smooth SU(2) connections on D³ with g|_{∂D³} = 1.</text>
+<text x="514.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: smooth connections descending to S³, irreducible-only,</text>
+<text x="514.0" y="581.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">unbased gauge group, S⁴, Sobolev slices, or Coulomb Gribov copies.</text>
+<text x="514.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · Gribov (1978) / Singer (1978)</text>
+</svg>

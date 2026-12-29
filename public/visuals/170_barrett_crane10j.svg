@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Barrett-Crane 10j amplitude is S₅-invariant with parity sign and exact closed values</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a170v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker></defs>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">4-simplex spin graph K₅ (Simplex4Spins · 10 triangles)</text>
+<text x="36.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">5 vertices = tetrahedra · 10 edges = doubled spins J_ab ∈ ℕ · S₅ permutes Fin 5</text>
+<line x1="235.0" y1="142.0" x2="322.0" y2="409.7" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.65"/>
+<line x1="375.8" y1="244.3" x2="148.0" y2="409.7" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.65"/>
+<line x1="322.0" y1="409.7" x2="94.2" y2="244.3" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.65"/>
+<line x1="148.0" y1="409.7" x2="235.0" y2="142.0" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.65"/>
+<line x1="94.2" y1="244.3" x2="375.8" y2="244.3" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.65"/>
+<line x1="235.0" y1="142.0" x2="375.8" y2="244.3" stroke="#C084FC" stroke-width="2.4"/>
+<text x="315.4" y="182.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">J₀₁</text>
+<line x1="375.8" y1="244.3" x2="322.0" y2="409.7" stroke="#C084FC" stroke-width="2.4"/>
+<text x="365.0" y="335.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">J₁₂</text>
+<line x1="322.0" y1="409.7" x2="148.0" y2="409.7" stroke="#C084FC" stroke-width="2.4"/>
+<text x="235.0" y="429.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">J₂₃</text>
+<line x1="148.0" y1="409.7" x2="94.2" y2="244.3" stroke="#C084FC" stroke-width="2.4"/>
+<text x="105.0" y="335.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">J₃₄</text>
+<line x1="94.2" y1="244.3" x2="235.0" y2="142.0" stroke="#C084FC" stroke-width="2.4"/>
+<text x="154.6" y="182.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">J₄₀</text>
+<text x="235.0" y="295.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">10 faces</text>
+<circle cx="235.0" cy="142.0" r="9.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="235.0" y="145.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">0</text>
+<text x="235.0" y="124.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">l₀</text>
+<circle cx="375.8" cy="244.3" r="9.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="375.8" y="247.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">1</text>
+<text x="397.8" y="240.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">l₁</text>
+<circle cx="322.0" cy="409.7" r="9.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="322.0" y="413.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">2</text>
+<text x="338.0" y="429.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">l₂</text>
+<circle cx="148.0" cy="409.7" r="9.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="148.0" y="413.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">3</text>
+<text x="132.0" y="429.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">l₃</text>
+<circle cx="94.2" cy="244.3" r="9.0" fill="#111724" stroke="#C084FC" stroke-width="1.8"/>
+<text x="94.2" y="247.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">4</text>
+<text x="72.2" y="240.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">l₄</text>
+<line x1="36.0" y1="474.0" x2="444.0" y2="474.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#C084FC">Full S₅ symmetry (PP-0391 · 120 permutations):</text>
+<text x="36.0" y="516.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.0" font-weight="500" fill="#EEF2F8">barrettCrane10j (J.permute σ) = barrettCrane10j J</text>
+<text x="36.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="400" fill="#C5CEDB">Sign parity law:  10j(J) = (−1)^(ΣJ) · 10jUnsigned(J)</text>
+<text x="36.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Even ΣJ ⇒ 10j ≥ 0  ·  Odd ΣJ ⇒ 10j ≤ 0</text>
+<text x="36.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Selection rule: ¬tetrahedronAdmissible or odd vertex sum ⇒ 0</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Defined via Σ_{l₀..l₄} (−1)^(Σl) ∏(l_k+1) · (su2_15j J l)²</text>
+<line x1="466.0" y1="74.0" x2="466.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="490.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Exact Lean-verified 10j amplitudes</text>
+<text x="490.0" y="101.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">5-cycle family (−1)ⁿ/(n+1)³ plus exact non-degenerate &amp; {6j}² values</text>
+<line x1="540.0" y1="382.4" x2="912.0" y2="382.4" stroke="#131924" stroke-width="1.0"/>
+<text x="532.0" y="385.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">-0.2</text>
+<line x1="540.0" y1="343.8" x2="912.0" y2="343.8" stroke="#4B5870" stroke-width="1.1"/>
+<text x="532.0" y="347.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="540.0" y1="305.3" x2="912.0" y2="305.3" stroke="#131924" stroke-width="1.0"/>
+<text x="532.0" y="308.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+0.2</text>
+<line x1="540.0" y1="266.7" x2="912.0" y2="266.7" stroke="#131924" stroke-width="1.0"/>
+<text x="532.0" y="270.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+0.4</text>
+<line x1="540.0" y1="228.2" x2="912.0" y2="228.2" stroke="#131924" stroke-width="1.0"/>
+<text x="532.0" y="231.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+0.6</text>
+<line x1="540.0" y1="189.7" x2="912.0" y2="189.7" stroke="#131924" stroke-width="1.0"/>
+<text x="532.0" y="193.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+0.8</text>
+<line x1="540.0" y1="151.1" x2="912.0" y2="151.1" stroke="#131924" stroke-width="1.0"/>
+<text x="532.0" y="154.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="end">+1.0</text>
+<line x1="540.0" y1="128.0" x2="540.0" y2="392.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="558.0" y1="343.8" x2="558.0" y2="151.1" stroke="#34D399" stroke-width="3.0"/>
+<circle cx="558.0" cy="151.1" r="4.6" fill="#34D399"/>
+<text x="558.0" y="141.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">+1</text>
+<text x="558.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">n=0</text>
+<text x="558.0" y="421.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(all 0)</text>
+<line x1="615.0" y1="343.8" x2="615.0" y2="367.9" stroke="#F87171" stroke-width="3.0"/>
+<circle cx="615.0" cy="367.9" r="4.6" fill="#F87171"/>
+<text x="615.0" y="382.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">−1/8</text>
+<text x="615.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">n=1</text>
+<text x="615.0" y="421.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(j=½)</text>
+<line x1="672.0" y1="343.8" x2="672.0" y2="336.7" stroke="#34D399" stroke-width="3.0"/>
+<circle cx="672.0" cy="336.7" r="4.6" fill="#34D399"/>
+<text x="672.0" y="326.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">+1/27</text>
+<text x="672.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">n=2</text>
+<text x="672.0" y="421.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(j=1)</text>
+<line x1="729.0" y1="343.8" x2="729.0" y2="346.8" stroke="#F87171" stroke-width="3.0"/>
+<circle cx="729.0" cy="346.8" r="4.6" fill="#F87171"/>
+<text x="729.0" y="361.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">−1/64</text>
+<text x="729.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">n=3</text>
+<text x="729.0" y="421.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(j=3/2)</text>
+<line x1="786.0" y1="343.8" x2="786.0" y2="268.9" stroke="#C084FC" stroke-width="3.0"/>
+<circle cx="786.0" cy="268.9" r="4.6" fill="#C084FC"/>
+<text x="786.0" y="258.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">+7/18</text>
+<text x="786.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">all ½</text>
+<text x="786.0" y="421.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">(10×½)</text>
+<line x1="843.0" y1="343.8" x2="843.0" y2="338.5" stroke="#38BDF8" stroke-width="3.0"/>
+<circle cx="843.0" cy="338.5" r="4.6" fill="#38BDF8"/>
+<text x="843.0" y="328.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">+1/36</text>
+<text x="843.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">deg ½</text>
+<text x="843.0" y="421.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">({6j}²)</text>
+<line x1="900.0" y1="343.8" x2="900.0" y2="338.5" stroke="#38BDF8" stroke-width="3.0"/>
+<circle cx="900.0" cy="338.5" r="4.6" fill="#38BDF8"/>
+<text x="900.0" y="328.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">+1/36</text>
+<text x="900.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">deg 1</text>
+<text x="900.0" y="421.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">({6j}²)</text>
+<line x1="757.5" y1="136.0" x2="757.5" y2="388.0" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="643.5" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">fiveCycleSimplex n</text>
+<text x="843.0" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Full &amp; degenerate</text>
+<line x1="490.0" y1="444.0" x2="924.0" y2="444.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="490.0" y="468.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#EEF2F8">Verified structural theorems</text>
+<text x="490.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#38BDF8">Degenerate vertex 4:  10j = (−1)^(a+…+f) · {a b c; d e f}²</text>
+<text x="490.0" y="506.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB">Recoupling identity:  barrettCrane10j_eq_6j6j9j (6j·6j·9j)²</text>
+<text x="490.0" y="524.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="500" fill="#C5CEDB">Polynomial spin cap:  abs_barrettCrane10j_le (explicit bound)</text>
+<line x1="490.0" y1="542.0" x2="924.0" y2="542.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="490.0" y="562.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="500" fill="#FBBF24">Scope (grade: clauses · standard axioms only)</text>
+<text x="490.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Riemannian SU(2) 10j via signed 15j sum of squares.</text>
+<text x="490.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Not verified: Lorentzian SL(2,ℂ), multi-simplex sums, Regge asymptotics.</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Abstract Green-hyperbolic quantization functor satisfies Einstein causality</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<defs><marker id="a115v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#C084FC"/></marker><marker id="a115c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a115p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Causal propagator E = E_ret − E_adv &amp; Einstein causality</text>
+<text x="36.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Schematic causal order in GlobHypSpacetime N · SpacelikeSeparated ψ₁(M₁), ψ₂(M₂)</text>
+<path d="M 56 150 Q 252 114 452 150 Q 474 300 452 446 Q 252 480 56 446 Q 34 300 56 150 Z" fill="#0C1018" stroke="#1F2735" stroke-width="1.4" fill-opacity="0.45"/>
+<text x="68.0" y="166.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#8B97AC">N : GlobHypSpacetime</text>
+<polygon points="320.0,286.0 224.0,148.0 436.0,148.0 364.0,286.0" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polygon points="320.0,310.0 224.0,444.0 436.0,444.0 364.0,310.0" fill="#C084FC" fill-opacity="0.12" stroke="#C084FC" stroke-width="1.1" stroke-dasharray="4 3"/>
+<ellipse cx="342.0" cy="298.0" rx="34.0" ry="22.0" fill="#C084FC" fill-opacity="0.24" stroke="#C084FC" stroke-width="1.8"/>
+<text x="342.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">ψ₂(M₂)</text>
+<text x="342.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">supp(E_ret f₂) ⊆ J⁺(K₂)</text>
+<text x="342.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C084FC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">supp(E_adv f₂) ⊆ J⁻(K₂)</text>
+<ellipse cx="132.0" cy="298.0" rx="44.0" ry="28.0" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.9"/>
+<text x="132.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">ψ₁(M₁)</text>
+<text x="132.0" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">disjoint from J⁺(K₂) ∪ J⁻(K₂)</text>
+<text x="132.0" y="357.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="500" fill="#C5CEDB" text-anchor="middle">⇒ E(ψ₂* f₂) = 0 on ψ₁(M₁)</text>
+<line x1="36.0" y1="492.0" x2="468.0" y2="492.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Symplectic orthogonality ⇒ C*-commutativity (PP-0386):</text>
+<text x="36.0" y="534.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">pair(ψ₁* f₁, E(ψ₂* f₂)) = 0  ⇒  σ_N(T₁ x₁, T₂ x₂) = 0</text>
+<text x="36.0" y="554.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#34D399">⇒  Commute (ψ₁.pushWeylCStar a₁) (ψ₂.pushWeylCStar a₂)</text>
+<text x="36.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">Proved via GreenHyperbolicSystem.pair_local + WeylCStar.commute_of_sympOrthogonal.</text>
+<line x1="492.0" y1="74.0" x2="492.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="82.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Abstract BFV quantization functor pipeline</text>
+<text x="516.0" y="98.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">GreenHyperbolicSystem → SymplecticSpace → WeylCStar (standard axioms)</text>
+<line x1="516.0" y1="118.0" x2="924.0" y2="118.0" stroke="#C084FC" stroke-width="1.8"/>
+<text x="516.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#C084FC">Stage 1 · GreenHyperbolicSystem M (bundled operators)</text>
+<text x="516.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">P : SmoothFn → SmoothFn  with  P(E_ret f) = f,  P(E_adv f) = f</text>
+<text x="516.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Symmetric faithful pairing pair : TestFn × SmoothFn → ℝ</text>
+<line x1="718.0" y1="184.0" x2="718.0" y2="210.0" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#a115c)"/>
+<line x1="516.0" y1="216.0" x2="924.0" y2="216.0" stroke="#38BDF8" stroke-width="1.8"/>
+<text x="516.0" y="236.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#38BDF8">Stage 2 · Phase space TestFn / ker(E) &amp; SympHom</text>
+<text x="516.0" y="254.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="500" fill="#EEF2F8">σ([f], [g]) = pair(f, E g)  (nondegenerate symplectic quotient)</text>
+<text x="516.0" y="271.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">GreenHyperbolicMorphism ψ yields injective toSympHom (comp &amp; id).</text>
+<line x1="718.0" y1="282.0" x2="718.0" y2="308.0" stroke="#34D399" stroke-width="1.6" marker-end="url(#a115p)"/>
+<line x1="516.0" y1="314.0" x2="924.0" y2="314.0" stroke="#34D399" stroke-width="1.8"/>
+<text x="516.0" y="334.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399">Stage 3 · Weyl C*-algebra pushforward (pushWeylCStar)</text>
+<text x="516.0" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Isometric injective *-homomorphism G_M.weylCStar →⋆ₐ G_N.weylCStar</text>
+<text x="516.0" y="369.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Functorial in ψ; satisfies Einstein causality for spacelike morphisms.</text>
+<line x1="516.0" y1="394.0" x2="924.0" y2="394.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="600" fill="#EEF2F8">Abstract time-slice criterion (TemporalCutoffWitness)</text>
+<text x="516.0" y="436.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#38BDF8">φ = χ·E_adv(f) + (1−χ)·E_ret(f)  ⇒  f − P(φ) = ψ_*(g)</text>
+<text x="516.0" y="455.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#C5CEDB">Every f having a smooth cutoff witness makes toSympHom surjective</text>
+<text x="516.0" y="471.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">(toSympHom_surjective_of_cutoffs → pushWeylCStar surjective).</text>
+<line x1="516.0" y1="496.0" x2="924.0" y2="496.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="516.0" y="516.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#FBBF24">Clauses boundary (what is NOT verified here):</text>
+<text x="516.0" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• GreenHyperbolicSystem is abstract on GlobHypSpacetime (topology +</text>
+<text x="516.0" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  causal order): P, E_ret, E_adv are bundled inputs untied to a metric.</text>
+<text x="516.0" y="567.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">• SmoothLocCovCStarQFT has no inhabitant instance in this module;</text>
+<text x="516.0" y="583.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="400" fill="#8B97AC">  no curved-spacetime hyperbolic PDE existence theorem is proved here.</text>
+</svg>
