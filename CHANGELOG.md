@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Counts of Agents' Steps in the Live Feed (`scripts/live_watch.py`):** a command that starts by going to a working copy of one of the four repositories counts for that repository, if it goes nowhere else after that. Before, its relative paths were read from the folder in which the session started, so most of them were taken for another project and left out. Only numbers are sent, as before.
+
 ## [0.19.128] - 2026-12-29
 
 ### Added

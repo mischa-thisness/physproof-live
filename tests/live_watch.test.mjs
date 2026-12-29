@@ -106,6 +106,27 @@ print(json.dumps([len(first), [e["text"] for _, e in second], watch.state["steps
   assert.deepEqual(out, [0, ['The Lean library, on a computer: 1 file read, 1 edit, 4 commands since the last note.'], {}]);
 });
 
+test('sessions: a command that starts with `cd` works in that folder, unless it goes anywhere else after that', () => {
+  const out = runPy(`${FAKE}
+import time
+root = pathlib.Path(tempfile.mkdtemp())
+start, ours, second, other = [str(root / n) for n in ("start", "ours", "second", "start/lazy")]
+for d in (start, ours, second, other, start + "/scripts"): pathlib.Path(d).mkdir()
+w._REPO_OF.update({start: "", start + "/scripts": w.OTHER, ours: "PhysProof", second: "physproof-live", other: w.OTHER, str(root): "", "/": ""})
+def of(command, cwd=start): return w.repo_of_step({"command": command}, cwd)
+go = f"cd {ours}"
+wanted = [f"{go}; cat scripts/x", f"{go} && cat new/x | grep a/b", f"{go}\\ncat scripts/x", f" {go} ; cat scripts/x", f"{go}; cat ../second/x scripts/x"]
+refused = ["cat scripts/x", "cd ../ours; cat scripts/x", "ls", f"cat scripts/x; {go}", f"cd {ours}/gone; cat scripts/x", f"cd {other}; cat {ours}/x", f"{go}; cat {other}/x", f"{go}; cat ../start/lazy/x",
+  f"({go} && ls); cat scripts/x", f"({go} && ls); (cd lazy && ls scripts/)", f"{{ {go}; ls; }} | cat scripts/x", f"{go} & cat scripts/x", f"{go} | cat scripts/x", f"{go} || cat scripts/x", f'cd "$X"; cat scripts/x']
+moves = ["cd ../start", "cd -", 'cd "$X"', "pushd $X", "builtin cd ..", "if cd ..; then ls; fi", "eval 'cd ..'", "git -C .. show", "make -C ..", "ssh host ls", "cat $X/a", "cat \${X}/a", "find lib -name a", "popd", 'eval "$X"', "scp h:a .", "rsync h:a .", "env --chdir lib ls", "tar -xC lib a", "tar --directory lib a", "python3 -c 'os.chdir(x)'",
+  "git --git-dir ../x log", "git --work-tree ../x log", "gh pr view 3 -R a/b", "gh pr view 3 --repo a/b", "gh api repos/a/b", "cat ../{lazy/x,b}", "rg a ..", 'python3 -c "home / \\'Projects/lazy\\'"']
+refused += [f"{go}; {move}; cat scripts/x" for move in moves]
+began = time.monotonic()
+for text in ("\\n" * 10**6, " " * 10**6, "cd a;" * 10**5, go + ";" + "cd a;" * 10**5, "cd /" + "a" * 10**6): w.start_of(text, start)
+print(json.dumps([[of(c) for c in wanted], [c for c in refused if of(c)], of(f"{go}; ls", other), time.monotonic() - began < 5]))`);
+  assert.deepEqual(out, [Array(5).fill('PhysProof'), [], '', true]);
+});
+
 test('folders: the git remotes decide, also through a copy of a copy, and a folder without any counts as another project', () => {
   const out = runPy(`${FAKE}
 import os, subprocess

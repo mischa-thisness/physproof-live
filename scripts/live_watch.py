@@ -310,6 +310,12 @@ def machines_text(count: int, live: int, quiet_s: float) -> str:
 
 OTHER = "another project"
 PATH_RE = re.compile(r"(?:(?<![\w.:/~-])|(?<=file://))(?:~|/|[\w.@+-]+/)(?:\\ |[\w.@+/-])*|(?<![\w./~-])\.\.")
+GO_RE = re.compile(r"\s*cd[ \t]+(?P<to>[~/][\w.@+/-]*)[ \t]*(?:\n|;|&&)")
+# After one of these, a command may work somewhere else, on another computer, or in a folder that only its variable knows.
+MOVES_RE = re.compile(
+    r"\b(?:cd|pushd|popd|chdir|eval|ssh|scp|rsync|find)\b|\s(?:-\w*C|--chdir|--directory|--git-dir|--work-tree|-R|--repo)\b|\$\{?\w+\}?/"
+    r"|(?<![\w./])\.\.(?:/(?![\w.])|(?![\w./]))|[\"']Projects/|\brepos/"
+)
 _REPO_OF: dict[str, str] = {}
 
 
@@ -342,15 +348,25 @@ def folder_of(path: str, cwd: str) -> str:
     return str(folder)
 
 
+def start_of(command: str, cwd: str) -> str:
+    """The folder a command works in: where it goes first, if it goes nowhere else after that, or the session's folder."""
+    go = GO_RE.match(command)
+    folder = os.path.normpath(os.path.expanduser(go["to"])) if go else ""
+    return folder if go and os.path.isdir(folder) and not MOVES_RE.search(command, go.end()) else cwd
+
+
 def repo_of_step(given: object, cwd: str, *, is_glob: bool = False) -> str:
     """The one of our repositories in which a step works, or nothing if it is somewhere else or also touches another project."""
     given = given if isinstance(given, dict) else {}
     paths = [given[k] for k in ("file_path", "notebook_path", "path") if isinstance(given.get(k), str)]
+    start = cwd
     if isinstance(pattern := given.get("pattern"), str) and "/" in pattern and is_glob:
         paths.append(re.split(r"[*?\[{]", pattern)[0])
     if isinstance(command := given.get("command"), str):
-        paths += PATH_RE.findall(re.sub(r"\$(?:PWD\b|\{PWD\})", ".", re.sub(r"\$(?:HOME\b|\{HOME\})", "~", command)))
-    repos = [repo for folder in dict.fromkeys(folder_of(p, cwd) for p in paths) if (repo := repo_of(folder))] or [repo_of(cwd)]
+        command = re.sub(r"\$(?:PWD\b|\{PWD\})", ".", re.sub(r"\$(?:HOME\b|\{HOME\})", "~", command))
+        paths += PATH_RE.findall(command)
+        start = start_of(command, cwd)
+    repos = [repo for folder in dict.fromkeys(folder_of(p, start) for p in paths) if (repo := repo_of(folder))] or [repo_of(cwd)]
     return "" if OTHER in repos or repo_of(cwd) == OTHER else repos[0]
 
 
