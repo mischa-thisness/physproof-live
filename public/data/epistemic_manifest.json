@@ -16,7 +16,7 @@
     {
       "name": "physproof-system:TRUST.md",
       "digest": {
-        "sha256": "87b97c58cd2947a3c91a1d5754c0c5a0b16d929459471c939fc17933649cb2e4"
+        "sha256": "1632f82cfc5738c0184373e05f4423ac70e7481762e0972eaeb480da0dc50a71"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "801bf5218a2634e0bf1c223d00219ecc4b111a22fc27da6eb2f2e2510686abb6"
+        "sha256": "638f9c56feba9299174e73bcdf70f50d1e281a2aea62f45c699a8be3f6054770"
       }
     }
   ],
@@ -65,9 +65,9 @@
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
         "physproof_sha": "73b377d0ff1b3e8ad36b8f93e77877e211d57cf0",
-        "system_sha": "8daf9e26b71bb363dbf15a4fabde45713371695e",
-        "forge_sha": "eb7bd90f31e8a638c15fdb3fe2e30065e0b8310f",
-        "live_sha": "3b5627d54f1043547be973b11c7d060f9275a2e1"
+        "system_sha": "fad9191d96c96f7e4dee017a08b028d6da27d586",
+        "forge_sha": "01a1eaa318da09495622889a55163323a507607f",
+        "live_sha": "4ec62292ecdeed873c4d7fa9c82124983b275f96"
       },
       "resolvedDependencies": [
         {
@@ -85,7 +85,7 @@
         {
           "uri": "pkg:physproof/physproof-system:TRUST.md",
           "digest": {
-            "sha256": "87b97c58cd2947a3c91a1d5754c0c5a0b16d929459471c939fc17933649cb2e4"
+            "sha256": "1632f82cfc5738c0184373e05f4423ac70e7481762e0972eaeb480da0dc50a71"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "801bf5218a2634e0bf1c223d00219ecc4b111a22fc27da6eb2f2e2510686abb6"
+            "sha256": "638f9c56feba9299174e73bcdf70f50d1e281a2aea62f45c699a8be3f6054770"
           }
         }
       ]
@@ -253,7 +253,7 @@
         },
         "system": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "87b97c58cd2947a3c91a1d5754c0c5a0b16d929459471c939fc17933649cb2e4",
+          "trust_md_sha256": "1632f82cfc5738c0184373e05f4423ac70e7481762e0972eaeb480da0dc50a71",
           "ratchets_count": 9,
           "contract_pins": {
             "pinned_sha": "687cbd4fad11a6fc150630eeca0f548406d3a4dc",

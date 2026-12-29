@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.127] - 2026-12-29
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the proof that the printed Verilog of the three processor versions describes the same circuit as the design in Lean, and its limits.
+- **Row "Printed Verilog" in the List of Claims (`public/lab_core.js`, `#lab/core`):** proved, with the limits: our own Lean model of a small part of Verilog, 0 and 1 only, definite start values, reset as a step of its own.
+
+### Changed
+- **Texts about the Verilog Printer (`public/lab_core.js`, `crates/physproof-tips`):** they no longer say that the printer is unverified. They say what is still only tested: that our model of Verilog agrees with other programs, and what Yosys, Verilator and clang make of the text.
+
 ## [0.19.126] - 2026-12-29
 
 ### Added
