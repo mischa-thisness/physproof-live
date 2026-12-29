@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.126] - 2026-12-28
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the layout of the demo tile that reaches its 50 MHz target by the tool's calculation, the comparison of its gates with the Verilog by Yosys, and the limits.
+
+### Changed
+- **Texts about the Layout (`docs/shared/do-not-claim.md`, `public/glossary_data.js`, `crates/physproof-tips`, `README.md`):** they no longer say that the tile misses its target. They say that its speed is computed and not measured, that Yosys compares the gates of the layout with the Verilog, that Lean proves nothing about the layout, and that it has not been made.
+
 ## [0.19.125] - 2026-12-28
 
 ### Added
