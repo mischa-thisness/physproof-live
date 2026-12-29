@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.125] - 2026-12-28
+
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the processor model with a store for looked-up addresses (TLB) in `physproof-system`: what is proved, what goes wrong when one of the two `sfence.vma` instructions is missing, for which kind of store each failure is shown, and the limits.
+
 ## [0.19.124] - 2026-12-28
 
 ### Added
