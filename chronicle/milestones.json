@@ -28,7 +28,7 @@
       "id": "forget-old-addresses",
       "short_label": "Old addresses",
       "date_utc": "2026-12-29T01:26:44Z",
-      "title": "What goes wrong when our processor model doesn’t forget old addresses",
+      "title": "What happens if our small operating system skips “forget old addresses”",
       "summary": "Two programs share one processor, and a small operating system keeps them apart. Each program has its own map of memory, and the processor looks up every address in it. Real processors keep the last answers in a small store, because that is faster. When the map changes, the store still holds old answers, so the operating system must tell the processor to forget them. Our system does this twice: once at the start, and once when it switches from the first program to the second. Until now our model had no such store, so it couldn’t show whether that matters. Now it has one. Lean proves that the system passes fixed test runs on it, from three starting states of the store. Lean also proves that these tests fail if either of the two instructions is missing, though the older model without the store noticed neither mistake. Without the one at the switch, the second program reads the value in the first program’s private page. This is shown for a store that doesn’t note which program an answer belongs to. Without the one at the start, what the first program writes never arrives in its own page; in the run it lands in the second program’s page. This is shown for a store that does note it, but still holds old answers from before a restart. One protection doesn’t depend on the store at all: once the system has set up the processor’s memory protection, no program can reach the start code or the area with the keys, even if everything in the store is wrong. The limits: the test runs use two fixed programs. The proof that keeps any two programs apart is still about the model without the store. For a store with only right answers, Lean proves that one step gives the same result as without it, but not yet that a whole run does. The processor design that we print as Verilog has no such store. No chip was made.",
       "commits": {
         "physproof": "d1f660fe4b852bc96d99badf6fcb1edc52094300",
@@ -98,7 +98,7 @@
       ],
       "feed": {
         "tag": "DISPATCH",
-        "title": "What goes wrong when our processor model doesn’t forget old addresses.",
+        "title": "What happens if our small operating system skips “forget old addresses”.",
         "text": "Proved in Lean with fixed test programs: if the small operating system skips one of two “forget” instructions, a program can read a wrong page, or lose what it writes. The proof for any two programs is still about the model without this store of addresses."
       }
     },
