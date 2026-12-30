@@ -27,13 +27,13 @@
     {
       "id": "engine-page-in-six-stages",
       "short_label": "Engine page",
-      "date_utc": "2026-12-30T22:43:09Z",
+      "date_utc": "2026-12-30T22:49:05Z",
       "title": "The ENGINE page follows an idea from the first attempt to the accepted proof, in six stages",
       "summary": "The ENGINE page now follows an idea through six stages: propose, refute, prove, audit, attack, admit. Each stage has a drawing, and most can be tried out. In REFUTE your browser recalculates ten exact counterexamples. That these ten statements are false was known before; the exact numbers and the proofs checked in Lean are new. In PROVE a language model solved 6 of 20 fixed test targets in the first round, and 12 and 16 after it had seen its error messages. Rules learned from failures solved no further target that the model hadn’t seen. In AUDIT eight faults were planted on purpose: plain Lean stopped one of them, and the four checks together stopped all eight. In ATTACK your browser changes one, two or three bits of a proof file of 30 bytes in all 2,304,200 ways. The small checker accepts seven of them, and all seven are correct proofs with their hints in another order. This tests one small checker, not Lean and not nanoda_lib. In ADMIT you can break the chain that ties the entries together. Its newest entry is from 23 December. The old page also showed wrong things, and they are corrected: test results and a status file that were days old, six entries marked as checked by a kernel that were tool runs or prototypes, and scores typed by hand. Parts about the chip, the control loop and the proof layers moved to SILICON, CONTROL and STACK.",
       "commits": {
         "physproof": "0605b0cd18172336a1e4d32a533edc4da52348c0",
         "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
-        "physproof_live": "0a3021a7e830e26504384b5873ef274e0aec85e8"
+        "physproof_live": "7c841b27b9f26a50ab99cc6a7447ef25068ee417"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
       "worker_rev": "0.19.147",
@@ -90,9 +90,9 @@
           "target": "attack"
         },
         {
-          "kind": "soc",
-          "label": "The checker on the chip page (#soc/stage0)",
-          "target": "stage0"
+          "kind": "engine",
+          "label": "Edit a counterexample (#engine/refute)",
+          "target": "refute"
         }
       ],
       "feed": {
