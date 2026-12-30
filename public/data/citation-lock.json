@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-30T15:59:42Z",
+  "generated_at_utc": "2026-12-30T18:33:21Z",
   "sources": {
-    "references_bib_sha256": "27c031ba95aa9d8b3dc64ffa13a2d600c1be81b5ec364ca6b9ea13d11c070781",
-    "tag_registry_sha256": "a9885c9c38d10bc803dc0c971c8eb1fa90184a2fc3849ba09246ba9b99d2698c",
+    "references_bib_sha256": "ca5d003d7a415083445a0f5a1df94650ce3db1576abff9114a8bf643cbc273c9",
+    "tag_registry_sha256": "972c0eabc12623eac177cb3808102d94946cfdd06ee2475a2b6f3432a08b7d73",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 539,
-    "total_canonical_entries": 778
+    "references_bib_count": 540,
+    "total_canonical_entries": 779
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -143,6 +143,7 @@
     "Crouzeix2004": "doi:10.1007/s00020-002-1188-6",
     "Cubitt2022SpectralGapForumPi": "doi:10.1017/fmp.2021.15",
     "CubittPerezGarciaWolf2015": "doi:10.1038/nature16059",
+    "CveticEtAl1999": "arxiv:hep-th/9903214",
     "Cybenko1989": "doi:10.1007/bf02551274",
     "Cybenko1989Sigmoid": "doi:10.1007/bf02551274",
     "DArianoPerinotti2014": "doi:10.1103/physreva.90.062106",
@@ -4589,6 +4590,41 @@
           "C. Vafa"
         ],
         "year": 1996,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:hep-th/9903214": {
+      "canonical_key": "arxiv:hep-th/9903214",
+      "kind": "arxiv",
+      "identifier": "hep-th/9903214",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CveticEtAl1999"
+      ],
+      "files": [],
+      "source_sha256": "4d36c822b388ecdab082d75e8f89b6e5ad3f25a6625b9957592278639d63f56a",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T18:33:21Z",
+      "resolved": {
+        "title": "Embedding AdS Black Holes in Ten and Eleven Dimensions",
+        "authors": [
+          "M. Cvetic",
+          "M. J. Duff",
+          "P. Hoxha",
+          "James T. Liu",
+          "H. Lu",
+          "J. X. Lu",
+          "R. Martinez-Acosta",
+          "C. N. Pope"
+        ],
+        "year": 1999,
         "container": "arXiv"
       },
       "semantic_match": true,

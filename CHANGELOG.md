@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.140] - 2026-12-30
+### Added
+- **3 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0506` to `PP-0508`: a choice of coordinates that makes wedge areas finite, one surface factor for cylinders and balls, and a 5D black hole with three unequal charges.
+- **4 Pictures (`public/visuals/341`–`344`):** drawings for `PP-0502` to `PP-0505`: linked qubits, the field of a 5D black hole, two waves, slanted walls.
+- **Journal Entry (`chronicle/milestones.json`):** balls follow the rule for entropy and area, if one more thing is assumed.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** three theorems more beside `L10`, and the extra assumption for cylinders and balls in its text. No status changes: 5 of 14 steps are proved in full.
+- **Four Older Pages:** `NonBoxSurfaceFactor`, `Extremal5DEinsteinMaxwell`, `CoherentEntropyAreaEinsteinEquiv` and `EntropyToGravityEndToEndChain` name the files that answer their open points.
+
 ## [0.19.139] - 2026-12-30
 ### Added
 - **Journal Entry (`chronicle/milestones.json`):** the map to gravity now names two assumptions instead of three.
