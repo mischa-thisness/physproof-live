@@ -1,8 +1,8 @@
 {
  "date": "2026-12-30",
- "stamp": "Lean statements read at PhysProof 0ea22636, 30 December 2026",
+ "stamp": "Lean statements read at PhysProof 6906fa7e, 30 December 2026",
  "commits": {
-  "main": "0ea22636"
+  "main": "6906fa7e"
  },
  "links": [
   {
@@ -1888,7 +1888,7 @@
    "b": "Dimension and volume",
    "claim": "order fraction ⟶ 1/2 a.s. in 2D,  Var N = ρV",
    "status": "special",
-   "scope": "2D and 4D diamond, points placed independently; Poisson process in flat 4D",
+   "scope": "2D and 4D diamond, points placed independently or by the Poisson process; no preferred direction in flat 4D",
    "theorems": [
     {
      "name": "ae_prefixFraction_tendsto",
@@ -1913,12 +1913,20 @@
      "where": "main",
      "says": "4D: with more and more points the estimate of the dimension tends to 4, almost surely",
      "mainLine": 1317
+    },
+    {
+     "name": "poisson_dimension_discrimination_2d_vs_4d",
+     "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyer4DPoissonConsistency.lean",
+     "line": 570,
+     "where": "main",
+     "says": "random sprinkling, where the number of points is random too: as the density grows, the share of related pairs tells a flat 4D diamond from a flat 2D one; at every finite density an error stays possible",
+     "mainLine": 570
     }
    ],
    "assumes": [
     "The points are already scattered in a given spacetime"
    ],
-   "gap": "The laws hold for points placed independently in a flat diamond: half of all pairs are related in 2D, one tenth in 4D. They are not proved for the Poisson process or in curved spacetime.",
+   "gap": "The laws hold for points placed independently in a flat diamond: half of all pairs are related in 2D, one tenth in 4D. With growing density they also hold for the Poisson process, where the number of points is random. They are not proved in curved spacetime.",
    "near": [],
    "exp": {
     "kind": "math",

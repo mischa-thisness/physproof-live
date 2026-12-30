@@ -1,0 +1,142 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyer4DPoissonConsistency",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Sprinkle points at random into a flat diamond of spacetime and count which pairs are related. With growing density the share of such pairs tells four dimensions from two.",
+    "formal_envelope": "Causal diamonds in flat spacetime with two or four dimensions. The points fall by the Poisson law, so their number is random. Two points are related if one can influence the other. The density of points grows.",
+    "proof_engine": "For each fixed number of points the older file bounds how far the share strays from 1/10. The Poisson law makes small numbers of points rare when the density is high. Both bounds together give the limit, and a threshold between 1/10 and 1/2 tells the dimensions apart."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.MyrheimMeyer4DPoissonConsistency.finite_density_discrimination_errors_pos",
+      "PhysProof.MyrheimMeyer4DPoissonConsistency.poisson_threshold_below_tenth_fails_4D",
+      "PhysProof.MyrheimMeyer4DPoissonConsistency.poisson_threshold_above_half_fails_2D",
+      "PhysProof.MyrheimMeyer4DPoissonConsistency.boosted_2d_vs_4d_poisson_discrimination_witness"
+    ],
+    "audit_notes": "Standard axioms only. The file also proves the limits of the method: at every finite density both kinds of error have a chance above zero, and a threshold below 1/10 or above 1/2 fails."
+  },
+  "literature": {
+    "bib_keys": [
+      "Myrheim1978",
+      "Meyer1988"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Myrheim1978",
+        "ref": "CERN preprint TH-2538 (1978)",
+        "role": "Dimension from the share of related pairs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Meyer1988",
+        "ref": "PhD thesis, MIT (1988)",
+        "role": "The formula for every dimension"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Meyer gives a formula for every dimension. Here only 2 and 4 are compared, with the limit proved for random sprinkling.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the Poisson law and limits, not this count.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat diamonds with two or four dimensions, growing density.",
+      "where_idealization_breaks": [
+        "At a finite density a sample can point to the wrong dimension.",
+        "Curved spacetime and other dimensions are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Let it rain on a region of spacetime and note which drop could have influenced which. In two dimensions half of all pairs are related, in four a tenth, because the light cone takes up less of the space. Even the number of drops is left to chance here. The heavier the rain, the closer the share comes to its value.",
+    "paper_vs_kernel_trap": "`poisson_dimension_discrimination_2d_vs_4d` is about growing density. It doesn’t say that one sample gives the right answer, and it doesn’t explain why spacetime has four dimensions.",
+    "key_equation_ascii": "share of related pairs -> 1/10 (4D), 1/2 (2D)   as the density grows",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "A diamond that lasts one unit of time has the volume π/24, about 0.13. At density 1,000 about 131 points fall into it, and about 857 pairs of them are related."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The density grows",
+      "formal_binder": "atTop",
+      "what_breaks_if_dropped": "At every finite density above zero, both kinds of error have a chance above zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MyrheimMeyer4DPoissonConsistency.finite_density_discrimination_errors_pos",
+      "witness_module": "PhysProof.Foundations.Pregeometry.MyrheimMeyer4DPoissonConsistency"
+    },
+    {
+      "hypothesis_label": "The threshold lies above 1/10",
+      "formal_binder": "(hlo : 1 / 10 < τ)",
+      "what_breaks_if_dropped": "With a threshold below 1/10, dense samples from four dimensions are nearly always taken for two.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MyrheimMeyer4DPoissonConsistency.poisson_threshold_below_tenth_fails_4D",
+      "witness_module": "PhysProof.Foundations.Pregeometry.MyrheimMeyer4DPoissonConsistency"
+    },
+    {
+      "hypothesis_label": "The threshold lies below 1/2",
+      "formal_binder": "(hhi : τ < 1 / 2)",
+      "what_breaks_if_dropped": "With a threshold above 1/2, dense samples from two dimensions are nearly always taken for four.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MyrheimMeyer4DPoissonConsistency.poisson_threshold_above_half_fails_2D",
+      "witness_module": "PhysProof.Foundations.Pregeometry.MyrheimMeyer4DPoissonConsistency"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MyrheimMeyer4DPoissonConsistency.poisson_dimension_discrimination_2d_vs_4d",
+    "informal_claim": "For Poisson sprinkling into a flat 2D and a flat 4D causal diamond and any threshold τ with 1/10 < τ < 1/2: the chance that the share of related pairs is at least τ in 4D, the chance that it is at most τ in 2D, and their sum tend to 0 as the density grows.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "After a limit theorem, prove what stays possible before the limit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find the first correction from curvature."
+}

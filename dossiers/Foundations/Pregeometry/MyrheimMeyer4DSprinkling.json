@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Points placed independently in a flat 4D diamond.",
       "where_idealization_breaks": [
-        "A Poisson process, where the number of points is random too, is not covered.",
+        "A Poisson process, where the number of points is random too, is covered in MyrheimMeyer4DPoissonConsistency.",
         "Curved spacetime and other dimensions are not covered."
       ],
       "missing_omnibus_upgrade": null
@@ -119,5 +119,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove the same for the Poisson process and find the first correction from curvature."
+  "open_next_step": "Find the first correction from curvature."
 }
