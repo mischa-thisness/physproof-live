@@ -496,7 +496,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
   const reasons = Object.values(gateReasons).map((reason) => `ci-metal: ${reason}`);
   await check('soc', 'with its files', [
     ...now.socMetal, ...now.gateMetal, ...now.soc, ...days, ...reasons, ...gates('PASS', 'FAIL', 'PASS', 'NOT RUN'),
-  ], [...allOld, 'none of its figures']);
+  ], [...allOld, failed('The bare-metal status file'), failed('/metal-status.json')]);
 
   // A theorem without an entry in the axiom audit says so on its card and in the chain table.
   const text = await cdp.evalJs(`document.querySelector('[data-soc-view="chain"]').click(); document.querySelector('#soc-view').textContent`);

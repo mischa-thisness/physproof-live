@@ -29,7 +29,7 @@ export function createCommandPalette(actions) {
     ['VIEWS', `Ω · Omnibus Validation Ledger (${COUNTS.predictions} Pred · ${COUNTS.refutations} Ref · ${COUNTS.bands} Bands)`, '#lab/omnibus', () => actions.switchView('lab', 'omnibus')],
     ['VIEWS', 'Toggle Parallel Live Feeds Drawer', '8 / L', () => actions.toggleLive()],
     ['VIEWS', 'Edge, Browser & Colab Telemetry', '9 / T', () => actions.switchView('telemetry')],
-    ['VIEWS', 'Autonomous Engine Observatory', '0 / N', () => actions.switchView('engine')],
+    ['VIEWS', 'Proof engine, six stages', '0 / N', () => actions.switchView('engine')],
     ['GLOBAL', `Verify ${COUNTS.proofs_total} Proofs in Browser (nanoda_lib)`, 'V', () => actions.toggleVerify()],
     ['GLOBAL', '8-Layer Stack & Trust Surface Map', 'B', () => actions.toggleStack()],
     ['GLOBAL', 'Read-Only Remote MCP & Agent Hub', 'A', () => actions.toggleAgents()],

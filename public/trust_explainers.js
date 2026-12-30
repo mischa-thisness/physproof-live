@@ -551,7 +551,7 @@ const KEY_TIPS = new Map([
     'Forge Research & Audit Docs',
     'TIER-B PIN',
     'live',
-    'All Markdown charters, verdict cards, and Wave-2/3 campaign receipts in physproof-forge/docs/, surfaced directly in the #engine DOCS ▾ menu.',
+    'All Markdown charters, verdict cards, and Wave-2/3 campaign receipts in physproof-forge/docs/, listed under ENGINE in the documentation archive.',
     'Complete paper trail of every Forge experiment and failed/passed campaign.'
   )],
 

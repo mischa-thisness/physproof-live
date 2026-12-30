@@ -606,7 +606,7 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_bench_status',
     description:
-      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena leaderboard (/bench-v1.json): Kernel Purity, Blind 3-Mode /lean-audit Survival, Dual-Kernel nanoda_lib + noetheron.wasm replay, Wave 1 -> Wave 2 deltas & ForgeSIM X_evolve ablation, Frontier obligations, and planted fake-green traps.',
+      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena leaderboard (/bench-v1.json): Kernel Purity, Blind 3-Mode /lean-audit Survival, Dual-Kernel nanoda_lib + noetheron.wasm replay, solved targets per round, history of the waves, the Wave 2 ablation, Frontier obligations, and planted fake-green traps.',
     inputSchema: {
       type: 'object',
       properties: {

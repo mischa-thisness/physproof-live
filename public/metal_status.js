@@ -1,4 +1,4 @@
-// PhysProof Live — The figures of /metal-status.json, for #soc and #engine
+// PhysProof Live — The figures of /metal-status.json, for #soc and #os
 // Both views show a figure only if the loaded file carries it. A file that can't
 // be read, or lacks one of these values, gives null and never a default.
 

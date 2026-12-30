@@ -158,7 +158,7 @@ def _guard_mutants(forge: Path, tmp: Path) -> dict[str, Any]:
 
 
 def _sim_memory(forge: Path, system: Path, physproof: Path, tmp: Path) -> dict[str, Any]:
-    """The self-improvement memory of the forge, for the amber card in `#engine`."""
+    """The self-improvement memory of the forge, for `#engine`."""
     audit = _report(
         forge, "-m", "forge.audit_distiller",
         "--chronicle", ROOT / "chronicle" / "milestones.json", "--sim-ledger", tmp / "audit-ledger.json",

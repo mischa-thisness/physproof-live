@@ -2009,7 +2009,7 @@ export const MCP_TOOLS = [
     name: 'physproof_bench_status',
     title: 'Inspect PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena',
     description:
-      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis Arena leaderboard (/bench-v1.json): Gemini Neon (XHigh) vs. Claude Opus across Axis 1 (Kernel Purity), Axis 2 (Blind 3-Mode /lean-audit Survival), Axis 3 (Dual-Kernel nanoda_lib + noetheron.wasm cross-verification), Wave 1 -> Wave 2 deltas & ForgeSIM X_evolve ablation, Frontier tier obligations, and planted fake-green anti-Goodhart traps.',
+      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis Arena leaderboard (/bench-v1.json): Axis 1 (Kernel Purity), Axis 2 (Blind 3-Mode /lean-audit Survival), Axis 3 (Dual-Kernel nanoda_lib + noetheron.wasm cross-verification), solved targets per round, history of the waves, the Wave 2 ablation, Frontier tier obligations, and planted fake-green anti-Goodhart traps. Section all also has the strict rerun with held-out targets.',
     inputSchema: {
       type: 'object',
       properties: {

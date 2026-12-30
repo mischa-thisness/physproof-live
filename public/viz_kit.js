@@ -650,7 +650,7 @@ export function buildBarHistogram({
   return card;
 }
 
-// Interactive OLED scatter plot (powers #engine MAP-Elites Novelty x Fitness)
+// Interactive OLED scatter plot
 export function buildScatterPlot({
   title = '',
   icon = '',

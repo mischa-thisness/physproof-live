@@ -920,7 +920,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         if (k === 'verify') onVerifyProof?.(lk.target);
         else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
         else if (k === 'os') onOpenRiscv?.();
-        else if (k === 'engine') location.hash = '#engine';
+        else if (k === 'engine') location.hash = !lk.target || lk.target === 'engine' ? '#engine' : `#engine/${lk.target}`;
         else if (k === 'lab') location.hash = `#lab/${lk.target}`;
       });
     }

@@ -2472,7 +2472,7 @@ export function createTelemetryUi(ctx) {
       ['graph.wasm', 'Lazy (#graph)', 'O(V+E) 5-layout DAG solver, blast cone BFS & spatial picking'],
       ['riscv.wasm', 'Lazy (#os)', 'RV64IM + 8-PMP + Sv39 MMU emulator'],
       ['soc.wasm', 'Lazy (#soc)', '4-phase RTL simulator, Vault CE firewall & Landauer CSRs'],
-      ['stage0_lrat.wasm', 'Lazy (#soc)', 'Zero-dep RUP+Delete LRAT SAT proof checker matching pure-CIC0 Lrat0'],
+      ['stage0_lrat.wasm', 'Lazy (#engine, #soc)', 'Zero-dep RUP+Delete LRAT SAT proof checker matching pure-CIC0 Lrat0'],
       ['metal-smt.wasm', 'Lazy (#soc)', 'QF_BV CDCL bit-vector solver & stage0-lrat-check on built-in example limits'],
       ['metal-trace.wasm', 'Lazy (#soc)', 'Trace2FSM rules on a scripted .vmt trace, not one from hardware'],
       ['noetheron.wasm', 'Lazy (#soc)', 'Noetheron .bdag/.edag structural proof-DAG validator & mutant gate'],
