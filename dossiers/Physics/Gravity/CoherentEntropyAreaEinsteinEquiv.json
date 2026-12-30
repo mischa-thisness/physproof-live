@@ -24,7 +24,7 @@
       "PhysProof.CoherentEntropyAreaEinsteinEquiv.exists_nonzero_wave_admissible_araki_einstein_witness",
       "PhysProof.CoherentEntropyAreaEinsteinEquiv.admissible_one_over_r_false_instance_witness"
     ],
-    "audit_notes": "Standard axioms only. The balance is one side of an equivalence and isn’t proved. The total area can be infinite, so the second changes are taken point by point and summed. A version with a finite total area has one example, a mere change of coordinates without a wave."
+    "audit_notes": "Standard axioms only. The balance is one side of an equivalence and isn’t proved. The total area can be infinite, so the second changes are taken point by point and summed. A version for finite total areas applies to every wave, but only in specially chosen coordinates (ConvergentAreaObstruction)."
   },
   "literature": {
     "bib_keys": [

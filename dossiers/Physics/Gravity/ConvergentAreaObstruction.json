@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Gravity.ConvergentAreaObstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A free wave with weak gravity can be described in coordinates in which every wedge has a finite change of area. The usual harmonic coordinates don’t do this, and for a wave with energy some wedge’s area then falls without bound.",
+    "formal_envelope": "Coherent waves of one free scalar field with mass, in flat 4D spacetime, with weak gravity in first order. The number 1/4G is assumed. The finite areas come from one explicit choice of coordinates that reaches to infinity.",
+    "proof_engine": "Far away, the pull of the wave falls off too slowly for the area to be finite. The new coordinates remove exactly this slow part. The curvature, which no choice of coordinates changes, stays the same."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ConvergentAreaObstruction.compactGauge_gravitySolution_not_convergentArea",
+      "PhysProof.ConvergentAreaObstruction.convergentAreaSolution_not_harmonic_of_nonzero_energy",
+      "PhysProof.ConvergentAreaObstruction.convergentArea_nonzero_energy_area_unbounded_below",
+      "PhysProof.ConvergentAreaObstruction.localizedVacuumGW_convergentArea"
+    ],
+    "audit_notes": "Standard axioms only. The file shows the limits of its own result: no change of coordinates that ends at a finite distance makes the areas finite, and the harmonic condition is lost as soon as the wave has energy."
+  },
+  "literature": {
+    "bib_keys": [
+      "DorauMuch2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DorauMuch2026",
+        "ref": "Phys. Rev. Lett. 136, 091602 (2026)",
+        "role": "Relative entropy and area"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DorauMuch2026",
+        "ref": "Phys. Rev. Lett. 136, 091602 (2026)",
+        "role": "Relative entropy and area"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper links relative entropy and area on curved spacetimes. Here only weak gravity on flat spacetime is treated, and the question is whether the total change of area is finite.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integrals and derivatives, not weak gravity.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak gravity on flat spacetime, one free field with mass, coherent waves.",
+      "where_idealization_breaks": [
+        "The finite area belongs to a choice of coordinates. It isn’t a wave of finite total area.",
+        "That entropy and area balance in nature, and the number 1/4G, are put in."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A map of a mountain can be drawn so that its margin has a finite length or an endless one; the mountain doesn’t care. It is the same here. The gravity of the wave is one thing, and the coordinates that describe it another. In the usual coordinates the change of area doesn’t add up to a finite number. In the ones chosen here it is finite. What the wave does to light and matter is the same in both.",
+    "paper_vs_kernel_trap": "`convergentAreaSolution_araki_area_balance` speaks about one choice of coordinates. It doesn’t say that the wave has a finite total area, and it doesn’t derive S = A/4G.",
+    "key_equation_ascii": "h' = h + (change of coordinates):  same curvature,  finite area on every wedge,  S'' + A''/(4G) = 0",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "mathlib4"
+    ],
+    "try_it": "Draw a curve that never bends upward and bends downward somewhere, such as −s². However you shift or tilt it, on one side it falls below every floor. The area of some wedge is such a curve if the wave has energy."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The coordinates reach to infinity",
+      "formal_binder": "convergentAreaGauge m hm G f",
+      "what_breaks_if_dropped": "If the change of coordinates ends at a finite distance and the wave has energy, the area doesn’t become finite.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ConvergentAreaObstruction.compactGauge_gravitySolution_not_convergentArea",
+      "witness_module": "PhysProof.Physics.Gravity.ConvergentAreaObstruction"
+    },
+    {
+      "hypothesis_label": "The wave has energy",
+      "formal_binder": "(hE : ∃ x, 0 < classicalWaveStressEnergy m hm f x 0 0)",
+      "what_breaks_if_dropped": "Without a wave there is a ripple of pure gravity with finite area that keeps the harmonic condition.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ConvergentAreaObstruction.localizedVacuumGW_convergentArea",
+      "witness_module": "PhysProof.Physics.Gravity.ConvergentAreaObstruction"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.05,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ConvergentAreaObstruction.convergentAreaSolution_araki_area_balance",
+    "informal_claim": "For m, G > 0 and every coherent wave f of the free scalar field: the explicit change of coordinates convergentAreaGauge turns the harmonic solution of the linearized Einstein equation into one with integrable first-order area on every wedge in every frame, the wedge relative entropy is finite, and its second derivative and that of area/4G cancel.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When a finite number depends on the coordinates, say so before you use it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat waves without mass, or curved backgrounds."
+}

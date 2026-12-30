@@ -65,7 +65,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Outside the horizon of one kind of black hole in five dimensions.",
       "where_idealization_breaks": [
-        "Unequal charges need further fields, which aren’t treated.",
+        "Unequal charges need further fields; ThreeCharge5DSupergravity treats them.",
         "The horizon itself is left out, and nothing is said about entropy."
       ],
       "missing_omnibus_upgrade": null
@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Treat three unequal charges with their further fields."
+  "open_next_step": "Extend the coordinates across the horizon."
 }

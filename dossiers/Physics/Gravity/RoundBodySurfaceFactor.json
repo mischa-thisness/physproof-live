@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Gravity.RoundBodySurfaceFactor",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Under stated rules, large bodies with flat faces and no dents have the same entropy per area as boxes. Cylinders and balls do too, if one more rule is assumed: a dent-free body inside another never has more entropy.",
+    "formal_envelope": "The rules of the module NonBoxSurfaceFactor for bodies with flat faces: limited cells for every observer, quantum rules, all places alike, fading, and entropy that turning or a set of volume zero doesn’t change. Cylinders and balls need the extra rule as well.",
+    "proof_engine": "A body with flat faces is carved out of a large cube, one flat cut after another. A round body is squeezed between two bodies with many flat faces, one inside and one outside. The extra rule passes the squeeze on to the entropy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Gravity.RoundBodySurfaceFactor.isotropic_witness_meets_all_convex",
+      "PhysProof.Gravity.RoundBodySurfaceFactor.axis_rules_fail_on_round_bodies"
+    ],
+    "audit_notes": "Standard axioms only. One example meets all rules, so they are free of contradictions. Another meets all but the one on turning, and there a ball gets one and a half times what its area would give."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region’s entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RoundBodySurfaceFactor",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Casini’s limit by the walls is the starting point. That bodies with flat faces, cylinders and balls share one number is worked out here.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has volume, turns and convex sets, not entropy of regions.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat space, large bodies without dents: flat-faced ones, cylinders, balls.",
+      "where_idealization_breaks": [
+        "The extra rule for round bodies doesn’t follow from the quantum rules, and a quantum state can break it.",
+        "Round bodies with dents, horizons, gravity and the size of the number are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Archimedes found the size of a circle by squeezing it between polygons with more and more sides. This file does the same with entropy: a ball sits between two bodies with many flat faces, and their areas close in on that of the ball. But area behaves in such a squeeze, and entropy need not. A small part of a quantum system can have more entropy than the whole. That it doesn’t happen here is an assumption.",
+    "paper_vs_kernel_trap": "`entropy_has_roundBody_factor` has the extra rule ConvexMonotone among its assumptions. Strong subadditivity doesn’t imply it. The theorem says nothing about S = A/4G.",
+    "key_equation_ascii": "S(tX) = sigma t^2 area(X) + o(t^2)   for flat-faced bodies without dents, and with one more rule for cylinders and balls",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take a ball of radius 1. Its surface is 4π, about 12.6. Counted along a grid, as stairs, it is 6π, about 18.8. Finer stairs don’t help. The example without the rule on turning gives just this wrong answer."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "A larger convex body holds no less",
+      "formal_binder": "(hmono : ConvexMonotone (atRest S))",
+      "what_breaks_if_dropped": "The squeeze between flat-faced bodies no longer limits the entropy of a round one. What happens without this isn’t treated here.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "All directions are alike",
+      "formal_binder": "(hrot : RotationInvariant (atRest S))",
+      "what_breaks_if_dropped": "Without it an entropy exists that meets the other rules and gives cylinders and balls more than their area.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.RoundBodySurfaceFactor.axis_rules_fail_on_round_bodies",
+      "witness_module": "PhysProof.Physics.Gravity.RoundBodySurfaceFactor"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.RoundBodySurfaceFactor.entropy_has_roundBody_factor",
+    "informal_claim": "If cells of width ε hold at most S₀ in every frame, the entropy at rest obeys strong subadditivity, the triangle inequality, shift, rotation and null-set invariance, shared information fades with distance, and convex bodies are monotone under inclusion, then one σ ≥ 0 gives the leading surface term for all finite unions of boxes, all circular cylinders in any position and all balls, and σ > 0 exactly if some block has positive entropy.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a proof needs a rule that the subject doesn’t grant, put it in a theorem of its own and name it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find out whether round bodies need the extra rule at all."
+}

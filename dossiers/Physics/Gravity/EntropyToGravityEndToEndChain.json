@@ -67,7 +67,7 @@
       "where_idealization_breaks": [
         "Why entropy and area should balance isn’t derived, nor the number 1/4G.",
         "Space, time and the field are put in. The rules about information that start the map don’t deliver them.",
-        "For the solution used here the total area of an edge is infinite as soon as the wave has energy."
+        "For the solution used here the total area of an edge is infinite as soon as the wave has energy. Other coordinates make it finite, but they aren’t harmonic (ConvergentAreaObstruction)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -138,5 +138,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Find a solution with a finite total area, or prove that none exists."
+  "open_next_step": "Find out whether harmonic coordinates allow a finite total area for a wave with energy."
 }

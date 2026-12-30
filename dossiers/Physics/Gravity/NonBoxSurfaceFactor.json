@@ -65,7 +65,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Flat space, large blocks and right triangular prisms.",
       "where_idealization_breaks": [
-        "Balls, cylinders and general bodies are left out.",
+        "General bodies are left out. The module RoundBodySurfaceFactor treats bodies with flat faces, cylinders and balls.",
         "Horizons, gravity and the size of the number are not covered."
       ],
       "missing_omnibus_upgrade": null
@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Treat round bodies."
+  "open_next_step": "Treat bodies with dents and curved faces."
 }

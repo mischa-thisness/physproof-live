@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.QuantumGravity.ThreeCharge5DSupergravity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The black hole in five dimensions whose string states were counted solves Einstein’s equation for any three charges. It takes three electric fields of fixed strength and further fields, called scalars.",
+    "formal_envelope": "The extremal black hole with three charges of any size, outside its horizon and away from the poles of the angles. The electric fields and the scalars are written down by hand, not derived from strings.",
+    "proof_engine": "All curvatures are worked out from the metric with exact derivatives. Then only three numbers are left to compare: 2κq² has to be 1 for each of the three electric fields."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.no_pure_radial_electric_maxwell_for_unequal_charges",
+      "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.negative_control_unequal_not_vacuum_and_wrong_charge",
+      "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.threeCharge_stu_reduces_to_equalCharge",
+      "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.witness_concrete_unequal_1_2_3"
+    ],
+    "audit_notes": "Standard axioms only. For equal charges the scalars vanish and the older result comes back. For unequal ones, outward electric fields alone never solve the equation, whatever their number and strength."
+  },
+  "literature": {
+    "bib_keys": [
+      "StromingerVafa1996",
+      "CveticEtAl1999"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StromingerVafa1996",
+        "ref": "Phys. Lett. B 379, 99 (1996)",
+        "role": "Counts the states of this kind of black hole"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CveticEtAl1999",
+        "ref": "Nucl. Phys. B 558, 96 (1999)",
+        "role": "States the solution with three charges and its scalars"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The solution was known; the paper of 1999 states it in a more general form. New here is only that a computer has checked every step, outside the horizon.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no curvature of spacetimes.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Outside the horizon of one kind of black hole in five dimensions.",
+      "where_idealization_breaks": [
+        "The horizon itself and the space behind it are left out.",
+        "Where the fields come from in string theory isn’t treated, and nothing is said about entropy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Space around a black hole is bent by what fills it. With three equal charges, an electric field alone gives the right bending. But an electric field has a fixed pattern: its energy and the tension along its lines are always equal. Unequal charges need these two to differ. That takes fields of another kind, the scalars, which have one value at each point and change with the distance from the hole.",
+    "paper_vs_kernel_trap": "`threeCharge_stu_field_equations_iff` assumes the metric and the form of all fields. It doesn’t derive the entropy of a black hole, and it doesn’t show that string theory gives these fields.",
+    "key_equation_ascii": "G_ab = T_ab(scalars, three electric fields)  and scalar equations  <=>  2 kappa q_i^2 = 1  for i = 1, 2, 3",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take κ = 2. Then each of the three fields has the strength q = 1/2. For equal charges they act like one field with q² = 3 · 1/4 = 3/4, the number of the older file."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Each field has the right strength",
+      "formal_binder": "∀ i : Fin 3, 2 * κ * q i ^ 2 = 1",
+      "what_breaks_if_dropped": "If one of the three has another strength, the equations fail at every point outside the horizon.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.negative_control_unequal_not_vacuum_and_wrong_charge",
+      "witness_module": "PhysProof.Physics.QuantumGravity.ThreeCharge5DSupergravity"
+    },
+    {
+      "hypothesis_label": "The scalars are there",
+      "formal_binder": "stuLogScalars p",
+      "what_breaks_if_dropped": "Without them no sum of outward electric fields solves Einstein’s equation if the charges differ.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.no_pure_radial_electric_maxwell_for_unequal_charges",
+      "witness_module": "PhysProof.Physics.QuantumGravity.ThreeCharge5DSupergravity"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.threeCharge_stu_field_equations_iff",
+    "informal_claim": "For r₁, r₅, r_N > 0 and real κ, q₁, q₂, q₃, at every point of the exterior chart: the Einstein tensor of the three-charge metric in five dimensions equals the energy tensor of its three scalars plus κ times that of the three weighted radial electric fields, and the scalars obey their field equations, if and only if 2κqᵢ² = 1 for each i.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "After a special case, ask what the general one needs in addition, and prove that it can’t do without.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the coordinates across the horizon."
+}
