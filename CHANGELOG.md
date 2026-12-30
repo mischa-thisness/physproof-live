@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.134] - 2026-12-30
+### Added
+- **3 Proof Pages (`dossiers/`, `plain/`):** `PP-0498`, when the entropy per surface of large boxes in flat space is above zero, with its tool and its examples.
+- **Journal Entry (`chronicle/milestones.json`):** when entropy per area is above zero, with the correction below.
+
+### Changed
+- **Map from Information to Gravity (`public/data/lab-chain.json`):** a more exact text for `L10`, with the new theorem beside it. Its status stays "assumed", and it covers large boxes in flat space, not `S = A/4G`.
+
+### Fixed
+- **A Condition That Was Left Out (`dossiers/`, `plain/`, `chronicle/milestones.json`, the map):** the texts on `PP-0495` said that all directions are alike, and not that all places are alike. The theorem always had both conditions.
+
 ## [0.19.133] - 2026-12-30
 ### Added
 - **3 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0480` to `PP-0482`: relative entropy of waves across the edge of a wedge, entropy and area in balance as an equivalent of Einstein’s linear equation, and the mean action of a curved 2D diamond.

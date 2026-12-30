@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-30T09:06:51Z",
+  "generated_at_utc": "2026-12-30T09:56:21Z",
   "sources": {
-    "references_bib_sha256": "2593aeca34e3b7a485a39142a2cf0ba8e8f4f3e415d4365746de3cfabb8d9014",
-    "tag_registry_sha256": "c38af422860fdaa2a21bcbc1ddfa16e9058f4c7a338da259299c7d15b2eb6e2e",
+    "references_bib_sha256": "cc03c54b8fe4c6f9bef945a82268917f7eed0c6d0450780c8af7dc9bf96c8405",
+    "tag_registry_sha256": "18712770598c1135b1646c0349b92e576f781d8354e98a9fb78221b2ba9b4d43",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 529,
-    "total_canonical_entries": 761
+    "references_bib_count": 531,
+    "total_canonical_entries": 765
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -109,6 +109,7 @@
     "Casini2002": "arxiv:hep-th/0211253",
     "Casini2004": "doi:10.1088/0264-9381/21/9/011",
     "Casini2008": "doi:10.1088/0264-9381/25/20/205021",
+    "CasiniHuerta2009": "doi:10.1088/1751-8113/42/50/504007",
     "Chaitin1974": "doi:10.1145/321832.321839",
     "Chalmers1995": "manual:Chalmers1995",
     "Champernowne1933": "doi:10.1112/jlms/s1-8.4.254",
@@ -244,6 +245,7 @@
     "HintonZemel1993": "manual:HintonZemel1993",
     "Hochman2014": "doi:10.4007/annals.2014.180.2.7",
     "HollandsIshibashi2019": "doi:10.1088/1361-6382/ab3c1e",
+    "HollandsSanders2018": "doi:10.1007/978-3-319-94902-4",
     "Hong2016": "doi:10.1126/sciadv.1501492",
     "HongOuMandel1987": "doi:10.1103/physrevlett.59.2044",
     "Horava2009": "doi:10.1103/physrevlett.102.161301",
@@ -828,6 +830,34 @@
         "title": "Entanglement Renormalization and Holography",
         "authors": [
           "Brian Swingle"
+        ],
+        "year": 2009,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:0905.2562": {
+      "canonical_key": "arxiv:0905.2562",
+      "kind": "arxiv",
+      "identifier": "0905.2562",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CasiniHuerta2009"
+      ],
+      "files": [],
+      "source_sha256": "0b3db52e50eed3c664bb6ebd832d0dd491203348cd21d470bd3fa7634cb1e1ea",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T09:39:09Z",
+      "resolved": {
+        "title": "Entanglement entropy in free quantum field theory",
+        "authors": [
+          "H. Casini",
+          "M. Huerta"
         ],
         "year": 2009,
         "container": "arXiv"
@@ -1673,6 +1703,34 @@
           "Earl T. Campbell"
         ],
         "year": 2016,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1702.04924": {
+      "canonical_key": "arxiv:1702.04924",
+      "kind": "arxiv",
+      "identifier": "1702.04924",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "HollandsSanders2018"
+      ],
+      "files": [],
+      "source_sha256": "f6723456a92d86faa0035eed7ba1daa5dcd3b0fd7f29713a89fdbdf70eb67855",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T09:39:09Z",
+      "resolved": {
+        "title": "Entanglement measures and their properties in quantum field theory",
+        "authors": [
+          "Stefan Hollands",
+          "Ko Sanders"
+        ],
+        "year": 2017,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -5355,6 +5413,35 @@
         ],
         "year": 2015,
         "container": "Mathematical Physics Studies"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/978-3-319-94902-4": {
+      "canonical_key": "doi:10.1007/978-3-319-94902-4",
+      "kind": "doi",
+      "identifier": "10.1007/978-3-319-94902-4",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "HollandsSanders2018"
+      ],
+      "files": [],
+      "source_sha256": "7c302498d4b90b26b3ace427a32ea7afb5bbd14e1abe0c13c84e4ce1c13a7766",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T09:39:09Z",
+      "resolved": {
+        "title": "Entanglement Measures and Their Properties in Quantum Field Theory",
+        "authors": [
+          "Hollands, Stefan",
+          "Sanders, Ko"
+        ],
+        "year": 2018,
+        "container": "SpringerBriefs in Mathematical Physics"
       },
       "semantic_match": true,
       "notes": ""
@@ -12144,6 +12231,34 @@
         ],
         "year": 2017,
         "container": "Journal of Statistical Mechanics: Theory and Experiment"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1088/1751-8113/42/50/504007": {
+      "canonical_key": "doi:10.1088/1751-8113/42/50/504007",
+      "kind": "doi",
+      "identifier": "10.1088/1751-8113/42/50/504007",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CasiniHuerta2009"
+      ],
+      "files": [],
+      "source_sha256": "b7a413aee579c18e2bb73e71b978bc17492fc58d2db6d1962d37db07190677a1",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T09:39:09Z",
+      "resolved": {
+        "title": "Entanglement entropy in free quantum field theory",
+        "authors": [
+          "Casini, H",
+          "Huerta, M"
+        ],
+        "year": 2009,
+        "container": "Journal of Physics A: Mathematical and Theoretical"
       },
       "semantic_match": true,
       "notes": ""

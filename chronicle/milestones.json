@@ -25,6 +25,107 @@
   },
   "milestones": [
     {
+      "id": "when-entropy-per-area-is-above-zero",
+      "short_label": "Above zero",
+      "date_utc": "2026-12-30T10:04:53Z",
+      "title": "What would force empty space to have entropy per area: one body with some entropy is enough",
+      "summary": "An earlier entry here gave conditions under which the entropy of a large box, divided by its surface, tends to one number for all shapes of box. It left open whether that number can be zero. These three files answer it, in flat space and without gravity. The conditions stay the same: a tiny cell holds a limited amount of entropy for every observer, bending a region in time changes nothing, the rules of quantum entropy hold, all places and directions are alike, and what facing boxes know about each other fades with distance. Then the number is above zero exactly if some body made of boxes has entropy above zero, however small the body and however slowly the knowledge fades. Two bodies that know anything about each other are enough too. The idea: many copies of one box, far apart, are what three crossing families of wide plates have in common. If plates had no entropy per area, the box could have none. The entropy of one box, together with a cap on what facing boxes share, gives a lower limit on the number, and the best choices of box and gap come as close to it as you like. Two examples show that two conditions are needed. If all regions know one and the same secret, or if a single particle sits at a fixed place, there is entropy and the number is zero. Does real empty space meet the condition? Quantum field theory says that separate regions of empty space are linked (Hollands and Sanders 2018). That a small cell holds a limited amount is not known: in the theory without a smallest length it is infinite. The size of the number stays open: with a suitable limit per cell, any value above zero occurs in some example. S = A/4G stays an assumption on the map. We also correct the texts of the first entry on this: they left out that all places are alike. The theorem always had this condition.",
+      "commits": {
+        "physproof": "f4a7197ea217300ba2eb172c9f8c8dee87ff6019",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "d8df90c3b563b1d33bbeeeae023b0e8dfef9c02b"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.134",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 86,579 declarations plus 74,079 generated ones. One Claude session wrote the 3 files. Another Claude session read the statements, built them again, checked them with a second pass of the kernel and recalculated the numbers on the page. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2255,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.BoxEntropyGrid",
+          "PhysProof.Physics.Gravity.PositiveSurfaceFactor",
+          "PhysProof.Physics.Gravity.ZeroFactorExamples"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0498"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "WHYAREA-03",
+          "title": "A condition was left out of the texts",
+          "module": "PhysProof.Physics.Gravity.OneSurfaceFactor",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Release 0.19.132 listed the conditions of the first result without saying that all places are alike. The theorem has this condition inside the quantum rules. Without it the new result is false: one particle at a fixed place has entropy, and the number is zero.",
+          "kernel_fix": "No theorem changed. The ledger, the atlas, the changelog, three page texts, the map and the first journal entry now name it."
+        },
+        {
+          "id": "WHYAREA-04",
+          "title": "An example passed two rules only because they look at one corner of space",
+          "module": "PhysProof.Physics.Gravity.ZeroFactorExamples",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "One linked pair of points as the example that breaks only the sameness of places. A pair also points in a direction, and the rules on sharing and on directions are tested only for boxes with a corner at the origin.",
+          "kernel_fix": "one_particle_breaks_only_sameness: separate regions share nothing at all, and nothing changes under any map that keeps the particle's place. every_positive_factor_occurs now has boxes that really share."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "When must entropy per area be above zero? As soon as one body made of boxes has any.",
+        "text": "If small cells hold limited entropy, places and directions are alike and shared knowledge fades with distance, one box with some entropy gives every large wall a price. Its size stays open. The first card on this left out that places are alike."
+      }
+    },
+    {
       "id": "entropy-and-area-in-balance",
       "short_label": "Entropy = area?",
       "date_utc": "2026-12-30T09:25:11Z",
