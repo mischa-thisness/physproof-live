@@ -2748,6 +2748,38 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.Gravity.QuarterInThreeDimensions"],
     relPaths: ["PhysProof/Physics/Gravity/QuarterInThreeDimensions.lean"],
   },
+  {
+    id: "many-qubits-connected-graph",
+    src: "/visuals/341_many_qubits_connected_graph.svg",
+    title: "Connected interaction graph on n 3-balls yields n-qubit states (closure; exact if closed)",
+    caption: "Clauses (E0, standard axioms): n 3-balls with local turns, affine [0,1] questions, part_given & connected pairs yield relabeled n-qubits; cut graph fails; >2 levels open.",
+    modules: ["PhysProof.Foundations.ItFromBit.ManyQubitsConnectedGraph"],
+    relPaths: ["PhysProof/Foundations/ItFromBit/ManyQubitsConnectedGraph.lean"],
+  },
+  {
+    id: "extremal-5d-einstein-maxwell",
+    src: "/visuals/342_extremal_5d_einstein_maxwell.svg",
+    title: "Equal-charge 5D extremal black-hole metric solves Einstein–Maxwell iff 2κq² = 3",
+    caption: "Special case (E0, standard axioms): equal-charge 5D metric + hand-chosen A₀=q/H solves G=κT^EM iff 2κq²=3 outside horizon; unequal 3-charge dilaton/H₃ & entropy excluded.",
+    modules: ["PhysProof.Physics.QuantumGravity.Extremal5DEinsteinMaxwell"],
+    relPaths: ["PhysProof/Physics/QuantumGravity/Extremal5DEinsteinMaxwell.lean"],
+  },
+  {
+    id: "two-coherent-wave-relative-entropy",
+    src: "/visuals/343_two_coherent_wave_relative_entropy.svg",
+    title: "Two-coherent-wave wedge entropy sees only f₂ − f₁ and breaks naive h₂ − h₁ balance",
+    caption: "Special case (E0, standard axioms): 4D massive free scalar coherent waves on cut wedges; S_W(ψ₁‖ψ₂)=S_W(Ω‖W(f₂−f₁)Ω), positive balance for T[f₂−f₁], sharp 2(1−c)S'' gap.",
+    modules: ["PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy"],
+    relPaths: ["PhysProof/Physics/QFT/FreeField/TwoCoherentWaveRelativeEntropy.lean"],
+  },
+  {
+    id: "non-box-surface-factor",
+    src: "/visuals/344_non_box_surface_factor.svg",
+    title: "Blocks share σ with no new rules; slanted prisms & turned blocks also need O(3) & null invariance",
+    caption: "Clauses (E0, standard axioms): flat space; blocks share σ with no extra rules; without O(3) symmetry slopes show staircase excess; prisms also need null invariance.",
+    modules: ["PhysProof.Physics.Gravity.NonBoxSurfaceFactor"],
+    relPaths: ["PhysProof/Physics/Gravity/NonBoxSurfaceFactor.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
