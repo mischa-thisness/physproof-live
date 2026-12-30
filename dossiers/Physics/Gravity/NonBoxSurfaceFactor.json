@@ -25,7 +25,7 @@
       "PhysProof.Gravity.NonBoxSurfaceFactor.axis_rules_fail_on_slanted_bodies",
       "PhysProof.Gravity.NonBoxSurfaceFactor.repairedPairs_hasBlockSurfaceFactor"
     ],
-    "audit_notes": "Standard axioms only. An example meets all rules but the one on turning: there, a slanted wall gets more entropy per area than a straight one. Another example meets all rules, so they don’t contradict each other."
+    "audit_notes": "Standard axioms only. An example meets all rules but the one on turning: there, a slanted wall gets more entropy per area than a straight one. Another example meets all rules, so they are free of contradictions."
   },
   "literature": {
     "bib_keys": [

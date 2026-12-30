@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The paper needs one interaction, for systems that are all alike. The file proves that swapping parts then makes every pair interact. Here the systems need not be alike, but the interactions must link them all.",
+    "hypothesis_delta": "The paper needs one interaction, for systems that are all alike. The file proves that swapping parts then makes every pair interact. Here the systems need not be alike, but the interactions must link all systems.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Has matrices, groups and graphs, not this theorem.",
