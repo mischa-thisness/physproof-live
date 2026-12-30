@@ -25,6 +25,78 @@
   },
   "milestones": [
     {
+      "id": "corrections-to-the-newest-pages",
+      "short_label": "Corrections",
+      "date_utc": "2026-12-30T22:13:28Z",
+      "title": "A second reading found errors on the newest pages, and they are corrected",
+      "summary": "A computer checks the theorems here, but not the sentences about them. So Gemini compared the texts and pictures of the eleven newest numbered theorems, PP-0502 to PP-0512, with the Lean files. It listed 41 sentences as wrong or too strong. A Claude session has checked most of them so far, and this release corrects those on eight pages. The proofs themselves don’t change. Some sentences were wrong. The formula for the black hole with three charges lacked a factor of one half. A picture said that a file gives no bound on the entropy per area, but it does give an upper one. Another named two sources that the theorem doesn’t rest on. Others claimed too much. The area in the link to gravity falls without bound only if the wave has energy. Radial electric fields alone don’t suffice for the black hole with unequal charges; nothing was shown about other electric fields. And layered orders were compared with orders in flat spacetime of two dimensions, not with spacetime as such. Where the journal itself was wrong, the entry now says what was corrected. The remarks on two more pages, and a list of conditions that some short texts leave out, are still to be checked. No step on the map changes its status.",
+      "commits": {
+        "physproof": "0605b0cd18172336a1e4d32a533edc4da52348c0",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "f9546955a21ac13ea3cc3556e3fc9782def95e11"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.145",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed. Gemini compared the texts with the Lean files. A Claude session read the Lean statements behind the corrected sentences before changing them. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "Not affected: no theorem changed."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2281,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "The proofs are checked by a computer, the sentences about them are not. We found errors in some.",
+        "text": "A missing factor of one half, a wrong source, and claims that went too far: eight of the newest pages and pictures are corrected. No theorem changes. More remarks are still being checked."
+      }
+    },
+    {
       "id": "three-layers-against-flat-spacetime",
       "short_label": "Layers or spacetime",
       "date_utc": "2026-12-30T21:08:16Z",
