@@ -1,8 +1,8 @@
 {
  "date": "2026-12-30",
- "stamp": "Lean statements read at PhysProof 6401cc54, 30 December 2026",
+ "stamp": "Lean statements read at PhysProof 92008a57, 30 December 2026",
  "commits": {
-  "main": "6401cc54"
+  "main": "92008a57"
  },
  "links": [
   {
@@ -2019,7 +2019,7 @@
     }
    ],
    "assumes": [],
-   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. With quantum phases, orders with at most two layers and all full orders with three layers are proved here to cancel strongly against their number, the latter at every coupling that is not resonant. The sums need not vanish, and nothing shows that orders like a spacetime win. With real weights, an easier question, orders with three layers are not suppressed.",
+   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. With quantum phases, orders with at most two layers and all full orders with three layers are proved here to cancel strongly against their number, the latter at every coupling that is not resonant. The sums need not vanish. At resonant couplings the full three-layer orders even outweigh all orders that fit into flat 2D. At other couplings a bound would have to fall about like 2^(−n²/4) to decide that comparison, much faster than the one proved here. Nothing shows that orders like a spacetime win. With real weights, an easier question, orders with three layers are not suppressed.",
    "near": [
     {
      "name": "norm_twoLayerWeightSum_le_three_pow_of_norm_le_one",
@@ -2044,6 +2044,14 @@
      "where": "main",
      "says": "all full three-layer orders, each counted once: the sum divided by their number tends to 0 exactly when the coupling is not resonant",
      "mainLine": 1609
+    },
+    {
+     "name": "minkowskiTwoOscillatingToFullSumRatio_tendsto_zero_of_abs_cos_eq_one",
+     "file": "PhysProof/Foundations/Pregeometry/FullThreeLayerVsTwoDimBound.lean",
+     "line": 442,
+     "where": "main",
+     "says": "the obstacle at resonant couplings: orders that fit into flat 2D become negligible against full three-layer orders, phases included",
+     "mainLine": 442
     },
     {
      "name": "real_weight_dense_suppression_4d",

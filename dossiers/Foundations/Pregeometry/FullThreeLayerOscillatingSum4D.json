@@ -130,5 +130,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Compare the sum with the orders that look like a spacetime."
+  "open_next_step": "Find the true size of the sum away from resonance. FullThreeLayerVsTwoDimBound says how small it must be to lose against flat 2D orders."
 }

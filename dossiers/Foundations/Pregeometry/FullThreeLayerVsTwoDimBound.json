@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FullThreeLayerVsTwoDimBound",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "At special couplings the orders with three layers outweigh all orders that fit into flat 2D spacetime, phases included. At other couplings an exponential bound is too weak to decide.",
+    "formal_envelope": "Orders on n labelled points for growing n. One side holds the orders with three full layers, the other those that fit into flat spacetime with one space dimension. The phases come from the action of Benincasa and Dowker for four dimensions.",
+    "proof_engine": "At a resonant coupling every phase equals 1, so both sums are plain counts. At most n^(2n) orders fit into flat 2D, but there are about 2^(n²/4) with three layers. The same count shows how strong a bound must be at other couplings."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.FullThreeLayerVsTwoDimBound.minkowskiTwoOrderCount_pos",
+      "PhysProof.Pregeometry.FullThreeLayerVsTwoDimBound.quadExpThreeLayerToMinkowskiTwoRatio_tendsto_zero_of_quarter_lt",
+      "PhysProof.Pregeometry.FullThreeLayerVsTwoDimBound.witness_resonant_couplings_threeLayer_outweighs_minkowskiTwo",
+      "PhysProof.Pregeometry.FullThreeLayerVsTwoDimBound.witness_thirtyNineFortieths_and_quarter_threshold"
+    ],
+    "audit_notes": "Standard axioms only. The file also finds the threshold: a bound like 2^(-c n²) is too weak for c below 1/4 and strong enough for c above 1/4."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "KleitmanRothschild1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The action in four dimensions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "KleitmanRothschild1975",
+        "ref": "Trans. Amer. Math. Soc. 205, 205 (1975)",
+        "role": "Three-layer orders are the bulk of all orders"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The sources give the action and the count of orders. The comparison of the two sums is our own.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sums and orders, not this action.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Labelled orders for growing n; the full statement holds at resonant couplings.",
+      "where_idealization_breaks": [
+        "Away from resonance the size of the true sum stays open.",
+        "Orders that fit into four-dimensional spacetime are not compared."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two groups of orders compete. The sandwiches with three layers are far more numerous, the orders of a flat spacetime are few. Quantum phases could still make the sandwiches cancel. At special couplings all phases agree, so nothing cancels and the sandwiches win. Elsewhere they do cancel in part, but the bound proved so far is far too weak to say who wins.",
+    "paper_vs_kernel_trap": "`minkowskiTwoOscillatingToFullSumRatio_tendsto_zero_of_abs_cos_eq_one` needs a resonant coupling. At other couplings the file speaks about bounds. It doesn’t say that the sum over the sandwiches is large there.",
+    "key_equation_ascii": "|sum over flat 2D orders| / |sum over full three-layer orders| -> 0   at resonance",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "Take 100 points. At most 10⁴⁰⁰ orders fit into flat 2D. With 25, 50 and 25 points in the layers alone, there are more than 10⁷⁹⁰ sandwiches."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The coupling is resonant",
+      "formal_binder": "(hβ : |Real.cos (bd4CouplingAngle β / 2)| = 1)",
+      "what_breaks_if_dropped": "At other couplings the sizes of the two sums are not known here. A bound that falls faster than 2^(-c n²) with some c above 1/4 would settle the comparison with the number of flat 2D orders.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.FullThreeLayerVsTwoDimBound.quadExpThreeLayerToMinkowskiTwoRatio_tendsto_zero_of_quarter_lt",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FullThreeLayerVsTwoDimBound"
+    },
+    {
+      "hypothesis_label": "n grows",
+      "formal_binder": "atTop",
+      "what_breaks_if_dropped": "For three points all 19 orders fit into flat 2D, and just 6 of them have three layers.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.FullThreeLayerVsTwoDimBound.minkowskiTwoOscillatingToFullSumRatio_tendsto_zero_of_abs_cos_eq_one",
+    "informal_claim": "At couplings β with |cos(2β/√6)| = 1, the sum of the 4D Benincasa–Dowker phases over all orders on n labelled points that embed in flat 2D Minkowski space, divided in size by the sum over all full three-layer orders, tends to 0 as n grows.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "After an upper bound, ask what it is too weak to decide.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find the true size of the three-layer sum away from resonance."
+}
