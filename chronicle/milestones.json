@@ -28,6 +28,7 @@
       "id": "three-layers-against-flat-spacetime",
       "short_label": "Layers or spacetime",
       "date_utc": "2026-12-30T21:08:16Z",
+      "class": "PROOF",
       "title": "At special couplings, layered orders outweigh flat two-dimensional ones, phases included",
       "summary": "The entry before this one shows that quantum phases cancel full three-layer orders strongly against their own number. Does that suffice for something like spacetime to win? The new file compares them with the orders that fit into flat spacetime with one space dimension. There are far fewer of those: for 100 points at most 10⁴⁰⁰, against more than 10⁷⁹⁰ sandwiches. At special couplings, where each link turns the phase by whole turns, nothing cancels. There the flat orders become negligible as the number of points grows, phases included. At all other couplings the sandwiches cancel in part, but the bound we have falls like a fixed number to the power n, and the file proves that no bound of this kind can decide the comparison. One would need a fall about like 2 to the power minus n²/4. That says how strong a better theorem must be. It says nothing about the true size of the sum, which may be much smaller than the bound. Orders that fit into four-dimensional spacetime are not compared. The step stays missing on the map, and 5 of 14 steps on the main road are proved in full.",
       "commits": {
@@ -108,6 +109,7 @@
       "id": "all-three-layer-orders-cancel",
       "short_label": "Three-layer orders",
       "date_utc": "2026-12-30T20:40:28Z",
+      "class": "PROOF",
       "title": "Quantum phases cancel all three-layer orders together, except at special couplings",
       "summary": "If spacetime is made of discrete points, one needs to know why it doesn’t look like a sandwich. Kleitman and Rothschild showed in 1975 that almost all large orders have just three layers: some points at the bottom, about half in the middle, the others on top. Such an order looks like no spacetime. In quantum theory every order carries a phase, like the hand of a clock, and the hands are added. In 2023 Carlip, Carlip and Surya found that this suppresses layered orders. An earlier file here proved a bound for three layers that are fixed beforehand. The new file adds up all full three-layer orders of labelled points, and each counts once. Divided by their number, the sum tends to zero as the number of points grows, and quickly. There is an exact condition: at special couplings, where each link turns the hand by whole turns, nothing cancels at all. The result has limits. The sum is small against the number of these orders, which is huge, so it can still be large. Orders with other numbers of layers are left out, and nothing shows that orders like a spacetime win. So this step stays missing on the map, and 5 of 14 steps on the main road are proved in full.",
       "commits": {
@@ -188,6 +190,7 @@
       "id": "random-rain-tells-two-dimensions-from-four",
       "short_label": "Counting dimensions",
       "date_utc": "2026-12-30T20:04:43Z",
+      "class": "PROOF",
       "title": "Random rain on spacetime tells two dimensions from four",
       "summary": "Suppose you know only which events can influence which. Can you tell how many dimensions spacetime has? An idea of Myrheim and Meyer says yes: scatter points at random and count the pairs in which one can influence the other. In flat space with two dimensions, one of space and one of time, half of all pairs are related. With four dimensions it is a tenth, because the light cone takes up less of the space. An earlier file proved this for a given number of points. In a random sprinkling, as causal set theory uses it, the number of points is random as well, like drops in a rain shower. The new file covers this case. The denser the points, the closer the share comes to 1/10 or 1/2, and any threshold between the two tells the dimensions apart with a chance of error that tends to zero. The file also proves the limits: at every finite density an error stays possible, and a threshold outside that range fails. It holds for flat diamonds in two and four dimensions, not for curved spacetime. And it doesn’t explain why there are four dimensions, because the points are placed in a given spacetime from the start. On the map this step keeps its status as a special case, and 5 of 14 steps on the main road are proved in full.",
       "commits": {
@@ -268,6 +271,7 @@
       "id": "random-points-give-the-size-of-spacetime",
       "short_label": "Random points",
       "date_utc": "2026-12-30T19:35:07Z",
+      "class": "PROOF",
       "title": "Random points give not only the shape of spacetime, but its size",
       "summary": "One road to gravity starts with almost nothing: points, and the relation of who can influence whom. How much of spacetime is in that? An earlier file answered for a fixed number of random points in four dimensions. The chances of all patterns of influence fix the shape of flat spacetime, and of spacetimes that are a factor times flat, but not the size. The new file lets the points fall like rain, so their number is random too. Then the size comes out as well. The reason is simple: the smaller a spacetime is, the more often no point falls into it at all. The chance of that is exp(−ρV), with the density ρ and the volume V, so whoever knows it knows the volume. The points carry no names, which is how such patterns, called causal sets, are usually meant. The result needs a density above zero and a finite volume, and examples show that a fixed number of points is not enough. It holds for one simple family of spacetimes, not for curved ones in general. And it uses the chances of all patterns. Whether a single large pattern can come from essentially one spacetime only is a famous conjecture, and it stays open. That is why the step on the map keeps its status as a conjecture, and 5 of 14 steps on the main road are proved in full.",
       "commits": {
@@ -358,6 +362,7 @@
       "id": "round-bodies-and-a-choice-of-coordinates",
       "short_label": "Round bodies",
       "date_utc": "2026-12-30T18:57:34Z",
+      "class": "PROOF",
       "title": "Balls follow the rule for entropy and area, if one more thing is assumed",
       "summary": "Three new files continue the road from information to gravity, and each says what it leaves open. The first is about entropy per area. Under stated rules, boxes and slanted walls in flat space share one number. Now every body with flat faces and no dents shares it. Cylinders and balls do too, but only with one more assumption: a dent-free body inside another never has more entropy. Quantum theory doesn’t promise that. The size of the number stays open. The second is about the link between a wave’s information and its gravity, which compares entropy with area. In the usual coordinates that area is infinite for a wave with energy. The file finds coordinates in which it is finite, for every wave of a simple field in weak gravity. This is a choice of description, not a new kind of wave. It has a price: the usual condition on coordinates is lost, and the area at some edge falls without bound. That entropy and area balance is still assumed. The third returns to the special black hole in five dimensions. An earlier entry checked that it solves Einstein’s equation if its three charges are equal. Now the charges can differ. Electric fields alone then don’t suffice, whatever their strength, and further fields called scalars are needed. The solution was known, and all fields are put in by hand. It says nothing about why area is entropy. Four new pictures show the results of the last round. No step of the map changes its status: 5 of 14 are proved in full.",
       "commits": {
@@ -442,6 +447,7 @@
       "id": "two-assumptions-instead-of-three",
       "short_label": "Two assumptions",
       "date_utc": "2026-12-30T16:47:22Z",
+      "class": "PROOF",
       "title": "The map to gravity now names two assumptions instead of three",
       "summary": "The road from information to gravity has 14 steps on this site's map. Two entries on it have changed; no theorem has. First, conserved energy (L19): the road needs energy to be conserved at every point of a curved spacetime. This was marked as assumed and is now a special case. For classical matter, which means matter without quantum effects, it is proved that energy is conserved if the action, the formula behind the laws of the matter, does not depend on how one draws coordinates, and the matter obeys its field equations. This is checked for scalar fields and light. For quantum fields on a curved spacetime it is still an input, and the heat on this road is the heat of quantum fields. Second, the entropy of horizons (L10): this step stays assumed, but the number 1/4G is no longer listed as an assumption of its own. If heat follows Jacobson's rule on every tiny horizon, energy is conserved and dust is the only matter, then weighing dust at two densities gives the number. That rule, and that entropy goes with area at all, are still assumed. So is a spacetime that is already there. The count is now 5 steps proved, 6 proved for a special case, 2 assumed and 1 missing. This is not a derivation of gravity from information.",
       "commits": {
@@ -523,6 +529,7 @@
       "id": "quantum-bits-in-a-row",
       "short_label": "Bits in a row",
       "date_utc": "2026-12-30T16:04:45Z",
+      "class": "PROOF",
       "title": "Quantum bits in a row, two waves, slanted walls and a known black hole",
       "summary": "How much does it take to get from information to gravity? Four new files make the road a little wider, and each names what it assumes. The first is about its start. Systems that each know one bit, with states that form a ball, obey quantum theory together. Until now the proof needed an interaction between every two of them. Now it is enough that the interactions link them all, as neighbours in a row. If the links leave a gap, a counterexample shows what goes wrong. The second compares two waves of a quantum field, seen from half of space. Only their difference counts, as was known. So if entropy and area balance, which is still assumed, the gravity that fits is that of the difference wave. It is not the gravity of one wave minus that of the other. The third is about entropy per area. Under stated rules all large boxes in flat space have the same one. Now this also holds for bodies made of boxes, and for slanted walls, if turning a body or adding a set of volume zero doesn’t change its entropy. Without the rule on turning, an example charges more for a slope. The size of the number stays open. The fourth looks at the special black hole in five dimensions from an earlier entry. With three equal charges, and with an electric field put in by hand, it solves Einstein’s equation outside its horizon. That was known; here a computer has checked it. It says nothing about why area is entropy. No step of the map changes its status: 5 of 14 are proved in full.",
       "commits": {
@@ -619,6 +626,7 @@
       "id": "pictures-for-the-road-to-gravity",
       "short_label": "62 pictures",
       "date_utc": "2026-12-30T15:04:30Z",
+      "class": "TOOL",
       "title": "A picture for each of the 62 newer numbered modules",
       "summary": "Since the last entry about pictures, 62 modules with numbered theorems have come in: the road from information to gravity, waves, black holes, and entropy per area. Each of them has a picture now. With these, all 342 modules that hold one of the 418 numbered theorems have a picture; some share one. Open a module in the index and the picture is on its page; a click makes it larger. Each picture shows what the theorem says, as a drawing, a curve or a table, with the names of the theorems in Lean. A box on each one says what is assumed and what is not covered. For example, the picture on the quarter says that it does not explain why space has three dimensions. The one on the black hole count says that both numbers it compares are put in from string theory. Curves drawn as schematic only show the idea. A picture is an explanation, not a proof: only the Lean file counts. Gemini drew the pictures and compared them with the Lean files. A Claude session looked at all of them and recalculated some of the numbers, such as the count of black hole states and the numbers for 3 to 12 space dimensions. It found two pictures in which the drawing ran into the text, one wrong symbol, and a few titles that claimed too much or could be misread; these are corrected. No person outside the project has checked them. When a module changes later, its picture has to be drawn again.",
       "commits": {
@@ -697,6 +705,7 @@
       "id": "what-sets-the-size-of-entropy-per-area",
       "short_label": "Why a quarter",
       "date_utc": "2026-12-30T14:17:22Z",
+      "class": "PROOF",
       "title": "What sets the size of entropy per area: not a rule without a length, but the strength of gravity, if heat obeys Jacobson's rule",
       "summary": "Two earlier entries here gave conditions under which large boxes in empty space have one entropy per area, and showed when it is above zero. Its size stayed open. These nine files say where it can't come from, and what sets it if a rule about heat is assumed. First: a rule that contains no length can't fix a positive size. Look at a world through a magnifying glass: the rules still hold, only the smallest cells look bigger, but each square metre holds a different amount. So a rule without a length that allows one positive size allows them all. This is an old argument about units, now exact for these rules. If a smallest cell holds only so much entropy for every observer, however fast, there is a ceiling: one full cell for each cell-sized square of wall. Second: assume, as Ted Jacobson did in 1995, that on every tiny horizon heat equals temperature times the change of entropy, with entropy proportional to area and the temperature that Unruh found. Assume also that energy is conserved and that dust is the only matter. Then falling dust pulls itself together as Newton says, up to a constant, and each fixes the other: the entropy per area is 1/(4Għ), with G measured by comparing dust at two densities. So under these assumptions the quarter follows. It is 2π from the temperature, times one half, divided by the 4π of a sphere. If Einstein's equation is assumed in other numbers of space dimensions, with the same link to entropy, and G is still defined by the force between masses, only three dimensions give a quarter; four give 2/(3π). Third: do horizons follow? The number may differ from place to place at first. The heat rule itself makes it the same everywhere in a connected region, for horizons that don't yet grow or shrink where heat is compared: a varying number would change entropy before any heat has arrived. Christopher Eling, Raf Guedens and Ted Jacobson saw this clash in 2006, and our page on it from the first round now credits them. What stays assumed: the heat rule with its temperature, and that a horizon's entropy is the entropy between regions of empty space. The map from information to gravity stays as it was: S = A/4G is an assumption there.",
       "commits": {
@@ -806,6 +815,7 @@
       "id": "the-road-in-one-chain",
       "short_label": "One chain",
       "date_utc": "2026-12-30T13:26:58Z",
+      "class": "PROOF",
       "title": "From entropy to gravity in one chain, with a name for every step that is still assumed",
       "summary": "How far does the road from information to gravity go today? Six new files answer that, and they also try to break it. The first joins the last steps for weak gravity on flat spacetime: if the relative entropy of a wave and area/4G balance on every half-space, Einstein’s equation in its weak form follows, and with it gravitational waves. The balance is assumed, and so are flat spacetime, the field and the number 1/4G. Each open step has a name, and an example shows what breaks without it. Newton’s law for a body at rest needs an assumption of its own, because relative entropy of these waves cannot describe a body at rest. The second file tries another allowed formula for the energy of the field. The link breaks, unless the entropy of an area gets the extra term that Robert Wald found in 1993 for black holes. The third shows which energy counts: the mean energy of the quantum wave is that of an ordinary wave. The fourth is about entropy and area in ordinary matter: for electrons that ignore each other, on a finite lattice with an energy gap, the entropy of a region is at most a constant times its boundary. An earlier entry could prove this only for a trace. The fifth is about one special black hole in five dimensions, treated by Andrew Strominger and Cumrun Vafa in 1996. A count of string states and a quarter of the area agree for large momentum. Both formulas are taken from string theory, so this is no proof of S = A/4G. The sixth goes back to the start of the road: any number of systems that each know one bit, with states that form a ball, obey quantum theory together if every two of them can interact. Before, that was proved for two. No step of the map changes its status: 5 of 14 are proved in full.",
       "commits": {
@@ -915,6 +925,7 @@
       "id": "when-entropy-per-area-is-above-zero",
       "short_label": "Above zero",
       "date_utc": "2026-12-30T10:04:53Z",
+      "class": "PROOF",
       "title": "What would force empty space to have entropy per area: one body with some entropy is enough",
       "summary": "An earlier entry here gave conditions under which the entropy of a large box, divided by its surface, tends to one number for all shapes of box. It left open whether that number can be zero. These three files answer it, in flat space and without gravity. The conditions stay the same: a tiny cell holds a limited amount of entropy for every observer, bending a region in time changes nothing, the rules of quantum entropy hold, all places and directions are alike, and what facing boxes know about each other fades with distance. Then the number is above zero exactly if some body made of boxes has entropy above zero, however small the body and however slowly the knowledge fades. Two bodies that know anything about each other are enough too. The idea: many copies of one box, far apart, are what three crossing families of wide plates have in common. If plates had no entropy per area, the box could have none. The entropy of one box, together with a cap on what facing boxes share, gives a lower limit on the number, and the best choices of box and gap come as close to it as you like. Two examples show that two conditions are needed. If all regions know one and the same secret, or if a single particle sits at a fixed place, there is entropy and the number is zero. Does real empty space meet the condition? Quantum field theory says that separate regions of empty space are linked (Hollands and Sanders 2018). That a small cell holds a limited amount is not known: in the theory without a smallest length it is infinite. The size of the number stays open: with a suitable limit per cell, any value above zero occurs in some example. S = A/4G stays an assumption on the map. We also correct the texts of the first entry on this: they left out that all places are alike. The theorem always had this condition.",
       "commits": {
@@ -1016,6 +1027,7 @@
       "id": "entropy-and-area-in-balance",
       "short_label": "Entropy = area?",
       "date_utc": "2026-12-30T09:25:11Z",
+      "class": "PROOF",
       "title": "Entropy and area in balance: exactly then Einstein’s equation holds, for weak gravity",
       "summary": "Can gravity follow from information? In 1995 Ted Jacobson showed a way: count the area of a horizon as entropy and demand that heat and entropy balance. In 2025 Philipp Dorau and Albert Much used relative entropy for this, a number that says how well a state can be told from empty space. This release proves such a step exactly, in a simple world: weak gravity on flat spacetime, and coherent waves of one free field with mass. Follow the edge of a half-space along a light ray. The relative entropy of the wave changes, and so does the area of the edge. The second changes of relative entropy and of area/4G cancel for every half-space, in every direction and at every shift, if and only if Einstein’s equation holds in its form for weak gravity. That they should cancel is not proved. Nor is the number 1/4G, and the wave does not feel the gravity it makes. The total area can be infinite, so its second changes are taken point by point and summed. The step needs a formula that Roberto Longo proved in 2019, now also proved in Lean: the relative entropy of a wave equals its energy in the half-space, counted by the distance from the edge, even if the wave crosses it. A third result is about space made of points. In a curved diamond with one space dimension, the mean of the discrete action tends to 1 plus a quarter of the total curvature. There this total contains no gravity. No step of the map changes its status: 5 of 14 are proved in full. We also correct a mistake of the last release: an energy was said to be summed over half of space, but the theorem sums over all of it, with the half behind the edge as negative.",
       "commits": {
@@ -1119,6 +1131,7 @@
       "id": "weak-gravity-from-flat-planes",
       "short_label": "Weak gravity",
       "date_utc": "2026-12-30T07:49:16Z",
+      "class": "PROOF",
       "title": "Weak gravity from sums over flat planes, and what the heat rule leaves open: 18 results",
       "summary": "In 1995 Ted Jacobson derived Einstein’s equation from a rule about heat and area. This release adds 18 theorems around that idea; Gemini wrote them. Three of them are steps for weak gravity in flat space. The bending of light, added up over a flat plane, is the slowing down of the plane’s area. For a simple wave, the second change of its energy along a light ray depends on the edge alone. And if bending and matter balance on every such plane, Einstein’s equation holds at every point, in its form for weak gravity. That the two sides balance is put in: it does not yet follow from information. Another result reads the bill of Jacobson’s rule. By itself it gives Einstein’s equation without its trace. Conserved energy, the cosmological constant and the strength of gravity stay free, and examples show it. For classical matter, conserved energy follows from laws that do not depend on coordinates. One step of the map moves up: the start, from rules about information to quantum theory, is now proved for the smallest system and for two of them together, if the states of each form a ball; for two, a mirror image also fits. An open joint is closed: two ways to define the flow of time in a quantum field are the same. About space made of points: in flat spacetime the chances of all patterns of cause and effect fix the geometry up to its size, and quantum phases largely cancel the most common wrong shapes. That real spacetimes win is not shown. The count of steps proved in full stays at 5 of 14, and the step that joins heat to gravity is still an assumption.",
       "commits": {
@@ -1263,6 +1276,7 @@
       "id": "why-entropy-follows-area",
       "short_label": "Why area",
       "date_utc": "2026-12-30T07:44:16Z",
+      "class": "PROOF",
       "title": "Why entropy could follow area: three assumptions on top of the rules of quantum entropy",
       "summary": "A black hole's entropy grows with its area, not with its volume. Physics can calculate this, but on our map from information to gravity it is an assumption. These 18 files ask what simpler assumptions would give it, in flat space and without gravity. The main result needs the general rules of quantum entropy and three more assumptions. A tiny cell holds a limited amount of entropy, for every moving observer. All places and directions are alike. What two facing boxes know about each other, per area, fades with the distance between them. Then the entropy of a large box, divided by its surface, tends to one number that is the same for every shape of box. The number may be zero, and nothing here gives its value. That moving observers limit entropy by the walls is an argument of Horacio Casini from 2002. One example meets all the assumptions with a number above zero, but it is no model of nature. A second result: if two kinds of matter swap energy in a certain way, and heat buys area on every small horizon as Ted Jacobson assumed in 1995, both kinds must buy it at the same price. A third result closes a road: if Casini's exact rules of 2004 held at every size, with one limit per area for all stacks of thin plates, and if far plates shared ever less, then wide plates would have no entropy per area at all. A smallest length, or some other break with those rules, is needed. S = A/4G stays an assumption on the map: horizons, their temperature and the number 1/4G are not covered.",
       "commits": {
@@ -1381,6 +1395,7 @@
       "id": "twenty-eight-steps-to-gravity",
       "short_label": "28 steps to gravity",
       "date_utc": "2026-12-30T03:51:52Z",
+      "class": "PROOF",
       "title": "28 results along the road from information to gravity, and what each one leaves open",
       "summary": "The map in the lab follows a road from information to gravity in 14 steps. This release adds 28 theorems along it. One step moves up: L08, about the entropy of a region of a quantum field, is now proved for a special case. The entropy of such a region is said to be infinite, so one compares two states instead. For one simple field, half of flat space and the gentlest excitations, the comparison is finite and equals an energy. That the entropy itself is infinite, and that differences of entropy are finite, is not proved here. Around black holes: outside a round mass there is locally only one possible form of empty space; light bending and turning orbits are computed from it; the formulas for spinning and for charged black holes solve Einstein’s equation; weak gravitational waves travel at the speed of light. About space made of points: the share of related pairs gives the dimension 4, and a wave equation works on a single random set of points in flat space with one dimension of space. About quantum theory: the rule for chances now covers infinitely many levels, if chances add up over infinitely many outcomes. The two halves of empty space are entangled as strongly as quantum theory allows. Several results rest on something that is put in by hand, and their pages say so: how an accelerated detector reacts, how two small masses are coupled, how noise changes in time. The count of steps proved in full stays at 5 of 14. The step that joins heat to gravity is still an assumption, and none of this shows that space is made of information.",
       "commits": {
@@ -1552,6 +1567,7 @@
       "id": "pictures-for-modules",
       "short_label": "Pictures for modules",
       "date_utc": "2026-12-29T23:21:01Z",
+      "class": "TOOL",
       "title": "A picture for every numbered module",
       "summary": "The library has 356 numbered theorems in 280 modules. Until now, ten pages of the site had a picture. Now each of these 280 modules has one: 268 new pictures, and some modules share one. Open a module in the index and the picture is on its page; a click makes it larger. Each picture shows what the theorem says: as a drawing, a curve or a table, with the names of the theorems in Lean. It also says how far the theorem goes. If it covers only a special case, if something is assumed, or if it is a toy model, that is written in the picture. Curves marked as exact are calculated from the formula; drawings marked as schematic or illustrative only show the idea. About 40 pictures show theorems from OpenAI’s mathematics library, and name it. A picture is an explanation, not a proof: only the Lean file counts. Gemini drew the pictures and compared them with the Lean files. A Claude session looked at all of them and recalculated some of the numbers. It found one wrong drawing, two inaccurate numbers and some wording that claimed too much; these are corrected. No person outside the project has checked them. The numbers in the pictures are fixed: when a module changes later, its picture has to be drawn again.",
       "commits": {
@@ -1625,6 +1641,7 @@
       "id": "timer-assumption-gone",
       "short_label": "No timer assumption",
       "date_utc": "2026-12-29T22:22:05Z",
+      "class": "RTL",
       "title": "Separated programs: the proof no longer needs an assumption about the timer",
       "summary": "Two programs take turns on our processor, and a timer decides when they switch. Until now, the proof that they learn nothing extra about each other needed an assumption: it compared two runs, and in both the timer had to go off at the same steps of the watched program. The new proof doesn’t need that. It counts only the instructions that the watched program really carries out, and the timer may go off at different points in the two runs. It compares the first instruction of one run with the first of the other, the second with the second, and so on, as far as both runs get. The first program learns nothing about the second: its registers and its memory are the same in both runs, whatever the other program does or stores. The second program can read the mailbox, so for it there is one condition: the mailbox must hold the same at each of its instructions in both runs. Then the rest that it sees is the same too. So it learns only what is in the mailbox, and at which of its instructions a message is there. Lean proves this for any two programs, first for the model of the instructions and then for the circuit with the timer. For both, examples show that the conditions can be met, and that there are runs which switch back and forth. The limits: how much time passes, and how far a program gets in it, isn’t covered. The theorem is about the circuit in Lean, not directly about the printed Verilog. The two keys are fixed and public, so a confirmation is worth nothing against somebody who knows them. The serial output isn’t compared: somebody who watches that line sees when messages are sent and checked. The older kernel with a single switch still has the assumption about the timer. Nothing ran on real hardware.",
       "commits": {
@@ -1703,6 +1720,7 @@
       "id": "two-programs-take-turns",
       "short_label": "Programs take turns",
       "date_utc": "2026-12-29T20:41:10Z",
+      "class": "RTL",
       "title": "Two programs now take turns on our processor, and stay separated",
       "summary": "Two programs share one processor, and our small operating system now lets them take turns. When a timer goes off, the system stores the registers of the running program, switches to the other one and continues it exactly where it stopped. Lean proves this for any two programs and any number of switches. No program can keep the processor for itself: its turn ends soon after 8,192 clock cycles, even if it never stops. Neither can change the other’s memory or the system’s own tables. What a program learns about the other is shown by comparing two runs. If the timer goes off at the same steps of the watched program in both, the first program learns nothing about the second, and the second learns only the message that the first one sends, and when it arrives. Without that assumption, this isn’t proved. The system confirms a message only if the first program sent it and it wasn’t changed. This system and the two before it also ran on the printed Verilog, in simulation: 7 test runs with 88,966 steps showed no difference from the model, and all 7 planted errors were found. The limits: what a program learns is compared from instruction to instruction, not in clock time. The two keys are fixed and public, so a confirmation is worth nothing against somebody who knows them. The serial output isn’t compared: somebody who watches that line sees when messages are sent and checked. The processor in this proof doesn’t store old address lookups, as many real ones do. Nothing ran on real hardware.",
       "commits": {
@@ -1781,6 +1799,7 @@
       "id": "verilog-text-matches-the-design",
       "short_label": "Verilog text proved",
       "date_utc": "2026-12-29T19:54:36Z",
+      "class": "RTL",
       "title": "The Verilog text of our processor is now proved to match its design",
       "summary": "Lean now proves that the printed text of our processor describes the same circuit as its design, based on our own description of a small part of Verilog, a language for circuits. The design itself is written in Lean, and proofs show what it does. Hardware tools can’t read Lean, so a small program prints the design as Verilog. Until now that program was only tested, so a mistake in it could have gone past every proof. The description, which a Gemini session wrote in Lean, says what this part of Verilog means and how to read such a text letter by letter. The proof covers all three versions of the processor: the plain one, the one with interrupts and the one with a timer. After a reset, for any contents of the memory and any number of steps, the circuit in the text goes through the same states as our model of the instruction set. The limits: our description of Verilog is not an official one. That it agrees with other Verilog programs was tested, not proved: on 3,500 small random circuits it gave the same values as Icarus Verilog. The description knows only 0 and 1. A real chip starts with unknown values, and that case isn’t covered. The reset is proved as a step of its own. The proof is about the text that Lean prints; a test compares it with the files we store. The bytes that the processor sends are compared in Lean’s circuit, not on the output wires of the text. What other tools make of the text is only tested, and so is the printer of the demo tile, which is a different one. No chip was made.",
       "commits": {
@@ -1859,6 +1878,7 @@
       "id": "small-chip-reaches-its-planned-speed",
       "short_label": "50 MHz on paper",
       "date_utc": "2026-12-29T18:51:14Z",
+      "class": "RTL",
       "title": "On paper, our small chip now reaches its planned 50 MHz",
       "summary": "Our demo tile is a small piece of a chip that exists only as a drawing. Free tools place its cells and route its wires for a 130-nanometer process, and then compute how fast it could run. Until now the answer was 46.77 MHz, short of the planned 50. A Gemini session tried seven settings of these tools. Three of them reach the target. The one we chose comes to 53.63 MHz, and GitHub’s computers made that layout again with the same result. The tool checks nine combinations of temperature, voltage and manufacturing quality, and in all nine every signal arrives in time. The 53.63 MHz is its figure for the slowest of them, a hot chip at low voltage. The price is size: 6,935 placed cells instead of 6,329, on 8 percent more area. A second question is whether the finished layout still does what the design says. The tools change the circuit many times on the way. Now the program Yosys compares the gates of the layout with our Verilog, from a reset on and for any number of clock cycles, and finds no difference. As a test we planted ten faults in the layout’s gates, and the comparison found all ten. The limits: the speed is computed, not measured. In the slowest combination, the tool still lists 141 places where a signal changes too slowly, and in all nine one wire that feeds too many gates. The comparison is not a proof in Lean: it trusts Yosys and the factory’s description of its cells. Lean proves nothing about the layout. The tile uses fixed, public keys, so it protects nothing. No chip was made.",
       "commits": {
@@ -1937,6 +1957,7 @@
       "id": "forget-old-addresses",
       "short_label": "Old addresses",
       "date_utc": "2026-12-29T01:26:44Z",
+      "class": "RTL",
       "title": "What happens if our small operating system skips “forget old addresses”",
       "summary": "Two programs share one processor, and a small operating system keeps them apart. Each program has its own map of memory, and the processor looks up every address in it. Real processors keep the last answers in a small store, because that is faster. When the map changes, the store still holds old answers, so the operating system must tell the processor to forget them. Our system does this twice: once at the start, and once when it switches from the first program to the second. Until now our model had no such store, so it couldn’t show whether that matters. Now it has one. Lean proves that the system passes fixed test runs on it, from three starting states of the store. Lean also proves that these tests fail if either of the two instructions is missing, though the older model without the store noticed neither mistake. Without the one at the switch, the second program reads the value in the first program’s private page. This is shown for a store that doesn’t note which program an answer belongs to. Without the one at the start, what the first program writes never arrives in its own page; in the run it lands in the second program’s page. This is shown for a store that does note it, but still holds old answers from before a restart. One protection doesn’t depend on the store at all: once the system has set up the processor’s memory protection, no program can reach the start code or the area with the keys, even if everything in the store is wrong. The limits: the test runs use two fixed programs. The proof that keeps any two programs apart is still about the model without the store. For a store with only right answers, Lean proves that one step gives the same result as without it, but not yet that a whole run does. The processor design that we print as Verilog has no such store. No chip was made.",
       "commits": {
@@ -2015,6 +2036,7 @@
       "id": "the-chips-multiplier-works-in-steps",
       "short_label": "Multiplier in steps",
       "date_utc": "2026-12-28T23:51:34Z",
+      "class": "RTL",
       "title": "The chip’s multiplier now works in five steps, and the layout runs faster",
       "summary": "A small part of our chip design computes check values, which show whether a message was changed. Its multiplier did everything in one clock cycle, and that one long cycle slowed the whole demo tile down. The new multiplier splits the work into five steps. Lean proves that the result is exactly the same as before, whatever was left in the circuit from earlier work: after the start signal and five more clock cycles the right value is there, as long as the inputs are held still. It also proves that the signals “busy” and “done” never depend on the secret keys or the message, so the number of clock cycles gives nothing away. In the layout that free tools make for a 130-nanometer process, the tile’s highest clock goes from 28.94 to 46.77 MHz. The price is size: 6,329 placed cells instead of 5,692. The tile still misses its target of 50 MHz. The tests of the chip parts grew too. Lean now computes 1,601 test cases with their right answers, and the printed circuit passes all of them in simulation. We also planted 448 single faults in the circuit: the tests found 442 and missed 6. Those six change nothing that can be seen from outside the circuit; that is our reading of it, not a proof. The limits: the proofs are about the description of the circuit in Lean. The program that prints it as Verilog is not proved, and nothing is proved about the layout. The clock is computed by a tool, not measured. The demo tile uses fixed, public keys. No chip was made.",
       "commits": {
@@ -2093,6 +2115,7 @@
       "id": "timer-ends-the-first-programs-turn",
       "short_label": "Timer and separation",
       "date_utc": "2026-12-28T22:50:27Z",
+      "class": "RTL",
       "title": "A timer ends the first program’s turn, and the two programs stay separated",
       "summary": "Two programs share one processor, and a small operating system keeps them apart. Until now the first program could keep the processor for itself forever. A new version of the system sets a timer before the first program starts. When the time is up, or earlier if that program makes an error, the system clears the registers and starts the second one. Lean proves this for any two programs. The second one always gets its turn, at the latest after about a million clock cycles. Neither can change the other’s memory. The second learns nothing about the first except one message and its check value. The first learns nothing about the second. This last part assumes that the timer goes off at the same instruction in both of the runs that are compared. The system confirms a message only if the first program sent it and it wasn’t changed. Memory and registers may hold anything at the start, apart from the system’s own code, because the system first clears the tables it uses. The limits: there is only one switch, from the first program to the second, and no way back, so programs don’t take turns yet. The proofs are about the processor as it is described in Lean. The Verilog, the form that hardware tools read, is only tested by simulation: 534 test programs with 103,662 steps gave no difference from the model, and all 34 planted faults were found. The program that prints the Verilog is not proved, the new system has never run on that Verilog, and no chip was made. Also not covered are what could be learned by timing the processor from outside, and an attacker who knows the two keys for the check value. They are fixed and public.",
       "commits": {
@@ -2171,6 +2194,7 @@
       "id": "quantum-chances-and-warm-vacuum",
       "short_label": "Chances and warmth",
       "date_utc": "2026-12-28T19:38:41Z",
+      "class": "PROOF",
       "title": "Five proofs: the rule for quantum chances, space outside a round mass, and the heat condition for empty space",
       "summary": "Five new proofs. Two of them ask why quantum theory hands out chances by the rule in the textbooks, the Born rule. Gleason (1957) and Busch (2003) showed that two conditions leave no other choice: chances add up, and the chance of an outcome depends on that outcome alone, not on what else could have happened. Lean now checks this for systems with finitely many levels. For sharp yes-or-no questions it takes at least three levels. With two, the library has another rule that meets both conditions. Why nature keeps to these conditions is not explained. The third proof is about Einstein’s equation. In 1916 Schwarzschild found the formula for space and time outside a round mass. The library had used it without showing that it solves the equation. That is proved now for the empty space outside, with the curvature worked out from the formula. Not proved are how light and planets move there, gravitational waves, and that no other round solution exists. The fourth proof is about warmth. Someone who accelerates through empty space should find it warm, the more the harder they accelerate. This is Unruh’s effect of 1976. A theorem of Bisognano and Wichmann from 1975 gives it an exact form. Lean checks it for one simple field with mass, in flat space: along the accelerated path, empty space meets the exact condition for heat, at the expected temperature. For the acceleration of free fall on Earth that is about 4·10⁻²⁰ kelvin. Fields without mass or with interactions, curved space, black holes and a real thermometer are not covered, and no direct observation of the effect is generally accepted. The fifth proof is about space as a network of places. A rule compares how many places lie within a few steps at three distances. If the step between the distances is at most half the middle one, the only connected networks without loops that keep the rule are endless lines with short twigs. It doesn’t explain why space has three dimensions, because a line and a flat square grid keep the rule, too. It also failed the computer test that was planned for it: it turned away two uneven three-dimensional networks that it should have accepted. Comparing the sizes of regions was used by Cooperman (2014), and the count may have been known before. On the map from information to gravity, three steps move up to “special case”: the rule for chances, the warmth of empty space, and measured gravity. The steps proved in full stay at 5 of 14, and the step that brings gravity in is still an assumption.",
       "commits": {
@@ -2312,6 +2336,7 @@
       "id": "forge-wave3-full-leaf-and-remeasurements",
       "short_label": "Control & new measurements",
       "date_utc": "2026-12-28T19:13:39Z",
+      "class": "TOOL",
       "title": "338 control regions checked in Lean, and five measurements repeated",
       "summary": "In a new experiment with a smaller safe set, Lean's kernel confirms that a checker accepts all 338 regions of three neural controllers. That the checker is right is not proved, and the models are idealized. We also repeated five measurements. Collider data exclude 17 of 55 masses for the tested coupling, without a significant excess. For the black hole signal GW250114 the uncertainty of the initial area is missing. The preference for changing dark energy disappears if the nearby supernovae are off by about 0.044 magnitudes compared with the distant ones, in one direction. Of 81 planted hardware faults, simulation found 77; the other four were only flagged by a comparison tool. One check timed out, so no certificate was issued. In flavour physics one of two methods passes, the report as a whole does not. New as well: kernel-checked proofs of five known counterexamples, and an AI that solves 16 of 20 tasks after three rounds.",
       "commits": {
@@ -2408,6 +2433,7 @@
       "id": "speed-limit-and-consistency",
       "short_label": "Antiparticles and order",
       "date_utc": "2026-12-28T17:25:00Z",
+      "class": "PROOF",
       "title": "Two proofs: when antiparticles have to exist, and when events have to have an order",
       "summary": "Two new proofs ask what simple rules force on a world. The first is about antiparticles. People often say that they exist because without them information could travel faster than light. As a general law this is disproved: two toy worlds on a line have no antiparticles and obey the speed limit. In one of them energy has no lowest value, in the other the charges never leave their place. They leave out most of special relativity. With two more conditions the sentence becomes a theorem about quantum theories. If no signal beats light, if energy has a lowest value, and if one device can send a conserved charge that a distant device receives, then a state of the opposite charge exists. The theorem also assumes that empty space carries no charge and doesn’t change with time, and that every device takes a charge away by the exact reverse of adding one. The other direction is proved for simple devices, too: with the same two conditions but no opposite charge, an excited sender and an unexcited receiver with two levels each, switched on weakly for a moment, can signal faster than light, if their operators are bounded. That particle and antiparticle have the same mass is proved, too, but that proof assumes all of special relativity and finitely many Bose fields that come in opposite charges, so it doesn’t cover the electron. The idea isn’t new: Feynman gave the reason in a lecture published in 1987, and the steps follow Hegerfeldt and Buchholz and Yngvason. By its abstract, a paper by Fredenhagen from 1981 shows that every particle in a massive quantum field theory has a unique antiparticle. That antiparticles exist in nature is known from experiments, not from this proof. The second proof is about order. Picture events that receive signals, choose freely how to answer, and send signals on. Consistent means that every set of choices has exactly one outcome. That alone doesn’t give an order: three events can influence each other in a circle and stay consistent, as Baumeler and Wolf showed in 2016. If there is also a situation in which all influences are at work at once, there is no loop, and if each event hears finitely many others, it has only finitely many events in its past. This extra rule is strong. It fails already in an ordered network of four events in which one signal only decides which of two others is heard. Who can influence whom is put in, not derived, and nothing says that the order looks like a spacetime. For finitely many events, the absence of loops follows shortly from work by Tselentis and Baumeler (2023). On the map from information to gravity, this step was missing and is now marked as a special case.",
       "commits": {
@@ -2544,6 +2570,7 @@
       "id": "lab-card-list",
       "short_label": "Lab as a list",
       "date_utc": "2026-12-28T09:20:23Z",
+      "class": "TOOL",
       "title": "The Lab is one list of cards, and it starts with the map from information to gravity",
       "summary": "The row of buttons above the labs is gone. In its place there is one list of 36 cards in six groups: 23 labs, and the 13 exhibits, which had a list of their own before. Each card has a drawing, the main result, a status and its limits. The status says how much is proved. 23 cards show a result with a Lean proof. On 14 of these the card says that the proof covers only a part, a special case or a toy model. 5 cards show published data whose statistics were checked in Lean, 3 are open, and 5 have no Lean proof. Tests make sure that no card claims more than the page of its lab. The Lab now opens with the first lab, the map from information to gravity, and the list stands beside it. On a phone it opens with the list. The Bell test used to come first and now has the address #lab/bell. Old addresses still work. On the page about 6j symbols, the labels of the tetrahedron no longer cover each other, and on a phone its note is no longer cut off.",
       "commits": {
@@ -2621,6 +2648,7 @@
       "id": "dark-energy-test-corrected",
       "short_label": "Dark energy, corrected",
       "date_utc": "2026-12-28T07:19:27Z",
+      "class": "FIX",
       "title": "Our dark energy test had a flaw. Its verdict stays",
       "summary": "On 27 December we published our own test of the idea that dark energy is the noise in a count of spacetime grains. The calculation had a flaw. We found it when we wrote the test a second time from scratch. It took the distance of the nearest supernovae partly from the expansion rate today. In the calculation that rate depends on a random number that no other distance depends on, so the noise could fit these supernovae for free. The time steps were too coarse as well, and that counted against the noise by a similar amount. The two errors nearly cancelled. With the supernovae of Pantheon+ a constant dark energy is now favoured by about 40,000 to 1 (ln B = -10.6). Before, we said 30,000 to 1 (-10.4). With the supernovae of DES-Dovekie the result is -10.3, before -10.6. With Union3 it is -5.7, before -5.9. With Pantheon+ and three numbers from the cosmic microwave background it is -16.0, before -15.7. The threshold for \"strongly disfavoured\", -5, was fixed before any data were loaded and hasn't changed, and neither has the verdict. The test counts against this one version of the idea only. Nobody outside the project has checked it, and no theorem in Lean covers it. The page now also names four earlier public tests by others, which its first version left out.",
       "commits": {
@@ -2693,6 +2721,7 @@
       "id": "four-proofs-to-try",
       "short_label": "Four proofs to try",
       "date_utc": "2026-12-28T05:44:43Z",
+      "class": "TOOL",
       "title": "Four proved results you can now try yourself",
       "summary": "The lab has four new pages for results that Lean had already proved. First: six spins on the edges of a tetrahedron give one number, and two different ways of regrouping four spins always agree. Second: turning the frame of reference at the corners of a spin network leaves its number unchanged, if the tensors at the corners fit the spins. The page shows one small network. Third: scatter points at random over a diamond of flat spacetime with one space dimension. A count that serves as the action is on average 1 − e^(−N), where N is the expected number of points. A single scatter can be far off. Fourth: things can be put in an order that may leave some pairs undecided. For n things, the logarithm (base 2) of the number of such orders, divided by n², tends to 1/4. That is the leading part of a result by Kleitman and Rothschild from 1975. Each page says what is proved, what is only a computed picture and what isn't covered. No proof covers the programs that compute and draw, and none of this is a theory of quantum gravity.",
       "commits": {
@@ -2780,6 +2809,7 @@
       "id": "whole-bit-black-holes",
       "short_label": "Whole-bit horizons",
       "date_utc": "2026-12-27T23:36:14Z",
+      "class": "TOOL",
       "title": "Do black holes store whole bits? An old idea in trouble",
       "summary": "In 1974 Jacob Bekenstein suggested that the surface of a black hole grows in steps. One version says that a black hole stores a whole number of yes-or-no answers. The idea is not ours. We worked out what it means for a wave that falls in: part of it should come back, like an echo. After the very loud merger GW250114 the first echo should have had about 60 % of the strength at the black hole, some 90 milliseconds later. A search that is so far only a preprint found less than 5.9 %. So the simplest version is in trouble. It isn't settled: the steps may be more blurred than published calculations say, and a newborn black hole may wash the echo out for a while. By our estimate the space detector LISA, planned for 2035, could tell with quiet black holes. One of three checks of that estimate failed, on the cautious side. Nobody outside the project has checked our calculation, and no Lean proof covers it.",
       "commits": {
@@ -2852,6 +2882,7 @@
       "id": "flux-error-corrected",
       "short_label": "Flux error corrected",
       "date_utc": "2026-12-27T23:24:26Z",
+      "class": "FIX",
       "title": "An error margin of ours was wrong: 20 percent, not 1.5",
       "summary": "In 1961 Bascom Deaver and William Fairbank measured that the magnetic field trapped in a superconducting cylinder comes in steps. Our library gave the size of the first step an error of 1.5 %. That number stands nowhere in their paper; on page 45 they write 20 %. We read the original and corrected it. The range that our check accepts is now wider: 1.66 to 2.48 instead of 2.04 to 2.10 femtoweber. The conclusion stays the same. A step of h/(2e), about 2.07, fits, as expected if electrons move in pairs. No flux at all, or a step of h/e, twice as large, doesn't. Nothing was measured again; only our record of the measurement was wrong.",
       "commits": {
@@ -2921,6 +2952,7 @@
       "id": "two-formulas-on-a-grid",
       "short_label": "Motion on a grid",
       "date_utc": "2026-12-27T22:23:53Z",
+      "class": "PROOF",
       "title": "Two formulas for motion on a grid, and why finite systems come back",
       "summary": "Two pieces of mathematics by Gemini, neither of which says what space is made of. First: a paper of 2014 gives a formula for a matter particle that moves on a cubic grid. We proved that it tells the diagonal of the cube from its opposite, and that a comparison formula of our own doesn't. The file also works out delays of light from a distant burst. For that it takes light as a pair of such particles, and it assumes that the grid is as fine as the Planck scale. Along the diagonal the delay would then be more than one and a half times as long as the limit from the LHAASO observatory allows. Where one component of the momentum is zero the linear effect vanishes, and by our own calculation, which isn't proved in Lean, about 73 % of all directions pass. So a grid is neither shown nor excluded. Second: finitely many phases, each with its own steady speed, come back as close to their start as wanted, again and again. A state that is shifted along an endless line never does. The return is an old theorem of Bocchieri and Loinger from 1957; the shift is only an example. A new lab page lets you move the values yourself; its numbers come from the browser, not from a proof.",
       "commits": {
@@ -2999,6 +3031,7 @@
       "id": "checker-for-unused-assumptions",
       "short_label": "Unused assumptions",
       "date_utc": "2026-12-27T22:23:52Z",
+      "class": "TOOL",
       "title": "A checker for assumptions that a proof never uses",
       "summary": "A theorem can list an assumption that its proof ignores. Then the theorem looks more careful than it is. Gemini wrote a command that finds many such cases, even when the assumption is handed on through up to five other theorems. A Claude session that had not written it read it, broke it on purpose in ten ways and added tests for two faults that its own examples had missed. The command also refuses to run in one kind of file where it would have overlooked such cases. It has limits: it runs only where an author calls it, and so far only its own examples do. An assumption that contradicts itself passes, and so does one that merely repeats the conclusion. Passing doesn't show that an assumption is needed.",
       "commits": {
@@ -3070,6 +3103,7 @@
       "id": "shared-states-noise-one-experiment",
       "short_label": "Shared states and noise",
       "date_utc": "2026-12-27T21:29:56Z",
+      "class": "PROOF",
       "title": "Undoing a difference from one side, and noise on both sides",
       "summary": "Three small additions, all about finite models or plain arithmetic. First: two people share a quantum state, and one of them can't tell two such states apart. Then the other can turn one into the other alone exactly when that person has every operation that commutes with the first one's. This is the finite case of a 2026 theorem of van Luijk, Stottmeister and Wilming, whose paper is about infinite systems. Second: if a quantum system pushes a classical one through finitely many jumps with positive rates, the loss of coherence and the spread of the classical system can't both be small. Oppenheim and others published this bound in 2023. The version here has no time evolution and no gravity in it. Third: the sensitivity of the QUEST instrument, published in 2025, is about 280 times too coarse in amplitude to see the peak that one model predicts for a jitter of space. The formula is taken as given, and nothing is confirmed or excluded. Older data from Holometer and LIGO limit the model more strongly.",
       "commits": {
@@ -3147,6 +3181,7 @@
       "id": "three-audits-26-lower-grades",
       "short_label": "26 lower grades",
       "date_utc": "2026-12-27T19:29:38Z",
+      "class": "FIX",
       "title": "Three audits: 26 headlines claim less now",
       "summary": "A right proof can still carry a title that promises too much, and Lean doesn't read titles. So Claude sessions compared the headlines and their pages with the theorems behind them and with the papers they cite. No proof was wrong, but some said less than their title. Of the 344 graded headlines, 26 now have a lower grade and none a higher one: 133 count as the whole statement, 22 fewer than before. Nine have a new name, because the old one promised too much. Some examples of what was wrong: the mass gap of the Yang–Mills theory in two dimensions had the energy of another state; it is g²(N²−1)/(4N). A visibility above 0.5, not 0.71, is needed for four photons to beat the standard limit; the measured 0.82 passes both. Two measurements were credited to other papers than their own. KATRIN's result on the neutrino mass is an upper limit and was treated as a value. Several comparisons that compared a number with itself are gone. 547 pages have corrected texts. No axiom and no open proof was added or removed.",
       "commits": {
@@ -3355,6 +3390,7 @@
       "id": "empty-statements-gone",
       "short_label": "Empty statements gone",
       "date_utc": "2026-12-27T18:48:32Z",
+      "class": "FIX",
       "title": "Seven theorems promised more than they said: five are gone, two are repaired",
       "summary": "Lean checks that a proof is right. It doesn't check that a statement is worth proving. Some theorems in the library sounded bigger than they were. Five are deleted: they only repeated their own assumptions, or said no more than that five labels aren't empty. Two others keep their names, but had a last clause without content, for example that some positive number exists. In its place stands a proved bound: in one, the least heat that comes with losing information in a finite classical system; in the other, how far the entropy of a finite quantum system can rise above that of its thermal state for the energy added. Neither theorem says more about gravity than before, no grade goes up, and one of them still rests on the Yang-Mills axiom. A new automatic check reports structures that carry a placeholder without content in one of their fields. It can't see every kind: a placeholder that is a plain axiom, or that a theorem takes as a hypothesis, still has to be found by reading. The scores on this site changed too. An axiom that was only withdrawn, or replaced by something narrower, no longer counts as proved; 24 are listed by name. 17 axioms and 31 open proofs are left, as before.",
       "commits": {
@@ -3442,6 +3478,7 @@
       "id": "heat-on-horizons-einstein",
       "short_label": "Heat on horizons",
       "date_utc": "2026-12-27T14:10:31Z",
+      "class": "PROOF",
       "title": "Heat on tiny horizons is as good as Einstein's equation",
       "summary": "Three more links on the road from information to Einstein's equation are now proofs in the library: 5 of 14. The new result in the middle says that, on a small patch of a curved spacetime, Einstein's equation holds exactly when two things are true. Matter and energy are conserved, and on every tiny horizon heat equals temperature times the change of entropy. Ted Jacobson found this in 1995; here every condition is written out and checked by Lean, in both directions. It is not a derivation of gravity from information. The entropy of a horizon, its temperature and the heat relation are put in, and so is spacetime. This is one of 22 new results. Others: two systems that only talk through a classical go-between never become entangled, while Newton's attraction, taken as a direct force, does entangle two masses that each take two paths. The experiment that could test this hasn't been done. A bit, a qubit and a square state space all hold one bit, but differ when you choose the question later. And if two such smallest systems can turn freely and interact, each of them answers three independent questions, not seven. That was known since 2014, and its conditions are assumed here too. Four links on the road still come from published papers only, four are assumptions, and one is missing: a prediction of its own that an experiment could check.",
       "commits": {
@@ -3582,6 +3619,7 @@
       "id": "random-dots-wave-equation",
       "short_label": "Dots make waves",
       "date_utc": "2026-12-27T11:46:20Z",
+      "class": "PROOF",
       "title": "Random dots, on average, know the wave equation",
       "summary": "Scatter dots at random over flat spacetime and keep only one thing: which dot could have influenced which. Counting dots in layers then gives, on average and for ever denser dots, the ordinary wave equation in four dimensions. Lean now has a proof. It speaks about averages: a single scatter of dots can be far off. In a curved spacetime with one space dimension the count also feels the curvature. This is one of 42 new results. Others: in lattice gauge theory with one space dimension the force between two charges doesn't fade, which says nothing about our four dimensions; a field without interactions on a grid forgets the directions of the grid as it gets finer; the entropy on a sheet of light is at most a quarter of the area it loses, if matter meets a condition on its energy, which is assumed; and the number of ways to order n events in time grows as Kleitman and Rothschild found in the 1970s, to leading order. Many are special cases or first steps, and each page says what is missing. The Riemann hypothesis, the Yang-Mills mass gap and quantum gravity stay open. The number of axioms falls from 41 to 17, but not by proving them. 23 were withdrawn, most of them only names without a statement. One more such name was replaced by proved theorems about something narrower. None of the 24 was proved as it stood. Nine modules score higher only because empty or badly stated statements were removed, not because of new proofs. And 28 statements that the library listed as open turned out to be provable as written, almost all with trivial examples. They miss the questions they are named after, so those questions stay open.",
       "commits": {
@@ -3879,6 +3917,7 @@
       "id": "information-to-gravity-link-by-link",
       "short_label": "Information to gravity",
       "date_utc": "2026-12-27T09:30:00Z",
+      "class": "TOOL",
       "title": "From information to Einstein's equation, link by link",
       "summary": "Can gravity be derived from information? A new page draws the known road from rules about information through quantum states, entropy, heat and horizons to Einstein's equation, and marks each of its 14 links for what it is. Two are proved in the library. Three more are proofs that Lean has checked and a second Claude session has read, but they are not in the library yet, so they carry a mark of their own and do not count as proved. Four come from published papers, four are assumed, and one is missing: a prediction that differs from the physics we already have. You choose which kinds of step you accept and send a signal along the road. With proofs alone it does not cross the first link. With the waiting proofs, the papers and the four assumptions it reaches Einstein's equation. The assumptions are the rule that turns quantum states into chances, a spacetime that is already there, entropy that is equal to area at every small horizon, and energy that is conserved everywhere. A second road, from causal order alone, breaks off at its first link. This is a map of what is known, not a derivation of gravity from information.",
       "commits": {
@@ -3951,6 +3990,7 @@
       "id": "dark-energy-as-counting-noise-tested",
       "short_label": "Counting noise, tested",
       "date_utc": "2026-12-27T08:45:00Z",
+      "class": "TOOL",
       "title": "Dark energy as counting noise misses the measured distances",
       "summary": "Suppose spacetime is made of countable grains. Then their number in any region fluctuates like a random count, and in one model, written down by Ahmed, Dodelson, Greene and Sorkin in 2004, this fluctuation is the dark energy. We compared the model with the distances measured by DESI (second data release) and with the supernovae of Pantheon+. The data favour a dark energy that never changes by about 40,000 to 1 (ln B = -10.6). The plan, with -5 as the threshold for \"strongly disfavoured\", was fixed before any data were loaded; the page lists where the calculation departed from it. With two other supernova collections in place of Pantheon+ the result is -10.3 and -5.7. Corrected on 28 December 2026: the first version gave the model one free number for the nearest supernovae and used time steps that were too coarse. The two errors nearly cancelled; it had said -10.4, -10.6 and -5.9. Others had published tests with the same main conclusion before us, and the page now names them. This is our own test, and nobody outside the project has checked it. It counts against this one version, not against a grainy spacetime, and noise on top of a constant part stays open. It is a data test, not a proof: no theorem in Lean covers the model, the data or the code. On the new lab page you can draw random universes, compare them with the measurements and repeat the main calculation in your browser.",
       "commits": {
@@ -4023,6 +4063,7 @@
       "id": "pct-theorem-proved",
       "short_label": "PCT theorem proved",
       "date_utc": "2026-12-27T06:15:38Z",
+      "class": "PROOF",
       "title": "The PCT theorem is proved, no longer assumed",
       "summary": "Swap matter with antimatter, mirror space and run time backward, all at once: a local quantum field theory with positive energy looks the same afterwards. That is the PCT theorem. PhysProof assumed it through two axioms. Both are now theorems in Lean, and 41 axioms are left. The theorem says the same as before. The second axiom, about correlations at complex times, had said almost nothing, so its statement is new. The proof covers finitely many Bose fields in four dimensions whose adjoints are among the fields and which, acting on the vacuum, come arbitrarily close to every state. It assumes full locality, where the textbook needs a weaker form, and boost matrices that extend to complex rapidities; that holds for independent fields with continuous matrices. Not covered are Fermi fields such as the electron, and the converse. The examples are free fields and the theories that the reconstruction theorem returns; no interacting theory is given. It is not the first such proof: another public Lean project, AxiomaticConstructiveQuantumFieldTheory, also treats Fermi fields and the converse. The complex analysis comes from the public projects OSreconstruction and gaussian-field.",
       "commits": {
@@ -4131,6 +4172,7 @@
       "id": "osterwalder-schrader-reconstruction-proved",
       "short_label": "Reconstruction proved",
       "date_utc": "2026-12-27T05:02:39Z",
+      "class": "PROOF",
       "title": "A quantum field theory from its Euclidean correlations: proved, no longer assumed",
       "summary": "Treat time as a fourth direction of space, and a quantum field theory becomes a set of correlation functions in ordinary four-dimensional geometry. Osterwalder and Schrader found in 1973 and 1975 when the way back exists: from such functions to states, energy, fields and symmetry in real time. PhysProof assumed their theorem for families of fields. It is now proved in Lean, with the same statement, and 43 axioms are left. The proof covers finitely many real Bose fields with vector or tensor components in four dimensions. The functions have to look the same in a mirror, grow in a controlled way with the number of points and fade exponentially with distance. That last condition is an input: it gives the mass gap, so this proves no gap for Yang-Mills theory, which stays an axiom. Fermi fields, massless fields and interacting examples are not covered; the examples are free fields. The long estimates for one scalar field come from the public project OSreconstruction by Xi Yin, Michael R. Douglas, Anna Mei and others. New here are several fields with components, the operators, the energy spectrum and the mass gap. It is not the first of its kind: the public project AxiomaticConstructiveQuantumFieldTheory treats families with spin, Fermi fields included.",
       "commits": {
@@ -4255,6 +4297,7 @@
       "id": "causal-order-fixes-spacetime",
       "short_label": "Cause and effect draw the map",
       "date_utc": "2026-12-26T23:23:14Z",
+      "class": "PROOF",
       "title": "Cause and effect draw the map of flat spacetime",
       "summary": "Suppose you know for every pair of events only whether the first could have influenced the second. That is enough to rebuild flat spacetime with its three space dimensions, up to its scale and the choice of a starting point, a direction and a steady speed. Alexandrov and Zeeman found this theorem, and Lean now has a proof. With one space dimension it fails, and an example shows how. Other new results: the laws by which a causal set can grow at random are given by one list of couplings; spin network functions don't depend on the choice of directions at each point; the volume operator of one vertex is Hermitian; gluing two labelled foams multiplies their amplitudes like matrices; Newton's law follows from Verlinde's four postulates, which stay assumptions; a uniform gap on the lattice gives the same decay in the continuum, if the limit exists. That is an assumption, so it is no proof of the Yang-Mills mass gap. The update also clears away weak spots. 15 axioms are gone, most of them placeholders without content, and 44 are left. Seven open statements were wrong or said almost nothing, so they were withdrawn, not proved. Three definitions had made every quantum field theory on flat spacetime commutative; they are corrected, and an example shows that the new ones don't.",
       "commits": {
@@ -4360,6 +4403,7 @@
       "id": "six-parked-projects-landed",
       "short_label": "Noise undone, and 13 more results",
       "date_utc": "2026-12-26T16:54:00Z",
+      "class": "PROOF",
       "title": "When can noise be undone? Fourteen new theorems from six finished projects",
       "summary": "Six Lean projects that had been waiting unfinished are done. The main result is about undoing noise in finite dimension: a quantum channel loses no relative entropy between two full-rank states exactly when one fixed map, the Petz map, brings the first state back. If a little is lost, the loss bounds how well an averaged version of that map can repair the state. Other new theorems: the entropy of a region of a finite tensor network is at most the logarithm of its narrowest cut. For one qudit of any odd prime dimension, a pure state has a nonnegative Wigner function exactly when it is a stabilizer state. A record in the environment with error eps limits the coherence that is left, and a two-qubit state reaches the limit. A static total state can contain an evolution, seen from a clock that doesn't interact. Any computation of T steps can be done and cleaned up with 2T + 1 reversible steps on registers. There are at least 2^(ab)/(a! b!) causal sets with two layers of a and b elements. Two axioms with no content are gone, so 59 are left. Two planned parts were dropped because they weren't finished: the entanglement wedge, and trace and entropy on crossed products. No crossed product is shown to be a factor. The same update corrects four calculations that didn't match their source, among them the hydrogen 2S-6P comparison and the speed of an Apple M4 Max.",
       "commits": {
@@ -4469,6 +4513,7 @@
       "id": "os-boots-on-proved-processor",
       "short_label": "The operating system boots",
       "date_utc": "2026-12-26T12:44:34Z",
+      "class": "RTL",
       "title": "Our operating system boots on the proved processor",
       "summary": "The processor whose circuit is proved in Lean now translates addresses with page tables, the last part it lacked for the project's own operating system. That system now boots on it in the browser: a small kernel that keeps two programs apart, passes a message from one to the other with a tag that shows nearly every change (7 or 8 other numbers per message get through; wording corrected 2026-12-27), and refuses two forbidden reads. Two theorems belong to this. For every program, the circuit does the same as the RISC-V model, at most 75 clock cycles for each instruction. And with this kernel and its two programs in the memory, and zeros in the rest of the memory and in the registers, the circuit sends the expected text after a reset, stops, and stays so. The boot theorem is about this image only. The kernel, the model and the circuit have no interrupts, so a program that never calls the kernel keeps the processor. The circuit grew from about 16,500 to 18,300 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 3,656,232 compared instructions. No chip was made, and the design has not run on an FPGA.",
       "commits": {
@@ -4541,6 +4586,7 @@
       "id": "processor-protects-memory",
       "short_label": "The processor protects memory",
       "date_utc": "2026-12-26T11:00:32Z",
+      "class": "RTL",
       "title": "The proved processor protects memory",
       "summary": "The processor whose circuit is proved in Lean now runs programs in three modes and protects memory. Up to eight address ranges say what a program in user or supervisor mode may read, write and run. The circuit checks every instruction, load and store against them, and a refused one is an exception. The proof covers this for every program. Two test images of the project's own operating system now run on the circuit, bit for bit: one tries to reach protected memory and is stopped, the other is a tiny kernel that answers calls from user mode. This is the second of three steps towards running the whole operating system on the proved circuit. Address translation is still missing, so the circuit stops before the first instruction that needs it. Neither the circuit nor the model has interrupts. The circuit grew from about 7,000 to 16,500 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 3,276,075 compared instructions. No chip was made, and the design has not run on an FPGA.",
       "commits": {
@@ -4613,6 +4659,7 @@
       "id": "processor-handles-exceptions",
       "short_label": "The processor handles exceptions",
       "date_utc": "2026-12-26T10:35:57Z",
+      "class": "RTL",
       "title": "The proved processor handles exceptions",
       "summary": "The processor whose circuit is proved in Lean now has the control registers of the RISC-V model and handles exceptions. When an instruction is unknown, an address is wrong or a program calls the system, the circuit saves the cause and the address and goes on in the program's own handler. The proof covers this for every program. In the lab a handler teaches the processor an instruction that it lacks: it counts the ones in a number, and the program goes on as if the circuit could do that. This is the first of three steps towards running the project's own small operating system on the proved circuit. User mode, memory protection and address translation are still missing, so the circuit stops when a program asks for one of them. Neither the circuit nor the model has interrupts. The circuit grew from about 4,800 to 7,000 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 2,599,267 compared instructions. No chip was made, and the design has not run on an FPGA.",
       "commits": {
@@ -4685,6 +4732,7 @@
       "id": "processor-multiplies-and-divides",
       "short_label": "The processor multiplies and divides",
       "date_utc": "2026-12-26T08:53:33Z",
+      "class": "RTL",
       "title": "The proved processor multiplies and divides",
       "summary": "The processor whose circuit is proved in Lean now has the 13 RISC-V instructions for multiplication and division (the M extension). The proof still covers every program, now also with division by zero and with the overflow of a signed division. Each of these instructions always finishes after exactly 68 clock cycles, whatever the numbers are, so its time says nothing about them. That is slow: most other instructions take 3 cycles. The unit works on one bit per cycle to save space, and still the circuit grew from about 3,900 to 4,800 logic cells (LUT4 of an ECP5 FPGA, estimated by Yosys). In the lab the processor prints 200 digits of pi, and you can step through each of the 64 rounds of a division. The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 1,037,984 compared instructions. An agent that had not seen the work compared the statement with the RISC-V specification and found no difference in 26,377 pairs of numbers. Control registers, interrupts and memory protection are still missing. No chip was made, and the design has not run on an FPGA.",
       "commits": {
@@ -4757,6 +4805,7 @@
       "id": "repeated-and-unsupported-values",
       "short_label": "Repeats and unsupported values leave",
       "date_utc": "2026-12-26T08:28:36Z",
+      "class": "FIX",
       "title": "Thirteen repeated entries and nine unsupported values leave the registry of measurements",
       "summary": "The registry of measured values goes from 178 predictions to 156, for two separate reasons. Thirteen entries only repeated a measurement that stays under another name, so nothing is lost with them. Nine had no support for the stored value: eight are not in the paper they named, or mean something else there, and one, the jump temperature of a thin helium film (Bishop and Reppy), left because its paper could not be opened, not because it is known to be wrong. Five values now come from papers that print them, for example the visibility of the two-photon dip, 0.80 +/- 0.09 (Zhang 2010). Refutations go from 83 to 72: six used made-up numbers from tests, four only repeated another refutation or followed from one, and one rested on a value without support. Bands go from 45 to 43. The page on the information engine loses its laboratory grade, because its 28 % is an efficiency and not a work.",
       "commits": {
@@ -4854,6 +4903,7 @@
       "id": "processor-with-a-proof",
       "short_label": "A processor with a proof",
       "date_utc": "2026-12-26T06:22:37Z",
+      "class": "RTL",
       "title": "A processor whose circuit is proved to follow the RISC-V model, running in the browser",
       "summary": "The system repository now has a small 64-bit RISC-V processor, written as registers, wires and memories. Lean proves that from a reset, for every program, this circuit goes through the same states as the instruction-set model, until it stops at an instruction it doesn't have, at a trap or at a wait. It covers the basic instructions (RV64I). Multiplication, interrupts, control registers and memory protection are missing. In the lab you can type a program and watch the circuit run it, clock cycle by clock cycle. The steps from Lean to Verilog and on to the browser are tested, not proved: the browser version agreed with the Lean model on all 1,040,551 compared instructions. The comparison also found that the site's older RISC-V emulator accepted some words that are not instructions, which is corrected. No chip was made, and the design has not run on an FPGA.",
       "commits": {
@@ -4921,6 +4971,7 @@
       "id": "bands-that-were-not-measurements",
       "short_label": "Seven bands leave the count",
       "date_utc": "2026-12-25T22:22:19Z",
+      "class": "FIX",
       "title": "Seven bands that were not measurements, and seven more values without support in their papers",
       "summary": "The registry held 52 measured bands, but seven of them were theory values or numbers made wrong on purpose. They are out, so 45 are left. The check of the pages against their papers also found stored values that the papers do not give. Three averages for the heat of erasing one bit are gone, and so are two more in other units, because Berut 2012 and Jun 2014 do not print them. The page now rests on the one printed value, 0.71 +/- 0.03 kT from Jun 2014. The relativity value beta now comes from planet orbits (INPOP10a, 2011), 0.999959, because the paper named before does not contain it. The limit on forbidden X-rays from the VIP-2 experiment is ten times smaller, as in the paper's own equation. Predictions go from 180 to 178. This version also corrects 65 references and labels of theorems, for example one that led to a governor of Maine instead of the Pauli exclusion principle.",
       "commits": {
@@ -5020,6 +5071,7 @@
       "id": "exhibits-v2-13-interactive-amoled-3-cic0",
       "short_label": "Exhibits v2 · 13 Interactive & 146 Proofs",
       "date_utc": "2026-12-25T19:00:00Z",
+      "class": "TOOL",
       "title": "Exhibits v2 (Topology D): 13 Interactive Dark-AMOLED Exhibits, #journal Gallery Wing & 3 Pure-CIC_0 Closures (146 Proofs)",
       "summary": "Expanded PhysProof's interactive Exhibits museum from 6 to 13 dark-AMOLED dissectors (physproof-exhibits-v2) with +0 B cold boot (app.js untouched at 131,989 B), strict CSP (zero inline styles, zero innerHTML), 0 Hz idle bounded RAF settling, mobile Back-drawer integration, and a zero-CLS contextual INTERACTIVE EXHIBITS gallery wing inside #journal. Authored, blind-audited, exported, and triple-checked (nanoda_lib kernel.wasm, con-ron, con-leche: 3/3 each) three net-new zero-Mathlib, zero-axiom pure-CIC_0 companion certificates in PhysProof — PeresMerminCert (magic_peres_mermin_cic0, 201,671 B gz, Hermitian 2-qubit Pauli witness 6 I_4 vs NCHV <= 4), ThreeQutritCodeCert (holographic_three_qutrit_cic0, 180,204 B gz, [[3,1,2]]_3 GF(3) 2-of-3 recovery & no-single-shard-decoder), and GoodhartCert (goodhart_divergence_cic0, 160,872 B gz, arbitrary-S proxy alignment, unbounded decoupling & Tao faithful-proxy impossibility) — raising browser-verifiable kernel closures from 143 to 146 with 0 added simp rules (genSizeOfSpec/genInjectivity suppressed). Upgraded Exhibits 03 (15 RTL + 6 CMOS SKY130 dissector, preserving alias eleven-broken-chips), 04 (64-bit sign-extension & arena-wrap dissector), 05 (animated Landauer calorimeter, E3 grade aligned to GRADES.md, Jun 2014 Table I 0.71 +/- 0.03 kT, and fixed live proof key soc_landauer_zeroize), and 06 (interactive 3-mode Yang-Mills lattice dissector), added 7 net-new interactive exhibits (07 Folklore Shattered, 08 Magic & Contextuality, 09 Memory-Heat Wall, 10 Holographic Qutrit Wedge, 11 Kerr Spin Paradox, 12 Neural Polytope to CMOS Knife-Edge, 13 Try to Cheat the Kernel), switched /exhibits.json in src/worker.ts to serve the release asset directly (r2Key = null), and published research monograph DR-20261225-82A6 with 4 dark-AMOLED visual plates.",
       "commits": {
@@ -5137,6 +5189,7 @@
       "id": "pillar-pages-checked-against-their-papers",
       "short_label": "Pages checked against papers",
       "date_utc": "2026-12-25T18:20:09Z",
+      "class": "FIX",
       "title": "189 pillar pages checked against the papers they cite",
       "summary": "The 189 pillar pages of version 0.19.51 were compared with the papers that they cite, and each proposed fix was read a second time. 791 of the 884 fixes are in this version: 48 wrong statements, and many pages that left out who first had an idea. 90 pages now name a different paper as the origin. The bibliography has 107 new entries. The other fixes touch the Lean source and follow with its next build. 122 statements could not be settled, mostly because a paper could not be opened, and they stay as they are. No theorem and no evidence grade changed.",
       "commits": {
@@ -5216,6 +5269,7 @@
       "id": "free-scalar-field-meets-reconstruction-hypotheses",
       "short_label": "Free field meets the axiom",
       "date_utc": "2026-12-25T18:08:46Z",
+      "class": "PROOF",
       "title": "The free scalar field meets every hypothesis of the reconstruction axiom",
       "summary": "The reconstruction axiom assumes the Osterwalder–Schrader theorem: correlation functions with certain properties give a quantum field theory with a mass gap. Until now the library had no example with all these properties. Lean now proves them for the free scalar field of any mass m > 0 in four dimensions: the axioms with linear growth, correlations that die off at least as fast as exp(-mt), and a two-point function that isn't zero. This shows that the hypotheses can be met, not that the axiom's conclusion is true. It doesn't cover several fields, nonzero spin or fields that are odd under time reflection.",
       "commits": {
@@ -5304,6 +5358,7 @@
       "id": "yang-mills-and-reconstruction-axioms-restated",
       "short_label": "Two axioms restated",
       "date_utc": "2026-12-25T16:20:00Z",
+      "class": "FIX",
       "title": "The Yang–Mills and reconstruction axioms now say something",
       "summary": "Lean could prove two of the library's axioms from the rest of it, so they assumed nothing and said nothing. Both now have a real statement. The Yang–Mills axiom assumes a form of the open prize problem: for every compact simple group, limits of Wilson lattices give local fields with one mass gap. The reconstruction axiom assumes the Osterwalder–Schrader theorem for a finite family of tensor fields, and the version for one field now follows from it. Neither axiom is proved, and a review that finds no contradiction doesn't show that they are true. Five headlines rest on both and stay graded toy_model. Their pages name what the Yang–Mills axiom leaves out, such as the operator product expansion.",
       "commits": {
@@ -5415,6 +5470,7 @@
       "id": "wrong-values-removed-grades-corrected-in-lean",
       "short_label": "Wrong values removed",
       "date_utc": "2026-12-25T08:48:51Z",
+      "class": "FIX",
       "title": "Wrong values removed and evidence grades corrected in the Lean source",
       "summary": "The Lean files now carry the evidence grades that the pages already show. Only the Hensen 2015 Bell test keeps E4, because only there does the proof kernel count published outcomes. We also checked the registered values against their papers. Fifteen were wrong or had no source, and they are gone, together with the results that used them. Two were corrected: the limit from gamma-ray burst GRB 221009A, now 1.0e20 GeV, and the CHSH value of Aspect 1982, now 2.697. Another 69 entries were theory values or estimates listed as measurements. They stay in the library but no longer count as tests. The registry goes from 264 to 180 predictions, from 99 to 83 refuted alternatives and from 60 to 52 measured bands. Seven of the remaining bands are also not measurements and will be moved next.",
       "commits": {
@@ -5518,6 +5574,7 @@
       "id": "real-experiments-tours-reading-lists",
       "short_label": "Real experiments & tours",
       "date_utc": "2026-12-25T05:59:00Z",
+      "class": "TOOL",
       "title": "Real experiments, ten guided tours and reading lists on the pages",
       "summary": "33 pages now say what laboratories measured, with the error, the paper and how far the value lies from the theorem. Disagreements are named: the plain Dirac formula misses the 2026 hydrogen line by about 1.06 GHz, and the neutron gravity phase came out 0.8 % too small. Until now the site left these measured values out on most pages. Ten tours with 72 stops lead through the pages in a sensible order, and 165 pages name papers to read next, each one looked up. No theorem, no proof and no evidence grade changed.",
       "commits": {
@@ -5612,6 +5669,7 @@
       "id": "tag-scope-parity-0f5x-closure-pillars-popover",
       "short_label": "100% 0F5X & 263/263 Scopes",
       "date_utc": "2026-12-25T05:35:00Z",
+      "class": "TOOL",
       "title": "100% Tag-to-Scope Parity (263/263), 134/134 Native 0F5X Premise Closure, Bumped-Universe Repairs & Lazy Pillars Popover",
       "summary": "Closed every remaining unscoped legacy landmark (73 tags) plus 9 DeepMind root landmarks (PP-0333–PP-0341) in HeadlineScopeLedger.lean for 100% 1:1 Tag-to-Scope parity (227 root / 263 total: 140 whole, 57 clauses, 37 special_case, 1 conditional_on, 18 toy_model, 10 refutes), repaired both bumped-universe headline catches (MState.pure_separable_iff_traceLeft_pure and PP-0127 strongQD_isometricSBS_approximation), added 58 pure-kernel 0F5X premise witnesses (69→127 total / 107 root) reaching 134/134 = 100% project premise heads witnessed across all 227 root headlines with 0 refutable and 0 bumped-universe, and shipped the lazy-loaded DEPTH & PILLARS breakdown popover (strict CSP, SVG stacked bars, app.js <= 132 KB) plus docs_data.js deduplication and refutes gate parity.",
       "commits": {
@@ -5711,6 +5769,7 @@
       "id": "evidence-grades-corrected-downward",
       "short_label": "Evidence grades corrected",
       "date_utc": "2026-12-25T02:18:00Z",
+      "class": "FIX",
       "title": "Evidence grades corrected downward on 72 modules",
       "summary": "A review of every page found that many evidence grades were too high, and 72 modules now carry a lower one. E4 is reserved for the 2015 Hensen Bell test, because only there do the printed outcome counts go into the kernel and the statistic is computed there. Five certificates whose data were counted or fitted outside the kernel are E3.5. Certificates that compare published values and errors are E3. 62 modules fall to E0: they hold no data, or the measurement beside the theorem does not test it, or the number comes from theory. The totals fall from 93 to 34 modules with a laboratory check, from 2,701 to 683 links, and from 5 to 2 theorems with both a laboratory check and a chip. No theorem and no proof changed. From now on a module earns E4 or E3.5 only by being named in scripts/empirical_grades.py, and never by its folder or file name.",
       "commits": {
@@ -6385,6 +6444,7 @@
       "id": "path-a-curated-pillar-sweep-pp0279-pp0332",
       "short_label": "Path A · 254 PP & 181 Headlines",
       "date_utc": "2026-12-24T23:45:00Z",
+      "class": "TOOL",
       "title": "Path A Curated Pillar Landmark Sweep (PP-0279..PP-0332) & Accurate Header Pillar Telemetry",
       "summary": "Registered 54 previously untagged pure-kernel and pure-CIC_0 landmark theorems across 51 distinct modules as permanent PP-0279..PP-0332 citations and compile-time graded headlines (leaving reserved PP-0257..PP-0259, PP-0265..PP-0268, retired PP-0269, PP-0270..PP-0278, and PR 39 targets untouched): 19 untagged flagship Wasm/E4/E3.5/CROWN-BaB/TheoryCerts/Peano Landauer closures (15 zero_axiom pure-CIC_0), 6 Algebra/LieGroup constructions (E8, G2, Spin(10), 16D chiral spinor, SU(n) simply connected, unitary SU(2) Clebsch-Gordan), 3 Analysis/ModularTheory landmarks (Tomita bounded recovery, modular covariance iff, finite-dim Witten-CLPW S_gen maximization), 6 clean-room CC0-1.0 QuantumInfo theorems (sandwiched Renyi DPI, Umegaki joint convexity, Choi PSD, Watrous Diamond SDP, Lieb-Robinson envelope, Ket.MES_isEntangled), 2 gravity theorems (r = 3M photon sphere peak, Schwarzschild PPN uniqueness), 5 Foundations/Pregeometry results (Order+Number=Geometry, Bekenstein causet cap, 2D Myrheim-Meyer SLLN, HaPPY 3-qutrit QEC and bulk operator reconstruction), 3 GridIsoperimetry bounds, 3 ProofEconomy theorems, 3 ComplexAnalysis results, and 4 operator/measure/gauge crown jewels (Nelson 1959 analytic vectors, Bochner-Minlos extension, rectangular plaquette holonomy, even-torus Wilson link reflection positivity). Expanded TagRegistry to 254 permanent PP-XXXX tags (218 root + 36 sharded across 189 distinct pillar modules) and HeadlineScopeLedger to 181 graded headlines (145 root + 36 sharded across 157 scoped modules: whole=94, clauses=45, special_case=23, conditional_on=1, toy_model=18). Fixed physproof-live DEPTH & PILLARS header hydration (v0.19.46) to display 254 PP · L67 and 189 mod · 181 scoped instead of reporting module count under the PP label, plus Unicode identifier and instance declaration resolution in extract_physproof.py (0 unresolved tags).",
       "commits": {
@@ -6531,6 +6591,7 @@
       "id": "dr-49df-constructive-ym-fms-gribov",
       "short_label": "DR-49DF · YM Area Law, FMS & Gribov",
       "date_utc": "2026-12-24T01:30:00Z",
+      "class": "PROOF",
       "title": "DR-20261223-49DF: Constructive 4D Yang-Mills Area Law, Gauge-Invariant FMS Higgs, 3D Singer-Gribov & #lab/ym",
       "summary": "Executed the 4-wave Constructive Yang-Mills, FMS Higgs, 3D Singer-Gribov & GrandUnification Capstone Expedition (DR-20261223-49DF) across PhysProof, physproof-forge, and physproof-live: proved the finite-box-uniform 4D Durhuus-Frohlich rectangular R x T Wilson loop area law |<W(R,T)>| <= exp(-sigma(beta) R T) for SU(N) (N >= 2, 0 < beta <= 1/160, sigma(beta) > log 2, PP-0254) with an explicit N = 1 abelian counterexample; cleanly retired 4 live project axioms (65 -> 61 live, 58 -> 62 locked via assert_axiom_retired): transferMatrix_spectral_square_root_exists (PP-0007), FmsMechanismHolds.placeholder (PP-0255), gribov_no_global_gauge_axiom (PP-0256), and BekensteinVerificationBoundHolds.placeholder (PP-0014, leaving grand_unified_bootstrap 100% placeholder-free); ran strict IEEE-754 FP64 4D SU(2) 8^4 + 4D SU(3) 6^4 Creutz scans and 3D periodic SU(2) Coulomb Gribov horizon discovery on pool U1 (0.114 / 8.0 CU, 0 leaked sessions); compiled two zero-shortcut binary Pos/BNat pure-CIC_0 dual-Wasm closures (ym_area_law_cic0 465 KiB / 131 ms, ym_gribov_copy_cic0 563 KiB / 203 ms, proves_target=true, changed_builtins=[], 0 axioms, 143/143 3-kernel quorum, symmetric 2x2 tamper arena rejecting both corrupted .ndjson proof terms in kernel.wasm and corrupted .bdag files in noetheron.wasm); and shipped the strictly lazy 13th Lab panel #lab/ym (+0 B cold boot, strict CSP, OLED #000000, Chrome E2E anti-regression gate) plus Exhibit 06 (#exhibits/three-ym-traps).",
       "commits": {
@@ -6686,6 +6747,7 @@
       "id": "forge-falsifier-zero-shortcut-cic0",
       "short_label": "ForgeFalsifier · 5 CIC_0 Disproofs",
       "date_utc": "2026-12-24T00:45:00Z",
+      "class": "TOOL",
       "title": "ForgeFalsifier: 5 Zero-Shortcut Pure-CIC_0 Conjecture Disproofs Across 5 Kernels & ForgeSIM Immune System",
       "summary": "Shipped Expedition #1 (ForgeFalsifier, physproof-forge@5e08778) and upgraded it to a zero-shortcut binary Pos/BNat 5-kernel conjecture-breaking engine across 3 mathematical domains: Matrix Analysis (Loewner X -> X^2 non-monotonicity), Quantum Information (arbitrary-dimension d=15 Pal-Vertesi I_{3322} > 1/4, full-rank Kirkwood-Dirac Tr(rho E F) = -5/196 < 0, and Werner-Holevo d=3 Renyi-5 minimum output entropy non-multiplicativity 43/10368 > 1/256 with zero spectral theorem), and Symplectic Dynamics (exact Z[2^(1/3)] 4th-order Yoshida instability at h = 31/16 inside (0, 2)). Live Colab U2 GPU hunt (Tesla T4, 0.0786 / 12.0 CU, 0 leaked sessions) plus continued-fraction/LLL/Gaussian-Pythagorean/stereographic snapping compiled 5 universal 0-axiom CIC_0 closures (all < 1 MiB raw, 0 native Nat shortcuts, 0 non-zero natVal literals), verified across all 5 independent checkers (nanoda_lib 0.4.33 Chrome 500 KB stack 44-334 ms, noetheron.wasm 1.6-3.1 ms flags=0x0 + tamper .bdag rc=2, stock Lean v4.37.0 12-364 ms + zero-Mathlib RatFalsifier.lean Q bridge, con-ron --verified 41-206 ms, and con-leche --verified 16-284 ms for a 141/141 triple-checker arena quorum), plus ForgeSIM falsify-before-prove pre-proving immune system hook and 271/271 guard mutants killed (0 survived).",
       "commits": {
@@ -6816,6 +6878,7 @@
       "id": "quantum-magic-wave3-hudson-iff-cic0-rom",
       "short_label": "Magic W3 · Hudson iff & CIC_0 RoM=11/5",
       "date_utc": "2026-12-23T22:55:00Z",
+      "class": "PROOF",
       "title": "Quantum Magic Wave 3: Complete Qutrit Gross Discrete Hudson iff (PP-0263) & Pure-Peano CIC_0 Strong-Duality RoM(|CS>)=11/5 (136 Browser Proofs)",
       "summary": "Completed Quantum Contextuality & Magic-State Wave 3 across isolated worktrees of PhysProof, physproof-forge, and physproof-live. (1) In StabilizerPolytopeFarkas.lean, proved the Qutrit (d = 3) Gross Discrete Hudson Converse and complete pure-state iff theorem (gross_discrete_hudson_qutrit_converse, gross_discrete_hudson_qutrit_iff, gross_discrete_hudson_qutrit_negativity_iff) plus rank-1 pure density-matrix factorization and matrix-level iff (gross_discrete_hudson_qutrit_pure_density_iff) via an exact column cubic identity, 3-norm dichotomy, phase-product closure omega3^(p0+p1+p2)=1, and Gross phase-point injectivity: every normalized pure qutrit state has W >= 0 on (Z/3Z)^2 iff its projector is one of the 12 pure qutrit stabilizer projectors rhoQutritStab i. Registered PP-0261 (Peres-Mermin Square, whole), PP-0262 (Exact 60-vertex RoM(|CS>)=11/5, clauses), PP-0263 (Qutrit Gross Hudson iff, clauses), and PP-0264 (Farkas Magic CIC_0, clauses, zero_axiom) in HeadlineScopeLedger (84 -> 88 root / 120 -> 124 total) and TagRegistry (193 -> 197 tags). (2) In physproof-forge (magic_farkas.cic0 + magic_polytope_cert.py), synthesized and verified a standalone zero-axiom pure-Peano CIC_0 Strong-Duality RoM(|CS>)=11/5 closure (magic_2q_cs_exact_rom, 196 decls, 129.6 KiB gz, 0 axioms / 0 Quot / 0 opaque, changed_builtins=[], proves_target=true at Chrome's 500 KB worker stack limit) proving simultaneously BOTH the full 60-vertex 15D affine dual bound (y0=-1, B=5, y.r=11 => 11*Dw <= 5*l1) AND the exact 10-vertex integer primal decomposition (4*(+4)+6*(-1) over Dw=10, exact 15D Pauli reconstruction, L1=22/10=11/5, gap=0) across 4 independent verifiers (102.2 ms nanoda_lib 0.4.33 kernel.wasm, 5.07 ms noetheron.wasm, 48.2 ms con-ron --verified, 38.2 ms con-leche --verified, 5/5 tamper mutants killed). (3) Promoted magic_2q_cs_exact_rom into #verify (135 -> 136 proofs, 90 PhysProof + 46 system, 136/136 3-kernel quorum) via publish_proofs.mjs --upload and updated #lab/magic and dossiers in v0.19.37.",
       "commits": {
@@ -6941,6 +7004,7 @@
       "id": "wave2-l6-debt-purity-cic0-landauer",
       "short_label": "Wave 2 · 65 Axioms, 96 Pure & Landauer CIC_0",
       "date_utc": "2026-12-23T22:25:00Z",
+      "class": "PROOF",
       "title": "Wave 2: L6 Debt Burn-Down (67 -> 65 Axioms), Zero-Mathlib Purity Graduation (96 Modules) & Pure-Peano CIC_0 Landauer Erasure Certificates",
       "summary": "Executed three disjoint formalization campaigns across isolated worktrees without touching Flagship or Wave 1 Contextuality modules. (1) Retired both remaining Foundations unlisted live axioms in CausalSet.lean (allLiveAxiomCount 67 -> 65, foundationsUnlistedAxioms 2 -> 0, pinned via assert_axiom_retired in RootGates.lean): upgraded order_plus_number_eq_geometry to genuine 1+1D continuum Minkowski lightcone-order + independent 2D Lebesgue MeasureTheory.volume Alexandrov-diamond rigidity (with Lorentz-boost positive control, conformal-dilation negative control, and diamond-volume-preserving reflection negative control) and upgraded bekenstein_constrains_causet_size to a single coupled theorem bounding labeled height-2 bipartite 2^(a*b) Finset (PartialOrder (Fin (a + b))) ensembles under the Bekenstein inequality (with parametric positive and negative controls). (2) Graduated CommonModel (with 0-axiom isHub_iff_relaysThrough via assert_zero_axioms) and Quivers to pure Init (0 Mathlib imports, all 7/7 rsi_guard statement/cone pins preserved verbatim), removed direct Mathlib.Util.AssertNoSorry from PhotonNumberBridge, and added two pure-Init modules (CausalSetBipartiteCount and LandauerErasureCert), raising strict zero-Mathlib / zero-external modules to 96. (3) Built and shipped a zero-dependency pure-Peano CIC_0 Landauer erasure & preimage-fiber pigeonhole certificate family in physproof-forge (0c28434: 4 irreversible-gate closures clearing unmodified v0.19.28+ kernel.wasm in ~44-45 ms with proves_target=true, changed_builtins=[], 0 axioms and noetheron.wasm in ~1.2-1.4 ms with rc=0, flags=0, 4/4 tamper mutants rejected, 256/256 guard mutants killed).",
       "commits": {
@@ -7056,6 +7120,7 @@
       "id": "engine-attest-epoch3-tauceti-t1-v438",
       "short_label": "Epoch 3 Attest · TauCeti T1",
       "date_utc": "2026-12-23T20:05:00Z",
+      "class": "TOOL",
       "title": "Air-Gapped Ed25519 Epoch 3 Live & TauCeti Tier-1 CC0-1.0 Upstream PRs Upgraded to Lean v4.38.0-rc2",
       "summary": "Shipped clean, deterministically de-duplicated Epoch 3 split PPLE v1 binaries (31 unique episodes [21 Class A kernel-verified, 10 Class C empirical], 18 unique MAP-Elites cells, and 48 DAG nodes across Shards 1-3) through the air-gapped zero-Lean GitHub Actions engine-attest runner (Run 51400807676), verifying all 4 live R2 binaries and /engine.json end-to-end against pinned ENGINE_ATTEST_PUBKEY and fixing the Worker X-PhysProof-CRC32 IEEE 802.3 residue (2144df1c) collapse. In parallel, verified all 7/7 Tier-1 clean-room CC0-1.0 -> Apache-2.0 TauCeti presets (56 module-mode files, 24,005 LOC, 2,187 declarations, 0 bad axioms) standalone on Colab U3, fixed 3 Lean module-mode transpiler bugs in physproof-forge, and upgraded all 4 open upstream TauCeti PRs (#67297, #67298, #67299 split Part 1/2, #67300) plus fork-only Part 2/2 (T1-3b) to 0 warnings / 0 errors under TauCeti Lean v4.38.0-rc2 (warningAsError = true, <= 100 chars/line, <= 3,000 LOC/PR).",
       "commits": {
@@ -7182,6 +7247,7 @@
       "id": "two-weak-theorems-proved",
       "short_label": "Two weak theorems",
       "date_utc": "2026-12-23T19:41:00Z",
+      "class": "FIX",
       "title": "Two Theorems Now Prove What Their Names Say",
       "summary": "One theorem was named after the lattice mass gap but only said that adding a positive number does not make a number smaller. The other compared a typed-in 2 with 3. Now the first proves that the transfer operator of every finite lattice has one ground state and a gap above it. The second proves the moments of a random SU(2) trace. The gap may shrink as the lattice grows, so this says nothing about the Clay problem.",
       "commits": {
@@ -7284,6 +7350,7 @@
       "id": "quantum-magic-wave2-rom-hudson-e3",
       "short_label": "Magic W2 · RoM=11/5 & E3",
       "date_utc": "2026-12-23T12:44:00Z",
+      "class": "PROOF",
       "title": "Quantum Magic Wave 2: 135 Browser Proofs, Exact 60-Vertex RoM(|CS>)=11/5, Qutrit Gross Hudson & Kirchmair 2009 E3",
       "summary": "Promoted all four pure-Peano CIC_0 (0 axioms, 0 Quot, 0 opaque, changed_builtins=[]) magic-state Farkas closures (magic_1q_t, magic_1q_h, magic_2q_cs, magic_3q_ccz) into the official #verify catalog (131 -> 135 proofs, 89 PhysProof + 46 system), verified at Chrome's 500 KB worker stack limit (~93-114 ms kernel.wasm, 3.3-7.0 ms noetheron.wasm). Upgraded StabilizerPolytopeFarkas.lean in Lean v4.37.0 to enumerate all 60 distinct rank-1 PSD 2-qubit stabilizer projectors and prove exact matrix-level RoM(|CS>) = 11/5 (dual bound + sharp 10-vertex primal attainment) alongside the forward 12-state qutrit Gross discrete Hudson theorem (all 12 Clifford-orbit stabilizer states satisfy W >= 0, strictly separating rhoStrange3 with W(0,0) = -1/3 and exact RoM(|Strange>) = 3). Grounded PeresMerminMagicSquare (E0 -> E3, 4 Engine 2A c1-c4 kernel witnesses) against primary trapped-ion data from Kirchmair et al., Nature 460, 494 (2009) (singlet 5.46(4), 10-state min 5.23(5); Omnibus 264 predictions / 99 refutations) and repaired two RootGates regressions from PP-0260 (missing SimplexEnvelope0 import in HeadlineScopeLedger and OdeTubeParams0 auto-simp ceiling). Corrected on 26 December 2026: the browser closures magic_2q_cs and magic_3q_ccz prove the lower bounds RoM >= 2 and RoM >= 5/4, not the exact values. The exact 11/5 is proved in Lean and, since Wave 3, in magic_2q_cs_exact_rom; 23/9 for |CCZ> is not proved here.",
       "commits": {
@@ -7428,6 +7495,7 @@
       "id": "pp0260-deterministic-neural-pcc-gate",
       "short_label": "PP-0260 · <2.5k-SLOC PCC Gate",
       "date_utc": "2026-12-23T10:30:00Z",
+      "class": "RTL",
       "title": "PP-0260: Deterministic Neural Compute, <2,500-SLOC PCC Gate, Q4.11 MAC Silicon & Verified ROM #9",
       "summary": "Delivered Vertical Full-Stack Proof Thread PP-0260 across all four repositories: split the compiled #![no_std] #![forbid(unsafe_code)] Stage-0 PCC verifier core in physproof-system/metal/tcb/ below 2,500 SLOC (2,433/<2,500 SLOC) with constant-time PCA1 Wegman-Carter F_{2^61-1} MAC + optional Ed25519 authentication; proved three pure-CIC_0 (0 axioms, 0 Quot, 0 sorry) Layer 1-4 modules (Q411MacTile SOC-015 with 0-ULP split-K associativity and 4 CONTROL-verified mutants, PccWireGate0 + Verified ROM #9 printing PCC_REJ_GATE_OK under locked PMP, and Q411PcbmCompiler0 translation validation); proved pure-CIC_0 SimplexEnvelope0 (Q20 Picard-Taylor inter-sample tubes & two-regime target-ball safety with non-vacuous 6D quadrotor witnesses) in PhysProof; added zero-dep dual-controller emitter + 8 guard mutants (238/238 killed) + 2 MM0 co-anchors in physproof-forge; and shipped strictly lazy (+0 B cold boot, wasm_cores=14) live Wasm demos in #engine, #control, #os, #soc, and #journal with 131/131 3-kernel quorum (nanoda_lib + con-ron + con-leche) and 100/100 active chaos red-team trajectories blocked. Correction of 2026-12-26: the Q411MacTile theorems are about integers, not about the circuit. The first Verilog of the tile was wrong for negative factors, and no test had multiplied with it. It is corrected in physproof-system, with a Lean proof about the printed multiplier and accumulator. The browser version is separate code and was always right.",
       "commits": {
@@ -7584,6 +7652,7 @@
       "id": "two-wightman-definitions-corrected",
       "short_label": "Two wrong definitions",
       "date_utc": "2026-12-23T09:43:00Z",
+      "class": "FIX",
       "title": "Two Definitions for Quantum Fields Were Wrong: Shown in Lean and Corrected",
       "summary": "Two definitions asked for the wrong thing. One combined spin matrices in the wrong order, so no theory with independent vector fields could meet it. The other claimed a quantum theory for every two-point function with a mass gap, even without rotation symmetry, and an example from the library refutes it. Both are corrected. No axiom or graded headline used them. The second is proved so far only for the free field.",
       "commits": {
@@ -7696,6 +7765,7 @@
       "id": "physproof-bench-wave2-arena",
       "short_label": "PhysProof-Bench W2 · 10/10 Traps",
       "date_utc": "2026-12-23T08:45:00Z",
+      "class": "TOOL",
       "title": "PhysProof-Bench Wave 2: Pure-CIC_0 Anti-propext Lift (4->0 Leaks), ForgeSIM Ablation & 8 Real-Corpus Frontier Obligations",
       "summary": "Executed PhysProof-Bench Wave 2 (exp4-wave2-2026-12-23) expanding the live anti-Goodhart 3-axis arena from 12 to 20 targets by retaining all 12 Wave-1 anchors with zero split drift and adding 8 harder real mathematical-physics obligations (4 pure-CIC_0 + 4 Mathlib standard) anchored 1:1 to live open non-permanent PhysProof axioms and sorrys (0 overlap with all 12 PermanentSorryRegistry.lean modules), split 50/50 into 10 X_evolve / 10 blind X_heldout. Operationalizing Wave 1's structural-recursion anti-propext primer eliminated Init propext leaks across every arm (4->0) and yielded 47/47 dual-kernel verified CIC_0 closures on Colab U3 stock Lean v4.37.0 (0.12671 CU, teardown confirmed) plus unmodified nanoda_lib 0.4.33 and noetheron.wasm: #1 Claude Opus (W2 CIC_0-Primed) 97.82 (20/20, 10/10 blind X_heldout, 12/12 CIC_0, 8/8 Frontier), #2 Gemini Neon XHigh (W2 CIC_0-Primed) 93.48 (19/20, 10/10 blind X_heldout, 12/12 CIC_0, 8/8 Frontier, +41.69 Anchor lift, 134.3 ms nanoda / 3.41 ms noetheron), #3 Gemini Neon XHigh (W2 + ForgeSIM) 93.27 (19/20, 12/12 Anchor +49.68, 7/8 Frontier, fastest 112.95 ms / 2.58 ms replay), #4 Claude Opus (W2 + ForgeSIM) 88.68 (18/20, 12/12 Anchor, 6/8 Frontier — confirming honest arXiv:2611.18856v2 Rule-9 frontier over-scaffolding under 0% X_heldout leakage). Expanded planted fake-green controls to 10/10 traps killed (0 false greens), guard mutants to 230/230 killed, and upgraded #eng-bench-arena-card (+0 B cold boot) and physproof_bench_status with Wave 1 -> Wave 2 wave_history[] deltas.",
       "commits": {
@@ -7776,6 +7846,7 @@
       "id": "quantum-magic-polytopes-cic0-farkas",
       "short_label": "#lab/magic · Pure-Peano CIC_0",
       "date_utc": "2026-12-23T07:25:00Z",
+      "class": "PROOF",
       "title": "Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Certificates (#lab/magic)",
       "summary": "Added three clean-room CC0-1.0 Lean v4.37.0 modules under PhysProof.Physics.Quantum.Contextuality (PeresMerminMagicSquare, StabilizerPolytopeFarkas, FarkasMagicCert) proving state-independent 3x3 Peres-Mermin contextuality (quantum 6 vs finite-support probabilistic NCHV <= 4), exact 1-qubit stabilizer octahedron membership (L1 <= 1) and Robustness of Magic RoM(|T>) = sqrt(3) and RoM(|H>) = sqrt(2), a 2-qubit |CS> witness backed by explicit 4x4 stabilizer matrices, matrix-level qutrit Clifford unitary covariance of Gross discrete Wigner negativity, and a strictly zero-axiom pure-CIC_0 integer Farkas separation kernel. In physproof-forge, verified exact rational duals across 6 / 60 / 1,080 stabilizer vertices (1q |T>, 1q |H>, 2q |CS> RoM = 11/5, 3q |CCZ> optimal RoM = 23/9) into pure-Peano CIC_0 closures (changed_builtins = [], zero native arithmetic shortcuts) checked < 200 ms by both nanoda_lib kernel.wasm (proves_target = true at Chrome 500 KB worker stack) and noetheron.wasm (rc = 0, flags = 0), and shipped the strictly lazy #lab/magic interactive explorer (+0 B cold boot). Corrected on 26 December 2026: the browser proofs of this entry show a separation for projected rational points. For |CCZ> that gives RoM >= 1.25, not the optimal value 23/9, which comes from the numerical dual outside the kernel.",
       "commits": {
@@ -7887,6 +7958,7 @@
       "id": "physproof-bench-wave1-arena",
       "short_label": "PhysProof-Bench W1 · 7/7 Traps",
       "date_utc": "2026-12-23T06:58:00Z",
+      "class": "TOOL",
       "title": "PhysProof-Bench Live Anti-Goodhart 3-Axis AI-for-Physics Arena on #engine (Wave 1: Claude Opus 90.26 vs Gemini Neon XHigh 48.93)",
       "summary": "Launched PhysProof-Bench, a zero-trust, fail-closed 3-axis benchmark harness in physproof-forge (kernel_authority == 0, pure Python stdlib) paired with a strictly lazy Anti-Goodhart Arena card inside #engine (+0 B cold boot on /), /bench-v1.json, and the physproof_bench_status Remote MCP / WebMCP tool (23/23 parity). Every proof must pass Axis 1 (stock Lean v4.37.0 kernel purity + statement-hash pin, 40%), Axis 2 (cross-family blind 3-mode /lean-audit routed around the author, 35%), and Axis 3 (dual-kernel lean4export 3.1.0 replay in nanoda_lib 0.4.33 + primitive arithmetic laws and noetheron.wasm, 25%) with a 0.0 veto on any axis failure. In live Colab U3 Wave-1 blind evaluation (12 targets split 6 X_evolve / 6 blind X_heldout, 0.08308 CU, teardown confirmed), Claude Opus scored 90.26 (11/12, blind X_heldout 5/6, 8/8 CIC_0 dual-kernel) vs Gemini Neon (XHigh) 48.93 (6/12, blind X_heldout 2/6, 3/8 CIC_0; 4 Init Nat.*_mul/simp propext leaks caught live on Axis 1 and predicted blind on Axis 2). All 7/7 planted fake-green traps were killed with 0 false greens, including two that compiled rc=0 with 0 axioms in stock Lean alone.",
       "commits": {
@@ -7967,6 +8039,7 @@
       "id": "cpt-axiom-false-restated",
       "short_label": "CPT axiom was false",
       "date_utc": "2026-12-23T03:00:00Z",
+      "class": "FIX",
       "title": "The Axiom Behind the CPT Theorem Was False: Refuted in Lean and Replaced by One About the Fields (PP-0008)",
       "summary": "PhysProof assumed a false axiom for the CPT theorem: from it alone, Lean could prove anything. The free theory with zero fields and a badly chosen domain refutes it. The new axiom covers fields that come with their adjoints and generate the state space, and its operator acts on them as in the published theorem. It is still an axiom: the theorem is stated, not proved, and Fermi fields are not covered. Update of 2026-12-27: the new axiom is now a theorem, see the entry \"The PCT theorem is proved, no longer assumed\".",
       "commits": {
@@ -8103,6 +8176,7 @@
       "id": "browser-check-refuses-false-arithmetic",
       "short_label": "Browser check · arithmetic",
       "date_utc": "2026-12-22T23:27:08Z",
+      "class": "FIX",
       "title": "A Check Mark Now Means Proved: the Browser Check Refuses False Arithmetic",
       "summary": "nanoda, the checker that runs in your browser, adds and multiplies by itself instead of following the definitions in the file. A file that defines addition wrongly could therefore prove something false without a single axiom, and this site gave it a check mark. The check now compares the 26 definitions nanoda relies on with Lean's own. A file with 65,536 open variables could get a false check mark too, because our build let a 16-bit counter start over; now the check stops there. It also makes sure that the file proves a theorem of the listed name and assumes only Lean's three axioms; the statement it proves is shown next to the result. That statement could be misleading, because two variables could appear under one name; now each has its own. All 127 published proofs pass this check.",
       "commits": {
@@ -8176,6 +8250,7 @@
       "id": "cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub",
       "short_label": "CNL-1D2A W1 + G5 · 286 Runs",
       "date_utc": "2026-12-22T22:30:00Z",
+      "class": "TOOL",
       "title": "CNL-20261221-1D2A Wave 1 (G1–G4) & Gate G5: 10/10 Module-Safe Shard TCB Seal, 10 Root Linters + Ratchets, F596 Scrub & 286-Run Static Helium Corpus Audit",
       "summary": "Landed Executive Council CNL-20261221-1D2A Wave 1 (Gates G1–G4), DR-20261221-F596 AF-1..AF-4 anti-fiat scrub, and Gate G5 calibrated off-board Static Helium corpus audit across PhysProof, physproof-forge, and physproof-live. Sealed all 10/10 verification shards with module-safe SorryCarriers scanning, Wave3Gates import all, and 21/21 non-trivial OAI.* 0F5X premise witnesses; added unsuppressable unusedPhysicsDataBinder (23 legacy findings locked) plus two-sided partialDomainJunk and simp/instance ratchets across 68,984 audited declarations; burned unusedPhysicsHyp from 7 down to 4; unified exact SI Rat.cast constants with transcendental hbar = h/(2*pi); downgraded finite diagonal PP-0245 VariationalGibbsMDL whole -> toy_model (whole=65, toy_model=19); and executed the 286-run off-board Static Helium sweep on PhysProof 9dda3185 across 113 zero-cycle cones (101 authored + 12 Tier-K, max 131,208 tokens, 0 truncated defs, 41 4th-seat reproducer confirmations, 0/2 spot-check escapes, 0 blind gate errors), publishing the 1-page Ranked Triage Digest.",
       "commits": {
@@ -8346,6 +8421,7 @@
       "id": "tile-proof-in-the-browser",
       "short_label": "Browser proof #127 · tiles",
       "date_utc": "2026-12-22T21:13:20Z",
+      "class": "PROOF",
       "title": "A Proof You Can Check in Your Own Browser: Tiles Cover a Torus Exactly When the Program Stops (Browser Proof #127)",
       "summary": "The spectral-gap result (PP-0253) turns a counter program into tiles. One of its steps can now be checked by anyone: the tiles can cover some torus, a square grid whose edges wrap around, exactly when the program stops. Press the button in #lab/gap, and nanoda, a checker separate from Lean, goes through all 6,322 declarations. It covers this step, not the whole theorem. The stats strip also got two display fixes.",
       "commits": {
@@ -8426,6 +8502,7 @@
       "id": "spectral-gap-undecidable-axioms-retired",
       "short_label": "Spectral gap · axioms 72→67",
       "date_utc": "2026-12-22T19:02:51Z",
+      "class": "PROOF",
       "title": "No Program Can Always Tell Whether a Quantum Material Has an Energy Gap: 3 Axioms Proved, 2 False Ones Removed (PP-0253)",
       "summary": "PhysProof assumed through three axioms that the spectral gap is undecidable. Lean now proves it for periodic grids whose number of levels per site grows with the program (the remark after Corollary 7 of arXiv:1502.04573). Theorem 3, with that number fixed, is not proved. Two axioms saying that every term has only one type were false and are gone. Live project axioms fall from 72 to 67. See #lab/gap.",
       "commits": {
@@ -8590,6 +8667,7 @@
       "id": "pbr-theorem-psi-ontology",
       "short_label": "PBR Theorem · PP-0252",
       "date_utc": "2026-12-22T13:24:38Z",
+      "class": "PROOF",
       "title": "Pusey–Barrett–Rudolph Theorem in Lean 4: Preparation-Independent Models Give Distinct Pure States Mutually Singular Ontic Distributions (PP-0252)",
       "summary": "Formalized the exact Pusey–Barrett–Rudolph theorem (arXiv:1111.3328) for finite-dimensional pure states. If an ontological model reproduces the Born rule for every number of copies and independently prepared systems have independent ontic states, then two distinct pure states have mutually singular ontic distributions. The proof includes the general antidistinguishing measurement: for any two distinct pure states, finitely many copies admit a joint measurement in which every outcome rules out one product preparation. Two controls bound the claim: a model that meets every premise, and a family of models showing that without independence every non-orthogonal pair can have overlapping single-system distributions. Not included: the noise-robust bound (Eq. 7), the explicit copy number, and mixed or infinite-dimensional states.",
       "commits": {
@@ -8715,6 +8793,7 @@
       "id": "lab-sweep-wave3-kernel-replay-v437",
       "short_label": "#lab/sweep W3 · Auth=1 · #126 Wasm",
       "date_utc": "2026-12-22T09:10:00Z",
+      "class": "PROOF",
       "title": "Wave 3 Creative-Intelligence #lab/sweep: Closing GPU->Lean v4.37.0 KernelReplay (Auth=1, #126 Wasm), 'BREAK THE PHYSICS' Toggles & Click-to-Drop 12D–20D Trajectories (v0.19.21)",
       "summary": "Closed the full off-kernel GPU -> exact Q4.11 integer replay -> pure CIC_0 Lean v4.37.0 KernelReplay loop (kernel_authority: 0 -> 1) and upgraded the live #lab/sweep observatory (v0.19.21, +0 B cold boot, strict CSP, zero @keyframes, zero emojis, CLS <= 0.1): (1) built pure-stdlib physproof-forge/campaigns/wave3_kernel_replay_loop.py (dependencies=[], ephemeral 0600 token upload, 147/147 guard_mutation killed), exported exact Q4.11 neural controllers + parallel-chord Back-Substituting CROWN-BaB leaf partitions on U3 Tesla T4 GPU (0.0704 CU) for open-loop-unstable 12D Quadrotor (83/83 leaves, 99.91% contraction vs 90.84% u=0 divergence, 49.83x tighter than Naive IBP 7.14%), 16D Earnshaw MagLev (82/82 leaves, 100.0% vs 93.47%, 52.97x vs IBP 15.71%), and 20D L1/L2 Orbital (84/84 leaves, 100.0% vs 95.71%, 70.10x vs IBP 14.29%), killing 12/12 tamper mutants (1-LSB bias/weight, u=0, unsafe breach) and compiling PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert in stock Lean v4.37.0 on U3 Colab in 96s (assert_zero_axioms PASS, 0 sorry, 0 axioms, 0 native_decide, 0 hygiene violations across 1,799 files); (2) published live R2 /lab-sweep.json rev #416 (kernel_authority=1) and shipped 1-click 'BREAK THE PHYSICS' Shortcut-vs-Hardened toggles on Instruments 3, 4, and 5 plus Click-to-Drop live 2D (q0, v0) phase trajectories comparing crimson u=0 divergence vs emerald Q4.11 stabilization; and (3) published the synthesis article 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live' with 0 orphan VMs and $0.00 paid GCP. Independently exported via built-in Lean v4.37.0 leanexport 3.1.0 as Browser Wasm Closure #126 wave3_unstable_ctrl_cic0 (539 decls, 157.2 KiB gz, 36.81s 1T unmodified nanoda_lib 0.4.33 kernel.wasm, ndjson_pin --tier zero_axiom PASS, 0 axioms/0 Quot/0 opaque) with direct VERIFY IN WASM (#126) pill wired onto Instrument 4 and forge-status.json synced to 147/147 mutants (f19ab045).",
       "commits": {
@@ -8850,6 +8929,7 @@
       "id": "crsi-sim-wave3-five-proposals-145-mutants",
       "short_label": "CRSI W3 · 145 Mutants · 8/12 α-Renamed · nanoda 29.6 ms",
       "date_utc": "2026-12-22T01:15:00Z",
+      "class": "TOOL",
       "title": "CRSI + SIM Wave 3 (Proposals #1–#5): Blind-Audit Distiller (90 Catches), Real-Corpus Frontier Burndown (80 Obligations), Bidirectional SIM Bridge & #engine Panel, 8/12 Live α-Renamed Parity & 29.6 ms nanoda_lib Fast Path (v0.19.12)",
       "summary": "Executed all five Continual RSI + Self-Improvement Memory Wave 3 proposals end-to-end across physproof-forge (145/145 single-guard mutants killed, 0 deps, kernel_authority == 0), physproof-lean (18/18 tests), and physproof-live (v0.19.12, +0 B cold boot, strict CSP): (1) shipped forge/audit_distiller.py + blind_lean_audit_workflow.py hook, distilling 90/90 historical CRITICAL/HIGH catches from 33 signed #journal milestones into ForgeSIM (29 covered by $0 interlocks, 61 open P8 gaps); (2) shipped campaigns/axiom_burndown_sim.py scanning the live PhysProof frontier into 80 non-permanent obligations (8 open sorrys + 72 live axioms, 40/40 stratified split) while fail-closed excluding all 12/12 PermanentSorryRegistry.lean modules (32 protected sorry hits); (3) shipped bidirectional SystemSIM <-> ForgeSIM pure-CIC_0 skeleton bridge (4 sys->forge / 2 forge->sys seeds) plus the strictly lazy Amber Class C #eng-sim-memory-card panel in #engine hydrated from /forge-status.json; (4) shipped Rule-9 Subtractive Over-Scaffolding Lock + α-Renaming Blindness Canary, which caught and fixed a real hardcoded 'E' vector-space identifier dependency and proved 8/12 (4/7 CIC_0 + 4/5 standard = 100% parity) live on Colab U1 stock Lean v4.37.0 (0 false greens); and (5) shipped forge/nanoda_fastpath.py + theorem_solve_workflow.py hook, compiling ForgeSIM winner p15_gram_3x3_sylvester_cert via Lean v4.37.0 leanexport 3.1.0 (34,883 B gz) and verifying all 181 decls in 29.61 ms inside unmodified nanoda_lib 0.4.33 kernel.wasm (0 axioms, verify_ready = true; 0.01565 CU total, 0 leaked VMs). Corrected on 26 December 2026: the 8/12 held-out proofs come from rules written for exactly those theorems. Renaming the variables shows only that the rules do not depend on names. It does not make the result blind.",
       "commits": {
@@ -8978,6 +9058,7 @@
       "id": "bsd-w03-radcom-cliff-conron-and-cleanroom-gems",
       "short_label": "BSD W3 · con-ron · 125 Wasm",
       "date_utc": "2026-12-22T01:05:00Z",
+      "class": "PROOF",
       "title": "CNL-20261220-BEA0 Wave 3: Single-Lemma Pinpoint of Lean 4's 142 GiB RADCOM Cliff (ST.Frob.abs_finite), Aeneas-Verified Rust con-ron Multi-Kernel Corroboration of WeakBSD & Clean-Room CC0-1.0 Gems (PP-0249–PP-0251, #125 Wasm, v0.19.11)",
       "summary": "Executed all three Wave 3 WeakBSD follow-up bets unlocked by the golden 14,695/14,695 ckpt-006.tar.zst checkpoint while preserving +0 B third-party BSD vendor bloat and $0.00 net spend (all ephemeral zero-SA cloud VMs verified deleted): (1) instrumented stock Lean v4.34.1 Kernel.Environment.replay across all 25,959 modules / 1,223,701 decls (rc=0 in 7,637.4 s, 159.10 GiB VmHWM matching Wave 2's 158.97 GiB to 0.08%) and pinpointed the entire 64.37-minute / +141.95 GiB cliff to ONE 5-line, 37-constant private lemma (_private...RADCOM.ST.Frob.0...AV.IsFrob.abs_finite, seq=944,320, 3,862.38 s = 50.84% of replay, 199.7x slower and 153.4x larger in HWM than #2; its 18 sibling decls took 0.272 s total), caused by omitting rw [Emb.abs_av] before exact DFunLike.congr_fun; isolated --module (isModule := true) A/B testing on ST.Frob alone reproduced the +3.0 GiB/min cliff in 12 s (3.50 -> 45.49 GiB in 15 min, 25,812 VMAs), falsifying module-encapsulation mitigation and yielding a 1-module reproducible benchmark; (2) independently corroborated WeierstrassCurve.Affine.Rat.weakBSD in unmodified Aeneas-verified Rust con-ron @ 204009c7 across all 5 passes (rc=0): acyclic DAG (25,959 modules, 137,072 edges), --olean --constant (457,753 decls in 137.2 s, strictly [propext, Quot.sound, Classical.choice]), formally proved --olean --compare (ComparatorChallenges.BSD vs WeakBSD, 266.2 s, 3.37 GiB), full flat --olean (1,223,701 decls in 166.5 s, 2.77 GiB, 44.7x faster than C++ leanchecker), and zero-.olean-trust plain-text 8.682 GiB (165.3M lines) lean4export 3.1.0 NDJSON replay (rc=0 in 131.2 s, 7.25 GiB HWM, exact 457,753-decl / 3-axiom parity), alongside lean4lean @ arena-v4.34.0 benchmarks (12.44 GiB flat HWM on NDJSON at 1,200 s cap; 247.69 GiB / 4.3 min RADCOM blowup); and (3) shipped 3 clean-room CC0-1.0 operator-spectral modules in PhysProof (1,630 LOC, PP-0249 ExtendedTraceIdealTransport, PP-0250 CompanionExponentialGauge, Tier-0 pure-CIC_0 PP-0251 CompanionExponentialGaugeCert; 81 root / 117 total headlines, whole 63 -> 66) plus mobile_instant browser Wasm closure #125 companion_exponential_gauge_cic0 (423 decls, 210.9 KiB gz, 92.4 ms 1T nanoda_lib 0.4.33 kernel.wasm, 0 axioms/quots/opaques).",
       "commits": {
@@ -9117,6 +9198,7 @@
       "id": "crsi-sim-wave2-bakeoff-cross-isa-138-mutants",
       "short_label": "CRSI · SIM W2 · 138 Mutants",
       "date_utc": "2026-12-22T00:45:00Z",
+      "class": "TOOL",
       "title": "CRSI + Self-Improvement Memory Wave 2: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Held-Out With Hand-Written Rules, -80.95% Rule-9 Probes), 138/138 Guard Mutants, Cross-ISA SystemSIM Transfer & <5 ms Neon-Floor Sentinel (v0.19.10)",
       "summary": "Executed all six Continual RSI + Self-Improvement Memory (arXiv:2611.18856v2) Wave 2 engineering proposals end-to-end across all four repositories under Constitutional Model Policy Gate G0-Model (>= Gemini Neon everywhere; Gemini Helium strictly for corpus_module_swarm >= 50 modules; zero Argon/Flash/Carbon/Hydrogen/7B, strictly kernel_authority == 0, pyproject dependencies = [], +0 B Wasm/ROM & cold-boot delta): (1) ran a live 3-round ForgeSIM bake-off plus Round-4 Neon XHigh Rule-9 Prune Pass on Google Colab U1 via vjeux/slean v4.37.0-slean.1.7.0 (350 probes, 9.21 ms median, 1,506.71 MiB peak RSS, 0.00967 CU, 0 leaked VMs) with 100% stock Lean v4.37.0 verification (22 unique checks, 0 false greens) — lifting X_evolve 2/12 -> 12/12 while Rule-9 pruning cut R4 probes 80.95% (63 -> 12) and zeroed P5->P8 interlock rejections, and lifting one-shot blind X_heldout (zero SIM write, HeldOutLeakageError verified) 1/12 -> 8/12 (+7 blind gain, -72.1% probes vs baseline); (2) distilled all 10 historical blind /lean-audit catches (GUT-AUDIT-01..06, W2BSD-AUDIT-01..04) into deterministic $0 P5->P8 interlock checks + 4 new single-guard weakening mutants (134 -> 138/138 killed, 0 survived, 397/397 stdlib tests PASS); (3) proved RV64IM -> AArch64 + x86_64 cross-ISA SystemSIM transfer in pqc_superopt_swarm.py (21/21 verified kernels, 17.65% Gen 2-3 repair churn <= 40%, 23/23 RTL/CMOS/forged-LRAT + 5/5 PQC mutants retained, +0 B Wasm delta); (4) shipped <5 ms zero-dep SessionStart Neon-floor sentinel and optional ForgeSIM Phase 0/4/5 wiring in physproof-lean; and (5) indexed the synthesis and live bake-off receipt in physproof-live docs_data.js while exposing sim_memory in /forge-status.json and MCP physproof_forge_status. Corrected on 26 December 2026: the held-out result (1/12 -> 8/12) is not a blind gain. All seven extra proofs come from rules written for exactly those held-out theorems, and the run called no AI model, so the per-model labels are only names. The proofs themselves are correct. The 23/23 RTL/CMOS/forged-LRAT retention was a default value; those mutants were not run in this pipeline.",
       "commits": {
@@ -9245,6 +9327,7 @@
       "id": "gut-pci-w2-cic0-closures-mdl-silicon-tauceti",
       "short_label": "124 Wasm · PP-0248 · MDL-596",
       "date_utc": "2026-12-21T21:40:00Z",
+      "class": "PROOF",
       "title": "GUT-PCI Wave 2: 3 Pure-CIC₀ Closures (#122–#124), Vertical Thread #4 (PP-0248 MDL-to-Silicon), 8 research_v3 Dossiers, Live U1 MDL-596 Canary Mirror & Upstream TauCeti Build (v0.19.8)",
       "summary": "Shipped all five GUT-PCI follow-up tracks unlocked by DR-20261221-F596 across all four repositories: (1) exported and verified 3 blazing-fast mobile_instant pure-CIC_0 (0 axioms, 0 Quot, 0 opaque, thm-only) browser Wasm closures via Lean v4.37.0 built-in leanexport 3.1.0 + unmodified Rust nanoda_lib 0.4.33 kernel.wasm + ndjson_pin.py --tier zero_axiom — #122 prefix_mdl_cic0 (PP-0242, 174 decls, 50.7 KiB gz, 38.5 ms), #123 savi_mdl_block_cic0 (PP-0247, 456 decls, 158.8 KiB gz, 81.5 ms), and #124 hardware_mdl_erasure_cic0 (PP-0248, 140 decls, 37.5 KiB gz, 46.5 ms) — expanding live Wasm coverage 121 -> 124 (81 PhysProof + 43 system, 54 pure-CIC_0) while keeping con_ron_verified honestly at 121/121; (2) formalized and verified PP-0248 PhysicalMDLSiliconBridge.lean (679 LOC, CC0-1.0, clauses grade) as Vertical Thread #4 (bridge-4-mdl-silicon) directly coupling PP-0246 3-channel dissipation and PP-0242 C_twoPart_TR Pareto fronts to PhysProofSoC.LandauerTile 64-bit register erasures, toggles, and finite-bath Reeb-Wolf heat (68,133 audited root decls, 78 root / 114 total headlines, 46/49 project premise heads witnessed, unchanged 7 unusedPhysicsHyp, 0 hygiene violations across 1,795 files); (3) shipped pure-stdlib physproof-forge/campaigns/mdl596_kraft_canary.py (@ bd77f69, 125/125 guard mutants killed, G0-SPDX deps=[]) and published 3/3 KILLED Kraft/Ville/L^Psi/BIC canaries live to /lab-sweep.json (rev #415, room=lab HTTP 200); (4) independently compiled all 4 staged Apache-2.0 TauCeti.InformationTheory.MDL files (1,931 LOC, <= 819 LOC/file, 0 warnings, 0 set_option) inside live upstream TauCeti @ 5eceea9073 (4,668/4,668 jobs rc=0, 11/11 Lean.collectAxioms bad_count=0; staged out-of-tree awaiting human PR sign-off); and (5) authored and 20-Gate-verified all 8 SHA-256-locked research_v3 dossiers for PP-0241..PP-0248 (1,819 -> 1,827 deep dossiers, 468 locked citations).",
       "commits": {
@@ -9404,6 +9487,7 @@
       "id": "public-readonly-api-mcp-2025-11-25",
       "short_label": "API & MCP 2025-11-25",
       "date_utc": "2026-12-21T18:20:00Z",
+      "class": "TOOL",
       "title": "Tier 1 + Tier 2 Public Read-Only Remote API, MCP 2025-11-25 (22 Tools / 19 Resources / Completions), Edge Wasm Telemetry Parity & 4-Repo Docs Sync (v0.19.7)",
       "summary": "Expanded PhysProof Live's strictly read-only, zero-auth remote API and MCP 2025-11-25 surface across all 4 repositories while keeping +0 B cold-boot JS/CSS impact: (1) promoted every previously internal manifest to edge-cached, R2-first, open-CORS root endpoints (/epistemic-manifest.json, /ro-crate-metadata.json RO-Crate 1.2, /datasets.json Schema.org DataCatalog, /rlvr-dossiers.jsonl, /metal-status.json, /forge-status.json @ 5afe968 / 112 mutants, /engine.json edge-decoded PPLE v1 with hard Class A vs. Class C separation, /phase2-controllers.json, /grad-frontier.json, /citation-lock.json 467 citations, /tours.json, /noetheron-fixtures.json, /lab-sweep.json, /changes.json, /feed.xml Atom 1.0, /CITATION.cff, /formalization.yaml, and surgical 1-2 hop /.well-known/graph over semanticEdges with automatic PPL3+PPLG v3 binary fallback); (2) upgraded Remote MCP & 1:1 browser WebMCP from 16 -> 22 tools, 11 -> 19 static resources, 5 -> 6 URI templates, 4 -> 5 prompts, and added MCP 2025-11-25 completions/complete; (3) updated bare-metal src/edge.wasm::classify_actor (16,031 B < 16 KB cap) and src/actor_classify.ts to track every new discovery/data route and JSON-LD/Atom/YAML negotiation, fixed prompt: tracking in session_agg.ts + telemetry_ui.js, and expanded #telemetry Wasm diagnostics to all 14 cores; and (4) synchronized #agents-pop, #stack-pop, <noscript>, tips.wasm, TRUST-SCHEMA-v1 ratchets, and README/llms.txt across PhysProof, physproof-system, physproof-forge, and physproof-live.",
       "commits": {
@@ -9536,6 +9620,7 @@
       "id": "bsd-w02-weakbsd-kernel-replayed",
       "short_label": "BSD W2 · KERNEL_REPLAYED",
       "date_utc": "2026-12-21T10:25:00Z",
+      "class": "PROOF",
       "title": "CNL-20261220-BEA0 Wave 2 (KERNEL_REPLAYED): Full 14,695/14,695 OpenAI WeakBSD Replay & 100% Stock Lean v4.34.1 leanchecker --fresh PASS (123.9m, 158.97 GiB HWM, 129,891 VMAs)",
       "summary": "Completed Executive Council CNL-20261220-BEA0 Wave 2 independent kernel verification of OpenAI WeakBSD (Family 386, pinned openai/math @ 25d68c071b4859f800ddbe07a3d51f37830104d2 over completely unpatched Mathlib @ d13f23b723b8a846827a245b89c10fc7d3f11612 and stock leanprover/lean4:v4.34.1 commit 5045d0056413), upgrading our Wave 0-1 status from STATIC_AUDITED · REPLAY_PENDING to KERNEL_REPLAYED while keeping +0 B third-party BSD vendor bloat in PhysProof: (1) reconstructed all 14,695/14,695 .olean artifacts from pinned upstream source (WeakBSD.trace synthetic=false, 0 warnings/sorry, SHA-256 verified 2,754,757,069 B archive ckpt-006.tar.zst) via zero-secret host-minted GCS V4 Signed URLs and verified strict radcomOptions scoping (0 global leaks); (2) passed fresh source elaboration of OAI/NumberTheory/BSD/WeakBSD.lean (rc=0 in 96.1s Colab MMAP=OFF / 11.2s native) and clean module-mode #print axioms + direct Clay/Formal-Conjectures definitional type-equivalence weakBSD_matches_clay_statement (rc=0 in 99.8s / 10.3s; strictly [propext, Classical.choice, Quot.sound] with 0 sorryAx, 0 ofReduceBool, 0 trustCompiler, 0 custom axioms); and (3) cleared 100% stock unmodified lake env leanchecker --fresh OAI.NumberTheory.BSD.WeakBSD (rc=0 in 7,435.6 s / 123.9 min, ZERO LD_PRELOAD, ZERO GLIBC_TUNABLES overrides, 129,891 native Linux VMAs under vm.max_map_count=262144, peaking at 158.97 GiB VmHWM / 149.19 GiB sys RSS at minute 113.5 before releasing 143 GiB at minute 116.7 on an ephemeral zero-service-account 251.69 GiB VM at $0.00 net spend). Retired weakbsd-wave2-kernel-replay in open_expeditions and preserved honest boundaries (human analytic-NT refereeing & nanoda_lib multi-GB replay remain separate upstream frontiers; Gate G6 RH quarantine unchanged).",
       "commits": {
@@ -9679,6 +9764,7 @@
       "id": "gut-pci-variational-asymptotic-mdl-pp0241-pp0247",
       "short_label": "GUT-PCI · PP-0241..0247",
       "date_utc": "2026-12-21T09:58:00Z",
+      "class": "PROOF",
       "title": "GUT-PCI Variational & Asymptotic MDL Unification (PP-0241..PP-0247): 7 Clean-Room CC0-1.0 Modules, Witten-CLPW Modular Gibbs Isomorphism, Three-Channel Landauer-Wasserstein Bounds, SAVI .edag Domination & Kraft-Valid Forge MDL",
       "summary": "Executed the end-to-end PhysProof GUT-PCI formalization of Deep Research Dossier DR-20261221-F596 (arXiv:2509.22445v3, Shaw et al., ICLR 2026) across 7 new 100% clean-room CC0-1.0 pure-kernel Lean v4.37.0 modules (PP-0241..PP-0247, +3 whole root headlines 60 -> 63, +4 clauses 26 -> 30, 77 root / 113 total graded headlines, 44/47 0F5X premise heads witnessed, 0 sorry, 0 custom axioms, 0 native_decide, unchanged 7 unusedPhysicsHyp across 68,069 audited user + 57,174 auto decls) paired with a Kraft-valid off-kernel MDL upgrade in physproof-forge (5afe968, 112/112 guard mutants killed, G0-SPDX deps=[] PASS) and an out-of-tree Apache-2.0 TauCeti PR staging slice (T1-5-variational-mdl, 3 files / 1,716 LOC under TauCeti.InformationTheory.MDL): (1) PP-0241 VariationalMDLCode (whole) proved countable fiber factorization, exact PDF Eq. (9) ELBO posterior-KL even for sub-unit priors, elementary general finite Jensen gap, the exact rational 3/5-bit Fin 2 Kraft refutation of PDF Eq. (10)/(86) (sum 2^{-L(y)} = 2^{2/5} > 1), guarded Dirac equivalence, discrete codebook N*H_b(p), Rademacher prompt KL, and Pareto optimality; (2) PP-0242 AsymptoticTwoPartMDL (clauses) built a pure-CIC_0 self-delimiting prefix code (assert_zero_axioms, Kraft <= 1) over Nat.Partrec.Code, repaired finite-domain K_TR / C_twoPart_TR and Sigma^0_1 prefix priors, proved eventual convergence, universal optimality, and both 4-level and infimum MDL sandwiches; (3) PP-0243 AsymptoticEncoderMDL (clauses) constructed a 100% CC0-1.0 self-delimiting LoopedHardAttentionEncoder over Mathlib Turing.PartrecToTM2 (zero Apache-2.0 imports, zero external length side-channel), proving repaired Theorem 1, exact 3^{R_s} product-measure discrete Theorem 2, Kraft-valid log2(R_s+1) Table 2 hierarchy, and List Bool Elias gamma Kraft optimality; (4) PP-0244 AsymptoticMDLCompressionBridge (clauses) proved the read-only dichotomy separating idealized asymptotic MDL compilers from computable additive-constant program finders without touching CompressionIntelligence.lean or PermanentSorryRegistry.lean; (5) PP-0245 VariationalGibbsMDL (whole) proved the exact beta = ln 2 Witten-CLPW diagonal MState modular free-energy & trace-shift SAVI isomorphism; (6) PP-0246 PhysicalDescriptionLength (whole) proved the three-channel space-capped Landauer + Cauchy-Schwarz W2 transport + register retention AM-GM floor and EReal C_twoPart_TR Pareto optimum; and (7) PP-0247 SaviMdlEProcess (clauses) proved Bayesian/hyper-Bayesian SAVI supermartingales, pointwise two-part/ELBO domination coupled into E4DischargeCore Ville bounds (+ pure-CIC_0 block cert), Eq. (10) supermartingale violation, and UnitChart prior conditioning wealth boost.",
       "commits": {
@@ -9846,6 +9932,7 @@
       "id": "chacha-poly-acrobot-toffoli-purity-combo",
       "short_label": "121 Wasm · ChaCha/Poly · Purity 110",
       "date_utc": "2026-12-21T03:30:00Z",
+      "class": "PROOF",
       "title": "5-Lane Multi-Repo Sprint: Pure-CIC_0 Acrobot/Toffoli/Gram Closures (#117-#119), RFC 8439 CT ChaCha20-Poly1305 RV64IM Proofs (#120-#121), Zero-Mathlib Purity 90->110, Coupled 0F5X hasClassicalLimit & WeakBSD TPU Checkpoint",
       "summary": "Executed a maximally parallelized 5-lane Tri-Ultra Google Colab sprint spanning all 4 PhysProof repositories and bringing live independent browser verification to 121 closures (78 PhysProof + 43 physproof-system, 51 zero_axioms, 121/121 hardened nanoda_lib 0.4.33 + 121/121 con-ron --verified PASS, 0 bv_decide, 0 native_decide, 0 escape hatches): (1) Lane 1 shipped 3 clean-room CC0-1.0 pure-CIC_0 certificates — AcrobotHybrid4DCert (PP-0238, 216 energy tiles + kernel-computed 41,944 < 44,814 handoff + 981 upright leaves, 2,468.7 ms Wasm), Toffoli3Q6DCert (PP-0239, 17,847-leaf exact Aff6 partition with 5.7x faster general checkTreeGeometry6_of_pureBisectNoInside, 4,160.0 ms Wasm), and IntegerGramPSDCert (PP-0240, whole root headline 59 -> 60, CNL-20261220-BEA0 Wave 3 PR 3A, 291.9 ms Wasm); (2) Lane 2 proved RFC 8439 constant-time RV64IM superoptimized ChaCha20 (25 -> 21 insns, -16.0%) and Poly1305 F_{2^130-5} carry/reduce (67 -> 55 insns, -17.9%) in SuperoptChaChaPoly.lean (#120-#121, 0 legacy pins), expanded Ethos 0.3.0 to 12/12 strict correct (0 holes) and CC0-1.0 mm0-c -DBARE to 17/17 claims (2.72 ms), and lowered AcrobotHybrid4D (426 B, 72 insns) + Toffoli3Q6D (1,450 B, 328 insns) to Verified Metal RV64IM .pcbm v1 + VMP1 running live on public/stage0_lrat.wasm in #control (5 systems, 256/256 bit-exact parity); (3) Lane 3 cleared CNL-20261220-BEA0 Wave 2 Gate G2-1 (714 deep Wick/Fermion/RADCOM modules on TPU v5e-1 with MMAP=OFF at 103 VMAs) and saved a verified 500 MiB GCS checkpoint (2,795/14,694 .oleans) under K2 RSS safety; (4) Lane 4 exhausted 100% of eligible Tier-2 Zero-Mathlib Purity Graduation modules (90 -> 110, 20/20 graduated, 0 rejected) and proved a coupled pure-kernel 0F5X witness for WightmanTheory.hasClassicalLimit (36/40 -> 37/40, 100% of native PhysProof.* heads); and (5) resynced all 9 PhysProof pillar roadmaps and the 13-entry cross-repo Open Expeditions ledger.",
       "commits": {
@@ -10001,6 +10088,7 @@
       "id": "slean-v437-offkernel-ab-benchmark",
       "short_label": "slean 1.7.0 · ABBA & REPL",
       "date_utc": "2026-12-20T23:20:00Z",
+      "class": "TOOL",
       "title": "Off-Kernel vjeux/slean v4.37.0-slean.1.7.0 ABBA Benchmark & Shared-REPL Integration: 14.73x Mathlib Import, -97.05% VMAs, 2.70x-2.84x System Builds, 11.78x Shared REPL & 0 False Greens",
       "summary": "Executed a 12-dimension counterbalanced ABBA & epistemic-parity benchmark of pure-Rust vjeux/slean v4.37.0-slean.1.7.0 against canonical stock leanprover/lean4:v4.37.0 on a dedicated Google Colab High-RAM EPYC VM (0.22 CU, torn down to 0.00 CU/hr) and wired off-kernel inner-loop acceleration across physproof-colab (--slean / --verify-stock), physproof-forge (stdlib forge/slean_repl_prober.py, kernel_authority == 0), and /theorem-solve while preserving stock Lean v4.37.0 + hardened kernel.wasm + Triple-Checker Arena as the sole canonical TCB. Key verified results: (1) full `import Mathlib` (9,211 modules) + `fun_prop` dropped from 81.17 s and 56,626 VMAs (86.4% of Linux vm.max_map_count = 65,530) to 5.51 s (14.73x faster) and 1,671 VMAs (33.89x reduction / -97.05%) while collapsing 132,155 Mathlib build files (6.71 GiB) into 1 pointer-free .slean pack (2.47 GiB); (2) zero-Mathlib physproof-system (isa+silicon+os) 4-pass cold ABBA dropped from 221.11 s to 82.04 s (2.70x faster; 77.77 s / 2.84x unpacked, PhysProofOS 3.30x faster); (3) 15-module PhysProof.QuantumInfo cold ABBA dropped 85.28 s -> 49.39 s (1.73x faster, -33.6% tree RAM, TraceDistance 4.37x, DPI 3.52x), 15-module GapCorrectness symbolic-BF reflection dropped 138.27 s -> 91.32 s (1.51x faster, -34.3% RAM), and 9,460-job TauCeti + 9-linter DeepMindCoreGates finished in 322.91 s vs >421.2 s stock timeout; (4) 8-seed shared `slean repl` evaluated candidate proofs at 35.3 ms median/seed and 3.82 GiB RAM vs 22.63 GiB across 8 stock processes (11.78x faster warm batch, 5.92x less RAM); and (5) stock leanchecker --fresh and --from-export (379.17 MiB / 7.40M-line NDJSON) verified 100% of slean outputs with 0 errors and 4/4 adversarial epistemic mutants killed.",
       "commits": {
@@ -10129,6 +10217,7 @@
       "id": "noetheron-autophysis-v1-cutover",
       "short_label": "W1B-β · Noetheron v1 Cutover",
       "date_utc": "2026-12-20T12:12:00Z",
+      "class": "TOOL",
       "title": "CNL-20261220-3702 Wave 1B-beta (G1-BETA Path C-Zero Cutover): 2,052-LOC #![no_std] Core-BDAG + Ext-EDAG, 40/40 Mutants, 8.19 KiB Wasm32 & 44.5ms RV64GC QEMU Self-Verify",
       "summary": "Completed the Unified 5-Wave Noetheron, Autophysis & Prover-Independent Epistemology plan (CNL-20261220-3702) via the pre-ratified Path C-Zero architecture: deployed zero-external-dep #![no_std] #![forbid(unsafe_code)] noetheron-core-bdag (1,724 LOC) + noetheron-ext-edag (328 LOC) = 2,052 total LOC (<= 2,200-LOC Path C-Zero cap, 0 floats, 0 dead Dim/R_thermo/2LTT opcodes, 0 Verus LOC, 0 Stage-2 .noeth LOC under G3-FREEZE); killed 40/40 (100%) mutants (17/17 Cmos0 SKY130 + 15/15 Core-BDAG + 8/8 Ext-EDAG); shipped strictly lazy public/noetheron.wasm (17.38 KiB raw / 8.19 KiB gz, 55x under 450 KiB cap, +0 B cold boot on /) with bit-for-bit H_sig & EDAG digest parity against bare-metal silicon; booted 51.9 KiB bare-metal riscv64gc noetheron-rv64-self-verify ELF on QEMU virt in 44.5 ms (NOETHERON_BDAG_OK, NOETHERON_SPOOF94_REJECTED, NOETHERON_EDAG_CLASS_A_OK, NOETHERON_EDAG_MUTANT_REJECTED, NOETHERON_RV64GC_SELF_VERIFY_PASS); and embedded all 4 non-Lean co-anchor receipts (mm0-c, CakeML cake_lpr, Ethos 0.3.0, Carcara 1.2.0) + Justification Logic defeaters in content-addressed in-toto v1.2 epistemic_manifest.json. Corrected on 26 December 2026: the 8/8 cake_lpr runs all checked the same fixed four-clause test formula, so they do not corroborate the eight claims. The mm0-c check does contain the numbers of each claim.",
       "commits": {
@@ -10257,6 +10346,7 @@
       "id": "autophysis-w1c-live-epistemology",
       "short_label": "W1C · Autophysis OED & Metrology",
       "date_utc": "2026-12-20T12:08:00Z",
+      "class": "TOOL",
       "title": "CNL-20261220-3702 Wave 1C (G2-CHART & Autophysis): 40/40 Kennedy HNF Dimensional Mutants, Live CLASS C -> CLASS A OED Promotions & 5-Standard Metrology Defeaters",
       "summary": "Completed Wave 1C (G2-CHART & Autophysis) in physproof-forge (af87b2d, 260/260 tests, 91/91 guard mutants, G0-SPDX deps=[] PASS): shipped stdlib Kennedy integer Column-HNF Z^7 solver (forge/units_hnf.py) killing 40/40 (100%) planted dimensional mutants (0 vacuous d=0 passes) and auditing 50/50 PhysProof/Physics/* files via 1-line Coord(UnitChart.Natural, [d]) headers (0 AST c/hbar rewrites); upgraded wave2/ipm_boed_fp64.py with clean-room CC0-1.0 ArbBallExact + Empirical Bernstein DyadicLBInt lower bounds (0 floats, 0 neural surrogates in E4, 0 B copyleft), clearing 0/100 synthetic nulls + holding the 0.60-sigma WP25 muon g-2 null control at amber CLASS C (0x0005), and streaming green CLASS A (0x0007) promotions on 3/3 ProspectivePreCommitted OED witnesses (5.49s Rb-Cs alpha, 4.4s tau_n, 3.9s LO-HVP) dual-checked by Lean E4DischargeCore, #![no_std] noetheron-ext-edag, CC0-1.0 mm0-c -DBARE, and HOL4+CakeML cake_lpr; and shipped 5 stdlib metrology adapters (PDG 2026.0, HEPData 1.0.1, HS3, CODATA 2022 covariances, BIPM GUM/D-SI) populating Justification Logic t:F claims & AGM isCounter defeaters in epistemic_manifest.json. Corrected on 26 December 2026: the dimension audit checked four fixed textbook identities, chosen by the symbol names in each of the 50 files. It did not read the equations in the files. The three Class A witnesses rest on samples drawn from a formula and on placeholder pre-registration hashes, so they are not evidence from data, and cake_lpr checked the same fixed test formula for each of them.",
       "commits": {
@@ -10385,6 +10475,7 @@
       "id": "noetheron-w1b-alpha-coanchor-gate",
       "short_label": "W1B-α · Co-Anchors & Path C-Zero",
       "date_utc": "2026-12-20T12:05:00Z",
+      "class": "TOOL",
       "title": "CNL-20261220-3702 Wave 1B-alpha (G1-ALPHA Gate): 4-Checker Non-Lean Co-Anchoring, 8/8 bv_decide Retired & Honest Path C-Zero Pivot",
       "summary": "Evaluated the binding G1-ALPHA pre-Verus falsification gate (0 Verus LOC) empirically across 9 real Plane-1 + heaviest Plane-2 Mathlib4 closures: stdlib forge/bdag_exporter.py (389 LOC <= 1,500 LOC) compressed matched-cone .bdag.gz to 0.49x-0.52x .ndjson.gz and pruned Plane-2 (H_sig, H_cert) leaf shards to 11.1-209.1 KiB (142x shrink on rellich_lp_extend_norm, verifying in 0.13-2.03 ms in 8.19 KiB noetheron.wasm); retired 8/8 bv_decide sites in physproof-system (Rv64Isa + BootProof, bv_decide_hits: 8 -> 0, 0 ofReduceBool); and dual-checked 8/8 canonical physical/OED claims + 8/8 QF_BV obligations across 4 independent non-Lean verifiers: CC0-1.0 mm0-c -DBARE (819-LOC verifier.c, 1.95 ms, negative control rc=255), HOL4+CakeML cake_lpr (18.26 ms, negative control rejected), Ethos 0.3.0 (8/8 strict correct, 0 holes), and Carcara 1.2.0 (8/8 checked, 5/8 zero-hole valid). Because lean4export 3.1.0 NDJSON omits Lean C++ is_def_eq reduction traces on Mathlib4 typeclass diamonds, transparently executed the ratified Path C-Zero Pivot: abort Verus & Mathlib4 ConvCert (0 Verus LOC), retain #96-patched kernel.wasm + Triple-Checker Arena (116/116) for Mathlib4, and scope our 2,052-LOC #![no_std] kernel + non-Lean co-anchors strictly to Plane-1 CIC_0 RV64, LRAT, and Ext-EDAG. Corrected on 26 December 2026: the 8/8 cake_lpr runs all checked the same fixed four-clause formula, with the numbers only in a comment. So only mm0-c checks the numbers of the eight physical/OED claims. Ethos and Carcara ran on the separate QF_BV obligations.",
       "commits": {
@@ -10514,6 +10605,7 @@
       "id": "autophysis-w1a-epistemic-ratchet",
       "short_label": "W1A · Quotient Chart & Dual-P61",
       "date_utc": "2026-12-20T11:45:00Z",
+      "class": "TOOL",
       "title": "CNL-20261220-3702 Wave 1A (G1A): Quotient UnitChart, 4 Validation Epistemic Ratchets, Clean-Room CC0-1.0 ArbBall & 244-Bit Dual-P61 MAC",
       "summary": "Completed Wave 1A (G1A) across PhysProof (b71ac40a) and physproof-system (68aeff0): replaced PhysicalConstants.lean's rank-5 .val=1 collapse (det=+2) with chart-free PhysQty d vs symbolic quotient Coord U d (SI, Natural rank 3, Planck rank 4, det(M_U)!=0 preserving alpha ~ 1/137.036 and 10^34*l_P < 1 m); enforced dimension equality on Measurement.addValues/subValues; split InequalityPrediction vs exact-rational PointPrediction (pullSq, CorrelatedChi2Test, compositional SAVI e-process product killing the 25.71-sigma transposed-alpha mutant); ratcheted Omnibus.lean PriorRegimeAudit (validationUnauditedPriorCeiling=244, 0 slack + transitive constant taint scan); unified all 11/11 zero-axiom pure-CIC_0 raw-data certs under e4CertificateRegistry verified by auditZeroAxiomCone; added clean-room CC0-1.0 ArbBall (0 floats, 0 B copyleft), Stoch_QBS CalAncestors disjointness, >3.0-sigma BranchedConstant quarantine, ProspectivePreCommitted OED lock, and non-zero pre-ADC ApparatusModel systematics to E4DischargeCore.lean plus 15 #check_failure controls in Wave1AMutantControls.lean; and proved 244-bit independent dual-P61 MAC (< 1.881e-37 * d^2, 0 sorry) across ISA, RV64GC OS (both authentic acceptance and tamper rejection), and Silicon.",
       "commits": {
@@ -10651,6 +10743,7 @@
       "id": "autophysis-w0-quorum-manifest",
       "short_label": "W0 · #96 Quorum & in-toto v1.2",
       "date_utc": "2026-12-20T09:15:00Z",
+      "class": "TOOL",
       "title": "CNL-20261220-3702 Wave 0 (G0-P0): Closed nanoda_lib #96/#95/#100-#102 & lean4#17202 Pre-Flight Guards, Triple-Checker 116/116 Arena Quorum (nanoda_lib + con-ron + con-leche) & in-toto v1.2 Epistemic Manifest",
       "summary": "Completed Wave 0 (G0-P0) of the ratified Unified 5-Wave Noetheron, Autophysis & Prover-Independent Epistemology plan (CNL-20261220-3702): verified all 6 Reading Sanctuary monographs live with 0 PII findings; eliminated the live nanoda_lib#96 opposite-precedence {def, thm} parser differential plus pre-flight guards for lean4#17202, nanoda_lib#95 (imax 0 u), #100 (inductive-inductive), #101 (self-nested), and #102 (indexed 1-ctor Expr::Proj returning ok:false JSON with zero Wasm abort) across kernel.wasm (22/22 Rust + 14/14 Wasm tests, 116/116 live closures PASS), physproof-forge/guards/ndjson_pin.py (242/242 tests, 91/91 guard mutants killed), and physproof-system/scripts/ndjson_signature_gate.py; wrapped CI lake steps in bwrap --unshare-net; verified all 116/116 live closures independently across BOTH Aeneas-verified con-ron --verified (16.34s, 0 declined/rejected) AND Lean-verified con-leche --verified (65.92s, 0 declined/rejected); shipped stdlib-only physproof-forge/forge/autophysis_stream.py (dependencies = []); and extended extract_physproof.py --stamp-trust to generate content-addressed in-toto v1.2 / SLSA v1.2 public/data/epistemic_manifest.json + RO-Crate 1.3 export.",
       "commits": {
@@ -10780,6 +10873,7 @@
       "id": "bsd-w01-soundness-zeta-cic0",
       "short_label": "BSD W0-1 · #lab/zeta CIC_0",
       "date_utc": "2026-12-20T07:35:00Z",
+      "class": "PROOF",
       "title": "CNL-20261220-BEA0 Wave 0-1 (STATIC_AUDITED · REPLAY_PENDING): Tri-Repo nanoda_lib#94 Soundness, <45k-VMA Module Shards, 4 #lab/zeta CIC_0 Wasm Closures & Live WeakBSD Dossier",
       "summary": "Executed Executive Council CNL-20261220-BEA0 (5/6 APPROVE_WITH_GATES, 91% conf) Waves 0-1 grounded in Deep Research DR-20261220-6205 (STATIC_AUDITED · REPLAY_PENDING; detached 0-LLM-token TPU v5e-1 WeakBSD kernel replay queued in Wave 2): hardened canonical 3-axiom AST + structural Name escaping across kernel.wasm, physproof-forge/ndjson_pin.py, and physproof-system/ndjson_signature_gate.py (Gate G0-1); fixed GridThreeBoxClusterGapObstruction sorryAx and converted 12 Wave2 OAI bridges + 5 sharded roots to Lean v4.37.0 module + import all (slashing 63.7k -> 24.9k-44.7k VMAs, 10-15x faster); hardened ProbePremises existential spec-bundle & project-scoped .{0} auditing after 3 pre-merge blind /lean-audit catches (Gate G0-3); landed clean-room CC0-1.0 pure-CIC_0 HasseWeilSpectralBridge (PP-0234..PP-0237, whole headline 102->103) with 4 mobile_instant #lab/zeta Wasm closures (112->116); added single-SHA proxy #17 openai-math; and published DR-20261220-6205 & CNL-20261220-BEA0 live. [SUPERSEDED BY WAVE 2 KERNEL_REPLAYED: full 14,695/14,695 .olean replay + 100% stock Lean v4.34.1 leanchecker --fresh PASS rc=0 in milestone bsd-w02-weakbsd-kernel-replayed.]",
       "commits": {
@@ -10932,6 +11026,7 @@
       "id": "gut-pci-w6-tauceti-upstream",
       "short_label": "W6 · 4 TauCeti PRs Staged",
       "date_utc": "2026-12-18T18:25:00Z",
+      "class": "TOOL",
       "title": "Wave 6 Clean-Room TauCeti / Physlib / Mathlib4 Upstream Staging (24 Files, 8,752 LOC) & GUT-PCI Synthesis Monograph",
       "summary": "Completed Wave 6 across physproof-forge@726dd7b, PhysProof@8de572f7, and physproof-live: verified out-of-tree export_tauceti_pr.py across 4 closed CC0-1.0 Tier-1 PR slices (24 files, 8,752 LOC, <=899 LOC/file, 0 Apache-2.0 bleed, 15/15 pure-Mathlib module .oleans compiled on Colab Lean v4.37.0), published the GUT-PCI Monograph, and paused at the human PR gate.",
       "commits": {
@@ -11069,6 +11164,7 @@
       "id": "gut-pci-w4-e3-e4-bridges",
       "short_label": "W4 · 92 E3 · 5 B3+E3",
       "date_utc": "2026-12-18T18:15:00Z",
+      "class": "PROOF",
       "title": "Wave 4 Kernel Unification: 13 Clean-Room Bridges, 92 E3 Modules, 5 Dual B3+E3, B3+E4 Landauer & 72 Axioms",
       "summary": "Landed 13 clean-room Wave 4 Lean 4 modules (WheelerCatalogue, PhysicalConstantsSI, ProbBridge, CanonicalKPlain, WassersteinLandauerBridge, CrossedProductEntropyBridge, SpectralGapTilingBridge, LandauerRawBridge B3+E4, AQFTDHRBridge, QuantumSpinPhaseDiagram & 17 E3 promotions -> 92 E3, 5 B3+E3), retired 2 axioms (74 -> 72), and resolved 8 pre-merge 3-mode /lean-audit catches.",
       "commits": {
@@ -11231,6 +11327,7 @@
       "id": "lean-v4-37-0-stack-upgrade",
       "short_label": "Lean v4.37.0 Full Stack",
       "date_utc": "2026-12-18T11:05:00Z",
+      "class": "TOOL",
       "title": "Full-Stack Lean v4.37.0 Upgrade, Native-Module TCB Architecture (vm.max_map_count = 65,530) & 112/112 Verified v4.37.0 Browser Wasm Closures",
       "summary": "Upgraded and refactored the entire 4-repo PhysProof stack (PhysProof@f9e17762, physproof-system@ae4dfe6a, physproof-forge@aace963, physproof-live v0.18.80) plus TauCeti (5eceea907303) and Aeneas onto leanprover/lean4:v4.37.0 and Mathlib v4.37.0 (b19a33db3379). Diagnosed Lean v4.37.0's 5-file mmap footprint (.olean/.olean.server/.olean.private/.ir.sig/.ir) hitting Linux vm.max_map_count = 65,530 on monolithic imports, sharded verification cleanly across 6 Colab-safe roots (Wave1/Wave2A/Wave2B/Wave2C/Wave3/DeepMind), and migrated the 13-module pure-TCB harness plus StrongKadisonKastlerBridge and Wave3Gates onto native Lean v4.37.0 module syntax (4-file mmap, ~54.4k VMAs). Built EXIT 0 across all 47,693 Lake jobs (RootGates 66,479 audited + 55,755 auto decls, 0 errors across 8 zero-error root linters, unchanged 7 unusedPhysicsHyp, 0 hygiene violations across 10,868 .lean files), saved 5,322.5 MiB v4.37.0 .olean cache to GCS, and re-exported and triple-verified all 71/71 PhysProof Wasm closures under Lean v4.37.0 (112/112 total live v4.37.0 browser closures in R2).",
       "commits": {
@@ -11382,6 +11479,7 @@
       "id": "gut-pci-w5-simplex-tours",
       "short_label": "W5 · PCI Simplex & 5 Tours",
       "date_utc": "2026-12-18T10:34:00Z",
+      "class": "TOOL",
       "title": "Wave 5 Observatory Unification UI: #graph Lens 11 PCI Simplex, 5 Guided Tours, 6 Interactive Dossier v3 Cards & /rlvr-dossiers.jsonl",
       "summary": "Shipped Wave 5 in physproof-live with +0 B cold-boot JS/CSS growth: added 240Hz WebGPU/Canvas2D #graph Lens 11 UNIFICATION coloring 1,810 nodes across the Amber/Cyan/Violet Physics-Computation-Information simplex (/pci-simplex.bin) with white-gold cross-pillar crowns, 5 Guided Unification Tours (40 verified stops), 6 interactive Dossier v3 cards incl. Break-the-Theorem, and CC0-only /rlvr-dossiers.jsonl. Correction of 2026-12-26: the file was never CC0-only. Its first version held 335 Apache-2.0 rows among 1,562, each marked with its licence in license_signal.",
       "commits": {
@@ -11513,6 +11611,7 @@
       "id": "gut-pci-w3-blind-audit",
       "short_label": "W3 · 100% Blind Audit",
       "date_utc": "2026-12-18T10:32:00Z",
+      "class": "FIX",
       "title": "Wave 3 Full-Corpus Blind Raw-Source Epistemic Audit: 1,562 / 1,562 Authored Modules Audited & 1,546 Precision Repairs Applied",
       "summary": "Executed 100% full-corpus blind raw-source epistemic auditing across all 1,562 authored theory/control/E4 dossiers via lean-epistemic-auditor on Gemini 4 Carbon (High) across 47 checkpointed cones, inspecting every dossier directly against raw .lean declarations, binders, SPDX provenance, and proof terms, catching and repairing 1,546 scope, binder, sign-convention, and third-party wrapper attribution defects.",
       "commits": {
@@ -11618,6 +11717,7 @@
       "id": "gut-pci-w2-dossiers-1752",
       "short_label": "W2 · 100% Dossiers (1,810)",
       "date_utc": "2026-12-18T10:30:00Z",
+      "class": "TOOL",
       "title": "Waves 1–2 Full-Corpus Dossier v3 Synthesis: 54 Graph-Modularity Cones, 1,810 / 1,810 (100%) Modules & Lossless Tuple Wire-Packing",
       "summary": "Synthesized 100% corpus-wide research_v3 dossiers across all 1,810 Observatory modules (1,562 authored theory/control/E4 modules across 47 modularity cones on Gemini 4 Carbon High + 248 deterministic Tier-K kernel_only harnesses across 7 cones), backed by physproof-forge 85%-deterministic pre-packets (154/154 tests PASS) and lossless tuple wire-packing keeping all 20 R2 dossier shards <= 3.55 MB.",
       "commits": {
@@ -11685,6 +11785,7 @@
       "id": "gut-pci-w0-gates-headers",
       "short_label": "W0 · 9 Pillars · 467 DOIs",
       "date_utc": "2026-12-18T10:28:00Z",
+      "class": "TOOL",
       "title": "Wave 0 GUT-PCI Foundation: 9 Canonical Pillars, Direct sorryAx Carrier Gate, 467 Locked Citations, 20-Gate Verifier & <12 MB Worker PUT",
       "summary": "Landed Wave 0 across PhysProof and physproof-live: published scrubbed DR-20261216-A1C3 audit & 6-Wave Master Plan in Sanctuary, added assert_sorry_thm_carriers_confined (68,623 audited decls), normalized all 102 headlines & 171 PP tags onto 9 <=20-char GUT-PCI pillars, locked 467 citations across all 50 formerly zero-citation subsectors, and deployed 20-gate verify_dossiers.py + <12 MB streaming Worker PUT.",
       "commits": {
@@ -11773,6 +11874,7 @@
       "id": "bare-metal-flight-qtest-bbc-112-wasm",
       "short_label": "112 Wasm · QEMU Flight · QTest BBC",
       "date_utc": "2026-12-18T05:45:00Z",
+      "class": "RTL",
       "title": "112 Browser Wasm Proofs (#110–#112 Pure CIC_0), Bare-Metal 3-ISA QEMU Flight & Browser RV64IM Wasm CPU, Real 5-Device QEMU QTest BBC (1.31M Cmds), Live --execute Overnight CEGIS/Lyapunov & 5/5 Green CI",
       "summary": "Shipped the complete Physics-to-Bare-Metal vertical loop and autonomous overnight discovery stack across all five repositories with 5/5 GitHub Actions CI green (~0.76 CU total across U2+U3, 0 idle GPUs remaining): (1) upstreamed and triple-verified 3 new Pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) Browser Wasm Proofs (#110 Quadrotor6DCert 16,726 Aff6 leaves 229.5 KiB / 811.8 ms, #111 Symplectic4DCert 763 leaves / 569.8 ms, #112 Lindblad2QCert 1,670 leaves / 842.8 ms) and repaired 398 legacy Gate 12b docstring headers in PhysProof@7754f91c (CI 50232743085 100% GREEN, 0 violations across 1,769 project + 9,095 vendor files); (2) booted bare-metal vm-stage0-flight (41,536 B RV64GC ELF) alongside all 3 Stage-0 ISAs on real QEMU 8.2.2 in verified-metal@b88626c (CI 50231841584 PASS), converging 4D CartPole (V: 66,374->0) and dual-ISA 6D Quadrotor (V: 11,777->0; bypass diverges 419.7x to 5,193,107) while hooking Interleaved BBC Active L* directly into 5 real headless QEMU 8.2.2 devices (1,312,607 live qtest wire cmds, 7,389 bus-master DMA completions, 22/22 LRAT proofs, 3/3 raw QEMU bug-hunts, 0.02 CU); (3) compiled a bare-metal 64-bit RV64IM .pcbm CPU & Stage-0 tamper gate into public/stage0_lrat.wasm (8,072 B raw / 3,438 B Br-11, 0-ULP parity, 1-LSB & dummy-CNF blocked at 0 insns) mounted live in #engine and #control; and (4) armed real --execute mode in the 00:30 DeskPresence overnight sidecar with 3-ISA CEGIS crypto (ChaCha20/Poly1305/P61 -16.7% to -50.0%, 90k checks, 5/5 mutants) + U2 L4 AcrobotHybrid4D (216 energy tiles + 981 Aff4 leaves) & Toffoli3Q6D (17,847 Aff6 leaves, 16/16 zero-axiom Lean theorems, 0.74 CU) in physproof-forge@aace963 (CI 50234226241 4/4 PASS, 223/223 tests, 84/84 guard mutants).",
       "commits": {
@@ -11911,6 +12013,7 @@
       "id": "tri-ultra-phase2-109-wasm-3isa-e4",
       "short_label": "109 Wasm · 7/7 E4 · 3-ISA",
       "date_utc": "2026-12-17T23:05:00Z",
+      "class": "PROOF",
       "title": "109 Browser Wasm Proofs (#104–#109 Pure CIC_0), 7/7 E4 Raw-Data Certs, 3-ISA x86_64/BBC/100k Fuzzing, 6D/Symplectic/2-Qubit Control & 568-Obs FP64 Charm-Loop Resolution",
       "summary": "Shipped the full Tri-Ultra Phase 2 wave across all four companion repositories (~1.33 CU total, 0 idle GPUs remaining, DeskPresence-gated 00:30 overnight sidecar armed on V:): (1) published 6 new pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) Browser Wasm Proofs (#104–#109, 37–480 ms nanoda_lib 0.4.33) spanning 4D CartPole Aff4 (#104), Landauer (#105), AlphaRecoil (#106), NeutrinoOscillationPoisson (#107), Storz 30m superconducting Bell (#108, completing 7/7 E4 in PhysProof@335e1ce4), and live rustc 1.100.1 RV64GC translation validation of stage0-lrat-check (#109, 35 insns, 0 branches) plus SOC-012 pp_ct_mul_ctrl & -31.0% CEGIS Stage-3 ROM splice in physproof-system@e687e89e; (2) certified 19,159/19,159 exact integer AffN leaves on U2 L4 (1.13 CU) across 6D Planar Quadrotor (16,726 leaves), 4D Symplectic Stormer-Verlet (763), and 2-Qubit Lindblad (1,670) lowered to 6 dual-ISA .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems; (3) ran strict-FP64 568-obs smelli + CLASS v3.4.5.0 charm-loop profiling on U1 (<0.15 CU, 2.51e8x FP32 breakdown proved, Delta N_eff <= 0.2973 at 95% CL, honest HOLD on heavy Z', plus 20/20 zero-Mathlib PhysProof v4.37.0 sandbox PASS) in physproof-forge@7154c64e (208/208 tests, 80/80 guard mutants); and (4) reached full 3-ISA parity (crates/vm-isa-x86_64 EPT/VT-d/CMOV/LFENCE, 454 B .pcbm, 8/8 mutants), Interleaved BBC Active L* across 4 device twins (4/4 mutants), and 100,000/100,000 QF_ABV vs Z3 5.5.0 + 1,000,000 3-ISA CDCL + 100,000 BBC walks (0 disagreements, 0.05 CU) in verified-metal@3300a1f3.",
       "commits": {
@@ -12049,6 +12152,7 @@
       "id": "tri-ultra-lrat0-103-wasm",
       "short_label": "103 Wasm · Lrat0 · Dual-ISA",
       "date_utc": "2026-12-17T19:20:00Z",
+      "class": "PROOF",
       "title": "Browser Wasm Proof #103 (Pure-CIC_0 Lrat0), Dual-ISA Verified Metal, 4D CartPole .pcbm & Tri-Ultra 0.35-CU Parallel Discovery",
       "summary": "Shipped all four parallel Tri-Ultra (U1+U2+U3) & Verified Metal tracks for 0.35 CU combined with 0 idle GPUs remaining: (1) certified PhysProofSoC.Lrat0 (289 decls, pure CIC_0 / 0 axioms / 0 Quot, 4/4 LRAT mutants L1..L4 killed) in physproof-system@c1c95f62 and published it live on R2 as Browser Wasm Proof #103 (161.5 KiB gz, 69.8 ms nanoda_lib 0.4.33); (2) closed arXiv:2611.28704 VMP1 dummy-CNF forgery across both RV64GC (270 B) and AArch64 EL2 (vm-isa-aarch64, 278 B .pcbm) in verified-metal@5d88aa3e and verified 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV formulas on U3 (0 disagreements, 3,754/3,754 LRAT / 61.1M steps, 30,000 Trace2FSM walks); (3) synthesized nonlinear 4D CartPole Q4.11 Polytope CROWN on U2 L4 (0.28 CU, 2,199/2,199 exact integer Aff4 leaves, 1-LSB & u=0 rejected, Lean v4.36.0 exit 0) lowered to a 242-insn (1,106 B) RV64IM .pcbm payload (256/256 bit-exact); and (4) ran strict IEEE-754 JAX_ENABLE_X64=1 BlackJAX 12k NUTS + differentiable IPM-BOED (Belle II Q_5 #1, EIG 2.02 nats) + 2 zero-axiom E4 Lean certs (Landauer & AlphaRecoil) on U1 (<0.02 CU) in physproof-forge@99ec6c0e (184/184 tests, 77/77 guard mutants).",
       "commits": {
@@ -12183,6 +12287,7 @@
       "id": "zero-native-decide-102-wasm",
       "short_label": "0 !ND · 102 Wasm",
       "date_utc": "2026-12-16T20:55:00Z",
+      "class": "PROOF",
       "title": "Zero native_decide (24→0), 5 Retired Frontier Axioms (79→74), unusedPhysicsHyp (28→7), PP-0230..PP-0232 Upgrades & 102 Browser Wasm Closures",
       "summary": "Hit three landmark Trust Surface milestones in parallel on PhysProof@9fe6ad2c: (1) burned down ALL 24 remaining native_decide calls across GapCorrectness*.lean to 0 via pure-kernel symbolic BF execution (0 Lean.ofReduceBool, 0 Lean.trustCompiler, ratcheted permanently to <=0); (2) genuinely retired 5 frontier axioms (79→74 live: Elitzur, Pati-Salam Spin(6)/Spin(4)/Spin(10), Poisson sprinkling, Myrheim-Meyer dimension, Casini relative-entropy Bekenstein) with dual-polar witnesses while blind /lean-audit caught and blocked 5 vacuous parametric-predicate retirements; (3) honestly burned down unusedPhysicsHyp 28→7 across 67,034 audited decls (0 new _-silences); and (4) landed PP-0230..PP-0232 (2D GOE Gaussian pushforward + unit mean spacing, complete 15D so(4,2) brackets/Jacobi + 4D Polchinski virial improvement, Bishop-Reppy 1978 DirectPriorFree E3 BKT jump pushing Omnibus 261→262 & headlines 98→101 / 57 whole) plus 6 new mobile_instant nanoda_lib Wasm closures crossing 100+ proofs (96→102).",
       "commits": {
@@ -12349,6 +12454,7 @@
       "id": "all4-unification-wasm-hardening",
       "short_label": "All-4 · 96 Wasm",
       "date_utc": "2026-12-16T11:36:00Z",
+      "class": "PROOF",
       "title": "All-4 Post-Unification Tracks: 10 New nanoda_lib Wasm Closures (86→96), 6 OAIMath↔Omnibus Couplings, Clean-Room CC0-1.0 BKT/GOE/Kerr/Scale4D + Rellich (PP-0225..PP-0229), & TCB Meta-Gate Hardening",
       "summary": "Executed all 4 post-unification tracks in parallel on top of PhysProof@577bb074: (1) exported, dual-verified (nanoda_lib 0.4.33 + ndjson_pin), and published 10 compact browser Wasm closures (86→96: 57 PhysProof + 39 system, all <17 MiB gz); (2) wired 6 genuine cross-domain OAIMath↔Omnibus/Unified/Empirical couplings (Holevo GAD, arbitrary-t/r Bosonic EPNI/HOM, Random 3-SAT n=60 + supercritical threshold, universal IsMaterialFlow forced 3D Navier-Stokes ↔ KernelDecision, Laughlin V1 FQHE ↔ ν=1/3, computable α_3); (3) proved 4 clean-room CC0-1.0 NO_LEAN physics modules (BKT, GOE RMT, Kerr SCC blue-shift, 4D scale-to-conformal + 15D so(4,2)) plus PP-0229 whole-grade Euclidean Rellich-Kondrachov adapter; and (4) hardened LiveAxiomInventory (.olean.private native-axiom scan + transitive sorryAx/compiler-trust DAG + isModule guard across all 3 shards), ProbePremises, and TagRegistry 0F5X witnesses. Verified across 44,665/44,665 Lake jobs (0 errors across all 9 root linters), 0 hygiene violations, 15/15 offline dossier gates, and unanimous 3/3 blind /lean-audit PASS after fixing 5 real pre-merge catches.",
       "commits": {
@@ -12517,6 +12623,7 @@
       "id": "openai-math-41-unification",
       "short_label": "41/41 OAIMath",
       "date_utc": "2026-12-16T06:54:41Z",
+      "class": "PROOF",
       "title": "41/41 openai/math Unification Cones Landed via 3 Colab-Safe Sharded Roots (PP-0182..PP-0209, PP-0212..PP-0224)",
       "summary": "Audited all 380 openai/math families (DR-20261215-E0D7) and landed all 41 clean Apache-2.0 module-sealed cones (8,185 files) across 40 CC0-1.0 bridges, UnificationWavesCertificate, and 3 <65,530-VMA sharded roots (Wave2A/2B/3Gates). Built 31,555/31,555 Lake jobs (0 CU) with 0 errors across all 9 root linters, 93 scoped headlines (55 whole), 0 escape hatches, and 4 blind /lean-audit catches fixed.",
       "commits": {
@@ -12728,6 +12835,7 @@
       "id": "dr-97b8-cell-probe-thermo",
       "short_label": "DR-97B8 · CIC₀",
       "date_utc": "2026-12-16T06:30:00Z",
+      "class": "PROOF",
       "title": "Clean-Room CIC_0 Cell-Probe Micro-Kernel (39.8 KiB / 29ms), Space-Bounded Landauer/LHL Bridges & Parametric Witnesses (PP-0210..PP-0211)",
       "summary": "Proved 55 clean-room CC0-1.0 theorems synthesizing cell-probe dictionary lower bounds with physical thermodynamics & hardware crypto: zero-axiom CellProbeCleanRoom0 (cell_probe_cic0: 39.8 KiB gz, 29.0 ms in nanoda_lib Wasm), SpaceBoundedCellProbeThermo (Landauer lane-reset vs 0-heat swap, Nernst+Fano vs Bennett tape, wcMac61/wcCompress LHL, Φ<399 / RV64 ≤16/3), paired not_verified scope clauses, and parametric regime witnesses.",
       "commits": {
@@ -12871,6 +12979,7 @@
       "id": "phase-4",
       "short_label": "Phase 4",
       "date_utc": "2026-12-07T19:39:40Z",
+      "class": "PROOF",
       "title": "Dual B3+E3 SourceCoding, BusyBeaver B3 Horizon (PP-0029), Funnel B E3 Closures & Trust Ratchet",
       "summary": "Closed Bridge 3 (BusyBeaverHardwareBridge PP-0029, expanding SiliconScopeLedger to 18 edges), promoted SourceCoding to our second Dual B3+E3 crown via Duda 2013 rANS redundancy witnesses, discharged 3 Wave 1 Funnel B empirical dossiers (70 E3 modules / 2,506 witnesses), lowered unusedPhysicsHyp 21→20 via infinite-dim HilbertSchmidt, and eliminated the last Validation/ 404 DOI.",
       "commits": {
@@ -13041,6 +13150,7 @@
       "id": "phase-3",
       "short_label": "Phase 3",
       "date_utc": "2026-12-07T09:37:21Z",
+      "class": "PROOF",
       "title": "Kernel-Checked L6 ↔ L2/L3 Landauer & ITS-Crypto Bridges (PP-0027, PP-0028)",
       "summary": "Pinned PhysProofISA and PhysProofSoC directly inside PhysProof and proved 54 pure-kernel bridge theorems connecting LandauerErasure to LandauerTile CSR 0xBC0 (PP-0027) and SourceCoding to ItsCrypto OTP/wcMac61 (PP-0028), expanding SiliconScopeLedger from 13→16 B3 edges and whole headlines 5→7.",
       "commits": {
@@ -13158,6 +13268,7 @@
       "id": "phase-2",
       "short_label": "Phase 2",
       "date_utc": "2026-12-07T06:41:40Z",
+      "class": "RTL",
       "title": "4-Package Diamond Split (PhysProofISA/OS/SoC/System) & 26→30 nanoda_lib 0.4.33 Closures",
       "summary": "Consolidated lean-os and physproof-soc into the zero-Mathlib 4-package physproof-system diamond, added universal RV64GC superopt + constant-time + rustc crypto TV + custom-0 lowering proofs, and expanded client-side nanoda_lib 0.4.33 Wasm verification from 26→30 closures.",
       "commits": {
@@ -13246,6 +13357,7 @@
       "id": "phase-1-5",
       "short_label": "Phase 1.5",
       "date_utc": "2026-12-07T04:33:15Z",
+      "class": "TOOL",
       "title": "First Dual B3+E3 Crown (LandauerErasure) & Wave 1 Deep Dossier Scale-Out (8→20)",
       "summary": "Added 3 atomic pure-kernel LandauerLadderTest witnesses coupling LandauerErasure directly to Jun 2014, Hong 2016, and Gaudenzi 2018 (first Dual B3+E3 module: 64→65 E3, 2,452→2,461 witnesses) and scaled Layer-3 deep dossiers from 8→20 across Funnel A, Funnel B, and DeepMind ports.",
       "commits": {
@@ -13339,6 +13451,7 @@
       "id": "metadata-v2",
       "short_label": "Metadata v2",
       "date_utc": "2026-12-07T03:48:45Z",
+      "class": "TOOL",
       "title": "Engine 2A Introspector v2, Hybrid 1C Citation Lock, native_decide 32→24 & #graph v2",
       "summary": "Shipped per-module kernel introspector v2 (4-conjunct E3 predicate: 64 E3 modules / 2,452 witnesses, 4/4 calibration), Crossref+arXiv citation_lock.json, PPLG v2 11-lens #graph, 8 stratified pilot dossiers, and pure-kernel ScanChecks split retiring 8 native_decide auxiliaries (32→24).",
       "commits": {
@@ -13432,6 +13545,7 @@
       "id": "wave-1-2",
       "short_label": "Wave 1/2",
       "date_utc": "2026-12-06T16:54:39Z",
+      "class": "PROOF",
       "title": "Lean v4.36.0 + TauCeti + 229 DeepMind Ports, 91→79 Project & 1→0 Vendored Axioms",
       "summary": "Upgraded to Lean v4.36.0 + Apache-2.0 TauCeti, ported 229 Google DeepMind formal-papers* modules, retired 12 project axioms (91→79) plus the sole vendored QuantumInfo axiom (1→0), promoted 5 headlines to whole (PP-0006/0009/0010/0022/0023), and cut unusedPhysicsHyp 58→21.",
       "commits": {
@@ -13654,16 +13768,9 @@
         {
           "layer": "L2",
           "label": "PhysProofSoC.SocCore.rtlRunUmode",
-          "detail": "physproof_rv64_fsm · 4·2^B cycle horizon · 28/32 cycles on 3-bit counter loop",
+          "detail": "4-phase FSM refines Stage-3 RV64IMW+Sv39+8-PMP (soc_stage3_refines) · physproof_rv64_fsm · 4·2^B cycle horizon · 28/32 cycles on 3-bit counter loop",
           "jump_kind": "soc",
           "jump_target": "physproof_rv64_fsm"
-        },
-        {
-          "layer": "L1",
-          "label": "In-Browser Wasm Kernel (soc_stage3_refines)",
-          "detail": "4-phase FSM refines Stage-3 RV64IMW+Sv39+8-PMP · verified in nanoda_lib",
-          "jump_kind": "verify",
-          "jump_target": "soc_stage3_refines"
         }
       ]
     },

@@ -43,6 +43,7 @@ These rules hold for Gemini and Claude alike. Run the commands in this folder, w
 ```json
 "feed": {"tag": "PHYSICS", "title": "Noise that loses nothing can be undone.", "text": "One or two sentences: what it means, and what it is not."}
 ```
+- `class` says what the entry is mostly about: `PROOF` (new theorems or browser proofs), `RTL` (the chip and what runs on it), `FIX` (something of ours was wrong) or `TOOL` (site, checks, tests, measurements of our own). The page no longer guesses it.
 - `tag` is `BREAKTHROUGH`, `AHA`, `MEASURED`, `PHYSICS` or `DISPATCH`. `title` has at most 110 characters and `text` at most 260. Both are for somebody without physics or Lean: no module names, tags, grades or counts of declarations.
 - The card also carries `summary`, and a later correction does not reach it. Check every number in it before the push.
 - Put the id of the new entry into the line `Latest milestone must be ...` in `tests/wasm_and_worker.test.mjs`. Check the shape at once, without Lean:

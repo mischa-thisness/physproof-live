@@ -119,35 +119,6 @@ function loadReceiptCardMod() {
   return _receiptModPromise;
 }
 
-export function estimateExpeditionProgress(ex) {
-  if (typeof ex?.progress_pct === 'number' && Number.isFinite(ex.progress_pct)) {
-    const pct = Math.max(0, Math.min(100, Math.round(ex.progress_pct)));
-    return { pct, label: `${pct}%` };
-  }
-  if (typeof ex?.done_steps === 'number' && typeof ex?.total_steps === 'number' && ex.total_steps > 0) {
-    const pct = Math.max(0, Math.min(100, Math.round((100 * ex.done_steps) / ex.total_steps)));
-    return { pct, label: `${ex.done_steps}/${ex.total_steps} (${pct}%)` };
-  }
-  // Heuristic from structured shipped/open clauses (semicolon / comma / wave fractions)
-  const doneStr = String(ex?.done || '');
-  const remStr = String(ex?.remaining || '');
-  const fracM = /\b(\d+)\s*\/\s*(\d+)\b/.exec(doneStr);
-  if (fracM && Number(fracM[2]) > 0 && Number(fracM[1]) <= Number(fracM[2])) {
-    const d = Number(fracM[1]);
-    const t = Number(fracM[2]);
-    const pct = Math.round((100 * d) / t);
-    return { pct, label: `${d}/${t} (${pct}%)` };
-  }
-  const countItems = (s) => s.split(/[;•+]|,\s+(?=[A-Z0-9#])/).map((x) => x.trim()).filter((x) => x.length > 3).length;
-  const dCnt = countItems(doneStr);
-  const rCnt = countItems(remStr);
-  if (dCnt + rCnt > 0) {
-    const pct = Math.round((100 * dCnt) / (dCnt + rCnt));
-    return { pct, label: `${pct}% (${dCnt} shipped · ${rCnt} open)` };
-  }
-  return { pct: undefined, label: MISSING };
-}
-
 function svgEl(tag, attrs = {}) {
   const node = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -516,7 +487,7 @@ function valueTicks(peak) {
  * One step chart for each metric of /history.json: value over UTC time, from zero, with the three largest steps marked.
  * All charts share one cursor.
  */
-export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {}) {
+export function renderHistoryCurves(containerEl, historyDoc, { wasm = null, causeOf = null } = {}) {
   if (!containerEl) return;
   const points = Array.isArray(historyDoc?.points) ? historyDoc.points : [];
   if (!points.length) {
@@ -585,11 +556,13 @@ export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {
     }
     if (known >= 0) d += `H${x(t1).toFixed(1)}`;
     const marked = [];
+    const causes = [];
     for (const step of steps.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))) {
       const px = x(times[step.i]);
       if (marked.length === 3) break;
       if (marked.some((m) => Math.abs(m - px) < 58)) continue;
       marked.push(px);
+      causes.push(step);
       nodes.push(svgEl('line', { x1: px, x2: px, y1: PAD.t - 2, y2: base, class: 'jh-step-l' }));
       text({ x: px, y: 11, 'text-anchor': px > width - 34 ? 'end' : px < 60 ? 'start' : 'middle', class: `jh-lbl ${step.delta * better > 0 ? 'jh-good' : 'jh-bad'}` }, signed(step.delta));
     }
@@ -598,6 +571,18 @@ export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {
     chart.dot = svgEl('circle', { r: 3, class: 'jh-dot' });
     nodes.push(chart.cursor, chart.dot);
     svg.replaceChildren(...nodes);
+    if (causeOf) {
+      chart.causes.replaceChildren(...causes.sort((a, b) => b.i - a.i).map((step) => {
+        const row = domEl('div', 'jh-cause');
+        row.append(
+          domEl('span', step.delta * better > 0 ? 'c-pure' : 'c-sorry', signed(step.delta)),
+          domEl('span', 'j-dim', String(points[step.i].date_utc).slice(5, 10)),
+          causeOf(points[step.i], points[step.i - 1])
+        );
+        row.addEventListener('pointerenter', () => select(step.i));
+        return row;
+      }));
+    }
     Object.assign(chart, { x, ys, width });
     point(chart);
   }
@@ -668,7 +653,8 @@ export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {
       for (let i = 1; i < n; i++) if (Math.abs(chart.x(times[i]) - at) <= Math.abs(chart.x(times[best]) - at)) best = i;
       if (best !== active) select(best);
     });
-    figure.append(cap, chart.svg);
+    chart.causes = domEl('div', 'jh-causes');
+    figure.append(cap, chart.svg, chart.causes);
     grid.append(figure);
     charts.push(chart);
     draw(chart, 460);
@@ -683,16 +669,8 @@ const onMain = (c) => c.caught_before_merge === false;
 const SEVERITIES = ['critical', 'high', 'medium', 'low'];
 const SEV_TONE = { critical: 'c-ax', high: 'c-sorry', medium: 'j-hi', low: 'j-dim' };
 
-const FIX_RE = /repeated|bands-that|wrong|corrected|false|weak-theorems|restated|checked-against|repeats/;
-const RTL_RE = /processor|silicon|qtest|bare-metal|4-package/;
-/** Sorts an entry by its wording first, then by what it changed. */
-export function classOf(m) {
-  const text = `${m.title} ${m.id}`.toLowerCase();
-  if (FIX_RE.test(text)) return 'FIX';
-  if (RTL_RE.test(text)) return 'RTL';
-  const proved = m.deltas?.whole_headlines > 0 || m.deltas?.live_axioms < 0 || m.pp_tags?.length || m.touched_modules?.added?.length;
-  return proved ? 'PROOF' : 'TOOL';
-}
+/** What an entry is about, as the entry says itself. */
+const classOf = (m) => m.class || MISSING;
 const CLASS_TONE = { PROOF: 'c-pure', RTL: 'c-live', FIX: 'c-sorry', TOOL: 'c-pillar', CI: 'j-dim', LIVE: 'c-neon' };
 
 const button = (cls, text, onClick, tipKey) => {
@@ -767,6 +745,13 @@ const facts = (pairs) => {
     dl.append(domEl('dt', '', name), dd);
   }
   return dl;
+};
+
+/** Two parts side by side where there is room. */
+const columns = (...parts) => {
+  const box = domEl('div', 'j-x-cols');
+  box.append(...parts);
+  return box;
 };
 
 /** Chips of which one is on. */
@@ -933,23 +918,26 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   // ── Head line ────────────────────────────────────────────────────────────────────────────
   let history = [];
+  let moment = null; // the entry whose numbers the head shows, or null for now
   const WINDOWS = [['1', '24H', 1], ['7', '7D', 7], ['all', '', Infinity]];
   let deltaWindow = '7';
 
   /** What a metric is now, what it was when the chosen window began, and its largest step. */
   function track(key) {
+    const at = moment ? Date.parse(moment.date_utc) : history.at(-1)?.t;
     const known = history.filter((p) => Number.isFinite(p.metrics?.[key]));
-    const now = headM[key];
+    const now = (moment?.metrics || headM)[key];
     if (!known.length || !Number.isFinite(now)) return { now, known };
-    const from = history.at(-1).t - WINDOWS.find(([id]) => id === deltaWindow)[2] * DAY;
+    const from = at - WINDOWS.find(([id]) => id === deltaWindow)[2] * DAY;
     const base = known.findLast((p) => p.t <= from) || known[0];
-    const steps = known.slice(1).map((p, i) => ({ p, by: p.metrics[key] - known[i].metrics[key] }));
+    const past = known.filter((p) => p.t <= at);
+    const steps = past.slice(1).map((p, i) => ({ p, by: p.metrics[key] - past[i].metrics[key] }));
     const top = steps.reduce((best, step) => (Math.abs(step.by) > Math.abs(best?.by || 0) ? step : best), null);
-    return { now, known, from, top, delta: now - base.metrics[key], since: steps.findLast((step) => step.by)?.p.t };
+    return { now, known, from, at, top, delta: now - base.metrics[key], since: steps.findLast((step) => step.by)?.p.t };
   }
 
   /** The course of a metric from the first snapshot to the last, from zero, with the chosen window shaded. */
-  function sparkline(key, name, { known, from, top }) {
+  function sparkline(key, name, { known, from, at: till, top }) {
     const [t0, t1] = [history[0].t, history.at(-1).t];
     const x = (t) => ((100 * (Math.max(t, t0) - t0)) / Math.max(1, t1 - t0)).toFixed(2);
     const peak = Math.max(1, ...known.map((p) => p.metrics[key]));
@@ -957,10 +945,11 @@ export async function mountJournalView(rootEl, opts = {}) {
     const path = known.map((p, i) => (i ? `H${x(p.t)}V${y(p)}` : `M${x(p.t)},${y(p)}`)).join('');
     const svg = svgEl('svg', { class: 'j-spark-svg', viewBox: '0 0 100 28', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
     svg.append(
-      svgEl('rect', { x: x(from), y: 0, width: 100 - x(from), height: 28, class: 'j-spark-win' }),
+      svgEl('rect', { x: x(from), y: 0, width: x(till) - x(from), height: 28, class: 'j-spark-win' }),
       svgEl('path', { d: `${path}H100V27H${x(known[0].t)}Z`, class: 'j-spark-area' }),
       svgEl('path', { d: `${path}H100`, class: 'j-spark-line' })
     );
+    if (moment) svg.append(svgEl('path', { d: `M${x(till)},0V28`, class: 'j-spark-at' }));
     const b = button('j-spark', null, () => {
       jumpToSection('journal-history');
       rootEl.querySelector(`#jh-${key}`)?.scrollIntoView({ block: 'center' });
@@ -980,6 +969,8 @@ export async function mountJournalView(rootEl, opts = {}) {
         String(newest.toolchain || '').replace('leanprover/lean4:', 'Lean '),
         `rev ${newest.worker_rev || MISSING}`,
       ].join(' · ');
+      if (moment) statusEl.textContent = `AT ${fmtShortDate(moment.date_utc)} · ${String(moment.commits?.physproof || MISSING).slice(0, 7)} · rev ${moment.worker_rev || MISSING}`;
+      statusEl.classList.toggle('c-sorry', Boolean(moment));
     }
     const host = $('brief-host');
     if (!host) return;
@@ -995,9 +986,10 @@ export async function mountJournalView(rootEl, opts = {}) {
       project.sorrys += r.sorrys || 0;
     }
 
+    const figures = moment?.metrics || headM;
     const names = new Map(METRICS.map(([key, name, , better]) => [key, { name, better }]));
-    const counted = (n) => (project.modules ? fmtNum(n) : MISSING);
-    const share = (n) => fig(project.modules ? percentOf(n, project.modules) : undefined, fixed(1, '%'));
+    const counted = (n) => (project.modules && !moment ? fmtNum(n) : MISSING);
+    const share = (n) => fig(project.modules && !moment ? percentOf(n, project.modules) : undefined, fixed(1, '%'));
     const change = (key) => {
       const { delta } = track(key);
       return delta ? [domEl('span', `j-kpi-d ${toneOf(delta, names.get(key).better)}`, signed(delta))] : [];
@@ -1008,7 +1000,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       item.append(domEl('span', 'lab-t', name), domEl('span', cls, value), ...more);
       return item;
     };
-    const metric = (key) => kv(names.get(key).name, fig(headM[key]), `journal.m.${key}`, change(key));
+    const metric = (key) => kv(names.get(key).name, fig(figures[key]), `journal.m.${key}`, change(key));
     /** A cell: one figure with its picture, and two lines of figures that belong to it. */
     const cell = (tone, name, value, tipKey, { cls = 'j-kpi-v', unit = '', more = [], picture = null, lines = [] }) => {
       const box = domEl('div', 'j-cell');
@@ -1030,7 +1022,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     const metricCell = (tone, key, lines) => {
       const course = track(key);
       const { name } = names.get(key);
-      return cell(tone, name, fig(headM[key]), `journal.m.${key}`, { more: change(key), picture: course.from === undefined ? null : sparkline(key, name, course), lines });
+      return cell(tone, name, fig(figures[key]), `journal.m.${key}`, { more: change(key), picture: course.from === undefined ? null : sparkline(key, name, course), lines });
     };
     /** Parts of a whole as one bar. */
     const bar = (parts) => {
@@ -1047,7 +1039,7 @@ export async function mountJournalView(rootEl, opts = {}) {
 
     const scope = Object.entries(metaDoc?.scope_counts || {}).filter(([, count]) => count > 0);
     const grades = scope.filter(([name]) => name !== 'whole').map(([name, count]) => {
-      const item = kv(name, fmtNum(count), 'journal.k.scope');
+      const item = kv(name, moment ? MISSING : fmtNum(count), 'journal.k.scope');
       item.prepend(domEl('i', `j-key is-${name}`));
       return item;
     });
@@ -1055,7 +1047,7 @@ export async function mountJournalView(rootEl, opts = {}) {
 
     const zero = domEl('div', 'j-cell j-zero');
     zero.append(domEl('span', 'lab-t', 'HELD AT 0'));
-    const hatches = escapeHatches();
+    const hatches = moment ? moment.audit_verdict?.escape_hatches : escapeHatches();
     const lock = (name, value, tipKey, since) => {
       const row = kv(name, fig(value), tipKey, [], `j-kpi-v ${value === 0 ? 'c-pure' : 'c-ax'}`);
       if (value === 0 && since) row.append(domEl('span', 'j-dim', `since ${new Date(since).toISOString().slice(5, 10)}`));
@@ -1063,23 +1055,23 @@ export async function mountJournalView(rootEl, opts = {}) {
     };
     zero.append(
       lock('ESCAPE HATCHES', hatches, 'journal.k.hatches'),
-      ...['native_decide', 'vendored_axioms', 'val_404_dois'].map((key) => lock(names.get(key).name, headM[key], `journal.m.${key}`, track(key).since))
+      ...['native_decide', 'vendored_axioms', 'val_404_dois'].map((key) => lock(names.get(key).name, figures[key], `journal.m.${key}`, track(key).since))
     );
 
     const strip = domEl('div', 'j-brief-kpis');
     strip.append(
       metricCell('c-ax', 'live_axioms', [[kv('SORRY', counted(project.sorrys), 'journal.k.sorry', [], 'j-kpi-row c-sorry')], [metric('unused_physics_hyp')]]),
-      cell('c-pure', names.get('whole_headlines').name, fig(headM.whole_headlines), 'journal.m.whole_headlines', {
-        unit: scope.length ? ` / ${fmtNum(sumOf(scope, ([, count]) => count))}` : '',
+      cell('c-pure', names.get('whole_headlines').name, fig(figures.whole_headlines), 'journal.m.whole_headlines', {
+        unit: scope.length && !moment ? ` / ${fmtNum(sumOf(scope, ([, count]) => count))}` : '',
         more: change('whole_headlines'),
-        picture: scope.length ? bar(scope.map(([name, count]) => [`is-${name}`, count])) : null,
+        picture: scope.length && !moment ? bar(scope.map(([name, count]) => [`is-${name}`, count])) : null,
         lines: [grades.slice(0, half), grades.slice(half)],
       }),
       metricCell('', 'e3_modules', [[metric('e3_witnesses')], [metric('b3_edges'), metric('dual_b3_e3')]]),
       metricCell('', 'wasm_proofs', [[metric('deep_dossiers')], [kv('MODULES', counted(project.modules), 'journal.k.modules', [], 'j-kpi-row')]]),
       cell('c-pure', 'PURE ⊤', share(project.closed), 'journal.k.closed', {
         cls: 'j-kpi-row',
-        picture: project.modules ? bar([['is-whole', project.closed], ['is-special_case', project.pure - project.closed], ['is-toy_model', project.modules - project.pure]]) : null,
+        picture: project.modules && !moment ? bar([['is-whole', project.closed], ['is-special_case', project.pure - project.closed], ['is-toy_model', project.modules - project.pure]]) : null,
         lines: [[kv('PURE', share(project.pure), 'journal.k.pure', [], 'j-kpi-row')], [kv('THEOREMS', counted(project.theorems), 'journal.k.theorems', [], 'j-kpi-row')]],
       }),
       zero
@@ -1172,10 +1164,11 @@ export async function mountJournalView(rootEl, opts = {}) {
     acts.append(link('btn', '#', `#journal/${m.id}`, 'journal.x.link'));
 
     box.append(
-      facts([
+      columns(facts([
         ['RECORD', m.summary],
         ['LEAN', m.audit_verdict?.lean_audit],
         ['#print axioms', m.audit_verdict?.print_axioms],
+      ]), facts([
         ['VERDICT', [domEl('span', audit === 'PASS' ? 'c-pure' : 'c-sorry', audit), document.createTextNode(` · ${fig(m.audit_verdict?.escape_hatches)} escape hatches · ${m.toolchain.replace('leanprover/lean4:', 'Lean ')} · ${m.short_label}`)]],
         ['COMMITS', commits],
         ['METRICS', [metrics]],
@@ -1187,7 +1180,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         [`GATES ${touched.root_gates?.length}`, modList(touched.root_gates || [])],
         ['PILLARS', (m.pp_tags || []).join(' ')],
         ['RTL', (m.rtl_blocks || []).map((blk) => button('j-mod-chip', blk, () => onOpenSiliconBlock?.(blk)))],
-      ]),
+      ])),
       acts
     );
     const own = catches.filter((c) => c.entry === m);
@@ -1208,16 +1201,212 @@ export async function mountJournalView(rootEl, opts = {}) {
     return box;
   }
 
+  // ── Timeline: the log on its side, one column for each entry ─────────────────────────────
+  const timeline = [...milestones].reverse();
+  const sizeOf = (m) => (m.touched_modules?.added?.length || 0) + (m.touched_modules?.refactored_or_repaired?.length || 0);
+  let range = null; // the first and last column that the log shows
+  let cursor = -1;
+  let drawTimeline = () => {};
+
+  function mountTimeline() {
+    const host = $('spine');
+    if (!host) return;
+    const svg = svgEl('svg', { class: 'j-tl', role: 'slider', tabindex: 0, 'aria-label': 'Entries over time', 'aria-valuemin': 1, 'aria-valuemax': timeline.length });
+    const line = domEl('div', 'j-tl-line');
+    host.replaceChildren(svg, line);
+    const L = 34;
+    const R = 40;
+    const UP = 66;
+    const DOWN = 34;
+    const H = UP + DOWN + 26;
+    const top = Math.log10(1 + Math.max(...timeline.map(sizeOf)));
+    const most = Math.max(...timeline.map((m) => m.adversarial_audit_catches?.length || 0));
+    const y0 = UP + 6;
+    let width = 0;
+    let step = 1;
+    const xOf = (i) => L + i * step;
+    const tall = (n) => (UP * Math.log10(1 + n)) / top;
+    const text = (attrs, value) => {
+      const node = svgEl('text', { class: 'jh-lbl', ...attrs });
+      node.textContent = value;
+      return node;
+    };
+
+    const legend = () => {
+      line.classList.add('is-key');
+      line.replaceChildren(...[
+        ...['PROOF', 'RTL', 'FIX', 'TOOL'].map((c) => [`is-${c}`, c, `journal.f.${c.toLowerCase()}`]),
+        ['is-up', '↑ modules touched, log', 'journal.tl.up'], ['is-late', '↓ audit catches, red on main', 'journal.tl.down'], ['is-ax', 'AXIOMS', 'journal.tl.ax'],
+      ].map(([cls, name, tipKey]) => {
+        const item = domEl('span', 'j-kpi', name);
+        item.prepend(domEl('i', `j-key ${cls}`));
+        item.dataset.tipKey = tipKey;
+        return item;
+      }));
+      if (range) {
+        const [a, b] = range;
+        line.prepend(button('btn', `${timeline[a].date_utc.slice(5, 10)} … ${timeline[b].date_utc.slice(5, 10)} · ${b - a + 1} ✕`, () => {
+          range = null;
+          draw();
+          renderLog();
+        }));
+      }
+    };
+
+    function draw(drag = null) {
+      width = Math.round(host.clientWidth) || width;
+      if (!width) return;
+      step = (width - L - R) / timeline.length;
+      svg.setAttribute('viewBox', `0 0 ${width} ${H}`);
+      const nodes = [];
+      for (const n of [1, 10, 100, 1000]) {
+        if (Math.log10(1 + n) > top) continue;
+        const y = y0 - tall(n);
+        nodes.push(svgEl('line', { x1: L, x2: width - R, y1: y, y2: y, class: 'jh-grid-l' }), text({ x: L - 6, y: y + 4, 'text-anchor': 'end' }, n === 1000 ? '1k' : n));
+      }
+      const chosen = drag || range;
+      if (chosen) nodes.push(svgEl('rect', { x: xOf(chosen[0]), y: 0, width: (chosen[1] - chosen[0] + 1) * step, height: H, class: 'j-tl-range' }));
+      let from = 0;
+      timeline.forEach((m, i) => {
+        const day = m.date_utc.slice(0, 10);
+        if (timeline[i + 1]?.date_utc.slice(0, 10) === day) return;
+        const w = (i - from + 1) * step;
+        const x = xOf(from);
+        nodes.push(svgEl('line', { x1: x, x2: x, y1: 0, y2: H, class: 'jh-grid-l' }));
+        if (w > 18) nodes.push(text({ x: x + 4, y: H - 4 }, w > 42 ? day.slice(5) : day.slice(8)));
+        from = i + 1;
+      });
+      const bar = Math.max(1.5, step - Math.min(3, step * 0.3));
+      let ax = '';
+      const peak = Math.max(...timeline.map((m) => m.metrics?.live_axioms || 0));
+      timeline.forEach((m, i) => {
+        const x = xOf(i) + (step - bar) / 2;
+        const up = Math.max(2, tall(sizeOf(m)));
+        const off = range && (i < range[0] || i > range[1]) ? ' is-off' : '';
+        nodes.push(svgEl('rect', { x, y: y0 - up, width: bar, height: up, class: `j-tl-bar is-${classOf(m)}${off}` }));
+        const found = m.adversarial_audit_catches || [];
+        const late = found.filter(onMain).length;
+        const unit = DOWN / most;
+        if (found.length) nodes.push(svgEl('rect', { x, y: y0 + 2, width: bar, height: found.length * unit, class: `j-tl-pre${off}` }));
+        if (late) nodes.push(svgEl('rect', { x, y: y0 + 2 + (found.length - late) * unit, width: bar, height: late * unit, class: `j-tl-late${off}` }));
+        const left = m.metrics?.live_axioms;
+        if (!peak || !Number.isFinite(left)) return;
+        const y = (y0 - (UP * left) / peak).toFixed(1);
+        ax += `${ax ? `H${xOf(i)}V` : `M${xOf(i)},`}${y}H${xOf(i + 1)}`;
+      });
+      nodes.push(svgEl('line', { x1: L, x2: width - R, y1: y0 + 1, y2: y0 + 1, class: 'jh-axis' }));
+      if (ax) {
+        const known = timeline.map((m) => m.metrics?.live_axioms).filter(Number.isFinite);
+        nodes.push(
+          svgEl('path', { d: ax, class: 'j-tl-ax' }),
+          text({ x: width - R + 6, y: y0 - (UP * known.at(-1)) / peak + 4, class: 'jh-lbl j-tl-ax-l' }, known.at(-1)),
+          text({ x: width - R + 6, y: y0 - (UP * known[0]) / peak + 8, class: 'jh-lbl' }, known[0])
+        );
+      }
+      if (cursor >= 0) nodes.push(svgEl('rect', { x: xOf(cursor), y: 0, width: Math.max(step, 2), height: H - 18, class: 'j-tl-cur' }));
+      svg.replaceChildren(...nodes);
+    }
+    drawTimeline = draw;
+
+    function show(i) {
+      if (i === cursor) return;
+      cursor = i;
+      moment = i >= 0 && i < timeline.length - 1 ? timeline[i] : null;
+      draw();
+      renderBrief();
+      if (i < 0) return legend();
+      line.classList.remove('is-key');
+      const m = timeline[i];
+      const cls = classOf(m);
+      const found = m.adversarial_audit_catches || [];
+      svg.setAttribute('aria-valuenow', i + 1);
+      svg.setAttribute('aria-valuetext', `${m.date_utc.slice(0, 10)}, ${m.title}`);
+      line.replaceChildren(
+        domEl('span', '', fmtShortDate(m.date_utc)), domEl('span', CLASS_TONE[cls], cls), domEl('span', 'j-hi j-tl-title', m.title),
+        domEl('span', 'j-dim', `${sizeOf(m)} modules · ${found.length} catches${found.some(onMain) ? `, ${found.filter(onMain).length} on main` : ''}`)
+      );
+      return undefined;
+    }
+
+    const at = (ev) => {
+      const box = svg.getBoundingClientRect();
+      return Math.max(0, Math.min(timeline.length - 1, Math.floor((ev.clientX - box.left - L) / step)));
+    };
+    // A finger reads the columns, and a second tap opens the entry. A mouse drags a period.
+    let down = -1;
+    let again = false;
+    svg.addEventListener('pointerdown', (ev) => {
+      down = at(ev);
+      again = ev.pointerType !== 'touch' || down === cursor;
+      if (ev.pointerType === 'touch') show(down);
+      svg.setPointerCapture?.(ev.pointerId);
+    });
+    svg.addEventListener('pointermove', (ev) => {
+      const i = at(ev);
+      if (down >= 0 && i !== down && ev.pointerType !== 'touch') {
+        cursor = i;
+        draw([Math.min(down, i), Math.max(down, i)]);
+      } else show(i);
+    });
+    svg.addEventListener('pointerup', (ev) => {
+      const i = at(ev);
+      const from = down;
+      down = -1;
+      if (from < 0) return;
+      if (i === from) return again && openEntry(timeline[i].id);
+      if (ev.pointerType === 'touch') return;
+      range = [Math.min(from, i), Math.max(from, i)];
+      cursor = -2;
+      show(-1);
+      renderLog();
+    });
+    svg.addEventListener('pointerleave', (ev) => down < 0 && ev.pointerType !== 'touch' && show(-1));
+    svg.addEventListener('focus', () => svg.matches(':focus-visible') && cursor < 0 && down < 0 && show(timeline.length - 1));
+    svg.addEventListener('blur', () => show(-1));
+    svg.addEventListener('keydown', (ev) => {
+      const now = cursor < 0 ? timeline.length - 1 : cursor;
+      const next = { ArrowLeft: now - 1, ArrowRight: now + 1, Home: 0, End: timeline.length - 1 }[ev.key];
+      if (next !== undefined) show(Math.max(0, Math.min(timeline.length - 1, next)));
+      else if (ev.key === 'Enter' && cursor >= 0) openEntry(timeline[cursor].id);
+      else return;
+      ev.preventDefault();
+    });
+    new ResizeObserver(() => Math.round(host.clientWidth) !== width && draw()).observe(host);
+    draw();
+    legend();
+  }
+
   const LOG_COLS = [
     ['UTC', 'j-c-utc', 'journal.c.utc'], ['REV', 'j-c-rev', 'journal.c.rev'], ['SHA', 'j-c-sha', 'journal.c.sha'],
-    ['CLASS', 'j-c-class', 'journal.c.class'], ['ENTRY', 'j-c-main', 'journal.c.entry'], ['Δ METRICS', 'j-c-delta', 'journal.c.delta'],
+    ['CLASS', 'j-c-class', 'journal.c.class'], ['ENTRY', 'j-c-main', 'journal.c.entry'], ['SCOPE', 'j-c-scope', 'journal.c.scope'],
     ['MOD', 'j-c-n r', 'journal.c.mod'], ['AUD', 'j-c-n r', 'journal.c.aud'],
   ];
   const when = (iso) => {
-    const time = domEl('time', '', fmtShortDate(iso).replace('Z', ''));
+    const time = domEl('time', '', String(iso || '').slice(11, 16) || MISSING);
     if (iso) time.dateTime = iso;
     return time;
   };
+
+  const GRADES = ['whole', 'more_general', 'clauses', 'special_case', 'conditional_on', 'toy_model', 'statement_only', 'refutes'];
+  const gradeOf = (tag) => chronicleDoc.pp_scope?.[tag];
+  /** One square for each numbered theorem, coloured by how much of the claim it covers; counts from nine on. */
+  function scopeMarks(tags) {
+    if (!tags?.length) return [];
+    const box = domEl('span', 'j-marks');
+    box.dataset.tipTitle = `${tags.length} numbered ${tags.length === 1 ? 'theorem' : 'theorems'}`;
+    box.dataset.tipTag = 'SCOPE TODAY';
+    box.dataset.tip = GRADES.filter((g) => tags.some((t) => gradeOf(t) === g)).map((g) => `${g}: ${tags.filter((t) => gradeOf(t) === g).join(', ')}`).join('. ');
+    for (const g of GRADES) {
+      const n = tags.filter((t) => gradeOf(t) === g).length;
+      if (!n) continue;
+      const marks = Array.from({ length: tags.length > 8 ? 1 : n }, () => domEl('i', `j-key is-${g}`));
+      box.append(...marks);
+      if (tags.length > 8) box.append(domEl('span', '', n));
+    }
+    return [box];
+  }
+  /** What an entry changed apart from the number of pages, which the MOD column has. */
+  const otherDeltas = (deltas, metrics) => deltaItems({ ...deltas, deep_dossiers: 0 }, metrics);
 
   function entryRow(m) {
     const cls = classOf(m);
@@ -1225,7 +1414,9 @@ export async function mountJournalView(rootEl, opts = {}) {
     const found = m.adversarial_audit_catches || [];
     const late = found.filter(onMain).length;
     const names = [...(m.pp_tags || []), ...added.map(leafMod), ...(m.rtl_blocks || [])];
-    const ident = names.length ? [domEl('span', 'j-ident', `${names.slice(0, 4).join(' · ')}${names.length > 4 ? ` · +${names.length - 4}` : ''}`)] : [];
+    const ident = domEl('span', 'j-ident');
+    if (names.length) ident.append(`${names.slice(0, 4).join(' · ')}${names.length > 4 ? ` · +${names.length - 4}` : ''}  `);
+    ident.append(...otherDeltas(m.deltas, m.metrics));
     const r = openableRow({
       id: `j-ms-${m.id}`,
       label: m.title,
@@ -1236,10 +1427,10 @@ export async function mountJournalView(rootEl, opts = {}) {
         { cls: 'j-c-rev', nodes: [m.worker_rev || MISSING] },
         { cls: 'j-c-sha', nodes: m.commits?.physproof ? [commit('PhysProof', m.commits.physproof)] : [MISSING] },
         { cls: `j-c-class ${CLASS_TONE[cls]}`, tip: 'journal.c.class', nodes: [cls] },
-        { cls: 'j-c-main', main: true, nodes: ident },
-        { cls: 'j-c-delta', nodes: deltaItems(m.deltas, m.metrics) },
+        { cls: 'j-c-main', main: true, nodes: ident.childNodes.length ? [ident] : [] },
+        { cls: 'j-c-scope', nodes: scopeMarks(m.pp_tags) },
         { cls: 'j-c-n r', tip: 'journal.c.mod', nodes: [[added.length && `+${added.length}`, changed.length && `~${changed.length}`].filter(Boolean).join(' ') || '·'] },
-        { cls: `j-c-n j-aud-n r${late ? ' c-sorry' : ''}`, tip: 'journal.c.aud', nodes: [found.length ? String(found.length) : '·'] },
+        { cls: 'j-c-n j-aud-n r', tip: 'journal.c.aud', nodes: found.length ? [String(found.length), ...(late ? [domEl('span', 'c-ax', ` ${late}!`)] : [])] : ['·'] },
       ],
     });
     r.row.dataset.msId = m.id;
@@ -1248,11 +1439,13 @@ export async function mountJournalView(rootEl, opts = {}) {
       openEntries[on ? 'add' : 'delete'](m.id);
       set(on);
     };
-    return { ...r, date: m.date_utc, cls, id: m.id };
+    return { ...r, date: m.date_utc, cls, id: m.id, entry: m };
   }
 
   function dispatchRow(d) {
     const cls = d.isLive ? 'LIVE' : 'CI';
+    const ident = domEl('span', 'j-ident');
+    ident.append(...(d.isLive ? [d.delta || ''] : deltaItems(d.deltas, d.metrics)));
     return {
       ...openableRow({
         cls: 'is-dispatch',
@@ -1263,8 +1456,8 @@ export async function mountJournalView(rootEl, opts = {}) {
           { cls: 'j-c-rev', nodes: ['·'] },
           { cls: 'j-c-sha', nodes: d.physproof_sha ? [commit('PhysProof', d.physproof_sha)] : ['·'] },
           { cls: `j-c-class ${CLASS_TONE[cls]}`, nodes: [cls] },
-          { cls: 'j-c-main', main: true },
-          { cls: 'j-c-delta', nodes: d.isLive ? (d.delta ? [d.delta] : []) : deltaItems(d.deltas, d.metrics) },
+          { cls: 'j-c-main', main: true, nodes: ident.textContent ? [ident] : [] },
+          { cls: 'j-c-scope' },
           { cls: 'j-c-n r', nodes: ['·'] },
           { cls: 'j-c-n r', nodes: ['·'] },
         ],
@@ -1274,17 +1467,83 @@ export async function mountJournalView(rootEl, opts = {}) {
     };
   }
 
+  const WEEKDAY = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  /** The rows of the log with a line of sums above each day. */
+  function byDay(rowsShown) {
+    const out = [];
+    for (const [day, own] of Map.groupBy(rowsShown, (r) => String(r.date).slice(0, 10))) {
+      const entries = own.map((r) => r.entry).filter(Boolean);
+      const all = entries.flatMap((m) => m.adversarial_audit_catches || []);
+      const tags = entries.flatMap((m) => m.pp_tags || []);
+      const added = entries.reduce((n, m) => n + (m.touched_modules?.added?.length || 0), 0);
+      const tr = domEl('tr', 'j-day');
+      const td = domEl('td');
+      td.colSpan = LOG_COLS.length;
+      const box = domEl('div', 'j-day-box');
+      const fact = (n, name) => n && box.append(domEl('span', '', `${fmtNum(n)} ${name}`));
+      box.append(domEl('span', 'j-hi', `${day} ${WEEKDAY[new Date(`${day}T00:00Z`).getUTCDay()]}`));
+      fact(own.length, own.length === 1 ? 'entry' : 'entries');
+      fact(added, 'new modules');
+      fact(tags.length, 'PP');
+      fact(all.length, all.length === 1 ? 'catch' : 'catches');
+      if (all.some(onMain)) box.append(domEl('span', 'c-ax', `${all.filter(onMain).length} on main`));
+      box.append(...scopeMarks(tags));
+      const [last, first] = [entries[0], entries.at(-1)];
+      if (last) {
+        const before = timeline[timeline.indexOf(first) - 1]?.metrics?.live_axioms;
+        const now = last.metrics?.live_axioms;
+        const moved = Number.isFinite(before) && Number.isFinite(now) && before !== now;
+        box.append(domEl('span', moved ? `c-${now < before ? 'pure' : 'sorry'}` : 'j-dim', `AXIOMS ${moved ? `${before} → ` : ''}${fig(now)}`));
+      }
+      td.append(box);
+      tr.append(td);
+      out.push(tr, ...own);
+    }
+    return out;
+  }
+
+  const labsOf = (m) => (m.links || []).filter((lk) => lk.kind === 'lab').map((lk) => lk.target);
+  let labFilter = null;
+  let chainDoc = null; // the map from information to gravity, read when its filter is chosen
+  let chainPromise = null;
+
+  function renderRoad() {
+    const host = $('road');
+    if (!host) return;
+    host.hidden = labFilter !== 'chain' || !chainDoc;
+    if (labFilter === 'chain' && !chainDoc) {
+      chainPromise ||= fetchJson('/lab-chain.json', '/data/lab-chain.json').then((doc) => {
+        chainPromise = null;
+        chainDoc = doc?.road ? doc : null;
+        if (chainDoc) renderRoad();
+      });
+    }
+    if (host.hidden) return;
+    const TONE = { proved: 'c-pure', special: 'c-pure', assumed: 'c-sorry', missing: 'c-ax' };
+    host.replaceChildren(...chainDoc.road.main.map((id) => {
+      const l = chainDoc.links.find((x) => x.id === id);
+      const a = link(`j-road is-${l.status}`, null, '#lab/chain');
+      a.append(domEl('span', TONE[l.status] || '', id), domEl('span', '', l.b));
+      a.dataset.tipTitle = `${l.a} → ${l.b}`;
+      a.dataset.tipTag = `${id} · ${l.status}`;
+      a.dataset.tip = l.claim;
+      return a;
+    }));
+  }
+
   function renderLog() {
     if (!logHostEl) return;
     const entries = milestones.map(entryRow);
     const ci = autoDispatches.map(dispatchRow);
     const live = (liveDispatches || []).map(dispatchRow);
-    const all = [...entries, ...ci, ...live].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const inRange = (r) => !range || (r.date >= timeline[range[0]].date_utc && r.date <= timeline[range[1]].date_utc);
+    const all = [...entries, ...ci, ...live].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).filter(inRange);
     const count = (cls) => String(all.filter((r) => r.cls === cls).length);
+    const own = entries.filter(inRange);
     const dispatches = $('dispatches');
     if (dispatches) {
       picker(dispatches, [
-        ['ENTRIES', 'ENTRIES', String(entries.length), 'journal.f.entries'],
+        ['ENTRIES', 'ENTRIES', String(own.length), 'journal.f.entries'],
         ...['PROOF', 'RTL', 'FIX', 'TOOL', 'CI'].map((c) => [c, c, count(c), `journal.f.${c.toLowerCase()}`]),
         ['LIVE', 'LIVE', liveDispatches ? count('LIVE') : MISSING, 'journal.f.live'],
         ['ALL', 'ALL', String(all.length), 'journal.f.all'],
@@ -1292,10 +1551,23 @@ export async function mountJournalView(rootEl, opts = {}) {
         logFilter = key;
         renderLog();
       });
+      const labs = Object.entries(Object.groupBy(milestones.flatMap(labsOf), (t) => t)).filter(([, list]) => list.length >= 4).sort((a, b) => b[1].length - a[1].length)
+        .map(([lab]) => [lab, own.filter((r) => labsOf(r.entry).includes(lab))]);
+      dispatches.append(domEl('span', 'lab-t j-lead-to', 'LEADS TO'), ...labs.map(([lab, list]) => {
+        const b = button('btn', `#lab/${lab}`, () => {
+          labFilter = labFilter === lab ? null : lab;
+          renderLog();
+        });
+        b.dataset.ctrl = 'chip';
+        b.setAttribute('aria-pressed', String(labFilter === lab));
+        b.append(domEl('span', 'j-count', list.length));
+        return b;
+      }));
     }
-    const shown = logFilter === 'ALL' ? all : logFilter === 'ENTRIES' ? entries : all.filter((r) => r.cls === logFilter);
+    renderRoad();
+    const shown = (logFilter === 'ALL' ? all : logFilter === 'ENTRIES' ? own : all.filter((r) => r.cls === logFilter)).filter((r) => !labFilter || (r.entry && labsOf(r.entry).includes(labFilter)));
     logRows = new Map(shown.filter((r) => r.id).map((r) => [r.id, r]));
-    logHostEl.replaceChildren(shown.length ? table('j-log', LOG_COLS, shown) : domEl('div', 'j-empty', 'No entry of this class.'));
+    logHostEl.replaceChildren(shown.length ? table('j-log', LOG_COLS, byDay(shown)) : domEl('div', 'j-empty', 'No entry of this class.'));
   }
 
   function openEntry(msId) {
@@ -1303,6 +1575,9 @@ export async function mountJournalView(rootEl, opts = {}) {
     showPart('journal-milestones');
     if (!logRows.has(msId)) {
       logFilter = 'ENTRIES';
+      labFilter = null;
+      range = null;
+      drawTimeline();
       renderLog();
     }
     const entry = logRows.get(msId);
@@ -1311,79 +1586,72 @@ export async function mountJournalView(rootEl, opts = {}) {
   }
 
   // ── Audit ────────────────────────────────────────────────────────────────────────────────
+  /** A catch as a comparison: what was refused on the left, what replaced it on the right. */
   function catchRow(c, withEntry) {
-    const late = onMain(c);
-    return openableRow({
-      label: c.title || c.id,
-      detail: () => {
-        const box = domEl('div', 'j-x');
-        box.append(facts([
-          ['REJECTED', [domEl('span', 'c-sorry', c.rejected_shortcut)]],
-          ['FIX', c.kernel_fix],
-          ['ENTRY', withEntry ? [button('j-mod-chip', c.entry.title, () => openEntry(c.entry.id), 'journal.ms_phase')] : null],
-        ]));
-        return box;
-      },
-      cells: [
-        ...(withEntry ? [{ cls: 'j-a-date', nodes: [String(c.entry.date_utc).slice(0, 10)] }] : []),
-        { cls: 'j-a-id', nodes: [c.id] },
-        { cls: `j-a-sev ${SEV_TONE[c.severity] || ''}`, nodes: [String(c.severity || MISSING)] },
-        { cls: `j-a-stage ${late ? 'c-sorry' : 'c-pure'}`, nodes: [late ? 'main' : 'pre-merge'] },
-        { cls: 'j-c-main', main: true },
-        { cls: 'j-a-mod', nodes: c.module ? [modLink(c.module, openLean, c.module.replace(/^PhysProof\./, ''))] : [] },
-      ],
-    });
+    const tr = domEl('tr', 'j-diff');
+    const td = (cls, ...nodes) => {
+      const cell = domEl('td', cls);
+      cell.append(...nodes.filter(Boolean));
+      tr.append(cell);
+    };
+    if (withEntry) td('j-a-date', button('j-mod-chip', String(c.entry.date_utc).slice(5, 10), () => openEntry(c.entry.id), 'journal.ms_phase'));
+    td(`j-a-sev ${SEV_TONE[c.severity] || ''}`, String(c.severity || MISSING));
+    td('j-c-main', domEl('span', 'j-hi', c.title || c.id), domEl('span', 'j-ident', `${c.id} `), c.module && modLink(c.module, openLean, c.module.replace(/^PhysProof\./, '')));
+    td('j-minus', c.rejected_shortcut || MISSING);
+    td('j-plus', c.kernel_fix || MISSING);
+    return tr;
   }
   function catchTable(list, withEntry) {
     return table('j-aud', [
       ...(withEntry ? [['DATE', 'j-a-date', 'journal.a.date']] : []),
-      ['ID', 'j-a-id', 'journal.a.id'], ['SEV', 'j-a-sev', 'journal.a.sev'], ['STAGE', 'j-a-stage', 'journal.a.stage'],
-      ['CATCH', 'j-c-main', 'journal.a.catch'], ['MODULE', 'j-a-mod', 'journal.a.module'],
+      ['SEV', 'j-a-sev', 'journal.a.sev'], ['CATCH', 'j-c-main', 'journal.a.catch'],
+      ['− REJECTED', 'j-minus', 'journal.a.minus'], ['+ FIX', 'j-plus', 'journal.a.plus'],
     ], list.map((c) => catchRow(c, withEntry)));
   }
 
-  let auditFilter = 'all';
+  let auditStage = 'main';
+  let auditSeverity = null;
   let auditQuery = '';
   function renderAudit() {
     const host = $('catches-host');
     if (!host) return;
-    const matches = (c, key) => key === 'all' || (key === 'main' ? onMain(c) : c.severity === key);
-    const chips = domEl('div', 'j-chips');
+    const stages = [['main', 'reached main', 'c-ax', onMain], ['pre', 'before merge', 'c-pure', (c) => !onMain(c)], ['all', 'Σ', 'j-hi', () => true]];
     const search = domEl('input', 'sel j-search');
     Object.assign(search, { type: 'search', placeholder: 'id, module, text', value: auditQuery });
     search.setAttribute('aria-label', 'Search the audit catches');
     search.dataset.tipKey = 'journal.a.search';
     const shownEl = domEl('output', 'lab-t');
     const listEl = domEl('div');
-    const bar = domEl('div', 'j-tools');
-    bar.append(chips, search, shownEl);
-
     const sums = domEl('table', 'j-sev');
-    const headRow = domEl('tr');
-    headRow.append(...['STAGE', ...SEVERITIES, 'Σ'].map((name) => domEl('th', '', name)));
-    sums.append(headRow);
-    for (const [name, late] of [['pre-merge', false], ['main', true]]) {
-      const tr = domEl('tr');
-      const own = catches.filter((c) => onMain(c) === late);
-      tr.append(domEl('th', late ? 'c-sorry' : 'c-pure', name));
-      for (const sev of SEVERITIES) tr.append(domEl('td', '', fmtNum(own.filter((c) => c.severity === sev).length)));
-      tr.append(domEl('td', 'j-hi', fmtNum(own.length)));
-      sums.append(tr);
-    }
+    const tools = domEl('div', 'j-tools');
+    tools.append(sums, search, shownEl);
 
     const list = () => {
-      picker(chips, [
-        ['all', 'ALL', String(catches.length), 'journal.a.all'],
-        ['main', 'ON MAIN', String(catches.filter(onMain).length), 'journal.a.main'],
-        ...SEVERITIES.map((s) => [s, s.toUpperCase(), String(catches.filter((c) => c.severity === s).length), `journal.a.${s}`]),
-      ], auditFilter, (key) => {
-        auditFilter = key;
-        list();
-        chips.querySelector('[aria-pressed="true"]')?.focus();
-      });
       const q = auditQuery.trim().toLowerCase();
-      const found = catches.filter((c) => matches(c, auditFilter)
-        && (!q || `${c.id} ${c.title} ${c.module} ${c.rejected_shortcut} ${c.kernel_fix}`.toLowerCase().includes(q)));
+      const hits = catches.filter((c) => !q || `${c.id} ${c.title} ${c.module} ${c.rejected_shortcut} ${c.kernel_fix}`.toLowerCase().includes(q));
+      const headRow = domEl('tr');
+      headRow.append(domEl('th', '', ''), ...[...SEVERITIES, 'Σ'].map((name) => domEl('th', SEV_TONE[name] || '', name)));
+      sums.replaceChildren(headRow, ...stages.map(([id, name, tone, test]) => {
+        const tr = domEl('tr');
+        tr.append(domEl('th', tone, name));
+        for (const sev of [...SEVERITIES, null]) {
+          const n = hits.filter((c) => test(c) && (!sev || c.severity === sev)).length;
+          const td = domEl('td');
+          const b = button('btn', fmtNum(n), () => {
+            [auditStage, auditSeverity] = [id, sev];
+            list();
+            sums.querySelector('[aria-pressed="true"]')?.focus();
+          }, `journal.a.${sev || (id === 'main' ? 'main' : 'all')}`);
+          b.dataset.ctrl = 'chip';
+          b.setAttribute('aria-pressed', String(id === auditStage && sev === auditSeverity));
+          b.setAttribute('aria-label', `${name}, ${sev || 'all severities'}: ${n}`);
+          td.append(b);
+          tr.append(td);
+        }
+        return tr;
+      }));
+      const test = stages.find(([id]) => id === auditStage)[3];
+      const found = hits.filter((c) => test(c) && (!auditSeverity || c.severity === auditSeverity));
       shownEl.textContent = `${found.length} / ${catches.length}`;
       listEl.replaceChildren(found.length ? catchTable(found, true) : domEl('div', 'j-empty', 'No catch matches.'));
     };
@@ -1392,7 +1660,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       list();
     });
     list();
-    host.replaceChildren(sums, bar, listEl);
+    host.replaceChildren(tools, listEl);
   }
 
   // ── E × B ────────────────────────────────────────────────────────────────────────────────
@@ -1425,14 +1693,23 @@ export async function mountJournalView(rootEl, opts = {}) {
     const grid = domEl('div', 'j-eb');
     grid.setAttribute('role', 'group');
     grid.setAttribute('aria-label', '4 by 5 E times B Verification Frontier Matrix');
+    // Columns and rows without a module shrink to a line, so the filled cells get the room.
+    for (const b of B_COLS_LEFT_RIGHT) if (!ebData.colTotals[b]) grid.classList.add(`no-${b}`);
     grid.append(domEl('span', 'j-eb-tot-lbl', 'E ↑  B →'));
-    for (const b of B_COLS_LEFT_RIGHT) grid.append(domEl('span', 'j-eb-col-lbl', B_LABELS[b]));
+    for (const b of B_COLS_LEFT_RIGHT) grid.append(domEl('span', `j-eb-col-lbl${ebData.colTotals[b] ? '' : ' is-bare'}`, ebData.colTotals[b] ? B_LABELS[b] : b));
     grid.append(domEl('span', 'j-eb-tot-lbl j-eb-sum', 'Σ'));
     for (const e of E_ROWS_TOP_DOWN) {
-      grid.append(domEl('span', 'j-eb-row-lbl', E_LABELS[e]));
+      const bare = !ebData.rowTotals[e];
+      grid.append(domEl('span', `j-eb-row-lbl${bare ? ' is-bare' : ''}`, E_LABELS[e]));
       for (const b of B_COLS_LEFT_RIGHT) {
         const key = `${e}:${b}`;
         const count = ebData.counts[e]?.[b];
+        if (!count) {
+          const none = domEl('span', 'j-eb-none', '0');
+          none.setAttribute('aria-label', `${e} by ${b}: no modules`);
+          grid.append(none);
+          continue;
+        }
         const cell = button(`eb-cell-g eb-lv-${heatOf(count)}${key === 'E3:B3' ? ' eb-cell-crown' : ''}`, fmtNum(count), () => {
           selectedCellKey = key;
           for (const other of grid.querySelectorAll('.eb-cell-g')) other.setAttribute('aria-pressed', String(other === cell));
@@ -1479,27 +1756,32 @@ export async function mountJournalView(rootEl, opts = {}) {
         cell.classList.toggle('is-to', Boolean(mig) && cell.dataset.cell === `${mig.to_e}:${mig.to_b}`);
       }
     };
-    const list = migs.map((mig) => {
-      const tr = domEl('tr', 'j-mig');
-      const cells = [
-        ['j-a-mod', modLink(mig.module, onOpenModuleDossier)],
-        ['j-mig-c', `${mig.from_e}×${mig.from_b}`],
-        [`j-mig-c ${mig.to_e > mig.from_e || mig.to_b > mig.from_b ? 'c-pure' : 'c-sorry'}`, `${mig.to_e}×${mig.to_b}`],
-        ['j-c-main', mig.note || ''],
-      ];
-      for (const [cls, content] of cells) {
-        const td = domEl('td', cls);
-        td.append(content);
-        tr.append(td);
-      }
-      tr.addEventListener('pointerenter', () => mark(mig));
-      tr.addEventListener('focusin', () => mark(mig));
-      tr.addEventListener('pointerleave', () => mark(null));
-      tr.addEventListener('focusout', () => mark(null));
-      return tr;
+    const groups = [...Map.groupBy(migs, (g) => `${g.from_e}×${g.from_b}|${g.to_e}×${g.to_b}|${g.note || ''}`).values()].sort((a, b) => b.length - a.length);
+    const list = groups.map((own) => {
+      const mig = own[0];
+      const r = openableRow({
+        cls: 'j-mig',
+        label: mig.note || 'No reason recorded',
+        detail: () => {
+          const box = domEl('div', 'j-x');
+          const mods = domEl('div', 'j-mods');
+          mods.append(...modList(own.map((g) => g.module), onOpenModuleDossier, 80));
+          box.append(mods);
+          return box;
+        },
+        cells: [
+          { cls: 'j-mig-n r j-hi', nodes: [fmtNum(own.length)] },
+          { cls: 'j-mig-c', nodes: [`${mig.from_e}×${mig.from_b}`] },
+          { cls: `j-mig-c ${mig.to_e > mig.from_e || mig.to_b > mig.from_b ? 'c-pure' : 'c-sorry'}`, nodes: [`→ ${mig.to_e}×${mig.to_b}`] },
+          { cls: 'j-c-main', main: true },
+          { cls: 'j-a-mod', nodes: [domEl('span', 'j-ident', `${own.slice(0, 2).map((g) => leafMod(g.module)).join(' · ')}${own.length > 2 ? ` · +${own.length - 2}` : ''}`)] },
+        ],
+      });
+      for (const [type, value] of [['pointerenter', mig], ['focusin', mig], ['pointerleave', null], ['focusout', null]]) r.row.addEventListener(type, () => mark(value));
+      return r;
     });
     host.replaceChildren(list.length
-      ? table('j-migs', [['MODULE', 'j-a-mod', 'journal.a.module'], ['FROM', 'j-mig-c', 'journal.g.from'], ['TO', 'j-mig-c', 'journal.g.to'], ['NOTE', 'j-c-main', 'journal.g.note']], list)
+      ? table('j-migs', [['MOD', 'j-mig-n r', 'journal.k.modules'], ['FROM', 'j-mig-c', 'journal.g.from'], ['TO', 'j-mig-c', 'journal.g.to'], ['REASON', 'j-c-main', 'journal.g.note'], ['MODULES', 'j-a-mod', 'journal.a.module']], list)
       : domEl('div', 'j-empty', 'No migrations in this entry.'));
   }
 
@@ -1513,36 +1795,42 @@ export async function mountJournalView(rootEl, opts = {}) {
       host.replaceChildren(domEl('div', 'j-empty', 'No proof threads in /chronicle.json.'));
       return;
     }
-    const grid = domEl('div', 'j-threads-grid');
+    const LAYERS = ['L6', 'L5', 'L4', 'L3', 'L2', 'L1', 'L0'];
+    const NAMES = { L6: 'PHYSICS', L5: 'KERNEL', L4: 'BOOT · OS', L3: 'ISA', L2: 'RTL', L1: 'LAYOUT', L0: 'PHYSICAL' };
+    const grid = domEl('div', 'j-mx');
+    // The grid fills column by column: a corner, the names of the layers and an empty foot, then one column for each thread.
+    grid.append(domEl('div', 'j-mx-l'));
+    for (const layer of LAYERS) {
+      const label = domEl('div', 'j-mx-l');
+      label.append(domEl('span', 'c-neon', layer), domEl('span', 'lab-t', NAMES[layer]));
+      grid.append(label);
+    }
+    grid.append(domEl('div', 'j-mx-l'));
     for (const th of threads) {
-      const card = domEl('article', 'pn j-thread-card');
-      const top = domEl('div', 'j-thread-badges');
-      const tier = domEl('span', th.dual_grounded ? 'c-pure' : 'c-live', th.tier_badge);
-      top.append(domEl('span', 'j-dim', `BRIDGE ${plain(th.bridge_num)}`), domEl('span', 'c-pillar', th.pp_tag), tier);
-      const spine = domEl('div', 'j-thread-spine');
-      for (const ly of th.layers || []) {
-        const row = button('j-thread-layer', null, () => {
+      const top = domEl('div', 'j-mx-h');
+      top.append(domEl('span', 'j-hi', th.title.split(' → ')[0]), domEl('span', 'c-pillar', th.pp_tag), domEl('span', th.dual_grounded ? 'c-pure' : 'c-live', th.tier_badge));
+      grid.append(top);
+      for (const layer of LAYERS) {
+        const ly = (th.layers || []).find((x) => x.layer === layer);
+        if (!ly) {
+          grid.append(domEl('div', 'j-mx-c j-mx-gap', 'nothing recorded'));
+          continue;
+        }
+        const b = button('j-mx-c', null, () => {
           if (ly.jump_kind === 'module' && ly.jump_target) onOpenModuleDossier?.(ly.jump_target);
           else if (ly.jump_kind === 'soc' && ly.jump_target) onOpenSiliconBlock?.(ly.jump_target);
           else if (ly.jump_kind === 'verify' && ly.jump_target) onVerifyProof?.(ly.jump_target);
           else if (ly.jump_kind === 'riscv') onOpenRiscv?.();
         });
-        if (ly.jump_kind === 'module' && ly.jump_target) row.dataset.leanMod = ly.jump_target;
-        else if (ly.jump_kind === 'verify' && ly.jump_target) row.dataset.leanDecl = ly.jump_target;
-        row.append(domEl('span', 'j-layer-tag', ly.layer), domEl('span', 'j-layer-lbl', ly.label), domEl('span', 'j-layer-det', ly.detail));
-        spine.append(row);
+        if (ly.jump_kind === 'module' && ly.jump_target) b.dataset.leanMod = ly.jump_target;
+        else if (ly.jump_kind === 'verify' && ly.jump_target) b.dataset.leanDecl = ly.jump_target;
+        const [, name, note = ''] = /^(.*?)(?: \(([^()]*)\))?$/.exec(String(ly.label)) || [null, ly.label];
+        b.append(domEl('span', 'j-mx-t', layer), domEl('span', 'j-hi', name), domEl('span', '', [note, ly.detail].filter(Boolean).join(' · ')));
+        grid.append(b);
       }
-      const acts = domEl('div', 'j-thread-acts');
-      const act = (text, title, onClick, cls = 'btn') => {
-        const b = button(cls, text, onClick);
-        b.title = title;
-        acts.append(b);
-      };
-      act('MODULE DOSSIER', `Open ${th.bridge_module} in Module Dossier`, () => onOpenModuleDossier?.(th.bridge_module));
-      act(`#SOC · ${th.rtl_block}`, `Focus ${th.rtl_block} in Silicon Observatory (#soc)`, () => onOpenSiliconBlock?.(th.rtl_block));
-      act('VERIFY', `Verify ${th.proof_key} on your CPU via nanoda_lib 0.4.33 Wasm`, () => onVerifyProof?.(th.proof_key), 'btn btn-verify');
-      card.append(top, domEl('h3', 'j-thread-title', th.title), spine, acts);
-      grid.append(card);
+      const foot = domEl('div', 'j-mx-f');
+      foot.append(button('btn btn-verify', 'VERIFY', () => onVerifyProof?.(th.proof_key)));
+      grid.append(foot);
     }
     host.replaceChildren(grid);
   }
@@ -1568,6 +1856,25 @@ export async function mountJournalView(rootEl, opts = {}) {
     const list = [...byArea.values()].sort((a, b) => b.paths.length - a.paths.length);
     const pill = $('areas-pill');
     if (pill) pill.textContent = `${fig(list.length || undefined)} AREAS · ${fig(activeRows?.length || undefined)} MODULES`;
+    const days = [];
+    const grown = new Map();
+    for (let t = Date.parse(`${timeline[0]?.date_utc.slice(0, 10)}T00:00Z`); t <= Date.parse(milestones[0]?.date_utc); t += DAY) days.push(new Date(t).toISOString().slice(0, 10));
+    for (const m of milestones) {
+      for (const mod of m.touched_modules?.added || []) {
+        const key = `${mod.replace(/^PhysProof\./, '').split('.')[0]}|${m.date_utc.slice(0, 10)}`;
+        grown.set(key, (grown.get(key) || 0) + 1);
+      }
+    }
+    const strip = (name) => {
+      const box = domEl('span', 'j-heat');
+      const own = days.map((day) => grown.get(`${name}|${day}`) || 0);
+      box.append(...own.map((n) => domEl('i', `eb-lv-${n ? Math.min(4, 1 + Math.floor(Math.log2(n) / 1.5)) : 0}`)));
+      const total = sumOf(own, (n) => n) || 0;
+      box.dataset.tipTitle = `${name}: ${total} modules added`;
+      box.dataset.tipTag = 'BY DAY';
+      box.dataset.tip = total ? own.map((n, i) => n && `${days[i].slice(5)}: ${n}`).filter(Boolean).join(' · ') : 'No journal entry added a module to this area.';
+      return box;
+    };
     const body = list.map((st) => {
       const pct = Math.round((100 * st.pure) / st.paths.length);
       const tr = domEl('tr');
@@ -1575,12 +1882,8 @@ export async function mountJournalView(rootEl, opts = {}) {
       const open = button('j-mod-chip', st.name, () => onFilterIndexModules?.(st.paths, st.name), 'journal.area_card');
       name.append(open);
       tr.append(name);
-      const bar = domEl('progress', `j-area-prog${pct === 100 ? ' is-pure' : ''}`);
-      bar.max = 100;
-      bar.value = pct;
-      bar.setAttribute('aria-label', `${st.name}: share of transitively pure modules`);
       const share = domEl('td', 'j-r-bar');
-      share.append(bar);
+      share.append(strip(st.name));
       tr.append(
         domEl('td', 'j-area-n r', fmtNum(st.paths.length)), domEl('td', 'j-area-n r', fmtNum(st.theorems)), domEl('td', 'j-area-n r', fmtNum(st.loc)),
         domEl('td', 'j-area-n r', `L${st.depth}`), domEl('td', `j-area-n r${st.sorrys ? ' c-sorry' : ' j-dim'}`, fmtNum(st.sorrys)),
@@ -1590,7 +1893,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     });
     host.replaceChildren(table('j-areas', [
       ['AREA', 'j-c-main', 'journal.r.area'], ['MOD', 'r', 'journal.k.modules'], ['THM', 'r', 'journal.k.theorems'], ['LOC', 'r', 'journal.r.loc'],
-      ['DEPTH', 'r', 'journal.r.depth'], ['SORRY', 'r', 'journal.k.sorry'], ['PURE ⊤', 'r', 'journal.k.closed'], ['', 'j-r-bar'],
+      ['DEPTH', 'r', 'journal.r.depth'], ['SORRY', 'r', 'journal.k.sorry'], ['PURE ⊤', 'r', 'journal.k.closed'], [days.length ? `ADDED BY DAY · ${days[0].slice(5)} … ${days.at(-1).slice(5)}` : 'ADDED BY DAY', 'j-r-bar', 'journal.r.added'],
     ], body));
   }
 
@@ -1655,41 +1958,30 @@ export async function mountJournalView(rootEl, opts = {}) {
     }
     const list = openExpeditions.filter((e) => matches(e, expFilter)).map((ex) => {
       const [status, tone] = STATUS[ex.status] || [ex.status || 'open', ''];
-      const progress = estimateExpeditionProgress(ex);
       const [repo, issue] = String(ex.issue || '').split('#');
-      // Without recorded steps the figure is read from the notes, so it gets no bar, and open work is never at 100%.
-      const recorded = Number.isFinite(ex.progress_pct) || Number.isFinite(ex.total_steps);
-      const bar = domEl('progress', 'j-area-prog');
-      bar.max = 100;
-      bar.value = progress.pct ?? 0;
-      bar.setAttribute('aria-label', `${ex.title || ex.id} completion ${progress.label}`);
-      return openableRow({
-        label: ex.title || ex.id,
-        detail: () => {
-          const box = domEl('div', 'j-x');
-          box.append(facts([['RECORD', ex.summary], ['SHIPPED', ex.done], ['OPEN', ex.remaining]]));
-          const links = linkButtons(ex.links);
-          if (links.length) {
-            const acts = domEl('div', 'j-acts');
-            acts.append(...links);
-            box.append(acts);
-          }
-          return box;
-        },
-        cells: [
-          { cls: `j-e-st ${tone}`, nodes: [status] },
-          { cls: 'j-e-kind', nodes: [String(ex.kind || '').replace(/_/g, ' ')] },
-          { cls: 'j-e-wave', nodes: [ex.wave || '·'] },
-          { cls: 'j-c-main', main: true },
-          { cls: 'j-e-prog', nodes: recorded ? [domEl('span', '', progress.label), bar] : [`≈ ${progress.label.replace(' (100%)', '')}`] },
-          { cls: 'j-e-issue', nodes: issue ? [link('j-prov-link', ex.issue, `${GITHUB}${repo}/issues/${issue}`, 'journal.exp_issue')] : ['·'] },
-        ],
-      });
+      const tr = domEl('tr', 'j-diff');
+      const td = (cls, ...nodes) => {
+        const cell = domEl('td', cls);
+        cell.append(...nodes.filter(Boolean));
+        tr.append(cell);
+      };
+      const meta = domEl('span', 'j-ident', `${[String(ex.kind || '').replace(/_/g, ' '), ex.wave].filter(Boolean).join(' · ')} · `);
+      if (issue) meta.append(link('j-prov-link', ex.issue, `${GITHUB}${repo}/issues/${issue}`, 'journal.exp_issue'));
+      const links = linkButtons(ex.links);
+      const acts = links.length ? domEl('div', 'j-acts') : null;
+      acts?.append(...links);
+      const name = domEl('span', 'j-hi', ex.title || ex.id);
+      if (ex.summary) Object.assign(name.dataset, { tipTitle: ex.title, tipTag: status, tip: ex.summary });
+      td(`j-e-st ${tone}`, status);
+      td('j-c-main', name, meta, acts);
+      td('j-plus', ex.done || MISSING);
+      td('j-todo', ex.remaining || MISSING);
+      return tr;
     });
     host.replaceChildren(list.length
       ? table('j-exp', [
-        ['STATUS', 'j-e-st', 'journal.exp_status'], ['KIND', 'j-e-kind', 'journal.exp_kind'], ['WAVE', 'j-e-wave', 'journal.exp_wave'],
-        ['EXPEDITION', 'j-c-main', 'journal.e.title'], ['PROGRESS', 'j-e-prog', 'journal.exp_progress'], ['ISSUE', 'j-e-issue', 'journal.exp_issue'],
+        ['STATUS', 'j-e-st', 'journal.exp_status'], ['EXPEDITION', 'j-c-main', 'journal.e.title'],
+        ['✓ SHIPPED', 'j-plus', 'journal.e.done'], ['○ OPEN', 'j-todo', 'journal.e.left'],
       ], list)
       : domEl('div', 'j-empty', 'No open expeditions match this filter.'));
   }
@@ -1699,6 +1991,15 @@ export async function mountJournalView(rootEl, opts = {}) {
     expFilter = btn.dataset.expFilter;
     renderExpeditions();
   });
+
+  /** The entry behind a step of a metric, or the commit if no entry was written for it. */
+  function causeOf(point, before) {
+    const sha = String(point.physproof_sha || '').slice(0, 7);
+    const since = Date.parse(before?.date_utc || 0);
+    const near = milestones.filter((m) => Date.parse(m.date_utc) > since && Date.parse(m.date_utc) <= Date.parse(point.date_utc));
+    const entry = milestones.find((m) => m.id === point.id) || near.sort((a, b) => sizeOf(b) - sizeOf(a))[0];
+    return entry ? button('j-mod-chip', entry.title, () => openEntry(entry.id)) : commit('PhysProof', sha);
+  }
 
   /** Everything that takes a figure from the matrix, the history or the trust audit. */
   function renderFigures(activeRows = rows) {
@@ -1710,10 +2011,11 @@ export async function mountJournalView(rootEl, opts = {}) {
   }
 
   renderFigures();
+  mountTimeline();
   renderMigrations();
   renderLog();
   renderExpeditions();
-  renderHistoryCurves($('history-host'), historyDoc, { wasm: journalWasm });
+  renderHistoryCurves($('history-host'), historyDoc, { wasm: journalWasm, causeOf });
   renderAudit();
   renderAreaCoverage(rows);
 
@@ -1742,7 +2044,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     autoDispatches = deriveAutoDispatches(chronicleDoc, historyDoc);
     renderFigures();
     renderLog();
-    renderHistoryCurves($('history-host'), historyDoc, { wasm: journalWasm });
+    renderHistoryCurves($('history-host'), historyDoc, { wasm: journalWasm, causeOf });
   }
   window.addEventListener('ppl:view-change', (ev) => {
     if (ev.detail?.view === 'journal') reloadMissing();

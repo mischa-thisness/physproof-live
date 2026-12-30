@@ -2665,7 +2665,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   assert.ok(
     journalCssSrc.includes('.eb-cell-crown') &&
       journalCssSrc.includes('.eb-cell-g.is-to') &&
-      journalCssSrc.includes('.j-threads-grid') &&
+      journalCssSrc.includes('.j-mx{') &&
       fs.readFileSync(path.join(ROOT, 'public', 'graph.css'), 'utf8').includes('.graph-delta-bar {'),
     'journal.css must style E×B crown, migration marks and vertical threads, graph.css the #graph DELTA bar'
   );
