@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-30T03:26:12Z",
+  "generated_at_utc": "2026-12-30T07:47:17Z",
   "sources": {
-    "references_bib_sha256": "98a17b12239e653482f6ac7f8a111ef4a6b6b099b49176e13feee02b1af0d8ff",
-    "tag_registry_sha256": "6ec38a796ffc20c938c21dce72611dbb7d591bfd5c6dcef283ffe0e150dec6cc",
+    "references_bib_sha256": "2593aeca34e3b7a485a39142a2cf0ba8e8f4f3e415d4365746de3cfabb8d9014",
+    "tag_registry_sha256": "72026c9972be110bff1dec46484f54c69d34f528023515f0444e6e242a6bc3f5",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 513,
-    "total_canonical_entries": 733
+    "references_bib_count": 529,
+    "total_canonical_entries": 761
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -23,6 +23,7 @@
     "Aliberti2025WP25": "doi:10.1016/j.physrep.2025.08.002",
     "Almheiri2015QEC": "doi:10.1007/jhep04(2015)163",
     "Almheiri2019Islands": "doi:10.1007/jhep12(2019)063",
+    "AlonsoSerranoLiska2020": "doi:10.1103/physrevd.102.104056",
     "AlphaProof2026Nature": "doi:10.1038/s41586-025-09833-y",
     "Ambainis2008RAC": "arxiv:0810.2937",
     "AmbjornLoll1998": "doi:10.1016/s0550-3213(98)00692-0",
@@ -87,6 +88,7 @@
     "Boyd2018Modularity": "doi:10.1103/physrevx.8.031036",
     "BratteliRobinson1987": "doi:10.1007/978-3-662-02520-8",
     "BratteliRobinson1997": "doi:10.1007/978-3-662-03444-6",
+    "Braun2026Reconstruction": "doi:10.1088/1361-6382/ae456c",
     "BravyiKitaev2005": "doi:10.1103/physreva.71.022316",
     "BrunettiFredenhagenVerch2003": "doi:10.1007/s00220-003-0815-7",
     "BuchholzYngvason1994": "doi:10.1103/physrevlett.73.613",
@@ -99,10 +101,13 @@
     "CODATA2018": "doi:10.1103/revmodphys.93.025010",
     "CODATA2022": "doi:10.1103/revmodphys.97.025002",
     "CardonaMirandaPeraltaSalasPresas2021": "doi:10.1073/pnas.2026818118",
+    "CarlipCarlipSurya2023": "doi:10.1088/1361-6382/acc50c",
     "Carneiro2024": "arxiv:2403.14064",
     "CarpiKawahigashiLongoWeiner2018": "doi:10.1090/memo/1213",
     "Carroll2023": "doi:10.1007/s10701-023-00726-6",
     "CarrollDiachenkoDulani2026": "arxiv:2605.30405",
+    "Casini2002": "arxiv:hep-th/0211253",
+    "Casini2004": "doi:10.1088/0264-9381/21/9/011",
     "Casini2008": "doi:10.1088/0264-9381/25/20/205021",
     "Chaitin1974": "doi:10.1145/321832.321839",
     "Chalmers1995": "manual:Chalmers1995",
@@ -122,6 +127,7 @@
     "ChristandlMullerHermesWolf2019": "doi:10.1007/s00023-019-00774-7",
     "ChristensenEgan2002": "doi:10.1088/0264-9381/19/6/310",
     "ChristodoulouRuffini1971": "doi:10.1103/physrevd.4.3552",
+    "CiolliLongoRuzzi2020": "doi:10.1007/s00220-019-03593-3",
     "CiolliRuzziVasselli2024": "doi:10.1007/s00220-023-04919-y",
     "Cleve1999": "doi:10.1103/physrevlett.83.648",
     "CohnKumar2007": "doi:10.1090/s0894-0347-06-00546-7",
@@ -159,6 +165,7 @@
     "DiBiagio2026": "doi:10.1103/r8ry-sp35",
     "DiPernaLions1989": "doi:10.2307/1971423",
     "DoplicherHaagRoberts1971": "doi:10.1007/bf01877742",
+    "DorauMuch2026": "doi:10.1103/lmq8-nsty",
     "DouglasBochner2026": "manual:DouglasBochner2026",
     "Dourdent2026": "arxiv:2609.39735",
     "Duda2013": "doi:10.48550/arxiv.1311.2540",
@@ -179,6 +186,7 @@
     "ErdosTuran1948": "manual:ErdosTuran1948",
     "Erven2014": "doi:10.1038/nphoton.2014.50",
     "Fan2023ElectronGMinus2": "doi:10.1103/physrevlett.130.071801",
+    "FaulknerGuicaHartmanMyersVanRaamsdonk2014": "doi:10.1007/jhep03(2014)051",
     "FawziRenner2015": "doi:10.1007/s00220-015-2466-x",
     "FewsterVerch2015": "doi:10.1007/978-3-319-21353-8_4",
     "Feynman1987": "doi:10.1017/cbo9781107590076.002",
@@ -235,6 +243,7 @@
     "HintonVanCamp1993": "doi:10.1145/168304.168306",
     "HintonZemel1993": "manual:HintonZemel1993",
     "Hochman2014": "doi:10.4007/annals.2014.180.2.7",
+    "HollandsIshibashi2019": "doi:10.1088/1361-6382/ab3c1e",
     "Hong2016": "doi:10.1126/sciadv.1501492",
     "HongOuMandel1987": "doi:10.1103/physrevlett.59.2044",
     "Horava2009": "doi:10.1103/physrevlett.102.161301",
@@ -258,6 +267,7 @@
     "Ji2021MIPStarRE": "doi:10.1145/3485628",
     "JordanPauli1928": "doi:10.1007/bf02055793",
     "Joshi2023": "doi:10.1038/s41586-023-06768-0",
+    "JossetPerezSudarsky2017": "doi:10.1103/physrevlett.118.021102",
     "Jost1957": "manual:Jost1957",
     "Jun2014": "doi:10.1103/physrevlett.113.190601",
     "JungeRennerSutterWildeWinter2018": "doi:10.1007/s00023-018-0716-0",
@@ -312,6 +322,8 @@
     "Lloyd2000": "doi:10.1038/35023282",
     "Lloyd2002": "doi:10.1103/physrevlett.88.237901",
     "Logan1973": "doi:10.1007/bf01832628",
+    "Longo2019Coherent": "doi:10.1007/s11005-019-01196-6",
+    "LoomisCarlip2018": "doi:10.1088/1361-6382/aa980b",
     "LopezOrtizAngelopoulosHamel2014": "doi:10.1613/jair.4360",
     "Luscher1977": "doi:10.1007/bf01614090",
     "Lyapunov1992": "doi:10.1080/00207179208934253",
@@ -384,6 +396,7 @@
     "Pisanti2021PArthENoPE": "doi:10.1088/1475-7516/2021/04/020",
     "Pitrou2021PRIMAT": "doi:10.1093/mnras/stab135",
     "Planck2018VI": "doi:10.1051/0004-6361/201833910",
+    "PlenioEisertDreissigCramer2005": "doi:10.1103/physrevlett.94.060503",
     "Poland2019ConformalBootstrap": "doi:10.1103/revmodphys.91.015002",
     "Polchinski1988": "doi:10.1016/0550-3213(88)90179-4",
     "PolyanskiyPoorVerdu2010": "doi:10.1109/tit.2010.2043769",
@@ -394,6 +407,7 @@
     "PyateckiiShapiro1951": "manual:PyateckiiShapiro1951",
     "Racah1942": "doi:10.1103/physrev.62.438",
     "Rado1962": "doi:10.1002/j.1538-7305.1962.tb00480.x",
+    "Radon1986Translation": "doi:10.1109/tmi.1986.4307775",
     "RamdasEtAl2023": "doi:10.1214/23-sts894",
     "Raychaudhuri1955": "doi:10.1103/physrev.98.1123",
     "Raz1998": "doi:10.1137/s0097539795280895",
@@ -500,6 +514,7 @@
     "Witten1991TwoDimensional": "doi:10.1007/bf02100009",
     "Witten2018QFTEntanglement": "doi:10.1103/revmodphys.90.045003",
     "Witten2022CrossedProduct": "doi:10.1007/jhep10(2022)008",
+    "Wolf2006Fermions": "doi:10.1103/physrevlett.96.010404",
     "Wolpert2019StochThermo": "doi:10.1088/1751-8121/ab0850",
     "Wolpert2024PNAS": "doi:10.1073/pnas.2321112121",
     "WoottersZurek1982": "doi:10.1038/299802a0",
@@ -520,6 +535,7 @@
     "Zurek2009": "doi:10.1038/nphys1202",
     "ZwolakRiedelZurek2014": "doi:10.1103/physrevlett.112.140406",
     "bbchallenge2025": "arxiv:2509.12337",
+    "delaTorreMasanesShortMuller2012": "doi:10.1103/physrevlett.109.090403",
     "vanLuijk2026Purification": "doi:10.1103/d7nm-gx37",
     "vonNeumann1929": "doi:10.1140/epjh/e2010-00008-5",
     "vonNeumann1930": "doi:10.1007/bf01782338"
@@ -1224,6 +1240,37 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1312.7856": {
+      "canonical_key": "arxiv:1312.7856",
+      "kind": "arxiv",
+      "identifier": "1312.7856",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "FaulknerGuicaHartmanMyersVanRaamsdonk2014"
+      ],
+      "files": [],
+      "source_sha256": "93ad12955322e91cf556fa01030e0e0f11e5c23d825e5eaab0d0b9bfc9085f9a",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Gravitation from Entanglement in Holographic CFTs",
+        "authors": [
+          "Thomas Faulkner",
+          "Monica Guica",
+          "Thomas Hartman",
+          "Robert C. Myers",
+          "Mark Van Raamsdonk"
+        ],
+        "year": 2013,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1407.6928": {
       "canonical_key": "arxiv:1407.6928",
       "kind": "arxiv",
@@ -1724,6 +1771,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1709.00064": {
+      "canonical_key": "arxiv:1709.00064",
+      "kind": "arxiv",
+      "identifier": "1709.00064",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "LoomisCarlip2018"
+      ],
+      "files": [],
+      "source_sha256": "65bbfc37b9c7e554e10dc2d73d95239fe4889e692965cf312c4c49fec109a167",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Suppression of non-manifold-like sets in the causal set path integral",
+        "authors": [
+          "S. P. Loomis",
+          "S. Carlip"
+        ],
+        "year": 2017,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1710.01722": {
       "canonical_key": "arxiv:1710.01722",
       "kind": "arxiv",
@@ -1934,6 +2009,90 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1901.02366": {
+      "canonical_key": "arxiv:1901.02366",
+      "kind": "arxiv",
+      "identifier": "1901.02366",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Longo2019Coherent"
+      ],
+      "files": [],
+      "source_sha256": "96076f810c16dbc14fc277af3796380e74bb2a748bc0f88957a0aca8a49b7605",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Entropy of Coherent Excitations",
+        "authors": [
+          "Roberto Longo"
+        ],
+        "year": 2019,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1904.00007": {
+      "canonical_key": "arxiv:1904.00007",
+      "kind": "arxiv",
+      "identifier": "1904.00007",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "HollandsIshibashi2019"
+      ],
+      "files": [],
+      "source_sha256": "918f056a352fc1cc26d31ef14fef070b1fb7bb72fc4073893aadc467006dd5aa",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "News vs Information",
+        "authors": [
+          "S. Hollands",
+          "A. Ishibashi"
+        ],
+        "year": 2019,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1906.01707": {
+      "canonical_key": "arxiv:1906.01707",
+      "kind": "arxiv",
+      "identifier": "1906.01707",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CiolliLongoRuzzi2020"
+      ],
+      "files": [],
+      "source_sha256": "355e5119b697b8dcc0ab4b353701354a7dcd9feb8396edc2c4d2801ae20d6a18",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "The information in a wave",
+        "authors": [
+          "Fabio Ciolli",
+          "Roberto Longo",
+          "Giuseppe Ruzzi"
+        ],
+        "year": 2019,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1912.02067": {
       "canonical_key": "arxiv:1912.02067",
       "kind": "arxiv",
@@ -2009,6 +2168,34 @@
         "authors": [
           "Andreas Athenodorou",
           "Michael Teper"
+        ],
+        "year": 2020,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2008.04805": {
+      "canonical_key": "arxiv:2008.04805",
+      "kind": "arxiv",
+      "identifier": "2008.04805",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "AlonsoSerranoLiska2020"
+      ],
+      "files": [],
+      "source_sha256": "44acc8a6c0ccb9d8fc063e6fef9a1313b3adf877e92bc1dc228a24b1c4137185",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "New perspective on thermodynamics of spacetime: The emergence of unimodular gravity and the equivalence of entropies",
+        "authors": [
+          "Ana Alonso-Serrano",
+          "Marek Liška"
         ],
         "year": 2020,
         "container": "arXiv"
@@ -2306,6 +2493,35 @@
         "title": "Bounds on Irrationality Measures and the Flint-Hills Series",
         "authors": [
           "Alex Meiburg"
+        ],
+        "year": 2022,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2209.00327": {
+      "canonical_key": "arxiv:2209.00327",
+      "kind": "arxiv",
+      "identifier": "2209.00327",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CarlipCarlipSurya2023"
+      ],
+      "files": [],
+      "source_sha256": "5565286f6251bf9134fc10d1791909c13f51f236b6eb2cf54cc084278eca47ca",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Path integral suppression of badly behaved causal sets",
+        "authors": [
+          "P. Carlip",
+          "S. Carlip",
+          "S. Surya"
         ],
         "year": 2022,
         "container": "arXiv"
@@ -2885,6 +3101,33 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:2507.01907": {
+      "canonical_key": "arxiv:2507.01907",
+      "kind": "arxiv",
+      "identifier": "2507.01907",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Braun2026Reconstruction"
+      ],
+      "files": [],
+      "source_sha256": "7d18ce73a08e2108b8efaf304710af86b8d7452335a8bb20a6216593c2f5a90e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Spacetime reconstruction by order and number",
+        "authors": [
+          "Mathias Braun"
+        ],
+        "year": 2025,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:2508.15907": {
       "canonical_key": "arxiv:2508.15907",
       "kind": "arxiv",
@@ -3094,6 +3337,34 @@
         "authors": [
           "Chiara Marletto",
           "Vlatko Vedral"
+        ],
+        "year": 2025,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2510.24491": {
+      "canonical_key": "arxiv:2510.24491",
+      "kind": "arxiv",
+      "identifier": "2510.24491",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DorauMuch2026"
+      ],
+      "files": [],
+      "source_sha256": "5ae68a7c76dc4bb456eaf23e55eec7160878f7d077a2d859a331bac99f04a642",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "From Quantum Relative Entropy to the Semiclassical Einstein Equations",
+        "authors": [
+          "Philipp Dorau",
+          "Albert Much"
         ],
         "year": 2025,
         "container": "arXiv"
@@ -3980,6 +4251,61 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:hep-th/0211253": {
+      "canonical_key": "arxiv:hep-th/0211253",
+      "kind": "arxiv",
+      "identifier": "hep-th/0211253",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Casini2002"
+      ],
+      "files": [],
+      "source_sha256": "22a6549b73156ec342bc5d82a24eccc61c50b895ffc8e1d955606225340f87d6",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Finite dimensions and the covariant entropy bound",
+        "authors": [
+          "H. Casini"
+        ],
+        "year": 2002,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:hep-th/0312238": {
+      "canonical_key": "arxiv:hep-th/0312238",
+      "kind": "arxiv",
+      "identifier": "hep-th/0312238",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Casini2004"
+      ],
+      "files": [],
+      "source_sha256": "0a8bce6d448eba91a1aa615a1043fa8940418bfcca397d4ca400a4c365800b32",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Geometric entropy, area, and strong subadditivity",
+        "authors": [
+          "H. Casini"
+        ],
+        "year": 2003,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:hep-th/9905177": {
       "canonical_key": "arxiv:hep-th/9905177",
       "kind": "arxiv",
@@ -4113,6 +4439,63 @@
           "Lucien Hardy"
         ],
         "year": 2001,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:quant-ph/0405142": {
+      "canonical_key": "arxiv:quant-ph/0405142",
+      "kind": "arxiv",
+      "identifier": "quant-ph/0405142",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "PlenioEisertDreissigCramer2005"
+      ],
+      "files": [],
+      "source_sha256": "b8556849179aa7e797cb3c24fc19794ebabecdee846f8f7cf61658d767bd558f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Entropy, entanglement, and area: analytical results for harmonic lattice systems",
+        "authors": [
+          "M. B. Plenio",
+          "J. Eisert",
+          "J. Dreissig",
+          "M. Cramer"
+        ],
+        "year": 2004,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:quant-ph/0503219": {
+      "canonical_key": "arxiv:quant-ph/0503219",
+      "kind": "arxiv",
+      "identifier": "quant-ph/0503219",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Wolf2006Fermions"
+      ],
+      "files": [],
+      "source_sha256": "3cccd80ddca765b12509d177c5517fac961af42a06f4d48afe0301082d482fe2",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Violation of the entropic area law for Fermions",
+        "authors": [
+          "Michael M. Wolf"
+        ],
+        "year": 2005,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -6287,6 +6670,38 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1007/jhep03(2014)051": {
+      "canonical_key": "doi:10.1007/jhep03(2014)051",
+      "kind": "doi",
+      "identifier": "10.1007/jhep03(2014)051",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "FaulknerGuicaHartmanMyersVanRaamsdonk2014"
+      ],
+      "files": [],
+      "source_sha256": "ec6ca4003973958be584bf60370849f1e655b44e26c6001827e1cbd0a6bca1b0",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Gravitation from entanglement in holographic CFTs",
+        "authors": [
+          "Faulkner, Thomas",
+          "Guica, Monica",
+          "Hartman, Thomas",
+          "Myers, Robert C.",
+          "Van Raamsdonk, Mark"
+        ],
+        "year": 2014,
+        "container": "Journal of High Energy Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1007/jhep04(2015)163": {
       "canonical_key": "doi:10.1007/jhep04(2015)163",
       "kind": "doi",
@@ -6901,6 +7316,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1007/s00220-019-03593-3": {
+      "canonical_key": "doi:10.1007/s00220-019-03593-3",
+      "kind": "doi",
+      "identifier": "10.1007/s00220-019-03593-3",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CiolliLongoRuzzi2020"
+      ],
+      "files": [],
+      "source_sha256": "28d40844656b8f60cd929271bd4ed9a7efe99c10d433c93f901270fd6205af96",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "The Information in a Wave",
+        "authors": [
+          "Ciolli, Fabio",
+          "Longo, Roberto",
+          "Ruzzi, Giuseppe"
+        ],
+        "year": 2020,
+        "container": "Communications in Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1007/s00220-022-04381-2": {
       "canonical_key": "doi:10.1007/s00220-022-04381-2",
       "kind": "doi",
@@ -7105,6 +7550,34 @@
         ],
         "year": 2005,
         "container": "General Relativity and Gravitation"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/s11005-019-01196-6": {
+      "canonical_key": "doi:10.1007/s11005-019-01196-6",
+      "kind": "doi",
+      "identifier": "10.1007/s11005-019-01196-6",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Longo2019Coherent"
+      ],
+      "files": [],
+      "source_sha256": "ebf6fd7d9498f92b5722703714ce5bacdfd68d82196221827644e3adfd1cdb7a",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Entropy of coherent excitations",
+        "authors": [
+          "Longo, Roberto"
+        ],
+        "year": 2019,
+        "container": "Letters in Mathematical Physics"
       },
       "semantic_match": true,
       "notes": ""
@@ -10895,6 +11368,34 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1088/0264-9381/21/9/011": {
+      "canonical_key": "doi:10.1088/0264-9381/21/9/011",
+      "kind": "doi",
+      "identifier": "10.1088/0264-9381/21/9/011",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Casini2004"
+      ],
+      "files": [],
+      "source_sha256": "7087a7f6c817f51463791bf0b889956070ec48d6a3a2681369c18af0473003bb",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Geometric entropy, area and strong subadditivity",
+        "authors": [
+          "Casini, H"
+        ],
+        "year": 2004,
+        "container": "Classical and Quantum Gravity"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1088/0264-9381/25/20/205021": {
       "canonical_key": "doi:10.1088/0264-9381/25/20/205021",
       "kind": "doi",
@@ -11104,6 +11605,64 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1088/1361-6382/aa980b": {
+      "canonical_key": "doi:10.1088/1361-6382/aa980b",
+      "kind": "doi",
+      "identifier": "10.1088/1361-6382/aa980b",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "LoomisCarlip2018"
+      ],
+      "files": [],
+      "source_sha256": "e446cc694e28ac9e431eb52ec74159ba925498a8e19484ff63fab16b5de38abe",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Suppression of non-manifold-like sets in the causal set path integral",
+        "authors": [
+          "Loomis, S P",
+          "Carlip, S"
+        ],
+        "year": 2018,
+        "container": "Classical and Quantum Gravity"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1088/1361-6382/ab3c1e": {
+      "canonical_key": "doi:10.1088/1361-6382/ab3c1e",
+      "kind": "doi",
+      "identifier": "10.1088/1361-6382/ab3c1e",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "HollandsIshibashi2019"
+      ],
+      "files": [],
+      "source_sha256": "3e587b8ff43217481ba9e849972789018f75728c082ee29a9d3e61868337d6a0",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "News versus information",
+        "authors": [
+          "Hollands, Stefan",
+          "Ishibashi, Akihiro"
+        ],
+        "year": 2019,
+        "container": "Classical and Quantum Gravity"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1088/1361-6382/ab4973": {
       "canonical_key": "doi:10.1088/1361-6382/ab4973",
       "kind": "doi",
@@ -11131,6 +11690,64 @@
           "Zych, Magdalena"
         ],
         "year": 2019,
+        "container": "Classical and Quantum Gravity"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1088/1361-6382/acc50c": {
+      "canonical_key": "doi:10.1088/1361-6382/acc50c",
+      "kind": "doi",
+      "identifier": "10.1088/1361-6382/acc50c",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CarlipCarlipSurya2023"
+      ],
+      "files": [],
+      "source_sha256": "5786c1381f1ea5dbbe81615f63177d00b2cf551abef6da73645bb7d5600c9ccb",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Path integral suppression of badly behaved causal sets",
+        "authors": [
+          "Carlip, P",
+          "Carlip, S",
+          "Surya, S"
+        ],
+        "year": 2023,
+        "container": "Classical and Quantum Gravity"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1088/1361-6382/ae456c": {
+      "canonical_key": "doi:10.1088/1361-6382/ae456c",
+      "kind": "doi",
+      "identifier": "10.1088/1361-6382/ae456c",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Braun2026Reconstruction"
+      ],
+      "files": [],
+      "source_sha256": "7f6c36eb90aab170c3c58f631407d852c85639784e73c4454414be55bbf6e964",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Spacetime reconstruction by order and number",
+        "authors": [
+          "Braun, Mathias"
+        ],
+        "year": 2026,
         "container": "Classical and Quantum Gravity"
       },
       "semantic_match": true,
@@ -12307,6 +12924,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/lmq8-nsty": {
+      "canonical_key": "doi:10.1103/lmq8-nsty",
+      "kind": "doi",
+      "identifier": "10.1103/lmq8-nsty",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DorauMuch2026"
+      ],
+      "files": [],
+      "source_sha256": "48bb3d188dabccc5ef6187b59fc303021ba03c0abc95107c0a7019df477c9b61",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "From Quantum Relative Entropy to the Semiclassical Einstein Equations",
+        "authors": [
+          "Dorau, Philipp",
+          "Much, Albert"
+        ],
+        "year": 2026,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physicsphysiquefizika.1.195": {
       "canonical_key": "doi:10.1103/physicsphysiquefizika.1.195",
       "kind": "doi",
@@ -13101,6 +13747,35 @@
           "Wilson, Kenneth G."
         ],
         "year": 1974,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevd.102.104056": {
+      "canonical_key": "doi:10.1103/physrevd.102.104056",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.102.104056",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "AlonsoSerranoLiska2020"
+      ],
+      "files": [],
+      "source_sha256": "73c81e70f3e2bcc4a418ba35e90c2e6487da66615b496ebcc4fa9327d74b5ab1",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "New perspective on thermodynamics of spacetime: The emergence of unimodular gravity and the equivalence of entropies",
+        "authors": [
+          "Alonso-Serrano, A.",
+          "Liška, M."
+        ],
+        "year": 2020,
         "container": "Physical Review D"
       },
       "semantic_match": true,
@@ -14212,6 +14887,37 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevlett.109.090403": {
+      "canonical_key": "doi:10.1103/physrevlett.109.090403",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.109.090403",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "delaTorreMasanesShortMuller2012"
+      ],
+      "files": [],
+      "source_sha256": "56de5d1724de164324660a9d2c383adf4bd446a638a25811fd4bb0204a358435",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Deriving Quantum Theory from Its Local Structure and Reversibility",
+        "authors": [
+          "de la Torre, Gonzalo",
+          "Masanes, Lluís",
+          "Short, Anthony J.",
+          "Müller, Markus P."
+        ],
+        "year": 2012,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.109.150404": {
       "canonical_key": "doi:10.1103/physrevlett.109.150404",
       "kind": "doi",
@@ -14662,6 +15368,36 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1103/physrevlett.118.021102": {
+      "canonical_key": "doi:10.1103/physrevlett.118.021102",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.118.021102",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "JossetPerezSudarsky2017"
+      ],
+      "files": [],
+      "source_sha256": "018b4a3f18416b595a88abe1783bba9a9c087d2900f9e7f2725ab2e2331ab597",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Dark Energy from Violation of Energy Conservation",
+        "authors": [
+          "Josset, Thibaut",
+          "Perez, Alejandro",
+          "Sudarsky, Daniel"
+        ],
+        "year": 2017,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1103/physrevlett.118.050501": {
       "canonical_key": "doi:10.1103/physrevlett.118.050501",
@@ -16551,6 +17287,37 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevlett.94.060503": {
+      "canonical_key": "doi:10.1103/physrevlett.94.060503",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.94.060503",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "PlenioEisertDreissigCramer2005"
+      ],
+      "files": [],
+      "source_sha256": "d7f2338a34119233aa517f13fffd3b00daf2deefc589925036a6516657c23f5b",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Entropy, Entanglement, and Area: Analytical Results for Harmonic Lattice Systems",
+        "authors": [
+          "Plenio, M. B.",
+          "Eisert, J.",
+          "Dreißig, J.",
+          "Cramer, M."
+        ],
+        "year": 2005,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.94.081801": {
       "canonical_key": "doi:10.1103/physrevlett.94.081801",
       "kind": "doi",
@@ -16610,6 +17377,34 @@
           "Oppenheim, Jonathan"
         ],
         "year": 2005,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevlett.96.010404": {
+      "canonical_key": "doi:10.1103/physrevlett.96.010404",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.96.010404",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Wolf2006Fermions"
+      ],
+      "files": [],
+      "source_sha256": "1c14f99644a9351d6fe04fbcba5a47fac8099b2035255a55dd2617134fdb869a",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "Violation of the Entropic Area Law for Fermions",
+        "authors": [
+          "Wolf, Michael M."
+        ],
+        "year": 2006,
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
@@ -17425,6 +18220,34 @@
         ],
         "year": 2023,
         "container": "IEEE Transactions on Information Theory"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1109/tmi.1986.4307775": {
+      "canonical_key": "doi:10.1109/tmi.1986.4307775",
+      "kind": "doi",
+      "identifier": "10.1109/tmi.1986.4307775",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Radon1986Translation"
+      ],
+      "files": [],
+      "source_sha256": "b492fcd0249e027092c48dcbb314e666cef3b69936dad4dbbce54b9145f0fca1",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T07:35:49Z",
+      "resolved": {
+        "title": "On the determination of functions from their integral values along certain manifolds",
+        "authors": [
+          "Radon, Johann"
+        ],
+        "year": 1986,
+        "container": "IEEE Transactions on Medical Imaging"
       },
       "semantic_match": true,
       "notes": ""
@@ -21251,6 +22074,7 @@
       "kind": "manual",
       "identifier": "Hilbert1917",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [

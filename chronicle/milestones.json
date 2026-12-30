@@ -25,6 +25,268 @@
   },
   "milestones": [
     {
+      "id": "weak-gravity-from-flat-planes",
+      "short_label": "Weak gravity",
+      "date_utc": "2026-12-30T07:49:16Z",
+      "title": "Weak gravity from sums over flat planes, and what the heat rule leaves open: 18 results",
+      "summary": "In 1995 Ted Jacobson derived Einstein’s equation from a rule about heat and area. This release adds 18 theorems around that idea; Gemini wrote them. Three of them are steps for weak gravity in flat space. The bending of light, added up over a flat plane, is the slowing down of the plane’s area. For a simple wave, the second change of its energy along a light ray depends on the edge alone. And if bending and matter balance on every such plane, Einstein’s equation holds at every point, in its form for weak gravity. That the two sides balance is put in: it does not yet follow from information. Another result reads the bill of Jacobson’s rule. By itself it gives Einstein’s equation without its trace. Conserved energy, the cosmological constant and the strength of gravity stay free, and examples show it. For classical matter, conserved energy follows from laws that do not depend on coordinates. One step of the map moves up: the start, from rules about information to quantum theory, is now proved for the smallest system and for two of them together, if the states of each form a ball; for two, a mirror image also fits. An open joint is closed: two ways to define the flow of time in a quantum field are the same. About space made of points: in flat spacetime the chances of all patterns of cause and effect fix the geometry up to its size, and quantum phases largely cancel the most common wrong shapes. That real spacetimes win is not shown. The count of steps proved in full stays at 5 of 14, and the step that joins heat to gravity is still an assumption.",
+      "commits": {
+        "physproof": "23355bd619094b2cead8ae93a892cf3015c79060",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "d23cfe619f5e41f23c43707393eb83bcef21e0fe"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.132",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 86,027 declarations plus 73,514 generated ones. Gemini sessions wrote the 20 files. A Claude session that had not written them read the statements, built them, checked them again with a second pass of the kernel and compared every public sentence with its theorem. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The 18 headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2249,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 20,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.SpacetimePointDictionary",
+          "PhysProof.Physics.QFT.FreeField.ClassicalWaveModularEnergy",
+          "PhysProof.Physics.QFT.FreeField.NullRayEntropyDerivative",
+          "PhysProof.Physics.QFT.FreeField.RelativeEntropyContinuity",
+          "PhysProof.Physics.QFT.FreeField.RelativeEntropyMonotonicity",
+          "PhysProof.Physics.Gravity.LinearizedAreaIdentity",
+          "PhysProof.Physics.Gravity.PlaneRadonInjectivity",
+          "PhysProof.Physics.Gravity.PlanesToLinearizedEinstein",
+          "PhysProof.Physics.Gravity.LinearizedEinsteinExistence",
+          "PhysProof.Foundations.Pregeometry.RandomOrderGeometryRecovery",
+          "PhysProof.Foundations.Pregeometry.TwoLayerOscillatingSum",
+          "PhysProof.Foundations.Pregeometry.ThreeLayerOscillatingSum4D",
+          "PhysProof.Physics.Gravity.CurvedDivergenceTheorem",
+          "PhysProof.Foundations.Pregeometry.EinsteinHilbertVariation",
+          "PhysProof.Foundations.ItFromBit.TwoInteractingBallsAreQubits",
+          "PhysProof.Foundations.ItFromBit.QubitOrderCausalCone",
+          "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness",
+          "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw",
+          "PhysProof.Physics.Gravity.ClausiusTraceFreeEquivalence",
+          "PhysProof.Physics.Gravity.DiffeoInvariantMatterConservation"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0462",
+        "PP-0463",
+        "PP-0464",
+        "PP-0465",
+        "PP-0466",
+        "PP-0467",
+        "PP-0468",
+        "PP-0469",
+        "PP-0470",
+        "PP-0471",
+        "PP-0472",
+        "PP-0473",
+        "PP-0474",
+        "PP-0475",
+        "PP-0476",
+        "PP-0477",
+        "PP-0478",
+        "PP-0479"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "ROUND5-01",
+          "title": "A sum was said never to vanish",
+          "module": "PhysProof.Foundations.Pregeometry.TwoLayerOscillatingSum",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Writing that the sum over two-layer orders still grows and does not vanish. The theorem gives an upper bound, and at a phase of 180 degrees the size is exactly 1.",
+          "kernel_fix": "The texts now say that the sum need not vanish. norm_twoLayerWeightSum_pi gives the case of 180 degrees."
+        },
+        {
+          "id": "ROUND5-02",
+          "title": "Five notations are not five spacetimes",
+          "module": "PhysProof.Physics.Gravity.SpacetimePointDictionary",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Closing the joint “Five spacetimes” on the map because a file joins five notations. All five are for flat spacetime.",
+          "kernel_fix": "The joint stays open, and its text says which spacetimes are still separate."
+        },
+        {
+          "id": "ROUND5-03",
+          "title": "Energy is not yet entropy",
+          "module": "PhysProof.Physics.QFT.FreeField.NullRayEntropyDerivative",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Speaking of the entropy of a wave, as the file name does. The theorem is about the energy of classical waves.",
+          "kernel_fix": "Page, ledger and map say energy. That it equals a relative entropy is proved for waves inside the half-space only (wedge_coherent_arakiRelativeEntropy)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Weak gravity from sums over flat planes: 18 new results",
+        "text": "If bending and matter balance on every flat plane, Einstein’s equation for weak gravity holds at every point. Why they should balance is still open. Also: what Jacobson’s heat rule leaves free. Fully proved steps on the map: still 5 of 14."
+      }
+    },
+    {
+      "id": "why-entropy-follows-area",
+      "short_label": "Why area",
+      "date_utc": "2026-12-30T07:44:16Z",
+      "title": "Why entropy could follow area: three assumptions on top of the rules of quantum entropy",
+      "summary": "A black hole's entropy grows with its area, not with its volume. Physics can calculate this, but on our map from information to gravity it is an assumption. These 18 files ask what simpler assumptions would give it, in flat space and without gravity. The main result needs the general rules of quantum entropy and three more assumptions. A tiny cell holds a limited amount of entropy, for every moving observer. All directions are alike. What two facing boxes know about each other, per area, fades with the distance between them. Then the entropy of a large box, divided by its surface, tends to one number that is the same for every shape of box. The number may be zero, and nothing here gives its value. That moving observers limit entropy by the walls is an argument of Horacio Casini from 2002. One example meets all the assumptions with a number above zero, but it is no model of nature. A second result: if two kinds of matter swap energy in a certain way, and heat buys area on every small horizon as Ted Jacobson assumed in 1995, both kinds must buy it at the same price. A third result closes a road: if Casini's exact rules of 2004 held at every size, with one limit per area for all stacks of thin plates, and if far plates shared ever less, then wide plates would have no entropy per area at all. A smallest length, or some other break with those rules, is needed. S = A/4G stays an assumption on the map: horizons, their temperature and the number 1/4G are not covered.",
+      "commits": {
+        "physproof": "23355bd619094b2cead8ae93a892cf3015c79060",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "d23cfe619f5e41f23c43707393eb83bcef21e0fe"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.132",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 86,027 declarations plus 73,514 generated ones. One Claude session wrote the 18 files. Another Claude session read the statements, built them again and compared every public sentence with its theorem. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The three headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2229,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 18,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.BentSlices",
+          "PhysProof.Physics.Gravity.BoxEntropy",
+          "PhysProof.Physics.Gravity.BoxEntropyExamples",
+          "PhysProof.Physics.Gravity.BoxEntropyNoEdges",
+          "PhysProof.Physics.Gravity.CellEntropyBound",
+          "PhysProof.Physics.Gravity.CellEntropyExamples",
+          "PhysProof.Physics.Gravity.CellEntropyLimitedFrames",
+          "PhysProof.Physics.Gravity.ExactEntropyNoArea",
+          "PhysProof.Physics.Gravity.ExactEntropyNoAreaExamples",
+          "PhysProof.Physics.Gravity.ExactEntropyOneDimension",
+          "PhysProof.Physics.Gravity.LargeBoxEntropy",
+          "PhysProof.Physics.Gravity.OneSurfaceFactor",
+          "PhysProof.Physics.Gravity.PlateEntropy",
+          "PhysProof.Physics.Gravity.PlateEntropyExample",
+          "PhysProof.Physics.Gravity.SameFactorEverywhere",
+          "PhysProof.Physics.Gravity.SameFactorExamples",
+          "PhysProof.Physics.Gravity.SameFactorForMatter",
+          "PhysProof.Physics.Gravity.SurfaceFactorExample"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0495",
+        "PP-0496",
+        "PP-0497"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "WHYAREA-01",
+          "title": "Was the rule about moving observers needed at all?",
+          "module": "PhysProof.Physics.Gravity.ExactEntropyNoAreaExamples",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Showing by example that two of the three assumptions of the no-area result are needed, and saying nothing about the third. A reader asked for it.",
+          "kernel_fix": "moving_observers_are_needed: volume obeys the rules for observers at rest, has a common limit and shares nothing between separate plates, yet its entropy per area is the thickness. It fails only for moving observers."
+        },
+        {
+          "id": "WHYAREA-02",
+          "title": "The examples about boxes did not test the assumption about cells",
+          "module": "PhysProof.Physics.Gravity.BoxEntropyExamples",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Saying that three examples show each assumption of the main result to be needed. They are about boxes at rest and use only the wall limit that follows from the assumption about cells.",
+          "kernel_fix": "The texts now say which limit the examples break. What cells must obey for moving observers has its own example in CellEntropyLimitedFrames, with the stretch factor that is needed."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Why does entropy follow area? For boxes, three assumptions on top of quantum rules are enough.",
+        "text": "Tiny cells hold limited entropy for every observer, directions are alike, and shared information fades with distance. If so, a large box's entropy follows its surface, with one factor for all boxes. Black holes aren't covered."
+      }
+    },
+    {
       "id": "twenty-eight-steps-to-gravity",
       "short_label": "28 steps to gravity",
       "date_utc": "2026-12-30T03:51:52Z",

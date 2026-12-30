@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.132] - 2026-12-29
+### Added
+- **38 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules of `PP-0462` to `PP-0479` (20 modules, two of them tools without a headline) and `PP-0495` to `PP-0497` (18 modules), each with what is assumed and what is not covered.
+- **Two Journal Entries (`chronicle/milestones.json`):** weak gravity from sums over flat planes, and why entropy could follow area, with five mistakes found before landing.
+
+### Changed
+- **Map from Information to Gravity (`public/data/lab-chain.json`):** link `L01` is a special case now: one yes-or-no system and pairs of them, if their states form a ball with three directions; pairs up to a mirror image. The joint “Two flows that never meet” is closed. The links around them name the new theorems and their limits. `L10` stays assumed: growth of entropy with area has conditions of its own now, for large boxes in flat space, and the rate may be zero. No other status changed, and 5 of the 14 main links are proved in full, as before.
+- **Tests of the map (`tests/lab_chain.test.mjs`, `tests/lab_cards.test.mjs`):** no link rests on papers alone any more, so the tests expect no filter button and no count for that status. The statuses themselves are still compared one by one.
+
 ## [0.19.131] - 2026-12-29
 ### Added
 - **28 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules of `PP-0434` to `PP-0461`, each with what is assumed and what is not covered.
