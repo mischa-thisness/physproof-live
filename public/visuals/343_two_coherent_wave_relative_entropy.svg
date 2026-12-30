@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="m343c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="m343g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="m343a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.9" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Two-coherent-wave wedge entropy sees only f₂ − f₁ and breaks naive h₂ − h₁ balance</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Cut-wedge Weyl shift &amp; sharp vacuum-anchoring obstruction</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">PP-0504 · 4D massive free scalar · Weyl shift removes f₁; quadratic T(φ) breaks h₂ − h₁</text>
+<rect x="36.0" y="114.0" width="452.0" height="174.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<polygon points="148.0,200.0 230.0,130.0 230.0,270.0" fill="#38BDF8" fill-opacity="0.10"/>
+<polygon points="148.0,200.0 66.0,130.0 66.0,270.0" fill="#1F2735" fill-opacity="0.35"/>
+<line x1="66.0" y1="270.0" x2="230.0" y2="130.0" stroke="#4B5870" stroke-width="1.3"/>
+<line x1="66.0" y1="130.0" x2="230.0" y2="270.0" stroke="#4B5870" stroke-width="1.3"/>
+<line x1="154.0" y1="195.0" x2="200.0" y2="156.0" stroke="#FBBF24" stroke-width="2.0" marker-end="url(#m343a)"/>
+<text x="190.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">null shift s</text>
+<polyline points="94.0,200.5 95.8,200.6 97.6,200.7 99.4,200.8 101.2,200.9 103.0,201.0 104.8,201.1 106.6,201.1 108.4,201.0 110.2,200.9 112.0,200.7 113.8,200.4 115.6,199.9 117.4,199.3 119.2,198.6 121.0,197.6 122.8,196.5 124.6,195.2 126.4,193.7 128.2,192.1 130.0,190.5 131.8,188.7 133.6,186.9 135.4,185.1 137.2,183.5 139.0,181.9 140.8,180.6 142.6,179.5 144.4,178.7 146.2,178.2 148.0,178.0 149.8,178.2 151.6,178.7 153.4,179.5 155.2,180.6 157.0,181.9 158.8,183.5 160.6,185.1 162.4,186.9 164.2,188.7 166.0,190.5 167.8,192.1 169.6,193.7 171.4,195.2 173.2,196.5 175.0,197.6 176.8,198.6 178.6,199.3 180.4,199.9 182.2,200.4 184.0,200.7 185.8,200.9 187.6,201.0 189.4,201.1 191.2,201.1 193.0,201.0 194.8,200.9 196.6,200.8 198.4,200.7 200.2,200.6 202.0,200.5" fill="none" stroke="#38BDF8" stroke-width="2.0"/>
+<polyline points="94.0,200.7 95.8,200.8 97.6,200.8 99.4,200.9 101.2,200.9 103.0,200.8 104.8,200.6 106.6,200.3 108.4,199.9 110.2,199.3 112.0,198.5 113.8,197.4 115.6,196.1 117.4,194.6 119.2,192.7 121.0,190.5 122.8,188.1 124.6,185.5 126.4,182.7 128.2,179.7 130.0,176.7 131.8,173.7 133.6,170.8 135.4,168.2 137.2,165.9 139.0,163.9 140.8,162.5 142.6,161.6 144.4,161.2 146.2,161.5 148.0,162.4 149.8,163.9 151.6,165.9 153.4,168.4 155.2,171.2 157.0,174.4 158.8,177.7 160.6,181.1 162.4,184.4 164.2,187.7 166.0,190.7 167.8,193.5 169.6,196.0 171.4,198.1 173.2,199.9 175.0,201.3 176.8,202.4 178.6,203.1 180.4,203.6 182.2,203.9 184.0,204.0 185.8,203.9 187.6,203.7 189.4,203.4 191.2,203.0 193.0,202.7 194.8,202.3 196.6,201.9 198.4,201.6 200.2,201.3 202.0,201.1" fill="none" stroke="#A78BFA" stroke-width="2.0"/>
+<circle cx="148.0" cy="200.0" r="3.6" fill="#EEF2F8" stroke="#000000" stroke-width="1.0"/>
+<text x="204.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="650" fill="#38BDF8" text-anchor="middle">W<tspan dy="2.5" font-size="7.2">R</tspan></text>
+<text x="92.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#8B97AC" text-anchor="middle">W<tspan dy="2.5" font-size="7.2">L</tspan></text>
+<text x="92.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="600" fill="#A78BFA" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">f₂ (violet)</text>
+<text x="92.0" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">f₁ (cyan)</text>
+<text x="148.0" y="276.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">Edge-crossing f₁, f₂ (support hits edge O)</text>
+<line x1="246.0" y1="126.0" x2="246.0" y2="276.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="260.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#34D399">Weyl shift W(−f₁) normalizes M(W):</text>
+<text x="260.0" y="158.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#EEF2F8">ψ₁ = W(f₁)Ω,   ψ₂ = W(f₂)Ω</text>
+<line x1="356.0" y1="166.0" x2="356.0" y2="186.0" stroke="#34D399" stroke-width="1.6" marker-end="url(#m343g)"/>
+<text x="364.0" y="180.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="600" fill="#34D399">W(−f₁)</text>
+<text x="260.0" y="204.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="600" fill="#38BDF8">S<tspan dy="2.5" font-size="6.6">W</tspan><tspan dy="-2.5">(ψ₁ ‖ ψ₂) = S</tspan><tspan dy="2.5" font-size="6.6">W</tspan><tspan dy="-2.5">(Ω ‖ W(f₂−f₁)Ω)</tspan></text>
+<text x="322.0" y="222.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#C5CEDB">= E<tspan dy="2.5" font-size="6.5">mod</tspan><tspan dy="-2.5">(W, f₂−f₁) &lt; ∞</tspan></text>
+<text x="260.0" y="243.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC">Longo (2019); Ciolli–Longo–Ruzzi (2020)</text>
+<text x="260.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.3" font-weight="400" fill="#FBBF24">If supp(f₂−f₁) ⊂ W<tspan dy="2.5" font-size="6.4">L</tspan><tspan dy="-2.5">: S</tspan><tspan dy="2.5" font-size="6.4">R</tspan><tspan dy="-2.5" dx="4.0">= 0, S</tspan><tspan dy="2.5" font-size="6.4">L</tspan><tspan dy="-2.5" dx="4.0">&gt; 0</tspan></text>
+<text x="36.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#EEF2F8">Naive balance gap against h₂ − h₁ for f₂ = c f₁  (units of S''(Ω ‖ ψ₁) &gt; 0)</text>
+<polygon points="149.0,435.0 149.0,366.9 279.0,435.0" fill="#FBBF24" fill-opacity="0.14"/>
+<polygon points="279.0,435.0 409.0,503.1 409.0,435.0" fill="#F87171" fill-opacity="0.15"/>
+<line x1="84.0" y1="537.2" x2="474.0" y2="537.2" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="537.2" x2="84.0" y2="537.2" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="540.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">−3</text>
+<line x1="84.0" y1="503.1" x2="474.0" y2="503.1" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="503.1" x2="84.0" y2="503.1" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="506.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">−2</text>
+<line x1="84.0" y1="469.1" x2="474.0" y2="469.1" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="469.1" x2="84.0" y2="469.1" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="472.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">−1</text>
+<line x1="84.0" y1="435.0" x2="474.0" y2="435.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="80.0" y1="435.0" x2="84.0" y2="435.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="438.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="84.0" y1="400.9" x2="474.0" y2="400.9" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="400.9" x2="84.0" y2="400.9" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="404.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">+1</text>
+<line x1="84.0" y1="366.9" x2="474.0" y2="366.9" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="366.9" x2="84.0" y2="366.9" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="370.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">+2</text>
+<line x1="84.0" y1="332.8" x2="474.0" y2="332.8" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="332.8" x2="84.0" y2="332.8" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">+3</text>
+<line x1="84.0" y1="326.0" x2="84.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="84.0" y1="544.0" x2="84.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="84.0" y="559.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#8B97AC" text-anchor="middle">−0.5</text>
+<line x1="149.0" y1="326.0" x2="149.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="149.0" y1="544.0" x2="149.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="149.0" y="559.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="650" fill="#FBBF24" text-anchor="middle">0</text>
+<line x1="214.0" y1="326.0" x2="214.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="214.0" y1="544.0" x2="214.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="214.0" y="559.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="279.0" y1="326.0" x2="279.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="279.0" y1="544.0" x2="279.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="279.0" y="559.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="650" fill="#34D399" text-anchor="middle">1</text>
+<line x1="344.0" y1="326.0" x2="344.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="344.0" y1="544.0" x2="344.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="344.0" y="559.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#8B97AC" text-anchor="middle">1.5</text>
+<line x1="409.0" y1="326.0" x2="409.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="409.0" y1="544.0" x2="409.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="409.0" y="559.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="650" fill="#F87171" text-anchor="middle">2</text>
+<line x1="474.0" y1="326.0" x2="474.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="474.0" y1="544.0" x2="474.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="474.0" y="559.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#8B97AC" text-anchor="middle">2.5</text>
+<line x1="84.0" y1="326.0" x2="84.0" y2="544.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="84.0" y1="544.0" x2="474.0" y2="544.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="46.0" y="435.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 46.0 435.0)">Gap / S''(Ω ‖ ψ₁)</text>
+<line x1="84.0" y1="435.0" x2="474.0" y2="435.0" stroke="#34D399" stroke-width="1.9" stroke-dasharray="6 3"/>
+<line x1="84.0" y1="332.8" x2="474.0" y2="537.2" stroke="#F87171" stroke-width="2.4"/>
+<line x1="149.0" y1="366.9" x2="149.0" y2="435.0" stroke="#FBBF24" stroke-width="1.3" stroke-dasharray="3 2"/>
+<line x1="409.0" y1="503.1" x2="409.0" y2="435.0" stroke="#F87171" stroke-width="1.3" stroke-dasharray="3 2"/>
+<circle cx="149.0" cy="366.9" r="5.0" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="279.0" cy="435.0" r="4.8" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="409.0" cy="503.1" r="5.0" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<text x="161.0" y="357.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="650" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c = 0 (f₂ = 0, vacuum):</text>
+<text x="161.0" y="371.9" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gap = +2 S''(Ω ‖ ψ₁) &gt; 0</text>
+<text x="470.0" y="411.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.3" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Vacuum-anchored balance = 0:</text>
+<text x="470.0" y="424.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.5" font-weight="400" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">[S''(Ω‖ψ₂)−S''(Ω‖ψ₁)] + A''(h₂−h₁)/(4G) = 0</text>
+<text x="271.0" y="451.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.3" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c = 1 only (f₂ = f₁)</text>
+<text x="391.0" y="507.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="650" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c = 2 (f₂ = 2 f₁, cut waves):</text>
+<text x="391.0" y="521.1" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gap = −2 S''(Ω ‖ ψ₁) &lt; 0</text>
+<text x="391.0" y="534.1" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.1" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(2−1)² = 1  vs.  2² − 1² = 3</text>
+<text x="279.0" y="577.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">Amplitude ratio c  (f₂ = c · f₁; naive gap = 2(1 − c) S''(Ω ‖ ψ₁))</text>
+<text x="36.0" y="606.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC">Ref: Longo (2019), Ciolli–Longo–Ruzzi (2020), Dorau–Much (2026) · standard axioms · 0 sorry</text>
+<line x1="504.0" y1="74.0" x2="504.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Unitary reduction, positive balance &amp; obstruction</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">two_coherent_entropy_areaAccel_iff_linearized_einstein_diff</text>
+<rect x="522.0" y="114.0" width="402.0" height="106.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.3" rx="4.0"/>
+<text x="536.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.7" font-weight="600" fill="#38BDF8">Exact cut-wedge Araki entropy (Longo 2019; CLR 2020):</text>
+<text x="536.0" y="155.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#EEF2F8">S<tspan dy="2.5" font-size="7.2">W</tspan><tspan dy="-2.5">(ψ₁ ‖ ψ₂) = S</tspan><tspan dy="2.5" font-size="7.2">W</tspan><tspan dy="-2.5">(Ω ‖ W(f₂ − f₁)Ω) &lt; ∞</tspan></text>
+<text x="536.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">• Works for arbitrary Poincaré wedges &amp; edge-crossing waves.</text>
+<text x="536.0" y="191.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">• Symmetric in (ψ₁, ψ₂); invariant under commutant unitaries</text>
+<text x="546.0" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#8B97AC">and normalizer unitaries W(−f₁) (unitaryNormalizer_invariant).</text>
+<rect x="522.0" y="230.0" width="402.0" height="116.0" fill="#0B101A" stroke="#34D399" stroke-width="1.4" rx="4.0"/>
+<text x="536.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399">Positive balance with difference-wave stress T(φ<tspan dy="2.5" font-size="7.6">f₂−f₁</tspan><tspan dy="-2.5">):</tspan></text>
+<text x="536.0" y="271.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#EEF2F8">∀ g, s: S''<tspan dy="2.5" font-size="6.9">W</tspan><tspan dy="-2.5">(ψ₁ ‖ ψ₂) + A''(h) / (4 G) = 0</tspan></text>
+<text x="536.0" y="289.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="650" fill="#34D399">    ⟺   G<tspan dy="2.5" font-size="7.1">lin</tspan><tspan dy="-2.5">(h) = 8πG · T(φ</tspan><tspan dy="2.5" font-size="7.1">f₂−f₁</tspan><tspan dy="-2.5">)</tspan></text>
+<text x="536.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">• Holds for admissible &amp; convergent-area linearized h (m, G &gt; 0).</text>
+<text x="536.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#38BDF8">• Metric diff h₂ − h₁ balances vacuum-anchored difference:</text>
+<text x="546.0" y="340.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#38BDF8">[S''(Ω ‖ ψ₂) − S''(Ω ‖ ψ₁)] + A''(h₂ − h₁) / (4 G) = 0.</text>
+<rect x="522.0" y="356.0" width="402.0" height="122.0" fill="#0B101A" stroke="#F87171" stroke-width="1.3" rx="4.0"/>
+<text x="536.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.7" font-weight="600" fill="#F87171">Sharp vacuum-anchoring failure against h₂ − h₁:</text>
+<text x="536.0" y="395.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">Assume linearized Einstein for h₁ (source f₁) and h₂ (source c f₁):</text>
+<text x="536.0" y="414.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="600" fill="#F87171">S''<tspan dy="2.5" font-size="6.5">W</tspan><tspan dy="-2.5">(ψ₁ ‖ c f₁) + A''(h₂ − h₁)/(4G) = 2(1−c) S''(Ω ‖ ψ₁)</tspan></text>
+<text x="536.0" y="434.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#FBBF24">• f₂ = 0 (c = 0):    gap = +2 S''(Ω ‖ ψ₁) &gt; 0  (∀ m, G &gt; 0)</text>
+<text x="536.0" y="451.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#F87171">• f₂ = 2 f₁ (c = 2): gap = −2 S''(Ω ‖ ψ₁) &lt; 0  (cut-wave pair)</text>
+<text x="536.0" y="469.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">• Quadratic stress: T(f₂ − f₁) ≠ T(f₂) − T(f₁) whenever c ≠ 1.</text>
+<rect x="522.0" y="488.0" width="402.0" height="120.0" fill="#111724" stroke="#FBBF24" stroke-width="1.2" rx="4.0"/>
+<text x="536.0" y="508.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#FBBF24">What this file does not say (special case · standard axioms):</text>
+<text x="536.0" y="527.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#EEF2F8">• 1/(4G) is PUT IN by hand, and linearized Einstein's equation</text>
+<text x="546.0" y="542.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">for each wave (h₁, h₂) is ASSUMED in the gap theorems.</text>
+<text x="536.0" y="561.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">• Balance theorem is an equivalence (⟺): proves neither side</text>
+<text x="546.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">on its own, and uses linearized perturbations on flat 4D only.</text>
+<text x="536.0" y="595.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">• Excludes non-coherent states, interacting QFT &amp; curved space.</text>
+</svg>
