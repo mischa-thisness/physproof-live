@@ -2828,6 +2828,14 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Pregeometry.FullThreeLayerOscillatingSum4D"],
     relPaths: ["PhysProof/Foundations/Pregeometry/FullThreeLayerOscillatingSum4D.lean"],
   },
+  {
+    id: "full-three-layer-vs-two-dim-bound",
+    src: "/visuals/351_full_three_layer_vs_two_dim_bound.svg",
+    title: "Full 3-layer 4D BD sum vs flat-2D orders: outweighs at resonance; sharp c = 1/4 bound threshold",
+    caption: "Special case (E0, standard axioms): 3-layer sums outweigh flat-2D at |cos(2β/√6)|=1; off resonance, r^n & c<1/4 bounds do not decide it (need 2^(-n²/4)); rivals not 4D.",
+    modules: ["PhysProof.Foundations.Pregeometry.FullThreeLayerVsTwoDimBound"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/FullThreeLayerVsTwoDimBound.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
