@@ -262,7 +262,7 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
             "pp_tags", "rtl_blocks", "eb_migrations", "adversarial_audit_catches",
         }
         opt_m = {"links", "feed"}
-        valid_link_kinds = {"article", "verify", "lab", "soc", "os"}
+        valid_link_kinds = {"article", "verify", "lab", "soc", "os", "engine"}
         valid_link_repos = {"physproof", "system", "live", "forge", "metal"}
         for i, m in enumerate(milestones):
             ctx = f"{label}.milestones[{i}]"

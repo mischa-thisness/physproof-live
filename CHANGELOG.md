@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.147] - 2026-12-30
+### Added
+- **ENGINE in Six Stages (`public/engine_ui.js`, `engine_stages.js`, `engine_witness.js`, `engine.css`):** `#engine/propose`, `refute`, `prove`, `audit`, `attack` and `admit`, one open at a time, each with its own drawing and figure in the strip. Under it stands what returns to the start: `149` rules distilled from the audit, `0` of them enforced so far.
+  - `REFUTE`: the `10` counterexamples of ForgeFalsifier, recalculated with integers and editable, and the `FP32` search result in dimension 3 of which nothing is left in exact fractions.
+  - `ATTACK`: all `2,304,200` changes of one, two or three bits in the `30` bytes of the Stage-0 file, run in the browser. `7` are admitted, and all of them only reorder the hints. The `134,810,340` changes of four bits run on request.
+  - `ADMIT`: the episode chain, where one bit can be flipped, and the axiom curve from the journal.
+- **Bench Round 3 (`public/data/bench-v1.json`, `scripts/build_bench_v1.py`):** `6`, `12` and `16` of `20` targets over three rounds with error messages, and the strict split in which the learned rules solved no further unseen target.
+- **Journal Links (`src/worker.ts`, `scripts/chronicle_build.py`):** an entry can link to `#engine`.
+- **Journal Entry (`chronicle/milestones.json`):** the ENGINE page follows an idea from the first attempt to the accepted proof.
+
+### Changed
+- **Moved Parts:** the Stage-0 monitor, gates `01` to `04` and the `metal/` figures are in `SILICON` (`#soc/stage0`), the neural gate and the hybrid simulator in `CONTROL`, the vertical proof ray in `STACK`.
+- **Rollovers (`tips.wasm`):** new texts for every part of the page, about 75 unused ones removed.
+
+### Removed
+- The compute fleet card with account balances, the fitness and novelty plot, whose novelty values were typed by hand, the self-improvement memory card, the red-team panel and the moving dots of the live connection.
+
+### Fixed
+- **Old Copies Won (`src/worker.ts`):** `/bench-v1.json` and `/forge-status.json` came from files uploaded by hand on 23 and 24 December, although the repository held newer ones. They now come with each release.
+- **Evidence Classes:** `4` tool runs and `2` prototypes had the mark for kernel-checked results. The page now shows them as tool runs and as class C.
+
 ## [0.19.145] - 2026-12-30
 ### Added
 - **Journal Entry (`chronicle/milestones.json`):** what a second reading of the newest pages found.

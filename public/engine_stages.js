@@ -460,7 +460,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
           const x = 28 + i * bw, n = d.before + d.after, wide = Math.max(2, bw - 3), pick = () => { filter.day = filter.day === d.day ? null : d.day; caught = null; show(); };
           return s('g', { class: `${n ? 'eg-hot' : ''}${filter.day && filter.day !== d.day ? ' eg-off' : ''}`, tip: 'eng.catch.days', live: `${day(d.t)}: ${d.before} before merge, ${d.after} after`, on: n ? { click: pick } : null },
             s('rect', { x, y: 0, width: bw, height: H - 22, class: 'eg-hit' }), s('rect', { x: x + 1, y: y(n), width: wide, height: y(d.after) - y(n), class: caught?.day === d.day ? 'eg-f0' : 'eg-f1' }), s('rect', { x: x + 1, y: y(d.after), width: wide, height: y(0) - y(d.after), class: 'eg-fr' }),
-            n && bw > 13 ? s('text', { x: x + bw / 2, y: y(n) - 5, 'text-anchor': 'middle' }, n) : null, i % every === 0 && x + 44 < w ? s('text', { x: x + bw / 2, y: H - 6, 'text-anchor': i ? 'middle' : 'start' }, day(d.t)) : null);
+            n && bw > 15 ? s('text', { x: x + bw / 2, y: y(n) - 5, 'text-anchor': 'middle' }, n) : null, i % every === 0 && x + 44 < w ? s('text', { x: x + bw / 2, y: H - 6, 'text-anchor': i ? 'middle' : 'start' }, day(d.t)) : null);
         }), s('line', { x1: 26, x2: w, y1: y(0), y2: y(0), class: 'eg-line' })];
     });
   }

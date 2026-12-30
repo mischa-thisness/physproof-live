@@ -25,6 +25,83 @@
   },
   "milestones": [
     {
+      "id": "engine-page-in-six-stages",
+      "short_label": "Engine page",
+      "date_utc": "2026-12-30T22:43:09Z",
+      "title": "The ENGINE page follows an idea from the first attempt to the accepted proof, in six stages",
+      "summary": "The ENGINE page now follows an idea through six stages: propose, refute, prove, audit, attack, admit. Each stage has a drawing, and most can be tried out. In REFUTE your browser recalculates ten exact counterexamples. That these ten statements are false was known before; the exact numbers and the proofs checked in Lean are new. In PROVE a language model solved 6 of 20 fixed test targets in the first round, and 12 and 16 after it had seen its error messages. Rules learned from failures solved no further target that the model hadn’t seen. In AUDIT eight faults were planted on purpose: plain Lean stopped one of them, and the four checks together stopped all eight. In ATTACK your browser changes one, two or three bits of a proof file of 30 bytes in all 2,304,200 ways. The small checker accepts seven of them, and all seven are correct proofs with their hints in another order. This tests one small checker, not Lean and not nanoda_lib. In ADMIT you can break the chain that ties the entries together. Its newest entry is from 23 December. The old page also showed wrong things, and they are corrected: test results and a status file that were days old, six entries marked as checked by a kernel that were tool runs or prototypes, and scores typed by hand. Parts about the chip, the control loop and the proof layers moved to SILICON, CONTROL and STACK.",
+      "commits": {
+        "physproof": "0605b0cd18172336a1e4d32a533edc4da52348c0",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "0a3021a7e830e26504384b5873ef274e0aec85e8"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.147",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed. The figures come from the stored results of physproof-forge and from the journal. The counterexamples and the forgeries are recalculated in the browser, and tests compare their counts.",
+        "escape_hatches": 0,
+        "print_axioms": "Not affected: no theorem changed."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2281,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "engine",
+          "label": "Forge the proof yourself (#engine/attack)",
+          "target": "attack"
+        },
+        {
+          "kind": "soc",
+          "label": "The checker on the chip page (#soc/stage0)",
+          "target": "stage0"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "We forged a small proof in 2.3 million ways. Seven passed, and all seven are correct proofs.",
+        "text": "Your browser repeats it on the new ENGINE page. It tests one small checker, not Lean. The page also shows what doesn’t work yet: rules learned from failures solved no further unseen task."
+      }
+    },
+    {
       "id": "corrections-to-the-newest-pages",
       "short_label": "Corrections",
       "date_utc": "2026-12-30T22:13:28Z",

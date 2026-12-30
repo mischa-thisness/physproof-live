@@ -89,8 +89,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.145';
-const ROOT_CACHE_PATH = '/__edge_root_v279';
+const ASSET_REV = '0.19.147';
+const ROOT_CACHE_PATH = '/__edge_root_v281';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -3443,6 +3443,8 @@ async function handleSyncUpload(
           dpFields.push(`soc=${tgt}`);
         } else if (k === 'os' && !dpFields.some((f) => f.startsWith('os='))) {
           dpFields.push(`os=${tgt}`);
+        } else if (k === 'engine' && !dpFields.some((f) => f.startsWith('engine='))) {
+          dpFields.push(`engine=${tgt}`);
         }
       }
       if (!dpFields.some((f) => f.startsWith('soc=')) && Array.isArray(topMs.rtl_blocks) && topMs.rtl_blocks[0]) {
