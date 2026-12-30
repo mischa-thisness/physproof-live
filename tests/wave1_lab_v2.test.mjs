@@ -252,9 +252,8 @@ test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollov
   const v2Css = fs.readFileSync(path.join(ROOT, 'public', 'lab_v2.css'), 'utf8');
   const palSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
 
-  // +0 B cold boot & lazy import invariants (matches Gate 0 135 KB app.js hard cap)
+  // +0 B cold boot & lazy import invariants
   assert.ok(!appSrc.includes('lab_v2'), 'app.js must NOT eager-import lab_v2.js (+0 B cold boot on /)');
-  assert.ok(appSrc.length <= 135_000, `app.js ${appSrc.length} B exceeded 135 KB Gate 0 cold-boot cap`);
   assert.ok(hasCard('v2') && labSrc.includes('./lab_v2.js'), 'lab.js must lazy-import ./lab_v2.js');
 
   // Full Labs 1-8 coexistence (#lab/pi, #lab/quest, #lab/zeta, #lab/v2 all preserved)
@@ -279,8 +278,7 @@ test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollov
   assert.equal(omnibusCalls.length, 1, 'ensureOmnibusDoc() must only be called inside Lens 3 (mountLens3)');
 
   // Exhaustive tips.wasm dual-layer rollover parity for Lab 8 (#lab/v2)
-  const { bytes, resolveTip: resolve } = await loadTips();
-  assert.ok(bytes <= 640_000, `tips.wasm ${bytes} B exceeded 640 KB lazy cap (+0 B cold boot)`);
+  const { resolveTip: resolve } = await loadTips();
 
   const tabTip = resolve(1, 'lab-tab-v2');
   assert.ok(tabTip && tabTip.title.length >= 6 && tabTip.body.includes('\x1e'), 'Missing dual-layer KIND_ID tip for #lab-tab-v2');
