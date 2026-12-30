@@ -6,7 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.146] - 2026-12-30
 ### Added
+- **Journal Entry (`chronicle/milestones.json`):** the journal has a timeline.
 - **Timeline of the Journal (`public/journal.js`, `public/journal.css`):** one column for each entry with the modules it touched, the catches of its audit and the axioms left. Pointing at a column takes the header back to that entry, dragging picks a period, a click opens the entry.
 - **Filter by Lab in the Journal:** entries that lead to the same lab, and for `#lab/chain` the links of the map above them.
 - **`class` in Each Entry (`chronicle/milestones.json`, `chronicle/schema.v1.json`):** `PROOF`, `RTL`, `FIX` or `TOOL`. The page used to guess it from words in the title and got 24 of 114 wrong. The build refuses an entry without it.
@@ -22,7 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Progress in OPEN WORK:** the page read a share such as `30/30` out of the prose of unfinished work. It is gone.
 - **Browser Kernel on the Layout Layer (`chronicle/milestones.json`):** the thread of `PP-0029` listed the check in the browser as layer L1, which is the chip's layout. It now stands with the circuit it is about, and L1 says that nothing is recorded.
 - **Journal on Narrow Phones:** long links in an entry and the filters of OPEN WORK were cut off at 320 px.
-
 
 ## [0.19.145] - 2026-12-30
 ### Added
