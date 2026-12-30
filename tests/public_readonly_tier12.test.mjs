@@ -370,8 +370,6 @@ test('Tier 1+2 Analytics Telemetry: edge.wasm classify_actor == JS actor_classif
   const { applySessionDelta, createSessionAggState, finalizeSessionAgg } = await import('../src/session_agg.ts');
 
   // Load real compiled src/edge.wasm and verify exact parity with JS fallback
-  const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
-  assert.ok(edgeBytes.length < 16384, `src/edge.wasm must stay < 16 KB, got ${edgeBytes.length}`);
   // Every new discovery endpoint must classify as actor_class=agent, agent_kind=ai-agent in BOTH Wasm and JS
   const discoveryPaths = [
     '/agent-prompt.txt',

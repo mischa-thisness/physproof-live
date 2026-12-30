@@ -16,8 +16,15 @@ const commandsOf = (name) =>
 
 test('the parts of the verify job run together exactly what `npm run verify` runs', () => {
   const parts = JSON.parse(CI.match(/^ {8}part: (\[.*\])$/m)[1]);
-  assert.ok(CI.includes('{ npm run build:wasm && npm run "$PART"; }'), 'each part builds the Wasm files first');
   assert.deepEqual([...commandsOf('build:wasm'), ...parts.flatMap(commandsOf)].sort(), commandsOf('verify').sort());
+});
+
+test('every part tests freshly built Wasm files, except the views, which run on the files that the site serves', () => {
+  const steps = CI.split('\n  verify-part:\n')[1].split(/\n {2}\S/)[0].split('\n      - ');
+  const build = steps.findIndex((step) => step.includes('npm run build:wasm'));
+  assert.match(steps[build], /^ {8}if: matrix\.part != 'test:serial:views'$/m);
+  assert.ok(build < steps.findIndex((step) => step.includes('npm run "$PART"')), 'built before the tests');
+  assert.equal(steps.filter((step) => step.includes('build:wasm')).length, 1);
 });
 
 test('every test file is in exactly one of the test commands', () => {

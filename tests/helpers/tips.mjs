@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** Returns the size of the file, its exports, and `resolveTip(kind, key)`, which gives a tooltip's title, tag and body, or null. */
+/** Returns the exports of the file, `readRes()` for its last answer, and `resolveTip(kind, key)`, which gives a tooltip's title, tag and body, or null. */
 export async function loadTips() {
   const file = fs.readFileSync(path.resolve(import.meta.dirname, '..', '..', 'public', 'tips.wasm'));
   const { exports: tips } = (await WebAssembly.instantiate(file)).instance;
@@ -16,5 +16,5 @@ export async function loadTips() {
     const { written } = new TextEncoder().encodeInto(String(key), new Uint8Array(tips.memory.buffer, tips.in_ptr(), tips.in_cap()));
     return written && tips.resolve(kind, written, flags) ? readRes() : null;
   };
-  return { bytes: file.length, tips, readRes, resolveTip };
+  return { tips, readRes, resolveTip };
 }

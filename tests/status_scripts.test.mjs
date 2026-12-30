@@ -389,7 +389,7 @@ def unlistedLiveAxiomItems : List String := ["h"]
   'live/src/source_registry.ts': `export const SOURCE_REPO_SPECS = [\n${items(8, (i) => `  {\n    id: 'r${i}',\n  },\n`)}];\n`,
   'live/notes.txt': 'written in C:\\Use' + 'rs\\somebody\\notes and C:\\Use' + 'rs\\nobody\\notes',
   'live/crates/physproof-kernel/Cargo.lock': '[[package]]\nname = "nanoda_lib"\nversion = "5.6.7"\n',
-  'live/tests/universal_source_links_glossary.test.mjs': 'ok(appJs.length <= 1_001, "");\nok(appCss.length <= 1_002, "");\nok(tipsBytes.length <= 1_003, "");\n',
+  'live/tests/size_limits.test.mjs': "  'public/app.js': 1_001,\n  'public/app.css': 1_002,\n  'public/tips.wasm': 1_003,\n",
   'live/tests/trust_proxy_docs_glossary.test.mjs': 'ok(matchBr11 <= 1004, "");\n',
   'live/TRUST.md': contract(
     ['forbidden_escape_hatches', 'mcp_tools', 'privacy_scan_findings', 'cold_boot_inline_scripts'],

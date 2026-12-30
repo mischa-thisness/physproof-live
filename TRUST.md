@@ -39,9 +39,9 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `mcp_resources` | `20` | `src/agent_interop.ts` (`+6` URI templates, `5` prompts, `completions/complete`) |
 | `docs_indexed` | `158` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |
 | `glossary_terms` | `222` | `public/glossary_data.js` (`10` domain categories, `6` direct trails, acyclic DAG) |
-| `app_js_cap_bytes` | `132000` | `tests/universal_source_links_glossary.test.mjs` |
-| `app_css_cap_bytes` | `160000` | `tests/universal_source_links_glossary.test.mjs` |
-| `tips_wasm_cap_bytes` | `640000` | `tests/universal_source_links_glossary.test.mjs` |
+| `app_js_cap_bytes` | `132000` | `tests/size_limits.test.mjs` |
+| `app_css_cap_bytes` | `145000` | `tests/size_limits.test.mjs` |
+| `tips_wasm_cap_bytes` | `640000` | `tests/size_limits.test.mjs` |
 | `glossary_match_br11_cap_bytes` | `8000` | `CNL-20261215-64E6` (amended `v0.19.41` for `222`-term generated matcher; strictly lazy `+0 B` cold boot) |
 <!-- END TRUST-PINS -->
 
