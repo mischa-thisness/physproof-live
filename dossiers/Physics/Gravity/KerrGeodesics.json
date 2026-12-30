@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Gravity.KerrGeodesics",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Near a spinning black hole a body can split so that one piece carries off more energy than there was at the start.",
+    "formal_envelope": "The metric of a black hole with mass M and spin a, in the plane of its equator. For the split: 0 < a < M and a point in the ergosphere, outside the horizon and inside r = 2M. Bodies are described by their four-momentum at one point.",
+    "proof_engine": "Inside the ergosphere there is a direction into the future whose energy, as counted from far away, is negative. A momentum is split into one of this kind and a rest, whose energy is then larger."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.KerrGeodesics.penrose_concrete_ergosphere_witness"
+    ],
+    "audit_notes": "Standard axioms only. The file also treats circular paths of light and matter around the hole, and the smallest stable circle."
+  },
+  "literature": {
+    "bib_keys": [
+      "Penrose1969GRG",
+      "Kerr1963"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Penrose1969GRG",
+        "ref": "Riv. Nuovo Cim. 1, 252 (1969)",
+        "role": "The idea of the process"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Kerr1963",
+        "ref": "Phys. Rev. Lett. 11, 237 (1963)",
+        "role": "The metric"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Penrose follows the pieces along their paths. Here only the split at one point is proved.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives and matrices, not these paths.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The plane of the equator.",
+      "where_idealization_breaks": [
+        "That the piece with more energy reaches a place far away is not proved.",
+        "Paths outside the equator are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A spinning black hole drags space along. Close to it, but still outside, nothing can stay at rest, and there a body can have negative energy as seen from far away. Let something fly in and break apart: one piece gets negative energy and falls in, the other leaves with more than came. The hole pays with its spin.",
+    "paper_vs_kernel_trap": "`penrose_process_energy_extraction` is about momenta at one point. It doesn’t follow the pieces, so \"leaves\" is not part of the theorem.",
+    "key_equation_ascii": "p = p1 + p2,  E1 < 0  =>  E2 > E",
+    "glossary_anchors": [
+      "kerr-area",
+      "mathlib4"
+    ],
+    "try_it": "M = 5 and a = 4: the outer horizon is at r = 8 and the ergosphere ends at r = 10. At r = 9 such a split exists; this is `penrose_concrete_ergosphere_witness`."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The point lies in the ergosphere",
+      "formal_binder": "(herg : x 1 < 2 * M)",
+      "what_breaks_if_dropped": "Outside the ergosphere every such energy is positive, so no piece can have a negative one.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.KerrGeodesics.outside_ergosphere_killing_energy_pos",
+      "witness_module": "PhysProof.Physics.Gravity.KerrGeodesics"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.KerrGeodesics.penrose_process_energy_extraction",
+    "informal_claim": "For 0 < a < M and a point on the equator between the outer horizon and r = 2M, a timelike momentum can be split into two timelike momenta, one with negative energy and one with more energy than the whole.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Say where a story ends in the proof: here at one point, not far away.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Follow the outgoing piece to large distances."
+}

@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.VacuumBellViolation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The empty space of a simple field links two halves of flat space as strongly as quantum theory allows: Bell value up to 2√2.",
+    "formal_envelope": "The free scalar field with mass m > 0 in flat 4D spacetime, in its vacuum. The two halves are the right and the left wedge, two regions that no signal connects. On each side two quantities between -1 and 1 are measured.",
+    "proof_engine": "A theorem of Bisognano and Wichmann type gives the boosts as the modular flow. A function that boosts change very little is used to build quantities on both sides that nearly mirror each other. Their Bell value comes as close to 2√2 as one likes."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.VacuumBellViolation.wedge_vacuum_not_separable",
+      "PhysProof.Physics.QFT.FreeField.VacuumBellViolation.wedge_vacuum_not_productState"
+    ],
+    "audit_notes": "Standard axioms only. The upper bound 2√2 holds for every state. The value is a supremum: that it is reached exactly is not claimed."
+  },
+  "literature": {
+    "bib_keys": [
+      "SummersWerner1987II",
+      "Tsirelson1980"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "SummersWerner1987II",
+        "ref": "J. Math. Phys. 28, 2448 (1987)",
+        "role": "Bell’s inequalities in the vacuum"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Lett. Math. Phys. 4, 93 (1980)",
+        "role": "The upper bound 2√2"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Summers and Werner treat free fields and more general ones. Here it is one free field with mass.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Hilbert spaces, not quantum fields.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field in flat spacetime.",
+      "where_idealization_breaks": [
+        "Fields without mass and with interactions are left out.",
+        "Two bounded regions with a gap between them are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Empty space isn’t a collection of independent places. Its fluctuations here and there are linked. How strongly? Bell’s inequality gives a scale: links that can be explained by a common cause reach at most 2, quantum theory at most 2√2. For two halves of space that touch, the vacuum goes all the way to the upper end.",
+    "paper_vs_kernel_trap": "The theorem doesn’t say that somebody can measure this. The quantities belong to infinitely large regions, and no signal can be sent with them.",
+    "key_equation_ascii": "sup <0| CHSH |0> = 2 sqrt 2",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "hensen-bell"
+    ],
+    "try_it": "Links from a common cause: at most 2. Two qubits as strongly entangled as possible: 2√2, about 2.83. The vacuum gets as close to this as one likes, for every mass m > 0."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The state is the vacuum",
+      "formal_binder": "(vacuum (OneParticleSpace m hm))",
+      "what_breaks_if_dropped": "A state that is a mixture of independent states on the two sides has a Bell value of at most 2.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.FreeField.VacuumBellViolation.separable_state_chsh_le_two",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.VacuumBellViolation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.VacuumBellViolation.summers_werner_wedge_bell_supremum_eq_tsirelson",
+    "informal_claim": "For the vacuum of the free scalar field with mass m > 0 in 4D, the supremum of the CHSH value over quantities between -1 and 1 in the two complementary wedges is 2√2.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A supremum isn’t a maximum. Say which one is proved.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for two regions with a gap between them."
+}

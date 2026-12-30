@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Gravity.LinearizedGravitationalWaves",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Weak plane gravitational waves solve Einstein’s equation in empty space, and only at the speed of light.",
+    "formal_envelope": "Flat 4D spacetime with a small disturbance, to first order in its size. The disturbance is a plane wave along one axis with two patterns, plus and cross, and any smooth profile. For the speed, a plus wave with speed v is tested.",
+    "proof_engine": "The metric with a small factor ε is put into the exact Einstein tensor, and the derivative at ε = 0 is taken. One component is (1 - v²) times the second derivative of the profile."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LinearizedGravitationalWaves.sinusoidal_gw_polarizations_witness"
+    ],
+    "audit_notes": "Standard axioms only. The disturbance obeys harmonic gauge at every speed. The headline tests the xx component; that all components vanish at the speed of light is `ttPlaneWave_linearized_vacuum_einstein`."
+  },
+  "literature": {
+    "bib_keys": [
+      "Einstein1916GW"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Einstein1916GW",
+        "ref": "Näherungsweise Integration der Feldgleichungen der Gravitation (1916)",
+        "role": "Finds the waves"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Einstein1916GW",
+        "ref": "Näherungsweise Integration der Feldgleichungen der Gravitation (1916)",
+        "role": "Finds the waves"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Einstein treats sources as well. Here there are only waves in empty space.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives, no curvature of a metric in coordinates.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak waves on flat spacetime.",
+      "where_idealization_breaks": [
+        "How waves are made, by two black holes for example, is not covered.",
+        "Strong waves and their energy are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If you shake space, does the shaking travel? To first order Einstein’s equation becomes a wave equation, and its speed is that of light. The wave stretches one direction and squeezes the other, back and forth. There are two such patterns, turned against each other by 45 degrees.",
+    "paper_vs_kernel_trap": "`linearized_gw_speed_of_light` says something about v only where the profile bends, that is where its second derivative isn’t 0. For a constant or straight profile nothing travels and every v is allowed.",
+    "key_equation_ascii": "dG_xx = -(1/2)(1 - v^2) f''(vt - z) = 0  <=>  |v| = 1",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "For the profile A·cos(ku) the curvature oscillates with size A·k²/2. A wave that is twice as fast in its rhythm has four times the curvature."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The profile bends",
+      "formal_binder": "(deriv (deriv f) (v * x 0 - x 3) ≠ 0)",
+      "what_breaks_if_dropped": "For a profile that is a straight line, this component vanishes at every speed.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LinearizedGravitationalWaves.linearized_gw_speed_of_light",
+    "informal_claim": "A plus-polarised plane wave with speed v on flat 4D spacetime is in harmonic gauge for every v, and where its profile bends, the xx part of the linearised Einstein tensor is 0 exactly for |v| = 1.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Read off which component a theorem is about, and name it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat a source and compute the energy carried away."
+}

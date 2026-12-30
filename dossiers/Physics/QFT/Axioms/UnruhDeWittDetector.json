@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.UnruhDeWittDetector",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With a given correlation function and rate equation, an accelerated detector settles at the temperature a/2π.",
+    "formal_envelope": "A detector with two levels and energy gap Ω > 0 on a path with constant acceleration a, in units with ħ = c = k = 1. The correlation function of a field without mass along this path is given as a formula, and the chance to be excited obeys a given rate equation. No black hole is involved.",
+    "proof_engine": "Moving the integral in the complex plane by one period gives the ratio of the two rates, e^(-2πΩ/a). The rates follow Planck’s law. The rate equation is then solved exactly."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.Axioms.UnruhDeWittDetector.inertial_zero_gap"
+    ],
+    "audit_notes": "Standard axioms only. The path is worked out: its acceleration has size a. For a detector without acceleration the excitation goes to 0 (`inertial_detector_4d_massless_ground_state`)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Unruh1976"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Unruh1976",
+        "ref": "Phys. Rev. D 14, 870 (1976)",
+        "role": "The effect"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Unruh1976",
+        "ref": "Phys. Rev. D 14, 870 (1976)",
+        "role": "The effect"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Unruh starts from the field. Here its correlation function and the rate equation are assumptions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has complex integrals, not this function.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak coupling, constant acceleration forever, a field without mass.",
+      "where_idealization_breaks": [
+        "The correlation function is not derived from a field in the library.",
+        "The rate equation is not derived from quantum mechanics.",
+        "Fields with mass or interactions are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Carry a tiny thermometer through empty space. At constant speed it shows nothing. Accelerate it, and it warms up, as if it sat in a bath of heat. The temperature is proportional to the acceleration and absurdly small: for the pull of the Earth about 4·10⁻²⁰ kelvin.",
+    "paper_vs_kernel_trap": "The theorem doesn’t derive the effect from first principles. It says: if this correlation function and this rate equation hold, the detector ends in equilibrium at a/2π. No direct observation of the effect is generally accepted.",
+    "key_equation_ascii": "rate_up / rate_down = exp(-2 pi Omega / a)  =>  T = a/(2 pi)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "For a gap Ω = a/2π, that is one unit of temperature, the chance to be excited in the end is 1/(e + 1), about 27 in 100."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The detector accelerates",
+      "formal_binder": "(ha : 0 < a)",
+      "what_breaks_if_dropped": "Without acceleration nothing excites it, and it falls to its lower level.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.Axioms.UnruhDeWittDetector.inertial_detector_4d_massless_ground_state",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.UnruhDeWittDetector"
+    },
+    {
+      "hypothesis_label": "The rate equation",
+      "formal_binder": "(hode : ∀ τ : ℝ, HasDerivAt p₁ …)",
+      "what_breaks_if_dropped": "Without it nothing says how the chance to be excited changes in time.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.Axioms.UnruhDeWittDetector.unruh_detector_4d_massless_equilibration",
+    "informal_claim": "For a > 0, Ω > 0 and the given correlation function, every solution of the rate equation tends exponentially fast to the chance of excitation in equilibrium at temperature a/2π.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If an equation of motion is assumed, call the result conditional.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the correlation function from the free field in the library."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Gravity.CurvedFieldConservation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In curved spacetime, a classical scalar field that obeys its wave equation has a stress-energy tensor without sources.",
+    "formal_envelope": "A coordinate patch of any finite dimension with a smooth metric, a smooth field φ and a smooth potential V. The field obeys □φ = V′(φ) with the wave operator of the metric.",
+    "proof_engine": "The divergence of the stress-energy tensor is worked out with the covariant derivative. All terms cancel except (□φ - V′(φ)) times the slope of φ."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CurvedFieldConservation.off_shell_nonconserved_4d_counterexample"
+    ],
+    "audit_notes": "Standard axioms only. `quintessence_4d_einstein_scalar_witness` is a field in an expanding universe that also solves Einstein’s equation."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "Uses local conservation as an input"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Jacobson1995",
+        "ref": "textbook identity for a scalar field",
+        "role": "What is proved here"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Jacobson assumes conservation for all matter. Here it is proved for one classical field.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives, no covariant divergence in coordinates.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical field theory on one patch.",
+      "where_idealization_breaks": [
+        "Quantum fields are not covered.",
+        "Electromagnetic fields and fields with spin are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Energy and momentum flow, but locally none is made and none is lost. In curved spacetime this isn’t a law one adds; for a field it follows from its equation of motion. If the field breaks its equation, the books don’t balance any more, and the file shows by how much.",
+    "paper_vs_kernel_trap": "The theorem doesn’t give a total energy that stays the same. In an expanding universe there is none in general. It is about the local balance.",
+    "key_equation_ascii": "box phi = V'(phi)  =>  div T = 0",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "In a universe that grows like e^t, with φ = t and no potential, □φ is -2e^(-2t) and not 0. The divergence of the energy is then the same number: exactly the amount by which the equation fails."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The field obeys its equation",
+      "formal_binder": "(heom : ∀ x ∈ U, covariantDalembertian g φ x = deriv V (φ x))",
+      "what_breaks_if_dropped": "For φ = t in an expanding universe the equation fails, and the divergence is -2e^(-2t).",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CurvedFieldConservation.off_shell_nonconserved_4d_counterexample",
+      "witness_module": "PhysProof.Physics.Gravity.CurvedFieldConservation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CurvedFieldConservation.scalarStressEnergy_conserved_on_shell",
+    "informal_claim": "On a patch with a smooth metric, if a smooth field obeys □φ = V′(φ), the covariant divergence of its stress-energy tensor is 0.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Test a conservation law with a case that breaks the equation of motion.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for the electromagnetic field, then for a quantum field."
+}

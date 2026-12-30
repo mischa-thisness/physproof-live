@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.ModularRelativeEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If relative entropy is energy minus entropy, then entropy can’t grow by more than energy, and near the reference state both change equally.",
+    "formal_envelope": "Any von Neumann algebra with a reference state and a family of states, with relative entropy after Araki. Assumed: the relative entropy is finite and equals ΔK - ΔS for given functions ΔK and ΔS.",
+    "proof_engine": "Araki’s relative entropy is never negative and is 0 only for equal states. The first gives the bound. At the reference state it has a minimum, so its first derivative vanishes, and that is the first law."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The equation D = ΔK - ΔS is an assumption. `finite_gibbs_araki_first_law_bridge` treats heat states of finite systems."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2008",
+      "BlancoCasiniHungMyers2013"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2008",
+        "ref": "Class. Quantum Grav. 25, 205021 (2008)",
+        "role": "The bound from relative entropy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BlancoCasiniHungMyers2013",
+        "ref": "JHEP 08, 060 (2013)",
+        "role": "The first law"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers use regions of quantum fields. Here the algebra is general, and the equation is assumed.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has von Neumann algebras, not relative entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "General theorem with an assumption that must be checked in each case.",
+      "where_idealization_breaks": [
+        "For a region of a field ΔK and ΔS are not constructed here.",
+        "That the relative entropy is finite is assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "How much entropy can a region hold for a given energy? Entropy of empty space is infinite, so one compares two states. Their relative entropy is energy minus entropy, and it is never negative. So extra entropy is at most extra energy. That is Bekenstein’s bound in the form of Casini.",
+    "paper_vs_kernel_trap": "The theorem doesn’t show that D = ΔK - ΔS holds for a quantum field. For coherent states on a wedge the relative entropy itself is worked out in another file, without this assumption.",
+    "key_equation_ascii": "D = dK - dS >= 0  =>  dS <= dK;  first order: dS = dK",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "holographic-entropy"
+    ],
+    "try_it": "Suppose ΔK = 2ε + 3ε² and ΔS = 2ε. Then D = 3ε², never negative and 0 only at ε = 0, and the first derivatives agree: both are 2."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Relative entropy is energy minus entropy",
+      "formal_binder": "(hrel : ∀ ε : ℝ, (arakiRelativeEntropy (S ε)).toReal = ΔK ε - ΔS ε)",
+      "what_breaks_if_dropped": "Without it ΔK and ΔS are any two functions, and nothing relates them.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.Axioms.ModularRelativeEntropy.modular_casini_bekenstein_and_first_law",
+    "informal_claim": "If Araki’s relative entropy is finite and equals ΔK - ΔS along a family of states that starts at the reference state, then ΔS is at most ΔK, with equality only for equal states, and both have the same first derivative.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Put an assumption that carries the physics into the name of the result.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct ΔK and ΔS for a family of states of a free field."
+}

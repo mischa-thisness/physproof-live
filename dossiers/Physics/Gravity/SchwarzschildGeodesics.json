@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Gravity.SchwarzschildGeodesics",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Light bending and turning orbits, computed from Schwarzschild’s metric, give the values β = γ = 1.",
+    "formal_envelope": "Paths of light and of small bodies in the plane of the equator around one round mass M, outside r = 2M, in units with G = c = 1. The results are to first order in the mass.",
+    "proof_engine": "Energy and angular momentum stay constant along a path. The bending of light and the turning of an orbit become integrals, and these get bounds from both sides. Comparing with the general formula with β and γ leaves only one pair of values."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.SchwarzschildGeodesics.twice_newtonian_lt_nullDeflection"
+    ],
+    "audit_notes": "Standard axioms only. Paths that come from far away, turn and leave are shown to exist, and so are bound ones. The file also finds the light ring at 3M and the smallest stable circle at 6M."
+  },
+  "literature": {
+    "bib_keys": [
+      "Schwarzschild1916",
+      "Will2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Schwarzschild1916",
+        "ref": "Sitzungsber. Preuss. Akad. Wiss. (1916)",
+        "role": "The metric"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Will2014",
+        "ref": "Living Rev. Relativ. 17, 4 (2014)",
+        "role": "The numbers β and γ and their tests"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Will compares many theories with many measurements. Here β and γ are found for one metric.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives and integrals, not these paths.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak bending and slow orbits far from the mass.",
+      "where_idealization_breaks": [
+        "The full bending is a little more than the first-order value.",
+        "No measured number is in the file.",
+        "Spin of the mass and other planets are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Light passing the Sun is bent, and the orbit of Mercury turns a little with every round. Both can be worked out from the metric alone. Physicists describe how a theory of gravity does this by two numbers, γ for the bending and γ with β for the orbit. Einstein’s theory should have 1 and 1, and the file shows that no other pair fits.",
+    "paper_vs_kernel_trap": "The theorem is about the metric, not about the Sun. That measurements agree with 1 and 1 is known from experiments, which aren’t part of the proof.",
+    "key_equation_ascii": "light: 4M/b;  orbit: 6 pi M/(a(1 - e^2))  =>  gamma = 1, beta = 1",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "For light grazing the Sun, 4M/b is 4 times 1.48 km divided by 696,000 km. That is 0.0000085, or 1.75 seconds of arc."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "To first order only",
+      "formal_binder": "(Tendsto … atTop (𝓝 0))",
+      "what_breaks_if_dropped": "At any finite distance from 6M on, light bends more than twice Newton’s value, so the match holds only in the limit.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.SchwarzschildGeodesics.twice_newtonian_lt_nullDeflection",
+      "witness_module": "PhysProof.Physics.Gravity.SchwarzschildGeodesics"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.SchwarzschildGeodesics.ppn_gamma_and_beta_eq_one_from_geodesics",
+    "informal_claim": "If the general formulas with β and γ agree to first order with the bending of light and the turning of a bound orbit in Schwarzschild’s metric, then γ = 1 and β = 1.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Compute both sides before comparing, or the match is there by design.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add the delay of light and compare with the measured values."
+}

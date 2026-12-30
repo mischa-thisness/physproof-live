@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyer4DSprinkling",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Scatter points at random in a four-dimensional diamond, count which can influence which, and the count tells the dimension: 4.",
+    "formal_envelope": "A causal diamond in flat 4D spacetime: all events between a start and a later end. Points are placed independently and evenly in it, n at a time, and n grows. The order between two points is given by the light cones.",
+    "proof_engine": "The volume of the diamond is computed exactly. From it follows the chance that one random point lies before another, 1/20. The spread of the count shrinks with n, and a law of large numbers along one endless sequence of points gives the limit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.MyrheimMeyer4DSprinkling.two_point_fraction4_ne_tenth"
+    ],
+    "audit_notes": "Standard axioms only. The share is 1/10 of all pairs and 1/20 if each pair is counted in one direction only. The file bounds how often a sample from 4D is taken for 2D and the other way round."
+  },
+  "literature": {
+    "bib_keys": [
+      "Myrheim1978",
+      "Meyer1988"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Myrheim1978",
+        "ref": "CERN preprint TH-2538 (1978)",
+        "role": "Dimension from the share of related pairs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Meyer1988",
+        "ref": "PhD thesis, MIT (1988)",
+        "role": "The formula for every dimension"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Meyer gives a formula for every dimension. Here 4 is worked out, with the limit proved almost surely.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has laws of large numbers, not this count.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Points placed independently in a flat 4D diamond.",
+      "where_idealization_breaks": [
+        "A Poisson process, where the number of points is random too, is not covered.",
+        "Curved spacetime and other dimensions are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Throw dust into a region of spacetime and forget where each grain fell. Keep only the list of which grain could have influenced which. In two dimensions half of all pairs are related, in four only a tenth, because the light cone takes up less of the space. So the list alone tells in how many dimensions the dust was thrown.",
+    "paper_vs_kernel_trap": "`ae_dimension_consistency_4D` is a statement about more and more points. A small sample can give any number. It also doesn’t explain why spacetime has four dimensions: the points are placed in four dimensions from the start.",
+    "key_equation_ascii": "P(x before y) = 1/20,  Vol = pi T^4/24,  d_est -> 4",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "A diamond that lasts one unit of time has the volume π/24, about 0.13. Of 1,000 points there are 499,500 pairs, and about 49,950 of them are related."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Many points",
+      "formal_binder": "(n → ∞)",
+      "what_breaks_if_dropped": "With two points the share of related pairs is 0 or 1, never 1/10.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MyrheimMeyer4DSprinkling.two_point_fraction4_ne_tenth",
+      "witness_module": "PhysProof.Foundations.Pregeometry.MyrheimMeyer4DSprinkling"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MyrheimMeyer4DSprinkling.ae_dimension_consistency_4D",
+    "informal_claim": "For independent, evenly placed points in a flat 4D causal diamond, almost surely the dimension estimated from the first n points tends to 4.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Say whether a fraction counts ordered pairs or all pairs. A factor of 2 hides there.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the same for the Poisson process and find the first correction from curvature."
+}

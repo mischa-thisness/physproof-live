@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Gravity.KerrNewmanMechanics",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For black holes with mass, spin and charge, a small change of mass is accounted for by area, spin and charge.",
+    "formal_envelope": "The known formulas for area, surface gravity κ, rate of rotation Ω and electric potential Φ, for all M, J, Q with M > 0 and (J/M)² + Q² at most M². Units with G = c = 1. The three numbers change along any differentiable family.",
+    "proof_engine": "The mass is written as a function of area, spin and charge, the formula of Christodoulou and Ruffini. The law is its derivative, and the coefficients turn out to be κ/8π, Ω and Φ."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.KerrNewmanMechanics.kerrNewman_subextremal_witness"
+    ],
+    "audit_notes": "Standard axioms only. The case without spin and charge agrees with the older file on Schwarzschild’s black hole."
+  },
+  "literature": {
+    "bib_keys": [
+      "BardeenCarterHawking1973",
+      "ChristodoulouRuffini1971"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BardeenCarterHawking1973",
+        "ref": "Commun. Math. Phys. 31, 161 (1973)",
+        "role": "The four laws"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ChristodoulouRuffini1971",
+        "ref": "Phys. Rev. D 4, 3552 (1971)",
+        "role": "The formula for the mass"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper of 1973 proves the law from Einstein’s equation, for any stationary black hole. Here it is algebra on one family.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives, not black holes.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The family of known black holes with spin and charge.",
+      "where_idealization_breaks": [
+        "The formulas for area, κ, Ω and Φ are put in, not computed from a metric.",
+        "Black holes that change violently are not covered.",
+        "Radiation from quantum effects is not part of the law."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If you throw something into a black hole, its mass grows, and perhaps its spin and charge. The three changes aren’t independent of the area of the horizon: there is one balance sheet, and it looks exactly like the first law of heat, with area in the place of entropy.",
+    "paper_vs_kernel_trap": "That area is entropy and κ is temperature is not proved here. The theorem is an equation between numbers that only looks like heat.",
+    "key_equation_ascii": "dM = kappa/(8 pi) dA + Omega dJ + Phi dQ",
+    "glossary_anchors": [
+      "kerr-area",
+      "holographic-entropy"
+    ],
+    "try_it": "M = 5, J = 15, Q = 3: J/M is 3, and 9 + 9 = 18 is less than 25, so there is a horizon, at r = 5 + √7, about 7.65."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The black hole has a horizon",
+      "formal_binder": "(hsub : IsAdmissibleKN (M s) (J s) (Q s))",
+      "what_breaks_if_dropped": "For spin or charge that are too large there is no horizon, so area and κ have no meaning.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.KerrNewmanMechanics.kerrNewman_first_law",
+    "informal_claim": "Along any differentiable family of admissible mass, spin and charge, the change of mass is κ/8π times the change of area plus Ω times that of spin plus Φ times that of charge.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When formulas are put in, say so next to the theorem.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute area and κ from the metric itself."
+}

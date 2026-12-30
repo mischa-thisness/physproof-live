@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.Gravity.RaychaudhuriFocusing",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Along one light ray that never ends, with energy that isn’t negative, the area of the beam does not shrink.",
+    "formal_envelope": "One equation for numbers: the expansion θ of a thin beam of light, its shear and the curvature Ric(k,k) along the ray. The dimension across is n > 0. The area A follows A′ = θA. The ray goes on forever, and Ric(k,k) is at least 0. The horizons of black holes as a whole are not treated.",
+    "proof_engine": "If θ were negative anywhere, the equation would drive it to minus infinity within a finite length, and the ray couldn’t go on. So θ is at least 0 everywhere and A doesn’t fall."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.RaychaudhuriFocusing.nec_violation_bounce_counterexample",
+      "PhysProof.Physics.Gravity.RaychaudhuriFocusing.flat_converging_null_cone_sharp_witness"
+    ],
+    "audit_notes": "Standard axioms only. The bound on the length until the beam closes is exact; light converging to a point in flat space reaches it."
+  },
+  "literature": {
+    "bib_keys": [
+      "Raychaudhuri1955",
+      "Hawking1971"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Raychaudhuri1955",
+        "ref": "Phys. Rev. 98, 1123 (1955)",
+        "role": "The equation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hawking1971",
+        "ref": "Phys. Rev. Lett. 26, 1344 (1971)",
+        "role": "The area of black holes doesn’t shrink"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Hawking proves a theorem about whole horizons. Here one ray is treated, as an equation for numbers.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has differential equations, not beams of light.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One light ray at a time.",
+      "where_idealization_breaks": [
+        "It is not a theorem about horizons or singularities.",
+        "That a horizon is made of endless rays is not proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Gravity pulls light together. A beam that has begun to narrow will be narrowed further by all matter it meets, and after a finite distance it closes. A beam that is known to go on forever can therefore never have begun to narrow. Applied to the light rays that form a horizon, this is the heart of Hawking’s area theorem.",
+    "paper_vs_kernel_trap": "`hawking_area_nondecrease` carries Hawking’s name because of its idea, but it is not his theorem. That one needs the structure of a whole spacetime.",
+    "key_equation_ascii": "theta' = -theta^2/n - sigma^2 - Ric(k,k)  =>  theta >= 0,  A does not fall",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "mathlib4"
+    ],
+    "try_it": "Light in flat 4D space that runs to a point at distance 1 starts with θ = -2. The bound n/|θ| = 2/2 = 1 is exactly this distance."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Energy isn’t negative",
+      "formal_binder": "(hnec : ∀ l ∈ Ici 0, 0 ≤ ricKK l)",
+      "what_breaks_if_dropped": "With negative energy a beam can narrow, turn around and widen again, forever.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.RaychaudhuriFocusing.nec_violation_bounce_counterexample",
+      "witness_module": "PhysProof.Physics.Gravity.RaychaudhuriFocusing"
+    },
+    {
+      "hypothesis_label": "The ray never ends",
+      "formal_binder": "(NullRaychaudhuriOn n (Ici 0) θ σSq ricKK)",
+      "what_breaks_if_dropped": "Light converging to a point in flat space narrows and ends at the point.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.RaychaudhuriFocusing.flat_converging_null_cone_sharp_witness",
+      "witness_module": "PhysProof.Physics.Gravity.RaychaudhuriFocusing"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.RaychaudhuriFocusing.hawking_area_nondecrease",
+    "informal_claim": "If the expansion solves the Raychaudhuri equation for all lengths from 0 on, with shear squared and Ric(k,k) at least 0 and A(0) > 0, then the expansion is at least 0 and the area never falls.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A famous name on a lemma promises too much. Say what is missing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the statement for a horizon made of many rays."
+}

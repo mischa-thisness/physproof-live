@@ -1,8 +1,8 @@
 {
- "date": "2026-12-28",
- "stamp": "Lean statements read at PhysProof d1f660fe, 28 December 2026",
+ "date": "2026-12-29",
+ "stamp": "Lean statements read at PhysProof d8aff045, 29 December 2026",
  "commits": {
-  "main": "d1f660fe"
+  "main": "d8aff045"
  },
  "links": [
   {
@@ -17,7 +17,7 @@
    "assumes": [
     "In the literature: local distinguishability, purification or continuity, finite dimension"
    ],
-   "gap": "Not proved here. Quantum states enter as a definition: MState d, a complex d×d density matrix. The library has a definition of a yes-or-no theory (StateSpace, Question, and ReadByParts for pairs) that such axioms could be about. Why a two-level system has three independent questions follows from conditions on pairs that are themselves assumed (L25).",
+   "gap": "Not proved here, except for two levels under the conditions of L25. Quantum states enter as a definition: MState d, a complex d×d density matrix. The library has a definition of a yes-or-no theory (StateSpace, Question, and ReadByParts for pairs) that such axioms could be about. Why a two-level system has three independent questions follows from conditions on pairs that are themselves assumed (L25).",
    "near": [
     {
      "name": "ItFromBit.one_bit_does_not_fix_theory",
@@ -34,6 +34,30 @@
      "where": "main",
      "says": "uses a direct-sum inner product, so it is not the no-cloning theorem for tensor products",
      "mainLine": 45
+    },
+    {
+     "name": "levelTheory_ball_isomorphic_to_qubit_mState",
+     "file": "PhysProof/Foundations/ItFromBit/BlochBallQuantumEquiv.lean",
+     "line": 925,
+     "where": "main",
+     "says": "two levels, states forming a ball, and the conditions of L25: the states are exactly the qubit density matrices",
+     "mainLine": 925
+    },
+    {
+     "name": "hardy_l25_uniquely_forces_N_sq",
+     "file": "PhysProof/Foundations/ItFromBit/LocalTomographyElimination.lean",
+     "line": 507,
+     "where": "main",
+     "says": "N levels need N² numbers, if a pair of systems has N_A·N_B levels and L25 holds; a count, not the matrices themselves",
+     "mainLine": 507
+    },
+    {
+     "name": "tensor_no_cloning_isometry",
+     "file": "PhysProof/Foundations/ItFromBit/TensorNoCloning.lean",
+     "line": 61,
+     "where": "main",
+     "says": "no machine copies two overlapping pure states",
+     "mainLine": 61
     }
    ],
    "exp": {
@@ -55,7 +79,7 @@
     "H9",
     "H10"
    ],
-   "plain": "The chain is meant to start from rules about information alone: what can be told apart, copied, combined. Papers show that a handful of such rules single out quantum theory. This library has not proved that step. It starts one step later, with quantum states already given."
+   "plain": "The chain is meant to start from rules about information alone: what can be told apart, copied, combined. Papers show that a handful of such rules single out quantum theory. This library has not proved that step, except for the smallest system and under extra conditions. It starts one step later, with quantum states already given."
   },
   {
    "id": "L02",
@@ -64,7 +88,7 @@
    "b": "Probabilities",
    "claim": "p(i) = |⟨i|ψ⟩|²",
    "status": "special",
-   "scope": "finite systems, if chances add up and depend only on the outcome itself",
+   "scope": "finite and separable infinite systems, if chances add up (there over countably many outcomes) and depend only on the outcome itself",
    "theorems": [
     {
      "name": "busch_born_rule",
@@ -89,15 +113,31 @@
      "where": "main",
      "says": "with two levels there are chances that no density matrix gives",
      "mainLine": 4080
+    },
+    {
+     "name": "busch_sigma_additive_iff_traceClass_density",
+     "file": "PhysProof/Foundations/ItFromBit/InfiniteBuschTheorem.lean",
+     "line": 1578,
+     "where": "main",
+     "says": "infinitely many levels, effects: one density matrix gives all chances exactly if they add up over countably many outcomes",
+     "mainLine": 1578
+    },
+    {
+     "name": "singular_busch_counterexample",
+     "file": "PhysProof/Foundations/ItFromBit/InfiniteBuschTheorem.lean",
+     "line": 2046,
+     "where": "main",
+     "says": "if they add up only over finitely many, there are chances that no density matrix gives",
+     "mainLine": 2046
     }
    ],
    "assumes": [
     "Every outcome of a measurement stands for a matrix between 0 and 1 (an effect), or for a projection",
     "The chance of an outcome depends on this matrix alone, not on the other outcomes of the measurement",
     "Chances add up",
-    "Finitely many levels; for projections at least three"
+    "Finitely many levels, for projections at least three; or, for effects only, infinitely many levels in a separable space"
    ],
-   "gap": "That nature keeps to these rules; they are assumed. Systems with infinitely many levels. Which matrix belongs to which measurement stays an input. Two older theorems here are named after the Born rule, but carry it in their hypotheses, up to normalisation.",
+   "gap": "That nature keeps to these rules; they are assumed. Projections in infinite systems, and spaces that are not separable. Which matrix belongs to which measurement stays an input. Two older theorems here are named after the Born rule, but carry it in their hypotheses, up to normalisation.",
    "near": [
     {
      "name": "ItFromBit.quantum_questions_are_effects",
@@ -141,7 +181,7 @@
    "tested": [
     "H2"
    ],
-   "plain": "The Born rule turns a quantum state into chances. For systems with finitely many levels it follows from two simpler rules: chances add up, and a chance depends only on the outcome itself. That nature keeps to these two rules is still put in by hand."
+   "plain": "The Born rule turns a quantum state into chances. It follows from two simpler rules: chances add up, and a chance depends only on the outcome itself. With infinitely many levels they must add up over infinitely many outcomes too. That nature keeps to these two rules is still put in by hand."
   },
   {
    "id": "L03",
@@ -222,6 +262,14 @@
      "where": "main",
      "says": "kT ln 2 per bit is not forced when erasure is imperfect",
      "mainLine": 349
+    },
+    {
+     "name": "landauer_three_assumptions_pairwise_sharp",
+     "file": "PhysProof/Foundations/InformationThermodynamics/LandauerAssumptionRefutations.lean",
+     "line": 804,
+     "where": "main",
+     "says": "two qubits: without any one of the three assumptions the bound can fail",
+     "mainLine": 804
     }
    ],
    "assumes": [
@@ -366,11 +414,23 @@
    "a": "Fields in spacetime",
    "b": "Entropy of a region",
    "claim": "S(ρ_V) = ∞,  D(ρ_V‖ρ⁰_V) and ΔS_V finite",
-   "status": "literature",
-   "scope": "states of finite energy",
-   "theorems": [],
-   "assumes": [],
-   "gap": "In field theory the entropy of a region is infinite; differences and Araki’s relative entropy make sense. The library has Araki’s relative entropy for faithful states, and the algebra of a wedge for the free field. Not here: this entropy worked out for a region of the field, and a proof that it is finite there.",
+   "status": "special",
+   "scope": "relative entropy only; coherent states on a wedge; free scalar field with mass above 0, flat 4D spacetime",
+   "theorems": [
+    {
+     "name": "wedge_coherent_arakiRelativeEntropy",
+     "file": "PhysProof/Physics/QFT/FreeField/WedgeRelativeEntropy.lean",
+     "line": 1230,
+     "where": "main",
+     "says": "for a coherent state made on the wedge, D(ρ‖vacuum) is finite, equals the boost energy, and is 0 only for the vacuum itself",
+     "mainLine": 1230
+    }
+   ],
+   "assumes": [
+    "One free scalar field with mass above 0, in flat 4D spacetime",
+    "The state is a coherent one, made by the field inside the wedge"
+   ],
+   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. Relative entropy is worked out only for coherent states on a wedge. Other states, bounded regions, interacting fields and curved spacetime are left out.",
    "near": [
     {
      "name": "CyclicSeparatingData.toStandardModularData",
@@ -379,6 +439,22 @@
      "where": "main",
      "says": "modular flow for an abstract cyclic and separating vector",
      "mainLine": 263
+    },
+    {
+     "name": "modular_casini_bekenstein_and_first_law",
+     "file": "PhysProof/Physics/QFT/Axioms/ModularRelativeEntropy.lean",
+     "line": 1123,
+     "where": "main",
+     "says": "the general first law, but only if D = ΔK − ΔS is assumed",
+     "mainLine": 1123
+    },
+    {
+     "name": "summers_werner_wedge_bell_supremum_eq_tsirelson",
+     "file": "PhysProof/Physics/QFT/FreeField/VacuumBellViolation.lean",
+     "line": 4605,
+     "where": "main",
+     "says": "the vacuum ties the two wedges together as strongly as quantum theory allows: Bell value up to 2√2",
+     "mainLine": 4605
     }
    ],
    "exp": {
@@ -391,7 +467,7 @@
     "cew"
    ],
    "tested": [],
-   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many. The library now has an entropy that compares two states and covers both kinds, as long as neither state gives any outcome the chance 0. It has not been worked out for a patch of space yet."
+   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many, and textbooks say its entropy is infinite. What stays finite is a comparison of two states. For one simple field, half of flat space and the gentlest kind of excitation, the computer has checked that this comparison is finite and equals an energy."
   },
   {
    "id": "L09",
@@ -423,8 +499,17 @@
     "One free scalar field with mass above 0, in its vacuum, in flat spacetime",
     "Local thermal equilibrium at every point of a curved spacetime is an extra assumption, not covered by the theorem"
    ],
-   "gap": "Fields without mass or with interactions, curved spacetime and black holes. That a thermometer carried along would show this temperature: there is no detector here. The proof uses the algebra of the wedge; no entropy of the region is worked out.",
-   "near": [],
+   "gap": "Fields without mass or with interactions, curved spacetime and black holes. That a thermometer carried along would show this temperature is not derived: in the detector model here, the correlation function and the rate equation are put in, not taken from the field of the theorem.",
+   "near": [
+    {
+     "name": "unruh_detector_4d_massless_equilibration",
+     "file": "PhysProof/Physics/QFT/Axioms/UnruhDeWittDetector.lean",
+     "line": 2125,
+     "where": "main",
+     "says": "a two-level detector settles at T = ħκ/2π, for a given correlation function of a field without mass and an assumed rate equation",
+     "mainLine": 2125
+    }
+   ],
    "exp": {
     "kind": "none",
     "text": "No direct observation of the Unruh effect is generally accepted. Laboratory simulations test the mathematics, not gravity or the vacuum.",
@@ -496,7 +581,7 @@
    "b": "Black holes",
    "claim": "dM = (κ/8π) dA = T dS",
    "status": "special",
-   "scope": "Schwarzschild",
+   "scope": "Schwarzschild; with charge and spin (Kerr–Newman) as algebra of the known formulas",
    "theorems": [
     {
      "name": "first_law_entropy",
@@ -513,12 +598,20 @@
      "where": "main",
      "says": "",
      "mainLine": 639
+    },
+    {
+     "name": "kerrNewman_first_law",
+     "file": "PhysProof/Physics/Gravity/KerrNewmanMechanics.lean",
+     "line": 250,
+     "where": "main",
+     "says": "dM = (κ/8π) dA + Ω dJ + Φ dQ along any smooth family of charged, spinning black holes",
+     "mainLine": 250
     }
    ],
    "assumes": [
     "T := κ/2π and S := A/4 by definition"
    ],
-   "gap": "A consistency check of the two definitions on one family of metrics. That Schwarzschild solves Einstein’s equation in the empty space outside is proved in L17.",
+   "gap": "A consistency check of the two definitions on known families of black holes. The formulas for area, κ, Ω and Φ are put in. That Schwarzschild solves Einstein’s equation in the empty space outside is proved in L17.",
    "near": [],
    "exp": {
     "kind": "indirect",
@@ -566,7 +659,16 @@
     "Flux condition |s| ≤ π(Λ−λ)T"
    ],
    "gap": "Runs the wrong way: Einstein’s equation goes in, the bound comes out. Used as a step towards gravity it would be circular.",
-   "near": [],
+   "near": [
+    {
+     "name": "hawking_area_nondecrease",
+     "file": "PhysProof/Physics/Gravity/RaychaudhuriFocusing.lean",
+     "line": 340,
+     "where": "main",
+     "says": "along one light ray that never ends, with energy that is not negative, area does not shrink; an equation for numbers, no theorem about horizons",
+     "mainLine": 340
+    }
+   ],
    "exp": {
     "kind": "none",
     "text": "No direct test known to us.",
@@ -703,7 +805,7 @@
    "b": "Tensor equation",
    "claim": "Ric(k,k) = 8πG T(k,k) ∀ null k ⟹ Ric = 8πG T + f·g",
    "status": "proved",
-   "scope": "at one point, 4D",
+   "scope": "at one point; the theorem of 1995 in 4D, the general one for any Lorentzian metric",
    "theorems": [
     {
      "name": "null_determines_tensor",
@@ -728,10 +830,26 @@
      "where": "main",
      "says": "the same for any metric of signature (−,+,+,+) at a point",
      "mainLine": 68
+    },
+    {
+     "name": "null_to_tensor_general",
+     "file": "PhysProof/Physics/Gravity/CurvedNullToTensor.lean",
+     "line": 446,
+     "where": "main",
+     "says": "for any form with one direction of time and at least one of space",
+     "mainLine": 446
+    },
+    {
+     "name": "curved_einstein_equation_of_null_and_conservation",
+     "file": "PhysProof/Physics/Gravity/CurvedNullToTensor.lean",
+     "line": 766,
+     "where": "main",
+     "says": "L15 and L16 in one: on a connected patch with a Lorentzian metric, the equation along light rays and conserved energy give Einstein’s equation with one constant Λ",
+     "mainLine": 766
     }
    ],
    "assumes": [],
-   "gap": "Linear algebra for two symmetric forms on ℝ⁴. The theorems in main use the fixed flat form η, and the form called ricci there is any symmetric form.",
+   "gap": "Linear algebra. That the equation holds along every light ray is an input here (L14), and so is conserved energy (L19). The two older theorems use the fixed flat form η; the newer ones take the metric of the patch and its own curvature.",
    "near": [],
    "exp": {
     "kind": "math",
@@ -756,8 +874,17 @@
    "assumes": [
     "Energy and momentum are conserved locally, at every point of the curved spacetime"
    ],
-   "gap": "An input on this road. Einstein’s equation holds exactly when the heat rule (L10) and this both hold, so it cannot be dropped. No theorem here derives it from a quantum field on a curved spacetime. Jacobson assumes it too.",
-   "near": [],
+   "gap": "An input on this road. Einstein’s equation holds exactly when the heat rule (L10) and this both hold, so it cannot be dropped. It is proved here for a classical scalar field only; no theorem derives it from a quantum field on a curved spacetime. Jacobson assumes it too.",
+   "near": [
+    {
+     "name": "scalarStressEnergy_conserved_on_shell",
+     "file": "PhysProof/Physics/Gravity/CurvedFieldConservation.lean",
+     "line": 271,
+     "where": "main",
+     "says": "proved for a classical scalar field that obeys its wave equation, on one patch of a curved spacetime",
+     "mainLine": 271
+    }
+   ],
    "exp": {
     "kind": "none",
     "text": "",
@@ -842,7 +969,7 @@
    "b": "Measured gravity",
    "claim": "Ric − ½Rg + Λg = 8πG T  ⟹  β = γ = 1, orbits, waves",
    "status": "special",
-   "scope": "empty space outside one round mass, Λ = 0",
+   "scope": "empty space outside one round mass, Λ = 0; weak plane waves in flat space",
    "theorems": [
     {
      "name": "schwarzschild_solves_vacuum_einstein",
@@ -851,6 +978,30 @@
      "where": "main",
      "says": "the Schwarzschild metric solves the equation for empty space, outside r_s",
      "mainLine": 927
+    },
+    {
+     "name": "birkhoff_theorem_of_einstein_vacuum",
+     "file": "PhysProof/Physics/Gravity/BirkhoffTheorem.lean",
+     "line": 922,
+     "where": "main",
+     "says": "locally the only round solution in empty space, also if it could change with time",
+     "mainLine": 922
+    },
+    {
+     "name": "ppn_gamma_and_beta_eq_one_from_geodesics",
+     "file": "PhysProof/Physics/Gravity/SchwarzschildGeodesics.lean",
+     "line": 2415,
+     "where": "main",
+     "says": "the bending of light and the turning of orbits, computed from the metric, give β = γ = 1",
+     "mainLine": 2415
+    },
+    {
+     "name": "linearized_gw_speed_of_light",
+     "file": "PhysProof/Physics/Gravity/LinearizedGravitationalWaves.lean",
+     "line": 1178,
+     "where": "main",
+     "says": "a weak plane wave solves the equation only at the speed of light",
+     "mainLine": 1178
     },
     {
      "name": "ppn_coefficients_unique",
@@ -862,11 +1013,29 @@
     }
    ],
    "assumes": [
-    "Empty space outside the mass, and no cosmological constant",
-    "The metric is written down and then checked; it is not derived from the equation"
+    "Empty, round space outside the mass, and no cosmological constant",
+    "For Birkhoff: coordinates in which the area gives the radius, outside the horizon",
+    "Light and planets are small, move in one plane, and are taken to first order in the mass"
    ],
-   "gap": "That every round mass has this metric outside (Birkhoff). Light paths, orbits and gravitational waves are not derived from the metric here, so the measured numbers test the metric, not our derivation.",
-   "near": [],
+   "gap": "Birkhoff is proved on one patch outside the horizon, not for a whole spacetime. The waves are weak, plane and without a source, so their emission and the merger of black holes are left out. Nothing is proved inside matter. The measured numbers stand beside the proofs, not in them.",
+   "near": [
+    {
+     "name": "kerr_vacuum_einstein",
+     "file": "PhysProof/Physics/Gravity/KerrVacuum.lean",
+     "line": 1852,
+     "where": "main",
+     "says": "the metric of a spinning black hole solves the equation in empty space",
+     "mainLine": 1852
+    },
+    {
+     "name": "reissnerNordstrom_einstein_maxwell",
+     "file": "PhysProof/Physics/Gravity/ChargedAndDeSitterBlackHoles.lean",
+     "line": 661,
+     "where": "main",
+     "says": "the metric of a charged one solves it together with its electric field",
+     "mainLine": 661
+    }
+   ],
    "exp": {
     "kind": "tested",
     "text": "Light delay near the Sun: γ = 1 + (2.1 ± 2.3)·10⁻⁵. Merger areas: GW250114.",
@@ -879,7 +1048,7 @@
     "love"
    ],
    "tested": [],
-   "plain": "Einstein’s equation has passed every test so far. The computer has checked that the known formula for space and time outside a round mass solves the equation in empty space. How light and planets move there, and gravitational waves, are not covered. The tests support the end of the chain. They say little about the chain, because other routes lead to the same equation."
+   "plain": "Einstein’s equation has passed every test so far. The computer has checked that the known formula for space and time outside a round mass solves the equation in empty space, that locally no other round solution exists, and how light bends and orbits turn there. Weak waves travel at the speed of light. The tests support the end of the chain. They say little about the chain, because other routes lead to the same equation."
   },
   {
    "id": "L18",
@@ -955,7 +1124,16 @@
     "For the second half: no direct coupling between the two masses. The first half has no mediator at all, Newton’s potential acts directly"
    ],
    "gap": "Not evidence that gravity is quantum. Whether gravity acts through such a mediator is an assumption, disputed since 2025.",
-   "near": [],
+   "near": [
+    {
+     "name": "bmv_assumption_boundary_locc_vs_direct",
+     "file": "PhysProof/Physics/Gravity/GravitationalEntanglementLimits.lean",
+     "line": 1615,
+     "where": "main",
+     "says": "two qubits: every classical exchange leaves them separable, a direct coupling put in by hand does not; no evidence that gravity is quantum",
+     "mainLine": 1615
+    }
+   ],
    "exp": {
     "kind": "none",
     "text": "Proposed, not done.",
@@ -1012,8 +1190,17 @@
     "Each cell holds a bit of its own",
     "The readout is blind inside a cell"
    ],
-   "gap": "No arrow runs from the area limit to noise: the limit alone does not blur positions. Nothing about noise in time, so no prediction for an interferometer.",
-   "near": [],
+   "gap": "No arrow runs from the area limit to noise: the limit alone does not blur positions. Noise in time needs a further model put in by hand, so this is no prediction for an interferometer.",
+   "near": [
+    {
+     "name": "interferometer_refutes_blind_cell_boxcar_model",
+     "file": "PhysProof/Physics/Gravity/HolographicInterferometerNoise.lean",
+     "line": 974,
+     "where": "main",
+     "says": "with a model for noise in time added by hand, the blur becomes a noise floor that a measurement could contradict; no measured number is used",
+     "mainLine": 974
+    }
+   ],
    "exp": {
     "kind": "none",
     "text": "The Holometer tested specific noise models, not this statement.",
@@ -1100,7 +1287,16 @@
     "The records are independent once the outcome is given"
    ],
    "gap": "Not shown: that real surroundings make independent records, or how fast.",
-   "near": [],
+   "near": [
+    {
+     "name": "quantum_darwinism_asymptotic_plateau_and_redundancy",
+     "file": "PhysProof/Foundations/QuantumDarwinism/SpinEnvironmentDecoherence.lean",
+     "line": 1627,
+     "where": "main",
+     "says": "one model in which this happens: a qubit among many spins that do not touch each other leaves the same record in many separate groups",
+     "mainLine": 1627
+    }
+   ],
    "exp": {
     "kind": "indirect",
     "text": "Such copies were seen with superconducting qubits; coherence was not compared with this law, as far as we read.",
@@ -1283,6 +1479,14 @@
      "where": "main",
      "says": "takes the causal set as given and calls it the spacetime",
      "mainLine": 43
+    },
+    {
+     "name": "quantum_vs_classical_two_party_causal_order",
+     "file": "PhysProof/Foundations/Pregeometry/QuantumCausalOrder.lean",
+     "line": 1232,
+     "where": "main",
+     "says": "quantum: two qubit laboratories without a fixed order win a game more often (0.854) than any order allows (0.75), inside a formalism; no physical realisation is claimed",
+     "mainLine": 1232
     }
    ],
    "exp": {
@@ -1323,6 +1527,14 @@
      "where": "main",
      "says": "curved",
      "mainLine": 50
+    },
+    {
+     "name": "alexandrov_zeeman_chronological",
+     "file": "PhysProof/Foundations/Pregeometry/AlexandrovZeeman.lean",
+     "line": 1215,
+     "where": "main",
+     "says": "flat, three or more dimensions, no smoothness assumed",
+     "mainLine": 1215
     }
    ],
    "assumes": [
@@ -1349,7 +1561,7 @@
    "b": "Full metric",
    "claim": "order + volume ⟹ metric",
    "status": "special",
-   "scope": "flat 2D; dense families in flat 4D",
+   "scope": "flat 2D; dense families in flat 4D; curved: light cones and volume, for C¹ maps, 3 or more dimensions",
    "theorems": [
     {
      "name": "order_plus_number_eq_geometry",
@@ -1366,10 +1578,18 @@
      "where": "main",
      "says": "",
      "mainLine": 102
+    },
+    {
+     "name": "curved_null_cone_lorentzian_measure_isometry",
+     "file": "PhysProof/Foundations/Pregeometry/CurvedVolumeMetricRecovery.lean",
+     "line": 491,
+     "where": "main",
+     "says": "curved patch: a one-to-one C¹ map that keeps light cones and volume keeps the metric",
+     "mainLine": 491
     }
    ],
    "assumes": [],
-   "gap": "Flat spacetime only.",
+   "gap": "In curved spacetime light cones and volume are compared, not an order of points and their number, and the map must already be continuously differentiable. With points that are counted the theorem is proved for flat spacetime only.",
    "near": [],
    "exp": {
     "kind": "math",
@@ -1380,7 +1600,7 @@
     "blms"
    ],
    "tested": [],
-   "plain": "Order gives the shape, counting gives the size. Together they give the geometry, proved here for flat spacetime."
+   "plain": "Order gives the shape, counting gives the size. Together they give the geometry, proved here for flat spacetime, and for smooth maps of curved ones."
   },
   {
    "id": "B4",
@@ -1389,7 +1609,7 @@
    "b": "Dimension and volume",
    "claim": "order fraction ⟶ 1/2 a.s. in 2D,  Var N = ρV",
    "status": "special",
-   "scope": "2D diamond; Poisson process in flat 4D",
+   "scope": "2D and 4D diamond, points placed independently; Poisson process in flat 4D",
    "theorems": [
     {
      "name": "ae_prefixFraction_tendsto",
@@ -1406,12 +1626,20 @@
      "where": "main",
      "says": "no preferred direction",
      "mainLine": 195
+    },
+    {
+     "name": "ae_dimension_consistency_4D",
+     "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyer4DSprinkling.lean",
+     "line": 1315,
+     "where": "main",
+     "says": "4D: with more and more points the estimate of the dimension tends to 4, almost surely",
+     "mainLine": 1315
     }
    ],
    "assumes": [
     "The points are already scattered in a given spacetime"
    ],
-   "gap": "In 4D nothing is proved about random points, only the value of the known formula: 1/20 pairs per N², against 1/4 in 2D.",
+   "gap": "The laws hold for points placed independently in a flat diamond: half of all pairs are related in 2D, one tenth in 4D. They are not proved for the Poisson process or in curved spacetime.",
    "near": [],
    "exp": {
     "kind": "math",
@@ -1487,8 +1715,17 @@
     }
    ],
    "assumes": [],
-   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. For two layers this is shown in the literature, in general not.",
-   "near": [],
+   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. For two layers this is shown in the literature, in general not. With real weights, an easier question, two layers are treated here, and orders with three layers are not suppressed.",
+   "near": [
+    {
+     "name": "real_weight_dense_suppression_4d",
+     "file": "PhysProof/Foundations/Pregeometry/TwoLayerSuppression.lean",
+     "line": 1169,
+     "where": "main",
+     "says": "with real weights, not the oscillating ones of the path integral: two-layer orders with many links become rare against those with few",
+     "mainLine": 1169
+    }
+   ],
    "exp": {
     "kind": "none",
     "text": "",
@@ -1573,7 +1810,7 @@
    "b": "Wave equation",
    "claim": "E[B_ρ φ] ⟶ □φ − ½Rφ",
    "status": "special",
-   "scope": "mean only; flat 4D, conformally flat 2D",
+   "scope": "mean: flat 4D, conformally flat 2D; single set, smeared: flat 2D",
    "theorems": [
     {
      "name": "expected_tipDAlembertian_tendsto_conformallyFlat2d",
@@ -1590,10 +1827,18 @@
      "where": "main",
      "says": "",
      "mainLine": 142
+    },
+    {
+     "name": "smearedDAlembertian2d_tendsto_in_prob_minkowskiBox",
+     "file": "PhysProof/Foundations/Pregeometry/SmearedCausalSetDAlembertian.lean",
+     "line": 4011,
+     "where": "main",
+     "says": "flat 2D: smeared, a single random set comes close to □φ with a probability that tends to 1",
+     "mainLine": 4011
     }
    ],
    "assumes": [],
-   "gap": "Averages over many random sets. For a single set the fluctuations grow with density unless they are smeared.",
+   "gap": "For a single set the fluctuations grow with density unless they are smeared. With smearing, a single set is treated only in flat 2D, without curvature. In 4D and with curvature only the mean over many sets is proved.",
    "near": [],
    "exp": {
     "kind": "none",
@@ -1604,7 +1849,7 @@
     "bd"
    ],
    "tested": [],
-   "plain": "Averaged over many random scatterings, the dots carry waves and even feel curvature. A single scattering is noisy."
+   "plain": "Averaged over many random scatterings, the dots carry waves and even feel curvature. A single scattering is noisy; smoothed over a larger patch it works too, proved in flat 2D."
   },
   {
    "id": "B9",
@@ -1673,8 +1918,8 @@
     "L03"
    ],
    "title": "Axioms about what?",
-   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. The library now has types for yes-or-no systems (StateSpace) and their pairs (ReadByParts), with density matrices as one case. Nothing leads from the axioms of the papers to density matrices, so L01 stays open.",
-   "fix": "Extend it to pairs and transformations, then prove that the axioms give an equivalence with MState d."
+   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. It has types for yes-or-no systems (StateSpace) and their pairs (ReadByParts). For two levels, the conditions of L25 now lead to density matrices. For more levels nothing leads there, so L01 stays open.",
+   "fix": "Extend it to more levels, pairs and transformations, then prove that the axioms give an equivalence with MState d."
   },
   {
    "id": "J02",
@@ -1683,8 +1928,8 @@
     "L08"
    ],
    "title": "Matrices and regions",
-   "text": "Sᵥₙ and qRelativeEnt take finite matrices. A region of a field has no density matrix; its entropy is infinite. Araki’s relative entropy covers both kinds of algebra, for faithful states, and for invertible density matrices it equals qRelativeEnt.",
-   "fix": "Work it out for a region of the free field, and prove that it is finite there."
+   "text": "Sᵥₙ and qRelativeEnt take finite matrices. A region of a field has no density matrix; its entropy is infinite. Araki’s relative entropy covers both kinds of algebra, for faithful states, and for invertible density matrices it equals qRelativeEnt. For coherent states of the free field on a wedge it is worked out and finite.",
+   "fix": "Do the same for other states and for bounded regions."
   },
   {
    "id": "J03",
@@ -1760,7 +2005,7 @@
  ],
  "plain": [
   "Can gravity be derived from information? The page draws the two known roads and marks every step for what it is. Press SEND SIGNAL: the light runs as far as the steps you accept will carry it.",
-  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Three more are proved for a special case only: the rule for chances in finite systems (L02), the warmth of one simple field in flat space (L09), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the eight.",
+  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Four more are proved for a special case only: the rule for chances (L02), the comparison of simple states of one field on half of flat space (L08), the warmth of that field (L09), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the nine.",
   "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, was done by others on paper and is not in this library.",
   "Accept published papers, the special cases and three assumptions as well, and the upper road does reach Einstein’s equation. The three assumptions are the price: a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example the rule for chances also for fields. And that chances add up and depend only on the outcome is assumed, not explained.",
   "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture. Its first step is proved only under a strong extra condition.",

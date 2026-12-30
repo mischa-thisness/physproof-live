@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.InfiniteBuschTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With infinitely many levels, chances come from one quantum state (a density matrix) exactly if they add up over countably many outcomes.",
+    "formal_envelope": "A Hilbert space with a countable basis. An effect is an operator between 0 and 1 that stands for one outcome. A chance is given to every effect, never negative, 1 for the certain effect, and additive for two effects.",
+    "proof_engine": "Two-term additivity extends the chances to a continuous linear function on all bounded operators. If the chances also add up over countably many outcomes, the function is the trace with one positive operator of trace 1. For the converse an ultrafilter gives a function that comes from no such operator."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.singularEffectMeasure_not_countablyAdditive",
+      "PhysProof.ItFromBit.singularEffectMeasure_no_density_operator"
+    ],
+    "audit_notes": "Standard axioms only. The theorem is an equivalence. `infinite_busch_normal_witness` gives an example with chances 1/2, 1/4, 1/8 and so on. The counterexample needs the axiom of choice."
+  },
+  "literature": {
+    "bib_keys": [
+      "Busch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Busch2003",
+        "ref": "Phys. Rev. Lett. 91, 120403 (2003)",
+        "role": "The theorem for effects, with countable sums"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Busch2003",
+        "ref": "Phys. Rev. Lett. 91, 120403 (2003)",
+        "role": "The theorem for effects, with countable sums"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Busch states the theorem for countable sums. The file adds a checked example of what happens if only finite sums count.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Hilbert spaces and ultrafilters, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Quantum systems with countably many levels. Mathematics about chances, no measurement.",
+      "where_idealization_breaks": [
+        "Sharp yes-or-no questions alone (Gleason’s theorem) are not treated for infinitely many levels.",
+        "Spaces without a countable basis are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For a qubit it is enough that chances add up two at a time. An atom has infinitely many levels, and there something odd can happen: a rule can give every single level the chance 0 and still give 1 to the question whether the system is in any level at all. The chance has escaped to infinity. If chances must add up over countably many outcomes, this can’t happen, and the textbook rule is the only one.",
+    "paper_vs_kernel_trap": "`busch_sigma_additive_iff_traceClass_density` doesn’t explain why chances in nature should add up over infinitely many outcomes. That is an assumption, and the counterexample shows that it is a real one.",
+    "key_equation_ascii": "mu(E) = tr(rho E)  <=>  mu(sum E_n) = sum mu(E_n)",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice"
+    ],
+    "try_it": "Give level n the chance 1/2 to the power n + 1, for n = 0, 1, 2 and so on. These chances add up to 1, and the density matrix has them on its diagonal. This is `infinite_busch_normal_witness`."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Chances add up over countably many outcomes",
+      "formal_binder": "IsCountablyAdditive μ",
+      "what_breaks_if_dropped": "A rule built with an ultrafilter gives 0 to every level and 1 to all together; that is impossible for a density matrix.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.singular_busch_counterexample",
+      "witness_module": "PhysProof.Foundations.ItFromBit.InfiniteBuschTheorem"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.busch_sigma_additive_iff_traceClass_density",
+    "informal_claim": "On a Hilbert space with a countable basis, chances for effects add up over countably many outcomes if and only if they are given by a positive operator with trace 1.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When a theorem moves from finite to infinite, look for the case that lives only at infinity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Gleason’s theorem for projections in a separable space."
+}

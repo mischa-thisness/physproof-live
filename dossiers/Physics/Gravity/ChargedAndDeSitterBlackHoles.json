@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Gravity.ChargedAndDeSitterBlackHoles",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The metric of a charged black hole solves Einstein’s equation with its electric field; one with a cosmological constant is checked too.",
+    "formal_envelope": "Four dimensions, coordinates t, r, θ, φ, with r > 0, away from the horizons and from the axis. Mass M and charge Q are any numbers, in units with G = c = 1. The electric field is Q/r² along the radius.",
+    "proof_engine": "The curvature of a static round metric with one free function is computed. Then the function for charge, or for a cosmological constant, is put in and compared with the energy of the field."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ChargedAndDeSitterBlackHoles.reissnerNordstrom_4d_witness",
+      "PhysProof.ChargedAndDeSitterBlackHoles.schwarzschildDeSitter_4d_witness"
+    ],
+    "audit_notes": "Standard axioms only. Maxwell’s equations for the field are a separate theorem in the file, `reissnerNordstrom_maxwell_equations`."
+  },
+  "literature": {
+    "bib_keys": [
+      "Reissner1916",
+      "ChristodoulouRuffini1971",
+      "Kottler1918"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Reissner1916",
+        "ref": "Ann. Phys. 355, 106 (1916)",
+        "role": "The metric with charge"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Kottler1918",
+        "ref": "Ann. Phys. 361, 401 (1918)",
+        "role": "The metric with a cosmological constant"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Reissner and Kottler find the metrics. Here they are given, and the theorems say that they are solutions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives and matrices, no curvature of a metric in coordinates.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Coordinates away from the horizons and the axis.",
+      "where_idealization_breaks": [
+        "Whether other solutions exist is not asked.",
+        "Horizons themselves, and spin, are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An electric field carries energy, and energy bends space. So outside a charged body space isn’t empty in the sense of Einstein’s equation: the field itself is a source. The metric gets an extra term Q²/r², and the file checks that this term is exactly what the field’s energy demands.",
+    "paper_vs_kernel_trap": "`reissnerNordstrom_einstein_maxwell` doesn’t say that charged black holes exist. Any real one would lose its charge quickly, and that is not part of the file.",
+    "key_equation_ascii": "f = 1 - 2M/r + Q^2/r^2  =>  G = 8 pi T_em,  R = 0",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "M = 1, Q = 1/2, r = 4: the factor for time is 1 - 1/2 + 1/64 = 33/64. The scalar curvature is 0, but the Ricci tensor isn’t."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The electric field is included",
+      "formal_binder": "(radialElectricField Q)",
+      "what_breaks_if_dropped": "At r = 4 with M = 1 and Q = 1/2 the Ricci tensor is not 0, so the metric with charge doesn’t solve the equation for empty space.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ChargedAndDeSitterBlackHoles.reissnerNordstrom_4d_witness",
+      "witness_module": "PhysProof.Physics.Gravity.ChargedAndDeSitterBlackHoles"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ChargedAndDeSitterBlackHoles.reissnerNordstrom_einstein_maxwell",
+    "informal_claim": "At every point of the chart the metric with mass M and charge Q satisfies Einstein’s equation with the energy of the radial electric field Q/r².",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When two equations belong together, prove both and say where each one stands.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that round charged solutions have no other form."
+}

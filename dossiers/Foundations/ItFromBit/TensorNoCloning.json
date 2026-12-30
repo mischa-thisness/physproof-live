@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.TensorNoCloning",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "No reversible machine can copy two different quantum states that overlap.",
+    "formal_envelope": "Any complex Hilbert space H, finite or infinite, and any map of H ⊗ H that keeps inner products (an isometry), acting on a state and a blank. Overall phases are allowed. A second version adds a further system for the machine.",
+    "proof_engine": "An isometry keeps the inner product. If both states were copied, the overlap would equal its own square, so its size is 0 or 1. States with overlap 1 are the same up to a phase."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.cnotMatrix_does_not_clone_plus"
+    ],
+    "audit_notes": "Standard axioms only. `cnotMatrix_clones_basis` shows the other side: states that don’t overlap can be copied, so the condition on the overlap is needed."
+  },
+  "literature": {
+    "bib_keys": [
+      "WoottersZurek1982"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "WoottersZurek1982",
+        "ref": "Nature 299, 802 (1982)",
+        "role": "A single quantum can’t be cloned"
+      },
+      "direct_formalized_source": {
+        "bib_key": "WoottersZurek1982",
+        "ref": "Nature 299, 802 (1982)",
+        "role": "A single quantum can’t be cloned"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper argues for one photon. Here any Hilbert space, phases and an extra system are included.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has tensor products of inner product spaces, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact copies by one fixed isometry.",
+      "where_idealization_breaks": [
+        "Approximate copies and copies that succeed only sometimes are not treated."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A copy machine takes a sheet and a blank and gives back two equal sheets. For quantum states there is no such machine, except for sets of states that can be told apart with certainty. The reason is short: reversible quantum motion keeps the overlap of two states, but two copies overlap less than one.",
+    "paper_vs_kernel_trap": "The theorem doesn’t forbid copying classical data. States with overlap 0, such as 0 and 1 of a bit, can be copied, and the file proves that a CNOT gate does it.",
+    "key_equation_ascii": "<psi,phi> = <psi,phi>^2 (up to phases)  =>  |<psi,phi>| = 0 or 1",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Copy 0 and 1 with a CNOT gate: it works. Feed it the state plus, half 0 and half 1: out comes an entangled pair, not two copies of plus. This is `cnotMatrix_does_not_clone_plus`."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The two states overlap",
+      "formal_binder": "(horth : inner ℂ ψ φ ≠ 0)",
+      "what_breaks_if_dropped": "For two states without overlap a CNOT gate makes perfect copies.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.cnotMatrix_clones_basis",
+      "witness_module": "PhysProof.Foundations.ItFromBit.TensorNoCloning"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.tensor_no_cloning_isometry",
+    "informal_claim": "For two unit vectors that overlap and are not multiples of each other, no isometry of H ⊗ H turns each of them with a blank into two copies, up to phases.",
+    "key_tactic_idioms": [
+      "inner_map_map",
+      "nlinarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "A theorem that forbids something should come with the nearest case that is allowed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the best possible quality of approximate copies."
+}

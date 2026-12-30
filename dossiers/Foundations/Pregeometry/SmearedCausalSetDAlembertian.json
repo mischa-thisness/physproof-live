@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SmearedCausalSetDAlembertian",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Averaged over a larger patch, a wave operator made from counted points comes close to the real one on a single random set, in flat 2D.",
+    "formal_envelope": "A causal diamond in flat 2D spacetime, a field that is twice continuously differentiable at the tip, and points scattered by a Poisson process. The operator averages over a patch that shrinks more slowly than the distance between points, with an exponent α between 0 and 1/6.",
+    "proof_engine": "The mean of the smeared operator equals that of the plain one at a lower density. The variance is bounded and tends to 0 for this range of α. Chebyshev’s inequality then gives convergence in probability."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.SmearedCausalSetDAlembertian.discreteDAlembertian2d_const_prob_dev_eq_one"
+    ],
+    "audit_notes": "Standard axioms only. The file also proves why smearing is needed: without it the variance grows without bound as points are added."
+  },
+  "literature": {
+    "bib_keys": [
+      "Sorkin2007Nonlocality",
+      "BenincasaDowker2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Sorkin2007Nonlocality",
+        "ref": "arXiv:gr-qc/0703099 (2007)",
+        "role": "Proposes the smeared operator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The operator in 2D and 4D, with curvature"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers argue with means and simulations. Here convergence in probability is proved, and only in flat 2D.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Poisson measures and Chebyshev’s inequality, not this operator.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat 2D spacetime, high density.",
+      "where_idealization_breaks": [
+        "Curvature is not included.",
+        "Four dimensions are not covered with smearing.",
+        "Convergence along a single growing set, almost surely, is not proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A wave equation needs derivatives, and a cloud of points has none. One can add up field values with alternating signs over points that lie just before a given point. On average this gives the right answer, but for one cloud the errors get worse the denser it is. If the sum is spread over many more points, the errors cancel and one cloud is enough.",
+    "paper_vs_kernel_trap": "The theorem says that large errors become rare. It doesn’t say that each random set gives a good value at every density, and there is no curvature in it.",
+    "key_equation_ascii": "Prob( |B f - box f| >= delta ) -> 0  as density -> infinity",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "With α = 1/10 and a density of 10¹⁰ points per unit of volume, the scale is 10¹⁰ to the power −1/10, that is 1/10. The patch then holds far more points than the few nearest ones."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The sum is smeared",
+      "formal_binder": "(sorkinScale α density)",
+      "what_breaks_if_dropped": "Without smearing, even for a constant field, the operator is far from 0 with certainty.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.SmearedCausalSetDAlembertian.discreteDAlembertian2d_const_prob_dev_eq_one",
+      "witness_module": "PhysProof.Foundations.Pregeometry.SmearedCausalSetDAlembertian"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.SmearedCausalSetDAlembertian.smearedDAlembertian2d_tendsto_in_prob_minkowskiBox",
+    "informal_claim": "For a flat 2D diamond, a field twice continuously differentiable at the tip and 0 < α < 1/6, the smeared operator at scale density^(-α) converges in probability to the wave operator at the tip.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A correct mean says little about a single case. Look at the variance too.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the variance in four dimensions and add curvature."
+}

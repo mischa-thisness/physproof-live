@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.LocalTomographyElimination",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Quantum theory needs N² numbers for N levels; real and quaternion versions and classical bits fail one of the conditions.",
+    "formal_envelope": "A theory with a system for each number N of levels, whose two-level states form a ball and whose pairs of two-level systems turn part by part and interact. Compared with it: real, complex and quaternion matrices, and classical chances.",
+    "proof_engine": "The numbers needed for a state are counted for each kind of matrix. For a pair the counts must multiply, and this holds for complex matrices and for classical chances only. An earlier theorem then turns the conditions on pairs into N²."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.real_fails_local_tomography",
+      "PhysProof.ItFromBit.quat_fails_local_tomography",
+      "PhysProof.ItFromBit.ball_one_not_transitive_pure"
+    ],
+    "audit_notes": "Standard axioms only. `hardy_l25_uniquely_forces_N_sq_nonvacuous` shows that the conditions can be met. The counts are also proved as dimensions of spaces of matrices, not only as formulas."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hardy2001FiveAxioms"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hardy2001FiveAxioms",
+        "ref": "arXiv:quant-ph/0101012 (2001)",
+        "role": "Finds the count N to the power r and singles out r = 2"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hardy2001FiveAxioms",
+        "ref": "arXiv:quant-ph/0101012 (2001)",
+        "role": "Finds the count N to the power r and singles out r = 2"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Hardy goes on to the full theory. Here only the count N² is reached, and the rivals are ruled out one by one.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and dimensions, not these comparisons.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A count of parameters. No measurement.",
+      "where_idealization_breaks": [
+        "The count N² doesn’t say that states are complex matrices.",
+        "That a pair of systems with M and N levels has MN levels is part of the setting."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "How many numbers describe a state? For a classical die with N faces it is N, counting the total. For quantum theory it is N². If one measures the parts of a pair and compares notes, this must be enough to know the whole pair, so the counts must multiply. With real numbers the pair has too many, with quaternions too few. The classical count works, but a classical bit can’t move smoothly from 0 to 1 through sharp states.",
+    "paper_vs_kernel_trap": "`hardy_l25_uniquely_forces_N_sq` is a theorem about a number. It doesn’t say that the states are density matrices; for two levels that is proved in another file, for more levels it is open.",
+    "key_equation_ascii": "K(N) = N^2;  real: N(N+1)/2,  quaternion: N(2N-1),  classical: N",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Two real qubits: one needs 3 numbers, so the parts show 3 · 3 = 9. But real 4 × 4 matrices have 10. The tenth can’t be seen in any measurement on the parts. With complex numbers it is 4 · 4 = 16 on both sides."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Complex numbers instead of real ones",
+      "formal_binder": "ParameterCount K_real",
+      "what_breaks_if_dropped": "With real matrices a pair needs more numbers than its parts can show.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.real_fails_local_tomography",
+      "witness_module": "PhysProof.Foundations.ItFromBit.LocalTomographyElimination"
+    },
+    {
+      "hypothesis_label": "Smooth reversible motion",
+      "formal_binder": "(φ : Motion (ball 1))",
+      "what_breaks_if_dropped": "Between the two sharp states of a classical bit there is no smooth reversible path.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.ball_one_not_transitive_pure",
+      "witness_module": "PhysProof.Foundations.ItFromBit.LocalTomographyElimination"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.2,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.hardy_l25_uniquely_forces_N_sq",
+    "informal_claim": "In a level theory whose two-level states form a ball and whose pairs turn part by part and interact, a system with N levels needs exactly N² numbers.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A count that comes out right is a sign, not a structure. Say which of the two is proved.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that the states with N² numbers are density matrices for every N."
+}

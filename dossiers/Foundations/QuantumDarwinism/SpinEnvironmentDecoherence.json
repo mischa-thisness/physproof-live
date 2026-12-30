@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpinEnvironmentDecoherence",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In a simple model, many separate parts of the surroundings hold the same record of a quantum bit.",
+    "formal_envelope": "One central qubit coupled to N spins with equal strength g₀. The spins don’t touch each other, and the coupling doesn’t change the value of the qubit. The time is such that |cos(g₀t)| < 1.",
+    "proof_engine": "The joint state is written down exactly. What a group of m spins knows about the qubit depends only on |cos(g₀t)| to the power m, which tends to 0. The spins are then divided into N/m groups."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.SpinEnvironmentDecoherence.spinStar_partial_record_witness"
+    ],
+    "audit_notes": "Standard axioms only. The quantity is mutual information. The plateau is at the entropy H(p) of the qubit’s two chances."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "ZwolakRiedelZurek2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181 (2009)",
+        "role": "Quantum Darwinism"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ZwolakRiedelZurek2014",
+        "ref": "Phys. Rev. Lett. 112, 140406 (2014)",
+        "role": "Records and their redundancy in such models"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers treat more general surroundings. Here all spins couple equally and start in the same state.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and logarithms, not this model.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A model that can be solved exactly.",
+      "where_idealization_breaks": [
+        "Spins that touch each other are left out.",
+        "Warm surroundings are left out.",
+        "Couplings that also change the qubit are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "You see a cup because light carries many copies of the news about it, and everybody catches different light. In the model, each spin of the surroundings picks up a little about the central qubit. A group of m spins knows nearly everything there is to know about its value, and there are N/m such groups. So many observers can find out the same thing without disturbing it.",
+    "paper_vs_kernel_trap": "The theorem doesn’t say that every system behaves like this, or why one outcome occurs. It is one model with equal couplings.",
+    "key_equation_ascii": "|I(S:F) - H(p)| <= delta  for m <= |F| <= N - m;  N/m separate records",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "mathlib4"
+    ],
+    "try_it": "Four spins, g₀ = 1, t = π/2 and equal chances: every group of one, two or three spins has the mutual information ln 2 with the qubit, and all four together have 2 ln 2. This is `spinStar_darwinism_concrete_witness`."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The time is not one where the spins have returned",
+      "formal_binder": "(hlt : |Real.cos (g₀ * t)| < 1)",
+      "what_breaks_if_dropped": "At times with |cos(g₀t)| = 1 the spins hold no record at all, because their two states are equal up to a sign.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumDarwinism.SpinEnvironmentDecoherence.quantum_darwinism_asymptotic_plateau_and_redundancy",
+    "informal_claim": "For every δ > 0 there is a group size m, not depending on N, such that every group with between m and N − m spins has mutual information within δ of H(p) with the qubit, and there are N/m separate groups of size m.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Say how large a group must be before praising the number of groups.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Let the spins touch each other, and start them warm."
+}

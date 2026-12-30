@@ -1,0 +1,141 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.LandauerAssumptionRefutations",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Landauer’s bound on the heat of erasing needs all three of its assumptions; without any one of them, two qubits break it.",
+    "formal_envelope": "A system and a heat bath with finitely many levels. The three assumptions: system and bath start uncorrelated, the bath starts in thermal equilibrium at inverse temperature β, and the two together evolve by a unitary. For the counterexamples both are qubits and β > 0.",
+    "proof_engine": "The bound itself comes from the balance of entropy found by Reeb and Wolf. For each assumption an explicit state and process are written down that keep the other two, and entropy and heat are computed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.InformationThermodynamics.LandauerAssumptionRefutations.not_landauer_without_uncorrelated",
+      "PhysProof.InformationThermodynamics.LandauerAssumptionRefutations.not_landauer_without_gibbs_bath",
+      "PhysProof.InformationThermodynamics.LandauerAssumptionRefutations.not_landauer_without_unitary"
+    ],
+    "audit_notes": "Standard axioms only. `correlated_reeb_wolf_heat_identity` also gives the balance with correlations, so the first counterexample is explained by a known term and is no mystery."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReebWolf2014",
+      "Landauer1961"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011 (2014)",
+        "role": "States the three assumptions and proves the bound"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Landauer1961",
+        "ref": "IBM J. Res. Dev. 5, 183 (1961)",
+        "role": "The bound on the heat of erasing"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Reeb and Wolf prove the bound and discuss its assumptions. Here each assumption gets a counterexample that Lean checks.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and logarithms, no heat baths.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite quantum systems. Mathematics about a bound, no measured heat.",
+      "where_idealization_breaks": [
+        "Baths with infinitely many levels are not treated.",
+        "The bath with more population above than below has no positive temperature; it is a stored resource."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Erasing a bit in contact with a heat bath costs at least kT ln 2 of heat. That sounds like a law without exceptions, but it has small print. If the bath is entangled with the bit, the link can be used up and the bath even cools. If the bath is charged like a battery, erasing gives energy back. If the process isn’t reversible as a whole, entropy vanishes from the books and no heat appears.",
+    "paper_vs_kernel_trap": "The counterexamples don’t say that Landauer’s bound is wrong or that heat can be had for free. The entangled bath and the inverted bath are resources that cost something to prepare, and that cost is not counted here.",
+    "key_equation_ascii": "dS <= beta dQ, if uncorrelated, thermal bath, unitary; each one is needed",
+    "glossary_anchors": [
+      "landauer-principle",
+      "mathlib4"
+    ],
+    "try_it": "Take a bit with one half chance for 0 and 1 and simply declare it to be 0, leaving the bath alone. Its entropy falls by ln 2 and the heat is 0. This is `refutation_drop_unitary`: the reset is no unitary of bit and bath together."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "System and bath start uncorrelated",
+      "formal_binder": "IsUncorrelated ρ_SR",
+      "what_breaks_if_dropped": "With an entangled pair the entropy of the system falls while the bath gives off heat.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationThermodynamics.LandauerAssumptionRefutations.refutation_drop_uncorrelated",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.LandauerAssumptionRefutations"
+    },
+    {
+      "hypothesis_label": "The bath is thermal",
+      "formal_binder": "HasGibbsBath β qubitHamiltonian ρ_SR",
+      "what_breaks_if_dropped": "A swap with an inverted bath erases the bit, and the bath loses energy.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationThermodynamics.LandauerAssumptionRefutations.refutation_drop_gibbs_fullRank",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.LandauerAssumptionRefutations"
+    },
+    {
+      "hypothesis_label": "The whole evolves by a unitary",
+      "formal_binder": "IsUnitaryChannel Φ",
+      "what_breaks_if_dropped": "A reset of the system alone removes ln 2 of entropy without any heat.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationThermodynamics.LandauerAssumptionRefutations.refutation_drop_unitary",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.LandauerAssumptionRefutations"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.LandauerAssumptionRefutations.landauer_three_assumptions_pairwise_sharp",
+    "informal_claim": "For a qubit and a qubit bath with β > 0, the drop in entropy is at most β times the heat if all three assumptions hold, and for each assumption there is a case that breaks the bound without it.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Before a bound is called a law, drop its assumptions one at a time and look for the case that breaks it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Count the cost of preparing the entangled and the inverted bath, and prove a bound for the whole cycle."
+}

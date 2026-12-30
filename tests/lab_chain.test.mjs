@@ -40,7 +40,7 @@ test('#lab/chain: each road is one line, and what is put in by hand stays marked
   for (let i = 1; i < causal.length; i++) assert.equal(link.get(causal[i]).a, link.get(causal[i - 1]).b, `${causal[i - 1]} to ${causal[i]}`);
   // Spacetime, the Clausius relation with S = A/4G, and conservation of energy. The Born rule, the warm vacuum and measured gravity are special cases.
   assert.deepEqual(main.filter((id) => link.get(id).status === 'assumed'), ['L07', 'L10', 'L19']);
-  assert.deepEqual(main.filter((id) => link.get(id).status === 'special'), ['L02', 'L09', 'L17']);
+  assert.deepEqual(main.filter((id) => link.get(id).status === 'special'), ['L02', 'L08', 'L09', 'L17']);
   assert.equal(main.filter((id) => link.get(id).status === 'proved').length, 5);
   assert.equal(link.get('L18').status, 'missing');
   const plain = map.plain.join(' ');

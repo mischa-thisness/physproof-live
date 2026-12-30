@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Gravity.GravitationalEntanglementLimits",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If two masses affect each other only through classical signals, they stay unentangled; a direct coupling put in by hand entangles them.",
+    "formal_envelope": "Two qubits, one for each mass, each standing for \"left\" or \"right\". On one side: any mixture of separate operations on the two, and limits of such. On the other: a unitary that gives a phase φ depending on both, with sin(φ/2) not 0.",
+    "proof_engine": "Separate operations keep a separable state separable, so the partial transpose stays positive and Bell’s inequality holds. For the coupling the state is computed, with its negativity and its Bell value."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Gravity.GravitationalEntanglementLimits.bmv_bell_chsh_violation"
+    ],
+    "audit_notes": "Standard axioms only. The file also finds how much noise the entanglement survives: for φ = π the visibility must be above √2 - 1."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bose2017Witness",
+      "MarlettoVedral2017"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bose2017Witness",
+        "ref": "Phys. Rev. Lett. 119, 240401 (2017)",
+        "role": "Proposes the experiment"
+      },
+      "direct_formalized_source": {
+        "bib_key": "MarlettoVedral2017",
+        "ref": "Phys. Rev. Lett. 119, 240402 (2017)",
+        "role": "The argument that a classical link can’t entangle"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers argue for a real experiment. Here two qubits and a phase are treated, without masses and distances.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices, not separability or negativity.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A model with two qubits. No experiment is evaluated.",
+      "where_idealization_breaks": [
+        "That gravity couples the masses in this way is not derived.",
+        "Classical signals back and forth are covered as mixtures of separate operations."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Put two tiny masses side by side, each in a superposition of left and right. If only classical messages go between them, they can become correlated but never entangled. If the pull of gravity acts as a quantum coupling, the phases differ with the distance and the masses become entangled. So entanglement, if it is ever seen, would exclude all classical messengers.",
+    "paper_vs_kernel_trap": "The theorem is no evidence that gravity is quantum. The coupling is put in by hand. It says which observation would tell the two cases apart, and so far there is no such observation.",
+    "key_equation_ascii": "classical link: separable, CHSH <= 2;  coupling: N = |sin(phi/2)|/2, CHSH > 2",
+    "glossary_anchors": [
+      "hensen-bell",
+      "mathlib4"
+    ],
+    "try_it": "For φ = π the negativity is 1/2 and the Bell value is 2√2, about 2.83: as strongly entangled as two qubits can be. For φ = 0.1 the negativity is about 0.025."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The coupling does something",
+      "formal_binder": "(hφ : Real.sin (φ / 2) ≠ 0)",
+      "what_breaks_if_dropped": "For φ = 0 the unitary does nothing and the state stays separable.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.GravitationalEntanglementLimits.bmv_assumption_boundary_locc_vs_direct",
+    "informal_claim": "For a product state of two qubits, mixtures of separate operations give only separable states with CHSH at most 2, while a direct coupling with sin(φ/2) ≠ 0 gives an entangled state with negativity |sin(φ/2)|/2 and CHSH above 2.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Write in the statement itself which part was put in by hand.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the phase from the gravitational field of two masses."
+}

@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CurvedVolumeMetricRecovery",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In curved spacetime, light cones and volume together fix the metric, for smooth one-to-one maps.",
+    "formal_envelope": "An open patch with d coordinates, d at least 3, and two continuous Lorentzian metrics. The map between the patches is one-to-one and continuously differentiable with an invertible derivative. It sends light directions to light directions and keeps the volume of every measurable set.",
+    "proof_engine": "Light directions fix the metric up to a positive factor at each point. The volume of small sets fixes the determinant. A positive factor to the power d that equals 1 is 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.CurvedVolumeMetricRecovery.dim_two_volume_null_sign_ambiguity"
+    ],
+    "audit_notes": "Standard axioms only. `curved_4d_order_volume_isometry_witness` gives an example in four dimensions with real curvature and a map that is not the identity."
+  },
+  "literature": {
+    "bib_keys": [
+      "HawkingKingMcCarthy1976",
+      "Malament1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HawkingKingMcCarthy1976",
+        "ref": "J. Math. Phys. 17, 174 (1976)",
+        "role": "Causal structure fixes the conformal metric"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Malament1977",
+        "ref": "J. Math. Phys. 18, 1399 (1977)",
+        "role": "The same from the causal order alone"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers start from an order or from paths and prove smoothness. Here smoothness and the light cones are assumed, and volume is added.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has measures and derivatives, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One coordinate patch.",
+      "where_idealization_breaks": [
+        "The order of events as such is used only for metrics that are flat up to a factor.",
+        "Whole manifolds are not treated.",
+        "Volume here is a measure, not a number of points."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Light cones tell the shape of spacetime at each point but not its size: a map can stretch everything by a factor and light won’t notice. Volume tells the size. Together nothing is left open. In the causal set idea, order gives the light cones and counting gives the volume, which is why this theorem matters there.",
+    "paper_vs_kernel_trap": "The theorem doesn’t start from an order of points and their number. It starts from light directions and a measure, and the map is assumed to be continuously differentiable.",
+    "key_equation_ascii": "g2 = w g1 (light cones),  w^d = 1 (volume)  =>  g2 = g1",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "Let the size factor be e^(2t) in flat coordinates: `curved_4d_order_volume_isometry_witness` takes this metric, applies a boost, doubles everything and shifts. With the matching factor on the other side, order, volume and metric all agree."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least three dimensions",
+      "formal_binder": "(hd3 : 3 ≤ d)",
+      "what_breaks_if_dropped": "In two dimensions the metric and its negative have the same light directions and the same volume.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.CurvedVolumeMetricRecovery.dim_two_volume_null_sign_ambiguity",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CurvedVolumeMetricRecovery"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CurvedVolumeMetricRecovery.curved_null_cone_lorentzian_measure_isometry",
+    "informal_claim": "For d at least 3, a one-to-one continuously differentiable map with invertible derivative between Lorentzian patches that keeps light directions and volume is an isometry.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When two facts together fix something, show what each one leaves open.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Drop the smoothness and start from the order of events in curved spacetime."
+}

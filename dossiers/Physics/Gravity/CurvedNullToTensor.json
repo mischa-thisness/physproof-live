@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Gravity.CurvedNullToTensor",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If Einstein’s equation holds along all light rays and energy is locally conserved, the full equation follows, with one constant Λ.",
+    "formal_envelope": "A connected coordinate patch of any dimension with a smooth Lorentzian metric. T is any smooth symmetric tensor without divergence. For every light direction k, Ric(k,k) = c · T(k,k).",
+    "proof_engine": "A symmetric form that is 0 on all light directions is a multiple of the metric. The multiple could change from point to point; the Bianchi identity and the conservation of T show that it is constant."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CurvedNullToTensor.euclidean_null_to_tensor_fails"
+    ],
+    "audit_notes": "Standard axioms only. `expFLRW_curved_null_to_tensor_witness` is an expanding universe that meets all conditions, with real curvature and matter."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "The last step of the derivation of Einstein’s equation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "The last step of the derivation of Einstein’s equation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Jacobson gets the equation along light rays from heat and entropy. Here it is an assumption.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has bilinear forms, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One connected patch.",
+      "where_idealization_breaks": [
+        "The equation along light rays is an input.",
+        "That energy is conserved is an input.",
+        "The value of Λ is not determined."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Jacobson’s idea gives Einstein’s equation only along light rays, because his heat flows across surfaces made of light. Is that enough? The light cone is thin, but it bends in every direction, and a tensor that vanishes on it has almost no freedom left. What remains is one number, and it is the same everywhere: the cosmological constant.",
+    "paper_vs_kernel_trap": "`curved_einstein_equation_of_null_and_conservation` doesn’t derive gravity from heat. It takes over at the point where the equation along light rays is already there.",
+    "key_equation_ascii": "Ric(k,k) = c T(k,k), div T = 0  =>  G + Lambda g = c T",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the plane with its ordinary metric. No direction except 0 has length 0, so \"equal on all light directions\" says nothing, and the matrix with entries 1 and 0 on the diagonal is no multiple of the metric. This is the counterexample in the file."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The metric has light directions",
+      "formal_binder": "(hsig : ∀ x ∈ U, IsLorentzianMetricAt g x)",
+      "what_breaks_if_dropped": "For an ordinary metric with only plus signs no direction has length 0, so the condition is empty and the conclusion fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CurvedNullToTensor.euclidean_null_to_tensor_fails",
+      "witness_module": "PhysProof.Physics.Gravity.CurvedNullToTensor"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CurvedNullToTensor.curved_einstein_equation_of_null_and_conservation",
+    "informal_claim": "On a connected patch with a smooth Lorentzian metric, if Ric(k,k) = c·T(k,k) for all light directions k and T is symmetric with divergence 0, then G + Λg = cT for one constant Λ.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Check that a condition \"for all light directions\" isn’t empty.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the equation along light rays from a quantum field."
+}

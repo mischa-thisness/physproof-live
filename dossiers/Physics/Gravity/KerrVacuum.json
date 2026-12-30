@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Gravity.KerrVacuum",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Kerr’s metric for a spinning black hole solves Einstein’s equation in empty space.",
+    "formal_envelope": "Four dimensions in Boyer–Lindquist coordinates, mass M and spin a any numbers, away from the horizons, from the ring where the metric breaks down and from the axis. No cosmological constant.",
+    "proof_engine": "The derivatives of the metric are written as polynomials divided by the two functions Σ and Δ. All components of the Ricci tensor are computed and reduce to 0."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.KerrVacuum.kerr_4d_rotating_witness"
+    ],
+    "audit_notes": "Standard axioms only. `kerr_4d_rotating_witness` finds a component of the curvature that isn’t 0 and a term that mixes time and angle, so it is neither flat nor without spin."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kerr1963"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kerr1963",
+        "ref": "Phys. Rev. Lett. 11, 237 (1963)",
+        "role": "Finds the metric"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Kerr1963",
+        "ref": "Phys. Rev. Lett. 11, 237 (1963)",
+        "role": "Finds the metric"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Kerr finds the metric. Here it is given, and the theorem says that it is a solution.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives and matrices, no curvature of a metric in coordinates.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Coordinates away from the horizons, the ring and the axis.",
+      "where_idealization_breaks": [
+        "That no other spinning solution exists is not proved.",
+        "Stability is not treated.",
+        "Points on the horizons and on the axis are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Real black holes spin. In 1963 Kerr found the metric for this case, almost fifty years after the one without spin. Checking it by hand is notorious, because dozens of long terms must cancel. The computer has carried this out to the last term, and what remains is 0.",
+    "paper_vs_kernel_trap": "The theorem doesn’t say that a collapsing star ends in this form. It is a check of a formula, away from the places where the coordinates fail.",
+    "key_equation_ascii": "Sigma = r^2 + a^2 cos^2 theta,  Delta = r^2 - 2Mr + a^2  =>  Ric = 0",
+    "glossary_anchors": [
+      "kerr-area",
+      "mathlib4"
+    ],
+    "try_it": "M = 2, a = 1, r = 5 on the equator: Δ is 25 - 20 + 1 = 6. The term that mixes time and angle is -4/5, one component of the curvature is -2/5, and the Ricci tensor is 0."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Away from the bad places of the chart",
+      "formal_binder": "(hx : x ∈ kerrDomain M a)",
+      "what_breaks_if_dropped": "Where Δ or Σ is 0, the formula divides by 0 and isn’t a metric.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.KerrVacuum.kerr_vacuum_einstein",
+    "informal_claim": "At every point of the chart with Σ > 0, Δ ≠ 0 and sin θ ≠ 0, the Ricci tensor, the scalar curvature and the Einstein tensor of Kerr’s metric are 0.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A long calculation needs a sample point with numbers that are not 0.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Join the outside and the inside through the horizon."
+}

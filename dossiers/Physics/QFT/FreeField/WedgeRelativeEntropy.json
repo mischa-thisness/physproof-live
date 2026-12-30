@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For the gentlest excitations of a simple field on half of flat space, relative entropy is finite and equals an energy.",
+    "formal_envelope": "The free scalar field with mass m > 0 in flat 4D spacetime. The states are coherent ones, made from the vacuum by a smooth source inside the right wedge. They are compared with the vacuum on this wedge, after Araki.",
+    "proof_engine": "On the wedge the modular flow of the vacuum is the boost. A coherent state is the vacuum moved by a unitary of the wedge, so its relative entropy is the mean boost energy times 2π, and this can be computed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy.wedge_coherent_araki_nonzero_finite_witness"
+    ],
+    "audit_notes": "Standard axioms only, and nothing is assumed about entropy. The file also shows that relative entropy falls when the wedge gets smaller."
+  },
+  "literature": {
+    "bib_keys": [
+      "Araki1975",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Araki1975",
+        "ref": "Publ. RIMS 11, 809 (1975)",
+        "role": "Relative entropy for general algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "J. Math. Phys. 16, 985 (1975)",
+        "role": "The boosts as modular flow"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Araki defines the quantity. Here it is computed for one family of states of one field.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Hilbert spaces, not quantum fields.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field, coherent states, one wedge and its shifts.",
+      "where_idealization_breaks": [
+        "That the entropy itself is infinite is not proved here.",
+        "That differences of entropy are finite is not proved here.",
+        "Other states, bounded regions, interactions and curved spacetime are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The entropy of a piece of empty space is said to be infinite, because the field fluctuates at every scale. Yet one can ask how well a given state can be told apart from the vacuum by somebody who sees only this piece. That number is relative entropy. For gentle waves it is finite, and it equals the energy that somebody accelerating along the wedge would count.",
+    "paper_vs_kernel_trap": "The theorem is about relative entropy only. It doesn’t prove that entropy is infinite or that differences are finite, and it covers coherent states only, not every state.",
+    "key_equation_ascii": "D(coherent | vacuum) = 2 pi <K_boost> < infinity",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "If the source is twice as strong, the relative entropy is four times as large, because the boost energy is quadratic in the source."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The source lies inside the wedge",
+      "formal_binder": "(hfW : Function.support (f : Position → ℝ) ⊆ WithLp.ofLp ⁻¹' rightRindlerWedge)",
+      "what_breaks_if_dropped": "A source in the other wedge changes nothing that can be measured in this one, so the formula with the boost energy would be wrong there.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy.left_wedge_excitation_zero_right_araki_neg_boost_energy",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy.wedge_coherent_arakiRelativeEntropy",
+    "informal_claim": "For every smooth source supported in the right wedge, Araki’s relative entropy of the coherent state to the vacuum on the wedge is finite, equals the boost energy, and is 0 exactly if the state is the vacuum.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Name the quantity exactly: relative entropy is not entropy.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat bounded regions and states that aren’t coherent."
+}

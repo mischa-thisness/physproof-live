@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.BlochBallQuantumEquiv",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If the states of a two-level system form a ball and the conditions of link L25 hold, they are exactly the density matrices of a qubit.",
+    "formal_envelope": "A theory with a system for each number of levels (`LevelTheory`). Its two-level system has a ball as its set of states, in some dimension k. For a pair of two-level systems, each part can be turned on its own, and some reversible motion makes the parts interact.",
+    "proof_engine": "An earlier theorem gives k = 3. The three coordinates of the ball are then read as the Bloch vector, which gives a density matrix, and yes-or-no questions become effects. The file also proves that unitaries of determinant 1 act on the ball as all rotations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.su2NegOne_ne_one"
+    ],
+    "audit_notes": "Standard axioms only. `levelTheory_ball_isomorphic_to_qubit_mState_nonvacuous` shows that the conditions can be met. Mixing of states and the chances of all answers are kept, not only the set of states."
+  },
+  "literature": {
+    "bib_keys": [
+      "Masanes2014BlochBall",
+      "Hardy2001FiveAxioms"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "Phys. Rev. A 89, 052316 (2014)",
+        "role": "Shows that interaction singles out the ball of dimension 3"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hardy2001FiveAxioms",
+        "ref": "arXiv:quant-ph/0101012 (2001)",
+        "role": "Derives quantum theory from axioms about information"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers go on to all dimensions. Here the match with density matrices is proved only for two levels.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices, unitary groups and rotations, not this match.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Theories with a two-level system whose states form a ball. Mathematics, no measurement.",
+      "where_idealization_breaks": [
+        "That the states form a ball is an assumption here.",
+        "More than two levels, pairs of qubits and their motion are not matched with matrices."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Picture every state of the simplest quantum system as a point of a ball: sharp states on the surface, mixtures inside. Nothing yet says that the ball has three dimensions, or that complex numbers are involved. If two such systems can be turned separately and can also interact reversibly, the ball must have dimension 3, and its points are the familiar density matrices of a qubit.",
+    "paper_vs_kernel_trap": "`levelTheory_ball_isomorphic_to_qubit_mState` doesn’t derive quantum theory from information alone. The ball and the conditions on pairs are put in, and for three or more levels nothing is said about matrices.",
+    "key_equation_ascii": "rho = (1 + r . sigma)/2,  |r| <= 1",
+    "glossary_anchors": [
+      "mathlib4",
+      "quantum-darwinism"
+    ],
+    "try_it": "The centre of the ball, r = 0, is the matrix 1/2 times the identity: every yes-or-no question about one direction gets the chance 1/2. A point on the surface, such as r = (0, 0, 1), is a sharp state."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The pair can interact",
+      "formal_binder": "(h : (Θ.pair 2 2).Interacts)",
+      "what_breaks_if_dropped": "Without interaction a ball of another dimension is not excluded, so three coordinates are not forced.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The states form a ball",
+      "formal_binder": "(e : SameStates (Θ.system 2) (ball k))",
+      "what_breaks_if_dropped": "A classical bit has two sharp states and a line between them, which is no ball of dimension 3.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.levelTheory_ball_isomorphic_to_qubit_mState",
+    "informal_claim": "For a level theory whose two-level states form a ball, whose pairs can be turned part by part and interact, the ball has dimension 3 and its states and questions match qubit density matrices and effects, with mixtures and chances kept.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A match of two sets of states is worth little if mixing and chances are not kept. Ask for both of them.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the match to three and more levels and to pairs, with their reversible motions."
+}

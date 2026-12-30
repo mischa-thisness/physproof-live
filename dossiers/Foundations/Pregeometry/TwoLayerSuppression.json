@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.TwoLayerSuppression",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With real weights, two-layer orders with many links become rare against those with few links; for three layers the argument fails.",
+    "formal_envelope": "Finite causal orders with two layers of a and b points, a + b = n. Each order gets the weight exp(βS), where S is the action of Benincasa and Dowker and β is a real number. \"Many links\" means at least δn², \"few\" means at most a bound B(n) that is not negative.",
+    "proof_engine": "For two layers the action depends only on the number of points and links. There are at most 2 to the power n²/4 such orders, and the weight of many links beats this number once β is large enough."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.TwoLayerSuppression.hourglass_twoLayer_formula_fails",
+      "PhysProof.Pregeometry.TwoLayerSuppression.hourglass_unsuppressed_4d"
+    ],
+    "audit_notes": "Standard axioms only. The result is our own; the paper supplies the action. The threshold is √6 · ln 2/(16δ) in 4D."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The action"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The action"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Loomis and Carlip treat the oscillating weights of the path integral. Here the weights are real and positive, an easier question.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sums and exponentials, not these orders.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite orders, real weights.",
+      "where_idealization_breaks": [
+        "The oscillating weights exp(iS/ħ) of the path integral are not treated.",
+        "Three-layer orders, by far the most common ones, are not suppressed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Nearly all large finite orders look nothing like spacetime: they have two or three layers. If spacetime is to come out of a sum over all orders, something must push these aside. The action does so for two layers with many links, if its weights are real numbers and strong enough. For three layers in the shape of an hourglass it fails.",
+    "paper_vs_kernel_trap": "The result doesn’t show that spacetime wins the sum over all orders. It compares two kinds of two-layer orders with each other, and with weights that are not those of quantum theory.",
+    "key_equation_ascii": "beta > sqrt 6 log 2 / (16 delta)  =>  Z_dense / Z_sparse -> 0",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "For δ = 1/8 the threshold is √6 · ln 2 · 8/16, about 0.85. Two equal layers can have at most n²/4 links, so δ = 1/8 means at least half of all possible ones."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Only two layers",
+      "formal_binder": "IsTwoLayer C",
+      "what_breaks_if_dropped": "For an hourglass with three layers the formula for the action is false, and the weight is larger than for the same number of points without links.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.TwoLayerSuppression.hourglass_unsuppressed_4d",
+      "witness_module": "PhysProof.Foundations.Pregeometry.TwoLayerSuppression"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.TwoLayerSuppression.real_weight_dense_suppression_4d",
+    "informal_claim": "For δ > 0 and β above √6 · ln 2/(16δ), the total weight of two-layer orders with at least δn² links, divided by that of those with few links, tends to 0 as n grows.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When a method works for one case, test the next harder one and write down that it fails.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat the oscillating weights, and find what could suppress three layers."
+}

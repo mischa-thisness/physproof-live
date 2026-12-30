@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.QuantumCausalOrder",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In a formalism without a fixed order of events, two quantum laboratories can win a game more often than is possible in any fixed order.",
+    "formal_envelope": "Two laboratories, each with one qubit coming in and one going out. What connects them is a process matrix: a matrix that gives proper chances for whatever the two do inside. \"Causally separable\" means a mixture of \"first A, then B\" and \"first B, then A\" by chance.",
+    "proof_engine": "The chance to win is linear in the process matrix, so it is enough to bound the two fixed orders, and both give at most 3/4. For the process of Oreshkov, Costa and Brukner the chance is computed with Pauli matrices."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.QuantumCausalOrder.ocbProcess_not_causallySeparable",
+      "PhysProof.Pregeometry.QuantumCausalOrder.ocb_quantum_violation"
+    ],
+    "audit_notes": "Standard axioms only. The bound 3/4 is reached by a fixed order (`classicChannelAB_achieves_three_fourths`), so it can’t be improved."
+  },
+  "literature": {
+    "bib_keys": [
+      "OreshkovCostaBrukner2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OreshkovCostaBrukner2012",
+        "ref": "Nat. Commun. 3, 1092 (2012)",
+        "role": "Process matrices and the game"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OreshkovCostaBrukner2012",
+        "ref": "Nat. Commun. 3, 1092 (2012)",
+        "role": "Process matrices and the game"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper treats any dimension. Here both laboratories hold qubits.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices, not process matrices.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A formalism for two qubit laboratories.",
+      "where_idealization_breaks": [
+        "No physical realisation of this process is known, and none is claimed.",
+        "More than two laboratories and larger systems are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two people in closed laboratories play a game: each gets a coin, and one of them must guess the other’s. Who has to guess is decided only at the last moment. If there is a fixed order, a signal can go one way only, and they win at most three times in four. Quantum theory without a fixed order has room for a link that wins about 85 times in 100.",
+    "paper_vs_kernel_trap": "`quantum_vs_classical_two_party_causal_order` is about what a formalism permits. It doesn’t show that events without order exist in nature, and it says nothing about gravity.",
+    "key_equation_ascii": "fixed order: p <= 3/4;  OCB process: p = (2 + sqrt 2)/4 = 0.854",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "Fixed order, A before B: A sends its coin. If B has to guess, B is right; if A has to guess, A is right half the time. Together 1/2 · 1 + 1/2 · 1/2 = 3/4."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The process has a definite order, or is a mixture of orders",
+      "formal_binder": "CausallySeparable W",
+      "what_breaks_if_dropped": "The process of Oreshkov, Costa and Brukner wins with chance (2 + √2)/4.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.QuantumCausalOrder.ocb_quantum_violation",
+      "witness_module": "PhysProof.Foundations.Pregeometry.QuantumCausalOrder"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.QuantumCausalOrder.quantum_vs_classical_two_party_causal_order",
+    "informal_claim": "For qubit laboratories every causally separable process wins the game with chance at most 3/4, this value is reached, and one valid process wins with (2 + √2)/4 and so is not causally separable.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Say whether a formalism permits something or nature shows it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat larger systems and the process known as the quantum switch."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Gravity.HolographicInterferometerNoise",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a limit on information causes a certain noise in time, an interferometer must see at least a known amount; seeing less contradicts the model.",
+    "formal_envelope": "An arm of length L, a small length ℓ and a register that can hold only as much as its area allows. The noise in time is an assumption: its correlation is constant for one round trip of the light and then stops, the \"boxcar\". The measured value is a variable, not a number.",
+    "proof_engine": "An earlier theorem gives a lower bound for the blur of a position. With the boxcar the noise spectrum is a sinc² curve, and up to half the inverse round-trip time it stays above 4/π² of its value at 0."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Gravity.HolographicInterferometerNoise.holographic_interferometer_concrete_witness"
+    ],
+    "audit_notes": "Standard axioms only. The model is our own. The file also shows that limited storage alone forces no noise: a sharp position with no blur is allowed."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chou2017Holometer"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chou2017Holometer",
+        "ref": "Class. Quantum Grav. 34, 065005 (2017)",
+        "role": "The instrument this kind of model is about"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Chou2017Holometer",
+        "ref": "Class. Quantum Grav. 34, 065005 (2017)",
+        "role": "The instrument this kind of model is about"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper reports a measurement. None of its numbers is used here.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integrals and trigonometry, not noise spectra.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A model with an assumed correlation in time.",
+      "where_idealization_breaks": [
+        "Another correlation in time gives another spectrum.",
+        "No measured number is in the file."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Suppose space can hold only so much information, and positions blur because of it. An interferometer compares two lengths very precisely, so it might notice. But a blur alone isn’t noise: one must also say how fast it changes. With one simple guess for that, the instrument would have to show a hum at low frequencies. Silence would then rule out this guess.",
+    "paper_vs_kernel_trap": "The theorem doesn’t say that space is grainy or that an experiment has excluded it. It says: if the model holds and the measured noise is smaller than the bound, there is a contradiction.",
+    "key_equation_ascii": "S(f) = 2 sigma^2 T sinc^2(pi f T) >= (8 log 2 / 9 pi^2) L^2 l / c",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "mathlib4"
+    ],
+    "try_it": "With L = 40, ℓ = 1 and c = 1 light needs 80 units for a round trip. In the model the noise is largest at frequency 0 and vanishes at exactly 1/80."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The model for noise in time",
+      "formal_binder": "(boxcarAutocorr σ (roundTripTime L c))",
+      "what_breaks_if_dropped": "Limited storage alone allows a sharp position with no blur, so without a model there is no noise floor.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.HolographicInterferometerNoise.holographic_interferometer_concrete_witness",
+      "witness_module": "PhysProof.Physics.Gravity.HolographicInterferometerNoise"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.HolographicInterferometerNoise.interferometer_refutes_blind_cell_boxcar_model",
+    "informal_claim": "In the boxcar model with a register limited by area, at frequencies up to half the inverse round-trip time, a measured noise below (8 ln 2/9π²)·L²ℓ/c lies below the noise of the model.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Before calling something a prediction, list what was put in by hand.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the correlation in time from a theory instead of choosing it."
+}

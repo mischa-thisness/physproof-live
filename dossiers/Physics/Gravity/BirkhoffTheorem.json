@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Gravity.BirkhoffTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Empty space around anything round has Schwarzschild’s metric locally, even if the metric was allowed to change with time.",
+    "formal_envelope": "A round metric with two smooth functions α(t, r) and β(t, r), on a box of times, radii and angles, where r measures the area of the spheres. The Einstein tensor is 0 there, without a cosmological constant.",
+    "proof_engine": "One component of the Ricci tensor says that β doesn’t change with time. A sum of two others ties α to β. A third says that r(1 - e^(-2β)) is a constant, called 2M. A new time coordinate absorbs what is left of α."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.BirkhoffTheorem.nonstatic_beta_not_ricci_flat",
+      "PhysProof.Physics.Gravity.BirkhoffTheorem.constant_nonzero_beta_not_ricci_flat"
+    ],
+    "audit_notes": "Standard axioms only. The change of time is given explicitly and proved to turn one metric into the other. `birkhoff_nonvacuity_time_dependent_witness` is a metric that does change with time in its first form."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jebsen1921Birkhoff"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jebsen1921Birkhoff",
+        "ref": "Ark. Mat. Astron. Fys. 15, 18 (1921)",
+        "role": "First proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Jebsen1921Birkhoff",
+        "ref": "in coordinates with the area radius",
+        "role": "The form proved here"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The full theorem is about every round vacuum spacetime. Here the coordinates are given and the patch lies outside the horizon.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives, no curvature of a metric in coordinates.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A patch outside the horizon, no cosmological constant.",
+      "where_idealization_breaks": [
+        "The horizon r = 2M and the inside are not covered.",
+        "The case where the area doesn’t change in space is left out.",
+        "Nothing is said about a whole spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A star may pulse, shrink or collapse. As long as it stays round, the empty space outside doesn’t notice: its metric is always the same, with one number, the mass. That is why there are no gravitational waves from a round star, however wildly it pulses.",
+    "paper_vs_kernel_trap": "M in the theorem is just a constant and may be 0 or negative; that it is the mass of a body is not proved. The form of the metric with α and β is an assumption, not derived from roundness alone.",
+    "key_equation_ascii": "G = 0, round  =>  ds^2 = -(1-2M/r) dT^2 + dr^2/(1-2M/r) + r^2 dOmega^2",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take Schwarzschild’s metric and replace t by a clock that runs unevenly. The metric now changes with time on paper. The theorem finds the even clock again and shows that nothing has changed."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Empty space",
+      "formal_binder": "(hG : ∀ x ∈ sphericalBox I_t I_r I_θ, einsteinTensor (sphericalMetric α β) x = 0)",
+      "what_breaks_if_dropped": "With β = t the Ricci tensor has a component 1/2, so such a metric needs matter.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.BirkhoffTheorem.nonstatic_beta_not_ricci_flat",
+      "witness_module": "PhysProof.Physics.Gravity.BirkhoffTheorem"
+    },
+    {
+      "hypothesis_label": "No matter at rest either",
+      "formal_binder": "(hG : ∀ x ∈ sphericalBox I_t I_r I_θ, einsteinTensor (sphericalMetric α β) x = 0)",
+      "what_breaks_if_dropped": "With β = 1 everywhere another component is 1 - e^(-2).",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.BirkhoffTheorem.constant_nonzero_beta_not_ricci_flat",
+      "witness_module": "PhysProof.Physics.Gravity.BirkhoffTheorem"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.BirkhoffTheorem.birkhoff_theorem_of_einstein_vacuum",
+    "informal_claim": "On a coordinate box, a smooth round metric in area-radius form with Einstein tensor 0 is Schwarzschild’s metric with some constant M, after a change of the time coordinate.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a theorem says \"always the same\", start from a case that looks different.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the coordinate form from roundness, and cover the horizon."
+}
