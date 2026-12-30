@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.NormalOrderedStressTensor",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The mean energy and momentum of a quantum field in a coherent state are those of the matching classical wave, at every point of flat spacetime.",
+    "formal_envelope": "The free scalar field with mass m > 0 in flat 4D spacetime. The energy tensor of the quantum field is defined between sums of coherent states, after the infinite part of the vacuum has been subtracted.",
+    "proof_engine": "In a coherent state the field acts like a number, the value of the wave. Subtract the vacuum part, and each product of two fields has the product of two wave values as its mean."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.NormalOrderedStressTensor.coherent_superposition_negative_energy_density_witness"
+    ],
+    "audit_notes": "Standard axioms only. The subtraction is checked against the fields of the library, smeared over space and time. The tensor is conserved between all sums of coherent states, and it is the only continuous one that agrees with the subtracted fields."
+  },
+  "literature": {
+    "bib_keys": [
+      "CiolliLongoRuzzi2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CiolliLongoRuzzi2020",
+        "ref": "Commun. Math. Phys. 379, 979 (2020)",
+        "role": "Energy and information of a wave"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliLongoRuzzi2020",
+        "ref": "Commun. Math. Phys. 379, 979 (2020)",
+        "role": "Energy and information of a wave"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "That a coherent state behaves like a classical wave is textbook knowledge. New here is the proof in Lean, with the subtraction spelled out.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Hilbert spaces and rapidly falling functions, no quantum fields.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field with mass in flat spacetime, sums of coherent states.",
+      "where_idealization_breaks": [
+        "Interactions and curved spacetime are left out. There the subtraction is harder.",
+        "The tensor is a form between such sums, not an operator on all states."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A laser beam is made of quanta, yet it carries energy like a classical wave. This file proves the same for a simple quantum field. Empty space gets the energy zero by a subtraction. Mix two such states, though, and the mean energy at some point can drop below zero, which no classical wave of this kind can do.",
+    "paper_vs_kernel_trap": "`normalOrderedStressAvg_eq_classicalWaveStressEnergy` holds for one coherent state. For a sum of two the mean isn’t the energy of a wave.",
+    "key_equation_ascii": "<W(f)0| :T_ab(x): |W(f)0> = T_ab[phi_f](x)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ],
+    "try_it": "Take the vacuum: its mean energy is zero by construction. Double a wave: the mean energy density is quadratic, so it becomes four times as large."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The state is one coherent state",
+      "formal_binder": "normalOrderedStressAvg m hm f x",
+      "what_breaks_if_dropped": "A sum of coherent states has a mean energy density below zero at a point. The classical one is never below zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.FreeField.NormalOrderedStressTensor.coherent_superposition_negative_energy_density_witness",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.NormalOrderedStressTensor"
+    },
+    {
+      "hypothesis_label": "The field has mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "The construction of the field in the library uses m > 0. Fields without mass are not covered.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.NormalOrderedStressTensor.normalOrderedStressAvg_eq_classicalWaveStressEnergy",
+    "informal_claim": "For m > 0 and every rapidly falling smooth source f, the mean of the normal-ordered energy tensor in the coherent state of f equals the canonical energy tensor of the classical wave of f at every point.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a quantum mean agrees with a classical number, look for a state in which the two differ.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the subtraction on a curved spacetime."
+}

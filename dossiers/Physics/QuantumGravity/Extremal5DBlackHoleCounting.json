@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.QuantumGravity.Extremal5DBlackHoleCounting",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For one special kind of black hole in five dimensions, two numbers from string theory agree: the logarithm of the number of states and a quarter of the area, in the limit of large momentum.",
+    "formal_envelope": "The extremal black hole with three charges Q₁, Q₅ and N. The charges Q₁ and Q₅ are fixed and N grows. String theory supplies the formula that counts the states and the link of the charges to the radii of the black hole.",
+    "proof_engine": "Upper and lower bounds on the coefficients of an infinite product show that their logarithm grows like 2π√(Q₁Q₅N). The area gives the same number by algebra, and all sizes of strings cancel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumGravity.Extremal5DBlackHoleCounting.witness_threeCharge_parametric_family",
+      "PhysProof.QuantumGravity.Extremal5DBlackHoleCounting.witness_threeCharge_concrete_point",
+      "PhysProof.QuantumGravity.Extremal5DBlackHoleCounting.negative_control_perturbed_D5_charge"
+    ],
+    "audit_notes": "Standard axioms only. The counting formula is a definition in the file, and the charge relations are hypotheses. That the metric solves the field equations isn’t proved here."
+  },
+  "literature": {
+    "bib_keys": [
+      "StromingerVafa1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StromingerVafa1996",
+        "ref": "Phys. Lett. B 379, 99 (1996)",
+        "role": "The count and its match with the area"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StromingerVafa1996",
+        "ref": "Phys. Lett. B 379, 99 (1996)",
+        "role": "The count and its match with the area"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper derives the counting formula from string theory. Here it is the starting point, and only the growth of the numbers and the area are proved.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has power series, not this growth law.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One kind of extremal black hole in five dimensions, N much larger than the other charges.",
+      "where_idealization_breaks": [
+        "No black hole of this kind has been seen, and space has three large dimensions, not four.",
+        "Black holes with a temperature, and in particular round ones without charge, are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "What does the area of a black hole count? In 1996 Andrew Strominger and Cumrun Vafa gave an answer for one special kind: count the ways to spread momentum over the strings that make it up. The logarithm of that number is a quarter of the area. This file proves the arithmetic behind the agreement.",
+    "paper_vs_kernel_trap": "`microstate_matches_5D_horizonArea_div_fourG5` compares two formulas. It doesn’t prove string theory, and it isn’t S = A/4G for the black holes in the sky.",
+    "key_equation_ascii": "log d(N) / (A / 4 G5) -> 1,  with A / 4 G5 = 2 pi sqrt(Q1 Q5 N)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take Q₁ = 2, Q₅ = 3 and N = 6. Then Q₁Q₅N = 36, and a quarter of the area is 2π·6 = 12π, about 37.7, whatever the size of the strings. The count itself agrees only in the limit of large N."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The radius for the charge Q₅ is the one from string theory",
+      "formal_binder": "h_string_D5",
+      "what_breaks_if_dropped": "If this radius squared is off by a factor λ, the area is off by √λ, and the two numbers no longer agree.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumGravity.Extremal5DBlackHoleCounting.negative_control_perturbed_D5_charge",
+      "witness_module": "PhysProof.Physics.QuantumGravity.Extremal5DBlackHoleCounting"
+    },
+    {
+      "hypothesis_label": "Both charges are above zero",
+      "formal_binder": "(hQ1 : 0 < Q1) (hQ5 : 0 < Q5)",
+      "what_breaks_if_dropped": "If one of them is zero, the area is zero and the ratio has no meaning.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumGravity.Extremal5DBlackHoleCounting.microstate_matches_5D_horizonArea_div_fourG5",
+    "informal_claim": "For fixed Q₁, Q₅ > 0 and radii given by the string theory charge relations, the logarithm of the coefficient of q^N in ∏((1+q^k)/(1−q^k))^(4Q₁Q₅), divided by A/(4G₅), tends to 1 as N grows.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If two numbers agree, ask whether they have the same source.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the metric solves the field equations in five dimensions."
+}

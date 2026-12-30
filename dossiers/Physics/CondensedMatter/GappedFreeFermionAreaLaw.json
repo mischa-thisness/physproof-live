@@ -24,7 +24,7 @@
       "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw.staggeredGridHam_2x2_nontrivial_witness",
       "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw.sshModel_two_one_nontrivial_witness"
     ],
-    "audit_notes": "Standard axioms only. The constant is the same for all lattice sizes. The file avoids the word entropy, because the link to the state of many particles isn’t proved here."
+    "audit_notes": "Standard axioms only. The constant is the same for all lattice sizes. The file avoids the word entropy. That the trace is the entropy of the region is proved in FermionicFockEntropyBridge."
   },
   "literature": {
     "bib_keys": [
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Particles without interaction, with a gap.",
       "where_idealization_breaks": [
-        "That the trace is an entropy is not proved here.",
+        "That the trace is an entropy is proved in another file, FermionicFockEntropyBridge.",
         "Interacting particles are left out.",
         "The constant depends on the model and has nothing to do with 1/4."
       ],
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Cut a crystal in two in your mind. Which electrons notice the cut? In an insulator each one is spread over a few atoms, so only those near the cut do. In a metal they are spread out everywhere. So in an insulator what the two parts share grows with the area of the cut.",
-    "paper_vs_kernel_trap": "`gapped_free_fermion_box_area_law_uniform` is an upper bound for a trace. It isn’t the entropy of a black hole, and it isn’t yet the entropy of electrons.",
+    "paper_vs_kernel_trap": "`gapped_free_fermion_box_area_law_uniform` is an upper bound for a trace. It isn’t the entropy of a black hole, and that it is the entropy of electrons needs another theorem, PP-0486.",
     "key_equation_ascii": "Tr h(P_A) <= C(d, range, hopping, gap) * |boundary of A|",
     "glossary_anchors": [
       "mathlib4"
@@ -120,5 +120,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove that the trace is the entropy of the region."
+  "open_next_step": "Allow interactions between the particles."
 }

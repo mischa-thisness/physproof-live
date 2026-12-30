@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.ManyQubitsFromBalls",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Any number of systems whose states form a ball with three directions, if every two of them can interact, together have the states of that many qubits.",
+    "formal_envelope": "Each system answers yes-or-no questions, and a state of the whole is fixed by the answers of the parts. Each part can be turned on its own, and every two parts can interact. Given answers on the other parts, a part is in a state of its ball.",
+    "proof_engine": "Every pair is two qubits or a mirrored pair by the earlier theorem. Three systems can’t have an odd number of mirrored pairs, so mirroring some parts removes them all. The pairs then generate all motions of n qubits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.nQubitSystem_witness",
+      "PhysProof.ItFromBit.relabeledThreeQubit_witness"
+    ],
+    "audit_notes": "Standard axioms only. The result is up to closure, that is, limits of states are added. If the set of states is closed, it is exact, with density matrices, questions and mixtures matched."
+  },
+  "literature": {
+    "bib_keys": [
+      "delaTorreMasanesShortMuller2012",
+      "Masanes2014BlochBall"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "delaTorreMasanesShortMuller2012",
+        "ref": "Phys. Rev. Lett. 109, 090403 (2012)",
+        "role": "Quantum theory from local structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "J. Math. Phys. 55, 122203 (2014)",
+        "role": "Interaction and the ball with three directions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper needs only one continuous interaction, for systems that are all alike. Here every two systems must interact, which is a stronger condition.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and groups, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Any finite number of systems with a ball of states.",
+      "where_idealization_breaks": [
+        "Systems with more than two levels are left out.",
+        "That states form a ball, and that every two systems interact, are assumptions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two quantum bits can hide a mirror: look at one of them in a mirror and nobody can tell. With three, the mirrors get in each other’s way. If each pair were mirrored, no consistent theory is left. So the mirrors can be undone by renaming, and what remains, for any number of systems, is ordinary quantum theory of yes-or-no systems.",
+    "paper_vs_kernel_trap": "`closure_ntable_eq_relabeled_nQubitTables` doesn’t derive quantum theory from nothing. The balls, the turns, the interactions and the rule for given answers are conditions.",
+    "key_equation_ascii": "closure(states of n balls) = states of n qubits, after mirroring some parts",
+    "glossary_anchors": [
+      "mathlib4",
+      "quantum-darwinism"
+    ],
+    "try_it": "Three pairs of three systems, each mirrored or not. Mirroring one system flips two of the three pairs, so the number of mirrored pairs stays even or stays odd. An odd number is impossible, and an even one can be undone."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Every two parts interact",
+      "formal_binder": "(hPairs : ∀ i j : Fin n, i ≠ j → R.PairInteracts i j)",
+      "what_breaks_if_dropped": "Without any interaction, n systems without entanglement meet the other conditions, and they are not n qubits.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.nSeparableSystem_noninteracting_counterexample",
+      "witness_module": "PhysProof.Foundations.ItFromBit.ManyQubitsFromBalls"
+    },
+    {
+      "hypothesis_label": "Each part can be turned",
+      "formal_binder": "(hTurns : ∀ i : Fin n, R.TurnsPart i)",
+      "what_breaks_if_dropped": "The proof turns single parts to reach all pure states. What happens without this isn’t treated here.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.1,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.closure_ntable_eq_relabeled_nQubitTables",
+    "informal_claim": "For n systems with the state space of the 3-ball, read by parts, with all local turns of pure states and an interaction between every two parts, there is a choice of parts to mirror after which the closure of the set of answer tables is the set of tables of n-qubit density matrices.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a small case leaves two answers, try the next larger one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Require only that the interactions connect all systems, or allow more than two levels."
+}

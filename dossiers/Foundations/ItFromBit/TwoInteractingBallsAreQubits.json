@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pairs of systems with a ball of states.",
       "where_idealization_breaks": [
-        "Three or more systems are left out, so the mirror image remains.",
+        "Three or more systems are left out here. ManyQubitsFromBalls treats them.",
         "That states form a ball is an assumption, not a result."
       ],
       "missing_omnibus_upgrade": null
@@ -120,5 +120,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add a third system, which should rule out the mirror image."
+  "open_next_step": "Allow systems with more than two levels."
 }

@@ -1,0 +1,142 @@
+{
+  "module": "PhysProof.Physics.Gravity.EntropyToGravityEndToEndChain",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If the entropy of a wave and the area of every half-space edge balance, weak gravity obeys Einstein’s linear equation, and gravitational waves follow. The balance is an assumption, and so is flat spacetime.",
+    "formal_envelope": "Weak gravity on flat 4D spacetime and coherent waves of one free scalar field with mass. Assumed by name: the flat background with a metric change that falls off, the balance with area/4G, and the choice of harmonic coordinates.",
+    "proof_engine": "Each result feeds the next one: the balance gives the linear Einstein equation, the coordinates turn it into a wave equation, and its time part becomes a law for the Newtonian potential."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EntropyToGravityEndToEndChain.end_to_end_chain_combined_witness",
+      "PhysProof.EntropyToGravityEndToEndChain.static_coherent_wave_vanishes",
+      "PhysProof.EntropyToGravityEndToEndChain.gravitySolution_not_convergentArea_of_nonzero_energy"
+    ],
+    "audit_notes": "Standard axioms only. Newton’s law for a body at rest is a second theorem. It starts from an assumed balance for given matter and not from relative entropy, because a coherent wave that doesn’t change in time is zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "DorauMuch2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "Einstein’s equation from heat and area"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DorauMuch2026",
+        "ref": "Phys. Rev. Lett. 136, 091602 (2026)",
+        "role": "Relative entropy in place of heat"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers argue for full gravity. Here the steps are exact, but only for weak gravity on a flat background.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no quantum fields and no curvature.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak gravity on flat spacetime, one free field with mass.",
+      "where_idealization_breaks": [
+        "Why entropy and area should balance isn’t derived, nor the number 1/4G.",
+        "Space, time and the field are put in. The rules about information that start the map don’t deliver them.",
+        "For the solution used here the total area of an edge is infinite as soon as the wave has energy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A chain is as strong as its weakest link, so this file puts all links side by side. At one end stands the information in a wave, at the other gravity that travels as a wave. Every step that nobody can prove yet has a name and stands among the assumptions. Take one away, and an example shows what breaks.",
+    "paper_vs_kernel_trap": "`coherent_balance_end_to_end_chain` starts from the balance as an assumption. It isn’t a derivation of gravity from information.",
+    "key_equation_ascii": "S'' + A''/(4G) = 0  =>  G_lin(h) = 8 pi G T  =>  box(h_bar) = -16 pi G T",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "mathlib4"
+    ],
+    "try_it": "Set the wave to zero. The chain then says that the metric change obeys the wave equation without a source, and a gravitational wave in empty space is an example with curvature."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Entropy and area balance",
+      "formal_binder": "(hbal : OpenStep_L10_CoherentAreaBalance m hm G h f)",
+      "what_breaks_if_dropped": "Without the balance gravity may couple with another strength, also for a wave that has energy.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EntropyToGravityEndToEndChain.necessity_area_balance_nonzero_wave_counterexample",
+      "witness_module": "PhysProof.Physics.Gravity.EntropyToGravityEndToEndChain"
+    },
+    {
+      "hypothesis_label": "The metric change falls off",
+      "formal_binder": "(hh : OpenStep_L07_AdmissiblePerturbation h)",
+      "what_breaks_if_dropped": "A metric change that doesn’t fall off balances and still breaks Einstein’s equation.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EntropyToGravityEndToEndChain.necessity_admissible_perturbation_counterexample",
+      "witness_module": "PhysProof.Physics.Gravity.EntropyToGravityEndToEndChain"
+    },
+    {
+      "hypothesis_label": "Harmonic coordinates",
+      "formal_binder": "(hgauge : OpenStep_HarmonicGauge h)",
+      "what_breaks_if_dropped": "In other coordinates flat space can look as if it had a source.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EntropyToGravityEndToEndChain.necessity_harmonic_gauge_counterexample",
+      "witness_module": "PhysProof.Physics.Gravity.EntropyToGravityEndToEndChain"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EntropyToGravityEndToEndChain.coherent_balance_end_to_end_chain",
+    "informal_claim": "For m, G > 0, a coherent wave, an admissible first-order metric change in harmonic gauge, and an assumed balance of the second changes of relative entropy and area/4G on every wedge: the linearized Einstein equation holds with the energy tensor of the wave, the trace-reversed change obeys the wave equation with source −16πG·T, and the potential obeys the matching Poisson law with a time term.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Give every open step a name and show what breaks without it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a solution with a finite total area, or prove that none exists."
+}

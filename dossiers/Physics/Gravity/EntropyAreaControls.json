@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Gravity.EntropyAreaControls",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A free field allows more than one energy tensor. For each choice, entropy and area balance exactly if Einstein’s linear equation holds, once the entropy of area gets the extra term that Wald found.",
+    "formal_envelope": "Weak gravity on flat 4D spacetime, first order, and coherent waves of one free scalar field with mass. The number ξ says how strongly the field couples to curvature. The balance must hold on every wedge, in every frame.",
+    "proof_engine": "A coupling to curvature shifts the metric change by a multiple of φ² times the flat metric. The area shifts by the same amount as Wald’s term, point by point, so the case ξ = 0 decides all others."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EntropyAreaControls.wald_entropy_shift_nonzero_witness",
+      "PhysProof.EntropyAreaControls.improved_tensor_plain_area_equivalence_fails_unconditional",
+      "PhysProof.EntropyAreaControls.wrong_coupling_unconditional_witness"
+    ],
+    "audit_notes": "Standard axioms only. Without the extra term the equivalence fails for every ξ other than 0, and a wave shows it. Further tests: a change of coordinates and a gravitational wave in empty space change nothing on either side."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wald1993Noether",
+      "Jacobson1995"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wald1993Noether",
+        "ref": "Phys. Rev. D 48, R3427 (1993)",
+        "role": "Horizon entropy in general theories"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "Einstein’s equation from heat and area"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Wald treats black holes in any theory of gravity that has a Lagrangian. Here his extra term appears for one coupling, only on flat edges and in first order.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no quantum fields and no curvature.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak gravity on flat spacetime, one free field with mass, coherent waves.",
+      "where_idealization_breaks": [
+        "Which energy tensor nature uses isn’t decided here.",
+        "That area counts as entropy, and the number 1/4G, are put in."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A test tries to break a result. The energy of a field can be spread over space in several ways that give the same total. Does the link between entropy and area survive another choice? Only if the entropy of an area also counts the field that sits on it. Robert Wald found this extra term in 1993, for black holes.",
+    "paper_vs_kernel_trap": "`wald_entropy_shift_pointwise_and_equiv` is an equivalence for each ξ. It proves neither the balance nor Wald’s formula for black holes.",
+    "key_equation_ascii": "S'' + (A/4G - 2 pi xi integral phi^2)'' = 0 on all wedges  <=>  G_lin(h) = 8 pi G T_xi",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "mathlib4"
+    ],
+    "try_it": "Set ξ = 0: the extra term is gone and the older theorem comes back. Set ξ = 1/6 and keep the plain area: for some wave the balance and the equation no longer go together."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The extra term is counted",
+      "formal_binder": "waldCorrectionAccel ξ φ g s",
+      "what_breaks_if_dropped": "With ξ other than 0 and the plain area, there is a wave for which one side of the equivalence is true and the other false.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EntropyAreaControls.improved_tensor_plain_area_equivalence_fails_unconditional",
+      "witness_module": "PhysProof.Physics.Gravity.EntropyAreaControls"
+    },
+    {
+      "hypothesis_label": "The coupling is 8πG",
+      "formal_binder": "8 * Real.pi * G",
+      "what_breaks_if_dropped": "With any other number c in Einstein’s equation, some wave breaks the balance.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EntropyAreaControls.wrong_coupling_unconditional_witness",
+      "witness_module": "PhysProof.Physics.Gravity.EntropyAreaControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.05,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EntropyAreaControls.wald_entropy_shift_pointwise_and_equiv",
+    "informal_claim": "For m, G > 0, any real ξ, an admissible first-order change h and a coherent wave: the second changes of wedge relative entropy and of area/4G minus 2πξ∫φ² cancel on every wedge if and only if the linearized Einstein tensor of h is 8πG times the improved energy tensor with coupling ξ.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Try the choice that should break your theorem, and publish what it breaks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a reason that fixes ξ."
+}
