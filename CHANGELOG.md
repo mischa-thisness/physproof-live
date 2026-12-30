@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.136] - 2026-12-30
+### Added
+- **9 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0499` to `PP-0501` and their examples: a rule without a length can’t fix a positive entropy per area, one number on all small horizons if heat obeys Jacobson’s rule, and a quarter only in three space dimensions.
+- **Journal Entry (`chronicle/milestones.json`):** what sets the size of entropy per area. The heat rule stays assumed, and `S = A/4G` stays an assumption on the map.
+
+### Changed
+- **Page on `SameFactorEverywhere`:** it now credits Eling, Guedens and Jacobson (2006), who saw that an entropy per area that varies clashes with the heat rule.
+
 ## [0.19.135] - 2026-12-30
 ### Added
 - **6 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0483` to `PP-0488`: the area with Wald’s term, the count of states of a 5D black hole, the mean energy of a wave, the entropy of free electrons, many balls as many qubits, and the chain from the balance of entropy and area to gravitational waves.

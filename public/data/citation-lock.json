@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-30T12:39:16Z",
+  "generated_at_utc": "2026-12-30T13:33:59Z",
   "sources": {
-    "references_bib_sha256": "063b55299d4f57ef80d20ff39d119633e8d083c8495b519ef46993b0c9268a06",
-    "tag_registry_sha256": "9af4da15d2b897e0d521b1057f80dcb08f645a4e222d4951ad7885a7747b0661",
+    "references_bib_sha256": "27c031ba95aa9d8b3dc64ffa13a2d600c1be81b5ec364ca6b9ea13d11c070781",
+    "tag_registry_sha256": "d445d3c50a36fbcb3997badf412df172c8a2b3004428a5dccf202db7d75797eb",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 534,
-    "total_canonical_entries": 771
+    "references_bib_count": 539,
+    "total_canonical_entries": 778
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -39,6 +39,7 @@
     "BBP1997": "doi:10.1090/s0025-5718-97-00856-9",
     "BESIII2024": "doi:10.1103/physrevlett.132.181901",
     "Baez1998SpinFoam": "doi:10.1088/0264-9381/15/7/004",
+    "BaezBunn2005": "doi:10.1119/1.1852541",
     "BaezChristensen2002": "doi:10.1088/0264-9381/19/8/316",
     "BaezHuerta2010": "doi:10.1090/s0273-0979-10-01294-2",
     "BaileyCrandall2001": "doi:10.1080/10586458.2001.10504441",
@@ -172,12 +173,14 @@
     "Duda2013": "doi:10.48550/arxiv.1311.2540",
     "Dupuis2021": "doi:10.1109/tit.2023.3301812",
     "DurhuusFrohlich1980": "doi:10.1007/bf01222514",
+    "DvaliSolodukhin2008": "arxiv:0806.3976",
     "Dykema1994": "doi:10.2140/pjm.1994.163.123",
     "Dyson1962": "doi:10.1063/1.1703775",
     "EHT2019": "doi:10.3847/2041-8213/ab0ec7",
     "Edmonds1957": "doi:10.1515/9781400884186",
     "EganLineweaver2010": "doi:10.1088/0004-637x/710/2/1825",
     "Einstein1916GW": "doi:10.1002/3527608958.ch7",
+    "ElingGuedensJacobson2006": "doi:10.1103/physrevlett.96.121301",
     "Elitzur1975": "doi:10.1103/physrevd.12.3978",
     "ElkoussWehner2016": "doi:10.1038/npjqi.2016.26",
     "Elliott1953": "doi:10.1098/rspa.1953.0109",
@@ -261,6 +264,7 @@
     "Ioannidis2005": "doi:10.1371/journal.pmed.0020124",
     "Ionescu2022VlasovLandau": "arxiv:2205.04540",
     "JacobPiran2008": "doi:10.1088/1475-7516/2008/01/031",
+    "Jacobson1994Induced": "arxiv:gr-qc/9404039",
     "Jacobson1995": "doi:10.1103/physrevlett.75.1260",
     "JaffeWitten2000": "manual:JaffeWitten2000",
     "Jain2026": "arxiv:2610.21410",
@@ -428,6 +432,7 @@
     "RieffelVanDaele1977": "doi:10.2140/pjm.1977.69.187",
     "Riemann1859": "manual:Riemann1859",
     "Ringer2019": "doi:10.1561/2500000045",
+    "Robinson2006": "arxiv:gr-qc/0609060",
     "Rokhlin1949": "manual:Rokhlin1949",
     "Rosengren2025": "doi:10.1007/s11139-025-01080-z",
     "RovelliSmolin1995": "doi:10.1016/0550-3213(95)00150-q",
@@ -656,6 +661,34 @@
           "Christian Baer",
           "Nicolas Ginoux",
           "Frank Pfaeffle"
+        ],
+        "year": 2008,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:0806.3976": {
+      "canonical_key": "arxiv:0806.3976",
+      "kind": "arxiv",
+      "identifier": "0806.3976",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DvaliSolodukhin2008"
+      ],
+      "files": [],
+      "source_sha256": "364ca855f630dd022d93cf1c3bda0d23554891a7c898f41579cf2c54db4b975d",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T13:33:59Z",
+      "resolved": {
+        "title": "Black Hole Entropy and Gravity Cutoff",
+        "authors": [
+          "Gia Dvali",
+          "Sergey N. Solodukhin"
         ],
         "year": 2008,
         "container": "arXiv"
@@ -4173,6 +4206,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:gr-qc/0103044": {
+      "canonical_key": "arxiv:gr-qc/0103044",
+      "kind": "arxiv",
+      "identifier": "gr-qc/0103044",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BaezBunn2005"
+      ],
+      "files": [],
+      "source_sha256": "c6c21333470fbdc0e6441e3cc453d1a92f4597a795fad64eca8c1060bb50444f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T13:33:59Z",
+      "resolved": {
+        "title": "The Meaning of Einstein's Equation",
+        "authors": [
+          "John C. Baez",
+          "Emory F. Bunn"
+        ],
+        "year": 2001,
+        "container": "arXiv"
+      },
+      "semantic_match": false,
+      "notes": "year_delta(2005 vs 2001)"
+    },
     "arxiv:gr-qc/0110044": {
       "canonical_key": "arxiv:gr-qc/0110044",
       "kind": "arxiv",
@@ -4229,6 +4290,63 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:gr-qc/0602001": {
+      "canonical_key": "arxiv:gr-qc/0602001",
+      "kind": "arxiv",
+      "identifier": "gr-qc/0602001",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "ElingGuedensJacobson2006"
+      ],
+      "files": [],
+      "source_sha256": "a4ed2adc32c2f04c872c4d2401e14085424d450417029d5de215a78afcf3c0d3",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T13:33:59Z",
+      "resolved": {
+        "title": "Non-equilibrium Thermodynamics of Spacetime",
+        "authors": [
+          "Christopher Eling",
+          "Raf Guedens",
+          "Ted Jacobson"
+        ],
+        "year": 2006,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:gr-qc/0609060": {
+      "canonical_key": "arxiv:gr-qc/0609060",
+      "kind": "arxiv",
+      "identifier": "gr-qc/0609060",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Robinson2006"
+      ],
+      "files": [],
+      "source_sha256": "67eb84d324b18cf31798f8f5a11a5368406b46ebf4fc47afa3dc57c874ebcd1f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T13:33:59Z",
+      "resolved": {
+        "title": "Normalization conventions for Newton's constant and the Planck scale in arbitrary spacetime dimension",
+        "authors": [
+          "Sean P. Robinson"
+        ],
+        "year": 2006,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:gr-qc/0703099": {
       "canonical_key": "arxiv:gr-qc/0703099",
       "kind": "arxiv",
@@ -4279,6 +4397,33 @@
           "Robert M. Wald"
         ],
         "year": 1993,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:gr-qc/9404039": {
+      "canonical_key": "arxiv:gr-qc/9404039",
+      "kind": "arxiv",
+      "identifier": "gr-qc/9404039",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Jacobson1994Induced"
+      ],
+      "files": [],
+      "source_sha256": "b7d857e87ab6964a2ec45ac85a1152c76363ef1b6980bfee8f9aed198b9b3766",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T13:33:59Z",
+      "resolved": {
+        "title": "Black Hole Entropy and Induced Gravity",
+        "authors": [
+          "Ted Jacobson"
+        ],
+        "year": 1994,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -17695,6 +17840,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevlett.96.121301": {
+      "canonical_key": "doi:10.1103/physrevlett.96.121301",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.96.121301",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "ElingGuedensJacobson2006"
+      ],
+      "files": [],
+      "source_sha256": "3b9f4673454e5d6cc06fcdcdd8bdbbe63d18a8fd6fdc0ece5825b9a6221cd2b8",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T13:33:59Z",
+      "resolved": {
+        "title": "Nonequilibrium Thermodynamics of Spacetime",
+        "authors": [
+          "Eling, Christopher",
+          "Guedens, Raf",
+          "Jacobson, Ted"
+        ],
+        "year": 2006,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.96.141301": {
       "canonical_key": "doi:10.1103/physrevlett.96.141301",
       "kind": "doi",
@@ -18587,6 +18762,34 @@
         ],
         "year": 1937,
         "container": "Proceedings of the London Mathematical Society"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1119/1.1852541": {
+      "canonical_key": "doi:10.1119/1.1852541",
+      "kind": "doi",
+      "identifier": "10.1119/1.1852541",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BaezBunn2005"
+      ],
+      "files": [],
+      "source_sha256": "cc869349971f371b54c8aa074626a8828ee064dd1912c8b2f06b4101f70e5b54",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T13:33:59Z",
+      "resolved": {
+        "title": "The meaning of Einstein’s equation",
+        "authors": [
+          "Baez, John C.",
+          "Bunn, Emory F."
+        ],
+        "year": 2005,
+        "container": "American Journal of Physics"
       },
       "semantic_match": true,
       "notes": ""
