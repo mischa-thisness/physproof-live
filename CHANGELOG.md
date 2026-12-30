@@ -11,24 +11,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Views on the Files That Visitors Get:** GitHub runs the tests of the views on the committed Wasm files instead of files that it has just built. The other two parts still build theirs from the source.
 - **One Place for Size Limits (`tests/size_limits.test.mjs`):** the limits of 18 files stood in 97 places of 16 test files, some with different values. Now each stands there once, always the strictest one. `TRUST.md` therefore gives 145,000 bytes for `app.css` instead of 160,000.
 
-## [0.19.146] - 2026-12-30
+## [0.19.147] - 2026-12-30
 ### Added
-- **Journal Entry (`chronicle/milestones.json`):** the journal has a timeline.
-- **Timeline of the Journal (`public/journal.js`, `public/journal.css`):** one column for each entry with the modules it touched, the catches of its audit and the axioms left. Pointing at a column takes the header back to that entry, dragging picks a period, a click opens the entry.
-- **Filter by Lab in the Journal:** entries that lead to the same lab, and for `#lab/chain` the links of the map above them.
-- **`class` in Each Entry (`chronicle/milestones.json`, `chronicle/schema.v1.json`):** `PROOF`, `RTL`, `FIX` or `TOOL`. The page used to guess it from words in the title and got 24 of 114 wrong. The build refuses an entry without it.
-- **`pp_scope` in `/chronicle.json`:** the scope grade of every numbered theorem of an entry, shown as squares in its row.
+- **ENGINE in Six Stages (`public/engine_ui.js`, `engine_stages.js`, `engine_witness.js`, `engine.css`):** `#engine/propose`, `refute`, `prove`, `audit`, `attack` and `admit`, one open at a time, each with its own drawing and figure in the strip. Under it stands what returns to the start: `149` rules distilled from the audit, `0` of them enforced so far.
+  - `REFUTE`: the `10` counterexamples of ForgeFalsifier, recalculated with integers and editable, and the `FP32` search result in dimension 3 of which nothing is left in exact fractions.
+  - `ATTACK`: all `2,304,200` changes of one, two or three bits in the `30` bytes of the Stage-0 file, run in the browser. `7` are admitted, and all of them only reorder the hints. The `134,810,340` changes of four bits run on request.
+  - `ADMIT`: the episode chain, where one bit can be flipped, and the axiom curve from the journal.
+- **Bench Round 3 (`public/data/bench-v1.json`, `scripts/build_bench_v1.py`):** `6`, `12` and `16` of `20` targets over three rounds with error messages, and the strict split in which the learned rules solved no further unseen target.
+- **Journal Links (`src/worker.ts`, `scripts/chronicle_build.py`):** an entry can link to `#engine`.
+- **Journal Entry (`chronicle/milestones.json`):** the ENGINE page follows an idea from the first attempt to the accepted proof.
 
 ### Changed
-- **Parts of the Journal:** the log is grouped by day and no longer has a column of metric changes; an open entry stands in two columns; each chart under METRICS names the entries behind its largest steps; E × B shrinks its empty cells and groups the moves by reason; AUDIT shows what was refused beside what replaced it, with its table of counts as the filter; OPEN WORK shows shipped beside open; L6 → L0 is one table of layers and threads, with its gaps; AREAS shows the modules added on each day.
-- **Rollovers of the Journal (`crates/physproof-tips/src/catalog.rs`):** 9 new texts, 6 removed, 8 corrected.
-- **Head of the Journal (`public/journal.js`, `public/journal.css`):** six cells replace the lines of 23 figures. Axioms, `E3` and `WASM` have their course since 5 December, the headlines and the pure modules a bar of their parts, and the four counts that have to be 0 a cell of their own. The changes are those of the last 24 hours, the last 7 days or since the start; a click on a course opens its chart.
+- **Moved Parts:** the Stage-0 monitor, gates `01` to `04` and the `metal/` figures are in `SILICON` (`#soc/stage0`), the neural gate and the hybrid simulator in `CONTROL`, the vertical proof ray in `STACK`.
+- **Rollovers (`tips.wasm`):** new texts for every part of the page, about 75 unused ones removed.
+
+### Removed
+- The compute fleet card with account balances, the fitness and novelty plot, whose novelty values were typed by hand, the self-improvement memory card, the red-team panel and the moving dots of the live connection.
 
 ### Fixed
-- **Journal on Wide Screens (`public/journal.css`):** from 2,160 px on, each part of the journal filled only half of the page.
-- **Progress in OPEN WORK:** the page read a share such as `30/30` out of the prose of unfinished work. It is gone.
-- **Browser Kernel on the Layout Layer (`chronicle/milestones.json`):** the thread of `PP-0029` listed the check in the browser as layer L1, which is the chip's layout. It now stands with the circuit it is about, and L1 says that nothing is recorded.
-- **Journal on Narrow Phones:** long links in an entry and the filters of OPEN WORK were cut off at 320 px.
+- **Old Copies Won (`src/worker.ts`):** `/bench-v1.json` and `/forge-status.json` came from files uploaded by hand on 23 and 24 December, although the repository held newer ones. They now come with each release.
+- **Evidence Classes:** `4` tool runs and `2` prototypes had the mark for kernel-checked results. The page now shows them as tool runs and as class C.
 
 ## [0.19.145] - 2026-12-30
 ### Added

@@ -809,7 +809,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     frag.append(mlpGridEl, mlpNoteEl, actRow);
     const p2Host = document.createElement('div');
     p2Host.className = 'ctrl-phase2-host';
-    frag.append(p2Host);
+    frag.append(p2Host, buildNeuralGateFold());
     mlpPanelEl.replaceChildren(frag);
     import(assetUrl('/phase2_sim.js'))
       .then((m) => {
@@ -819,6 +819,33 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         phase2SimCtrl?.setPaused?.(paused);
       })
       .catch(() => {});
+  }
+
+  /** PP-0260: rounding of a neural controller, and the gate that checks its proof. It loads when the fold opens. */
+  function buildNeuralGateFold() {
+    const fold = document.createElement('details');
+    fold.className = 'ctrl-fold';
+    const head = document.createElement('summary');
+    head.textContent = 'PP-0260 · NEURAL COMPUTE · SPLIT-K ROUNDING · STAGE-0 PROOF GATE';
+    head.dataset.tipKey = 'ctrl.neural_gate';
+    const host = document.createElement('div');
+    fold.append(head, host);
+    let mounted = false;
+    fold.addEventListener('toggle', () => {
+      if (!fold.open || mounted) return;
+      mounted = true;
+      Promise.all(['./neural_gate_ui.js', './stage0_lrat.js', './metal_status.js'].map((p) => import(assetUrl(p)))).then(([ng, lrat, status]) => {
+        let gate = null;
+        let metal = null;
+        const ctl = ng.mountNeuralGateWorkbench(host, { getLratWasm: () => gate, getMetalStatus: () => metal, onVerifyProof });
+        lrat.loadStage0Gate().then(({ exports }) => { gate = exports; ctl.refresh(); }).catch(() => {});
+        status.loadMetalStatus().then((figures) => { metal = figures; ctl.refresh(); });
+      }).catch(() => {
+        mounted = false;
+        host.textContent = 'neural_gate_ui.js could not be loaded. Close and open this part to try again.';
+      });
+    });
+    return fold;
   }
 
   function buildScopeLedger() {

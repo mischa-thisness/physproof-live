@@ -381,10 +381,35 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   });
   frag.append(buildTable('soc-crates', [['CRATE', 'metal.crate'], ['STRATUM', 'metal.stratum'], ['SCOPE · TCB BOUNDARY', 'metal.scope']], crates));
 
+  // 4. The Stage-0 proof gate, closed until somebody opens it or comes from #soc/stage0
+  const fold = buildStage0Fold({ metal, onOpenSource, onVerifyProof });
+  frag.append(fold);
+
   // Both default runs finish first, so the panel appears at its full height.
   await Promise.all([runSmtPreset(SMT_PRESETS[0]), runTracePreset(TRACE_PRESETS[0])]);
+  fold.open = Boolean(hostEl.querySelector('#soc-stage0')?.open); // as it was before the figures were loaded again
   hostEl.replaceChildren(frag);
   return Boolean(metal);
+}
+
+/** The workbench of stage0_ui.js in a fold. It loads when the fold opens. */
+function buildStage0Fold(opts) {
+  const fold = el('details', 'soc-stage0');
+  fold.id = 'soc-stage0';
+  const head = el('summary', '', 'STAGE-0 GATE · PhysProofSoC.Lrat0 · #103 · LEAN AGAINST stage0_lrat.wasm');
+  head.dataset.tipKey = 'eng.wb.hdr';
+  const body = el('div', 'eng-host');
+  fold.append(head, body);
+  let mounted = false;
+  fold.addEventListener('toggle', () => {
+    if (!fold.open || mounted) return;
+    mounted = true;
+    import(assetUrl('./stage0_ui.js')).then((m) => m.mountStage0(body, opts)).then(() => fold.dispatchEvent(new Event('ready')), () => {
+      mounted = false;
+      body.textContent = 'stage0_ui.js could not be loaded. Close and open this part to try again.';
+    });
+  });
+  return fold;
 }
 
 /** A shared table: `columns` are [heading, rollover key], a cell is a text or a node. */

@@ -217,7 +217,7 @@ test('/datasets.json: live R2 overrides propagate dynamically without hardcoded 
   assert.equal(doc.dateModified, '2026-12-31T01:02:03.000Z');
   assert.equal(doc.sources.meta, 'r2');
   assert.equal(doc.sources.proofs, 'r2');
-  assert.equal(doc.sources.bench, 'r2');
+  assert.equal(doc.sources.bench, 'assets', 'the benchmark comes with the release: an old copy in R2 must not win');
 
   const byId = Object.fromEntries(doc.dataset.map((d) => [d.identifier, d]));
   assert.deepEqual(byId['physproof:area-dossiers'].areas, ['physics', 'vendor-ellipticpdes']);
@@ -231,8 +231,7 @@ test('/datasets.json: live R2 overrides propagate dynamically without hardcoded 
     total_gz_bytes: 3000,
     total_raw_bytes: 13000,
   });
-  assert.equal(byId['physproof:physproof-bench'].version, 'exp4-wave99-test');
-  assert.equal(byId['physproof:physproof-bench'].summary.targets_count, 3);
+  assert.notEqual(byId['physproof:physproof-bench'].version, 'exp4-wave99-test');
   assert.equal(byId['physproof:rlvr-dossiers'].distribution[0].contentSize, '1234567');
   assert.equal(byId['physproof:rlvr-dossiers'].distribution[0].crc32, 'aabbccdd');
   assert.equal(byId['physproof:env-and-graph'].distribution[0].contentSize, '7654321');
@@ -360,8 +359,6 @@ test('worker.ts: edge-caches /datasets.json and purges it on every upstream data
     "'/rlvr-dossiers.jsonl', '/datasets.json'",
     "'/lab-magic.json', '/datasets.json'",
     "'/lab-ym.json', '/datasets.json'",
-    "'/bench-v1.json', '/datasets.json'",
-    "'/forge-status.json', '/datasets.json'",
     "'/epistemic-manifest.json', '/ro-crate-metadata.json', '/datasets.json'",
   ]) {
     assert.ok(workerSrc.includes(token), `worker.ts missing purgeEdgeCache entry for ${token}`);

@@ -49,7 +49,7 @@ Object.assign(globalThis, {
     createElement: node,
     createElementNS: (_, tag) => node(tag),
     createTextNode: (t) => t,
-    getElementById: () => null,
+    getElementById: (id) => (id === 'engine-css-link' ? node('link') : null), // its styles count as loaded
     addEventListener() {},
     removeEventListener() {},
     querySelectorAll: () => [],
@@ -60,8 +60,10 @@ Object.assign(globalThis, {
   },
 });
 
-const { decodeBinaryLratWire, decodePackedCnfWire, findStage0GateOnlyReject, mountEngineObservatory, STAGE0_VCG_CANONICAL_CNF_BYTES, STAGE0_VCG_CANONICAL_LRAT_BYTES, STAGE0_VCG_CNF, verifyStage0VcgLrat0, verifyWithStage0LratWasm } =
-  await import('../public/engine_ui.js');
+const { mountEngineObservatory } = await import('../public/engine_ui.js');
+const { decodeBinaryLratWire, decodePackedCnfWire, findStage0GateOnlyReject, STAGE0_VCG_CANONICAL_CNF_BYTES, STAGE0_VCG_CANONICAL_LRAT_BYTES, STAGE0_VCG_CNF, verifyStage0VcgLrat0, verifyWithStage0LratWasm } =
+  await import('../public/stage0_lrat.js');
+const { mountStage0 } = await import('../public/stage0_ui.js');
 const { mountExhibitsPanel, rtlFaultStage } = await import('../public/exhibits_ui.js');
 
 const CNF = Uint8Array.from(STAGE0_VCG_CANONICAL_CNF_BYTES);
@@ -103,62 +105,52 @@ test('S175-09, S175-10: the page and stage0_lrat.wasm give the same verdict on d
   assert.equal(decodePackedCnfWire(Uint8Array.from([0x80, 0x80, 0x80, 0x80, 0x20, 0]), 6).ok, false);
 });
 
-async function openEngine({ episodes, shard } = {}) {
-  const files = {
-    '/stage0_lrat.wasm': wasmBytes,
-    '/bench-v1.json': fs.readFileSync(path.join(ROOT, 'public/data/bench-v1.json')),
-    '/engine.bin': episodes && buildPpleIndex({ episodes }),
-    '/engine-nodes-3.bin': shard,
-  };
+const benchFile = fs.readFileSync(path.join(ROOT, 'public/data/bench-v1.json'));
+function serve(files) {
   globalThis.fetch = async (url) => {
     const body = files[String(url).split('?')[0]];
     return new Response(body ?? '', { status: body ? 200 : 404 });
   };
-  const root = node('main');
-  const ctl = await mountEngineObservatory(root);
-  await new Promise((r) => setTimeout(r, 50));
-  return { root, state: ctl.getState(), ctl };
 }
+const settled = () => new Promise((r) => setTimeout(r, 50));
 
 test('S175-09: a proof with an ID gap is refused, and Lean and Rust are not said to agree', async () => {
-  const { root, ctl } = await openEngine();
+  serve({ '/stage0_lrat.wasm': wasmBytes });
+  const root = node('main');
+  await mountStage0(root);
+  await settled();
+  assert.equal(root.tip('eng.oracle.parity').textContent, 'SAME VERDICT');
   root.find((n) => n.tag === 'button' && n.dataset.tipLive?.startsWith('Byte [1]: 0x08')).click();
   assert.match(root.tip('eng.oracle.lean').textContent, /ADMIT/); // true: Lean only asks for rising IDs
   assert.match(root.tip('eng.oracle.wasm').textContent, /NonMonotonicId/);
   assert.equal(root.tip('eng.oracle.parity').textContent, 'RUST GATE IS STRICTER HERE');
   assert.match(root.tip('eng.verdict.gate').textContent, /FAIL-CLOSED/);
   assert.match(root.find((n) => n.className === 'eng-verdict-title').textContent, /^REJECTED .*NonMonotonicId/);
-  ctl.destroy();
 });
 
-test('S175-13: only the use-after-delete preset solves level 2', async () => {
-  const { root, state, ctl } = await openEngine();
-  for (const tip of ['eng.preset.l2', 'eng.preset.l4']) {
-    root.tip(tip).click();
-    assert.equal(state.redTeamSolved.has('rt2_rup'), false, tip);
-  }
-  root.tip('eng.preset.l3').click();
-  assert.equal(state.redTeamSolved.has('rt2_rup'), true);
-  ctl.destroy();
+test('The Stage-0 part shows no figure of a status file that it could not read', async () => {
+  serve({ '/stage0_lrat.wasm': wasmBytes });
+  const root = node('main');
+  await mountStage0(root, { metal: null });
+  await settled();
+  assert.match(root.textContent, /metal-status\.json could not be read/);
+  assert.match(root.textContent, /NO DATA/);
 });
 
-test('S175-11, S175-12: the bench arena stays Class C, and wave 1 shows the traps of wave 1', async () => {
+async function openEngine({ episodes, shard } = {}) {
+  serve({ '/stage0_lrat.wasm': wasmBytes, '/bench-v1.json': benchFile, '/engine.bin': episodes && buildPpleIndex({ episodes }), '/engine-nodes-3.bin': shard });
+  const root = node('main');
+  const ctl = await mountEngineObservatory(root);
+  await settled();
+  return { root, state: ctl.getState(), ctl };
+}
+
+test('S175-11: without its files the engine page says so and shows no figures in their place', async () => {
   const { root, state, ctl } = await openEngine();
-  const card = () => root.find((n) => n.id === 'eng-bench-arena-card');
-  const { leaderboard, waveHistory: [wave1] } = state.bench;
-  assert.match(root.tip('eng.bench.badge').className, /eng-tier-c/);
-  for (const row of leaderboard) assert.match(card().find((n) => n.textContent === row.displayName && n.className.startsWith('pill')).className, /eng-tier-c/);
-
-  card().button('PLANTED TRAPS').click();
-  card().button('WAVE 1 ·').click();
-  const chart = card().find((n) => n.className === 'eng-plot' && n.textContent.includes(wave1.waveId));
-  assert.ok(chart.textContent.includes(`${wave1.trapsKilled}/${wave1.trapsTotal} TRAPS`), chart.textContent);
-  const bars = chart.all().filter((n) => n.tag === 'rect');
-  assert.ok(bars.length > 0 && bars.every((n) => n.attrs.class === 'eng-f-sorry'));
-  assert.ok(!card().all().some((n) => n.textContent.startsWith('PLANTED TRAP')), 'the list holds the traps of the current wave only');
-
-  card().button('DELTAS').click();
-  assert.ok(!card().all().some((n) => n.className === 'pill eng-tier-a'));
+  assert.equal(state.sourceMode, 'awaiting');
+  assert.equal(state.sim, null);
+  assert.match(root.textContent, /Awaiting first air-gapped engine-attest Ed25519-signed engine\.bin/);
+  assert.equal(root.all().filter((n) => n.attrs.role === 'tab').length, 6);
   ctl.destroy();
 });
 
@@ -167,7 +159,7 @@ test('S175-14: a local index drops the shards that came from R2, also one that i
   const shard = buildPpleShard({ epochId: 3, nodes: [] });
   const { root, state, ctl } = await openEngine({ episodes, shard });
   const openLocal = async () => {
-    const input = root.find((n) => n.tag === 'input' && n.type === 'file');
+    const input = root.find((n) => n.tag === 'input' && n.attrs.type === 'file');
     input.files = [new File([buildPpleIndex({ episodes })], 'engine.bin')];
     for (const fn of input.on.change) fn();
     await new Promise((r) => setTimeout(r, 50));
@@ -176,18 +168,21 @@ test('S175-14: a local index drops the shards that came from R2, also one that i
   assert.equal(state.shardsByEpoch.get(3).status, 'ready');
   await openLocal();
   assert.equal(state.sourceMode, 'local');
-  assert.equal(state.shardsByEpoch.has(3), false);
+  assert.equal(state.shardsByEpoch.get(3).data, undefined, 'a node file from R2 is never shown with a local index');
   assert.equal(state.selectedEpochId, null);
 
-  await ctl.refresh();
-  const { fetch: serve } = globalThis;
+  const { fetch: fast } = globalThis;
   let deliver;
-  globalThis.fetch = async (...a) => { await new Promise((r) => { deliver = r; }); return serve(...a); };
-  const late = ctl.loadEpochShard(3);
+  globalThis.fetch = async (url) => {
+    if (String(url).startsWith('/engine-nodes-')) await new Promise((r) => { deliver = r; });
+    return fast(url);
+  };
+  const late = ctl.refresh();
+  await settled();
   await openLocal();
   deliver();
   await late;
-  assert.equal(state.shardsByEpoch.has(3), false);
+  assert.equal(state.shardsByEpoch.get(3).data, undefined, 'a node file from R2 is never shown with a local index');
   ctl.destroy();
 });
 

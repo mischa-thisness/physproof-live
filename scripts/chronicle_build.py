@@ -264,7 +264,7 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
             "pp_tags", "rtl_blocks", "eb_migrations", "adversarial_audit_catches",
         }
         opt_m = {"links", "feed"}
-        valid_link_kinds = {"article", "verify", "lab", "soc", "os"}
+        valid_link_kinds = {"article", "verify", "lab", "soc", "os", "engine"}
         valid_link_repos = {"physproof", "system", "live", "forge", "metal"}
         for i, m in enumerate(milestones):
             ctx = f"{label}.milestones[{i}]"
@@ -491,6 +491,8 @@ def verify_chronicle_against_corpus(
                 errors.append(f"[Gate 13] milestone {mid}: link soc target {ltgt!r} absent from soc.json")
             elif lkind == "lab" and ltgt not in {"bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "core", "cone", "influence", "antiparticles", "noise", "regime", "bits", "sixj", "foam", "sprinkle", "posets", "chain", "omnibus", "campaigns", "v2"}:
                 errors.append(f"[Gate 13] milestone {mid}: link lab target {ltgt!r} invalid")
+            elif lkind == "engine" and ltgt not in {"propose", "refute", "prove", "audit", "attack", "admit"}:
+                errors.append(f"[Gate 13] milestone {mid}: link engine target {ltgt!r} invalid")
             elif lkind == "article" and not ltgt.endswith(".md"):
                 errors.append(f"[Gate 13] milestone {mid}: link article target {ltgt!r} must end with .md")
 

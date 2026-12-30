@@ -1,5 +1,5 @@
 // PhysProof Live — Strictly Lazy PP-0260 Deterministic Neural Compute & <2,500-SLOC PCC Gate Workbench
-// Dynamically imported ONLY from public/engine_ui.js (+0 B cold boot on app.js / app.css).
+// Dynamically imported ONLY from public/control_ui.js (+0 B cold boot on app.js / app.css).
 // Strict CSP: zero inline styles, zero innerHTML. Zero hardcoded/synthetic telemetry: every ULP,
 // 3-way comparison of integer and floating-point sums (RV64IM and SOC-015 models), TOPLOC commitment, Simplex decision, PCA1/VCG/wire audit,
 // forged-Nat.add check, and Class-C empirical matrix row runs LIVE in Wasm or loads from JSON.

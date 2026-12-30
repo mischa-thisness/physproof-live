@@ -5,21 +5,20 @@ import test from 'node:test';
 import zlib from 'node:zlib';
 
 import {
-  STAGE0_LRAT_PRESETS,
-  STAGE0_VCG_CNF,
   TRUST_TIERS,
   classifyTrustTier,
   inspectAttestationHeaders,
   parsePpleIndex,
   parsePpleShard,
   resolveEngineTargetModule,
-  summarizeBenchArena,
-  summarizeSimMemory,
+  summarizeBench,
+  summarizeForgeStatus,
   verifyCrc32,
   verifyHashChain,
-  verifyLrat0,
-  verifyStage0VcgLrat0,
 } from '../public/engine_ui.js';
+import { chainOf, checker, nodeKind, reordered, summarizeJournal, sweep } from '../public/engine_stages.js';
+import { WITNESSES, evaluate, neighbours } from '../public/engine_witness.js';
+import { STAGE0_LRAT_PRESETS, STAGE0_VCG_CNF, verifyLrat0, verifyStage0VcgLrat0 } from '../public/stage0_lrat.js';
 import { buildPpleIndex, buildPpleShard, loadEdgeWasm, resealCrc, runValidatePple } from './helpers/pple.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -255,9 +254,12 @@ test('Core #10 strictly lazy #engine invariants: +0 B cold boot, dynamic import 
   assert.ok(!/^import\s+.*engine_ui\.js/m.test(appSrc), 'app.js must NOT statically import engine_ui.js at top level');
   assert.ok(appSrc.includes("location.hash === '#engine'") && appSrc.includes("n: 'engine'"), 'app.js must wire #engine hash route and N hotkey');
 
-  // 2. Strict CSP zero inline styles
-  assert.ok(!/\sstyle\s*=\s*["'`]/i.test(engSrc), 'engine_ui.js must contain ZERO inline style= attributes');
-  assert.ok(!/\.style\./.test(engSrc), 'engine_ui.js must not mutate inline element.style properties');
+  // 2. Strict CSP zero inline styles, zero innerHTML, in every script of the page and of the parts that moved away from it
+  for (const file of ['engine_ui.js', 'engine_stages.js', 'engine_witness.js', 'stage0_lrat.js', 'stage0_ui.js', 'stack_ray.js']) {
+    const src = fs.readFileSync(path.join(ROOT, 'public', file), 'utf8');
+    assert.doesNotMatch(src, /\sstyle\s*=\s*["'`]|\.style\.|innerHTML\s*=/i, `${file} must not set inline styles or innerHTML`);
+    assert.ok(!htmlSrc.includes(file) && !new RegExp(`^import\\s.*${file}`, 'm').test(appSrc), `${file} must load only when it is needed`);
+  }
   assert.ok(!/\sstyle\s*=\s*["']/i.test(htmlSrc), 'index.html must contain ZERO inline style= attributes');
 
   // 3. Hard bundle size ratchets
@@ -272,7 +274,6 @@ test('Core #10 strictly lazy #engine invariants: +0 B cold boot, dynamic import 
   // 5. Dedicated strictly lazy engine.css (+0 B cold boot, scrollable container, zero innerHTML)
   assert.ok(!htmlSrc.includes('engine.css'), 'index.html must NEVER statically preload engine.css on cold boot');
   assert.ok(engSrc.includes("assetUrl('/engine.css')"), 'engine_ui.js must lazy-load /engine.css with cache-busting');
-  assert.ok(!/innerHTML\s*=/.test(engSrc), 'engine_ui.js must contain ZERO innerHTML assignments');
   const engCss = fs.readFileSync(path.join(ROOT, 'public', 'engine.css'), 'utf8');
   assert.ok(engCss.includes('.engine-view') && engCss.includes('overflow-y: auto'), 'engine.css must style scrollable .engine-view');
 });
@@ -351,55 +352,97 @@ test('Proved Function Mirror (PhysProofSoC.Lrat0): valid Stage-0 witness & 4/4 m
   assert.equal(isValidSourcePath('.github/workflows/ci-metal.yml', metalSpec), false);
 });
 
-test('Proposal #3B: #engine Amber Class C Self-Improvement Memory panel strictly quarantined from Class A', () => {
-  const forgeDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'forge-status.json'), 'utf8'));
-  const sim = summarizeSimMemory(forgeDoc);
-  assert.ok(sim, 'summarizeSimMemory must decode /forge-status.json sim_memory');
-  assert.equal(sim.trustTier.id, TRUST_TIERS.CLASS_C_EMPIRICAL.id, 'SIM memory MUST stay strictly Class C amber');
-  assert.equal(sim.kernelAuthority, 0);
-  assert.equal(sim.forgeSchema, 'physproof-forge-sim/v1');
-  assert.equal(sim.systemSchema, 'physproof-system-sim/v1');
-  assert.equal(sim.evolvePruned, '12/12');
-  assert.equal(sim.heldoutDelta, '+7');
-  assert.equal(summarizeSimMemory(null), null);
+const publicJson = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', name), 'utf8'));
 
-  const engSrc = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
-  assert.ok(engSrc.includes("id = 'eng-sim-memory-card'"), 'engine_ui.js must render #eng-sim-memory-card');
-  assert.ok(engSrc.includes("fetch('/forge-status.json'"), 'engine_ui.js must lazily hydrate /forge-status.json');
-  assert.ok(engSrc.includes("el('section', 'eng-card eng-b-c')"), 'SIM card must use amber Class C border');
+test('A run of our own tools is never shown as proved by a kernel', () => {
+  for (const target of ['VerifiedMetal.Stage0.AArch64El2Vcg', 'VerifiedMetal.Stage0.X86_64VmxVcg', 'PhysProofSystem.Noetheron.CoreBdagExtEdag', 'PhysProofForge.CoAnchors.mm0c', 'PhysProofLive.KernelWasm.ProvesTargetBuiltinAudit']) {
+    assert.equal(classifyTrustTier({ target, flags: 0x0067 }).id, TRUST_TIERS.CLASS_C_EMPIRICAL.id, target);
+  }
+  for (const target of ['VerifiedMetal.Stage0.Rv64VcgLrat', 'PhysProofForge.CartPole4D.Aff4Pcbm242', 'PhysProof.Targets.GrandUnification']) {
+    assert.equal(classifyTrustTier({ target, flags: 0x0067 }).id, TRUST_TIERS.CLASS_A_KERNEL.id, target);
+  }
 });
 
-test('Expedition #4: #engine Anti-Goodhart Arena card strictly lazy (+0 B cold boot) & zero hardcoded fallback numbers', () => {
-  const benchDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'bench-v1.json'), 'utf8'));
-  const bench = summarizeBenchArena(benchDoc);
-  assert.ok(bench, 'summarizeBenchArena must decode /bench-v1.json');
-  assert.equal(bench.trustTier.id, TRUST_TIERS.CLASS_C_EMPIRICAL.id, 'Bench Arena aggregate stays Class C amber');
-  assert.equal(bench.kernelAuthority, 0);
-  assert.equal(bench.falseGreens, 0);
-  assert.equal(bench.trapsKilled, bench.trapsTotal);
-  assert.ok(bench.trapsTotal >= 9, 'Wave 2 must kill >= 9/9 planted anti-Goodhart traps');
-  assert.ok(bench.leaderboard.length >= 2, 'Expected head-to-head leaderboard entries');
-  assert.ok(bench.waveHistory.length >= 2, 'Wave 2 must archive Wave 1 -> Wave 2 wave_history[]');
-  assert.equal(bench.ablationSummary?.forgesimHeldoutLeakagePct, 0, 'ForgeSIM ablation must enforce 0% X_heldout leakage');
-  assert.equal(benchDoc.frontier_tier_meta?.frontier_targets_total, 8, 'Wave 2 must include 8 real-corpus Frontier obligations');
-  // Backward compatibility: Wave-1 payload without wave_history/ablation_summary must still decode cleanly
-  const w1Compat = structuredClone(benchDoc);
-  delete w1Compat.wave_history;
-  delete w1Compat.ablation_summary;
-  delete w1Compat.frontier_tier_meta;
-  const w1Parsed = summarizeBenchArena(w1Compat);
-  assert.ok(w1Parsed && w1Parsed.waveHistory.length === 0 && w1Parsed.ablationSummary === null);
-  assert.equal(summarizeBenchArena(null), null);
-  assert.equal(summarizeBenchArena({ schema: 'wrong' }), null);
+test('ENGINE shows /forge-status.json only if it has every figure', () => {
+  const doc = publicJson('forge-status.json');
+  const sim = summarizeForgeStatus(doc);
+  assert.ok(sim);
+  assert.equal(sim.authority, 0);
+  assert.equal(sim.rsi, false);
+  assert.equal(sim.frontier.open.length, sim.frontier.sorries + sim.frontier.axioms);
+  assert.equal(summarizeForgeStatus(null), null);
+  const cut = structuredClone(doc);
+  delete cut.sim_memory.wave3_upgrades.audit_distiller.covered_count;
+  assert.equal(summarizeForgeStatus(cut), null);
+});
 
-  const engSrc = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
-  assert.ok(engSrc.includes("id = 'eng-bench-arena-card'"), 'engine_ui.js must render #eng-bench-arena-card');
-  assert.ok(engSrc.includes("fetch('/bench-v1.json'"), 'engine_ui.js must lazily fetch /bench-v1.json');
-  assert.ok(!/\.innerHTML\s*=/.test(engSrc), 'engine_ui.js must never assign innerHTML');
+test('ENGINE shows /bench-v1.json only if it has every figure, and nothing loads it on cold boot', () => {
+  const doc = publicJson('bench-v1.json');
+  const bench = summarizeBench(doc);
+  assert.ok(bench);
+  assert.equal(bench.rounds.at(-1).solved, bench.targets.filter((t) => t.ok.every(Boolean)).length, 'the last round and the table of targets must agree');
+  assert.equal(bench.targets.length, bench.rounds.at(-1).total);
+  assert.equal(bench.faults.length, 8);
+  assert.ok(bench.faults.every((f) => f.axes.some(Boolean)), 'every planted fault was caught by a gate');
+  assert.equal(bench.faults.filter((f) => f.plain).length, 1);
+  assert.equal(summarizeBench(null), null);
+  assert.equal(summarizeBench({ schema: 'wrong' }), null);
+  for (const key of ['rounds', 'per_target_summary', 'engine_loop', 'strict_ood', 'false_green_probes']) {
+    const cut = structuredClone(doc);
+    delete cut[key];
+    assert.equal(summarizeBench(cut), null, key);
+  }
+  for (const file of ['index.html', 'app.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'public', file), 'utf8'), /bench-v1\.json/, file);
+  }
+});
 
-  // +0 B cold boot invariant on /
-  const indexHtml = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  assert.ok(!indexHtml.includes('bench-v1.json'), 'index.html must never preload /bench-v1.json (+0 B cold boot)');
-  assert.ok(!appJs.includes('bench-v1.json'), 'app.js must never preload /bench-v1.json (+0 B cold boot)');
+test('Every witness on the REFUTE stage refutes its statement in exact arithmetic', () => {
+  assert.ok(WITNESSES.length >= 8);
+  for (const w of WITNESSES) {
+    const r = evaluate(w);
+    assert.equal(r.ok, true, w.id);
+    const near = neighbours(w);
+    assert.ok(near.total > 0 && near.still <= near.total, w.id);
+  }
+});
+
+test('ATTACK counts every forgery of one, two and three bits, and only reordered hints get through', async () => {
+  const { instance } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'stage0_lrat.wasm')));
+  const check = checker(instance.exports), out = {};
+  assert.equal(check.run(), 0, 'the real file is admitted');
+  await sweep(check, out, async () => {});
+  const count = (key) => [out[key].n, out[key].a, out[key].done];
+  assert.deepEqual(count('one'), [240, 0, true]);
+  assert.deepEqual(count('two'), [28_680, 7, true]);
+  assert.deepEqual(count('three'), [2_275_280, 0, true]);
+  assert.deepEqual(count('orders'), [5_040, 1_440, true]);
+  assert.equal(out.others, 0, 'no admitted forgery changes more than the order of the hints');
+  assert.ok(out.pairs.every((bits) => reordered(bits)));
+  assert.equal(check.run(), 0, 'the file is whole again');
+});
+
+test('ADMIT recalculates the chain of engine.bin', async () => {
+  const { header, episodes } = parsePpleIndex(fs.readFileSync(path.join(ROOT, 'fixtures', 'engine.bin')));
+  assert.equal((await verifyHashChain(episodes, header.chainTipSha256)).ok, true);
+  const commits = episodes.map((e) => e.commitOrPinSha256);
+  assert.equal((await chainOf(commits)).tip, header.chainTipSha256);
+  const forged = [...commits];
+  forged[3] = forged[3].replace(/^./, (c) => (c === '0' ? '1' : '0'));
+  assert.notEqual((await chainOf(forged)).tip, header.chainTipSha256);
+});
+
+test('The journal gives AUDIT its catches and ADMIT the number of axioms', () => {
+  const doc = publicJson('chronicle.json');
+  const journal = summarizeJournal(doc);
+  assert.equal(journal.entries, doc.milestones.length);
+  assert.equal(journal.catches.length, doc.milestones.reduce((n, m) => n + (m.adversarial_audit_catches?.length ?? 0), 0));
+  assert.equal(journal.days.reduce((n, d) => n + d.before + d.after, 0), journal.catches.length);
+  assert.equal(journal.now, journal.steps.at(-1).to);
+  assert.equal(summarizeJournal(null), null);
+});
+
+test('PROPOSE names what a node of the search was', () => {
+  const kinds = { 'root: x': 'root', 'neg: forged': 'neg', 'class_c: fit': 'num', 'cert: accepted': 'cert', 'bench round 2': 'run' };
+  for (const [summary, kind] of Object.entries(kinds)) assert.equal(nodeKind(summary), kind, summary);
 });

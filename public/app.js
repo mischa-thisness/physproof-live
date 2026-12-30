@@ -912,6 +912,7 @@ function selectAreaFilter(val) {
   runSearch(true);
 }
 const openInIndex = (p) => { switchView('index'); qInput.value = p; runSearch(true); };
+const paneOpts = { onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer, onOpenInIndex: openInIndex };
 const getCoreMatchedPaths = (n) => {
   const out = [];
   for (let i = 0; i < Math.min(n, 600); i++) { const id = activeIds[i]; if (id < rows.length && rows[id]?.path) out.push(rows[id].path); }
@@ -1542,7 +1543,7 @@ function ensureGraphMounted() {
 function ensureRiscvMounted() {
   if (riscvController) return Promise.resolve(riscvController);
   return (riscvMountPromise ||= import(assetUrl('/riscv_ui.js')).then(async ({ mountRiscvCockpit }) => {
-    riscvController = await mountRiscvCockpit(riscvViewEl, { onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer });
+    riscvController = await mountRiscvCockpit(riscvViewEl, paneOpts);
     riscvController?.setPaused?.(currentMode !== 'riscv');
     return riscvController;
   }).catch((e) => { const st = el('rv-status'); if (st) st.textContent = `RISC-V ERR: ${e.message || e}`; return null; }).finally(() => { riscvMountPromise = null; }));
@@ -1551,8 +1552,7 @@ function ensureSocMounted() {
   if (socController) return Promise.resolve(socController);
   return (socMountPromise ||= import(assetUrl('/soc_ui.js')).then(async ({ mountSocObservatory }) => {
     socController = await mountSocObservatory(socViewEl, {
-      socDocPromise: ensureSocManifestLoaded(), onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer,
-      onOpenLiveFeed: () => toggleLive(true, 'soc'), onOpenInIndex: openInIndex, onFlyToGraph: flyToGraphModule, onOpenRiscv: () => switchView('riscv'),
+      ...paneOpts, socDocPromise: ensureSocManifestLoaded(), onOpenLiveFeed: () => toggleLive(true, 'soc'), onFlyToGraph: flyToGraphModule, onOpenRiscv: () => switchView('riscv'),
     });
     const socSess = liveUi?.getSocSession?.() || bakedLiveSessions?.soc || null;
     if (recentSocTraceEvents.length) socController.ingestLiveEvents(recentSocTraceEvents, socSess);
@@ -1578,7 +1578,7 @@ async function ensureControlMounted() {
   controlLoading = true;
   try {
     const { mountControlLab } = await import(assetUrl('/control_ui.js'));
-    controlController = await mountControlLab(controlViewEl, { onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer, onOpenInIndex: openInIndex });
+    controlController = await mountControlLab(controlViewEl, paneOpts);
     controlController?.setPaused(currentMode !== 'control');
   } catch (e) { const st = el('ctrl-status'); if (st) st.textContent = `CONTROL ERR: ${e.message || e}`; } finally { controlLoading = false; }
 }
@@ -1599,7 +1599,7 @@ function routeHash(fb = false) {
   else if (location.hash === '#soc' || location.hash.startsWith('#soc/')) location.hash.length > 5 ? openSiliconView(decodeURIComponent(location.hash.slice(5)), 'block') : switchView('soc');
   else if (location.hash === '#journal' || location.hash.startsWith('#journal/')) openJournalFocus(location.hash.length > 9 ? { milestoneId: decodeURIComponent(location.hash.slice(9)) } : {});
   else if (location.hash === '#control') switchView('control');
-  else if (location.hash === '#engine') switchView('engine');
+  else if (location.hash === '#engine' || location.hash.startsWith('#engine/')) switchView('engine');
   else if (location.hash === '#verify' || location.hash.startsWith('#verify/')) ensureKernelDrawer(true, location.hash.length > 8 ? decodeURIComponent(location.hash.slice(8)) : null);
   else if (location.hash === '#glossary' || location.hash.startsWith('#glossary/')) openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(location.hash.slice(10)) });
   else if (location.hash === '#exhibits' || location.hash.startsWith('#exhibits/')) {
@@ -1624,12 +1624,9 @@ async function ensureLabMounted(initialTab = null) {
     labController = await mountLabCockpit(labViewEl, {
       initialTab: tabAtMount,
       onTabChange: (t) => { const nh = t === 'list' ? '#lab' : `#lab/${t}`; if (currentMode === 'lab' && location.hash !== nh) history.replaceState(null, '', nh); },
-      onVerifyProof: (k) => ensureKernelDrawer(true, k),
-      onOpenSource: (m, o) => openLeanViewer(m, o),
-      onOpenLive: () => toggleLive(true, 'main'),
+      ...paneOpts, onOpenLive: () => toggleLive(true, 'main'),
       onSwitchView: (v, sub) => switchView(v, sub),
       getProofMap: () => proofMap,
-      onOpenInIndex: openInIndex,
       onOpenInGraph: () => { switchView('graph'); setTimeout(() => document.querySelector('[data-lens="empirical"]')?.click(), 120); },
     });
     if (pendingLabTab && pendingLabTab !== tabAtMount) labController?.setLabTab?.(pendingLabTab);
@@ -1642,7 +1639,7 @@ async function ensureEngineMounted() {
   engineLoading = true;
   try {
     const { mountEngineObservatory } = await import(assetUrl('/engine_ui.js'));
-    engineController = await mountEngineObservatory(engineViewEl, { onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer, onOpenInIndex: openInIndex });
+    engineController = await mountEngineObservatory(engineViewEl, { ...paneOpts, loadChronicle: ensureChronicleLoaded, onOpenStack: () => stackToggleBtn.click() });
     engineController?.setPaused?.(currentMode !== 'engine');
   } catch (err) { engineViewEl.textContent = `ENGINE ERR: ${err.message || err}`; } finally { engineLoading = false; }
 }
@@ -1671,11 +1668,11 @@ function switchView(mode, subTab = null) {
   else if (mode === 'journal') { doneR(ensureJournalMounted(), 'journal'); setHash('#journal'); }
   else if (isControl) { doneR(ensureControlMounted(), 'control'); setHash('#control'); }
   else if (mode === 'lab') { doneR(ensureLabMounted(subTab), 'lab'); const effTab = subTab || labController?.getActiveLab?.() || null; setHash(effTab && effTab !== 'list' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab')); }
-  else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); setHash('#engine'); }
+  else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); if (!location.hash.startsWith('#engine/')) setHash('#engine'); }
   else {
     window.__pplRouteReady?.('index');
     const h = location.hash, keepVerify = h === '#verify' && !kernelDrawerEl.hidden;
-    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
+    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine(?:\/[a-z]+)?|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
     renderPool(false);
   }
   syncLiveConnections(); syncNavState();
@@ -1823,7 +1820,7 @@ function wireEvents() {
   const setPop = (p, b, o, rf = false) => { if (!p) return; const w = !p.hidden; p.hidden = !o; b?.setAttribute('aria-expanded', o ? 'true' : 'false'); if (w && !o && rf) b?.focus?.(); };
   const setProvOpen = (o, rf = false) => setPop(provPop, provToggleBtn, o, rf);
   const setShortcutsOpen = (o, rf = false) => setPop(shortcutsPop, shortcutsBtn, o, rf);
-  const setStackOpen = (o, rf = false) => setPop(stackPop, stackToggleBtn, o, rf);
+  const setStackOpen = (o, rf = false) => { setPop(stackPop, stackToggleBtn, o, rf); if (o) import(assetUrl('/stack_ray.js')).then((m) => m.mountStackRay(el('stack-ray'), paneOpts)).catch(() => {}); };
   const setAgentsOpen = (o, rf = false) => { setPop(agentsPop, agentsToggleBtn, o, rf); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
   const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'short') setShortcutsOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'pil') pilC?.close(); };
   setAgentsOpenRef = setAgentsOpen; closePopsRef = closePops;

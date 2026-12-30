@@ -2976,7 +2976,7 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
       addLink('os', '⚙ #OS RV64GC', 'Inspect formally modelled RV64GC OS in #os', { kind: 'os', target: dp.os });
     }
     if (dp.engine) {
-      addLink('engine', '⚡ #ENGINE & METAL', 'Inspect Autonomous Engine & Bare-Metal Observatory in #engine', { kind: 'engine', target: dp.engine });
+      addLink('engine', '⚡ #ENGINE', 'Open the six stages of the engine in #engine', { kind: 'engine', target: dp.engine });
     }
     if (dp.metal) {
       const mPath = String(dp.metal).startsWith('metal/') ? dp.metal : `metal/${dp.metal}`;
@@ -4187,7 +4187,7 @@ export function createLiveUi(ctx) {
       history.replaceState(null, '', '#os');
       ctx.switchView('riscv');
     } else if (dest.kind === 'engine') {
-      history.replaceState(null, '', '#engine');
+      if (dest.target && dest.target !== 'engine') location.hash = `#engine/${dest.target}`;
       ctx.switchView('engine');
     }
   }

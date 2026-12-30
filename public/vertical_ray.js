@@ -8,9 +8,9 @@ const { add, axiomText, fig, fixed } = await import(assetUrl('./figures.js'));
 export const VERTICAL_PROOF_RAYS = Object.freeze([
   Object.freeze({
     id: 'stage0_tri_isa',
-    label: '3-ISA STAGE-0 BOOT (Lrat0 → RV64 TV → SKY130)',
+    label: 'STAGE-0 BOOT',
     badge: 'PURE CIC₀ · 0 AXIOMS · 3 ISAs',
-    summary: 'Unbroken zero-trust spine from 0-axiom Pure-CIC₀ LRAT soundness through live Rust stage0_lrat.wasm & RV64 binary translation validation down to SKY130 CMOS vault isolation.',
+    summary: 'Lrat0 → stage0_lrat.wasm → RV64 translation validation → SKY130 vault gate.',
     layers: Object.freeze([
       { id: 'lrat0_lean', layer: 'L1 · LEAN 4 PURE CIC₀', label: 'PhysProofSoC.Lrat0 (#103)', kind: 'nanoda', proofKey: 'soc_lrat0_stage0_cic0', decl: 'PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle', url: '/proof-soc_lrat0_stage0_cic0.ndjson.gz', detail: 'Universal LRAT & VCG-binding soundness (0 axioms, 0 Quot)' },
       { id: 'lrat_wasm', layer: 'L2 · 3-ISA RUST WASM', label: 'stage0_lrat.wasm', kind: 'lrat_wasm', detail: 'Live #![no_std] binary RUP+VCG gate across RV64GC, AArch64 & x86-64' },
@@ -20,9 +20,9 @@ export const VERTICAL_PROOF_RAYS = Object.freeze([
   }),
   Object.freeze({
     id: 'neural_control_pcbm',
-    label: 'NEURAL CONTROL (CROWN → 4D/6D → .pcbm → PMP)',
+    label: 'NEURAL CONTROL',
     badge: 'PURE CIC₀ · Q4.11 · BIT-EXACT',
-    summary: 'Exact Q4.11 Polytope CROWN Lyapunov checks (4D CartPole + 6D Quadrotor / 2-Qubit Lindblad) replayed on sample boxes in Pure-CIC₀, admitted by Stage-0 LRAT, and locked by CMOS PMP hardware.',
+    summary: 'α-CROWN bound → Q4.11 Lyapunov checks on sample boxes → Stage-0 gate → PMP lock byte.',
     layers: Object.freeze([
       { id: 'alpha_crown', layer: 'L1 · α-CROWN SPEC', label: 'Alpha-CROWN Beats Chord', kind: 'nanoda', proofKey: 'alpha_crown_beats_chord', decl: 'PhysProof.NeuralControl.KernelReplay.alpha_zero_slope_beats_symmetric_chord_lower', url: '/proof-alpha_crown_beats_chord.ndjson.gz', detail: 'Exact integer affine relaxation beats symmetric chord lower bound (0 axioms)' },
       { id: 'cartpole4d', layer: 'L2 · 4D CARTPOLE', label: 'CartPole4D Cert (#104)', kind: 'nanoda', proofKey: 'cartpole4d_crown_e4', decl: 'PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate', url: '/proof-cartpole4d_crown_e4.ndjson.gz', detail: '3 of 2,199 Q4.11 Aff4 boxes replayed (tightest, one outside, one inside), leaf counts, 1-LSB & u=0 rejected, lowered to 242-insn .pcbm' },
@@ -32,9 +32,9 @@ export const VERTICAL_PROOF_RAYS = Object.freeze([
   }),
   Object.freeze({
     id: 'landauer_silicon',
-    label: 'LANDAUER THERMODYNAMICS (E3 LAB → RTL → SKY130)',
+    label: 'LANDAUER',
     badge: 'DUAL B3+E3 · 300 K CMOS',
-    summary: 'Published bit-erasure measurements (E3) bridged through zeroize hardware RTL down to a 300 K SKY130 CMOS dissipation slice.',
+    summary: 'Published bit-erasure measurements (E3) → zeroize RTL → 300 K SKY130 slice → Stage-0 gate.',
     layers: Object.freeze([
       { id: 'landauer_e4', layer: 'L1 · E3 LAB DATA', label: 'Landauer Erasure E3', kind: 'nanoda', proofKey: 'landauer_raw_trajectory_e4', decl: 'PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_certificate', url: '/proof-landauer_raw_trajectory_e4.ndjson.gz', detail: 'Zero-axiom Lean certificate over one published value' },
       { id: 'landauer_rtl', layer: 'L2 · SILICON RTL', label: 'LandauerTile Zeroize', kind: 'nanoda', proofKey: 'soc_landauer_zeroize', decl: 'PhysProofSoC.LandauerTile.bitErasures_zeroize_exact', url: '/proof-soc_landauer_zeroize.ndjson.gz', detail: 'Exact hardware bit-erasure counter on CUSTOM0 zeroize instruction' },
@@ -44,9 +44,9 @@ export const VERTICAL_PROOF_RAYS = Object.freeze([
   }),
   Object.freeze({
     id: 'wcmac61_crypto',
-    label: 'ITS CRYPTOGRAPHY (wcMac61 → RV64 ROM → CT SILICON)',
+    label: 'CRYPTOGRAPHY',
     badge: 'SOC-012 CT · B3 SILICON',
-    summary: 'Wegman-Carter Mersenne-61 information-theoretic MAC proved from algebraic uniqueness through RV64 ROM down to operand-independent constant-time RTL.',
+    summary: 'wcMac61 over GF(2^61 − 1) → RV64 ROM → Mac61Tile → constant-time multiplier control.',
     layers: Object.freeze([
       { id: 'mac_spec', layer: 'L1 · ITS CRYPTO SPEC', label: 'wcMac61 Unique Key', kind: 'nanoda', proofKey: 'leanos_wc_mac61', decl: 'PhysProofISA.ItsCrypto.wcMac61_universal_unique_key', url: '/proof-leanos_wc_mac61.ndjson.gz', detail: 'Information-theoretic 2^-61 forgery bound in finite field GF(2^61 - 1)' },
       { id: 'mac_rv64', layer: 'L2 · RV64 ROM', label: 'P61 RV64 Machine Code', kind: 'nanoda', proofKey: 'leanos_p61_rv64_mac', decl: 'PhysProofOS.P61Rv64Mac.wcMac61Routine_universal_unique_key', url: '/proof-leanos_p61_rv64_mac.ndjson.gz', detail: 'Executable RV64IM routine proved refinement-equivalent to wcMac61' },
@@ -88,14 +88,14 @@ export function buildVerticalProofRayCard({
       : 'pill eng-tier-a';
   const pillTxt =
     run.status === 'pass'
-      ? `FULL VERTICAL CHAIN VERIFIED · ${Math.round(run.totalMs)} ms · ${fig(run.totalDecls)} DECLS`
+      ? `ALL LAYERS ACCEPTED · ${Math.round(run.totalMs)} ms · ${fig(run.totalDecls)} DECLS`
       : run.status === 'running'
-      ? 'VERIFYING FULL STACK ON YOUR CPU…'
+      ? 'CHECKING ON YOUR CPU…'
       : run.status === 'fail'
-      ? 'CHAIN VERIFICATION HALTED'
+      ? 'STOPPED AT A LAYER'
       : ray.badge;
   hdr.append(
-    el('span', 'eng-card-title', 'VERTICAL PROOF RAY · PHYSICS → LEAN 4 → nanoda_lib → 3-ISA .pcbm → SILICON', 'eng.ray.hdr'),
+    el('span', 'eng-card-title', 'PROOF RAY · LEAN 4 → nanoda_lib → stage0_lrat.wasm → SILICON', 'eng.ray.hdr'),
     el('span', pillCls, pillTxt, 'eng.ray.badge')
   );
   card.append(hdr);
@@ -142,7 +142,7 @@ export function buildVerticalProofRayCard({
     top.append(el('span', 'eng-step-num', lyr.layer), el('span', bCls, bTxt, 'eng.ray.status'));
     box.append(top, el('div', 'eng-ray-title', lyr.label), el('div', 'eng-step-desc', lr.note || lyr.detail));
     if (lyr.proofKey && typeof onVerifySingle === 'function') {
-      const sb = el('button', 'btn btn-xs', `INSPECT ${lyr.proofKey} ↗`, 'eng.ray.inspect');
+      const sb = el('button', 'btn btn-xs', `${lyr.proofKey} ↗`, 'eng.ray.inspect');
       sb.type = 'button';
       sb.addEventListener('click', () => onVerifySingle(lyr.proofKey));
       box.append(sb);
@@ -155,7 +155,7 @@ export function buildVerticalProofRayCard({
   const runBtn = el(
     'button',
     'btn btn-xs btn-verify',
-    run.status === 'running' ? 'VERIFYING ON YOUR CPU…' : 'VERIFY ENTIRE VERTICAL CHAIN ON MY CPU',
+    run.status === 'running' ? 'CHECKING…' : 'CHECK ALL LAYERS HERE',
     'eng.ray.run'
   );
   runBtn.type = 'button';
@@ -166,7 +166,7 @@ export function buildVerticalProofRayCard({
   const buildReceiptSpec = () => ({
     tier: 'cic0',
     badge: run.status === 'pass' ? `FULL-STACK VERIFIED · ${Math.round(run.totalMs)} ms` : ray.badge,
-    title: `Vertical Proof Ray: ${ray.label}`,
+    title: `Proof ray: ${ray.label}`,
     subtitle: ray.summary,
     rows: ray.layers.map((l) => {
       const lr = run.layerResults?.[l.id];
@@ -175,14 +175,14 @@ export function buildVerticalProofRayCard({
     footer: run.status === 'pass'
       ? `Verified locally on visitor CPU · ${fig(run.totalDecls)} decls · 0 errors`
       : 'PhysProof Zero-Trust Vertical Spine · nanoda_lib + stage0_lrat.wasm',
-    url: 'https://physproof.thisness.us/#engine',
+    url: 'https://physproof.thisness.us/',
     filename: `physproof-vertical-ray-${ray.id}`,
   });
 
-  const svgBtn = el('button', 'btn btn-xs', 'COPY FULL-STACK RECEIPT SVG', 'receipt.copy_svg');
+  const svgBtn = el('button', 'btn btn-xs', 'RECEIPT SVG', 'receipt.copy_svg');
   svgBtn.type = 'button';
   svgBtn.addEventListener('click', () => onCopyReceiptSvg?.(buildReceiptSpec(), svgBtn));
-  const mdBtn = el('button', 'btn btn-xs', 'COPY MD', 'receipt.copy_md');
+  const mdBtn = el('button', 'btn btn-xs', 'RECEIPT MD', 'receipt.copy_md');
   mdBtn.type = 'button';
   mdBtn.addEventListener('click', () => onCopyReceiptMd?.(buildReceiptSpec(), mdBtn));
   actRow.append(svgBtn, mdBtn);

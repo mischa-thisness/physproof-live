@@ -89,8 +89,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.146';
-const ROOT_CACHE_PATH = '/__edge_root_v280';
+const ASSET_REV = '0.19.147';
+const ROOT_CACHE_PATH = '/__edge_root_v281';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -3443,6 +3443,8 @@ async function handleSyncUpload(
           dpFields.push(`soc=${tgt}`);
         } else if (k === 'os' && !dpFields.some((f) => f.startsWith('os='))) {
           dpFields.push(`os=${tgt}`);
+        } else if (k === 'engine' && !dpFields.some((f) => f.startsWith('engine='))) {
+          dpFields.push(`engine=${tgt}`);
         }
       }
       if (!dpFields.some((f) => f.startsWith('soc=')) && Array.isArray(topMs.rtl_blocks) && topMs.rtl_blocks[0]) {
@@ -3695,26 +3697,6 @@ async function handleSyncUpload(
       purge: ['/lab-magic.json', '/datasets.json'],
       maxBytes: 512 * 1024,
     },
-    'forge/status.json': {
-      r2Key: 'forge/status.json',
-      purge: ['/forge-status.json', '/datasets.json'],
-      maxBytes: 1024 * 1024,
-    },
-    'forge-status.json': {
-      r2Key: 'forge/status.json',
-      purge: ['/forge-status.json', '/datasets.json'],
-      maxBytes: 1024 * 1024,
-    },
-    'forge/bench-v1.json': {
-      r2Key: 'forge/bench-v1.json',
-      purge: ['/bench-v1.json', '/datasets.json'],
-      maxBytes: 1024 * 1024,
-    },
-    'bench-v1.json': {
-      r2Key: 'forge/bench-v1.json',
-      purge: ['/bench-v1.json', '/datasets.json'],
-      maxBytes: 1024 * 1024,
-    },
   };
   if (target && Object.prototype.hasOwnProperty.call(genericJsonTargets, target)) {
     const spec = genericJsonTargets[target];
@@ -3944,12 +3926,13 @@ async function dispatchFetch(
     return handleLabShardJson(request, env, ctx, '/noetheron-fixtures.json', 'soc/noetheron-fixtures.json', '/data/noetheron-fixtures.json');
   }
 
+  // null: no job uploads these two, so a copy put into R2 by hand would hide every newer release of them.
   if (pathname === '/forge-status.json') {
-    return handleLabShardJson(request, env, ctx, '/forge-status.json', 'forge/status.json', '/data/forge-status.json');
+    return handleLabShardJson(request, env, ctx, '/forge-status.json', null, '/data/forge-status.json');
   }
 
   if (pathname === '/bench-v1.json') {
-    return handleLabShardJson(request, env, ctx, '/bench-v1.json', 'forge/bench-v1.json', '/data/bench-v1.json');
+    return handleLabShardJson(request, env, ctx, '/bench-v1.json', null, '/data/bench-v1.json');
   }
 
   if (pathname === '/engine.json') {

@@ -956,7 +956,7 @@ export async function runUnifiedAgentSearch(
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-sweep.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'forge/status.json', '/data/forge-status.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/forge-status.json'),
       readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
       readTextR2OrAsset(env, request, 'head/rlvr-dossiers.jsonl', '/data/rlvr-dossiers.jsonl'),
       ...(['main', 'lab', 'soc', 'lean-os'] as const).map(async (r) => {
@@ -2009,7 +2009,7 @@ export const MCP_TOOLS = [
     name: 'physproof_bench_status',
     title: 'Inspect PhysProof-Bench Anti-Goodhart 3-Axis AI-for-Physics Arena',
     description:
-      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis Arena leaderboard (/bench-v1.json): Gemini Neon (XHigh) vs. Claude Opus across Axis 1 (Kernel Purity), Axis 2 (Blind 3-Mode /lean-audit Survival), Axis 3 (Dual-Kernel nanoda_lib + noetheron.wasm cross-verification), Wave 1 -> Wave 2 deltas & ForgeSIM X_evolve ablation, Frontier tier obligations, and planted fake-green anti-Goodhart traps.',
+      'Inspect the live PhysProof-Bench Anti-Goodhart 3-Axis Arena leaderboard (/bench-v1.json): Axis 1 (Kernel Purity), Axis 2 (Blind 3-Mode /lean-audit Survival), Axis 3 (Dual-Kernel nanoda_lib + noetheron.wasm cross-verification), solved targets per round, history of the waves, the Wave 2 ablation, Frontier tier obligations, and planted fake-green anti-Goodhart traps. Section all also has the strict rerun with held-out targets.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -2413,7 +2413,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.19.146 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.19.147 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2964,7 +2964,7 @@ export async function buildRoCrateDocument(
           'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, Plane-1 Noetheron aggregate co-anchor runs (per-closure predicate.epistemic.co_anchors currently [] pending attachment), and Autophysis epistemology manifest.',
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         datePublished: published,
-        version: String(meta.head_sha || '').slice(0, 12) || '0.19.146',
+        version: String(meta.head_sha || '').slice(0, 12) || '0.19.147',
         hasPart: [
           { '@id': `${origin}/epistemic-manifest.json` },
           { '@id': `${origin}/rlvr-dossiers.jsonl` },
@@ -3121,14 +3121,14 @@ export async function buildDatasetsCatalog(
     readJsonR2OrAsset<unknown>(env, request, 'head/tags.json', '/data/tags.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/history.json', '/data/history.json'),
-    readJsonR2OrAsset<unknown>(env, request, 'forge/bench-v1.json', '/data/bench-v1.json'),
+    readJsonR2OrAsset<unknown>(env, request, null, '/data/bench-v1.json'),
     readJsonR2OrAsset<unknown>(env, request, null, '/data/lab-omnibus.json'),
     readJsonR2OrAsset<unknown>(env, request, null, '/data/lab-sweep.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/lab-magic.json', '/data/lab-magic.json'),
     readJsonR2OrAsset<unknown>(env, request, 'soc/manifest.json', '/data/soc.json'),
     readJsonR2OrAsset<unknown>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
-    readJsonR2OrAsset<unknown>(env, request, 'forge/status.json', '/data/forge-status.json'),
+    readJsonR2OrAsset<unknown>(env, request, null, '/data/forge-status.json'),
     readJsonR2OrAsset<unknown>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json'),
     headR2ObjectMeta(env, 'head/rlvr-dossiers.jsonl'),
     headR2ObjectMeta(env, 'head/env-manifest.json'),
@@ -4946,7 +4946,7 @@ async function executeMcpTool(
   }
 
   if (name === 'physproof_forge_status') {
-    const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, 'forge/status.json', '/data/forge-status.json');
+    const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/forge-status.json');
     const doc = res.data || {};
     const section = typeof args.section === 'string' ? args.section.trim().toLowerCase() : 'summary';
     if (section === 'all') return { source: res.source, ...doc, full_url: `${origin}/forge-status.json` };
@@ -5065,7 +5065,7 @@ async function executeMcpTool(
     const res = await readJsonR2OrAsset<Record<string, unknown>>(
       env,
       request,
-      'forge/bench-v1.json',
+      null,
       '/data/bench-v1.json'
     );
     const doc = res.data || {};
@@ -5297,11 +5297,11 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
     return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://forge') {
-    const r = await readJsonR2OrAsset(env, request, 'forge/status.json', '/data/forge-status.json');
+    const r = await readJsonR2OrAsset(env, request, null, '/data/forge-status.json');
     return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://bench') {
-    const r = await readJsonR2OrAsset(env, request, 'forge/bench-v1.json', '/data/bench-v1.json');
+    const r = await readJsonR2OrAsset(env, request, null, '/data/bench-v1.json');
     return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://engine') {
@@ -5535,7 +5535,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.19.146',
+        version: '0.19.147',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -5649,7 +5649,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.19.146',
+            version: '0.19.147',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -6026,7 +6026,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.19.146',
+        version: '0.19.147',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -6046,7 +6046,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.19.146',
+          version: '0.19.147',
           description:
             `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
@@ -6191,7 +6191,7 @@ export async function handleDiscoveryRoute(
         description:
           `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
-        version: '0.19.146',
+        version: '0.19.147',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -6334,7 +6334,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.146 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.147 (+https://physproof.thisness.us)',
     });
     const text = fetched.ok
       ? fetched.content
@@ -6360,7 +6360,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'formalization.yaml',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.146 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.147 (+https://physproof.thisness.us)',
     });
     if (!fetched.ok) {
       return agentJsonResponse({ error: fetched.error, repo: safeRepo, path: 'formalization.yaml' }, fetched.status, {
@@ -6433,7 +6433,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.19.146',
+          version: '0.19.147',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), formally modelled Silicon RTL, formally modelled RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },

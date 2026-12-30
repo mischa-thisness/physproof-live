@@ -113,7 +113,7 @@ def _report(repo: Path, *command: str | Path, file: Path | None = None, **env: s
     try:
         return json.loads(read(file) if file else run.stdout)
     except (SourceMissing, json.JSONDecodeError):
-        name = command[1] if command[0] == "-m" else command[0]
+        name = {"-m": command[1], "-c": "the scanner"}.get(str(command[0]), command[0])
         raise SourceMissing(f"{name} in {repo.name} gave no report (exit code {run.returncode})") from None
 
 
@@ -134,6 +134,14 @@ def _recorded(forge: Path, report: str, **patterns: str) -> dict[str, Any]:
     return {**figures, "recorded": {"date": Path(report).name[:10], "receipt": report, "fields": list(figures)}}
 
 
+# The report of the program only names a sample. Its scanner names them all.
+OPEN_WORK = """import json, sys
+from pathlib import Path
+from campaigns.axiom_burndown_sim import scan_real_corpus_frontier
+found = scan_real_corpus_frontier(Path(sys.argv[1]))["obligations"]
+print(json.dumps([{"kind": o.kind, "module": o.module, "name": o.decl_name} for o in found]))"""
+
+
 def _score(label: str, split: str) -> str:
     """The pattern for the stock Lean result in one row of the bake-off table."""
     return rf"^\| \*\*{re.escape(label)}\*\* \| `{split}` \|[^|]*\| (?:\*\*)?`(\d+ / \d+)`"
@@ -150,12 +158,15 @@ def _guard_mutants(forge: Path, tmp: Path) -> dict[str, Any]:
 
 
 def _sim_memory(forge: Path, system: Path, physproof: Path, tmp: Path) -> dict[str, Any]:
-    """The self-improvement memory of the forge, for the amber card in `#engine`."""
+    """The self-improvement memory of the forge, for `#engine`."""
     audit = _report(
         forge, "-m", "forge.audit_distiller",
         "--chronicle", ROOT / "chronicle" / "milestones.json", "--sim-ledger", tmp / "audit-ledger.json",
     )
     frontier = _report(forge, "-m", "campaigns.axiom_burndown_sim", "--physproof-dir", physproof)
+    open_work = _report(forge, "-c", OPEN_WORK, physproof)
+    if len(open_work) != frontier["total_frontier_count"]:
+        raise SourceMissing(f"the forge names {len(open_work)} open statements but counts {frontier['total_frontier_count']}")
     canary = _report(forge, "-m", "campaigns.crsi_sim_bakeoff", "--alpha-blindness-check")
     seed = tmp / "seed.json"
     _report(system, "os/scripts/rv64_cegis_superopt.py", "--backend", "python", "--sim-ledger", seed, file=seed)
@@ -228,6 +239,7 @@ def _sim_memory(forge: Path, system: Path, physproof: Path, tmp: Path) -> dict[s
                 "total_frontier_count": frontier["total_frontier_count"],
                 "evolve_count": frontier["stratified_split"]["evolve_count"],
                 "held_out_count": frontier["stratified_split"]["held_out_count"],
+                "open": open_work,
             },
             "sim_bridge": {
                 "schema": bridge["schema"],

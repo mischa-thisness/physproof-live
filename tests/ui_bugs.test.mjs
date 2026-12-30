@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import zlib from 'node:zlib';
 
-import { summarizeSimMemory } from '../public/engine_ui.js';
+import { summarizeBench, summarizeForgeStatus } from '../public/engine_ui.js';
 import { summarizeMetalStatus } from '../public/metal_status.js';
 import { PILLAR_CATALOG, STACK_GRADES, summarizePillars } from '../public/pillars_popover.js';
 import { axiomBadge, conveyorStages, ctMulBadge } from '../public/soc_ui.js';
@@ -43,7 +43,7 @@ test('Package 5 source invariants: glossary stash/close, phase2_sim setPaused + 
   assert.ok(ctrlJs.includes('phase2SimCtrl = m.mountPhase2DisturbanceSim('), 'control_ui.js must retain phase2SimCtrl');
   assert.ok(ctrlJs.includes('phase2SimCtrl?.setPaused?.(paused)'), 'control_ui.js setPaused must pause phase2SimCtrl');
 
-  assert.ok(engJs.includes('setPaused: (nextPaused) =>') && engJs.includes('phase2SimCtrl?.setPaused?.(paused)'), 'engine_ui.js must expose setPaused pausing phase2SimCtrl');
+  assert.ok(engJs.includes('setPaused: (nextPaused) =>') && engJs.includes('else if (paused) waiting.push(next)'), 'engine_ui.js must stop its count of forgeries while the page is hidden');
   assert.ok(lvJs.includes('getActiveGlossaryTerm') && glJs.includes('getActiveTerm()'), 'glossary/viewer must expose active term for restore');
 });
 
@@ -393,7 +393,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
     return;
   }
   const read = (name) => JSON.parse(fs.readFileSync(path.join(PUB, 'data', name), 'utf8'));
-  const released = { metal: read('metal-status.json'), forge: read('forge-status.json'), soc: read('soc.json') };
+  const released = { metal: read('metal-status.json'), forge: read('forge-status.json'), bench: read('bench-v1.json'), soc: read('soc.json') };
   // As after a sync: other numbers than the ones that could be written into the code.
   const synced = JSON.parse(JSON.stringify({ ...released, metal: withDatedRecords(released.metal) }), (key, value) => {
     if (typeof value === 'number') return value * 2 + 3;
@@ -402,38 +402,30 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
     if (key === 'date') return value.replace(/^\d+/, '2031');
     return /^\d+\/\d+$/.test(value) ? '31/37' : value;
   });
+  const frontier = synced.forge.sim_memory.wave3_upgrades.frontier_burndown;
+  frontier.open = Array.from({ length: frontier.open_sorry_count + frontier.live_axiom_count }, (_, i) => frontier.open[i % frontier.open.length]);
   const { axiom_audit: audit, theorem_to_silicon_chain: chain } = synced.soc;
   audit.theorems = audit.theorems.filter(({ theorem }) => theorem !== chain[0].theorem);
 
   /** The figures of the files, written as the views write them. */
-  const figures = ({ metal, forge, soc }) => {
+  const figures = ({ metal, forge, bench, soc }) => {
     const n = (value) => value.toLocaleString('en-US');
     const m = summarizeMetalStatus(metal);
-    const s = summarizeSimMemory(forge);
+    const s = summarizeForgeStatus(forge);
+    const b = summarizeBench(bench);
     const isas = Object.values(m.isas);
     return {
-      engineMetal: [
-        `${m.crates} ZERO-DEP CRATES`,
-        `physproof-system/metal@${m.commit}`,
+      gateMetal: [
+        `${m.crates} zero-dep crates`,
         `${n(m.lratProofs)} LRAT proofs`,
         `/${n(m.walkSteps)} mismatches`,
         m.metric['rv64-stage0'],
-        ...isas.map((isa) => `(${isa.pcbmBytes} B .pcbm)`),
       ],
-      engineSim: [
-        `${s.mutantsKilled}/${s.mutantsTotal} guard mutants killed`,
-        `${s.testCases} test cases`,
-        `-${s.rule9ReductionPct}% Rule-9 probes`,
-        `Held-out ${s.heldoutBaseline} -> ${s.heldoutPruned}`,
-        `${s.sleanMedianMs} ms slean, ${s.cuConsumed} CU) · recorded ${s.bakeoffDay}`,
-        `R4 PROBES -${s.rule9ReductionPct}% · NOT A BLIND TEST · ${s.falseGreens} FALSE GREENS · recorded ${s.bakeoffDay}`,
-        `${s.wasmDelta} B Wasm delta, recorded ${s.wasmDay}`,
-        `Live Stock Lean ${s.canarySolved}, recorded ${s.canaryDay}`,
-        `${s.skeletonsToSystem} forge->sys CIC₀ seeds, recorded ${s.bridgeDay}`,
-        `${s.fastpathDecls} decls, ${s.fastpathAxioms} axioms), recorded ${s.fastpathDay}`,
-        `${s.auditCatches} catches`,
-        `Real Frontier ${s.frontierTotal}`,
+      engineForge: [
+        `kernel_authority = ${s.authority}`,
+        `${n(s.frontier.sorries)} open proofs + ${n(s.frontier.axioms)} axioms`,
       ],
+      engineBench: b.rounds.map((r) => `round ${r.round}${r.solved} / ${r.total}`),
       socMetal: [
         `${m.crates} ZERO-DEP CRATES`,
         `physproof-system@${m.commit}`,
@@ -449,7 +441,7 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
   const old = figures(released);
   const now = figures(synced);
 
-  const live = { '/metal-status.json': null, '/forge-status.json': null, '/soc.json': null, '/data/soc.json': null };
+  const live = { '/engine.bin': null, '/metal-status.json': null, '/forge-status.json': null, '/bench-v1.json': null, '/soc.json': null, '/data/soc.json': null };
   const { srv, port } = await startStaticServer(live);
   t.after(() => closeServer(srv));
   const chrome = await launchChrome(chromeBin);
@@ -469,35 +461,42 @@ test('#engine and #soc in Chrome: every figure comes from the status files, or t
     assert.deepEqual(missing, [], `#${view} ${when}: shows what it has loaded`);
     assert.deepEqual(absent.filter((figure) => text.includes(figure)), [], `#${view} ${when}: shows only what it has loaded`);
   };
-  const go = (view) => cdp.evalJs(`location.hash = '#${view}'`);
+  const go = (address) => cdp.evalJs(`location.hash = '#${address}'`);
 
   const failed = (file) => `${file} could not be read, so none of its figures are shown.`;
   const gates = (...verdicts) =>
     ['01 · BUILD', '02 · VCG / FUZZ', '03 · LRAT GATE', '04 · LEAN / NANODA'].map((gate, i) => gate + (verdicts[i] ?? verdicts[0]));
-  const allOld = Object.values(old).flat();
+  // 'kernel_authority = 0' is a figure of the file, but it doesn't have to change.
+  const allOld = Object.values(old).flat().filter((figure) => !Object.values(now).flat().includes(figure));
   await check('soc', 'without its files', ['SOC ERR: Failed to fetch /soc.json manifest'], [
     ...allOld, ...now.soc, ...now.socMetal, 'KILLED', 'SHIELDED',
   ]);
-  await go('engine');
-  await check('engine', 'without its files', [failed('/metal-status.json'), failed('/forge-status.json'), ...gates('NO DATA')], [
-    ...allOld, ...now.engineMetal, ...now.engineSim,
-  ]);
+  await go('engine/propose');
+  await check('engine', 'without its files, at PROPOSE', [failed('/engine.bin'), failed('/forge-status.json')], [...allOld, ...now.engineForge]);
+  await go('engine/prove');
+  await check('engine', 'without its files, at PROVE', [failed('/bench-v1.json')], [...allOld, ...now.engineBench]);
 
   // Once a file is back, the views get it without a page reload.
   live['/soc.json'] = synced.soc;
-  await go('soc');
-  await check('soc', 'with /soc.json only', [failed('The bare-metal status file'), ...now.soc], [...allOld, ...now.socMetal]);
+  await go('soc/stage0');
+  await check('soc', 'with /soc.json only', [
+    failed('The bare-metal status file'), failed('/metal-status.json'), ...gates('NO DATA'), ...now.soc,
+  ], [...allOld, ...now.socMetal, ...now.gateMetal]);
   live['/metal-status.json'] = synced.metal;
   live['/forge-status.json'] = synced.forge;
-  await go('engine');
+  live['/bench-v1.json'] = synced.bench;
+  for (const name of ['engine.bin', 'engine-nodes-1.bin', 'engine-nodes-2.bin', 'engine-nodes-3.bin', 'engine-nodes-4.bin']) live[`/${name}`] = fs.readFileSync(path.join(ROOT, 'fixtures', name));
+  await go('engine/propose');
+  await check('engine', 'with its files, at PROPOSE', now.engineForge, [...allOld, 'none of its figures']);
+  await go('engine/prove');
+  await check('engine', 'with its files, at PROVE', now.engineBench, [...allOld, 'none of its figures']);
+  await go('soc/stage0');
   const { smtDay, walkDay, gateReasons } = summarizeMetalStatus(synced.metal);
   const days = [`recorded ${smtDay}`, `recorded ${walkDay}`];
   const reasons = Object.values(gateReasons).map((reason) => `ci-metal: ${reason}`);
-  await check('engine', 'with its files', [
-    ...now.engineMetal, ...now.engineSim, ...days, ...reasons, ...gates('PASS', 'FAIL', 'PASS', 'NOT RUN'),
-  ], [...allOld, 'none of its figures']);
-  await go('soc');
-  await check('soc', 'with its files', [...now.socMetal, ...now.soc, ...days], [...allOld, failed('The bare-metal status file')]);
+  await check('soc', 'with its files', [
+    ...now.socMetal, ...now.gateMetal, ...now.soc, ...days, ...reasons, ...gates('PASS', 'FAIL', 'PASS', 'NOT RUN'),
+  ], [...allOld, failed('The bare-metal status file'), failed('/metal-status.json')]);
 
   // A theorem without an entry in the axiom audit says so on its card and in the chain table.
   const text = await cdp.evalJs(`document.querySelector('[data-soc-view="chain"]').click(); document.querySelector('#soc-view').textContent`);
