@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "How well two waves can be told apart from one half-space depends only on their difference. If this measure balances with area, the gravity that comes out is that of the difference wave.",
+    "formal_envelope": "Coherent waves of one free scalar field with mass, in flat 4D spacetime, seen from any half-space, also if they cross its edge. Gravity is weak and treated in first order. The balance with area/4G is an assumption.",
+    "proof_engine": "Removing the same wave from both states changes nothing in the comparison, so one of them can be made empty space. The earlier theorem on one wave and empty space then does the rest."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy.two_nonzero_cut_waves_balance_and_obstruction_witness",
+      "PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy.naive_metric_diff_balance_fails_vacuum_second_unconditional",
+      "PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy.two_coherent_unitaryNormalizer_and_commutant_witness"
+    ],
+    "audit_notes": "Standard axioms only. The file also shows a trap: the gravity of one wave minus the gravity of the other does not balance with this measure. It balances with the difference of two comparisons, each with empty space."
+  },
+  "literature": {
+    "bib_keys": [
+      "Longo2019Coherent",
+      "DorauMuch2026",
+      "CiolliLongoRuzzi2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Longo2019Coherent",
+        "ref": "Lett. Math. Phys. 109, 2587 (2019)",
+        "role": "Two coherent waves and their difference"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliLongoRuzzi2020",
+        "ref": "Commun. Math. Phys. 379, 979 (2020)",
+        "role": "The same rule, with the energy of a wave"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "That only the difference counts was known. The link to area and the example of the trap are worked out here for weak gravity.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no quantum fields and no curvature.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak gravity on flat spacetime, one free field with mass, coherent waves.",
+      "where_idealization_breaks": [
+        "Why entropy and area should balance isn’t derived, nor the number 1/4G.",
+        "Other states, fields that interact and curved backgrounds are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two radio stations send almost the same music. To tell them apart, only the difference of their signals helps; what they share is no use. It is the same with two waves of a quantum field. But energy grows with the square of a wave, so the energy of the difference isn’t the difference of the energies. Whoever links information to gravity has to keep the two apart.",
+    "paper_vs_kernel_trap": "`two_coherent_entropy_areaAccel_iff_linearized_einstein_diff` is an equivalence. It proves neither side, and h is the gravity of the difference wave, not h₂ − h₁.",
+    "key_equation_ascii": "S(f1 || f2) = S(vacuum || f2 - f1),   S'' + A''/(4G) = 0  <=>  G_lin(h) = 8 pi G T[f2 - f1]",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "mathlib4"
+    ],
+    "try_it": "Let the second wave be twice the first. The difference wave is the first one again, with energy 1. The difference of the energies is 4 − 1 = 3. The two numbers don’t agree, and neither do the two kinds of gravity."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Gravity of the difference wave",
+      "formal_binder": "f₂ - f₁",
+      "what_breaks_if_dropped": "Put in the difference of two gravitational fields instead, and for every mass and every G some pair of waves breaks the balance.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy.naive_metric_diff_balance_fails_vacuum_second_unconditional",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy"
+    },
+    {
+      "hypothesis_label": "The change of the metric falls off",
+      "formal_binder": "(hh : LinearizedAreaIdentity.AdmissiblePerturbation h)",
+      "what_breaks_if_dropped": "The formula for the change of area is used only for such changes. What happens without this isn’t treated here.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.05,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy.two_coherent_entropy_areaAccel_iff_linearized_einstein_diff",
+    "informal_claim": "For m, G > 0, an admissible first-order change h and two coherent waves f₁, f₂: the second changes of their wedge relative entropy and of area/4G cancel on every wedge in every frame if and only if the linearized Einstein tensor of h is 8πG times the energy tensor of the wave f₂ − f₁.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When a quantity depends on a difference, check whether the difference stands inside or outside the square.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat states that are not coherent."
+}

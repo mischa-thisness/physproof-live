@@ -1,8 +1,8 @@
 {
  "date": "2026-12-30",
- "stamp": "Lean statements read at PhysProof e7e79aa7, 30 December 2026",
+ "stamp": "Lean statements read at PhysProof d05858aa, 30 December 2026",
  "commits": {
-  "main": "e7e79aa7"
+  "main": "d05858aa"
  },
  "links": [
   {
@@ -12,7 +12,7 @@
    "b": "Quantum states",
    "claim": "operational axioms ⟹ states = density matrices on ℂᵈ",
    "status": "special",
-   "scope": "any number of yes-or-no systems, if the states of each form a ball with three directions and every two of them can interact",
+   "scope": "any number of yes-or-no systems, if the states of each form a ball with three directions and the pairs that can interact link all of them",
    "theorems": [
     {
      "name": "levelTheory_ball_isomorphic_to_qubit_mState",
@@ -37,15 +37,23 @@
      "where": "main",
      "says": "any number of such systems, every two of which interact: together they have the states of that many qubits, up to closure and to mirroring some parts",
      "mainLine": 5748
+    },
+    {
+     "name": "closure_ntable_eq_relabeled_nQubitTables_of_connected",
+     "file": "PhysProof/Foundations/ItFromBit/ManyQubitsConnectedGraph.lean",
+     "line": 2176,
+     "where": "main",
+     "says": "the same if not every two of them interact, but the interacting pairs link all systems, as in a row",
+     "mainLine": 2176
     }
    ],
    "assumes": [
     "The states of the smallest system form a ball",
-    "Each system can be turned on its own, and for every two of them some reversible motion makes them interact",
+    "Each system can be turned on its own, and the pairs that some reversible motion makes interact link all systems, as in a row",
     "The whole is fixed by yes-or-no questions on its parts, and given answers on the other parts, a part is in a state of its ball",
     "For systems with more than two levels, the papers assume: local distinguishability, purification or continuity, finite dimension"
    ],
-   "gap": "Systems with more than two levels. Parts may appear mirrored; with three or more systems this is proved to be a matter of naming. The proof needs an interaction between every two systems, while a paper of 2012 needs only one, for systems that are all alike. That the states form a ball is put in, not derived. In the rest of the library quantum states enter as a definition: MState d, a complex d×d density matrix. Why a two-level system has three independent questions follows from conditions on pairs that are themselves assumed (L25).",
+   "gap": "Systems with more than two levels. Parts may appear mirrored; with three or more systems this is proved to be a matter of naming. The interacting pairs must link all systems; a paper of 2012 needs only one interaction, for systems that are all alike. That the states form a ball is put in, not derived. In the rest of the library quantum states enter as a definition: MState d, a complex d×d density matrix. Why a two-level system has three independent questions follows from conditions on pairs that are themselves assumed (L25).",
    "near": [
     {
      "name": "ItFromBit.one_bit_does_not_fix_theory",
@@ -99,7 +107,7 @@
     "H9",
     "H10"
    ],
-   "plain": "The chain is meant to start from rules about information alone: what can be told apart, copied, combined. Papers show that a handful of such rules single out quantum theory. This library has proved that for any number of yes-or-no systems, if the states of each form a ball and every two of them can interact. Systems with more than two levels are taken from the papers."
+   "plain": "The chain is meant to start from rules about information alone: what can be told apart, copied, combined. Papers show that a handful of such rules single out quantum theory. This library has proved that for any number of yes-or-no systems, if the states of each form a ball and the pairs that can interact link all of them. Systems with more than two levels are taken from the papers."
   },
   {
    "id": "L02",
@@ -469,6 +477,14 @@
      "where": "main",
      "says": "the same for every smooth wave, also across the edge: D(ρ‖vacuum) = 2π∫(x₁−v₁)T₀₀ over the half-space",
      "mainLine": 8142
+    },
+    {
+     "name": "two_coherent_wedge_arakiRelativeEntropy",
+     "file": "PhysProof/Physics/QFT/FreeField/TwoCoherentWaveRelativeEntropy.lean",
+     "line": 709,
+     "where": "main",
+     "says": "two such waves compared with each other: only their difference counts, D(ρ₁‖ρ₂) is that of the difference wave and the vacuum",
+     "mainLine": 709
     }
    ],
    "assumes": [
@@ -607,7 +623,7 @@
     "A temperature ħκ/2π for every tiny horizon of a curved spacetime; the theorem behind L09 covers flat spacetime only",
     "bekensteinHawkingEntropy and ryuTakayanagiEntropy are definitions: area divided by 4 (or 4G)"
    ],
-   "gap": "Still assumed, all three: that a horizon’s entropy is this entropy, that every tiny horizon has a temperature with heat = T dS, and the number 1/4G. No theorem derives area/4 from an entropy of states. For one special black hole in five dimensions it is proved that a count of states and area/4G₅ agree in a limit, with both formulas taken from string theory. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all places and directions are alike, and shared information fades with distance. The rate is above zero exactly if some body made of boxes has entropy above zero. Its size stays open, and horizons are not covered. This is not S = A/4G.",
+   "gap": "Still assumed, all three: that a horizon’s entropy is this entropy, that every tiny horizon has a temperature with heat = T dS, and the number 1/4G. No theorem derives area/4 from an entropy of states. For one special black hole in five dimensions it is proved that a count of states and area/4G₅ agree in a limit, with both formulas taken from string theory. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all places and directions are alike, and shared information fades with distance. The rate is above zero exactly if some body made of boxes has entropy above zero, and it is the same for turned blocks and slanted prisms if turning a body and sets of volume zero don’t change its entropy. Its size stays open, and horizons are not covered. This is not S = A/4G.",
    "near": [
     {
      "name": "bekensteinHawkingEntropy",
@@ -640,6 +656,14 @@
      "where": "main",
      "says": "under the same conditions that number is above zero exactly if some body made of boxes has entropy above zero; its size stays open",
      "mainLine": 303
+    },
+    {
+     "name": "entropy_has_triPrism_factor",
+     "file": "PhysProof/Physics/Gravity/NonBoxSurfaceFactor.lean",
+     "line": 4582,
+     "where": "main",
+     "says": "the same number for turned blocks and prisms with a slanted wall, if turning a body or changing it by a set of volume zero keeps its entropy",
+     "mainLine": 4582
     },
     {
      "name": "same_factor_of_exchange",
@@ -680,6 +704,14 @@
      "where": "main",
      "says": "with another allowed energy tensor the balance works only if the entropy of an area also counts the field on it, by the term that Wald found",
      "mainLine": 2944
+    },
+    {
+     "name": "equalCharge_einstein_maxwell_iff",
+     "file": "PhysProof/Physics/QuantumGravity/Extremal5DEinsteinMaxwell.lean",
+     "line": 1398,
+     "where": "main",
+     "says": "that black hole solves Einstein’s equation outside its horizon, if its three charges are equal and an electric field of the right strength is put in by hand",
+     "mainLine": 1398
     }
    ],
    "exp": {
@@ -2164,7 +2196,7 @@
     "L03"
    ],
    "title": "Axioms about what?",
-   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. It has types for yes-or-no systems (StateSpace) and for any number of them (ReadByNParts). For two levels, the conditions of L25 lead to density matrices, and for n such systems, every two of which interact, to MState of n qubits. For more than two levels nothing leads there, so L01 is a special case.",
+   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. It has types for yes-or-no systems (StateSpace) and for any number of them (ReadByNParts). For two levels, the conditions of L25 lead to density matrices, and for n such systems, linked by interacting pairs, to MState of n qubits. For more than two levels nothing leads there, so L01 is a special case.",
    "fix": "More than two levels, then prove that the axioms give an equivalence with MState d for every d."
   },
   {

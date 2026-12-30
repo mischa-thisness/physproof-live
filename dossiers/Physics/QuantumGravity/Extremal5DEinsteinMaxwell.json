@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.QuantumGravity.Extremal5DEinsteinMaxwell",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The black hole in five dimensions whose string states were counted solves Einstein’s equation together with an electric field, if its three charges are equal. The strength of the field is then fixed.",
+    "formal_envelope": "The extremal black hole with three equal charges, outside its horizon and away from the poles of the angles. The electric field points outward and has a strength q. It is put in by hand, not derived from strings.",
+    "proof_engine": "All curvatures are worked out from the metric with exact derivatives. The two sides of Einstein’s equation then have the same shape, and only one number is left to compare: 2κq² has to be 3."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.witness_concrete_unit_point",
+      "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.negative_control_wrong_charge",
+      "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.negative_control_not_vacuum",
+      "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.flat_limit_r0_zero"
+    ],
+    "audit_notes": "Standard axioms only. With another strength of the field the equation fails at every point. Without the field it fails too, since space around this hole is not empty. For size zero, flat space comes back."
+  },
+  "literature": {
+    "bib_keys": [
+      "StromingerVafa1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StromingerVafa1996",
+        "ref": "Phys. Lett. B 379, 99 (1996)",
+        "role": "Uses this extremal solution"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StromingerVafa1996",
+        "ref": "Phys. Lett. B 379, 99 (1996)",
+        "role": "Uses this extremal solution"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The solution was known before 1996. New here is only that a computer has checked every step. The paper also has other fields, which are left out here because the charges are equal.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no curvature of spacetimes.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Outside the horizon of one kind of black hole in five dimensions.",
+      "where_idealization_breaks": [
+        "Unequal charges need further fields, which aren’t treated.",
+        "The horizon itself is left out, and nothing is said about entropy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An earlier file compared a count of string states with the area of a black hole. But is that hole a solution of Einstein’s equation at all? Here it is checked, for equal charges. Space around the hole is filled with an electric field, and the energy of the field bends space in just the way the metric says.",
+    "paper_vs_kernel_trap": "`equalCharge_einstein_maxwell_iff` assumes the metric and the form of the field. It doesn’t derive the entropy of a black hole, and it doesn’t show that string theory gives this field.",
+    "key_equation_ascii": "G_ab = kappa T_ab  <=>  2 kappa q^2 = 3     (outside the horizon)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take κ = 2. Then q² must be 3/4, so q is about 0.866. With q = 1 the field is too strong, and Einstein’s equation fails everywhere outside the hole."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The field has the right strength",
+      "formal_binder": "2 * κ * q ^ 2 = 3",
+      "what_breaks_if_dropped": "With any other strength Einstein’s equation fails at every point outside the horizon.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.negative_control_wrong_charge",
+      "witness_module": "PhysProof.Physics.QuantumGravity.Extremal5DEinsteinMaxwell"
+    },
+    {
+      "hypothesis_label": "The hole has a size",
+      "formal_binder": "(hr0 : 0 < r0)",
+      "what_breaks_if_dropped": "For size zero the metric is that of flat space, and field and curvature vanish.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.flat_limit_r0_zero",
+      "witness_module": "PhysProof.Physics.QuantumGravity.Extremal5DEinsteinMaxwell"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.equalCharge_einstein_maxwell_iff",
+    "informal_claim": "For r₀ > 0 and real κ, q, at every point of the exterior chart: the Einstein tensor of the equal-charge three-charge metric in five dimensions equals κ times the energy tensor of the radial electric potential q/H(r) if and only if 2κq² = 3.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Check that the object of a famous count solves the equations it is said to solve.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat three unequal charges with their further fields."
+}

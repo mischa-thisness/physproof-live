@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The paper needs only one continuous interaction, for systems that are all alike. Here every two systems must interact, which is a stronger condition.",
+    "hypothesis_delta": "The paper needs only one continuous interaction, for systems that are all alike. Here every two systems must interact, which is a stronger condition. ManyQubitsConnectedGraph weakens it: the interacting pairs only have to link all systems.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Has matrices and groups, not this theorem.",
@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Require only that the interactions connect all systems, or allow more than two levels."
+  "open_next_step": "Allow more than two levels."
 }

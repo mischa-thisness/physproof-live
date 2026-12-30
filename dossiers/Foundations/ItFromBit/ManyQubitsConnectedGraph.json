@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.ManyQubitsConnectedGraph",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Systems whose states form a ball together have the states of qubits, even if not every two interact. It is enough that the interacting pairs link them all, as in a row.",
+    "formal_envelope": "Each system answers yes-or-no questions, and a state of the whole is fixed by the answers of the parts. Each part can be turned on its own. Given answers on the other parts, a part is in a state of its ball.",
+    "proof_engine": "Two interacting pairs that share a system make its two neighbours act like an interacting pair. Step by step along the links, every pair gets one. A closed loop can’t hold an odd number of mirrored pairs, so mirroring some parts removes all mirrors."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.nQubitSystem_path_witness",
+      "PhysProof.ItFromBit.cutSeparableSystem_disconnected_counterexample",
+      "PhysProof.ItFromBit.threePart_singleEdge_disconnected_counterexample"
+    ],
+    "audit_notes": "Standard axioms only. The result is up to closure, that is, limits of states are added. If the set of states is closed, it is exact. Three systems of which only two interact are a counterexample to dropping the link."
+  },
+  "literature": {
+    "bib_keys": [
+      "delaTorreMasanesShortMuller2012",
+      "Masanes2014BlochBall"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "delaTorreMasanesShortMuller2012",
+        "ref": "Phys. Rev. Lett. 109, 090403 (2012)",
+        "role": "Quantum theory from local structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "J. Math. Phys. 55, 122203 (2014)",
+        "role": "Interaction and the ball with three directions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper needs one interaction, for systems that are all alike. The file proves that swapping parts then makes every pair interact. Here the systems need not be alike, but the interactions must link them all.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices, groups and graphs, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Any finite number of systems with a ball of states.",
+      "where_idealization_breaks": [
+        "Systems with more than two levels are left out.",
+        "That states form a ball, and that the interactions link all systems, are assumptions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Put quantum bits in a row and let each one touch only its neighbour. The first and the last never meet. Still, the row as a whole obeys quantum theory, because the influence can be handed on from one to the next. Cut the row in two, and this fails: the halves may then share nothing but ordinary chance.",
+    "paper_vs_kernel_trap": "`closure_ntable_eq_relabeled_nQubitTables_of_connected` doesn’t derive quantum theory from nothing. The balls, the turns, the linked interactions and the rule for given answers are conditions.",
+    "key_equation_ascii": "linked pairs  =>  closure(states of n balls) = states of n qubits, after mirroring some parts",
+    "glossary_anchors": [
+      "mathlib4",
+      "quantum-darwinism"
+    ],
+    "try_it": "Ten systems have 45 pairs. The older theorem needs an interaction in each of them. In a row, 9 pairs suffice. Remove one of the 9, and the row falls into two parts without a link."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The pairs link all parts",
+      "formal_binder": "(hConn : InteractionGraphConnected R)",
+      "what_breaks_if_dropped": "Three systems of which only two interact meet the other conditions, and they are not three qubits under any mirroring.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.threePart_singleEdge_disconnected_counterexample",
+      "witness_module": "PhysProof.Foundations.ItFromBit.ManyQubitsConnectedGraph"
+    },
+    {
+      "hypothesis_label": "Each part can be turned",
+      "formal_binder": "(hTurns : ∀ i : Fin n, R.TurnsPart i)",
+      "what_breaks_if_dropped": "The proof turns single parts to reach all pure states. What happens without this isn’t treated here.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.1,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.closure_ntable_eq_relabeled_nQubitTables_of_connected",
+    "informal_claim": "For n systems with the state space of the 3-ball, read by parts, with all local turns of pure states and pairs of interacting parts that form a connected graph, there is a choice of parts to mirror after which the closure of the set of answer tables is the set of tables of n-qubit density matrices.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When a theorem asks for all pairs, look for the few that suffice, and show that fewer fail.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow more than two levels."
+}

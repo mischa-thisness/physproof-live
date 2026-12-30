@@ -25,7 +25,7 @@
       "PhysProof.QuantumGravity.Extremal5DBlackHoleCounting.witness_threeCharge_concrete_point",
       "PhysProof.QuantumGravity.Extremal5DBlackHoleCounting.negative_control_perturbed_D5_charge"
     ],
-    "audit_notes": "Standard axioms only. The counting formula is a definition in the file, and the charge relations are hypotheses. That the metric solves the field equations isn’t proved here."
+    "audit_notes": "Standard axioms only. The counting formula is a definition in the file, and the charge relations are hypotheses. That the metric solves the field equations is proved in Extremal5DEinsteinMaxwell, for three equal charges."
   },
   "literature": {
     "bib_keys": [

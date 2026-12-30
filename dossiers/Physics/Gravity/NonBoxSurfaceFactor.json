@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.Gravity.NonBoxSurfaceFactor",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Under stated rules, large boxes in flat space all have the same entropy per area. So do bodies made of boxes, and, if turning a body changes nothing, slanted walls.",
+    "formal_envelope": "The rules of the module OneSurfaceFactor: tiny cells hold a limited amount for every observer, quantum rules for entropy, all places alike, and shared information that fades. For turned blocks and prisms two more: turning a body, or changing it by a set of volume zero, keeps its entropy.",
+    "proof_engine": "For blocks, walls that two boxes share cancel. For a slanted wall, a staircase of small boxes would have too much wall. So the proof uses boxes turned along the slant and bounds the entropy from both sides."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Gravity.NonBoxSurfaceFactor.isotropic_witness_meets_all",
+      "PhysProof.Gravity.NonBoxSurfaceFactor.axis_rules_fail_on_slanted_bodies",
+      "PhysProof.Gravity.NonBoxSurfaceFactor.repairedPairs_hasBlockSurfaceFactor"
+    ],
+    "audit_notes": "Standard axioms only. An example meets all rules but the one on turning: there, a slanted wall gets more entropy per area than a straight one. Another example meets all rules, so they don’t contradict each other."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region’s entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NonBoxSurfaceFactor",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Casini’s limit by the walls is the starting point. That blocks and prisms share one number is worked out here.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has volume and turns, not entropy of regions.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat space, large blocks and right triangular prisms.",
+      "where_idealization_breaks": [
+        "Balls, cylinders and general bodies are left out.",
+        "Horizons, gravity and the size of the number are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Measure the length of a sloping line by climbing stairs, and you get too much, however small the steps are. The entropy of a slanted wall could have the same flaw: a rule that knows only the three directions of a grid charges more for a slope. If all directions are alike, the flaw is gone, and a slope costs as much per area as a straight wall.",
+    "paper_vs_kernel_trap": "`entropy_has_triPrism_factor` starts from assumptions about entropy. It doesn’t show that nature meets them, and it says nothing about S = A/4G.",
+    "key_equation_ascii": "S(tX) = sigma t^2 area(X) + o(t^2)   for blocks and right triangular prisms, in any position",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the unit cube, turned by 45 degrees. Its surface is 6. Counted along the grid it is 2 + 4√2, about 7.66. That is the wrong answer the example gives, and with all directions alike it can’t happen."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All directions are alike",
+      "formal_binder": "(hrot : RotationInvariant (atRest S))",
+      "what_breaks_if_dropped": "Without it an entropy exists that meets the other rules and charges more for slanted walls than for straight ones.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.NonBoxSurfaceFactor.axis_rules_fail_on_slanted_bodies",
+      "witness_module": "PhysProof.Physics.Gravity.NonBoxSurfaceFactor"
+    },
+    {
+      "hypothesis_label": "Sets of volume zero don’t count",
+      "formal_binder": "(hnull : NullInsensitive (atRest S))",
+      "what_breaks_if_dropped": "The proof cuts bodies along slanted planes and ignores the cuts. What happens without this isn’t treated here.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.NonBoxSurfaceFactor.entropy_has_triPrism_factor",
+    "informal_claim": "If cells of width ε hold at most S₀ in every frame, and the entropy at rest obeys strong subadditivity, the triangle inequality, shift, rotation and null-set invariance, with shared information that fades with distance, then one σ between 0 and 8S₀/ε² gives the leading surface term for all finite unions of boxes and all right triangular prisms, in any position, and σ > 0 exactly if some block has positive entropy.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Look for a body on which your rule might fail, and prove that it does when an assumption is missing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat round bodies."
+}
