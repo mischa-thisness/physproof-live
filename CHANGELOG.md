@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.142] - 2026-12-30
+### Added
+- **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for `PP-0510`: with random sprinkling the share of related pairs tells a flat 4D diamond from a flat 2D one as the density grows.
+- **1 Picture (`349`):** for `PP-0510`.
+- **Journal Entry (`chronicle/milestones.json`):** random rain on spacetime tells two dimensions from four.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `B4` lists the new theorem, and its limits now say that the Poisson process is covered in flat diamonds. No status changes.
+
 ## [0.19.141] - 2026-12-30
 ### Added
 - **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for `PP-0509`: the chances of all causal sets from random sprinkling fix a factor times flat 4D spacetime, its size included.
