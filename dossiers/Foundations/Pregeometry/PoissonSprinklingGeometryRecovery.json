@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.PoissonSprinklingGeometryRecovery",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Sprinkle points at random into a 4D spacetime and keep only who can influence whom. The chances of all patterns that come out fix the spacetime, its size included, if it is a factor times flat spacetime.",
+    "formal_envelope": "Metrics Ω times the flat one on 4D spacetime, with a positive continuous factor Ω and finite volume. The points fall by the Poisson law at one density ρ above zero, and they carry no labels.",
+    "proof_engine": "The chance that no point falls is exp(−ρV), so equal chances mean equal volumes. Labels can be put back, because the order of drawing makes no difference. The older theorem on fixed numbers of points then gives the shape."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.PoissonSprinklingGeometryRecovery.fixed_k_unlabelled_not_enough_for_isometry",
+      "PhysProof.Pregeometry.PoissonSprinklingGeometryRecovery.zero_density_poissonSprinkling_collapses_control",
+      "PhysProof.Pregeometry.PoissonSprinklingGeometryRecovery.plane_unlabelled_poissonSprinkling_not_affine",
+      "PhysProof.Pregeometry.PoissonSprinklingGeometryRecovery.conformallyFlat_poissonSprinkling_recovery_witness"
+    ],
+    "audit_notes": "Standard axioms only. The law used here is shown to be the image of an actual random sprinkling of points, the one of the module PoissonSpatial. Examples show that fixed numbers of points don’t suffice and that the density has to be above zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Braun2026Reconstruction",
+      "Zeeman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Braun2026Reconstruction",
+        "ref": "Class. Quantum Grav. 43, 045015 (2026)",
+        "role": "Spacetime from order and number"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zeeman1964",
+        "ref": "J. Math. Phys. 5, 490 (1964)",
+        "role": "Order fixes Lorentz maps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Braun treats general spacetimes. Here they are flat ones times a factor, with finite volume.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the Poisson law and product measures, no causal order.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A factor times flat 4D spacetime, with finite volume.",
+      "where_idealization_breaks": [
+        "A single causal set is not enough here: the Hauptvermutung stays open.",
+        "Other curved spacetimes and those of infinite volume are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Let rain fall on a stage you can’t see. Of each shower you get only a list: this drop could influence that one. You may ask for as many showers as you like. In four dimensions the frequencies of the lists tell you the stage. Even dry showers help: the smaller the stage, the more often no drop falls. But one shower alone, however heavy, isn’t known to be enough.",
+    "paper_vs_kernel_trap": "`conformallyFlat_unlabelled_poissonSprinkling_iff_isometry` compares the chances of all causal sets. It doesn’t say that one large causal set fixes the spacetime.",
+    "key_equation_ascii": "Law_rho(causal sets of Omega_1) = Law_rho(causal sets of Omega_2)  <=>  isometric",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "Take density 1. A spacetime of volume 1 stays empty in about 37 of 100 showers, since 1/e is about 0.37. One of volume 2 stays empty in about 14 of 100. Counting empty showers measures the volume."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The number of points is random",
+      "formal_binder": "unlabelledConformallyFlatPoissonLaw ρ Ω",
+      "what_breaks_if_dropped": "With fixed numbers of points, a spacetime and one twice as large in its factor can’t be told apart.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.PoissonSprinklingGeometryRecovery.fixed_k_unlabelled_not_enough_for_isometry",
+      "witness_module": "PhysProof.Foundations.Pregeometry.PoissonSprinklingGeometryRecovery"
+    },
+    {
+      "hypothesis_label": "The density is above zero",
+      "formal_binder": "(hρ : 0 < ρ)",
+      "what_breaks_if_dropped": "At density zero no point ever falls, and all spacetimes look alike.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.PoissonSprinklingGeometryRecovery.zero_density_poissonSprinkling_collapses_control",
+      "witness_module": "PhysProof.Foundations.Pregeometry.PoissonSprinklingGeometryRecovery"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.PoissonSprinklingGeometryRecovery.conformallyFlat_unlabelled_poissonSprinkling_iff_isometry",
+    "informal_claim": "For ρ > 0 and continuous positive factors Ω₁, Ω₂ on flat 4D spacetime with finite volumes: the laws of the unlabelled finite causal sets from Poisson sprinkling at density ρ agree if and only if there is a smooth, time-directed bijection that carries the metric Ω₁η to Ω₂η.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a theorem assumes that two sizes agree, ask whether the data already contain the size.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Let the spacetime be curved without a common factor, or have infinite volume."
+}

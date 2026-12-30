@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Drop points at random into spacetime and forget where they fell. Keep only a list: this one could influence that one. Do it again and again and count how often each list appears. The file shows that these counts fix the geometry in four dimensions, apart from its size.",
+    "physical_picture": "Drop points at random into spacetime and forget where they fell. Keep only a list: this one could influence that one. Do it again and again and count how often each list appears. The file shows that these counts fix the geometry in four dimensions, apart from its size. If the number of points is random too, the size follows (PoissonSprinklingGeometryRecovery).",
     "paper_vs_kernel_trap": "`random_order_table_law_eq_iff_lorentz_dilation_minkowski` needs the chances of all lists, for every number of points. It doesn’t say that one large list is enough.",
     "key_equation_ascii": "P_mu(tables) = P_nu(tables) for all k  <=>  nu = (c L + a)_* mu",
     "glossary_anchors": [

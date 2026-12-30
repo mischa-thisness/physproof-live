@@ -1,8 +1,8 @@
 {
  "date": "2026-12-30",
- "stamp": "Lean statements read at PhysProof 41a93b7b, 30 December 2026",
+ "stamp": "Lean statements read at PhysProof d4a920b6, 30 December 2026",
  "commits": {
-  "main": "41a93b7b"
+  "main": "d4a920b6"
  },
  "links": [
   {
@@ -1962,6 +1962,14 @@
      "where": "main",
      "says": "flat 4D: the chances of all order tables of random points fix their law up to scale, shift and Lorentz map; one single order is not enough",
      "mainLine": 780
+    },
+    {
+     "name": "conformallyFlat_unlabelled_poissonSprinkling_iff_isometry",
+     "file": "PhysProof/Foundations/Pregeometry/PoissonSprinklingGeometryRecovery.lean",
+     "line": 1108,
+     "where": "main",
+     "says": "a factor times flat 4D, finite volume: from random sprinkling at one density, the chances of all orders without labels fix the spacetime up to isometry, its size included; one single order is not enough",
+     "mainLine": 1108
     }
    ],
    "exp": {
