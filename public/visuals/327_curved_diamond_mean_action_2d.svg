@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a327c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Mean 2D Benincasa–Dowker action in a curved diamond tends to 1 + (1/4) ∫ R dV</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Only the 4 corners set the 2D mean action limit</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">PP-0482 · 1+1D curved Poisson sprinkling (ρ → ∞, 3 layers maxK ≥ 2)</text>
+<polygon points="146.0,152.0 234.0,240.0 146.0,328.0 58.0,240.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.7"/>
+<line x1="141.6" y1="291.0" x2="170.6" y2="259.4" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="141.6" y1="291.0" x2="116.1" y2="252.3" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="141.6" y1="291.0" x2="149.5" y2="234.7" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="170.6" y1="259.4" x2="149.5" y2="234.7" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="116.1" y1="252.3" x2="149.5" y2="234.7" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="116.1" y1="252.3" x2="126.6" y2="210.1" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="149.5" y1="234.7" x2="126.6" y2="210.1" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="149.5" y1="234.7" x2="167.1" y2="206.6" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="126.6" y1="210.1" x2="144.2" y2="185.4" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="167.1" y1="206.6" x2="144.2" y2="185.4" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="170.6" y1="259.4" x2="167.1" y2="206.6" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.55"/>
+<circle cx="141.6" cy="291.0" r="2.8" fill="#EEF2F8" stroke="#38BDF8" stroke-width="0.8"/>
+<circle cx="170.6" cy="259.4" r="2.8" fill="#EEF2F8" stroke="#38BDF8" stroke-width="0.8"/>
+<circle cx="116.1" cy="252.3" r="2.8" fill="#EEF2F8" stroke="#38BDF8" stroke-width="0.8"/>
+<circle cx="149.5" cy="234.7" r="2.8" fill="#EEF2F8" stroke="#38BDF8" stroke-width="0.8"/>
+<circle cx="126.6" cy="210.1" r="2.8" fill="#EEF2F8" stroke="#38BDF8" stroke-width="0.8"/>
+<circle cx="167.1" cy="206.6" r="2.8" fill="#EEF2F8" stroke="#38BDF8" stroke-width="0.8"/>
+<circle cx="144.2" cy="185.4" r="2.8" fill="#EEF2F8" stroke="#38BDF8" stroke-width="0.8"/>
+<circle cx="146.0" cy="152.0" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="234.0" cy="240.0" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="146.0" cy="328.0" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="58.0" cy="240.0" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<text x="146.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.3" font-weight="600" fill="#38BDF8" text-anchor="middle">de Sitter diamond (R = 2)</text>
+<text x="146.0" y="348.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="600" fill="#EEF2F8" text-anchor="middle">E[S_BD] → 1 + ln(4/3)</text>
+<text x="146.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">≈ 1.288 · ∫ R dV = 4 ln(4/3)</text>
+<circle cx="368.0" cy="240.0" r="34.0" fill="#A78BFA" fill-opacity="0.25" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="3 2"/>
+<polygon points="368.0,152.0 456.0,240.0 368.0,328.0 280.0,240.0" fill="#A78BFA" fill-opacity="0.1" stroke="#A78BFA" stroke-width="1.7"/>
+<line x1="369.8" y1="289.3" x2="341.6" y2="257.6" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="369.8" y1="289.3" x2="394.4" y2="254.1" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="369.8" y1="289.3" x2="368.0" y2="238.2" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="341.6" y1="257.6" x2="368.0" y2="238.2" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="394.4" y1="254.1" x2="368.0" y2="238.2" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="394.4" y1="254.1" x2="345.1" y2="211.8" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="368.0" y1="238.2" x2="345.1" y2="211.8" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="368.0" y1="238.2" x2="387.4" y2="208.3" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="345.1" y1="211.8" x2="371.5" y2="187.2" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="387.4" y1="208.3" x2="371.5" y2="187.2" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="341.6" y1="257.6" x2="387.4" y2="208.3" stroke="#A78BFA" stroke-width="0.9" stroke-opacity="0.55"/>
+<circle cx="369.8" cy="289.3" r="2.8" fill="#EEF2F8" stroke="#A78BFA" stroke-width="0.8"/>
+<circle cx="341.6" cy="257.6" r="2.8" fill="#EEF2F8" stroke="#A78BFA" stroke-width="0.8"/>
+<circle cx="394.4" cy="254.1" r="2.8" fill="#EEF2F8" stroke="#A78BFA" stroke-width="0.8"/>
+<circle cx="368.0" cy="238.2" r="2.8" fill="#EEF2F8" stroke="#A78BFA" stroke-width="0.8"/>
+<circle cx="345.1" cy="211.8" r="2.8" fill="#EEF2F8" stroke="#A78BFA" stroke-width="0.8"/>
+<circle cx="387.4" cy="208.3" r="2.8" fill="#EEF2F8" stroke="#A78BFA" stroke-width="0.8"/>
+<circle cx="371.5" cy="187.2" r="2.8" fill="#EEF2F8" stroke="#A78BFA" stroke-width="0.8"/>
+<circle cx="368.0" cy="152.0" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="456.0" cy="240.0" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="368.0" cy="328.0" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="280.0" cy="240.0" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<text x="368.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.3" font-weight="600" fill="#A78BFA" text-anchor="middle">Interior bump (R &gt; 0 center)</text>
+<text x="368.0" y="348.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="600" fill="#EEF2F8" text-anchor="middle">E[S_BD] → 1  (exact!)</text>
+<text x="368.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">Flat corners ⇒ ∫ R dV = 0</text>
+<text x="368.0" y="243.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#A78BFA" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">R &gt; 0</text>
+<line x1="36.0" y1="384.0" x2="476.0" y2="384.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="406.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.3" font-weight="600" fill="#FBBF24">Why 2D curvature contains NO gravity (Gauss–Bonnet corner term):</text>
+<rect x="36.0" y="418.0" width="440.0" height="82.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
+<text x="50.0" y="439.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#FBBF24">integral_scalarCurvature_eq_corner_log:</text>
+<text x="50.0" y="459.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="400" fill="#EEF2F8">∫_D R dV = 2 ln[ w(p)·w(q) / (w(r)·w(s)) ]   (4 corners ONLY!)</text>
+<text x="50.0" y="481.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">In 2D, ∫ R dV is purely topological/boundary — interior bumps cancel.</text>
+<text x="36.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#EEF2F8">3-layer Benincasa–Dowker action (hmaxK : 2 ≤ maxK):</text>
+<text x="36.0" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#38BDF8">S_BD = N − 2(N₀ − 2N₁ + N₂)   (pairs with 0, 1, 2 intervening points)</text>
+<text x="36.0" y="564.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">Fewer than 3 layers fail to cancel density-divergent terms.</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Ref: Benincasa–Dowker (2010), BDS (2011) · standard axioms · 0 sorry</text>
+<line x1="498.0" y1="74.0" x2="498.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="520.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Mean E[S_BD] converges; single samples fluctuate</text>
+<text x="520.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">expected_benincasaDowkerAction_two_tendsto_near (mean only)</text>
+<line x1="562.0" y1="314.0" x2="912.0" y2="314.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="558.0" y1="314.0" x2="562.0" y2="314.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="554.0" y="317.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="562.0" y1="255.9" x2="912.0" y2="255.9" stroke="#131924" stroke-width="1.0"/>
+<line x1="558.0" y1="255.9" x2="562.0" y2="255.9" stroke="#4B5870" stroke-width="1.0"/>
+<text x="554.0" y="259.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="562.0" y1="197.8" x2="912.0" y2="197.8" stroke="#131924" stroke-width="1.0"/>
+<line x1="558.0" y1="197.8" x2="562.0" y2="197.8" stroke="#4B5870" stroke-width="1.0"/>
+<text x="554.0" y="201.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="562.0" y1="139.6" x2="912.0" y2="139.6" stroke="#131924" stroke-width="1.0"/>
+<line x1="558.0" y1="139.6" x2="562.0" y2="139.6" stroke="#4B5870" stroke-width="1.0"/>
+<text x="554.0" y="143.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="end">3</text>
+<line x1="562.0" y1="314.0" x2="912.0" y2="314.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="562.0" y1="128.0" x2="562.0" y2="314.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="562.0" y1="239.2" x2="912.0" y2="239.2" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polyline points="562.0,314.0 566.4,309.9 570.8,306.0 575.1,302.4 579.5,298.9 583.9,295.7 588.2,292.6 592.6,289.6 597.0,286.9 601.4,284.3 605.8,281.8 610.1,279.5 614.5,277.3 618.9,275.2 623.2,273.2 627.6,271.3 632.0,269.6 636.4,267.9 640.8,266.3 645.1,264.9 649.5,263.5 653.9,262.1 658.2,260.9 662.6,259.7 667.0,258.6 671.4,257.5 675.8,256.5 680.1,255.5 684.5,254.6 688.9,253.8 693.2,253.0 697.6,252.2 702.0,251.5 706.4,250.8 710.8,250.2 715.1,249.6 719.5,249.0 723.9,248.5 728.2,248.0 732.6,247.5 737.0,247.0 741.4,246.6 745.8,246.2 750.1,245.8 754.5,245.5 758.9,245.1 763.2,244.8 767.6,244.5 772.0,244.2 776.4,243.9 780.8,243.6 785.1,243.4 789.5,243.2 793.9,243.0 798.2,242.7 802.6,242.5 807.0,242.4 811.4,242.2 815.8,242.0 820.1,241.9 824.5,241.7 828.9,241.6 833.2,241.4 837.6,241.3 842.0,241.2 846.4,241.1 850.8,241.0 855.1,240.9 859.5,240.8 863.9,240.7 868.2,240.6 872.6,240.5 877.0,240.5 881.4,240.4 885.8,240.3 890.1,240.3 894.5,240.2 898.9,240.1 903.2,240.1 907.6,240.0 912.0,240.0" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
+<circle cx="597.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="597.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="597.0" cy="199.0" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<circle cx="632.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="632.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="632.0" cy="192.3" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<circle cx="667.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="667.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="667.0" cy="203.6" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<circle cx="702.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="702.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="702.0" cy="183.2" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<circle cx="737.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="737.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="737.0" cy="209.6" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<circle cx="772.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="772.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="772.0" cy="172.2" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<circle cx="807.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="807.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="807.0" cy="216.8" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<circle cx="842.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="842.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="842.0" cy="159.5" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<circle cx="877.0" cy="314.0" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="877.0" cy="197.8" r="3.4" fill="#F87171" fill-opacity="0.85"/>
+<circle cx="877.0" cy="224.8" r="2.4" fill="#FBBF24" fill-opacity="0.55"/>
+<text x="906.0" y="231.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Mean limit: 1 + ¼∫R dV</text>
+<text x="906.0" y="187.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">S = 2 &amp; S = 0 occur at every ρ &gt; 0</text>
+<text x="737.0" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="middle">Sprinkling density ρ → ∞ (curvedVolume D w)</text>
+<text x="530.0" y="221.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 530.0 221.0)">Action S_BD</text>
+<rect x="520.0" y="344.0" width="404.0" height="100.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2" rx="4.0"/>
+<text x="534.0" y="365.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#38BDF8">Headline theorem (smooth positive w on O ⊇ D.region):</text>
+<text x="534.0" y="387.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="600" fill="#EEF2F8">lim_{ρ→∞} E_{Pois(ρ·w)}[S_BD(2, maxK)] = 1 + ¼ ∫_D R dV</text>
+<text x="534.0" y="409.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171">Fluctuation control (curvedSprinkling_sprinkledAction_fluctuates):</text>
+<text x="534.0" y="427.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#C5CEDB">∀ ρ &gt; 0:  P(N=2 ∧ S=0) &gt; 0   ∧   P(N=2 ∧ S=2) &gt; 0</text>
+<rect x="520.0" y="462.0" width="404.0" height="142.0" fill="#111724" stroke="#F87171" stroke-width="1.2" rx="4.0"/>
+<text x="534.0" y="483.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#F87171">Critical scope limits (grade: special_case):</text>
+<text x="534.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#EEF2F8">• MEAN ACTION ONLY — fluctuations of single sprinklings</text>
+<text x="534.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  may be large (no variance bound or a.s. limit is proved).</text>
+<text x="534.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#FBBF24">• 2D TOPOLOGICAL / BOUNDARY TERM ONLY — in 1+1D,</text>
+<text x="534.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  ∫ R dV depends only on the 4 corners &amp; contains NO gravity.</text>
+<text x="534.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Does NOT give 4D Einstein–Hilbert action (4D stays open).</text>
+<text x="534.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">• Standard Lean axioms only · 0 sorry.</text>
+</svg>

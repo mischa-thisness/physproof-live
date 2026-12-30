@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a333c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a333g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a333r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">End-to-end chain: coherent balance to linear Einstein &amp; waves; static Newton via stress</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Two-track architecture with explicit L01–L07 gap &amp; static split</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">PP-0488 · Every unproved step is an explicit named hypothesis in Lean</text>
+<rect x="36.0" y="114.0" width="540.0" height="108.0" fill="#111724" stroke="#F87171" stroke-width="1.4" rx="4.0" stroke-dasharray="5 3"/>
+<rect x="48.0" y="125.0" width="148.0" height="19.0" fill="#F87171" fill-opacity="0.85" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="122.0" y="137.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">L01–L07 GAP (OPEN)</text>
+<text x="206.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#F87171">NOT bridged from information to spacetime/field</text>
+<text x="48.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• L01–L03 (l01_to_l03_meets_dictionary_and_scale_gap): qubit order fixes</text>
+<text x="58.0" y="177.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">  causal cone only — leaves scale λ &gt; 0 &amp; dictionary underdetermined.</text>
+<text x="48.0" y="195.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• L07 (l07_mass_and_coupling_underdetermined_by_causal_cone): causal cone</text>
+<text x="58.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#FBBF24">  does NOT fix m, G, flat 4D ℝ⁴, or OpenStep_L07_AdmissiblePerturbation h.</text>
+<line x1="210.0" y1="222.0" x2="210.0" y2="248.0" stroke="#F87171" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="222.0" y="239.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#F87171">✕  Flat 4D spacetime, free scalar field, h &amp; 1/(4G) are INPUTS below</text>
+<rect x="36.0" y="252.0" width="540.0" height="148.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.4" rx="4.0"/>
+<rect x="48.0" y="263.0" width="184.0" height="19.0" fill="#38BDF8" fill-opacity="0.85" stroke="#38BDF8" stroke-width="1.0" rx="2.5"/>
+<text x="140.0" y="275.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">TRACK A: COHERENT WAVES</text>
+<text x="242.0" y="276.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="400" fill="#38BDF8">coherent_balance_end_to_end_chain</text>
+<rect x="48.0" y="292.0" width="164.0" height="72.0" fill="#111724" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
+<text x="130.0" y="310.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="650" fill="#FBBF24" text-anchor="middle">ASSUMED INPUTS</text>
+<text x="130.0" y="326.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#EEF2F8" text-anchor="middle">OpenStep_L10_</text>
+<text x="130.0" y="339.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#38BDF8" text-anchor="middle">CoherentAreaBalance</text>
+<text x="130.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">+ L07 h + HarmonicGauge</text>
+<line x1="212.0" y1="328.0" x2="232.0" y2="328.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#a333c)"/>
+<rect x="236.0" y="292.0" width="148.0" height="72.0" fill="#111724" stroke="#38BDF8" stroke-width="1.2" rx="4.0"/>
+<text x="310.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="600" fill="#38BDF8" text-anchor="middle">Linearized Einstein</text>
+<text x="310.0" y="331.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#EEF2F8" text-anchor="middle">G_lin[h] = 8πG·T[φ_f]</text>
+<text x="310.0" y="351.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">(1st deriv of einsteinMat)</text>
+<line x1="384.0" y1="328.0" x2="404.0" y2="328.0" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#a333c)"/>
+<rect x="408.0" y="292.0" width="156.0" height="72.0" fill="#111724" stroke="#38BDF8" stroke-width="1.2" rx="4.0"/>
+<text x="486.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="600" fill="#38BDF8" text-anchor="middle">Harmonic Waves</text>
+<text x="486.0" y="331.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#EEF2F8" text-anchor="middle">□ h̄ = −16πG·T[φ_f]</text>
+<text x="486.0" y="351.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">(vacuum GW when f = 0)</text>
+<text x="48.0" y="386.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#C5CEDB">Time-dependent potential: (∇² − ∂₀²) Φ_N = 4πG (T₀₀ + ∑ Tᵢᵢ)  [NOT static Newton!]</text>
+<rect x="36.0" y="412.0" width="540.0" height="42.0" fill="#111724" stroke="#F87171" stroke-width="1.2" rx="4.0"/>
+<text x="48.0" y="430.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="600" fill="#F87171">OBSTRUCTION (static_coherent_wave_vanishes):  ∀ x, ∂₀ φ_f(x) = 0  ⇒  φ_f ≡ 0 ∧ T ≡ 0</text>
+<text x="48.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">Coherent free massive waves CANNOT be static matter — Track B must start separately!</text>
+<rect x="36.0" y="466.0" width="540.0" height="138.0" fill="#0B101A" stroke="#34D399" stroke-width="1.4" rx="4.0"/>
+<rect x="48.0" y="477.0" width="184.0" height="19.0" fill="#34D399" fill-opacity="0.85" stroke="#34D399" stroke-width="1.0" rx="2.5"/>
+<text x="140.0" y="489.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">TRACK B: STATIC NEWTON</text>
+<text x="242.0" y="490.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="400" fill="#34D399">weak_static_source_end_to_end_chain</text>
+<rect x="48.0" y="506.0" width="178.0" height="70.0" fill="#111724" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
+<text x="137.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="650" fill="#FBBF24" text-anchor="middle">SEPARATE ASSUMED INPUT</text>
+<text x="137.0" y="538.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#EEF2F8" text-anchor="middle">OpenStep_L10_</text>
+<text x="137.0" y="551.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#34D399" text-anchor="middle">StressAreaBalance</text>
+<text x="137.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="400" fill="#8B97AC" text-anchor="middle">+ Conserved T, QuasiStatic, P=0</text>
+<line x1="226.0" y1="541.0" x2="246.0" y2="541.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#a333g)"/>
+<rect x="250.0" y="506.0" width="138.0" height="70.0" fill="#111724" stroke="#34D399" stroke-width="1.2" rx="4.0"/>
+<text x="319.0" y="525.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#34D399" text-anchor="middle">Linearized Einstein</text>
+<text x="319.0" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#EEF2F8" text-anchor="middle">G_lin[h] = 8πG·T</text>
+<text x="319.0" y="563.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="middle">□ h̄ = −16πG·T</text>
+<line x1="388.0" y1="541.0" x2="408.0" y2="541.0" stroke="#34D399" stroke-width="1.8" marker-end="url(#a333g)"/>
+<rect x="412.0" y="506.0" width="152.0" height="70.0" fill="#111724" stroke="#34D399" stroke-width="1.2" rx="4.0"/>
+<text x="488.0" y="525.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#34D399" text-anchor="middle">Newton Poisson Law</text>
+<text x="488.0" y="544.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#EEF2F8" text-anchor="middle">∇² Φ_N = 4πG · T₀₀</text>
+<text x="488.0" y="563.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.3" font-weight="400" fill="#8B97AC" text-anchor="middle">(smoothed Plummer mass)</text>
+<text x="48.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Combined non-vacuity witness: end_to_end_chain_combined_witness (wave + vac GW + Plummer).</text>
+<line x1="594.0" y1="74.0" x2="594.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="614.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Necessity controls (7 counterexamples)</text>
+<text x="614.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">Drop any open step → explicit Lean counterexample</text>
+<rect x="614.0" y="120.0" width="310.0" height="48.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<rect x="622.0" y="128.0" width="86.0" height="17.0" fill="#F87171" fill-opacity="0.8" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="665.0" y="139.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#000000" text-anchor="middle">L10 Balance</text>
+<text x="715.0" y="140.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="400" fill="#EEF2F8">necessity_area_balance_nonzero_wave</text>
+<text x="622.0" y="159.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">Wrong coupling c ≠ 8πG breaks balance</text>
+<rect x="614.0" y="174.0" width="310.0" height="48.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<rect x="622.0" y="182.0" width="86.0" height="17.0" fill="#F87171" fill-opacity="0.8" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="665.0" y="193.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#000000" text-anchor="middle">All Wedges</text>
+<text x="715.0" y="194.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="400" fill="#EEF2F8">necessity_all_wedges_in_balance</text>
+<text x="622.0" y="213.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">Subset of wedges fails full Einstein</text>
+<rect x="614.0" y="228.0" width="310.0" height="48.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<rect x="622.0" y="236.0" width="86.0" height="17.0" fill="#F87171" fill-opacity="0.8" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="665.0" y="247.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#000000" text-anchor="middle">L07 Decay h</text>
+<text x="715.0" y="248.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="400" fill="#EEF2F8">necessity_admissible_perturbation</text>
+<text x="622.0" y="267.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">Non-decaying h balances yet breaks G_lin</text>
+<rect x="614.0" y="282.0" width="310.0" height="48.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<rect x="622.0" y="290.0" width="86.0" height="17.0" fill="#F87171" fill-opacity="0.8" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="665.0" y="301.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#000000" text-anchor="middle">Harmonic Gauge</text>
+<text x="715.0" y="302.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="400" fill="#EEF2F8">necessity_harmonic_gauge</text>
+<text x="622.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">Other coords create fake source in flat ℝ⁴</text>
+<rect x="614.0" y="336.0" width="310.0" height="48.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<rect x="622.0" y="344.0" width="86.0" height="17.0" fill="#F87171" fill-opacity="0.8" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="665.0" y="355.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#000000" text-anchor="middle">Conserved T</text>
+<text x="715.0" y="356.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="400" fill="#EEF2F8">necessity_conserved_matter</text>
+<text x="622.0" y="375.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">Nonconserved T breaks stress → Einstein</text>
+<rect x="614.0" y="390.0" width="310.0" height="48.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<rect x="622.0" y="398.0" width="86.0" height="17.0" fill="#F87171" fill-opacity="0.8" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="665.0" y="409.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#000000" text-anchor="middle">Quasi-static</text>
+<text x="715.0" y="410.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="400" fill="#EEF2F8">necessity_quasistatic_potential</text>
+<text x="622.0" y="429.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">∂₀² Φ_N ≠ 0 breaks static Poisson law</text>
+<rect x="614.0" y="444.0" width="310.0" height="48.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<rect x="622.0" y="452.0" width="86.0" height="17.0" fill="#F87171" fill-opacity="0.8" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="665.0" y="463.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#000000" text-anchor="middle">Pressureless</text>
+<text x="715.0" y="464.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="400" fill="#EEF2F8">necessity_pressureless_source</text>
+<text x="622.0" y="483.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">∑ Tᵢᵢ ≠ 0 adds pressure term to ∇²Φ_N</text>
+<rect x="614.0" y="504.0" width="310.0" height="100.0" fill="#111724" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
+<text x="626.0" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#FBBF24">Scope &amp; area divergence (special_case):</text>
+<text x="626.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Total edge area diverges for EVERY</text>
+<text x="626.0" y="556.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">  nonzero-energy wave gravitySolution</text>
+<text x="626.0" y="571.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">  (uses local areaAccel, not total A).</text>
+<text x="626.0" y="591.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">• Flat 4D weak limit; standard axioms.</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a328c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a328a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.0" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Non-minimal coupling ξ requires Wald's −2πξ∫φ² shift to keep entropy-area equivalence</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Adversarial &amp; stress-tensor control suite (5 controls)</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">PP-0483 · Flat 4D linearized gravity, coherent massive scalar waves (1/4G assumed)</text>
+<rect x="36.0" y="118.0" width="474.0" height="80.0" fill="#0B101A" stroke="#F87171" stroke-width="1.1" rx="4.0"/>
+<rect x="48.0" y="130.0" width="62.0" height="19.0" fill="#F87171" fill-opacity="0.85" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="79.0" y="142.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">FAILS</text>
+<text x="120.0" y="143.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#EEF2F8">Improved T_ξ + plain area A/(4G)  (ξ ≠ 0)</text>
+<text x="48.0" y="165.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#F87171">improved_tensor_plain_area_equivalence_fails_unconditional</text>
+<text x="48.0" y="184.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">Explicit wave breaks plain balance while G_lin = 8πG·T_ξ holds</text>
+<rect x="36.0" y="208.0" width="474.0" height="80.0" fill="#0B101A" stroke="#34D399" stroke-width="1.1" rx="4.0"/>
+<rect x="48.0" y="220.0" width="62.0" height="19.0" fill="#34D399" fill-opacity="0.85" stroke="#34D399" stroke-width="1.0" rx="2.5"/>
+<text x="79.0" y="232.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">IFF OK</text>
+<text x="120.0" y="233.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#EEF2F8">Improved T_ξ + Wald shift (−2πξ ∫ φ²)</text>
+<text x="48.0" y="255.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#34D399">wald_entropy_shift_pointwise_and_equiv  (all ξ ∈ ℝ)</text>
+<text x="48.0" y="274.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">S'' + (areaAccel/(4G) − waldCorrectionAccel) = 0 ⇔ G_lin = 8πG·T_ξ</text>
+<rect x="36.0" y="298.0" width="474.0" height="80.0" fill="#0B101A" stroke="#F87171" stroke-width="1.1" rx="4.0"/>
+<rect x="48.0" y="310.0" width="62.0" height="19.0" fill="#F87171" fill-opacity="0.85" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="79.0" y="322.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">FAILS</text>
+<text x="120.0" y="323.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#EEF2F8">Wrong gravitational coupling c ≠ 8πG</text>
+<text x="48.0" y="345.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#F87171">wrong_coupling_unconditional_witness</text>
+<text x="48.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">With G_lin[h'] = c·T[φ_f] (c ≠ 8πG), some wedge breaks balance</text>
+<rect x="36.0" y="388.0" width="474.0" height="80.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.1" rx="4.0"/>
+<rect x="48.0" y="400.0" width="62.0" height="19.0" fill="#38BDF8" fill-opacity="0.85" stroke="#38BDF8" stroke-width="1.0" rx="2.5"/>
+<text x="79.0" y="412.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">0 = 0</text>
+<text x="120.0" y="413.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#EEF2F8">Pure gauge perturbation h = pureGauge ξ_vec</text>
+<text x="48.0" y="435.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#38BDF8">pureGauge_zero_both_sides  (linRiemann = 0)</text>
+<text x="48.0" y="454.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">Both G_lin and areaAccel vanish; adding gauge preserves both sides</text>
+<rect x="36.0" y="478.0" width="474.0" height="80.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.1" rx="4.0"/>
+<rect x="48.0" y="490.0" width="62.0" height="19.0" fill="#38BDF8" fill-opacity="0.85" stroke="#38BDF8" stroke-width="1.0" rx="2.5"/>
+<text x="79.0" y="502.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">0 = 0</text>
+<text x="120.0" y="503.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#EEF2F8">Vacuum gravitational wave localizedVacuumGW</text>
+<text x="48.0" y="525.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#38BDF8">gravitational_wave_vacuum_zero_both_sides  (linRiemann ≠ 0)</text>
+<text x="48.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">f = 0, genuine curvature, yet G_lin = 0 &amp; areaAccel = 0 everywhere</text>
+<text x="36.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Plus control #6: uncut_waves_araki_entropy_flat_ambiguity (uncut waves insufficient).</text>
+<text x="36.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Ref: Wald (1993), Jacobson (1995) · standard axioms · 0 sorry</text>
+<line x1="530.0" y1="74.0" x2="530.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="552.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Conformal-shift reduction to ξ = 0</text>
+<text x="552.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">Exact pointwise cancellation of Wald's −2πξ∫φ² term</text>
+<rect x="552.0" y="118.0" width="372.0" height="166.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.2" rx="4.0"/>
+<text x="566.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#A78BFA">Decompose metric perturbation h into minimal + conformal:</text>
+<text x="566.0" y="162.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="400" fill="#FBBF24">h_conf(x) = 8πG ξ φ(x)² · η</text>
+<text x="566.0" y="183.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="400" fill="#38BDF8">h₀(x)     = h(x) − h_conf(x)   (still Admissible)</text>
+<line x1="566.0" y1="198.0" x2="910.0" y2="198.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="566.0" y="217.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#C5CEDB">Area acceleration splits pointwise on every edge:</text>
+<text x="566.0" y="237.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#34D399">areaAccel[h]/(4G) − waldCorrectionAccel(ξ, φ)</text>
+<text x="566.0" y="255.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#38BDF8">   = areaAccel[h₀]/(4G)</text>
+<text x="566.0" y="273.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">where waldCorrection = 2πξ ∫_{edge} φ² dy  (ξ = 0 ⇒ PP-0481).</text>
+<rect x="552.0" y="300.0" width="372.0" height="112.0" fill="#0B101A" stroke="#34D399" stroke-width="1.3" rx="4.0"/>
+<text x="566.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#34D399">Restored equivalence (∀ m, G &gt; 0, ∀ ξ ∈ ℝ):</text>
+<text x="566.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">S'' + (areaAccel/(4G) − waldCorrectionAccel) = 0</text>
+<text x="738.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399" text-anchor="middle">⟺   (all wedges g, shifts s)</text>
+<text x="566.0" y="389.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="400" fill="#38BDF8">G_lin[h](x) = 8πG · T_ξ[φ_f](x)   (∀ x ∈ ℝ⁴)</text>
+<text x="566.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#8B97AC">Witness: wald_entropy_shift_nonzero_witness (∀ ξ ≠ 0).</text>
+<rect x="552.0" y="430.0" width="372.0" height="174.0" fill="#111724" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
+<text x="566.0" y="451.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#FBBF24">Scope &amp; anti-Goodhart lesson (grade: special_case):</text>
+<text x="566.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Proves an equivalence per ξ — does NOT decide which</text>
+<text x="566.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  coupling ξ (e.g. minimal ξ = 0 vs conformal ξ = 1/6)</text>
+<text x="566.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  nature uses.</text>
+<text x="566.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Does NOT prove Wald's general black-hole entropy</text>
+<text x="566.0" y="540.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  theorem for arbitrary Lagrangians or curved horizons.</text>
+<text x="566.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">• Entropy-area balance &amp; 1/(4G) remain ASSUMED inputs;</text>
+<text x="566.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">  flat 4D linearized gravity, massive free scalar only.</text>
+<text x="566.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">• Standard Lean axioms only · 0 sorry.</text>
+</svg>

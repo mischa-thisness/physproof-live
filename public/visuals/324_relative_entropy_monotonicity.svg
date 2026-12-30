@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a324c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a324g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Smaller subalgebras never increase Araki relative entropy: N ⊆ M ⇒ S_N ≤ S_M</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Nested Rindler wedges &amp; collar-excitation witness</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">PP-0479 · Inner wedge N = W(a) ⊆ M = W(0): wave in collar 0 &lt; x₁ &lt; a hidden from N</text>
+<line x1="84.0" y1="444.0" x2="84.0" y2="126.0" stroke="#4B5870" stroke-width="1.1" marker-end="url(#a324c)"/>
+<line x1="60.0" y1="296.0" x2="466.0" y2="296.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="74.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#8B97AC" text-anchor="end">t</text>
+<text x="470.0" y="300.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#8B97AC">x₁</text>
+<polygon points="124.0,296.0 296.0,124.0 458.0,124.0 458.0,444.0 272.0,444.0" fill="#38BDF8" fill-opacity="0.09"/>
+<line x1="124.0" y1="296.0" x2="296.0" y2="124.0" stroke="#38BDF8" stroke-width="1.7"/>
+<line x1="124.0" y1="296.0" x2="272.0" y2="444.0" stroke="#38BDF8" stroke-width="1.7"/>
+<polygon points="256.0,296.0 428.0,124.0 458.0,124.0 458.0,444.0 404.0,444.0" fill="#34D399" fill-opacity="0.16"/>
+<line x1="256.0" y1="296.0" x2="428.0" y2="124.0" stroke="#34D399" stroke-width="1.9"/>
+<line x1="256.0" y1="296.0" x2="404.0" y2="444.0" stroke="#34D399" stroke-width="1.9"/>
+<polygon points="136.0,296.0 190.0,242.0 244.0,296.0 190.0,350.0" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4 2"/>
+<circle cx="190.0" cy="296.0" r="12.0" fill="none" stroke="#FBBF24" stroke-width="1.0" stroke-opacity="0.65"/>
+<circle cx="190.0" cy="296.0" r="24.0" fill="none" stroke="#FBBF24" stroke-width="1.0" stroke-opacity="0.65"/>
+<circle cx="190.0" cy="296.0" r="36.0" fill="none" stroke="#FBBF24" stroke-width="1.0" stroke-opacity="0.65"/>
+<circle cx="190.0" cy="296.0" r="4.0" fill="#FBBF24"/>
+<circle cx="124.0" cy="296.0" r="4.0" fill="#38BDF8"/>
+<circle cx="256.0" cy="296.0" r="4.0" fill="#34D399"/>
+<text x="124.0" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">x₁ = 0</text>
+<text x="256.0" y="314.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">x₁ = a</text>
+<text x="320.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Outer wedge M = W(0)</text>
+<text x="388.0" y="266.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Inner wedge</text>
+<text x="388.0" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">N = W(a) ⊆ M</text>
+<text x="190.0" y="230.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Collar excitation f</text>
+<text x="190.0" y="370.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">S_N = 0,  0 &lt; S_M &lt; ∞</text>
+<line x1="36.0" y1="466.0" x2="478.0" y2="466.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.4" font-weight="600" fill="#EEF2F8">Two strict-inequality witnesses (ruling out equality):</text>
+<text x="36.0" y="509.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#FBBF24">1. collar_excitation_nested_wedge_witness (supp f ⊆ W(0) \ W(a)):</text>
+<text x="48.0" y="526.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#EEF2F8">S_N(Ω | W(f)Ω) = 0   &lt;   S_M(Ω | W(f)Ω) &lt; ∞</text>
+<text x="36.0" y="549.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#34D399">2. nested_wedge_proper_inclusion_strict_mono_witness (a = 1):</text>
+<text x="48.0" y="566.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#EEF2F8">S_N.A &lt; S_M.A   ∧   0 &lt; S_N &lt; S_M &lt; ∞</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">Ref: Araki (1975), Publ. RIMS 11, 809 · standard axioms · 0 sorry</text>
+<line x1="500.0" y1="74.0" x2="500.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Operator-monotone resolvent proof (Lean)</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">arakiRelativeEntropy_mono_of_le (N ≤ M)</text>
+<rect x="522.0" y="118.0" width="402.0" height="70.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2" rx="4.0"/>
+<text x="536.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#38BDF8">1. Subalgebra inclusion shrinks Tomita graph</text>
+<text x="536.0" y="158.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#EEF2F8">S_N.M ≤ S_M.M  (same φ, ψ)   ⇒   S_N.graph ≤ S_M.graph</text>
+<text x="536.0" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">relativeData_graph_le_of_le (topological closure monotone)</text>
+<rect x="522.0" y="212.0" width="402.0" height="70.0" fill="#0B101A" stroke="#34D399" stroke-width="1.2" rx="4.0"/>
+<text x="536.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399">2. Projection Pythagoras gives Loewner order</text>
+<text x="536.0" y="252.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#EEF2F8">‖P_N v‖² ≤ ‖P_M v‖²   ⇒   S_N.A ≤ S_M.A</text>
+<text x="536.0" y="269.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">relativeData_A_le_of_le on bounded graph block A ∈ [0, 1]</text>
+<rect x="522.0" y="306.0" width="402.0" height="70.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.2" rx="4.0"/>
+<text x="536.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#A78BFA">3. Operator monotonicity of inverse &amp; CFC.log</text>
+<text x="536.0" y="346.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#EEF2F8">arakiResolventApprox S_N ε R ≤ arakiResolventApprox S_M ε R</text>
+<text x="536.0" y="363.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Kernel ∫_ε^R ((s+eᵘ)⁻¹ − (s+1)⁻¹) ds; CFC.log_le_log</text>
+<rect x="522.0" y="400.0" width="402.0" height="70.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2" rx="4.0"/>
+<text x="536.0" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#FBBF24">4. Limit ε → 0⁺, R → ∞ gives Araki monotonicity</text>
+<text x="536.0" y="440.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#EEF2F8">arakiRelativeEntropy S_N  ≤  arakiRelativeEntropy S_M</text>
+<text x="536.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Also lifts to shifted &amp; Poincaré-nested wedges</text>
+<line x1="723.0" y1="188.0" x2="723.0" y2="209.0" stroke="#34D399" stroke-width="1.7" marker-end="url(#a324g)"/>
+<line x1="723.0" y1="282.0" x2="723.0" y2="303.0" stroke="#34D399" stroke-width="1.7" marker-end="url(#a324g)"/>
+<line x1="723.0" y1="376.0" x2="723.0" y2="397.0" stroke="#34D399" stroke-width="1.7" marker-end="url(#a324g)"/>
+<rect x="522.0" y="494.0" width="402.0" height="110.0" fill="#111724" stroke="#F87171" stroke-width="1.0" rx="4.0"/>
+<text x="536.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#F87171">Hypotheses &amp; scope limits (grade: clauses):</text>
+<text x="536.0" y="533.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Requires inclusion N ≤ M (separate wedges fail both ways).</text>
+<text x="536.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Same vectors φ, ψ, BOTH cyclic &amp; separating for N AND M.</text>
+<text x="536.0" y="567.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Compares subalgebra restriction only — general CPTP</text>
+<text x="536.0" y="583.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  noisy channels, non-cyclic states &amp; interacting QFT excluded.</text>
+<text x="536.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">• Standard Lean axioms only · 0 sorry.</text>
+</svg>
