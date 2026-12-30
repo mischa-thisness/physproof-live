@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Views on the Files That Visitors Get:** GitHub runs the tests of the views on the committed Wasm files instead of files that it has just built. The other two parts still build theirs from the source.
 - **One Place for Size Limits (`tests/size_limits.test.mjs`):** the limits of 18 files stood in 97 places of 16 test files, some with different values. Now each stands there once, always the strictest one. `TRUST.md` therefore gives 145,000 bytes for `app.css` instead of 160,000.
 
+## [0.19.145] - 2026-12-30
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** what a second reading of the newest pages found.
+
+### Fixed
+- **Telemetry View (`public/telemetry_ui.js`):** after a lost connection, leaving the view now also stops the planned reconnect. Before, the build figures could stay missing on return. A new test covers it.
+- **Pages and Pictures for `PP-0504` to `PP-0512`:** a missing factor 1/2 in the claim of `PP-0508`, wrong sources on picture `345`, a wrong statement on the bound in picture `344`, and texts on eight pages that claimed more than the theorem. Three journal entries say what was corrected.
+
 ## [0.19.144] - 2026-12-30
 ### Added
 - **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for `PP-0512`: at resonant couplings full three-layer orders outweigh those that fit into flat 2D, and elsewhere an exponential bound is too weak to decide.

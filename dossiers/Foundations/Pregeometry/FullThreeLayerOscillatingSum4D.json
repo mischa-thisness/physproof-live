@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Almost all large causal orders have three layers. Added up with their quantum phases, each counted once, they cancel strongly against their number, except at special couplings.",
+    "plain_thesis": "Almost all large causal orders have three layers. The full ones among them, added up with their quantum phases, cancel strongly against their number, except at special couplings.",
     "formal_envelope": "All orders on n labelled points with three full layers: every point of the bottom layer lies below every point of the top layer, and each middle point has a point below it and one above. The phase is the action of Benincasa and Dowker for four dimensions.",
-    "proof_engine": "A full order determines its three layers, so the sum splits into one part for each choice of layers, and nothing is counted twice. The older file bounds each part for fixed layers. Lopsided layers are handled by counting, because there are few such orders."
+    "proof_engine": "A full order determines its three layers, so the sum splits into one part for each choice of layers, and nothing is counted twice. The older file bounds each part for fixed layers. Orders with lopsided layers are few and handled by counting."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pick a large causal order at random and it almost surely looks like a sandwich with three layers, not like a spacetime. In quantum theory each order carries a small clock hand, and the hands are added. This file adds the hands of all full sandwiches. They point in so many directions that almost nothing is left, measured against their number.",
+    "physical_picture": "Pick a large causal order at random and it almost surely looks like a sandwich with three layers, not like a spacetime. In quantum theory each order carries a small clock hand, and the hands are added. This file adds the hands of all full sandwiches. At most couplings they point in so many directions that almost nothing is left, measured against their number. At special couplings the hands all agree.",
     "paper_vs_kernel_trap": "`fullThreeLayerOscillatingAvg4D_tendsto_zero_iff` divides by the number of sandwiches. That number is huge, so the sum itself can still be large, and nothing here shows that orders like a spacetime win.",
     "key_equation_ascii": "|sum|/count -> 0   exactly when   |cos(2 beta/sqrt 6)| < 1",
     "glossary_anchors": [

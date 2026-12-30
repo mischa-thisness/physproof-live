@@ -165,6 +165,19 @@ test('the sessions after the first page are asked from its end, not from the num
   });
 });
 
+test('a view that was left after a lost connection does not reconnect until it is opened again', async () => {
+  await withTelemetryView(() => null, async ({ sockets, leave, enter }) => {
+    enter();
+    await waitFor(() => sockets.length === 1, 'first connection');
+    sockets[0].close(); // plans a new connection in 2 s
+    leave();
+    await new Promise((r) => setTimeout(r, 2300));
+    assert.equal(sockets.length, 1, 'no connection while another view is shown');
+    enter();
+    await waitFor(() => sockets.length === 2, 'connection on return');
+  });
+});
+
 test('an opened breakout in the session inspector stays open when a visitor sends an event', async () => {
   await withTelemetryView(() => null, async ({ el, sockets, enter }) => {
     enter();

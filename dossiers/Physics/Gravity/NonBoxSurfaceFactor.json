@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Under stated rules, large boxes in flat space all have the same entropy per area. So do bodies made of boxes, and, if turning a body changes nothing, slanted walls.",
+    "plain_thesis": "Under stated rules, large boxes in flat space all have the same entropy per area. So do bodies made of boxes, and triangular prisms, if turning a body changes nothing and sets without volume don’t count.",
     "formal_envelope": "The rules of the module OneSurfaceFactor: tiny cells hold a limited amount for every observer, quantum rules for entropy, all places alike, and shared information that fades. For turned blocks and prisms two more: turning a body, or changing it by a set of volume zero, keeps its entropy.",
-    "proof_engine": "For blocks, walls that two boxes share cancel. For a slanted wall, a staircase of small boxes would have too much wall. So the proof uses boxes turned along the slant and bounds the entropy from both sides."
+    "proof_engine": "For blocks, walls that two boxes share cancel. For a slanted wall, a staircase of small boxes would have too much wall. The proof uses boxes turned along the slant and bounds from both sides."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",

@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Let it rain on a region of spacetime and note which drop could have influenced which. In two dimensions half of all pairs are related, in four a tenth, because the light cone takes up less of the space. Even the number of drops is left to chance here. The heavier the rain, the closer the share comes to its value.",
+    "physical_picture": "Let it rain on a flat diamond of spacetime and note which drop could have influenced which. In two dimensions half of all pairs are related, in four a tenth, because the light cone takes up less of the space. Even the number of drops is left to chance here. The heavier the rain, the closer the share comes to its value.",
     "paper_vs_kernel_trap": "`poisson_dimension_discrimination_2d_vs_4d` is about growing density. It doesn’t say that one sample gives the right answer, and it doesn’t explain why spacetime has four dimensions.",
     "key_equation_ascii": "share of related pairs -> 1/10 (4D), 1/2 (2D)   as the density grows",
     "glossary_anchors": [
