@@ -33,7 +33,7 @@ function table(heads, rows) {
 
 const GATE_STATES = {
   pass: ['PASS', 'eng-tier-a', 'eng.status.pass'],
-  active: ['RUNNING', 'eng-tier-live', 'eng.status.active'],
+  active: ['RUNNING', 'eng-tier-live', 'eng.status.warn'],
   warn: ['PENDING', 'eng-tier-c', 'eng.status.warn'],
   fail: ['FAIL', 'eng-tier-fail'],
   not_run: ['NOT RUN', 'pill-muted'],
@@ -198,7 +198,7 @@ export async function mountStage0(host, { metal, onOpenSource, onVerifyProof } =
         })),
         btn('FLIP CNF BIT', () => flipAny('cnf'), { tip: 'eng.chaos.cnf', 'data-at': 'any-cnf' }),
         btn('FLIP LRAT BIT', () => flipAny('lrat'), { tip: 'eng.chaos.lrat', 'data-at': 'any-lrat' }),
-        btn('RESET', () => { load(preset); draw(); }, { tip: 'eng.chaos.reset', 'data-at': 'reset' })),
+        btn('RESET', () => { load(preset); draw(); }, { tip: 'eng.reset', 'data-at': 'reset' })),
       h('div', { class: `eng-verdict-banner ${admitted ? 'is-pass' : 'is-reject'}` },
         h('span', { class: 'eng-verdict-title' }, `${admitted ? 'ADMITTED' : `REJECTED · ${r.reason}`} · ${theorem}`),
         h('div', { class: 'eng-verdict-gates' },

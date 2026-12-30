@@ -360,7 +360,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
         h('p', { class: 'eg-dim' }, h('span', { tip: 'eng.cx.near', tabindex: 0 }, '±1 neighbours'), ` that still refute: ${near.still} of ${near.total}`),
         h('div', { class: 'eg-row' },
           btn('CHANGE ONE AT RANDOM', () => { const a = (Math.random() * v.length) | 0, b = (Math.random() * v[a].length) | 0; v[a][b] += Math.random() < 0.5 ? -1 : 1; update(); }, { tip: 'eng.cx.shake' }),
-          btn('RESET', () => { v = c.p.map((p) => [...p[2]]); update(); }, { tip: 'eng.cx.reset' }),
+          btn('RESET', () => { v = c.p.map((p) => [...p[2]]); update(); }, { tip: 'eng.reset' }),
           key && opts.onVerifyProof ? btn('CHECK THE PROOF', () => opts.onVerifyProof(key), { tip: 'eng.btn.verify' }) : null, forge, key ? null : h('span', { class: 'eg-dim' }, 'proof file not online yet')));
       update();
       if (byHand && bench.offsetTop > rows[0].offsetTop + 200) bench.scrollIntoView?.({ block: 'nearest' });
@@ -526,7 +526,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
         h('div', null, wire, h('p', { class: 'eg-dim' }, `LRAT, ${LRAT.length} bytes: tag, id 8, ⊥, seven hints, 0`)), hover, bits,
         h('div', null, statement, h('p', { class: 'eg-dim' }, `CNF, ${CNF.length} bytes: ${nf(touching)} pairs touch it, ${A.codes[1] === touching ? 'all' : nf(A.codes[1])} ExpectedCnfMismatch`))),
       h('div', { class: 'eg-stack' },
-        panel('YOUR FORGERY', 'stage0_lrat.wasm', 'eng.att.verdict', res, h('div', { class: 'eg-row' }, btn('RESET', () => set([]), { tip: 'eng.att.reset' }), btn('FLIP TWO IN THE PROOF', () => { const a = LO + ((Math.random() * N) | 0), b = LO + ((a - LO + 1 + ((Math.random() * (N - 1)) | 0)) % N); set([a, b], a >> 3); }, { tip: 'eng.att.random' }))),
+        panel('YOUR FORGERY', 'stage0_lrat.wasm', 'eng.att.verdict', res, h('div', { class: 'eg-row' }, btn('RESET', () => set([]), { tip: 'eng.reset' }), btn('FLIP TWO IN THE PROOF', () => { const a = LO + ((Math.random() * N) | 0), b = LO + ((a - LO + 1 + ((Math.random() * (N - 1)) | 0)) % N); set([a, b], a >> 3); }, { tip: 'eng.att.random' }))),
         panel('EXHAUSTIVE', 'computed in this browser', 'eng.att.runs', h('table', { class: 'eg-t eg-runs' }, h('thead', null, h('tr', null, ['change', 'forgeries', 'admitted', 'time'].map((t) => h('th', null, t)))), runs)),
         panel('ADMITTED PAIRS, AS HINT ORDERS', 'verifyLrat0_sound_unsat', 'eng.att.admitted', h('div', { class: 'eg-row' }, A.pairs.map((p) => btn(flipped(p).slice(22, 29).join(' '), () => set([...p], p[0] >> 3), { tip: 'eng.att.admitted' })))),
         panel('REJECTED BY', 'two bits', 'eng.att.codes', h('div', { class: 'eg-codes' }, reasons.flatMap(([c, n]) => [h('s', { class: `eg-code-${c}` }), h('span', { class: c ? '' : 'eg-g', tip: 'eng.att.codes', live: `${c ? CODES[c] : 'admitted'}: ${nf(n)} of ${nf(A.two.n)}` }, c ? CODES[c] : 'admitted'), bar(Math.max(0.006, Math.log10(n + 1) / max), 'eg-f3'), h('span', null, nf(n))]))))));
@@ -568,7 +568,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
       }
       const times = eps.map((e) => e.timestampMs), set = (m) => () => { mode = m; update(); };
       cols.append(panel('EPISODE CHAIN', `${many(eps.length, 'block')}, ${day(Math.min(...times))} to ${day(Math.max(...times))}, SHA-256`, 'eng.chain', chain, res,
-        h('div', { class: 'eg-row' }, btn('FLIP ONE BIT', set(1), { tip: 'eng.chain.flip' }), btn('FLIP AND RE-LINK', set(2), { tip: 'eng.chain.relink' }), btn('RESET', set(0), { tip: 'eng.chain.reset' })), info));
+        h('div', { class: 'eg-row' }, btn('FLIP ONE BIT', set(1), { tip: 'eng.chain.flip' }), btn('FLIP AND RE-LINK', set(2), { tip: 'eng.chain.relink' }), btn('RESET', set(0), { tip: 'eng.reset' })), info));
       update();
     }
     if (!j?.steps.length) { cols.append(panel('LIVE AXIOMS', '', 'eng.axioms', without(j && null, '/chronicle.json'))); return; }
