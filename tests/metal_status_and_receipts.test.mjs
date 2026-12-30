@@ -21,7 +21,7 @@ import {
   decodeBinaryLratWire,
   verifyStage0VcgLrat0,
   verifyWithStage0LratWasm,
-} from '../public/engine_ui.js';
+} from '../public/stage0_lrat.js';
 import { VERTICAL_PROOF_RAYS } from '../public/vertical_ray.js';
 import {
   evalQ411Controller,
@@ -69,7 +69,7 @@ test('receipt_card.js builds strict-CSP XML-escaped OLED SVG and Markdown receip
   assert.ok(md.includes('**WASM PROOFS:** `103`'));
 });
 
-test('engine_ui.js wire codecs match canonical Stage-0 19B CNF and 11B LRAT byte-for-byte', () => {
+test('stage0_lrat.js: wire codecs match canonical Stage-0 19B CNF and 11B LRAT byte-for-byte', () => {
   const encCnf = encodePackedCnfWire(STAGE0_VCG_CNF);
   assert.deepEqual([...encCnf], [...STAGE0_VCG_CANONICAL_CNF_BYTES]);
   const decCnf = decodePackedCnfWire(encCnf, 6);

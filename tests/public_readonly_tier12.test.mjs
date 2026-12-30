@@ -19,7 +19,7 @@ import { ASSETS } from './helpers/worker.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function makeTier12MockEnv(crc32 = { index: '9f29fca0', shard: 'e80dfa75', shard4: 'e73921db' }) {
+function makeTier12MockEnv(crc32 = { index: '2b6da024', shard: 'e80dfa75', shard4: 'e73921db' }) {
   const engineBin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine.bin'));
   const shard3Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-3.bin'));
   const shard4Bin = fs.readFileSync(path.join(ROOT, 'fixtures', 'engine-nodes-4.bin'));
@@ -85,8 +85,8 @@ test('Tier 1+2: PPLE v1 edge decoder handles real fixtures and fails closed on C
   assert.equal(idx.header.crc_ok, true);
   assert.equal(idx.summary.total_episodes, 47);
   assert.equal(idx.summary.total_cells, 34);
-  assert.equal(idx.summary.tier_counts.class_a_kernel_verified, 30);
-  assert.equal(idx.summary.tier_counts.class_c_empirical_unverified_by_kernel, 17);
+  assert.equal(idx.summary.tier_counts.class_a_kernel_verified, 24);
+  assert.equal(idx.summary.tier_counts.class_c_empirical_unverified_by_kernel, 23);
   assert.equal(new Set(idx.episodes.map((e) => e.episode_id)).size, idx.episodes.length, 'engine.bin must have zero duplicate episode_ids');
   assert.equal(new Set(idx.cells.map((c) => c.cell_id)).size, idx.cells.length, 'engine.bin must have zero duplicate cell_ids');
 
@@ -121,7 +121,7 @@ test('Tier 1+2: PPLE v1 X-PhysProof-CRC32 & crc32_meta heal legacy IEEE residue 
   assert.equal(engJ.result.isError, false);
   const body = engJ.result.structuredContent;
   assert.equal(body.crc32_meta, body.header.crc32_hex);
-  assert.equal(body.crc32_meta, '9f29fca0');
+  assert.equal(body.crc32_meta, '2b6da024');
   assert.equal(body.epoch_shard.crc32_meta, body.epoch_shard.header.crc32_hex);
   assert.equal(body.epoch_shard.crc32_meta, 'e80dfa75');
 

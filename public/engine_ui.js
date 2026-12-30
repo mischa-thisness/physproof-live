@@ -861,6 +861,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       if (!reopened) return;
       waiting.splice(0).forEach((next) => next());
       for (const key of Object.keys(FILES)) if (state[key] === null) loadFile(key);
+      if (state.sourceMode === 'error') loadIndex();
     },
     destroy: () => {
       destroyed = true;

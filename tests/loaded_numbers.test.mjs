@@ -7,7 +7,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 import { controlFigures } from '../public/control_ui.js';
-import { summarizeSimMemory } from '../public/engine_ui.js';
+import { summarizeBench, summarizeForgeStatus } from '../public/engine_ui.js';
 import { add, axiomText, buildText, checkedAxioms, fig, fixed, has, percentOf, plain, ratioOf, sumOf, verdict } from '../public/figures.js';
 import { GLOSSARY_ENTRIES, glossaryMetrics } from '../public/glossary_data.js';
 import { computeLiveEbMatrix, estimateExpeditionProgress } from '../public/journal.js';
@@ -27,7 +27,7 @@ import { axiomBadge, conveyorStages, ctMulBadge, dieResultLines, equivalenceOf, 
 import { executeVerticalProofRay } from '../public/vertical_ray.js';
 import { SSR_HYDRATE_IDS, ssrInjectHeaderMetrics } from '../src/ssr_hydrate.ts';
 import { lacking, pathsIn, released, withNumbers, withOtherFigures, withOtherNumbers, without } from './helpers/other_files.mjs';
-import { withDatedRecords, withoutRecordMarks } from './helpers/status_files.mjs';
+import { withDatedRecords } from './helpers/status_files.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
 
@@ -100,8 +100,6 @@ test('figures.js is always loaded with the version of the page', () => {
 for (const [name, file, summarize, days] of [
   ['metal-status.json', released('metal-status.json'), summarizeMetalStatus, []],
   ['metal-status.json with dated records', withDatedRecords(released('metal-status.json')), summarizeMetalStatus, ['2031-12-17', '2031-12-18']],
-  ['forge-status.json', released('forge-status.json'), summarizeSimMemory, Array(5).fill('2031-12-21')],
-  ['forge-status.json without marks', withoutRecordMarks(released('forge-status.json')), summarizeSimMemory, []],
 ]) {
   test(`${name}: every figure comes from the file, or none is shown`, () => {
     assert.ok(summarize(file), 'the file has every figure');
@@ -124,6 +122,21 @@ for (const [name, file, summarize, days] of [
       const value = at.reduce((node, key) => node[key], zeros);
       if (typeof value === 'number') assert.equal(value, 0, `a real 0 stays 0 in ${at.join('.')}`);
     }
+  });
+}
+
+for (const [name, summarize] of [['forge-status.json', summarizeForgeStatus], ['bench-v1.json', summarizeBench]]) {
+  test(`${name}: every figure comes from the file, or none is shown`, () => {
+    const file = released(name);
+    const full = new Map(leavesOf(summarize(file)));
+    assert.equal(summarize(null), null, 'no figures without a file');
+    let needed = 0;
+    for (const at of pathsIn(file)) {
+      const partial = summarize(without(file, at));
+      if (!partial) needed++;
+      else for (const [place, value] of leavesOf(partial)) if (value) assert.deepEqual(value, full.get(place), `${place} without ${at.join('.')}`);
+    }
+    assert.ok(needed >= [...full.values()].filter(Number.isFinite).length, `${needed} values are needed`);
   });
 }
 

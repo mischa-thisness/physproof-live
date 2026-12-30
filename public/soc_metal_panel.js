@@ -382,10 +382,12 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   frag.append(buildTable('soc-crates', [['CRATE', 'metal.crate'], ['STRATUM', 'metal.stratum'], ['SCOPE · TCB BOUNDARY', 'metal.scope']], crates));
 
   // 4. The Stage-0 proof gate, closed until somebody opens it or comes from #soc/stage0
-  frag.append(buildStage0Fold({ metal, onOpenSource, onVerifyProof }));
+  const fold = buildStage0Fold({ metal, onOpenSource, onVerifyProof });
+  frag.append(fold);
 
   // Both default runs finish first, so the panel appears at its full height.
   await Promise.all([runSmtPreset(SMT_PRESETS[0]), runTracePreset(TRACE_PRESETS[0])]);
+  fold.open = Boolean(hostEl.querySelector('#soc-stage0')?.open); // as it was before the figures were loaded again
   hostEl.replaceChildren(frag);
   return Boolean(metal);
 }

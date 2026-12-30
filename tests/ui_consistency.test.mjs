@@ -211,7 +211,8 @@ test('The lab pages get every function that lab.js asks for', () => {
   assert.ok(asked, 'lab.js no longer takes its functions from `hooks`');
   const start = app.indexOf('await mountLabCockpit(');
   assert.ok(start > 0, 'app.js no longer mounts the lab');
-  const given = app.slice(start, app.indexOf('\n    });', start));
+  // The functions that every view gets stand in one object.
+  const given = app.slice(start, app.indexOf('\n    });', start)).replace('...paneOpts', app.match(/^const paneOpts = \{(.*)\};$/m)[1]);
   const missing = asked[1].split(',').map((s) => s.trim()).filter((k) => k && !new RegExp(`\\b${k}:`).test(given));
   assert.deepEqual(missing, [], `app.js does not pass: ${missing.join(', ')}. A button of the lab then does nothing, without an error.`);
 });

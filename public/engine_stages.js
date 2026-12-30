@@ -272,7 +272,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
   // ── 1 PROPOSE ──
   let selected = null;
   function propose(el) {
-    if (!state.parsed) { el.append(withoutIndex()); return; }
+    if (!state.parsed) el.append(withoutIndex());
     const all = allNodes(), buttons = new Map();
     const read = h('div', { class: 'eg-read' });
     const id = (e, n) => `${e}.${n.nodeId}`;
@@ -310,7 +310,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
     const names = { rows: 14, el: frontier };
     const longest = (list, columns) => (columns === 1 ? list.reduce((n, x) => n + x.rows + 3, 0) : Math.min(...list.map((_, i) => Math.max(longest(list.slice(0, i + 1), 1), longest(list.slice(i + 1), columns - 1)))));
     const orders = trees.map((_, i) => [...trees.slice(0, i + 1), names, ...trees.slice(i + 1)]).sort((a, b) => longest(a, 3) - longest(b, 3));
-    el.append(h('div', { class: 'eg-legend' }, KINDS.map(([k, t]) => h('span', { class: `eg-nd eg-k-${k}`, tip: `eng.k.${k}`, tabindex: 0 }, h('s'), h('span', null, `${t} ${all.filter((n) => n.kind === k).length}`)))),
+    el.append(all.length ? h('div', { class: 'eg-legend' }, KINDS.map(([k, t]) => h('span', { class: `eg-nd eg-k-${k}`, tip: `eng.k.${k}`, tabindex: 0 }, h('s'), h('span', null, `${t} ${all.filter((n) => n.kind === k).length}`)))) : '',
       read, h('div', { class: 'eg-trees' }, (orders[0] || [names]).map((t) => t.el)));
     const start = buttons.get(selected) || buttons.get(id(epochs().at(-1), all.filter((n) => n.kind === 'neg').at(-1) || {})) || [...buttons.values()][0];
     start ? start.pick() : read.remove();
