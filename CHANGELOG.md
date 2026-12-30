@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.143] - 2026-12-30
+### Added
+- **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for `PP-0511`: the quantum phases of all full three-layer orders, each counted once, cancel strongly against their number, except at resonant couplings.
+- **1 Picture (`350`):** for `PP-0511`.
+- **Journal Entry (`chronicle/milestones.json`):** quantum phases cancel all three-layer orders together, except at special couplings.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `B6` stays missing. It names the new theorem as a result nearby, and its text now says that all full three-layer orders are added up.
+
 ## [0.19.142] - 2026-12-30
 ### Added
 - **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for `PP-0510`: with random sprinkling the share of related pairs tells a flat 4D diamond from a flat 2D one as the density grows.
