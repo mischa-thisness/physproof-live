@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Almost all large causal orders have three layers. The full ones among them, added up with their quantum phases, cancel strongly against their number, except at special couplings.",
     "formal_envelope": "All orders on n labelled points with three full layers: every point of the bottom layer lies below every point of the top layer, and each middle point has a point below it and one above. The phase is the action of Benincasa and Dowker for four dimensions.",
-    "proof_engine": "A full order determines its three layers, so the sum splits into one part for each choice of layers, and nothing is counted twice. The older file bounds each part for fixed layers. Lopsided layers are handled by counting, because there are few such orders."
+    "proof_engine": "A full order determines its three layers, so the sum splits into one part for each choice of layers, and nothing is counted twice. The older file bounds each part for fixed layers. Orders with lopsided layers are few and handled by counting."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
