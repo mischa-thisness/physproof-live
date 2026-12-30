@@ -3695,26 +3695,6 @@ async function handleSyncUpload(
       purge: ['/lab-magic.json', '/datasets.json'],
       maxBytes: 512 * 1024,
     },
-    'forge/status.json': {
-      r2Key: 'forge/status.json',
-      purge: ['/forge-status.json', '/datasets.json'],
-      maxBytes: 1024 * 1024,
-    },
-    'forge-status.json': {
-      r2Key: 'forge/status.json',
-      purge: ['/forge-status.json', '/datasets.json'],
-      maxBytes: 1024 * 1024,
-    },
-    'forge/bench-v1.json': {
-      r2Key: 'forge/bench-v1.json',
-      purge: ['/bench-v1.json', '/datasets.json'],
-      maxBytes: 1024 * 1024,
-    },
-    'bench-v1.json': {
-      r2Key: 'forge/bench-v1.json',
-      purge: ['/bench-v1.json', '/datasets.json'],
-      maxBytes: 1024 * 1024,
-    },
   };
   if (target && Object.prototype.hasOwnProperty.call(genericJsonTargets, target)) {
     const spec = genericJsonTargets[target];
@@ -3944,12 +3924,13 @@ async function dispatchFetch(
     return handleLabShardJson(request, env, ctx, '/noetheron-fixtures.json', 'soc/noetheron-fixtures.json', '/data/noetheron-fixtures.json');
   }
 
+  // null: no job uploads these two, so a copy put into R2 by hand would hide every newer release of them.
   if (pathname === '/forge-status.json') {
-    return handleLabShardJson(request, env, ctx, '/forge-status.json', 'forge/status.json', '/data/forge-status.json');
+    return handleLabShardJson(request, env, ctx, '/forge-status.json', null, '/data/forge-status.json');
   }
 
   if (pathname === '/bench-v1.json') {
-    return handleLabShardJson(request, env, ctx, '/bench-v1.json', 'forge/bench-v1.json', '/data/bench-v1.json');
+    return handleLabShardJson(request, env, ctx, '/bench-v1.json', null, '/data/bench-v1.json');
   }
 
   if (pathname === '/engine.json') {

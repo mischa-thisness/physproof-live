@@ -956,7 +956,7 @@ export async function runUnifiedAgentSearch(
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-sweep.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'forge/status.json', '/data/forge-status.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/forge-status.json'),
       readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
       readTextR2OrAsset(env, request, 'head/rlvr-dossiers.jsonl', '/data/rlvr-dossiers.jsonl'),
       ...(['main', 'lab', 'soc', 'lean-os'] as const).map(async (r) => {
@@ -3121,14 +3121,14 @@ export async function buildDatasetsCatalog(
     readJsonR2OrAsset<unknown>(env, request, 'head/tags.json', '/data/tags.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/history.json', '/data/history.json'),
-    readJsonR2OrAsset<unknown>(env, request, 'forge/bench-v1.json', '/data/bench-v1.json'),
+    readJsonR2OrAsset<unknown>(env, request, null, '/data/bench-v1.json'),
     readJsonR2OrAsset<unknown>(env, request, null, '/data/lab-omnibus.json'),
     readJsonR2OrAsset<unknown>(env, request, null, '/data/lab-sweep.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/lab-magic.json', '/data/lab-magic.json'),
     readJsonR2OrAsset<unknown>(env, request, 'soc/manifest.json', '/data/soc.json'),
     readJsonR2OrAsset<unknown>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
     readJsonR2OrAsset<unknown>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
-    readJsonR2OrAsset<unknown>(env, request, 'forge/status.json', '/data/forge-status.json'),
+    readJsonR2OrAsset<unknown>(env, request, null, '/data/forge-status.json'),
     readJsonR2OrAsset<unknown>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json'),
     headR2ObjectMeta(env, 'head/rlvr-dossiers.jsonl'),
     headR2ObjectMeta(env, 'head/env-manifest.json'),
@@ -4946,7 +4946,7 @@ async function executeMcpTool(
   }
 
   if (name === 'physproof_forge_status') {
-    const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, 'forge/status.json', '/data/forge-status.json');
+    const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/forge-status.json');
     const doc = res.data || {};
     const section = typeof args.section === 'string' ? args.section.trim().toLowerCase() : 'summary';
     if (section === 'all') return { source: res.source, ...doc, full_url: `${origin}/forge-status.json` };
@@ -5065,7 +5065,7 @@ async function executeMcpTool(
     const res = await readJsonR2OrAsset<Record<string, unknown>>(
       env,
       request,
-      'forge/bench-v1.json',
+      null,
       '/data/bench-v1.json'
     );
     const doc = res.data || {};
@@ -5297,11 +5297,11 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
     return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://forge') {
-    const r = await readJsonR2OrAsset(env, request, 'forge/status.json', '/data/forge-status.json');
+    const r = await readJsonR2OrAsset(env, request, null, '/data/forge-status.json');
     return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://bench') {
-    const r = await readJsonR2OrAsset(env, request, 'forge/bench-v1.json', '/data/bench-v1.json');
+    const r = await readJsonR2OrAsset(env, request, null, '/data/bench-v1.json');
     return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri === 'physproof://engine') {

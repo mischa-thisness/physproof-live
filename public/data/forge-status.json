@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-28T19:15:57Z",
-  "head_sha": "153a99bd4fd1d73385ad81adfb092b58a094aae7",
-  "head_sha_short": "153a99bd4fd1",
-  "head_commit_iso": "2026-12-28T09:37:21-08:00",
+  "generated_at_utc": "2026-12-30T22:11:01Z",
+  "head_sha": "01a1eaa318da09495622889a55163323a507607f",
+  "head_sha_short": "01a1eaa318da",
+  "head_commit_iso": "2026-12-29T10:53:04-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -71,9 +71,9 @@
     "forge_sim_schema": "physproof-forge-sim/v1",
     "system_sim_schema": "physproof-system-sim/v1",
     "source_commits": {
-      "physproof-forge": "153a99bd4fd1d73385ad81adfb092b58a094aae7",
-      "physproof-system": "0641923625f156c764dc59dbb5aa2a2ab178d91a",
-      "PhysProof": "17292d60d399a1403adf0d6f02f094bdc6ab06db"
+      "physproof-forge": "01a1eaa318da09495622889a55163323a507607f",
+      "physproof-system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+      "PhysProof": "0605b0cd18172336a1e4d32a533edc4da52348c0"
     },
     "kernel_authority": 0,
     "model_floor": "Gemini Neon",
@@ -160,7 +160,99 @@
         "live_axiom_count": 17,
         "total_frontier_count": 18,
         "evolve_count": 9,
-        "held_out_count": 9
+        "held_out_count": 9,
+        "open": [
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+            "name": "compact_simple_classification"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+            "name": "OSHamiltonian_axiom"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+            "name": "HauptvermutungHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+            "name": "MalamentTheoremHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+            "name": "CheegerMullerSchraderHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+            "name": "EPRLAmplitudeHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+            "name": "SpinfoamCosmologicalConstantHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+            "name": "SpinfoamPartitionFunctionHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+            "name": "SpinfoamReggeLimitHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+            "name": "borchers_wightman_hk_gap_transfer"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+            "name": "borchers_wightman_hk_net"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
+            "name": "ContinuumLimitImpliesPoincareHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "name": "BoussoBoundHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Targets.RiemannHypothesis",
+            "name": "ConnesTraceFormulaHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Targets.RiemannHypothesis",
+            "name": "MontgomeryPairCorrelationHolds.placeholder"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Targets.RiemannHypothesis",
+            "name": "riemann_hypothesis_axiom"
+          },
+          {
+            "kind": "live_axiom",
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "name": "constructive_yang_mills_existence_axiom"
+          },
+          {
+            "kind": "open_sorry",
+            "module": "PhysProof.Targets.Grid.GridAreaLaw",
+            "name": "uniform_area_law_unconditional"
+          }
+        ]
       },
       "sim_bridge": {
         "schema": "physproof-sim-skeleton-bridge/v1",

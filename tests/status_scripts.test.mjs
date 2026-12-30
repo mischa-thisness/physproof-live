@@ -80,10 +80,17 @@ const FORGE_FILES = {
   'forge/forge/audit_distiller.py': program({ schema: 'audit', distilled_count: 32, covered_by_interlock_count: 33, open_gap_count: 34 }),
   'forge/forge/sim_bridge.py': program({ bundle: { schema: 'bridge', skeleton_count: 35 } }),
   'forge/campaigns/nightly_orchestrator.py': 'AUTONOMOUS_RSI_DEFAULT_ENABLED: bool = True\n',
-  'forge/campaigns/axiom_burndown_sim.py': program({
-    schema: 'frontier', protected_permanent_count: 36, excluded_protected_sorry_hits: 37, open_sorry_count: 38,
-    live_axiom_count: 39, total_frontier_count: 40, stratified_split: { evolve_count: 41, held_out_count: 42 },
-  }),
+  // The scanner of the same file names the open statements.
+  'forge/campaigns/axiom_burndown_sim.py': `from types import SimpleNamespace
+def scan_real_corpus_frontier(folder):
+    return {"obligations": [SimpleNamespace(kind="live_axiom", module="Some.Module", decl_name="someAxiom", line_no=9),
+                            SimpleNamespace(kind="open_sorry", module="Other.Module", decl_name="someTheorem", line_no=8)]}
+if __name__ == "__main__":
+    ${program({
+      schema: 'frontier', protected_permanent_count: 36, excluded_protected_sorry_hits: 37, open_sorry_count: 38,
+      live_axiom_count: 39, total_frontier_count: 2, stratified_split: { evolve_count: 41, held_out_count: 42 },
+    }).trimEnd().replaceAll('\n', '\n    ')}
+`,
   'forge/campaigns/crsi_sim_bakeoff.py': `${program({ schema: 'canary', structural_parity_count: 43, held_out_checked: 44 })}sys.exit(1)\n`,
   'forge/campaigns/pqc_superopt_swarm.py': program({
     kernels: [{ verified: true }, { verified: true }, { verified: false }],
@@ -191,7 +198,11 @@ test('generate_forge_status.py: every figure is counted, or read from a report a
       audit_distiller: { schema: 'audit', distilled_count: 32, covered_count: 33, open_gap_count: 34 },
       frontier_burndown: {
         schema: 'frontier', protected_permanent_count: 36, excluded_protected_sorry_hits: 37, open_sorry_count: 38,
-        live_axiom_count: 39, total_frontier_count: 40, evolve_count: 41, held_out_count: 42,
+        live_axiom_count: 39, total_frontier_count: 2, evolve_count: 41, held_out_count: 42,
+        open: [
+          { kind: 'live_axiom', module: 'Some.Module', name: 'someAxiom' },
+          { kind: 'open_sorry', module: 'Other.Module', name: 'someTheorem' },
+        ],
       },
       sim_bridge: { schema: 'bridge', system_to_forge_skeletons: 35, forge_to_system_skeletons: 16, ...mark(WAVE3, 'forge_to_system_skeletons') },
       alpha_blindness_canary: {

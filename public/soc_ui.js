@@ -3393,6 +3393,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   }
 
   function focusBlock(blockId, targetView = 'block', targetLens = null) {
+    if (blockId === 'stage0') { // the fold below the cockpit, not a block
+      const fold = rootEl.querySelector('#soc-stage0');
+      if (!fold) return;
+      fold.addEventListener('ready', () => fold.scrollIntoView(), { once: true }); // it is empty until then
+      fold.open = true;
+      fold.scrollIntoView();
+      return;
+    }
     if (targetView) viewMode = targetView;
     if (targetLens) lensMode = targetLens;
     if (blockId) selectedId = blockId;

@@ -109,6 +109,13 @@
 .noeth-tbl th { color: var(--ink-0); width: 30ch; }
 .noeth-tbl .noeth-stat-meta { color: var(--ink-1); overflow-wrap: anywhere; }
 
+.soc-stage0 { border-top: 1px solid var(--rule-hi); padding-top: var(--gap); }
+.soc-stage0 > summary { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; cursor: pointer; font-size: var(--fs-s); color: var(--ink-0); overflow-wrap: anywhere; }
+.soc-stage0 > summary::-webkit-details-marker { display: none; }
+.soc-stage0 > summary::after { content: "… ▾"; color: var(--neon); }
+.soc-stage0[open] > summary::after { content: "▴"; }
+.soc-stage0 > .eng-host { padding-top: var(--pad); }
+
 #soc-metal-workbench .tel-hdr-actions { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; }
 @container (max-width: 1100px) {
   .soc-conveyor { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -33,7 +33,7 @@ function trunc(val, maxLen) {
  * @param {string} [spec.subtitle] - Secondary scope / theorem / commit subtitle
  * @param {Array<[string, string]>} [spec.rows] - Up to 6 key-value proof/telemetry fields
  * @param {string} [spec.footer] - Bottom-left attribution/checksum line
- * @param {string} [spec.url='https://physproof.thisness.us/#engine'] - Canonical verification URL
+ * @param {string} [spec.url='https://physproof.thisness.us/'] - Canonical verification URL
  * @returns {string}
  */
 export function buildReceiptSvg(spec = {}) {
@@ -42,7 +42,7 @@ export function buildReceiptSvg(spec = {}) {
   const title = trunc(spec.title || 'PhysProof Verification Receipt', 62);
   const subtitle = trunc(spec.subtitle || 'Independently verifiable at https://physproof.thisness.us/', 88);
   const rows = Array.isArray(spec.rows) ? spec.rows.slice(0, 6) : [];
-  const url = trunc(spec.url || 'https://physproof.thisness.us/#engine', 64);
+  const url = trunc(spec.url || 'https://physproof.thisness.us/', 64);
   const footer = trunc(spec.footer || 'Zero-Trust Browser Wasm & Bare-Metal Proof Observatory', 62);
 
   const cellW = 344;
@@ -91,7 +91,7 @@ export function buildReceiptMarkdown(spec = {}) {
   const theme = TIER_COLORS[spec.tier] || TIER_COLORS.class_a;
   const badge = spec.badge || theme.label;
   const title = spec.title || 'PhysProof Verification Receipt';
-  const url = spec.url || 'https://physproof.thisness.us/#engine';
+  const url = spec.url || 'https://physproof.thisness.us/';
   const rows = Array.isArray(spec.rows) ? spec.rows.slice(0, 6) : [];
   const lines = [
     `> **PhysProof Receipt** — \`${badge}\``,

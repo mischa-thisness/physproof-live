@@ -80,8 +80,12 @@ export type PpleTrustTierId =
   | 'class_c_empirical_unverified_by_kernel'
   | 'unverified_in_flight';
 
+// Prototypes, and runs of the tools themselves. Early files flagged some of them as kernel verified, but no kernel checked a theorem here.
+const TOOL_RUN_TARGET_RE =
+  /^(?:VerifiedMetal\.Stage0\.(?:AArch64El2Vcg|X86_64VmxVcg)|PhysProofSystem\.Noetheron\.|PhysProofForge\.CoAnchors\.|PhysProofLive\.)/;
+
 export function classifyPpleTrustTier(target: string, rawFlags: number): PpleTrustTierId {
-  if (CLASS_C_TARGET_RE.test(target)) {
+  if (CLASS_C_TARGET_RE.test(target) || TOOL_RUN_TARGET_RE.test(target)) {
     return 'class_c_empirical_unverified_by_kernel';
   }
   const verifiedPass = (rawFlags & 0x1) !== 0;

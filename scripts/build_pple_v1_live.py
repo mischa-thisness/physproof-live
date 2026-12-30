@@ -30,6 +30,7 @@ FIXTURES_DIR = ROOT / "fixtures"
 
 FLAG_CLASS_A = 0x0007  # verified_pass | nanoda_ok | hygiene_ok
 FLAG_CLASS_C = 0x0005  # verified_pass | hygiene_ok (nanoda_ok CLEARED)
+FLAG_TOOL_RUN = FLAG_CLASS_C  # a prototype, or a run of the tools themselves: no kernel checked a theorem here
 
 
 def make_flags(base_flags: int, layer: int) -> int:
@@ -320,7 +321,7 @@ def build_episodes() -> list[PpleEpisode]:
             timestamp_ms=1797531600000,
             epoch_id=2,
             target="VerifiedMetal.Stage0.AArch64El2Vcg",
-            flags=make_flags(FLAG_CLASS_A, 0),
+            flags=make_flags(FLAG_TOOL_RUN, 0),
             cu_consumed=0.0,
             commit_or_pin_sha256=pin_sha256(
                 "verified-metal:5d88aa3e444988f7be0d33e2042e164db0392f7c:aarch64_el2_stage0_vcg:278B"
@@ -442,7 +443,7 @@ def build_episodes() -> list[PpleEpisode]:
             timestamp_ms=1797620400000,
             epoch_id=2,
             target="VerifiedMetal.Stage0.X86_64VmxVcg",
-            flags=make_flags(FLAG_CLASS_A, 0),
+            flags=make_flags(FLAG_TOOL_RUN, 0),
             cu_consumed=0.35,
             commit_or_pin_sha256=pin_sha256(
                 "verified-metal:3300a1f33ef444bb89570bda97fcc217f5223a02:x86_64_vmx_vcg:100k_qfabv_1m_cdcl_lrat"
@@ -512,7 +513,7 @@ def build_episodes() -> list[PpleEpisode]:
             timestamp_ms=1797769204000,
             epoch_id=3,
             target="PhysProofSystem.Noetheron.CoreBdagExtEdag_2052LOC_RV64GC_QEMU_44ms",
-            flags=make_flags(FLAG_CLASS_A, 6),
+            flags=make_flags(FLAG_TOOL_RUN, 6),
             cu_consumed=0.24,
             commit_or_pin_sha256=bytes.fromhex(
                 "4cd7ce8ead8b304ee7e41cc00356b65cb83bbe648f71433138f73cdd4de97c9c"
@@ -523,7 +524,7 @@ def build_episodes() -> list[PpleEpisode]:
             timestamp_ms=1797769205000,
             epoch_id=3,
             target="PhysProofForge.CoAnchors.mm0c_CakeML_Ethos_Carcara_ZeroBvDecide",
-            flags=make_flags(FLAG_CLASS_A, 6),
+            flags=make_flags(FLAG_TOOL_RUN, 6),
             cu_consumed=0.14,
             commit_or_pin_sha256=bytes.fromhex(
                 "407b57783f28ff488243a89b9c8b5a35f6a7f7eefac491b2962fe83b2408656c"
@@ -534,7 +535,7 @@ def build_episodes() -> list[PpleEpisode]:
             timestamp_ms=1797769206000,
             epoch_id=3,
             target="PhysProofLive.TripleCheckerArena_116of116_NoetheronWasm_8KiB",
-            flags=make_flags(FLAG_CLASS_A, 6),
+            flags=make_flags(FLAG_TOOL_RUN, 6),
             cu_consumed=0.10,
             commit_or_pin_sha256=bytes.fromhex(
                 "7237c60df41950a192148ef8dad5d5b9764c1d16db4451a2e40ef8ebceae2dec"
@@ -556,7 +557,7 @@ def build_episodes() -> list[PpleEpisode]:
             timestamp_ms=1798014400000,
             epoch_id=3,
             target="PhysProofLive.KernelWasm.ProvesTargetBuiltinAudit_127of127",
-            flags=make_flags(FLAG_CLASS_A, 7),
+            flags=make_flags(FLAG_TOOL_RUN, 7),
             cu_consumed=0.0,
             commit_or_pin_sha256=pin_sha256(
                 "physproof-live:7151e0f29af4742a5365cd0e28e1fbad9b463241:kernel_wasm_proves_target_127"
