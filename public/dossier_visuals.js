@@ -2820,6 +2820,14 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Pregeometry.MyrheimMeyer4DPoissonConsistency"],
     relPaths: ["PhysProof/Foundations/Pregeometry/MyrheimMeyer4DPoissonConsistency.lean"],
   },
+  {
+    id: "full-three-layer-oscillating-sum-4d",
+    src: "/visuals/350_full_three_layer_oscillating_sum_4d.svg",
+    title: "Full 3-layer 4D BD phase sum (counted once) vanishes relative to their number iff |cos(2β/√6)| < 1",
+    caption: "Clauses (E0, standard axioms): full 3-layer posets counted once; sum relative to their number →0 iff |cos(2β/√6)|<1 (=1 at β=kπ√6/2); nothing shows spacetime-like orders win.",
+    modules: ["PhysProof.Foundations.Pregeometry.FullThreeLayerOscillatingSum4D"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/FullThreeLayerOscillatingSum4D.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
