@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Space around a black hole is bent by what fills it. With three equal charges, an electric field alone gives the right bending. But an electric field has a fixed pattern: its energy and the tension along its lines are always equal. Unequal charges need these two to differ. That takes fields of another kind, the scalars, which have one value at each point and change with the distance from the hole.",
     "paper_vs_kernel_trap": "`threeCharge_stu_field_equations_iff` assumes the metric and the form of all fields. It doesn’t derive the entropy of a black hole, and it doesn’t show that string theory gives these fields.",
-    "key_equation_ascii": "G_ab = T_ab(scalars, three electric fields)  and scalar equations  <=>  2 kappa q_i^2 = 1  for i = 1, 2, 3",
+    "key_equation_ascii": "G_ab = T_ab(scalars)/2 + kappa T_ab(three electric fields)  and scalar equations  <=>  2 kappa q_i^2 = 1  for i = 1, 2, 3",
     "glossary_anchors": [
       "mathlib4"
     ],

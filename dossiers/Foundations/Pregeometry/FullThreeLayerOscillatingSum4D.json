@@ -66,7 +66,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Orders with three full layers and labelled points, for growing n.",
       "where_idealization_breaks": [
-        "Orders with other numbers of layers and orders without labels are left out.",
+        "Three-layer orders that aren’t full, orders with other numbers of layers and orders without labels are left out.",
         "Small against the number of layered orders doesn’t mean rare against spacetimes."
       ],
       "missing_omnibus_upgrade": null

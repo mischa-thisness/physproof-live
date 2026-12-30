@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "The black hole in five dimensions whose string states were counted solves Einstein’s equation together with an electric field, if its three charges are equal. The strength of the field is then fixed.",
-    "formal_envelope": "The extremal black hole with three equal charges, outside its horizon and away from the poles of the angles. The electric field points outward and has a strength q. It is put in by hand, not derived from strings.",
+    "formal_envelope": "The extremal black hole with three equal charges, outside its horizon and away from the poles of the angles. The electric field is radial and has a strength q of either sign. It is put in by hand, not derived from strings.",
     "proof_engine": "All curvatures are worked out from the metric with exact derivatives. The two sides of Einstein’s equation then have the same shape, and only one number is left to compare: 2κq² has to be 3."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
       "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.negative_control_not_vacuum",
       "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.flat_limit_r0_zero"
     ],
-    "audit_notes": "Standard axioms only. With another strength of the field the equation fails at every point. Without the field it fails too, since space around this hole is not empty. For size zero, flat space comes back."
+    "audit_notes": "Standard axioms only. With another strength of the field the equation fails at every point outside the horizon. Without the field it fails too, since space around this hole is not empty. For size zero, flat space comes back."
   },
   "literature": {
     "bib_keys": [

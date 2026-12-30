@@ -88,7 +88,7 @@
       "causal-set-pregeometry",
       "mathlib4"
     ],
-    "try_it": "A diamond that lasts one unit of time has the volume π/24, about 0.13. At density 1,000 about 131 points fall into it, and about 857 pairs of them are related."
+    "try_it": "A diamond that lasts one unit of time has the volume π/24, about 0.13. At density 1,000 about 131 points fall into it on average, and about 857 pairs of them are related on average."
   },
   "counterfactuals": [
     {

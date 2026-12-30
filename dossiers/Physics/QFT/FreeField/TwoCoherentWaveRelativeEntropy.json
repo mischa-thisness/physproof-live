@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Two radio stations send almost the same music. To tell them apart, only the difference of their signals helps; what they share is no use. It is the same with two waves of a quantum field. But energy grows with the square of a wave, so the energy of the difference isn’t the difference of the energies. Whoever links information to gravity has to keep the two apart.",
     "paper_vs_kernel_trap": "`two_coherent_entropy_areaAccel_iff_linearized_einstein_diff` is an equivalence. It proves neither side, and h is the gravity of the difference wave, not h₂ − h₁.",
-    "key_equation_ascii": "S(f1 || f2) = S(vacuum || f2 - f1),   S'' + A''/(4G) = 0  <=>  G_lin(h) = 8 pi G T[f2 - f1]",
+    "key_equation_ascii": "S(f1 || f2) = S(vacuum || f2 - f1),   S'' + areaAccel(h)/(4G) = 0  <=>  G_lin(h) = 8 pi G T[f2 - f1]",
     "glossary_anchors": [
       "tomita-takesaki",
       "mathlib4"

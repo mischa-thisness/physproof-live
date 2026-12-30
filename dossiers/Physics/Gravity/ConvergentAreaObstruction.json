@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "A free wave with weak gravity can be described in coordinates in which every wedge has a finite change of area. The usual harmonic coordinates don’t do this, and for a wave with energy some wedge’s area then falls without bound.",
+    "plain_thesis": "A free wave with weak gravity can be described in coordinates in which every wedge has a finite change of area. For a wave with energy, the usual harmonic coordinates don’t do this, and in the new ones some wedge’s area falls without bound.",
     "formal_envelope": "Coherent waves of one free scalar field with mass, in flat 4D spacetime, with weak gravity in first order. The number 1/4G is assumed. The finite areas come from one explicit choice of coordinates that reaches to infinity.",
     "proof_engine": "Far away, the pull of the wave falls off too slowly for the area to be finite. The new coordinates remove exactly this slow part. The curvature, which no choice of coordinates changes, stays the same."
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A map of a mountain can be drawn so that its margin has a finite length or an endless one; the mountain doesn’t care. It is the same here. The gravity of the wave is one thing, and the coordinates that describe it another. In the usual coordinates the change of area doesn’t add up to a finite number. In the ones chosen here it is finite. Both describe the same effect on light and matter.",
+    "physical_picture": "A map of a mountain can be drawn so that its margin has a finite length or an endless one; the mountain doesn’t care. It is the same here. The gravity of the wave is one thing, and the coordinates that describe it another. If the wave has energy, the change of area in the usual coordinates doesn’t add up to a finite number. In the ones chosen here it does. Both have the same curvature.",
     "paper_vs_kernel_trap": "`convergentAreaSolution_araki_area_balance` speaks about one choice of coordinates. It doesn’t say that the wave has a finite total area, and it doesn’t derive S = A/4G.",
     "key_equation_ascii": "h' = h + (change of coordinates):  same curvature,  finite area on every wedge,  S'' + A''/(4G) = 0",
     "glossary_anchors": [

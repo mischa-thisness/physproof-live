@@ -718,7 +718,7 @@
      "file": "PhysProof/Physics/Gravity/ConvergentAreaObstruction.lean",
      "line": 19838,
      "where": "main",
-     "says": "for each such wave one choice of coordinates, not harmonic, makes the area finite on every wedge; it is not a wave of finite total area",
+     "says": "for each such wave one choice of coordinates, not harmonic if the wave has energy, makes the area finite on every wedge; it is not a wave of finite total area",
      "mainLine": 19838
     },
     {

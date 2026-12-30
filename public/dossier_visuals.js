@@ -2751,7 +2751,7 @@ export const DOSSIER_VISUALS = [
   {
     id: "many-qubits-connected-graph",
     src: "/visuals/341_many_qubits_connected_graph.svg",
-    title: "Connected interaction graph on n 3-balls yields n-qubit states (closure; exact if closed)",
+    title: "Connected interaction graph on n 3-balls gives n-qubit states, up to mirrors and closure",
     caption: "Clauses (E0, standard axioms): n 3-balls with local turns, affine [0,1] questions, part_given & connected pairs yield relabeled n-qubits; cut graph fails; >2 levels open.",
     modules: ["PhysProof.Foundations.ItFromBit.ManyQubitsConnectedGraph"],
     relPaths: ["PhysProof/Foundations/ItFromBit/ManyQubitsConnectedGraph.lean"],
@@ -2775,7 +2775,7 @@ export const DOSSIER_VISUALS = [
   {
     id: "non-box-surface-factor",
     src: "/visuals/344_non_box_surface_factor.svg",
-    title: "Blocks share σ with no new rules; slanted prisms & turned blocks also need O(3) & null invariance",
+    title: "Blocks share σ with no new rules; turned blocks need O(3), triangular prisms also null invariance",
     caption: "Clauses (E0, standard axioms): flat space; blocks share σ with no extra rules; without O(3) symmetry a slope can cost too much; triangular prisms also need null invariance.",
     modules: ["PhysProof.Physics.Gravity.NonBoxSurfaceFactor"],
     relPaths: ["PhysProof/Physics/Gravity/NonBoxSurfaceFactor.lean"],
@@ -2832,7 +2832,7 @@ export const DOSSIER_VISUALS = [
     id: "full-three-layer-vs-two-dim-bound",
     src: "/visuals/351_full_three_layer_vs_two_dim_bound.svg",
     title: "Full 3-layer 4D BD sum vs flat-2D orders: outweighs at resonance; sharp c = 1/4 bound threshold",
-    caption: "Special case (E0, standard axioms): 3-layer sums outweigh flat-2D at |cos(2β/√6)|=1; off resonance, r^n & c<1/4 bounds do not decide it (need 2^(-n²/4)); rivals not 4D.",
+    caption: "Special case (E0, standard axioms): full 3-layer sums outweigh flat-2D at |cos(2β/√6)|=1; off resonance, r^n & 2^(-cn²) bounds with c<1/4 do not decide it; not 4D.",
     modules: ["PhysProof.Foundations.Pregeometry.FullThreeLayerVsTwoDimBound"],
     relPaths: ["PhysProof/Foundations/Pregeometry/FullThreeLayerVsTwoDimBound.lean"],
   },

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "At special couplings the orders with three layers outweigh all orders that fit into flat 2D spacetime, phases included. At other couplings an exponential bound is too weak to decide.",
+    "plain_thesis": "At special couplings the orders with three full layers outweigh, for many points, all orders that fit into flat 2D spacetime, phases included. At other couplings an exponential bound is too weak to decide.",
     "formal_envelope": "Orders on n labelled points for growing n. One side holds the orders with three full layers, the other those that fit into flat spacetime with one space dimension. The phases come from the action of Benincasa and Dowker for four dimensions.",
     "proof_engine": "At a resonant coupling every phase equals 1, so both sums are plain counts. At most n^(2n) orders fit into flat 2D, but there are about 2^(n²/4) with three layers. The same count shows how strong a bound must be at other couplings."
   },
@@ -26,7 +26,7 @@
       "PhysProof.Pregeometry.FullThreeLayerVsTwoDimBound.witness_resonant_couplings_threeLayer_outweighs_minkowskiTwo",
       "PhysProof.Pregeometry.FullThreeLayerVsTwoDimBound.witness_thirtyNineFortieths_and_quarter_threshold"
     ],
-    "audit_notes": "Standard axioms only. The file also finds the threshold: a bound like 2^(-c n²) is too weak for c below 1/4 and strong enough for c above 1/4."
+    "audit_notes": "Standard axioms only. The file also finds the threshold: a bound like 2^(-c n²) is too weak for c below 1/4. For c above 1/4 the bound falls below the number of orders that fit into flat 2D."
   },
   "literature": {
     "bib_keys": [

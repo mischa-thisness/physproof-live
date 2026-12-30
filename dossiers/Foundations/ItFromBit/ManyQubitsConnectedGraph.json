@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Systems whose states form a ball together have the states of qubits, even if not every two interact. It is enough that the interacting pairs link them all, as in a row.",
+    "plain_thesis": "Systems whose states form a ball together have the states of qubits, up to limits and mirror images. It is enough that the interacting pairs link them all, as in a row.",
     "formal_envelope": "Each system answers yes-or-no questions, and a state of the whole is fixed by the answers of the parts. Each part can be turned on its own. Given answers on the other parts, a part is in a state of its ball.",
     "proof_engine": "Two interacting pairs that share a system make its two neighbours act like an interacting pair. Step by step along the links, every pair gets one. A closed loop can’t hold an odd number of mirrored pairs, so mirroring some parts removes all mirrors."
   },
@@ -25,7 +25,7 @@
       "PhysProof.ItFromBit.cutSeparableSystem_disconnected_counterexample",
       "PhysProof.ItFromBit.threePart_singleEdge_disconnected_counterexample"
     ],
-    "audit_notes": "Standard axioms only. The result is up to closure, that is, limits of states are added. If the set of states is closed, it is exact. Three systems of which only two interact are a counterexample to dropping the link."
+    "audit_notes": "Standard axioms only. The result is up to closure, that is, limits of states are added. If the set of answer tables is closed, it is exact, still up to mirror images. Three systems of which only two interact are a counterexample to dropping the link."
   },
   "literature": {
     "bib_keys": [
@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The paper needs one interaction, for systems that are all alike. The file proves that swapping parts then makes every pair interact. Here the systems need not be alike, but the interactions must link all systems.",
+    "hypothesis_delta": "The paper needs one interaction, for systems that are all alike. The file proves that swapping parts then makes every pair interact. Here swapping parts need not be possible, but the interactions must link all systems.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Has matrices, groups and graphs, not this theorem.",
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Put quantum bits in a row and let each one touch only its neighbour. The first and the last never meet. Still, the row as a whole obeys quantum theory, because the influence can be handed on from one to the next. Cut the row in two, and this fails: the halves may then share nothing but ordinary chance.",
+    "physical_picture": "Put systems that each know one bit in a row, and let each touch only its neighbour. The first and the last never meet. Still, up to limits and mirror images, the row as a whole has the states of quantum bits, because the influence can be handed on from one to the next. Cut the row in two, and this fails: the halves may then share nothing but ordinary chance.",
     "paper_vs_kernel_trap": "`closure_ntable_eq_relabeled_nQubitTables_of_connected` doesn’t derive quantum theory from nothing. The balls, the turns, the linked interactions and the rule for given answers are conditions.",
     "key_equation_ascii": "linked pairs  =>  closure(states of n balls) = states of n qubits, after mirroring some parts",
     "glossary_anchors": [

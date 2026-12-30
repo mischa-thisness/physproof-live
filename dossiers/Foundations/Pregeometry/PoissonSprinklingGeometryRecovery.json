@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Let rain fall on a stage you can’t see. Of each shower you get only a list: this drop could influence that one. You may ask for as many showers as you like. In four dimensions the frequencies of the lists tell you the stage. Even dry showers help: the smaller the stage, the more often no drop falls. But one shower alone, however heavy, isn’t known to be enough.",
+    "physical_picture": "Let rain fall on a stage you can’t see. Of each shower you get only a list: this drop could influence that one. You may ask for as many showers as you like. For a simple family of stages in four dimensions, the frequencies of all lists tell you the stage. Even dry showers help: the smaller the stage, the more often no drop falls. But one shower alone, however heavy, isn’t known to be enough.",
     "paper_vs_kernel_trap": "`conformallyFlat_unlabelled_poissonSprinkling_iff_isometry` compares the chances of all causal sets. It doesn’t say that one large causal set fixes the spacetime.",
     "key_equation_ascii": "Law_rho(causal sets of Omega_1) = Law_rho(causal sets of Omega_2)  <=>  isometric",
     "glossary_anchors": [
