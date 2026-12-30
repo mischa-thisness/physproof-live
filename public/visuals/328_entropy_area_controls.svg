@@ -48,7 +48,7 @@
 <text x="566.0" y="217.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#C5CEDB">Area acceleration splits pointwise on every edge:</text>
 <text x="566.0" y="237.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#34D399">areaAccel[h]/(4G) − waldCorrectionAccel(ξ, φ)</text>
 <text x="566.0" y="255.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#38BDF8">   = areaAccel[h₀]/(4G)</text>
-<text x="566.0" y="273.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">where waldCorrection = 2πξ ∫_{edge} φ² dy  (ξ = 0 ⇒ PP-0481).</text>
+<text x="566.0" y="273.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">where waldCorrection = 2πξ ∫_{edge} φ² dy  (ξ = 0 recovers plain area).</text>
 <rect x="552.0" y="300.0" width="372.0" height="112.0" fill="#0B101A" stroke="#34D399" stroke-width="1.3" rx="4.0"/>
 <text x="566.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#34D399">Restored equivalence (∀ m, G &gt; 0, ∀ ξ ∈ ℝ):</text>
 <text x="566.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">S'' + (areaAccel/(4G) − waldCorrectionAccel) = 0</text>
@@ -56,7 +56,7 @@
 <text x="566.0" y="389.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="400" fill="#38BDF8">G_lin[h](x) = 8πG · T_ξ[φ_f](x)   (∀ x ∈ ℝ⁴)</text>
 <text x="566.0" y="404.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#8B97AC">Witness: wald_entropy_shift_nonzero_witness (∀ ξ ≠ 0).</text>
 <rect x="552.0" y="430.0" width="372.0" height="174.0" fill="#111724" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
-<text x="566.0" y="451.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#FBBF24">Scope &amp; anti-Goodhart lesson (grade: special_case):</text>
+<text x="566.0" y="451.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.1" font-weight="600" fill="#FBBF24">What this file does not say (special case):</text>
 <text x="566.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Proves an equivalence per ξ — does NOT decide which</text>
 <text x="566.0" y="488.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  coupling ξ (e.g. minimal ξ = 0 vs conformal ξ = 1/6)</text>
 <text x="566.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  nature uses.</text>

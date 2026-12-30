@@ -42,7 +42,7 @@
 <text x="36.0" y="179.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#A78BFA">∩ y-plates (violet)</text>
 <text x="36.0" y="194.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">∩ z-plates (amber)</text>
 <text x="36.0" y="222.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="600" fill="#34D399">Intersection = 3D lattice</text>
-<text x="36.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#34D399">of copies of box L = ![a,b,c]</text>
+<text x="36.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#34D399">of copies of box L = (a, b, c)</text>
 <text x="36.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">separated by gaps g = (p,q,r).</text>
 <line x1="36.0" y1="412.0" x2="488.0" y2="412.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="36.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Why σ = 0 forces EVERY block to have zero entropy:</text>

@@ -37,7 +37,7 @@
 <text x="334.0" y="376.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="400" fill="#EEF2F8">n·d ≤ K ∀ n ⇒ d = 0!</text>
 <text x="334.0" y="392.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">X ⊆ (0, ε), S/area ≤ K</text>
 <line x1="48.0" y1="124.0" x2="320.0" y2="124.0" stroke="#FBBF24" stroke-width="1.2"/>
-<text x="184.0" y="119.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#FBBF24" text-anchor="middle">Fixed thin layer Ioo 0 ε (no smallest length!)</text>
+<text x="184.0" y="119.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#FBBF24" text-anchor="middle">Fixed thin layer (0, ε)  (no smallest length!)</text>
 <line x1="36.0" y1="420.0" x2="488.0" y2="420.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="36.0" y="442.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Two-step collapse to zero area density (exact in Lean):</text>
 <rect x="36.0" y="454.0" width="452.0" height="148.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
@@ -55,7 +55,7 @@
 <text x="544.0" y="160.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">Assume: IsExactEntropyIn plates movingFrame S</text>
 <text x="544.0" y="177.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">     ∧  FinitePerArea S ε K   (one common bound K)</text>
 <text x="544.0" y="200.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="600" fill="#34D399">sharing_fades_iff:  PlateSharingFades S</text>
-<text x="544.0" y="218.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="600" fill="#34D399">     ⟺  ∀ a &lt; b, IsAreaDensity S (Ioo a b) 0</text>
+<text x="544.0" y="218.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="600" fill="#34D399">     ⟺  ∀ a &lt; b, area density on (a, b) is 0</text>
 <rect x="530.0" y="246.0" width="394.0" height="142.0" fill="#0B101A" stroke="#F87171" stroke-width="1.1" rx="4.0"/>
 <text x="544.0" y="267.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#F87171">All three hypotheses are necessary (ExactEntropyNoAreaExamples):</text>
 <text x="544.0" y="289.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Drop fading → line bundle gives area density 1</text>
@@ -70,7 +70,7 @@
 <text x="544.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#EEF2F8">1. Breaks if rules stop at a smallest length:</text>
 <text x="554.0" y="474.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">A UV cutoff ε_min (or approximate / rest-frame-only rules)</text>
 <text x="554.0" y="489.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">caps how many plates fit in (0, ε) — avoiding the squeeze!</text>
-<text x="554.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#38BDF8">(See OneSurfaceFactor PP-0495 for positive area scaling.)</text>
+<text x="554.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#38BDF8">(See OneSurfaceFactor for positive area scaling.)</text>
 <text x="544.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#EEF2F8">2. Constant (sub-area) entropy is still allowed:</text>
 <text x="554.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">Only the per-area density S(plate)/area → 0 vanishes;</text>
 <text x="554.0" y="563.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">constant or slower-than-area entropy terms remain consistent.</text>
