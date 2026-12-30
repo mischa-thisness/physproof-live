@@ -656,6 +656,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { wasm = null } = {
     const known = points.map((p) => p.metrics?.[key]).filter(Number.isFinite);
     if (!known.length) continue;
     const figure = domEl('figure', 'pn jh-fig');
+    figure.id = `jh-${key}`;
     const cap = domEl('figcaption', 'jh-cap');
     cap.dataset.tipKey = `journal.m.${key}`;
     const chart = { key, better, value: domEl('span', 'j-hi'), change: domEl('span') };
@@ -847,6 +848,8 @@ export async function mountJournalView(rootEl, opts = {}) {
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', String(on));
     }
+    const picks = $('window');
+    if (picks) picks.hidden = pane !== 'journal-milestones';
   }
   function jumpToSection(secId) {
     showPart(secId);
@@ -929,6 +932,46 @@ export async function mountJournalView(rootEl, opts = {}) {
   const linkButtons = (links) => (links || []).filter((lk) => lk?.kind && lk?.target).map(makeLinkButton);
 
   // ── Head line ────────────────────────────────────────────────────────────────────────────
+  let history = [];
+  const WINDOWS = [['1', '24H', 1], ['7', '7D', 7], ['all', '', Infinity]];
+  let deltaWindow = '7';
+
+  /** What a metric is now, what it was when the chosen window began, and its largest step. */
+  function track(key) {
+    const known = history.filter((p) => Number.isFinite(p.metrics?.[key]));
+    const now = headM[key];
+    if (!known.length || !Number.isFinite(now)) return { now, known };
+    const from = history.at(-1).t - WINDOWS.find(([id]) => id === deltaWindow)[2] * DAY;
+    const base = known.findLast((p) => p.t <= from) || known[0];
+    const steps = known.slice(1).map((p, i) => ({ p, by: p.metrics[key] - known[i].metrics[key] }));
+    const top = steps.reduce((best, step) => (Math.abs(step.by) > Math.abs(best?.by || 0) ? step : best), null);
+    return { now, known, from, top, delta: now - base.metrics[key], since: steps.findLast((step) => step.by)?.p.t };
+  }
+
+  /** The course of a metric from the first snapshot to the last, from zero, with the chosen window shaded. */
+  function sparkline(key, name, { known, from, top }) {
+    const [t0, t1] = [history[0].t, history.at(-1).t];
+    const x = (t) => ((100 * (Math.max(t, t0) - t0)) / Math.max(1, t1 - t0)).toFixed(2);
+    const peak = Math.max(1, ...known.map((p) => p.metrics[key]));
+    const y = (p) => (27 - (25 * p.metrics[key]) / peak).toFixed(2);
+    const path = known.map((p, i) => (i ? `H${x(p.t)}V${y(p)}` : `M${x(p.t)},${y(p)}`)).join('');
+    const svg = svgEl('svg', { class: 'j-spark-svg', viewBox: '0 0 100 28', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    svg.append(
+      svgEl('rect', { x: x(from), y: 0, width: 100 - x(from), height: 28, class: 'j-spark-win' }),
+      svgEl('path', { d: `${path}H100V27H${x(known[0].t)}Z`, class: 'j-spark-area' }),
+      svgEl('path', { d: `${path}H100`, class: 'j-spark-line' })
+    );
+    const b = button('j-spark', null, () => {
+      jumpToSection('journal-history');
+      rootEl.querySelector(`#jh-${key}`)?.scrollIntoView({ block: 'center' });
+    }, `journal.m.${key}`);
+    const at = (p) => `${fmtNum(p.metrics[key])} on ${String(p.date_utc).slice(0, 10)}`;
+    b.dataset.tipLive = `${at(known[0])} → ${at(known.at(-1))}${top ? ` · largest step ${signed(top.by)} on ${String(top.p.date_utc).slice(0, 10)}` : ''}`;
+    b.setAttribute('aria-label', `${name} over time, open its chart`);
+    b.append(svg);
+    return b;
+  }
+
   function renderBrief(activeRows = rows) {
     const newest = milestones[0] || {};
     if (statusEl) {
@@ -940,6 +983,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     }
     const host = $('brief-host');
     if (!host) return;
+    history = (historyDoc?.points || []).map((p) => ({ ...p, t: Date.parse(p.date_utc) }));
     const project = { modules: 0, pure: 0, closed: 0, theorems: 0, sorrys: 0 };
     for (let i = 0; i < (activeRows?.length || 0); i++) {
       const r = activeRows[i];
@@ -950,43 +994,122 @@ export async function mountJournalView(rootEl, opts = {}) {
       project.theorems += r.theorems || 0;
       project.sorrys += r.sorrys || 0;
     }
-    const first = historyDoc?.points?.[0];
-    const strip = domEl('div', 'j-brief-kpis');
-    const add = (name, value, tipKey, delta = null, better = 1, cls = 'j-kpi-v') => {
+
+    const names = new Map(METRICS.map(([key, name, , better]) => [key, { name, better }]));
+    const counted = (n) => (project.modules ? fmtNum(n) : MISSING);
+    const share = (n) => fig(project.modules ? percentOf(n, project.modules) : undefined, fixed(1, '%'));
+    const change = (key) => {
+      const { delta } = track(key);
+      return delta ? [domEl('span', `j-kpi-d ${toneOf(delta, names.get(key).better)}`, signed(delta))] : [];
+    };
+    const kv = (name, value, tipKey, more = [], cls = 'j-kpi-v') => {
       const item = domEl('span', 'j-kpi');
       item.dataset.tipKey = tipKey;
-      item.append(domEl('span', 'lab-t', name), domEl('span', cls, value));
-      if (delta) item.append(domEl('span', `j-kpi-d ${toneOf(delta, better)}`, signed(delta)));
-      strip.append(item);
+      item.append(domEl('span', 'lab-t', name), domEl('span', cls, value), ...more);
+      return item;
     };
-    if (project.modules) {
-      const share = (part) => fig(percentOf(part, project.modules), fixed(1, '%'));
-      add('MODULES', fmtNum(project.modules), 'journal.k.modules', null, 1, 'j-kpi-row');
-      add('THEOREMS', fmtNum(project.theorems), 'journal.k.theorems', null, 1, 'j-kpi-row');
-      add('PURE', share(project.pure), 'journal.k.pure', null, 1, 'j-kpi-row');
-      add('PURE ⊤', share(project.closed), 'journal.k.closed', null, 1, 'j-kpi-row');
-      add('SORRY', fmtNum(project.sorrys), 'journal.k.sorry', null, 1, 'j-kpi-row');
-    }
-    add('ESCAPE HATCHES', fig(escapeHatches()), 'journal.k.hatches');
-    if (first) strip.append(domEl('span', 'lab-t', `Δ since ${String(first.date_utc).slice(0, 10)}`));
-    for (const [key, name, , better] of METRICS) {
-      const start = historyDoc?.points?.find((p) => Number.isFinite(p.metrics?.[key]))?.metrics[key];
-      add(name, fig(headM[key]), `journal.m.${key}`, Number.isFinite(start) ? headM[key] - start : null, better);
-    }
-    const parts = [strip];
-    const scope = Object.entries(metaDoc?.scope_counts || {}).filter(([, count]) => count > 0);
-    if (scope.length) {
-      const line = domEl('div', 'j-brief-kpis');
-      line.dataset.tipKey = 'journal.k.scope';
-      line.append(domEl('span', 'lab-t', `SCOPE ${fig(sumOf(scope, ([, count]) => count))}`));
-      for (const [name, count] of scope) {
-        const item = domEl('span', 'j-kpi');
-        item.append(domEl('span', 'lab-t', name), domEl('span', 'j-kpi-v', fmtNum(count)));
-        line.append(item);
+    const metric = (key) => kv(names.get(key).name, fig(headM[key]), `journal.m.${key}`, change(key));
+    /** A cell: one figure with its picture, and two lines of figures that belong to it. */
+    const cell = (tone, name, value, tipKey, { cls = 'j-kpi-v', unit = '', more = [], picture = null, lines = [] }) => {
+      const box = domEl('div', 'j-cell');
+      const top = domEl('div', 'j-cell-top');
+      top.dataset.tipKey = tipKey;
+      top.append(domEl('span', 'lab-t', name), ...more);
+      const main = domEl('div', 'j-cell-main');
+      const figure = domEl('span', `${cls} j-cell-v ${tone}`, value);
+      if (unit) figure.append(domEl('span', 'j-cell-u', unit));
+      main.append(figure);
+      if (picture) main.append(picture);
+      box.append(top, main, ...lines.map((items) => {
+        const line = domEl('div', 'j-cell-line');
+        line.append(...items);
+        return line;
+      }));
+      return box;
+    };
+    const metricCell = (tone, key, lines) => {
+      const course = track(key);
+      const { name } = names.get(key);
+      return cell(tone, name, fig(headM[key]), `journal.m.${key}`, { more: change(key), picture: course.from === undefined ? null : sparkline(key, name, course), lines });
+    };
+    /** Parts of a whole as one bar. */
+    const bar = (parts) => {
+      const svg = svgEl('svg', { class: 'j-spark-svg', viewBox: '0 0 100 28', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+      const all = sumOf(parts, ([, n]) => n);
+      let x = 0;
+      for (const [cls, n] of parts) {
+        const w = (100 * n) / all;
+        svg.append(svgEl('rect', { x: x.toFixed(2), y: 6, width: w.toFixed(2), height: 16, class: `j-bar ${cls}` }));
+        x += w;
       }
-      parts.push(line);
+      return svg;
+    };
+
+    const scope = Object.entries(metaDoc?.scope_counts || {}).filter(([, count]) => count > 0);
+    const grades = scope.filter(([name]) => name !== 'whole').map(([name, count]) => {
+      const item = kv(name, fmtNum(count), 'journal.k.scope');
+      item.prepend(domEl('i', `j-key is-${name}`));
+      return item;
+    });
+    const half = Math.ceil(grades.length / 2);
+
+    const zero = domEl('div', 'j-cell j-zero');
+    zero.append(domEl('span', 'lab-t', 'HELD AT 0'));
+    const hatches = escapeHatches();
+    const lock = (name, value, tipKey, since) => {
+      const row = kv(name, fig(value), tipKey, [], `j-kpi-v ${value === 0 ? 'c-pure' : 'c-ax'}`);
+      if (value === 0 && since) row.append(domEl('span', 'j-dim', `since ${new Date(since).toISOString().slice(5, 10)}`));
+      return row;
+    };
+    zero.append(
+      lock('ESCAPE HATCHES', hatches, 'journal.k.hatches'),
+      ...['native_decide', 'vendored_axioms', 'val_404_dois'].map((key) => lock(names.get(key).name, headM[key], `journal.m.${key}`, track(key).since))
+    );
+
+    const strip = domEl('div', 'j-brief-kpis');
+    strip.append(
+      metricCell('c-ax', 'live_axioms', [[kv('SORRY', counted(project.sorrys), 'journal.k.sorry', [], 'j-kpi-row c-sorry')], [metric('unused_physics_hyp')]]),
+      cell('c-pure', names.get('whole_headlines').name, fig(headM.whole_headlines), 'journal.m.whole_headlines', {
+        unit: scope.length ? ` / ${fmtNum(sumOf(scope, ([, count]) => count))}` : '',
+        more: change('whole_headlines'),
+        picture: scope.length ? bar(scope.map(([name, count]) => [`is-${name}`, count])) : null,
+        lines: [grades.slice(0, half), grades.slice(half)],
+      }),
+      metricCell('', 'e3_modules', [[metric('e3_witnesses')], [metric('b3_edges'), metric('dual_b3_e3')]]),
+      metricCell('', 'wasm_proofs', [[metric('deep_dossiers')], [kv('MODULES', counted(project.modules), 'journal.k.modules', [], 'j-kpi-row')]]),
+      cell('c-pure', 'PURE ⊤', share(project.closed), 'journal.k.closed', {
+        cls: 'j-kpi-row',
+        picture: project.modules ? bar([['is-whole', project.closed], ['is-special_case', project.pure - project.closed], ['is-toy_model', project.modules - project.pure]]) : null,
+        lines: [[kv('PURE', share(project.pure), 'journal.k.pure', [], 'j-kpi-row')], [kv('THEOREMS', counted(project.theorems), 'journal.k.theorems', [], 'j-kpi-row')]],
+      }),
+      zero
+    );
+    host.replaceChildren(strip);
+
+    const picks = $('window');
+    if (picks && history.length) {
+      const group = domEl('span', 'flag-group g-seg');
+      group.dataset.ctrl = 'seg';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', 'Period of the changes');
+      group.append(...WINDOWS.map(([id, name]) => {
+        const b = button('fbtn', name || `SINCE ${String(history[0].date_utc).slice(5, 10)}`, () => {
+          deltaWindow = id;
+          renderBrief(activeRows);
+          picks.querySelector('[aria-pressed="true"]')?.focus();
+        });
+        b.classList.toggle('active', id === deltaWindow);
+        b.setAttribute('aria-pressed', String(id === deltaWindow));
+        return b;
+      }));
+      const label = domEl('span', 'lab-t', 'Δ');
+      Object.assign(label.dataset, {
+        tipTitle: 'Period of the changes',
+        tipTag: 'METRICS',
+        tip: 'Green and amber figures say how much a number changed in this period: green is better, amber is worse. The shaded part of each curve is the same period.',
+      });
+      picks.replaceChildren(label, group);
     }
-    host.replaceChildren(...parts);
   }
 
   // ── Log ──────────────────────────────────────────────────────────────────────────────────

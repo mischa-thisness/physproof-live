@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **Head of the Journal (`public/journal.js`, `public/journal.css`):** six cells replace the lines of 23 figures. Axioms, `E3` and `WASM` have their course since 5 December, the headlines and the pure modules a bar of their parts, and the four counts that have to be 0 a cell of their own. The changes are those of the last 24 hours, the last 7 days or since the start; a click on a course opens its chart.
+
+### Fixed
+- **Journal on Wide Screens (`public/journal.css`):** from 2,160 px on, each part of the journal filled only half of the page.
+
 
 ## [0.19.144] - 2026-12-30
 ### Added
