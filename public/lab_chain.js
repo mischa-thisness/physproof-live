@@ -399,7 +399,7 @@ export async function mountLabPanel(container, { data = null, onOpenSource = nul
     strip.append(svg('text', { x: pad + drop, y: height - (small ? 24 : 12), class: 'ch-road' }, 'ROAD OF CAUSAL ORDER'));
     if (small) strip.append(svg('text', { x: end, y: 74, 'text-anchor': 'middle', class: 'ch-name is-end' }, 'EINSTEIN'));
     // What is put in by hand.
-    for (const [id, label] of [['L07', 'SPACETIME PUT IN'], ['L10', 'G PUT IN'], ['L19', '∇T = 0 PUT IN']]) {
+    for (const [id, label] of [['L07', 'SPACETIME PUT IN'], ['L10', 'S ∝ A PUT IN']]) {
       const i = main.indexOf(id);
       const x = (mainAt(i)[0] + mainAt(i + 1)[0]) / 2;
       strip.append(svg('path', { d: `M${x} ${y - 25}v-7m-3 3l3 4l3 -4`, class: 'ch-input' }));

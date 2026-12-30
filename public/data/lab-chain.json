@@ -621,9 +621,9 @@
    "assumes": [
     "Clausius relation at every point and in every null direction, with area as entropy: the demand Jacobson makes, stated here as ClausiusOnLocalHorizons",
     "A temperature ħκ/2π for every tiny horizon of a curved spacetime; the theorem behind L09 covers flat spacetime only",
-    "bekensteinHawkingEntropy and ryuTakayanagiEntropy are definitions: area divided by 4 (or 4G)"
+    "A horizon’s entropy goes with its area at a positive rate that is smooth from place to place. The definitions bekensteinHawkingEntropy and ryuTakayanagiEntropy write area divided by 4 (or 4G) directly; they don’t derive it"
    ],
-   "gap": "Still assumed, all three: that a horizon’s entropy is this entropy, that every tiny horizon has a temperature with heat = T dS, and the number 1/4G. No theorem derives area/4 from an entropy of states. For one special black hole in five dimensions it is proved that a count of states and area/4G₅ agree in a limit, with both formulas taken from string theory. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all places and directions are alike, and shared information fades with distance. The rate is above zero exactly if some body made of boxes has entropy above zero, and it is the same for turned blocks and slanted prisms if turning a body and sets of volume zero don’t change its entropy. Its size stays open, and horizons are not covered. This is not S = A/4G.",
+   "gap": "Still assumed: that a horizon’s entropy goes with its area, at some positive and smooth rate, and that every tiny horizon has a temperature with heat = T dS. The number is not a third assumption: with that rule, conserved energy and dust as the only matter, the entropy per area is 1/(4Għ) everywhere, with G measured by weighing dust at two densities. If instead G is defined by Newton’s force and Einstein’s equation holds, it is a quarter only in three space dimensions. No theorem derives area/4 from an entropy of states. For one special black hole in five dimensions it is proved that a count of states and area/4G₅ agree in a limit, with both formulas taken from string theory. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all places and directions are alike, and shared information fades with distance. The rate is above zero exactly if some body made of boxes has entropy above zero, and it is the same for turned blocks and slanted prisms if turning a body and sets of volume zero don’t change its entropy. A rule without a length can’t fix a positive size, and that horizons follow the same rate is assumed. This is not S = A/4G.",
    "near": [
     {
      "name": "bekensteinHawkingEntropy",
@@ -648,6 +648,22 @@
      "where": "main",
      "says": "conditions, among them that all places and directions are alike, under which the entropy of large boxes in flat space, divided by their surface, tends to one number",
      "mainLine": 316
+    },
+    {
+     "name": "density_everywhere_from_weighing",
+     "file": "PhysProof/Physics/Gravity/OneNumberOnCurvedHorizons.lean",
+     "line": 42,
+     "where": "main",
+     "says": "if heat = T dS holds on every tiny horizon, energy is conserved and dust is the only matter, entropy per area is 1/(4Għ) everywhere, with G from weighing dust",
+     "mainLine": 42
+    },
+    {
+     "name": "rule_without_length_allows_every_size",
+     "file": "PhysProof/Physics/Gravity/SurfaceFactorSize.lean",
+     "line": 205,
+     "where": "main",
+     "says": "a rule that contains no length leaves every positive size of the common rate open",
+     "mainLine": 205
     },
     {
      "name": "factor_positive_iff_some_entropy",
@@ -728,7 +744,7 @@
     "hawarea"
    ],
    "tested": [],
-   "plain": "The step where gravity gets in. The entropy of a horizon is its area divided by four, in natural units, and heat through any tiny horizon must equal temperature times entropy. There are strong reasons to believe it. It is still an assumption, here and in every derivation we found."
+   "plain": "The step where gravity gets in. The entropy of a horizon is its area divided by four, in natural units, and heat through any tiny horizon must equal temperature times entropy. There are strong reasons to believe it. That is still an assumption, here and in every derivation we found. Only the number four needs none of its own: if the heat rule holds, energy is conserved and dust is the only matter, weighing dust gives it."
   },
   {
    "id": "L11",
@@ -1073,22 +1089,24 @@
    "a": "Tensor equation",
    "b": "Conserved energy",
    "claim": "∇ᵈTᵈₑ = 0",
-   "status": "assumed",
-   "scope": "",
-   "theorems": [],
-   "assumes": [
-    "Energy and momentum are conserved locally, at every point of the curved spacetime"
-   ],
-   "gap": "An input on this road. Einstein’s equation holds exactly when the heat rule (L10) and this both hold, so it cannot be dropped. It is proved here for classical matter whose action does not depend on coordinates, for example scalar fields and light, on one patch. For a free quantum field it is proved on flat spacetime, for sums of coherent states. No theorem derives it from a quantum field on a curved spacetime, and the heat of the road is the heat of quantum fields. Jacobson assumes it too.",
-   "near": [
+   "status": "special",
+   "scope": "classical matter whose action does not depend on coordinates, on one patch of a curved spacetime",
+   "theorems": [
     {
      "name": "diffeo_invariant_matter_conservation",
      "file": "PhysProof/Physics/Gravity/DiffeoInvariantMatterConservation.lean",
      "line": 955,
      "where": "main",
-     "says": "classical matter whose action does not depend on coordinates: if its field equations hold, ∇ᵈTᵈₑ = 0; checked for scalar fields and light",
+     "says": "if the field equations of the matter hold, ∇ᵈTᵈₑ = 0; checked for scalar fields and for light",
      "mainLine": 955
-    },
+    }
+   ],
+   "assumes": [
+    "The matter is classical, and its action does not depend on coordinates",
+    "Its field equations hold, and T is the energy tensor that this action gives"
+   ],
+   "gap": "Not proved for quantum fields on a curved spacetime. There it is still an input, as in Jacobson’s paper, and the heat of this road is the heat of quantum fields. For a free quantum field it is proved on flat spacetime only, for sums of coherent states. The step cannot be dropped: Einstein’s equation holds exactly when the heat rule (L10) and this both hold.",
+   "near": [
     {
      "name": "clausius_iff_traceFree_einstein",
      "file": "PhysProof/Physics/Gravity/ClausiusTraceFreeEquivalence.lean",
@@ -1123,7 +1141,7 @@
     "jac95"
    ],
    "tested": [],
-   "plain": "Energy may move, but it may not appear or vanish at any point. The derivation needs this as an input. For classical matter, such as light, the computer has checked why it holds: the laws do not depend on how one draws coordinates. For quantum matter in curved spacetime nothing on the road delivers it."
+   "plain": "Energy may move, but it may not appear or vanish at any point. For classical matter, such as light, the computer has checked why: the laws do not depend on how one draws coordinates. For quantum matter in curved spacetime this is still an input."
   },
   {
    "id": "L16",
@@ -2284,9 +2302,9 @@
  ],
  "plain": [
   "Can gravity be derived from information? The page draws the two known roads and marks every step for what it is. Press SEND SIGNAL: the light runs as far as the steps you accept will carry it.",
-  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Five more are proved for a special case only: the start from rules about information, for the smallest system and for two of them (L01), the rule for chances (L02), the comparison of simple states of one field on half of flat space (L08), the warmth of that field (L09), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the ten.",
+  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Six more are proved for a special case only: the start from rules about information, for the smallest system and for two of them (L01), the rule for chances (L02), the comparison of simple states of one field on half of flat space (L08), the warmth of that field (L09), conserved energy for classical matter (L19), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the eleven.",
   "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, is proved here for the smallest system and for two of them together, if their states form a ball. For everything larger it was done by others on paper and is not in this library.",
-  "Accept the special cases and three assumptions as well, and the upper road does reach Einstein’s equation. The three assumptions are the price: a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example that the papers are right about larger systems, and that the rule for chances also holds for fields. And that chances add up and depend only on the outcome is assumed, not explained.",
+  "Accept the special cases and two assumptions as well, and the upper road does reach Einstein’s equation. The two assumptions are the price: a spacetime that is already there, and a temperature for every tiny horizon in it, with heat equal to temperature times the change of entropy, and entropy that goes with area. The number in it, a quarter, is not a third one: given that rule, conserved energy and dust as the only matter, weighing dust gives it. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example that the papers are right about larger systems, that the rule for chances also holds for fields, and that quantum matter in curved spacetime conserves energy too, which is proved for classical matter only. And that chances add up and depend only on the outcome is assumed, not explained.",
   "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture. Its first step is proved only under a strong extra condition.",
   "Neither road yet gives a confirmed number that differs from the physics we already have."
  ],
