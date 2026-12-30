@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Gravity.PlateEntropyExample",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Counting how often a line across a stack of plates crosses a wall meets every rule for exact entropy and gives two per area for one plate.",
+    "formal_envelope": "The count is added up over all lines across the plates. The rules are those for stacks of plates in flat spacetime.",
+    "proof_engine": "An integral over lines carries each rule from the line to the plates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2004",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2004",
+        "ref": "Geometric entropy, area and strong subadditivity (2004)",
+        "role": "Entropy rules on slices of flat spacetime"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PlateEntropyExample",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The example is ours. It shows that the rules for plates are free of contradiction.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime without gravity.",
+      "where_idealization_breaks": [
+        "The example isn't the entropy of a quantum state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "Two per area is a count of walls, not a physical number. Each multiple of `wallsCrossed` passes the same rules.",
+    "key_equation_ascii": "walls crossed per line = number of edges of the stack",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Plate with positive thickness",
+      "formal_binder": "(hab : a < b)",
+      "what_breaks_if_dropped": "An empty plate has no walls, and the count is zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.PlateEntropyExample.isAreaDensity_wallsCrossed_Ioo",
+    "informal_claim": "The count of crossed walls obeys the exact rules for stacks of plates and has density 2 per area for each plate.",
+    "key_tactic_idioms": [
+      "MeasureTheory.integral",
+      "Set.ncard"
+    ],
+    "anti_goodhart_lesson": "An example that meets all assumptions protects a theorem from being about nothing.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find an example that comes from a quantum state."
+}

@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Gravity.PlanesToLinearizedEinstein",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In weak gravity, one balance on each flat wedge edge, curvature sum equals matter sum along light rays, is the same as Einstein’s equation at each point.",
+    "formal_envelope": "Small changes of flat 4D spacetime and a conserved energy tensor, both smooth and falling off. For every moved or turned wedge, the sums of Ric(k,k) and of c·T(k,k) over the edge are compared.",
+    "proof_engine": "The planes in one sheet of light rays determine the function on the sheet, as in a scanner. All light rays then fix the tensor up to a multiple of the metric. Conserved energy and decay fix this multiple to be zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PlanesToLinearizedEinstein.gaussConformal_nonvacuum_witness",
+      "PhysProof.PlanesToLinearizedEinstein.tilted_spacelike_plane_and_rotated_null_witness"
+    ],
+    "audit_notes": "Standard axioms only. That both sums agree is the condition of the theorem. No file here derives it from information."
+  },
+  "literature": {
+    "bib_keys": [
+      "FaulknerGuicaHartmanMyersVanRaamsdonk2014",
+      "DorauMuch2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "FaulknerGuicaHartmanMyersVanRaamsdonk2014",
+        "ref": "JHEP 03 (2014) 051",
+        "role": "Linear gravity from entanglement in holography"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DorauMuch2026",
+        "ref": "Phys. Rev. Lett. 136, 091602 (2026)",
+        "role": "Relative entropy and Einstein’s equation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers use other regions or approximations. The route over all flat edges in empty flat space is ours.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integrals, no Einstein equation.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak gravity on flat spacetime, first order.",
+      "where_idealization_breaks": [
+        "Strong gravity is left out.",
+        "The balance of the two sums is assumed, not explained."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Suppose an accountant can check only totals: for each flat sheet, the bending of light must equal the matter it meets. There are so many sheets that the totals leave no room to cheat. If all of them balance, the books balance at every point.",
+    "paper_vs_kernel_trap": "`linearized_einstein_iff_poincare_edge_integral_eq` doesn’t derive gravity from information. It says that a balance on all edges is equivalent to the linear Einstein equation.",
+    "key_equation_ascii": "integral Ric(k,k) = c integral T(k,k) for all edges  <=>  G = c T",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Add a multiple of the metric to T. For a light ray g(k,k) = 0, so none of the sums changes. Only decay rules this change out."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Both sides fall off along some sequence of points",
+      "formal_binder": "Tendsto (fun n => T (seq n) 0 0) atTop (𝓝 0)",
+      "what_breaks_if_dropped": "Without decay a term like a cosmological constant slips through, because light rays don’t notice it.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PlanesToLinearizedEinstein.cosmological_constant_requires_decay_control",
+      "witness_module": "PhysProof.Physics.Gravity.PlanesToLinearizedEinstein"
+    },
+    {
+      "hypothesis_label": "Energy is conserved",
+      "formal_binder": "(hcons : ∀ x, ∀ ν : Fin 4, flatDiv T ν x = 0)",
+      "what_breaks_if_dropped": "For matter that isn’t conserved the balance on light rays doesn’t give Einstein’s equation.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PlanesToLinearizedEinstein.nonconserved_gaussian_stress_control",
+      "witness_module": "PhysProof.Physics.Gravity.PlanesToLinearizedEinstein"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PlanesToLinearizedEinstein.linearized_einstein_iff_poincare_edge_integral_eq",
+    "informal_claim": "For smooth, symmetric, decaying first-order changes of flat 4D spacetime and a conserved decaying T, equality of the edge integrals of Ric(k,k) and c·T(k,k) on all wedges is equivalent to G = c·T.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Ask what a test on light rays can’t see. Here it is a multiple of the metric.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Supply the balance from entropy and area."
+}

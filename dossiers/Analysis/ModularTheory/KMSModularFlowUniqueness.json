@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "At a given temperature, only one flow of time makes a quantum state look thermal. For half of empty flat space it is steady acceleration.",
+    "formal_envelope": "An algebra of observables with a state vector that is cyclic and separating. The flows are unitary groups that keep the vector and the algebra. The example is the free field with mass on a wedge of flat 4D spacetime.",
+    "proof_engine": "The condition for thermal equilibrium, named after Kubo, Martin and Schwinger, ties the flow to the modular operator of the state. Two flows with this property agree on a dense set of vectors, so they agree everywhere."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness.wedge_boost_positive_witness",
+      "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness.twoLevel_modular_flow_positive_witness"
+    ],
+    "audit_notes": "Standard axioms only. For each condition the file has an example that fails without it."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Lect. Notes Math. 128 (1970)",
+        "role": "The modular flow is the only thermal one"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "J. Math. Phys. 16, 985 (1975)",
+        "role": "The flow of a wedge is a boost"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Takesaki treats weights and more general flows. Here the flow comes from unitaries that keep the vector.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has unitary groups, no thermal condition.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flows by unitaries that keep the state and the algebra.",
+      "where_idealization_breaks": [
+        "Interacting fields and curved spacetime are left out.",
+        "Flows that move the state are left out: there uniqueness fails."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A state of a quantum system can define its own clock: the flow for which it looks like thermal equilibrium. Can it have two such clocks? No, if the temperature is fixed. For empty space, seen by somebody who knows only half of it, the clock is the one of a steadily accelerating traveller.",
+    "paper_vs_kernel_trap": "`wedge_kms_2pi_flow_iff_boost` is about one free field. It doesn’t say that every horizon is thermal.",
+    "key_equation_ascii": "U_t is thermal at 2 pi  <=>  U_t = boost(t)",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "aqft-wightman"
+    ],
+    "try_it": "For two energy levels with gap E at temperature T, the state gives the upper level the weight e^(−E/T). The gap in units of T fixes how fast the flow turns the phase, so the flow is fixed by the state."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The flow keeps the state",
+      "formal_binder": "(hfix : ∀ s : ℝ, (G.U s).toClm (vacuum (OneParticleSpace m hm)) = vacuum (OneParticleSpace m hm))",
+      "what_breaks_if_dropped": "Without it, a second flow also meets the other conditions, even on the wedge.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness.wedge_drop_vector_invariance_counterexample",
+      "witness_module": "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness"
+    },
+    {
+      "hypothesis_label": "The flow is thermal",
+      "formal_binder": "SatisfiesBoundedKMSStrip",
+      "what_breaks_if_dropped": "The flow that does nothing keeps the state and the algebra, and it is not the boost.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness.wedge_drop_kms_trivial_flow_counterexample",
+      "witness_module": "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.ModularTheory.KMSModularFlowUniqueness.wedge_kms_2pi_flow_iff_boost",
+    "informal_claim": "For the free scalar field with m > 0, a unitary group that keeps the vacuum and the algebra of the right wedge satisfies the KMS condition at 2π exactly if it is the group of boosts.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A theorem about uniqueness should come with an example for each condition it needs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for interacting fields or for a curved horizon."
+}

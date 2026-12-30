@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Gravity.CellEntropyExamples",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "An entropy that counts cells meets every assumption of the wall limit and grows with the walls. Volume meets all but one and grows with the volume.",
+    "formal_envelope": "The counting example is the least number of moved cells that cover a stand-in for the region: a set that the same slower-than-light observers cross. For the volume, boosted copies differ.",
+    "proof_engine": "Paths through a grid of points on a wall need separate cells, which gives a lower limit for the count."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Gravity.CellEntropyExamples.not_boostInvariant_cellVolume"
+    ],
+    "audit_notes": "It rests on standard axioms alone."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CellEntropyExamples",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The examples are ours. They test the assumptions, not nature.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime without gravity.",
+      "where_idealization_breaks": [
+        "Neither example is the entropy of a quantum state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The lower limit for the count is a grid with twice the cell size on one wall, so for large cubes `wall_grid_le_cellNumber` and the upper limit differ by a constant factor.",
+    "key_equation_ascii": "floor(L1 / 2 eps) * floor(L2 / 2 eps) <= N(room) <= wall squares",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cells of positive size",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "Cells of size zero catch no observers, and the count is no longer a finite number.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.CellEntropyExamples.wall_grid_le_cellNumber",
+    "informal_claim": "The number of cells that catch the same observers as a box is at least the number of whole squares of side 2ε on one of its walls.",
+    "key_tactic_idioms": [
+      "ENNReal",
+      "Finset.card_le_card"
+    ],
+    "anti_goodhart_lesson": "Show for a set of assumptions that something meets them all, and that something else fails when one is dropped.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find the exact number of cells for a cube."
+}

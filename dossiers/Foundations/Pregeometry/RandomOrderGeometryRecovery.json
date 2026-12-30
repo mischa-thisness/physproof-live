@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.RandomOrderGeometryRecovery",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The chances of all patterns of cause and effect among random points of flat 4D spacetime fix the law of the points up to scale, shift and Lorentz map.",
+    "formal_envelope": "Chance laws for points in flat 4D spacetime that reach every open region. For each k, k points are drawn independently, and one records which can influence which. A second part treats metrics Ω times the flat one with finite volume.",
+    "proof_engine": "The tables for all k determine the law of an infinite random order. Two sequences with the same order give a map between the spacetimes that keeps cause and effect. By the theorem of Alexandrov and Zeeman it is a Lorentz map with a scale and a shift."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.RandomOrderGeometryRecovery.flat_4d_random_order_recovery_witness",
+      "PhysProof.Pregeometry.RandomOrderGeometryRecovery.conformallyFlat_4d_homothety_not_isometry_control"
+    ],
+    "audit_notes": "Standard axioms only. The law of all tables is given, that is more than a single causal set tells."
+  },
+  "literature": {
+    "bib_keys": [
+      "Braun2026Reconstruction",
+      "Zeeman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Braun2026Reconstruction",
+        "ref": "Class. Quantum Grav. 43, 045015 (2026)",
+        "role": "Spacetime from order and number"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zeeman1964",
+        "ref": "J. Math. Phys. 5, 490 (1964)",
+        "role": "Order fixes Lorentz maps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Braun treats general spacetimes. Here they are flat, or flat times a factor.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has product measures, no causal order.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat 4D spacetime, or a factor Ω times it.",
+      "where_idealization_breaks": [
+        "A single causal set is not enough: the Hauptvermutung stays open.",
+        "Spacetimes that are not a factor times flat ones are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Drop points at random into spacetime and forget where they fell. Keep only a list: this one could influence that one. Do it again and again and count how often each list appears. The file shows that these counts fix the geometry in four dimensions, apart from its size.",
+    "paper_vs_kernel_trap": "`random_order_table_law_eq_iff_lorentz_dilation_minkowski` needs the chances of all lists, for every number of points. It doesn’t say that one large list is enough.",
+    "key_equation_ascii": "P_mu(tables) = P_nu(tables) for all k  <=>  nu = (c L + a)_* mu",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "With one space direction use light coordinates u and v, and replace u by u³. Who can influence whom stays the same, but lengths change. In four dimensions no such trick exists."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The law reaches every region",
+      "formal_binder": "[Measure.IsOpenPosMeasure μ]",
+      "what_breaks_if_dropped": "Where no point ever falls, nothing can be learned, and the statement fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.RandomOrderGeometryRecovery.full_support_necessary_for_random_order_recovery",
+      "witness_module": "PhysProof.Foundations.Pregeometry.RandomOrderGeometryRecovery"
+    },
+    {
+      "hypothesis_label": "Spacetime has four dimensions",
+      "formal_binder": "MinkowskiSpace",
+      "what_breaks_if_dropped": "With one space direction, stretching the two light directions separately keeps the order and changes the geometry.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.RandomOrderGeometryRecovery.plane_random_order_not_affine_absolutely_continuous",
+      "witness_module": "PhysProof.Foundations.Pregeometry.RandomOrderGeometryRecovery"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.RandomOrderGeometryRecovery.random_order_table_law_eq_iff_lorentz_dilation_minkowski",
+    "informal_claim": "Two probability laws with full support on flat 4D spacetime give the same chances to all finite order tables exactly if one is the image of the other under a time-directed Lorentz map with a positive scale and a shift.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Say whether a statement needs all chances or a single sample. The gap between them can be a famous open problem.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Let the spacetime be curved without a common factor."
+}

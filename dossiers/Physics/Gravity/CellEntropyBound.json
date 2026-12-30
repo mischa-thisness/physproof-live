@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.Gravity.CellEntropyBound",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a small cell holds only limited entropy for every moving observer, a room holds at most a fixed amount for each small square of its walls.",
+    "formal_envelope": "Flat 4D spacetime. Entropy is a number from 0 to infinity for each region. Assumed: separate parts add up to at most the sum, bending with a fixed edge changes nothing, shifted and boosted copies hold the same, and any part of a cell with side ε holds at most S₀.",
+    "proof_engine": "The room is bent into a tent. Each strip of the tent, seen by a fast enough observer, is short and fits into one cell. Counting strips counts squares on the walls."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. The argument is Casini's. Entropy need not be positive, finite or quantum here."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Casini treats general regions and light sheets. Here the region is a box, the constants are explicit, and the limit holds for each part of a cell.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime without gravity.",
+      "where_idealization_breaks": [
+        "If the limit per cell fails for very fast observers, entropy can grow with volume: see CellEntropyLimitedFrames.",
+        "Curved spacetime and black holes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Take a room and let each point of it wait a bit, longest in the middle, so that the room becomes a steep tent in spacetime. An observer who races along the slope sees each strip of the tent shortened to less than one cell. So one strip holds no more than one cell. The number of strips is the number of small squares on the walls.",
+    "paper_vs_kernel_trap": "`entropy_room_le` is an upper limit, not a law of growth: entropy zero obeys it too. And the limit for a cell must hold for every speed below light, which no experiment can check for all speeds.",
+    "key_equation_ascii": "S(room) <= S0 * 2 (n1 n2 + n0 n2 + n0 n1), n_j = ceil(L_j / eps)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ],
+    "try_it": "For a room of 3 by 4 by 5 metres and cells of one metre the limit is 2·(12 + 15 + 20) = 94 times S₀, while the room has 60 cells. For small rooms counting cells is better. The walls win once the sides are longer than about six cells."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Same entropy for moving observers",
+      "formal_binder": "(hB : BoostInvariant S)",
+      "what_breaks_if_dropped": "Volume divided by the size of a cell keeps every other rule and grows with the volume.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.CellEntropyExamples.not_boostInvariant_cellVolume",
+      "witness_module": "PhysProof.Physics.Gravity.CellEntropyExamples"
+    },
+    {
+      "hypothesis_label": "Limited entropy in a cell",
+      "formal_binder": "(hS : IsCellEntropy S ε S₀)",
+      "what_breaks_if_dropped": "Without a limit for a cell nothing limits the room.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.CellEntropyBound.entropy_room_le",
+    "informal_claim": "Under the four rules of a cell entropy and invariance under boosts, a box of sides L holds at most S₀ for each started ε-square of its six walls.",
+    "key_tactic_idioms": [
+      "Finset.sum_le_sum",
+      "exists_boost"
+    ],
+    "anti_goodhart_lesson": "Name the frames for which a limit is assumed: the whole result hangs on them.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the same limit for regions with curved boundaries."
+}

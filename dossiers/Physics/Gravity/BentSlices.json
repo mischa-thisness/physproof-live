@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.Gravity.BentSlices",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a region is bent in time, slower than light and with its edge held fixed, the same slower-than-light paths cross it, and the same events can't be reached from it by light or anything slower.",
+    "formal_envelope": "Flat spacetime with any normed space as space. Paths are straight.",
+    "proof_engine": "A bent slice changes its time by less than light would need for the distance, so each path meets it at a crossing time that exists by continuity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. The edge is the topological boundary of the region."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BentSlices",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Casini works with causal domains in flat spacetime. Here only the two facts about bent slices are written out.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime without gravity.",
+      "where_idealization_breaks": [
+        "Curved spacetime.",
+        "Slices that bend as fast as light."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "This file has no entropy in it. That entropy doesn't change when a region is bent is an assumption of the files that use this one.",
+    "key_equation_ascii": "tau = 0 on the edge and |tau(x) - tau(y)| <= v |x - y| with v < 1",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bending slower than light",
+      "formal_binder": "(hv : v < 1)",
+      "what_breaks_if_dropped": "A slice that bends faster than light can have points that signals connect, so it is no moment for any observer.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Edge held fixed",
+      "formal_binder": "(hedge : ∀ z ∈ frontier X, τ z = 0)",
+      "what_breaks_if_dropped": "A slice whose edge moves in time is crossed by other paths near the edge.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.BentSlices.crosses_bent_of_crosses_flat",
+    "informal_claim": "Each straight path slower than light that crosses the flat region also crosses the bent one, if the edge stays fixed and the bend is slower than light.",
+    "key_tactic_idioms": [
+      "IsPreconnected",
+      "frontier"
+    ],
+    "anti_goodhart_lesson": "Keep geometry apart from the assumption about entropy that it motivates.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the same for curved slices in a globally hyperbolic spacetime."
+}

@@ -23,7 +23,7 @@ const attr = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').r
 
 /** The technical line of each link after its claim, written for this status. A link that changes its status needs a new one. */
 const NOTES = {
-  L01: ['literature', 'Derived on paper by Hardy 2001, Chiribella, D’Ariano and Perinotti 2011, and Masanes and Müller 2011. No Lean proof: a state enters as the definition `MState d`, a d×d density matrix.'],
+  L01: ['special', '`levelTheory_ball_isomorphic_to_qubit_mState`, `closure_table_eq_twoQubit_or_partialTranspose`: one yes-or-no system, and pairs up to a mirror image, if their states form a ball. Larger systems: papers by Hardy 2001, Chiribella, D’Ariano and Perinotti 2011, Masanes and Müller 2011.'],
   L02: ['special', '`busch_born_rule`, `gleason_born_rule`, `busch_sigma_additive_iff_traceClass_density`: finite or separable systems. Assumed: chances add up and depend on the outcome alone. With two levels Gleason’s version is false. Tested by three-path interference.'],
   L03: ['proved', '`Sᵥₙ_strong_subadditivity`, `qRelativeEnt_DPI`, `qRelativeEnt_joint_convexity`. Finite dimension only.'],
   L06: ['proved', '`first_law_of_entanglement`: a curve of matrices through the Gibbs state, S and ⟨H⟩ differentiable there. Not yet for a region of a field (L08).'],
@@ -33,7 +33,7 @@ const NOTES = {
   L10: ['assumed', 'Demanded at every point and in every null direction. Newton’s constant enters the chain here and nowhere else. No theorem ties A/4 to an entropy of states.'],
   L14: ['proved', '`clausius_iff`, with focusing from the metric (`raychaudhuri_equation`). Smooth 4D metric, one coordinate patch. The physics sits in L09 and L10.'],
   L15: ['proved', '`null_determines_tensor`, `null_quadratic_form_proportional`: linear algebra at one point, 4D, signature (−,+,+,+).'],
-  L19: ['assumed', 'Einstein’s equation holds exactly when this and the heat rule (L10) both hold, so it can’t be dropped. Jacobson assumes it too.'],
+  L19: ['assumed', 'Einstein’s equation holds exactly when this and the heat rule (L10) both hold, so it can’t be dropped. Proved for classical matter whose action does not depend on coordinates, not for quantum fields. Jacobson assumes it too.'],
   L16: ['proved', '`contracted_bianchi`, `einstein_equation_newton_constant`. Connected coordinate patch, 4D. Λ stays a free constant.'],
   L17: ['special', '`schwarzschild_solves_vacuum_einstein`, `birkhoff_theorem_of_einstein_vacuum`: empty space outside a round mass, Λ = 0. β = γ = 1 from light and orbits, weak waves at c. Not covered: sources, mergers. Measured: γ = 1 + (2.1 ± 2.3)·10⁻⁵ (Cassini).'],
   L18: ['missing', 'No candidate on this road. Without such a number no experiment can favour it over general relativity.'],

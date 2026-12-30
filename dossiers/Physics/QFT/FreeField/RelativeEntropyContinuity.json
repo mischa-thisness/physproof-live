@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.RelativeEntropyContinuity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If quantum states converge, the relative entropy of the limit is never larger than what the relative entropies approach.",
+    "formal_envelope": "One algebra of observables and pairs of state vectors that are cyclic and separating for it, which means that no part of the system is empty or invisible. The vectors converge in length and direction.",
+    "proof_engine": "Relative entropy is written as a limit of better and better cut-off versions. Each version is continuous, because the operator behind it converges in a suitable sense. A growing limit of continuous functions can only jump upwards away from the limit point."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.RelativeEntropyContinuity.noncommuting_qubit_psi_seq_witness",
+      "PhysProof.Physics.QFT.FreeField.RelativeEntropyContinuity.noncommuting_qubit_joint_seq_witness"
+    ],
+    "audit_notes": "Standard axioms only. Two examples with qubit states that don’t commute show that the conditions can be met."
+  },
+  "literature": {
+    "bib_keys": [
+      "Araki1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Araki1975",
+        "ref": "Publ. RIMS 11, 809 (1975)",
+        "role": "Lower semicontinuity of relative entropy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Araki1975",
+        "ref": "Publ. RIMS 11, 809 (1975)",
+        "role": "Lower semicontinuity of relative entropy"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Araki treats all normal states. Here they have to come from cyclic and separating vectors.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has operators on Hilbert spaces, not relative entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One algebra and vectors that are cyclic and separating for it.",
+      "where_idealization_breaks": [
+        "Relative entropy itself can fail to converge.",
+        "States without such a vector are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Relative entropy says how well two states can be told apart. Suppose both states slowly settle down. Then in the end they may be easier to confuse than on the way, but never easier to tell apart. An upward jump at the end is impossible.",
+    "paper_vs_kernel_trap": "`arakiRelativeEntropy_le_liminf` is an inequality, not convergence: the limit can lie far below the values on the way.",
+    "key_equation_ascii": "S(phi | psi) <= liminf S(phi_i | psi_i)",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "mathlib4"
+    ],
+    "try_it": "Two lists of chances: one gives an outcome the chance 1/n, the other e^(−n²). This outcome alone adds about n to the relative entropy, though both chances go to 0. Values on the way can explode while the limit stays small."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The algebra stays the same",
+      "formal_binder": "(hM : ∀ i, (S i).M = S₀.M)",
+      "what_breaks_if_dropped": "If the algebra may shrink on the way, less can be seen there than in the limit, and the inequality can fail.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Both vectors converge",
+      "formal_binder": "(hpsi : Tendsto (fun i => (S i).psi) l (𝓝 S₀.psi))",
+      "what_breaks_if_dropped": "Without convergence of the second state the limit pair has nothing to do with the sequence.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.RelativeEntropyContinuity.arakiRelativeEntropy_le_liminf",
+    "informal_claim": "For cyclic and separating unit vectors on one von Neumann algebra that converge in norm, Araki’s relative entropy of the limit is at most the lower limit of the relative entropies.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Lower semicontinuity is weaker than continuity. Say which one is proved.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use it to pass from waves inside a wedge to waves that cross its edge."
+}

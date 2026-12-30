@@ -38,9 +38,9 @@ test('#lab/chain: each road is one line, and what is put in by hand stays marked
   const { main, causal } = map.road;
   for (let i = 1; i < main.length; i++) assert.equal(link.get(main[i]).a, link.get(main[i - 1]).b, `${main[i - 1]} to ${main[i]}`);
   for (let i = 1; i < causal.length; i++) assert.equal(link.get(causal[i]).a, link.get(causal[i - 1]).b, `${causal[i - 1]} to ${causal[i]}`);
-  // Spacetime, the Clausius relation with S = A/4G, and conservation of energy. The Born rule, the warm vacuum and measured gravity are special cases.
+  // Spacetime, the Clausius relation with S = A/4G, and conservation of energy. The first step, the Born rule, the warm vacuum and measured gravity are special cases.
   assert.deepEqual(main.filter((id) => link.get(id).status === 'assumed'), ['L07', 'L10', 'L19']);
-  assert.deepEqual(main.filter((id) => link.get(id).status === 'special'), ['L02', 'L08', 'L09', 'L17']);
+  assert.deepEqual(main.filter((id) => link.get(id).status === 'special'), ['L01', 'L02', 'L08', 'L09', 'L17']);
   assert.equal(main.filter((id) => link.get(id).status === 'proved').length, 5);
   assert.equal(link.get('L18').status, 'missing');
   const plain = map.plain.join(' ');
@@ -116,7 +116,7 @@ for (const [name, width, height, mobile] of [['desktop', 1280, 800, false], ['ph
     const reach = (accepted) => { const i = map.road.main.findIndex((id) => !accepted.includes(link.get(id).status)); return map.road.main[i]; };
     assert.match(await cdp.evalJs('verdict()'), new RegExp(`stops at ${reach(['proved'])},`));
     // The compiled proofs have a mark of their own: with everything else accepted the signal stops at the first of them.
-    for (const kind of ['literature', 'assumed', 'special', 'conjecture']) await cdp.evalJs(`chip('${kind}').click()`);
+    for (const kind of ['literature', 'assumed', 'special', 'conjecture'].filter((k) => [...map.road.main, ...map.road.causal].some((id) => link.get(id).status === k))) await cdp.evalJs(`chip('${kind}').click()`);
     const waiting = map.links.some((l) => l.status === 'compiled');
     if (waiting) {
       assert.match(await cdp.evalJs('verdict()'), /stops at L06, Entropy ⟹ Heat \(compiled, not in library yet\)/);

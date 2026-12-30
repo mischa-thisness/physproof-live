@@ -1,0 +1,143 @@
+{
+  "module": "PhysProof.Physics.Gravity.OneSurfaceFactor",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If small cells hold limited entropy for every observer, the quantum rules hold, directions are alike and shared information fades with distance, the entropy of large boxes tends to one number per wall area, the same for each shape.",
+    "formal_envelope": "Flat 4D spacetime, boxes along the axes. What two facing boxes share is at most η(gap) times their facing area, and η tends to zero. The number lies between 0 and 8 S₀/ε².",
+    "proof_engine": "A large flat box contains a layer of small flat tiles with gaps. Fading makes the tiles nearly independent, so their entropies nearly add up. The factor at small sizes then limits the factor at larger ones from below, and a drift is excluded."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. The factor can be zero. `factor_unique`: there is only one. How fast the limit is reached may depend on the shape."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026",
+      "Casini2004"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "OneSurfaceFactor",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Casini2004",
+          "ref": "Geometric entropy, area and strong subadditivity (2004)",
+          "role": "Entropy rules on slices of flat spacetime"
+        }
+      ]
+    },
+    "hypothesis_delta": "Casini has the limit by the walls (2002) and an area law from exact rules (2004). Here fading replaces the exact rules, which leaves room for a smallest length.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Large boxes along the axes in flat spacetime.",
+      "where_idealization_breaks": [
+        "Horizons, their temperature and the number 1/4G are not covered.",
+        "Whether nature meets the assumptions is open. The limit for a cell is assumed for all speeds below light."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Stand two boxes face to face. They know something about each other, less the farther apart they are. If that fades, a layer of flat tiles holds almost the sum of what the tiles hold, and a flat tile is almost only surface. So small tiles and large plates need the same price per square, and that price then holds for all boxes.",
+    "paper_vs_kernel_trap": "This does not derive S = A/4G. `entropy_has_factor` gives a factor for boxes in flat space. It gives neither its value nor that it is above zero, and it says nothing about black holes.",
+    "key_equation_ascii": "s(box tL) = sigma * A(tL) + o(t^2), 0 <= sigma <= 8 S0 / eps^2",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ],
+    "try_it": "On a grid, the entropy of the simplest quantum field was computed for cubes, beams and slabs. All three tend to about 0.0243 nats per surface cell. That is a numerical check outside Lean, not a proof."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Shared information fades",
+      "formal_binder": "(hη : Tendsto η atTop (𝓝 0))",
+      "what_breaks_if_dropped": "The power 2/3 of the volume shares too much, and shapes no longer compare like surfaces.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.BoxEntropyExamples.volume_power_breaks_only_shared_information",
+      "witness_module": "PhysProof.Physics.Gravity.BoxEntropyExamples"
+    },
+    {
+      "hypothesis_label": "Limited cells for all observers",
+      "formal_binder": "(hcell : ∀ Γ, IsCellEntropyUpTo S ε S₀ Γ)",
+      "what_breaks_if_dropped": "With a highest stretch factor Γ, entropy can grow with the volume.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.CellEntropyLimitedFrames.cellVolume_room_eq",
+      "witness_module": "PhysProof.Physics.Gravity.CellEntropyLimitedFrames"
+    },
+    {
+      "hypothesis_label": "Equal directions",
+      "formal_binder": "(hturn : SameInAllDirections (atRest S))",
+      "what_breaks_if_dropped": "Pairs of neighbours along one axis count only two of the six walls.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.BoxEntropyExamples.one_direction_breaks_only_equal_directions",
+      "witness_module": "PhysProof.Physics.Gravity.BoxEntropyExamples"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.OneSurfaceFactor.entropy_has_factor",
+    "informal_claim": "Under these assumptions there is one σ with 0 ≤ σ ≤ 8 S₀/ε² such that the entropy of the box tL minus σ times its wall area is small against t², for each shape L.",
+    "key_tactic_idioms": [
+      "Ultrafilter",
+      "Asymptotics.IsLittleO",
+      "Nat.floor"
+    ],
+    "anti_goodhart_lesson": "Say of a limit that exists whether it can be zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a simple condition under which the factor is above zero."
+}

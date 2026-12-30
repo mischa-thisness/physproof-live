@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Physics.Gravity.PlaneRadonInjectivity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If a continuous function that falls off well enough adds up to zero on each plane that isn’t vertical, it is zero everywhere.",
+    "formal_envelope": "Continuous functions on flat space with any number of dimensions. Either the function is integrable, or its square is and an integrable bound holds across the planes.",
+    "proof_engine": "The integrals over parallel planes determine the Fourier transform of the function along one direction. All tilts together give almost every direction, so the transform is zero, and so is the function."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PlaneRadonInjectivity.invCube_nonL1_witness",
+      "PhysProof.PlaneRadonInjectivity.gaussian_planeRadon_witness"
+    ],
+    "audit_notes": "Standard axioms only. The second case covers functions that fall off like one over distance cubed, which are not integrable and are needed for gravity."
+  },
+  "literature": {
+    "bib_keys": [
+      "Radon1986Translation"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Radon1986Translation",
+        "ref": "IEEE Trans. Med. Imaging 5, 170 (1986), after Radon (1917)",
+        "role": "Functions from their integrals over planes"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Radon1986Translation",
+        "ref": "IEEE Trans. Med. Imaging 5, 170 (1986), after Radon (1917)",
+        "role": "Functions from their integrals over planes"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Radon also gives a formula to compute the function. Here it is only shown to be determined.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the Fourier transform, not this statement.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat space, continuous functions with decay.",
+      "where_idealization_breaks": [
+        "Functions with jumps are left out.",
+        "Curved spaces are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A scanner in a hospital sends rays through a body from many directions and adds up what each ray meets. From these sums a computer finds the picture inside. The mathematics behind it says that no two different bodies give the same sums. Here the rays are replaced by planes.",
+    "paper_vs_kernel_trap": "`plane_radon_injective_of_memLp_two` says that the sums determine the function, not how to compute it or how errors in the sums spread.",
+    "key_equation_ascii": "integral F(a + b.y, y) dy = 0 for all a, b  =>  F = 0",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "On a plane instead of space: a picture with one bright spot. Each line through the spot has a sum above zero, so the spot can’t hide."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The function is continuous",
+      "formal_binder": "(hcont : Continuous F)",
+      "what_breaks_if_dropped": "A function that differs from zero at a single point has all integrals zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PlaneRadonInjectivity.pointIndicator_planeRadon_zero_control",
+      "witness_module": "PhysProof.Physics.Gravity.PlaneRadonInjectivity"
+    },
+    {
+      "hypothesis_label": "All tilts are used",
+      "formal_binder": "(hzero : ∀ (a : ℝ) (b : Fin n → ℝ), planeRadon F a b = 0)",
+      "what_breaks_if_dropped": "With parallel planes alone, a function that is odd along the plane adds up to zero on each of them.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PlaneRadonInjectivity.transverseOddGaussian_planeRadon_zero_control",
+      "witness_module": "PhysProof.Physics.Gravity.PlaneRadonInjectivity"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.3,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PlaneRadonInjectivity.plane_radon_injective_of_memLp_two",
+    "informal_claim": "A continuous square-integrable function on ℝ × ℝⁿ with an integrable bound across the planes, whose integral over every non-vertical plane is zero, vanishes everywhere.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Integrals can’t see single points. A pointwise conclusion needs continuity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the formula that computes the function from its integrals."
+}

@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Gravity.SameFactorExamples",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In an expanding universe, two fluids that swap energy meet each assumption of the rule for one factor, and dust meets the heat rule with a rate that drifts.",
+    "formal_envelope": "The metric is flat space stretched by exp(2t). The first fluid is uneven dust. The second has negative pressure everywhere, and negative energy density in part of space.",
+    "proof_engine": "Curvature and divergences are computed from the formula of the metric."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. For x₁ < 1/2 the energy density of the second fluid is larger than the size of its pressure; this is part of the statement."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State (1995)",
+        "role": "The heat rule on local horizons"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SameFactorExamples",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The examples are ours.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One metric, given by a formula.",
+      "where_idealization_breaks": [
+        "The fluids are test cases, not known kinds of matter."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`two_fluids_swap_energy` shows that the assumptions fit together. It doesn't show that such fluids exist.",
+    "key_equation_ascii": "g = exp(2t) diag(-1, 1, 1, 1), rho1 ~ exp(-2t + x)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive factor",
+      "formal_binder": "(hη : 0 < η)",
+      "what_breaks_if_dropped": "With a factor of zero there would be no dust, and nothing to swap.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.SameFactorExamples.two_fluids_swap_energy",
+    "informal_claim": "Uneven dust and a second fluid with negative pressure obey the heat rule with one factor, conserve their total energy and swap energy in a way that is no gradient.",
+    "key_tactic_idioms": [
+      "Matrix.of",
+      "fin_cases"
+    ],
+    "anti_goodhart_lesson": "Name the odd properties of an example, such as negative pressure, next to its use.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace the second fluid by a known field, such as a scalar field."
+}

@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If particles hop on a lattice and an energy gap separates filled from empty levels, a measure of their correlations grows at most like the boundary of a region.",
+    "formal_envelope": "Particles without interaction on box lattices in any dimension. They hop over a limited range, with limited strength, and there is a gap at the filling level. The measure is the trace of a function h of the correlation matrix of the region.",
+    "proof_engine": "A gap makes correlations fall off exponentially, by an argument of Combes and Thomas. Only pairs near the boundary then contribute, and the trace is bounded by the sum over such pairs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw.staggeredGridHam_2x2_nontrivial_witness",
+      "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw.sshModel_two_one_nontrivial_witness"
+    ],
+    "audit_notes": "Standard axioms only. The constant is the same for all lattice sizes. The file avoids the word entropy, because the link to the state of many particles isn’t proved here."
+  },
+  "literature": {
+    "bib_keys": [
+      "PlenioEisertDreissigCramer2005",
+      "Wolf2006Fermions"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PlenioEisertDreissigCramer2005",
+        "ref": "Phys. Rev. Lett. 94, 060503 (2005)",
+        "role": "Area law for oscillators on a lattice"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wolf2006Fermions",
+        "ref": "Phys. Rev. Lett. 96, 010404 (2006)",
+        "role": "Without a gap the area law fails"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers speak of entropy of many particles. Here it is a trace for one-particle matrices.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and eigenvalues, no area law.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Particles without interaction, with a gap.",
+      "where_idealization_breaks": [
+        "That the trace is an entropy is not proved here.",
+        "Interacting particles are left out.",
+        "The constant depends on the model and has nothing to do with 1/4."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cut a crystal in two in your mind. Which electrons notice the cut? In an insulator each one is spread over a few atoms, so only those near the cut do. In a metal they are spread out everywhere. So in an insulator what the two parts share grows with the area of the cut.",
+    "paper_vs_kernel_trap": "`gapped_free_fermion_box_area_law_uniform` is an upper bound for a trace. It isn’t the entropy of a black hole, and it isn’t yet the entropy of electrons.",
+    "key_equation_ascii": "Tr h(P_A) <= C(d, range, hopping, gap) * |boundary of A|",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Two atoms of a chain hold one electron in common. A cut between them splits it evenly and gives h(1/2) = ln 2 on each side. A cut elsewhere gives nothing. The length of the chain doesn’t matter."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "There is a gap",
+      "formal_binder": "∀ i : Box L, g / 2 ≤ |hH.eigenvalues i - μ|",
+      "what_breaks_if_dropped": "On a ring without a gap the trace grows like a logarithm, while the boundary stays two points.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw.gapless_ring_no_uniform_area_law",
+      "witness_module": "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.1,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.GappedFreeFermionAreaLaw.gapped_free_fermion_box_area_law_uniform",
+    "informal_claim": "For given dimension, range, hopping strength and gap there is one constant C such that for every box lattice and every region A the trace of h of the restricted projection is at most C times the number of its boundary points.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A constant that depends on the size of the system proves nothing about growth. Check that it is chosen first.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the trace is the entropy of the region."
+}

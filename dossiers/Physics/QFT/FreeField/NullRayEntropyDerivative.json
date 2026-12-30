@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.NullRayEntropyDerivative",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If the edge of a half-space moves along a light ray, the second derivative of a wave’s boost energy is 2π times the energy flow through the edge.",
+    "formal_envelope": "Classical waves of a free field in flat 4D spacetime that fall off fast in space, and more generally conserved energy tensors that do so. The half-space can be moved and turned by every symmetry of flat spacetime.",
+    "proof_engine": "The weighted energy is differentiated twice along the light ray. Conservation of energy turns each derivative into an integral closer to the edge, until just the edge is left."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.NullRayEntropyDerivative.massive_kleinGordon_nullRay_positive_witness",
+      "PhysProof.Physics.QFT.FreeField.NullRayEntropyDerivative.dominantEnergyCondition_necessary_for_monotonicity_control"
+    ],
+    "audit_notes": "Standard axioms only. The word entropy in the file name marks its purpose: the theorem is about the energy of classical waves."
+  },
+  "literature": {
+    "bib_keys": [
+      "CiolliLongoRuzzi2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CiolliLongoRuzzi2020",
+        "ref": "Commun. Math. Phys. 379, 979 (2020)",
+        "role": "Second derivative along a light ray"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliLongoRuzzi2020",
+        "ref": "Commun. Math. Phys. 379, 979 (2020)",
+        "role": "Second derivative along a light ray"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper speaks of entropy. Here the same derivative is computed for the energy, in every frame.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives of integrals, no energy tensors.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free waves in flat spacetime.",
+      "where_idealization_breaks": [
+        "Quantum states and their entropy are left out.",
+        "Curved spacetime is left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Push the edge of a region along a light ray and watch how much weighted energy is left in it. The rate changes only by what streams through the edge itself. So a question about half of space turns into one about a plane.",
+    "paper_vs_kernel_trap": "`kleinGordon_poincareCover_nullRay_secondDeriv` doesn’t mention quantum states. That the energy is an entropy has to come from another file.",
+    "key_equation_ascii": "S''(s) = 2 pi * integral over the edge of T(k,k)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ],
+    "try_it": "For a free field T(k,k) is a square, (∂ₖφ)². So the second derivative is never negative: the curve of the energy against s bends upwards."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Energy is conserved",
+      "formal_binder": "(hkg : IsKleinGordonSolution M φ)",
+      "what_breaks_if_dropped": "Without a field equation, energy can appear anywhere and the rate no longer depends on the edge alone.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Energy flow is never negative",
+      "formal_binder": "SatisfiesDominantEnergyCondition",
+      "what_breaks_if_dropped": "With negative energy the weighted energy can grow while the region shrinks.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.FreeField.NullRayEntropyDerivative.dominantEnergyCondition_necessary_for_monotonicity_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.NullRayEntropyDerivative"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.NullRayEntropyDerivative.kleinGordon_poincareCover_nullRay_secondDeriv",
+    "informal_claim": "For a free wave with fast decay, the second derivative of the boost energy of any moved wedge along its light ray is 2π times the integral of T(k,k) over the edge plane.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Name a quantity after what it is, not after its later use.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace the energy by the relative entropy of a quantum state."
+}

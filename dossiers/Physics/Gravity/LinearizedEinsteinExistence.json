@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Physics.Gravity.LinearizedEinsteinExistence",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Each free wave with mass has a weak gravitational field: an explicit solution of Einstein’s linear equation that falls off at large distance.",
+    "formal_envelope": "Flat 4D spacetime, a smooth fast-decaying source for a free scalar wave with mass m > 0, and a gravitational constant G > 0. The solution is written as an integral over pairs of momenta.",
+    "proof_engine": "The energy tensor of a free wave is a sum over pairs of momenta. For each pair the wave equation for the metric is solved by a division, which is safe because m > 0. Bounds on the integral give smoothness and decay."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LinearizedEinsteinExistence.nonzero_wave_admissible_einstein_solution_unit_witness",
+      "PhysProof.LinearizedEinsteinExistence.empty_case_localized_vacuum_gw_unit_witness"
+    ],
+    "audit_notes": "Standard axioms only. The wave, its energy and its gravity are all shown to differ from zero, so the statement isn’t about empty space."
+  },
+  "literature": {
+    "bib_keys": [
+      "DorauMuch2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DorauMuch2026",
+        "ref": "Phys. Rev. Lett. 136, 091602 (2026)",
+        "role": "Relative entropy and Einstein’s equation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DorauMuch2026",
+        "ref": "Phys. Rev. Lett. 136, 091602 (2026)",
+        "role": "Relative entropy and Einstein’s equation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The construction is our own. The paper is the reason why such solutions are needed.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integrals with parameters, no gravity.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak gravity on flat spacetime, free waves with mass.",
+      "where_idealization_breaks": [
+        "Strong gravity and the effect of gravity back on the wave are left out.",
+        "Waves without mass are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A lump of a wave carries energy, so it has gravity, as a planet does. How strong is it, and how does it fade? In weak gravity the answer can be written down. Far away it fades like one over the distance.",
+    "paper_vs_kernel_trap": "`exists_nonzero_wave_admissible_einstein_solution` solves Einstein’s linear equation, it doesn’t explain it. The equation is an input.",
+    "key_equation_ascii": "G_lin[h] = 8 pi G T(wave),  |h| <= C/r",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Double the wave: its energy is quadratic, so its gravity becomes four times as strong. Ten times farther away the field is ten times weaker."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The field has mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "The division by the square of the momentum transfer uses m > 0. Without mass it could be a division by zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "A solution that falls off is wanted",
+      "formal_binder": "AdmissiblePerturbation",
+      "what_breaks_if_dropped": "A plane gravitational wave solves the equation in empty space and never falls off.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.LinearizedEinsteinExistence.empty_case_round4_ttPlaneWave_unit_witness",
+      "witness_module": "PhysProof.Physics.Gravity.LinearizedEinsteinExistence"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.05,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LinearizedEinsteinExistence.exists_nonzero_wave_admissible_einstein_solution",
+    "informal_claim": "For all m > 0 and G > 0 there is a free wave different from zero and a smooth symmetric h with the required decay that solves the linear Einstein equation with the energy tensor of the wave.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Before proving that something follows for all solutions, show that there is one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat waves without mass."
+}

@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeLayerOscillatingSum4D",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With the action for four dimensions, causal orders on three fixed layers cancel almost completely, except at special couplings.",
+    "formal_envelope": "Three fixed layers of a, b and c points. All points of the first lie below all of the last; the relations to the middle layer are free. The phase is the full action of Benincasa and Dowker for four dimensions.",
+    "proof_engine": "For most orders two points of the outer layers have many points between them, and then the action depends just on the number of links. That sum factorizes into cosines. The rare orders with few points in between are counted and bounded."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ThreeLayerOscillatingSum4D.witness_full_4d_action_intervals",
+      "PhysProof.Pregeometry.ThreeLayerOscillatingSum4D.witness_strict_suppression_4d"
+    ],
+    "audit_notes": "Standard axioms only. Controls show that nothing cancels at coupling zero and at the resonance, a phase of 360 degrees per link."
+  },
+  "literature": {
+    "bib_keys": [
+      "CarlipCarlipSurya2023",
+      "BenincasaDowker2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CarlipCarlipSurya2023",
+        "ref": "Class. Quantum Grav. 40, 095004 (2023)",
+        "role": "Suppression of layered orders"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The action in four dimensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper covers more kinds of layers for large numbers. Here it is an explicit bound for each a, b and c.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sums and orders, not this action.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Three layers that are fixed beforehand.",
+      "where_idealization_breaks": [
+        "The sum over all ways to form layers is left out.",
+        "Small against the number of layered orders doesn’t mean rare against spacetimes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Almost all large orders have three layers: a quarter of the points below, half in the middle, a quarter on top. So a typical order looks like a sandwich, not like a spacetime. This file adds up all sandwiches with fixed layers, each with its quantum phase, and finds that almost nothing is left.",
+    "paper_vs_kernel_trap": "`norm_stdLayeredOscillatingSum4D_div_card_le` compares the sum with the number of sandwiches. It doesn’t show that orders like a spacetime win.",
+    "key_equation_ascii": "|sum|/count <= |cos(theta/2)|^(b(a+c)) + 2ac p(b) (3/4)^b",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "Take 40, 80 and 40 points and a phase of 180 degrees per link. Then at most about one thousandth of the count is left. The number comes from the second term, for the rare orders."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The coupling isn’t resonant",
+      "formal_binder": "|Real.cos (bd4CouplingAngle β / 2)|",
+      "what_breaks_if_dropped": "At a phase of 360 degrees per link nothing cancels, because all hands of the clock point the same way again.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ThreeLayerOscillatingSum4D.control_theta_two_pi_no_suppression",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeLayerOscillatingSum4D"
+    },
+    {
+      "hypothesis_label": "There is a coupling",
+      "formal_binder": "(β : ℝ)",
+      "what_breaks_if_dropped": "Without a coupling all phases are equal, and the sum is the count.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ThreeLayerOscillatingSum4D.control_beta_zero_no_suppression",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeLayerOscillatingSum4D"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ThreeLayerOscillatingSum4D.norm_stdLayeredOscillatingSum4D_div_card_le",
+    "informal_claim": "For three fixed disjoint layers of sizes a, b, c, the sum of the 4D Benincasa–Dowker phases over all layered orders, divided by their number, is at most a power of |cos(θ/2)| plus a term that falls exponentially in b.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Test a claim of cancellation at the couplings where it must fail.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Sum over all ways to form layers."
+}

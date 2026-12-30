@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.RelativeEntropyMonotonicity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Whoever sees less of a system can’t tell two of its states apart any better: relative entropy never grows when the algebra gets smaller.",
+    "formal_envelope": "Two algebras of observables, one inside the other, and two state vectors that are cyclic and separating for both. Examples are wedges of flat spacetime inside each other, for the free field with mass.",
+    "proof_engine": "The relative modular operators of the two algebras are compared through their quadratic forms. That gives an inequality for each cut-off version of relative entropy, and then for the limit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.RelativeEntropyMonotonicity.nested_wedge_proper_inclusion_strict_mono_witness",
+      "PhysProof.Physics.QFT.FreeField.RelativeEntropyMonotonicity.collar_excitation_nested_wedge_witness"
+    ],
+    "audit_notes": "Standard axioms only. In one example the inequality is strict: a wave in the strip between two wedges is seen from the larger one alone."
+  },
+  "literature": {
+    "bib_keys": [
+      "Araki1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Araki1975",
+        "ref": "Publ. RIMS 11, 809 (1975)",
+        "role": "Monotonicity of relative entropy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Araki1975",
+        "ref": "Publ. RIMS 11, 809 (1975)",
+        "role": "Monotonicity of relative entropy"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Araki treats general states. Here the vectors are cyclic and separating for both algebras.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has algebras of operators, not relative entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One algebra inside another, with vectors that suit both.",
+      "where_idealization_breaks": [
+        "General channels between systems are left out.",
+        "Interacting fields are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two photographs differ in one corner. Somebody who sees the whole pictures can tell them apart; somebody who sees the other half can’t. Quantum states behave the same way: a smaller window never helps to distinguish them.",
+    "paper_vs_kernel_trap": "`arakiRelativeEntropy_mono_of_le` compares an algebra with a smaller one inside it. It doesn’t cover every way of losing information, such as noise.",
+    "key_equation_ascii": "N inside M  =>  S_N(phi | psi) <= S_M(phi | psi)",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "aqft-wightman"
+    ],
+    "try_it": "Two bits are either always equal, or independent. One bit alone looks the same in both cases: relative entropy 0. Both bits together give ln 2, about 0.69."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One algebra lies inside the other",
+      "formal_binder": "(hNM : S_N.M ≤ S_M.M)",
+      "what_breaks_if_dropped": "For two wedges that are separate, a wave in one of them is invisible from the other, so the inequality can fail in both directions.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Both sides use the same states",
+      "formal_binder": "(hphi : S_N.phi = S_M.phi)",
+      "what_breaks_if_dropped": "With different states on the two sides the numbers are unrelated.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.RelativeEntropyMonotonicity.arakiRelativeEntropy_mono_of_le",
+    "informal_claim": "For von Neumann algebras N ⊆ M and unit vectors cyclic and separating for both, Araki’s relative entropy on N is at most the one on M.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Show one case where an inequality is strict, so that nobody takes it for an equality.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend it to general states and channels."
+}

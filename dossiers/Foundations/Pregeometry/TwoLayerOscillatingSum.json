@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.TwoLayerOscillatingSum",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Added up with quantum phases, all causal orders with at most two layers largely cancel: the sum is at most 3ⁿ, though there are at least 2^⌊n²/4⌋ of them.",
+    "formal_envelope": "All ways to order n labelled points so that no chain has three points. Each order gets the weight z to the number of its relations, where 1 + z has size at most 1.",
+    "proof_engine": "The sum over the relations between a lower and an upper layer factorizes. That gives a formula with n + 1 terms, and each term is easy to bound."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.TwoLayerOscillatingSum.witness_theta_two_pi_div_three_n3",
+      "PhysProof.Pregeometry.TwoLayerOscillatingSum.labelled_div_factorial_ne_unlabelled_three_phase"
+    ],
+    "audit_notes": "Standard axioms only. The formula is translated into the couplings of the action of Benincasa and Dowker in two and four dimensions."
+  },
+  "literature": {
+    "bib_keys": [
+      "LoomisCarlip2018",
+      "BenincasaDowker2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LoomisCarlip2018",
+        "ref": "Class. Quantum Grav. 35, 024002 (2018)",
+        "role": "Two layers are suppressed"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The action behind the phases"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper estimates for large n and a range of couplings. Here it is an exact formula and a bound for each n, in a smaller range.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sums and orders, not this sum.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Labelled points, at most two layers.",
+      "where_idealization_breaks": [
+        "Orders without labels need another count: dividing by n! gives a wrong answer.",
+        "Nothing is said about orders that look like a spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Most ways to order many points look nothing like a spacetime: a few thick layers, that is all. In a quantum theory each order comes with a phase, like the hand of a clock. If the hands point in all directions, their sum is small although there are enormously many.",
+    "paper_vs_kernel_trap": "`norm_twoLayerWeightSum_le_three_pow_of_norm_le_one` bounds a sum. The sum need not vanish, and the theorem doesn’t show that spacetimes win.",
+    "key_equation_ascii": "|sum z^relations| <= 3^n,  count >= 2^floor(n^2/4)",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "With three points there are 13 such orders. At a phase of 120 degrees their weights add up to −5. At 180 degrees the size of the sum is exactly 1, for each n."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The phases can cancel",
+      "formal_binder": "(hz : ‖1 + z‖ ≤ 1)",
+      "what_breaks_if_dropped": "With z = 1 all hands point the same way, and the sum is the full count, far above 3ⁿ.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.TwoLayerOscillatingSum.negative_control_theta_zero_exceeds_three_pow",
+      "witness_module": "PhysProof.Foundations.Pregeometry.TwoLayerOscillatingSum"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.TwoLayerOscillatingSum.norm_twoLayerWeightSum_le_three_pow_of_norm_le_one",
+    "informal_claim": "For complex z with |1+z| ≤ 1, the sum of z to the number of relations over all labelled orders on n points with at most two layers has size at most 3ⁿ.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Compare a sum with the number of its terms, and say that small against the count isn’t zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Count orders without labels, and add more layers."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Gravity.DiffeoInvariantMatterConservation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If the action of classical matter doesn’t depend on coordinates and its field equations hold, its energy tensor is conserved, on every curved patch.",
+    "formal_envelope": "One coordinate patch with a smooth metric and classical matter fields with an action. The energy tensor is defined by how the action reacts to changes of the metric.",
+    "proof_engine": "Shift the coordinates a little. The action stays the same. The part from the matter fields vanishes because of the field equations, so the part from the metric vanishes too, and integration by parts turns it into the divergence of T."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.DiffeoInvariantMatterConservation.curved_maxwell_4d_diffeo_witness",
+      "PhysProof.DiffeoInvariantMatterConservation.coupled_two_scalar_4d_diffeo_witness"
+    ],
+    "audit_notes": "Standard axioms only. The conditions are proved for scalar fields with every smooth potential and for light in curved spacetime."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hilbert1917"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hilbert1917",
+        "ref": "Nachr. Ges. Wiss. Göttingen, 53 (1917)",
+        "role": "Action, coordinates and energy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hilbert1917",
+        "ref": "Nachr. Ges. Wiss. Göttingen, 53 (1917)",
+        "role": "Action, coordinates and energy"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Hilbert gives the argument in general. Here all conditions on the action are written down and checked for two kinds of matter.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integration and matrices, no field theory.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical matter on one coordinate patch.",
+      "where_idealization_breaks": [
+        "Quantum fields on curved spacetime are left out.",
+        "Boundary terms and manifolds with several patches are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The names of the streets don’t matter to the traffic. If the laws of matter don’t care about the coordinates either, something must be conserved. This file shows what: energy and momentum, in the sense that they never appear or vanish at any point.",
+    "paper_vs_kernel_trap": "`diffeo_invariant_matter_conservation` is about classical fields. For quantum fields on curved spacetime, conservation stays an assumption on the map.",
+    "key_equation_ascii": "S free of coordinates + field equations  =>  div T = 0",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Light in an expanding universe: its energy density falls because the waves are stretched and the volume grows. Locally nothing is lost: div T = 0 holds at every point."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The field equations hold",
+      "formal_binder": "(hstat : IsMatterStationary S U g Φ)",
+      "what_breaks_if_dropped": "An electromagnetic field that breaks its equations has an energy tensor that isn’t conserved.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.DiffeoInvariantMatterConservation.off_shell_maxwell_nonconserved_4d_counterexample",
+      "witness_module": "PhysProof.Physics.Gravity.DiffeoInvariantMatterConservation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.DiffeoInvariantMatterConservation.diffeo_invariant_matter_conservation",
+    "informal_claim": "On an open patch with smooth metric, for a classical matter action that is invariant under local changes of coordinates, with a Hilbert energy tensor T and fields that are stationary for it, the covariant divergence of T is zero.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a structure lists conditions, prove them for matter that people know.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat a quantum field on a curved background."
+}

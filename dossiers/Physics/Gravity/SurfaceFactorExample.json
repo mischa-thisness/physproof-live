@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.Gravity.SurfaceFactorExample",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "One entropy meets all assumptions of the surface law at once and has a factor above zero, so the assumptions are free of contradiction.",
+    "formal_envelope": "It counts pairs of points at distance ε that a body cuts, at one chosen moment. Other regions get the cheapest repair that catches the same observers.",
+    "proof_engine": "For bodies at rest no repair is cheaper than counting pairs. For small parts of moving cells a limit of 36 ε³ holds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SurfaceFactorExample",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The example is ours.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime with one moment singled out.",
+      "where_idealization_breaks": [
+        "Relativity has no such moment, so the example is no model of nature.",
+        "It isn't shown to be the entropy of a quantum state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`surface_law_with_factor` proves that the assumptions fit together. It doesn't prove that a relativistic theory meets them.",
+    "key_equation_ascii": "s(box) = eps * wall area for sides >= eps",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairs at a positive distance",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "At distance zero no pair is cut, and the factor is zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.SurfaceFactorExample.surface_law_with_factor",
+    "informal_claim": "For each ε > 0 there is an entropy that meets all assumptions of the surface law and has surface factor ε.",
+    "key_tactic_idioms": [
+      "iInf",
+      "MeasureTheory.measure_mono"
+    ],
+    "anti_goodhart_lesson": "Check that the assumptions of a main result can hold together, with a result that isn't zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find an example that treats all moving observers alike."
+}

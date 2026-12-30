@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.QubitOrderCausalCone",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The order on 2×2 Hermitian matrices is the order of cause and effect in flat 4D spacetime, and the maps that keep it are Lorentz maps with scale and shift.",
+    "formal_envelope": "2×2 Hermitian matrices, ordered by: Y is above X if Y − X has no negative eigenvalue. They have four real coordinates. The maps are one-to-one and keep the order both ways; nothing else is assumed.",
+    "proof_engine": "Y − X has no negative eigenvalue exactly if its first coordinate is at least the length of the other three. That is the future light cone. The theorem of Alexandrov and Zeeman then gives the maps."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.timelike_and_null_qubit_cone_witness",
+      "PhysProof.ItFromBit.spacelike_pair_fails_posSemidef_control"
+    ],
+    "audit_notes": "Standard axioms only. The same is proved for weights on balls of two and more dimensions. For dimension one there is a counterexample."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zeeman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zeeman1964",
+        "ref": "J. Math. Phys. 5, 490 (1964)",
+        "role": "Order fixes Lorentz maps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zeeman1964",
+        "ref": "J. Math. Phys. 5, 490 (1964)",
+        "role": "Order fixes Lorentz maps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Zeeman speaks of events in spacetime. Here his theorem is carried over to weights of a qubit.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has positive matrices, not their link with spacetime.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Algebra of 2×2 matrices.",
+      "where_idealization_breaks": [
+        "That this cone is the light cone of real spacetime is not derived.",
+        "That space has three dimensions because of qubits is not claimed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A weight of a qubit is a number for each of its states. Say that one weight is above another if it is larger on every state. This order has a shape: all weights above a given one form a cone. It is exactly the shape of the future of an event in a spacetime with three space directions.",
+    "paper_vs_kernel_trap": "`hermitian_order_bijection_iff_lorentz_affine` is an identity between two orders. It doesn’t say that spacetime is made of qubits.",
+    "key_equation_ascii": "Y - X >= 0  <=>  t >= |x|,  Y-X = t 1 + x.sigma",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "The matrix 2·1 + σ₁ has eigenvalues 3 and 1, so it is above 0: in spacetime, 2 seconds later and 1 light second away. The matrix 1 + 2σ₁ has eigenvalues 3 and −1: too far away for light."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The order is kept both ways",
+      "formal_binder": "∀ X Y, X ≤ Y ↔ Φ X ≤ Φ Y",
+      "what_breaks_if_dropped": "Reversing the sign of a matrix turns the order around, like reversing time, and isn’t among the allowed maps.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.timeReversalHermitian_flips_order_control",
+      "witness_module": "PhysProof.Foundations.ItFromBit.QubitOrderCausalCone"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.hermitian_order_bijection_iff_lorentz_affine",
+    "informal_claim": "A bijection of the 2×2 Hermitian matrices keeps the positive-semidefinite order in both directions exactly if it is, in Pauli coordinates, a time-directed Lorentz map with a positive scale and a shift.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "An identity between two structures is no explanation of either, and the text has to admit it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a reason why the cone of weights should be the cone of light."
+}

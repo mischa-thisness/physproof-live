@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.EinsteinHilbertVariation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The total curvature of a patch doesn’t change to first order under small local changes of the metric exactly if Einstein’s equation for empty space holds.",
+    "formal_envelope": "One coordinate patch with a smooth metric, in any dimension and with any signature. The changes of the metric are smooth, symmetric and zero outside a compact part of the patch.",
+    "proof_engine": "The change of the curvature is Einstein’s tensor times the change of the metric, plus a divergence after Palatini. The divergence adds up to zero. If the rest is zero for every change, the tensor is zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.EinsteinHilbertVariation.schwarzschild_eh_stationary_and_lambda_nonstationary_witness",
+      "PhysProof.Pregeometry.EinsteinHilbertVariation.deSitter_lambda_stationary_and_vacuum_nonstationary_witness"
+    ],
+    "audit_notes": "Standard axioms only. The outside of a black hole and an expanding universe are checked, each with the action it belongs to and with one it doesn’t."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hilbert1917"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hilbert1917",
+        "ref": "Nachr. Ges. Wiss. Göttingen, 53 (1917)",
+        "role": "The action of gravity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hilbert1917",
+        "ref": "Nachr. Ges. Wiss. Göttingen, 53 (1917)",
+        "role": "The action of gravity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Hilbert includes matter. Here it is empty space, also with a cosmological constant.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives of integrals, not this action.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One coordinate patch, smooth metrics.",
+      "where_idealization_breaks": [
+        "Matter and boundary terms are left out.",
+        "That a discrete spacetime has this action in the limit is not proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A soap film settles where small dents no longer change its area to first order. Spacetime does something similar with its total curvature. Ask which shapes are at rest in this sense, and the answer is Einstein’s equation for empty space.",
+    "paper_vs_kernel_trap": "`ehActionOn_stationary_iff_einstein_eq_zero` starts from the curvature action and gives no reason for this action.",
+    "key_equation_ascii": "d/d eps integral R sqrt|g| = - integral G^ab v_ab sqrt|g|",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "In two dimensions Einstein’s tensor is zero for every metric. So the action never changes under local dents, whatever the shape. That is why gravity of this kind has nothing to say in two dimensions."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The metric is at rest for every change",
+      "formal_binder": "deriv (fun ε => ehActionOn K (metricPerturb g v ε)) 0 = 0",
+      "what_breaks_if_dropped": "A universe that expands exponentially isn’t at rest for this action; it needs a cosmological constant.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.EinsteinHilbertVariation.expFLRW_nonstationary_witness",
+      "witness_module": "PhysProof.Foundations.Pregeometry.EinsteinHilbertVariation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.EinsteinHilbertVariation.ehActionOn_stationary_iff_einstein_eq_zero",
+    "informal_claim": "On an open coordinate patch with smooth metric g, the integral of R√|det g| over compact parts is stationary under all smooth symmetric changes with compact support exactly if the Einstein tensor of g vanishes on the patch.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Check a variational principle with one solution that must pass and one metric that must fail.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Take the limit from the action of a discrete spacetime."
+}

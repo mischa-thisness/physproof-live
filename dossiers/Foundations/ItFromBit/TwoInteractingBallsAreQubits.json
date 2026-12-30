@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.TwoInteractingBallsAreQubits",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Two systems whose states form a ball with three directions, if they can interact, together have the states of two qubits or their mirror image.",
+    "formal_envelope": "A pair of ball systems whose state is fixed by yes-or-no questions on the two parts. Each part can be turned on its own from every sharp state to every other, and some reversible motion makes the parts interact.",
+    "proof_engine": "The motions of the pair form a group. Turns of the parts and one interaction force it to be the group of two qubits, or its image under a mirror on one side. The sharp states follow, and then all states up to closure."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.twoQubitPair_witness",
+      "PhysProof.ItFromBit.partialTransposedQubitPair_witness"
+    ],
+    "audit_notes": "Standard axioms only. The mirror image is a real second case and not a gap: it is shown to meet every condition."
+  },
+  "literature": {
+    "bib_keys": [
+      "delaTorreMasanesShortMuller2012",
+      "Masanes2014BlochBall"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "delaTorreMasanesShortMuller2012",
+        "ref": "Phys. Rev. Lett. 109, 090403 (2012)",
+        "role": "Any number of qubits from local structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "J. Math. Phys. 55, 122203 (2014)",
+        "role": "Interaction and the ball with three directions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers treat any number of systems. Here it is a pair, and the limit of states is taken explicitly.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and groups, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pairs of systems with a ball of states.",
+      "where_idealization_breaks": [
+        "Three or more systems are left out, so the mirror image remains.",
+        "That states form a ball is an assumption, not a result."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two coins of a new kind are given. For each one the possible states form a ball. You may turn each ball as you like, and there is some way to let them influence each other. That is almost no information, and yet only one theory fits: two quantum bits. The one freedom left is to look at one of them in a mirror.",
+    "paper_vs_kernel_trap": "`closure_table_eq_twoQubit_or_partialTranspose` doesn’t derive quantum theory from nothing. The balls, the turns and the interaction are conditions.",
+    "key_equation_ascii": "closure(states) = 2 qubits, or 2 qubits with one mirrored",
+    "glossary_anchors": [
+      "mathlib4",
+      "quantum-darwinism"
+    ],
+    "try_it": "Mirror one of two entangled qubits: with two systems all chances stay between 0 and 1, so nobody notices. Problems can appear only with a third system."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The parts interact",
+      "formal_binder": "(h : R.Interacts)",
+      "what_breaks_if_dropped": "Without interaction the two balls can be a pair without any entanglement, and that meets the other conditions.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.separablePair_three_noninteracting_counterexample",
+      "witness_module": "PhysProof.Foundations.ItFromBit.TwoInteractingBallsAreQubits"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.1,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.closure_table_eq_twoQubit_or_partialTranspose",
+    "informal_claim": "For a pair of 3-balls read by parts, with all local turns of sharp states on both sides and an interaction, the closure of the set of tables is that of two qubits or of its partial transpose.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a theorem has two cases, show that both occur.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a third system, which should rule out the mirror image."
+}

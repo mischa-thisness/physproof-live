@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Gravity.LargeBoxEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If cells hold limited entropy for all observers, the quantum rules hold, directions are alike and enlarged facing boxes share little, entropies of large boxes compare like their surfaces.",
+    "formal_envelope": "Flat 4D spacetime, boxes along the axes, sides times t for large t. Little means: small compared with t².",
+    "proof_engine": "Entropy divided by t² has a limit along each ultrafilter. The limit obeys the rules with nothing shared, which is the case solved in BoxEntropyNoEdges."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. This compares two shapes at the same enlargement. It doesn't say that entropy per surface settles to one number."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026",
+      "Casini2004"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "LargeBoxEntropy",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Casini2004",
+          "ref": "Geometric entropy, area and strong subadditivity (2004)",
+          "role": "Entropy rules on slices of flat spacetime"
+        }
+      ]
+    },
+    "hypothesis_delta": "Casini has the limit by the walls. The comparison of large boxes is ours.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime without gravity.",
+      "where_idealization_breaks": [
+        "Small boxes.",
+        "Regions with curved boundaries."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`entropy_follows_surface` allows entropy per surface to drift slowly as boxes grow, as long as it drifts alike for all shapes. The module OneSurfaceFactor excludes the drift.",
+    "key_equation_ascii": "s(tL) A(M) - s(tM) A(L) = o(t^2)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Facing boxes share little",
+      "formal_binder": "(hshare : ShareLittleAcross (atRest S))",
+      "what_breaks_if_dropped": "For the power 2/3 of the volume the wall limit holds, but box entropies compare like that power.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.BoxEntropyExamples.volume_power_breaks_only_shared_information",
+      "witness_module": "PhysProof.Physics.Gravity.BoxEntropyExamples"
+    },
+    {
+      "hypothesis_label": "Equal directions",
+      "formal_binder": "(hturn : SameInAllDirections (atRest S))",
+      "what_breaks_if_dropped": "Pairs of neighbours along one axis count only two of the six walls.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.BoxEntropyExamples.one_direction_breaks_only_equal_directions",
+      "witness_module": "PhysProof.Physics.Gravity.BoxEntropyExamples"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.LargeBoxEntropy.entropy_follows_surface",
+    "informal_claim": "Under these assumptions, for two box shapes L and M the entropies at enlargement t have the ratio of the wall areas, up to an error small against t².",
+    "key_tactic_idioms": [
+      "Ultrafilter",
+      "Asymptotics.IsLittleO"
+    ],
+    "anti_goodhart_lesson": "Two quantities that compare like surfaces need not settle to one number per surface.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace boxes by all bodies with flat faces."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Gravity.BoxEntropyExamples",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pairs of neighbours cut by a body meet all rules for boxes and give the surface. Volume, a power of volume and pairs along one axis each break one rule and don't follow the surface.",
+    "formal_envelope": "Bodies made of finitely many boxes at one moment. The four rules: limit by the walls, sharing that fades, equal directions, and the quantum rules, which all examples keep.",
+    "proof_engine": "Volumes of overlaps are computed for boxes. The power 2/3 keeps strong subadditivity because it is concave."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Gravity.BoxEntropyExamples.not_followsSurface_volumePower"
+    ],
+    "audit_notes": "It rests on standard axioms alone. The examples use the limit by the walls that follows from the assumption about cells, not that assumption itself."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2004",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2004",
+        "ref": "Geometric entropy, area and strong subadditivity (2004)",
+        "role": "Entropy rules on slices of flat spacetime"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BoxEntropyExamples",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The examples are ours.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Boxes at one moment.",
+      "where_idealization_breaks": [
+        "None is shown to be the entropy of a quantum state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`volume_power_breaks_only_shared_information` has the right size, area for a cube, but the wrong shape: a flat box holds too little.",
+    "key_equation_ascii": "pairs: eps * area; volume: V; power: V^(2/3)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive distance of the pairs",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "Pairs at distance zero are never cut, and the entropy is zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.BoxEntropyExamples.volume_power_breaks_only_shared_information",
+    "informal_claim": "The power 2/3 of the volume obeys the quantum rules, the limit by the walls and equal directions, but facing boxes share too much, and box entropies don't compare like surfaces.",
+    "key_tactic_idioms": [
+      "Real.rpow",
+      "symmDiff"
+    ],
+    "anti_goodhart_lesson": "Growth like an area for cubes is not yet growth like the surface for each shape.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find out whether any of these is the entropy of a quantum state."
+}

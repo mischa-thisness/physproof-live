@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Gravity.SpacetimePointDictionary",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Five ways in which this library writes a point of flat spacetime mean the same, with equal lengths, volumes, causal order and energy tensors.",
+    "formal_envelope": "Flat spacetime with one time and three space directions. The five are used by the files on fields, on positions, on classical waves, on events and on curvature.",
+    "proof_engine": "Each way of writing is translated by an explicit linear map. The maps keep volume, the interval between two points and the order of cause and effect. The energy tensor of a wave from one file is then the one of another file."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SpacetimePointDictionary.timelike_pair_all_five_types_witness",
+      "PhysProof.SpacetimePointDictionary.spacelike_pair_non_causal_control"
+    ],
+    "audit_notes": "Standard axioms only. A tool without a headline of its own. It joins notations for flat spacetime and says nothing about curved ones."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zeeman1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zeeman1964",
+        "ref": "J. Math. Phys. 5, 490 (1964)",
+        "role": "Order of cause and effect in flat spacetime"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Gravity.SpacetimePointDictionary",
+        "role": "The library’s own notations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Books switch between such notations without a word. Here every switch is a theorem.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has linear maps and volume, not these five notations.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime in four dimensions.",
+      "where_idealization_breaks": [
+        "Curved spacetimes and manifolds are left out.",
+        "Causal orders of a discrete spacetime are not one of the five."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two people describe the same place, one by street and number, the other by coordinates. Before they can combine what they know, somebody has to check that the two descriptions match. This file does so for five descriptions of an event in flat spacetime.",
+    "paper_vs_kernel_trap": "The file doesn’t link flat spacetime to the notations for curved or discrete ones, so the open joint on the map stays open.",
+    "key_equation_ascii": "-(t2-t1)^2 + |x2-x1|^2  is the same in all five",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take two events 2 seconds and 1 light second apart. Then −2² + 1² = −3, which is negative, so one can influence the other. All five notations give −3."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The two events are compared in all notations",
+      "formal_binder": "(x y : MinkowskiSpace)",
+      "what_breaks_if_dropped": "A pair that light cannot connect stays unconnected in all five, so the translation cannot create a cause.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SpacetimePointDictionary.spacelike_pair_non_causal_control",
+      "witness_module": "PhysProof.Physics.Gravity.SpacetimePointDictionary"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpacetimePointDictionary.minkowskiToClassical_measurePreserving",
+    "informal_claim": "The translation from the notation for fields to the one for classical waves keeps volume in flat four-dimensional spacetime.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Two files may use the same words for different types. Prove the translation once, then build on it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Join the notations for curved patches and for discrete orders."
+}

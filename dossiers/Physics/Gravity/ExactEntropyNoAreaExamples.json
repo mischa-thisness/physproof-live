@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Gravity.ExactEntropyNoAreaExamples",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Each of three assumptions behind the result on plates is needed: for each there is an entropy that breaks it, keeps the others and has entropy per area.",
+    "formal_envelope": "Dropped one at a time: fading, one limit for all parts of a layer, and rules for moving observers. A constant entropy meets all of them.",
+    "proof_engine": "Three ways to count along lines across the plates, added up over the area."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. Each example also states that the dropped assumption fails."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2004",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2004",
+        "ref": "Geometric entropy, area and strong subadditivity (2004)",
+        "role": "Entropy rules on slices of flat spacetime"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ExactEntropyNoAreaExamples",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The examples are ours.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat spacetime without gravity.",
+      "where_idealization_breaks": [
+        "None of them is the entropy of a quantum state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`moving_observers_are_needed` replaces boosts by doing nothing. Volume then obeys all rules, and it fails the rules with real boosts.",
+    "key_equation_ascii": "one per line: 1; walls: 2; volume: b - a",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Plate with positive thickness",
+      "formal_binder": "∀ a b, a < b → IsAreaDensity volumeOf (Ioo a b) (b - a)",
+      "what_breaks_if_dropped": "If a is larger than b, the plate is empty and has volume zero, while b − a is negative.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.ExactEntropyNoAreaExamples.moving_observers_are_needed",
+    "informal_claim": "Volume obeys the rules for observers at rest, has a common limit and sharing that fades, yet its entropy per area is the thickness of the plate.",
+    "key_tactic_idioms": [
+      "MeasureTheory.measureReal",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "State in the example that the dropped assumption really fails.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Test in the same way whether strong subadditivity is needed."
+}

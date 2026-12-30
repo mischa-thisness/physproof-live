@@ -1,8 +1,8 @@
 {
  "date": "2026-12-29",
- "stamp": "Lean statements read at PhysProof b1456d55, 29 December 2026",
+ "stamp": "Lean statements read at PhysProof 6fca4d72, 29 December 2026",
  "commits": {
-  "main": "b1456d55"
+  "main": "6fca4d72"
  },
  "links": [
   {
@@ -11,13 +11,33 @@
    "a": "Information rules",
    "b": "Quantum states",
    "claim": "operational axioms ⟹ states = density matrices on ℂᵈ",
-   "status": "literature",
-   "scope": "finite dimension",
-   "theorems": [],
-   "assumes": [
-    "In the literature: local distinguishability, purification or continuity, finite dimension"
+   "status": "special",
+   "scope": "one yes-or-no system and pairs of them, if their states form a ball with three directions; pairs up to a mirror image",
+   "theorems": [
+    {
+     "name": "levelTheory_ball_isomorphic_to_qubit_mState",
+     "file": "PhysProof/Foundations/ItFromBit/BlochBallQuantumEquiv.lean",
+     "line": 925,
+     "where": "main",
+     "says": "two levels, states forming a ball, and the conditions of L25: the states are exactly the qubit density matrices",
+     "mainLine": 925
+    },
+    {
+     "name": "closure_table_eq_twoQubit_or_partialTranspose",
+     "file": "PhysProof/Foundations/ItFromBit/TwoInteractingBallsAreQubits.lean",
+     "line": 2868,
+     "where": "main",
+     "says": "two such balls that can be turned one by one and can interact: together the states of two qubits, or their mirror image",
+     "mainLine": 2868
+    }
    ],
-   "gap": "Not proved here, except for two levels under the conditions of L25. Quantum states enter as a definition: MState d, a complex d×d density matrix. The library has a definition of a yes-or-no theory (StateSpace, Question, and ReadByParts for pairs) that such axioms could be about. Why a two-level system has three independent questions follows from conditions on pairs that are themselves assumed (L25).",
+   "assumes": [
+    "The states of the smallest system form a ball",
+    "Each of two systems can be turned on its own, and some reversible motion makes them interact",
+    "A pair is fixed by yes-or-no questions on its two parts",
+    "For everything larger, the papers assume: local distinguishability, purification or continuity, finite dimension"
+   ],
+   "gap": "Three or more systems, and systems with more than two levels. With two systems a mirror image of quantum theory also fits; the papers exclude it with a third. That the states form a ball is put in, not derived. In the rest of the library quantum states enter as a definition: MState d, a complex d×d density matrix. Why a two-level system has three independent questions follows from conditions on pairs that are themselves assumed (L25).",
    "near": [
     {
      "name": "ItFromBit.one_bit_does_not_fix_theory",
@@ -34,14 +54,6 @@
      "where": "main",
      "says": "uses a direct-sum inner product, so it is not the no-cloning theorem for tensor products",
      "mainLine": 45
-    },
-    {
-     "name": "levelTheory_ball_isomorphic_to_qubit_mState",
-     "file": "PhysProof/Foundations/ItFromBit/BlochBallQuantumEquiv.lean",
-     "line": 925,
-     "where": "main",
-     "says": "two levels, states forming a ball, and the conditions of L25: the states are exactly the qubit density matrices",
-     "mainLine": 925
     },
     {
      "name": "hardy_l25_uniquely_forces_N_sq",
@@ -79,7 +91,7 @@
     "H9",
     "H10"
    ],
-   "plain": "The chain is meant to start from rules about information alone: what can be told apart, copied, combined. Papers show that a handful of such rules single out quantum theory. This library has not proved that step, except for the smallest system and under extra conditions. It starts one step later, with quantum states already given."
+   "plain": "The chain is meant to start from rules about information alone: what can be told apart, copied, combined. Papers show that a handful of such rules single out quantum theory. This library has proved that for the smallest system and for two of them together, if the states of each form a ball. For two, a mirror image of quantum theory is also possible. Everything larger is taken from the papers."
   },
   {
    "id": "L02",
@@ -398,7 +410,16 @@
     "Minkowski spacetime, by definition"
    ],
    "gap": "Not a derivation from the previous node: the spacetime is an input, so from here on the chain no longer derives space and time from information. Curved spacetime with a field: only 1+1D conformally flat. Existence of an interacting theory is an axiom (constructive_yang_mills_existence_axiom).",
-   "near": [],
+   "near": [
+    {
+     "name": "hermitian_order_bijection_iff_lorentz_affine",
+     "file": "PhysProof/Foundations/ItFromBit/QubitOrderCausalCone.lean",
+     "line": 309,
+     "where": "main",
+     "says": "an exact match, not a derivation: the order on 2×2 Hermitian matrices is the light-cone order, and the maps that keep it are Lorentz maps with scale and shift",
+     "mainLine": 309
+    }
+   ],
    "exp": {
     "kind": "indirect",
     "text": "Relativistic quantum fields are the most precisely tested theories in physics; those tests concern interacting fields, which are not constructed here.",
@@ -430,8 +451,32 @@
     "One free scalar field with mass above 0, in flat 4D spacetime",
     "The state is a coherent one, made by the field inside the wedge"
    ],
-   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. Relative entropy is worked out only for coherent states on a wedge. Other states, bounded regions, interacting fields and curved spacetime are left out.",
+   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. Relative entropy is worked out only for coherent states made inside a wedge. For waves that cross the edge only the energy is computed. Two general rules are proved for cyclic and separating vectors: less can be seen with a smaller algebra, and no upward jump in a limit. Other states, bounded regions, interacting fields and curved spacetime are left out.",
    "near": [
+    {
+     "name": "arakiRelativeEntropy_mono_of_le",
+     "file": "PhysProof/Physics/QFT/FreeField/RelativeEntropyMonotonicity.lean",
+     "line": 1132,
+     "where": "main",
+     "says": "a smaller algebra never makes two states easier to tell apart; for cyclic and separating vectors",
+     "mainLine": 1132
+    },
+    {
+     "name": "arakiRelativeEntropy_le_liminf",
+     "file": "PhysProof/Physics/QFT/FreeField/RelativeEntropyContinuity.lean",
+     "line": 694,
+     "where": "main",
+     "says": "relative entropy never jumps up in a limit of such vectors",
+     "mainLine": 694
+    },
+    {
+     "name": "wedgeCoherentModularEnergy_eq_boost_stressEnergy_integral",
+     "file": "PhysProof/Physics/QFT/FreeField/ClassicalWaveModularEnergy.lean",
+     "line": 3602,
+     "where": "main",
+     "says": "for waves across the edge too, the boost energy is 2π∫x₁T₀₀; that it is their relative entropy is not proved",
+     "mainLine": 3602
+    },
     {
      "name": "CyclicSeparatingData.toStandardModularData",
      "file": "PhysProof/Analysis/ModularTheory/CanonicalTomita.lean",
@@ -493,6 +538,14 @@
      "where": "main",
      "says": "the modular flow of the wedge is the boost",
      "mainLine": 3519
+    },
+    {
+     "name": "wedge_kms_2pi_flow_iff_boost",
+     "file": "PhysProof/Analysis/ModularTheory/KMSModularFlowUniqueness.lean",
+     "line": 2956,
+     "where": "main",
+     "says": "among the unitary flows that keep the vacuum and the algebra of the wedge, only the boosts are thermal at 2π",
+     "mainLine": 2956
     }
    ],
    "assumes": [
@@ -522,7 +575,7 @@
     "cew"
    ],
    "tested": [],
-   "plain": "Someone who accelerates through empty space should feel warmth. For a simple field with mass, in flat space only, the computer has checked the mathematics: along the accelerated path, empty space meets the condition for heat at exactly this temperature. The acceleration needed is enormous, and no direct observation is generally accepted."
+   "plain": "Someone who accelerates through empty space should feel warmth. For a simple field with mass, in flat space only, the computer has checked the mathematics: along the accelerated path, empty space meets the condition for heat at exactly this temperature, and no other motion that leaves it unchanged does. The acceleration needed is enormous, and no direct observation is generally accepted."
   },
   {
    "id": "L10",
@@ -538,7 +591,7 @@
     "A temperature ħκ/2π for every tiny horizon of a curved spacetime; the theorem behind L09 covers flat spacetime only",
     "bekensteinHawkingEntropy and ryuTakayanagiEntropy are definitions: area divided by 4 (or 4G)"
    ],
-   "gap": "No theorem connects area/4 with an entropy of states. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else.",
+   "gap": "Still assumed, all three: that a horizon’s entropy is this entropy, that every tiny horizon has a temperature with heat = T dS, and the number 1/4G. No theorem connects area/4 with an entropy of states. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all directions are alike, and shared information fades with distance. The rate may be zero, and horizons are not covered.",
    "near": [
     {
      "name": "bekensteinHawkingEntropy",
@@ -555,6 +608,30 @@
      "where": "main",
      "says": "",
      "mainLine": 26
+    },
+    {
+     "name": "entropy_has_factor",
+     "file": "PhysProof/Physics/Gravity/OneSurfaceFactor.lean",
+     "line": 316,
+     "where": "main",
+     "says": "conditions under which the entropy of large boxes in flat space, divided by their surface, tends to one number; it may be 0",
+     "mainLine": 316
+    },
+    {
+     "name": "same_factor_of_exchange",
+     "file": "PhysProof/Physics/Gravity/SameFactorForMatter.lean",
+     "line": 89,
+     "where": "main",
+     "says": "if the heat rule holds with a constant for each of two kinds of matter that swap energy, the constants are equal",
+     "mainLine": 89
+    },
+    {
+     "name": "no_area_term",
+     "file": "PhysProof/Physics/Gravity/ExactEntropyNoArea.lean",
+     "line": 99,
+     "where": "main",
+     "says": "exact entropy rules at every size, with one common limit and fading, leave wide plates no entropy per area",
+     "mainLine": 99
     }
    ],
    "exp": {
@@ -706,8 +783,16 @@
     }
    ],
    "assumes": [],
-   "gap": "Toy versions of “entropy = area”. The area law for ground states of a field or lattice (UniformAreaLaw) is an open proof.",
+   "gap": "Toy versions of “entropy = area”. For free particles on a lattice with a gap, a bound by the boundary is proved for a trace of the correlation matrix; that this trace is the entropy is not proved here, and without a gap the bound fails. The area law for ground states of a field or lattice (UniformAreaLaw) is an open proof.",
    "near": [
+    {
+     "name": "gapped_free_fermion_box_area_law_uniform",
+     "file": "PhysProof/Physics/CondensedMatter/GappedFreeFermionAreaLaw.lean",
+     "line": 1975,
+     "where": "main",
+     "says": "free particles on a lattice with an energy gap: a trace that measures correlations is at most a constant times the boundary, for every lattice size",
+     "mainLine": 1975
+    },
     {
      "name": "UniformAreaLaw",
      "file": "PhysProof/Targets/Grid/GridAreaLaw.lean",
@@ -774,8 +859,32 @@
     "For each null direction there is a beam of null geodesics whose θ and tr(∇K)² vanish at the point. That such a beam exists is part of the demand; proved only in flat space",
     "Twist of the beam is neither excluded nor needed"
    ],
-   "gap": "The physics sits in the assumptions. They are the ones Jacobson used in 1995.",
+   "gap": "The physics sits in the assumptions. They are the ones Jacobson used in 1995. By itself the heat rule fixes neither conserved energy (L19), nor a constant Λ, nor the number 1/4G (L10): each is shown to stay free.",
    "near": [
+    {
+     "name": "clausius_iff_traceFree_einstein",
+     "file": "PhysProof/Physics/Gravity/ClausiusTraceFreeEquivalence.lean",
+     "line": 118,
+     "where": "main",
+     "says": "what the heat rule gives by itself: Einstein’s equation without its trace, no more and no less",
+     "mainLine": 118
+    },
+    {
+     "name": "integral_linRicci_poincare_eq_neg_areaAccel",
+     "file": "PhysProof/Physics/Gravity/LinearizedAreaIdentity.lean",
+     "line": 1807,
+     "where": "main",
+     "says": "weak gravity: Ric(k,k) added up over a flat plane is minus the acceleration of its area",
+     "mainLine": 1807
+    },
+    {
+     "name": "linearized_einstein_iff_poincare_edge_integral_eq",
+     "file": "PhysProof/Physics/Gravity/PlanesToLinearizedEinstein.lean",
+     "line": 1658,
+     "where": "main",
+     "says": "weak gravity: if the sums of Ric(k,k) and c·T(k,k) agree on every flat wedge edge, the linear Einstein equation holds, and the other way round",
+     "mainLine": 1658
+    },
     {
      "name": "ClausiusOnAllHorizons",
      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
@@ -874,8 +983,24 @@
    "assumes": [
     "Energy and momentum are conserved locally, at every point of the curved spacetime"
    ],
-   "gap": "An input on this road. Einstein’s equation holds exactly when the heat rule (L10) and this both hold, so it cannot be dropped. It is proved here for a classical scalar field only; no theorem derives it from a quantum field on a curved spacetime. Jacobson assumes it too.",
+   "gap": "An input on this road. Einstein’s equation holds exactly when the heat rule (L10) and this both hold, so it cannot be dropped. It is proved here for classical matter whose action does not depend on coordinates, for example scalar fields and light, on one patch. No theorem derives it from a quantum field on a curved spacetime, and the heat of the road is the heat of quantum fields. Jacobson assumes it too.",
    "near": [
+    {
+     "name": "diffeo_invariant_matter_conservation",
+     "file": "PhysProof/Physics/Gravity/DiffeoInvariantMatterConservation.lean",
+     "line": 955,
+     "where": "main",
+     "says": "classical matter whose action does not depend on coordinates: if its field equations hold, ∇ᵈTᵈₑ = 0; checked for scalar fields and light",
+     "mainLine": 955
+    },
+    {
+     "name": "clausius_iff_traceFree_einstein",
+     "file": "PhysProof/Physics/Gravity/ClausiusTraceFreeEquivalence.lean",
+     "line": 118,
+     "where": "main",
+     "says": "the heat rule alone does not give it: a curved example obeys the rule without conserved energy",
+     "mainLine": 118
+    },
     {
      "name": "scalarStressEnergy_conserved_on_shell",
      "file": "PhysProof/Physics/Gravity/CurvedFieldConservation.lean",
@@ -894,7 +1019,7 @@
     "jac95"
    ],
    "tested": [],
-   "plain": "Energy may move, but it may not appear or vanish at any point. The derivation needs this as an input. Nothing earlier on the road delivers it."
+   "plain": "Energy may move, but it may not appear or vanish at any point. The derivation needs this as an input. For classical matter, such as light, the computer has checked why it holds: the laws do not depend on how one draws coordinates. For quantum matter in curved spacetime nothing on the road delivers it."
   },
   {
    "id": "L16",
@@ -1674,8 +1799,17 @@
     }
    ],
    "assumes": [],
-   "gap": "A placeholder axiom here (HauptvermutungHolds), open in the literature. A statistical version was proved in 2025.",
-   "near": [],
+   "gap": "A placeholder axiom here (HauptvermutungHolds), open in the literature. A statistical version was proved in a paper of 2025. Here such a version is proved for flat 4D spacetime and for a factor times it: the chances of all orders are given, not one order.",
+   "near": [
+    {
+     "name": "random_order_table_law_eq_iff_lorentz_dilation_minkowski",
+     "file": "PhysProof/Foundations/Pregeometry/RandomOrderGeometryRecovery.lean",
+     "line": 780,
+     "where": "main",
+     "says": "flat 4D: the chances of all order tables of random points fix their law up to scale, shift and Lorentz map; one single order is not enough",
+     "mainLine": 780
+    }
+   ],
    "exp": {
     "kind": "math",
     "text": "Mathematics.",
@@ -1715,8 +1849,24 @@
     }
    ],
    "assumes": [],
-   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. For two layers this is shown in the literature, in general not. With real weights, an easier question, two layers are treated here, and orders with three layers are not suppressed.",
+   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. With quantum phases, orders with at most two layers and orders on three fixed layers are proved here to cancel strongly against their number. The sums need not vanish, the ways to form three layers are not added up, and nothing shows that orders like a spacetime win. With real weights, an easier question, orders with three layers are not suppressed.",
    "near": [
+    {
+     "name": "norm_twoLayerWeightSum_le_three_pow_of_norm_le_one",
+     "file": "PhysProof/Foundations/Pregeometry/TwoLayerOscillatingSum.lean",
+     "line": 441,
+     "where": "main",
+     "says": "at most two layers: with suitable phases the sum is at most 3ⁿ, against at least 2^⌊n²/4⌋ orders",
+     "mainLine": 441
+    },
+    {
+     "name": "norm_stdLayeredOscillatingSum4D_div_card_le",
+     "file": "PhysProof/Foundations/Pregeometry/ThreeLayerOscillatingSum4D.lean",
+     "line": 1345,
+     "where": "main",
+     "says": "three fixed layers with the 4D action: the sum is small against their number, except at resonant couplings",
+     "mainLine": 1345
+    },
     {
      "name": "real_weight_dense_suppression_4d",
      "file": "PhysProof/Foundations/Pregeometry/TwoLayerSuppression.lean",
@@ -1861,7 +2011,7 @@
    "scope": "",
    "theorems": [],
    "assumes": [],
-   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved, and no variation of it.",
+   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved. For the Einstein–Hilbert action itself, on one patch and without matter, it is proved that being at rest means Einstein’s equation. The step from the dots to it is missing.",
    "near": [
     {
      "name": "benincasaDowkerAction",
@@ -1870,6 +2020,14 @@
      "where": "main",
      "says": "",
      "mainLine": 68
+    },
+    {
+     "name": "ehActionOn_stationary_iff_einstein_eq_zero",
+     "file": "PhysProof/Foundations/Pregeometry/EinsteinHilbertVariation.lean",
+     "line": 1762,
+     "where": "main",
+     "says": "the goal on the smooth side: on one patch the curvature action is at rest under small local changes exactly if Einstein’s equation for empty space holds",
+     "mainLine": 1762
     }
    ],
    "exp": {
@@ -1918,8 +2076,8 @@
     "L03"
    ],
    "title": "Axioms about what?",
-   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. It has types for yes-or-no systems (StateSpace) and their pairs (ReadByParts). For two levels, the conditions of L25 now lead to density matrices. For more levels nothing leads there, so L01 stays open.",
-   "fix": "Extend it to more levels, pairs and transformations, then prove that the axioms give an equivalence with MState d."
+   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. It has types for yes-or-no systems (StateSpace) and their pairs (ReadByParts). For two levels, the conditions of L25 lead to density matrices, and for a pair of them to two qubits or their mirror image. For three systems or more levels nothing leads there, so L01 is a special case.",
+   "fix": "Add a third system, which should exclude the mirror image, then more levels and transformations, then prove that the axioms give an equivalence with MState d."
   },
   {
    "id": "J02",
@@ -1937,9 +2095,10 @@
     "L08",
     "L09"
    ],
-   "title": "Two flows that never meet",
-   "text": "CanonicalTomita builds a modular flow for any cyclic and separating vector. For a wedge of flat spacetime and the free scalar field with mass above 0, the boosts are proved to be a modular flow of the vacuum (BisognanoWichmannFreeScalar). That there is only one such flow is a textbook fact; no theorem here says it.",
-   "fix": "Prove that an algebra and a vector have only one modular flow. Other fields stay open."
+   "title": "Two flows that turned out to be one",
+   "text": "CanonicalTomita builds a modular flow for any cyclic and separating vector, and for a wedge of flat spacetime the boosts are a modular flow of the vacuum. Both are now proved to be the same: two modular data with the same algebra and vector have the same flow (standardModularData_unitary_eq), and on the wedge only the boosts are thermal at 2π (wedge_kms_2pi_flow_iff_boost). This holds for flows by unitaries that keep the vector.",
+   "fix": "Done: one flow for one algebra and one vector (KMSModularFlowUniqueness). Other fields stay open.",
+   "closed": true
   },
   {
    "id": "J04",
@@ -1958,7 +2117,7 @@
     "L14"
    ],
    "title": "Five spacetimes",
-   "text": "An order with any set function (LorentzianManifold), MinkowskiSpace, metric fields on open sets (NullCone), conformally flat regions in 1+1D, and two forms at one point (JacobsonData). Results do not carry over from one to the next.",
+   "text": "An order with any set function (LorentzianManifold), MinkowskiSpace, metric fields on open sets (NullCone), conformally flat regions in 1+1D, and two forms at one point (JacobsonData). Results do not carry over from one to the next. A dictionary now joins five notations, all of them for flat 4D spacetime (SpacetimePointDictionary). MinkowskiSpace is one of these; the other four spacetimes named here are still separate.",
    "fix": "One type of metric field; the others as cases of it."
   },
   {
@@ -2005,9 +2164,9 @@
  ],
  "plain": [
   "Can gravity be derived from information? The page draws the two known roads and marks every step for what it is. Press SEND SIGNAL: the light runs as far as the steps you accept will carry it.",
-  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Four more are proved for a special case only: the rule for chances (L02), the comparison of simple states of one field on half of flat space (L08), the warmth of that field (L09), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the nine.",
-  "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, was done by others on paper and is not in this library.",
-  "Accept published papers, the special cases and three assumptions as well, and the upper road does reach Einstein’s equation. The three assumptions are the price: a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example the rule for chances also for fields. And that chances add up and depend only on the outcome is assumed, not explained.",
+  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Five more are proved for a special case only: the start from rules about information, for the smallest system and for two of them (L01), the rule for chances (L02), the comparison of simple states of one field on half of flat space (L08), the warmth of that field (L09), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the ten.",
+  "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, is proved here for the smallest system and for two of them together, if their states form a ball. For everything larger it was done by others on paper and is not in this library.",
+  "Accept the special cases and three assumptions as well, and the upper road does reach Einstein’s equation. The three assumptions are the price: a spacetime that is already there; a temperature for every tiny horizon in it, with heat equal to temperature times entropy and entropy equal to area; and energy that is conserved at every point. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example that the papers are right about larger systems, and that the rule for chances also holds for fields. And that chances add up and depend only on the outcome is assumed, not explained.",
   "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture. Its first step is proved only under a strong extra condition.",
   "Neither road yet gives a confirmed number that differs from the physics we already have."
  ],

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Gravity.LinearizedAreaIdentity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In weak gravity, the curvature along a light ray, added up over a flat plane, equals minus the acceleration of the plane’s area.",
+    "formal_envelope": "Small changes of flat 4D spacetime, treated to first order. They must be smooth and fall off across the plane at a stated rate. The plane is the edge of any moved or turned half-space.",
+    "proof_engine": "The curvature along the ray is split into the second derivative of the area element and terms that are derivatives along the plane. The decay makes those terms vanish at infinity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LinearizedAreaIdentity.smoothedNewtonian_admissible_witness",
+      "PhysProof.LinearizedAreaIdentity.expandingGaussian_convergent_area_witness"
+    ],
+    "audit_notes": "Standard axioms only. The area itself may be infinite: the smoothed field of a mass is such an example. The acceleration is then defined by the changes of the area element."
+  },
+  "literature": {
+    "bib_keys": [
+      "HollandsIshibashi2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HollandsIshibashi2019",
+        "ref": "Class. Quantum Grav. 36, 195001 (2019)",
+        "role": "Area and energy flux at first order"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HollandsIshibashi2019",
+        "ref": "Class. Quantum Grav. 36, 195001 (2019)",
+        "role": "Area and energy flux at first order"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper works with horizons and infinity. Here it is a flat plane with an explicit condition on decay.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integration by parts, no curvature.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak gravity on flat spacetime, first order.",
+      "where_idealization_breaks": [
+        "Strong gravity is left out.",
+        "Nothing here links area to matter or entropy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A plane of light rays starts out parallel. Mass bends the rays towards each other, so the area they cover grows more and more slowly, then shrinks. This file makes that exact for weak gravity: the sum of the bending is minus the acceleration of the area.",
+    "paper_vs_kernel_trap": "`integral_linRicci_poincare_eq_neg_areaAccel` is geometry. It contains neither Einstein’s equation nor matter.",
+    "key_equation_ascii": "integral Ric(k,k) d^2y = - A''(s)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Light rays that pass a mass are focused: Ric(k,k) is above zero inside matter, so the area accelerates downwards. In empty space Ric is 0 and the area changes at a constant rate, at first order."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The change falls off fast enough",
+      "formal_binder": "(hh : AdmissiblePerturbation h)",
+      "what_breaks_if_dropped": "If it falls off as slowly as one over the distance, the terms at infinity stay and the identity fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.LinearizedAreaIdentity.invLinearDecay_fails_area_identity",
+      "witness_module": "PhysProof.Physics.Gravity.LinearizedAreaIdentity"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LinearizedAreaIdentity.integral_linRicci_poincare_eq_neg_areaAccel",
+    "informal_claim": "For smooth symmetric first-order changes of flat 4D spacetime with the stated decay, the integral of Ric(k,k) over each edge plane equals minus the area acceleration along k.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Put the decay that a proof needs into the statement, and show an example that fails without it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Put the same identity on curved planes."
+}

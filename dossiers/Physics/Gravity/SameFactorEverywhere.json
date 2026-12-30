@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.Gravity.SameFactorEverywhere",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If heat buys area at a rate that varies from place to place, energy conservation makes the drift, weighted by matter, a gradient. If entropy is a density times area, the density is constant.",
+    "formal_envelope": "A smooth curved spacetime region with Jacobson's heat rule assumed. The second statement needs a connected region and a differentiable density.",
+    "proof_engine": "As for two kinds of matter, with the rate as a function. For the density, the first-order term of the entropy along a horizon has to vanish by itself."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State (1995)",
+        "role": "The heat rule on local horizons"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SameFactorEverywhere",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Jacobson assumes a constant density of entropy per area. Here it is either a rate that may vary or a density whose constancy is shown.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical matter on a smooth spacetime.",
+      "where_idealization_breaks": [
+        "For vacuum energy each rate is allowed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The two readings differ. A varying rate in front of the heat is possible, for example with dust: see SameFactorExamples. A varying density in front of the area is not: `density_constant`.",
+    "key_equation_ascii": "heat = T d(eta A) on each horizon => eta constant",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connected region",
+      "formal_binder": "(hconn : IsPreconnected U)",
+      "what_breaks_if_dropped": "In two separate regions the density can have two different values.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Drift in time",
+      "formal_binder": "(hdrift : pd 0 a x ≠ 0)",
+      "what_breaks_if_dropped": "With a constant rate dust may be uneven, as in ordinary gravity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.SameFactorEverywhere.density_constant",
+    "informal_claim": "If the heat on each local horizon equals temperature times the change of a density times the area, up to second order, the density is the same everywhere in a connected region.",
+    "key_tactic_idioms": [
+      "HasDerivAt",
+      "Asymptotics.IsLittleO"
+    ],
+    "anti_goodhart_lesson": "Write down where a varying factor stands before calling it constant.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow entropy that also depends on curvature, as in other theories of gravity."
+}

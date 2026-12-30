@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Gravity.ClausiusTraceFreeEquivalence",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The rule that heat buys area on every small horizon is the same as Einstein’s equation without its trace: it fixes neither energy conservation nor 1/4G.",
+    "formal_envelope": "One patch of curved 4D spacetime with a smooth metric and a smooth symmetric energy tensor. The rule says for each small horizon: heat equals temperature times entropy, and entropy is a constant η times area.",
+    "proof_engine": "The rule tests the tensors on light rays only. A symmetric tensor that vanishes on all light rays is a multiple of the metric, so everything is fixed but the trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ClausiusTraceFreeEquivalence.witness_curved_nonconserved_clausius_nonconstant_lambda",
+      "PhysProof.ClausiusTraceFreeEquivalence.witness_curved_arbitrary_eta_einstein"
+    ],
+    "audit_notes": "Standard axioms only. Examples in curved spacetime show the freedom that is left: matter that isn’t conserved, and every value of η."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "AlonsoSerranoLiska2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "Einstein’s equation from the heat rule"
+      },
+      "direct_formalized_source": {
+        "bib_key": "AlonsoSerranoLiska2020",
+        "ref": "Phys. Rev. D 102, 104056 (2020)",
+        "role": "The rule gives the trace-free equation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Jacobson adds conserved energy and gets the full equation. Here it is shown what the rule gives without it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and traces, no curvature.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One patch in four dimensions.",
+      "where_idealization_breaks": [
+        "The heat rule itself is assumed.",
+        "Quantum corrections to entropy are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Jacobson’s idea is that gravity is like the physics of heat. This file reads the bill: what exactly do you get for the heat rule? Nine of the ten equations at each point. The tenth, and the strength of gravity, have to be paid for separately.",
+    "paper_vs_kernel_trap": "`clausius_iff_traceFree_einstein` is an equivalence. It doesn’t derive the heat rule from anything.",
+    "key_equation_ascii": "heat rule  <=>  R_ab - R g_ab/4 = (2 pi/(hbar eta)) (T_ab - T g_ab/4)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ],
+    "try_it": "Add a constant times the metric to T. On a light ray the metric gives 0, so the heat doesn’t change. The rule can’t see this change, though it acts like a cosmological constant."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The rule holds on every horizon",
+      "formal_binder": "ClausiusOnEveryLocalHorizon g T U ħ η",
+      "what_breaks_if_dropped": "With few light directions a tensor isn’t fixed up to a multiple of the metric.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Conserved energy is a separate condition",
+      "formal_binder": "divergence (flrw4 α) (flrw4NonConservedSource α ħ η) 0 x = 1",
+      "what_breaks_if_dropped": "There is a curved example that obeys the heat rule, where energy isn’t conserved and Λ changes from place to place.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ClausiusTraceFreeEquivalence.witness_curved_nonconserved_clausius_nonconstant_lambda",
+      "witness_module": "PhysProof.Physics.Gravity.ClausiusTraceFreeEquivalence"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.05,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ClausiusTraceFreeEquivalence.clausius_iff_traceFree_einstein",
+    "informal_claim": "On an open 4D patch with smooth Lorentzian metric and smooth symmetric T, the relation of heat and area on all local horizons with ħ, η > 0 holds exactly if the trace-free Einstein equation with factor 2π/(ħη) does.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "For a derivation, list what it leaves open, and prove that these things are really open.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the heat rule from the entropy of a quantum field."
+}

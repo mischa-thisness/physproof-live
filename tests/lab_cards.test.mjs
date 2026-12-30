@@ -76,7 +76,7 @@ test('the numbers on the cards are those of the data files', () => {
   assert.deepEqual([...figs.ROAD], chain.road.main.map(status), 'road in the drawing');
   assert.deepEqual([...figs.BRANCH], chain.road.causal.map(status), 'branch in the drawing');
   const links = (kind) => figs.ROAD.filter((s) => s === kind).length;
-  has('chain', `${links('proved')} of ${figs.ROAD.length} links proved`, `${links('literature')} link${links('literature') === 1 ? '' : 's'} from the literature · ${links('assumed')} assumed · ${links('missing')} missing`);
+  has('chain', `${links('proved')} of ${figs.ROAD.length} links proved`, `${links('special')} special cases · ${links('literature') ? `${links('literature')} link${links('literature') === 1 ? '' : 's'} from the literature · ` : ''}${links('assumed')} assumed · ${links('missing')} missing`);
 
   const lab = data('lab');
   const { published_fig4a: bell, inference } = lab;

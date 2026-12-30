@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Physics.Gravity.ExactEntropyNoArea",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If exact entropy rules hold at every size, one limit per area holds for all parts of a thin layer, and plates far apart share less and less, then wide plates have no entropy per area.",
+    "formal_envelope": "Stacks of plates in flat 4D spacetime. The exact rules are those of Casini: finite, not negative, strongly subadditive on slices slower than light, and equal for bent, shifted and boosted copies.",
+    "proof_engine": "Many thin plates fit into one thin layer. Each new plate would add the same amount, and the common limit forbids that. So all stacks hold the same, plates share everything, and fading leaves zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. `sharing_fades_iff`: given the rules and the limit, fading is the same as zero entropy per area."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2004",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2004",
+        "ref": "Geometric entropy, area and strong subadditivity (2004)",
+        "role": "Entropy rules on slices of flat spacetime"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ExactEntropyNoArea",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Casini gets an entropy proportional to the area from exact rules. The common limit and the fading are added here, and then the factor is zero.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact rules at every size, however small.",
+      "where_idealization_breaks": [
+        "A smallest length, or rules that hold only approximately, avoid the result.",
+        "Entropy of other kinds, such as a constant, stays possible."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cut a thin layer into ten thin plates with gaps, then into a hundred. The exact rules know no length, so each plate counts as much as a thick one. If the layer holds only a limited amount, plates can't add up: they must all hold the same thing. If far plates also share nothing, there is nothing to hold.",
+    "paper_vs_kernel_trap": "This isn't a result against black hole entropy. It says that an area law can't have exact rules at every size, a common limit and fading at once. The module OneSurfaceFactor assumes the quantum rules just for one observer at rest.",
+    "key_equation_ascii": "exact rules + common limit + fading => S(plate) / area -> 0",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ],
+    "try_it": "Take ten plates in a layer that holds at most K per area. If each new plate added d, then 9·d ≤ K. With a thousand plates 999·d ≤ K. The number of plates has no limit, so d = 0."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sharing fades",
+      "formal_binder": "(hfade : PlateSharingFades S)",
+      "what_breaks_if_dropped": "One unit for each line across the layer, however many plates it meets, has entropy one per area.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.ExactEntropyNoAreaExamples.fading_is_needed",
+      "witness_module": "PhysProof.Physics.Gravity.ExactEntropyNoAreaExamples"
+    },
+    {
+      "hypothesis_label": "One limit for all parts of a layer",
+      "formal_binder": "(h : FinitePerArea S ε K)",
+      "what_breaks_if_dropped": "Counting walls has no common limit and two units per area.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.ExactEntropyNoAreaExamples.common_bound_is_needed",
+      "witness_module": "PhysProof.Physics.Gravity.ExactEntropyNoAreaExamples"
+    },
+    {
+      "hypothesis_label": "Rules for moving observers",
+      "formal_binder": "(hS : IsExactEntropyIn plates movingFrame S)",
+      "what_breaks_if_dropped": "Volume obeys the rules for observers at rest and has the thickness as entropy per area.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.ExactEntropyNoAreaExamples.moving_observers_are_needed",
+      "witness_module": "PhysProof.Physics.Gravity.ExactEntropyNoAreaExamples"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.ExactEntropyNoArea.no_area_term",
+    "informal_claim": "If the exact rules hold for stacks of plates, one K limits the entropy per area of all parts of a layer, and shared entropy gets as small as one likes for some pairs of plates, each plate has entropy density 0.",
+    "key_tactic_idioms": [
+      "Archimedean",
+      "le_antisymm"
+    ],
+    "anti_goodhart_lesson": "A proof that a road is closed needs an example for each assumption that carries it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Let the rules hold only above a smallest length and find the largest possible entropy per area."
+}
