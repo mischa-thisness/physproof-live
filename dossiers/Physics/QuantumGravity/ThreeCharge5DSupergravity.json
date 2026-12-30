@@ -119,7 +119,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.threeCharge_stu_field_equations_iff",
-    "informal_claim": "For r₁, r₅, r_N > 0 and real κ, q₁, q₂, q₃, at every point of the exterior chart: the Einstein tensor of the three-charge metric in five dimensions equals the energy tensor of its three scalars plus κ times that of the three weighted radial electric fields, and the scalars obey their field equations, if and only if 2κqᵢ² = 1 for each i.",
+    "informal_claim": "For r₁, r₅, r_N > 0 and real κ, q₁, q₂, q₃, at every point of the exterior chart: the Einstein tensor of the three-charge metric in five dimensions equals half the energy tensor of its three scalars plus κ times that of the three weighted radial electric fields, and the scalars obey their field equations, if and only if 2κqᵢ² = 1 for each i.",
     "key_tactic_idioms": [
       "obtain",
       "refine",

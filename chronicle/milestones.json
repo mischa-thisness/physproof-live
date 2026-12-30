@@ -100,7 +100,7 @@
       ],
       "feed": {
         "tag": "PHYSICS",
-        "title": "Can quantum phases make spacetime win against layered orders? At special couplings they can’t.",
+        "title": "Can quantum phases make flat 2D orders win against layered ones? At special couplings they can’t.",
         "text": "There, three-layer orders outweigh all that fit into flat 2D. At other couplings our bound is too weak to decide, and the file proves how strong a better one must be. The comparison with 4D spacetime is open."
       }
     },
@@ -108,7 +108,7 @@
       "id": "all-three-layer-orders-cancel",
       "short_label": "Three-layer orders",
       "date_utc": "2026-12-30T20:40:28Z",
-      "title": "Quantum phases cancel all three-layer orders together, except at special couplings",
+      "title": "Quantum phases cancel full three-layer orders against their number, except at special couplings",
       "summary": "If spacetime is made of discrete points, one needs to know why it doesn’t look like a sandwich. Kleitman and Rothschild showed in 1975 that almost all large orders have just three layers: some points at the bottom, about half in the middle, the others on top. Such an order looks like no spacetime. In quantum theory every order carries a phase, like the hand of a clock, and the hands are added. In 2023 Carlip, Carlip and Surya found that this suppresses layered orders. An earlier file here proved a bound for three layers that are fixed beforehand. The new file adds up all full three-layer orders of labelled points, and each counts once. Divided by their number, the sum tends to zero as the number of points grows, and quickly. There is an exact condition: at special couplings, where each link turns the hand by whole turns, nothing cancels at all. The result has limits. The sum is small against the number of these orders, which is huge, so it can still be large. Orders with other numbers of layers are left out, and nothing shows that orders like a spacetime win. So this step stays missing on the map, and 5 of 14 steps on the main road are proved in full.",
       "commits": {
         "physproof": "6401cc544424b2b3f73edd1df202c952711adb1b",
@@ -180,7 +180,7 @@
       ],
       "feed": {
         "tag": "PHYSICS",
-        "title": "Most discrete orders look like a sandwich. Their quantum phases cancel, except at special couplings.",
+        "title": "Most discrete orders look like a sandwich. Full ones cancel against their number, but not always.",
         "text": "The sum over all full three-layer orders, each counted once, becomes small against their number exactly when the coupling isn’t resonant. Whether orders like a spacetime then win is still open."
       }
     },
@@ -359,7 +359,7 @@
       "short_label": "Round bodies",
       "date_utc": "2026-12-30T18:57:34Z",
       "title": "Balls follow the rule for entropy and area, if one more thing is assumed",
-      "summary": "Three new files continue the road from information to gravity, and each says what it leaves open. The first is about entropy per area. Under stated rules, boxes and slanted walls in flat space share one number. Now every body with flat faces and no dents shares it. Cylinders and balls do too, but only with one more assumption: a dent-free body inside another never has more entropy. Quantum theory doesn’t promise that. The size of the number stays open. The second is about the link between a wave’s information and its gravity, which compares entropy with area. In the usual coordinates that area is infinite for a wave with energy. The file finds coordinates in which it is finite, for every wave of a simple field in weak gravity. This is a choice of description, not a new kind of wave. It has a price: the usual condition on coordinates is lost, and the area at some edge falls without bound. That entropy and area balance is still assumed. The third returns to the special black hole in five dimensions. An earlier entry checked that it solves Einstein’s equation if its three charges are equal. Now the charges can differ. Electric fields alone then don’t suffice, whatever their strength, and further fields called scalars are needed. The solution was known, and all fields are put in by hand. It says nothing about why area is entropy. Four new pictures show the results of the last round. No step of the map changes its status: 5 of 14 are proved in full.",
+      "summary": "Three new files continue the road from information to gravity, and each says what it leaves open. The first is about entropy per area. Under stated rules, boxes and slanted walls in flat space share one number. Now every body with flat faces and no dents shares it. Cylinders and balls do too, but only with one more assumption: a dent-free body inside another never has more entropy. Quantum theory doesn’t promise that. The size of the number stays open. The second is about the link between a wave’s information and its gravity, which compares entropy with area. In the usual coordinates that area is infinite for a wave with energy. The file finds coordinates in which it is finite, for every wave of a simple field in weak gravity. This is a choice of description, not a new kind of wave. It has a price: the usual condition on coordinates is lost, and the area at some edge falls without bound. That entropy and area balance is still assumed. The third returns to the special black hole in five dimensions. An earlier entry checked that it solves Einstein’s equation if its three charges are equal. Now the charges can differ. Radial electric fields alone then don’t suffice, whatever their strength, and the solution also uses further fields called scalars. The solution was known, and all fields are put in by hand. It says nothing about why area is entropy. Four new pictures show the results of the last round. No step of the map changes its status: 5 of 14 are proved in full.",
       "commits": {
         "physproof": "41a93b7b48516ac3bec3bd5c8e287e06adb00ebd",
         "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",

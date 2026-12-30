@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two groups of orders compete. The sandwiches with three layers are far more numerous, the orders of a flat spacetime are few. Quantum phases could still make the sandwiches cancel. At special couplings all phases agree, so nothing cancels and the sandwiches win. Elsewhere they do cancel in part, but the bound proved so far is far too weak to say who wins.",
+    "physical_picture": "Two groups of orders compete. The sandwiches with three layers are far more numerous, the orders that fit into flat 2D spacetime are few. Quantum phases could still make the sandwiches cancel. At special couplings all phases agree, so nothing cancels and the sandwiches win. Elsewhere they do cancel in part, but the bound proved so far is far too weak to say who wins.",
     "paper_vs_kernel_trap": "`minkowskiTwoOscillatingToFullSumRatio_tendsto_zero_of_abs_cos_eq_one` needs a resonant coupling. At other couplings the file speaks about bounds. It doesn’t say that the sum over the sandwiches is large there.",
     "key_equation_ascii": "|sum over flat 2D orders| / |sum over full three-layer orders| -> 0   at resonance",
     "glossary_anchors": [
