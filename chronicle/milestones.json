@@ -25,11 +25,83 @@
   },
   "milestones": [
     {
+      "id": "corrections-to-the-newest-pages",
+      "short_label": "Corrections",
+      "date_utc": "2026-12-30T22:13:28Z",
+      "title": "A second reading found errors on the newest pages, and they are corrected",
+      "summary": "A computer checks the theorems here, but not the sentences about them. So Gemini compared the texts and pictures of the eleven newest numbered theorems, PP-0502 to PP-0512, with the Lean files. It listed 41 sentences as wrong or too strong. A Claude session has checked most of them so far, and this release corrects those on eight pages. The proofs themselves don’t change. Some sentences were wrong. The formula for the black hole with three charges lacked a factor of one half. A picture said that a file gives no bound on the entropy per area, but it does give an upper one. Another named two sources that the theorem doesn’t rest on. Others claimed too much. The area in the link to gravity falls without bound only if the wave has energy. Radial electric fields alone don’t suffice for the black hole with unequal charges; nothing was shown about other electric fields. And layered orders were compared with orders in flat spacetime of two dimensions, not with spacetime as such. Where the journal itself was wrong, the entry now says what was corrected. The remarks on two more pages, and a list of conditions that some short texts leave out, are still to be checked. No step on the map changes its status.",
+      "commits": {
+        "physproof": "0605b0cd18172336a1e4d32a533edc4da52348c0",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "f9546955a21ac13ea3cc3556e3fc9782def95e11"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.145",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed. Gemini compared the texts with the Lean files. A Claude session read the Lean statements behind the corrected sentences before changing them. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "Not affected: no theorem changed."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2281,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "The proofs are checked by a computer, the sentences about them are not. We found errors in some.",
+        "text": "A missing factor of one half, a wrong source, and claims that went too far: eight of the newest pages and pictures are corrected. No theorem changes. More remarks are still being checked."
+      }
+    },
+    {
       "id": "three-layers-against-flat-spacetime",
       "short_label": "Layers or spacetime",
       "date_utc": "2026-12-30T21:08:16Z",
       "title": "At special couplings, layered orders outweigh flat two-dimensional ones, phases included",
-      "summary": "The entry before this one shows that quantum phases cancel full three-layer orders strongly against their own number. Does that suffice for something like spacetime to win? The new file compares them with the orders that fit into flat spacetime with one space dimension. There are far fewer of those: for 100 points at most 10⁴⁰⁰, against more than 10⁷⁹⁰ sandwiches. At special couplings, where each link turns the phase by whole turns, nothing cancels. There the flat orders become negligible as the number of points grows, phases included. At all other couplings the sandwiches cancel in part, but the bound we have falls like a fixed number to the power n, and the file proves that no bound of this kind can decide the comparison. One would need a fall about like 2 to the power minus n²/4. That says how strong a better theorem must be. It says nothing about the true size of the sum, which may be much smaller than the bound. Orders that fit into four-dimensional spacetime are not compared. The step stays missing on the map, and 5 of 14 steps on the main road are proved in full.",
+      "summary": "The entry before this one shows that quantum phases cancel full three-layer orders strongly against their own number. Does that suffice for something like spacetime to win? The new file compares them with the orders that fit into flat spacetime with one space dimension. There are far fewer of those: for 100 points at most 10⁴⁰⁰, against more than 10⁷⁹⁰ sandwiches. At special couplings, where each link turns the phase by whole turns, nothing cancels. There the flat orders become negligible as the number of points grows, phases included. At all other couplings the sandwiches cancel in part, but the bound we have falls like a fixed number to the power n, and the file proves that no bound of this kind can decide the comparison. One would need a fall about like 2 to the power minus n²/4. That says how strong a better theorem must be. It says nothing about the true size of the sum, which may be much smaller than the bound. Orders that fit into four-dimensional spacetime are not compared. The step stays missing on the map, and 5 of 14 steps on the main road are proved in full. Corrected on 30 December 2026: the first title in the feed said spacetime, but only orders that fit into flat 2D spacetime are compared.",
       "commits": {
         "physproof": "0605b0cd18172336a1e4d32a533edc4da52348c0",
         "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
@@ -100,7 +172,7 @@
       ],
       "feed": {
         "tag": "PHYSICS",
-        "title": "Can quantum phases make spacetime win against layered orders? At special couplings they can’t.",
+        "title": "Can quantum phases make flat 2D orders win against layered ones? At special couplings they can’t.",
         "text": "There, three-layer orders outweigh all that fit into flat 2D. At other couplings our bound is too weak to decide, and the file proves how strong a better one must be. The comparison with 4D spacetime is open."
       }
     },
@@ -108,8 +180,8 @@
       "id": "all-three-layer-orders-cancel",
       "short_label": "Three-layer orders",
       "date_utc": "2026-12-30T20:40:28Z",
-      "title": "Quantum phases cancel all three-layer orders together, except at special couplings",
-      "summary": "If spacetime is made of discrete points, one needs to know why it doesn’t look like a sandwich. Kleitman and Rothschild showed in 1975 that almost all large orders have just three layers: some points at the bottom, about half in the middle, the others on top. Such an order looks like no spacetime. In quantum theory every order carries a phase, like the hand of a clock, and the hands are added. In 2023 Carlip, Carlip and Surya found that this suppresses layered orders. An earlier file here proved a bound for three layers that are fixed beforehand. The new file adds up all full three-layer orders of labelled points, and each counts once. Divided by their number, the sum tends to zero as the number of points grows, and quickly. There is an exact condition: at special couplings, where each link turns the hand by whole turns, nothing cancels at all. The result has limits. The sum is small against the number of these orders, which is huge, so it can still be large. Orders with other numbers of layers are left out, and nothing shows that orders like a spacetime win. So this step stays missing on the map, and 5 of 14 steps on the main road are proved in full.",
+      "title": "Quantum phases cancel full three-layer orders against their number, except at special couplings",
+      "summary": "If spacetime is made of discrete points, one needs to know why it doesn’t look like a sandwich. Kleitman and Rothschild showed in 1975 that almost all large orders have just three layers: some points at the bottom, about half in the middle, the others on top. Such an order looks like no spacetime. In quantum theory every order carries a phase, like the hand of a clock, and the hands are added. In 2023 Carlip, Carlip and Surya found that this suppresses layered orders. An earlier file here proved a bound for three layers that are fixed beforehand. The new file adds up all full three-layer orders of labelled points, and each counts once. Divided by their number, the sum tends to zero as the number of points grows, and quickly. There is an exact condition: at special couplings, where each link turns the hand by whole turns, nothing cancels at all. The result has limits. The sum is small against the number of these orders, which is huge, so it can still be large. Orders with other numbers of layers are left out, and nothing shows that orders like a spacetime win. So this step stays missing on the map, and 5 of 14 steps on the main road are proved in full. Corrected on 30 December 2026: the first titles spoke of all three-layer orders and left out that the sum is small only against their number.",
       "commits": {
         "physproof": "6401cc544424b2b3f73edd1df202c952711adb1b",
         "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
@@ -180,7 +252,7 @@
       ],
       "feed": {
         "tag": "PHYSICS",
-        "title": "Most discrete orders look like a sandwich. Their quantum phases cancel, except at special couplings.",
+        "title": "Most discrete orders look like a sandwich. Full ones cancel against their number, but not always.",
         "text": "The sum over all full three-layer orders, each counted once, becomes small against their number exactly when the coupling isn’t resonant. Whether orders like a spacetime then win is still open."
       }
     },
@@ -359,7 +431,7 @@
       "short_label": "Round bodies",
       "date_utc": "2026-12-30T18:57:34Z",
       "title": "Balls follow the rule for entropy and area, if one more thing is assumed",
-      "summary": "Three new files continue the road from information to gravity, and each says what it leaves open. The first is about entropy per area. Under stated rules, boxes and slanted walls in flat space share one number. Now every body with flat faces and no dents shares it. Cylinders and balls do too, but only with one more assumption: a dent-free body inside another never has more entropy. Quantum theory doesn’t promise that. The size of the number stays open. The second is about the link between a wave’s information and its gravity, which compares entropy with area. In the usual coordinates that area is infinite for a wave with energy. The file finds coordinates in which it is finite, for every wave of a simple field in weak gravity. This is a choice of description, not a new kind of wave. It has a price: the usual condition on coordinates is lost, and the area at some edge falls without bound. That entropy and area balance is still assumed. The third returns to the special black hole in five dimensions. An earlier entry checked that it solves Einstein’s equation if its three charges are equal. Now the charges can differ. Electric fields alone then don’t suffice, whatever their strength, and further fields called scalars are needed. The solution was known, and all fields are put in by hand. It says nothing about why area is entropy. Four new pictures show the results of the last round. No step of the map changes its status: 5 of 14 are proved in full.",
+      "summary": "Three new files continue the road from information to gravity, and each says what it leaves open. The first is about entropy per area. Under stated rules, boxes and slanted walls in flat space share one number. Now every body with flat faces and no dents shares it. Cylinders and balls do too, but only with one more assumption: a dent-free body inside another never has more entropy. Quantum theory doesn’t promise that. The size of the number stays open. The second is about the link between a wave’s information and its gravity, which compares entropy with area. In the usual coordinates that area is infinite for a wave with energy. The file finds coordinates in which it is finite, for every wave of a simple field in weak gravity. This is a choice of description, not a new kind of wave. It has a price: the usual condition on coordinates is lost, and the area at some edge falls without bound. That entropy and area balance is still assumed. The third returns to the special black hole in five dimensions. An earlier entry checked that it solves Einstein’s equation if its three charges are equal. Now the charges can differ. Radial electric fields alone then don’t suffice, whatever their strength, and the solution also uses further fields called scalars. The solution was known, and all fields are put in by hand. It says nothing about why area is entropy. Four new pictures show the results of the last round. No step of the map changes its status: 5 of 14 are proved in full. Corrected on 30 December 2026: the first version said that electric fields of any kind don’t suffice for unequal charges. Only radial ones are ruled out.",
       "commits": {
         "physproof": "41a93b7b48516ac3bec3bd5c8e287e06adb00ebd",
         "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
