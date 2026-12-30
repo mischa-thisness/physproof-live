@@ -2812,6 +2812,14 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Pregeometry.PoissonSprinklingGeometryRecovery"],
     relPaths: ["PhysProof/Foundations/Pregeometry/PoissonSprinklingGeometryRecovery.lean"],
   },
+  {
+    id: "myrheim-meyer-4d-poisson-consistency",
+    src: "/visuals/349_myrheim_meyer_4d_poisson_consistency.svg",
+    title: "Poisson sprinkling in flat 4D diamonds converges to 1/10 related pairs and separates 2D vs 4D",
+    caption: "Special case (E0, standard axioms): spatial-Poisson points placed in flat 2D or 4D diamonds near 1/2 vs 1/10 related pairs; τ∈(1/10,1/2) splits them; curved space open.",
+    modules: ["PhysProof.Foundations.Pregeometry.MyrheimMeyer4DPoissonConsistency"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/MyrheimMeyer4DPoissonConsistency.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
