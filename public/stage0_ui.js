@@ -25,8 +25,8 @@ const tone = (ok, text, tip, attrs = {}) => h('span', { class: `pill eng-tier-${
 /** Marks figures of earlier runs with the day of each run. A file that gives no day gets no mark. */
 const recordedOn = (...days) => [...new Set(days)].filter(Boolean).map((d) => ` · recorded ${d}`).join('');
 
-function table(heads, rows) {
-  return h('table', { class: 't-t' },
+function table(cls, heads, rows) {
+  return h('table', { class: `t-t ${cls}` },
     h('thead', null, h('tr', null, heads.map(([name, tip]) => h('th', { tip }, name)))),
     h('tbody', null, rows.map(({ tip, cells }) => h('tr', { tip }, cells.map((c) => h('td', null, c))))));
 }
@@ -139,8 +139,8 @@ export async function mountStage0(host, { metal, onOpenSource, onVerifyProof } =
 
   const live = h('div', { class: 'eng-stack' });
   const fixed = h('div', { class: 'eng-stack' },
-    table([['GATE', 'eng.stepper.hdr'], ['STATE', 'eng.th.state'], ['MEASURED', 'eng.th.measured']], gateRows(metal)),
-    metal && table([['PART'], ['MEASURED', 'eng.th.measured'], ['SOURCE', 'eng.btn.source']], PARTS.map(([id, name, path]) => ({
+    table('s0-gates', [['GATE', 'eng.stepper.hdr'], ['STATE', 'eng.th.state'], ['MEASURED', 'eng.th.measured']], gateRows(metal)),
+    metal && table('s0-parts', [['PART'], ['MEASURED', 'eng.th.measured'], ['SOURCE', 'eng.btn.source']], PARTS.map(([id, name, path]) => ({
       cells: [id, metal.metric[id], onOpenSource ? h('button', { type: 'button', class: 'soc-t-src', title: path, click: () => onOpenSource(path, { repo: 'system', title: path }) }, name) : path],
     }))));
   host.replaceChildren(live, fixed);

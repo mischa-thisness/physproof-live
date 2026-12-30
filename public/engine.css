@@ -356,7 +356,8 @@
 @media (max-width: 767px) {
   .ctrl-mlp-panel .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   :is(.engine-view, .eng-host, .ctrl-mlp-panel) .btn { height: auto; min-height: var(--ctrl-h); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-  .eng-host .t-t tr { grid-template-columns: minmax(0, 1fr) auto; }
-  .eng-host .t-t td:nth-child(2) { justify-self: end; }
-  .eng-host .t-t td:nth-child(3) { grid-column: 1 / -1; }
+  /* Name and state, or name and source, in one line, the measured values below. */
+  .t-t:is(.s0-gates, .s0-parts) tr { grid-template-columns: minmax(0, 1fr) auto; }
+  .t-t:is(.s0-gates, .s0-parts) tr > :first-child { grid-column: 1; }
+  .t-t:is(.s0-gates, .s0-parts) tr > :is(.s0-gates :nth-child(3), .s0-parts :nth-child(2)) { grid-column: 1 / -1; grid-row: 2; }
 }

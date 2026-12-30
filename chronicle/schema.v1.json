@@ -138,7 +138,7 @@
               "additionalProperties": false,
               "required": ["kind", "label", "target"],
               "properties": {
-                "kind": { "enum": ["article", "verify", "lab", "soc", "os"] },
+                "kind": { "enum": ["article", "verify", "lab", "soc", "os", "engine"] },
                 "label": { "type": "string", "minLength": 3, "maxLength": 80 },
                 "target": { "type": "string", "minLength": 1, "maxLength": 180 },
                 "repo": { "enum": ["physproof", "system", "live", "forge"] }
