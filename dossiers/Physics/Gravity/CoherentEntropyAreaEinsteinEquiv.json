@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.Gravity.CoherentEntropyAreaEinsteinEquiv",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In weak gravity on flat space, relative entropy and area/4G balance along every light ray, in their second changes, exactly if Einstein’s linear equation holds. Why they should balance isn’t derived.",
+    "formal_envelope": "Small smooth changes of flat 4D spacetime, first order, with a stated decay. Matter is a coherent wave of a free scalar field with mass, and it doesn’t feel the change. Its energy tensor is the canonical one. The balance must hold on every wedge, in every frame, at every shift.",
+    "proof_engine": "The second change of relative entropy is the energy flow through the edge. The second change of area is minus the summed curvature. If they balance on all flat planes, they agree at every point."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CoherentEntropyAreaEinsteinEquiv.exists_nonzero_wave_admissible_araki_einstein_witness",
+      "PhysProof.CoherentEntropyAreaEinsteinEquiv.admissible_one_over_r_false_instance_witness"
+    ],
+    "audit_notes": "Standard axioms only. The balance is one side of an equivalence and isn’t proved. The total area can be infinite, so the second changes are taken point by point and summed. A version with a finite total area has one example, a mere change of coordinates without a wave."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "DorauMuch2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "Einstein’s equation from heat and area"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DorauMuch2026",
+        "ref": "Phys. Rev. Lett. 136, 091602 (2026)",
+        "role": "Relative entropy in place of heat"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper argues for horizons in curved spacetime and assumes entropy proportional to area. Here it is an exact equivalence, but only for weak gravity on flat spacetime.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no quantum fields and no curvature.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak gravity on flat spacetime, one free field with mass, coherent waves.",
+      "where_idealization_breaks": [
+        "That area counts as entropy, and the number 1/4G, are put in.",
+        "Strong gravity, the pull of the wave on itself, and other states are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Follow the edge of a half-space along a light ray. The relative entropy of a wave changes, and so does the area, because matter bends light. Ask that the two second changes cancel, with area counted as entropy at the rate 1/4G. If they do so for every edge in every direction, gravity must follow Einstein’s equation in its weak form.",
+    "paper_vs_kernel_trap": "`coherent_araki_entropy_areaAccel_iff_linearized_einstein` is an equivalence. It shows neither that the balance holds in nature nor why the number is 1/4G.",
+    "key_equation_ascii": "S'' + A''/(4G) = 0 on all wedges  <=>  G_lin(h) = 8 pi G T",
+    "glossary_anchors": [
+      "tomita-takesaki",
+      "mathlib4"
+    ],
+    "try_it": "Take a field that falls off like that of a mass, with no wave present. The area accelerates downwards while the relative entropy stays zero. The balance fails, and so does Einstein’s equation for empty space."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The change of the metric falls off fast enough",
+      "formal_binder": "(hh : LinearizedAreaIdentity.AdmissiblePerturbation h)",
+      "what_breaks_if_dropped": "Without decay, terms at infinity stay, and the area no longer measures the curvature.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The strength of gravity is above zero",
+      "formal_binder": "(hG : 0 < G)",
+      "what_breaks_if_dropped": "With G = 0 the term A/4G has no meaning.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CoherentEntropyAreaEinsteinEquiv.coherent_araki_entropy_areaAccel_iff_linearized_einstein",
+    "informal_claim": "For m, G > 0, an admissible first-order change h of flat 4D spacetime and a coherent wave f: the second derivative of the wedge relative entropy plus the area acceleration over 4G vanishes on every Poincaré-moved wedge and at every null shift if and only if the linearized Einstein tensor of h is 8πG times the energy tensor of the wave.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Write an assumption as one side of an equivalence. Then nobody can mistake it for a result.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a reason for the balance, or treat curved backgrounds."
+}

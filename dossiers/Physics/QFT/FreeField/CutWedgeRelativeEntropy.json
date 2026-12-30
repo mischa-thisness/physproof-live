@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.CutWedgeRelativeEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For every smooth wave of a free field with mass, the relative entropy seen from one half of flat space equals 2π times its weighted energy in that half, even if the wave crosses the edge.",
+    "formal_envelope": "The free scalar field with mass m > 0 in flat 4D spacetime. The states are coherent: the vacuum, shifted by any smooth source that falls off fast. The half-space may be moved, turned or put in motion.",
+    "proof_engine": "A wave that crosses the edge is split by smooth cuts into waves inside and outside. The earlier result covers the inside, and limits of energy and relative entropy from both sides close the gap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.CutWedgeRelativeEntropy.cut_wave_origin_strictly_positive_both_wedges_witness",
+      "PhysProof.Physics.QFT.FreeField.CutWedgeRelativeEntropy.cut_wedge_supp_left_nonzero_state_witness"
+    ],
+    "audit_notes": "Standard axioms only. The entropy is the relative entropy of Araki for the algebra of the half-space. For a wave wholly on the other side it is 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Longo2019Coherent",
+      "CiolliLongoRuzzi2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Longo2019Coherent",
+        "ref": "Lett. Math. Phys. 109, 2587 (2019)",
+        "role": "The formula, also across the edge"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliLongoRuzzi2020",
+        "ref": "Commun. Math. Phys. 379, 979 (2020)",
+        "role": "Energy and information of a wave"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Longo proved this formula in 2019 for the same algebras, in any number of dimensions, also for waves across the edge. New here is the proof in Lean, for four dimensions.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has von Neumann algebras, not this entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field with mass in flat spacetime, coherent states.",
+      "where_idealization_breaks": [
+        "The entropy of the half-space itself is infinite in textbooks and is not computed here.",
+        "Interactions, fields without mass, other states and curved spacetime are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An observer who accelerates forever sees one half of space. How well can they tell a wave from empty space? The answer is a number, the relative entropy, and it equals an energy: only the part of the wave on their side counts, and it counts more the farther it is from the edge.",
+    "paper_vs_kernel_trap": "`shifted_wedge_cut_coherent_arakiRelativeEntropy` compares a wave with the vacuum. It doesn’t give the entropy of a region.",
+    "key_equation_ascii": "S(wave || vacuum) = 2 pi * integral over x1 > v1 of (x1 - v1) T00(v0,x) d^3x",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "Take a wave centred on the edge. Both halves see a relative entropy above zero. Their difference is 2π times the energy weighted with the signed distance from the edge, taken over all of space."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The field has mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "The construction of the field in the library uses m > 0. Fields without mass are not covered.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The source falls off fast",
+      "formal_binder": "(f : SchwartzSpace4)",
+      "what_breaks_if_dropped": "For a wave spread out evenly over space the weighted energy has no finite value.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.CutWedgeRelativeEntropy.shifted_wedge_cut_coherent_arakiRelativeEntropy",
+    "informal_claim": "For every m > 0, every rapidly falling smooth source f and every shifted wedge, the Araki relative entropy of the coherent state to the vacuum is finite and equals 2π∫(x₁−v₁)T₀₀ over the half-space x₁ > v₁ at time v₀.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a formula holds inside a region, test it on a case that crosses the edge before saying that it holds in general.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat a field without mass, or states that are not coherent."
+}

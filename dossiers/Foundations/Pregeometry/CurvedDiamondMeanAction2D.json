@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CurvedDiamondMeanAction2D",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Scatter random points in a curved diamond with one space dimension: the mean of their action tends to 1 plus a quarter of the total curvature. Only the four corners decide this value.",
+    "formal_envelope": "Any causal diamond in 1+1 dimensions, with a smooth positive factor in front of the flat metric. The points are scattered by a Poisson law with the volume of the curved metric, and their density grows without limit.",
+    "proof_engine": "The mean is written exactly as an integral over pairs of points. A limit under the integral leaves the curvature, and the integral of the curvature is then computed at the corners."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.CurvedDiamondMeanAction2D.deSitter_curved_diamond_witness",
+      "PhysProof.Pregeometry.CurvedDiamondMeanAction2D.interiorBump_curved_zero_integral_witness",
+      "PhysProof.Pregeometry.CurvedDiamondMeanAction2D.curvedSprinkling_sprinkledAction_fluctuates"
+    ],
+    "audit_notes": "Standard axioms only. The action is the one the library uses elsewhere, with three layers: pairs with 0, 1 or 2 points between them. Single samples vary: at each density, 0 and 2 both occur."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "BenincasaDowkerSchmitzer2011"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "Curvature from a causal set"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowkerSchmitzer2011",
+        "ref": "Class. Quantum Grav. 28, 105018 (2011)",
+        "role": "The mean action in flat 2D"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper computes means for regions of flat 2D spacetime. Here the diamond is curved.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Poisson laws and integrals, no causal sets.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Diamonds in 1+1 dimensions, means only.",
+      "where_idealization_breaks": [
+        "In two dimensions the total curvature is a boundary term, so it contains no gravity.",
+        "Four dimensions and the spread of single samples are left open."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Drop random events onto a curved sheet of space and time and count who comes before whom. A simple rule turns the counts into one number. On average this number feels the total curvature. In two dimensions that total depends on four corners only: a bump in the middle changes nothing.",
+    "paper_vs_kernel_trap": "`expected_benincasaDowkerAction_two_tendsto_near` is about the mean over many samples in 2D. It isn’t the limit to Einstein’s action.",
+    "key_equation_ascii": "E[S] -> 1 + (1/4) integral R dV",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "In a piece of de Sitter space with R = 2 the mean tends to 1 + log(4/3), about 1.29. With a bump that is flat at the corners, the space is curved but the mean still tends to 1."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The factor is positive",
+      "formal_binder": "(hpos : ∀ p ∈ O, 0 < w p)",
+      "what_breaks_if_dropped": "Where the factor is 0 the metric has no volume, and the curvature is not defined.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The action keeps its three layers",
+      "formal_binder": "(hmaxK : 2 ≤ maxK)",
+      "what_breaks_if_dropped": "With fewer layers the terms that grow with the density no longer cancel.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CurvedDiamondMeanAction2D.expected_benincasaDowkerAction_two_tendsto_near",
+    "informal_claim": "For a 2D causal diamond with a smooth positive conformal factor near it, the expected Benincasa–Dowker action of a Poisson sprinkling tends to 1 + (1/4)∫R dV as the density grows.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Ask what a limit can see before calling it gravity: here it sees four corners.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute the mean in four dimensions, where the total curvature does carry gravity."
+}

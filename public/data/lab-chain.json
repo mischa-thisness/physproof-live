@@ -1,8 +1,8 @@
 {
- "date": "2026-12-29",
- "stamp": "Lean statements read at PhysProof 23355bd6, 29 December 2026",
+ "date": "2026-12-30",
+ "stamp": "Lean statements read at PhysProof b45d1eb6, 30 December 2026",
  "commits": {
-  "main": "23355bd6"
+  "main": "b45d1eb6"
  },
  "links": [
   {
@@ -445,13 +445,21 @@
      "where": "main",
      "says": "for a coherent state made on the wedge, D(ρ‖vacuum) is finite, equals the boost energy, and is 0 only for the vacuum itself",
      "mainLine": 1230
+    },
+    {
+     "name": "shifted_wedge_cut_coherent_arakiRelativeEntropy",
+     "file": "PhysProof/Physics/QFT/FreeField/CutWedgeRelativeEntropy.lean",
+     "line": 8142,
+     "where": "main",
+     "says": "the same for every smooth wave, also across the edge: D(ρ‖vacuum) = 2π∫(x₁−v₁)T₀₀ over the half-space",
+     "mainLine": 8142
     }
    ],
    "assumes": [
     "One free scalar field with mass above 0, in flat 4D spacetime",
-    "The state is a coherent one, made by the field inside the wedge"
+    "The state is a coherent one: the vacuum, shifted by a smooth source that falls off fast. The wave may cross the edge"
    ],
-   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. Relative entropy is worked out only for coherent states made inside a wedge. For waves that cross the edge only the energy is computed. Two general rules are proved for cyclic and separating vectors: less can be seen with a smaller algebra, and no upward jump in a limit. Other states, bounded regions, interacting fields and curved spacetime are left out.",
+   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. Relative entropy is worked out only for coherent states on a wedge; the waves may cross its edge. Two general rules are proved for cyclic and separating vectors: less can be seen with a smaller algebra, and no upward jump in a limit. Other states, bounded regions, interacting fields and curved spacetime are left out.",
    "near": [
     {
      "name": "arakiRelativeEntropy_mono_of_le",
@@ -468,14 +476,6 @@
      "where": "main",
      "says": "relative entropy never jumps up in a limit of such vectors",
      "mainLine": 694
-    },
-    {
-     "name": "wedgeCoherentModularEnergy_eq_boost_stressEnergy_integral",
-     "file": "PhysProof/Physics/QFT/FreeField/ClassicalWaveModularEnergy.lean",
-     "line": 3602,
-     "where": "main",
-     "says": "for waves across the edge too, the boost energy is 2π∫x₁T₀₀; that it is their relative entropy is not proved",
-     "mainLine": 3602
     },
     {
      "name": "CyclicSeparatingData.toStandardModularData",
@@ -591,7 +591,7 @@
     "A temperature ħκ/2π for every tiny horizon of a curved spacetime; the theorem behind L09 covers flat spacetime only",
     "bekensteinHawkingEntropy and ryuTakayanagiEntropy are definitions: area divided by 4 (or 4G)"
    ],
-   "gap": "Still assumed, all three: that a horizon’s entropy is this entropy, that every tiny horizon has a temperature with heat = T dS, and the number 1/4G. No theorem connects area/4 with an entropy of states. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all directions are alike, and shared information fades with distance. The rate may be zero, and horizons are not covered.",
+   "gap": "Still assumed, all three: that a horizon’s entropy is this entropy, that every tiny horizon has a temperature with heat = T dS, and the number 1/4G. No theorem derives area/4 from an entropy of states. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all directions are alike, and shared information fades with distance. The rate may be zero, and horizons are not covered.",
    "near": [
     {
      "name": "bekensteinHawkingEntropy",
@@ -632,6 +632,14 @@
      "where": "main",
      "says": "exact entropy rules at every size, with one common limit and fading, leave wide plates no entropy per area",
      "mainLine": 99
+    },
+    {
+     "name": "coherent_araki_entropy_areaAccel_iff_linearized_einstein",
+     "file": "PhysProof/Physics/Gravity/CoherentEntropyAreaEinsteinEquiv.lean",
+     "line": 1263,
+     "where": "main",
+     "says": "weak gravity on flat spacetime, one free field, coherent waves: the second changes of relative entropy and area/4G cancel on every wedge exactly if Einstein’s linear equation holds; that they cancel is not derived",
+     "mainLine": 1263
     }
    ],
    "exp": {
@@ -861,6 +869,14 @@
    ],
    "gap": "The physics sits in the assumptions. They are the ones Jacobson used in 1995. By itself the heat rule fixes neither conserved energy (L19), nor a constant Λ, nor the number 1/4G (L10): each is shown to stay free.",
    "near": [
+    {
+     "name": "coherent_araki_entropy_areaAccel_iff_linearized_einstein",
+     "file": "PhysProof/Physics/Gravity/CoherentEntropyAreaEinsteinEquiv.lean",
+     "line": 1263,
+     "where": "main",
+     "says": "weak gravity on flat spacetime, one free field, coherent waves: the second changes of relative entropy and area/4G cancel on every wedge exactly if Einstein’s linear equation holds; that they cancel is not derived",
+     "mainLine": 1263
+    },
     {
      "name": "clausius_iff_traceFree_einstein",
      "file": "PhysProof/Physics/Gravity/ClausiusTraceFreeEquivalence.lean",
@@ -2011,7 +2027,7 @@
    "scope": "",
    "theorems": [],
    "assumes": [],
-   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved. For the Einstein–Hilbert action itself, on one patch and without matter, it is proved that being at rest means Einstein’s equation. The step from the dots to it is missing.",
+   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved in four dimensions. In two dimensions the mean action of a curved diamond is proved to tend to 1 plus a quarter of the total curvature. There this total is a boundary term without gravity, and single samples vary. For the Einstein–Hilbert action itself, on one patch and without matter, it is proved that being at rest means Einstein’s equation. The step from the dots to it is missing.",
    "near": [
     {
      "name": "benincasaDowkerAction",
@@ -2028,6 +2044,14 @@
      "where": "main",
      "says": "the goal on the smooth side: on one patch the curvature action is at rest under small local changes exactly if Einstein’s equation for empty space holds",
      "mainLine": 1762
+    },
+    {
+     "name": "expected_benincasaDowkerAction_two_tendsto_near",
+     "file": "PhysProof/Foundations/Pregeometry/CurvedDiamondMeanAction2D.lean",
+     "line": 2845,
+     "where": "main",
+     "says": "curved diamonds in 1+1 dimensions: the mean action tends to 1 + ¼∫R dV, which only the four corners decide; it contains no gravity",
+     "mainLine": 2845
     }
    ],
    "exp": {

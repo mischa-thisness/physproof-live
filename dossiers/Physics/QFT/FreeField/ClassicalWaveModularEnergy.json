@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.ClassicalWaveModularEnergy",
   "fingerprints": {
-    "decl_sig_sha256": "bd4a5c815d3381ab0ada193f9191561a0e5de2b4b8e23443748aeff693958caa",
-    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "For a free wave with mass, the energy that belongs to one half of flat space equals 2π times energy density weighted with the distance from the edge.",
-    "formal_envelope": "The free scalar field with mass m > 0 in flat 4D spacetime, and the coherent state of any smooth source that falls off fast. The wave may cross the edge of the half-space.",
+    "plain_thesis": "For a free wave with mass, its boost energy equals 2π times the energy density weighted with the signed distance from an edge, summed over all of space.",
+    "formal_envelope": "The free scalar field with mass m > 0 in flat 4D spacetime, and the coherent state of any smooth source that falls off fast. The wave may cross the edge. Then energy behind the edge has a minus sign.",
     "proof_engine": "The coherent state is matched with a classical wave by the commutator of the quantum field. Its boost energy is then computed from the energy tensor of that wave."
   },
   "epistemic_audit": {
@@ -24,7 +24,7 @@
       "PhysProof.Physics.QFT.FreeField.ClassicalWaveModularEnergy.classicalWave_edgeCutting_witness",
       "PhysProof.Physics.QFT.FreeField.ClassicalWaveModularEnergy.classicalWave_rightWedge_nonzero_witness"
     ],
-    "audit_notes": "Standard axioms only. The scale of the classical wave is fixed by the quantum field and isn’t chosen to make the formula fit."
+    "audit_notes": "Standard axioms only. The scale of the classical wave is fixed by the quantum field and isn’t chosen to make the formula fit. Until version 0.19.132 this page wrongly said that the sum runs over one half of space."
   },
   "literature": {
     "bib_keys": [
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The papers go on to entropy for waves that cross the edge. Here only the energy is computed for them.",
+    "hypothesis_delta": "The papers go on to entropy for waves that cross the edge. Here only the energy is computed. The entropy for such waves is in CutWedgeRelativeEntropy.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Has integrals and rapidly falling functions, no quantum fields.",
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "One free field with mass in flat spacetime.",
       "where_idealization_breaks": [
-        "That this energy is relative entropy is proved elsewhere, for waves inside the half-space only.",
+        "For a wave inside the half-space this energy is its relative entropy. For a wave across the edge it is the difference of two, one for each half.",
         "Interactions, fields without mass and curved spacetime are left out."
       ],
       "missing_omnibus_upgrade": null
@@ -79,9 +79,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Somebody who accelerates forever sees only one half of space. For this person, energy far from the edge counts more than energy close to it, because the boost that moves them acts more strongly there. Weigh the energy of a wave in this way and multiply by 2π: that is the number in this file.",
-    "paper_vs_kernel_trap": "`wedgeCoherentModularEnergy_eq_boost_stressEnergy_integral` is about energy. For a wave that cuts the edge it doesn’t say that this number is an entropy.",
-    "key_equation_ascii": "K(f) = 2 pi * integral x1 T00(0,x) d^3x,  x1 > 0",
+    "physical_picture": "A boost speeds things up along one direction. It pushes harder the farther away one is from an edge, and in the opposite direction behind it. Weigh the energy of a wave with this signed distance, add it up over all of space and multiply by 2π: that is the number in this file.",
+    "paper_vs_kernel_trap": "`wedgeCoherentModularEnergy_eq_boost_stressEnergy_integral` is about energy over all of space. For a wave that cuts the edge this number can be negative, so it isn’t an entropy.",
+    "key_equation_ascii": "K(f) = 2 pi * integral x1 T00(0,x) d^3x  over all space",
     "glossary_anchors": [
       "aqft-wightman",
       "tomita-takesaki"
@@ -118,7 +118,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.QFT.FreeField.ClassicalWaveModularEnergy.wedgeCoherentModularEnergy_eq_boost_stressEnergy_integral",
-    "informal_claim": "For every m > 0 and every rapidly falling smooth source f, the boost energy of the coherent state on the half-space equals 2π∫x₁T₀₀ over that half-space at time zero.",
+    "informal_claim": "For every m > 0 and every rapidly falling smooth source f, the boost energy of the coherent state equals 2π∫x₁T₀₀ over all of space at time zero; where x₁ < 0 the weight is negative too.",
     "key_tactic_idioms": [
       "obtain",
       "refine",
@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Show that the same number is the relative entropy for waves across the edge."
+  "open_next_step": "Treat fields without mass."
 }
