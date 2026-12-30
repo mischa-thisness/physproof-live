@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A map of a mountain can be drawn so that its margin has a finite length or an endless one; the mountain doesn’t care. It is the same here. The gravity of the wave is one thing, and the coordinates that describe it another. In the usual coordinates the change of area doesn’t add up to a finite number. In the ones chosen here it is finite. What the wave does to light and matter is the same in both.",
+    "physical_picture": "A map of a mountain can be drawn so that its margin has a finite length or an endless one; the mountain doesn’t care. It is the same here. The gravity of the wave is one thing, and the coordinates that describe it another. In the usual coordinates the change of area doesn’t add up to a finite number. In the ones chosen here it is finite. Both describe the same effect on light and matter.",
     "paper_vs_kernel_trap": "`convergentAreaSolution_araki_area_balance` speaks about one choice of coordinates. It doesn’t say that the wave has a finite total area, and it doesn’t derive S = A/4G.",
     "key_equation_ascii": "h' = h + (change of coordinates):  same curvature,  finite area on every wedge,  S'' + A''/(4G) = 0",
     "glossary_anchors": [

@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Under stated rules, large bodies with flat faces and no dents have the same entropy per area as boxes. Cylinders and balls do too, if one more rule is assumed: a dent-free body inside another never has more entropy.",
-    "formal_envelope": "The rules of the module NonBoxSurfaceFactor for bodies with flat faces: limited cells for every observer, quantum rules, all places alike, fading, and entropy that turning or a set of volume zero doesn’t change. Cylinders and balls need the extra rule as well.",
-    "proof_engine": "A body with flat faces is carved out of a large cube, one flat cut after another. A round body is squeezed between two bodies with many flat faces, one inside and one outside. The extra rule passes the squeeze on to the entropy."
+    "formal_envelope": "The rules of the module NonBoxSurfaceFactor: limited cells for every observer, quantum rules, all places alike, fading, and entropy that turning or a set of volume zero doesn’t change. The extra rule is used for cylinders and balls.",
+    "proof_engine": "A body with flat faces is carved out of a large cube, one flat cut after another. A round body is squeezed between two bodies with many flat faces. The extra rule passes the squeeze on to the entropy."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -127,5 +127,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Find out whether round bodies need the extra rule at all."
+  "open_next_step": "Prove the result for round bodies without the extra rule, or find a counterexample."
 }

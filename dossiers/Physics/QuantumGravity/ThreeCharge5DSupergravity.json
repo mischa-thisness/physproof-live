@@ -125,7 +125,7 @@
       "refine",
       "linarith"
     ],
-    "anti_goodhart_lesson": "After a special case, ask what the general one needs in addition, and prove that it can’t do without.",
+    "anti_goodhart_lesson": "After a special case, ask what the general one needs in addition, and prove that it is needed.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
