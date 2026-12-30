@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs>
+<marker id="m350g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker>
+<marker id="m350r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker>
+<marker id="m350b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker>
+</defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Full 3-layer 4D BD phase sum (counted once) vanishes relative to their number iff |cos(2β/√6)| &lt; 1</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="83.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.0" font-weight="600" fill="#EEF2F8">Disjoint 3-layer partition &amp; exact all-or-nothing dichotomy</text>
+<text x="36.0" y="99.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC">PP-0511 · FullThreeLayerOscillatingSum4D · each labelled full 3-layer poset counted once</text>
+<rect x="36.0" y="111.0" width="222.0" height="133.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.1" rx="4.0"/>
+<line x1="37.0" y1="112.0" x2="257.0" y2="112.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="46.0" y="128.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="650" fill="#38BDF8">Disjoint union (each order counted once)</text>
+<line x1="64.0" y1="205.0" x2="64.0" y2="177.0" stroke="#38BDF8" stroke-width="1.25" stroke-opacity="0.78"/>
+<line x1="64.0" y1="205.0" x2="96.0" y2="177.0" stroke="#38BDF8" stroke-width="1.25" stroke-opacity="0.78"/>
+<line x1="96.0" y1="205.0" x2="96.0" y2="177.0" stroke="#38BDF8" stroke-width="1.25" stroke-opacity="0.78"/>
+<line x1="64.0" y1="177.0" x2="64.0" y2="149.0" stroke="#34D399" stroke-width="1.25" stroke-opacity="0.78"/>
+<line x1="64.0" y1="177.0" x2="96.0" y2="149.0" stroke="#34D399" stroke-width="1.25" stroke-opacity="0.78"/>
+<line x1="96.0" y1="177.0" x2="64.0" y2="149.0" stroke="#34D399" stroke-width="1.25" stroke-opacity="0.78"/>
+<circle cx="64.0" cy="149.0" r="3.6" fill="#111724" stroke="#34D399" stroke-width="1.3"/>
+<circle cx="96.0" cy="149.0" r="3.6" fill="#111724" stroke="#34D399" stroke-width="1.3"/>
+<circle cx="64.0" cy="177.0" r="3.6" fill="#111724" stroke="#A78BFA" stroke-width="1.3"/>
+<circle cx="96.0" cy="177.0" r="3.6" fill="#111724" stroke="#A78BFA" stroke-width="1.3"/>
+<circle cx="64.0" cy="205.0" r="3.6" fill="#111724" stroke="#38BDF8" stroke-width="1.3"/>
+<circle cx="96.0" cy="205.0" r="3.6" fill="#111724" stroke="#38BDF8" stroke-width="1.3"/>
+<text x="46.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.6" font-weight="650" fill="#34D399">C</text>
+<text x="46.0" y="180.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.6" font-weight="650" fill="#A78BFA">B</text>
+<text x="46.0" y="208.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.6" font-weight="650" fill="#38BDF8">A</text>
+<text x="79.0" y="224.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.0" font-weight="400" fill="#8B97AC" text-anchor="middle">∀b∈B hits A &amp; C</text>
+<text x="79.0" y="236.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.0" font-weight="600" fill="#34D399" text-anchor="middle">unique (A,B,C)</text>
+<text x="119.0" y="147.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.6" font-weight="600" fill="#EEF2F8">Full₃(n) = ⨆ Full(A,B,C)</text>
+<text x="119.0" y="161.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.4" font-weight="400" fill="#8B97AC">valid partitions A,B,C ≠ ∅</text>
+<text x="119.0" y="177.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.3" font-weight="400" fill="#8B97AC">Exact fiber cardinality:</text>
+<text x="119.0" y="191.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="650" fill="#38BDF8">(2<tspan dy="-2.5" font-size="5.7" stroke="none">a</tspan><tspan dy="2.5" dx="0.7" stroke="none">−1)</tspan><tspan dy="-2.5" font-size="5.7" stroke="none">b</tspan><tspan dy="2.5" dx="0.8" stroke="none">(2</tspan><tspan dy="-2.5" font-size="5.7" stroke="none">c</tspan><tspan dy="2.5" dx="0.7" stroke="none">−1)</tspan><tspan dy="-2.5" font-size="5.7" stroke="none">b</tspan><tspan dy="2.5" stroke="none"></tspan></text>
+<text x="119.0" y="209.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.8" font-weight="650" fill="#34D399">|Full₃(3)| = 6</text>
+<text x="119.0" y="223.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.3" font-weight="400" fill="#C5CEDB">Fin 5 (2,1,2) fiber:</text>
+<text x="119.0" y="236.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.3" font-weight="600" fill="#FBBF24">16 = 9 full + 7 non-full</text>
+<rect x="266.0" y="111.0" width="226.0" height="133.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.1" rx="4.0"/>
+<line x1="267.0" y1="112.0" x2="491.0" y2="112.0" stroke="#A78BFA" stroke-width="2.0"/>
+<text x="276.0" y="128.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="650" fill="#A78BFA">3-region proof split (|cos(2β/√6)| &lt; 1)</text>
+<rect x="278.0" y="138.0" width="63.0" height="58.0" fill="#F87171" fill-opacity="0.11"/>
+<rect x="417.0" y="138.0" width="63.0" height="58.0" fill="#F87171" fill-opacity="0.11"/>
+<rect x="341.0" y="138.0" width="76.0" height="15.0" fill="#FBBF24" fill-opacity="0.15"/>
+<rect x="341.0" y="181.0" width="76.0" height="15.0" fill="#FBBF24" fill-opacity="0.15"/>
+<rect x="341.0" y="153.0" width="76.0" height="28.0" fill="#34D399" fill-opacity="0.17" stroke="#34D399" stroke-width="0.9"/>
+<rect x="278.0" y="138.0" width="202.0" height="58.0" fill="none" stroke="#334155" stroke-width="0.9"/>
+<line x1="341.0" y1="138.0" x2="341.0" y2="196.0" stroke="#A78BFA" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+<line x1="417.0" y1="138.0" x2="417.0" y2="196.0" stroke="#A78BFA" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+<text x="309.5" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#F87171" text-anchor="middle">R1 off-peak</text>
+<text x="309.5" y="176.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.8" font-weight="400" fill="#C5CEDB" text-anchor="middle">b ≤ 15n/32</text>
+<text x="448.5" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="650" fill="#F87171" text-anchor="middle">R1 off-peak</text>
+<text x="448.5" y="176.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.8" font-weight="400" fill="#C5CEDB" text-anchor="middle">b ≥ 17n/32</text>
+<text x="379.0" y="148.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="6.9" font-weight="600" fill="#FBBF24" text-anchor="middle">R2: c ≤ n/8</text>
+<text x="379.0" y="165.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.7" font-weight="650" fill="#34D399" text-anchor="middle">R3 Peak box</text>
+<text x="379.0" y="175.8" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.7" font-weight="600" fill="#EEF2F8" text-anchor="middle">a, c &gt; n/8</text>
+<text x="379.0" y="191.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="6.9" font-weight="600" fill="#FBBF24" text-anchor="middle">R2: a ≤ n/8</text>
+<text x="278.0" y="207.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.8" font-weight="400" fill="#8B97AC">0</text>
+<text x="341.0" y="207.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.8" font-weight="600" fill="#A78BFA" text-anchor="middle">15/32</text>
+<text x="379.0" y="207.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.8" font-weight="400" fill="#8B97AC" text-anchor="middle">1/2</text>
+<text x="417.0" y="207.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.8" font-weight="600" fill="#A78BFA" text-anchor="middle">17/32</text>
+<text x="480.0" y="207.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="6.8" font-weight="400" fill="#8B97AC" text-anchor="end">b/n →</text>
+<text x="276.0" y="223.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.2" font-weight="400" fill="#EEF2F8">R1+R2+R3 ≤ 14n<tspan dy="-2.2" font-size="5.3" stroke="none">5</tspan><tspan dy="2.2" dx="0.8" stroke="none">(19/20)</tspan><tspan dy="-2.2" font-size="5.3" stroke="none">n</tspan><tspan dy="2.2" dx="0.8" stroke="none">·2</tspan><tspan dy="-2.2" font-size="5.3" stroke="none">E(n)</tspan><tspan dy="2.2" stroke="none"></tspan></text>
+<text x="276.0" y="236.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.2" font-weight="650" fill="#34D399">÷ |Full₃(n)| ≥ 2<tspan dy="-2.2" font-size="5.3" stroke="none">E(n)</tspan><tspan dy="2.2" dx="0.9" stroke="none">/(6n²) ⇒ ≤ (39/40)</tspan><tspan dy="-2.2" font-size="5.3" stroke="none">n</tspan><tspan dy="2.2" stroke="none"></tspan></text>
+<text x="36.0" y="268.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#EEF2F8">All-or-nothing dichotomy for ‖∑ e<tspan dy="-2.6" font-size="6.4" stroke="none">iβS₄</tspan><tspan dy="2.6" dx="1.1" stroke="none">‖ / |Full₃(n)|  (relative to their number)</tspan></text>
+<rect x="84.0" y="286.0" width="396.0" height="250.0" fill="#38BDF8" fill-opacity="0.032"/>
+<line x1="80.0" y1="536.0" x2="84.0" y2="536.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.5" y="539.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="600" fill="#38BDF8" text-anchor="end">0.00</text>
+<line x1="84.0" y1="473.5" x2="480.0" y2="473.5" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="473.5" x2="84.0" y2="473.5" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.5" y="476.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="end">0.25</text>
+<line x1="84.0" y1="411.0" x2="480.0" y2="411.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="411.0" x2="84.0" y2="411.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.5" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="end">0.50</text>
+<line x1="84.0" y1="348.5" x2="480.0" y2="348.5" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="348.5" x2="84.0" y2="348.5" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.5" y="351.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="end">0.75</text>
+<line x1="84.0" y1="286.0" x2="480.0" y2="286.0" stroke="#2A3548" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="80.0" y1="286.0" x2="84.0" y2="286.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.5" y="289.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="600" fill="#F87171" text-anchor="end">1.00</text>
+<line x1="84.0" y1="411.0" x2="172.0" y2="411.0" stroke="#34D399" stroke-width="0.85" stroke-dasharray="2.5 3" stroke-opacity="0.55"/>
+<line x1="84.0" y1="286.0" x2="84.0" y2="536.0" stroke="#F87171" stroke-width="1.25" stroke-dasharray="3.5 2.5" stroke-opacity="0.85"/>
+<line x1="84.0" y1="536.0" x2="84.0" y2="540.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="84.0" y="551.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="650" fill="#F87171" text-anchor="middle">0 (β=0)</text>
+<line x1="172.0" y1="536.0" x2="172.0" y2="540.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="172.0" y="551.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="600" fill="#34D399" text-anchor="middle">π√6/6</text>
+<line x1="216.0" y1="536.0" x2="216.0" y2="540.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="216.0" y="551.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="600" fill="#38BDF8" text-anchor="middle">π√6/4</text>
+<line x1="348.0" y1="286.0" x2="348.0" y2="536.0" stroke="#F87171" stroke-width="1.25" stroke-dasharray="3.5 2.5" stroke-opacity="0.85"/>
+<line x1="348.0" y1="536.0" x2="348.0" y2="540.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="348.0" y="551.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="650" fill="#F87171" text-anchor="middle">π√6/2 (k=1)</text>
+<line x1="480.0" y1="286.0" x2="480.0" y2="536.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="480.0" y1="536.0" x2="480.0" y2="540.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="480.0" y="551.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">3π√6/4</text>
+<line x1="84.0" y1="286.0" x2="84.0" y2="536.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="84.0" y1="536.0" x2="480.0" y2="536.0" stroke="#4B5870" stroke-width="1.2"/>
+<polyline points="84.0,286.0 85.7,286.0 87.3,286.2 89.0,286.4 90.6,286.8 92.2,287.2 93.9,287.7 95.5,288.4 97.2,289.1 98.8,289.9 100.5,290.8 102.2,291.8 103.8,292.9 105.5,294.1 107.1,295.4 108.8,296.8 110.4,298.2 112.0,299.8 113.7,301.5 115.3,303.2 117.0,305.0 118.7,307.0 120.3,309.0 121.9,311.1 123.6,313.2 125.2,315.5 126.9,317.9 128.6,320.3 130.2,322.8 131.8,325.4 133.5,328.1 135.2,330.9 136.8,333.7 138.4,336.7 140.1,339.7 141.8,342.7 143.4,345.9 145.1,349.1 146.7,352.4 148.4,355.8 150.0,359.2 151.6,362.7 153.3,366.3 154.9,369.9 156.6,373.6 158.2,377.4 159.9,381.2 161.6,385.1 163.2,389.1 164.9,393.1 166.5,397.1 168.1,401.2 169.8,405.4 171.4,409.6 173.1,413.8 174.8,418.2 176.4,422.5 178.1,426.9 179.7,431.3 181.4,435.8 183.0,440.3 184.6,444.9 186.3,449.5 187.9,454.1 189.6,458.7 191.2,463.4 192.9,468.1 194.6,472.9 196.2,477.6 197.9,482.4 199.5,487.2 201.2,492.1 202.8,496.9 204.4,501.7 206.1,506.6 207.8,511.5 209.4,516.4 211.1,521.3 212.7,526.2 214.3,531.1 216.0,536.0 217.6,531.1 219.3,526.2 221.0,521.3 222.6,516.4 224.2,511.5 225.9,506.6 227.5,501.7 229.2,496.9 230.8,492.1 232.5,487.2 234.2,482.4 235.8,477.6 237.5,472.9 239.1,468.1 240.8,463.4 242.4,458.7 244.0,454.1 245.7,449.5 247.4,444.9 249.0,440.3 250.7,435.8 252.3,431.3 254.0,426.9 255.6,422.5 257.2,418.2 258.9,413.8 260.5,409.6 262.2,405.4 263.9,401.2 265.5,397.1 267.1,393.1 268.8,389.1 270.5,385.1 272.1,381.2 273.8,377.4 275.4,373.6 277.0,369.9 278.7,366.3 280.4,362.7 282.0,359.2 283.6,355.8 285.3,352.4 287.0,349.1 288.6,345.9 290.2,342.7 291.9,339.7 293.6,336.7 295.2,333.7 296.9,330.9 298.5,328.1 300.1,325.4 301.8,322.8 303.5,320.3 305.1,317.9 306.8,315.5 308.4,313.2 310.0,311.1 311.7,309.0 313.4,307.0 315.0,305.0 316.6,303.2 318.3,301.5 319.9,299.8 321.6,298.2 323.2,296.8 324.9,295.4 326.5,294.1 328.2,292.9 329.9,291.8 331.5,290.8 333.1,289.9 334.8,289.1 336.5,288.4 338.1,287.7 339.8,287.2 341.4,286.8 343.1,286.4 344.7,286.2 346.3,286.0 348.0,286.0 349.7,286.0 351.3,286.2 352.9,286.4 354.6,286.8 356.2,287.2 357.9,287.7 359.6,288.4 361.2,289.1 362.8,289.9 364.5,290.8 366.2,291.8 367.8,292.9 369.4,294.1 371.1,295.4 372.8,296.8 374.4,298.2 376.0,299.8 377.7,301.5 379.3,303.2 381.0,305.0 382.7,307.0 384.3,309.0 386.0,311.1 387.6,313.2 389.2,315.5 390.9,317.9 392.6,320.3 394.2,322.8 395.8,325.4 397.5,328.1 399.2,330.9 400.8,333.7 402.4,336.7 404.1,339.7 405.8,342.7 407.4,345.9 409.1,349.1 410.7,352.4 412.3,355.8 414.0,359.2 415.7,362.7 417.3,366.3 418.9,369.9 420.6,373.6 422.2,377.4 423.9,381.2 425.5,385.1 427.2,389.1 428.8,393.1 430.5,397.1 432.2,401.2 433.8,405.4 435.5,409.6 437.1,413.8 438.8,418.2 440.4,422.5 442.1,426.9 443.7,431.3 445.3,435.8 447.0,440.3 448.7,444.9 450.3,449.5 451.9,454.1 453.6,458.7 455.2,463.4 456.9,468.1 458.6,472.9 460.2,477.6 461.8,482.4 463.5,487.2 465.2,492.1 466.8,496.9 468.4,501.7 470.1,506.6 471.8,511.5 473.4,516.4 475.0,521.3 476.7,526.2 478.3,531.1 480.0,536.0" fill="none" stroke="#A78BFA" stroke-width="1.7" stroke-dasharray="4.5 2.5"/>
+<line x1="88.2" y1="536.0" x2="343.8" y2="536.0" stroke="#38BDF8" stroke-width="2.8"/>
+<line x1="352.2" y1="536.0" x2="480.0" y2="536.0" stroke="#38BDF8" stroke-width="2.8"/>
+<circle cx="84.0" cy="536.0" r="3.8" fill="#000000" stroke="#38BDF8" stroke-width="1.7"/>
+<circle cx="348.0" cy="536.0" r="3.8" fill="#000000" stroke="#38BDF8" stroke-width="1.7"/>
+<circle cx="84.0" cy="286.0" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="348.0" cy="286.0" r="4.8" fill="#F87171" stroke="#000000" stroke-width="1.2"/>
+<circle cx="172.0" cy="411.0" r="3.8" fill="#34D399" stroke="#000000" stroke-width="1.0"/>
+<line x1="172.0" y1="416.5" x2="172.0" y2="529.0" stroke="#34D399" stroke-width="1.15" marker-end="url(#m350g)"/>
+<circle cx="216.0" cy="536.0" r="4.0" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<rect x="138.0" y="292.0" width="136.0" height="33.0" fill="#0B101A" stroke="#F87171" stroke-width="0.95" rx="3.0"/>
+<text x="145.0" y="305.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.5" font-weight="650" fill="#F87171">Resonant β = 0 (k = 0):</text>
+<text x="145.0" y="318.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.2" font-weight="600" fill="#EEF2F8">every phase=1 ⇒ avg = 1</text>
+<line x1="138.0" y1="302.0" x2="91.0" y2="288.5" stroke="#F87171" stroke-width="1.0" marker-end="url(#m350r)"/>
+<rect x="401.0" y="289.0" width="94.0" height="39.0" fill="#0B101A" stroke="#F87171" stroke-width="0.95" rx="3.0"/>
+<text x="407.0" y="301.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.3" font-weight="650" fill="#F87171">β = π√6/2 (k=1)</text>
+<text x="407.0" y="312.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.7" font-weight="400" fill="#C5CEDB">4β/√6=2π (|cos|=1)</text>
+<text x="407.0" y="323.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.1" font-weight="600" fill="#EEF2F8">avg = 1 (∀ n ≥ 3)</text>
+<line x1="401.0" y1="300.0" x2="355.0" y2="288.5" stroke="#F87171" stroke-width="1.0" marker-end="url(#m350r)"/>
+<text x="218.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.3" font-weight="650" fill="#A78BFA" text-anchor="middle">|cos(2β/√6)|</text>
+<text x="218.0" y="378.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.3" font-weight="400" fill="#8B97AC" text-anchor="middle">&lt; 1 off-resonance</text>
+<line x1="242.0" y1="382.0" x2="262.0" y2="404.0" stroke="#A78BFA" stroke-width="0.9" stroke-dasharray="2 2"/>
+<rect x="92.0" y="446.0" width="73.0" height="36.0" fill="#0B101A" stroke="#34D399" stroke-width="0.85" rx="3.0"/>
+<text x="128.5" y="458.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.4" font-weight="650" fill="#34D399" text-anchor="middle">β = π√6/6</text>
+<text x="128.5" y="469.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.9" font-weight="400" fill="#C5CEDB" text-anchor="middle">|cos| = 1/2</text>
+<text x="128.5" y="479.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="6.9" font-weight="600" fill="#EEF2F8" text-anchor="middle">avg → 0</text>
+<rect x="237.0" y="487.0" width="104.0" height="38.0" fill="#0B101A" stroke="#38BDF8" stroke-width="0.85" rx="3.0"/>
+<text x="289.0" y="499.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.4" font-weight="650" fill="#38BDF8" text-anchor="middle">β = π√6/4 (|cos| = 0)</text>
+<text x="289.0" y="511.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.2" font-weight="600" fill="#EEF2F8" text-anchor="middle">≤ (39/40)<tspan dy="-2.2" font-size="5.3" stroke="none">n</tspan><tspan dy="2.2" dx="2.2" stroke="none"> → 0</tspan></text>
+<text x="289.0" y="521.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="6.8" font-weight="400" fill="#8B97AC" text-anchor="middle">relative to their number</text>
+<line x1="237.0" y1="517.0" x2="221.5" y2="532.5" stroke="#38BDF8" stroke-width="0.95" marker-end="url(#m350b)"/>
+<text x="414.0" y="514.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.7" font-weight="650" fill="#38BDF8" text-anchor="middle">n → ∞ limit = 0</text>
+<text x="414.0" y="525.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.0" font-weight="400" fill="#8B97AC" text-anchor="middle">every β ∉ (π√6/2)ℤ</text>
+<text x="44.0" y="411.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.3" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44.0 411.0)">Normalized sum ‖∑ e<tspan dy="-2.3" font-size="6.0" stroke="none">iβS₄</tspan><tspan dy="2.3" dx="1.1" stroke="none">‖ / |Full₃(n)|  &amp;  |cos(2β/√6)|</tspan></text>
+<text x="282.0" y="572.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">Coupling β   (resonant spikes repeat at every β = kπ√6/2, k ∈ ℤ, where 4β/√6 = 2πk)</text>
+<text x="36.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="400" fill="#8B97AC">Ref: Benincasa–Dowker (2010), Kleitman–Rothschild (1975), PhysProof (2026) · standard axioms · 0 sorry</text>
+<line x1="506.0" y1="74.0" x2="506.0" y2="608.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="522.0" y="83.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.0" font-weight="600" fill="#EEF2F8">Exact dichotomy, verified witnesses &amp; strict scope</text>
+<text x="522.0" y="99.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC">fullThreeLayerOscillatingAvg4D_tendsto_zero_iff · fullThreeLayerOscillatingAvg4D_dichotomy</text>
+<rect x="522.0" y="111.0" width="402.0" height="108.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.3" rx="4.0"/>
+<text x="534.0" y="128.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#38BDF8">Canonical decomposition (each order counted once):</text>
+<text x="534.0" y="144.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="400" fill="#C5CEDB">• Full₃(n) = ⨆ valid (A,B,C) of full 3-layer orders (disjoint; zero double counting).</text>
+<text x="534.0" y="160.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.7" font-weight="600" fill="#EEF2F8">• Fiber size: (2<tspan dy="-2.3" font-size="5.5" stroke="none">|A|</tspan><tspan dy="2.3" dx="0.8" stroke="none">−1)</tspan><tspan dy="-2.3" font-size="5.5" stroke="none">|B|</tspan><tspan dy="2.3" dx="0.9" stroke="none">·(2</tspan><tspan dy="-2.3" font-size="5.5" stroke="none">|C|</tspan><tspan dy="2.3" dx="0.8" stroke="none">−1)</tspan><tspan dy="-2.3" font-size="5.5" stroke="none">|B|</tspan><tspan dy="2.3" dx="0.9" stroke="none">;  sum = threeLayerCount n.</tspan></text>
+<text x="534.0" y="176.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="600" fill="#34D399">• Relative to their number:  Aₙ(β) = ‖∑ e<tspan dy="-2.3" font-size="5.8" stroke="none">iβS₄</tspan><tspan dy="2.3" dx="1.1" stroke="none">‖ / |Full₃(n)| ∈ [0, 1].</tspan></text>
+<text x="534.0" y="192.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.6" font-weight="600" fill="#FBBF24">• Witnesses: |Full₃(3)| = 6;  Fin 5 (2,1,2): 16 layered = 9 full + 7 non-full.</text>
+<text x="534.0" y="208.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="400" fill="#8B97AC">• Cutoff invariance: Aₙ(β) is identical for every 4D BD cutoff maxK ≥ 3.</text>
+<rect x="522.0" y="227.0" width="402.0" height="116.0" fill="#0B101A" stroke="#34D399" stroke-width="1.3" rx="4.0"/>
+<text x="534.0" y="244.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#34D399">Non-resonant suppression relative to their number (|cos(2β/√6)| &lt; 1):</text>
+<text x="534.0" y="261.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="600" fill="#EEF2F8">• Exact iff:  Aₙ(β) → 0 as n → ∞   ⟺   |cos(2β/√6)| &lt; 1  (β ∉ (π√6/2)ℤ).</text>
+<text x="534.0" y="277.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.8" font-weight="600" fill="#34D399">• Rate: eventually  ‖∑ e<tspan dy="-2.3" font-size="5.6" stroke="none">iβS₄</tspan><tspan dy="2.3" dx="1.1" stroke="none">‖ / |Full₃(n)| ≤ (39/40)</tspan><tspan dy="-2.3" font-size="5.6" stroke="none">n</tspan><tspan dy="2.3" dx="2.2" stroke="none"> → 0.</tspan></text>
+<text x="534.0" y="292.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="400" fill="#C5CEDB">• 3-region bound vs |Full₃(n)| ≥ 2<tspan dy="-2.2" font-size="5.6" stroke="none">E(n)</tspan><tspan dy="2.2" dx="1.0" stroke="none">/(6n²)  [E(n) = n + ⌊(n+1)²/4⌋]:</tspan></text>
+<text x="543.0" y="306.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.8" font-weight="400" fill="#8B97AC">R1 off-peak (|2b−n| ≥ n/16) · R2 skewed (a or c ≤ n/8) · R3 peak box.</text>
+<text x="534.0" y="321.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.9" font-weight="600" fill="#38BDF8">• Witnesses (maxK = 3):  β = π√6/4 (θ = π, |cos| = 0 ⇒ ≤ (39/40)<tspan dy="-2.2" font-size="5.6" stroke="none">n</tspan><tspan dy="2.2" dx="1.8" stroke="none"> → 0)</tspan></text>
+<text x="543.0" y="335.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="7.9" font-weight="600" fill="#38BDF8">and  β = π√6/6 (θ = 2π/3, |cos| = 1/2 ⇒ Aₙ(β) → 0).</text>
+<rect x="522.0" y="351.0" width="402.0" height="101.0" fill="#0B101A" stroke="#F87171" stroke-width="1.3" rx="4.0"/>
+<text x="534.0" y="368.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#F87171">Resonant couplings — zero suppression (|cos(2β/√6)| = 1):</text>
+<text x="534.0" y="385.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="600" fill="#EEF2F8">• Resonant set: |cos(2β/√6)| = 1  ⟺  4β/√6 = 2πk  ⟺  β = kπ√6/2 (k ∈ ℤ).</text>
+<text x="534.0" y="400.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="400" fill="#C5CEDB">• Action quantization: S₄(P) ∈ (4/√6)ℤ for every finite poset P, so</text>
+<text x="543.0" y="413.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="400" fill="#C5CEDB">β·S₄(P) ∈ 2πℤ and every phase e<tspan dy="-2.2" font-size="5.6" stroke="none">iβS₄(P)</tspan><tspan dy="2.2" dx="1.3" stroke="none"> = 1 identically.</tspan></text>
+<text x="534.0" y="429.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="600" fill="#FBBF24">• Result: ‖∑ e<tspan dy="-2.2" font-size="5.7" stroke="none">iβS₄</tspan><tspan dy="2.2" dx="1.1" stroke="none">‖ = |Full₃(n)|, so Aₙ(β) = 1 for every n ≥ 3.</tspan></text>
+<text x="534.0" y="443.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="600" fill="#F87171">• Verified controls: β = 0 (k = 0) &amp; β = π√6/2 (k = 1, β ≠ 0) both stay = 1.</text>
+<rect x="522.0" y="460.0" width="402.0" height="148.0" fill="#111724" stroke="#FBBF24" stroke-width="1.2" rx="4.0"/>
+<text x="534.0" y="478.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#FBBF24">What this file does not say (Clauses · standard axioms):</text>
+<text x="534.0" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="650" fill="#F87171">• NOTHING SHOWS SPACETIME-LIKE ORDERS WIN:</text>
+<text x="543.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="400" fill="#C5CEDB">vanishing relative to their number |Full₃(n)| is phase cancellation</text>
+<text x="543.0" y="523.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="400" fill="#C5CEDB">within full 3-layer posets alone — it does NOT compare against</text>
+<text x="543.0" y="536.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="600" fill="#EEF2F8">manifold-like orders or show that spacetime-like orders win any sum.</text>
+<text x="534.0" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="400" fill="#C5CEDB">• LABELLED FULL 3-LAYER POSETS ONLY: excludes posets with other</text>
+<text x="543.0" y="566.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.1" font-weight="400" fill="#C5CEDB">numbers of layers, non-KR height-3 posets, and unlabelled orders.</text>
+<text x="534.0" y="583.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="400" fill="#8B97AC">• NO CONTINUUM LIMIT &amp; NO RESONANT SUPPRESSION: continuum limit</text>
+<text x="543.0" y="596.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.0" font-weight="400" fill="#8B97AC">is unaddressed; at β = kπ√6/2 (k ∈ ℤ), cancellation fails completely (= 1).</text>
+</svg>
