@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Gravity.MatterUniverseExample",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A flat expanding universe filled with dust meets every assumption of the weighing result, for each positive ħ and each positive entropy per area.",
+    "formal_envelope": "The metric is τ⁴ times the flat one, for times τ > 0. The density of the dust is 6ħη/(πτ⁶).",
+    "proof_engine": "Curvature is computed from the metric by hand. The heat rule then follows from Einstein's equation, and conservation of energy too."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. The heat rule holds here because the density was chosen to fit η. That shows that the assumptions can hold together."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State (1995)",
+        "role": "The heat rule on local horizons"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "MatterUniverseExample",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The expanding dust universe is in textbooks. New is only the check that it meets the assumptions used here.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical matter on a smooth curved spacetime.",
+      "where_idealization_breaks": [
+        "At τ = 0 the density is infinite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`matter_universe_meets_every_assumption` works for every η, so it can't say which η nature has. It says that the assumptions are free of contradictions.",
+    "key_equation_ascii": "g = tau^4 eta_flat, rho = 6 hbar eta / (pi tau^6)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive entropy per area",
+      "formal_binder": "(hη : 0 < η)",
+      "what_breaks_if_dropped": "With η = 0 the dust is gone but space stays curved, so the assumptions fail.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.MatterUniverseExample.matter_universe_meets_every_assumption",
+    "informal_claim": "For ħ, η > 0 the dust universe is a smooth connected Lorentzian region with conserved energy in which the heat rule holds with η, dust is the only matter, two events have different density, and the dust falls as in Newton's law with G = 1/(4ħη).",
+    "key_tactic_idioms": [
+      "ContDiffOn",
+      "Matrix.diagonal"
+    ],
+    "anti_goodhart_lesson": "A theorem with many assumptions needs one example in which each of them holds.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add an example in which the density also varies from place to place."
+}

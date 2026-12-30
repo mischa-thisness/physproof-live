@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Physics.Gravity.QuarterInThreeDimensions",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Assume Einstein's equation with the factor 2π/(ħη), and define G by Newton's force. In d space dimensions falling dust then gives η = a(d)/(Għ), and a(d) is one quarter only for d = 3.",
+    "formal_envelope": "Curved spacetime with d ≥ 3 space dimensions. Dust is the only matter. Newton's force between two masses is GmM/r^(d−1).",
+    "proof_engine": "The number a(d) = 2π(d − 2)/(d(d − 1)V) with V the volume of the unit ball. A step from d to d + 2 gives all values up to 12, and from 11 on they stay above 1/4."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. For d = 3 the assumed equation follows from the heat rule in the module StrengthOfGravityFromEntropy. For other d it is an assumption here."
+  },
+  "literature": {
+    "bib_keys": [
+      "Robinson2006",
+      "PhysProof2026",
+      "Jacobson1995"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Robinson2006",
+        "ref": "Normalization conventions for Newton's constant and the Planck scale in arbitrary spacetime dimension (2006)",
+        "role": "Newton's force and Einstein's equation with one G in every dimension"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QuarterInThreeDimensions",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Jacobson1995",
+          "ref": "Thermodynamics of Spacetime: The Einstein Equation of State (1995)",
+          "role": "The heat rule on local horizons"
+        }
+      ]
+    },
+    "hypothesis_delta": "Robinson has the same factor between Newton's force and Einstein's equation. Reading it as a number for entropy per area, and that 1/4 occurs only once, are ours as far as we know.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth curved spacetime with d ≥ 3 space dimensions.",
+      "where_idealization_breaks": [
+        "If G is defined by 8πG in Einstein's equation, the number is 1/4 in every dimension, by definition.",
+        "In two space dimensions dust doesn't pull at all."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Where does a quarter come from? The temperature of a horizon brings 2π. For dust only half of the factor in Einstein's equation counts. And Newton's force spreads over a sphere, whose surface is 4π. Then 2π · ½ / 4π = ¼. In another number of dimensions the sphere and the half change, and `quarter_only_in_three_dimensions` says that no other number of dimensions gives a quarter again.",
+    "paper_vs_kernel_trap": "`weighing_gives_quarter_only_in_three_dimensions` does not explain why space has three dimensions. And the quarter depends on how G is defined: by the force between two masses.",
+    "key_equation_ascii": "a(d) = 2 pi (d - 2) / (d (d - 1) V_d), a(3) = 1/4, a(4) = 2/(3 pi)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ],
+    "try_it": "The first values are 0.250 for three dimensions, 0.212 for four, 0.179 for five, 0.162 for six, 0.158 for seven and 0.166 for eight. Then they grow again: 0.219 for ten and 0.273 for eleven."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least three space dimensions",
+      "formal_binder": "(hd : 3 ≤ d)",
+      "what_breaks_if_dropped": "In two dimensions a(2) = 0: dust would not pull, so weighing says nothing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Three and not four",
+      "formal_binder": "η = 1 / (4 * G * ħ)",
+      "what_breaks_if_dropped": "In four space dimensions a dust universe has 2/(3π) in place of 1/4.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.DustInFourSpaceDimensions.four_dimensional_dust_meets_every_assumption",
+      "witness_module": "PhysProof.Physics.Gravity.DustInFourSpaceDimensions"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.QuarterInThreeDimensions.weighing_gives_quarter_only_in_three_dimensions",
+    "informal_claim": "If Einstein's equation holds with factor 2π/(ħη) in d ≥ 3 space dimensions, dust is the only matter and two different densities differ in their pull as Newton's force with G says, then G > 0, and η = 1/(4Għ) exactly if d = 3.",
+    "key_tactic_idioms": [
+      "EuclideanSpace.volume_ball",
+      "Real.Gamma_add_one",
+      "Nat.strong_induction_on"
+    ],
+    "anti_goodhart_lesson": "Vary what is usually fixed. A number that looks like a law can turn out to be the shape of a sphere.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the assumed equation from the heat rule in every dimension."
+}

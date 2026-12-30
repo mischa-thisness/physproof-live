@@ -1,0 +1,145 @@
+{
+  "module": "PhysProof.Physics.Gravity.EntropyAcrossFlatHorizon",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If entropy follows the surface law with σ per wall area, two large boxes with a common face share 2σ per area of that face. If the heat rule holds with σ, energy is conserved and dust is weighed, then G ≥ ε²/(4ħS₀).",
+    "formal_envelope": "First flat spacetime, then a curved region with dust as the only matter. That both have the same σ is assumed.",
+    "proof_engine": "Joining two boxes removes the common face twice. The floor combines the limit S₀/ε² with G = 1/(4ħσ)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. Only the number σ connects the flat and the curved part. That a horizon has this number is an assumption."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026",
+      "Jacobson1995",
+      "Jacobson1994Induced",
+      "DvaliSolodukhin2008"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "EntropyAcrossFlatHorizon",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Jacobson1995",
+          "ref": "Thermodynamics of Spacetime: The Einstein Equation of State (1995)",
+          "role": "The heat rule on local horizons"
+        },
+        {
+          "bib_key": "Jacobson1994Induced",
+          "ref": "Black Hole Entropy and Induced Gravity (1994)",
+          "role": "The same quantum effects set the entropy per area and the strength of gravity"
+        },
+        {
+          "bib_key": "DvaliSolodukhin2008",
+          "ref": "Black Hole Entropy and Gravity Cutoff (2008)",
+          "role": "Strength of gravity from the number of fields and a smallest length"
+        }
+      ]
+    },
+    "hypothesis_delta": "Dvali and Solodukhin argue that many kinds of fields and a smallest length set the strength of gravity. Here one limit follows from stated assumptions, without counting fields.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Large boxes in flat spacetime; smooth curved spacetime for the second statement.",
+      "where_idealization_breaks": [
+        "No theorem says that a horizon's entropy is the entropy between boxes.",
+        "The boxes are in one uniform state, while the heat rule is about changes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`newton_constant_ge_of_cell_bound` isn't a prediction of G. It turns a limit per cell into a floor for G, if horizons follow the same number as boxes. Neither ε nor S₀ is known.",
+    "key_equation_ascii": "shared(A, B) = 2 sigma * face area + small; G = 1/(4 hbar sigma) >= eps^2 / (4 hbar S0)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Horizons follow the same number",
+      "formal_binder": "(hheat : ClausiusOnLocalHorizons g T U ħ σ)",
+      "what_breaks_if_dropped": "Without this assumption the flat and the curved part have no link.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "A finite limit per cell",
+      "formal_binder": "(hS₀ : S₀ ≠ ⊤)",
+      "what_breaks_if_dropped": "Without a limit per cell σ can be as large as one likes, and G as small.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.EntropyAcrossFlatHorizon.newton_constant_ge_of_cell_bound",
+    "informal_claim": "If cells of width ε hold at most S₀ for every observer, large boxes have factor σ > 0, and the heat rule holds with the same σ in a region with dust at two densities, then G = 1/(4ħσ) and ε² ≤ 4ħG·S₀.",
+    "key_tactic_idioms": [
+      "Asymptotics.IsLittleO",
+      "linear_combination"
+    ],
+    "anti_goodhart_lesson": "If two theories are linked by one number only, say so, and say who assumes it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive, for some quantum field, that the heat rule holds with the entropy between its regions."
+}

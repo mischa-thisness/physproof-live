@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Gravity.DustInFourSpaceDimensions",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With four space dimensions, too, a flat expanding dust universe meets every assumption of the weighing result. Its entropy per area is 2/(3π) divided by Għ, not a quarter.",
+    "formal_envelope": "Five spacetime dimensions. The metric is τ² times the flat one, for times τ > 0. The density of the dust is 3ħη/(πτ⁴).",
+    "proof_engine": "The same steps as for the module MatterUniverseExample, with one more direction of space."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. Einstein's equation with the factor 2π/(ħη) is checked directly and not derived from a heat rule."
+  },
+  "literature": {
+    "bib_keys": [
+      "Robinson2006",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Robinson2006",
+        "ref": "Normalization conventions for Newton's constant and the Planck scale in arbitrary spacetime dimension (2006)",
+        "role": "Newton's force and Einstein's equation with one G in every dimension"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DustInFourSpaceDimensions",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The example is ours. It shows that the result for d dimensions isn't empty for d = 4.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth curved spacetime with four space dimensions.",
+      "where_idealization_breaks": [
+        "At τ = 0 the density is infinite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`four_dimensional_dust_meets_every_assumption` doesn't describe our world. It shows that the quarter belongs to three space dimensions.",
+    "key_equation_ascii": "g = tau^2 eta_flat, rho = 3 hbar eta / (pi tau^4), eta = 2 / (3 pi G hbar)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive entropy per area",
+      "formal_binder": "(hη : 0 < η)",
+      "what_breaks_if_dropped": "With η = 0 the dust is gone but space stays curved, so the assumptions fail.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.DustInFourSpaceDimensions.four_dimensional_dust_meets_every_assumption",
+    "informal_claim": "For ħ, η > 0 the five-dimensional dust universe obeys Einstein's equation with factor 2π/(ħη), and its dust falls as in Newton's law in four dimensions with a G > 0 for which η = 2/(3π)/(Għ).",
+    "key_tactic_idioms": [
+      "ContDiffOn",
+      "Matrix.diagonal"
+    ],
+    "anti_goodhart_lesson": "Check a general statement in a case where it gives an unfamiliar answer.",
+    "difficulty_tier": "grad_core"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for every number of dimensions at once."
+}

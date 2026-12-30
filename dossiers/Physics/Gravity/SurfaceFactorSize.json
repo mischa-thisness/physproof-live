@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.Gravity.SurfaceFactorSize",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zooming keeps the assumed rules and changes the entropy per wall area. So if an extra rule contains no length and one case with a positive value obeys it, every positive value occurs in some case that obeys it too.",
+    "formal_envelope": "Flat 4D spacetime. The rules are those of the module OneSurfaceFactor, with cells of width ε. Zooming by c gives cells of width ε/c.",
+    "proof_engine": "Look at spacetime from further away, so that c metres look like one. Moving observers, quantum rules and facing boxes keep their rules. What looks like one square metre was c² square metres, so the entropy per area grows by c²."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. This is dimensional analysis, made exact for these rules."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SurfaceFactorSize",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Physicists have long argued that a pure number can't fix an amount per area. Here the argument is a theorem about one list of rules.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Boxes along the axes in flat spacetime.",
+      "where_idealization_breaks": [
+        "A rule that contains a length, such as cells of a fixed width, isn't covered.",
+        "Quantum fields have a scale once particles have mass."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Take a world that obeys the rules and look at it from further away, or through a magnifying glass. `SurfaceRules.zoom` says that what you see obeys the rules too, only its smallest cells look smaller or bigger. But each square metre now holds a different amount of entropy. A rule that can't tell the two worlds apart can't say which positive amount is right.",
+    "paper_vs_kernel_trap": "`rule_without_length_allows_every_size` does not say that nature has no preferred size. It says where a positive size can't come from: a rule about pure numbers, shapes or symmetry alone. Only zero can be fixed without a length.",
+    "key_equation_ascii": "zoom by c: eps -> eps / c, sigma -> c^2 * sigma",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ],
+    "try_it": "Zoom out by 3. Lengths in the picture are divided by 3, so a wall of 9 square metres shrinks to 1. The same entropy now sits on a ninth of the area: the value per area is 9 times as large, and all other rules still hold."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The extra rule ignores scale",
+      "formal_binder": "(hP : ∀ S S₀, P S S₀ → ∀ c : ℝ, 0 < c → P (zoomed 1 c S) S₀)",
+      "what_breaks_if_dropped": "The rule that cells have width ε, with a limit per cell, gives an upper limit for the value: see SurfaceFactorRange.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.SurfaceFactorRange.factor_le_one_cell_per_patch",
+      "witness_module": "PhysProof.Physics.Gravity.SurfaceFactorRange"
+    },
+    {
+      "hypothesis_label": "One case with a positive value",
+      "formal_binder": "(hσ : 0 < σ)",
+      "what_breaks_if_dropped": "A rule that only entropy zero obeys allows no value but zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.SurfaceFactorSize.rule_without_length_allows_every_size",
+    "informal_claim": "If P is a rule that zooming preserves and some entropy obeys P and the surface rules with factor σ > 0, then for each τ > 0 some zoomed copy obeys P and the surface rules with factor τ.",
+    "key_tactic_idioms": [
+      "Real.sq_sqrt",
+      "Asymptotics.IsLittleO"
+    ],
+    "anti_goodhart_lesson": "Before looking for a number, check whether the rules can tell a world from its enlargement.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a rule with a length in it that can be justified without gravity."
+}

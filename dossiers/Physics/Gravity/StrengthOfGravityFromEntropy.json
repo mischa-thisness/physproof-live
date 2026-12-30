@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Gravity.StrengthOfGravityFromEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Assume that heat is temperature times the change of entropy on every tiny horizon, with entropy η per area. If dust is the only matter, it pulls itself together as Newton says, with G = 1/(4ħη), minus a constant.",
+    "formal_envelope": "A connected region of curved 4D spacetime with energy conserved. Tiny horizons are light rays with an area that obeys Raychaudhuri's equation, and Unruh's temperature.",
+    "proof_engine": "The rule gives Einstein's equation with factor 2π/(ħη). Dust feels half of it, and Newton's law gives 4πG for a ball."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. Pull means minus the sum of the relative accelerations of neighbouring dust along three directions. The constant is the cosmological one, and a comparison of two densities removes it."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026",
+      "BaezBunn2005"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State (1995)",
+        "role": "The heat rule on local horizons"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "StrengthOfGravityFromEntropy",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "BaezBunn2005",
+          "ref": "The meaning of Einstein's equation (2005)",
+          "role": "Einstein's equation as the shrinking of a ball of falling dust"
+        }
+      ]
+    },
+    "hypothesis_delta": "Jacobson finds G = 1/(4ħη) by comparing with Einstein's equation. Here G is defined by Newton's force on falling dust, so the quarter comes out of the comparison.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical matter on a smooth curved spacetime.",
+      "where_idealization_breaks": [
+        "Matter with pressure pulls more than its mass alone.",
+        "Horizons that expand or shear at the event are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`weighing_fixes_entropy_per_area` does not predict G. It says that G and the entropy per area fix each other: whoever measures one knows the other, if the heat rule holds.",
+    "key_equation_ascii": "pull = 4 pi G rho - Lambda with G = 1 / (4 hbar eta)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The heat rule on tiny horizons",
+      "formal_binder": "(hheat : ClausiusOnLocalHorizons g T U ħ η)",
+      "what_breaks_if_dropped": "Without it nothing connects entropy and gravity. No theorem here derives it, except from Einstein's equation itself.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Two different densities",
+      "formal_binder": "(hρ : ρ x ≠ ρ y)",
+      "what_breaks_if_dropped": "With one density everywhere the unknown constant can hide any value of G.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.StrengthOfGravityFromEntropy.weighing_fixes_entropy_per_area",
+    "informal_claim": "If the heat rule holds with η, energy is conserved and dust is the only matter, then dust at two different densities differs in its pull as Newton's law says with G, exactly if G > 0 and η = 1/(4Għ).",
+    "key_tactic_idioms": [
+      "Matrix.trace",
+      "field_simp"
+    ],
+    "anti_goodhart_lesson": "Define a constant by the experiment that measures it. Then a theorem about it says something.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for matter with pressure."
+}

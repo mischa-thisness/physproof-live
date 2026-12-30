@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.Gravity.SurfaceFactorRange",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If cells of width ε hold at most S₀ for every observer, large boxes have at most S₀/ε² per wall area. Each value from zero to 1/36 of that occurs in an example that is the same at all places and times.",
+    "formal_envelope": "Flat 4D spacetime, with the rules of the module OneSurfaceFactor. The possible values form an interval with unknown upper end.",
+    "proof_engine": "A bent room needs one cell of a fast observer for each square of its walls. For large rooms started squares don't matter."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. The limit needs only the rules for cells. The value 36 comes from the example and has no meaning of its own."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SurfaceFactorRange",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Casini argues for a limit by the walls. Here the constant for large boxes is explicit, one cell for each square, and examples show that the limit is right up to a factor of 36.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Boxes along the axes in flat spacetime.",
+      "where_idealization_breaks": [
+        "If the limit per cell fails for very fast observers, walls don't limit the entropy.",
+        "S₀ is a ceiling, not the amount that a cell really holds."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`factor_bracket` leaves a gap of a factor 36 between what is excluded and what is shown to occur. It says which values the rules allow and nothing about nature.",
+    "key_equation_ascii": "0 <= sigma <= S0 / eps^2, and all of [0, S0 / (36 eps^2)] occurs",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "A finite limit per cell",
+      "formal_binder": "(hS₀ : S₀ ≠ ⊤)",
+      "what_breaks_if_dropped": "Without a limit per cell a multiple of the example has any value one likes.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.SurfaceFactorRange.scale",
+      "witness_module": "PhysProof.Physics.Gravity.SurfaceFactorRange"
+    },
+    {
+      "hypothesis_label": "Cells of positive width",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "With cells of width zero the limit S₀/ε² says nothing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.SurfaceFactorRange.factor_bracket",
+    "informal_claim": "For ε > 0 and finite S₀, the values that occur in examples alike at all places and times form an interval that contains [0, S₀/(36 ε²)] and lies inside [0, S₀/ε²].",
+    "key_tactic_idioms": [
+      "Set.OrdConnected",
+      "Nat.ceil"
+    ],
+    "anti_goodhart_lesson": "Give an upper limit together with examples that come near it, and state the size of the gap.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Close the gap between 1/36 and 1."
+}

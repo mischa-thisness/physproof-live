@@ -1,0 +1,142 @@
+{
+  "module": "PhysProof.Physics.Gravity.OneNumberOnCurvedHorizons",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Assume that heat is temperature times the change of entropy on every tiny horizon, with an entropy per area that may vary smoothly. If energy is conserved and dust is the only matter, that number is the same everywhere, and dust weighed at two densities gives 1/(4Għ).",
+    "formal_envelope": "A connected region of curved 4D spacetime. A tiny horizon here is one light ray with an area that obeys Raychaudhuri's equation. It has Unruh's temperature, and neither expands nor shears at the event where heat is compared.",
+    "proof_engine": "A varying number would change the entropy at first order in time, while heat starts at second order. So it is constant, and then Einstein's equation and the weighing of dust apply."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. Eling, Guedens and Jacobson (2006) found the clash at first order. They repair the rule with entropy that is produced on the way. Here horizons don't expand at the event and nothing is produced, so the number has to be constant."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026",
+      "ElingGuedensJacobson2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State (1995)",
+        "role": "The heat rule on local horizons"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "OneNumberOnCurvedHorizons",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "ElingGuedensJacobson2006",
+          "ref": "Nonequilibrium Thermodynamics of Spacetime (2006)",
+          "role": "A density of entropy that varies clashes with the heat rule at first order"
+        }
+      ]
+    },
+    "hypothesis_delta": "Jacobson assumes one constant number. Here it may vary at first, and the heat rule itself makes it constant.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical matter on a smooth curved spacetime.",
+      "where_idealization_breaks": [
+        "If horizons may expand at the event and produce entropy, the number can vary, as in f(R) gravity.",
+        "Entropy that depends on curvature isn't covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In flat space the entropy per area is one number because, among other things, all places are alike. In curved space they aren't. The heat rule does the job instead: if the price of area changed along a horizon, entropy would change at once, but the heat needs a moment to build up. `density_everywhere_from_weighing` then says: compare dust at two different densities, and you know the number on every tiny horizon.",
+    "paper_vs_kernel_trap": "`density_everywhere_from_weighing` assumes the heat rule and doesn't prove S = A/4G. What it adds: under that rule there is only one number, and the strength of gravity gives it.",
+    "key_equation_ascii": "heat = T d(eta A) on each horizon, dust weighed => eta = 1 / (4 G hbar) everywhere",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ],
+    "try_it": "With Newton's constant and the reduced Planck constant in SI units, 1/(4Għ) times c³ is about 9.6·10⁶⁸ per square metre, in units of Boltzmann's constant."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The heat rule on each tiny horizon",
+      "formal_binder": "(hheat : HeatRuleWithDensity g T η U ħ)",
+      "what_breaks_if_dropped": "Without it the entropy per area is just a function without any link to gravity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Connected region",
+      "formal_binder": "(hconn : IsPreconnected U)",
+      "what_breaks_if_dropped": "Two separate regions can have two different numbers.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Two different densities",
+      "formal_binder": "(hρ : ρ x ≠ ρ y)",
+      "what_breaks_if_dropped": "With one density everywhere the cosmological constant can hide the value of G.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.OneNumberOnCurvedHorizons.density_everywhere_from_weighing",
+    "informal_claim": "If the heat rule holds with a differentiable density η > 0, energy is conserved, dust is the only matter and two different densities differ in their pull as Newton's law with G says, then G > 0 and η = 1/(4Għ) at each event of the region.",
+    "key_tactic_idioms": [
+      "Asymptotics.IsLittleO",
+      "Filter.Tendsto"
+    ],
+    "anti_goodhart_lesson": "When a symmetry is missing, look for another assumption that already does its work.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow horizons that expand, with entropy that is produced on the way."
+}

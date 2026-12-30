@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.Gravity.SteadyEntropyExample",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "An example meets every assumption of the surface law, has a value above zero and is the same at all places and at all times.",
+    "formal_envelope": "Flat 4D spacetime. A body at rest gets the volume of pairs of neighbouring points that it separates. Other regions get the cheapest way to replace them by bodies at rest and a leftover.",
+    "proof_engine": "The cheapest replacement is taken over finitely many bodies, each at a moment of its own. For a body at rest none beats the body itself."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. It replaces the module SurfaceFactorExample as the example here, because that one singles out one moment."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SteadyEntropyExample",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The example is ours. It tests the assumptions, not nature.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Boxes along the axes in flat spacetime.",
+      "where_idealization_breaks": [
+        "It singles out observers at rest and three axes. By our calculation, not proved in Lean, a cube turned by 45° has more entropy per area.",
+        "It isn't shown to be the entropy of a quantum state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`surfaceRules_steadyPairs` shows that the assumptions can hold together. It is no model of empty space, where no state of motion is special.",
+    "key_equation_ascii": "s(X) = volume of pairs x, x + eps e_i with exactly one point in X",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Neighbours at a positive distance",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "At distance zero no pair is ever separated, and the entropy is zero for all bodies.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.SteadyEntropyExample.surfaceRules_steadyPairs",
+    "informal_claim": "For each ε > 0 the example obeys all surface rules with cells of width ε that hold at most 36 ε³, with factor ε.",
+    "key_tactic_idioms": [
+      "iInf",
+      "Finset.sum_le_sum"
+    ],
+    "anti_goodhart_lesson": "Ask what your example singles out, and whether your claim needs it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find an example that is also the same for observers in motion."
+}

@@ -26,7 +26,8 @@
   "literature": {
     "bib_keys": [
       "Jacobson1995",
-      "PhysProof2026"
+      "PhysProof2026",
+      "ElingGuedensJacobson2006"
     ],
     "lineage": {
       "origin": {
@@ -39,9 +40,15 @@
         "ref": "SameFactorEverywhere",
         "role": "The statement and its proof"
       },
-      "modern_refinements": []
+      "modern_refinements": [
+        {
+          "bib_key": "ElingGuedensJacobson2006",
+          "ref": "Nonequilibrium Thermodynamics of Spacetime (2006)",
+          "role": "A density of entropy that varies clashes with the heat rule at first order"
+        }
+      ]
     },
-    "hypothesis_delta": "Jacobson assumes a constant density of entropy per area. Here it is either a rate that may vary or a density whose constancy is shown.",
+    "hypothesis_delta": "Jacobson assumes a constant density. Eling, Guedens and Jacobson (2006) saw that a varying one clashes with the heat rule at first order, and add produced entropy. Here nothing is added, and the density is constant.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Not searched.",
@@ -112,7 +119,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Gravity.SameFactorEverywhere.density_constant",
-    "informal_claim": "If the heat on each local horizon equals temperature times the change of a density times the area, up to second order, the density is the same everywhere in a connected region.",
+    "informal_claim": "If the heat on each local horizon equals temperature times the change of a differentiable density times the area, up to second order, the density is the same everywhere in a connected region.",
     "key_tactic_idioms": [
       "HasDerivAt",
       "Asymptotics.IsLittleO"
@@ -121,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Allow entropy that also depends on curvature, as in other theories of gravity."
+  "open_next_step": "Allow horizons that expand at the event and entropy that is produced, as Eling, Guedens and Jacobson do."
 }
