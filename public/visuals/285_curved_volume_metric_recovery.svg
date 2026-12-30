@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<defs><marker id="arr285c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr285g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">On an open patch (d ≥ 3), C¹ maps keeping light cones and volume are isometries</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Two-step conformal + volume-density lock on curved patches</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">Light cones fix metric up to Φ(x) &gt; 0; volume fixes Φ(x)^(d/2) = 1 ⇒ Φ ≡ 1</text>
+<path d="M 56 268 C 44 176 96 130 166 136 C 214 140 232 184 220 248 C 208 298 124 316 56 268 Z" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.40"/>
+<text x="136.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Open patch U (g₁)</text>
+<path d="M 92 224 C 98 194 148 188 168 214 C 178 242 146 268 108 258 C 90 252 88 238 92 224 Z" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.30" stroke-dasharray="3 2"/>
+<text x="130.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">S</text>
+<line x1="130.0" y1="212.0" x2="114.0" y2="184.0" stroke="#38BDF8" stroke-width="1.50"/>
+<line x1="130.0" y1="212.0" x2="146.0" y2="184.0" stroke="#38BDF8" stroke-width="1.50"/>
+<ellipse cx="130.0" cy="184.0" rx="16.0" ry="4.5" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.00"/>
+<circle cx="130.0" cy="212.0" r="3.2" fill="#EEF2F8"/>
+<text x="130.0" y="224.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#EEF2F8" text-anchor="middle">x</text>
+<path d="M 224 202 Q 264 176 302 200" fill="none" stroke="#38BDF8" stroke-width="2.00" marker-end="url(#arr285c)"/>
+<text x="263.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="middle">C¹ injective f</text>
+<text x="263.0" y="214.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">det df ≠ 0</text>
+<path d="M 314 270 C 296 184 344 128 424 136 C 468 142 482 192 468 252 C 454 304 368 314 314 270 Z" fill="#A78BFA" fill-opacity="0.07" stroke="#A78BFA" stroke-width="1.40"/>
+<text x="392.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#A78BFA" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Target patch V (g₂)</text>
+<path d="M 352 228 C 362 192 414 190 432 220 C 438 248 402 270 368 256 C 350 248 348 238 352 228 Z" fill="#34D399" fill-opacity="0.18" stroke="#34D399" stroke-width="1.30" stroke-dasharray="3 2"/>
+<text x="394.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">f(S)</text>
+<line x1="392.0" y1="210.0" x2="376.0" y2="182.0" stroke="#A78BFA" stroke-width="1.50"/>
+<line x1="392.0" y1="210.0" x2="408.0" y2="182.0" stroke="#A78BFA" stroke-width="1.50"/>
+<ellipse cx="392.0" cy="182.0" rx="16.0" ry="4.5" fill="#A78BFA" fill-opacity="0.22" stroke="#A78BFA" stroke-width="1.00"/>
+<circle cx="392.0" cy="210.0" r="3.2" fill="#EEF2F8"/>
+<text x="392.0" y="222.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#EEF2F8" text-anchor="middle">f(x)</text>
+<rect x="36.0" y="314.0" width="444.0" height="82.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.00"/>
+<text x="48.0" y="334.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8">1. Null cones preserved (d ≥ 3):</text>
+<text x="230.0" y="334.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="400" fill="#EEF2F8">df* g₂ = Φ(x)·g₁  (Φ &gt; 0)</text>
+<text x="48.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#34D399">2. Volume preserved (Vol g₂(f(S)) = Vol g₁(S)):</text>
+<text x="48.0" y="378.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#34D399">|det df|·√|det g₂(f(x))| = √|det g₁(x)|  ⇒  Φ(x)^(d/2) = 1  ⇒  Φ(x) = 1</text>
+<line x1="36.0" y1="414.0" x2="480.0" y2="414.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="434.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#F87171">Adversarial guard in d = 2: dim_two_volume_null_sign_ambiguity</text>
+<text x="36.0" y="450.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">In 2D, g = diag(−1, +1) and −g = diag(+1, −1) share identical null cone &amp; volume:</text>
+<line x1="108.0" y1="478.0" x2="180.0" y2="550.0" stroke="#FBBF24" stroke-width="1.60"/>
+<line x1="108.0" y1="550.0" x2="180.0" y2="478.0" stroke="#FBBF24" stroke-width="1.60"/>
+<text x="144.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#38BDF8" text-anchor="middle">timelike</text>
+<text x="170.0" y="517.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">space</text>
+<text x="144.0" y="566.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#EEF2F8" text-anchor="middle">g = diag(−1, +1)</text>
+<text x="144.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">null: t=±x · √|det|=1</text>
+<text x="256.0" y="518.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="700" fill="#F87171" text-anchor="middle">Φ = −1 !</text>
+<text x="256.0" y="534.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#FBBF24" text-anchor="middle">same cones</text>
+<text x="256.0" y="547.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#FBBF24" text-anchor="middle">same volume</text>
+<line x1="332.0" y1="478.0" x2="404.0" y2="550.0" stroke="#FBBF24" stroke-width="1.60"/>
+<line x1="332.0" y1="550.0" x2="404.0" y2="478.0" stroke="#FBBF24" stroke-width="1.60"/>
+<text x="368.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">spacelike</text>
+<text x="394.0" y="517.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#F87171" text-anchor="middle">time</text>
+<text x="368.0" y="566.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#EEF2F8" text-anchor="middle">−g = diag(+1, −1)</text>
+<text x="368.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="middle">null: t=±x · √|det|=1</text>
+<text x="36.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Clauses · E0 · Standard axioms only · 0 sorry · PP-0440</text>
+<line x1="502.0" y1="74.0" x2="502.0" y2="608.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Local metric recovery from cones + volume</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">curved_null_cone_lorentzian_measure_isometry</text>
+<rect x="522.0" y="114.0" width="402.0" height="138.0" fill="#111724" stroke="#38BDF8" stroke-width="1.40"/>
+<text x="534.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#38BDF8">Assumed hypotheses (d ≥ 3, open patch U → V):</text>
+<text x="534.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Continuous Lorentzian metrics g₁ on U, g₂ on V</text>
+<text x="534.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Injective C¹ map f : U → V with det(df_x) ≠ 0</text>
+<text x="534.0" y="184.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Null cones: g₁(k,k) = 0 ⇒ g₂(df k, df k) = 0</text>
+<text x="534.0" y="200.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Volume: ∀ measurable S ⊆ U, Vol_g₂(f(S)) = Vol_g₁(S)</text>
+<line x1="534.0" y1="212.0" x2="912.0" y2="212.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="534.0" y="232.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="600" fill="#34D399">⇒  ∀ x ∈ U, u, v:  g₂(df u, df v) = g₁(u, v)  (isometry)</text>
+<rect x="522.0" y="266.0" width="402.0" height="146.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.10"/>
+<text x="534.0" y="286.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#A78BFA">Conformally flat without smoothness assumption:</text>
+<text x="534.0" y="304.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#8B97AC">conformally_flat_order_and_volume_isometry_no_smoothness</text>
+<text x="534.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">If g₁ = Ω₁·η and g₂ = Ω₂·η (continuous Ω &gt; 0, d ≥ 3),</text>
+<text x="534.0" y="340.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">a bijection preserving CurvedChronological + volume is</text>
+<text x="534.0" y="356.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#34D399">automatically a C^∞ future-directed isometry!</text>
+<text x="534.0" y="378.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">Curved 4D non-identity witness (Ω₁ = e^(2t), boost + scale):</text>
+<text x="534.0" y="395.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#38BDF8">curved_4d_order_volume_isometry_witness</text>
+<line x1="522.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified:</text>
+<text x="522.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Assumes C¹ injective map with invertible df on ONE patch.</text>
+<text x="522.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Light-cone preservation &amp; volume measure are ASSUMED inputs.</text>
+<text x="522.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Non-smooth maps on general curved metrics are NOT proved.</text>
+<text x="522.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Global manifold topology is NOT covered.</text>
+<text x="522.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Volume is a continuum measure, NOT discrete point counting.</text>
+<text x="522.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">CurvedVolumeMetricRecovery.lean</text>
+</svg>

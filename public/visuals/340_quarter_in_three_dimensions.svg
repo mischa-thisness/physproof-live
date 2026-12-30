@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a340a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.0" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Weighing dust gives η = a(d)/(Għ), and a(d) = 1/4 holds only in d = 3 space dimensions</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Exact area number a(d) across space dimensions d = 2..12</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0501 · a(d) = 2π(d−2) / [d(d−1) V_d] hits 1/4 at d = 3, dips to d = 7, then stays &gt; 1/4</text>
+<line x1="82.0" y1="346.0" x2="474.0" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="346.0" x2="82.0" y2="346.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="74.0" y="349.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="end">0.00</text>
+<line x1="82.0" y1="292.0" x2="474.0" y2="292.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="292.0" x2="82.0" y2="292.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="74.0" y="295.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="end">0.10</text>
+<line x1="82.0" y1="238.0" x2="474.0" y2="238.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="238.0" x2="82.0" y2="238.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="74.0" y="241.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="end">0.20</text>
+<line x1="82.0" y1="211.0" x2="474.0" y2="211.0" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="74.0" y="214.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="650" fill="#FBBF24" text-anchor="end">1/4</text>
+<line x1="82.0" y1="184.0" x2="474.0" y2="184.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="184.0" x2="82.0" y2="184.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="74.0" y="187.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="end">0.30</text>
+<line x1="82.0" y1="130.0" x2="474.0" y2="130.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="78.0" y1="130.0" x2="82.0" y2="130.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="74.0" y="133.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="end">0.40</text>
+<line x1="82.0" y1="130.0" x2="82.0" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="82.0" y1="346.0" x2="82.0" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="82.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="121.2" y1="130.0" x2="121.2" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="121.2" y1="346.0" x2="121.2" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="121.2" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="650" fill="#34D399" text-anchor="middle">3</text>
+<line x1="160.4" y1="130.0" x2="160.4" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="160.4" y1="346.0" x2="160.4" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="160.4" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="199.6" y1="130.0" x2="199.6" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="199.6" y1="346.0" x2="199.6" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="199.6" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="238.8" y1="130.0" x2="238.8" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="238.8" y1="346.0" x2="238.8" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="238.8" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="278.0" y1="130.0" x2="278.0" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="278.0" y1="346.0" x2="278.0" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="278.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">7</text>
+<line x1="317.2" y1="130.0" x2="317.2" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="317.2" y1="346.0" x2="317.2" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="317.2" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="356.4" y1="130.0" x2="356.4" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="356.4" y1="346.0" x2="356.4" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="356.4" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">9</text>
+<line x1="395.6" y1="130.0" x2="395.6" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="395.6" y1="346.0" x2="395.6" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="395.6" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="434.8" y1="130.0" x2="434.8" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="434.8" y1="346.0" x2="434.8" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="434.8" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#FBBF24" text-anchor="middle">11</text>
+<line x1="474.0" y1="130.0" x2="474.0" y2="346.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="474.0" y1="346.0" x2="474.0" y2="350.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="474.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#FBBF24" text-anchor="middle">12</text>
+<line x1="82.0" y1="346.0" x2="474.0" y2="346.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="82.0" y1="130.0" x2="82.0" y2="346.0" stroke="#4B5870" stroke-width="1.2"/>
+<text x="44.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="middle" transform="rotate(-90 44.0 238.0)">Area number a(d)</text>
+<polyline points="121.2,211.0 160.4,231.4 199.6,249.3 238.8,258.5 278.0,260.5 317.2,256.4 356.4,246.0 395.6,227.7 434.8,198.7 474.0,153.5" fill="none" stroke="#38BDF8" stroke-width="2.1"/>
+<circle cx="82.0" cy="346.0" r="4.5" fill="#0B101A" stroke="#F87171" stroke-width="1.8"/>
+<circle cx="121.2" cy="211.0" r="8.5" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.2"/>
+<circle cx="121.2" cy="211.0" r="4.8" fill="#34D399" stroke="#000000" stroke-width="1.1"/>
+<circle cx="160.4" cy="231.4" r="4.0" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="199.6" cy="249.3" r="4.0" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="238.8" cy="258.5" r="4.0" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="278.0" cy="260.5" r="4.0" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="317.2" cy="256.4" r="4.0" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="356.4" cy="246.0" r="4.0" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="395.6" cy="227.7" r="4.0" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="434.8" cy="198.7" r="4.3" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<circle cx="474.0" cy="153.5" r="4.3" fill="#FBBF24" stroke="#000000" stroke-width="1.0"/>
+<line x1="128.2" y1="203.0" x2="152.0" y2="178.0" stroke="#34D399" stroke-width="1.2"/>
+<text x="156.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="650" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">d = 3: a(3) = 1/4 (ONLY match)</text>
+<text x="278.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">d = 4..10: strictly below 1/4</text>
+<text x="278.0" y="310.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">min at d = 7: 25/(16π²) ≈ 0.158</text>
+<text x="422.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">d ≥ 11: strictly &gt; 1/4</text>
+<text x="422.0" y="165.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(grows forever by induction)</text>
+<text x="94.0" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">d = 2: a(2) = 0 (dust has no pull)</text>
+<text x="278.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC" text-anchor="middle">Space dimension d  (d ≥ 3 for weighing; Newton force G m M / r^(d−1))</text>
+<line x1="36.0" y1="396.0" x2="490.0" y2="396.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="417.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.3" font-weight="600" fill="#EEF2F8">Where 1/4 comes from &amp; why it never returns for d ≥ 11:</text>
+<rect x="36.0" y="428.0" width="454.0" height="154.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<text x="50.0" y="449.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="600" fill="#38BDF8">a(d) = 2π (d − 2) / [d (d − 1) V_d],   V_d = π^(d/2) / Γ(d/2 + 1)</text>
+<text x="50.0" y="471.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#34D399">• At d = 3: horizon 2π × dust (d−2)/(d−1) = ½ ÷ sphere 4π  =  1/4.</text>
+<text x="50.0" y="492.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#EEF2F8">• Two-step recurrence (areaNumber_step):</text>
+<text x="50.0" y="510.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#FBBF24">  a(d + 2) / a(d) = d² (d − 1) / [2π (d − 2) (d + 1)]</text>
+<text x="50.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• For d ≥ 11: ratio ≥ 1  ⇒  strong induction proves a(d) &gt; 1/4</text>
+<text x="50.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">  for every d ≥ 11; explicit bounds check d = 2, 4, ..., 10 &lt; 1/4.</text>
+<text x="50.0" y="567.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#A78BFA">• 4D witness (DustInFourSpaceDimensions): a(4) = 2/(3π) ≈ 0.212.</text>
+<text x="36.0" y="601.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Ref: Robinson (2006), Jacobson (1995), PhysProof (2026) · standard axioms · 0 sorry</text>
+<line x1="506.0" y1="74.0" x2="506.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="526.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Assumptions, exact values &amp; limits</text>
+<text x="526.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">weighing_gives_quarter_only_in_three_dimensions · quarter_only_in_three_dimensions</text>
+<rect x="526.0" y="118.0" width="398.0" height="106.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.3" rx="4.0"/>
+<text x="540.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#FBBF24">Explicit assumptions (curved (d+1)-D spacetime, d ≥ 3):</text>
+<text x="540.0" y="160.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#EEF2F8">• Assumed Einstein eq. with ħ, η &gt; 0 and cosmological Λ:</text>
+<text x="540.0" y="177.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#38BDF8">  Ric − (R / 2) g + Λ g  =  (2π / (ħ η)) · T   on U</text>
+<text x="540.0" y="197.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Falling dust (K, ρ) as only matter, with two densities ρ(x) ≠ ρ(y)</text>
+<text x="540.0" y="212.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  matching Newton force G m M / r^(d−1) attraction difference.</text>
+<rect x="526.0" y="238.0" width="398.0" height="108.0" fill="#0B101A" stroke="#34D399" stroke-width="1.4" rx="4.0"/>
+<text x="540.0" y="259.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#34D399">Headline theorems (standard axioms · 0 sorry):</text>
+<text x="540.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#EEF2F8">1. weighing_in_any_dimension (d ≥ 3):</text>
+<text x="540.0" y="297.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="650" fill="#38BDF8">   0 &lt; G   ∧   η = a(d) / (G ħ)</text>
+<text x="540.0" y="317.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#EEF2F8">2. weighing_gives_quarter_only_in_three_dimensions:</text>
+<text x="540.0" y="335.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="650" fill="#34D399">   0 &lt; G   ∧   (η = 1 / (4 G ħ)   ⟺   d = 3)</text>
+<rect x="526.0" y="360.0" width="398.0" height="116.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2" rx="4.0"/>
+<text x="540.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8">Exact closed forms proved in file (quarter_only_in_three_dimensions):</text>
+<text x="540.0" y="400.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="650" fill="#34D399">d = 3: 1 / 4       = 0.250</text>
+<text x="540.0" y="416.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#C5CEDB">d = 4: 2 / (3π)    ≈ 0.212</text>
+<text x="540.0" y="433.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#C5CEDB">d = 5: 9 / (16π)   ≈ 0.179</text>
+<text x="540.0" y="449.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#C5CEDB">d = 6: 8 / (5π²)   ≈ 0.162</text>
+<text x="540.0" y="466.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#38BDF8">d = 7: 25 / (16π²) ≈ 0.158</text>
+<text x="724.0" y="400.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#C5CEDB">d = 8:  36 / (7π³)    ≈ 0.166</text>
+<text x="724.0" y="416.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#C5CEDB">d = 9:  735 / (128π³) ≈ 0.185</text>
+<text x="724.0" y="433.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#C5CEDB">d = 10: 64 / (3π⁴)    ≈ 0.219</text>
+<text x="724.0" y="449.5" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="600" fill="#FBBF24">d = 11: 1701 / (64π⁴) ≈ 0.273</text>
+<text x="724.0" y="466.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="600" fill="#FBBF24">d = 12: 1200 / (11π⁵) ≈ 0.356</text>
+<rect x="526.0" y="490.0" width="398.0" height="114.0" fill="#111724" stroke="#F87171" stroke-width="1.1" rx="4.0"/>
+<text x="540.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#F87171">What this file does not say (clauses · standard axioms):</text>
+<text x="540.0" y="529.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#EEF2F8">• Does NOT explain why space has three dimensions.</text>
+<text x="540.0" y="546.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Einstein's eq. with 2π/(ħη) is ASSUMED for general d ≥ 3</text>
+<text x="540.0" y="561.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">  (derived from the horizon heat rule only for d = 3).</text>
+<text x="540.0" y="579.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• Quarter depends on defining G by Newton's force GmM/r^(d−1):</text>
+<text x="540.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">  defining G by 8πG in Einstein's eq. makes 1/4 hold in every d.</text>
+</svg>

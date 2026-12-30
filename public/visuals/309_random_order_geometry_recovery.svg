@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.3" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">All k-point causal order laws of i.i.d. 4D Minkowski points fix the law up to Lorentz-dilation</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">4D Minkowski (3+1D): probability law μ → all k-point order laws → ν</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Full-support probability laws μ, ν (i.i.d. draws ∀ k ∈ ℕ, NOT a single causal set)</text>
+<rect x="36.0" y="118.0" width="136.0" height="152.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.0" rx="4.0"/>
+<line x1="37.0" y1="119.0" x2="171.0" y2="119.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="104.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#38BDF8" text-anchor="middle">Law μ on ℝ^{3,1}</text>
+<text x="104.0" y="153.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">full support (IsOpenPos)</text>
+<line x1="64.0" y1="240.0" x2="82.0" y2="200.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.7"/>
+<line x1="110.0" y1="232.0" x2="82.0" y2="200.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.7"/>
+<line x1="110.0" y1="232.0" x2="138.0" y2="198.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.7"/>
+<line x1="82.0" y1="200.0" x2="104.0" y2="172.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.7"/>
+<line x1="138.0" y1="198.0" x2="104.0" y2="172.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.7"/>
+<circle cx="64.0" cy="240.0" r="3.2" fill="#38BDF8"/>
+<circle cx="110.0" cy="232.0" r="3.2" fill="#38BDF8"/>
+<circle cx="82.0" cy="200.0" r="3.2" fill="#38BDF8"/>
+<circle cx="138.0" cy="198.0" r="3.2" fill="#38BDF8"/>
+<circle cx="104.0" cy="172.0" r="3.2" fill="#38BDF8"/>
+<text x="104.0" y="260.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">i.i.d. k-tuples</text>
+<line x1="174.0" y1="194.0" x2="198.0" y2="194.0" stroke="#38BDF8" stroke-width="1.7" marker-end="url(#arr-c)"/>
+<rect x="202.0" y="118.0" width="136.0" height="152.0" fill="#0B101A" stroke="#34D399" stroke-width="1.0" rx="4.0"/>
+<line x1="203.0" y1="119.0" x2="337.0" y2="119.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="270.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399" text-anchor="middle">Order laws ∀ k ∈ ℕ</text>
+<text x="270.0" y="153.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="400" fill="#C5CEDB" text-anchor="middle">P_μ(order_k) = P_ν(order_k)</text>
+<rect x="236.0" y="168.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="253.0" y="168.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="270.0" y="168.0" width="14.0" height="14.0" fill="#34D399" fill-opacity="0.72" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="287.0" y="168.0" width="14.0" height="14.0" fill="#34D399" fill-opacity="0.72" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="236.0" y="185.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="253.0" y="185.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="270.0" y="185.0" width="14.0" height="14.0" fill="#34D399" fill-opacity="0.72" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="287.0" y="185.0" width="14.0" height="14.0" fill="#34D399" fill-opacity="0.72" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="236.0" y="202.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="253.0" y="202.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="270.0" y="202.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="287.0" y="202.0" width="14.0" height="14.0" fill="#34D399" fill-opacity="0.72" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="236.0" y="219.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="253.0" y="219.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="270.0" y="219.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="287.0" y="219.0" width="14.0" height="14.0" fill="#111724" fill-opacity="0.9" stroke="#1F2735" stroke-width="0.8"/>
+<text x="270.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="600" fill="#FBBF24" text-anchor="middle">Infinite ensemble</text>
+<text x="270.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">(every k ≥ 1)</text>
+<line x1="340.0" y1="194.0" x2="364.0" y2="194.0" stroke="#34D399" stroke-width="1.7" marker-end="url(#arr-g)"/>
+<rect x="368.0" y="118.0" width="136.0" height="152.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.0" rx="4.0"/>
+<line x1="369.0" y1="119.0" x2="503.0" y2="119.0" stroke="#A78BFA" stroke-width="2.0"/>
+<text x="436.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#A78BFA" text-anchor="middle">Law ν = f_* μ</text>
+<text x="436.0" y="153.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="600" fill="#EEF2F8" text-anchor="middle">f(x) = c·L(x) + a</text>
+<text x="436.0" y="175.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB" text-anchor="middle">c &gt; 0 (dilation)</text>
+<text x="436.0" y="192.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#38BDF8" text-anchor="middle">L ∈ O⁺(3, 1)</text>
+<text x="436.0" y="209.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB" text-anchor="middle">a ∈ ℝ^{3,1} (shift)</text>
+<line x1="384.0" y1="224.0" x2="488.0" y2="224.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="436.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.3" font-weight="400" fill="#34D399" text-anchor="middle">Via Alexandrov–Zeeman</text>
+<text x="436.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.3" font-weight="400" fill="#8B97AC" text-anchor="middle">4D order rigidity</text>
+<text x="36.0" y="294.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">Witness: μ = N(0,1)⁴, f(x) = 2·boost₀₁(1)(x) + (1,2,3,4) ⇒ same order laws ∀k, μ ≠ ν.</text>
+<line x1="36.0" y1="316.0" x2="504.0" y2="316.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="338.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">1+1D failure control (plane_random_order_not_affine_absolutely_continuous)</text>
+<text x="36.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">In 1+1D null coords (u, v), nonlinear warp u ↦ sinh u preserves ALL causal orders yet isn't affine!</text>
+<rect x="44.0" y="380.0" width="194.0" height="152.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<line x1="66.0" y1="510.0" x2="66.0" y2="412.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="66.0" y1="510.0" x2="216.0" y2="510.0" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="103.5" y1="510.0" x2="103.5" y2="412.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="66.0" y1="485.5" x2="216.0" y2="485.5" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="141.0" y1="510.0" x2="141.0" y2="412.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="66.0" y1="461.0" x2="216.0" y2="461.0" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="178.5" y1="510.0" x2="178.5" y2="412.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="66.0" y1="436.5" x2="216.0" y2="436.5" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="216.0" y1="510.0" x2="216.0" y2="412.0" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="66.0" y1="412.0" x2="216.0" y2="412.0" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<rect x="103.5" y="436.5" width="75.0" height="49.0" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.6"/>
+<text x="141.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#38BDF8" text-anchor="middle">1+1D null coords (u, v)</text>
+<text x="219.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">u</text>
+<text x="60.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">v</text>
+<line x1="244.0" y1="456.0" x2="294.0" y2="456.0" stroke="#F87171" stroke-width="1.8" marker-end="url(#arr-r)"/>
+<text x="269.0" y="446.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#F87171" text-anchor="middle">u ↦ sinh u</text>
+<text x="269.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#FBBF24" text-anchor="middle">order kept!</text>
+<rect x="302.0" y="380.0" width="194.0" height="152.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="3.0"/>
+<line x1="324.0" y1="510.0" x2="324.0" y2="412.0" stroke="#F87171" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="324.0" y1="510.0" x2="474.0" y2="510.0" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="374.7" y1="510.0" x2="374.7" y2="412.0" stroke="#F87171" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="324.0" y1="485.5" x2="474.0" y2="485.5" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="399.0" y1="510.0" x2="399.0" y2="412.0" stroke="#F87171" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="324.0" y1="461.0" x2="474.0" y2="461.0" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="423.3" y1="510.0" x2="423.3" y2="412.0" stroke="#F87171" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="324.0" y1="436.5" x2="474.0" y2="436.5" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<line x1="474.0" y1="510.0" x2="474.0" y2="412.0" stroke="#F87171" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="324.0" y1="412.0" x2="474.0" y2="412.0" stroke="#4B5870" stroke-width="0.9" stroke-opacity="0.55"/>
+<rect x="374.7" y="436.5" width="48.6" height="49.0" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.6"/>
+<text x="399.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#F87171" text-anchor="middle">Nonlinear warp (not affine!)</text>
+<text x="477.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">u</text>
+<text x="318.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC" text-anchor="end">v</text>
+<text x="36.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">Also proved: conformally flat Ω·η with equal finite volume fixes Ω·η up to isometry.</text>
+<text x="36.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#FBBF24">Control: drop full support (IsOpenPosMeasure) ⇒ recovery fails even in 4D!</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Headline theorem &amp; key controls</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0464 · RandomOrderGeometryRecovery</text>
+<rect x="548.0" y="114.0" width="376.0" height="132.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.2" font-weight="600" fill="#38BDF8">random_order_table_law_eq_iff_lorentz_dilation_minkowski:</text>
+<text x="562.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">Given probability laws μ, ν on 4D Minkowski with full support:</text>
+<text x="562.0" y="175.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#EEF2F8">(∀ k : ℕ, causalOrderTableLaw μ k = causalOrderTableLaw ν k)</text>
+<text x="562.0" y="194.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#34D399">↔  ∃ c &gt; 0, orthochronous L, a : ℝ^{3,1},</text>
+<text x="574.0" y="211.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="600" fill="#34D399">ν = μ.map (fun x =&gt; c • L x + a)</text>
+<text x="562.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Equal finite volume on Ω·η pins scale c = 1 (isometry).</text>
+<rect x="548.0" y="260.0" width="376.0" height="128.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="261.0" x2="923.0" y2="261.0" stroke="#F87171" stroke-width="2.0"/>
+<text x="562.0" y="281.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#F87171">Controls verified in Lean (each hypothesis needed):</text>
+<text x="562.0" y="302.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#FBBF24">• full_support_necessary_for_random_order_recovery</text>
+<text x="572.0" y="316.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB">Drop IsOpenPosMeasure ⇒ non-affine map keeps all order laws.</text>
+<text x="562.0" y="336.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#F87171">• plane_random_order_not_affine_absolutely_continuous</text>
+<text x="572.0" y="350.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB">In 1+1D, full-support laws fail affine/Lorentz recovery.</text>
+<text x="562.0" y="370.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.2" font-weight="400" fill="#8B97AC">• conformallyFlat_4d_homothety_not_isometry_control (Ω₂=2Ω₁)</text>
+<line x1="548.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• DISTRIBUTIONS / LAWS OF i.i.d. POINTS ONLY: needs the</text>
+<text x="548.0" y="461.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  exact probability laws of all k-point tables (∀ k ∈ ℕ).</text>
+<text x="548.0" y="476.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• NOT a Poisson sprinkling and NOT a single causal set!</text>
+<text x="548.0" y="491.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• The Causal Set Hauptvermutung STAYS OPEN (one large</text>
+<text x="548.0" y="506.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">  sampled causal set is NOT shown to fix geometry).</text>
+<text x="548.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">• Flat 4D &amp; conformally flat Ω·η only; general curved GR out.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · RandomOrderGeometryRecovery.lean</text>
+</svg>

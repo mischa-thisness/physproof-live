@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a335c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a335v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#A78BFA"/></marker><marker id="a335a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a335r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.0" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Non-gradient energy exchange forces two matter kinds to share one heat-rule factor</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Two matter species exchanging energy on curved patch U</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">PP-0496 · Assumed Jacobson heat rule with constant factors η₁, η₂ ≠ 0</text>
+<path d="M 62 230 Q 86 128 240 124 Q 422 120 456 218 Q 478 326 392 376 Q 238 416 96 364 Q 42 328 62 230 Z" fill="#0B101A" stroke="#1F2735" stroke-width="1.5"/>
+<path d="M 86 200 Q 245 170 434 214" fill="none" stroke="#131924" stroke-width="1.2"/>
+<path d="M 74 282 Q 250 250 444 294" fill="none" stroke="#131924" stroke-width="1.2"/>
+<path d="M 176 132 Q 160 258 190 382" fill="none" stroke="#131924" stroke-width="1.2"/>
+<path d="M 326 132 Q 340 258 310 382" fill="none" stroke="#131924" stroke-width="1.2"/>
+<text x="426.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#8B97AC" text-anchor="end">Curved patch U</text>
+<rect x="80.0" y="192.0" width="132.0" height="82.0" fill="#111724" stroke="#38BDF8" stroke-width="1.5" rx="6.0"/>
+<text x="146.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.4" font-weight="600" fill="#38BDF8" text-anchor="middle">Matter Kind 1</text>
+<text x="146.0" y="234.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="400" fill="#EEF2F8" text-anchor="middle">Tensor T₁</text>
+<text x="146.0" y="252.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="400" fill="#FBBF24" text-anchor="middle">Factor η₁ ≠ 0</text>
+<text x="146.0" y="267.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="middle">(assumed const)</text>
+<rect x="308.0" y="192.0" width="132.0" height="82.0" fill="#111724" stroke="#A78BFA" stroke-width="1.5" rx="6.0"/>
+<text x="374.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.4" font-weight="600" fill="#A78BFA" text-anchor="middle">Matter Kind 2</text>
+<text x="374.0" y="234.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="400" fill="#EEF2F8" text-anchor="middle">Tensor T₂</text>
+<text x="374.0" y="252.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="400" fill="#FBBF24" text-anchor="middle">Factor η₂ ≠ 0</text>
+<text x="374.0" y="267.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="middle">(assumed const)</text>
+<path d="M 215 216 Q 260 198 303 216" fill="none" stroke="#FBBF24" stroke-width="2.0" marker-end="url(#a335a)"/>
+<path d="M 305 250 Q 260 268 217 250" fill="none" stroke="#38BDF8" stroke-width="2.0" marker-end="url(#a335c)"/>
+<text x="260.0" y="174.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">J = ∇·T₁ = −∇·T₂</text>
+<text x="260.0" y="290.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Total conserved: ∇·(T₁ + T₂) = 0</text>
+<circle cx="260.0" cy="326.0" r="5.2" fill="#F87171"/>
+<path d="M 244 326 A 16 16 0 1 1 273 335" fill="none" stroke="#F87171" stroke-width="1.7" marker-end="url(#a335r)"/>
+<text x="260.0" y="362.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="600" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">At x ∈ U:  ∂_a J_b(x) ≠ ∂_b J_a(x)  (not a gradient!)</text>
+<line x1="36.0" y1="418.0" x2="480.0" y2="418.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="440.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.4" font-weight="600" fill="#EEF2F8">Proof via contracted Bianchi + Schwarz symmetry (pd_comm):</text>
+<rect x="36.0" y="452.0" width="444.0" height="148.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<text x="50.0" y="473.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#FBBF24">1. Assumed heat rule (HeatRuleTwoKinds) gives on null cone:</text>
+<text x="50.0" y="491.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="400" fill="#EEF2F8">   Ric = (2π/ħ)(η₁⁻¹ T₁ + η₂⁻¹ T₂) + f · g</text>
+<text x="50.0" y="513.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#38BDF8">2. Contracted Bianchi (div Ric = ½ grad R) + ∇·(T₁+T₂) = 0:</text>
+<text x="50.0" y="531.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="400" fill="#38BDF8">   (η₁⁻¹ − η₂⁻¹) · (∇·T₁)_e = ∂_e φ   (exact gradient!)</text>
+<text x="50.0" y="553.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">3. If η₁ ≠ η₂, then ∇·T₁ = c · grad φ ⇒ ∂_a(∇·T₁)_b = ∂_b(∇·T₁)_a,</text>
+<text x="50.0" y="570.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="600" fill="#34D399">   contradicting hswap at point x ∈ U. Therefore η₁ = η₂!</text>
+<text x="50.0" y="591.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Ref: Jacobson (1995), PhysProof (2026) · standard axioms · 0 sorry</text>
+<line x1="500.0" y1="74.0" x2="500.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Headline theorem &amp; three sharpness controls</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">same_factor_of_exchange (all three controls proved in file)</text>
+<rect x="522.0" y="118.0" width="402.0" height="108.0" fill="#0B101A" stroke="#34D399" stroke-width="1.4" rx="4.0"/>
+<text x="536.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#34D399">same_factor_of_exchange (smooth Lorentzian g on U):</text>
+<text x="536.0" y="160.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#FBBF24">Assume: HeatRuleTwoKinds g T₁ T₂ U ħ η₁ η₂ (η₁, η₂ ≠ 0)</text>
+<text x="536.0" y="177.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#EEF2F8">  ∧  ∇·T₁ + ∇·T₂ = 0   ∧   ∂_a(∇·T₁)_b(x) ≠ ∂_b(∇·T₁)_a(x)</text>
+<text x="536.0" y="200.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="11.0" font-weight="650" fill="#34D399">Conclusion:   η₁ = η₂</text>
+<text x="688.0" y="200.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">(same rate for both kinds)</text>
+<text x="536.0" y="217.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Companion example (SameFactorExamples): dust + dark fluid.</text>
+<text x="522.0" y="250.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Why every hypothesis is necessary (proved in file):</text>
+<rect x="522.0" y="264.0" width="402.0" height="72.0" fill="#0B101A" stroke="#F87171" stroke-width="1.1" rx="4.0"/>
+<rect x="534.0" y="275.0" width="78.0" height="18.0" fill="#F87171" fill-opacity="0.85" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="573.0" y="286.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">NO SWAP</text>
+<text x="622.0" y="287.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#EEF2F8">unequal_factors_without_exchange</text>
+<text x="534.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">If ∇·T₁ = 0 (no exchange), any η₁ ≠ η₂ has a valid partner T₂.</text>
+<text x="534.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Proves two distinct factors remain consistent if dropped.</text>
+<rect x="522.0" y="346.0" width="402.0" height="72.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
+<rect x="534.0" y="357.0" width="78.0" height="18.0" fill="#FBBF24" fill-opacity="0.85" stroke="#FBBF24" stroke-width="1.0" rx="2.5"/>
+<text x="573.0" y="368.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">GRADIENT</text>
+<text x="622.0" y="369.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#EEF2F8">unequal_factors_with_gradient_exchange</text>
+<text x="534.0" y="393.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">T₁ = x₁·η, T₂ = −x₁·η: ∇·T₁ ≠ 0 (pure gradient!), any η₁ ≠ η₂ works.</text>
+<text x="534.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Proves two distinct factors remain consistent if dropped.</text>
+<rect x="522.0" y="428.0" width="402.0" height="72.0" fill="#0B101A" stroke="#F87171" stroke-width="1.1" rx="4.0"/>
+<rect x="534.0" y="439.0" width="78.0" height="18.0" fill="#F87171" fill-opacity="0.85" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="573.0" y="450.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="650" fill="#000000" text-anchor="middle">NOT CONS.</text>
+<text x="622.0" y="451.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#EEF2F8">unequal_factors_if_total_not_conserved</text>
+<text x="534.0" y="475.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">Without ∇·(T₁+T₂) = 0, any η₁ ≠ η₂ obeys HeatRuleTwoKinds.</text>
+<text x="534.0" y="490.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Proves two distinct factors remain consistent if dropped.</text>
+<rect x="522.0" y="512.0" width="402.0" height="94.0" fill="#111724" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
+<text x="536.0" y="531.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#FBBF24">Assumed inputs &amp; scope (clauses · standard axioms):</text>
+<text x="536.0" y="550.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="600" fill="#EEF2F8">• Heat rule with constant factor per kind is ASSUMED —</text>
+<text x="536.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">  neither the heat rule nor the value of η is derived.</text>
+<text x="536.0" y="582.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">• Classical matter on smooth patch U; whether real fields</text>
+<text x="536.0" y="597.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">  satisfy non-gradient exchange is outside this file.</text>
+</svg>

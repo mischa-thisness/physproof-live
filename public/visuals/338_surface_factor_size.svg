@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a338a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker><marker id="a338g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="a338m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#4B5870"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.2" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">No scale-blind rule fixes a positive box surface entropy factor σ</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Zooming by c keeps the rules and scales σ by c²</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">PP-0499 · Flat 4D axis-aligned boxes · same entropy on 1/c² wall area grows factor by c²</text>
+<text x="116.0" y="132.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#38BDF8" text-anchor="middle">Original world (c = 1)</text>
+<text x="116.0" y="146.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="middle">Wall 3×3 = 9 m² · cell ε</text>
+<rect x="62.0" y="156.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="62.0" y="192.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="62.0" y="228.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="98.0" y="156.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="98.0" y="192.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="98.0" y="228.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="134.0" y="156.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="134.0" y="192.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<rect x="134.0" y="228.0" width="36.0" height="36.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="116.0" y="281.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#EEF2F8" text-anchor="middle">Wall entropy S = 9 σ₀</text>
+<text x="116.0" y="296.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#38BDF8" text-anchor="middle">Per area = σ₀</text>
+<line x1="192.0" y1="210.0" x2="294.0" y2="210.0" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#a338a)"/>
+<text x="243.0" y="184.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#FBBF24" text-anchor="middle">Zoom by c = 3</text>
+<text x="243.0" y="198.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB" text-anchor="middle">lengths ÷ 3</text>
+<text x="243.0" y="228.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#FBBF24" text-anchor="middle">cell: ε → ε / 3</text>
+<text x="243.0" y="243.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#34D399" text-anchor="middle">area: 9 → 1 m²</text>
+<text x="374.0" y="132.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#34D399" text-anchor="middle">Zoomed world (c = 3)</text>
+<text x="374.0" y="146.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="middle">Wall 1×1 = 1 m² · cell ε/3</text>
+<rect x="320.0" y="156.0" width="108.0" height="108.0" fill="#0B101A" fill-opacity="0.55" stroke="#2D394E" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="324.0" y1="160.0" x2="351.0" y2="187.0" stroke="#4B5870" stroke-width="1.1" stroke-dasharray="2 2" marker-end="url(#a338m)"/>
+<line x1="424.0" y1="160.0" x2="397.0" y2="187.0" stroke="#4B5870" stroke-width="1.1" stroke-dasharray="2 2" marker-end="url(#a338m)"/>
+<line x1="324.0" y1="260.0" x2="351.0" y2="233.0" stroke="#4B5870" stroke-width="1.1" stroke-dasharray="2 2" marker-end="url(#a338m)"/>
+<line x1="424.0" y1="260.0" x2="397.0" y2="233.0" stroke="#4B5870" stroke-width="1.1" stroke-dasharray="2 2" marker-end="url(#a338m)"/>
+<rect x="356.0" y="192.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="356.0" y="204.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="356.0" y="216.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="368.0" y="192.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="368.0" y="204.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="368.0" y="216.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="380.0" y="192.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="380.0" y="204.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="380.0" y="216.0" width="12.0" height="12.0" fill="#34D399" fill-opacity="0.34" stroke="#34D399" stroke-width="1.0"/>
+<rect x="356.0" y="192.0" width="36.0" height="36.0" fill="none" stroke="#34D399" stroke-width="1.6"/>
+<text x="374.0" y="281.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#EEF2F8" text-anchor="middle">Same entropy S = 9 σ₀</text>
+<text x="374.0" y="296.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#34D399" text-anchor="middle">Per area = 9 σ₀ = c² σ₀</text>
+<line x1="36.0" y1="314.0" x2="486.0" y2="314.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="336.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Continuous zoom c &gt; 0 sweeps every positive size τ = c² σ₀</text>
+<line x1="84.0" y1="544.0" x2="468.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="544.0" x2="84.0" y2="544.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="547.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="84.0" y1="523.3" x2="468.0" y2="523.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="523.3" x2="84.0" y2="523.3" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="526.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">σ₀</text>
+<line x1="84.0" y1="461.3" x2="468.0" y2="461.3" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="461.3" x2="84.0" y2="461.3" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="464.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">4σ₀</text>
+<line x1="84.0" y1="420.0" x2="468.0" y2="420.0" stroke="#2A2210" stroke-width="1.0"/>
+<line x1="80.0" y1="420.0" x2="84.0" y2="420.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="423.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#FBBF24" text-anchor="end">τ</text>
+<line x1="84.0" y1="358.0" x2="468.0" y2="358.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="80.0" y1="358.0" x2="84.0" y2="358.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="76.0" y="361.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">9σ₀</text>
+<line x1="84.0" y1="358.0" x2="84.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="84.0" y1="544.0" x2="84.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="84.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="212.0" y1="358.0" x2="212.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="212.0" y1="544.0" x2="212.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="212.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="340.0" y1="358.0" x2="340.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="340.0" y1="544.0" x2="340.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="340.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="468.0" y1="358.0" x2="468.0" y2="544.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="468.0" y1="544.0" x2="468.0" y2="548.0" stroke="#4B5870" stroke-width="1.0"/>
+<text x="468.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<line x1="84.0" y1="544.0" x2="468.0" y2="544.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="84.0" y1="358.0" x2="84.0" y2="544.0" stroke="#4B5870" stroke-width="1.2"/>
+<line x1="84.0" y1="544.0" x2="468.0" y2="544.0" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 3"/>
+<polyline points="84.0,544.0 87.2,544.0 90.4,543.9 93.6,543.9 96.8,543.8 100.0,543.7 103.2,543.5 106.4,543.4 109.6,543.2 112.8,543.0 116.0,542.7 119.2,542.4 122.4,542.1 125.6,541.8 128.8,541.5 132.0,541.1 135.2,540.7 138.4,540.3 141.6,539.8 144.8,539.3 148.0,538.8 151.2,538.3 154.4,537.7 157.6,537.2 160.8,536.6 164.0,535.9 167.2,535.3 170.4,534.6 173.6,533.9 176.8,533.1 180.0,532.4 183.2,531.6 186.4,530.8 189.6,529.9 192.8,529.1 196.0,528.2 199.2,527.3 202.4,526.3 205.6,525.3 208.8,524.4 212.0,523.3 215.2,522.3 218.4,521.2 221.6,520.1 224.8,519.0 228.0,517.8 231.2,516.7 234.4,515.5 237.6,514.2 240.8,513.0 244.0,511.7 247.2,510.4 250.4,509.1 253.6,507.7 256.8,506.3 260.0,504.9 263.2,503.5 266.4,502.0 269.6,500.5 272.8,499.0 276.0,497.5 279.2,495.9 282.4,494.3 285.6,492.7 288.8,491.1 292.0,489.4 295.2,487.7 298.4,486.0 301.6,484.3 304.8,482.5 308.0,480.7 311.2,478.9 314.4,477.0 317.6,475.2 320.8,473.3 324.0,471.3 327.2,469.4 330.4,467.4 333.6,465.4 336.8,463.4 340.0,461.3 343.2,459.3 346.4,457.1 349.6,455.0 352.8,452.9 356.0,450.7 359.2,448.5 362.4,446.2 365.6,444.0 368.8,441.7 372.0,439.4 375.2,437.0 378.4,434.7 381.6,432.3 384.8,429.9 388.0,427.4 391.2,425.0 394.4,422.5 397.6,419.9 400.8,417.4 404.0,414.8 407.2,412.2 410.4,409.6 413.6,407.0 416.8,404.3 420.0,401.6 423.2,398.9 426.4,396.1 429.6,393.3 432.8,390.5 436.0,387.7 439.2,384.9 442.4,382.0 445.6,379.1 448.8,376.1 452.0,373.2 455.2,370.2 458.4,367.2 461.6,364.1 464.8,361.1 468.0,358.0" fill="none" stroke="#38BDF8" stroke-width="2.3"/>
+<line x1="84.0" y1="420.0" x2="397.5" y2="420.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="397.5" y1="420.0" x2="397.5" y2="544.0" stroke="#FBBF24" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="397.5" cy="420.0" r="4.8" fill="#FBBF24" stroke="#000000" stroke-width="1.2"/>
+<circle cx="212.0" cy="523.3" r="4.2" fill="#38BDF8" stroke="#000000" stroke-width="1.1"/>
+<circle cx="340.0" cy="461.3" r="4.2" fill="#F87171" stroke="#000000" stroke-width="1.1"/>
+<text x="198.0" y="412.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Any target τ &gt; 0 hit by c = √(τ / σ₀)</text>
+<text x="403.5" y="492.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#FBBF24" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c = √(τ/σ₀)</text>
+<text x="202.0" y="507.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Start: (1, σ₀)</text>
+<text x="328.0" y="449.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">c = 2 gives 4σ₀ ≠ σ₀</text>
+<text x="388.0" y="535.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Only σ = 0 is zoom-fixed (c²·0 = 0)</text>
+<text x="276.0" y="577.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="middle">Spatial zoom factor c &gt; 0  (cell width scales as ε / c)</text>
+<text x="36.0" y="601.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Ref: Casini (2002), PhysProof (2026) · standard axioms · 0 sorry</text>
+<line x1="504.0" y1="74.0" x2="504.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="526.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Exact zoom law, additivity &amp; no-fix theorem</text>
+<text x="526.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">SurfaceRules.zoom · SurfaceRules.add · rule_without_length_allows_every_size</text>
+<rect x="526.0" y="118.0" width="398.0" height="126.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.3" rx="4.0"/>
+<text x="540.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#38BDF8">Exact scaling &amp; sum closure (SurfaceRules.zoom &amp; .add):</text>
+<text x="540.0" y="160.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#EEF2F8">zoomed a c S A  :=  a · S(c · A)   (a ≥ 0, c &gt; 0)</text>
+<text x="540.0" y="179.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Keeps all 6 box rules (boosted cells, SSA, fading, turns):</text>
+<text x="540.0" y="197.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#34D399">  ε ↦ ε / c,   S₀ ↦ a·S₀,   η(x) ↦ a c²·η(c x),   σ ↦ a c²·σ</text>
+<text x="540.0" y="217.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Sum of two valid worlds S₁ + S₂ keeps all rules (ε &gt; 0,</text>
+<text x="540.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  finite caps s₁, s₂) and adds their factors:  σ₁ + σ₂.</text>
+<rect x="526.0" y="258.0" width="398.0" height="140.0" fill="#0B101A" stroke="#34D399" stroke-width="1.4" rx="4.0"/>
+<text x="540.0" y="279.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#34D399">Headline theorems (scale-blind extra rule P):</text>
+<text x="540.0" y="299.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#FBBF24">Assume P is zoom-invariant:  P S S₀ ⇒ ∀ c &gt; 0, P (zoomed 1 c S) S₀</text>
+<text x="540.0" y="320.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#EEF2F8">1. rule_without_length_allows_every_size (given one σ &gt; 0):</text>
+<text x="540.0" y="338.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#34D399">   ∀ τ &gt; 0, ∃ c = √(τ / σ) &gt; 0:  zoomed copy obeys P with factor τ</text>
+<text x="540.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#EEF2F8">2. no_rule_without_length_fixes_factor (c = 2 gives 4σ = σ):</text>
+<text x="540.0" y="378.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#38BDF8">   If P + SurfaceRules forces a single unique factor σ, then σ = 0.</text>
+<text x="540.0" y="391.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC">   (Zoom preserves S₀ and shifts only the unpinned cell width ε/c.)</text>
+<rect x="526.0" y="412.0" width="398.0" height="78.0" fill="#0B101A" stroke="#F87171" stroke-width="1.1" rx="4.0"/>
+<rect x="540.0" y="423.0" width="118.0" height="18.0" fill="#F87171" fill-opacity="0.85" stroke="#F87171" stroke-width="1.0" rx="2.5"/>
+<text x="599.0" y="434.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="650" fill="#000000" text-anchor="middle">ADD A LENGTH</text>
+<text x="668.0" y="435.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#EEF2F8">Fixed cell width ε caps σ</text>
+<text x="540.0" y="459.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Drop scale-blindness (fix ε &amp; cap S₀): SurfaceFactorRange proves</text>
+<text x="540.0" y="476.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#F87171">  σ ≤ S₀ / ε²  (and steady examples reach up to S₀ / (36 ε²)).</text>
+<rect x="526.0" y="504.0" width="398.0" height="100.0" fill="#111724" stroke="#FBBF24" stroke-width="1.1" rx="4.0"/>
+<text x="540.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#FBBF24">What this file does not say (clauses · standard axioms):</text>
+<text x="540.0" y="543.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Does NOT say nature has no preferred size — only that rules</text>
+<text x="540.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  without a length cannot single out any positive σ &gt; 0.</text>
+<text x="540.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">• Rules with a fixed length (like fixed cell width ε or massive</text>
+<text x="540.0" y="591.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">  quantum fields) are NOT covered. Flat 4D axis-aligned boxes only.</text>
+</svg>

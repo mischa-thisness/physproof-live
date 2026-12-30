@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="a334c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="a334a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#FBBF24"/></marker></defs>
+<text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.0" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Fading sharing forces one surface entropy factor σ for all large axis-aligned boxes</text>
+<line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Facing axis-aligned boxes &amp; tiled-plate scale lock</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">PP-0495 · Flat 4D boxes along the axes · fading sharing pins one σ across all shapes</text>
+<polygon points="110.5,234.0 142.0,249.3 142.0,213.4 110.5,198.1" fill="#38BDF8" fill-opacity="0.153" stroke="#38BDF8" stroke-width="1.4"/>
+<polygon points="191.5,225.3 142.0,249.3 142.0,213.4 191.5,189.4" fill="#38BDF8" fill-opacity="0.11699999999999999" stroke="#38BDF8" stroke-width="1.4"/>
+<polygon points="160.0,174.1 191.5,189.4 142.0,213.4 110.5,198.1" fill="#38BDF8" fill-opacity="0.243" stroke="#38BDF8" stroke-width="1.4"/>
+<polygon points="175.8,265.7 207.3,281.0 207.3,245.1 175.8,229.8" fill="#A78BFA" fill-opacity="0.153" stroke="#A78BFA" stroke-width="1.4"/>
+<polygon points="256.8,257.0 207.3,281.0 207.3,245.1 256.8,221.1" fill="#A78BFA" fill-opacity="0.11699999999999999" stroke="#A78BFA" stroke-width="1.4"/>
+<polygon points="225.3,205.8 256.8,221.1 207.3,245.1 175.8,229.8" fill="#A78BFA" fill-opacity="0.243" stroke="#A78BFA" stroke-width="1.4"/>
+<line x1="167.9" y1="219.9" x2="199.4" y2="235.2" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#a334a)"/>
+<text x="187.6" y="213.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">gap ≥ ε</text>
+<text x="318.0" y="148.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#EEF2F8">Facing wall area A_face</text>
+<text x="318.0" y="166.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="400" fill="#FBBF24">shared ≤ η(gap) · A_face</text>
+<text x="318.0" y="184.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#34D399">η(gap) → 0 as gap → ∞</text>
+<text x="318.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">Far faces decouple →</text>
+<text x="318.0" y="219.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">tiles become nearly additive.</text>
+<line x1="36.0" y1="294.0" x2="488.0" y2="294.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="316.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.5" font-weight="600" fill="#EEF2F8">Proof engine (plate_le): layer of flat tiles inside large box</text>
+<polygon points="180.8,449.9 296.0,505.7 296.0,473.5 180.8,417.7" fill="#38BDF8" fill-opacity="0.0425" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polygon points="411.2,449.9 296.0,505.7 296.0,473.5 411.2,417.7" fill="#38BDF8" fill-opacity="0.0325" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polygon points="296.0,361.8 411.2,417.7 296.0,473.5 180.8,417.7" fill="#38BDF8" fill-opacity="0.0675" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polygon points="267.2,410.7 296.0,424.7 296.0,415.8 267.2,401.8" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="324.8,410.7 296.0,424.7 296.0,415.8 324.8,401.8" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="296.0,387.9 324.8,401.8 296.0,415.8 267.2,401.8" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="230.1,428.7 258.9,442.7 258.9,433.8 230.1,419.8" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="287.7,428.7 258.9,442.7 258.9,433.8 287.7,419.8" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="258.9,405.9 287.7,419.8 258.9,433.8 230.1,419.8" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="192.9,446.7 221.7,460.7 221.7,451.8 192.9,437.9" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="250.5,446.7 221.7,460.7 221.7,451.8 250.5,437.9" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="221.7,423.9 250.5,437.9 221.7,451.8 192.9,437.9" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="304.3,428.7 333.1,442.7 333.1,433.8 304.3,419.8" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="361.9,428.7 333.1,442.7 333.1,433.8 361.9,419.8" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="333.1,405.9 361.9,419.8 333.1,433.8 304.3,419.8" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="267.2,446.7 296.0,460.7 296.0,451.8 267.2,437.9" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="324.8,446.7 296.0,460.7 296.0,451.8 324.8,437.9" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="296.0,423.9 324.8,437.9 296.0,451.8 267.2,437.9" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="230.1,464.7 258.9,478.7 258.9,469.8 230.1,455.9" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="287.7,464.7 258.9,478.7 258.9,469.8 287.7,455.9" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="258.9,441.9 287.7,455.9 258.9,469.8 230.1,455.9" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="341.5,446.7 370.3,460.7 370.3,451.8 341.5,437.9" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="399.1,446.7 370.3,460.7 370.3,451.8 399.1,437.9" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="370.3,423.9 399.1,437.9 370.3,451.8 341.5,437.9" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="304.3,464.7 333.1,478.7 333.1,469.8 304.3,455.9" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="361.9,464.7 333.1,478.7 333.1,469.8 361.9,455.9" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="333.1,441.9 361.9,455.9 333.1,469.8 304.3,455.9" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="267.2,482.7 296.0,496.7 296.0,487.8 267.2,473.9" fill="#34D399" fill-opacity="0.204" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="324.8,482.7 296.0,496.7 296.0,487.8 324.8,473.9" fill="#34D399" fill-opacity="0.156" stroke="#34D399" stroke-width="1.1"/>
+<polygon points="296.0,459.9 324.8,473.9 296.0,487.8 267.2,473.9" fill="#34D399" fill-opacity="0.324" stroke="#34D399" stroke-width="1.1"/>
+<text x="44.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#38BDF8">Large box (U, U, V)</text>
+<text x="44.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">holds n² flat tiles</text>
+<text x="44.0" y="379.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#34D399">(N·t, N·t, t) with gap t</text>
+<text x="36.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">Ultrafilter comparison (factor_le_factor): any two scale limits k, k'</text>
+<text x="36.0" y="577.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#38BDF8">satisfy k ≤ k' and k' ≤ k  ⇒  unique factor σ across all box shapes L!</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Ref: Casini (2002, 2004), PhysProof (2026) · standard axioms · 0 sorry</text>
+<line x1="506.0" y1="74.0" x2="506.0" y2="606.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="528.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Assumptions, unique surface factor &amp; controls</text>
+<text x="528.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">entropy_has_factor · factor_unique (flat 4D axis-aligned boxes)</text>
+<rect x="528.0" y="118.0" width="396.0" height="134.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.3" rx="4.0"/>
+<text x="542.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#FBBF24">Four explicit assumptions (all assumed, not derived):</text>
+<text x="542.0" y="161.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#EEF2F8">1. Quantum rules (IsBlockEntropy: nonneg, SSA, shift inv.)</text>
+<text x="542.0" y="180.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="600" fill="#38BDF8">2. All places and directions are alike (SameInAllDirections)</text>
+<text x="542.0" y="199.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#EEF2F8">3. Limited cells in every frame (∀ Γ, IsCellEntropyUpTo S ε S₀ Γ)</text>
+<text x="542.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#34D399">4. Fading sharing (ShareFadesAcross: η(gap) → 0)</text>
+<text x="542.0" y="239.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Scope: flat 4D boxes aligned along coordinate axes only.</text>
+<rect x="528.0" y="266.0" width="396.0" height="112.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.4" rx="4.0"/>
+<text x="542.0" y="287.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#38BDF8">Headline theorem (entropy_has_factor &amp; factor_unique):</text>
+<text x="542.0" y="312.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="400" fill="#EEF2F8">∃! σ ∈ [0, 8 S₀ / ε²]  such that ∀ box shape L &gt; 0:</text>
+<text x="542.0" y="336.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="600" fill="#34D399">   s(box(t · L)) = σ · wallArea(t · L) + o(t²)</text>
+<text x="542.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">One unique σ for cubes, beams &amp; slabs (rate may depend on L).</text>
+<rect x="528.0" y="394.0" width="396.0" height="116.0" fill="#0B101A" stroke="#F87171" stroke-width="1.1" rx="4.0"/>
+<text x="542.0" y="415.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#F87171">Counterfactual witnesses (sibling modules):</text>
+<text x="542.0" y="436.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Drop fading sharing → V^(2/3) breaks surface comparison</text>
+<text x="552.0" y="450.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.1" font-weight="400" fill="#8B97AC">(BoxEntropyExamples.volume_power_breaks_only_shared_information)</text>
+<text x="542.0" y="467.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Cap boost Γ → entropy can grow with volume (cellVolume_room_eq)</text>
+<text x="542.0" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Drop equal directions → counts only 2 of 6 walls</text>
+<text x="552.0" y="500.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#8B97AC">(one_direction_breaks_only_equal_directions)</text>
+<rect x="528.0" y="524.0" width="396.0" height="80.0" fill="#111724" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<text x="542.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.9" font-weight="600" fill="#EEF2F8">Scope boundary (grade: clauses · standard axioms):</text>
+<text x="542.0" y="563.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Applies ONLY to large boxes along the axes in flat 4D space.</text>
+<text x="542.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">• Does NOT fix the value of σ (even σ = 0 stays open here;</text>
+<text x="542.0" y="595.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">  strict positivity σ &gt; 0 is treated in PositiveSurfaceFactor).</text>
+</svg>

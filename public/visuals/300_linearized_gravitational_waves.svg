@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Weak TT plane waves solve linearized vacuum Einstein equations in harmonic gauge only at |v| = 1</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Two transverse-traceless (TT) polarizations (propagation along z)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Ring of test particles in (x, y) plane at phase φ = 0 (cyan) vs φ = π (violet)</text>
+<circle cx="154.0" cy="184.0" r="48.0" fill="none" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="2 2"/>
+<line x1="82.0" y1="184.0" x2="226.0" y2="184.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="154.0" y1="118.0" x2="154.0" y2="250.0" stroke="#131924" stroke-width="1.0"/>
+<polyline points="216.0,184.0 215.8,187.0 215.1,189.9 213.9,192.8 212.3,195.6 210.2,198.4 207.7,201.0 204.8,203.5 201.5,205.9 197.8,208.0 193.9,210.0 189.6,211.9 185.0,213.4 180.2,214.8 175.2,215.9 170.0,216.8 164.8,217.5 159.4,217.9 154.0,218.0 148.6,217.9 143.2,217.5 138.0,216.8 132.8,215.9 127.8,214.8 123.0,213.4 118.4,211.9 114.1,210.0 110.2,208.0 106.5,205.9 103.2,203.5 100.3,201.0 97.8,198.4 95.7,195.6 94.1,192.8 92.9,189.9 92.2,187.0 92.0,184.0 92.2,181.0 92.9,178.1 94.1,175.2 95.7,172.4 97.8,169.6 100.3,167.0 103.2,164.5 106.5,162.1 110.2,160.0 114.1,158.0 118.4,156.1 123.0,154.6 127.8,153.2 132.8,152.1 138.0,151.2 143.2,150.5 148.6,150.1 154.0,150.0 159.4,150.1 164.8,150.5 170.0,151.2 175.2,152.1 180.2,153.2 185.0,154.6 189.6,156.1 193.9,158.0 197.8,160.0 201.5,162.1 204.8,164.5 207.7,167.0 210.2,169.6 212.3,172.4 213.9,175.2 215.1,178.1 215.8,181.0 216.0,184.0" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+<circle cx="216.0" cy="184.0" r="2.8" fill="#38BDF8"/>
+<circle cx="197.8" cy="208.0" r="2.8" fill="#38BDF8"/>
+<circle cx="154.0" cy="218.0" r="2.8" fill="#38BDF8"/>
+<circle cx="110.2" cy="208.0" r="2.8" fill="#38BDF8"/>
+<circle cx="92.0" cy="184.0" r="2.8" fill="#38BDF8"/>
+<circle cx="110.2" cy="160.0" r="2.8" fill="#38BDF8"/>
+<circle cx="154.0" cy="150.0" r="2.8" fill="#38BDF8"/>
+<circle cx="197.8" cy="160.0" r="2.8" fill="#38BDF8"/>
+<polyline points="188.0,184.0 187.9,189.4 187.5,194.8 186.8,200.0 185.9,205.2 184.8,210.2 183.4,215.0 181.9,219.6 180.0,223.9 178.0,227.8 175.9,231.5 173.5,234.8 171.0,237.7 168.4,240.2 165.6,242.3 162.8,243.9 159.9,245.1 157.0,245.8 154.0,246.0 151.0,245.8 148.1,245.1 145.2,243.9 142.4,242.3 139.6,240.2 137.0,237.7 134.5,234.8 132.1,231.5 130.0,227.8 128.0,223.9 126.1,219.6 124.6,215.0 123.2,210.2 122.1,205.2 121.2,200.0 120.5,194.8 120.1,189.4 120.0,184.0 120.1,178.6 120.5,173.2 121.2,168.0 122.1,162.8 123.2,157.8 124.6,153.0 126.1,148.4 128.0,144.1 130.0,140.2 132.1,136.5 134.5,133.2 137.0,130.3 139.6,127.8 142.4,125.7 145.2,124.1 148.1,122.9 151.0,122.2 154.0,122.0 157.0,122.2 159.9,122.9 162.8,124.1 165.6,125.7 168.4,127.8 171.0,130.3 173.5,133.2 175.9,136.5 178.0,140.2 180.0,144.1 181.9,148.4 183.4,153.0 184.8,157.8 185.9,162.8 186.8,168.0 187.5,173.2 187.9,178.6 188.0,184.0" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="154.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#EEF2F8" text-anchor="middle">Plus mode h₊ (axes x, y)</text>
+<circle cx="374.0" cy="184.0" r="48.0" fill="none" stroke="#1F2735" stroke-width="1.0" stroke-dasharray="2 2"/>
+<line x1="302.0" y1="184.0" x2="446.0" y2="184.0" stroke="#131924" stroke-width="1.0"/>
+<line x1="374.0" y1="118.0" x2="374.0" y2="250.0" stroke="#131924" stroke-width="1.0"/>
+<polyline points="422.0,198.0 423.0,202.1 423.7,206.1 424.0,209.9 423.9,213.6 423.4,217.0 422.6,220.1 421.3,223.0 419.8,225.6 417.8,227.8 415.6,229.8 413.0,231.3 410.1,232.6 407.0,233.4 403.6,233.9 399.9,234.0 396.1,233.7 392.1,233.0 388.0,232.0 383.8,230.6 379.5,228.8 375.1,226.7 370.7,224.3 366.4,221.6 362.1,218.6 357.9,215.3 353.9,211.8 350.0,208.0 346.2,204.1 342.7,200.1 339.4,195.9 336.4,191.6 333.7,187.3 331.3,182.9 329.2,178.5 327.4,174.2 326.0,170.0 325.0,165.9 324.3,161.9 324.0,158.1 324.1,154.4 324.6,151.0 325.4,147.9 326.7,145.0 328.2,142.4 330.2,140.2 332.4,138.2 335.0,136.7 337.9,135.4 341.0,134.6 344.4,134.1 348.1,134.0 351.9,134.3 355.9,135.0 360.0,136.0 364.2,137.4 368.5,139.2 372.9,141.3 377.3,143.7 381.6,146.4 385.9,149.4 390.1,152.7 394.1,156.2 398.0,160.0 401.8,163.9 405.3,167.9 408.6,172.1 411.6,176.4 414.3,180.7 416.7,185.1 418.8,189.5 420.6,193.8 422.0,198.0" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+<circle cx="422.0" cy="198.0" r="2.8" fill="#38BDF8"/>
+<circle cx="417.8" cy="227.8" r="2.8" fill="#38BDF8"/>
+<circle cx="388.0" cy="232.0" r="2.8" fill="#38BDF8"/>
+<circle cx="350.0" cy="208.0" r="2.8" fill="#38BDF8"/>
+<circle cx="326.0" cy="170.0" r="2.8" fill="#38BDF8"/>
+<circle cx="330.2" cy="140.2" r="2.8" fill="#38BDF8"/>
+<circle cx="360.0" cy="136.0" r="2.8" fill="#38BDF8"/>
+<circle cx="398.0" cy="160.0" r="2.8" fill="#38BDF8"/>
+<polyline points="422.0,170.0 420.6,174.2 418.8,178.5 416.7,182.9 414.3,187.3 411.6,191.6 408.6,195.9 405.3,200.1 401.8,204.1 398.0,208.0 394.1,211.8 390.1,215.3 385.9,218.6 381.6,221.6 377.3,224.3 372.9,226.7 368.5,228.8 364.2,230.6 360.0,232.0 355.9,233.0 351.9,233.7 348.1,234.0 344.4,233.9 341.0,233.4 337.9,232.6 335.0,231.3 332.4,229.8 330.2,227.8 328.2,225.6 326.7,223.0 325.4,220.1 324.6,217.0 324.1,213.6 324.0,209.9 324.3,206.1 325.0,202.1 326.0,198.0 327.4,193.8 329.2,189.5 331.3,185.1 333.7,180.7 336.4,176.4 339.4,172.1 342.7,167.9 346.2,163.9 350.0,160.0 353.9,156.2 357.9,152.7 362.1,149.4 366.4,146.4 370.7,143.7 375.1,141.3 379.5,139.2 383.8,137.4 388.0,136.0 392.1,135.0 396.1,134.3 399.9,134.0 403.6,134.1 407.0,134.6 410.1,135.4 413.0,136.7 415.6,138.2 417.8,140.2 419.8,142.4 421.3,145.0 422.6,147.9 423.4,151.0 423.9,154.4 424.0,158.1 423.7,161.9 423.0,165.9 422.0,170.0" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="374.0" y="262.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#EEF2F8" text-anchor="middle">Cross mode hₓ (rotated 45°)</text>
+<line x1="36.0" y1="286.0" x2="504.0" y2="286.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="308.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Linearized Einstein derivative dG_xx/dε|_{0} = −½(1 − v²) f''(vt − z)</text>
+<text x="36.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Harmonic gauge holds for all v ∈ ℝ; where f'' ≠ 0, vacuum Einstein holds iff |v| = 1</text>
+<line x1="115.7" y1="350.0" x2="115.7" y2="526.0" stroke="#131924" stroke-width="1.0"/>
+<text x="115.7" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">-1.5</text>
+<line x1="171.8" y1="350.0" x2="171.8" y2="526.0" stroke="#131924" stroke-width="1.0"/>
+<text x="171.8" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#34D399" text-anchor="middle">-1</text>
+<line x1="227.9" y1="350.0" x2="227.9" y2="526.0" stroke="#131924" stroke-width="1.0"/>
+<text x="227.9" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">-0.5</text>
+<line x1="284.0" y1="350.0" x2="284.0" y2="526.0" stroke="#131924" stroke-width="1.0"/>
+<text x="284.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="340.1" y1="350.0" x2="340.1" y2="526.0" stroke="#131924" stroke-width="1.0"/>
+<text x="340.1" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="396.2" y1="350.0" x2="396.2" y2="526.0" stroke="#131924" stroke-width="1.0"/>
+<text x="396.2" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#34D399" text-anchor="middle">1</text>
+<line x1="452.3" y1="350.0" x2="452.3" y2="526.0" stroke="#131924" stroke-width="1.0"/>
+<text x="452.3" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">1.5</text>
+<line x1="82.0" y1="516.2" x2="486.0" y2="516.2" stroke="#131924" stroke-width="1.0"/>
+<text x="74.0" y="519.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">-2</text>
+<line x1="82.0" y1="467.3" x2="486.0" y2="467.3" stroke="#131924" stroke-width="1.0"/>
+<text x="74.0" y="470.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">-1</text>
+<line x1="82.0" y1="418.4" x2="486.0" y2="418.4" stroke="#4B5870" stroke-width="1.1"/>
+<text x="74.0" y="421.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="82.0" y1="369.6" x2="486.0" y2="369.6" stroke="#131924" stroke-width="1.0"/>
+<text x="74.0" y="373.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<rect x="82.0" y="418.4" width="89.8" height="107.6" fill="#F87171" fill-opacity="0.08"/>
+<rect x="396.2" y="418.4" width="89.8" height="107.6" fill="#F87171" fill-opacity="0.08"/>
+<rect x="171.8" y="369.6" width="224.4" height="48.9" fill="#FBBF24" fill-opacity="0.08"/>
+<polyline points="85.4,522.7 88.7,517.6 92.1,512.5 95.5,507.5 98.8,502.7 102.2,497.9 105.6,493.2 108.9,488.5 112.3,484.0 115.7,479.6 119.0,475.2 122.4,470.9 125.8,466.8 129.1,462.7 132.5,458.7 135.9,454.7 139.2,450.9 142.6,447.2 146.0,443.5 149.3,440.0 152.7,436.5 156.1,433.1 159.4,429.8 162.8,426.6 166.2,423.5 169.5,420.4 172.9,417.5 176.3,414.6 179.6,411.8 183.0,409.2 186.4,406.6 189.7,404.1 193.1,401.6 196.5,399.3 199.8,397.1 203.2,394.9 206.6,392.8 209.9,390.9 213.3,389.0 216.7,387.2 220.0,385.4 223.4,383.8 226.8,382.3 230.1,380.8 233.5,379.5 236.9,378.2 240.2,377.0 243.6,375.9 247.0,374.9 250.3,374.0 253.7,373.1 257.1,372.4 260.4,371.7 263.8,371.1 267.2,370.7 270.5,370.3 273.9,370.0 277.3,369.7 280.6,369.6 284.0,369.6 287.4,369.6 290.7,369.7 294.1,370.0 297.5,370.3 300.8,370.7 304.2,371.1 307.6,371.7 310.9,372.4 314.3,373.1 317.7,374.0 321.0,374.9 324.4,375.9 327.8,377.0 331.1,378.2 334.5,379.5 337.9,380.8 341.2,382.3 344.6,383.8 348.0,385.4 351.3,387.2 354.7,389.0 358.1,390.9 361.4,392.8 364.8,394.9 368.2,397.1 371.5,399.3 374.9,401.6 378.3,404.1 381.6,406.6 385.0,409.2 388.4,411.8 391.7,414.6 395.1,417.5 398.5,420.4 401.8,423.5 405.2,426.6 408.6,429.8 411.9,433.1 415.3,436.5 418.7,440.0 422.0,443.5 425.4,447.2 428.8,450.9 432.1,454.7 435.5,458.7 438.9,462.7 442.2,466.8 445.6,470.9 449.0,475.2 452.3,479.6 455.7,484.0 459.1,488.5 462.4,493.2 465.8,497.9 469.2,502.7 472.5,507.5 475.9,512.5 479.3,517.6 482.6,522.7" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+<line x1="171.8" y1="369.6" x2="171.8" y2="526.0" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4 3"/>
+<circle cx="171.8" cy="418.4" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="171.8" y="361.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">v = −1</text>
+<line x1="396.2" y1="369.6" x2="396.2" y2="526.0" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4 3"/>
+<circle cx="396.2" cy="418.4" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<text x="396.2" y="361.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">v = +1</text>
+<text x="284.0" y="361.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#FBBF24" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">1 − v² ≠ 0 (subluminal)</text>
+<text x="424.0" y="508.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">superluminal</text>
+<line x1="82.0" y1="526.0" x2="486.0" y2="526.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="82.0" y1="350.0" x2="82.0" y2="526.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="284.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="middle">Wave speed v (units c = 1) · factor (1 − v²) in dG_xx/dε|_{0}</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">Harmonic gauge lorenzDiv = 0 holds at every speed v; only |v| = 1 clears vacuum Einstein.</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Headline theorem &amp; curvature witness</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0455 · LinearizedGravitationalWaves</text>
+<rect x="548.0" y="114.0" width="376.0" height="134.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#38BDF8">linearized_gw_speed_of_light (hf : C^∞ f, v : ℝ):</text>
+<text x="562.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">1. ∀ y μ, lorenzDiv (waveWithSpeed f v) μ y = 0</text>
+<text x="562.0" y="174.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">2. d/dε|_{0} G_xx(g_ε) = −½(1 − v²) f''(vt − z)</text>
+<text x="562.0" y="192.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#FBBF24">3. If f''(vt − z) ≠ 0:</text>
+<text x="574.0" y="209.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="600" fill="#34D399">d/dε|_{0} G_xx(g_ε) = 0  ↔  v = 1 ∨ v = −1</text>
+<text x="562.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Companion ttPlaneWave_linearized_vacuum_einstein: all μ,ν = 0 at |v|=1.</text>
+<rect x="548.0" y="262.0" width="376.0" height="126.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="263.0" x2="923.0" y2="263.0" stroke="#A78BFA" stroke-width="2.0"/>
+<text x="562.0" y="284.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#A78BFA">Non-gauge witness: sinusoidal_gw_polarizations_witness</text>
+<text x="562.0" y="303.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">For f(u) = A cos(k u) with A ≠ 0, k ≠ 0:</text>
+<text x="562.0" y="323.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#38BDF8">d/dε|_{0} R_{0101}(h₊) = +½ A k² cos(k(t − z))</text>
+<text x="562.0" y="341.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#38BDF8">d/dε|_{0} R_{0202}(h₊) = −½ A k² cos(k(t − z))</text>
+<text x="562.0" y="362.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Nonzero Riemann tidal curvature confirms modes are physical, not gauge.</text>
+<line x1="548.0" y1="406.0" x2="924.0" y2="406.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="426.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="444.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• Requires profile bending f''(vt − z) ≠ 0: for a straight or</text>
+<text x="548.0" y="459.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">  constant profile, dG_xx = 0 trivially for EVERY speed v.</text>
+<text x="548.0" y="474.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• 1st-order linearization of one plane-wave ansatz on flat 4D.</text>
+<text x="548.0" y="489.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• NOT verified: nonlinear exact GR waves or curved backgrounds.</text>
+<text x="548.0" y="504.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• NOT verified: wave generation by sources (binaries),</text>
+<text x="548.0" y="520.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">  quadrupole formula, or energy flux carried by waves.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · LinearizedGravitationalWaves.lean</text>
+</svg>

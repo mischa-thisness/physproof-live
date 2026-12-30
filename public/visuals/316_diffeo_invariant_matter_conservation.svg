@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.3" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">If a classical matter action is diffeomorphism-invariant and on-shell, its Hilbert T is conserved</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Hilbert (1917) diffeomorphism-invariance conservation pipeline</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Infinitesimal compact shift φ_ε(x) = x + εX(x) on curved patch U leaves S invariant</text>
+<rect x="64.0" y="118.0" width="412.0" height="48.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.0" rx="4.0"/>
+<line x1="65.0" y1="119.0" x2="475.0" y2="119.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="270.0" y="139.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">Assumed: IsDiffeoInvariantAction  ⇒  d/dε|_{0} S(φ_ε* g, φ_ε* Φ) = 0</text>
+<text x="270.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="middle">Split by HasAdditiveFirstVariation into metric + matter parts</text>
+<line x1="166.0" y1="168.0" x2="166.0" y2="194.0" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arr-c)"/>
+<line x1="374.0" y1="168.0" x2="374.0" y2="194.0" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arr-c)"/>
+<rect x="36.0" y="198.0" width="232.0" height="82.0" fill="#0B101A" stroke="#34D399" stroke-width="1.0" rx="4.0"/>
+<line x1="37.0" y1="199.0" x2="267.0" y2="199.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="152.0" y="217.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#34D399" text-anchor="middle">Metric part (Hilbert T)</text>
+<text x="152.0" y="235.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#EEF2F8" text-anchor="middle">½ ∫ T^{ab} (∇_a X_b + ∇_b X_a) √|g|</text>
+<text x="152.0" y="253.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">= −∫ (∇_a T^{ab}) X_b √|g|</text>
+<text x="152.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">(integration by parts, compact X)</text>
+<rect x="282.0" y="198.0" width="222.0" height="82.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.0" rx="4.0"/>
+<line x1="283.0" y1="199.0" x2="503.0" y2="199.0" stroke="#FBBF24" stroke-width="2.0"/>
+<text x="393.0" y="217.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#FBBF24" text-anchor="middle">Matter part (on-shell)</text>
+<text x="393.0" y="236.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">δ_Φ S (£_X Φ)  =  0</text>
+<text x="393.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">vanishes by assumed</text>
+<text x="393.0" y="269.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#FBBF24" text-anchor="middle">IsMatterStationary S U g Φ</text>
+<line x1="152.0" y1="282.0" x2="152.0" y2="304.0" stroke="#34D399" stroke-width="1.5"/>
+<line x1="393.0" y1="282.0" x2="393.0" y2="304.0" stroke="#FBBF24" stroke-width="1.5"/>
+<line x1="152.0" y1="304.0" x2="393.0" y2="304.0" stroke="#34D399" stroke-width="1.5"/>
+<line x1="270.0" y1="304.0" x2="270.0" y2="322.0" stroke="#34D399" stroke-width="1.7" marker-end="url(#arr-g)"/>
+<rect x="106.0" y="326.0" width="328.0" height="34.0" fill="#111724" stroke="#34D399" stroke-width="1.0" rx="4.0"/>
+<text x="270.0" y="347.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="600" fill="#34D399" text-anchor="middle">∀ x ∈ U, ∀ e : ι,  divergence g T e x = 0</text>
+<line x1="36.0" y1="378.0" x2="504.0" y2="378.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="398.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Verified 4D curved expFLRW(1) instances (on-shell ✓ vs off-shell ✗)</text>
+<text x="36.0" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Proves the abstract action conditions are non-vacuous and stationarity is essential</text>
+<rect x="36.0" y="432.0" width="468.0" height="48.0" fill="#0B101A" stroke="#34D399" stroke-width="1.0" rx="4.0"/>
+<line x1="37.0" y1="433.0" x2="503.0" y2="433.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="48.0" y="450.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="600" fill="#34D399">On-shell Maxwell ✓  (curved_maxwell_4d_diffeo_witness)</text>
+<text x="48.0" y="468.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#C5CEDB">F² = 2e^{−4t}, T₀₀ &gt; 0, IsMatterStationary ✓  ⇒  div T = 0</text>
+<rect x="36.0" y="488.0" width="468.0" height="48.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.0" rx="4.0"/>
+<line x1="37.0" y1="489.0" x2="503.0" y2="489.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="48.0" y="506.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="600" fill="#38BDF8">On-shell 2-Scalar ✓  (coupled_two_scalar_4d_diffeo_witness)</text>
+<text x="48.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#C5CEDB">Curved 4D coupled scalars with smooth potential  ⇒  div T = 0</text>
+<rect x="36.0" y="544.0" width="468.0" height="48.0" fill="#0B101A" stroke="#F87171" stroke-width="1.0" rx="4.0"/>
+<line x1="37.0" y1="545.0" x2="503.0" y2="545.0" stroke="#F87171" stroke-width="2.0"/>
+<text x="48.0" y="562.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="600" fill="#F87171">Off-shell Maxwell ✗  (off_shell_maxwell_nonconserved_4d_counterexample)</text>
+<text x="48.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#C5CEDB">Diffeo-invariant ✓, ¬IsMatterStationary (∇·F = −e^{−4t}) ⇒ (div T)₀ = −t e^{−4t} ≠ 0</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Headline theorem &amp; 6 hypotheses</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0471 · DiffeoInvariantMatterConservation</text>
+<rect x="548.0" y="114.0" width="376.0" height="178.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#38BDF8">diffeo_invariant_matter_conservation:</text>
+<text x="562.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">All 6 hypotheses required on open patch U:</text>
+<text x="562.0" y="174.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="600" fill="#EEF2F8">1. IsMetricOn g U</text>
+<text x="772.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC">smooth non-degenerate metric</text>
+<text x="562.0" y="190.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="600" fill="#EEF2F8">2. IsHilbertStressEnergy S U g Φ T</text>
+<text x="772.0" y="190.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC">T = metric variation of S</text>
+<text x="562.0" y="206.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="600" fill="#EEF2F8">3. IsMatterStationary S U g Φ</text>
+<text x="772.0" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC">on-shell field equations</text>
+<text x="562.0" y="222.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="600" fill="#EEF2F8">4. HasAdditiveFirstVariation</text>
+<text x="772.0" y="222.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC">metric + matter split</text>
+<text x="562.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="600" fill="#EEF2F8">5. IsSmoothLocalFieldPullback</text>
+<text x="772.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC">smooth field pullback</text>
+<text x="562.0" y="254.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.0" font-weight="600" fill="#EEF2F8">6. IsDiffeoInvariantAction</text>
+<text x="772.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#8B97AC">S invariant under shifts</text>
+<text x="562.0" y="278.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#34D399">⇒  ∀ x ∈ U, ∀ e : ι,  divergence g T e x = 0</text>
+<rect x="548.0" y="306.0" width="376.0" height="82.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="307.0" x2="923.0" y2="307.0" stroke="#FBBF24" stroke-width="2.0"/>
+<text x="562.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#FBBF24">Why the off-shell counterexample matters:</text>
+<text x="562.0" y="345.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">Coordinate invariance alone NEVER conserves T: dropping</text>
+<text x="562.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">IsMatterStationary breaks div T = 0 even for Maxwell's</text>
+<text x="562.0" y="375.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">exact diffeo-invariant action on curved 4D expFLRW.</text>
+<line x1="548.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• CLASSICAL MATTER FIELDS ON ONE PATCH ONLY.</text>
+<text x="548.0" y="461.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• Quantum fields on curved spacetime are NOT treated here:</text>
+<text x="548.0" y="476.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">  for curved QFT, ∇·⟨T⟩ = 0 stays a separate assumption.</text>
+<text x="548.0" y="491.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Diffeomorphism invariance of S and on-shell stationarity</text>
+<text x="548.0" y="506.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  are ASSUMED hypotheses (verified for Maxwell &amp; scalars).</text>
+<text x="548.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">• Boundary terms and multi-chart manifolds are excluded.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · DiffeoInvariantMatterConservation.lean</text>
+</svg>
