@@ -2808,7 +2808,7 @@ export const DOSSIER_VISUALS = [
     id: "poisson-sprinkling-geometry-recovery",
     src: "/visuals/348_poisson_sprinkling_geometry_recovery.svg",
     title: "Unlabelled Poisson sprinkling at fixed ρ > 0 derives equal volume and fixes 4D Ω·η",
-    caption: "Clauses (E0, standard axioms): fixed ρ>0 unlabelled Poisson law on finite-volume 4D Ω·η derives V₁=V₂ & metric isometry; law only (Hauptvermutung open); 1+1D & ρ=0 controls.",
+    caption: "Special case (E0, standard axioms): fixed ρ>0 unlabelled Poisson law on finite-volume 4D Ω·η derives V₁=V₂ & isometry; law only (Hauptvermutung open); 1+1D & ρ=0 controls.",
     modules: ["PhysProof.Foundations.Pregeometry.PoissonSprinklingGeometryRecovery"],
     relPaths: ["PhysProof/Foundations/Pregeometry/PoissonSprinklingGeometryRecovery.lean"],
   },
