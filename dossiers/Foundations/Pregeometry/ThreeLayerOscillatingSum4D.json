@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Three layers that are fixed beforehand.",
       "where_idealization_breaks": [
-        "The sum over all ways to form layers is left out.",
+        "The sum over all ways to form full layers is in FullThreeLayerOscillatingSum4D.",
         "Small against the number of layered orders doesn’t mean rare against spacetimes."
       ],
       "missing_omnibus_upgrade": null
@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Sum over all ways to form layers."
+  "open_next_step": "Compare the sum with the orders that look like a spacetime."
 }

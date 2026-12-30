@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FullThreeLayerOscillatingSum4D",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Almost all large causal orders have three layers. Added up with their quantum phases, each order counted once, they cancel strongly against their number, except at special couplings.",
+    "formal_envelope": "All orders on n labelled points with three full layers: every point of the bottom layer lies below every point of the top layer, and each middle point has a point below it and one above. The phase is the action of Benincasa and Dowker for four dimensions.",
+    "proof_engine": "A full order determines its three layers, so the sum splits into one part for each choice of layers, and nothing is counted twice. The older file bounds each part for fixed layers. Lopsided layers are handled by counting, because there are few such orders."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.abs_cos_half_bd4CouplingAngle_eq_one_iff",
+      "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.fullThreeLayerOscillatingAvg4D_beta_zero",
+      "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.fullThreeLayerFinset_nonempty_iff",
+      "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.witness_fullThreeLayer_oscillating_suppression_and_resonance"
+    ],
+    "audit_notes": "Standard axioms only. At a resonant coupling every phase equals 1, so the condition in the theorem is exact. The file works out two couplings where the sum becomes small and two where nothing cancels."
+  },
+  "literature": {
+    "bib_keys": [
+      "CarlipCarlipSurya2023",
+      "BenincasaDowker2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CarlipCarlipSurya2023",
+        "ref": "Class. Quantum Grav. 40, 095004 (2023)",
+        "role": "Suppression of layered orders"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The action in four dimensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper covers more kinds of layers for large numbers of points. Here three full layers are treated, with an exact condition on the coupling.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sums and orders, not this action.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Orders with three full layers and labelled points, for growing n.",
+      "where_idealization_breaks": [
+        "Orders with other numbers of layers and orders without labels are left out.",
+        "Small against the number of layered orders doesn’t mean rare against spacetimes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pick a large causal order at random and it almost surely looks like a sandwich with three layers, not like a spacetime. In quantum theory each order carries a small clock hand, and the hands are added. This file adds the hands of all full sandwiches. They point in so many directions that almost nothing is left, measured against their number.",
+    "paper_vs_kernel_trap": "`fullThreeLayerOscillatingAvg4D_tendsto_zero_iff` divides by the number of sandwiches. That number is huge, so the sum itself can still be large, and nothing here shows that orders like a spacetime win.",
+    "key_equation_ascii": "|sum|/count -> 0   exactly when   |cos(2 beta/sqrt 6)| < 1",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "Away from resonance the ratio falls at least as fast as (39/40)ⁿ once n is large enough. For 1,000 points this factor is about one part in a hundred billion. How large n must be depends on the coupling."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The coupling isn’t resonant",
+      "formal_binder": "|Real.cos (bd4CouplingAngle β / 2)|",
+      "what_breaks_if_dropped": "At a phase of a full turn per link all hands point the same way, and the sum equals the number of orders.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.fullThreeLayerOscillatingAvg4D_eq_one_of_abs_cos_eq_one",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FullThreeLayerOscillatingSum4D"
+    },
+    {
+      "hypothesis_label": "There is a coupling",
+      "formal_binder": "(β : ℝ)",
+      "what_breaks_if_dropped": "Without a coupling all phases are equal, and the sum is the count.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.fullThreeLayerOscillatingAvg4D_beta_zero",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FullThreeLayerOscillatingSum4D"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.fullThreeLayerOscillatingAvg4D_tendsto_zero_iff",
+    "informal_claim": "For all full three-layer orders on n labelled points, each counted once, the size of the sum of the 4D Benincasa–Dowker phases divided by their number tends to 0 as n grows if and only if |cos(θ/2)| < 1, where θ = 4β/√6 is the phase per link.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When a sum runs over all ways to form something, prove first that nothing is counted twice.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare the sum with the orders that look like a spacetime."
+}
