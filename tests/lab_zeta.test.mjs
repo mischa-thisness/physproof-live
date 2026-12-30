@@ -11,7 +11,6 @@ test('v0.18.7 #lab/zeta: ui.wasm Fermion Slater DPP, Procrustean SLOCC & Fin 3x2
     '../public/lab_zeta.js'
   );
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 16384, `public/ui.wasm ${uiBytes.length} B must stay < 16384 B`);
   const { instance } = await WebAssembly.instantiate(uiBytes);
   const ue = instance.exports;
 

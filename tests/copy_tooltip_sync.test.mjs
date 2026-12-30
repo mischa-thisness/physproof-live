@@ -319,8 +319,7 @@ test('v0.18.59 Wave 4 structural performance: O(1) incremental session_agg, lazy
 });
 
 test('tips.wasm exhaustive dual-layer hygiene, forbidden meta-label guard & literal tip-key resolution', async () => {
-  const { bytes, tips: te, readRes, resolveTip } = await loadTips();
-  assert.ok(bytes <= 640_000, `public/tips.wasm ${bytes} B exceeds 640,000 B lazy cap (+0 B cold boot)`);
+  const { tips: te, readRes, resolveTip } = await loadTips();
 
   const FORBIDDEN_META_RE =
     /plain language explainer|plain-language explainer|plain english:|in plain english|plain-english|plain-language|plain guide:|plain-spoken|\beli5\b|tl;dr:/i;

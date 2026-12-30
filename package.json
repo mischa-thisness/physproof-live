@@ -32,7 +32,8 @@
     "check:predeploy": "node scripts/predeploy_check.mjs",
     "telem:local": "python scripts/compute_telem.py local --watch --target \"Local Workstation\"",
     "telem:auto": "python scripts/compute_telem.py local --auto-burst --target \"Local Build\"",
-    "verify:rest": "npm run check && npm run test:unit && npm run test:serial:live && npm run check:dossiers && npm run check:privacy",
+    "verify:unit": "npm run check && npm run test:unit",
+    "verify:live": "npm run test:serial:live && npm run check:dossiers && npm run check:privacy",
     "verify": "npm run build:wasm && npm run check && npm test && npm run check:dossiers && npm run check:privacy"
   },
   "devDependencies": {
