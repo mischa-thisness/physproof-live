@@ -70,7 +70,8 @@ test('#journal: ALL shows every dispatch, and GATED holds the planned ones too',
   root.querySelector = (sel) => parts[sel] || null;
   await mountJournalView(root, { chroniclePromise: Promise.resolve(chronicle), historyPromise: Promise.resolve({}), socDocPromise: Promise.resolve({}) });
 
-  const rows = (id) => tags(tags(parts[`#journal-${id}`], 'TBODY')[0], 'TR').length;
+  // The log also has a line of sums above each day; that is no entry.
+  const rows = (id) => tags(tags(parts[`#journal-${id}`], 'TBODY')[0], 'TR').filter((tr) => !tr.classList.contains('j-day')).length;
   const show = (label) => tags(parts['#journal-dispatches'], 'BUTTON').find((b) => b.textContent.startsWith(label)).click();
   for (const label of ['CI', 'ALL']) {
     await show(label);

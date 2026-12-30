@@ -52,6 +52,8 @@ SYNTHETIC_DOI_RE = re.compile(r"^10\.0000/", re.IGNORECASE)
 
 
 FEED_TAGS = ("BREAKTHROUGH", "AHA", "MEASURED", "PHYSICS", "DISPATCH")
+# What an entry of the journal is about: new theorems, the chip and its system, a correction, or tools, tests and pages.
+ENTRY_CLASSES = ("PROOF", "RTL", "FIX", "TOOL")
 
 
 def _normalize_doi(raw: str) -> str:
@@ -257,7 +259,7 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
         seen_ids: set[str] = set()
         prev_date: str | None = None
         req_m = {
-            "id", "short_label", "date_utc", "title", "summary", "commits", "toolchain",
+            "id", "short_label", "date_utc", "class", "title", "summary", "commits", "toolchain",
             "worker_rev", "audit_verdict", "metrics", "deltas", "touched_modules",
             "pp_tags", "rtl_blocks", "eb_migrations", "adversarial_audit_catches",
         }
@@ -296,6 +298,9 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
                 errs.append(f"{ctx}.audit_verdict: invalid keys")
             elif av.get("status") != "PASS" or av.get("escape_hatches") != 0:
                 errs.append(f"{ctx}.audit_verdict: must have status='PASS' and escape_hatches=0")
+
+            if m["class"] not in ENTRY_CLASSES:
+                errs.append(f"{ctx}.class: must be one of {', '.join(ENTRY_CLASSES)}")
 
             # The entry in the live feed, in plain words: a title and one or two sentences.
             feed = m.get("feed")
@@ -846,6 +851,12 @@ def build_chronicle_and_history(
         "open_expeditions": src.get("open_expeditions") or [],
         "auto_dispatches": auto_dispatches,
         "vertical_threads": src["vertical_threads"],
+        # How far each numbered theorem of an entry reaches, for the marks in its row.
+        "pp_scope": {
+            t["id"]: t["scope"]["grade"]
+            for t in tags_doc.get("tags") or []
+            if t.get("scope") and any(t["id"] in m["pp_tags"] for m in src["milestones"])
+        },
     }
     chron_json = json.dumps(chronicle_out, separators=(",", ":"), ensure_ascii=False) + "\n"
     (out_dir / "chronicle.json").write_text(chron_json, encoding="utf-8", newline="\n")

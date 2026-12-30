@@ -148,8 +148,8 @@ function resolveElement(w, el) {
   for (const [k, pre] of DATA_ATTRS) {
     if (ds[k] && (r = queryWasm(w, KIND_ATTR, pre + ds[k]))) return r;
   }
-  if (cl.contains('stack-row') || cl.contains('j-thread-layer')) {
-    const lbl = (el.querySelector('.stack-l,.j-layer-tag')?.textContent || '').trim();
+  if (cl.contains('stack-row') || cl.contains('j-mx-l')) {
+    const lbl = (el.querySelector('.stack-l,.j-mx-l > .c-neon')?.textContent || '').trim();
     if (lbl && (r = queryWasm(w, KIND_ATTR, 'stack:' + lbl))) return r;
   }
   if (cl.contains('eb-cell-g')) {
@@ -206,7 +206,7 @@ function resolveElement(w, el) {
   if (cl.contains('badge') && (r = queryWasm(w, KIND_BADGE, el.textContent, el.closest?.('#rv-superopt') ? 1 : 0))) return r;
 
   if (
-    ((el.tagName === 'BUTTON' || el.tagName === 'A') && el.closest?.('.md-actions,.g-mod-actions,.j-cell-acts,.j-thread-acts,.ctrl-proof-btns,.lv-hdr-r,.lv-toolbar,.lv-lint-bar,.bad-pareto-row,.md-frontier-row,.md-v3-cf-acts,.md-v3-gloss-row,.eng-btn-row,.eng-preset-bar')) ||
+    ((el.tagName === 'BUTTON' || el.tagName === 'A') && el.closest?.('.md-actions,.g-mod-actions,.j-cell-acts,.ctrl-proof-btns,.lv-hdr-r,.lv-toolbar,.lv-lint-bar,.bad-pareto-row,.md-frontier-row,.md-v3-cf-acts,.md-v3-gloss-row,.eng-btn-row,.eng-preset-bar')) ||
     (el.tagName === 'BUTTON' && cl.contains('btn-verify'))
   ) {
     if ((r = queryWasm(w, KIND_ACTION, el.textContent, 1))) return r;
