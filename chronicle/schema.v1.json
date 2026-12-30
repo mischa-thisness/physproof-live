@@ -32,6 +32,7 @@
           "id",
           "short_label",
           "date_utc",
+          "class",
           "title",
           "summary",
           "commits",
@@ -50,6 +51,7 @@
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,39}$" },
           "short_label": { "type": "string", "minLength": 2, "maxLength": 28 },
           "date_utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+          "class": { "enum": ["PROOF", "RTL", "FIX", "TOOL"] },
           "title": { "type": "string", "minLength": 10, "maxLength": 140 },
           "summary": { "type": "string", "minLength": 25, "maxLength": 420 },
           "commits": {

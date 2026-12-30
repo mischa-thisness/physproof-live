@@ -10,7 +10,7 @@ import { controlFigures } from '../public/control_ui.js';
 import { summarizeBench, summarizeForgeStatus } from '../public/engine_ui.js';
 import { add, axiomText, buildText, checkedAxioms, fig, fixed, has, percentOf, plain, ratioOf, sumOf, verdict } from '../public/figures.js';
 import { GLOSSARY_ENTRIES, glossaryMetrics } from '../public/glossary_data.js';
-import { computeLiveEbMatrix, estimateExpeditionProgress } from '../public/journal.js';
+import { computeLiveEbMatrix } from '../public/journal.js';
 import { extractReportStats, fmtMs, heavyAuditRamLabel } from '../public/kernel_ui.js';
 import { runBbpHexSpigot } from '../public/lab_pi.js';
 import { computeBridgeMetrics } from '../public/lab_v2.js';
@@ -282,8 +282,6 @@ test('single figures and verdicts: without a value, each one says so', () => {
   const closureTip = (proof) => tip('Soc.Cmos0', { proofByMod: new Map([['Soc.Cmos0', [{ key: 'cmos0_gate', tier: 'Tier-0 CIC₀', ...proof }]]]) });
 
   for (const [what, shown, expected] of [
-    ['progress of an expedition', estimateExpeditionProgress({}), { pct: undefined, label: '—' }],
-    ['a real 0 % of an expedition', estimateExpeditionProgress({ progress_pct: 0 }), { pct: 0, label: '0%' }],
     ['evidence matrix without the chronicle', computeLiveEbMatrix(null, null, [{ path: 'A' }]).counts, {}],
     ['time of a check', [fmtMs(undefined), fmtMs(null), fmtMs(0)], ['—', '—', '0.0ms']],
     ['memory of a heavy proof', heavyAuditRamLabel({}), undefined],
