@@ -175,11 +175,11 @@ test('TRUST.md links to the contract of the repo of the file', () => {
   }
 });
 
-test('all 350 OLED vector visuals exist, obey strict CSP, and wire clickable modal expansions into their dossiers', async (t) => {
+test('all 351 OLED vector visuals exist, obey strict CSP, and wire clickable modal expansions into their dossiers', async (t) => {
   const { DOSSIER_VISUALS, visualForModule } = await import('../public/dossier_visuals.js');
   const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
   const VIS_DIR = path.join(PUBLIC, 'visuals');
-  assert.equal(DOSSIER_VISUALS.length, 350);
+  assert.equal(DOSSIER_VISUALS.length, 351);
 
   const seenIds = new Set();
   const seenSrcs = new Set();
