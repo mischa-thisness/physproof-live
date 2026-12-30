@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.137] - 2026-12-30
+### Added
+- **62 Vector Pictures (`public/visuals/`):** one for each newer module with a numbered theorem, `PP-0434` to `PP-0488` and `PP-0495` to `PP-0501`. All 342 modules with a numbered theorem have one now.
+- **Journal Entry (`chronicle/milestones.json`):** a picture for each of the 62 newer numbered modules.
+
 ## [0.19.136] - 2026-12-30
 ### Added
 - **9 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0499` to `PP-0501` and their examples: a rule without a length can’t fix a positive entropy per area, one number on all small horizons if heat obeys Jacobson’s rule, and a quarter only in three space dimensions.

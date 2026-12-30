@@ -25,6 +25,84 @@
   },
   "milestones": [
     {
+      "id": "pictures-for-the-road-to-gravity",
+      "short_label": "62 pictures",
+      "date_utc": "2026-12-30T15:04:30Z",
+      "title": "A picture for each of the 62 newer numbered modules",
+      "summary": "Since the last entry about pictures, 62 modules with numbered theorems have come in: the road from information to gravity, waves, black holes, and entropy per area. Each of them has a picture now. With these, all 342 modules that hold one of the 418 numbered theorems have a picture; some share one. Open a module in the index and the picture is on its page; a click makes it larger. Each picture shows what the theorem says, as a drawing, a curve or a table, with the names of the theorems in Lean. A box on each one says what is assumed and what is not covered. For example, the picture on the quarter says that it does not explain why space has three dimensions. The one on the black hole count says that both numbers it compares are put in from string theory. Curves drawn as schematic only show the idea. A picture is an explanation, not a proof: only the Lean file counts. Gemini drew the pictures and compared them with the Lean files. A Claude session looked at all of them and recalculated some of the numbers, such as the count of black hole states and the numbers for 3 to 12 space dimensions. It found two pictures in which the drawing ran into the text, one wrong symbol, and a few titles that claimed too much or could be misread; these are corrected. No person outside the project has checked them. When a module changes later, its picture has to be drawn again.",
+      "commits": {
+        "physproof": "e7e79aa7ee8e69414b00babbd71f60ae1739660c",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "818a04be8610c894e10e81caa57773523ef2a635"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.137",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed. Gemini drew the pictures. A Claude session that had not drawn them read all titles and limits, checked that each number belongs to the theorem named, and looked at every picture. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "Not affected: no theorem changed."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2270,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "All numbered theorems in one table",
+          "repo": "physproof",
+          "target": "docs/ATLAS.md"
+        },
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "62 new pictures, most of them about the road from information to gravity.",
+        "text": "Waves, black holes, entropy per area: every module with a numbered theorem has a picture again. Each one also says what is assumed and what is not covered. A picture explains; only the Lean file proves."
+      }
+    },
+    {
       "id": "what-sets-the-size-of-entropy-per-area",
       "short_label": "Why a quarter",
       "date_utc": "2026-12-30T14:17:22Z",
