@@ -111,6 +111,14 @@ test('the log: the timeline rewinds the header and filters the entries, and ever
     assert.equal(await count('.j-mx-gap'), 7 * threads.length - threads.reduce((n, t) => n + t.layers.length, 0));
     assert.equal(await count('.j-exp tbody tr'), expeditions.length);
 
+    // An entry named under a chart records exactly the step that it stands beside.
+    await js(`document.querySelector('[data-j-jump="journal-history"]').click()`);
+    await until(`document.querySelectorAll('.jh-cause').length > 0`);
+    const causes = await js(`[...document.querySelectorAll('.jh-cause')].filter((row) => row.querySelector('button')).map((row) =>
+      [row.closest('.jh-fig').id.slice(3), Number(row.firstChild.textContent.replace('−', '-').replaceAll(',', '')), row.querySelector('button').textContent])`);
+    assert.ok(causes.length >= 15, `${causes.length} entries named`);
+    for (const [key, step, title] of causes) assert.equal(milestones.find((m) => m.title === title).deltas[key], step, `${title}: ${key}`);
+
     // Nothing sticks out of any part at any width, except in a strip that a finger can move sideways.
     const parts = await count('#journal-anchors button');
     assert.ok(parts >= 7, `${parts} parts`);

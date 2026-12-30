@@ -577,7 +577,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { wasm = null, caus
         row.append(
           domEl('span', step.delta * better > 0 ? 'c-pure' : 'c-sorry', signed(step.delta)),
           domEl('span', 'j-dim', String(points[step.i].date_utc).slice(5, 10)),
-          causeOf(points[step.i], points[step.i - 1])
+          causeOf(points[step.i], key, step.delta)
         );
         row.addEventListener('pointerenter', () => select(step.i));
         return row;
@@ -1992,13 +1992,11 @@ export async function mountJournalView(rootEl, opts = {}) {
     renderExpeditions();
   });
 
-  /** The entry behind a step of a metric, or the commit if no entry was written for it. */
-  function causeOf(point, before) {
-    const sha = String(point.physproof_sha || '').slice(0, 7);
-    const since = Date.parse(before?.date_utc || 0);
-    const near = milestones.filter((m) => Date.parse(m.date_utc) > since && Date.parse(m.date_utc) <= Date.parse(point.date_utc));
-    const entry = milestones.find((m) => m.id === point.id) || near.sort((a, b) => sizeOf(b) - sizeOf(a))[0];
-    return entry ? button('j-mod-chip', entry.title, () => openEntry(entry.id)) : commit('PhysProof', sha);
+  /** The entry that records exactly this step of a metric, within half a day of it, or else only the commit. */
+  function causeOf(point, key, delta) {
+    const far = (m) => Math.abs(Date.parse(m.date_utc) - Date.parse(point.date_utc));
+    const entry = milestones.filter((m) => m.deltas?.[key] === delta && far(m) < DAY / 2).sort((a, b) => far(a) - far(b))[0];
+    return entry ? button('j-mod-chip', entry.title, () => openEntry(entry.id)) : commit('PhysProof', String(point.physproof_sha || '').slice(0, 7));
   }
 
   /** Everything that takes a figure from the matrix, the history or the trust audit. */
