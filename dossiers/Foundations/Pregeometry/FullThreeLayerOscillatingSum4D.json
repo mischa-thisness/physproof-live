@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Almost all large causal orders have three layers. Added up with their quantum phases, each order counted once, they cancel strongly against their number, except at special couplings.",
+    "plain_thesis": "Almost all large causal orders have three layers. Added up with their quantum phases, each counted once, they cancel strongly against their number, except at special couplings.",
     "formal_envelope": "All orders on n labelled points with three full layers: every point of the bottom layer lies below every point of the top layer, and each middle point has a point below it and one above. The phase is the action of Benincasa and Dowker for four dimensions.",
     "proof_engine": "A full order determines its three layers, so the sum splits into one part for each choice of layers, and nothing is counted twice. The older file bounds each part for fixed layers. Lopsided layers are handled by counting, because there are few such orders."
   },
@@ -26,7 +26,7 @@
       "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.fullThreeLayerFinset_nonempty_iff",
       "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.witness_fullThreeLayer_oscillating_suppression_and_resonance"
     ],
-    "audit_notes": "Standard axioms only. At a resonant coupling every phase equals 1, so the condition in the theorem is exact. The file works out two couplings where the sum becomes small and two where nothing cancels."
+    "audit_notes": "Standard axioms only. At a resonant coupling every phase equals 1, so the condition in the theorem is exact. The file works out two couplings of each kind as examples."
   },
   "literature": {
     "bib_keys": [
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The paper covers more kinds of layers for large numbers of points. Here three full layers are treated, with an exact condition on the coupling.",
+    "hypothesis_delta": "The paper covers more kinds of layers for large numbers of points. Here three full layers are treated, and the condition on the coupling is exact.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Has finite sums and orders, not this action.",
@@ -88,7 +88,7 @@
       "causal-set-pregeometry",
       "mathlib4"
     ],
-    "try_it": "Away from resonance the ratio falls at least as fast as (39/40)ⁿ once n is large enough. For 1,000 points this factor is about one part in a hundred billion. How large n must be depends on the coupling."
+    "try_it": "Away from resonance the ratio falls at least as fast as (39/40)ⁿ once n is large enough. For 1,000 points this factor is about one part in a hundred billion. The coupling decides how large n must be."
   },
   "counterfactuals": [
     {
