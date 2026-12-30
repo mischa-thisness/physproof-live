@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.ManyQubitsFromBalls",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "90ff32aed9ad0a746dba1e5174c9e93b55aca50b9286e31377bb16507b3d2ea4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "deep",
   "provenance": {

@@ -25,6 +25,115 @@
   },
   "milestones": [
     {
+      "id": "the-road-in-one-chain",
+      "short_label": "One chain",
+      "date_utc": "2026-12-30T13:26:58Z",
+      "title": "From entropy to gravity in one chain, with a name for every step that is still assumed",
+      "summary": "How far does the road from information to gravity go today? Six new files answer that, and they also try to break it. The first joins the last steps for weak gravity on flat spacetime: if the relative entropy of a wave and area/4G balance on every half-space, Einstein’s equation in its weak form follows, and with it gravitational waves. The balance is assumed, and so are flat spacetime, the field and the number 1/4G. Each open step has a name, and an example shows what breaks without it. Newton’s law for a body at rest needs an assumption of its own, because relative entropy of these waves cannot describe a body at rest. The second file tries another allowed formula for the energy of the field. The link breaks, unless the entropy of an area gets the extra term that Robert Wald found in 1993 for black holes. The third shows which energy counts: the mean energy of the quantum wave is that of an ordinary wave. The fourth is about entropy and area in ordinary matter: for electrons that ignore each other, on a finite lattice with an energy gap, the entropy of a region is at most a constant times its boundary. An earlier entry could prove this only for a trace. The fifth is about one special black hole in five dimensions, treated by Andrew Strominger and Cumrun Vafa in 1996. A count of string states and a quarter of the area agree for large momentum. Both formulas are taken from string theory, so this is no proof of S = A/4G. The sixth goes back to the start of the road: any number of systems that each know one bit, with states that form a ball, obey quantum theory together if every two of them can interact. Before, that was proved for two. No step of the map changes its status: 5 of 14 are proved in full.",
+      "commits": {
+        "physproof": "9df09bfd108363581183b7ab477cc5cc54fcb0e1",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "cf0583ef3a82456dba8aa6820cdf1639b69a9a60"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.135",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 87,492 declarations plus 75,156 generated ones. Gemini sessions wrote the 6 files. A Claude session that had not written them read every statement, built the files, checked them again with a second pass of the kernel and corrected two summaries that promised more than their theorems. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The six headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2261,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 6,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.EntropyToGravityEndToEndChain",
+          "PhysProof.Physics.Gravity.EntropyAreaControls",
+          "PhysProof.Physics.QFT.FreeField.NormalOrderedStressTensor",
+          "PhysProof.Physics.CondensedMatter.FermionicFockEntropyBridge",
+          "PhysProof.Physics.QuantumGravity.Extremal5DBlackHoleCounting",
+          "PhysProof.Foundations.ItFromBit.ManyQubitsFromBalls"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0483",
+        "PP-0484",
+        "PP-0485",
+        "PP-0486",
+        "PP-0487",
+        "PP-0488"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "ROUND5-06",
+          "title": "Newton’s law does not come from the entropy of a wave",
+          "module": "PhysProof.Physics.Gravity.EntropyToGravityEndToEndChain",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft’s summary said that relative entropy, with the balance assumed, gives gravitational waves and Newton’s law.",
+          "kernel_fix": "The theorem for a body at rest starts from an assumed balance between the energy flow of given matter and area (OpenStep_L10_StressAreaBalance). A wave of this kind that does not change in time is zero (static_coherent_wave_vanishes). Summary and page now say so."
+        },
+        {
+          "id": "ROUND5-07",
+          "title": "The count of states is an input too",
+          "module": "PhysProof.Physics.QuantumGravity.Extremal5DBlackHoleCounting",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft named only the link between charges and radii as taken from string theory.",
+          "kernel_fix": "The infinite product that counts the states is a definition in the file and comes from string theory as well. Summary and page name both."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "From entropy to gravity in one chain, and a name for every step that is still assumed",
+        "text": "Six new files for weak gravity, simple quantum waves, free electrons, one special black hole and many qubits. That entropy and area balance is still assumed, and so is the number 1/4G. Fully proved steps on the map: still 5 of 14."
+      }
+    },
+    {
       "id": "when-entropy-per-area-is-above-zero",
       "short_label": "Above zero",
       "date_utc": "2026-12-30T10:04:53Z",

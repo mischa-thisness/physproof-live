@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-30T09:56:21Z",
+  "generated_at_utc": "2026-12-30T12:39:16Z",
   "sources": {
-    "references_bib_sha256": "cc03c54b8fe4c6f9bef945a82268917f7eed0c6d0450780c8af7dc9bf96c8405",
-    "tag_registry_sha256": "18712770598c1135b1646c0349b92e576f781d8354e98a9fb78221b2ba9b4d43",
+    "references_bib_sha256": "063b55299d4f57ef80d20ff39d119633e8d083c8495b519ef46993b0c9268a06",
+    "tag_registry_sha256": "9af4da15d2b897e0d521b1057f80dcb08f645a4e222d4951ad7885a7747b0661",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 531,
-    "total_canonical_entries": 765
+    "references_bib_count": 534,
+    "total_canonical_entries": 771
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -392,6 +392,7 @@
     "Penrose1968": "manual:Penrose1968",
     "Penrose1969GRG": "doi:10.1023/a:1016578408204",
     "PenroseOnsager1956": "doi:10.1103/physrev.104.576",
+    "Peschel2003": "doi:10.1088/0305-4470/36/14/101",
     "Petz1988": "doi:10.1093/qmath/39.1.97",
     "PhysLean2024": "doi:10.1016/j.cpc.2024.109457",
     "PhysProof2026": "manual:PhysProof2026",
@@ -462,6 +463,7 @@
     "Stoneham1973": "doi:10.4064/aa-22-3-277-286",
     "Storz2023": "doi:10.1038/s41586-023-05885-0",
     "StreaterWightman1964": "doi:10.1515/9781400884230",
+    "StromingerVafa1996": "doi:10.1016/0370-2693(96)00345-0",
     "SummersWerner1987II": "doi:10.1063/1.527734",
     "Surya2019": "doi:10.1007/s41114-019-0023-1",
     "Swingle2012": "doi:10.1103/physrevd.86.065007",
@@ -499,6 +501,7 @@
     "Vidal2008MERA": "doi:10.1103/physrevlett.101.110501",
     "Ville1939": "manual:Ville1939",
     "Voiculescu1998": "doi:10.1007/s002220050222",
+    "Wald1993Noether": "doi:10.1103/physrevd.48.r3427",
     "Wall1949": "manual:Wall1949",
     "Watrous2009": "arxiv:0901.4709",
     "WegmanCarter1981": "doi:10.1016/0022-0000(81)90033-7",
@@ -4085,6 +4088,33 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:cond-mat/0212631": {
+      "canonical_key": "arxiv:cond-mat/0212631",
+      "kind": "arxiv",
+      "identifier": "cond-mat/0212631",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Peschel2003"
+      ],
+      "files": [],
+      "source_sha256": "42e4154afda88d5e12a67837f1447499d3d8b9e0f9e2029f75b437938dc8cbae",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T12:39:16Z",
+      "resolved": {
+        "title": "Calculation of reduced density matrices from correlation functions",
+        "authors": [
+          "Ingo Peschel"
+        ],
+        "year": 2002,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:cond-mat/0512165": {
       "canonical_key": "arxiv:cond-mat/0512165",
       "kind": "arxiv",
@@ -4227,6 +4257,33 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:gr-qc/9307038": {
+      "canonical_key": "arxiv:gr-qc/9307038",
+      "kind": "arxiv",
+      "identifier": "gr-qc/9307038",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Wald1993Noether"
+      ],
+      "files": [],
+      "source_sha256": "f55b44ee7dafe53f70595652d1f186bfa85160da7c13f3ab027d7699402d705d",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T12:39:16Z",
+      "resolved": {
+        "title": "Black Hole Entropy is Noether Charge",
+        "authors": [
+          "Robert M. Wald"
+        ],
+        "year": 1993,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:gr-qc/9504004": {
       "canonical_key": "arxiv:gr-qc/9504004",
       "kind": "arxiv",
@@ -4359,6 +4416,34 @@
           "H. Casini"
         ],
         "year": 2003,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:hep-th/9601029": {
+      "canonical_key": "arxiv:hep-th/9601029",
+      "kind": "arxiv",
+      "identifier": "hep-th/9601029",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "StromingerVafa1996"
+      ],
+      "files": [],
+      "source_sha256": "7f8a088832bc34c0d6b81fbfe8fe8c199bda6854bd03999069142c2cf1370eb2",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T12:39:16Z",
+      "resolved": {
+        "title": "Microscopic Origin of the Bekenstein-Hawking Entropy",
+        "authors": [
+          "A. Strominger",
+          "C. Vafa"
+        ],
+        "year": 1996,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -7945,6 +8030,35 @@
         ],
         "year": 1983,
         "container": "Discrete Applied Mathematics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1016/0370-2693(96)00345-0": {
+      "canonical_key": "doi:10.1016/0370-2693(96)00345-0",
+      "kind": "doi",
+      "identifier": "10.1016/0370-2693(96)00345-0",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "StromingerVafa1996"
+      ],
+      "files": [],
+      "source_sha256": "ebf63725f7d448c93200df0a0a415c1399d3176489f35c4cd099009e38558bf5",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T12:39:16Z",
+      "resolved": {
+        "title": "Microscopic origin of the Bekenstein-Hawking entropy",
+        "authors": [
+          "Strominger, Andrew",
+          "Vafa, Cumrun"
+        ],
+        "year": 1996,
+        "container": "Physics Letters B"
       },
       "semantic_match": true,
       "notes": ""
@@ -11629,6 +11743,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1088/0305-4470/36/14/101": {
+      "canonical_key": "doi:10.1088/0305-4470/36/14/101",
+      "kind": "doi",
+      "identifier": "10.1088/0305-4470/36/14/101",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Peschel2003"
+      ],
+      "files": [],
+      "source_sha256": "4ba41b1f298e3e0c7571669fa74d5e7fcc71d4c8d818ef287e1c492c050fe5b0",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T12:39:16Z",
+      "resolved": {
+        "title": "Calculation of reduced density matrices from correlation functions",
+        "authors": [
+          "Peschel, Ingo"
+        ],
+        "year": 2003,
+        "container": "Journal of Physics A: Mathematical and General"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1088/1126-6708/1999/07/004": {
       "canonical_key": "doi:10.1088/1126-6708/1999/07/004",
       "kind": "doi",
@@ -14298,6 +14440,34 @@
           "Ruffini, Remo"
         ],
         "year": 1971,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevd.48.r3427": {
+      "canonical_key": "doi:10.1103/physrevd.48.r3427",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.48.r3427",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Wald1993Noether"
+      ],
+      "files": [],
+      "source_sha256": "135cb2fa6ea67e0fe78ade270c92f0a874783d4c441ad0e76ea7a82602356d0f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T12:39:16Z",
+      "resolved": {
+        "title": "Black hole entropy is the Noether charge",
+        "authors": [
+          "Wald, Robert M."
+        ],
+        "year": 1993,
         "container": "Physical Review D"
       },
       "semantic_match": true,

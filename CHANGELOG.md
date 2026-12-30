@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.135] - 2026-12-30
+### Added
+- **6 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0483` to `PP-0488`: the area with Wald’s term, the count of states of a 5D black hole, the mean energy of a wave, the entropy of free electrons, many balls as many qubits, and the chain from the balance of entropy and area to gravitational waves.
+- **Journal Entry (`chronicle/milestones.json`):** the road from entropy to gravity in one chain, with a name for every step that is assumed.
+
+### Changed
+- **Map from Information to Gravity (`public/data/lab-chain.json`):** more exact texts for `L01`, `L07`, `L10`, `L13`, `L14`, `L17`, `L19` and the joints `J01` and `J04`, with the new theorems beside them. No status changes.
+- **Two Older Pages (`PP-0462`, `PP-0469`):** they named three systems, and the entropy of electrons, as open. Both now point to the new files.
+
 ## [0.19.134] - 2026-12-30
 ### Added
 - **3 Proof Pages (`dossiers/`, `plain/`):** `PP-0498`, when the entropy per surface of large boxes in flat space is above zero, with its tool and its examples.
