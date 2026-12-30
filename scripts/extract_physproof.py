@@ -1540,10 +1540,9 @@ def compute_trust_contracts(
 
     if stamp_trust:
         inventory = physproof_dir / "PhysProof" / "Axioms" / "AxiomLists.lean"
-        page_tests = live_dir / "tests" / "universal_source_links_glossary.test.mjs"
 
-        def byte_cap(path: Path, name: str) -> int:
-            return int(matches(path, rf"\b{name} <= ([\d_]+)")[0].replace("_", ""))
+        def byte_cap(file: str) -> int:
+            return int(matches(live_dir / "tests" / "size_limits.test.mjs", rf"'{re.escape(file)}': ([\d_]+)")[0].replace("_", ""))
 
         def live_axioms() -> int:
             debt = _lean_strings(inventory, "mathlibDebtItems") - _lean_strings(inventory, "retiredMathlibDebtItems")
@@ -1574,10 +1573,10 @@ def compute_trust_contracts(
             "system": {"bv_decide_hits": sy.get("bv_decide")},
             "live": {
                 "nanoda_lib_version": lambda: next((p["version"] for p in tomllib.loads(read(live_dir / "crates" / "physproof-kernel" / "Cargo.lock"))["package"] if p["name"] == "nanoda_lib"), None),
-                "app_js_cap_bytes": lambda: byte_cap(page_tests, r"appJs\.length"),
-                "app_css_cap_bytes": lambda: byte_cap(page_tests, r"appCss\.length"),
-                "tips_wasm_cap_bytes": lambda: byte_cap(page_tests, r"tipsBytes\.length"),
-                "glossary_match_br11_cap_bytes": lambda: byte_cap(live_dir / "tests" / "trust_proxy_docs_glossary.test.mjs", "matchBr11"),
+                "app_js_cap_bytes": lambda: byte_cap("public/app.js"),
+                "app_css_cap_bytes": lambda: byte_cap("public/app.css"),
+                "tips_wasm_cap_bytes": lambda: byte_cap("public/tips.wasm"),
+                "glossary_match_br11_cap_bytes": lambda: int(matches(live_dir / "tests" / "trust_proxy_docs_glossary.test.mjs", r"\bmatchBr11 <= ([\d_]+)")[0].replace("_", "")),
             },
             "forge": {
                 "core_runtime": forge_runtime,

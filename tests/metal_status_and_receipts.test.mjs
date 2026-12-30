@@ -149,8 +149,6 @@ test('metal-status.json schema, Worker route, and lazy size budgets hold', () =>
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
   assert.ok(wranglerSrc.includes('"/metal-status.json"'));
 
-  const engineGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'public/engine_ui.js'))).length;
-  assert.ok(engineGz < 48 * 1024, `engine_ui.js gzip ${engineGz} exceeded 48 KiB budget`);
   const receiptGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'public/receipt_card.js'))).length;
   assert.ok(receiptGz < 8 * 1024, `receipt_card.js gzip ${receiptGz} exceeded 8 KiB budget`);
 });
@@ -247,7 +245,6 @@ test('PR-0a/PR-2: unified SYNC_TOKEN auth, fail-closed isolation_mode validation
 
   // Live consolidated #soc Wasm core 1: public/metal-smt.wasm (QF_BV + stage0-lrat-check)
   const smtWasm = fs.readFileSync(path.join(ROOT, 'public/metal-smt.wasm'));
-  assert.ok(smtWasm.length < 48 * 1024, `metal-smt.wasm exceeded 48 KiB: ${smtWasm.length}`);
   const { instance: smtInst } = await WebAssembly.instantiate(smtWasm, {});
   assert.equal(smtInst.exports.smt_solve_pcbm(262144, 1500, 1024, 4096, 0x1f), 0);
   const safeRes = readSmtResultFromMemory(smtInst.exports.memory, smtInst.exports.smt_result_ptr());
@@ -261,7 +258,6 @@ test('PR-0a/PR-2: unified SYNC_TOKEN auth, fail-closed isolation_mode validation
 
   // Live consolidated #soc Wasm core 2: public/metal-trace.wasm (Trace2FSM .vmt -> .hcd)
   const traceWasm = fs.readFileSync(path.join(ROOT, 'public/metal-trace.wasm'));
-  assert.ok(traceWasm.length < 32 * 1024, `metal-trace.wasm exceeded 32 KiB: ${traceWasm.length}`);
   const { instance: traceInst } = await WebAssembly.instantiate(traceWasm, {});
   const c0 = traceInst.exports.trace_load_profile(0, 0);
   assert.equal(traceInst.exports.trace_run_classifier(c0), 1);
@@ -283,7 +279,6 @@ test('PR-0a/PR-2: unified SYNC_TOKEN auth, fail-closed isolation_mode validation
 
 test('differential parity: compiled public/stage0_lrat.wasm agrees 100% with Lean CIC_0 mirror across all 5 presets', async () => {
   const wasmBytes = fs.readFileSync(path.join(ROOT, 'public/stage0_lrat.wasm'));
-  assert.ok(wasmBytes.length < 16 * 1024, `stage0_lrat.wasm (${wasmBytes.length} B) should stay tiny`);
   const { instance } = await WebAssembly.instantiate(wasmBytes, {});
   const expBytes = new Uint8Array(STAGE0_VCG_CANONICAL_CNF_BYTES);
 

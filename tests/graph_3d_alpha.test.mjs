@@ -23,7 +23,6 @@ test('Wave 1: graph.wasm 3D Minkowski monotonic Z (4,610/4,610), barrel exclusio
   const brBytes = zlib.brotliCompressSync(wasmBytes, {
     params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 },
   });
-  assert.ok(wasmBytes.byteLength < 32768, `public/graph.wasm raw ${wasmBytes.byteLength} B >= 32,768 B`);
   assert.ok(brBytes.byteLength < 12288, `public/graph.wasm Br-11 ${brBytes.byteLength} B >= 12,288 B`);
 
   const binBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));

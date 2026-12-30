@@ -258,12 +258,7 @@ test('Chaos 5: md_viewer isSafeHref blocks control chars, protocol-relative // &
   }
 });
 
-test('Chaos 6: Wasm byte caps, SIMD graph.wasm shrink, & frontend/worker hardening invariants', async () => {
-  const size = (rel) => fs.statSync(path.join(ROOT, rel)).size;
-  assert.ok(size('public/log.wasm') < 16_384, `log.wasm cap exceeded: ${size('public/log.wasm')}`);
-  assert.ok(size('public/ui.wasm') < 16_384, `ui.wasm cap exceeded: ${size('public/ui.wasm')}`);
-  assert.ok(size('public/graph.wasm') < 32_768, `graph.wasm cap exceeded: ${size('public/graph.wasm')}`);
-  assert.ok(size('public/tips.wasm') <= 640_000, `tips.wasm lazy cap exceeded: ${size('public/tips.wasm')} (+0 B cold boot)`);
+test('Chaos 6: graph.wasm on a broken graph, & frontend/worker hardening invariants', async () => {
 
   // graph.wasm load_pplg must fail cleanly (return 0) on truncated/invalid payload without trapping
   const graphWasm = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm')));

@@ -97,7 +97,7 @@ async function loadLratWasm() {
   const ptr = e.lrat_buf_ptr();
   const cap = e.lrat_buf_cap();
   const mem = () => new Uint8Array(e.memory.buffer, ptr, cap);
-  return { e, ptr, cap, mem, bytes };
+  return { e, ptr, cap, mem };
 }
 
 function stageBytes(memView, ...chunks) {
@@ -118,7 +118,7 @@ function verifyVcg(e, lrat, numVars = 6, cnf = STAGE0_VCG_CNF, exp = STAGE0_VCG_
 }
 
 test('stage0_lrat.wasm C-ABI exports, scratch capacity >= 16384, +0 B cold boot, and IEEE 802.3 CRC32 vector', async () => {
-  const { e, cap, mem, bytes } = await loadLratWasm();
+  const { e, cap, mem } = await loadLratWasm();
 
   // Exact required C-ABI exports
   for (const fn of [
@@ -134,7 +134,6 @@ test('stage0_lrat.wasm C-ABI exports, scratch capacity >= 16384, +0 B cold boot,
   }
 
   assert.ok(cap >= 16384, `Scratch buffer capacity ${cap} must be >= 16384 B`);
-  assert.ok(bytes.length < 64 * 1024, `stage0_lrat.wasm ${bytes.length} B must stay compact (< 64 KiB)`);
 
   // Strictly lazy-loaded: index.html must never statically preload or inline stage0_lrat.wasm
   const indexHtml = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');

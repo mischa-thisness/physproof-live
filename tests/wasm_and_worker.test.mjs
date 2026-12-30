@@ -51,12 +51,11 @@ async function loadWasmFixture() {
   const queryView = new Uint8Array(mem.buffer, QUERY_PTR, 768);
   const outU32 = new Uint32Array(mem.buffer, OUT_PTR, 8192);
 
-  return { instance, u8, dv, queryView, outU32, modCount, meta, wasmBytes, binBuf };
+  return { instance, u8, dv, queryView, outU32, modCount, meta, binBuf };
 }
 
 test('PPL3 binary header matches meta.json contract', async () => {
-  const { dv, modCount, meta, wasmBytes } = await loadWasmFixture();
-  assert.ok(wasmBytes.length < 8192, `Expected <8 KB physproof.wasm binary, got ${wasmBytes.length}`);
+  const { dv, modCount, meta } = await loadWasmFixture();
   assert.equal(
     new TextDecoder().decode(new Uint8Array(dv.buffer, BIN_PTR, 4)),
     'PPL3',
@@ -234,7 +233,6 @@ test('In-browser Lean 4 kernel (nanoda_lib kernel.wasm) typechecks real NDJSON v
 
 test('In-browser RISC-V rv64gc emulator (riscv.wasm) boots baseline and superopt ROMs printing OK', async () => {
   const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
-  assert.ok(rBytes.length < 100 * 1024, `Expected <100 KB riscv.wasm, got ${rBytes.length}`);
   const { instance } = await WebAssembly.instantiate(rBytes);
   const e = instance.exports;
   const superoptWords = [
@@ -267,7 +265,6 @@ test('In-browser RISC-V rv64gc emulator (riscv.wasm) boots baseline and superopt
 
 test('riscv.wasm Stage-1 hardware PMP lock (L=1), W^X, CSR privilege, and mtvec trap dispatch', async () => {
   const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
-  assert.ok(rBytes.length < 100 * 1024, `Expected <100 KB riscv.wasm, got ${rBytes.length}`);
   const { instance } = await WebAssembly.instantiate(rBytes);
   const e = instance.exports;
 
@@ -1096,7 +1093,6 @@ test('Adversarial Fault Playground payloads trigger exact hardware traps on real
 
 test('Cloudflare Edge bare-metal Wasm (src/edge.wasm) validates PPL3/PPLG, IEEE CRC32, and quantiles', async () => {
   const wBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
-  assert.ok(wBytes.length < 16384, `Expected <16 KB edge.wasm, got ${wBytes.length}`);
   const { instance } = await WebAssembly.instantiate(wBytes);
   const e = instance.exports;
 
@@ -1137,7 +1133,6 @@ test('Cloudflare Edge bare-metal Wasm (src/edge.wasm) validates PPL3/PPLG, IEEE 
 
 test('Bare-metal forever log engine (public/log.wasm) stores 5,000+ untruncated out-of-order records & SIMD searches', async () => {
   const lBytes = fs.readFileSync(path.join(ROOT, 'public', 'log.wasm'));
-  assert.ok(lBytes.length < 16384, `Expected <16 KB log.wasm, got ${lBytes.length}`);
   const { instance } = await WebAssembly.instantiate(lBytes);
   const e = instance.exports;
   const enc = new TextEncoder();
@@ -1193,7 +1188,6 @@ test('Bare-metal forever log engine (public/log.wasm) stores 5,000+ untruncated 
 
 test('Bare-metal DAG analytics & layout kernel (public/graph.wasm) matches PPLG graph & computes cones/picks', async () => {
   const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
-  assert.ok(gWasm.length < 32768, `Expected <32 KB graph.wasm, got ${gWasm.length}`);
   const gBin = fs.readFileSync(GRAPH_BIN_PATH);
   const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
   const gDv = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength);
@@ -1462,7 +1456,6 @@ test('PhysProof-SoC v0.2 manifest (soc.json) + soc.wasm cycle-accurate Stage-3/c
     assert.deepEqual([m_rom, u_rom, dom_b_rom], [rom.words, rom.umode_words ?? [], rom.domain_b_words ?? []], `soc.json and lean-os.json have different ${name} ROMs`);
   }
   assert.equal(socDoc.soc_wasm.wasm_sha256, createHash('sha256').update(socWasm).digest('hex'), 'soc.json describes another soc.wasm');
-  assert.ok(socWasm.length < 32 * 1024, `Expected compact zero-bss soc.wasm <32 KB, got ${socWasm.length}`);
 
   const proofKeys = new Set(proofsDoc.proofs.map((p) => p.key));
   assert.ok(socDoc.theorem_to_silicon_chain.length >= 13, `Expected >=13 unified theorem_to_silicon_chain edges, got ${socDoc.theorem_to_silicon_chain.length}`);
@@ -1830,7 +1823,6 @@ test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silico
 
 test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, dimmed OLED glow, Index LIVE & VERIFY KERNEL polish', async () => {
   const lBytes = fs.readFileSync(path.join(ROOT, 'public', 'log.wasm'));
-  assert.ok(lBytes.length < 16384, `Expected <16 KB log.wasm, got ${lBytes.length}`);
   const { instance } = await WebAssembly.instantiate(lBytes);
   const e = instance.exports;
   const enc = new TextEncoder();
@@ -1903,7 +1895,7 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
 test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP formatters, layout_box & thin Popover DOM shim', async () => {
   const tipsWasmPath = path.join(ROOT, 'public', 'tips.wasm');
   const tipsBytes = fs.readFileSync(tipsWasmPath);
-  assert.ok(tipsBytes.length > 50_000 && tipsBytes.length <= 640_000, `Unexpected tips.wasm lazy size: ${tipsBytes.length} (+0 B cold boot)`);
+  assert.ok(tipsBytes.length > 50_000, `Unexpected tips.wasm lazy size: ${tipsBytes.length} (+0 B cold boot)`);
 
   const { instance } = await WebAssembly.instantiate(tipsBytes);
   const e = instance.exports;
@@ -1987,7 +1979,6 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const shimSrc = fs.readFileSync(path.join(ROOT, 'public', 'tooltips.js'), 'utf8');
-  assert.ok(shimSrc.length < 24_000, `public/tooltips.js must remain a thin DOM shim (<24 KB), got ${shimSrc.length} B`);
   assert.ok(shimSrc.includes('/tips.wasm') && shimSrc.includes('compileStreaming') && shimSrc.includes('layout_box'));
   assert.ok(htmlSrc.includes('id="ppl-tooltip"') && htmlSrc.includes('popover="manual"'));
   assert.ok(cssSrc.includes('.ppl-tip') && cssSrc.includes('margin: 0;'));
@@ -1997,7 +1988,6 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
 test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental log.wasm, build_delta, pooled DOM, demand-driven #soc & W3C vitals', async () => {
   // 1. log.wasm incremental classification across monotonic appends + full reclassification on out-of-order backfill
   const lBytes = fs.readFileSync(path.join(ROOT, 'public', 'log.wasm'));
-  assert.ok(lBytes.length < 16384, `Expected <16 KB log.wasm, got ${lBytes.length}`);
   const { instance } = await WebAssembly.instantiate(lBytes);
   const e = instance.exports;
   const enc = new TextEncoder();
@@ -2082,7 +2072,6 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
 
   // 2. graph.wasm hierarchical sub-sectors, PILLARS (3) & SCALE (4) layouts, radii_ptr & SUMMARY_BUF[7] max_loc
   const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
-  assert.ok(gWasm.length < 32768, `Expected <32 KB graph.wasm, got ${gWasm.length}`);
   const gBin = fs.readFileSync(GRAPH_BIN_PATH);
   const gNodes = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength).getUint32(8, true);
   const { instance: gInst } = await WebAssembly.instantiate(gWasm);
@@ -2736,16 +2725,15 @@ test('#graph Milestone DELTA Overlay, Worker R2 Chronicle/History Routes, CI Aut
   }
 });
 
-test('Track 5A #control v0: control.wasm (<64KB, exact HO shadow invariant, Duffing Verlet vs RK4/Euler/Adaptive-h) & lazy Canvas2D UI', async () => {
+test('Track 5A #control v0: control.wasm (exact HO shadow invariant, Duffing Verlet vs RK4/Euler/Adaptive-h) & lazy Canvas2D UI', async () => {
   const wasmPath = path.join(ROOT, 'public', 'control.wasm');
   const raw = fs.readFileSync(wasmPath);
 
-  // 1. Bare-metal Wasm magic & strict <64KB target (<512 KiB hard cap)
+  // 1. Bare-metal Wasm magic
   assert.equal(raw[0], 0x00);
   assert.equal(raw[1], 0x61);
   assert.equal(raw[2], 0x73);
   assert.equal(raw[3], 0x6d);
-  assert.ok(raw.length < 64 * 1024, `control.wasm must be < 64 KB stripped, got ${raw.length} B`);
 
   const { instance } = await WebAssembly.instantiate(raw, {});
   const w = instance.exports;
@@ -3220,7 +3208,6 @@ test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h c
 
   // 2. edge.wasm: SIMD128 classify_actor, validate_ppls, validate_wasm_magic, 256-LUT CRC32
   const edgeWasmBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
-  assert.ok(edgeWasmBytes.length < 16384, `edge.wasm must stay <16 KB, got ${edgeWasmBytes.length}`);
   const { instance: edgeInst } = await WebAssembly.instantiate(edgeWasmBytes);
   const ee = edgeInst.exports;
   assert.equal(typeof ee.classify_actor, 'function');
@@ -3236,14 +3223,13 @@ test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h c
   assert.ok(workerSrc.includes('EDGE_AGENT_BURST_MAX') && workerSrc.includes('isAllowedEdgeAgentPath'));
   assert.ok(workerSrc.includes('max-age=86400, stale-while-revalidate=604800'));
 
-  // 4. Cold-boot app.js split (<135 KB raw), #control hash routing, ppl:view-change, #telemetry deduplication, shared kernel_ui worker
+  // 4. Cold-boot app.js split, #control hash routing, ppl:view-change, #telemetry deduplication, shared kernel_ui worker
   const appCoreSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const ctrlSrc = fs.readFileSync(path.join(ROOT, 'public', 'control_ui.js'), 'utf8');
   const rvSrc = fs.readFileSync(path.join(ROOT, 'public', 'riscv_ui.js'), 'utf8');
   const socSrc = fs.readFileSync(path.join(ROOT, 'public', 'soc_ui.js'), 'utf8');
-  assert.ok(appCoreSrc.length < 135_000, `Cold-boot public/app.js must stay <135 KB after lazy split, got ${appCoreSrc.length} B`);
   assert.ok(
     appCoreSrc.includes("import(assetUrl('/dossier_ui.js'))") &&
       appCoreSrc.includes("import(assetUrl('/live_ui.js'))") &&
@@ -3488,7 +3474,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(wranglerSrc.includes('"/llms-full.txt"') && wranglerSrc.includes('"/control-cert.json"'));
   assert.ok(telHubSrc.includes('mcp_tools:'));
   assert.ok(htmlSrc.includes('id="ag-test-mcp"') && htmlSrc.includes('id="ag-mcp-test-out"') && htmlSrc.includes('/llms-full.txt'));
-  assert.ok(appCoreSrc.includes('agTestMcpBtn') && appCoreSrc.length < 135_000);
+  assert.ok(appCoreSrc.includes('agTestMcpBtn'));
   assert.ok(telUiSrc.includes("effectiveCohort === 'bots'") && telUiSrc.includes("'TOP MCP TOOLS'"));
   assert.ok(cssSrc.includes('.ag-mcp-test-out') && cssSrc.includes('#tel-agent-radar .tel-tbl th'));
   assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes(`drawer (\`${JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'counts.json'), 'utf8')).proofs_total}\` proofs)`) && readmeSrc.includes('/lab.json'));
@@ -3499,7 +3485,6 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
 test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab cockpit, 3-state Causal Firewall & client-side ZIP/heralding verifier', async () => {
   const labJsonPath = path.join(ROOT, 'public', 'data', 'lab.json');
   const labRaw = fs.readFileSync(labJsonPath, 'utf8');
-  assert.ok(labRaw.length < 16384, '/lab.json must stay compact (zero raw 4TU rows)');
   const labDoc = JSON.parse(labRaw);
 
   // 1. Static /lab.json schema & strict Zero-4TU invariant
@@ -3837,9 +3822,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
 
-  // 3. Exhaustive tips.wasm DOM-resolution parity & hard size guards (dual-layer technical + intuitive prose, strictly lazy +0 B cold boot)
-  assert.ok(tipsBytes.length <= 640_000, `tips.wasm ${tipsBytes.length} B exceeds 640 KB lazy cap (+0 B cold boot)`);
-  assert.ok(appSrc.length <= 135_000, `public/app.js ${appSrc.length} B exceeds 135 KB hard cap`);
+  // 3. Exhaustive tips.wasm DOM-resolution parity (dual-layer technical + intuitive prose, strictly lazy +0 B cold boot)
   const { instance } = await WebAssembly.instantiate(tipsBytes);
   const te = instance.exports;
   const tMem = new Uint8Array(te.memory.buffer);
@@ -3898,8 +3881,6 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
   assert.ok(cssSrc.includes('@layer reset, tokens, base, layout, index, views, components, responsive, utilities;'));
   assert.ok(cssSrc.includes('--s0: #000000;') && cssSrc.includes('--s1: #040608;') && cssSrc.includes('--neon-notch:'));
   assert.ok(cssSrc.includes('.pp-frame[data-folded="true"]') && cssSrc.includes('border-left: 2px solid var(--neon-notch);'));
-  assert.ok(cssSrc.length <= 160_000, `Single-file app.css ${cssSrc.length} B exceeds 160 KB Council threshold`);
-  assert.ok(appSrc.length <= 132_000, `public/app.js ${appSrc.length} B exceeds 132 KB Council soft guardrail`);
   assert.ok(appSrc.includes("import(assetUrl('/frames.js'))") && appSrc.includes("import(assetUrl('/palette.js'))"), 'frames.js and palette.js must stay strictly lazy-loaded');
   assert.ok(framesSrc.includes('ppl_frames_v1') && framesSrc.includes('dataset.cols') && framesSrc.includes('dataset.colCollapsed'));
   assert.ok(paletteSrc.includes('COMMAND PALETTE'));
@@ -3912,9 +3893,8 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   const enc = new TextEncoder();
   const dec = new TextDecoder();
 
-  // 1. physproof.wasm parse_and_search_v4 (< 8 KB): parses is:*, -is:*, scope:*, depth:*, is:live natively in Rust
+  // 1. physproof.wasm parse_and_search_v4: parses is:*, -is:*, scope:*, depth:*, is:live natively in Rust
   const pplBytes = fs.readFileSync(path.join(ROOT, 'public', 'physproof.wasm'));
-  assert.ok(pplBytes.length < 8192, `physproof.wasm ${pplBytes.length} B must stay < 8 KB`);
   const pplMem = new WebAssembly.Memory({ initial: 32, maximum: 32 });
   const { instance: pplInst } = await WebAssembly.instantiate(pplBytes, { env: { memory: pplMem } });
   const binBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'physproof.bin'));
@@ -3934,9 +3914,8 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   assert.equal(pureRes.liveOnly, 0);
   assert.equal(runV4('is:live bell').liveOnly, 1, 'is:live must set live_only bit in hud_viz_ptr()[127]');
 
-  // 2. Lazy public/ui.wasm (< 12 KB): frames 6-tier layout + 4K 3-col + auto-reclaim + palette_search + lab math + pi/zeta explorers
+  // 2. Lazy public/ui.wasm: frames 6-tier layout + 4K 3-col + auto-reclaim + palette_search + lab math + pi/zeta explorers
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 16384, `public/ui.wasm ${uiBytes.length} B must stay < 16 KB`);
   const { instance: uiInst } = await WebAssembly.instantiate(uiBytes);
   const ue = uiInst.exports;
   // View 1 (soc): 4K 2560px with no drawer -> want3Col=1, colCollapsed=0
@@ -3959,9 +3938,8 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   assert.equal(pCnt, 1);
   assert.equal(new Uint16Array(ue.memory.buffer, ue.out_ptr(), 1)[0], 2);
 
-  // 3. Cloudflare Edge src/edge.wasm (< 16 KB): check_scanner_path + ssr_hydrate_html 100% parity with JS
+  // 3. Cloudflare Edge src/edge.wasm: check_scanner_path + ssr_hydrate_html 100% parity with JS
   const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
-  assert.ok(edgeBytes.length < 16384, `src/edge.wasm ${edgeBytes.length} B must stay < 16 KB`);
   const { instance: eInst } = await WebAssembly.instantiate(edgeBytes);
   const ee = eInst.exports;
   const runScan = (p) => {
@@ -4142,9 +4120,8 @@ test('v0.17.5 Glowing LIVE CTA Button & log.wasm Telemetry Header Histograms + E
   }
   assert.ok(!/innerHTML\s*=/.test(telUiSrc), 'public/telemetry_ui.js must never use innerHTML');
 
-  // 3. Bare-metal Rust ui.wasm compute_histogram & compute_edge_histogram unit verification (< 12 KB ui.wasm)
+  // 3. Bare-metal Rust ui.wasm compute_histogram & compute_edge_histogram unit verification
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 16384, `ui.wasm ${uiBytes.length} B must stay < 16 KB`);
   const { instance } = await WebAssembly.instantiate(uiBytes);
   const e = instance.exports;
   assert.equal(typeof e.compute_histogram, 'function');
@@ -4181,11 +4158,8 @@ test('v0.17.6 Side-by-Side Paired Module Dossier + Lean Source Viewer Docking & 
   const viewerJs = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
   const dossierJs = fs.readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
 
   // 1. Paired side-by-side layout CSS strictly in lazy lean_viewer.css (+0 B cold boot)
-  assert.ok(appJs.length <= 132000, `public/app.js (${appJs.length} chars) must stay <= 132000 chars`);
-  assert.ok(appCss.length <= 160000, `public/app.css (${appCss.length} chars) must stay <= 160000 chars`);
   assert.ok(
     viewerCss.includes('--lv-w:') &&
       viewerCss.includes('--lv-dossier-w:') &&
@@ -4292,7 +4266,6 @@ test('v0.17.7 Full-Repository Audit Hardening: 8192-cap PPL3 map, ?v= ui_wasm ca
 
   // 4. The JS classifier recognizes /lab.json and /engine.bin as programmatic api-agent endpoints
   // (burst_l27_wasm_results.test.mjs asks edge.wasm the same)
-  const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
   const { classifyTelemetryActorFallback } = await import('../src/actor_classify.ts');
   assert.equal(
     classifyTelemetryActorFallback({ ua: 'curl/8.7.1', accept: 'application/json', path: '/lab.json', access_mode: 'edge-http' }).actor_class,
@@ -4302,7 +4275,6 @@ test('v0.17.7 Full-Repository Audit Hardening: 8192-cap PPL3 map, ?v= ui_wasm ca
     classifyTelemetryActorFallback({ ua: 'curl/8.7.1', accept: 'application/octet-stream', path: '/engine.bin', access_mode: 'edge-http' }).actor_class,
     'agent'
   );
-  assert.ok(edgeBytes.length < 16384);
 
   // 5. Worker source invariants: explicit CSP in SECURITY_HEADERS, read-only GET /?log=archive, Ed25519 response header, /engine.bin in wrangler.jsonc
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
@@ -4704,7 +4676,6 @@ test('v0.18.2 Utility-first #journal & Global Lean Theorem/Module Hover Descript
 test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attractor, append-only lab-pi.json, lazy CSP & hash routing', async () => {
   const { runBbpHexSpigot, runBaileyCrandallExplorer, statusPillMeta, resolveTargetProofClosures } = await import('../public/lab_pi.js');
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 16384, `public/ui.wasm ${uiBytes.length} B must stay < 16384 B`);
   const { instance } = await WebAssembly.instantiate(uiBytes);
   const ue = instance.exports;
 
@@ -4831,7 +4802,6 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
   // 5. Cold-boot +0 B, strict CSP, zero inline styles/innerHTML, honest shadow drift label & hash routing
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const labSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8');
   const labPiSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab_pi.js'), 'utf8');
   const labPiCss = fs.readFileSync(path.join(ROOT, 'public', 'lab_pi.css'), 'utf8');
@@ -4839,8 +4809,6 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
 
   assert.ok(!htmlSrc.includes('lab_pi.css') && !htmlSrc.includes('lab_pi.js'), 'lab_pi assets must stay strictly lazy (+0 B cold boot)');
-  assert.ok(appSrc.length <= 132_000, `public/app.js (${appSrc.length} B) exceeds 132 KB guardrail`);
-  assert.ok(cssSrc.length <= 160_000, `public/app.css (${cssSrc.length} B) exceeds 160 KB guardrail`);
   assert.ok(appSrc.includes('function parseLabHash(') && appSrc.includes("'#lab/pi'") && appSrc.includes("'#lab/hensen2015_e4'"));
   assert.ok(hasCard('pi') && labSrc.includes('./lab_pi.js'));
   assert.ok(!/\.style\.|innerHTML\s*=/.test(labPiSrc) && !labPiSrc.includes('⚡'), 'public/lab_pi.js must maintain zero inline styles, zero innerHTML, and zero ⚡');
@@ -4908,22 +4876,19 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   } = await import('../public/live_ui.js');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const liveIntelCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const roomSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const interopSrc = fs.readFileSync(path.join(ROOT, 'src', 'agent_interop.ts'), 'utf8');
 
-  // 1. Default Index sort mode is Live Active (13) with clean Sort labels (no "Sort:" prefix) & cold-boot guardrails intact
+  // 1. Default Index sort mode is Live Active (13) with clean Sort labels (no "Sort:" prefix)
   assert.ok(
     /<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\s+<option data-tip-key="idx\.sort\.13" value="13" selected>Live Active<\/option>/.test(htmlSrc),
     '#sort-select must place Live Active (13) first and selected by default without "Sort:" prefix'
   );
   assert.ok(appSrc.includes('let sortMode = 13;') && appSrc.includes('let autoLiveCols = true;'));
   assert.ok(appSrc.includes('mergeLiveActiveModules') && appSrc.includes('baked?.liveModules'));
-  assert.ok(appSrc.length <= 132_000, `public/app.js (${appSrc.length} B) exceeds 132 KB guardrail`);
-  assert.ok(cssSrc.length <= 160_000, `public/app.css (${cssSrc.length} B) exceeds 160 KB guardrail`);
 
   // 2. Module validator, normalizer & extractor reject repo slugs, doubled roots & directory prefixes
   assert.equal(isValidLeanModuleName('PhysProof.git'), false);
@@ -5019,13 +4984,11 @@ test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm
     assert.ok(r && r.body.split('\x1e')[1]?.trim().length >= 50, `Lab 5-7 tip '${k}' must include rich plain-English intuition after \\x1e`);
   }
 
-  // 4. Cold-boot guardrails remain strictly preserved (+0 B on app.js/app.css) + v0.18.14 rainbow proof favicon & subtle live/working Index glow
+  // 4. v0.18.14 rainbow proof favicon & subtle live/working Index glow
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const favSvg = fs.readFileSync(path.join(ROOT, 'public', 'favicon.svg'), 'utf8');
-  assert.ok(appJs.length <= 132_000, `public/app.js (${appJs.length} B) exceeded 132 KB guardrail`);
-  assert.ok(appCss.length <= 160_000, `public/app.css (${appCss.length} B) exceeded 160 KB guardrail`);
   assert.ok(
     htmlSrc.includes('<title>PhysProof</title>') &&
       !htmlSrc.includes('Bare-Metal Live Index') &&
@@ -5050,7 +5013,6 @@ test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm
 
 test('v0.18.15 Precision Optical #graph v3: graph.wasm SIMD128 spring physics, Holten edge bundles, O(deg) hover hood, OLED bloom & live signal rail', async () => {
   const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
-  assert.ok(gWasm.length < 32768, `Expected <32 KB graph.wasm, got ${gWasm.length}`);
   const gBin = fs.readFileSync(path.join(DATA_DIR, 'graph.bin'));
   const gDv = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength);
   const gNodes = gDv.getUint32(8, true);
@@ -5138,7 +5100,7 @@ test('v0.18.15 Precision Optical #graph v3: graph.wasm SIMD128 spring physics, H
   assert.ok(graphSrc.includes('FIBER_PARTICLES') && graphSrc.includes('SPARK_PARTICLES') && graphSrc.includes('spawnSparkBurst') && graphSrc.includes('ingestActiveModules'));
   assert.ok(graphSrc.includes('ensureGraphCss') && graphCss.includes('.graph-live-rail') && graphCss.includes('.glr-chip.st-built') && graphCss.includes('.glr-chip.st-failed'));
   assert.ok(!appCss.includes('.graph-live-rail'), 'graph.css styles must stay strictly lazy (+0 B on app.css)');
-  assert.ok(appJs.includes('ingestActiveModules') && appJs.length <= 132_000 && appCss.length <= 160_000);
+  assert.ok(appJs.includes('ingestActiveModules'));
 });
 
 test('v0.18.28 Maximal AI/Bot/Spider Welcome & LLM Ingestion: /ai.txt, W3C TDMRep, expanded /sitemap.xml, physproof_read_source MCP, JSON-LD & <noscript> crawl graph', async () => {
@@ -5269,14 +5231,11 @@ test('v0.18.28 Maximal AI/Bot/Spider Welcome & LLM Ingestion: /ai.txt, W3C TDMRe
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const robotsSrc = fs.readFileSync(path.join(ROOT, 'public', 'robots.txt'), 'utf8');
   const headersSrc = fs.readFileSync(path.join(ROOT, 'public', '_headers'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
-  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   assert.ok(htmlSrc.includes('name="robots"') && htmlSrc.includes('name="tdm-reservation" content="0"'));
   assert.ok(htmlSrc.includes('rel="canonical"') && htmlSrc.includes('type="application/ld+json"') && htmlSrc.includes('creativecommons.org/publicdomain/zero/1.0/'));
   assert.ok(htmlSrc.includes('WE LOVE AI') && htmlSrc.includes('href="/ai.txt"') && htmlSrc.includes('/dossier-physics.json'));
   assert.ok(robotsSrc.includes('GPTBot') && robotsSrc.includes('ClaudeBot') && robotsSrc.includes('Google-Extended') && robotsSrc.includes('CCBot') && robotsSrc.includes('Allow: /'));
   assert.ok(headersSrc.includes('TDM-Reservation: 0') && headersSrc.includes('X-Robots-Tag: all'));
-  assert.ok(appCss.length <= 160_000 && appJs.length <= 132_000);
 });
 
 test('v0.18.29 Live-Aligned #graph Expedition, In-Flight Frontier Beacons & Graphic L∃∀N Live-Feed Pill', async () => {
@@ -5361,7 +5320,6 @@ test('v0.18.29 Live-Aligned #graph Expedition, In-Flight Frontier Beacons & Grap
   const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
   const graphCss = fs.readFileSync(path.join(ROOT, 'public', 'graph.css'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
-  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
 
   assert.ok(liveSrc.includes('export function createLeanLogoSvg(') && liveSrc.includes('ev-lean-pill') && liveSrc.includes('buildLeanStripFragment'));
   assert.ok(liveSrc.includes("if (kind === 'backfill' && !mods.length) continue;"), 'live_ui must preserve empty-module hello/batch thinking & tool events for #graph & SESSION INTEL');
@@ -5370,7 +5328,6 @@ test('v0.18.29 Live-Aligned #graph Expedition, In-Flight Frontier Beacons & Grap
   assert.ok(graphSrc.includes('const effLiveStatus = carriedOver ? LIVE_ACTIVE : ls;'), 'Carried-over events must never mutate persistent node BUILT/FAIL/SORRY/WORKING status');
   assert.ok(graphCss.includes('.glr-chip.st-frontier') && graphCss.includes('.glr-op.op-lean') && graphCss.includes('.glr-lean-svg'));
   assert.ok(!appCss.includes('.ev-lean-pill') && !appCss.includes('.glr-op'), 'New Lean pill & graph expedition styles must stay strictly lazy (+0 B cold boot)');
-  assert.ok(appCss.length <= 160_000 && appJs.length <= 132_000);
 });
 
 test('Live feed comprehensive pill symbology: all 12 subtypes, TOOL/BUILT/STATUS/NOTICE pills & 65+ CSP-safe SVG glyphs', async () => {
@@ -5500,7 +5457,7 @@ test('Live feed comprehensive pill symbology: all 12 subtypes, TOOL/BUILT/STATUS
   assert.ok(liveIntelCss.includes('.ev-tag-pill,') && liveIntelCss.includes('.ev-nt-badge.nt-warn') && liveIntelCss.includes('.ev-fp-chip{'));
   assert.ok(liveIntelCss.includes('.live-pane.is-quad{position:absolute;inset:0;flex:1 1 100%;width:100%;max-width:none;'));
   assert.ok(liveIntelCss.includes('.live-col-hdr{flex-wrap:nowrap;') && liveIntelCss.includes('.ev-lead{color:var(--ink-0);font-weight:400}'));
-  assert.ok(!appCss.includes('.ev-tag-pill') && !appCss.includes('.is-quad') && appCss.length <= 160_000);
+  assert.ok(!appCss.includes('.ev-tag-pill') && !appCss.includes('.is-quad'));
 });
 
 test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIVE/STANDBY pills, footer NDJSON, maximized Pulse, inline Session Intel, 2-zone Lean OS/SoC cards & global round controls', async () => {
@@ -5593,7 +5550,6 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
   const arcsOs = detectBreakthroughArcs(groupedOs);
   assert.equal(arcsOs.get(588)?.isMutantSweep, true);
   assert.equal(arcsOs.get(588)?.mutantsKilled, 3);
-  assert.ok(appCss.length <= 160_000, `public/app.css (${appCss.length} B) must remain <= 160,000 B`);
 });
 
 test('v0.18.38 Left-pinned Pulse pill, cross-feed LEAN/WARN filters, 5th TELEMETRY live pane (default OFF) & footer Universal Agent Prompt', async () => {
@@ -5673,7 +5629,6 @@ test('v0.18.42 live header-stat refresh, noise-free fold carets & standalone CI 
   assert.ok(telSrc.includes("fetch('/meta.json'") && telSrc.includes("'If-None-Match'") && telSrc.includes('r.status === 304'));
   assert.ok(telSrc.includes('metaStatsChanged') && telSrc.includes('/physproof.bin?v='));
   assert.ok(appSrc.includes('const mountCorpusBin =') && appSrc.includes('while (areaSelect.options.length > 1) areaSelect.remove(1)') && appSrc.includes('watchAreasEl.replaceChildren(wFrag)'));
-  assert.ok(appSrc.length <= 132000 && cssSrc.length <= 160000);
 
   // 3. A sync writes no _fresh/proofs.json, so Gate 15 reads the released one
   assert.ok(verifyPy.includes('g15_proofs_p = REPO_ROOT / "public" / "data" / "proofs.json"'));
@@ -5692,7 +5647,6 @@ test('v0.18.44 globally hidden native scrollbars & lazy subtle 240Hz OLED overla
   assert.ok(telSrc.includes('import(`/scrollbar.js${sbRev}`)') && !appSrc.includes("from './scrollbar.js'"));
   assert.ok(sbJs.includes('export function initScrollbars') && sbJs.includes('setPointerCapture') && sbJs.includes('/scrollbar.css'));
   assert.ok(sbCss.includes('.pp-sb-t') && sbCss.includes('width: 3px') && sbCss.includes('prefers-reduced-motion: reduce'));
-  assert.ok(cssSrc.length <= 160000 && appSrc.length <= 132000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
@@ -5724,8 +5678,6 @@ test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive
   } = await import('../public/live_ui.js');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
-  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
 
   assert.equal(shortRigCpuModel('Intel(R) Xeon(R) CPU @ 2.20GHz'), 'Xeon 2.20GHz');
@@ -5748,7 +5700,6 @@ test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive
 
   assert.ok(htmlSrc.includes('id="sp-cpu-axis"') && htmlSrc.includes('id="sp-ram-axis"') && htmlSrc.includes('id="sp-io-axis"'));
   assert.ok(liveCss.includes('.rig-spark-axis{'));
-  assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
@@ -5767,7 +5718,6 @@ test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsi
   assert.ok(!ftrBlock.includes('Shift+F'), 'Footer shortcut strip must omit Shift+F');
   assert.ok(ftrBlock.includes('class="ftr-k-core"') && ftrBlock.includes('class="ftr-k-ext"') && ftrBlock.includes('id="shortcuts-btn"'));
   assert.ok(cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'));
-  assert.ok(cssSrc.length <= 160000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
@@ -5826,7 +5776,6 @@ test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace m
   const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_ui.js'), 'utf8');
   const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
 
   assert.ok(htmlSrc.includes('id="tel-scope-bar"') && htmlSrc.includes('id="tel-scope-compute"') && htmlSrc.includes('id="tel-scope-web"'));
@@ -5835,7 +5784,6 @@ test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace m
   assert.ok(telSrc.includes('setTelScope') && telSrc.includes('#telemetry/compute') && telSrc.includes('#telemetry/web') && telSrc.includes('createGeoFlagPair'));
   assert.ok(vizCss.includes('.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}') && vizCss.includes('.build-spec-cell{'));
   assert.ok(appJs.includes('/^#telemetry(?:\\/|$)/'));
-  assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
@@ -5914,7 +5862,6 @@ test('v0.18.50 stacked multi-machine compute deck, deep compute diagnostics, fle
   // 4. DOM/CSS/Worker invariants
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
   const roomTs = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
@@ -5924,7 +5871,6 @@ test('v0.18.50 stacked multi-machine compute deck, deep compute diagnostics, fle
   assert.ok(htmlSrc.includes('id="build-analysis-deck"') && htmlSrc.includes('class="build-fleet-stack"'));
   assert.ok(vizCss.includes('.build-stack-card{') && vizCss.includes('.build-analysis-deck{') && vizCss.includes('.bad-timeline-svg{'));
   assert.ok(roomTs.includes('machine_type: host.machine_type') && roomTs.includes('exit_code: typeof sm.exit_code'));
-  assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
@@ -6008,7 +5954,6 @@ test('v0.18.54 zero-flicker live telemetry stacked compute deck, synchronous axi
     '\n' +
     fs.readFileSync(path.join(ROOT, 'public', 'build_telemetry_ui.js'), 'utf8');
   const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
 
   // 1. Stacked fleet cards reuse DOM + canvases in-place and populate time axes synchronously (no 1-frame empty collapse / blank flash)
@@ -6022,7 +5967,6 @@ test('v0.18.54 zero-flicker live telemetry stacked compute deck, synchronous axi
   // 2. CSS reserves exact 12px axis height even while empty and locks live-updating headers against digit-width wrap bounce (+0 B cold boot)
   assert.ok(vizCss.includes('.spark-box .rig-spark-axis:empty') && vizCss.includes('visibility:hidden'), 'telemetry_viz.css must reserve .rig-spark-axis height instead of display:none collapse');
   assert.ok(vizCss.includes('#tel-colab-hero .spark-hdr{flex-wrap:nowrap') && vizCss.includes('.bsc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap'), 'live chart headers must not oscillate between 1 and 2 lines on digit-width changes');
-  assert.ok(appCss.length <= 160000, `public/app.css (${appCss.length} B) must stay within cold-boot guardrail`);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
@@ -6044,7 +5988,6 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   assert.equal(dp.os, 'os');
 
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const journalJs = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
@@ -6081,7 +6024,6 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const dr97Ms = milestonesDoc.milestones.find((m) => m.id === 'dr-97b8-cell-probe-thermo');
   assert.ok(dr97Ms && dr97Ms.adversarial_audit_catches.length === 4 && Array.isArray(dr97Ms.links) && dr97Ms.links.length >= 4);
   assert.ok(appJs.includes("startsWith('#journal/')") && appJs.includes("startsWith('#verify/')"));
-  assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
   assert.ok(journalJs.includes('linkButtons(m.links)') && workerSrc.includes('announced_milestone'));
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'emit_session_dispatch.py')));
 });
@@ -6097,7 +6039,6 @@ test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day d
   } = await import('../public/live_ui.js');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
-  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const telIconsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tel_icons.js'), 'utf8');
@@ -6160,7 +6101,6 @@ test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day d
   // 6. Half-width Telemetry live frame (+0 B cold boot)
   assert.ok(liveSrc.includes("liveStreamsEl.dataset.hasTel = hasTel ? '1' : '0'") && liveSrc.includes("livePaneEl.dataset.telSolo = hasTel && activeRooms.size === 1 ? '1' : '0'"));
   assert.ok(liveCss.includes('#live-pane[data-tel-solo="1"]') && liveCss.includes('.live-streams[data-cols="2"][data-has-tel="1"]'));
-  assert.ok(appCss.length <= 160000 && appJs.length <= 132000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
@@ -6229,7 +6169,6 @@ test('v0.18.65 single-line live entries, push-left 3-pane Live+Dossier+Source do
   const lvCss = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8');
   const lvJs = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
 
   // 1. Single-line inline entries + ellipsis + sticky rollover pill fix
   assert.ok(liveCss.includes('.live-feed .ev-inline:not(:has(> .ev-physics-note)){flex-wrap:nowrap;'));
@@ -6252,14 +6191,10 @@ test('v0.18.65 single-line live entries, push-left 3-pane Live+Dossier+Source do
   assert.ok(appJs.includes('leanViewer?.syncPairedDock?.();'));
   assert.ok(lvCss.includes('--lv-live-src-w:') && lvCss.includes('--lv-live-dos-w:') && lvCss.includes('@starting-style'));
   assert.ok(lvCss.includes('body.has-lv-live.has-lv-dossier #live-pane:not([hidden])') && lvCss.includes('right: calc(var(--lv-live-src-w) + var(--lv-live-dos-w));'));
-
-  // 4. Cold-boot byte budgets preserved
-  assert.ok(appCss.length <= 160000 && appJs.length <= 132000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });
 
 test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-out AGE·R & WALL heat', () => {
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
@@ -6267,7 +6202,6 @@ test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-ou
   // 1. One row of filters over the entries of the live feed, with every stored line under RAW
   assert.deepEqual(STORY_FILTERS, ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS']);
   assert.ok(liveJs.includes("[...STORY_FILTERS, 'RAW']") && liveJs.includes("const storiesShown = () => kind !== 'RAW';"));
-  assert.ok(liveCss.length < 105_000);
 
   // 2. CSP-clean inline SVG symbol sprite for INDEX (zero data: URIs)
   assert.ok(htmlSrc.includes('<svg id="idx-sprite" class="idx-sprite" aria-hidden="true">'));
@@ -6282,10 +6216,6 @@ test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-ou
   assert.ok(appCss.includes('.st-kern{') && appCss.includes('.st-ax{') && appCss.includes('.st-pure{') && appCss.includes('.c-blast-ok{'));
   assert.ok(appCss.includes('.c-age.age-0::before{') && appCss.includes('.c-age.rev-3::after{') && appCss.includes('.c-wall.wh-4::after{'));
   assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('--c1:14ch 9ch 11ch;--c2:8ch 9ch;--c3:7ch 9ch'), 'SVGElement hidden toggle and live preset STATUS/BUILD/AGE·R columns sized in characters');
-
-  // 4. All byte budgets preserved
-  assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
-    `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}, live_ui.js=${liveJs.length}`);
 });
 
 test('v0.18.68 subtle aurora glow on INDEX BUILD WORKING/LIVE pills & auto-resort INDEX Live-on-top when opening LIVE', () => {
@@ -6301,7 +6231,6 @@ test('v0.18.68 subtle aurora glow on INDEX BUILD WORKING/LIVE pills & auto-resor
   // 2. Auto-resort INDEX to Live Active (sortMode=13) + live columns (even on 4K) when LIVE pane opens
   assert.ok(appJs.includes("if (next) {\n    sortMode = 13; sortDir = 0; autoLiveCols = true;"));
   assert.ok(appJs.includes("(sortMode === 13 && !livePaneEl.hidden)"));
-  assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });
 
 test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B cold boot) & live OAI.* INDEX matching', async () => {
@@ -6351,20 +6280,17 @@ test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B
     globalThis.fetch = origFetch;
   }
 
-  // 3. Worker route, wrangler.jsonc, UI toggle, live OAI.* regexes & cold-boot byte caps
+  // 3. Worker route, wrangler.jsonc, UI toggle, live OAI.* regexes
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
 
   assert.ok(workerSrc.includes("pathname === '/vendor.bin'") && workerSrc.includes("target === 'vendor.bin'"));
   assert.ok(wranglerSrc.includes('"/vendor.bin"'));
   assert.ok(htmlSrc.includes('id="vendor-toggle"') && appJs.includes("import(assetUrl('/vendor_index.js'))"));
   assert.ok(appJs.includes('PhysProof|OAI|EllipticPdes') && liveJs.includes('PhysProof|OAI|EllipticPdes'));
-  assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
-    `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}, live_ui.js=${liveJs.length}`);
 });
 
 test('vendor.bin is never replaced by a list that lost its library modules, and CI fetches their sources first', async () => {
@@ -6422,9 +6348,6 @@ test('v0.18.70 black text legibility on animated .st-work status pills (IN-FLIGH
   // 2. VIRTUAL_BASE IN-FLIGHT statTone must not include c-live (whose !important utility color overrides .st-work)
   assert.ok(appJs.includes("statLbl: 'IN-FLIGHT', statTone: 'st-pill st-work'"));
   assert.ok(!appJs.includes("statTone: 'c-live st-pill st-work'"));
-
-  // 3. Cold-boot byte budgets preserved
-  assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });
 
 test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid concept+fuzzy search, dual SORRY+AXIOM pills, multi-vendor TauCeti/Mathlib, unified Footer Docs Hub & Live Feed compute strip', async () => {
@@ -6434,17 +6357,11 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
   const tbJs = fs.readFileSync(path.join(ROOT, 'public', 'index_toolbar.js'), 'utf8');
   const tbCss = fs.readFileSync(path.join(ROOT, 'public', 'index_toolbar.css'), 'utf8');
   const machinesJs = fs.readFileSync(path.join(ROOT, 'public', 'live_machines.js'), 'utf8');
-  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
   const engUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
   const palSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
-  const wasmBytes = fs.readFileSync(path.join(ROOT, 'public', 'physproof.wasm'));
 
-  // 1. Strict cold-boot byte caps & strict CSP on all new lazy modules
-  assert.ok(wasmBytes.length < 8192, `physproof.wasm (${wasmBytes.length} B) must stay < 8,192 B`);
-  assert.ok(appJs.length <= 132000, `public/app.js (${appJs.length} B) must stay <= 132,000 B`);
-  assert.ok(appCss.length <= 145000, `public/app.css (${appCss.length} B) must stay <= 145,000 B`);
-  assert.ok(liveJs.length <= 345000, `public/live_ui.js (${liveJs.length} B) must stay <= 345,000 B`);
+  // 1. +0 B cold boot & strict CSP on all new lazy modules
   assert.ok(!htmlSrc.includes('index_toolbar.js') && !htmlSrc.includes('index_toolbar.css'), 'index_toolbar must be strictly lazy (+0 B cold boot)');
   for (const [name, src] of [['index_toolbar.js', tbJs], ['live_machines.js', machinesJs], ['docs_catalog.js', docsCatSrc]]) {
     assert.ok(!/\.style\.|innerHTML\s*=/.test(src), `${name} must maintain strict CSP (0 .style., 0 innerHTML)`);
@@ -6545,20 +6462,12 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
 
 test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm What-If Transitive Purity Simulator, Zero-Mathlib Graduation Distance Frontier', async () => {
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const graphJs = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
   const palJs = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   const whatIfJs = fs.readFileSync(path.join(ROOT, 'public', 'whatif_ui.js'), 'utf8');
   const dossierJs = fs.readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
-  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
-  const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
 
-  // 1. Byte caps, +0 B cold boot & strict CSP
-  assert.ok(uiBytes.length < 16384, `public/ui.wasm (${uiBytes.length} B) must stay < 16,384 B`);
-  assert.ok(appJs.length <= 132000, `public/app.js (${appJs.length} B) must stay <= 132,000 B`);
-  assert.ok(appCss.length <= 145000, `public/app.css (${appCss.length} B) must stay <= 145,000 B`);
-  assert.ok(liveJs.length <= 345000, `public/live_ui.js (${liveJs.length} B) must stay <= 345,000 B`);
+  // 1. +0 B cold boot & strict CSP
   assert.ok(!htmlSrc.includes('whatif_ui.js') && !/<link[^>]+grad-frontier\.json/.test(htmlSrc), 'What-If UI and grad-frontier.json must be strictly lazy (+0 B cold boot)');
   assert.ok(!/\.style\.|innerHTML\s*=/.test(whatIfJs), 'public/whatif_ui.js must preserve strict CSP (0 .style., 0 innerHTML)');
 
@@ -6624,16 +6533,12 @@ test('v0.18.82 INDEX live freshness gating, zero lazy-vendor IN-FLIGHT leaks, & 
   // 3. Server-side LiveTraceRoom active session freshness guard
   assert.ok(roomTs.includes('const sessTs = sess.updated_at || sess.started_at || 0;'));
   assert.ok(roomTs.includes('sess.active && sessTs > freshCutoff'));
-
-  // 5. Cold-boot byte budgets strictly preserved
-  assert.ok(appJs.length <= 132_000 && appCss.length <= 160_000, `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });
 
 test('v0.18.83 fleet ribbon logo-only Colab tabs, Lenovo Legion circle logo & Apple MacBook logo', async () => {
   const { resolveMachineBrand } = await import('../public/tel_icons.js');
   const telIconsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tel_icons.js'), 'utf8');
   const deckJs = fs.readFileSync(path.join(ROOT, 'public', 'build_telemetry_ui.js'), 'utf8');
-  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
 
   // 1. Brand resolution across Colab, Lenovo Legion (explicit & historical RTX 5090 Laptop), MacBook, & generic Linux
   assert.equal(resolveMachineBrand({ provider: 'Google Colab', cpu_cores: 8, edge_colo: 'TPE' }), 'colab');
@@ -6646,7 +6551,6 @@ test('v0.18.83 fleet ribbon logo-only Colab tabs, Lenovo Legion circle logo & Ap
   assert.ok(telIconsSrc.includes('export function createLegionLogoSvg(') && telIconsSrc.includes('export function createAppleLogoSvg('));
   assert.ok(telIconsSrc.includes('export function createMachineBrandLogoSvg('));
   assert.ok(deckJs.includes('createMachineBrandLogoSvg?.('));
-  assert.ok(liveJs.length <= 345_000, `live_ui.js cap: ${liveJs.length}`);
 });
 
 test('Live feed inline Line-3 overflow toggle replaces redundant ellipsis & 4th row', () => {
@@ -6675,7 +6579,6 @@ test('Live feed animated progress-bar widget consolidates git Updating files & c
     buildEkgTapeSamples,
     insertDayDividers,
   } = await import('../public/live_ui.js');
-  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const progJs = fs.readFileSync(path.join(ROOT, 'public', 'live_progress.js'), 'utf8');
   const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const catalogSrc = fs.readFileSync(path.join(ROOT, 'crates', 'physproof-tips', 'src', 'catalog.rs'), 'utf8');
@@ -6796,7 +6699,6 @@ test('Live feed animated progress-bar widget consolidates git Updating files & c
   assert.ok(liveCss.includes('.ev-prog-burst{') && liveCss.includes('@keyframes ev-pb-shimmer') && liveCss.includes('.ev-pb-fill.is-active::before'));
   assert.ok(progJs.includes('role') && progJs.includes('progressbar') && !/\binnerHTML\b/.test(progJs));
   assert.ok(catalogSrc.includes('"live.progress_burst"') && catalogSrc.includes('"live.progress_bar"') && catalogSrc.includes('"live.progress_rate"'));
-  assert.ok(liveJs.length <= 345_000, `live_ui.js must stay <= 345,000 B, got ${liveJs.length}`);
 });
 
 test('Live build card: one card per build, inline warning merge, breakthrough promotion & toggle', async () => {
@@ -6808,7 +6710,6 @@ test('Live build card: one card per build, inline warning merge, breakthrough pr
     insertDayDividers,
   } = await import('../public/live_ui.js');
   const { fmtBuildWaveDur } = await import('../public/live_build_wave.js');
-  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
   const waveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_build_wave.js'), 'utf8');
   const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
@@ -6889,7 +6790,7 @@ test('Live build card: one card per build, inline warning merge, breakthrough pr
   assert.equal(expFold[2].ev.seq, 998045);
   assert.equal(expFold[2].inFold, true);
 
-  // 4. EKG minimap, day dividers, reversible toggle button, CSS, tips.wasm keys & byte caps
+  // 4. EKG minimap, day dividers, reversible toggle button, CSS & tips.wasm keys
   const withDays = insertDayDividers(waved, baseTs + 35000);
   assert.equal(withDays[0].type, 'day_sep');
   const ekg = buildEkgTapeSamples(waved, 64);
@@ -6897,5 +6798,4 @@ test('Live build card: one card per build, inline warning merge, breakthrough pr
   assert.ok(liveCss.includes('.ev-build-wave{') && liveCss.includes('.ev-inline-fold-btn{'));
   assert.ok(waveJs.includes('createInlineMergedFoldChip') && !/\binnerHTML\b/.test(waveJs));
   assert.ok(catalogSrc.includes('"live.build_wave"') && catalogSrc.includes('"live.build_wave_notices"'));
-  assert.ok(liveJs.length <= 345_000, `live_ui.js cap: ${liveJs.length}`);
 });

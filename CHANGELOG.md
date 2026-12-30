@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **Three Parts of the GitHub Check (`.github/workflows/ci.yml`, `package.json`):** the slow part `verify:rest`, which the 10-minute limit had stopped five times between 28 and 30 December without a failed test, is now `verify:unit` and `verify:live`. Every check still runs, and the limit stays.
+- **Views on the Files That Visitors Get:** GitHub runs the tests of the views on the committed Wasm files instead of files that it has just built. The other two parts still build theirs from the source.
+- **One Place for Size Limits (`tests/size_limits.test.mjs`):** the limits of 18 files stood in 97 places of 16 test files, some with different values. Now each stands there once, always the strictest one. `TRUST.md` therefore gives 145,000 bytes for `app.css` instead of 160,000.
 
 ## [0.19.145] - 2026-12-30
 ### Added
