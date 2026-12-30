@@ -1,8 +1,8 @@
 {
  "date": "2026-12-29",
- "stamp": "Lean statements read at PhysProof d8aff045, 29 December 2026",
+ "stamp": "Lean statements read at PhysProof b1456d55, 29 December 2026",
  "commits": {
-  "main": "d8aff045"
+  "main": "b1456d55"
  },
  "links": [
   {
@@ -117,18 +117,18 @@
     {
      "name": "busch_sigma_additive_iff_traceClass_density",
      "file": "PhysProof/Foundations/ItFromBit/InfiniteBuschTheorem.lean",
-     "line": 1578,
+     "line": 1580,
      "where": "main",
      "says": "infinitely many levels, effects: one density matrix gives all chances exactly if they add up over countably many outcomes",
-     "mainLine": 1578
+     "mainLine": 1580
     },
     {
      "name": "singular_busch_counterexample",
      "file": "PhysProof/Foundations/ItFromBit/InfiniteBuschTheorem.lean",
-     "line": 2046,
+     "line": 2048,
      "where": "main",
      "says": "if they add up only over finitely many, there are chances that no density matrix gives",
-     "mainLine": 2046
+     "mainLine": 2048
     }
    ],
    "assumes": [
@@ -451,10 +451,10 @@
     {
      "name": "summers_werner_wedge_bell_supremum_eq_tsirelson",
      "file": "PhysProof/Physics/QFT/FreeField/VacuumBellViolation.lean",
-     "line": 4605,
+     "line": 4609,
      "where": "main",
      "says": "the vacuum ties the two wedges together as strongly as quantum theory allows: Bell value up to 2√2",
-     "mainLine": 4605
+     "mainLine": 4609
     }
    ],
    "exp": {
@@ -834,18 +834,18 @@
     {
      "name": "null_to_tensor_general",
      "file": "PhysProof/Physics/Gravity/CurvedNullToTensor.lean",
-     "line": 446,
+     "line": 448,
      "where": "main",
      "says": "for any form with one direction of time and at least one of space",
-     "mainLine": 446
+     "mainLine": 448
     },
     {
      "name": "curved_einstein_equation_of_null_and_conservation",
      "file": "PhysProof/Physics/Gravity/CurvedNullToTensor.lean",
-     "line": 766,
+     "line": 768,
      "where": "main",
      "says": "L15 and L16 in one: on a connected patch with a Lorentzian metric, the equation along light rays and conserved energy give Einstein’s equation with one constant Λ",
-     "mainLine": 766
+     "mainLine": 768
     }
    ],
    "assumes": [],
@@ -1483,10 +1483,10 @@
     {
      "name": "quantum_vs_classical_two_party_causal_order",
      "file": "PhysProof/Foundations/Pregeometry/QuantumCausalOrder.lean",
-     "line": 1232,
+     "line": 1236,
      "where": "main",
      "says": "quantum: two qubit laboratories without a fixed order win a game more often (0.854) than any order allows (0.75), inside a formalism; no physical realisation is claimed",
-     "mainLine": 1232
+     "mainLine": 1236
     }
    ],
    "exp": {
@@ -1630,10 +1630,10 @@
     {
      "name": "ae_dimension_consistency_4D",
      "file": "PhysProof/Foundations/Pregeometry/MyrheimMeyer4DSprinkling.lean",
-     "line": 1315,
+     "line": 1317,
      "where": "main",
      "says": "4D: with more and more points the estimate of the dimension tends to 4, almost surely",
-     "mainLine": 1315
+     "mainLine": 1317
     }
    ],
    "assumes": [
@@ -1720,10 +1720,10 @@
     {
      "name": "real_weight_dense_suppression_4d",
      "file": "PhysProof/Foundations/Pregeometry/TwoLayerSuppression.lean",
-     "line": 1169,
+     "line": 1171,
      "where": "main",
      "says": "with real weights, not the oscillating ones of the path integral: two-layer orders with many links become rare against those with few",
-     "mainLine": 1169
+     "mainLine": 1171
     }
    ],
    "exp": {

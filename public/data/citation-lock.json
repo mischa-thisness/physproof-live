@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-28T18:46:37Z",
+  "generated_at_utc": "2026-12-30T03:26:12Z",
   "sources": {
-    "references_bib_sha256": "144b026e977434548be9675d8175ca6add5353143e4395a50b5610b375cae953",
-    "tag_registry_sha256": "9bd41011a052e5b1b797004bfe9aaa41f84e7dd9510bebc2779dd04eab0b57df",
+    "references_bib_sha256": "98a17b12239e653482f6ac7f8a111ef4a6b6b099b49176e13feee02b1af0d8ff",
+    "tag_registry_sha256": "6ec38a796ffc20c938c21dce72611dbb7d591bfd5c6dcef283ffe0e150dec6cc",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 501,
-    "total_canonical_entries": 721
+    "references_bib_count": 513,
+    "total_canonical_entries": 733
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -46,6 +46,7 @@
     "Balaban1988": "doi:10.1007/bf01217741",
     "Bao2015EntropyCone": "doi:10.1007/jhep09(2015)130",
     "BarGinouxPfaffle2007": "arxiv:0806.1036",
+    "BardeenCarterHawking1973": "doi:10.1007/bf01645742",
     "BarnumKnill2002": "doi:10.1063/1.1459754",
     "Barrett1998": "doi:10.4310/atmp.1998.v2.n3.a7",
     "BarrettCrane1998": "doi:10.1063/1.532254",
@@ -117,8 +118,10 @@
     "Chiribella2011InformationalQM": "doi:10.1103/physreva.84.012311",
     "Chiu2025SDPCrown": "arxiv:2506.06665",
     "Choi1975": "doi:10.1016/0024-3795(75)90075-0",
+    "Chou2017Holometer": "doi:10.1088/1361-6382/aa7bd3",
     "ChristandlMullerHermesWolf2019": "doi:10.1007/s00023-019-00774-7",
     "ChristensenEgan2002": "doi:10.1088/0264-9381/19/6/310",
+    "ChristodoulouRuffini1971": "doi:10.1103/physrevd.4.3552",
     "CiolliRuzziVasselli2024": "doi:10.1007/s00220-023-04919-y",
     "Cleve1999": "doi:10.1103/physrevlett.83.648",
     "CohnKumar2007": "doi:10.1090/s0894-0347-06-00546-7",
@@ -166,6 +169,7 @@
     "EHT2019": "doi:10.3847/2041-8213/ab0ec7",
     "Edmonds1957": "doi:10.1515/9781400884186",
     "EganLineweaver2010": "doi:10.1088/0004-637x/710/2/1825",
+    "Einstein1916GW": "doi:10.1002/3527608958.ch7",
     "Elitzur1975": "doi:10.1103/physrevd.12.3978",
     "ElkoussWehner2016": "doi:10.1038/npjqi.2016.26",
     "Elliott1953": "doi:10.1098/rspa.1953.0109",
@@ -249,6 +253,7 @@
     "Jacobson1995": "doi:10.1103/physrevlett.75.1260",
     "JaffeWitten2000": "manual:JaffeWitten2000",
     "Jain2026": "arxiv:2610.21410",
+    "Jebsen1921Birkhoff": "doi:10.1007/s10714-005-0168-y",
     "Jensen2023GeneralizedEntropy": "doi:10.1007/jhep12(2023)020",
     "Ji2021MIPStarRE": "doi:10.1145/3485628",
     "JordanPauli1928": "doi:10.1007/bf02055793",
@@ -264,6 +269,7 @@
     "Kato1951Hydrogen": "doi:10.1090/s0002-9947-1951-0041010-x",
     "Kato1976": "doi:10.1007/978-3-642-66282-9",
     "Kauten2017": "doi:10.1088/1367-2630/aa5d98",
+    "Kerr1963": "doi:10.1103/physrevlett.11.237",
     "Kirchmair2009": "doi:10.1038/nature08172",
     "KleinLandau1981": "doi:10.1016/0022-1236(81)90007-0",
     "KleitmanRothschild1970": "doi:10.1090/s0002-9939-1970-0253944-9",
@@ -275,6 +281,7 @@
     "Kolchinsky2021PRX": "doi:10.1103/physrevx.11.041024",
     "Kolmogorov1965": "doi:10.1080/00207166808803030",
     "Koski2014": "doi:10.1103/physrevlett.113.030601",
+    "Kottler1918": "doi:10.1002/andp.19183611402",
     "Kraft1949": "manual:Kraft1949",
     "Kramida2010": "doi:10.1016/j.adt.2010.05.001",
     "Krippendorf2026SU5Lean": "arxiv:2603.28406",
@@ -353,6 +360,7 @@
     "Okamoto2008": "doi:10.1088/1367-2630/10/7/073033",
     "OpenAIMath2026": "manual:OpenAIMath2026",
     "Oppenheim2023Decoherence": "doi:10.1038/s41467-023-43348-2",
+    "OreshkovCostaBrukner2012": "doi:10.1038/ncomms2076",
     "OsterwalderSchrader1973": "doi:10.1007/bf01645738",
     "OsterwalderSchrader1975": "doi:10.1007/bf01608978",
     "OsterwalderSeiler1978": "doi:10.1016/0003-4916(78)90039-8",
@@ -368,6 +376,7 @@
     "Pazy1983": "doi:10.1007/978-1-4612-5561-1",
     "Penington2020Replica": "doi:10.1007/jhep09(2020)002",
     "Penrose1968": "manual:Penrose1968",
+    "Penrose1969GRG": "doi:10.1023/a:1016578408204",
     "PenroseOnsager1956": "doi:10.1103/physrev.104.576",
     "Petz1988": "doi:10.1093/qmath/39.1.97",
     "PhysLean2024": "doi:10.1016/j.cpc.2024.109457",
@@ -394,6 +403,7 @@
     "ReedSimon1980": "doi:10.1016/b978-0-12-585001-8.x5001-6",
     "ReehSchlieder1961": "doi:10.1007/bf02787889",
     "Regge1961": "doi:10.1007/bf02733251",
+    "Reissner1916": "doi:10.1002/andp.19163550905",
     "Ren2017": "doi:10.1038/nature23675",
     "Richard2013": "arxiv:1302.6346",
     "RideoutSorkin2000": "doi:10.1103/physrevd.61.024002",
@@ -430,11 +440,13 @@
     "Solomonoff1964": "doi:10.1016/s0019-9958(64)90223-2",
     "Solovej2016": "doi:10.1080/00268976.2015.1130273",
     "Somaschi2016": "doi:10.1038/nphoton.2016.23",
+    "Sorkin2007Nonlocality": "arxiv:gr-qc/0703099",
     "SotoFranco2026EllipticPDE": "arxiv:2609.32561",
     "StacksProject": "manual:StacksProject",
     "Stoneham1973": "doi:10.4064/aa-22-3-277-286",
     "Storz2023": "doi:10.1038/s41586-023-05885-0",
     "StreaterWightman1964": "doi:10.1515/9781400884230",
+    "SummersWerner1987II": "doi:10.1063/1.527734",
     "Surya2019": "doi:10.1007/s41114-019-0023-1",
     "Swingle2012": "doi:10.1103/physrevd.86.065007",
     "T2K2014": "doi:10.1103/physrevlett.112.061802",
@@ -3858,6 +3870,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:gr-qc/0703099": {
+      "canonical_key": "arxiv:gr-qc/0703099",
+      "kind": "arxiv",
+      "identifier": "gr-qc/0703099",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Sorkin2007Nonlocality"
+      ],
+      "files": [],
+      "source_sha256": "c69471cdf20b1b1a18f422db740eda21118f3a83eace9bed6c6a276194c96bba",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Does Locality Fail at Intermediate Length-Scales",
+        "authors": [
+          "Rafael D. Sorkin"
+        ],
+        "year": 2007,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:gr-qc/9504004": {
       "canonical_key": "arxiv:gr-qc/9504004",
       "kind": "arxiv",
@@ -4342,6 +4382,90 @@
         ],
         "year": 2005,
         "container": "Wiley"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1002/3527608958.ch7": {
+      "canonical_key": "doi:10.1002/3527608958.ch7",
+      "kind": "doi",
+      "identifier": "10.1002/3527608958.ch7",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Einstein1916GW"
+      ],
+      "files": [],
+      "source_sha256": "a8ad5535bfc6550cd1a9e102f3b50c6f104914996b7235543281b53088c460a4",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Näherungsweise Integration der Feldgleichungen der Gravitation",
+        "authors": [
+          "Einstein, A."
+        ],
+        "year": 2005,
+        "container": "Albert Einstein: Akademie‐Vorträge"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1002/andp.19163550905": {
+      "canonical_key": "doi:10.1002/andp.19163550905",
+      "kind": "doi",
+      "identifier": "10.1002/andp.19163550905",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Reissner1916"
+      ],
+      "files": [],
+      "source_sha256": "1bbf00b46de73b7a6846e48e6a142abb1b79186a37c1ac0df5d5496d69adeab5",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Über die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie",
+        "authors": [
+          "Reissner, H."
+        ],
+        "year": 1916,
+        "container": "Annalen der Physik"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1002/andp.19183611402": {
+      "canonical_key": "doi:10.1002/andp.19183611402",
+      "kind": "doi",
+      "identifier": "10.1002/andp.19183611402",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Kottler1918"
+      ],
+      "files": [],
+      "source_sha256": "182f1ee9ce8a33c675458b9ca1d4ed7fc8a4ed627d79a504b28fc6bb66141aac",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Über die physikalischen Grundlagen der Einsteinschen Gravitationstheorie",
+        "authors": [
+          "Kottler, Friedrich"
+        ],
+        "year": 1918,
+        "container": "Annalen der Physik"
       },
       "semantic_match": true,
       "notes": ""
@@ -5618,6 +5742,36 @@
         "authors": [
           "Osterwalder, Konrad",
           "Schrader, Robert"
+        ],
+        "year": 1973,
+        "container": "Communications in Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/bf01645742": {
+      "canonical_key": "doi:10.1007/bf01645742",
+      "kind": "doi",
+      "identifier": "10.1007/bf01645742",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BardeenCarterHawking1973"
+      ],
+      "files": [],
+      "source_sha256": "82ab2a5fcd495f5666a2f2ec3bdbd5a0ab2c10ac52063923d1407a57b5356849",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "The four laws of black hole mechanics",
+        "authors": [
+          "Bardeen, J. M.",
+          "Carter, B.",
+          "Hawking, S. W."
         ],
         "year": 1973,
         "container": "Communications in Mathematical Physics"
@@ -6923,6 +7077,34 @@
         ],
         "year": 2023,
         "container": "Foundations of Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/s10714-005-0168-y": {
+      "canonical_key": "doi:10.1007/s10714-005-0168-y",
+      "kind": "doi",
+      "identifier": "10.1007/s10714-005-0168-y",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Jebsen1921Birkhoff"
+      ],
+      "files": [],
+      "source_sha256": "6c5d3f9071bda87ebd919aac19d7ba579543d22b3566eb190d2221efb00e0be3",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "On the general spherically symmetric solutions of Einstein's gravitational equations in vacuo",
+        "authors": [
+          "Jebsen, J. T."
+        ],
+        "year": 2005,
+        "container": "General Relativity and Gravitation"
       },
       "semantic_match": true,
       "notes": ""
@@ -8372,11 +8554,40 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1023/a:1016578408204": {
+      "canonical_key": "doi:10.1023/a:1016578408204",
+      "kind": "doi",
+      "identifier": "10.1023/a:1016578408204",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Penrose1969GRG"
+      ],
+      "files": [],
+      "source_sha256": "ea6c13940c5c2dec1a74da34b511c24e1b70691361812b8eaefb1905a3b05b0b",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "“Golden Oldie”: Gravitational Collapse: The Role of General Relativity",
+        "authors": [
+          "Penrose, R."
+        ],
+        "year": 2002,
+        "container": "General Relativity and Gravitation"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1038/299802a0": {
       "canonical_key": "doi:10.1038/299802a0",
       "kind": "doi",
       "identifier": "10.1038/299802a0",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -8707,6 +8918,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1038/ncomms2076": {
+      "canonical_key": "doi:10.1038/ncomms2076",
+      "kind": "doi",
+      "identifier": "10.1038/ncomms2076",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "OreshkovCostaBrukner2012"
+      ],
+      "files": [],
+      "source_sha256": "217a7a07c4ca1ea69c46a3a3007a6926c1554bc83619cb8fa7ea037770f35a9f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Quantum correlations with no causal order",
+        "authors": [
+          "Oreshkov, Ognyan",
+          "Costa, Fabio",
+          "Brukner, Časlav"
+        ],
+        "year": 2012,
+        "container": "Nature Communications"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1038/ncomms4868": {
       "canonical_key": "doi:10.1038/ncomms4868",
       "kind": "doi",
@@ -8850,6 +9091,7 @@
       "kind": "doi",
       "identifier": "10.1038/nphys1202",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -9921,6 +10163,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1063/1.527734": {
+      "canonical_key": "doi:10.1063/1.527734",
+      "kind": "doi",
+      "identifier": "10.1063/1.527734",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "SummersWerner1987II"
+      ],
+      "files": [],
+      "source_sha256": "b3f46cffc4da4eea928ed676e9abd90ed0fed54b585cbc1a840e8302b3bb6b6c",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Bell’s inequalities and quantum field theory. II. Bell’s inequalities are maximally violated in the vacuum",
+        "authors": [
+          "Summers, Stephen J.",
+          "Werner, Reinhard"
+        ],
+        "year": 1987,
+        "container": "Journal of Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1063/1.532254": {
       "canonical_key": "doi:10.1063/1.532254",
       "kind": "doi",
@@ -10629,6 +10900,7 @@
       "kind": "doi",
       "identifier": "10.1088/0264-9381/25/20/205021",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -10793,6 +11065,41 @@
         ],
         "year": 1999,
         "container": "Journal of High Energy Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1088/1361-6382/aa7bd3": {
+      "canonical_key": "doi:10.1088/1361-6382/aa7bd3",
+      "kind": "doi",
+      "identifier": "10.1088/1361-6382/aa7bd3",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Chou2017Holometer"
+      ],
+      "files": [],
+      "source_sha256": "d89ead4d4f54495ee370f312e8482703c64ea6d96524d03a8b98b23dac1538b9",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Interferometric constraints on quantum geometrical shear noise correlations",
+        "authors": [
+          "Chou, Aaron",
+          "Glass, Henry",
+          "Richard Gustafson, H",
+          "Hogan, Craig J",
+          "Kamai, Brittany L",
+          "Kwon, Ohkyung",
+          "Lanza, Robert",
+          "McCuller, Lee"
+        ],
+        "year": 2017,
+        "container": "Classical and Quantum Gravity"
       },
       "semantic_match": true,
       "notes": ""
@@ -13177,6 +13484,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevd.4.3552": {
+      "canonical_key": "doi:10.1103/physrevd.4.3552",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.4.3552",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "ChristodoulouRuffini1971"
+      ],
+      "files": [],
+      "source_sha256": "d2f8092078e6ec2026c73d103a24e93722a8b59e50434f43400a22dadc11af2c",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Reversible Transformations of a Charged Black Hole",
+        "authors": [
+          "Christodoulou, Demetrios",
+          "Ruffini, Remo"
+        ],
+        "year": 1971,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevd.52.5743": {
       "canonical_key": "doi:10.1103/physrevd.52.5743",
       "kind": "doi",
@@ -13901,6 +14237,34 @@
           "Rudolph, Terry"
         ],
         "year": 2012,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevlett.11.237": {
+      "canonical_key": "doi:10.1103/physrevlett.11.237",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.11.237",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Kerr1963"
+      ],
+      "files": [],
+      "source_sha256": "2191e3e803def43d25012c40571f5553cc8b625a426dc85fd216f10faf171ef0",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-30T01:48:59Z",
+      "resolved": {
+        "title": "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics",
+        "authors": [
+          "Kerr, Roy P."
+        ],
+        "year": 1963,
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
@@ -16617,6 +16981,7 @@
       "kind": "doi",
       "identifier": "10.1103/r8ry-sp35",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -19661,6 +20026,7 @@
       "kind": "doi",
       "identifier": "10.4153/cjm-1967-102-6",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -21128,6 +21494,7 @@
       "kind": "manual",
       "identifier": "Meyer1988",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -21182,6 +21549,7 @@
       "kind": "manual",
       "identifier": "Myrheim1978",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [

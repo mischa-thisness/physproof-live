@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.131] - 2026-12-29
+### Added
+- **28 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules of `PP-0434` to `PP-0461`, each with what is assumed and what is not covered.
+- **Journal Entry (`chronicle/milestones.json`):** the 28 results along the road from information to gravity, and four mistakes found before landing.
+
+### Changed
+- **Map from Information to Gravity (`public/data/lab-chain.json`):** link `L08` is a special case now: relative entropy of coherent states on a wedge, for a free field with mass in flat 4D spacetime. Its text says that the infinite entropy of a region and finite differences of entropy are not proved. 20 other entries name the new theorems and their limits; no other status changed, and 5 of the 14 main links are proved in full, as before.
+
 ## [0.19.130] - 2026-12-29
 
 ### Added

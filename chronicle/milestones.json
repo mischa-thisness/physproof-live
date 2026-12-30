@@ -25,6 +25,177 @@
   },
   "milestones": [
     {
+      "id": "twenty-eight-steps-to-gravity",
+      "short_label": "28 steps to gravity",
+      "date_utc": "2026-12-30T03:51:52Z",
+      "title": "28 results along the road from information to gravity, and what each one leaves open",
+      "summary": "The map in the lab follows a road from information to gravity in 14 steps. This release adds 28 theorems along it. One step moves up: L08, about the entropy of a region of a quantum field, is now proved for a special case. The entropy of such a region is said to be infinite, so one compares two states instead. For one simple field, half of flat space and the gentlest excitations, the comparison is finite and equals an energy. That the entropy itself is infinite, and that differences of entropy are finite, is not proved here. Around black holes: outside a round mass there is locally only one possible form of empty space; light bending and turning orbits are computed from it; the formulas for spinning and for charged black holes solve Einstein’s equation; weak gravitational waves travel at the speed of light. About space made of points: the share of related pairs gives the dimension 4, and a wave equation works on a single random set of points in flat space with one dimension of space. About quantum theory: the rule for chances now covers infinitely many levels, if chances add up over infinitely many outcomes. The two halves of empty space are entangled as strongly as quantum theory allows. Several results rest on something that is put in by hand, and their pages say so: how an accelerated detector reacts, how two small masses are coupled, how noise changes in time. The count of steps proved in full stays at 5 of 14. The step that joins heat to gravity is still an assumption, and none of this shows that space is made of information.",
+      "commits": {
+        "physproof": "b1456d556c6f5e4f989ecea831dc76eea37fc208",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "c64ca67a995c403132a8acb984466a23eee630b7"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.131",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 83,431 declarations plus 71,422 generated ones. Gemini sessions wrote the 28 files. A Claude session that had not written them read the statements, built them, checked them again with a second pass of the kernel and compared every public sentence with its theorem. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The 28 headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2211,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 28,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.InformationThermodynamics.LandauerAssumptionRefutations",
+          "PhysProof.Foundations.ItFromBit.BlochBallQuantumEquiv",
+          "PhysProof.Foundations.ItFromBit.InfiniteBuschTheorem",
+          "PhysProof.Foundations.ItFromBit.LocalTomographyElimination",
+          "PhysProof.Foundations.ItFromBit.TensorNoCloning",
+          "PhysProof.Foundations.Pregeometry.AlexandrovZeeman",
+          "PhysProof.Foundations.Pregeometry.CurvedVolumeMetricRecovery",
+          "PhysProof.Foundations.Pregeometry.MyrheimMeyer4DSprinkling",
+          "PhysProof.Foundations.Pregeometry.QuantumCausalOrder",
+          "PhysProof.Foundations.Pregeometry.SmearedCausalSetDAlembertian",
+          "PhysProof.Foundations.Pregeometry.TwoLayerSuppression",
+          "PhysProof.Foundations.QuantumDarwinism.SpinEnvironmentDecoherence",
+          "PhysProof.Physics.Gravity.BirkhoffTheorem",
+          "PhysProof.Physics.Gravity.ChargedAndDeSitterBlackHoles",
+          "PhysProof.Physics.Gravity.CurvedFieldConservation",
+          "PhysProof.Physics.Gravity.CurvedNullToTensor",
+          "PhysProof.Physics.Gravity.GravitationalEntanglementLimits",
+          "PhysProof.Physics.Gravity.HolographicInterferometerNoise",
+          "PhysProof.Physics.Gravity.KerrGeodesics",
+          "PhysProof.Physics.Gravity.KerrNewmanMechanics",
+          "PhysProof.Physics.Gravity.KerrVacuum",
+          "PhysProof.Physics.Gravity.LinearizedGravitationalWaves",
+          "PhysProof.Physics.Gravity.RaychaudhuriFocusing",
+          "PhysProof.Physics.Gravity.SchwarzschildGeodesics",
+          "PhysProof.Physics.QFT.Axioms.ModularRelativeEntropy",
+          "PhysProof.Physics.QFT.Axioms.UnruhDeWittDetector",
+          "PhysProof.Physics.QFT.FreeField.VacuumBellViolation",
+          "PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0434",
+        "PP-0435",
+        "PP-0436",
+        "PP-0437",
+        "PP-0438",
+        "PP-0439",
+        "PP-0440",
+        "PP-0441",
+        "PP-0442",
+        "PP-0443",
+        "PP-0444",
+        "PP-0445",
+        "PP-0446",
+        "PP-0447",
+        "PP-0448",
+        "PP-0449",
+        "PP-0450",
+        "PP-0451",
+        "PP-0452",
+        "PP-0453",
+        "PP-0454",
+        "PP-0455",
+        "PP-0456",
+        "PP-0457",
+        "PP-0458",
+        "PP-0459",
+        "PP-0460",
+        "PP-0461"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "ROUND4-01",
+          "title": "A share that was wrong by a factor of 2",
+          "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyer4DSprinkling",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Writing that the share of related pairs in 4D tends to 1/20. That is the share of ordered pairs; of all pairs it is 1/10.",
+          "kernel_fix": "The theorem was right all along. ae_prefixFraction4_tendsto and ae_prefixDirectedFraction4_tendsto give the two numbers, and the ledger, the atlas and the page now name both."
+        },
+        {
+          "id": "ROUND4-02",
+          "title": "One component was described as the whole equation",
+          "module": "PhysProof.Physics.Gravity.LinearizedGravitationalWaves",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Saying that a wave solves the equation only at the speed of light, while the theorem tests one component, and only where the profile bends.",
+          "kernel_fix": "The text now says so. That all components vanish at the speed of light is a separate theorem, ttPlaneWave_linearized_vacuum_einstein."
+        },
+        {
+          "id": "ROUND4-03",
+          "title": "Two of our own results were credited to papers",
+          "module": "PhysProof.Foundations.Pregeometry.TwoLayerSuppression",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Naming only the paper that supplied the action, as if it contained the result about real weights.",
+          "kernel_fix": "The ledger now says \"own result\" here and \"own noise model\" for HolographicInterferometerNoise."
+        },
+        {
+          "id": "ROUND4-04",
+          "title": "Unused rules broke a limit",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Raising the limit on simplification rules from 6,014 to 6,028.",
+          "kernel_fix": "Nine new types no longer generate rules that nobody uses. The limit stays where it was."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "28 results along the road from information to gravity",
+        "text": "One more step holds in a special case: for a simple field on half of flat space, comparing two states gives a finite number, an energy. Also: spinning and charged black holes, bending light, weak waves. Fully proved: still 5 of 14."
+      }
+    },
+    {
       "id": "pictures-for-modules",
       "short_label": "Pictures for modules",
       "date_utc": "2026-12-29T23:21:01Z",
