@@ -83,3 +83,28 @@ test('telemetry in Chrome: two pages, and an address without one opens the machi
   await cdp.evalJs(`localStorage.setItem('ppl_tel_scope', 'compute')`);
   assert.deepEqual(await state('', `document.getElementById('agents-toggle').click(); await until(() => document.getElementById('ag-pop-open-tel')?.checkVisibility()); document.getElementById('ag-pop-open-tel').click();`), web, 'agents are visitors');
 });
+
+test('telemetry in Chrome: only the chosen page is visible, also before telemetry_viz.css has arrived', { timeout: 60_000 }, async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) return t.skip('No local Chromium/Chrome binary available');
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+    const href = Object.getOwnPropertyDescriptor(HTMLLinkElement.prototype, 'href');
+    Object.defineProperty(HTMLLinkElement.prototype, 'href', { get: href.get, set(v) { if (String(v).includes('telemetry_viz.css')) window.heldBack = true; else href.set.call(this, v); } });
+  })()` });
+  for (const [page, seen] of [['web', [false, true]], ['compute', [true, false]]]) {
+    await cdp.send('Page.navigate', { url: 'about:blank' });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#telemetry/${page}` });
+    assert.deepEqual(await cdp.evalJs(`(async () => {
+      const view = () => document.getElementById('telemetry-view');
+      for (let i = 0; i < 400 && !(window.heldBack && view()?.dataset.telScope === '${page}' && view().checkVisibility()); i++) await new Promise((r) => setTimeout(r, 25));
+      const shown = (sel) => [...view().querySelectorAll(sel)].some((n) => n.checkVisibility());
+      return [window.heldBack, shown('.tel-compute-block'), shown('.tel-web-block')];
+    })()`), [true, ...seen], page);
+  }
+});

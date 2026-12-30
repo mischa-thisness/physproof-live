@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Map from Information to Gravity (`public/data/lab-chain.json`):** link `L08` is a special case now: relative entropy of coherent states on a wedge, for a free field with mass in flat 4D spacetime. Its text says that the infinite entropy of a region and finite differences of entropy are not proved. 20 other entries name the new theorems and their limits; no other status changed, and 5 of the 14 main links are proved in full, as before.
 
+### Fixed
+- **Telemetry (`public/app.css`, `tests/side_panels.test.mjs`):** until its stylesheet had arrived, the view showed both pages, compute and web, below each other. The rule that hides the other page is in the main stylesheet now.
+
 ## [0.19.130] - 2026-12-29
 
 ### Added

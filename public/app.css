@@ -398,6 +398,9 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 .tel-ev-hdr>span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ev-count{flex:0 0 auto;white-space:nowrap}
 .tel-tbl-wrap{flex:0 0 auto;overflow-x:auto;max-height:40vh;overflow-y:auto;border-bottom:1px solid var(--rule)}
+/* here and not in telemetry_viz.css, which loads late: until it arrived, both pages were visible */
+.tel-view[data-tel-scope="compute"] .tel-web-block{display:none !important}
+.tel-view[data-tel-scope="web"] .tel-compute-block{display:none !important}
 #telemetry-view .tel-tbl-wrap:not(.build-mod-wrap){min-height:160px;contain:layout style}
 .tel-tbl{width:100%;border-collapse:collapse;font-size:var(--fs);white-space:nowrap}
 .tel-tbl th{position:sticky;top:0;background:#000;color:var(--ink-3);font-size:var(--fs-s);font-weight:600;letter-spacing:.07em;text-align:left;padding:5px 10px;border-bottom:1px solid var(--rule-hi)}

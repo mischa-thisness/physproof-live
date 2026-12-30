@@ -6,8 +6,6 @@
 .tel-scope-left,.tel-cohort-left,.tel-cohort-right{display:flex;align-items:center;gap:var(--gap);flex-wrap:wrap;min-width:0}
 .tel-cohort-lbl{color:var(--ink-2);letter-spacing:.04em}
 .tel-scope-group .fbtn{display:inline-flex;align-items:center;gap:5px}
-.tel-view[data-tel-scope="compute"] .tel-web-block{display:none !important}
-.tel-view[data-tel-scope="web"] .tel-compute-block{display:none !important}
 .tel-colab-hero{flex:0 0 auto;max-height:64vh;overflow-y:auto;border-bottom:1px solid var(--rule-hi)}
 .tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}
 .tel-view[data-tel-scope="compute"] .tel-colab-hero{min-height:0}
