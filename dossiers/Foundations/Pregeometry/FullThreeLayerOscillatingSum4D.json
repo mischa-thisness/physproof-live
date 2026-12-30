@@ -88,7 +88,7 @@
       "causal-set-pregeometry",
       "mathlib4"
     ],
-    "try_it": "Away from resonance the ratio falls at least as fast as (39/40)ⁿ once n is large enough. For 1,000 points this factor is about one part in a hundred billion. The coupling decides how large n must be."
+    "try_it": "Away from resonance the ratio falls at least as fast as (39/40)ⁿ once n is large enough. For 1,000 points this factor is about one part in a hundred billion. The coupling decides how many points it takes."
   },
   "counterfactuals": [
     {
