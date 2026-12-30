@@ -25,6 +25,102 @@
   },
   "milestones": [
     {
+      "id": "quantum-bits-in-a-row",
+      "short_label": "Bits in a row",
+      "date_utc": "2026-12-30T16:04:45Z",
+      "title": "Quantum bits in a row, two waves, slanted walls and a known black hole",
+      "summary": "How much does it take to get from information to gravity? Four new files make the road a little wider, and each names what it assumes. The first is about its start. Systems that each know one bit, with states that form a ball, obey quantum theory together. Until now the proof needed an interaction between every two of them. Now it is enough that the interactions link them all, as neighbours in a row. If the links leave a gap, a counterexample shows what goes wrong. The second compares two waves of a quantum field, seen from half of space. Only their difference counts, as was known. So if entropy and area balance, which is still assumed, the gravity that fits is that of the difference wave. It is not the gravity of one wave minus that of the other. The third is about entropy per area. Under stated rules all large boxes in flat space have the same one. Now this also holds for bodies made of boxes, and for slanted walls, if turning a body or adding a set of volume zero doesn’t change its entropy. Without the rule on turning, an example charges more for a slope. The size of the number stays open. The fourth looks at the special black hole in five dimensions from an earlier entry. With three equal charges, and with an electric field put in by hand, it solves Einstein’s equation outside its horizon. That was known; here a computer has checked it. It says nothing about why area is entropy. No step of the map changes its status: 5 of 14 are proved in full.",
+      "commits": {
+        "physproof": "6f00306fa1af7b009b6813caf4de1509b3288b81",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "b8cd95eddfe91a4ccc23ac743b2917c7d7f31c2c"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.138",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 88,111 declarations plus 75,936 generated ones. Gemini sessions wrote the 4 files. A Claude session that had not written them read every statement, recalculated the main numbers, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The four headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2274,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 4,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.ItFromBit.ManyQubitsConnectedGraph",
+          "PhysProof.Physics.QFT.FreeField.TwoCoherentWaveRelativeEntropy",
+          "PhysProof.Physics.Gravity.NonBoxSurfaceFactor",
+          "PhysProof.Physics.QuantumGravity.Extremal5DEinsteinMaxwell"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0502",
+        "PP-0503",
+        "PP-0504",
+        "PP-0505"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "ROUND5-08",
+          "title": "Slanted walls need two rules more",
+          "module": "PhysProof.Physics.Gravity.NonBoxSurfaceFactor",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft’s summary named the rule that turning a body keeps its entropy, but not the rule about sets of volume zero.",
+          "kernel_fix": "No Lean statement changed. Both rules were hypotheses of the theorem all along (RotationInvariant, NullInsensitive). The summary line now names them."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Quantum bits need only touch their neighbours. Under stated rules, slanted walls match straight ones.",
+        "text": "Four new files, each with stated assumptions: qubits in a row, two waves, slanted walls, a black hole in five dimensions. That entropy and area balance is still assumed. Fully proved steps on the map: still 5 of 14."
+      }
+    },
+    {
       "id": "pictures-for-the-road-to-gravity",
       "short_label": "62 pictures",
       "date_utc": "2026-12-30T15:04:30Z",

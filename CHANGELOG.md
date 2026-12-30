@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.138] - 2026-12-30
+### Added
+- **4 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0502` to `PP-0505`: qubits linked by interacting pairs, the electric field of a 5D black hole, two coherent waves, and slanted walls.
+- **Journal Entry (`chronicle/milestones.json`):** quantum bits in a row, two waves, slanted walls and a known black hole.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** more exact texts for `L01`, `L08`, `L10` and `J01`. The interacting pairs of `L01` only have to link all systems. No status changes: 5 of 14 steps are proved in full.
+- **Two Older Pages:** `ManyQubitsFromBalls` and `Extremal5DBlackHoleCounting` name the files that answer their open points.
+
 ## [0.19.137] - 2026-12-30
 ### Added
 - **62 Vector Pictures (`public/visuals/`):** one for each newer module with a numbered theorem, `PP-0434` to `PP-0488` and `PP-0495` to `PP-0501`. All 342 modules with a numbered theorem have one now.
