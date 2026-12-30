@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.139] - 2026-12-30
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** the map to gravity now names two assumptions instead of three.
+
+### Changed
+- **Map From Information to Gravity (`#lab/chain`):** conserved energy (`L19`) moves from assumed to special case: proved for classical matter whose action does not depend on coordinates (`PP-0471`), still an input for quantum fields on a curved spacetime. The upper road now has 5 proved steps, 6 special cases, 2 assumed and 1 missing.
+- **Entropy of Horizons on the Map (`L10`):** the number 1/4G is no longer listed as an assumption of its own; with the heat rule, conserved energy and dust as the only matter, weighing dust gives it (`PP-0500`). The step stays assumed.
+
 ## [0.19.138] - 2026-12-30
 ### Added
 - **4 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0502` to `PP-0505`: qubits linked by interacting pairs, the electric field of a 5D black hole, two coherent waves, and slanted walls.
