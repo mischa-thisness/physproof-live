@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.133] - 2026-12-30
+### Added
+- **3 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0480` to `PP-0482`: relative entropy of waves across the edge of a wedge, entropy and area in balance as an equivalent of Einstein’s linear equation, and the mean action of a curved 2D diamond.
+- **Journal Entry (`chronicle/milestones.json`):** entropy and area in balance, with the correction below.
+
+### Changed
+- **Map from Information to Gravity (`public/data/lab-chain.json`):** more exact texts for `L08`, `L10`, `L14` and `B9`, with the new theorems beside them. No status changes.
+
+### Fixed
+- **Page of `PP-0476` (`dossiers/Physics/QFT/FreeField/ClassicalWaveModularEnergy.json`, `plain/physics.json`):** the boost energy of a wave is summed over all of space, with the half behind the edge as negative, not over one half of space. The ledger and the atlas in PhysProof are corrected too.
+
 ## [0.19.132] - 2026-12-29
 ### Added
 - **38 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules of `PP-0462` to `PP-0479` (20 modules, two of them tools without a headline) and `PP-0495` to `PP-0497` (18 modules), each with what is assumed and what is not covered.
