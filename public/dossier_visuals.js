@@ -2780,6 +2780,38 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.Gravity.NonBoxSurfaceFactor"],
     relPaths: ["PhysProof/Physics/Gravity/NonBoxSurfaceFactor.lean"],
   },
+  {
+    id: "convergent-area-obstruction",
+    src: "/visuals/345_convergent_area_obstruction.svg",
+    title: "Choice of coordinates yields finite area, breaks harmonic gauge, and leaves area unbounded below",
+    caption: "Special case (E0, standard axioms): flat 4D weak gravity, 1/(4G) assumed; non-compact choice of coordinates gives finite area, breaks harmonic gauge & is unbounded below.",
+    modules: ["PhysProof.Physics.Gravity.ConvergentAreaObstruction"],
+    relPaths: ["PhysProof/Physics/Gravity/ConvergentAreaObstruction.lean"],
+  },
+  {
+    id: "round-body-surface-factor",
+    src: "/visuals/346_round_body_surface_factor.svg",
+    title: "Polytopes & prisms share σ with no new rules; cylinders & balls also assume convex monotonicity",
+    caption: "Clauses (E0, standard axioms): flat space; O(3) + null inv. cover polytopes/prisms; cylinders & balls add convex monotonicity (not from SSA); axis control fails; σ untouched.",
+    modules: ["PhysProof.Physics.Gravity.RoundBodySurfaceFactor"],
+    relPaths: ["PhysProof/Physics/Gravity/RoundBodySurfaceFactor.lean"],
+  },
+  {
+    id: "three-charge-5d-supergravity",
+    src: "/visuals/347_three_charge_5d_supergravity.svg",
+    title: "Unequal three-charge 5D extremal metric solves STU supergravity iff 2κqᵢ² = 1",
+    caption: "Special case (E0, standard axioms): 5D exterior chart r>0; hand-chosen 3 U(1) fields + 2 scalars solve STU iff 2κqᵢ²=1; pure radial Maxwell no-go; horizon & entropy excluded.",
+    modules: ["PhysProof.Physics.QuantumGravity.ThreeCharge5DSupergravity"],
+    relPaths: ["PhysProof/Physics/QuantumGravity/ThreeCharge5DSupergravity.lean"],
+  },
+  {
+    id: "poisson-sprinkling-geometry-recovery",
+    src: "/visuals/348_poisson_sprinkling_geometry_recovery.svg",
+    title: "Unlabelled Poisson sprinkling at fixed ρ > 0 derives equal volume and fixes 4D Ω·η",
+    caption: "Clauses (E0, standard axioms): fixed ρ>0 unlabelled Poisson law on finite-volume 4D Ω·η derives V₁=V₂ & metric isometry; law only (Hauptvermutung open); 1+1D & ρ=0 controls.",
+    modules: ["PhysProof.Foundations.Pregeometry.PoissonSprinklingGeometryRecovery"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/PoissonSprinklingGeometryRecovery.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
