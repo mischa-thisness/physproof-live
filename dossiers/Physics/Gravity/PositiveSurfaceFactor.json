@@ -1,0 +1,155 @@
+{
+  "module": "PhysProof.Physics.Gravity.PositiveSurfaceFactor",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Assume limited entropy in small cells for every observer, the quantum rules, alike places and directions, and sharing that fades. Then the entropy per wall area of large boxes is above zero exactly if some block has entropy above zero.",
+    "formal_envelope": "Flat 4D spacetime. A block is a body made of finitely many boxes along the axes. What two facing boxes share is at most η(gap) times their facing area, and η tends to zero at any rate.",
+    "proof_engine": "A box is repeated in a lattice inside three crossing families of plates. With factor zero, wide plates have almost no entropy per area, so the lattice has almost none per box. Far boxes hardly share, so one box has none."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. `factor_eq_zero_iff` and `box_le` need no cells and no equal directions, only the quantum rules, alike places, limited sharing and a factor that exists. The triangle rule isn't used in that step."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026",
+      "Casini2004",
+      "HollandsSanders2018",
+      "CasiniHuerta2009"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region's entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PositiveSurfaceFactor",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Casini2004",
+          "ref": "Geometric entropy, area and strong subadditivity (2004)",
+          "role": "Entropy rules on slices of flat spacetime"
+        },
+        {
+          "bib_key": "HollandsSanders2018",
+          "ref": "Entanglement Measures and Their Properties in Quantum Field Theory (2018)",
+          "role": "Links between regions of empty space, and many pairs of cubes along a wall"
+        },
+        {
+          "bib_key": "CasiniHuerta2009",
+          "ref": "Entanglement entropy in free quantum field theory (2009)",
+          "role": "How shared information of plates fades for free fields"
+        }
+      ]
+    },
+    "hypothesis_delta": "Hollands and Sanders (2018) prove for quantum fields that separate regions of empty space are linked, with area-type lower bounds. Here the general rules alone are assumed, with no field.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Boxes along the axes in flat spacetime.",
+      "where_idealization_breaks": [
+        "The size of the factor stays open: each positive value occurs in an example with a suitable limit per cell.",
+        "In a continuum field the entropy of a region is infinite, so a finite limit for a cell needs a smallest length."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Lay out copies of one box in a wide lattice. The lattice is what three families of wide plates have in common. If plates had no entropy per area, `box_eq_zero` says that each box would be empty of entropy too, because far copies know almost nothing about each other. So one box with some entropy is enough to give every wall a price.",
+    "paper_vs_kernel_trap": "`factor_positive_iff_some_entropy` does not say that empty space has entropy. It says what follows if any block has some. It gives no value for the factor, and says nothing about horizons or 1/4G.",
+    "key_equation_ascii": "s(box L) <= (sigma + |eta(g)|/2) * A(L + g) for sides and gap g >= eps",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ],
+    "try_it": "On a grid, the simplest quantum field has a factor of about 0.0243 nats per surface cell. With what plates share across gaps, a cube of 10 cells a side forces at least 63 % of it, one cell 5 %. That is a numerical check outside Lean, not a proof."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Shared information fades to zero",
+      "formal_binder": "(hη : Tendsto η atTop (𝓝 0))",
+      "what_breaks_if_dropped": "If all regions hold the same secret, each box has entropy 1 and the factor is zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.ZeroFactorExamples.one_secret_breaks_only_fading",
+      "witness_module": "PhysProof.Physics.Gravity.ZeroFactorExamples"
+    },
+    {
+      "hypothesis_label": "The same wherever a body stands",
+      "formal_binder": "(hquantum : IsBlockEntropy (atRest S))",
+      "what_breaks_if_dropped": "One particle at a fixed place gives each box around it entropy 1, and the factor is zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.ZeroFactorExamples.one_particle_breaks_only_sameness",
+      "witness_module": "PhysProof.Physics.Gravity.ZeroFactorExamples"
+    },
+    {
+      "hypothesis_label": "Some block has entropy",
+      "formal_binder": "0 < atRest S X",
+      "what_breaks_if_dropped": "Entropy zero for all regions meets every other assumption, with factor zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.ZeroFactorExamples.nothing_meets_all",
+      "witness_module": "PhysProof.Physics.Gravity.ZeroFactorExamples"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.PositiveSurfaceFactor.factor_positive_iff_some_entropy",
+    "informal_claim": "Under these assumptions there is a σ, at most 8 S₀/ε², that is the entropy per wall area of large boxes; it is above zero exactly if some block has entropy above zero, and it is the least k with s(box L) ≤ (k + |η(g)|/2)·A(L + g) for sides and gap at least ε.",
+    "key_tactic_idioms": [
+      "IsLeast",
+      "Filter.Tendsto",
+      "le_of_tendsto"
+    ],
+    "anti_goodhart_lesson": "Ask what a limit of zero would force on small things, not just on large ones.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find out what fixes the size of the factor."
+}

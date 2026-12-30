@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Gravity.BoxEntropyGrid",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If the quantum rules hold and places are alike, three families of plates that cross in a lattice of equal boxes, and a cap on what facing boxes share, bound the boxes' total entropy.",
+    "formal_envelope": "Bodies made of finitely many boxes at one moment. Two facing boxes share at most η(gap) times their facing area.",
+    "proof_engine": "Strong subadditivity, used twice, bounds the common part by the sum of the plates. The boxes are then parted one by one, and each step costs what faces share."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "It rests on standard axioms alone. No assumption about cells, moving observers or equal directions is used here."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2004",
+      "PhysProof2026",
+      "HollandsSanders2018"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2004",
+        "ref": "Geometric entropy, area and strong subadditivity (2004)",
+        "role": "Entropy rules on slices of flat spacetime"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BoxEntropyGrid",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "HollandsSanders2018",
+          "ref": "Entanglement Measures and Their Properties in Quantum Field Theory (2018)",
+          "role": "Links between regions of empty space, and many pairs of cubes along a wall"
+        }
+      ]
+    },
+    "hypothesis_delta": "Hollands and Sanders pack many cube pairs along a wall to bound entanglement from below. Here a lattice inside crossing plates bounds the entropy of a box from above.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Boxes and gaps with sides of at least ε in flat space.",
+      "where_idealization_breaks": [
+        "Below the length ε nothing is said about sharing.",
+        "Bodies that aren't made of boxes along the axes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "`lattice_le` is an inequality with many terms and no result about nature. Its use comes in the module PositiveSurfaceFactor, where the plates grow without limit.",
+    "key_equation_ascii": "s(A and B and C) <= s(A) + s(B) + s(C)",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Boxes far enough apart",
+      "formal_binder": "(hp : ε ≤ p)",
+      "what_breaks_if_dropped": "For gaps below ε nothing limits what neighbours share, so their entropies need not add up.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Sharing is limited across a gap",
+      "formal_binder": "(hf : ShareFadesAcross s ε η)",
+      "what_breaks_if_dropped": "If all regions hold the same secret, many boxes together have no more entropy than one.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.ZeroFactorExamples.one_secret_breaks_only_fading",
+      "witness_module": "PhysProof.Physics.Gravity.ZeroFactorExamples"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.BoxEntropyGrid.lattice_le",
+    "informal_claim": "For boxes with sides a, b, c and gaps p, q, r in a lattice, the entropy of all boxes, less what neighbours share, is at most the sum for the three crossing families of plates.",
+    "key_tactic_idioms": [
+      "Function.update",
+      "Finset.prod"
+    ],
+    "anti_goodhart_lesson": "An inequality used twice can turn wide thin bodies into a bound for small ones.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for lattices of bodies with other shapes."
+}

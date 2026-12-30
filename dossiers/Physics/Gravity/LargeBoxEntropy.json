@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "If cells hold limited entropy for all observers, the quantum rules hold, directions are alike and enlarged facing boxes share little, entropies of large boxes compare like their surfaces.",
+    "plain_thesis": "If cells hold limited entropy for all observers, the quantum rules hold, places and directions are alike and enlarged facing boxes share little, entropies of large boxes compare like their surfaces.",
     "formal_envelope": "Flat 4D spacetime, boxes along the axes, sides times t for large t. Little means: small compared with t².",
     "proof_engine": "Entropy divided by t² has a limit along each ultrafilter. The limit obeys the rules with nothing shared, which is the case solved in BoxEntropyNoEdges."
   },

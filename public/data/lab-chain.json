@@ -591,7 +591,7 @@
     "A temperature ħκ/2π for every tiny horizon of a curved spacetime; the theorem behind L09 covers flat spacetime only",
     "bekensteinHawkingEntropy and ryuTakayanagiEntropy are definitions: area divided by 4 (or 4G)"
    ],
-   "gap": "Still assumed, all three: that a horizon’s entropy is this entropy, that every tiny horizon has a temperature with heat = T dS, and the number 1/4G. No theorem derives area/4 from an entropy of states. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all directions are alike, and shared information fades with distance. The rate may be zero, and horizons are not covered.",
+   "gap": "Still assumed, all three: that a horizon’s entropy is this entropy, that every tiny horizon has a temperature with heat = T dS, and the number 1/4G. No theorem derives area/4 from an entropy of states. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all places and directions are alike, and shared information fades with distance. The rate is above zero exactly if some body made of boxes has entropy above zero. Its size stays open, and horizons are not covered. This is not S = A/4G.",
    "near": [
     {
      "name": "bekensteinHawkingEntropy",
@@ -614,8 +614,16 @@
      "file": "PhysProof/Physics/Gravity/OneSurfaceFactor.lean",
      "line": 316,
      "where": "main",
-     "says": "conditions under which the entropy of large boxes in flat space, divided by their surface, tends to one number; it may be 0",
+     "says": "conditions, among them that all places and directions are alike, under which the entropy of large boxes in flat space, divided by their surface, tends to one number",
      "mainLine": 316
+    },
+    {
+     "name": "factor_positive_iff_some_entropy",
+     "file": "PhysProof/Physics/Gravity/PositiveSurfaceFactor.lean",
+     "line": 303,
+     "where": "main",
+     "says": "under the same conditions that number is above zero exactly if some body made of boxes has entropy above zero; its size stays open",
+     "mainLine": 303
     },
     {
      "name": "same_factor_of_exchange",

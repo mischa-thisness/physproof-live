@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "If small cells hold limited entropy for every observer, the quantum rules hold, directions are alike and shared information fades with distance, the entropy of large boxes tends to one number per wall area, the same for each shape.",
+    "plain_thesis": "If small cells hold limited entropy for every observer, the quantum rules hold, places and directions are alike and shared information fades with distance, the entropy of large boxes tends to one number per wall area, the same for each shape.",
     "formal_envelope": "Flat 4D spacetime, boxes along the axes. What two facing boxes share is at most η(gap) times their facing area, and η tends to zero. The number lies between 0 and 8 S₀/ε².",
     "proof_engine": "A large flat box contains a layer of small flat tiles with gaps. Fading makes the tiles nearly independent, so their entropies nearly add up. The factor at small sizes then limits the factor at larger ones from below, and a drift is excluded."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "It rests on standard axioms alone. The factor can be zero. `factor_unique`: there is only one. How fast the limit is reached may depend on the shape."
+    "audit_notes": "It rests on standard axioms alone. The factor is zero only if no block has entropy (PositiveSurfaceFactor). `factor_unique`: there is only one. How fast the limit is reached may depend on the shape."
   },
   "literature": {
     "bib_keys": [
@@ -84,7 +84,7 @@
   },
   "pedagogy": {
     "physical_picture": "Stand two boxes face to face. They know something about each other, less the farther apart they are. If that fades, a layer of flat tiles holds almost the sum of what the tiles hold, and a flat tile is almost only surface. So small tiles and large plates need the same price per square, and that price then holds for all boxes.",
-    "paper_vs_kernel_trap": "This does not derive S = A/4G. `entropy_has_factor` gives a factor for boxes in flat space. It gives neither its value nor that it is above zero, and it says nothing about black holes.",
+    "paper_vs_kernel_trap": "This does not derive S = A/4G. `entropy_has_factor` gives a factor for boxes in flat space. It doesn't give its value, and it says nothing about black holes. When it is above zero is shown in the module PositiveSurfaceFactor.",
     "key_equation_ascii": "s(box tL) = sigma * A(tL) + o(t^2), 0 <= sigma <= 8 S0 / eps^2",
     "glossary_anchors": [
       "holographic-entropy"
@@ -139,5 +139,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Find a simple condition under which the factor is above zero."
+  "open_next_step": "Find out what fixes the size of the factor."
 }
