@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.141] - 2026-12-30
+### Added
+- **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for `PP-0509`: the chances of all causal sets from random sprinkling fix a factor times flat 4D spacetime, its size included.
+- **4 Pictures (`345`–`348`):** for `PP-0506` to `PP-0509`.
+- **Journal Entry (`chronicle/milestones.json`):** random points give not only the shape of spacetime, but its size.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** one theorem more beside `B5`, which stays a conjecture. No status changes.
+
 ## [0.19.140] - 2026-12-30
 ### Added
 - **3 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0506` to `PP-0508`: a choice of coordinates that makes wedge areas finite, one surface factor for cylinders and balls, and a 5D black hole with three unequal charges.
