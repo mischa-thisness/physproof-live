@@ -2597,6 +2597,8 @@ export function createTelemetryUi(ctx) {
       try { telHydrateAbort.abort(); } catch (_) {}
       telHydrateAbort = null;
     }
+    clearTimeout(telReconnectTimer);
+    telReconnectTimer = null;
     if (telWs) {
       telWs.close(1000, 'mode_switch');
       telWs = null;
