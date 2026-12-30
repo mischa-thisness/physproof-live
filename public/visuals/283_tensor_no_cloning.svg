@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">No Hilbert-space isometry clones two non-orthogonal, non-collinear pure states</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Inner-product fixed-point obstruction: |⟨ψ,φ⟩| = |⟨ψ,φ⟩|²</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">Isometry on H ⊗ H preserves inner products, forcing |⟨ψ,φ⟩| ∈ {0, 1}</text>
+<line x1="84.0" y1="316.0" x2="468.0" y2="316.0" stroke="#4B5870" stroke-width="1.00"/>
+<line x1="84.0" y1="124.0" x2="84.0" y2="316.0" stroke="#4B5870" stroke-width="1.00"/>
+<text x="76.0" y="319.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.00</text>
+<text x="84.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0.00</text>
+<line x1="84.0" y1="268.0" x2="468.0" y2="268.0" stroke="#131924" stroke-width="1.00"/>
+<line x1="180.0" y1="124.0" x2="180.0" y2="316.0" stroke="#131924" stroke-width="1.00"/>
+<text x="76.0" y="271.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.25</text>
+<text x="180.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0.25</text>
+<line x1="84.0" y1="220.0" x2="468.0" y2="220.0" stroke="#131924" stroke-width="1.00"/>
+<line x1="276.0" y1="124.0" x2="276.0" y2="316.0" stroke="#131924" stroke-width="1.00"/>
+<text x="76.0" y="223.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.50</text>
+<text x="276.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0.50</text>
+<line x1="84.0" y1="172.0" x2="468.0" y2="172.0" stroke="#131924" stroke-width="1.00"/>
+<line x1="372.0" y1="124.0" x2="372.0" y2="316.0" stroke="#131924" stroke-width="1.00"/>
+<text x="76.0" y="175.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.75</text>
+<text x="372.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0.75</text>
+<line x1="84.0" y1="124.0" x2="468.0" y2="124.0" stroke="#131924" stroke-width="1.00"/>
+<line x1="468.0" y1="124.0" x2="468.0" y2="316.0" stroke="#131924" stroke-width="1.00"/>
+<text x="76.0" y="127.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">1.00</text>
+<text x="468.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">1.00</text>
+<line x1="84.0" y1="124.0" x2="84.0" y2="316.0" stroke="#4B5870" stroke-width="1.10"/>
+<line x1="84.0" y1="316.0" x2="468.0" y2="316.0" stroke="#4B5870" stroke-width="1.10"/>
+<polygon points="84.0,316.0 90.5,312.7 97.0,309.5 103.5,306.2 110.0,303.0 116.5,299.7 123.1,296.5 129.6,293.2 136.1,290.0 142.6,286.7 149.1,283.5 155.6,280.2 162.1,276.9 168.6,273.7 175.1,270.4 181.6,267.2 188.1,263.9 194.6,260.7 201.2,257.4 207.7,254.2 214.2,250.9 220.7,247.7 227.2,244.4 233.7,241.2 240.2,237.9 246.7,234.6 253.2,231.4 259.7,228.1 266.2,224.9 272.7,221.6 279.3,218.4 285.8,215.1 292.3,211.9 298.8,208.6 305.3,205.4 311.8,202.1 318.3,198.8 324.8,195.6 331.3,192.3 337.8,189.1 344.3,185.8 350.8,182.6 357.4,179.3 363.9,176.1 370.4,172.8 376.9,169.6 383.4,166.3 389.9,163.1 396.4,159.8 402.9,156.5 409.4,153.3 415.9,150.0 422.4,146.8 428.9,143.5 435.5,140.3 442.0,137.0 448.5,133.8 455.0,130.5 461.5,127.3 468.0,124.0 468.0,124.0 461.5,130.5 455.0,136.8 448.5,143.0 442.0,149.2 435.5,155.2 428.9,161.1 422.4,166.9 415.9,172.5 409.4,178.1 402.9,183.6 396.4,188.9 389.9,194.2 383.4,199.3 376.9,204.3 370.4,209.2 363.9,214.0 357.4,218.7 350.8,223.3 344.3,227.7 337.8,232.1 331.3,236.4 324.8,240.5 318.3,244.5 311.8,248.4 305.3,252.2 298.8,255.9 292.3,259.5 285.8,263.0 279.3,266.4 272.7,269.6 266.2,272.8 259.7,275.8 253.2,278.7 246.7,281.5 240.2,284.2 233.7,286.8 227.2,289.3 220.7,291.7 214.2,293.9 207.7,296.1 201.2,298.1 194.6,300.1 188.1,301.9 181.6,303.6 175.1,305.2 168.6,306.7 162.1,308.1 155.6,309.3 149.1,310.5 142.6,311.5 136.1,312.5 129.6,313.3 123.1,314.0 116.5,314.6 110.0,315.1 103.5,315.5 97.0,315.8 90.5,315.9 84.0,316.0" fill="#F87171" fill-opacity="0.18"/>
+<line x1="84.0" y1="316.0" x2="468.0" y2="124.0" stroke="#38BDF8" stroke-width="2.00"/>
+<polyline points="84.0,316.0 90.5,315.9 97.0,315.8 103.5,315.5 110.0,315.1 116.5,314.6 123.1,314.0 129.6,313.3 136.1,312.5 142.6,311.5 149.1,310.5 155.6,309.3 162.1,308.1 168.6,306.7 175.1,305.2 181.6,303.6 188.1,301.9 194.6,300.1 201.2,298.1 207.7,296.1 214.2,293.9 220.7,291.7 227.2,289.3 233.7,286.8 240.2,284.2 246.7,281.5 253.2,278.7 259.7,275.8 266.2,272.8 272.7,269.6 279.3,266.4 285.8,263.0 292.3,259.5 298.8,255.9 305.3,252.2 311.8,248.4 318.3,244.5 324.8,240.5 331.3,236.4 337.8,232.1 344.3,227.7 350.8,223.3 357.4,218.7 363.9,214.0 370.4,209.2 376.9,204.3 383.4,199.3 389.9,194.2 396.4,188.9 402.9,183.6 409.4,178.1 415.9,172.5 422.4,166.9 428.9,161.1 435.5,155.2 442.0,149.2 448.5,143.0 455.0,136.8 461.5,130.5 468.0,124.0" fill="none" stroke="#A78BFA" stroke-width="2.20"/>
+<circle cx="84.0" cy="316.0" r="5.2" fill="#34D399" stroke="#000000" stroke-width="1.20"/>
+<circle cx="468.0" cy="124.0" r="5.2" fill="#FBBF24" stroke="#000000" stroke-width="1.20"/>
+<line x1="355.5" y1="180.2" x2="355.5" y2="220.0" stroke="#F87171" stroke-width="2.00" stroke-dasharray="3 2"/>
+<circle cx="355.5" cy="180.2" r="4.0" fill="#38BDF8"/>
+<circle cx="355.5" cy="220.0" r="4.0" fill="#A78BFA"/>
+<text x="347.5" y="198.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Gap: 1/√2 ≠ 1/2</text>
+<text x="256.8" y="170.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Before: |⟨ψ⊗0, φ⊗0⟩| = |⟨ψ,φ⟩|</text>
+<text x="322.1" y="273.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#A78BFA" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">After cloning: |⟨ψ⊗ψ, φ⊗φ⟩| = |⟨ψ,φ⟩|²</text>
+<text x="95.5" y="289.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">0: orthogonal</text>
+<text x="95.5" y="306.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="500" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(CNOT clones ✓)</text>
+<text x="452.6" y="139.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">1: same ray</text>
+<text x="276.0" y="346.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#C5CEDB" text-anchor="middle">Initial state overlap  |⟨ψ, φ⟩|</text>
+<line x1="36.0" y1="360.0" x2="478.0" y2="360.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.4" font-weight="600" fill="#EEF2F8">Exact CNOT contrast on Fin 2 ⊗ Fin 2 (kernel witnesses):</text>
+<rect x="36.0" y="396.0" width="442.0" height="78.0" fill="#0B101A" stroke="#34D399" stroke-width="1.00"/>
+<text x="48.0" y="414.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#34D399">Orthogonal basis (⟨0,1⟩ = 0) — CLONED by CNOT ✓</text>
+<line x1="146.0" y1="434.0" x2="306.0" y2="434.0" stroke="#C5CEDB" stroke-width="1.40"/>
+<line x1="146.0" y1="458.0" x2="306.0" y2="458.0" stroke="#C5CEDB" stroke-width="1.40"/>
+<text x="138.0" y="437.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#EEF2F8" text-anchor="end">|i⟩ ∈ {|0⟩,|1⟩}</text>
+<text x="138.0" y="461.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">|0⟩ (blank)</text>
+<circle cx="226.0" cy="434.0" r="4.2" fill="#34D399"/>
+<line x1="226.0" y1="434.0" x2="226.0" y2="466.0" stroke="#34D399" stroke-width="1.60"/>
+<circle cx="226.0" cy="458.0" r="8.0" fill="none" stroke="#34D399" stroke-width="1.60"/>
+<line x1="218.0" y1="458.0" x2="234.0" y2="458.0" stroke="#34D399" stroke-width="1.60"/>
+<text x="314.0" y="437.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#34D399">|i⟩</text>
+<text x="314.0" y="461.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#34D399">|i⟩  (exact copy!)</text>
+<rect x="36.0" y="486.0" width="442.0" height="86.0" fill="#0B101A" stroke="#F87171" stroke-width="1.00"/>
+<text x="48.0" y="504.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#F87171">Overlapping state |+⟩ (⟨0,+⟩ = 1/√2 ≠ 0) — FAILS ✗</text>
+<line x1="146.0" y1="526.0" x2="276.0" y2="526.0" stroke="#C5CEDB" stroke-width="1.40"/>
+<line x1="146.0" y1="550.0" x2="276.0" y2="550.0" stroke="#C5CEDB" stroke-width="1.40"/>
+<text x="138.0" y="529.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#38BDF8" text-anchor="end">|+⟩</text>
+<text x="138.0" y="553.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">|0⟩ (blank)</text>
+<circle cx="211.0" cy="526.0" r="4.2" fill="#F87171"/>
+<line x1="211.0" y1="526.0" x2="211.0" y2="558.0" stroke="#F87171" stroke-width="1.60"/>
+<circle cx="211.0" cy="550.0" r="8.0" fill="none" stroke="#F87171" stroke-width="1.60"/>
+<line x1="203.0" y1="550.0" x2="219.0" y2="550.0" stroke="#F87171" stroke-width="1.60"/>
+<text x="284.0" y="534.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#F87171">(|00⟩ + |11⟩)/√2  (Bell!)</text>
+<text x="284.0" y="552.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#FBBF24">≠  |+⟩ ⊗ |+⟩</text>
+<text x="48.0" y="566.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#8B97AC">cnotMatrix_does_not_clone_plus</text>
+<text x="36.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Special case · E0 · Standard axioms only · 0 sorry · PP-0438</text>
+<line x1="502.0" y1="74.0" x2="502.0" y2="608.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">General Hilbert-space no-cloning theorem</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">tensor_no_cloning_isometry (any complex Hilbert space H)</text>
+<rect x="522.0" y="114.0" width="402.0" height="134.0" fill="#111724" stroke="#38BDF8" stroke-width="1.40"/>
+<text x="534.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#38BDF8">Assumptions:</text>
+<text x="534.0" y="152.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#C5CEDB">• Linear isometry  U : (H ⊗[ℂ] H) →ₗᵢ[ℂ] (H ⊗[ℂ] H)</text>
+<text x="534.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Unit vectors blank, ψ, φ ∈ H; phases |c₁| = |c₂| = 1</text>
+<text x="534.0" y="184.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Non-orthogonal: ⟨ψ, φ⟩ ≠ 0; non-collinear: ∀ c, φ ≠ c•ψ</text>
+<line x1="534.0" y1="198.0" x2="912.0" y2="198.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="534.0" y="217.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="600" fill="#F87171">¬ ( U(ψ ⊗ blank) = c₁(ψ ⊗ ψ) ∧</text>
+<text x="534.0" y="235.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="600" fill="#F87171">    U(φ ⊗ blank) = c₂(φ ⊗ φ) )</text>
+<rect x="522.0" y="262.0" width="402.0" height="150.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.00"/>
+<text x="534.0" y="282.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#EEF2F8">Companion theorems in TensorNoCloning.lean:</text>
+<text x="534.0" y="302.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Ancilla-assisted cloning: machine register H_M also fails</text>
+<text x="534.0" y="319.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">  if final machine states are arbitrary unit vectors.</text>
+<text x="534.0" y="339.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Finite-dim MState &amp; Kronecker-product versions included.</text>
+<text x="534.0" y="359.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#34D399">• Qu-dit basis cloning (caddTensorIsometry d): modular</text>
+<text x="534.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  controlled-addition clones any orthogonal basis in Fin d.</text>
+<text x="534.0" y="396.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#38BDF8">Confirms non-orthogonality ⟨ψ,φ⟩ ≠ 0 is sharp.</text>
+<line x1="522.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified:</text>
+<text x="522.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Exact pure-state cloning by ONE fixed linear isometry only.</text>
+<text x="522.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Orthogonal (classical) basis states ARE clonable (CNOT/CADD).</text>
+<text x="522.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Approximate cloning fidelity bounds are NOT proved here.</text>
+<text x="522.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Probabilistic / heralded cloning schemes are NOT covered.</text>
+<text x="522.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Infinite-dimensional mixed-state no-broadcasting not verified.</text>
+<text x="522.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">TensorNoCloning.lean</text>
+</svg>

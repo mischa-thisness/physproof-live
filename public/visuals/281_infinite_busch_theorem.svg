@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">On separable Hilbert space, effect measures are tr(ρE) iff countably additive</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Normal trace-class state vs. singular ultrafilter escape to ∞</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">Rank-one basis weights μ(|eₙ⟩⟨eₙ|) on ℓ²(ℕ) · Σ μ(Pₙ) vs. μ(I) = 1</text>
+<text x="76.0" y="122.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#34D399">Normal trace-class witness:  λₙ = 1 / 2ⁿ⁺¹  (Σ λₙ = 1 = μ(I))</text>
+<line x1="76.0" y1="266.0" x2="476.0" y2="266.0" stroke="#4B5870" stroke-width="1.00"/>
+<text x="68.0" y="269.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.00</text>
+<line x1="76.0" y1="208.2" x2="476.0" y2="208.2" stroke="#131924" stroke-width="1.00"/>
+<text x="68.0" y="211.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.25</text>
+<line x1="76.0" y1="150.5" x2="476.0" y2="150.5" stroke="#131924" stroke-width="1.00"/>
+<text x="68.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.50</text>
+<line x1="76.0" y1="132.0" x2="76.0" y2="266.0" stroke="#4B5870" stroke-width="1.10"/>
+<rect x="90.0" y="150.5" width="26.0" height="115.5" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="103.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<text x="103.0" y="145.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#34D399" text-anchor="middle">1/2</text>
+<rect x="128.0" y="208.2" width="26.0" height="57.8" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="141.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<text x="141.0" y="203.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#34D399" text-anchor="middle">1/4</text>
+<rect x="166.0" y="237.1" width="26.0" height="28.9" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="179.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<text x="179.0" y="232.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#34D399" text-anchor="middle">1/8</text>
+<rect x="204.0" y="251.6" width="26.0" height="14.4" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="217.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<text x="217.0" y="246.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#34D399" text-anchor="middle">1/16</text>
+<rect x="242.0" y="258.8" width="26.0" height="7.2" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="255.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<rect x="280.0" y="262.4" width="26.0" height="3.6" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="293.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<rect x="318.0" y="264.2" width="26.0" height="1.8" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="331.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<rect x="356.0" y="265.1" width="26.0" height="1.5" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="369.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">7</text>
+<rect x="394.0" y="265.5" width="26.0" height="1.5" fill="#34D399" fill-opacity="0.78" stroke="#34D399" stroke-width="0.90"/>
+<text x="407.0" y="280.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<text x="444.0" y="254.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="400" fill="#34D399">⋯ → 0</text>
+<text x="472.0" y="148.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399" text-anchor="end">Countably additive ✓</text>
+<text x="472.0" y="163.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#C5CEDB" text-anchor="end">μ(E) = tr(ρ E)  (ρ ≥ 0, tr ρ = 1)</text>
+<text x="76.0" y="322.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#F87171">Singular finitely-additive witness (free ultrafilter 𝒰 ≤ atTop):</text>
+<line x1="76.0" y1="466.0" x2="476.0" y2="466.0" stroke="#4B5870" stroke-width="1.00"/>
+<text x="68.0" y="469.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="76.0" y1="406.2" x2="476.0" y2="406.2" stroke="#131924" stroke-width="1.00"/>
+<text x="68.0" y="409.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="76.0" y1="346.4" x2="476.0" y2="346.4" stroke="#131924" stroke-width="1.00"/>
+<text x="68.0" y="349.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">1.0</text>
+<line x1="76.0" y1="332.0" x2="76.0" y2="466.0" stroke="#4B5870" stroke-width="1.10"/>
+<rect x="90.0" y="463.0" width="26.0" height="3.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="103.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">0</text>
+<text x="103.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="128.0" y="463.0" width="26.0" height="3.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="141.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">0</text>
+<text x="141.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<rect x="166.0" y="463.0" width="26.0" height="3.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="179.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">0</text>
+<text x="179.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<rect x="204.0" y="463.0" width="26.0" height="3.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="217.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">0</text>
+<text x="217.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<rect x="242.0" y="463.0" width="26.0" height="3.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="255.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">0</text>
+<text x="255.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<rect x="280.0" y="463.0" width="26.0" height="3.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="293.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">0</text>
+<text x="293.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<rect x="318.0" y="463.0" width="26.0" height="3.0" fill="#F87171" fill-opacity="0.85"/>
+<text x="331.0" y="457.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">0</text>
+<text x="331.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<text x="360.0" y="452.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.0" font-weight="400" fill="#8B97AC">⋯</text>
+<rect x="408.0" y="346.4" width="46.0" height="119.6" fill="#F87171" fill-opacity="0.22" stroke="#F87171" stroke-width="1.60" stroke-dasharray="3 2"/>
+<text x="431.0" y="340.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#F87171" text-anchor="middle">μ(I) = 1</text>
+<text x="431.0" y="480.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">at ∞ (𝒰)</text>
+<text x="94.0" y="354.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="500" fill="#F87171">∀ k, μ(|eₖ⟩⟨eₖ|) = 0   but   μ(∑ |eₖ⟩⟨eₖ|) = 1</text>
+<text x="94.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">0 = Σ μ(Pₖ) ≠ μ(I) = 1  ⇒  NO density operator ρ!</text>
+<line x1="36.0" y1="504.0" x2="480.0" y2="504.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="524.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.4" font-weight="600" fill="#EEF2F8">Why finite additivity fails in infinite dimensions:</text>
+<text x="36.0" y="543.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">Finite additivity extends μ to a bounded linear state on B(H) (‖ω‖ = 1),</text>
+<text x="36.0" y="558.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">but B(H)* strictly contains trace-class operators via singular ultrafilter</text>
+<text x="36.0" y="573.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">states vanishing on all compact / rank-one projections.</text>
+<text x="36.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Special case · E0 · Standard axioms (uses Choice) · 0 sorry · PP-0436</text>
+<line x1="502.0" y1="74.0" x2="502.0" y2="608.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Infinite-dimensional Busch equivalence</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">busch_sigma_additive_iff_traceClass_density</text>
+<rect x="522.0" y="114.0" width="402.0" height="118.0" fill="#111724" stroke="#38BDF8" stroke-width="1.40"/>
+<text x="534.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#38BDF8">Assuming separable complex H₀ (HilbertBasis ℕ ℂ H₀)</text>
+<text x="534.0" y="150.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">and finitely-additive effect measure μ on 0 ≤ E ≤ I:</text>
+<text x="534.0" y="174.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.4" font-weight="600" fill="#34D399">IsCountablyAdditive μ</text>
+<text x="534.0" y="192.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#EEF2F8">  ↔  ∃ ρ : H₀ →L[ℂ] H₀,  0 ≤ ρ ∧ IsTraceClass ρ ∧</text>
+<text x="534.0" y="208.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#EEF2F8">       tr(ρ) = 1  ∧  ∀ E, μ(E) = tr(ρ ∘ E)</text>
+<rect x="522.0" y="248.0" width="402.0" height="166.0" fill="#0B101A" stroke="#F87171" stroke-width="1.20"/>
+<text x="534.0" y="268.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#F87171">Adversarial guard: singular_busch_counterexample</text>
+<text x="534.0" y="288.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#C5CEDB">• ∀ k : ℕ,  μ_sing(|eₖ⟩⟨eₖ|) = 0</text>
+<text x="534.0" y="306.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#C5CEDB">• μ_sing(I) = 1   and   ‖buschState μ_sing‖ = 1</text>
+<text x="534.0" y="324.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#F87171">• ¬ IsCountablyAdditive μ_sing</text>
+<text x="534.0" y="342.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#F87171">• ¬ ∃ ρ ≥ 0 representing μ_sing via trace sum</text>
+<text x="534.0" y="360.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#F87171">• ¬ ∃ spectral basis (u, λ) with Σ λₖ ⟨uₖ, E uₖ⟩ = μ_sing(E)</text>
+<text x="534.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">Shows countable additivity is an essential assumption,</text>
+<text x="534.0" y="397.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">not automatic from two-term additivity on effects.</text>
+<line x1="522.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified:</text>
+<text x="522.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Assumes separable complex Hilbert space (HilbertBasis ℕ).</text>
+<text x="522.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Assumes measure defined on all effects 0 ≤ E ≤ I (Busch).</text>
+<text x="522.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Projection-only measures (infinite-dim Gleason) NOT covered.</text>
+<text x="522.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Non-separable Hilbert spaces are NOT covered.</text>
+<text x="522.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Singular counterexample relies on Classical.choice (ultrafilter).</text>
+<text x="522.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">InfiniteBuschTheorem.lean</text>
+</svg>

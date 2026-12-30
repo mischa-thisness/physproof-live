@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Assuming composite size N_A·N_B, local tomography and L25 force K(N) = N²</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">State parameter count K(N) across division algebras &amp; classical bits</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">K_dyson(β, N) = N + β·N(N−1)/2  ·  local tomography requires K(N_A·N_B) = K(N_A)·K(N_B)</text>
+<line x1="80.0" y1="316.0" x2="476.0" y2="316.0" stroke="#4B5870" stroke-width="1.00"/>
+<text x="72.0" y="319.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="80.0" y1="275.6" x2="476.0" y2="275.6" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="279.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">10</text>
+<line x1="80.0" y1="235.2" x2="476.0" y2="235.2" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="238.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">20</text>
+<line x1="80.0" y1="194.8" x2="476.0" y2="194.8" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="198.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">30</text>
+<line x1="80.0" y1="154.3" x2="476.0" y2="154.3" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="157.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">40</text>
+<line x1="80.0" y1="122.0" x2="80.0" y2="316.0" stroke="#4B5870" stroke-width="1.00"/>
+<text x="80.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">N=1</text>
+<line x1="179.0" y1="122.0" x2="179.0" y2="316.0" stroke="#131924" stroke-width="1.00"/>
+<text x="179.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">N=2</text>
+<line x1="278.0" y1="122.0" x2="278.0" y2="316.0" stroke="#131924" stroke-width="1.00"/>
+<text x="278.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">N=3</text>
+<line x1="377.0" y1="122.0" x2="377.0" y2="316.0" stroke="#131924" stroke-width="1.00"/>
+<text x="377.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">N=4</text>
+<line x1="476.0" y1="122.0" x2="476.0" y2="316.0" stroke="#131924" stroke-width="1.00"/>
+<text x="476.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">N=5</text>
+<line x1="80.0" y1="122.0" x2="80.0" y2="316.0" stroke="#4B5870" stroke-width="1.10"/>
+<line x1="80.0" y1="316.0" x2="476.0" y2="316.0" stroke="#4B5870" stroke-width="1.10"/>
+<polyline points="80.0,312.0 88.1,310.9 96.2,309.8 104.2,308.5 112.3,307.1 120.4,305.7 128.5,304.1 136.6,302.4 144.7,300.6 152.7,298.7 160.8,296.7 168.9,294.6 177.0,292.3 185.1,290.0 193.1,287.5 201.2,285.0 209.3,282.3 217.4,279.6 225.5,276.7 233.6,273.7 241.6,270.6 249.7,267.4 257.8,264.1 265.9,260.7 274.0,257.2 282.0,253.5 290.1,249.8 298.2,246.0 306.3,242.0 314.4,238.0 322.4,233.8 330.5,229.5 338.6,225.1 346.7,220.6 354.8,216.0 362.9,211.3 370.9,206.5 379.0,201.6 387.1,196.6 395.2,191.4 403.3,186.2 411.3,180.8 419.4,175.4 427.5,169.8 435.6,164.1 443.7,158.3 451.8,152.4 459.8,146.4 467.9,140.3 476.0,134.1" fill="none" stroke="#FBBF24" stroke-width="2.00"/>
+<circle cx="80.0" cy="312.0" r="3.2" fill="#FBBF24"/>
+<circle cx="179.0" cy="291.8" r="3.2" fill="#FBBF24"/>
+<circle cx="278.0" cy="255.4" r="3.2" fill="#FBBF24"/>
+<circle cx="377.0" cy="202.8" r="3.2" fill="#FBBF24"/>
+<circle cx="476.0" cy="134.1" r="3.2" fill="#FBBF24"/>
+<polyline points="80.0,312.0 88.1,311.3 96.2,310.5 104.2,309.7 112.3,308.9 120.4,308.0 128.5,307.0 136.6,306.0 144.7,305.0 152.7,303.8 160.8,302.7 168.9,301.4 177.0,300.2 185.1,298.8 193.1,297.4 201.2,296.0 209.3,294.5 217.4,293.0 225.5,291.4 233.6,289.7 241.6,288.0 249.7,286.2 257.8,284.4 265.9,282.5 274.0,280.6 282.0,278.6 290.1,276.6 298.2,274.5 306.3,272.4 314.4,270.2 322.4,267.9 330.5,265.6 338.6,263.3 346.7,260.9 354.8,258.4 362.9,255.9 370.9,253.3 379.0,250.7 387.1,248.0 395.2,245.3 403.3,242.5 411.3,239.6 419.4,236.7 427.5,233.8 435.6,230.8 443.7,227.7 451.8,224.6 459.8,221.4 467.9,218.2 476.0,215.0" fill="none" stroke="#38BDF8" stroke-width="2.00"/>
+<circle cx="80.0" cy="312.0" r="3.2" fill="#38BDF8"/>
+<circle cx="179.0" cy="299.8" r="3.2" fill="#38BDF8"/>
+<circle cx="278.0" cy="279.6" r="3.2" fill="#38BDF8"/>
+<circle cx="377.0" cy="251.3" r="3.2" fill="#38BDF8"/>
+<circle cx="476.0" cy="215.0" r="3.2" fill="#38BDF8"/>
+<polyline points="80.0,312.0 88.1,311.4 96.2,310.9 104.2,310.4 112.3,309.8 120.4,309.1 128.5,308.5 136.6,307.8 144.7,307.1 152.7,306.4 160.8,305.7 168.9,304.9 177.0,304.1 185.1,303.2 193.1,302.4 201.2,301.5 209.3,300.6 217.4,299.7 225.5,298.7 233.6,297.7 241.6,296.7 249.7,295.6 257.8,294.6 265.9,293.5 274.0,292.3 282.0,291.2 290.1,290.0 298.2,288.8 306.3,287.5 314.4,286.3 322.4,285.0 330.5,283.7 338.6,282.3 346.7,281.0 354.8,279.6 362.9,278.1 370.9,276.7 379.0,275.2 387.1,273.7 395.2,272.2 403.3,270.6 411.3,269.0 419.4,267.4 427.5,265.8 435.6,264.1 443.7,262.4 451.8,260.7 459.8,259.0 467.9,257.2 476.0,255.4" fill="none" stroke="#F87171" stroke-width="2.00"/>
+<circle cx="80.0" cy="312.0" r="3.2" fill="#F87171"/>
+<circle cx="179.0" cy="303.9" r="3.2" fill="#F87171"/>
+<circle cx="278.0" cy="291.8" r="3.2" fill="#F87171"/>
+<circle cx="377.0" cy="275.6" r="3.2" fill="#F87171"/>
+<circle cx="476.0" cy="255.4" r="3.2" fill="#F87171"/>
+<polyline points="80.0,312.0 88.1,311.6 96.2,311.3 104.2,311.0 112.3,310.6 120.4,310.3 128.5,310.0 136.6,309.6 144.7,309.3 152.7,309.0 160.8,308.7 168.9,308.3 177.0,308.0 185.1,307.7 193.1,307.3 201.2,307.0 209.3,306.7 217.4,306.3 225.5,306.0 233.6,305.7 241.6,305.4 249.7,305.0 257.8,304.7 265.9,304.4 274.0,304.0 282.0,303.7 290.1,303.4 298.2,303.1 306.3,302.7 314.4,302.4 322.4,302.1 330.5,301.7 338.6,301.4 346.7,301.1 354.8,300.7 362.9,300.4 370.9,300.1 379.0,299.8 387.1,299.4 395.2,299.1 403.3,298.8 411.3,298.4 419.4,298.1 427.5,297.8 435.6,297.4 443.7,297.1 451.8,296.8 459.8,296.5 467.9,296.1 476.0,295.8" fill="none" stroke="#A78BFA" stroke-width="2.00" stroke-dasharray="4 3"/>
+<circle cx="80.0" cy="312.0" r="3.2" fill="#A78BFA"/>
+<circle cx="179.0" cy="307.9" r="3.2" fill="#A78BFA"/>
+<circle cx="278.0" cy="303.9" r="3.2" fill="#A78BFA"/>
+<circle cx="377.0" cy="299.8" r="3.2" fill="#A78BFA"/>
+<circle cx="476.0" cy="295.8" r="3.2" fill="#A78BFA"/>
+<text x="468.1" y="128.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Quat N(2N−1)</text>
+<text x="468.1" y="207.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Complex N²</text>
+<text x="468.1" y="249.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Real N(N+1)/2</text>
+<text x="468.1" y="289.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#A78BFA" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Classical N</text>
+<line x1="36.0" y1="344.0" x2="478.0" y2="344.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="366.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#EEF2F8">Bipartite local-tomography check at N_A = N_B = 2 (pair size 4):</text>
+<text x="36.0" y="382.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Comparing composite count K(4) [solid] vs. product K(2)·K(2) [outline]</text>
+<text x="124.0" y="417.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#A78BFA" text-anchor="end">Classical (β=0)</text>
+<rect x="134.0" y="404.0" width="16.9" height="11.0" fill="#A78BFA" fill-opacity="0.82"/>
+<text x="155.9" y="413.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#A78BFA">K(4)=4</text>
+<rect x="134.0" y="418.0" width="16.9" height="11.0" fill="#A78BFA" fill-opacity="0.14" stroke="#A78BFA" stroke-width="1.10" stroke-dasharray="3 2"/>
+<text x="155.9" y="427.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#C5CEDB">K(2)²=4</text>
+<text x="486.0" y="419.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="600" fill="#FBBF24" text-anchor="end">4=4, no smooth path ✗</text>
+<text x="124.0" y="461.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#F87171" text-anchor="end">Real (β=1)</text>
+<rect x="134.0" y="448.0" width="42.2" height="11.0" fill="#F87171" fill-opacity="0.82"/>
+<text x="181.2" y="457.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#F87171">K(4)=10</text>
+<rect x="134.0" y="462.0" width="38.0" height="11.0" fill="#F87171" fill-opacity="0.14" stroke="#F87171" stroke-width="1.10" stroke-dasharray="3 2"/>
+<text x="177.0" y="471.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#C5CEDB">K(2)²=9</text>
+<text x="486.0" y="463.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="600" fill="#F87171" text-anchor="end">10 &gt; 9 (hidden param ✗)</text>
+<text x="124.0" y="505.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="end">Complex (β=2)</text>
+<rect x="134.0" y="492.0" width="67.6" height="11.0" fill="#38BDF8" fill-opacity="0.82"/>
+<text x="206.6" y="501.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#38BDF8">K(4)=16</text>
+<rect x="134.0" y="506.0" width="67.6" height="11.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.10" stroke-dasharray="3 2"/>
+<text x="206.6" y="515.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#C5CEDB">K(2)²=16</text>
+<text x="486.0" y="507.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="600" fill="#38BDF8" text-anchor="end">16 = 16 (EXACT ✓)</text>
+<text x="124.0" y="549.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#FBBF24" text-anchor="end">Quat (β=4)</text>
+<rect x="134.0" y="536.0" width="118.2" height="11.0" fill="#FBBF24" fill-opacity="0.82"/>
+<text x="257.2" y="545.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#FBBF24">K(4)=28</text>
+<rect x="134.0" y="550.0" width="152.0" height="11.0" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" stroke-width="1.10" stroke-dasharray="3 2"/>
+<text x="291.0" y="559.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#C5CEDB">K(2)²=36</text>
+<text x="486.0" y="551.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="600" fill="#FBBF24" text-anchor="end">28 &lt; 36 (overdet. ✗)</text>
+<text x="36.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Clauses · E0 · Standard axioms only · 0 sorry · PP-0437</text>
+<line x1="502.0" y1="74.0" x2="502.0" y2="608.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Elimination chain &amp; Dyson uniqueness</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">hardy_l25_uniquely_forces_N_sq</text>
+<rect x="522.0" y="114.0" width="402.0" height="82.0" fill="#111724" stroke="#38BDF8" stroke-width="1.30"/>
+<text x="534.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#38BDF8">Headline theorem (under L25 pair axioms + 2-level ball):</text>
+<text x="534.0" y="154.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="600" fill="#EEF2F8">∀ N [NeZero N],  (Θ.system N).count = N²</text>
+<text x="534.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#34D399">Nonvacuity: quantumTheory.system N has count N².</text>
+<text x="534.0" y="188.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Also proved as real vector-space dims of matrix spaces.</text>
+<text x="522.0" y="218.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.2" font-weight="600" fill="#EEF2F8">How each rival is ruled out (kernel theorems):</text>
+<rect x="522.0" y="228.0" width="402.0" height="48.0" fill="#0B101A" stroke="#F87171" stroke-width="1.00"/>
+<text x="532.0" y="244.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#F87171">Real QM (β = 1)</text>
+<text x="914.0" y="244.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#8B97AC" text-anchor="end">real_fails_local_tomography</text>
+<text x="532.0" y="262.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#C5CEDB">∀ N_A, N_B ≥ 2:  K_real(N_A)·K_real(N_B) &lt; K_real(N_A·N_B)</text>
+<rect x="522.0" y="284.0" width="402.0" height="48.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.00"/>
+<text x="532.0" y="300.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#FBBF24">Quaternionic QM (β = 4)</text>
+<text x="914.0" y="300.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#8B97AC" text-anchor="end">quat_fails_local_tomography</text>
+<text x="532.0" y="318.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#C5CEDB">∀ N_A, N_B ≥ 2:  K_quat(N_A·N_B) &lt; K_quat(N_A)·K_quat(N_B)</text>
+<rect x="522.0" y="340.0" width="402.0" height="48.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.00"/>
+<text x="532.0" y="356.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#A78BFA">Classical bit (1D ball, β = 0)</text>
+<text x="914.0" y="356.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#8B97AC" text-anchor="end">ball_one_not_transitive_pure</text>
+<text x="532.0" y="374.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#C5CEDB">No continuous reversible motion maps pure 0 to pure 1</text>
+<text x="522.0" y="412.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#38BDF8">Dyson uniqueness: K_dyson β 4 = (K_dyson β 2)² ∧ β ≠ 0 ⇒ β = 2.</text>
+<line x1="522.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified:</text>
+<text x="522.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Assumes composite level count is N_A·N_B (part of LevelTheory).</text>
+<text x="522.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Assumes 2-level states form a ball &amp; L25 pair-motion axioms.</text>
+<text x="522.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Compares parameter dimensions ONLY — a count, not a matrix.</text>
+<text x="522.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Does NOT derive complex density matrices or full QM for N ≥ 3.</text>
+<text x="522.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• No empirical measurement (E0 algebraic/dimensional theorem).</text>
+<text x="522.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">LocalTomographyElimination.lean</text>
+</svg>

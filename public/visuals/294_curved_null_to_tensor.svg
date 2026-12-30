@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<defs><marker id="arr294" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Assuming Ric(k,k) = c T(k,k) on all null k and ∇·T = 0 yields G + Λg = cT on a patch</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Lorentzian null-cone rigidity vs. Euclidean failure</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">Takes null equation &amp; ∇·T = 0 as INPUTS; does NOT derive either from heat or QFT</text>
+<polygon points="152.0,214.0 74.0,148.0 230.0,148.0" fill="#38BDF8" fill-opacity="0.11"/>
+<polygon points="152.0,214.0 74.0,280.0 230.0,280.0" fill="#38BDF8" fill-opacity="0.06"/>
+<ellipse cx="152.0" cy="148.0" rx="78.0" ry="16.0" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.40"/>
+<ellipse cx="152.0" cy="280.0" rx="78.0" ry="16.0" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.10" stroke-dasharray="3 2"/>
+<line x1="74.0" y1="148.0" x2="230.0" y2="280.0" stroke="#38BDF8" stroke-width="1.60"/>
+<line x1="230.0" y1="148.0" x2="74.0" y2="280.0" stroke="#38BDF8" stroke-width="1.60"/>
+<line x1="152.0" y1="214.0" x2="204.0" y2="170.0" stroke="#34D399" stroke-width="2.20" marker-end="url(#arr294)"/>
+<circle cx="152.0" cy="214.0" r="4.0" fill="#EEF2F8"/>
+<text x="210.0" y="172.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">null k</text>
+<text x="152.0" y="126.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="middle">Lorentzian cone  g_x(k, k) = 0</text>
+<text x="256.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#FBBF24">1. Null proportionality (INPUT):</text>
+<text x="256.0" y="151.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#EEF2F8">∀ null k: (Ric − cT)(k,k) = 0</text>
+<text x="256.0" y="174.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8">2. Lorentzian algebra (hsig):</text>
+<text x="256.0" y="191.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#38BDF8">Ric − cT = f(x) · g(x)</text>
+<text x="256.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#34D399">3. Bianchi + ∇·T = 0 (INPUT):</text>
+<text x="256.0" y="231.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#34D399">∇(f − R/2) = 0 on connected U</text>
+<text x="256.0" y="250.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="600" fill="#34D399">⇒ ∃ const Λ: G + Λg = cT</text>
+<text x="256.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#FBBF24">(Value of Λ is NOT fixed!)</text>
+<line x1="36.0" y1="306.0" x2="480.0" y2="306.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#F87171">Adversarial guard: why Lorentzian signature is essential</text>
+<text x="36.0" y="344.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#8B97AC">euclidean_null_to_tensor_fails  (positive-definite metric on ℝ²)</text>
+<line x1="56.0" y1="464.0" x2="240.0" y2="464.0" stroke="#4B5870" stroke-width="1.00"/>
+<line x1="148.0" y1="378.0" x2="148.0" y2="550.0" stroke="#4B5870" stroke-width="1.00"/>
+<circle cx="148.0" cy="464.0" r="74.0" fill="#F87171" fill-opacity="0.07" stroke="#F87171" stroke-width="1.60" stroke-dasharray="4 2"/>
+<circle cx="148.0" cy="464.0" r="5.2" fill="#F87171" stroke="#EEF2F8" stroke-width="1.10"/>
+<text x="158.0" y="454.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">g(k,k) = 0 ⇔ k = 0</text>
+<text x="148.0" y="554.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB" text-anchor="middle">g = I₂: x² + y² = 1 (no real null rays!)</text>
+<rect x="256.0" y="386.0" width="222.0" height="158.0" fill="#0B101A" stroke="#F87171" stroke-width="1.10"/>
+<text x="268.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#F87171">Vacuous null hypothesis in ℝ²:</text>
+<text x="268.0" y="428.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#C5CEDB">g = diag(1, 1)   (Euclidean)</text>
+<text x="268.0" y="446.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#FBBF24">S = diag(1, 0)   (symmetric)</text>
+<text x="268.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• ∀ k with g(k,k) = 0: k = 0,</text>
+<text x="268.0" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">  so S(k,k) = 0 holds vacuously!</text>
+<text x="268.0" y="508.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="600" fill="#F87171">• Yet ¬ ∃ λ,  S = λ · g !</text>
+<text x="268.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proves hsig cannot be dropped.</text>
+<text x="36.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Clauses · E0 · Standard axioms only · 0 sorry · PP-0449</text>
+<line x1="502.0" y1="74.0" x2="502.0" y2="608.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Null-cone proportionality to tensor equation</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">curved_einstein_equation_of_null_and_conservation</text>
+<rect x="522.0" y="114.0" width="402.0" height="150.0" fill="#111724" stroke="#38BDF8" stroke-width="1.40"/>
+<text x="534.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8">Assumed inputs on connected open patch U ⊆ ℝᵈ:</text>
+<text x="534.0" y="152.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">• Smooth Lorentzian metric g on U (hsig : IsLorentzianMetricAt)</text>
+<text x="534.0" y="168.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#FBBF24">• Smooth symmetric tensor T with ∇ᵃ T_ae = 0  [ASSUMED]</text>
+<text x="534.0" y="184.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#FBBF24">• ∀ x ∈ U, ∀ null k: Ric(k,k) = c · T(k,k)    [ASSUMED]</text>
+<line x1="534.0" y1="198.0" x2="912.0" y2="198.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="534.0" y="220.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.6" font-weight="600" fill="#34D399">⇒  ∃ Λ : ℝ,  ∀ x ∈ U,</text>
+<text x="534.0" y="238.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="10.2" font-weight="600" fill="#34D399">     Ric − (R/2)·g + Λ·g = c · T</text>
+<text x="534.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Algebraic + Bianchi step of Jacobson (1995), isolated cleanly.</text>
+<rect x="522.0" y="278.0" width="402.0" height="134.0" fill="#0B101A" stroke="#34D399" stroke-width="1.10"/>
+<text x="534.0" y="298.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="600" fill="#34D399">Curved non-trivial witness: expFLRW_curved_null_to_tensor_witness</text>
+<text x="534.0" y="318.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">For d ≥ 3, α ≠ 0, c ≠ 0 with g = expFLRW α and coastingFluid:</text>
+<text x="534.0" y="336.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#38BDF8">• Metric varies with t; R(t) = (d−1)(d−2)α² e^(−2αt) ≠ 0</text>
+<text x="534.0" y="354.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• coastingFluid is covariantly conserved (∇·T = 0)</text>
+<text x="534.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Satisfies Ric(k,k) = c·T(k,k) on every null vector k</text>
+<text x="534.0" y="392.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#34D399">• Exact tensor Einstein equation holds with Λ = 0.</text>
+<line x1="522.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified:</text>
+<text x="522.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">• Both Ric(k,k) = c·T(k,k) AND ∇·T = 0 are ASSUMED INPUTS.</text>
+<text x="522.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">• Does NOT derive Einstein's equation from heat, entropy, or QFT.</text>
+<text x="522.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Single connected coordinate patch ONLY (not global manifolds).</text>
+<text x="522.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Integration constant Λ ∈ ℝ is NOT determined by the theorem.</text>
+<text x="522.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Fails without Lorentzian signature (proved on Euclidean ℝ²).</text>
+<text x="522.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">CurvedNullToTensor.lean</text>
+</svg>

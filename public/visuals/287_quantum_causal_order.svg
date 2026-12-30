@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<defs><marker id="arr287g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker><marker id="arr287v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#A78BFA"/></marker></defs>
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Two-qubit OCB process beats the 3/4 fixed-order ceiling at (1 + 1/√2)/2 ≈ 0.854</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Causally separable qubit orders vs. OCB process matrix W_OCB</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">Local labs: Fin 2 × Fin 2 (1 qubit in, 1 qubit out) · guess-your-neighbor's-input game</text>
+<rect x="36.0" y="114.0" width="444.0" height="108.0" fill="#0B101A" stroke="#34D399" stroke-width="1.10"/>
+<text x="48.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399">Causally separable:  W = q · W^(A≺B) + (1 − q) · W^(B≺A)</text>
+<rect x="56.0" y="152.0" width="54.0" height="34.0" fill="#111724" stroke="#38BDF8" stroke-width="1.10"/>
+<text x="83.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="middle">Lab A</text>
+<line x1="112.0" y1="169.0" x2="156.0" y2="169.0" stroke="#34D399" stroke-width="1.80" marker-end="url(#arr287g)"/>
+<rect x="164.0" y="152.0" width="54.0" height="34.0" fill="#111724" stroke="#38BDF8" stroke-width="1.10"/>
+<text x="191.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="middle">Lab B</text>
+<text x="137.0" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="middle">A signals B only (max 3/4)</text>
+<text x="244.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.0" font-weight="600" fill="#8B97AC" text-anchor="middle">+</text>
+<rect x="270.0" y="152.0" width="54.0" height="34.0" fill="#111724" stroke="#38BDF8" stroke-width="1.10"/>
+<text x="297.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="middle">Lab B</text>
+<line x1="326.0" y1="169.0" x2="370.0" y2="169.0" stroke="#34D399" stroke-width="1.80" marker-end="url(#arr287g)"/>
+<rect x="378.0" y="152.0" width="54.0" height="34.0" fill="#111724" stroke="#38BDF8" stroke-width="1.10"/>
+<text x="405.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8" text-anchor="middle">Lab A</text>
+<text x="351.0" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="middle">B signals A only (max 3/4)</text>
+<rect x="36.0" y="236.0" width="444.0" height="124.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.30"/>
+<text x="48.0" y="256.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#A78BFA">Indefinite OCB process matrix W_OCB (¬ CausallySeparable)</text>
+<rect x="134.0" y="270.0" width="248.0" height="76.0" fill="#A78BFA" fill-opacity="0.10" stroke="#A78BFA" stroke-width="1.20" stroke-dasharray="4 2"/>
+<text x="258.0" y="293.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="7.8" font-weight="400" fill="#A78BFA" text-anchor="middle">W_OCB = ¼(I + (1/√2)(I⊗Z⊗Z⊗I + Z⊗I⊗X⊗Z))</text>
+<text x="258.0" y="313.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB" text-anchor="middle">Valid process matrix on Fin 2 × Fin 2</text>
+<text x="258.0" y="331.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#FBBF24" text-anchor="middle">No definite order A≺B or B≺A</text>
+<rect x="46.0" y="282.0" width="64.0" height="52.0" fill="#111724" stroke="#38BDF8" stroke-width="1.20"/>
+<text x="78.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#38BDF8" text-anchor="middle">Lab A</text>
+<text x="78.0" y="321.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">A_I → A_O</text>
+<rect x="406.0" y="282.0" width="64.0" height="52.0" fill="#111724" stroke="#38BDF8" stroke-width="1.20"/>
+<text x="438.0" y="304.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#38BDF8" text-anchor="middle">Lab B</text>
+<text x="438.0" y="321.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.2" font-weight="400" fill="#8B97AC" text-anchor="middle">B_I → B_O</text>
+<line x1="112.0" y1="296.0" x2="132.0" y2="296.0" stroke="#A78BFA" stroke-width="1.60" marker-end="url(#arr287v)"/>
+<line x1="134.0" y1="322.0" x2="114.0" y2="322.0" stroke="#A78BFA" stroke-width="1.60" marker-end="url(#arr287v)"/>
+<line x1="384.0" y1="296.0" x2="404.0" y2="296.0" stroke="#A78BFA" stroke-width="1.60" marker-end="url(#arr287v)"/>
+<line x1="406.0" y1="322.0" x2="386.0" y2="322.0" stroke="#A78BFA" stroke-width="1.60" marker-end="url(#arr287v)"/>
+<line x1="36.0" y1="382.0" x2="480.0" y2="382.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="404.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#EEF2F8">Winning probability p_succ in the OCB two-party causal game</text>
+<text x="36.0" y="420.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Uniform axis 0.50 to 1.00 · separable ceiling 3/4 is sharp and exceeded by W_OCB</text>
+<line x1="68.0" y1="434.0" x2="68.0" y2="554.0" stroke="#131924" stroke-width="1.00"/>
+<text x="68.0" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0.50</text>
+<line x1="147.6" y1="434.0" x2="147.6" y2="554.0" stroke="#131924" stroke-width="1.00"/>
+<text x="147.6" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0.60</text>
+<line x1="227.2" y1="434.0" x2="227.2" y2="554.0" stroke="#131924" stroke-width="1.00"/>
+<text x="227.2" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0.70</text>
+<line x1="267.0" y1="434.0" x2="267.0" y2="554.0" stroke="#F87171" stroke-width="1.50" stroke-dasharray="4 3"/>
+<text x="267.0" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#F87171" text-anchor="middle">0.75</text>
+<line x1="306.8" y1="434.0" x2="306.8" y2="554.0" stroke="#131924" stroke-width="1.00"/>
+<text x="306.8" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0.80</text>
+<line x1="386.4" y1="434.0" x2="386.4" y2="554.0" stroke="#131924" stroke-width="1.00"/>
+<text x="386.4" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0.90</text>
+<line x1="466.0" y1="434.0" x2="466.0" y2="554.0" stroke="#131924" stroke-width="1.00"/>
+<text x="466.0" y="569.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">1.00</text>
+<line x1="68.0" y1="554.0" x2="466.0" y2="554.0" stroke="#4B5870" stroke-width="1.10"/>
+<rect x="68.0" y="434.0" width="199.0" height="120.0" fill="#34D399" fill-opacity="0.07"/>
+<rect x="68.0" y="456.0" width="199.0" height="22.0" fill="#34D399" fill-opacity="0.72"/>
+<circle cx="267.0" cy="467.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.10"/>
+<text x="76.0" y="451.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#34D399">Causally separable (classicChannelAB attains 3/4)</text>
+<text x="275.0" y="471.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">3/4 = 0.750 (exact bound)</text>
+<rect x="68.0" y="512.0" width="281.4" height="22.0" fill="#A78BFA" fill-opacity="0.80"/>
+<circle cx="349.4" cy="523.0" r="5.2" fill="#A78BFA" stroke="#000000" stroke-width="1.20"/>
+<text x="76.0" y="507.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#A78BFA">OCB quantum process (ocbProcess, ocbAlice, ocbBob)</text>
+<text x="357.4" y="527.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#A78BFA" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">(1+1/√2)/2 ≈ 0.854</text>
+<text x="267.0" y="586.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#FBBF24" text-anchor="middle">Gap: (√2 − 1)/4 ≈ +0.104 above every definite or mixed order</text>
+<text x="36.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Special case · E0 · Standard axioms only · 0 sorry · PP-0442</text>
+<line x1="502.0" y1="74.0" x2="502.0" y2="608.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Four-part separation theorem</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">quantum_vs_classical_two_party_causal_order</text>
+<rect x="522.0" y="116.0" width="402.0" height="64.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.10"/>
+<text x="534.0" y="136.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#38BDF8">1. Classical deterministic no-loop (AtMostOneOutcome)</text>
+<text x="534.0" y="160.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#EEF2F8">¬ (Influences ω 0 1 ∧ Influences ω 1 0)</text>
+<rect x="522.0" y="190.0" width="402.0" height="64.0" fill="#0B101A" stroke="#34D399" stroke-width="1.10"/>
+<text x="534.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399">2. Causally separable ceiling (qubit labs)</text>
+<text x="534.0" y="234.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#EEF2F8">∀ W A B, CausallySeparable W → ocbSuccProb W A B ≤ 3/4</text>
+<rect x="522.0" y="264.0" width="402.0" height="64.0" fill="#0B101A" stroke="#34D399" stroke-width="1.10"/>
+<text x="534.0" y="284.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399">3. Sharp attainability (fixed-order witness)</text>
+<text x="534.0" y="308.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#EEF2F8">∃ W, CausallySeparable W ∧ ocbSuccProb W ocbAlice ocbBob = 3/4</text>
+<rect x="522.0" y="338.0" width="402.0" height="64.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.10"/>
+<text x="534.0" y="358.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#A78BFA">4. OCB quantum violation (non-separable)</text>
+<text x="534.0" y="382.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#EEF2F8">IsProcessMatrix W_OCB ∧ ¬ CausallySeparable W_OCB ∧ p = (1+1/√2)/2 &gt; 3/4</text>
+<line x1="522.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified:</text>
+<text x="522.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">• Qubit laboratories ONLY (LocalSpace = Fin 2 × Fin 2) —</text>
+<text x="522.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">  NOT general finite-dimensional systems or N &gt; 2 parties.</text>
+<text x="522.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Proved inside the abstract process-matrix formalism only.</text>
+<text x="522.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• NO physical realization of W_OCB is known or claimed.</text>
+<text x="522.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Says NOTHING about gravity or indefinite causal order in nature.</text>
+<text x="522.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">QuantumCausalOrder.lean</text>
+</svg>

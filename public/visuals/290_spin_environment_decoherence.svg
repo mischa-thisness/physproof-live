@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Uniform spin-star dephasing builds an I(S:F) ≈ H(p) plateau with N/m disjoint records</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Exact mutual-information plateau I(S:F) vs. fragment fraction |F|/N</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">Computed from quantum_darwinism_mutual_info_exact (N = 20, p = 1/2, H(p) = ln 2)</text>
+<rect x="158.8" y="233.5" width="236.4" height="16.1" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="0.80" stroke-dasharray="3 2"/>
+<text x="245.5" y="215.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="600" fill="#34D399" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">Classical plateau  |I(S:F) − H(p)| ≤ δ   (m ≤ |F| ≤ N−m)</text>
+<line x1="80.0" y1="342.0" x2="474.0" y2="342.0" stroke="#4B5870" stroke-width="1.00"/>
+<text x="72.0" y="345.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="80.0" y1="291.8" x2="474.0" y2="291.8" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="295.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="end">½ H</text>
+<line x1="80.0" y1="241.5" x2="474.0" y2="241.5" stroke="#34D399" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="72.0" y="245.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#34D399" text-anchor="end">H(p)</text>
+<line x1="80.0" y1="191.3" x2="474.0" y2="191.3" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="194.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="end">³⁄₂ H</text>
+<line x1="80.0" y1="141.1" x2="474.0" y2="141.1" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="144.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="end">2 H(p)</text>
+<line x1="80.0" y1="126.0" x2="80.0" y2="342.0" stroke="#4B5870" stroke-width="1.00"/>
+<text x="80.0" y="356.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="158.8" y1="126.0" x2="158.8" y2="342.0" stroke="#131924" stroke-width="1.00"/>
+<text x="158.8" y="356.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">m/N</text>
+<line x1="277.0" y1="126.0" x2="277.0" y2="342.0" stroke="#131924" stroke-width="1.00"/>
+<text x="277.0" y="356.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="395.2" y1="126.0" x2="395.2" y2="342.0" stroke="#131924" stroke-width="1.00"/>
+<text x="395.2" y="356.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">1−m/N</text>
+<line x1="474.0" y1="126.0" x2="474.0" y2="342.0" stroke="#131924" stroke-width="1.00"/>
+<text x="474.0" y="356.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="80.0" y1="126.0" x2="80.0" y2="342.0" stroke="#4B5870" stroke-width="1.10"/>
+<line x1="80.0" y1="342.0" x2="474.0" y2="342.0" stroke="#4B5870" stroke-width="1.10"/>
+<polyline points="80.0,342.0 99.7,241.5 119.4,241.5 139.1,241.5 158.8,241.5 178.5,241.5 198.2,241.5 217.9,241.5 237.6,241.5 257.3,241.5 277.0,241.5 296.7,241.5 316.4,241.5 336.1,241.5 355.8,241.5 375.5,241.5 395.2,241.5 414.9,241.5 434.6,241.5 454.3,241.5 474.0,141.1" fill="none" stroke="#34D399" stroke-width="2.00"/>
+<polyline points="80.0,342.0 99.7,281.6 119.4,260.5 139.1,250.8 158.8,246.1 178.5,243.8 198.2,242.7 217.9,242.1 237.6,241.8 257.3,241.6 277.0,241.5 296.7,241.4 316.4,241.3 336.1,241.0 355.8,240.4 375.5,239.3 395.2,237.0 414.9,232.3 434.6,222.6 454.3,201.4 474.0,141.1" fill="none" stroke="#38BDF8" stroke-width="2.20"/>
+<circle cx="80.0" cy="342.0" r="3.2" fill="#38BDF8"/>
+<circle cx="119.4" cy="260.5" r="3.2" fill="#38BDF8"/>
+<circle cx="158.8" cy="246.1" r="3.2" fill="#38BDF8"/>
+<circle cx="277.0" cy="241.5" r="3.2" fill="#38BDF8"/>
+<circle cx="395.2" cy="237.0" r="3.2" fill="#38BDF8"/>
+<circle cx="434.6" cy="222.6" r="3.2" fill="#38BDF8"/>
+<circle cx="474.0" cy="141.1" r="3.2" fill="#38BDF8"/>
+<polyline points="80.0,342.0 99.7,318.0 119.4,302.9 139.1,291.2 158.8,281.7 178.5,273.7 198.2,266.8 217.9,260.6 237.6,255.0 257.3,249.7 277.0,244.6 296.7,239.5 316.4,234.2 336.1,228.6 355.8,222.5 375.5,215.5 395.2,207.5 414.9,198.0 434.6,186.3 454.3,171.2 474.0,147.2" fill="none" stroke="#A78BFA" stroke-width="1.50" stroke-dasharray="4 2"/>
+<line x1="80.0" y1="341.0" x2="474.0" y2="341.0" stroke="#F87171" stroke-width="1.80" stroke-dasharray="3 3"/>
+<text x="119.4" y="189.3" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">g₀t = π/2 (|cos|=0)</text>
+<text x="198.2" y="271.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">g₀t = π/4 (|cos|=1/√2)</text>
+<text x="206.1" y="299.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#A78BFA" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">g₀t = π/8 (slower)</text>
+<text x="277.0" y="328.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#F87171" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">|cos(g₀t)| = 1 (recurrence: NO record)</text>
+<text x="277.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB" text-anchor="middle">Environment fragment fraction  |F| / N</text>
+<line x1="36.0" y1="386.0" x2="480.0" y2="386.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="408.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.4" font-weight="600" fill="#EEF2F8">Uniform non-interacting spin-star topology (N/m disjoint records)</text>
+<polyline points="96.3,457.0 100.7,451.4 105.6,446.3 111.0,441.8 116.9,437.8 123.1,434.5 129.6,431.8 136.4,429.8 143.4,428.5 150.4,428.0 157.5,428.2 164.5,429.2 171.4,430.8 178.0,433.2 184.4,436.2 190.4,439.9" fill="none" stroke="#38BDF8" stroke-width="1.40" stroke-dasharray="3 2"/>
+<line x1="152.0" y1="496.0" x2="112.6" y2="456.2" stroke="#38BDF8" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="112.6" cy="456.2" r="4.2" fill="#38BDF8" stroke="#000000" stroke-width="0.90"/>
+<line x1="152.0" y1="496.0" x2="142.0" y2="440.9" stroke="#38BDF8" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="142.0" cy="440.9" r="4.2" fill="#38BDF8" stroke="#000000" stroke-width="0.90"/>
+<line x1="152.0" y1="496.0" x2="174.9" y2="444.9" stroke="#38BDF8" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="174.9" cy="444.9" r="4.2" fill="#38BDF8" stroke="#000000" stroke-width="0.90"/>
+<polyline points="213.8,467.7 216.4,474.2 218.3,481.0 219.5,488.0 220.0,495.0 219.7,502.1 218.7,509.1 217.0,516.0 214.6,522.6 211.5,529.0 207.7,535.0 203.4,540.5 198.5,545.6 193.1,550.2 187.2,554.2 181.0,557.5" fill="none" stroke="#34D399" stroke-width="1.40" stroke-dasharray="3 2"/>
+<line x1="152.0" y1="496.0" x2="206.3" y2="482.1" stroke="#34D399" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="206.3" cy="482.1" r="4.2" fill="#34D399" stroke="#000000" stroke-width="0.90"/>
+<line x1="152.0" y1="496.0" x2="204.6" y2="515.2" stroke="#34D399" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="204.6" cy="515.2" r="4.2" fill="#34D399" stroke="#000000" stroke-width="0.90"/>
+<line x1="152.0" y1="496.0" x2="184.6" y2="541.6" stroke="#34D399" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="184.6" cy="541.6" r="4.2" fill="#34D399" stroke="#000000" stroke-width="0.90"/>
+<polyline points="145.3,563.7 138.3,562.6 131.4,560.8 124.8,558.3 118.5,555.2 112.5,551.4 107.0,547.0 101.9,542.0 97.4,536.6 93.5,530.7 90.2,524.4 87.6,517.9 85.7,511.1 84.5,504.1 84.0,497.1 84.3,490.0" fill="none" stroke="#A78BFA" stroke-width="1.40" stroke-dasharray="3 2"/>
+<line x1="152.0" y1="496.0" x2="136.6" y2="549.8" stroke="#A78BFA" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="136.6" cy="549.8" r="4.2" fill="#A78BFA" stroke="#000000" stroke-width="0.90"/>
+<line x1="152.0" y1="496.0" x2="108.9" y2="531.7" stroke="#A78BFA" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="108.9" cy="531.7" r="4.2" fill="#A78BFA" stroke="#000000" stroke-width="0.90"/>
+<line x1="152.0" y1="496.0" x2="96.2" y2="501.1" stroke="#A78BFA" stroke-width="1.10" stroke-opacity="0.65"/>
+<circle cx="96.2" cy="501.1" r="4.2" fill="#A78BFA" stroke="#000000" stroke-width="0.90"/>
+<circle cx="152.0" cy="496.0" r="13.0" fill="#111724" stroke="#FBBF24" stroke-width="1.80"/>
+<text x="152.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.0" font-weight="700" fill="#FBBF24" text-anchor="middle">S</text>
+<text x="244.0" y="438.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#FBBF24">Pure-dephasing star coupling g₀:</text>
+<text x="244.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">• Central qubit S couples to N spins equally</text>
+<text x="244.0" y="472.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#F87171">• ZERO edges between bath spins (no mixing)</text>
+<text x="244.0" y="488.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#38BDF8">• Coherence decays: |ρ₀₁| ≤ ½ |cos(g₀t)|^N</text>
+<text x="244.0" y="506.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#34D399">• Partition into ⌊N/m⌋ disjoint fragments obsᵢ</text>
+<text x="244.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#34D399">  each of size m (independent of N!)</text>
+<text x="244.0" y="544.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Witness (N=4, t=π/2): every 1,2,3-spin fragment</text>
+<text x="244.0" y="559.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">has I(S:F) = ln 2; all 4 together have 2 ln 2.</text>
+<text x="36.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Special case · E0 · Standard axioms only · 0 sorry · PP-0445</text>
+<line x1="502.0" y1="74.0" x2="502.0" y2="608.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Asymptotic plateau &amp; linear redundancy</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">quantum_darwinism_asymptotic_plateau_and_redundancy</text>
+<rect x="522.0" y="114.0" width="402.0" height="144.0" fill="#111724" stroke="#38BDF8" stroke-width="1.40"/>
+<text x="534.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#38BDF8">Assuming p ∈ [0,1], |cos(g₀t)| &lt; 1, δ &gt; 0:</text>
+<text x="534.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#EEF2F8">∃ m ≥ 1 (independent of N) such that:</text>
+<text x="534.0" y="174.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#34D399">• ∀ N, ∀ F with m ≤ |F| ≤ N − m:</text>
+<text x="534.0" y="190.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.8" font-weight="600" fill="#34D399">    |I(S : F) − H(p)| ≤ δ</text>
+<text x="534.0" y="212.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#38BDF8">• ∀ N ≥ 2m, ∃ disjoint obs : Fin(N/m) → Finset(Fin N):</text>
+<text x="534.0" y="228.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">    |obs i| = m  ∧  |I(S : obs i) − H(p)| ≤ δ</text>
+<text x="534.0" y="248.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#8B97AC">Exact formula: I(S:F) = S_dep(γ_N) + S_dep(γ_F) − S_dep(γ_{Fᶜ})</text>
+<rect x="522.0" y="272.0" width="402.0" height="140.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.10"/>
+<text x="534.0" y="292.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#A78BFA">Concrete witnesses &amp; recurrence boundary:</text>
+<text x="534.0" y="312.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#34D399">spinStar_darwinism_concrete_witness  (N=4, g₀=1, t=π/2):</text>
+<text x="534.0" y="328.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">  Helstrom error = 0, |ρ₀₁| = 0, exact plateau at ln 2.</text>
+<text x="534.0" y="348.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#38BDF8">spinStar_partial_record_witness  (g₀=1, t=π/4):</text>
+<text x="534.0" y="364.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">  0 &lt; Helstrom err &lt; ½; |ρ₀₁| ≤ ½ exp(−N π²/32); N/m records.</text>
+<text x="534.0" y="386.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#F87171">Boundary: if |cos(g₀t)| = 1, spins hold ZERO record!</text>
+<text x="534.0" y="401.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">(Exact unitary recurrence; requires |cos(g₀t)| &lt; 1.)</text>
+<line x1="522.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified:</text>
+<text x="522.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">• Pure-dephasing central qubit with uniform g₀ spin star ONLY.</text>
+<text x="522.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Requires |cos(g₀t)| &lt; 1 (excludes unitary recurrence times).</text>
+<text x="522.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Intra-bath spin-spin interactions are NOT included.</text>
+<text x="522.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Thermal (mixed) environments &amp; non-commuting H are excluded.</text>
+<text x="522.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Does NOT explain single-outcome collapse or general decoherence.</text>
+<text x="522.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">SpinEnvironmentDecoherence.lean</text>
+</svg>

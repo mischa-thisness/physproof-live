@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<defs><marker id="arr291" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17.0" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Local vacuum spherical symmetry in areal-radius box reduces to static Schwarzschild</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Time-dependent gauge box → static Schwarzschild clock T(t)</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">G_μν = 0 on sphericalBox I_t × I_r × I_θ (r &gt; 2M) eliminates time dependence</text>
+<rect x="76.0" y="126.0" width="76.0" height="168.0" fill="#F87171" fill-opacity="0.10" stroke="#F87171" stroke-width="1.00" stroke-dasharray="3 2"/>
+<text x="114.0" y="188.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="700" fill="#F87171" text-anchor="middle">EXCLUDED</text>
+<text x="114.0" y="204.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="400" fill="#F87171" text-anchor="middle">r ≤ 2M</text>
+<text x="114.0" y="222.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="middle">(horizon &amp;</text>
+<text x="114.0" y="235.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="middle">interior)</text>
+<line x1="152.0" y1="120.0" x2="152.0" y2="300.0" stroke="#F87171" stroke-width="2.00" stroke-dasharray="4 3"/>
+<text x="152.0" y="312.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" text-anchor="middle">r = 2M</text>
+<rect x="174.0" y="144.0" width="282.0" height="132.0" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-width="1.40"/>
+<text x="186.0" y="162.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#38BDF8">Exterior box  I_t × I_r × I_θ  (1 − 2M/r &gt; 0)</text>
+<polyline points="184.0,208.5 193.0,209.3 202.1,210.1 211.1,210.6 220.1,211.0 229.2,211.2 238.2,211.2 247.2,211.0 256.3,210.6 265.3,210.1 274.3,209.3 283.4,208.5 292.4,207.5 301.4,206.4 310.5,205.3 319.5,204.2 328.6,203.1 337.6,202.0 346.6,201.0 355.7,200.2 364.7,199.4 373.7,198.9 382.8,198.5 391.8,198.3 400.8,198.2 409.9,198.4 418.9,198.8 427.9,199.3 437.0,200.0 446.0,200.9" fill="none" stroke="#FBBF24" stroke-width="1.20" stroke-dasharray="3 2" stroke-opacity="0.75"/>
+<line x1="184.0" y1="204.7" x2="446.0" y2="204.7" stroke="#34D399" stroke-width="1.50"/>
+<polyline points="184.0,235.0 193.0,234.8 202.1,234.5 211.1,234.0 220.1,233.3 229.2,232.5 238.2,231.5 247.2,230.5 256.3,229.4 265.3,228.2 274.3,227.1 283.4,226.0 292.4,225.0 301.4,224.1 310.5,223.4 319.5,222.7 328.6,222.3 337.6,222.0 346.6,222.0 355.7,222.1 364.7,222.4 373.7,222.9 382.8,223.6 391.8,224.4 400.8,225.4 409.9,226.4 418.9,227.5 427.9,228.6 437.0,229.8 446.0,230.8" fill="none" stroke="#FBBF24" stroke-width="1.20" stroke-dasharray="3 2" stroke-opacity="0.75"/>
+<line x1="184.0" y1="228.5" x2="446.0" y2="228.5" stroke="#34D399" stroke-width="1.50"/>
+<polyline points="184.0,252.9 193.0,251.8 202.1,250.8 211.1,249.6 220.1,248.5 229.2,247.4 238.2,246.4 247.2,245.5 256.3,244.7 265.3,244.0 274.3,243.5 283.4,243.2 292.4,243.1 301.4,243.2 310.5,243.5 319.5,243.9 328.6,244.6 337.6,245.3 346.6,246.3 355.7,247.3 364.7,248.4 373.7,249.5 382.8,250.6 391.8,251.7 400.8,252.7 409.9,253.7 418.9,254.5 427.9,255.1 437.0,255.7 446.0,256.0" fill="none" stroke="#FBBF24" stroke-width="1.20" stroke-dasharray="3 2" stroke-opacity="0.75"/>
+<line x1="184.0" y1="249.6" x2="446.0" y2="249.6" stroke="#34D399" stroke-width="1.50"/>
+<text x="444.0" y="180.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#FBBF24" text-anchor="end">Uneven clock t (∂_t g_tt ≠ 0)</text>
+<text x="444.0" y="270.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399" text-anchor="end">Static clock T: dT/dt = e^(c(t)) &gt; 0</text>
+<line x1="76.0" y1="294.0" x2="474.0" y2="294.0" stroke="#4B5870" stroke-width="1.10"/>
+<line x1="76.0" y1="126.0" x2="76.0" y2="294.0" stroke="#4B5870" stroke-width="1.10"/>
+<text x="470.0" y="312.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB" text-anchor="end">Areal radius r →</text>
+<text x="46.0" y="210.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB" text-anchor="middle" transform="rotate(-90 46 210.0)">Time t</text>
+<line x1="36.0" y1="330.0" x2="480.0" y2="330.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="36.0" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#EEF2F8">Radial metric function e^(−2β(r)) = 1 − 2M/r  (M = 1, r &gt; 2)</text>
+<text x="36.0" y="368.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Vacuum forces ∂_t β = 0 and fixes β(r); non-vacuum guards fail Ric = 0</text>
+<line x1="80.0" y1="546.0" x2="474.0" y2="546.0" stroke="#4B5870" stroke-width="1.00"/>
+<text x="72.0" y="549.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="end">0.0</text>
+<line x1="80.0" y1="474.6" x2="474.0" y2="474.6" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="478.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="end">0.5</text>
+<line x1="80.0" y1="403.1" x2="474.0" y2="403.1" stroke="#131924" stroke-width="1.00"/>
+<text x="72.0" y="406.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="end">1.0</text>
+<line x1="98.8" y1="386.0" x2="98.8" y2="546.0" stroke="#F87171" stroke-width="1.20" stroke-dasharray="3 2"/>
+<text x="98.8" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#F87171" text-anchor="middle">2M</text>
+<line x1="173.8" y1="386.0" x2="173.8" y2="546.0" stroke="#131924" stroke-width="1.00"/>
+<text x="173.8" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="248.9" y1="386.0" x2="248.9" y2="546.0" stroke="#131924" stroke-width="1.00"/>
+<text x="248.9" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="323.9" y1="386.0" x2="323.9" y2="546.0" stroke="#131924" stroke-width="1.00"/>
+<text x="323.9" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="399.0" y1="386.0" x2="399.0" y2="546.0" stroke="#131924" stroke-width="1.00"/>
+<text x="399.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="474.0" y1="386.0" x2="474.0" y2="546.0" stroke="#131924" stroke-width="1.00"/>
+<text x="474.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">12</text>
+<line x1="80.0" y1="386.0" x2="80.0" y2="546.0" stroke="#4B5870" stroke-width="1.10"/>
+<line x1="80.0" y1="546.0" x2="474.0" y2="546.0" stroke="#4B5870" stroke-width="1.10"/>
+<polyline points="99.1,545.3 103.9,536.9 108.6,529.4 113.4,522.7 118.1,516.7 122.9,511.3 127.6,506.3 132.4,501.8 137.1,497.7 141.8,493.9 146.6,490.4 151.3,487.2 156.1,484.1 160.8,481.3 165.6,478.7 170.3,476.3 175.1,474.0 179.8,471.8 184.5,469.8 189.3,467.9 194.0,466.1 198.8,464.4 203.5,462.8 208.3,461.2 213.0,459.8 217.8,458.4 222.5,457.1 227.3,455.8 232.0,454.6 236.7,453.5 241.5,452.4 246.2,451.3 251.0,450.3 255.7,449.4 260.5,448.4 265.2,447.5 270.0,446.7 274.7,445.9 279.5,445.1 284.2,444.3 288.9,443.6 293.7,442.9 298.4,442.2 303.2,441.5 307.9,440.9 312.7,440.2 317.4,439.6 322.2,439.1 326.9,438.5 331.6,438.0 336.4,437.4 341.1,436.9 345.9,436.4 350.6,435.9 355.4,435.5 360.1,435.0 364.9,434.6 369.6,434.1 374.4,433.7 379.1,433.3 383.8,432.9 388.6,432.5 393.3,432.1 398.1,431.8 402.8,431.4 407.6,431.1 412.3,430.7 417.1,430.4 421.8,430.1 426.5,429.8 431.3,429.4 436.0,429.1 440.8,428.8 445.5,428.6 450.3,428.3 455.0,428.0 459.8,427.7 464.5,427.5 469.3,427.2 474.0,427.0" fill="none" stroke="#38BDF8" stroke-width="2.20"/>
+<text x="316.4" y="429.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#38BDF8" text-anchor="middle" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">e^(−2β) = 1 − 2M/r  (G = 0)</text>
+<line x1="98.8" y1="526.7" x2="474.0" y2="526.7" stroke="#F87171" stroke-width="1.60" stroke-dasharray="4 3"/>
+<text x="466.5" y="520.7" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#F87171" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">β ≡ 1 ⇒ R₂₂ = 1 − e⁻² ≠ 0</text>
+<text x="466.5" y="486.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#FBBF24" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="5" stroke-linejoin="round">β = t ⇒ R₀₁ = 1/2 ≠ 0 (nonstatic_beta_not_ricci_flat)</text>
+<text x="277.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB" text-anchor="middle">Areal radius r / M  (domain strictly r &gt; 2M)</text>
+<text x="36.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Special case · E0 · Standard axioms only · 0 sorry · PP-0446</text>
+<line x1="502.0" y1="74.0" x2="502.0" y2="608.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Local Birkhoff vacuum reduction</text>
+<text x="522.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="400" fill="#8B97AC">birkhoff_theorem_of_einstein_vacuum</text>
+<rect x="522.0" y="114.0" width="402.0" height="68.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.10"/>
+<text x="534.0" y="134.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#FBBF24">Assumed ansatz on convex open box I_t × I_r × I_θ:</text>
+<text x="534.0" y="152.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="400" fill="#EEF2F8">ds² = −e^(2α(t,r)) dt² + e^(2β(t,r)) dr² + r² dΩ²</text>
+<text x="534.0" y="170.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">with smooth α, β and Einstein tensor G_μν = 0 (Λ = 0).</text>
+<rect x="522.0" y="194.0" width="402.0" height="36.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.00"/>
+<text x="532.0" y="208.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#38BDF8">1. R₀₁ = 0</text>
+<text x="532.0" y="223.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">⇒  ∂_t β = 0   (β depends only on r)</text>
+<rect x="522.0" y="238.0" width="402.0" height="36.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.00"/>
+<text x="532.0" y="252.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#38BDF8">2. R₀₀ + e^(2(α−β)) R₁₁ = 0</text>
+<text x="532.0" y="267.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">⇒  ∂_r(α + β) = 0   ⇒   α(t,r) = c(t) − β(r)</text>
+<rect x="522.0" y="282.0" width="402.0" height="36.0" fill="#0B101A" stroke="#34D399" stroke-width="1.00"/>
+<text x="532.0" y="296.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#34D399">3. R₂₂ = 0</text>
+<text x="532.0" y="311.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">⇒  ∂_r[r(1 − e^(−2β))] = 0  ⇒  e^(−2β) = 1 − 2M/r</text>
+<rect x="522.0" y="326.0" width="402.0" height="36.0" fill="#111724" stroke="#34D399" stroke-width="1.00"/>
+<text x="532.0" y="340.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#34D399">4. Clock reparametrization</text>
+<text x="532.0" y="355.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">T′(t) = e^(c(t)) &gt; 0  ⇒  static Schwarzschild metric!</text>
+<text x="522.0" y="386.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#38BDF8">Non-trivial gauge witness: birkhoff_nonvacuity_time_dependent_witness</text>
+<text x="522.0" y="402.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">(explicitly ∂_t g₀₀ ≠ 0 in original coordinates yet G = 0 on U_ext 2).</text>
+<line x1="522.0" y1="434.0" x2="924.0" y2="434.0" stroke="#1F2735" stroke-width="1.00"/>
+<text x="522.0" y="453.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.6" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified:</text>
+<text x="522.0" y="470.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#FBBF24">• Areal-radius coordinate form (α, β) is ASSUMED, not derived.</text>
+<text x="522.0" y="485.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#C5CEDB">• Local exterior patch 1 − 2M/r &gt; 0 with Λ = 0 ONLY.</text>
+<text x="522.0" y="500.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Excludes horizon r = 2M, interior r &lt; 2M &amp; global extensions.</text>
+<text x="522.0" y="515.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Degenerate areal-radius case (∇r = 0) is NOT covered.</text>
+<text x="522.0" y="530.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC">• Integration constant M ∈ ℝ (could be ≤ 0; physical mass not proved).</text>
+<text x="522.0" y="616.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">BirkhoffTheorem.lean</text>
+</svg>
