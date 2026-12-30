@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.144] - 2026-12-30
+### Added
+- **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for `PP-0512`: at resonant couplings full three-layer orders outweigh those that fit into flat 2D, and elsewhere an exponential bound is too weak to decide.
+- **1 Picture (`351`):** for `PP-0512`.
+- **Journal Entry (`chronicle/milestones.json`):** at special couplings, layered orders outweigh flat two-dimensional ones.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `B6` stays missing. It names the new theorem as an obstacle nearby, and its text says how strong a bound must be.
+
 ## [0.19.143] - 2026-12-30
 ### Added
 - **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for `PP-0511`: the quantum phases of all full three-layer orders, each counted once, cancel strongly against their number, except at resonant couplings.

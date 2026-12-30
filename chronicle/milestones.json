@@ -25,6 +25,86 @@
   },
   "milestones": [
     {
+      "id": "three-layers-against-flat-spacetime",
+      "short_label": "Layers or spacetime",
+      "date_utc": "2026-12-30T21:08:16Z",
+      "title": "At special couplings, layered orders outweigh flat two-dimensional ones, phases included",
+      "summary": "The entry before this one shows that quantum phases cancel full three-layer orders strongly against their own number. Does that suffice for something like spacetime to win? The new file compares them with the orders that fit into flat spacetime with one space dimension. There are far fewer of those: for 100 points at most 10⁴⁰⁰, against more than 10⁷⁹⁰ sandwiches. At special couplings, where each link turns the phase by whole turns, nothing cancels. There the flat orders become negligible as the number of points grows, phases included. At all other couplings the sandwiches cancel in part, but the bound we have falls like a fixed number to the power n, and the file proves that no bound of this kind can decide the comparison. One would need a fall about like 2 to the power minus n²/4. That says how strong a better theorem must be. It says nothing about the true size of the sum, which may be much smaller than the bound. Orders that fit into four-dimensional spacetime are not compared. The step stays missing on the map, and 5 of 14 steps on the main road are proved in full.",
+      "commits": {
+        "physproof": "0605b0cd18172336a1e4d32a533edc4da52348c0",
+        "physproof_system": "7d93715ca5a321ca57ede034bc9c490de01a9bdb",
+        "physproof_live": "b63edd572ef1f4fab461af6b3db31b74966de06a"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.144",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 89,049 declarations plus 77,197 generated ones. Gemini sessions wrote the file. A Claude session that had not written it read every statement, built the file and checked it again with a second pass of the kernel. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2281,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.FullThreeLayerVsTwoDimBound"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0512"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Can quantum phases make spacetime win against layered orders? At special couplings they can’t.",
+        "text": "There, three-layer orders outweigh all that fit into flat 2D. At other couplings our bound is too weak to decide, and the file proves how strong a better one must be. The comparison with 4D spacetime is open."
+      }
+    },
+    {
       "id": "all-three-layer-orders-cancel",
       "short_label": "Three-layer orders",
       "date_utc": "2026-12-30T20:40:28Z",
