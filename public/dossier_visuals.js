@@ -2463,7 +2463,7 @@ export const DOSSIER_VISUALS = [
   {
     id: "vacuum-bell-violation",
     src: "/visuals/305_vacuum_bell_violation.svg",
-    title: "4D massive free scalar vacuum reaches the Tsirelson CHSH supremum 2√2 across Rindler wedges",
+    title: "4D massive free scalar vacuum comes arbitrarily close to the CHSH limit 2√2 across Rindler wedges",
     caption: "Special case (E0, standard axioms): Summers–Werner supremum sup ⟨Ω|CHSH|Ω⟩ = 2√2 over complementary wedges (m>0, flat 4D); supremum only, excludes bounded/interacting QFT.",
     modules: ["PhysProof.Physics.QFT.FreeField.VacuumBellViolation"],
     relPaths: ["PhysProof/Physics/QFT/FreeField/VacuumBellViolation.lean"],
@@ -2471,7 +2471,7 @@ export const DOSSIER_VISUALS = [
   {
     id: "wedge-relative-entropy",
     src: "/visuals/306_wedge_relative_entropy.svg",
-    title: "Unconditionally, 4D free-scalar wedge coherent Araki relative entropy equals finite boost energy",
+    title: "For coherent states of a 4D massive free scalar on a wedge, relative entropy equals boost energy",
     caption: "Special case (E0, standard axioms): smooth f in right wedge (m>0, flat 4D) gives Araki D(ψ_f‖Ω) = boost modular energy < ∞ without hrel; coherent states & flat wedge only.",
     modules: ["PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy"],
     relPaths: ["PhysProof/Physics/QFT/FreeField/WedgeRelativeEntropy.lean"],

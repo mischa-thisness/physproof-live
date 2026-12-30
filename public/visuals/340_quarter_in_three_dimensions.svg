@@ -4,7 +4,7 @@
 <text x="36.0" y="41.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16.0" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Weighing dust gives η = a(d)/(Għ), and a(d) = 1/4 holds only in d = 3 space dimensions</text>
 <line x1="36.0" y1="57.0" x2="924.0" y2="57.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.4" font-weight="600" fill="#EEF2F8">Exact area number a(d) across space dimensions d = 2..12</text>
-<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0501 · a(d) = 2π(d−2) / [d(d−1) V_d] hits 1/4 at d = 3, dips to d = 7, then stays &gt; 1/4</text>
+<text x="36.0" y="100.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0501 · a(d) = 2π(d−2) / [d(d−1) V_d] hits 1/4 at d = 3, lowest at d = 7, above 1/4 from d = 11</text>
 <line x1="82.0" y1="346.0" x2="474.0" y2="346.0" stroke="#131924" stroke-width="1.0"/>
 <line x1="78.0" y1="346.0" x2="82.0" y2="346.0" stroke="#4B5870" stroke-width="1.0"/>
 <text x="74.0" y="349.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC" text-anchor="end">0.00</text>

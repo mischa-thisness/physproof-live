@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
 <rect width="960" height="640" fill="#000000"/>
 <defs><marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
-<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Unconditionally, 4D free-scalar wedge coherent Araki relative entropy equals finite boost energy</text>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">For coherent states of a 4D massive free scalar on a wedge, relative entropy equals boost energy</text>
 <line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
 <text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Rindler wedges, shifted sub-wedge, and left-wedge control</text>
 <text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Smooth f supported in W_R gives unitary W(f) ∈ M(W_R) and finite D(W(f)Ω ‖ Ω) = 2π⟨K_boost⟩</text>
@@ -53,7 +53,7 @@
 <text x="285.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="middle">Coherent source scaling λ (f → λf)</text>
 <text x="36.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">No entropy assumption (hrel) is used: Araki S_rel is computed directly from Bisognano–Wichmann.</text>
 <line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
-<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Unconditional theorem &amp; support control</text>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Headline theorem &amp; support control</text>
 <text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0461 · PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy</text>
 <rect x="548.0" y="114.0" width="376.0" height="144.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
 <line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
