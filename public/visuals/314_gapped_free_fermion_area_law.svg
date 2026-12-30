@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Gapped finite-range free lattice fermions obey uniform boundary bound Tr h(P_A) ≤ C · |∂A|</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Box lattice Box L: Combes–Thomas decay localizes correlations to ∂A</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Gap |λᵢ − μ| ≥ g/2 &amp; finite hopping range R decay correlations exponentially across the cut</text>
+<rect x="36.0" y="118.0" width="468.0" height="174.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<rect x="54.0" y="156.0" width="120.0" height="76.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="4 2" rx="6.0"/>
+<line x1="66.0" y1="142.0" x2="98.0" y2="142.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="66.0" y1="142.0" x2="66.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="66.0" y1="168.0" x2="98.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="66.0" y1="168.0" x2="66.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="66.0" y1="194.0" x2="98.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="66.0" y1="194.0" x2="66.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="66.0" y1="220.0" x2="98.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="66.0" y1="220.0" x2="66.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="66.0" y1="246.0" x2="98.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="142.0" x2="130.0" y2="142.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="142.0" x2="98.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="168.0" x2="130.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="168.0" x2="98.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="194.0" x2="130.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="194.0" x2="98.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="220.0" x2="130.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="220.0" x2="98.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="98.0" y1="246.0" x2="130.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="142.0" x2="162.0" y2="142.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="142.0" x2="130.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="168.0" x2="162.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="168.0" x2="130.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="194.0" x2="162.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="194.0" x2="130.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="220.0" x2="162.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="220.0" x2="130.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="130.0" y1="246.0" x2="162.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="142.0" x2="194.0" y2="142.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="142.0" x2="162.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="168.0" x2="194.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="168.0" x2="162.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="194.0" x2="194.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="194.0" x2="162.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="220.0" x2="194.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="220.0" x2="162.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="162.0" y1="246.0" x2="194.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="142.0" x2="226.0" y2="142.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="142.0" x2="194.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="168.0" x2="226.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="168.0" x2="194.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="194.0" x2="226.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="194.0" x2="194.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="220.0" x2="226.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="220.0" x2="194.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="194.0" y1="246.0" x2="226.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="142.0" x2="258.0" y2="142.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="142.0" x2="226.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="168.0" x2="258.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="168.0" x2="226.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="194.0" x2="258.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="194.0" x2="226.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="220.0" x2="258.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="220.0" x2="226.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="226.0" y1="246.0" x2="258.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="142.0" x2="290.0" y2="142.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="142.0" x2="258.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="168.0" x2="290.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="168.0" x2="258.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="194.0" x2="290.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="194.0" x2="258.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="220.0" x2="290.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="220.0" x2="258.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="258.0" y1="246.0" x2="290.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="290.0" y1="142.0" x2="290.0" y2="168.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="290.0" y1="168.0" x2="290.0" y2="194.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="290.0" y1="194.0" x2="290.0" y2="220.0" stroke="#1F2735" stroke-width="1.0"/>
+<line x1="290.0" y1="220.0" x2="290.0" y2="246.0" stroke="#1F2735" stroke-width="1.0"/>
+<path d="M 162.0 168.0 Q 178.0 156.0 194.0 168.0" fill="none" stroke="#34D399" stroke-width="1.6"/>
+<path d="M 162.0 194.0 Q 178.0 182.0 194.0 194.0" fill="none" stroke="#34D399" stroke-width="1.6"/>
+<path d="M 162.0 220.0 Q 178.0 208.0 194.0 220.0" fill="none" stroke="#34D399" stroke-width="1.6"/>
+<path d="M 98.0 168.0 Q 88.0 155.0 98.0 142.0" fill="none" stroke="#34D399" stroke-width="1.5"/>
+<path d="M 130.0 220.0 Q 140.0 233.0 130.0 246.0" fill="none" stroke="#34D399" stroke-width="1.5"/>
+<circle cx="66.0" cy="142.0" r="3.5" fill="#4B5870"/>
+<circle cx="66.0" cy="168.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="66.0" cy="194.0" r="4.2" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="66.0" cy="220.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="66.0" cy="246.0" r="3.5" fill="#4B5870"/>
+<circle cx="98.0" cy="142.0" r="3.5" fill="#4B5870"/>
+<circle cx="98.0" cy="168.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="98.0" cy="194.0" r="4.2" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="98.0" cy="220.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="98.0" cy="246.0" r="3.5" fill="#4B5870"/>
+<circle cx="130.0" cy="142.0" r="3.5" fill="#4B5870"/>
+<circle cx="130.0" cy="168.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="130.0" cy="194.0" r="4.2" fill="#38BDF8" stroke="#000000" stroke-width="1.0"/>
+<circle cx="130.0" cy="220.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="130.0" cy="246.0" r="3.5" fill="#4B5870"/>
+<circle cx="162.0" cy="142.0" r="3.5" fill="#4B5870"/>
+<circle cx="162.0" cy="168.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="162.0" cy="194.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="162.0" cy="220.0" r="5.0" fill="#34D399" stroke="#000000" stroke-width="1.2"/>
+<circle cx="162.0" cy="246.0" r="3.5" fill="#4B5870"/>
+<circle cx="194.0" cy="142.0" r="3.5" fill="#4B5870"/>
+<circle cx="194.0" cy="168.0" r="3.5" fill="#4B5870"/>
+<circle cx="194.0" cy="194.0" r="3.5" fill="#4B5870"/>
+<circle cx="194.0" cy="220.0" r="3.5" fill="#4B5870"/>
+<circle cx="194.0" cy="246.0" r="3.5" fill="#4B5870"/>
+<circle cx="226.0" cy="142.0" r="3.5" fill="#4B5870"/>
+<circle cx="226.0" cy="168.0" r="3.5" fill="#4B5870"/>
+<circle cx="226.0" cy="194.0" r="3.5" fill="#4B5870"/>
+<circle cx="226.0" cy="220.0" r="3.5" fill="#4B5870"/>
+<circle cx="226.0" cy="246.0" r="3.5" fill="#4B5870"/>
+<circle cx="258.0" cy="142.0" r="3.5" fill="#4B5870"/>
+<circle cx="258.0" cy="168.0" r="3.5" fill="#4B5870"/>
+<circle cx="258.0" cy="194.0" r="3.5" fill="#4B5870"/>
+<circle cx="258.0" cy="220.0" r="3.5" fill="#4B5870"/>
+<circle cx="258.0" cy="246.0" r="3.5" fill="#4B5870"/>
+<circle cx="290.0" cy="142.0" r="3.5" fill="#4B5870"/>
+<circle cx="290.0" cy="168.0" r="3.5" fill="#4B5870"/>
+<circle cx="290.0" cy="194.0" r="3.5" fill="#4B5870"/>
+<circle cx="290.0" cy="220.0" r="3.5" fill="#4B5870"/>
+<circle cx="290.0" cy="246.0" r="3.5" fill="#4B5870"/>
+<circle cx="326.0" cy="152.0" r="4.2" fill="#38BDF8"/>
+<text x="337.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#38BDF8">Interior of A (tiny contrib.)</text>
+<circle cx="326.0" cy="174.0" r="5.0" fill="#34D399"/>
+<text x="337.0" y="177.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399">Inner boundary ∂A</text>
+<circle cx="326.0" cy="196.0" r="3.5" fill="#4B5870"/>
+<text x="337.0" y="199.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC">Complement Aᶜ</text>
+<line x1="320.0" y1="218.0" x2="334.0" y2="218.0" stroke="#34D399" stroke-width="1.7"/>
+<text x="339.0" y="221.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#C5CEDB">Exp. decay ~ e^{−κ·dist}</text>
+<text x="320.0" y="248.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.4" font-weight="600" fill="#EEF2F8">Tr h(P_A) ≤ C · |∂A|</text>
+<text x="320.0" y="266.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#FBBF24">C = C(d, R, M_hop, g) only</text>
+<line x1="36.0" y1="310.0" x2="504.0" y2="310.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="332.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">1D interval (|∂A| = 2 fixed): gapped cap vs gapless ring log growth</text>
+<text x="36.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">gapless_ring_no_uniform_area_law proves NO uniform constant C works when gap g = 0</text>
+<line x1="80.0" y1="372.0" x2="80.0" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<text x="80.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="178.1" y1="372.0" x2="178.1" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<text x="178.1" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">16</text>
+<line x1="282.7" y1="372.0" x2="282.7" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<text x="282.7" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">32</text>
+<line x1="387.4" y1="372.0" x2="387.4" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<text x="387.4" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">48</text>
+<line x1="492.0" y1="372.0" x2="492.0" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<text x="492.0" y="557.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">64</text>
+<line x1="80.0" y1="542.0" x2="492.0" y2="542.0" stroke="#131924" stroke-width="1.0"/>
+<text x="73.0" y="545.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="80.0" y1="499.0" x2="492.0" y2="499.0" stroke="#131924" stroke-width="1.0"/>
+<text x="73.0" y="502.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="80.0" y1="455.9" x2="492.0" y2="455.9" stroke="#131924" stroke-width="1.0"/>
+<text x="73.0" y="459.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="80.0" y1="412.9" x2="492.0" y2="412.9" stroke="#131924" stroke-width="1.0"/>
+<text x="73.0" y="416.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">3</text>
+<rect x="80.0" y="479.6" width="412.0" height="62.4" fill="#34D399" fill-opacity="0.09"/>
+<line x1="80.0" y1="479.6" x2="492.0" y2="479.6" stroke="#34D399" stroke-width="2.0" stroke-dasharray="5 3"/>
+<polyline points="80.0,512.2 85.2,510.3 90.3,508.6 95.5,507.1 100.6,505.8 105.8,504.5 110.9,503.4 116.1,502.4 121.2,501.4 126.3,500.6 131.5,499.9 136.6,499.2 141.8,498.5 146.9,498.0 152.1,497.5 157.2,497.0 162.4,496.6 167.6,496.2 172.7,495.8 177.9,495.5 183.0,495.3 188.2,495.0 193.3,494.8 198.5,494.5 203.6,494.4 208.8,494.2 213.9,494.0 219.0,493.9 224.2,493.8 229.3,493.6 234.5,493.5 239.7,493.4 244.8,493.3 250.0,493.3 255.1,493.2 260.2,493.1 265.4,493.1 270.5,493.0 275.7,493.0 280.9,492.9 286.0,492.9 291.2,492.9 296.3,492.8 301.4,492.8 306.6,492.8 311.8,492.7 316.9,492.7 322.1,492.7 327.2,492.7 332.3,492.7 337.5,492.6 342.7,492.6 347.8,492.6 352.9,492.6 358.1,492.6 363.2,492.6 368.4,492.6 373.6,492.6 378.7,492.6 383.8,492.6 389.0,492.6 394.2,492.6 399.3,492.6 404.4,492.5 409.6,492.5 414.8,492.5 419.9,492.5 425.1,492.5 430.2,492.5 435.3,492.5 440.5,492.5 445.7,492.5 450.8,492.5 455.9,492.5 461.1,492.5 466.2,492.5 471.4,492.5 476.6,492.5 481.7,492.5 486.8,492.5 492.0,492.5" fill="none" stroke="#38BDF8" stroke-width="2.1"/>
+<polyline points="80.0,498.0 85.2,489.7 90.3,483.5 95.5,478.5 100.6,474.4 105.8,470.9 110.9,467.7 116.1,465.0 121.2,462.5 126.3,460.2 131.5,458.2 136.6,456.2 141.8,454.5 146.9,452.8 152.1,451.2 157.2,449.8 162.4,448.4 167.6,447.1 172.7,445.8 177.9,444.6 183.0,443.5 188.2,442.4 193.3,441.4 198.5,440.4 203.6,439.4 208.8,438.5 213.9,437.6 219.0,436.8 224.2,435.9 229.3,435.1 234.5,434.4 239.7,433.6 244.8,432.9 250.0,432.1 255.1,431.5 260.2,430.8 265.4,430.1 270.5,429.5 275.7,428.9 280.9,428.3 286.0,427.7 291.2,427.1 296.3,426.5 301.4,426.0 306.6,425.4 311.8,424.9 316.9,424.4 322.1,423.9 327.2,423.4 332.3,422.9 337.5,422.4 342.7,421.9 347.8,421.5 352.9,421.0 358.1,420.6 363.2,420.1 368.4,419.7 373.6,419.3 378.7,418.9 383.8,418.4 389.0,418.0 394.2,417.6 399.3,417.3 404.4,416.9 409.6,416.5 414.8,416.1 419.9,415.8 425.1,415.4 430.2,415.0 435.3,414.7 440.5,414.3 445.7,414.0 450.8,413.7 455.9,413.3 461.1,413.0 466.2,412.7 471.4,412.4 476.6,412.0 481.7,411.7 486.8,411.4 492.0,411.1" fill="none" stroke="#F87171" stroke-width="2.2"/>
+<text x="322.0" y="390.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#F87171" text-anchor="middle">Gapless ring (g = 0): grows ~ c log L (no cap!)</text>
+<text x="361.2" y="473.1" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399" text-anchor="middle">Uniform gapped cap C(d,R,M_hop,g)·|∂A|</text>
+<text x="361.2" y="505.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#38BDF8" text-anchor="middle">Gapped Tr h(P_A) stays bounded for all L</text>
+<line x1="80.0" y1="372.0" x2="80.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="80.0" y1="542.0" x2="492.0" y2="542.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="286.0" y="576.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="middle">Box / ring size L (1D interval boundary |∂A| = 2 stays constant)</text>
+<text x="36.0" y="600.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">Constant C is chosen BEFORE ∀ L, H, μ, A — genuine system-size uniformity.</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Uniform theorem &amp; witnesses</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0469 · CondensedMatter.GappedFreeFermionAreaLaw</text>
+<rect x="548.0" y="114.0" width="376.0" height="152.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#38BDF8">gapped_free_fermion_box_area_law_uniform:</text>
+<text x="562.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="600" fill="#34D399">∀ d, g &gt; 0, R &gt; 0, M_hop &gt; 0,  ∃ C &gt; 0 (chosen once!):</text>
+<text x="562.0" y="173.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">∀ box L, Hermitian H, chemical potential μ, A ⊆ Box L:</text>
+<text x="562.0" y="191.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#FBBF24">  gap |λᵢ − μ| ≥ g/2 · range ≤ R · ∑‖H_xy‖ ≤ M_hop</text>
+<text x="562.0" y="213.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#EEF2F8">⇒  fermiTraceFunctional (fermiProj H μ) A</text>
+<text x="576.0" y="230.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#34D399">≤  C · |(innerBoundary (boxAdj L) A)|</text>
+<text x="562.0" y="252.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#8B97AC">Proved via uniform Combes–Thomas resolvent decay.</text>
+<rect x="548.0" y="280.0" width="376.0" height="108.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="281.0" x2="923.0" y2="281.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="562.0" y="301.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399">Nontrivial witnesses &amp; gapless counterexample:</text>
+<text x="562.0" y="321.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#C5CEDB">• staggeredGridHam_2x2_nontrivial_witness (2D, |∂A|=1)</text>
+<text x="562.0" y="338.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#C5CEDB">• sshModel_two_one_nontrivial_witness (1D SSH dimer)</text>
+<text x="562.0" y="355.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#F87171">• gapless_ring_no_uniform_area_law (1D ring, g = 0 fails!)</text>
+<text x="562.0" y="374.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC">All witnesses prove 0 &lt; Tr h(P_A) ≤ C · |∂A| (non-vacuous).</text>
+<line x1="548.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• CORRELATION FUNCTIONAL Tr h(P_A) ONLY: the bridge</text>
+<text x="548.0" y="461.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  showing Tr h(P_A) = many-body Fock entropy is in PP-0486.</text>
+<text x="548.0" y="476.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• MODEL-DEPENDENT CONSTANT C(d, R, M_hop, g) ONLY:</text>
+<text x="548.0" y="491.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">  NO universal 1/4 coefficient and NO black-hole claim.</text>
+<text x="548.0" y="506.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Non-interacting, finite-range, gapped box lattices only.</text>
+<text x="548.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">• Excludes interacting particles; fails without gap in 1D.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · GappedFreeFermionAreaLaw.lean</text>
+</svg>

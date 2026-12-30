@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">2×2 Hermitian matrix order equals the 4D light cone; order bijections are Lorentz-affine maps</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Pauli coordinate map: Y − X = t·I + x·σ  (PSD order = causal cone)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Y − X ≥ 0 (no negative eigenvalue)  ⇔  t ≥ |x|  (det = t² − |x|² ≥ 0 and Tr = 2t ≥ 0)</text>
+<polygon points="248.0,412.0 112.0,176.0 384.0,176.0" fill="#38BDF8" fill-opacity="0.11"/>
+<ellipse cx="248.0" cy="176.0" rx="136.0" ry="28.0" fill="#38BDF8" fill-opacity="0.1" stroke="#38BDF8" stroke-width="1.5"/>
+<line x1="248.0" y1="412.0" x2="112.0" y2="176.0" stroke="#38BDF8" stroke-width="1.9"/>
+<line x1="248.0" y1="412.0" x2="384.0" y2="176.0" stroke="#38BDF8" stroke-width="1.9"/>
+<line x1="248.0" y1="412.0" x2="194.0" y2="504.0" stroke="#F87171" stroke-width="1.1" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+<line x1="248.0" y1="412.0" x2="302.0" y2="504.0" stroke="#F87171" stroke-width="1.1" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+<ellipse cx="248.0" cy="504.0" rx="54.0" ry="12.0" fill="#F87171" fill-opacity="0.06" stroke="#F87171" stroke-width="1.0" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+<line x1="248.0" y1="518.0" x2="248.0" y2="134.0" stroke="#4B5870" stroke-width="1.2" marker-end="url(#arr-c)"/>
+<text x="258.0" y="142.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#EEF2F8">t = ½ Tr(Y − X)</text>
+<line x1="66.0" y1="412.0" x2="466.0" y2="412.0" stroke="#4B5870" stroke-width="1.0" stroke-dasharray="3 2"/>
+<text x="466.0" y="406.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC" text-anchor="end">|x| ∈ ℝ³</text>
+<circle cx="248.0" cy="412.0" r="4.2" fill="#EEF2F8"/>
+<text x="234.0" y="425.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">Origin 0</text>
+<circle cx="206.0" cy="264.0" r="5.5" fill="#34D399" stroke="#000000" stroke-width="1.5"/>
+<line x1="200.0" y1="260.0" x2="148.0" y2="230.0" stroke="#34D399" stroke-width="1.0"/>
+<text x="38.0" y="214.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#34D399" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">Timelike (PosDef)</text>
+<text x="38.0" y="228.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#C5CEDB" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">Δ = (3, 1, 1, 1)</text>
+<text x="38.0" y="241.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#8B97AC" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">det = 6 &gt; 0 · λ &gt; 0</text>
+<circle cx="344.0" cy="246.0" r="5.5" fill="#38BDF8" stroke="#000000" stroke-width="1.5"/>
+<text x="356.0" y="240.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#38BDF8" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">Null boundary</text>
+<text x="356.0" y="254.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#C5CEDB" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">Δ = (5, 3, 4, 0)</text>
+<text x="356.0" y="267.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#8B97AC" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">det = 0 · PosSemidef</text>
+<line x1="391.0" y1="351.0" x2="401.0" y2="361.0" stroke="#F87171" stroke-width="2.2"/>
+<line x1="391.0" y1="361.0" x2="401.0" y2="351.0" stroke="#F87171" stroke-width="2.2"/>
+<text x="406.0" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#F87171" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">Spacelike (fails ≥ 0)</text>
+<text x="406.0" y="366.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#C5CEDB" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">Δ = (1, 2, 0, 0)</text>
+<text x="406.0" y="379.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#8B97AC" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">det = −3 &lt; 0</text>
+<text x="312.0" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#F87171">Control: X ↦ −X keeps det</text>
+<text x="312.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC">but flips order (excluded!)</text>
+<line x1="36.0" y1="540.0" x2="504.0" y2="540.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="560.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">Generalization in file: k-ball weights give (k+1)D cones (Lorentz-affine for k ≥ 2; fails k = 1).</text>
+<text x="36.0" y="580.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#FBBF24">Pure isomorphism of two partial orders — NOT a derivation of physical spacetime.</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Headline theorem &amp; witnesses</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0463 · PhysProof.Foundations.ItFromBit.QubitOrderCausalCone</text>
+<rect x="548.0" y="114.0" width="376.0" height="146.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#38BDF8">hermitian_order_bijection_iff_lorentz_affine:</text>
+<text x="562.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">(Bijective Φ  ∧  ∀ X Y, X ≤ Y ↔ Φ X ≤ Φ Y)</text>
+<text x="562.0" y="176.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#34D399">↔  ∃ λ &gt; 0, orthochronous Lorentz Λ, shift A:</text>
+<text x="574.0" y="195.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#34D399">∀ X, Φ(X) = λ · pauli(Λ(pauli⁻¹ X)) + A</text>
+<text x="562.0" y="219.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">No continuity or linearity of Φ is assumed beforehand:</text>
+<text x="562.0" y="235.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Alexandrov–Zeeman (1964) carries over via Pauli bijection.</text>
+<rect x="548.0" y="274.0" width="376.0" height="114.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="275.0" x2="923.0" y2="275.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="562.0" y="295.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#34D399">Witnesses &amp; controls verified in Lean:</text>
+<text x="562.0" y="315.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#C5CEDB">• timelike_and_null_qubit_cone_witness: PosDef &amp; det=0</text>
+<text x="562.0" y="333.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#C5CEDB">• spacelike_pair_fails_posSemidef_control: det = −3</text>
+<text x="562.0" y="351.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#F87171">• timeReversalHermitian_flips_order_control: X ↦ −X</text>
+<text x="562.0" y="371.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Order must be kept BOTH ways (reversing flips cone).</text>
+<line x1="548.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• PURE ORDER IDENTITY ONLY between 2×2 Hermitian PSD</text>
+<text x="548.0" y="461.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  order and the 4D Minkowski light cone.</text>
+<text x="548.0" y="476.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• Does NOT claim qubits create spacetime and does NOT</text>
+<text x="548.0" y="491.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">  claim why physical space has three dimensions.</text>
+<text x="548.0" y="506.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Why a cone of qubit weights should equal the physical</text>
+<text x="548.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">  light cone of events remains completely open.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · QubitOrderCausalCone.lean</text>
+</svg>

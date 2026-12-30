@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#34D399"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Unitary flow preserving vacuum and wedge algebra satisfies 2π-KMS iff it is the Rindler boost</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">KMS analytic strip 0 &lt; Im(z) &lt; β = 2π (Takesaki uniqueness)</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Bounded holomorphic F_{a,b}(z) on strip ties G.U(s) to modular flow Δ^{−is/(2π)} on dense core</text>
+<rect x="86.0" y="152.0" width="410.0" height="112.0" fill="#38BDF8" fill-opacity="0.1"/>
+<line x1="86.0" y1="152.0" x2="496.0" y2="152.0" stroke="#34D399" stroke-width="1.9"/>
+<line x1="86.0" y1="264.0" x2="496.0" y2="264.0" stroke="#38BDF8" stroke-width="1.9"/>
+<line x1="86.0" y1="126.0" x2="86.0" y2="286.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="78.0" y="156.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#34D399" text-anchor="end">2πi</text>
+<text x="78.0" y="268.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="end">0</text>
+<text x="492.0" y="278.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">Re(z) = t</text>
+<text x="294.0" y="142.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="600" fill="#34D399" text-anchor="middle">Im(z) = 2π:  F(t + 2πi) = ⟨Ω, U_t b U_{−t} a Ω⟩</text>
+<text x="294.0" y="282.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="600" fill="#38BDF8" text-anchor="middle">Im(z) = 0:   F(t) = ⟨Ω, a U_t b U_{−t} Ω⟩</text>
+<text x="308.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">Holomorphic &amp; bounded in 0 &lt; Im(z) &lt; 2π</text>
+<text x="308.0" y="222.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.3" font-weight="600" fill="#FBBF24" text-anchor="middle">⇒  U_s = Δ^{−is/(2π)} = poincare(0, xBoost s)</text>
+<line x1="36.0" y1="304.0" x2="504.0" y2="304.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Necessary hypotheses tested on 4D massive free scalar wedge (m = 1)</text>
+<text x="36.0" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Dropping vector invariance OR KMS admits non-boost unitary groups (proved counterexamples)</text>
+<rect x="38.0" y="360.0" width="464.0" height="64.0" fill="#0B101A" stroke="#34D399" stroke-width="1.0" rx="4.0"/>
+<line x1="39.0" y1="361.0" x2="501.0" y2="361.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="50.0" y="379.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#34D399">1. Rindler boost xBoost(s)  [wedge_boost_positive_witness]</text>
+<text x="50.0" y="397.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">Fixes Ω: ✓   ·   Keeps M: ✓   ·   2π-KMS strip: ✓</text>
+<text x="50.0" y="413.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB">Unique matching unitary group (Bisognano–Wichmann).</text>
+<rect x="38.0" y="434.0" width="464.0" height="64.0" fill="#0B101A" stroke="#F87171" stroke-width="1.0" rx="4.0"/>
+<line x1="39.0" y1="435.0" x2="501.0" y2="435.0" stroke="#F87171" stroke-width="2.0"/>
+<text x="50.0" y="453.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#F87171">2. Drop hfix (moves Ω)  [wedge_drop_vector_invariance_counterexample]</text>
+<text x="50.0" y="471.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">Fixes Ω: ✗   ·   Keeps M: ✓   ·   Same adjoint action on M: ✓</text>
+<text x="50.0" y="487.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB">Different unitary group U_s ≠ boost; uniqueness FAILS without hfix!</text>
+<rect x="38.0" y="508.0" width="464.0" height="64.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.0" rx="4.0"/>
+<line x1="39.0" y1="509.0" x2="501.0" y2="509.0" stroke="#FBBF24" stroke-width="2.0"/>
+<text x="50.0" y="527.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#FBBF24">3. Drop KMS (trivial U_s = 1)  [wedge_drop_kms_trivial_flow_counterexample]</text>
+<text x="50.0" y="545.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="500" fill="#EEF2F8">Fixes Ω: ✓   ·   Keeps M: ✓   ·   2π-KMS strip: ✗</text>
+<text x="50.0" y="561.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB">Trivial flow fixes Ω and M, yet fails 2π-KMS and is not the boost.</text>
+<text x="36.0" y="598.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Abstract theorem also instantiated on 2-level Gibbs system (spectral support [−ln 3, ln 3]).</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Headline theorem &amp; hypotheses</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0468 · Analysis.ModularTheory.KMSModularFlowUniqueness</text>
+<rect x="548.0" y="114.0" width="376.0" height="158.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#38BDF8">wedge_kms_2pi_flow_iff_boost (m &gt; 0):</text>
+<text x="562.0" y="154.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">Given strongly continuous unitary group G on Fock space:</text>
+<text x="562.0" y="173.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="400" fill="#FBBF24">• hfix  : ∀ s, G.U s Ω = Ω   (keeps vacuum)</text>
+<text x="562.0" y="189.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.7" font-weight="400" fill="#FBBF24">• hpres : ∀ s, a ∈ M → U_s a U_{−s} ∈ M  (keeps wedge)</text>
+<text x="562.0" y="212.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="600" fill="#EEF2F8">SatisfiesBoundedKMSStrip (wedgeVN m) Ω G.U (2π)</text>
+<text x="562.0" y="229.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#34D399">↔  ∀ s x, (G.U s) x = poincare m (0, xBoost s) x</text>
+<text x="562.0" y="253.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proves uniqueness of thermal clock at β = 2π on right wedge.</text>
+<rect x="548.0" y="286.0" width="376.0" height="102.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="287.0" x2="923.0" y2="287.0" stroke="#A78BFA" stroke-width="2.0"/>
+<text x="562.0" y="307.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#A78BFA">Abstract core (Takesaki 1970) + finite witness:</text>
+<text x="562.0" y="327.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">Works for any StandardModularData (cyclic-separating ξ).</text>
+<text x="562.0" y="344.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">twoLevel_modular_flow_positive_witness checks a nontrivial</text>
+<text x="562.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">2-level Gibbs state (U_s ≠ 1, spectral support [−ln 3, ln 3])</text>
+<text x="562.0" y="376.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">before specializing to the 4D massive free scalar wedge.</text>
+<line x1="548.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Free massive (m &gt; 0) scalar field on flat 4D right wedge ONLY.</text>
+<text x="548.0" y="461.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• Does NOT prove every horizon is thermal; curved horizons</text>
+<text x="548.0" y="476.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">  and interacting quantum fields are excluded.</text>
+<text x="548.0" y="491.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• Requires BOTH vector invariance (hfix) and algebra</text>
+<text x="548.0" y="506.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  invariance (hpres): dropping hfix breaks uniqueness.</text>
+<text x="548.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">• Treats unitary groups fixing ξ, not general Takesaki weights.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · KMSModularFlowUniqueness.lean</text>
+</svg>

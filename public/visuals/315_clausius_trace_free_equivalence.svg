@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker><marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#F87171"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.8" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Local horizon Clausius heat rule alone equals trace-free Einstein (9/10 eqs; leaves div T &amp; η open)</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">What local null horizons can see: 9 of 10 tensor components</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Any multiple f(x)·g_{ab} vanishes on all null rays g(k,k) = 0, so the heat rule is blind to trace</text>
+<rect x="36.0" y="118.0" width="224.0" height="166.0" fill="#0B101A" stroke="#38BDF8" stroke-width="1.0" rx="4.0"/>
+<line x1="37.0" y1="119.0" x2="259.0" y2="119.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="148.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#38BDF8" text-anchor="middle">9 Trace-Free Components</text>
+<text x="148.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#34D399" text-anchor="middle">FIXED by Clausius on all null k</text>
+<rect x="96.0" y="168.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.78" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="122.0" y="168.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.55" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="148.0" y="168.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.55" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="174.0" y="168.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.55" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="96.0" y="190.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.18" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="122.0" y="190.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.78" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="148.0" y="190.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.55" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="174.0" y="190.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.55" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="96.0" y="212.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.18" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="122.0" y="212.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.18" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="148.0" y="212.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.78" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="174.0" y="212.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.55" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="96.0" y="234.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.18" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="122.0" y="234.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.18" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="148.0" y="234.0" width="22.0" height="18.0" fill="#38BDF8" fill-opacity="0.18" stroke="#1F2735" stroke-width="0.8"/>
+<rect x="174.0" y="234.0" width="22.0" height="18.0" fill="#FBBF24" fill-opacity="0.25" stroke="#1F2735" stroke-width="0.8"/>
+<text x="148.0" y="272.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">R_{ab} − ¼ R g_{ab} = (2π/ħη) T^{TF}_{ab}</text>
+<rect x="276.0" y="118.0" width="228.0" height="166.0" fill="#0B101A" stroke="#F87171" stroke-width="1.0" rx="4.0"/>
+<line x1="277.0" y1="119.0" x2="503.0" y2="119.0" stroke="#F87171" stroke-width="2.0"/>
+<text x="390.0" y="139.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.0" font-weight="600" fill="#F87171" text-anchor="middle">1 Trace Mode + Scale η</text>
+<text x="390.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#FBBF24" text-anchor="middle">INVISIBLE to null contractions</text>
+<text x="292.0" y="182.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="600" fill="#EEF2F8">Add f(x)·g_{ab} to T_{ab}:</text>
+<text x="292.0" y="200.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#FBBF24">g(k, k) = 0  ⇒  δQ unchanged!</text>
+<line x1="292.0" y1="214.0" x2="488.0" y2="214.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="292.0" y="232.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="600" fill="#F87171">Left OPEN by heat rule alone:</text>
+<text x="292.0" y="249.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">✗ ∇·T = 0 (energy conservation)</text>
+<text x="292.0" y="265.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#C5CEDB">✗ constant Λ   ✗ η = 1/(4Għ)</text>
+<line x1="36.0" y1="304.0" x2="504.0" y2="304.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="326.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Two curved 4D FLRW witnesses proving what stays open</text>
+<text x="36.0" y="342.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Real curved solutions (flrw4 α, Ric ≠ 0) satisfy ClausiusOnEveryLocalHorizon</text>
+<rect x="36.0" y="360.0" width="468.0" height="96.0" fill="#0B101A" stroke="#FBBF24" stroke-width="1.0" rx="4.0"/>
+<line x1="37.0" y1="361.0" x2="503.0" y2="361.0" stroke="#FBBF24" stroke-width="2.0"/>
+<text x="50.0" y="381.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="600" fill="#FBBF24">1. witness_curved_nonconserved_clausius_nonconstant_lambda</text>
+<text x="50.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB">Metric: curved flrw4 α (α ≠ 0, trace-free Ric ≠ 0) + flrw4NonConservedSource</text>
+<text x="50.0" y="419.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="600" fill="#34D399">• ClausiusOnEveryLocalHorizon holds ✓</text>
+<text x="274.0" y="419.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#F87171">• divergence T (0) x = 1 ≠ 0  ✗</text>
+<text x="50.0" y="438.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#EEF2F8">Result: energy is NOT conserved and effective Λ(x) varies in spacetime!</text>
+<rect x="36.0" y="470.0" width="468.0" height="96.0" fill="#0B101A" stroke="#A78BFA" stroke-width="1.0" rx="4.0"/>
+<line x1="37.0" y1="471.0" x2="503.0" y2="471.0" stroke="#A78BFA" stroke-width="2.0"/>
+<text x="50.0" y="491.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#A78BFA">2. witness_curved_arbitrary_eta_einstein</text>
+<text x="50.0" y="510.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#C5CEDB">Metric: curved flrw4 α (α ≠ 0) + flrw4Fluid α ħ η for ANY positive η &gt; 0</text>
+<text x="50.0" y="529.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="600" fill="#34D399">• ClausiusOnEveryLocalHorizon holds ✓</text>
+<text x="274.0" y="529.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="600" fill="#38BDF8">• divergence T = 0 holds ✓</text>
+<text x="50.0" y="548.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#EEF2F8">Result: EVERY η &gt; 0 works — the heat rule NEVER fixes η = 1/(4Għ)!</text>
+<text x="36.0" y="594.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Jacobson (1995) + Alonso-Serrano &amp; Liška (2020): the bill for 9/10 vs 10/10 equations.</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Exact equivalence &amp; missing pieces</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0470 · Physics.Gravity.ClausiusTraceFreeEquivalence</text>
+<rect x="548.0" y="114.0" width="376.0" height="146.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#38BDF8">clausius_iff_traceFree_einstein (ħ &gt; 0, η &gt; 0):</text>
+<text x="562.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">On open 4D patch U, smooth Lorentzian g, smooth symm T:</text>
+<text x="562.0" y="177.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#FBBF24">ClausiusOnEveryLocalHorizon g T U ħ η</text>
+<text x="562.0" y="196.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#34D399">↔  ∀ x ∈ U,</text>
+<text x="572.0" y="214.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="600" fill="#EEF2F8">Ric − (R/4)·g  =  (2π / (ħη)) · (T − (tr T / 4)·g)</text>
+<text x="562.0" y="238.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Proved strictly via null-cone characterization of trace-free tensors.</text>
+<rect x="548.0" y="274.0" width="376.0" height="114.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="275.0" x2="923.0" y2="275.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="562.0" y="295.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#34D399">Upgrade cost to full Einstein equation (separate inputs):</text>
+<text x="562.0" y="316.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#38BDF8">1. Trace-free eq (9/10)  ←  Clausius heat rule alone</text>
+<text x="562.0" y="334.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#FBBF24">2. Constant Λ (10th eq)  ←  MUST ADD ∇·T = 0 + Bianchi</text>
+<text x="562.0" y="352.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#F87171">3. Coupling 8πG          ←  MUST ASSUME η = 1/(4Għ)</text>
+<text x="562.0" y="372.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="400" fill="#8B97AC">See ClausiusEinsteinEquivalence for the combined theorem.</text>
+<line x1="548.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• BIDIRECTIONAL EQUIVALENCE ONLY: does NOT derive the</text>
+<text x="548.0" y="461.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">  Clausius heat rule δQ = T dS from quantum states.</text>
+<text x="548.0" y="476.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• Heat rule alone fixes NONE of: energy conservation (∇·T=0),</text>
+<text x="548.0" y="491.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  a constant Λ, or Bekenstein–Hawking factor η = 1/(4Għ).</text>
+<text x="548.0" y="506.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Single smooth 4D coordinate patch; classical symmetric T.</text>
+<text x="548.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">• Quantum corrections to horizon entropy are left out.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · ClausiusTraceFreeEquivalence.lean</text>
+</svg>

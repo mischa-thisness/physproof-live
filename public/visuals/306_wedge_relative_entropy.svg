@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.4" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Unconditionally, 4D free-scalar wedge coherent Araki relative entropy equals finite boost energy</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Rindler wedges, shifted sub-wedge, and left-wedge control</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Smooth f supported in W_R gives unitary W(f) ∈ M(W_R) and finite D(W(f)Ω ‖ Ω) = 2π⟨K_boost⟩</text>
+<polygon points="248.0,232.0 458.0,124.0 458.0,340.0" fill="#38BDF8" fill-opacity="0.11" stroke="#38BDF8" stroke-width="1.3"/>
+<polygon points="306.0,232.0 458.0,153.8 458.0,310.2" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polygon points="248.0,232.0 38.0,124.0 38.0,340.0" fill="#F87171" fill-opacity="0.07" stroke="#F87171" stroke-width="1.0" stroke-dasharray="3 3"/>
+<line x1="38.0" y1="340.0" x2="458.0" y2="124.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="38.0" y1="124.0" x2="458.0" y2="340.0" stroke="#4B5870" stroke-width="1.1"/>
+<polyline points="397.0,286.9 392.4,283.5 388.0,280.2 383.9,277.0 380.1,273.9 376.6,270.9 373.3,268.0 370.3,265.1 367.5,262.3 365.0,259.6 362.7,256.9 360.6,254.3 358.8,251.7 357.2,249.1 355.8,246.6 354.6,244.1 353.7,241.7 352.9,239.2 352.4,236.8 352.1,234.4 352.0,232.0 352.1,229.6 352.4,227.2 352.9,224.8 353.7,222.3 354.6,219.9 355.8,217.4 357.2,214.9 358.8,212.3 360.6,209.7 362.7,207.1 365.0,204.4 367.5,201.7 370.3,198.9 373.3,196.0 376.6,193.1 380.1,190.1 383.9,187.0 388.0,183.8 392.4,180.5 397.0,177.1" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.7"/>
+<line x1="392.4" y1="180.5" x2="397.0" y2="177.1" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arr-c)"/>
+<ellipse cx="394.0" cy="232.0" rx="25.0" ry="15.0" fill="#38BDF8" fill-opacity="0.35" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="394.0" y="235.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">supp(f)</text>
+<text x="452.0" y="204.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">W_R + (0,1,0,0)</text>
+<line x1="364.0" y1="294.0" x2="352.0" y2="334.0" stroke="#38BDF8" stroke-width="1.0"/>
+<text x="352.0" y="348.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#38BDF8" text-anchor="middle">W_R (boost flow)</text>
+<ellipse cx="102.0" cy="232.0" rx="24.0" ry="15.0" fill="#F87171" fill-opacity="0.28" stroke="#F87171" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="102.0" y="235.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#EEF2F8" text-anchor="middle">supp(g)</text>
+<text x="102.0" y="206.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#F87171" text-anchor="middle">Control in W_L:</text>
+<text x="102.0" y="264.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#F87171" text-anchor="middle">D_right = 0, ⟨K⟩ &lt; 0</text>
+<line x1="36.0" y1="362.0" x2="504.0" y2="362.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="384.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Quadratic scaling &amp; monotonicity under wedge inclusion</text>
+<text x="36.0" y="400.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">D(ψ_{λf} ‖ Ω) = λ² · E_boost(f) · D = 0 iff massShellRestriction f = 0 (ψ_f = Ω)</text>
+<line x1="82.0" y1="422.0" x2="82.0" y2="550.0" stroke="#131924" stroke-width="1.0"/>
+<text x="82.0" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="166.6" y1="422.0" x2="166.6" y2="550.0" stroke="#131924" stroke-width="1.0"/>
+<text x="166.6" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="251.2" y1="422.0" x2="251.2" y2="550.0" stroke="#131924" stroke-width="1.0"/>
+<text x="251.2" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="335.8" y1="422.0" x2="335.8" y2="550.0" stroke="#131924" stroke-width="1.0"/>
+<text x="335.8" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">1.5</text>
+<line x1="420.3" y1="422.0" x2="420.3" y2="550.0" stroke="#131924" stroke-width="1.0"/>
+<text x="420.3" y="565.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="82.0" y1="550.0" x2="488.0" y2="550.0" stroke="#131924" stroke-width="1.0"/>
+<text x="75.0" y="553.5" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="82.0" y1="508.7" x2="488.0" y2="508.7" stroke="#131924" stroke-width="1.0"/>
+<text x="75.0" y="512.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="82.0" y1="467.4" x2="488.0" y2="467.4" stroke="#131924" stroke-width="1.0"/>
+<text x="75.0" y="470.9" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">4</text>
+<line x1="82.0" y1="426.1" x2="488.0" y2="426.1" stroke="#131924" stroke-width="1.0"/>
+<text x="75.0" y="429.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC" text-anchor="end">6</text>
+<polyline points="82.0,550.0 87.1,550.0 92.2,549.9 97.2,549.8 102.3,549.7 107.4,549.5 112.5,549.3 117.5,549.1 122.6,548.8 127.7,548.5 132.8,548.1 137.8,547.8 142.9,547.3 148.0,546.9 153.1,546.4 158.1,545.8 163.2,545.2 168.3,544.6 173.3,544.0 178.4,543.3 183.5,542.6 188.6,541.8 193.6,541.0 198.7,540.2 203.8,539.3 208.9,538.4 214.0,537.4 219.0,536.5 224.1,535.4 229.2,534.4 234.2,533.3 239.3,532.1 244.4,531.0 249.5,529.8 254.6,528.5 259.6,527.2 264.7,525.9 269.8,524.6 274.9,523.2 279.9,521.7 285.0,520.3 290.1,518.8 295.1,517.2 300.2,515.6 305.3,514.0 310.4,512.4 315.4,510.7 320.5,509.0 325.6,507.2 330.7,505.4 335.8,503.5 340.8,501.7 345.9,499.8 351.0,497.8 356.0,495.8 361.1,493.8 366.2,491.7 371.3,489.6 376.3,487.5 381.4,485.3 386.5,483.1 391.6,480.9 396.7,478.6 401.7,476.3 406.8,473.9 411.9,471.5 417.0,469.1 422.0,466.6 427.1,464.1 432.2,461.5 437.3,459.0 442.3,456.3 447.4,453.7 452.5,451.0 457.5,448.3 462.6,445.5 467.7,442.7 472.8,439.8 477.8,437.0 482.9,434.0 488.0,431.1" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+<polyline points="82.0,550.0 87.1,550.0 92.2,550.0 97.2,549.9 102.3,549.8 107.4,549.7 112.5,549.6 117.5,549.5 122.6,549.3 127.7,549.1 132.8,548.9 137.8,548.7 142.9,548.4 148.0,548.2 153.1,547.9 158.1,547.6 163.2,547.2 168.3,546.9 173.3,546.5 178.4,546.1 183.5,545.7 188.6,545.2 193.6,544.8 198.7,544.3 203.8,543.8 208.9,543.3 214.0,542.7 219.0,542.1 224.1,541.6 229.2,540.9 234.2,540.3 239.3,539.6 244.4,539.0 249.5,538.3 254.6,537.5 259.6,536.8 264.7,536.0 269.8,535.2 274.9,534.4 279.9,533.6 285.0,532.8 290.1,531.9 295.1,531.0 300.2,530.1 305.3,529.1 310.4,528.2 315.4,527.2 320.5,526.2 325.6,525.2 330.7,524.1 335.8,523.1 340.8,522.0 345.9,520.9 351.0,519.7 356.0,518.6 361.1,517.4 366.2,516.2 371.3,515.0 376.3,513.7 381.4,512.5 386.5,511.2 391.6,509.9 396.7,508.6 401.7,507.2 406.8,505.9 411.9,504.5 417.0,503.1 422.0,501.6 427.1,500.2 432.2,498.7 437.3,497.2 442.3,495.7 447.4,494.1 452.5,492.6 457.5,491.0 462.6,489.4 467.7,487.8 472.8,486.1 477.8,484.4 482.9,482.7 488.0,481.0" fill="none" stroke="#34D399" stroke-width="2.0" stroke-dasharray="5 3"/>
+<circle cx="251.2" cy="529.4" r="4.0" fill="#38BDF8"/>
+<circle cx="420.3" cy="467.4" r="4.0" fill="#38BDF8"/>
+<text x="400.0" y="454.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#38BDF8" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">W_R: D(2f) = 4·D(f)</text>
+<text x="488.0" y="541.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.7" font-weight="600" fill="#34D399" text-anchor="end" paint-order="stroke" stroke="#000000" stroke-width="4.5" stroke-linejoin="round">Smaller shifted wedge: D_sub ≤ D_W</text>
+<line x1="82.0" y1="422.0" x2="82.0" y2="550.0" stroke="#4B5870" stroke-width="1.1"/>
+<line x1="82.0" y1="550.0" x2="488.0" y2="550.0" stroke="#4B5870" stroke-width="1.1"/>
+<text x="285.0" y="578.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="400" fill="#8B97AC" text-anchor="middle">Coherent source scaling λ (f → λf)</text>
+<text x="36.0" y="602.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">No entropy assumption (hrel) is used: Araki S_rel is computed directly from Bisognano–Wichmann.</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Unconditional theorem &amp; support control</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0461 · PhysProof.Physics.QFT.FreeField.WedgeRelativeEntropy</text>
+<rect x="548.0" y="114.0" width="376.0" height="144.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.8" font-weight="600" fill="#38BDF8">wedge_coherent_arakiRelativeEntropy (m &gt; 0, supp f ⊆ W_R):</text>
+<text x="562.0" y="156.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">• ψ_f = W(f)Ω ∈ Dom(K_boost),  0 ≤ E_boost(f)</text>
+<text x="562.0" y="175.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.1" font-weight="600" fill="#34D399">• arakiRelativeEntropy(ψ_f ‖ Ω) = E_boost(f) &lt; ⊤</text>
+<text x="562.0" y="194.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#38BDF8">• E_boost(f) = −π · Δ_PJ(f, ∂_boost f)</text>
+<text x="562.0" y="213.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="400" fill="#EEF2F8">• D = 0  ↔  massShellRestriction f = 0  ↔  ψ_f = Ω</text>
+<text x="562.0" y="236.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#8B97AC">Strictly UNCONDITIONAL (no hrel hypothesis); standard axioms only.</text>
+<rect x="548.0" y="272.0" width="376.0" height="116.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="273.0" x2="923.0" y2="273.0" stroke="#F87171" stroke-width="2.0"/>
+<text x="562.0" y="293.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.8" font-weight="600" fill="#F87171">Support-location control proved in file:</text>
+<text x="562.0" y="312.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="600" fill="#EEF2F8">left_wedge_excitation_zero_right_araki_neg_boost_energy</text>
+<text x="562.0" y="330.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">If supp(g) ⊆ W_L, then W(g) ∈ M(W_R)' leaves every right-</text>
+<text x="562.0" y="345.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">wedge observable unchanged: D_right = 0 while global boost</text>
+<text x="562.0" y="360.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#FBBF24">energy is negative — proving supp(f) ⊆ W_R cannot be dropped.</text>
+<text x="562.0" y="377.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.6" font-weight="400" fill="#8B97AC">Also proved: wedge_coherent_araki_nonzero_finite_witness.</text>
+<line x1="548.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">• RELATIVE ENTROPY ONLY: does NOT prove subregion entropy</text>
+<text x="548.0" y="461.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  is infinite or that entropy differences ΔS are finite.</text>
+<text x="548.0" y="476.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• Unconditional COHERENT STATES ONLY (distinct from the</text>
+<text x="548.0" y="491.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">  conditional general 1st law assuming hrel in PP-0458).</text>
+<text x="548.0" y="506.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Massive (m &gt; 0) free scalar field on flat 4D Rindler wedge.</text>
+<text x="548.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">• Excludes non-coherent states, bounded regions, interactions, GR.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · WedgeRelativeEntropy.lean</text>
+</svg>

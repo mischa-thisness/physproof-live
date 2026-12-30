@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<defs><marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#38BDF8"/></marker></defs>
+<text x="36.0" y="42.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.6" font-weight="650" fill="#EEF2F8" letter-spacing="-0.015em">Einstein–Hilbert action on one patch is stationary under compact metric variations iff G = 0</text>
+<line x1="36.0" y1="58.0" x2="924.0" y2="58.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Compactly supported metric dent g_ε = g + εv on one patch U ⊂ ℝⁿ</text>
+<text x="36.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Any dimension ι and any non-degenerate signature · v symmetric, smooth, tsupport(v) ⊆ K ⊂ U</text>
+<rect x="44.0" y="118.0" width="452.0" height="162.0" fill="#0B101A" stroke="#4B5870" stroke-width="1.2" stroke-dasharray="5 3" rx="8.0"/>
+<text x="58.0" y="138.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.2" font-weight="600" fill="#8B97AC">Open coordinate patch U ⊂ ℝⁿ (smooth metric g)</text>
+<ellipse cx="174.0" cy="206.0" rx="98.0" ry="52.0" fill="#38BDF8" fill-opacity="0.11" stroke="#38BDF8" stroke-width="1.5"/>
+<ellipse cx="174.0" cy="206.0" rx="56.0" ry="28.0" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="174.0" y="202.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">Compact K ⊂ U</text>
+<text x="174.0" y="217.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.6" font-weight="400" fill="#38BDF8" text-anchor="middle">tsupport(v) ⊆ K</text>
+<text x="174.0" y="245.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.4" font-weight="400" fill="#34D399" text-anchor="middle">v = 0 &amp; ∂v = 0 on ∂K</text>
+<text x="294.0" y="164.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.4" font-weight="600" fill="#EEF2F8">Palatini variation:</text>
+<text x="294.0" y="184.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#38BDF8">d/dε|_{0} ∫_K R √|g|</text>
+<text x="294.0" y="204.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="600" fill="#34D399">= −∫_K G^{ab} v_{ab} √|g|</text>
+<text x="294.0" y="224.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.2" font-weight="400" fill="#FBBF24">  + ∫_K ∇_c W^c √|g|</text>
+<line x1="294.0" y1="232.0" x2="434.0" y2="232.0" stroke="#F87171" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="294.0" y="249.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399">Divergence = 0 (compact v)!</text>
+<line x1="36.0" y1="302.0" x2="504.0" y2="302.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="36.0" y="324.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Lean stationary vs non-stationary witnesses (4D curved metrics)</text>
+<text x="36.0" y="340.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">Each variational action tested on a curved solution that passes and one that fails</text>
+<rect x="44.0" y="362.0" width="166.0" height="30.0" fill="#111724" stroke="#1F2735" stroke-width="1.0"/>
+<text x="127.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">Curved 4D witness metric</text>
+<rect x="210.0" y="362.0" width="140.0" height="30.0" fill="#111724" stroke="#1F2735" stroke-width="1.0"/>
+<text x="280.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">Vacuum ∫ R √|g|</text>
+<rect x="350.0" y="362.0" width="146.0" height="30.0" fill="#111724" stroke="#1F2735" stroke-width="1.0"/>
+<text x="423.0" y="381.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="600" fill="#EEF2F8" text-anchor="middle">Λ=1 ∫ (R−2Λ) √|g|</text>
+<rect x="44.0" y="392.0" width="166.0" height="40.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0"/>
+<text x="54.0" y="409.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#EEF2F8">Schwarzschild (M = 2)</text>
+<text x="54.0" y="423.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#8B97AC">R_{2323} ≠ 0</text>
+<rect x="210.0" y="392.0" width="140.0" height="40.0" fill="#34D399" fill-opacity="0.12" stroke="#1F2735" stroke-width="1.0"/>
+<text x="280.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399" text-anchor="middle">STATIONARY ✓</text>
+<rect x="350.0" y="392.0" width="146.0" height="40.0" fill="#F87171" fill-opacity="0.12" stroke="#1F2735" stroke-width="1.0"/>
+<text x="423.0" y="416.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#F87171" text-anchor="middle">NON-STATIONARY ✗</text>
+<rect x="44.0" y="432.0" width="166.0" height="40.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0"/>
+<text x="54.0" y="449.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#EEF2F8">de Sitter (R = 4, Λ = 1)</text>
+<text x="54.0" y="463.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#8B97AC">G + g = 0</text>
+<rect x="210.0" y="432.0" width="140.0" height="40.0" fill="#F87171" fill-opacity="0.12" stroke="#1F2735" stroke-width="1.0"/>
+<text x="280.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#F87171" text-anchor="middle">NON-STATIONARY ✗</text>
+<rect x="350.0" y="432.0" width="146.0" height="40.0" fill="#34D399" fill-opacity="0.12" stroke="#1F2735" stroke-width="1.0"/>
+<text x="423.0" y="456.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#34D399" text-anchor="middle">STATIONARY ✓</text>
+<rect x="44.0" y="472.0" width="166.0" height="40.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0"/>
+<text x="54.0" y="489.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="600" fill="#EEF2F8">Exp FLRW (expFLRW)</text>
+<text x="54.0" y="503.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.3" font-weight="400" fill="#8B97AC">curved, G ≠ 0</text>
+<rect x="210.0" y="472.0" width="140.0" height="40.0" fill="#F87171" fill-opacity="0.12" stroke="#1F2735" stroke-width="1.0"/>
+<text x="280.0" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#F87171" text-anchor="middle">NON-STATIONARY ✗</text>
+<rect x="350.0" y="472.0" width="146.0" height="40.0" fill="#0B101A" fill-opacity="1.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="423.0" y="496.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="600" fill="#8B97AC" text-anchor="middle">(needs matching Λ)</text>
+<text x="36.0" y="538.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">2D note: in n = 2, G = 0 identically so ∫ R √|g| is stationary for every metric.</text>
+<text x="36.0" y="558.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#8B97AC">Witnesses: schwarzschild_eh_stationary_and_lambda_nonstationary_witness,</text>
+<text x="36.0" y="574.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.4" font-weight="400" fill="#8B97AC">deSitter_lambda_stationary_and_vacuum_nonstationary_witness, expFLRW_nonstationary.</text>
+<line x1="526.0" y1="72.0" x2="526.0" y2="612.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="84.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12.2" font-weight="600" fill="#EEF2F8">Headline equivalence &amp; Λ companion</text>
+<text x="548.0" y="100.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.3" font-weight="400" fill="#8B97AC">PP-0467 · EinsteinHilbertVariation</text>
+<rect x="548.0" y="114.0" width="376.0" height="152.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="115.0" x2="923.0" y2="115.0" stroke="#38BDF8" stroke-width="2.0"/>
+<text x="562.0" y="135.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.0" font-weight="600" fill="#38BDF8">ehActionOn_stationary_iff_einstein_eq_zero:</text>
+<text x="562.0" y="155.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">Given smooth non-degenerate metric g on open U ⊂ ℝ^ι:</text>
+<text x="562.0" y="176.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#EEF2F8">(∀ compact K ⊆ U, ∀ smooth symm v, tsupport v ⊆ K,</text>
+<text x="572.0" y="193.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.5" font-weight="400" fill="#EEF2F8">deriv (fun ε =&gt; ehActionOn K (g + εv)) 0 = 0)</text>
+<text x="562.0" y="214.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="9.5" font-weight="600" fill="#34D399">↔   ∀ x ∈ U, einsteinTensor g x = 0</text>
+<text x="562.0" y="236.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.9" font-weight="400" fill="#C5CEDB">Companion theorem with cosmological constant Λ:</text>
+<text x="562.0" y="252.0" font-family='"Google Sans Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace' font-size="8.9" font-weight="400" fill="#A78BFA">ehLambdaActionOn Λ stationary  ↔  G + Λ·g = 0.</text>
+<rect x="548.0" y="280.0" width="376.0" height="108.0" fill="#0B101A" stroke="#1F2735" stroke-width="1.0" rx="4.0"/>
+<line x1="549.0" y1="281.0" x2="923.0" y2="281.0" stroke="#34D399" stroke-width="2.0"/>
+<text x="562.0" y="301.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.6" font-weight="600" fill="#34D399">Fundamental lemma step (no vacuous flat metrics):</text>
+<text x="562.0" y="321.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">If −∫_K G^{ab} v_{ab} √|det g| = 0 for every smooth</text>
+<text x="562.0" y="337.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">compactly supported symmetric bump v, bump-function</text>
+<text x="562.0" y="353.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#C5CEDB">localization forces G^{ab}(x) = 0 at every x ∈ U.</text>
+<text x="562.0" y="371.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="8.8" font-weight="400" fill="#8B97AC">Works in arbitrary dimension and arbitrary metric signature.</text>
+<line x1="548.0" y1="408.0" x2="924.0" y2="408.0" stroke="#1F2735" stroke-width="1.0"/>
+<text x="548.0" y="428.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="10.8" font-weight="600" fill="#FBBF24">Hypotheses &amp; explicitly NOT verified / limits</text>
+<text x="548.0" y="446.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#FBBF24">• Classical curvature action ∫ R √|det g| is GIVEN as input;</text>
+<text x="548.0" y="461.2" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">  gives no derivation of why spacetime uses this action.</text>
+<text x="548.0" y="476.4" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#C5CEDB">• Single coordinate patch + compactly supported variations only:</text>
+<text x="548.0" y="491.6" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">  NO Gibbons–Hawking–York boundary terms, NO multi-chart</text>
+<text x="548.0" y="506.8" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#F87171">  manifolds, and NO coupled matter action in this module.</text>
+<text x="548.0" y="522.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.1" font-weight="400" fill="#8B97AC">• Continuum limit from discrete causal-set action NOT proved.</text>
+<text x="548.0" y="608.0" font-family='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="9.0" font-weight="400" fill="#8B97AC">Standard axioms only · 0 sorry · EinsteinHilbertVariation.lean</text>
+</svg>
