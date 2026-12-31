@@ -977,13 +977,16 @@ test('The live feed in Chrome right after an update of the site: a file that is 
     try {
       const list = createStoryList(root, { room: 'main', top: document.createElement('div'), assetUrl: (p) => p, isVisible: () => true, lines: createLineStories('main'), hasLines: () => true, onCount() {}, makeWhoNode() {}, statusOf: (r) => r.status, notesOf() {}, getSnapshot() {}, loadRun() {}, lookupModule() {} });
       await list.start();
+      const atFirst = asked.length;
+      list.show('ALL', '');
       for (let i = 0; i < 100 && root.querySelectorAll('.is-work, .is-building').length < 2; i++) await new Promise((r) => setTimeout(r, 50));
-      return { asked, rows: [...root.querySelectorAll('.ls-row.is-work, .ls-row.is-building')].map((n) => n.querySelector('b').textContent + n.querySelector('.ls-text').lastChild.previousSibling?.textContent) };
+      return { atFirst, asked, rows: [...root.querySelectorAll('.ls-row.is-work, .ls-row.is-building')].map((n) => n.querySelector('b').textContent + n.querySelector('.ls-text').lastChild.previousSibling?.textContent) };
     } finally {
       window.fetch = real;
       root.remove();
     }
   })()`);
+  assert.equal(busy.atFirst, 0, 'TOP shows no lines of agents, so it does not ask for them');
   assert.deepEqual(busy.asked, [0, 70000], 'it asks until it has seen a whole day');
   assert.equal(busy.rows.length, 2);
   assert.match(busy.rows[0], /^compiling/);

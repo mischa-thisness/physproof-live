@@ -15,7 +15,7 @@ test('index in Chrome: the module page reaches up to the top bar, and figures, f
     const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
     t.after(() => cdp.close());
     await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 });
-    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/` });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#index` });
     const seen = await cdp.evalJs(`(async () => {
       const until = async (ok) => { for (let i = 0; i < 400 && !ok(); i++) await new Promise((r) => setTimeout(r, 25)); };
       const box = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { top: r.top, right: r.right, bottom: r.bottom, left: r.left, mid: (r.top + r.bottom) / 2 }; };

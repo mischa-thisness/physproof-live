@@ -52,7 +52,7 @@ python3 -c "import json,sys; sys.path.insert(0,'scripts'); import chronicle_buil
 node --test tests/live_stories.test.mjs
 ```
 
-**Card in the live feed.** The `sync-corpus` job uploads the journal and posts the card for its newest entry, once. Never post that card by hand. If one sync brings two new entries, only the newest gets a card: post the other one by hand. Post by hand also what is worth a card but has no journal entry:
+**Card in the live feed.** The `sync-corpus` job uploads the journal and posts the card for its newest entry, once. Never post a card for a journal entry by hand: `npm run sync:copy` writes the `feed` texts of all entries to `public/data/live-journal.json`, and the page shows each of them once. Post by hand only what is worth a card but has no journal entry:
 ```bash
 python3 scripts/emit_session_dispatch.py --dry-run --model "Gemini Neon (XHigh)" --tag PHYSICS \
   --plain "Title in plain words." --say "What it means, and what it is not." \
@@ -82,8 +82,17 @@ physproof-colab --stream-room main stream-trace --idle-timeout 1800 --trace-sess
 
 **Plain texts of modules.** `plain/<area>.json` holds two texts for each module, `plain` and `goal`. The site shows them only in rollovers and in the closed line "In plain words" of a module page. `python3 scripts/build_plain.py` writes them to `public/data/plain-<area>.json` and names modules without text and texts without module. Run it after a change to a text and after the extractor. These files go online with a release; the sync job doesn't touch them.
 
-**Work without a sender.** `scripts/live_watch.py` runs as a service on Mischa's computers. Push your branch, and it says in the feed what is new: at most one note per topic in five minutes, with the first line of the latest commit, as a draft until it is on `main`. So write commit subjects that somebody outside the project understands. For test builds outside `physproof-colab`, push a file `ERRORS.txt` with a line `passed 17, failed 1, blocked 2` to `BRANCH-errors`.
-- To say more, run this on a computer that reaches the site (a cloud container can't): `python3 scripts/live_note.py --topic "Interrupts for the processor" --text "17 of 19 files compile."` Use the same `--topic` every time. It refuses words that claim a result, such as "proved": what is on `main` gets a journal entry instead.
+**Findings, surprises, dead ends and summaries.** Mischa wants fewer entries about the work itself and more that are worth reading (31 December 2026). The feed opens with TOP: the journal, dispatch cards, large builds that ended, and these cards. Agents' steps, notes, small builds and stopped drafts are under ALL. When you find something worth telling, also an idea that failed, add one line to the message of your commit, and `scripts/live_watch.py` makes a card of it:
+```
+Live: DEAD END | Three layers were not enough. | The sum still grows, so the idea needs a new cut-off.
+```
+- The kinds are `FINDING`, `SURPRISE`, `DEAD END` and `RECAP`. The title is a whole sentence of at most 110 characters, the text has at most 260. Write for somebody without physics or Lean: what is odd or good about it, and what is still open. It can be a question or an image, as long as it is literally true.
+- One card for a stretch of work is enough, and none is better than a dull one. Files that compile are no card.
+- Until the commit is on `main`, the page marks the card as a draft, and words that claim a result, such as "proved", are refused. The same line on `main` later is not posted twice.
+- Without a commit, on a computer that reaches the site: `python3 scripts/live_note.py --tag "DEAD END" --title "..." --text "..."` (`--dry-run` first).
+- Every three hours `scripts/live_cards.py` lets Claude Code on the Legion write up to four cards from the public thoughts and commits of that time. Each card has to name its lines, and a second reading drops what they don't support.
+
+**Work without a sender.** `scripts/live_watch.py` runs as a service on the Legion. Push your branch, and at most once an hour the feed gets a short note on it under ALL, with the first line of the latest commit, as a draft until it is on `main`. So write commit subjects that somebody outside the project understands. There is no need to push small steps only to be seen. For test builds outside `physproof-colab`, push a file `ERRORS.txt` with a line `passed 17, failed 1, blocked 2` to `BRANCH-errors`.
 - `--no-stream` is only for short commands between two steps of a build that reports in one of these ways.
 
 **Graph and theorem data.** After a Lean change, commit it in `PhysProof` first (full history: `git fetch --unshallow` in a shallow clone), then:
