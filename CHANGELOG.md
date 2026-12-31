@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **Metadata for the Permanent Archive (`.zenodo.json`):** what Zenodo shows for a GitHub release of this repository: title, author, licence, and in plain words what is proved, what is not claimed and what AI models did. The MIT licence doesn't cover the draft paper, and the text says so.
+- **Check `archive` (`scripts/docs_gate.py`, `tests/docs_gate.test.mjs`):** in each of the four repositories, `.zenodo.json` has to give the author, ORCID iD, title and licence of `CITATION.cff`, and must not hold an email address.
+- **Rule for Releases (`AGENTS.md`):** every published GitHub release becomes a permanent public record, so files alone never get a release of their own.
+
+### Changed
+- **Title of `physproof-system` in `CITATION.cff` and `src/agent_interop.ts`:** it now says “models of” an instruction set, a microkernel and a chip design. “Proof-to-Transistor Silicon” could be read as a claim about a real chip.
 
 ## [0.19.152] - 2026-12-30
 ### Added

@@ -2492,7 +2492,7 @@ const FALLBACK_CITATION_CFF_BY_REPO: Record<string, string> = {
   physproof: FALLBACK_CITATION_CFF,
   system: [
     'cff-version: 1.2.0',
-    'title: "PhysProof System: Zero-Mathlib Lean 4 RISC-V ISA, Stage-3 Microkernel, Pure-CIC0 CMOS & Proof-to-Transistor Silicon, and Bare-Metal Enclave Stack"',
+    'title: "PhysProof System: Zero-Mathlib Lean 4 Models of a RISC-V Instruction Set, a Microkernel and a Chip Design, with Bare-Metal Rust"',
     'message: "If you use or reference PhysProof System, please cite it using the metadata below and record the verified Git commit SHA."',
     'type: software',
     'authors:',
