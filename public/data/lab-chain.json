@@ -1,8 +1,8 @@
 {
  "date": "2026-12-31",
- "stamp": "Lean statements read at PhysProof 9a2410c1, 31 December 2026",
+ "stamp": "Lean statements read at PhysProof 59509882, 31 December 2026",
  "commits": {
-  "main": "9a2410c1"
+  "main": "59509882"
  },
  "links": [
   {
@@ -1404,8 +1404,33 @@
    "scope": "",
    "theorems": [],
    "assumes": [],
-   "gap": "The chain ends in the equation we already had. Without a number that differs, no experiment can favour the information story over general relativity.",
-   "near": [],
+   "gap": "The chain ends in the equation we already had. It is proved that this can’t be otherwise as things stand: on a connected patch the heat rule at the fixed rate 1/(4Għ) and conserved energy have the same solutions as Einstein’s equation with some Λ. A prediction needs an extra assumption. For five of them the changed equation is worked out: entropy that depends on curvature, extra entropy that is produced, energy that leaks into Λ, a field whose entropy depends on curvature, and a logarithm of the area. None is derived from the quantum side or compared with data. The second in one case and the last at one size only look like another value of G. Without a number that differs, no experiment can favour the information story over general relativity.",
+   "near": [
+    {
+     "name": "nonlinear_chain_solutions_eq_gr_solutions",
+     "file": "PhysProof/Physics/Gravity/ChainObservationalEquivalence.lean",
+     "line": 1366,
+     "where": "main",
+     "says": "connected 4D patch: the chain’s assumptions and Einstein’s equation with some Λ have the same solutions, so quantities computed from metric and matter agree",
+     "mainLine": 1366
+    },
+    {
+     "name": "higherCurvature_separates_from_gr",
+     "file": "PhysProof/Physics/Gravity/ChainObservationalEquivalence.lean",
+     "line": 1777,
+     "where": "main",
+     "says": "extra assumption “entropy depends on curvature”: some solutions fit general relativity for no value of G and no Λ",
+     "mainLine": 1777
+    },
+    {
+     "name": "logArea_constant_area_eq_gr_rescaled_G",
+     "file": "PhysProof/Physics/Gravity/ChainObservationalEquivalence.lean",
+     "line": 2634,
+     "where": "main",
+     "says": "extra assumption “logarithm of the area”: at one size of horizon it is general relativity with another G",
+     "mainLine": 2634
+    }
+   ],
    "exp": {
     "kind": "none",
     "text": "Candidates are on the causal branch (B7).",
@@ -1417,7 +1442,7 @@
     "H4",
     "H6"
    ],
-   "plain": "A new theory earns its place by predicting something the old one does not. This chain has no such number yet."
+   "plain": "A new theory earns its place by predicting something the old one does not. This chain has none, and that is proved now: with the assumptions made so far it allows exactly the spacetimes that general relativity allows."
   },
   {
    "id": "L20",
@@ -2278,7 +2303,7 @@
    "scope": "",
    "theorems": [],
    "assumes": [],
-   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved in four dimensions. One piece is: in 4D de Sitter spacetime the curvature at a point, read off as a mean over many random sets, gives the total curvature of a compact region when added up. The adding up is an integral over the given spacetime, not the action of a set of points. In two dimensions the mean action of a curved diamond is proved to tend to 1 plus a quarter of the total curvature. There this total is a boundary term without gravity, and single samples vary. For the Einstein–Hilbert action itself, on one patch and without matter, it is proved that being at rest means Einstein’s equation. The step from the dots to it is missing.",
+   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved in four dimensions. One piece is: in 4D de Sitter spacetime the curvature at a point, read off as a mean over many random sets, gives the total curvature of a compact region when added up. The adding up is an integral over the given spacetime, not the action of a set of points. For the action of random points in flat 4D spacetime another piece is proved: its mean in a double cone, divided by the square root of the density, tends to the area of the sphere at the waist. Flat space has no curvature to find, so this is the edge of the action and not its Einstein part. It is a mean over many random sets, and single sets vary. In two dimensions the mean action of a curved diamond is proved to tend to 1 plus a quarter of the total curvature. There this total is a boundary term without gravity, and single samples vary. For the Einstein–Hilbert action itself, on one patch and without matter, it is proved that being at rest means Einstein’s equation. The step from the dots to it is missing.",
    "near": [
     {
      "name": "benincasaDowkerAction",
@@ -2311,6 +2336,14 @@
      "where": "main",
      "says": "4D de Sitter: means of the curvature at single points, integrated over a compact region, tend to ∫R dV; not yet the action of a set",
      "mainLine": 5926
+    },
+    {
+     "name": "scaledMeanAction4D_tendsto_jointArea",
+     "file": "PhysProof/Foundations/Pregeometry/FlatFourDimDiamondActionLimit.lean",
+     "line": 3062,
+     "where": "main",
+     "says": "flat 4D double cone: the mean action over many random sets, divided by √ρ, tends to the area πT² of the sphere at the waist; no curvature, no single set",
+     "mainLine": 3062
     }
    ],
    "exp": {
@@ -2432,8 +2465,8 @@
     "L16"
    ],
    "title": "A chain in name only",
-   "text": "ClassicalityToGravityChain puts a quantum system and Jacobson’s data side by side in one structure. Nothing connects the two; the example is empty flat space.",
-   "fix": "Replace by a statement with a shared object, or rename."
+   "text": "ClassicalityToGravityChain puts a quantum system and Jacobson’s data side by side in one structure. Nothing connects the two; the example is empty flat space. A newer theorem has a shared object: one wave of a free field weakens a superposition in a model of records and is the source in Einstein’s linear equation. But the gravity half rests on the balance of entropy and area, and for these waves that balance is equivalent to the linear equation. So that half is assumed, not derived, and the joint stays open.",
+   "fix": "Let the field itself make the records, and derive the balance of entropy and area."
   },
   {
    "id": "J09",
