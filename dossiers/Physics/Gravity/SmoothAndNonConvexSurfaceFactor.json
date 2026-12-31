@@ -109,7 +109,7 @@
     {
       "hypothesis_label": "The body is one of the listed kinds",
       "formal_binder": "Convex ℝ K",
-      "what_breaks_if_dropped": "A bounded open set made of endlessly many small balls has no finite value per area at all.",
+      "what_breaks_if_dropped": "A bounded open set made of endlessly many small balls has no finite value per area.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.irregular_open_set_diverges",
       "witness_module": "PhysProof.Physics.Gravity.SmoothAndNonConvexSurfaceFactor"
