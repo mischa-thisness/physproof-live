@@ -88,7 +88,7 @@
       "causal-set-pregeometry",
       "mathlib4"
     ],
-    "try_it": "The first player must say 1 in 2 of the 8 cases: next one 0, the one after 1. Their own bit doesn’t tell which. Always saying 0 is right 6 times in 8, and nothing does better. So 3/4 is the most that any order allows."
+    "try_it": "The first player must say 1 in 2 of the 8 cases: next one 0, the one after 1. Their own bit doesn’t tell which. Always saying 0 is right 6 times in 8, and nothing does better. So no order gets above 3/4."
   },
   "counterfactuals": [
     {
