@@ -108,7 +108,7 @@ print(json.dumps([draft[0], again, [e["text"] for e in main], dropped, push("cli
   assert.equal(main.length, 2);
   assert.ok(main.every((t) => !t.includes('draft=1')));
   assert.deepEqual(dropped, [[], 8, false]);
-  assert.deepEqual(allowed.slice(0, 3), [['not_supported', 'outdated'], ['not_supported', 'outdated', 'claims_result'], ['not_supported', 'outdated', 'claims_result']], 'a claim needs main');
+  assert.deepEqual(allowed.slice(0, 3), [['not_supported', 'outdated'], ['not_supported', 'outdated', 'claims_result', 'speaks_for_us'], ['not_supported', 'outdated', 'claims_result', 'speaks_for_us']], 'a claim needs main');
   assert.deepEqual(late, [[], 1, 0], 'without the second reading a card waits');
   assert.deepEqual(note, [[], []], 'no agent wrote it, and a bare count says nothing');
 });
@@ -118,11 +118,11 @@ test('cards: a draft does not claim a result, and no card speaks of other people
 def answer(line, is_draft):
     try: return bool(w.card_event("FINDING", *line.split(" | "), is_draft=is_draft))
     except ValueError: return False
-claims = ["This proves that gravity follows from information. | Yes.", "The agents showed that space comes from bits. | Yes.", "A proof of the area law is finished. | Yes.", "The theorem is true for all cases. | Yes.", "The agents derived Einstein's equation from entropy. | Yes.", "Gravity emerges from bits. | Yes."]
+claims = ["This proves that gravity follows from information. | Yes.", "The agents showed that space comes from bits. | Yes.", "A proof of the area law is finished. | Yes.", "The theorem is true for all cases. | Yes.", "The agents derived Einstein's equation from entropy. | Yes.", "Gravity emerges from bits. | Yes.", "Our statement came out right in one test. | Other cases are open.", "One run agreed with our formula. | Yes.", "The sum came out as we had expected. | Yes."]
 others = ["A published book has a slip in its first chapter. | Yes.", "The bound is too strong. | The authors forgot a case.", "The table (1987) is off. | Yes.", "A step by Miller is wrong. | Yes.", "It is off by two. | An agent read Miller's sum."]
 good = ["A sum in one of our statements is not zero. | An agent worked through a tiny case, and the slip may be on either side.", "Einstein's equation needs one more look. | What's missing is a bound, says Claude."]
 print(json.dumps([[answer(x, True) for x in claims], [answer(x, False) for x in claims], [answer(x, d) for x in others for d in (True, False)], [answer(x, True) for x in good]]))`);
-  assert.deepEqual(out, [Array(6).fill(false), Array(6).fill(true), Array(10).fill(false), [true, true]]);
+  assert.deepEqual(out, [Array(9).fill(false), Array(9).fill(true), Array(10).fill(false), [true, true]]);
 });
 
 test('summaries: a card needs lines that are there, their numbers and a second reading, and a failed try keeps the commits', () => {
@@ -150,7 +150,7 @@ def twice(first):
         n = seen.count(True)
         return {"cards": given[:1]} if schema is c.CARDS else {"verdicts": [{"card": 1, "why": "too much", **{f: n == 1 and f == first for f in c.FAULTS}}]}
     return len(c.write_cards(lines, [], now=now, ask=ask)), len(seen)
-again = [twice(f) for f in ("not_supported", "outdated", "claims_result", "about_others")]
+again = [twice(f) for f in ("speaks_for_us", "not_supported", "outdated", "claims_result", "about_others")]
 near = [{**lines[0], "id": f"L{i}", "ts": now + i * 400, "text": t} for i, t in enumerate(["An authored guess.", "The textbook has a slip.", "It skips a row.", "Something else."])]
 left = [x["text"] for x in c.ours(near)]
 many = [{"id": f"L{i}", "ts": i, "who": "loud" if i < 900 else f"quiet {i}", "text": "x" * 300} for i in range(910)]
@@ -172,7 +172,7 @@ print(json.dumps([[e["text"] for e in good], good[0]["model"], bad, len(logged),
     'Antigravity', [], 4, true, 11, true,
     [0, 1, false, [`[DISPATCH|card] title=${title} | tag=SURPRISE | plain`.slice(0, 60)], [], 1],
     ['Something else.'],
-    [[1, 4], [1, 4], [1, 4], [0, 2]],
+    [[1, 4], [1, 4], [1, 4], [1, 4], [0, 2]],
   ]);
 });
 
