@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.151] - 2026-12-30
+### Changed
+- **11 Proof Pages (`PP-0502` to `PP-0512`), Map, 4 Pictures and 5 Journal Entries:** after a cold read of 30 December, the texts name the conditions that they left out. Among them are weak gravity, coherent waves of a free field with mass, fields that are put in by hand, a region outside the horizon, and a positive continuous factor times flat spacetime. The corrected journal entries say so with a dated line. No theorem, status or count changes: 5 of 14 links stay proved in full.
+
+### Fixed
+- **Audit Record (`docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md`):** its note said that the scope line of `PP-0507` had been corrected, but only the line below it had been. Now it is, and the note says so.
+
 ## [0.19.150] - 2026-12-30
 ### Added
 - **Round 6 Technical Blueprint & Cold-Read Audit (`docs/blueprints/2026-12-30_chain_round6_technical_plan.md`, `docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md`, `docs/README.md`, `public/docs_data.js`):** Published the scrubbed Round 6 engineering blueprint for open chain steps (`B6`, `B9`, `L07`, `L10` / `J04`, `L18`) and the mechanically verified cold-read audit of public pages `PP-0502`–`PP-0512` (including `v0.19.145` and `v0.19.148` resolution status).
