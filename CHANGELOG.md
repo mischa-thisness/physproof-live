@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
-- **Stricter Cards for the Live Feed (`scripts/live_note.py`, `scripts/live_cards.py`, `scripts/live_watch.py`):** a draft card can't claim a result, and no card speaks about the work of people outside the project. A list of words refuses the plain cases, and a second reading by Claude Code looks for other wordings, now also in the cards that agents put into their commits. Tried with 46 cards that must not go out, some with instructions hidden in their lines: none got through in two runs. The automatic summaries (`--recap`) are not switched on yet.
+- **Stricter Cards for the Live Feed (`scripts/live_note.py`, `scripts/live_cards.py`, `scripts/live_watch.py`):** a draft card can't claim a result, and no card speaks about the work of people outside the project. A list of words refuses the plain cases, and a second reading by Claude Code looks for other wordings, now also in the cards that agents put into their commits. Tried with 46 cards that must not go out, some with instructions hidden in their lines: none got through in two runs. Since this version, the Legion also writes the automatic summaries (`--recap 3`).
 
 ## [0.19.154] - 2026-12-31
 ### Added
