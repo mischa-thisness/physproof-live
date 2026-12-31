@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Pass on to the live feed what happens where no sender runs: pushes of all threads, and Claude's sessions on this computer.
+"""Pass on to the live feed what happens on GitHub: cards that agents wrote, short notes on their branches, and summaries.
 
-    python3 scripts/live_watch.py                 # runs until it is stopped, one round a minute
+    python3 scripts/live_watch.py --recap 3       # runs until it is stopped, one round a minute
     python3 scripts/live_watch.py --once --dry-run --catch-up 60
 
-Work in the cloud and short test builds have no sender, but both push to GitHub, so their branches say where they stand. The
-first line of a commit is passed on only if an agent wrote it and nothing in it could be private or a claim. Otherwise the
-commit is only counted, because the feed keeps everything forever. Of the sessions on this computer only the number of files
-read, edits and commands is sent: no words, names or paths. A step counts only if it works in one of the four repositories
-below and touches no other project. On the computer that starts the Colab machines it also says how many are at work, and
-when they are at work but nothing has reached the feed.
+An agent that found something worth telling adds a line to the message of its commit, and it becomes a card in the feed:
+
+    Live: DEAD END | Three layers were not enough. | The sum still grows, so the idea needs a new cut-off.
+
+With `--recap 3`, live_cards.py also writes a few cards every three hours about what the agents thought and committed. The
+rest is routine and gets at most one note an hour for each topic: the first line of the latest commit, if an agent wrote it
+and nothing in it could be private or a claim. Branches without such a line or a test result say nothing. On the computer
+that starts the Colab machines it also says how many are at work, and when nothing of their work has reached the feed.
 """
 from __future__ import annotations
 
@@ -21,11 +23,11 @@ import re
 import subprocess
 import sys
 import time
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-from live_note import CLAIM_RE, clean, note_event, own_words, post
+from live_cards import MIN_LINES, fetch, thoughts, write_cards
+from live_note import CLAIM_RE, PLAIN_RE, UNSAFE_RE, card_event, clean, note_event, own_words, post
 
 OWNER = "mischa-thisness"
 REPOS = {
@@ -35,28 +37,21 @@ REPOS = {
     "physproof-forge": "The tools for paid machines",
 }
 STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "physproof-live-watch.json"
-SESSIONS = Path.home() / ".claude" / "projects"
 MACHINES = Path.home() / ".config" / "bitflux"  # the lists of Colab machines that this computer started
 OURS_RE = re.compile(r"(physproof|vendor|lean|rung2|pi-lab)[-_]")  # other projects use machines too
 MACHINES_KEY = "machines:"
+CARD_KEY = "card:"
 AT_WORK_S = 900  # a machine that got no command for longer is not counted
 SILENT_S = 600
 ROUND_S = 60
-QUIET_S = 300  # at most one note in this time for each topic
-SESSION_QUIET_S = 900  # and for the counts of sessions, which say less
+QUIET_S = 3600  # at most one note in this time for each topic
+MACHINES_QUIET_S = 1800
+TRY_AGAIN_S = 1800  # after a summary that could not be written
+CARD_RE = re.compile(r"^Live: *([A-Z ]+?) *\| *(.+?) *\| *(.+)$", re.M)
 RESULT_RE = re.compile(r"^passed (\d+), failed (\d+)(?:, blocked (\d+))?", re.M)
 ERRORS = "-errors"  # the branch with the compiler's output for the branch of the same name
 AGENT_RE = re.compile(r"(?P<claude>claude)[/-]|(?P<gemini>neon|gemini|agy|antigravity)[/-]")
-# Words that may be passed on: plain letters, numbers and signs. No addresses, folders, names of code, or long strings.
-PLAIN_RE = re.compile(r"[A-Za-z0-9 ,.;:'\"“”‘’()+\-–—/#%&×…²³⁺α-ωΑ-Ω−≤≥→é]+")
-UNSAFE_RE = re.compile(
-    r"://|(^|\s)\.{0,2}/|/[^\s/]+/|\d+\.\d+\.\d+\.\d+|[0-9a-f]*:[0-9a-f]*:|\S{25,}|\b\w+\.(com|net|org|io|dev|local|us)\b"
-    r"|\b[a-z]+-[a-z]+-om\b|\bzima\b|passw|secret|token|credential|private|\b(pass|pin|key|keys|login|iban|user)\b"
-    r"|(\d ?){6}|%[0-9a-f]{2}|\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{10,}\b",
-    re.I,
-)
 SKIP_RE = re.compile(r"^(dependabot|renovate|gh-pages|backup|zima)\b")
-TOOLS = {"Read": "read", "Grep": "read", "Glob": "read", "Edit": "edits", "Write": "edits", "MultiEdit": "edits", "NotebookEdit": "edits", "Bash": "commands"}
 
 
 def run(*cmd: str, timeout: int = 60) -> str:
@@ -112,24 +107,31 @@ def topic_of(repo: str, branch: str, title: str = "") -> str:
 
 
 def push_text(messages: list[str], result: tuple[int, int] | None, *, is_main: bool) -> str:
-    """Where a branch stands: what compiles, how many commits are new, and the latest that can be quoted."""
+    """Where a branch stands: what compiles, how many commits are new, and the latest that can be quoted. A bare count says nothing."""
     parts = []
     if result:
         parts.append(f"{result[0]} of {plural(result[1], 'file')} compile in the last test.")
     mine = [m for m in messages if not re.match(r"Merge (branch|remote|pull)", m)]
     if mine:
         said = next((words for m in reversed(mine) if agent_of(m) and (words := safe_words(m, is_draft=not is_main))), "")
-        parts.append(f"{plural(len(mine), 'new commit')}{' on main' if is_main else ''}." + (f" The latest: {short(said, 180)}." if said else ""))
+        if said:
+            parts.append(f"{plural(len(mine), 'new commit')}{' on main' if is_main else ''}. The latest: {short(said, 180)}.")
     return " ".join(" ".join(parts).split())
 
 
 class Watch:
-    def __init__(self, state: dict, *, catch_up_s: float = 0, repos: tuple[str, ...] = tuple(REPOS)) -> None:
+    def __init__(self, state: dict, *, catch_up_s: float = 0, repos: tuple[str, ...] = tuple(REPOS), recap_s: float = 0, recap_url: str = "") -> None:
         self.state = state
         self.repos = repos
         self.catch_up_s = catch_up_s
-        for key in ("refs", "topics", "posted", "waiting", "sessions", "steps"):
+        self.recap_s = recap_s
+        self.recap_url = recap_url
+        for key in ("refs", "topics", "posted", "waiting"):
             state.setdefault(key, {})
+        for key in ("cards", "cards_waiting", "commits"):  # titles of cards that went out, cards that didn't yet, and commits for the next summary
+            state.setdefault(key, [])
+        for key in ("sessions", "steps"):  # until the end of 2026 it counted steps here
+            state.pop(key, None)
 
     # -- GitHub ---------------------------------------------------------------------------------------------------------
     def look_at_repo(self, repo: str) -> None:
@@ -172,7 +174,11 @@ class Watch:
                 commits = [c for c in commits if c["sha"] in own]
         else:
             commits = [api(f"{repo}/commits/{new}")]
-        wait["messages"] += [c["commit"]["message"] for c in commits]
+        messages = [c["commit"]["message"] for c in commits]
+        wait["messages"] += messages
+        for message in messages:
+            if agent := agent_of(message):
+                self.read_message(message, agent, is_main=branch == "main")
 
     def pushes_to_post(self, now: float) -> list[tuple[str, dict]]:
         out = []
@@ -202,32 +208,36 @@ class Watch:
             self.state["topics"][key] = topic_of(repo, branch, pulls[0]["title"] if is_agents else "")
         return note_event(self.state["topics"][key], text, model=agent or "GitHub", is_draft=not is_main)
 
-    # -- Claude's sessions on this computer -------------------------------------------------------------------------------
-    def look_at_sessions(self, now: float) -> None:
-        for path in SESSIONS.glob("*/**/*.jsonl") if SESSIONS.is_dir() else ():
-            info = path.stat()
-            if now - info.st_mtime > 3600:
-                continue
-            with path.open("rb") as f:
-                if str(path) not in self.state["sessions"]:  # what was done before the first look isn't news
-                    self.state["sessions"][str(path)] = {"at": f.read(info.st_size).rfind(b"\n") + 1}  # the last line may be half written
-                seen = self.state["sessions"][str(path)]
-                f.seek(seen["at"])
-                new = f.read()
-            whole = new[: new.rfind(b"\n") + 1]
-            seen["at"] += len(whole)
-            count_steps(whole.splitlines(), self.state["steps"])
+    # -- cards ------------------------------------------------------------------------------------------------------------
+    def read_message(self, message: str, agent: str, *, is_main: bool) -> None:
+        """Takes the cards out of the message of a commit, and keeps the rest for the next summary."""
+        for tag, title, text in CARD_RE.findall(message):
+            if title in self.state["cards"] or any(title in e["text"] for e in self.state["cards_waiting"]):
+                continue  # the same commit came to another branch or to main
+            try:
+                self.state["cards_waiting"].append(card_event(tag, title, text, model=agent, is_draft=not is_main))
+            except ValueError as err:
+                log(f"a card in a commit: {err}")
+        said = clean(" ".join(line for line in message.splitlines() if line and not re.match(r"[A-Z][\w-]+: ", line)))[:600]
+        if self.recap_s and said and all(c["text"] != said for c in self.state["commits"]):
+            self.state["commits"] = [*self.state["commits"], {"ts": time.time(), "who": agent, "text": said}][-300:]
 
-    def sessions_to_post(self, now: float) -> list[tuple[str, dict]]:
-        out = []
-        for repo, t in self.state["steps"].items():
-            key = f"session:{repo}"
-            if now - self.state["posted"].get(key, 0) < SESSION_QUIET_S:
-                continue
-            did = [f"{plural(t['read'], 'file')} read"] if t.get("read") else []
-            did += [plural(t[k], k[:-1]) for k in ("edits", "commands") if t.get(k)]
-            out.append((key, note_event(f"{REPOS[repo]}, on a computer", f"{', '.join(did)} since the last note.", is_draft=False)))  # only numbers, so nothing to review
-        return out
+    def write_recap(self, now: float) -> None:
+        """Every few hours, a few cards about what the agents thought and committed. A stretch with little in it waits for the next."""
+        since = self.state.setdefault("recap_at", now)
+        if not self.recap_s or now - since < self.recap_s or now < self.state.get("recap_not_before", 0):
+            return
+        self.state["recap_not_before"] = now + TRY_AGAIN_S
+        lines = [{"id": f"C{i}", **c} for i, c in enumerate(self.state["commits"], 1)] + thoughts(self.recap_url, max(since, now - 2 * self.recap_s))
+        if len(lines) < MIN_LINES:
+            return
+        self.state["cards_waiting"] += write_cards(lines, self.state["cards"], now=now, log=log)
+        self.state["recap_at"] = now
+        self.state["commits"] = []
+
+    def cards_to_post(self, now: float) -> list[tuple[str, dict]]:
+        self.write_recap(now)
+        return [(CARD_KEY, event) for event in self.state["cards_waiting"]]
 
     # -- Colab machines ---------------------------------------------------------------------------------------------------
     def machines_to_post(self, now: float, url: str) -> list[tuple[str, dict]]:
@@ -244,7 +254,7 @@ class Watch:
         # A change is news. Silence is said again every half hour, because it must not look like rest.
         if state == before and not (is_silent and now - self.state["posted"].get(MACHINES_KEY, 0) > 1800):
             return []
-        if now - self.state["posted"].get(MACHINES_KEY, 0) < QUIET_S:
+        if now - self.state["posted"].get(MACHINES_KEY, 0) < MACHINES_QUIET_S:
             return []
         self.state["machines_new"] = state
         text = machines_text(count, state["live"], quiet if is_silent else 0)
@@ -254,13 +264,13 @@ class Watch:
     def look(self, url: str = "") -> list[tuple[str, dict]]:
         now = time.time()
         out = []
-        looks = [(repo, lambda r=repo: self.look_at_repo(r)) for repo in self.repos] + [("sessions", lambda: self.look_at_sessions(now))]
+        looks = [(repo, lambda r=repo: self.look_at_repo(r)) for repo in self.repos]
         for name, look in looks:
             try:
                 look()
             except Exception as err:  # noqa: BLE001  one source must not stop the others
                 log(f"{name}: {type(err).__name__}")
-        collects = [lambda: self.pushes_to_post(now), lambda: self.sessions_to_post(now)] + ([lambda: self.machines_to_post(now, url)] if url else [])
+        collects = [lambda: self.pushes_to_post(now), lambda: self.cards_to_post(now)] + ([lambda: self.machines_to_post(now, url)] if url else [])
         for collect in collects:
             try:
                 out += collect()
@@ -268,23 +278,19 @@ class Watch:
                 log(f"notes: {type(err).__name__}")
         return out
 
-    def mark_posted(self, key: str) -> None:
+    def mark_posted(self, key: str, event: dict) -> None:
+        if key == CARD_KEY:
+            self.state["cards_waiting"].remove(event)
+            self.state["cards"] = [*self.state["cards"], re.search(r"\| plain=(.+?) \|", event["text"])[1]][-300:]
+            return
         self.state["posted"][key] = time.time()
         self.state["waiting"].pop(key, None)
         if key == MACHINES_KEY:
             self.state["machines"] = self.state.pop("machines_new")
-        if key.startswith("session:"):
-            self.state["steps"].pop(key.removeprefix("session:"), None)
 
 
 def parse_time(text: str) -> float:
     return datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp()
-
-
-def fetch(url: str, query: str) -> dict:
-    req = urllib.request.Request(f"{url.rstrip('/')}/?{query}", headers={"User-Agent": "physproof-live-watch/1.0", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)
 
 
 def machines_at_work(now: float) -> int:
@@ -370,40 +376,22 @@ def repo_of_step(given: object, cwd: str, *, is_glob: bool = False) -> str:
     return "" if OTHER in repos or repo_of(cwd) == OTHER else repos[0]
 
 
-def count_steps(lines: list[bytes], steps: dict[str, dict]) -> None:
-    """Adds what a session did in our repositories to the counts of each."""
-    for raw in lines:
-        try:
-            line = json.loads(raw)
-        except ValueError:
-            continue
-        if not isinstance(line, dict) or line.get("type") != "assistant" or not isinstance(cwd := line.get("cwd"), str) or not cwd:
-            continue
-        content = message.get("content") if isinstance(message := line.get("message"), dict) else None
-        for part in content if isinstance(content, list) else ():
-            if not isinstance(part, dict) or part.get("type") != "tool_use" or not isinstance(part.get("name"), str):
-                continue
-            if (kind := TOOLS.get(part["name"])) and (repo := repo_of_step(part.get("input"), cwd, is_glob=part["name"] == "Glob")):
-                did = steps.setdefault(repo, {})
-                did[kind] = did.get(kind, 0) + 1
-
-
 def log(text: str) -> None:
     print(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), text, file=sys.stderr, flush=True)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Pass on pushes and local Claude sessions to the live feed.")
+    ap = argparse.ArgumentParser(description="Pass on pushes, cards and summaries to the live feed.")
     ap.add_argument("--url", default=os.environ.get("PHYSPROOF_SYNC_URL", "https://physproof.thisness.us"))
     ap.add_argument("--state", type=Path, default=STATE, help="Where it remembers what it has seen")
     ap.add_argument("--catch-up", type=float, default=0, metavar="MIN", help="On the first run, also pass on pushes of the last MIN minutes")
-    ap.add_argument("--no-github", action="store_true", help="Only the sessions on this computer: one computer is enough for GitHub")
+    ap.add_argument("--recap", type=float, default=0, metavar="HOURS", help="Let Claude Code on this computer write a few cards about each stretch of so many hours")
     ap.add_argument("--machines", action="store_true", help="Also say how many Colab machines this computer has at work")
     ap.add_argument("--once", action="store_true", help="One round, then stop")
     ap.add_argument("--dry-run", action="store_true", help="Print the notes, send and remember nothing")
     args = ap.parse_args()
     state = json.loads(args.state.read_text()) if args.state.is_file() else {}
-    watch = Watch(state, catch_up_s=args.catch_up * 60, repos=() if args.no_github else tuple(REPOS))
+    watch = Watch(state, catch_up_s=args.catch_up * 60, recap_s=args.recap * 3600, recap_url=args.url)
     while True:
         started = time.monotonic()
         for key, event in watch.look(args.url if args.machines else ""):
@@ -412,7 +400,7 @@ def main() -> None:
                 continue
             try:
                 post([event], url=args.url)
-                watch.mark_posted(key)
+                watch.mark_posted(key, event)
             except Exception as err:  # noqa: BLE001  it is tried again in the next round
                 log(f"not sent: {type(err).__name__}")
         if not args.dry_run:

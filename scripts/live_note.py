@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Say in the live feed what an agent is working on: one topic, one or two plain sentences.
+"""Say in the live feed what is worth telling about work that isn't on main yet: a card, or a short note on where it stands.
 
+    python3 scripts/live_note.py --tag "DEAD END" --title "Three layers were not enough." --text "The sum still grows, so the idea needs a new cut-off."
     python3 scripts/live_note.py --topic "Interrupts for the processor" --text "17 of 19 files compile."
 
-The page shows the notes on one topic as one entry with the latest on top. For agents whose thoughts no hook sends, such as
-Claude in the cloud, which runs this on a computer that reaches the site. A result that is on main gets a journal entry or
-`emit_session_dispatch.py`. A note is for work before that, so it says that it is a draft and can't claim a proof.
+A card is a finding, a surprise, an idea that failed, or the summary of a stretch of work. It stands under TOP, where the feed
+opens. A note is routine: the page shows those on one topic as one entry under ALL. A result that is on main gets a journal
+entry or `emit_session_dispatch.py`. Both kinds here are for work before that, so they are marked as drafts and can't claim a proof.
 """
 from __future__ import annotations
 
@@ -26,6 +27,18 @@ DRAFT = "This is a draft that nobody has reviewed yet."
 CLAIM_RE = re.compile(
     r"(?<![a-z])(prov(e|ing)|proof|disprov|refut|theorem|sorry|sorries|qed|q\.e\.d|verified|established|demonstrated|solved|solution|settled|breakthrough"
     r"|(?:done|holds?|closed|confirmed|shown|true)(?![a-z])|no (?:more )?axioms?(?![a-z]))",
+    re.I,
+)
+
+CARD_TAGS = ("FINDING", "SURPRISE", "DEAD END", "RECAP")
+# A card may say why a proof failed, but not that one is there.
+CARD_CLAIM_RE = re.compile(r"(?<![a-z])(proved|proven|disproved|disproven|refuted|qed|verified|confirmed|established|demonstrated|solved|settled|breakthrough|no (?:more )?axioms?(?![a-z]))", re.I)
+# Words that may be passed on: plain letters, numbers and signs. No addresses, folders, names of code, or long strings.
+PLAIN_RE = re.compile(r"[A-Za-z0-9 ,.;:'\"“”‘’()+\-–—/#%&×…²³⁺α-ωΑ-Ω−≤≥→é]+")
+UNSAFE_RE = re.compile(
+    r"://|(^|\s)\.{0,2}/|/[^\s/]+/|\d+\.\d+\.\d+\.\d+|[0-9a-f]*:[0-9a-f]*:|\S{25,}|\b\w+\.(com|net|org|io|dev|local|us)\b"
+    r"|\b[a-z]+-[a-z]+-om\b|\bzima\b|passw|secret|token|credential|private|\b(pass|pin|key|keys|login|iban|user)\b"
+    r"|(\d ?){6}|%[0-9a-f]{2}|\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{10,}\b",
     re.I,
 )
 
@@ -63,6 +76,24 @@ def note_event(topic: str, text: str, *, model: str = "Claude", is_draft: bool =
     }
 
 
+def card_event(tag: str, title: str, text: str, *, source: str = "", model: str = "Claude", is_draft: bool = True, ts_ms: int | None = None) -> dict:
+    """A card as the feed stores it. Raises ValueError if it can't be posted."""
+    title, text = (" ".join(x.split()) for x in (title, text))
+    if tag not in CARD_TAGS:
+        raise ValueError(f"The kind is one of {', '.join(CARD_TAGS)}.")
+    if not re.search(r"[.?!]$", title) or len(title) > 110 or not text or len(text) > 260:
+        raise ValueError("A card needs a title of at most 110 characters that ends as a sentence does, and a text of at most 260.")
+    if not own_words():  # only the list in ~/.config/physproof-live/redact.txt knows names, so without it no words are safe
+        raise ValueError("Without the list of private words nothing can be sent.")
+    for part in (title, text):
+        if clean(part) != part or not PLAIN_RE.fullmatch(re.sub("[?!=≈~√∞°]", "", part)) or UNSAFE_RE.search(part):
+            raise ValueError("Something in it could be private, or isn't plain text.")
+    if is_draft and (claim := CARD_CLAIM_RE.search(f"{title} {text}")):
+        raise ValueError(f"“{claim.group()}” claims a result, and this is a draft.")
+    fields = [f"title={title}", f"tag={tag}", f"plain={title}", f"say={text}", *(["draft=1"] if is_draft else []), f"summary={source or text}"]
+    return {"kind": "status", "module": "note:card", "model": model, "ts": ts_ms or int(time.time() * 1000), "text": "[DISPATCH|card] " + " | ".join(fields)}
+
+
 @functools.cache
 def ingest_token() -> str:
     return _resolve_ingest_token()  # asks 1Password, so only once for a program that posts all day
@@ -88,8 +119,10 @@ def post(events: list[dict], *, url: str, room: str = "main") -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Say in the live feed what an agent is working on.")
-    ap.add_argument("--topic", required=True, help="What the work is about, the same words every time: they keep the notes together")
-    ap.add_argument("--text", required=True, help="Where it stands, in one or two plain sentences")
+    ap.add_argument("--tag", choices=CARD_TAGS, help="Post a card of this kind")
+    ap.add_argument("--title", default="", help="What a card says, in one plain sentence")
+    ap.add_argument("--topic", default="", help="For a note: what the work is about, the same words every time, because they keep the notes together")
+    ap.add_argument("--text", required=True, help="For a card, why it matters and what is open. For a note, where the work stands. One or two plain sentences")
     ap.add_argument("--reviewed", action="store_true", help="The work was reviewed, so leave out that it is a draft")
     ap.add_argument("--model", default="Claude", help="Whose logo the entry gets")
     ap.add_argument("--room", choices=ALLOWED_ROOMS, default="main")
@@ -97,7 +130,8 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="Print the line and send nothing")
     args = ap.parse_args()
     try:
-        event = note_event(args.topic, args.text, model=args.model, is_draft=not args.reviewed)
+        say = {"model": args.model, "is_draft": not args.reviewed}
+        event = card_event(args.tag, args.title, args.text, **say) if args.tag else note_event(args.topic, args.text, **say)
     except ValueError as err:
         ap.error(str(err))
     if args.dry_run:
