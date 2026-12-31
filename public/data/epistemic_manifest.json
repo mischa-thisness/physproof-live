@@ -4,7 +4,7 @@
     {
       "name": "physproof:TRUST.md",
       "digest": {
-        "sha256": "ddb83a238950d3a73c88f9ac9efb357f4f0ab26a767acb067e7797a948ffccc5"
+        "sha256": "0c99d354b8204b899e561e41d2ad94d8efbf0e20f3eed20199972002ca8856f9"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "643293d9e74bb49769f324e9552cd5af60104d4869fc441bfce019406bc90104"
+        "sha256": "44768fdf502228d37624e18964588d1a52200bae7941e64c6b5fb419336699aa"
       }
     }
   ],
@@ -64,7 +64,7 @@
         "council_authority": "CNL-20261220-3702",
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-        "physproof_sha": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_sha": "ae30d34b2110eed4a74fc3590779e02bb4e9219f",
         "system_sha": "3774257b486548bbdc534c0daa94c156faa0fa7c",
         "forge_sha": "881bc2fcbb66cdef5aa5ca4cefad4c36bf1cc43d",
         "live_sha": "8705be96e860728e98c9c542834f1f94703a6f84"
@@ -73,7 +73,7 @@
         {
           "uri": "pkg:physproof/physproof:TRUST.md",
           "digest": {
-            "sha256": "ddb83a238950d3a73c88f9ac9efb357f4f0ab26a767acb067e7797a948ffccc5"
+            "sha256": "0c99d354b8204b899e561e41d2ad94d8efbf0e20f3eed20199972002ca8856f9"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "643293d9e74bb49769f324e9552cd5af60104d4869fc441bfce019406bc90104"
+            "sha256": "44768fdf502228d37624e18964588d1a52200bae7941e64c6b5fb419336699aa"
           }
         }
       ]
@@ -131,8 +131,8 @@
         "id": "https://physproof.thisness.us/scripts/extract_physproof/v1"
       },
       "metadata": {
-        "invocationId": "epistemic-7176526cfedf",
-        "finishedOn": "2026-12-31T13:30:55Z"
+        "invocationId": "epistemic-ae30d34b2110",
+        "finishedOn": "2026-12-31T13:52:14Z"
       }
     },
     "epistemic": {
@@ -230,7 +230,7 @@
       "trust_contracts_summary": {
         "physproof": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "ddb83a238950d3a73c88f9ac9efb357f4f0ab26a767acb067e7797a948ffccc5",
+          "trust_md_sha256": "0c99d354b8204b899e561e41d2ad94d8efbf0e20f3eed20199972002ca8856f9",
           "ratchets_count": 9,
           "contract_pins": {
             "pinned_sha": "a3418d307259403f0cf826dbaf59ae32a127101e",
