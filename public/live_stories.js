@@ -87,8 +87,8 @@ const builtOf = (r) => Number(r.tally?.built) || r.module_count || 0;
 const endOf = (r) => r.finished_at || r.updated_at || r.started_at;
 /** How long a build that ended took: as recorded, or else from its start to its end. */
 const tookMs = (r) => Number(r.elapsed_s) * 1000 || endOf(r) - r.started_at;
-/** A build that is worth a place under TOP: the final check, or most of the library. */
-const isMain = (r) => isGate(r.target) || builtOf(r) >= 1000;
+/** A build that is worth a place under TOP: most of the library. A final check that repeats a few files comes several times a day. */
+const isMain = (r) => builtOf(r) >= 1000;
 const isLarge = (r) => builtOf(r) >= 100 || tookMs(r) >= 10 * MIN;
 const rawTarget = (r) => String(r.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '');
 const joined = (...parts) => parts.filter(Boolean).join(' · ');

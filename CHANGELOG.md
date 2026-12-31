@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.157] - 2026-12-31
+### Changed
+- **`TOP` Without Small Checks (`public/live_stories.js`):** a final check that repeats only a few files ran three times on 30 December and stood in `TOP` each time. Now `TOP` shows only builds of at least 1,000 files. The others are under `ALL` and `BUILDS`.
+
 ## [0.19.156] - 2026-12-31
 ### Added
 - **Plain Words on the `ENGINE` Page (`public/engine_plain.js`, `public/engine_stages.js`, `public/engine_ui.js`, `public/engine.css`):** every stage, every panel, each of the 10 false rules, each of the 8 planted faults and each answer of the small checker has an explanation in everyday language. It stands on the page itself next to the technical text, which stays as it was, in 16 px on phones. `PLAIN WORDS: ON | OFF` in the header hides all of them, and the browser remembers it. Figures in these texts come from the files that the page loads.
