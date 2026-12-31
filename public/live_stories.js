@@ -905,6 +905,7 @@ export function createStoryList(root, d) {
       drawn = '';
       list.scrollTop = 0;
       draw();
+      if (doc && !source) askAgents();
     },
     toTop: () => list.scrollTo({ top: 0 }),
     toEnd: async () => {
