@@ -142,7 +142,7 @@ good = c.write_cards(lines, ["An older card."], now=now, ask=ask, log=logged.app
 bad = []
 for fault in (*c.FAULTS, "silent"): bad += c.write_cards(lines, [], now=now, ask=ask)
 fault = ""
-# A card that says more than its lines is written once more, and one that claims a result isn't.
+# A card is written once more and read again, but not if it is about other people's work.
 def twice(first):
     seen = []
     def ask(system, prompt, schema):
@@ -172,7 +172,7 @@ print(json.dumps([[e["text"] for e in good], good[0]["model"], bad, len(logged),
     'Antigravity', [], 4, true, 11, true,
     [0, 1, false, [`[DISPATCH|card] title=${title} | tag=SURPRISE | plain`.slice(0, 60)], [], 1],
     ['Something else.'],
-    [[1, 4], [1, 4], [0, 2], [0, 2]],
+    [[1, 4], [1, 4], [1, 4], [0, 2]],
   ]);
 });
 

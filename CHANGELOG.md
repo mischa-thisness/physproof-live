@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **Summaries of the Live Feed Tell What a Test Gave (`scripts/live_cards.py`):** the second reading dropped all four cards of the first real round, because it took the outcome of a single test for a claimed result. Such an outcome may be told now, unless it sounds like an answer about nature, and a card that sounds too certain is written once more.
 
 ## [0.19.157] - 2026-12-31
 ### Changed
