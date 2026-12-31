@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.152] - 2026-12-30
+### Added
+- **2 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0516` (`BoundedRegionRelativeEntropy`: relative entropy of a coherent wave in bounded regions, massive free scalar field, flat 4D spacetime) and `PP-0517` (`Extremal5DMicrostateEntropy`: for one extremal 5D black hole, which mixed states on the counted string states match area/4G).
+- **Pictures `355` and `356`:** bounded regions that fill the wedge, and the count of states as an entropy, each with what is not shown.
+- **4 Journal Entries (`chronicle/milestones.json`):** relative entropy in bounded regions, one black hole's count as an entropy, a failed calibration test repeated with 9,000 trials, and the last four targets of the proof engine with a log of every attempt.
+- **4 Documents of the Proof Engine (`public/docs_data.js`):** the receipt with the last four targets, the 40 graded tasks, and protocol and receipt of the repeated calibration test. Without the first entry every data sync failed.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `L08` and joint `J02` cover bounded regions for coherent waves, and `L10` and joint `J04` the entropy of mixed states for one 5D black hole. Each says what is missing. `L08` stays a special case, `L10` stays assumed, both joints stay open; 5 of 14 stay proved in full.
+
 ## [0.19.151] - 2026-12-30
 ### Changed
 - **11 Proof Pages (`PP-0502` to `PP-0512`), Map, 4 Pictures and 5 Journal Entries:** after a cold read of 30 December, the texts name the conditions that they left out. Among them are weak gravity, coherent waves of a free field with mass, fields that are put in by hand, a region outside the horizon, and a positive continuous factor times flat spacetime. The corrected journal entries say so with a dated line. No theorem, status or count changes: 5 of 14 links stay proved in full.
