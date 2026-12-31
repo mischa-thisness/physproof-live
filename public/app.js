@@ -1437,7 +1437,19 @@ function openCommandPalette() {
   paletteP.then((p) => p?.toggle());
 }
 
+const LIVE_HASH = { '#live': 'main', '#live-physproof': 'main', '#live-lean-os': 'lean-os', '#live-soc': 'soc' };
+let homeLive = false; // the feed that opened by itself beside the index: it goes and comes back with it
+function startLiveUi(mode) {
+  ensureLiveUiLoaded().then((ui) => {
+    if (!ui) livePaneEl.dataset.wait = '';
+    if (!ui || livePaneEl.hidden) return;
+    if (mode) ui.setLiveMode(mode);
+    else ui.syncLiveConnections();
+    ui.refreshAllRooms();
+  });
+}
 function toggleLive(forceState, forceMode = null) {
+  homeLive = false;
   const next = typeof forceState === 'boolean' ? forceState : livePaneEl.hidden;
   if (next && currentMode === 'telemetry') switchView('index');
   if (next && !kernelDrawerEl.hidden) ensureKernelDrawer(false);
@@ -1450,23 +1462,11 @@ function toggleLive(forceState, forceMode = null) {
   syncResponsiveIndexPreset(false);
   if (next && wasmInstance) { syncFilterUi(); runSearch(true); }
   if (next) {
-    if (!liveUi) livePaneEl.classList.toggle('is-parallel', forceMode === 'parallel');
-    ensureLiveUiLoaded().then((ui) => {
-      if (!ui) livePaneEl.dataset.wait = '';
-      if (!ui || livePaneEl.hidden) return;
-      if (forceMode) ui.setLiveMode(forceMode);
-      else ui.syncLiveConnections();
-      ui.refreshAllRooms();
-    });
-    if (currentMode === 'index' && !/^#live(?:-physproof|-lean-os|-soc)?$/.test(location.hash)) {
-      const targetHash = forceMode === 'main' ? '#live-physproof' : forceMode === 'lean-os' ? '#live-lean-os' : forceMode === 'soc' ? '#live-soc' : '#live';
-      history.replaceState(null, '', targetHash);
-    }
+    startLiveUi(forceMode);
+    if (currentMode === 'index' && !LIVE_HASH[location.hash]) history.replaceState(null, '', forceMode === 'main' ? '#live-physproof' : forceMode ? `#live-${forceMode}` : '#live');
   } else {
     syncLiveConnections();
-    if (location.hash === '#live' || location.hash === '#live-lean-os' || location.hash === '#live-physproof' || location.hash === '#live-soc') {
-      history.replaceState(null, '', '/');
-    }
+    if (LIVE_HASH[location.hash]) history.replaceState(null, '', '/');
   }
   syncNavState();
   leanViewer?.syncPairedDock?.();
@@ -1606,10 +1606,7 @@ function routeHash(fb = false) {
     const exhSlug = location.hash.length > 10 ? decodeURIComponent(location.hash.slice(10)) : '';
     switchView('lab', exhSlug ? `exhibits/${exhSlug}` : 'exhibits');
   }
-  else if (location.hash === '#live') toggleLive(true, 'parallel');
-  else if (location.hash === '#live-physproof') toggleLive(true, 'main');
-  else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
-  else if (location.hash === '#live-soc') toggleLive(true, 'soc');
+  else if (LIVE_HASH[location.hash]) toggleLive(true, LIVE_HASH[location.hash]);
   else if (fb) switchView('index');
 }
 
@@ -1652,6 +1649,7 @@ function switchView(mode, subTab = null) {
     if (!kernelDrawerEl.hidden) kernelDrawerEl.hidden = true;
   }
   currentMode = mode;
+  if (homeLive) { livePaneEl.hidden = mode !== 'index'; if (mode === 'index') startLiveUi(); }
   const isGraph = mode === 'graph', isTel = mode === 'telemetry', isRiscv = mode === 'riscv', isSoc = mode === 'soc', isControl = mode === 'control';
   for (const [elRef, key] of [
     [indexPaneEl, 'index'], [graphViewEl, 'graph'], [telemetryViewEl, 'telemetry'], [riscvViewEl, 'riscv'],
@@ -2180,6 +2178,7 @@ async function boot() {
   const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
   runIdle(() => { for (let i = 0; i < modCount; i++) if (!rawRows[i]) decodePplRow(i); pathMapComplete = true; rows = rawRows; renderHudMicroViz(rawRows); });
 
+  if ('home' in document.documentElement.dataset) { homeLive = true; livePaneEl.hidden = false; syncNavState(); runIdle(() => startLiveUi()); } // see pre_route.js
   populateHeader(baked?.edge);
   if (sortSelect) sortSelect.value = String(sortMode);
   syncFilterUi();

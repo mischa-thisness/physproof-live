@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { collectPictures } from '../scripts/build_live_pictures.mjs';
+import { collectJournal, collectPictures } from '../scripts/build_live_pictures.mjs';
 import {
   STORY_FILTERS, binsOfDay, createLineStories, firstSentences, loadRunsSince, matchesStory, spanText, storiesFromDispatches, storiesFromRuns, storiesToActOn,
-  storyFromPictures } from '../public/live_stories.js';
+  storyFromPictures, withJournal } from '../public/live_stories.js';
 import { shortRef } from '../public/live_machines.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,20 +16,20 @@ const NOW = 1798259520000;
 const statusOf = (r) => r.status;
 
 test('every milestone has a plain entry, at its own time and with a known tag', () => {
-  const { stories, through } = json('public', 'data', 'live-stories.json');
+  const { stories: byHand, through } = json('public', 'data', 'live-stories.json');
+  const { entries } = json('public', 'data', 'live-journal.json');
+  assert.deepEqual(entries, collectJournal(), 'node scripts/build_live_pictures.mjs');
+  const stories = withJournal(byHand, entries).sort((a, b) => b.ts - a.ts);
   const byEntry = new Map(stories.filter((s) => s.entry && !s.room).map((s) => [s.entry, s]));
   const milestones = json('chronicle', 'milestones.json');
   for (const m of Array.isArray(milestones) ? milestones : milestones.milestones) {
-    // A new milestone brings its own words. They are sent with the news, so the file of older entries need not have them.
-    if (m.feed && !byEntry.has(m.id)) continue;
     assert.ok(byEntry.has(m.id), `${m.id} needs "feed": {tag, title, text}: a plain title and one or two sentences for the live feed`);
     assert.equal(byEntry.get(m.id).ts, Date.parse(m.date_utc), m.id);
   }
   assert.ok(through.main > 0);
   assert.equal(new Set(stories.map((s) => s.id)).size, stories.length);
-  for (const [i, s] of stories.entries()) {
-    assert.ok(i === 0 || stories[i - 1].ts >= s.ts, 'newest first');
-    assert.ok(STORY_FILTERS.slice(1).some((f) => matchesStory(s, f)), `${s.id} is under no filter`);
+  for (const s of stories) {
+    assert.ok(STORY_FILTERS.slice(2).some((f) => matchesStory(s, f)), `${s.id} is under no filter`);
     assert.ok(s.title.length <= 110 && /[.?!]$/.test(s.title), s.title);
     assert.ok(s.body.length <= 260, s.id);
     assert.ok(!/[—→]/.test(JSON.stringify(s)), `${s.id} should use whole sentences`);
@@ -46,14 +46,31 @@ test('a card that was sent with a mistake is replaced by its entry, and the entr
   }
 });
 
+test('an entry of the journal is in the feed once: by hand, or else with the words that it brings', () => {
+  const journal = [{ id: 'a', ts: 5, tag: 'AHA', title: 'New words.', text: 'Text.' }, { id: 'b', ts: 6, tag: 'PHYSICS', title: 'B.', text: 'T.' }];
+  const all = withJournal([{ id: 'x', entry: 'a', title: 'By hand.' }], journal);
+  assert.deepEqual(all.map((s) => [s.entry, s.title]), [['a', 'By hand.'], ['b', 'B.']]);
+  const sent = { seq: 9, ts: 7, text: '[DISPATCH|milestone] title=B | journal=b | summary=S.' };
+  assert.deepEqual(storiesFromDispatches([sent], { entries: new Set(all.map((s) => s.entry)) }), [], 'the card that the site sent is the same news');
+});
+
+test('a card of an agent keeps its kind, and says that it is a draft', () => {
+  const [s] = storiesFromDispatches([{ seq: 9, ts: 7, model: 'Claude', text: '[DISPATCH|card] title=T. | tag=DEAD END | plain=Three layers were not enough. | say=The sum still grows. | draft=1 | summary=The sum still grows.' }]);
+  assert.deepEqual([s.tag, s.title, s.body, s.isDraft], ['DEAD END', 'Three layers were not enough.', 'The sum still grows.', true]);
+});
+
 test('the pictures are the ones on the reviewed pages', () => {
   assert.deepEqual(json('public', 'data', 'live-pictures.json'), collectPictures());
 });
 
 test('filters: a breakthrough is an aha moment and physics, and words must all be there', () => {
   const s = { tag: 'BREAKTHROUGH', title: 'Quarks stay locked together.', body: 'Proved on a grid.' };
-  assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory(s, f)), ['ALL', 'PHYSICS', 'AHA']);
-  assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory({ tag: 'AHA', title: '', body: '' }, f)), ['ALL', 'AHA']);
+  assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory(s, f)), ['TOP', 'ALL', 'PHYSICS', 'AHA']);
+  assert.deepEqual(STORY_FILTERS.filter((f) => matchesStory({ tag: 'AHA', title: '', body: '' }, f)), ['TOP', 'ALL', 'AHA']);
+  const under = (tag, more) => STORY_FILTERS.filter((f) => matchesStory({ tag, title: '', body: '', ...more }, f));
+  for (const tag of ['FINDING', 'SURPRISE', 'DEAD END']) assert.deepEqual(under(tag), ['TOP', 'ALL', 'AHA']);
+  assert.deepEqual(under('RECAP'), ['TOP', 'ALL', 'DISPATCH']);
+  assert.deepEqual([under('WORK'), under('STOPPED'), under('BUILT', { isRoutine: true }), under('BUILT')], [['ALL', 'AGENTS'], ['ALL', 'BUILDS'], ['ALL', 'BUILDS'], ['TOP', 'ALL', 'BUILDS']], 'the routine is under ALL');
   assert.ok(matchesStory(s, 'ALL', 'grid quarks') && !matchesStory(s, 'ALL', 'grid leptons'));
 });
 

@@ -1,23 +1,26 @@
 // PhysProof Live — the list below the machines: one short entry for each thing that happened (lazy, +0 B cold boot)
 // An entry has a tag, a plain title and a sentence or two. Where the record has figures or names, `tech` holds them as
-// [head, rest]: the row shows those, and the plain words are its rollover. It comes from one of four places:
+// [head, rest]: the row shows those, and the plain words are its rollover. It comes from one of five places:
 //   1. /data/live-stories.json: the news so far, rewritten in plain words by hand
-//   2. dispatches sent after that file was written
-//   3. the records of the builds
-//   4. the lines this room has loaded: checks, errors and what the agents did
-// Nothing is dropped from the log: every line is still there under RAW.
+//   2. /data/live-journal.json: the plain words that newer entries of the journal bring with them
+//   3. dispatches: what the site, an agent or the summary of a stretch of work announced
+//   4. the records of the builds
+//   5. the lines this room has loaded: checks, errors and what the agents did
+// The list opens with TOP, which leaves the routine of 4 and 5 out. It is under ALL, and every stored line is under RAW.
 
 const { parseDispatchEvent } = await import(`./live_gap_sync.js${new URL(import.meta.url).search}`);
 const { moreSign, node, spanText, stripSvg } = await import(`./live_rows.js${new URL(import.meta.url).search}`);
 const { clockText, isOurs, plainName, shortRef, splitDescription, targetName } = await import(`./live_machines.js${new URL(import.meta.url).search}`);
 
 export { spanText };
-export const STORY_FILTERS = ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS'];
+export const STORY_FILTERS = ['TOP', 'ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS'];
 
 const FILTER_OF_TAG = {
-  BREAKTHROUGH: 'PHYSICS', PHYSICS: 'PHYSICS', MEASURED: 'PHYSICS', AHA: 'AHA', DISPATCH: 'DISPATCH', ACTION: 'ACTIONS',
+  BREAKTHROUGH: 'PHYSICS', PHYSICS: 'PHYSICS', MEASURED: 'PHYSICS', AHA: 'AHA', DISPATCH: 'DISPATCH',
+  FINDING: 'AHA', SURPRISE: 'AHA', 'DEAD END': 'AHA', RECAP: 'DISPATCH', ACTION: 'ACTIONS',
   BUILDING: 'BUILDS', BUILT: 'BUILDS', CHECKED: 'BUILDS', FIXED: 'BUILDS', FAILED: 'BUILDS', STOPPED: 'BUILDS', WORK: 'AGENTS',
 };
+const ROUTINE = new Set(['WORK', 'BUILDING', 'STOPPED', 'FAILED', 'FIXED', 'ACTION']);
 const MIN = 60000;
 const DAY = 24 * 60 * MIN;
 const num = (n) => Number(n || 0).toLocaleString('en-US');
@@ -26,7 +29,7 @@ const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`
 export function matchesStory(story, filter, query = '') {
   const own = story.filter || FILTER_OF_TAG[story.tag];
   // A breakthrough is an aha moment too, and an aha about physics is physics.
-  const shown = filter === 'ALL' || own === filter
+  const shown = filter === 'ALL' || own === filter || (filter === 'TOP' && !story.isRoutine && !ROUTINE.has(story.tag))
     || (filter === 'AHA' && story.tag === 'BREAKTHROUGH') || (filter === 'PHYSICS' && Boolean(story.physics));
   if (!shown) return false;
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -47,6 +50,8 @@ export function firstSentences(text, max = 220) {
   return [`${head.slice(0, cut)} …`, clean];
 }
 
+const withEnd = (title) => (/[.!?…]$/.test(title) ? title : `${title}.`);
+
 /**
  * News that came after the file of plain entries was written. A sender can add `tag=`, `plain=` and `say=` with a plain
  * title and sentence. Without them the entry shows the start of what was sent.
@@ -63,7 +68,7 @@ export function storiesFromDispatches(events, { through = 0, entries = new Set()
     const plain = field('plain');
     const tag = Object.hasOwn(FILTER_OF_TAG, field('tag')) ? field('tag') : 'DISPATCH';
     const [head] = firstSentences(plain || dp.title || dp.summary, 120);
-    const title = /[.!?…]$/.test(head) ? head : `${head}.`;
+    const title = withEnd(head);
     const [body, rest] = firstSentences(field('say') || (dp.title || plain ? dp.summary : ''), 200);
     const more = [];
     if (field('say') && dp.summary) more.push(['As it was sent', dp.summary]);
@@ -72,7 +77,7 @@ export function storiesFromDispatches(events, { through = 0, entries = new Set()
     if (dp.obstacle) more.push(['What was in the way', dp.obstacle]);
     // The site and the sender both announce a milestone, so the same title can come twice.
     const key = dp.journal && dp.journal !== 'latest' ? dp.journal : title;
-    if (!out.has(key)) out.set(key, { id: `d${ev.seq}`, ts: ev.ts, tag, title, body, more, model: ev.model, entry: key === dp.journal ? key : '' });
+    if (!out.has(key)) out.set(key, { id: `d${ev.seq}`, ts: ev.ts, tag, title, body, more, model: ev.model, entry: key === dp.journal ? key : '', isDraft: field('draft') === '1' });
   }
   return [...out.values()];
 }
@@ -82,6 +87,8 @@ const builtOf = (r) => Number(r.tally?.built) || r.module_count || 0;
 const endOf = (r) => r.finished_at || r.updated_at || r.started_at;
 /** How long a build that ended took: as recorded, or else from its start to its end. */
 const tookMs = (r) => Number(r.elapsed_s) * 1000 || endOf(r) - r.started_at;
+/** A build that is worth a place under TOP: the final check, or most of the library. */
+const isMain = (r) => isGate(r.target) || builtOf(r) >= 1000;
 const isLarge = (r) => builtOf(r) >= 100 || tookMs(r) >= 10 * MIN;
 const rawTarget = (r) => String(r.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '');
 const joined = (...parts) => parts.filter(Boolean).join(' · ');
@@ -137,7 +144,7 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove 
         done ? 'completed' : bad ? `✖ ${bad}` : state === 'failed' ? 'failed' : state === 'stopped' ? 'stopped' : state === 'ended' ? 'result not recorded' : 'no signal',
         joined(done || bad || state !== 'failed' ? '' : 'no ✖ line', r.tally?.cached ? `${num(r.tally.cached)} cached` : '', r.tally?.warn ? `${num(r.tally.warn)} warn` : '', r.cpu_cores ? `${r.cpu_cores} cores` : ''),
       ],
-      tag: done ? (isGate(r.target) ? 'CHECKED' : 'BUILT') : bad ? 'FAILED' : 'STOPPED',
+      tag: done ? (isGate(r.target) ? 'CHECKED' : 'BUILT') : bad ? 'FAILED' : 'STOPPED', isRoutine: !isMain(r),
       title: done ? `${name} ${isGate(r.target) ? 'passed' : 'compiled'}.`
         : bad ? `${name} failed at ${plainName(bad)}.` : state === 'failed' ? `${name} ended early.` : state === 'stopped' ? `${name} was stopped.` : state === 'ended' ? `${name} ended.` : `${name} went silent.`,
       // A build that was stopped or ran out of time is recorded as failed too, so "failed" needs an error line.
@@ -151,7 +158,7 @@ export function storiesFromRuns(runs, { statusOf, notesOf = () => null, isAbove 
   }
   for (const [day, s] of short) {
     out.push({
-      id: `s${day}`, ts: s.ts, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(plural(s.files, 'file'), `${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} not completed` : '')], tag: 'BUILT', title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
+      id: `s${day}`, ts: s.ts, tech: [`Σ ${plural(s.n, 'run')} < 100 built, < 10 min`, joined(plural(s.files, 'file'), `${num(s.n - s.ended)} completed`, s.ended ? `${num(s.ended)} not completed` : '')], tag: 'BUILT', isRoutine: true, title: s.n === 1 ? 'One short build.' : `${s.n} short builds.`,
       body: `${s.ended ? `${num(s.n - s.ended)} finished, ${num(s.ended)} did not. ` : ''}${plural(s.files, 'file')} compiled${s.n > 1 ? ' altogether' : ''}.`,
     });
   }
@@ -169,7 +176,7 @@ export function storyFromPictures(run, modules, pictures, { running = false } = 
   const [title, ...rest] = picture.split(/(?<=[.?!])\s+(?=[A-Z0-9“"])/);
   const others = mods.length - 1;
   return {
-    id: `p${run.run_id}`, ts: running ? run.started_at : endOf(run) - 1, tag: 'PHYSICS', title, body: rest.join(' '), module: mod,
+    id: `p${run.run_id}`, ts: running ? run.started_at : endOf(run) - 1, tag: 'PHYSICS', isRoutine: !isMain(run), title, body: rest.join(' '), module: mod,
     more: [
       ...(tryIt ? [['Try it', tryIt]] : []),
       ['Why now', `${running ? 'The build above has' : 'A large build'} just checked its proof again${others ? `, with ${plural(others, 'other landmark file')}` : ''}.`],
@@ -322,7 +329,7 @@ export function createLineStories(room) {
       if (fine.length) {
         const [top] = [...g.homes].sort((a, b) => b[1] - a[1])[0];
         out.push({
-          id: `x${key}`, ref: top, tech: axiomTech(g.items.filter((x) => !beyond(x).length), '⊆ {propext, Classical.choice, Quot.sound}'), ts: g.ts, tag: 'CHECKED', model: g.model,
+          id: `x${key}`, ref: top, tech: axiomTech(g.items.filter((x) => !beyond(x).length), '⊆ {propext, Classical.choice, Quot.sound}'), ts: g.ts, tag: 'CHECKED', isRoutine: true, model: g.model,
           title: fine.length === 1 ? `The theorem “${fine[0]}” was checked down to its assumptions.` : `${num(fine.length)} theorems were checked down to their assumptions.`,
           body: `${fine.length === 1 ? 'It rests' : 'They rest'} only on the three basic assumptions of Lean, or on fewer.`,
           more: [
@@ -335,7 +342,7 @@ export function createLineStories(room) {
       const open = namesOf(more.filter((x) => beyond(x).includes('sorryAx')));
       if (open.length) {
         out.push({
-          id: `z${key}`, isOpen: true, tech: axiomTech(more.filter((x) => beyond(x).includes('sorryAx')), '∋ sorryAx'), ts: g.ts, tag: 'CHECKED', model: g.model,
+          id: `z${key}`, isOpen: true, tech: axiomTech(more.filter((x) => beyond(x).includes('sorryAx')), '∋ sorryAx'), ts: g.ts, tag: 'CHECKED', isRoutine: true, model: g.model,
           title: `${open.length === 1 ? `The theorem “${open[0]}” rests` : `${num(open.length)} theorems rest`} on a statement without a proof.`,
           body: 'Until that proof exists, this counts as open.', more: open.length > 1 ? [['Which', listed(open)]] : [],
         });
@@ -344,7 +351,7 @@ export function createLineStories(room) {
       if (extra.length) {
         const which = namesOf(more.filter((x) => beyond(x).some((a) => a !== 'sorryAx')));
         out.push({
-          id: `y${key}`, isOpen: true, tech: axiomTech(more.filter((x) => beyond(x).some((a) => a !== 'sorryAx')), `∋ ${extra.slice(0, 3).join(', ')}${extra.length > 3 ? ', …' : ''}`), ts: g.ts, tag: 'CHECKED', model: g.model,
+          id: `y${key}`, isOpen: true, tech: axiomTech(more.filter((x) => beyond(x).some((a) => a !== 'sorryAx')), `∋ ${extra.slice(0, 3).join(', ')}${extra.length > 3 ? ', …' : ''}`), ts: g.ts, tag: 'CHECKED', isRoutine: true, model: g.model,
           title: `${which.length === 1 ? `The theorem “${which[0]}” needs` : `${num(which.length)} theorems need`} more than the assumptions of Lean.`,
           body: `${extra.length === 1 ? 'It is an axiom' : `They are ${num(extra.length)} axioms`} of this library: ${listed(extra.map(plainName))}`,
           more: which.length > 1 ? [['Which', listed(which)]] : [],
@@ -370,7 +377,7 @@ export function createLineStories(room) {
     if (known.length) {
       const n = known.reduce((sum, [, g]) => sum + g.lines.size, 0);
       out.push({
-        id: 'gaps', isOpen: true, tech: [`declaration uses sorry ×${num(n)}`, joined(plural(known.length, 'module'), 'in the index')], ts: Math.max(...known.map(([, g]) => g.ts)), tag: 'CHECKED', title: `${plural(n, 'statement')} still ${n === 1 ? 'has' : 'have'} no proof.`,
+        id: 'gaps', isOpen: true, tech: [`declaration uses sorry ×${num(n)}`, joined(plural(known.length, 'module'), 'in the index')], ts: Math.max(...known.map(([, g]) => g.ts)), tag: 'CHECKED', isRoutine: true, title: `${plural(n, 'statement')} still ${n === 1 ? 'has' : 'have'} no proof.`,
         body: `${n === 1 ? 'It is' : 'They are'} in ${plural(known.length, 'file')}, and the site marks each of them as open.`,
         more: [['Where', `${known.map(([mod, g]) => `${plainName(mod)} (${g.lines.size})`).join(', ')}.`]],
       });
@@ -482,12 +489,19 @@ export function binsOfDay(runs, nowMs, bins = 96) {
   return out;
 }
 
+/** The entries of the journal that have no entry by hand yet. */
+export function withJournal(stories, journal) {
+  const known = new Set(stories.map((s) => s.entry));
+  return [...stories, ...journal.filter((e) => !known.has(e.id)).map(({ id, ts, tag, title, text }) => ({ id: `j${id}`, ts, tag, title: withEnd(title), body: text, entry: id }))];
+}
+
 let files = null;
 /** The plain entries and the pictures, fetched once for all rooms. */
 function loadFiles(assetUrl) {
   const get = (path) => fetch(assetUrl(path)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  return (files ||= Promise.all([get('/data/live-stories.json'), get('/data/live-pictures.json')]).then(([doc, pictures]) => {
-    if (!doc) files = null; // try again the next time a room opens
+  return (files ||= Promise.all(['stories', 'pictures', 'journal'].map((name) => get(`/data/live-${name}.json`))).then(([doc, pictures, journal]) => {
+    if (!doc?.stories || !journal?.entries) doc = files = null; // try again the next time a room opens
+    else doc.stories = withJournal(doc.stories, journal.entries);
     return { doc, pictures: pictures || {} };
   }));
 }
@@ -544,7 +558,7 @@ export function createStoryList(root, d) {
   const failed = source?.failed || new Set(); // what could not be loaded, because a missing part must not look like an empty one
   let doc = null;
   let pictures = {};
-  let filter = 'ALL';
+  let filter = source ? 'ALL' : 'TOP';
   let query = '';
   let limit = PAGE;
   let timer = 0;
@@ -607,6 +621,9 @@ export function createStoryList(root, d) {
     // The list of all entries needs the last day only. Who looks at agents alone wants a full page.
     if (Math.max(...got.map((g) => g.scanned_from_ts || 0)) > Date.now() - DAY || (filter === 'AGENTS' && shown.length < 10)) loadAgents();
   }
+
+  /** The first page of them, once somebody looks at a list that shows them. */
+  const askAgents = () => { if (!agentsBefore && filter !== 'TOP') loadAgents(); };
 
   /** A build at work changes many times a second. Its entry changes once a minute, so that the list stays still. */
   function heldRun(r, nowMs) {
@@ -698,7 +715,7 @@ export function createStoryList(root, d) {
   }
 
   function storyNode(s) {
-    const row = node('article', `ls-row is-${s.tag.toLowerCase()}${s.isOpen ? ' is-gap' : ''}${s.built || s.ms ? ' has-figures' : ''}`);
+    const row = node('article', `ls-row is-${s.tag.toLowerCase().replace(' ', '-')}${s.isOpen ? ' is-gap' : ''}${s.built || s.ms ? ' has-figures' : ''}`);
     row.dataset.id = s.id;
     const t = new Date(s.ts);
     const time = node('time', 'ls-time', t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
@@ -709,6 +726,7 @@ export function createStoryList(root, d) {
     if (source) text.append(s.body);
     else text.append(node('b', '', headText), rest ? `${s.tech ? ' · ' : ' '}${rest}` : '');
     if (s.tech) Object.assign(text.dataset, { tip: `${s.tech.filter(Boolean).join(' · ')}\x1e${s.title} ${s.body}`, tipTitle: shortRef(s.ref) || s.module || s.tag, tipTag: s.tag });
+    if (s.isDraft) text.append(' ', node('span', 'ls-draft', 'draft, not reviewed'));
     // The column at the end is as wide as a logo. A name goes into the text, in full.
     const model = s.who === 'c' ? 'Claude' : s.who === 'a' ? 'Antigravity' : s.model || '';
     const who = makeWhoNode(model);
@@ -804,7 +822,7 @@ export function createStoryList(root, d) {
       if (d2 !== day) frag.append(node('div', 'ls-day', (day = d2)));
       frag.append(storyNode(s));
     }
-    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', isWaiting() ? 'Loading …' : query ? 'No entry has these words.' : filter === 'BUILDS' && [...runs.keys()].some(isAbove) ? 'The build at work is above. Its result comes here.' : 'Nothing of this kind yet.'));
+    if (!shown.length && !failed.size) frag.append(node('p', 'ls-empty', isWaiting() ? 'Loading …' : query ? 'No entry has these words.' : filter === 'TOP' && all.length ? 'Only routine so far. It is under ALL.' : filter === 'BUILDS' && [...runs.keys()].some(isAbove) ? 'The build at work is above. Its result comes here.' : 'Nothing of this kind yet.'));
     if (query) {
       const raw = node('button', 'ls-link', 'Search every stored line');
       raw.type = 'button';
@@ -848,7 +866,10 @@ export function createStoryList(root, d) {
         waitUntil = performance.now() + WAIT_MS;
         setTimeout(update, WAIT_MS + 50);
       }
-      if (doc && !failed.size) return draw();
+      if (doc && !failed.size) {
+        draw();
+        return askAgents();
+      }
       if (!doc || failed.has('the news so far')) {
         const got = await loadFiles(assetUrl);
         mark('the news so far', !got.doc?.stories);
@@ -857,7 +878,7 @@ export function createStoryList(root, d) {
       }
       draw();
       if (!moreRuns || failed.has('the builds')) loadRuns();
-      if (!agentsBefore) loadAgents();
+      askAgents();
     },
     /** Whether the dispatches of the room could be loaded. */
     newsState(st) {

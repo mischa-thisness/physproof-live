@@ -67,6 +67,7 @@ test('LIVE in Chrome: without an answer about the machines the panel is there to
 test('LIVE in Chrome: the title of the event rate names the newest event of each open room, also of one whose messages come late', async (t) => {
   const cdp = await openLive(t, 1280, 844, { before: late({ 'message=soc': 3000 }) });
   if (!cdp) return;
+  await cdp.evalJs(openRooms(['main', 'lean-os', 'soc']));
   const title = "document.getElementById('live-rate').title";
   for (let i = 0; i < 120 && !(await cdp.evalJs("window.__received?.has('soc')")); i++) await new Promise((r) => setTimeout(r, 50));
   await new Promise((r) => setTimeout(r, 500));
@@ -93,16 +94,17 @@ test('LIVE in Chrome: a filter and a search change only their own feed', async (
     const col = document.getElementById('live-col-' + room);
     return [col.querySelector('.fbtn.active').textContent, col.querySelector('.live-stories').hidden, col.querySelector('.live-search-bar').hidden, col.querySelector('.log-search-in').value];
   })`);
-  const untouched = ['ALL', false, true, ''];
-  assert.deepEqual(await chosen(), [untouched, untouched, untouched]);
+  const untouched = ['TOP', false, true, ''];
+  const visits = ['ALL', ...untouched.slice(1)];
+  assert.deepEqual(await chosen(), [untouched, untouched, visits]);
   await cdp.evalJs(`document.querySelector('#live-bar-soc [data-lf-cat="raw"]').click()`);
-  assert.deepEqual(await chosen(), [untouched, ['RAW', true, true, ''], untouched]);
+  assert.deepEqual(await chosen(), [untouched, ['RAW', true, true, ''], visits]);
   await cdp.evalJs(`(() => {
     const bar = document.getElementById('live-bar-main');
     bar.querySelector('.lf-search-btn').click();
     Object.assign(bar.querySelector('input'), { value: 'zqxjv' }).dispatchEvent(new Event('input', { bubbles: true }));
   })()`);
-  assert.deepEqual(await chosen(), [['ALL', false, false, 'zqxjv'], ['RAW', true, true, ''], untouched]);
+  assert.deepEqual(await chosen(), [['TOP', false, false, 'zqxjv'], ['RAW', true, true, ''], visits]);
   assert.equal(await cdp.evalJs(`document.querySelectorAll('#live-col-main .ls-row').length`), 0);
 });
 
@@ -117,3 +119,46 @@ for (const file of ['live_intel.css', 'live_panel.css']) {
     assert.deepEqual(hidden, []);
   });
 }
+
+test('LIVE in Chrome: one line folds the graphs of the builds away, says how they stand, and the browser remembers it', async (t) => {
+  const cdp = await openLive(t, 1440, 900, { hash: '#live-physproof' });
+  if (!cdp) return;
+  const state = () => cdp.evalJs(`(() => {
+    const line = document.querySelector('#live-machines .lm-fleet');
+    return { open: line.getAttribute('aria-expanded'), cards: document.querySelectorAll('#live-machines .lm-row').length, height: document.getElementById('live-machines').offsetHeight, text: line.textContent, inside: line.scrollWidth <= line.clientWidth };
+  })()`);
+  const before = await state();
+  assert.ok(before.open === 'true' && before.cards > 0 && before.height > 60, JSON.stringify(before));
+  await cdp.evalJs(`document.querySelector('#live-machines .lm-fleet').click()`);
+  const folded = await state();
+  assert.ok(folded.open === 'false' && folded.cards === 0 && folded.height < 30 && folded.inside, JSON.stringify(folded));
+  assert.match(folded.text, /^0 runs · last: PhysProof\.All · completed · /);
+  await cdp.send('Page.reload');
+  await new Promise((r) => setTimeout(r, 1000));
+  for (let i = 0; i < 100 && !(await cdp.evalJs(`Boolean(document.querySelector('#live-machines .lm-fleet'))`)); i++) await new Promise((r) => setTimeout(r, 50));
+  assert.equal((await state()).cards, 0, 'after a reload too');
+  await cdp.evalJs(`document.querySelector('#live-machines .lm-fleet').click()`);
+  assert.equal((await state()).cards, before.cards);
+});
+
+test('the start page in Chrome: the index with the PhysProof feed beside it, which leaves with the index, and stays closed once it was closed', async (t) => {
+  const cdp = await openLive(t, 1440, 900, { hash: '' });
+  if (!cdp) return;
+  const seen = () => cdp.evalJs(`({
+    address: location.pathname + location.hash, index: document.getElementById('index-pane').checkVisibility(), rooms: ${JSON.stringify(ROOMS)}.filter((room) => document.getElementById('live-col-' + room).checkVisibility()),
+    others: ['graph', 'journal', 'riscv', 'soc', 'control', 'lab', 'engine', 'telemetry'].filter((view) => document.getElementById(view + '-view').checkVisibility()), pressed: document.getElementById('live-toggle').getAttribute('aria-pressed'),
+  })`);
+  const click = (id) => cdp.evalJs(`document.getElementById('${id}').click()`);
+  const home = { address: '/', index: true, rooms: ['main'], others: [], pressed: 'true' };
+  assert.deepEqual(await seen(), home);
+  await click('tab-journal');
+  assert.deepEqual(await seen(), { address: '/#journal', index: false, rooms: [], others: ['journal'], pressed: 'false' });
+  await click('tab-index');
+  assert.deepEqual(await seen(), home);
+  await click('live-close');
+  await click('tab-journal');
+  await click('tab-index');
+  assert.deepEqual(await seen(), { ...home, rooms: [], pressed: 'false' });
+  await click('live-toggle');
+  assert.deepEqual(await seen(), { ...home, address: '/#live' }, 'LIVE opens this one feed too');
+});

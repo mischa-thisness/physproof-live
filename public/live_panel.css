@@ -61,7 +61,10 @@
 .lm-mod:hover{text-decoration:underline}
 .lm-more{display:flex;flex-direction:column;gap:3px;padding:3px 0 0;overflow-wrap:anywhere}
 .lm-more .is-ours{color:var(--pure)}.lm-more .is-lib{color:#5ba7cc}.lm-more .is-gap{color:var(--sorry)}
-.lm-fleet{display:flex;justify-content:space-between;gap:2px var(--gap);flex-wrap:wrap;padding:3px var(--gap);color:var(--ink-2)}
+.lm-fleet{display:flex;align-items:center;gap:var(--gap);min-width:0;padding:3px var(--gap);border:0;background:none;color:var(--ink-2);font:inherit;text-align:left;cursor:pointer}
+.lm-fleet:hover{background:var(--s1)}.lm-fleet:hover .more-sign{color:var(--ink-0)}
+.lm-sum{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lm-cost{flex:none}.lm-fold{flex:none;color:var(--live)}
 /* "There is more here": three dots and an arrow, which turns round when it is open */
 .more-sign{flex:none;display:inline-flex;align-items:center;gap:3px;color:var(--live)}
 .more-sign svg{flex:none;margin-top:3px}
@@ -109,19 +112,19 @@
 /* A kind is a colour and a shape: a full block for what should stop the eye, a tint for results, a frame for the rest. */
 .ls-tag{--tag:var(--ink-1);place-self:start;padding:0 6px;border-left:3px solid var(--tag);border-radius:2px;background:color-mix(in srgb,var(--tag) 17%,transparent);color:var(--tag);font-weight:500;line-height:16px;margin:1px 0;white-space:nowrap}
 :is(.is-built,.is-checked,.is-fixed) > .ls-tag{--tag:var(--pure)}
-:is(.is-measured,.is-person,.is-asked) > .ls-tag{--tag:var(--live)}
+:is(.is-measured,.is-person,.is-asked,.is-recap) > .ls-tag{--tag:var(--live)}
 :is(.is-physics,.is-search,.is-directory) > .ls-tag{--tag:#7fb4ff}
-:is(.is-aha,.is-training) > .ls-tag{--tag:var(--pillar)}
-:is(.is-stopped,.is-action,.is-gap) > .ls-tag{--tag:var(--sorry)}
+:is(.is-aha,.is-training,.is-finding,.is-surprise) > .ls-tag{--tag:var(--pillar)}
+:is(.is-stopped,.is-action,.is-gap,.is-dead-end) > .ls-tag{--tag:var(--sorry)}
 .is-breakthrough > .ls-tag{--tag:var(--pure)}.is-failed > .ls-tag{--tag:var(--ax)}.is-building > .ls-tag{--tag:var(--neon)}
-:is(.is-breakthrough,.is-failed,.is-person,.is-action,.is-building) > .ls-tag{background:var(--tag);color:#000}
+:is(.is-breakthrough,.is-failed,.is-person,.is-action,.is-building,.is-surprise) > .ls-tag{background:var(--tag);color:#000}
 :is(.is-dispatch,.is-unnamed,.is-ours,.is-check,.is-test,.is-browser,.is-script) > .ls-tag{--tag:var(--ink-2);background:none;box-shadow:inset 0 0 0 1px var(--rule-bright);color:var(--ink-1)}
 .ls-ref{min-width:0;margin:0;padding:0;border:0;background:none;color:var(--ink-1);font:inherit;text-align:left;text-decoration:none;overflow-wrap:anywhere}
 :is(a,button).ls-ref{color:var(--live);cursor:pointer}
 :is(a,button).ls-ref:hover{text-decoration:underline}
 .ls-text{min-width:0;color:var(--ink-1);overflow-wrap:anywhere}
 .ls-text b{color:var(--ink-0);font-weight:500}
-.ls-built{color:var(--ink-0)}.ls-wall,.ls-by{color:var(--ink-2)}
+.ls-built{color:var(--ink-0)}.ls-wall,.ls-by,.ls-draft{color:var(--ink-2)}
 .ls-more,.ls-link{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--live);text-decoration:none;cursor:pointer}
 .ls-more{padding:0 4px;border-radius:var(--radius-ctrl)}.ls-more:hover{background:var(--s3)}.ls-link:hover{text-decoration:underline}
 .ls-extra{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:3px 0 4px;padding-left:var(--gap);border-left:1px solid var(--rule-bright);color:var(--ink-2)}
@@ -166,7 +169,7 @@
 @container live (max-width:620px){.lm-place{display:none}.lm-gauge b{font-weight:400}.lm-gauges{gap:6px}.lm-gauge-hdr{gap:2px}}
 @container live (max-width:365px){.lm-name{flex:0 0 auto;max-width:52%}.lm-name:has(+ .lm-plus){max-width:42%}.lm-state{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media (max-width:640px){
-  #live-pane .live-filters{display:grid;grid-template-columns:repeat(4,auto)}#live-pane .live-filters .fbtn{padding:0 2px}
+  #live-pane .live-filters{display:grid;grid-template-columns:repeat(5,auto)}#live-pane .live-filters .fbtn{padding:0 2px}
   #live-pane .live-streams:not([data-cols="1"]) .live-col{grid-row:span 2}
   #live-pane .live-streams:not([data-cols="1"]) :is(#live-col-main,#live-col-telemetry){grid-row:span 3}
 }

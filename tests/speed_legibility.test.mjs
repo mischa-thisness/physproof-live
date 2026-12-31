@@ -361,7 +361,7 @@ test('Package 6A: direct links achieve CLS <= 0.1 across all 9 views at 1440x900
   }
 });
 
-test('the page has its final shape before app.js starts: the panes of #verify and #live-soc and the folded figures do not push the table around', async (t) => {
+test('the page has its final shape before app.js starts: the panes of #verify and #live, the feed of the start page and the folded figures do not push the table around', async (t) => {
   const chromeBin = findChromeBinary();
   if (!chromeBin) {
     t.skip('No local Chrome binary available');
@@ -378,7 +378,7 @@ test('the page has its final shape before app.js starts: the panes of #verify an
     assert.ok(await cdp.evalJs(expression), what);
   };
 
-  for (const [hash, width, height, mobile] of [['#verify', 1440, 900, false], ['#verify', 390, 844, true], ['#live-soc', 1440, 900, false], ['#live', 390, 844, true], ['', 1440, 900, false], ['', 1920, 1080, false]]) {
+  for (const [hash, width, height, mobile] of [['#verify', 1440, 900, false], ['#verify', 390, 844, true], ['#live-soc', 1440, 900, false], ['#live', 390, 844, true], ['', 1440, 900, false], ['', 1920, 1080, false], ['', 1000, 800, false]]) {
     const label = `${hash || '/'} at ${width}`;
     let start;
     let addPanel;
@@ -403,8 +403,8 @@ test('the page has its final shape before app.js starts: the panes of #verify an
       addPanel();
       if (verify) await filled('.k-coanchor-host .noeth-summary');
       await new Promise((r) => setTimeout(r, 1700));
-      assert.deepEqual(before, [verify || hash === '#live-soc', width > 1440], `${label}: [drawer, figures] before app.js`);
-      assert.deepEqual(await cdp.evalJs(`[${drawer}, ${figures}]`), [Boolean(hash), width > 1440], `${label}: [drawer, figures] after app.js`);
+      assert.deepEqual(before, [Boolean(hash) || width >= 1024, width > 1440], `${label}: [drawer, figures] before app.js`);
+      assert.deepEqual(await cdp.evalJs(`[${drawer}, ${figures}]`), [Boolean(hash) || width >= 1024, width > 1440], `${label}: [drawer, figures] after app.js`);
       assert.deepEqual(await cdp.evalJs(`Object.keys(document.documentElement.dataset).filter((k) => k.startsWith('pre'))`), [], `${label}: nothing is held any more`);
       const { cls, moved } = await cdp.evalJs('({ cls: window.__cls, moved: [...new Set(window.__moved)].join(", ") })');
       assert.ok(cls <= 0.01, `${label}: CLS=${cls.toFixed(4)} is above 0.01, moved: ${moved}`);

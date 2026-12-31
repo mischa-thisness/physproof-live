@@ -125,6 +125,7 @@ for (const width of [360, 390, 430]) {
     const cdp = await openLive(t, width, 844, { answers });
     if (!cdp) return;
     const seen = await cdp.evalJs(`(async () => {
+      document.querySelector('#live-bar-main [data-lf-cat="all"]').click(); // a build this small is routine
       const row = () => document.querySelector('#live-col-main .ls-row[data-id="rrun-b"]');
       for (let i = 0; i < 100 && !row(); i++) await new Promise((r) => setTimeout(r, 50));
       // The first piece of text after the kind, wherever it is: a name, or the title of an entry without one.
@@ -158,6 +159,8 @@ for (const [width, height] of [[375, 812], [1280, 800]]) for (const [speed, wait
     await filesCounted(cdp);
     await new Promise((r) => setTimeout(r, 300));
     const seen = await cdp.evalJs(`(async () => {
+      const moves = [...window.__moves];
+      document.querySelector('#live-bar-main [data-lf-cat="all"]').click(); // a build this small is routine
       const rows = () => [...document.querySelectorAll('#live-col-main .ls-row')].map((row) => row.dataset.id);
       for (let i = 0; i < 100 && !rows().includes('rrun-b'); i++) await new Promise((r) => setTimeout(r, 50));
       const row = document.querySelector('#live-machines .lm-row.is-on');
@@ -165,7 +168,7 @@ for (const [width, height] of [[375, 812], [1280, 800]]) for (const [speed, wait
       const [a, b, c] = [name, plus, state].map((el) => el.getBoundingClientRect());
       return {
         above: document.querySelectorAll('#live-machines .lm-row.is-on').length, inList: rows().filter((id) => /^rrun-(one|two)$/.test(id)), hasEnded: rows().includes('rrun-b'), name: name.textContent, plus: plus.textContent,
-        isWhole: plus.scrollWidth <= plus.clientWidth && a.right <= b.left && b.right <= c.left && c.right <= innerWidth, moves: window.__moves,
+        isWhole: plus.scrollWidth <= plus.clientWidth && a.right <= b.left && b.right <= c.left && c.right <= innerWidth, moves,
       };
     })()`);
     assert.deepEqual(seen, { above: 2, inList: [], hasEnded: true, name: targets[0], plus: '+9', isWhole: true, moves: [] });

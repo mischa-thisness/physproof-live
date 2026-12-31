@@ -40,7 +40,12 @@
     holdUntilHiddenChanges('preVerify', 'kernel-drawer');
     loadCss('kernel-css-link', '/kernel.css');
     loadCss('metal-soc-css-link', '/metal_soc.css');
-  } else if (/^#live(-physproof|-lean-os|-soc)?$/.test(h)) holdUntilHiddenChanges('preLive', 'live-pane', h === '#live' ? 'all' : 'room');
+  } else if (/^#live(-physproof|-lean-os|-soc)?$/.test(h)) holdUntilHiddenChanges('preLive', 'live-pane', 'room');
+  else if (!h && !location.search && window.innerWidth >= 1024) {
+    // The start page is the index with the PhysProof feed beside it, where both have room. A narrower one has only the index.
+    root.dataset.home = '';
+    holdUntilHiddenChanges('preLive', 'live-pane', 'room');
+  }
   try {
     const saved = localStorage.getItem('ppl_hud_collapsed');
     if (saved === '1' || (saved === null && window.innerWidth <= 1440)) holdUntilHiddenChanges('preHud', 'hud-compact');

@@ -6200,7 +6200,7 @@ test('v0.18.67 single-line live filter bar & INDEX symbology, hierarchy, aged-ou
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
 
   // 1. One row of filters over the entries of the live feed, with every stored line under RAW
-  assert.deepEqual(STORY_FILTERS, ['ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS']);
+  assert.deepEqual(STORY_FILTERS, ['TOP', 'ALL', 'PHYSICS', 'AHA', 'DISPATCH', 'ACTIONS', 'BUILDS', 'AGENTS']);
   assert.ok(liveJs.includes("[...STORY_FILTERS, 'RAW']") && liveJs.includes("const storiesShown = () => kind !== 'RAW';"));
 
   // 2. CSP-clean inline SVG symbol sprite for INDEX (zero data: URIs)

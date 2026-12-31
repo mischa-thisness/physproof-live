@@ -1,7 +1,7 @@
 // PhysProof Live — the machines at work, above the feed (lazy, +0 B cold boot)
 // One card per running build, on Colab or on our own computers and from any room, side by side where there is room: what it
 // builds, how long it has been running, one block per few files, its speed, processor, memory and traffic over the whole run,
-// and the newest file. Every number comes from the build's own record or from lines the feed has loaded.
+// and the newest file. The line above the cards folds them away. Every number comes from the build's own record or from lines the feed has loaded.
 //
 // There is deliberately no percentage. Lake finds files while it works, so "done of found so far" sits near 99% from the
 // first minute. In one recorded build it said 87% with 596 of 2,280 files compiled.
@@ -16,6 +16,7 @@ export const ENDED_VISIBLE_MS = 15 * 60 * 1000;
 const MAX_BLOCKS = 72;
 const NICE_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
 const MAX_ENDED_ROWS = 2;
+const FOLD_KEY = 'ppl_live_compute_folded';
 
 const LAKE_LINE_RE = /^(\S)\s*\[(\d+)\/(\d+)\]\s+\w+\s+([A-Za-z0-9_.'-]+)/;
 
@@ -212,6 +213,10 @@ export function createLiveMachines(root, d) {
   let timer = 0;
   let endTimer = 0;
   const asked = new Set();
+  let isFolded = false;
+  try {
+    isFolded = localStorage.getItem(FOLD_KEY) === '1';
+  } catch {}
 
   const kindOf = (mod) => (!isOurs(mod) ? 'lib' : lookupModule(mod)?.gap ? 'gap' : 'ours');
 
@@ -416,19 +421,51 @@ export function createLiveMachines(root, d) {
     return box;
   }
 
-  function fleetNode(running) {
-    const files = running.reduce((n, m) => n + m.built, 0);
-    const line = node('div', 'lm-fleet');
-    const left = node('span');
-    left.append(strong(`${running.length} runs`), ` · Σ ${files.toLocaleString('en-US')} built`);
-    // Only when the file list of every machine is loaded, or the count would be too low.
-    if (running.every((m) => m.snap?.modules?.length)) {
-      const twice = compiledTwice(running.map((m) => m.snap));
-      if (twice) left.append(` · ${twice.toLocaleString('en-US')} in > 1 run`);
+  /** What each computer does, in a few words: `Legion ×5 CPU 84% · Colab U2 CPU 97%`. */
+  function placesText(running) {
+    const places = new Map();
+    for (const m of running) {
+      const name = placeOf(m.host).split(' · ')[0] || 'unnamed machine';
+      const p = places.get(name) || { runs: 0, ts: 0 };
+      places.set(name, p);
+      p.runs++;
+      // Every build measures the whole computer, so the newest value stands for all of them.
+      const last = m.snap?.samples?.at(-1);
+      for (const [ts, cpu] of [[m.run.updated_at || 0, m.run.last_cpu_pct], [last?.ts || 0, last?.cpu_pct]]) if (Number.isFinite(cpu) && ts >= p.ts) Object.assign(p, { ts, cpu });
     }
+    return [...places].map(([name, p]) => `${name}${p.runs > 1 ? ` ×${p.runs}` : ''}${p.cpu === undefined ? '' : ` CPU ${fig(p.cpu, fixed(0, '%'))}`}`).join(' · ');
+  }
+
+  /** The line above the cards. It folds them away, and then it says the most important things by itself. */
+  function fleetNode(list, running, nowMs) {
+    const line = node('button', 'lm-fleet');
+    line.type = 'button';
+    line.dataset.lmKey = 'fleet';
+    line.setAttribute('aria-expanded', String(!isFolded));
+    line.title = isFolded ? 'Show the graphs and figures of each build' : 'Fold the graphs and figures into this line. This browser remembers it.';
+    line.addEventListener('click', () => {
+      isFolded = !isFolded;
+      try {
+        localStorage.setItem(FOLD_KEY, isFolded ? '1' : '0');
+      } catch {} // then it holds until the page is closed
+      draw();
+    });
+    const sum = node('span', 'lm-sum');
+    if (running.length) {
+      const files = running.reduce((n, m) => n + m.built, 0);
+      const bad = running.reduce((n, m) => n + m.failed, 0);
+      sum.append(strong(`${running.length} run${running.length > 1 ? 's' : ''}`), isFolded ? ` · ${placesText(running)}` : '', ` · Σ ${files.toLocaleString('en-US')} built`);
+      if (isFolded && bad) sum.append(' · ', strong(`${bad} ✖`, 'is-bad'));
+      // Only when the file list of every machine is loaded, or the count would be too low.
+      if (running.every((m) => m.snap?.modules?.length)) {
+        const twice = compiledTwice(running.map((m) => m.snap));
+        if (twice) sum.append(` · ${twice.toLocaleString('en-US')} in > 1 run`);
+      }
+    } else sum.append(strong('0 runs'), isFolded ? ` · last: ${targetsOf(list[0].run)[0] || 'lake build'} · ${statusText(list[0], nowMs)}` : ' at work');
     const cu = running.reduce((n, m) => n + cuOf(m), 0);
-    line.append(left);
-    if (cu) line.append(node('span', '', `≈ $${(cu * usdPerCu).toFixed(2)}/h`));
+    line.append(sum);
+    if (cu) line.append(node('span', 'lm-cost', `≈ $${(cu * usdPerCu).toFixed(2)}/h`));
+    line.append(node('span', 'lm-fold', isFolded ? 'graphs' : 'fold'), moreSign(!isFolded));
     return line;
   }
 
@@ -455,15 +492,12 @@ export function createLiveMachines(root, d) {
     const isFull = (m) => m.running || (!running.length && m === list[0]);
     for (const m of list) {
       const id = m.run.run_id;
-      if (m.snap || asked.has(id) || !(isFull(m) || opened.has(id))) continue;
+      if (isFolded || m.snap || asked.has(id) || !(isFull(m) || opened.has(id))) continue;
       asked.add(id);
       onNeedRun(id, m.run.room);
     }
-    root.dataset.cards = String(list.filter((m) => isFull(m) || opened.has(m.run.run_id)).length);
-    root.replaceChildren(
-      ...(running.length > 1 ? [fleetNode(running)] : []),
-      ...list.map((m) => machineNode(m, isFull(m), nowMs)),
-    );
+    root.dataset.cards = String(isFolded ? 0 : list.filter((m) => isFull(m) || opened.has(m.run.run_id)).length);
+    root.replaceChildren(fleetNode(list, running, nowMs), ...(isFolded ? [] : list.map((m) => machineNode(m, isFull(m), nowMs))));
     if (focusKey) root.querySelector(`[data-lm-key="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
     if (running.length && !timer) timer = setInterval(tick, 1000);
     if (!running.length && timer) {

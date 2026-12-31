@@ -5777,7 +5777,7 @@ export function createLiveUi(ctx) {
       }
     }
 
-    let kind = 'ALL'; // one of STORY_FILTERS or VISIT_FILTERS, or RAW for every stored line
+    let kind = opts.isTelemetryHub ? 'ALL' : STORY_FILTERS[0]; // one of STORY_FILTERS or VISIT_FILTERS, or RAW for every stored line
     const storiesShown = () => kind !== 'RAW';
     const storyRoot = document.createElement('div');
     storyRoot.className = 'live-stories';
