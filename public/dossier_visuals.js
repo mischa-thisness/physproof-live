@@ -2956,6 +2956,30 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Pregeometry.CausalSetGrainTension"],
     relPaths: ["PhysProof/Foundations/Pregeometry/CausalSetGrainTension.lean"],
   },
+  {
+    id: "one-set-is-enough",
+    src: "/visuals/367_one_set_is_enough.svg",
+    title: "One random set of points can show the curvature of an expanding spacetime, if it is dense enough",
+    caption: "Special case (standard axioms): one point of 4D de Sitter spacetime, known curvature. A limit with a very slow approach, not a simulation.",
+    modules: ["PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalSingleSetConcentration"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/DeSitterFourDimensionalSingleSetConcentration.lean"],
+  },
+  {
+    id: "a-movement-between-two-sets",
+    src: "/visuals/368_a_movement_between_two_sets.svg",
+    title: "Two nested sets of quantum measurements and one shared state can hide a movement",
+    caption: "Special case (standard axioms): one common vector, one direction. Example: a free field with mass. Such a pair of sets is assumed.",
+    modules: ["PhysProof.Physics.QFT.HalfSidedModularTranslation"],
+    relPaths: ["PhysProof/Physics/QFT/HalfSidedModularTranslation.lean"],
+  },
+  {
+    id: "a-window-on-a-wave",
+    src: "/visuals/369_a_window_on_a_wave.svg",
+    title: "What a finite stretch of a line knows about a one-way wave is an exact energy sum",
+    caption: "Special case (standard axioms): one free massless current, coherent states, one dimension. The numbers are worked out from the proved formula.",
+    modules: ["PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy", "PhysProof.Physics.QFT.ChiralCurrentHalfLine"],
+    relPaths: ["PhysProof/Physics/QFT/ChiralIntervalRelativeEntropy.lean", "PhysProof/Physics/QFT/ChiralCurrentHalfLine.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Two nested sets of quantum measurements and one shared state can hide a movement</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0530 · HalfSidedModularTranslation · example: wedges of a free field with mass, one shifted along a light ray</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">The example in flat spacetime</text>
+<line x1="60" y1="280" x2="440" y2="280" stroke="#38445A" stroke-width="1.2"/>
+<line x1="150" y1="372" x2="150" y2="140" stroke="#38445A" stroke-width="1.2"/>
+<text x="440" y="296" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">space</text>
+<text x="142" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">time</text>
+<path d="M265 165 L150 280 L242 372" fill="none" stroke="#38BDF8" stroke-width="2"/>
+<path d="M265 165 L150 280 L242 372 L440 372 L440 165 Z" fill="#38BDF8" stroke="none" stroke-width="0" fill-opacity="0.10"/>
+<path d="M265 165 L212 218 L366 372" fill="none" stroke="#FBBF24" stroke-width="2"/>
+<path d="M265 165 L212 218 L366 372 L440 372 L440 165 Z" fill="#FBBF24" stroke="none" stroke-width="0" fill-opacity="0.13"/>
+<line x1="150" y1="280" x2="212" y2="218" stroke="#34D399" stroke-width="3.4"/>
+<path d="M212 218 l-11 3 l8 8 Z" fill="#34D399" stroke="#34D399" stroke-width="1.4"/>
+<text x="154" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#34D399" text-anchor="end">shift</text>
+<text x="228" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">larger region</text>
+<text x="320" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">smaller region</text>
+<text x="50" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Each region stands for all measurements that can be made in it.</text>
+<rect x="494" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#A78BFA" text-anchor="start">Does a movement follow?</text>
+<text x="508" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#EEF2F8" text-anchor="start">Shifted along a light ray</text>
+<text x="508" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">stays inside under the backward clock</text>
+<text x="910" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="end">yes, exactly one</text>
+<line x1="508" y1="200" x2="910" y2="200" stroke="#1F2735" stroke-width="1.2"/>
+<text x="508" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#EEF2F8" text-anchor="start">Shifted sideways in space</text>
+<text x="508" y="252" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">inside at first, but doesn’t stay there</text>
+<text x="910" y="232" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#F87171" text-anchor="end">rule not met</text>
+<line x1="508" y1="272" x2="910" y2="272" stroke="#1F2735" stroke-width="1.2"/>
+<text x="508" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#EEF2F8" text-anchor="start">Matrices of finite size</text>
+<text x="508" y="324" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">the rule holds only if both sets are equal</text>
+<text x="910" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#F87171" text-anchor="end">no movement</text>
+<text x="508" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">The clock is the one that the shared state gives to the larger set.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Given two nested sets, one shared state and a clock</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">that keeps the smaller set inside, there is exactly</text>
+<text x="61" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">one shift that links them.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Its energy is never negative.</text>
+<text x="50" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  In the example it is the real shift along a light ray.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  That nature supplies such a pair of sets.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  How all of spacetime arises: this is one direction,</text>
+<text x="519" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">and more would need several regions.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Fields with interactions aren’t covered.</text>
+</svg>

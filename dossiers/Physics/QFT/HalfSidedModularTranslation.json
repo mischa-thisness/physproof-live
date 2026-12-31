@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.QFT.HalfSidedModularTranslation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Two nested sets of quantum measurements and one shared state can hide a movement: if the smaller set stays inside under the inner clock of the larger one, exactly one shift with positive energy links them.",
+    "formal_envelope": "Two nested von Neumann algebras on a Hilbert space with a common unit vector that is cyclic for the smaller and separating for the larger. The clock of the larger one, run backwards, maps the smaller one into itself.",
+    "proof_engine": "Products of both clocks give a family of unitary maps. Complex analysis on a strip shows that it is a group with positive energy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.HalfSidedModularTranslation.unitNullWedgeInclusion_nontrivial",
+      "PhysProof.Physics.QFT.HalfSidedModularTranslation.wedgeNullTranslationGroup_isBorchersTranslation",
+      "PhysProof.Physics.QFT.HalfSidedModularTranslation.spatialShift_not_halfSided_neg",
+      "PhysProof.Physics.QFT.HalfSidedModularTranslation.twoLevel_proper_subalgebra_modular_invariant_witness"
+    ],
+    "audit_notes": "Standard axioms only. The free field with mass gives a real example: two wedges, one shifted along a light ray, and the shift found is the true one. In finite dimensions both algebras have to be equal, so there is no shift."
+  },
+  "literature": {
+    "bib_keys": [
+      "ArakiZsido2005"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ArakiZsido2005",
+        "ref": "Rev. Math. Phys. 17, 491 (2005)",
+        "role": "Two nested algebras and the shift between them"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ArakiZsido2005",
+        "ref": "Rev. Math. Phys. 17, 491 (2005)",
+        "role": "Two nested algebras and the shift between them"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper also covers weights in place of a vector. Here only the case of one common vector is proved, with the example of a free field.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has von Neumann algebras, not their modular theory in this form.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two nested algebras with one common vector. The example is a free field with mass in flat spacetime. No measurement.",
+      "where_idealization_breaks": [
+        "Fields with interactions aren’t covered.",
+        "One light ray gives one direction. Building all of spacetime this way needs several wedges, and that isn’t done here."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every state gives a set of measurements an inner clock. Take a larger set and a smaller one inside it, and let the clock of the larger one run backwards. If the smaller set never leaves its own bounds, the two clocks don’t fit together exactly. The mismatch is a movement: a shift that leads from the larger set to the smaller one, with an energy that is never negative.",
+    "paper_vs_kernel_trap": "`araki_zsido_half_sided_modular_translation` starts from two algebras that fit together in a special way. It doesn’t say that nature provides such a pair, and spacetime goes into the example.",
+    "key_equation_ascii": "D_M^(it) U(s) D_M^(-it) = U(exp(-2 pi t) s)    and    N = U(1) M U(-1)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Let the two sets be matrices of any finite size with a common vector as required. Then they are the same set, and the shift does nothing. So this movement exists only in infinitely many dimensions, as for a quantum field."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The smaller set stays inside for one direction of the clock",
+      "formal_binder": "half_sided_neg : ∀ t ≤ 0, σ_t(N) ⊆ N",
+      "what_breaks_if_dropped": "A wedge that is shifted sideways in space lies inside the larger one too, but doesn’t stay there.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.HalfSidedModularTranslation.spatialShift_not_halfSided_neg",
+      "witness_module": "PhysProof.Physics.QFT.HalfSidedModularTranslation"
+    },
+    {
+      "hypothesis_label": "The shared vector is cyclic for the smaller algebra",
+      "formal_binder": "cyclic_N : Dense {a ξ | a ∈ N}",
+      "what_breaks_if_dropped": "There is an example with matrices in which a smaller algebra stays put under the clock, and no movement results.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.HalfSidedModularTranslation.twoLevel_proper_subalgebra_modular_invariant_witness",
+      "witness_module": "PhysProof.Physics.QFT.HalfSidedModularTranslation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.05,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.HalfSidedModularTranslation.araki_zsido_half_sided_modular_translation",
+    "informal_claim": "For von Neumann algebras N ⊆ M on a complex Hilbert space with a common unit vector ξ, cyclic for N and separating for M, such that σ_t^M(N) ⊆ N for all t ≤ 0, there is exactly one strongly continuous one-parameter unitary group U with positive generator that fixes ξ and satisfies the Borchers relations, among them N = U(1) M U(−1) and U(1 − e^{2πt}) = Δ_N^{−it} Δ_M^{it}.",
+    "key_tactic_idioms": [
+      "refine",
+      "ext",
+      "simpa"
+    ],
+    "anti_goodhart_lesson": "Check that the hypotheses can be met by two different algebras. If they were always equal, the theorem would be empty.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine several wedges and look for the other directions of spacetime."
+}

@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In a finite stretch of a line, the information of a one-way massless wave against empty space is an exact energy sum. The weight is highest in the middle and zero at both ends.",
+    "formal_envelope": "One free massless current on a line, waves that run one way, and the stretch from −R to R. The state is the vacuum, shifted by any smooth wave that falls off fast, also across the ends.",
+    "proof_engine": "A map that bends the half-line onto the stretch keeps the vacuum. It carries the inner clock and the formula over."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy.interval_modular_flow_and_haag_duality",
+      "PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy.interval_coherent_arakiRelativeEntropy_strictMono",
+      "PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy.interval_gaussian_boundary_cutting_witness",
+      "PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy.interval_constant_plateau_zero_entropy_control"
+    ],
+    "audit_notes": "Standard axioms only. Four examples with waves that aren’t zero: inside the stretch, across its ends, flat inside it, and outside it. The last two give zero, and more than zero in a larger stretch."
+  },
+  "literature": {
+    "bib_keys": [
+      "LongoMorsella2020",
+      "Longo2019Coherent"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LongoMorsella2020",
+        "ref": "arXiv:2012.00565",
+        "role": "Balls and the parabolic weight"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Longo2019Coherent",
+        "ref": "Lett. Math. Phys. 109, 2587 (2019)",
+        "role": "Relative entropy of coherent states on a wedge"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper by Longo and Morsella treats balls in space and a massless field. Here it is one dimension and waves that run one way, with waves across the ends allowed.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the integrals and matrices, not the inner clock of an interval.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free one-way current, coherent states, one stretch of a line. No measurement.",
+      "where_idealization_breaks": [
+        "Balls in three dimensions aren’t treated.",
+        "With mass, the inner clock of a finite region isn’t known in this simple form."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Look through a window at a line on which a wave runs. The window has two ends, and at both ends empty space itself is restless. So energy in the middle of the window tells you most, and energy near the ends almost nothing. The weight is a parabola: zero at one end, highest in the middle, zero at the other end. Make the window wider, and you never know less.",
+    "paper_vs_kernel_trap": "`interval_cut_coherent_arakiRelativeEntropy` is exact, but only for a free one-way wave without mass. It’s no formula for a ball in our space.",
+    "key_equation_ascii": "S(wave || vacuum) = 2 pi * integral_(-R)^R (R^2 - x^2)/(2R) T(x) dx",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take f(x) = exp(−x²). The formula gives about 0.79 for the stretch from −1 to 1, and about 3.20 from −2 to 2. The right half of the line gives π/2, about 1.57."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The stretch has a length above zero",
+      "formal_binder": "(hR : 0 < R)",
+      "what_breaks_if_dropped": "Without a length there is no region to look at, and the weight would divide by zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The state is a shifted vacuum",
+      "formal_binder": "(f : ChiralTestFn)",
+      "what_breaks_if_dropped": "For other states the relative entropy isn’t worked out here. The file has no counterexample.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy.interval_cut_coherent_arakiRelativeEntropy",
+    "informal_claim": "For every R > 0 and every real Schwartz function f, the Araki relative entropy between the coherent state of f and the vacuum on the algebra of (−R, R) of the free chiral U(1) current is 2π∫_{−R}^{R} (R² − x²)/(2R)·(f′(x))²/2 dx. It is finite, and zero exactly if f′ vanishes on (−R, R).",
+    "key_tactic_idioms": [
+      "refine",
+      "simpa",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a symmetry keeps the reference state, a formula for one region gives the formula for every region it can reach.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Balls in space, or states that aren’t coherent."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.QFT.ChiralCurrentHalfLine",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For a one-way massless wave, the information that half of a line holds against empty space is an energy sum, in which each bit of energy counts by its distance from the edge.",
+    "formal_envelope": "One free massless current on a line, with waves that all run the same way. The state is the vacuum, shifted by any smooth wave that falls off fast. The wave may cross the edge.",
+    "proof_engine": "The inner clock of the half-line is a stretching of the line, found by a uniqueness argument. The entropy then follows from the energy of the stretching."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.ChiralCurrentHalfLine.halfLine_bisognano_wichmann",
+      "PhysProof.Physics.QFT.ChiralCurrentHalfLine.halfLine_haag_duality",
+      "PhysProof.Physics.QFT.ChiralCurrentHalfLine.shiftedHalfLine_coherent_qnec_derivatives",
+      "PhysProof.Physics.QFT.ChiralCurrentHalfLine.leftHalfLine_excitation_zero_right_araki_witness"
+    ],
+    "audit_notes": "Standard axioms only. A smooth bump gives a finite value above zero. A wave on the left side gives zero on the right side, as it should. The entropy is defined from the algebras, and the energy sum appears only in the result."
+  },
+  "literature": {
+    "bib_keys": [
+      "Longo2019Coherent",
+      "CiolliLongoRuzzi2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Longo2019Coherent",
+        "ref": "Lett. Math. Phys. 109, 2587 (2019)",
+        "role": "Relative entropy of coherent states on a wedge"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliLongoRuzzi2020",
+        "ref": "Commun. Math. Phys. 379, 979 (2020)",
+        "role": "The entropy of a wave"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers treat a wedge in spacetime of any dimension with a free field. Here the same kind of formula is proved for a single one-way current, with its symmetries built from the start.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Schwartz functions and Fourier transforms, not this field.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free one-way current, coherent states, one half-line. No measurement.",
+      "where_idealization_breaks": [
+        "States that aren’t coherent need other tools.",
+        "A field with mass or with interactions has another inner clock, or none that is known."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Imagine a line, and a wave that runs along it only to the right. You see just one half of the line. How sure can you be that a wave is there at all and not empty space? The answer is a sum over the energy you see, and energy far from the edge counts more. Energy right at the edge counts for almost nothing, because empty space itself is restless there.",
+    "paper_vs_kernel_trap": "`halfLine_cut_coherent_arakiRelativeEntropy` holds for the vacuum shifted by one smooth wave. It isn’t a formula for every state, and gravity plays no part.",
+    "key_equation_ascii": "S(wave || vacuum) = 2 pi * integral_0^infinity x T(x) dx    with T = (f')^2 / 2",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take f(x) = exp(−x²). Then T(x) = 2x²exp(−2x²), and the entropy on the half-line is π/2, about 1.57."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The state is a shifted vacuum",
+      "formal_binder": "(f : ChiralTestFn)",
+      "what_breaks_if_dropped": "For other states the relative entropy isn’t worked out here. The file has no counterexample.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.ChiralCurrentHalfLine.halfLine_cut_coherent_arakiRelativeEntropy",
+    "informal_claim": "For every real Schwartz function f, the Araki relative entropy between the coherent state of f and the vacuum on the half-line algebra of the free chiral U(1) current is 2π∫_0^∞ x·(f′(x))²/2 dx. It is finite, and zero exactly if f′ vanishes on the half-line.",
+    "key_tactic_idioms": [
+      "refine",
+      "simpa",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Define the entropy from the algebra alone. Then the energy formula is a result and not a convention.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for a finite stretch of the line, and for states that aren’t coherent."
+}

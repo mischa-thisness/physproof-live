@@ -1,8 +1,8 @@
 {
  "date": "2026-12-31",
- "stamp": "Lean statements read at PhysProof f5d484e2, 31 December 2026",
+ "stamp": "Lean statements read at PhysProof 1218be8c9, 31 December 2026",
  "commits": {
-  "main": "f5d484e2"
+  "main": "1218be8c9"
  },
  "links": [
   {
@@ -450,7 +450,7 @@
    "assumes": [
     "Minkowski spacetime, by definition"
    ],
-   "gap": "Not a derivation from the previous node: the spacetime is an input, so from here on the chain no longer derives space and time from information. Curved spacetime with a field: only 1+1D conformally flat. Existence of an interacting theory is an axiom (constructive_yang_mills_existence_axiom).",
+   "gap": "Not a derivation from the previous node: the spacetime is an input, so from here on the chain no longer derives space and time from information. A hint of the other direction is proved: two nested algebras of observables with one common vector, the smaller kept inside by the inner clock of the larger, already determine exactly one shift with positive energy. For wedges of a free field with mass this is the real shift along a light ray. But that such algebras exist is put in, and the example takes them from flat spacetime. Curved spacetime with a field: only 1+1D conformally flat. Existence of an interacting theory is an axiom (constructive_yang_mills_existence_axiom).",
    "near": [
     {
      "name": "hermitian_order_bijection_iff_lorentz_affine",
@@ -467,6 +467,14 @@
      "where": "main",
      "says": "the light cone alone fixes neither the mass of the field nor the strength of gravity: both stay free",
      "mainLine": 8504
+    },
+    {
+     "name": "araki_zsido_half_sided_modular_translation",
+     "file": "PhysProof/Physics/QFT/HalfSidedModularTranslation.lean",
+     "line": 7480,
+     "where": "main",
+     "says": "two nested algebras with a common cyclic and separating vector and a one-sided modular flow: exactly one shift with positive energy links them; the algebras are given, no spacetime is derived",
+     "mainLine": 7480
     }
    ],
    "exp": {
@@ -540,7 +548,7 @@
     "One free scalar field with mass above 0, in flat 4D spacetime",
     "The states: the vacuum, shifted by a smooth source that falls off fast (coherent; the wave may cross the edge), or changed by a unitary operator of a bounded region"
    ],
-   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. That the vacuum on a wedge has no density matrix of its own is proved, but this is not the same as an infinite entropy; for bounded regions even this is not proved. A formula for the relative entropy is known here only for a wedge. In a bounded region it is finite for coherent states, never shrinks when the region grows and tends to the value of the wedge as such regions fill it, but its value is not worked out. For other changes of the vacuum it is proved to be finite only inside a wedge, and only if the generator of the boosts can be applied to the changed state. States of other kinds, interacting fields and curved spacetime are left out.",
+   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. That the vacuum on a wedge has no density matrix of its own is proved, but this is not the same as an infinite entropy; for bounded regions even this is not proved. A formula for the relative entropy is known here for a wedge, and for a finite stretch of a line if the field is a massless current whose waves all run one way. For the field with mass in 4D, in a bounded region it is finite for coherent states, never shrinks when the region grows and tends to the value of the wedge as such regions fill it, but its value is not worked out. For other changes of the vacuum it is proved to be finite only inside a wedge, and only if the generator of the boosts can be applied to the changed state. States of other kinds, interacting fields and curved spacetime are left out.",
    "near": [
     {
      "name": "arakiRelativeEntropy_mono_of_le",
@@ -581,6 +589,14 @@
      "where": "main",
      "says": "the vacuum ties the two wedges together as strongly as quantum theory allows: Bell value up to 2√2",
      "mainLine": 4609
+    },
+    {
+     "name": "interval_cut_coherent_arakiRelativeEntropy",
+     "file": "PhysProof/Physics/QFT/ChiralIntervalRelativeEntropy.lean",
+     "line": 5936,
+     "where": "main",
+     "says": "a one-way massless wave on a line, seen in the stretch from −R to R: D(ρ‖vacuum) = 2π∫(R²−x²)/(2R)·T(x)dx for coherent states; one dimension only",
+     "mainLine": 5936
     }
    ],
    "exp": {
@@ -593,7 +609,7 @@
     "cew"
    ],
    "tested": [],
-   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many, and textbooks say its entropy is infinite. For one simple field and the half of space on one side of a plane, the computer has checked that empty space has no density matrix there, so the usual formula can’t even be written down. What stays finite is a comparison of two states. For the same field and the excitation most like a classical wave, it is finite and equals an energy; that is checked too. It is also finite in every bounded region, and it approaches the value of the half-space as such regions grow and fill it."
+   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many, and textbooks say its entropy is infinite. For one simple field and the half of space on one side of a plane, the computer has checked that empty space has no density matrix there, so the usual formula can’t even be written down. What stays finite is a comparison of two states. For the same field and the excitation most like a classical wave, it is finite and equals an energy; that is checked too. For a simpler wave, one that runs one way along a line without mass, the exact value in a finite stretch is proved too. For the field in full space it is also finite in every bounded region, and it approaches the value of the half-space as such regions grow and fill it."
   },
   {
    "id": "L09",
@@ -2321,8 +2337,17 @@
     }
    ],
    "assumes": [],
-   "gap": "For a single set the fluctuations grow with density unless they are smeared. With smearing, a single set is treated only in flat 2D, without curvature. In 4D and with curvature only the mean over many sets is proved, and in 4D with curvature only for de Sitter spacetime in flat slices.",
-   "near": [],
+   "gap": "For a single set the fluctuations grow with density unless they are smeared. With smearing, a single set is treated in flat 2D and at one point of 4D de Sitter spacetime in flat slices, where the curvature is the same everywhere and known beforehand. The approach there is very slow, too slow for sets that a computer can handle. For other curved spacetimes in 4D nothing is proved.",
+   "near": [
+    {
+     "name": "smearedSprinkledOperator4_power_tendsto_in_prob",
+     "file": "PhysProof/Foundations/Pregeometry/DeSitterFourDimensionalSingleSetConcentration.lean",
+     "line": 4465,
+     "where": "main",
+     "says": "4D de Sitter spacetime, one point: smeared over about ρ^a dots with a between 2/3 and 1, a single random set comes close to □φ − ½Rφ with a probability that tends to 1; very slow",
+     "mainLine": 4465
+    }
+   ],
    "exp": {
     "kind": "none",
     "text": "",
@@ -2332,7 +2357,7 @@
     "bd"
    ],
    "tested": [],
-   "plain": "Averaged over many random scatterings, the dots carry waves and even feel curvature, in four dimensions too for one expanding universe. A single scattering is noisy; smoothed over a larger patch it works too, proved in flat 2D."
+   "plain": "Averaged over many random scatterings, the dots carry waves and even feel curvature, in four dimensions too for one expanding universe. A single scattering is noisy. Smoothed over a larger patch it works too, proved in flat 2D and for that expanding universe in 4D, if the dots get denser without end."
   },
   {
    "id": "B9",

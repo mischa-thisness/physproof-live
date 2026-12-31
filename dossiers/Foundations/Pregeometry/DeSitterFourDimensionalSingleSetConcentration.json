@@ -1,0 +1,140 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalSingleSetConcentration",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "One single random set of points can show the curvature of an expanding spacetime, if one blends over many neighbours and the points get denser without end.",
+    "formal_envelope": "De Sitter spacetime in four dimensions, one point in it, a smooth field. Points fall at random. The blending takes in about ρ^a neighbours at density ρ, with a between 2/3 and 1.",
+    "proof_engine": "The mean follows from an older theorem at a thinner density. A bound on the variance, from counting pairs of points, shows that the noise dies out."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.DeSitterFourDimensionalSingleSet.witness_upright_threeQuarters_nonzeroField_tendsto_in_prob",
+      "PhysProof.Pregeometry.DeSitterFourDimensionalSingleSet.unsmeared_sprinkledOperator_const_one_prob_dev_eq_one",
+      "PhysProof.Pregeometry.DeSitterFourDimensionalSingleSet.oversmeared_inv_density_biased_prob_dev_tendsto_one"
+    ],
+    "audit_notes": "Standard axioms only. Two examples with a limit other than zero are worked out. Without blending a single set always misses the value, and with the exponent 1 it misses it too. The curvature is known beforehand here and the same everywhere."
+  },
+  "literature": {
+    "bib_keys": [
+      "Sorkin2007Nonlocality",
+      "BelenchiaBenincasaDowker2016"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Sorkin2007Nonlocality",
+        "ref": "arXiv:gr-qc/0703099",
+        "role": "Blending over many neighbours tames the noise"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BelenchiaBenincasaDowker2016",
+        "ref": "Class. Quantum Grav. 33, 245018 (2016)",
+        "role": "The mean in four dimensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers propose the blending and study the mean. Here the statement is about one single set, in four dimensions, with a proved bound on the noise.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Poisson measures and variances, not this operator.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One point of 4D de Sitter spacetime, one smooth field, density without limit. No measurement.",
+      "where_idealization_breaks": [
+        "The mean only gets better like ρ^(1/4) for the exponent 3/4. So the numbers of points that a computer can handle are far too small.",
+        "The total action of a region isn’t treated, only the value at one point."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Take a photo in very weak light. Single grains flicker, and you see nothing but noise. If you average over a patch, the picture appears. A patch that is too large blurs it. Here the patch shrinks as the points get denser, and still contains more and more of them. Then one single throw of points is enough to read off how fast space expands.",
+    "paper_vs_kernel_trap": "`smearedSprinkledOperator4_power_tendsto_in_prob` is a limit. It doesn’t say how dense the points must be, and the bound behind it needs huge numbers.",
+    "key_equation_ascii": "P( | B(phi) - (Box phi - R phi / 2) | >= delta )  ->  0    with blending rho^(-a), 2/3 < a < 1",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take H = 1 and a field that is 1 everywhere. The right value is −6. Without blending each throw at density 54 or more is off by at least 6. With the exponent 3/4 the chance of being off by any fixed amount goes to zero."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The blending is wide enough",
+      "formal_binder": "(hα_lo : 2 / 3 < α)",
+      "what_breaks_if_dropped": "Without any blending a single set misses the value for certain, at every high density.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.DeSitterFourDimensionalSingleSet.unsmeared_sprinkledOperator_const_one_prob_dev_eq_one",
+      "witness_module": "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalSingleSetConcentration"
+    },
+    {
+      "hypothesis_label": "The blending is not too wide",
+      "formal_binder": "(hα_hi : α < 1)",
+      "what_breaks_if_dropped": "In the worked example with exponent 1 the noise dies out, but the value is wrong.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.DeSitterFourDimensionalSingleSet.oversmeared_inv_density_biased_prob_dev_tendsto_one",
+      "witness_module": "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalSingleSetConcentration"
+    },
+    {
+      "hypothesis_label": "The field is smooth",
+      "formal_binder": "(hφ : ContDiff ℝ ∞ φ)",
+      "what_breaks_if_dropped": "The limit contains second derivatives of the field.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.1,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.DeSitterFourDimensionalSingleSet.smearedSprinkledOperator4_power_tendsto_in_prob",
+    "informal_claim": "For H > 0, a point x of the flat-slice de Sitter chart, p in its chronological past, a smooth field φ and 2/3 < α < 1: for Poisson sprinklings of density ρ into the interval between p and x, the 4D layer operator smeared with ε = ρ^(−α) at x converges in probability to □φ(x) − Rφ(x)/2 as ρ → ∞.",
+    "key_tactic_idioms": [
+      "filter_upwards",
+      "tendsto",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "A theorem about means says nothing about a single sample. Ask for the variance.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for curvature that isn’t known beforehand and changes from place to place."
+}
