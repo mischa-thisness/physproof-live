@@ -4,6 +4,7 @@
     "AGENTS.md",
     "TRUST.md",
     "CITATION.cff",
+    ".zenodo.json",
     "NOTICE.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
@@ -85,6 +86,13 @@
       "file": "CITATION.cff",
       "find": "version: \"{{version}}\"",
       "replace": "version: \"0.18.0\""
+    },
+    {
+      "name": "another licence in the permanent archive",
+      "check": "archive",
+      "file": ".zenodo.json",
+      "find": "\"license\": \"mit\"",
+      "replace": "\"license\": \"cc-by-4.0\""
     },
     {
       "name": "a model that becomes a verified chip",

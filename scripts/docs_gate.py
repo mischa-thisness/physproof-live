@@ -6,6 +6,7 @@ Each repository describes itself in `docs/docs-gate.json`:
   prose      files whose wording and figures are checked
   facts      figures: a name, the shell command that measures it, and patterns that find it in the prose
   citations  (PhysProof) the lock, the bibliography and the manifest to compare
+  archive    (PhysProof) the licence of the whole archive, where it is not the one in CITATION.cff
   mutants    deliberate errors that the checks must notice
 
 Commands (`--repo DIR` is the repository to check, by default the current directory):
@@ -16,6 +17,7 @@ Commands (`--repo DIR` is the repository to check, by default the current direct
                   shared     marked blocks equal their source in physproof-live/docs/shared/
                   links      relative links in the prose point to files that exist
                   citations  titles and authors equal what the citation lock resolved
+                  archive    .zenodo.json, if there is one, gives the author, title and licence of CITATION.cff
   write         measure the facts, write docs/facts.json, and refresh figures and shared blocks in the prose
   mutants       apply each deliberate error in memory and fail if the checks stay silent
   run-commands  run the bash blocks that follow a `<!-- docs-gate:run -->` line, from the repository's root
@@ -40,6 +42,8 @@ SHARED_DIR = Path(__file__).resolve().parent.parent / "docs" / "shared"
 CONFIG = "docs/docs-gate.json"
 FACTS = "docs/facts.json"
 CLAIMS = "docs/CLAIMS.md"
+ARCHIVE = ".zenodo.json"
+CITATION = "CITATION.cff"
 GRADES = {"proved", "model only", "tested", "simulated", "measured", "planned", "not claimed"}
 
 # Wording that says more than a proof about a model can carry. docs/CLAIMS.md may allow an exact phrase.
@@ -54,6 +58,11 @@ STRONG = re.compile(
 SHARED_BLOCK = re.compile(r"(<!-- shared:([a-z-]+):start -->\n)(.*?)(<!-- shared:\2:end -->)", re.S)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 LOCKED_AUTHORS = 8
+# Zenodo takes the version and the date from the GitHub release, so the file must not repeat them.
+ARCHIVE_KEYS = {
+    "upload_type", "title", "creators", "description", "access_right", "license", "language", "keywords", "related_identifiers",
+}
+ARCHIVE_TAGS = {"a", "br", "code", "em", "li", "ol", "p", "strong", "ul"}
 RUN_BLOCK = re.compile(r"<!-- docs-gate:run -->\s*\n```bash\n(.*?)```", re.S)
 
 
@@ -256,12 +265,70 @@ def check_citations(repo: Repo) -> list[str]:
     return found
 
 
+def citation(text: str) -> tuple[str, str, list[dict[str, str]]]:
+    """The title, the licence and the authors of a CITATION.cff, the authors in the form that Zenodo reads."""
+    def value(key: str) -> str:
+        m = re.search(rf'^{key}: *"?(.*?)"? *$', text, re.M)
+        return m.group(1) if m else ""
+    block = re.search(r"^authors:\n(.*?)(?=^\S|\Z)", text, re.S | re.M)
+    authors = []
+    for item in re.split(r"^  - ", block.group(1) if block else "", flags=re.M)[1:]:
+        f = dict(re.findall(r'^ *([a-z-]+): *"?(.*?)"? *$', item, re.M))
+        author = {"name": ", ".join(f[k] for k in ("family-names", "given-names") if f.get(k)) or f.get("name", "")}
+        if f.get("orcid"):
+            author["orcid"] = f["orcid"].rsplit("/", 1)[-1]
+        authors.append(author)
+    return value("title"), value("license"), authors
+
+
+def is_orcid(text: str) -> bool:
+    """The last character of an ORCID iD is a checksum of the others (ISO 7064 MOD 11-2)."""
+    if not re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", text):
+        return False
+    total = 0
+    for digit in text.replace("-", "")[:-1]:
+        total = (total + int(digit)) * 2
+    return "0123456789X"[(12 - total % 11) % 11] == text[-1]
+
+
+def check_archive(repo: Repo) -> list[str]:
+    """A GitHub release becomes a permanent record on Zenodo. With .zenodo.json, Zenodo ignores CITATION.cff."""
+    if not repo.exists(ARCHIVE):
+        return []
+    text = repo.read(ARCHIVE)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as error:
+        return [f"{ARCHIVE}: not valid JSON: {error}"]
+    title, licence, authors = citation(repo.read(CITATION))
+    about = data.get("description", "")
+    found = [f"{ARCHIVE}: {key} is missing" for key in sorted(ARCHIVE_KEYS - data.keys())]
+    found += [f"{ARCHIVE}: {key} is not expected here" for key in sorted(data.keys() - ARCHIVE_KEYS)]
+    if data.get("title") != title:
+        found.append(f"{ARCHIVE}: the title is “{data.get('title')}”, {CITATION} has “{title}”")
+    if not authors or data.get("creators") != authors:
+        found.append(f"{ARCHIVE}: the creators are {data.get('creators')}, {CITATION} has {authors}")
+    found += [f"{ARCHIVE}: {a['orcid']} is not an ORCID iD" for a in authors if "orcid" in a and not is_orcid(a["orcid"])]
+    # Zenodo takes one licence for the whole archive. Where files of others need another one than ours, the config names it.
+    whole = repo.config.get("archive", {}).get("license", licence.lower())
+    if data.get("license") != whole:
+        found.append(f"{ARCHIVE}: the licence is {data.get('license')}, expected {whole}")
+    if whole != licence.lower() and licence.replace("-", " ") not in about:
+        found.append(f"{ARCHIVE}: the description does not name {licence}, the licence of our own files")
+    if re.search(r"[\w.+-]+@[\w-]+\.\w", text):
+        found.append(f"{ARCHIVE}: an email address would become public for good")
+    for tag in sorted(set(re.findall(r"</?([a-z0-9]+)", about)) - ARCHIVE_TAGS):
+        found.append(f"{ARCHIVE}: <{tag}> is not among the tags that this check allows")
+    return found
+
+
 CHECKS = {
     "facts": check_facts,
     "claims": check_claims,
     "shared": check_shared,
     "links": check_links,
     "citations": check_citations,
+    "archive": check_archive,
 }
 
 

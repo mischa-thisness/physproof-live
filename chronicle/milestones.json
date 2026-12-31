@@ -25,6 +25,315 @@
   },
   "milestones": [
     {
+      "id": "a-wave-in-bounded-regions",
+      "short_label": "A wave in small regions",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T06:14:13Z",
+      "title": "What a bounded region of space can tell about a wave is finite, and it grows to the value of half of space",
+      "summary": "How well can somebody who sees only a part of space tell a wave from empty space? The answer is a number, the relative entropy. For half of space it was already computed here: it is an energy. But a real observer sees a bounded region. The computer has now checked what happens there, for a free field with mass in flat spacetime. In every bounded open region the number is finite, and it never shrinks when the region grows. If the source of the wave lies where no signal can link it to the region, the number is 0. And if bounded regions, each inside the next, fill half of space, the number rises to the known value. The same limit holds for other changes of the vacuum made inside a bounded region, also for one that isn’t a simple wave. The limits: there is no formula yet for the value in a bounded region. That such a region has no density matrix isn’t proved here; it is proved for half of space. Fields that interact or have no mass, and curved spacetime, aren’t covered. The main ideas are known, from Araki in 1975 and Longo in 2019. This matters for the road to gravity, because there entropy belongs to small regions. On the map the step keeps its status, “special case”, and 5 of 14 steps on the main road are proved in full.",
+      "commits": {
+        "physproof": "31d3da097f34ee62344c7720956b46cc365c92fc",
+        "physproof_system": "bf62b341c78a88bebb3a468b1c88fd094abf50ef",
+        "physproof_live": "919f0afa9ad1d3d9258b179c575ac6f40ec1849e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.152",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 89,533 declarations plus 77,687 generated ones. Gemini sessions wrote the file. A Claude session that had not written it read every public statement, built the file and checked it again with a second pass of the kernel. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2288,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.FreeField.BoundedRegionRelativeEntropy"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0516"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "What a bounded region can tell about a wave is finite, and it grows to the value of half of space.",
+        "text": "Checked for a simple field without interaction in flat spacetime. There is no formula yet for the value inside a bounded region. Curved spacetime isn’t covered."
+      }
+    },
+    {
+      "id": "one-count-as-an-entropy",
+      "short_label": "A count as an entropy",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T06:13:13Z",
+      "title": "For one black hole on paper, a quarter of the area is also the entropy of a quantum state, if all its states are almost equally likely",
+      "summary": "The word entropy has two meanings on the road to gravity: what is unknown about a quantum state, and a quarter of the area of a black hole. For one special black hole in five dimensions it was already checked here that the logarithm of a number of states and a quarter of the area agree for large momentum. Now that number is turned into the entropy of a quantum state. On the counted states, the entropy of every mixture and its distance from the even mixture add up to the logarithm of the number. So a mixture agrees with the area exactly if this distance stays small against the area. An even mixture agrees. A pure state, about which everything is known, has entropy 0 and never does. Some uneven mixtures agree too, so the match alone doesn’t tell in which state the black hole is. The limits: the number of states and the size of the black hole are taken from string theory, from Strominger and Vafa in 1996. Nothing here says why the black hole should be in an almost even mixture, or where the factor of a quarter comes from. No black hole in the sky is covered. On the map the step stays “assumed”, and 5 of 14 steps on the main road are proved in full.",
+      "commits": {
+        "physproof": "31d3da097f34ee62344c7720956b46cc365c92fc",
+        "physproof_system": "bf62b341c78a88bebb3a468b1c88fd094abf50ef",
+        "physproof_live": "919f0afa9ad1d3d9258b179c575ac6f40ec1849e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.152",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 89,533 declarations plus 77,687 generated ones. Gemini sessions wrote the file. A Claude session that had not written it read every public statement, built the file and checked it again with a second pass of the kernel. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2287,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QuantumGravity.Extremal5DMicrostateEntropy"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0517"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "For one black hole on paper, a count of states is also the entropy of a quantum state.",
+        "text": "It agrees with a quarter of the area exactly if the state is almost an even mixture. The count comes from string theory, and why the state should be even stays open."
+      }
+    },
+    {
+      "id": "a-failed-test-repeated",
+      "short_label": "A failed test, repeated",
+      "class": "TOOL",
+      "date_utc": "2026-12-31T06:12:12Z",
+      "title": "A test that failed on 28 December passes when it is repeated with 9,000 trials instead of 150",
+      "summary": "One of our programs looks for rare signs of new physics in simulated particle data. It has a rule for “these data don’t fit my model at all”, and that rule may be wrong in at most 5 of 100 cases. On 28 December it was wrong in 10 of 150, or 6.7 percent, and the test counted as failed. Was the rule bad, or was it bad luck? The way to find out was written down and published before the first new trial ran: same rule, same cutoff, 9,000 fresh cases, five separately trained versions of the program. The rule was wrong in 267 of them, or 3.0 percent. With the usual margin for chance the true rate lies between 2.6 and 3.3 percent. If that is so, a bad draw like the one of 28 December comes up about once in 70 tries. The limits: this is a measurement and not a proof. The data come from a simulator that is mostly made up, not from a real experiment. And it says nothing about how well the program finds new physics. New next to it: 40 tasks from our own library, sorted by difficulty, on which the proof engine will be tested. No solver has been scored on them yet.",
+      "commits": {
+        "physproof": "31d3da097f34ee62344c7720956b46cc365c92fc",
+        "physproof_system": "bf62b341c78a88bebb3a468b1c88fd094abf50ef",
+        "physproof_live": "919f0afa9ad1d3d9258b179c575ac6f40ec1849e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.152",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed for this entry. A Gemini session wrote the protocol, the program and the report in physproof-forge. A Claude session that had not written them recalculated the counts, the seeds and the intervals from the raw file and ran the tests: all 366 planted faults in the engine’s checks were caught.",
+        "escape_hatches": 0,
+        "print_axioms": "Nothing is proved in this entry."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2286,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "The report, with every run",
+          "repo": "forge",
+          "target": "docs/research/2026-12-30_gpu8_calibration_repeat_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "A test that failed two days ago passes with 9,000 trials instead of 150.",
+        "text": "The rule stayed the same and was fixed beforehand: 3.0 percent false alarms, 5 are allowed. Measured on a mostly made-up simulator, not proved."
+      }
+    },
+    {
+      "id": "last-four-engine-targets",
+      "short_label": "Last four targets",
+      "class": "TOOL",
+      "date_utc": "2026-12-31T06:11:12Z",
+      "title": "The proof engine has solved the last four of its 20 test targets, and now logs every attempt",
+      "summary": "The proof engine lets a language model propose proofs, and Lean decides. Of its 20 fixed test targets, 16 were solved before. Now the last four are solved too: small inequalities about whole numbers, such as 2ab ≤ a² + b². Lean and a second, independent kernel accept all four, and they use no axioms. That isn’t a sign that the engine works by itself. Every run was started by hand, and the later prompts contained a short written hint about the last failure. New is the log: for each attempt it keeps the prompt, the seed, an estimate of the tokens, the times, the result of nine checks and the reason for a failure. It lists 17 attempts. The compiler refused nine, four compiled and lacked only the independent review, and four are the accepted proofs. Whether the engine does better than a plain prompt is not known. A first comparison was thrown out, because the two sides had been given different prompts. The next one gets its rules fixed before it starts.",
+      "commits": {
+        "physproof": "31d3da097f34ee62344c7720956b46cc365c92fc",
+        "physproof_system": "bf62b341c78a88bebb3a468b1c88fd094abf50ef",
+        "physproof_live": "919f0afa9ad1d3d9258b179c575ac6f40ec1849e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.152",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed for this entry. A Gemini session wrote the proofs and the log in physproof-forge. A Claude session that had not written them compiled the four proofs again, read the statements and ran the tests: all 346 planted faults in the engine’s checks were caught. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The four theorems use no axiom at all."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2286,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "engine",
+          "label": "How the engine proves (#engine/prove)",
+          "target": "prove"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Our proof engine has solved the last four of its 20 test targets.",
+        "text": "They are small inequalities about whole numbers. Every run was started by hand, and later prompts held a written hint. Whether the engine beats a plain prompt is still open."
+      }
+    },
+    {
       "id": "quantum-states-from-six-rules",
       "short_label": "Six rules",
       "class": "PROOF",

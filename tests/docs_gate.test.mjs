@@ -10,7 +10,7 @@ const PY = process.platform === 'win32' ? 'python' : 'python3';
 const GATE = path.join(ROOT, 'scripts', 'docs_gate.py');
 
 /** A small repository with one figure, one graded claim, one shared text and one link. */
-function makeRepo(changes = {}) {
+function makeRepo(changes = {}, config = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-gate-'));
   const authorship = fs.readFileSync(path.join(ROOT, 'docs/shared/authorship.md'), 'utf8').trim();
   const files = {
@@ -21,6 +21,7 @@ function makeRepo(changes = {}) {
       prose: ['README.md'],
       facts: [{ name: 'items', command: 'grep -c "" items.txt', patterns: ['holds (\\d+) items'] }],
       mutants: [{ name: 'a wrong count', check: 'facts', file: 'README.md', find: 'holds {{items}} items', replace: 'holds 9 items' }],
+      ...config,
     }),
     ...changes,
   };
@@ -65,6 +66,44 @@ test('docs_gate notices a strong word without a grade, a changed shared text and
     assert.match(run.stdout + run.stderr, new RegExp(`${name}:`), name);
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('docs_gate holds the metadata for the permanent archive to CITATION.cff', () => {
+  const cff = (author, licence = 'MIT') => `cff-version: 1.2.0\ntitle: "Three items"\nauthors:\n${author}\nlicense: ${licence}\n`;
+  const PERSON = '  - family-names: Carberry\n    given-names: Josiah\n    orcid: "https://orcid.org/0000-0002-1825-0097"';
+  const data = {
+    upload_type: 'software', title: 'Three items', creators: [{ name: 'Carberry, Josiah', orcid: '0000-0002-1825-0097' }],
+    description: '<p>A list.</p>', access_right: 'open', license: 'mit', language: 'eng', keywords: ['list'], related_identifiers: [],
+  };
+  const findings = (changes, citation = cff(PERSON), config = {}) => {
+    const archive = typeof changes === 'string' ? changes : JSON.stringify({ ...data, ...changes });
+    const dir = makeRepo({ 'CITATION.cff': citation, '.zenodo.json': archive }, config);
+    gate('write', dir);
+    const run = gate('check', dir);
+    fs.rmSync(dir, { recursive: true, force: true });
+    assert.equal(run.status, run.stdout.includes('archive: ') ? 1 : 0, run.stdout + run.stderr);
+    return run.stdout;
+  };
+  const single = [{ name: 'Josiah' }];
+  const vendored = { archive: { license: 'apache-2.0' } };
+  assert.match(findings({}), /archive pass/);
+  assert.match(findings({ creators: single }, cff('  - name: Josiah\n    website: "https://example.org"')), /archive pass/);
+  assert.match(findings({ creators: single }, cff('  - given-names: Josiah')), /archive pass/);
+  assert.match(findings({ license: 'apache-2.0', description: '<p>Own files: CC0 1.0.</p>' }, cff(PERSON, 'CC0-1.0'), vendored), /archive pass/);
+  for (const [changes, expected, citation, config] of [
+    ['{', /not valid JSON/],
+    [{ title: 'Four items' }, /the title is “Four items”/],
+    [{ creators: single }, /the creators are/],
+    [{ creators: [{ name: 'Carberry, Josiah' }] }, /the creators are/],
+    [{ creators: [{ name: 'Carberry, Josiah', orcid: '0000-0002-1825-0098' }] }, /0098 is not an ORCID iD/, cff(PERSON.replace('0097', '0098'))],
+    [{ license: 'apache-2.0' }, /does not name CC0-1\.0/, cff(PERSON, 'CC0-1.0'), vendored],
+    [{ license: 'cc0-1.0' }, /expected apache-2\.0/, cff(PERSON, 'CC0-1.0'), vendored],
+    [{ license: 'cc-by-4.0', description: '<p>MIT</p>' }, /expected mit/],
+    [{ version: '1.0' }, /version is not expected/],
+    [{ language: undefined }, /language is missing/],
+    [{ description: '<p>Write to josiah@example.org.</p>' }, /email address/],
+    [{ description: '<script>x</script>' }, /<script> is not among/],
+  ]) assert.match(findings(changes, citation, config), expected);
 });
 
 test('the hygiene gate finds the headline table in README.md or docs/ATLAS.md, and notices a wrong one in either', () => {
