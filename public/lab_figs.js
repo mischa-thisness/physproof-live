@@ -291,7 +291,7 @@ const FIGS = {
       }
       if (s) return;
       const x = W * 0.47, w = W * 0.49;
-      [['fixed order', 5 / 8, C.live, '≤ 5/8'], ['adaptive order', 3 / 4, C.ok, '≤ 3/4'], ['circleRule loop', 1, C.open, '8/8']].forEach(([name, frac, c, word], i) => {
+      [['fixed order', 5 / 8, C.live, '≤ 5/8'], ['adaptive order', 3 / 4, C.ok, '≤ 3/4'], ['loop', 1, C.open, '8/8']].forEach(([name, frac, c, word], i) => {
         const y = H * (0.18 + i * 0.27);
         const on = i === mode;
         p.text(x, y, name, on ? C.hi : C.ink);
@@ -303,7 +303,7 @@ const FIGS = {
     },
     parts: [
       [0, 0.02, 0.45, 0.96, 'Three players in a circle', 'Players 0, 1 and 2 each receive a bit x_j and guess ¬x_{j+1} ∧ x_{j+2}. Fixed order runs 0 → 1 → 2; adaptive order switches branch on x₀; circleRule closes the loop consistently.', 'Three players sit in a circle. Choosing a turn order caps their score; closing the loop lets all three win every round.'],
-      [0.46, 0.02, 0.54, 0.96, 'Three win-rate ceilings', 'Fixed order and mixtures: at most 5/8 (62.5%). Adaptive order and mixtures: at most 3/4 (75%). circleRule + forwardAndReport: 8/8 (100%). Pure math (E0): nobody knows a device that does this.', 'Fixed order tops out at 5 out of 8, adaptive order at 6 out of 8, and the loop rule hits 8 out of 8, though nobody knows a device that does it.'],
+      [0.46, 0.02, 0.54, 0.96, 'Three win-rate ceilings', 'On fair bits, fixed order: at most 5/8 (62.5%). Adaptive order: at most 3/4 (75%). Mixtures change neither. circleRule + forwardAndReport: 8/8 (100%). Pure math (E0): nobody knows a device that does this.', 'Fixed order tops out at 5 out of 8, adaptive order at 6 out of 8, and the loop rule hits 8 out of 8, though nobody knows a device that does it.'],
     ],
   },
 

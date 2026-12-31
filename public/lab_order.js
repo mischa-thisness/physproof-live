@@ -28,9 +28,9 @@ const CONDITIONS = [
 ];
 
 const PRESETS = [
-  ['fixed', 'FIXED WITNESS (5/8)', [1, 1, 1], 'PROVED: fixedOrder_and_mixed_winProb_bound', 'fixedOrderWitness: order 0 → 1 → 2, first says 0, second says x₀, third says ¬x₀ ∧ x₁. Achieves 5/8.', 'Best fixed turn order: wins 5 of the 8 inputs (62.5%).'],
-  ['adaptive', 'ADAPTIVE WITNESS (3/4)', [0, 1, 1], 'PROVED: adaptiveOrder_and_mixed_winProb_bound', 'adaptiveOrderWitness: P0 says 0 and sends P1 next if x₀ = 0, else P2; second says 0; third says x₁st ⊕ x₂nd. Achieves 6/8 = 3/4 and respects no fixed order.', 'Best adaptive turn order: P0 chooses who goes next and wins 6 of 8 (75.0%).'],
-  ['loop', 'LOOP SWITCH (circleRule, 8/8)', [0, 0, 1], 'PROVED: circleRule_consistent_and_wins_always', 'circleRule + forwardAndReport: each player forwards x_j into ω_j(a) = ¬a_{j+1} ∧ a_{j+2} and reports the bit received. Consistent, wins 8/8. Nobody knows a device that does this.', 'Closes the logical loop without a turn order and wins all 8 inputs (100%). Nobody knows a device that does this.'],
+  ['fixed', 'BEST FIXED ORDER (5/8)', [1, 1, 1], 'PROVED: fixedOrder_and_mixed_winProb_bound', 'fixedOrderWitness: order 0 → 1 → 2, first says 0, second says x₀, third says ¬x₀ ∧ x₁. Achieves 5/8.', 'Best fixed turn order: wins 5 of the 8 inputs (62.5%).'],
+  ['adaptive', 'BEST ADAPTIVE ORDER (3/4)', [0, 1, 1], 'PROVED: adaptiveOrder_and_mixed_winProb_bound', 'adaptiveOrderWitness: P0 says 0 and sends P1 next if x₀ = 0, else P2; second says 0; third says x₁st ⊕ x₂nd. Achieves 6/8 = 3/4 and respects no fixed order.', 'Best adaptive turn order: P0 chooses who goes next and wins 6 of 8 (75.0%).'],
+  ['loop', 'LOOP SWITCH (8/8)', [0, 0, 1], 'PROVED: circleRule_consistent_and_wins_always', 'circleRule + forwardAndReport: each player forwards x_j into ω_j(a) = ¬a_{j+1} ∧ a_{j+2} and reports the bit received. Consistent, wins 8/8. Nobody knows a device that does this.', 'Closes the logical loop without a turn order and wins all 8 inputs (100%). Nobody knows a device that does this.'],
 ];
 
 const G1_CHOICES = [
@@ -78,8 +78,8 @@ const TWO_REACT = [
 ];
 
 const THEOREMS = [
-  ['fixedOrder_and_mixed_winProb_bound', 'Every FixedOrderStrategy, every play with RespectsFixedOrder π play, and every finite mixture over fixed orders has winProb ≤ 5/8; fixedOrderWitness and its 50/50 mixture with fixedOrderWitnessRot reach 5/8', 'FinDist ι for mixtures; RespectsFixedOrder π play for arbitrary play; none for witness', 'Bounding expectedWinProb over any finite probability distribution d : FinDist ι includes randomizing which fixed order is used.', 'No fixed turn order, even picked at random each round, can average more than 5 wins in 8 rounds.'],
-  ['adaptiveOrder_and_mixed_winProb_bound', 'Every AdaptiveOrderStrategy, every play where some player i₀ depends only on x i₀, and every finite mixture over adaptive orders has winProb ≤ 3/4; fixed orders embed via toAdaptive; adaptiveOrderWitness reaches 3/4 and respects no fixed order π', 'FinDist ι for mixtures; ∀ x y, x i₀ = y i₀ → play x i₀ = play y i₀ for general play; none for witness', 'Even if the second and third players could coordinate arbitrarily, having just one player guess from their own bit alone caps winCount at 6 of 8.', 'Letting the first player choose who goes next lifts the limit to 6 in 8, and no fixed order can match it.'],
+  ['fixedOrder_and_mixed_winProb_bound', 'For fair bits: every FixedOrderStrategy, every play with RespectsFixedOrder π play, and every finite mixture over fixed orders has winProb ≤ 5/8; fixedOrderWitness and its 50/50 mixture with fixedOrderWitnessRot reach 5/8', 'FinDist ι for mixtures; RespectsFixedOrder π play for arbitrary play; none for witness', 'Bounding expectedWinProb over any finite probability distribution d : FinDist ι includes randomizing which fixed order is used.', 'No fixed turn order, even picked at random each round, can average more than 5 wins in 8 rounds.'],
+  ['adaptiveOrder_and_mixed_winProb_bound', 'For fair bits: every AdaptiveOrderStrategy, every play where some player i₀ depends only on x i₀, and every finite mixture over adaptive orders has winProb ≤ 3/4; fixed orders embed via toAdaptive; adaptiveOrderWitness reaches 3/4 and respects no fixed order π', 'FinDist ι for mixtures; ∀ x y, x i₀ = y i₀ → play x i₀ = play y i₀ for general play; none for witness', 'Even if the second and third players could coordinate arbitrarily, having just one player guess from their own bit alone caps winCount at 6 of 8.', 'Letting the first player choose who goes next lifts the limit to 6 in 8, and no fixed order can match it.'],
   ['circleRule_consistent_and_wins_always', 'Consistent circleRule; processPlay circleRule_consistent forwardAndReport wins all 8 inputs (winProb = 1), strictly beats every finite adaptive mixture, wins on 001 where both witnesses lose; adaptiveOrderWitness wins on 111 where fixedOrderWitness loses', 'none, explicit circleRule and forwardAndReport', 'sampleInputWitnessesLose = (0,0,1); sampleInputAdaptiveBeatsFixedWitness = (1,1,1). Pure mathematical rule (E0), not a physical device.', 'The loop rule never contradicts itself and wins 8 out of 8, beating every turn-order plan. Nobody knows a device that does this.'],
   ['twoPlayer_consistent_admits_fixedOrder', 'Any 2-player ω with AtMostOneOutcome admits π : Equiv.Perm (Fin 2) with ω (π 0) constant and ω (π 1) depending only on a (π 0); any Consistent 2-player process makes π 0 depend only on x (π 0); oneWayBit is consistent, twoPlayerSwap fails AtMostOneOutcome', 'AtMostOneOutcome ω (clause 1); Consistent ω (clause 2); none for oneWayBit and twoPlayerSwap', 'Contrasts 2 players against 3 players: with two players, consistency leaves no non-causal loop.', 'With only two players, avoiding contradictions forces a fixed order, so the trick needs at least three players.'],
 ];
@@ -134,12 +134,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   /* ---------------------------------------------------------------- 1. Verdict */
 
   const verdictCard = card('CAN THREE PLAYERS BEAT EVERY TURN ORDER?');
+  verdictCard.append(el('p', 'lk-note', 'Three players sit in a circle, and each gets a random bit, 0 or 1. Each has to say 1 exactly if the next player got 0 and the one after that got 1. They win the round if all three are right. Whoever speaks first knows only their own bit, which doesn’t help. How often can they win?'));
   const verdict = el('dl', 'lk-verdict');
   for (const [cls, title, body, parts] of [
-    ['is-claim', 'FIXED ORDER: AT MOST 5/8 (62.5%)', 'Every fixed turn order, and every probability mixture over fixed orders, wins at most 5 of the 8 inputs. fixedOrderWitness reaches 5/8.', ['Fixed turn order bound', PROVED, 'fixedOrder_and_mixed_winProb_bound: winProb ≤ 5/8 for every FixedOrderStrategy, RespectsFixedOrder play, and finite mixture.', 'Pick any turn order in advance, or roll dice to pick one: you still cannot average above 5 wins in 8 rounds.']],
-    ['is-yes', 'ADAPTIVE ORDER: AT MOST 3/4 (75.0%)', 'Letting the first player choose who goes next from their own bit raises the ceiling to 6 of 8. adaptiveOrderWitness reaches 3/4 and respects no fixed order.', ['Adaptive turn order bound', PROVED, 'adaptiveOrder_and_mixed_winProb_bound: winProb ≤ 3/4 whenever at least one player guesses from their own bit alone.', 'Letting player 1 choose who goes next raises the limit to 6 in 8, and no fixed order can reproduce it.']],
-    ['is-warn', 'LOOP SWITCH (circleRule): 8/8 (100%)', `Without any fixed or adaptive turn order, circleRule stays consistent for all local reactions and wins all 8 inputs. ${NO_DEVICE}`, ['Consistent non-causal loop', PROVED, 'circleRule_consistent_and_wins_always: Consistent circleRule and winProb = 1 for forwardAndReport. Pure math (E0).', `Closing the logical loop wins every single round without contradictions. ${NO_DEVICE}`]],
-    ['is-claim', 'TWO PLAYERS: FIXED ORDER ONLY', 'With only two players, AtMostOneOutcome forces one player to receive a constant signal, so every consistent 2-player process reduces to a fixed turn order.', ['Two-player collapse', PROVED, 'twoPlayer_consistent_admits_fixedOrder: no consistent 2-player process escapes a fixed order.', 'Two players cannot play this trick: avoiding contradictions always leaves one going first.']],
+    ['is-claim', 'FIXED ORDER: AT MOST 5/8 (62.5%)', 'The players speak one after the other, in an order set before the bits are dealt. Their best plan wins 5 of 8 rounds on average. Dice to pick the order or the plan don’t help.', ['Fixed turn order bound', PROVED, 'fixedOrder_and_mixed_winProb_bound: winProb ≤ 5/8 for every FixedOrderStrategy, RespectsFixedOrder play, and finite mixture.', 'Pick any turn order in advance, or roll dice to pick one: you still cannot average above 5 wins in 8 rounds.']],
+    ['is-yes', 'ADAPTIVE ORDER: AT MOST 3/4 (75.0%)', 'The first player looks at their bit and then decides who speaks next. The best plan wins 6 of 8 rounds on average, more than any fixed order.', ['Adaptive turn order bound', PROVED, 'adaptiveOrder_and_mixed_winProb_bound: winProb ≤ 3/4 whenever at least one player guesses from their own bit alone.', 'Letting player 1 choose who goes next raises the limit to 6 in 8, and no fixed order can reproduce it.']],
+    ['is-warn', 'LOOP SWITCH: 8/8 (100%)', `Everybody hears something that depends on what both others send. Nobody is first. Still, whatever the players do, exactly one outcome fits, and they can win every round. ${NO_DEVICE}`, ['Consistent non-causal loop', PROVED, 'circleRule_consistent_and_wins_always: Consistent circleRule and winProb = 1 for forwardAndReport. Pure math (E0).', `Closing the logical loop wins every single round without contradictions. ${NO_DEVICE}`]],
+    ['is-claim', 'TWO PLAYERS: FIXED ORDER ONLY', 'For two players a rule without contradictions always leaves an order: one of them hears nothing from the other. This holds for rules without chance.', ['Two-player collapse', PROVED, 'twoPlayer_consistent_admits_fixedOrder: no consistent 2-player process escapes a fixed order.', 'Two players cannot play this trick: avoiding contradictions always leaves one going first.']],
   ]) {
     const dt = tip(el('dt', cls, title), ...parts);
     dt.tabIndex = 0;
@@ -336,7 +337,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   truthCard.append(witnessRow, tblWrap);
 
   // Companion card: Exhaustive Wasm counts + 2-player collapse contrast
-  const censusCard = card('EXHAUSTIVE COUNTS IN WASM & 2-PLAYER COLLAPSE');
+  const censusCard = card('EVERY PLAN, COUNTED · AND WHY TWO AREN’T ENOUGH');
   const censusBox = el('div', 'or-census');
   censusBox.id = 'or-census';
   const addCensusRow = (label, detail, value, cls, tipTitle, technical, plain) => {
@@ -349,25 +350,25 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   };
   addCensusRow(
     'ALL FIXED-ORDER STRATEGIES',
-    `${CENSUS[1].toLocaleString('en-US')} structs (6 orders × 4 × 16 × 256); ${CENSUS[2]} reach 5/8`,
+    `${CENSUS[1].toLocaleString('en-US')} plans (6 orders × 4 × 16 × 256); ${CENSUS[2]} of them reach 5/8`,
     `MAX ${CENSUS[0]}/8 (62.5%)`,
     'is-live',
     'Exhaustive fixed-order search',
     'Brute-force check over all 98,304 FixedOrderStrategy structs in lab_order.wasm. Matches fixedOrder_and_mixed_winProb_bound.',
-    'Every possible fixed-order plan was tried in WebAssembly; none wins more than 5 of 8.',
+    'Your browser has tried every plan with a fixed order. None wins more than 5 of 8.',
   );
   addCensusRow(
     'ALL ADAPTIVE-ORDER STRATEGIES',
-    `${CENSUS[4].toLocaleString('en-US')} structs (3 first × 4 dir × 4 × 16 × 256); ${CENSUS[5]} reach 6/8`,
+    `${CENSUS[4].toLocaleString('en-US')} plans (3 × 4 × 4 × 16 × 256); ${CENSUS[5]} of them reach 6/8`,
     `MAX ${CENSUS[3]}/8 (75.0%)`,
     'is-pure',
     'Exhaustive adaptive-order search',
     'Brute-force check over all 196,608 AdaptiveOrderStrategy structs in lab_order.wasm. Matches adaptiveOrder_and_mixed_winProb_bound.',
-    'Every possible adaptive-order plan was tried in WebAssembly; only 12 reach 6 of 8, and none reaches 7.',
+    'Your browser has tried every plan with an adaptive order. Only 12 win 6 of 8, and none wins 7.',
   );
   addCensusRow(
-    'circleRule CONSISTENCY & SCORE',
-    `${CENSUS[6]}/64 local reaction profiles have exactly 1 outcome; forwardAndReport wins ${CENSUS[7]}/8`,
+    'LOOP: CONTRADICTIONS & SCORE',
+    `${CENSUS[6]}/64 ways to react have exactly 1 outcome; sending your bit and saying what you hear wins ${CENSUS[7]}/8`,
     `${CENSUS[7]}/8 (100%)`,
     'is-warn',
     'circleRule check in Wasm',
@@ -375,8 +376,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     `Every local reaction on circleRule fits exactly one outcome, and forwarding your bit wins 8 of 8. ${NO_DEVICE}`,
   );
   addCensusRow(
-    'ALL 2-PLAYER BIT PROCESSES',
-    `${CENSUS[8]} rules ω: ${CENSUS[9]} satisfy AtMostOneOutcome (${CENSUS[10]} Consistent), ${CENSUS[11]} escape fixed order`,
+    'ALL RULES FOR TWO PLAYERS',
+    `${CENSUS[8]} rules: ${CENSUS[10]} never lead to a contradiction, and ${CENSUS[11]} of those have no order`,
     `${CENSUS[11]} LOOPS`,
     'is-pure',
     'Two-player collapse census',
@@ -386,7 +387,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
   // Interactive 2-player witness check (oneWayBit vs twoPlayerSwap)
   const twoBox = el('div', 'or-two');
-  twoBox.append(el('p', 'lk-note', 'Why at least three players? Try the two Lean 2-player witnesses (oneWayBit vs twoPlayerSwap):'));
+  twoBox.append(el('p', 'lk-note', 'Why at least three players? Connect two of them one way or both ways, and choose how each reacts to what they hear:'));
   const twoRuleChoice = choice('or-tworule', 'Two-player rule', [
     [0, 'oneWayBit (0→1)', ['oneWayBit', PROVED, 'ω 0 a = false, ω 1 a = a 0. Consistent; 0 influences 1, not vice versa.', 'One-way wire from P0 to P1: always exactly one outcome.']],
     [1, 'twoPlayerSwap (0↔1)', ['twoPlayerSwap', PROVED, 'ω 0 a = a 1, ω 1 a = a 0. Both influence each other, so AtMostOneOutcome fails.', 'Two-way wire: COPY/FLIP gives 0 outcomes (contradiction), COPY/COPY gives 2.']],
@@ -401,25 +402,25 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   /* ---------------------------------------------------------------- 4. Proved in Lean & Honest Limits */
 
   const proofCard = kit.proved(
-    'Every statement below is in PhysProof.Foundations.Pregeometry.CausalOrderGame (evidence grade E0: pure mathematics, no physical measurement). Axioms of the pinned module target [propext, Classical.choice, Quot.sound].',
+    'Every statement below is in the module CausalOrderGame. It is pure mathematics (evidence grade E0) about players who follow fixed rules, on bits that are 0 or 1 with equal chance. Only the three standard axioms of Lean are used.',
     THEOREMS,
     kit.sources([
-      ['CAUSAL ORDER GAME', GAME_MOD, '3-player game, 5/8 and 3/4 bounds, circleRule 8/8, and 2-player collapse.', 'Read the Lean definitions and theorem statements.'],
+      ['CAUSAL ORDER GAME', GAME_MOD, 'The game, the bounds 5/8 and 3/4, the loop with 8/8, and the statement on two players.', 'Read the Lean definitions and theorem statements.'],
       ['CIRCLE RULE & LIMITS', LIMITS_MOD, 'circleRule_consistent and two_events_ordered.', 'Read the definition of circleRule and its consistency proof.'],
     ], [
-      ['BAUMELER, WOLF 2016', 'https://doi.org/10.1088/1367-2630/18/1/013036', 'The space of logically consistent classical processes without causal order, New J. Phys. 18, 013036.', 'Source of circleRule and the 3-party classical process without causal order.'],
+      ['BAUMELER, WOLF 2016', 'https://doi.org/10.1088/1367-2630/18/1/013036', 'The space of logically consistent classical processes without causal order, New J. Phys. 18, 013036.', 'Example 4 and Table I: the game, the loop rule and the bound 3/4. The bound 5/8 for a fixed order is our own finite count.'],
     ], onOpenSource),
   );
 
   const computedCard = kit.list('COMPUTED IN THE BROWSER', 'is-numerical', [
     'All seeded random rounds (xoshiro256++ in lab_order.wasm), running win-rate curves, per-input hit counts, and exhaustive counts over 98,304 fixed strategies, 196,608 adaptive strategies, 64 circleRule reactions, and 256 two-player bit rules are computed in browser WebAssembly. No Lean proof covers the Wasm code or the sampled runs.',
-    'Finite random runs scatter slightly around the exact probability winCount/8 by chance; over many rounds the sampled rate converges to winCount/8 and cannot stay above the proved ceiling (5/8 fixed, 3/4 adaptive).',
+    'Finite random runs scatter slightly around the exact probability winCount/8 by chance; a short run can lie above the proved ceiling (5/8 fixed, 3/4 adaptive), but over many rounds the rate settles at winCount/8.',
   ]);
 
   const limitsCard = kit.list('NOT COVERED', '', [
-    `${NO_DEVICE} circleRule is a consistent classical mathematical rule on Fin 3 → Bool, not evidence that physical causal loops, closed timelike curves, or time travel exist in nature.`,
+    `${NO_DEVICE} The loop is a mathematical rule without contradictions. It’s no evidence that nature has causal loops or time travel.`,
     'Evidence grade E0: pure mathematical theorem and deterministic browser arithmetic; no laboratory data or physical hardware enters this page.',
-    'Quantum causal nonseparability (such as the quantum switch), continuous alphabets, and games with four or more players are outside CausalOrderGame.lean.',
+    'Random or quantum signals (such as the quantum switch), signals with more than two values in the game, bits that aren’t fair, and games with four or more players are left out.',
   ]);
 
   const root = el('div', 'lk-root or-root');
@@ -781,11 +782,11 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     const roundPart = `On x = ${xStr}, players guess ${bits3(info.guess)} against target ${bits3(info.target)} (${won ? 'win' : 'miss'}).`;
     let modePart;
     if (mode === 0) {
-      modePart = `Fixed order wins ${evalSnap.winCount}/8 (${pct(evalSnap.winCount, 8)}); no fixed order or mixture exceeds 5/8 (62.5%).`;
+      modePart = `Fixed order wins ${evalSnap.winCount}/8 (${pct(evalSnap.winCount, 8)}); no fixed order does better than 5/8 (62.5%).`;
     } else if (mode === 1) {
-      modePart = `Adaptive order wins ${evalSnap.winCount}/8 (${pct(evalSnap.winCount, 8)}); no adaptive order or mixture exceeds 3/4 (75.0%).${evalSnap.fixedMask === 0 ? ' Respects no fixed turn order.' : ''}`;
+      modePart = `Adaptive order wins ${evalSnap.winCount}/8 (${pct(evalSnap.winCount, 8)}); no adaptive order does better than 3/4 (75.0%).${evalSnap.fixedMask === 0 ? ' No fixed order can copy this plan.' : ''}`;
     } else {
-      modePart = `Loop switch (circleRule) has 1 consistent outcome per round and wins ${evalSnap.winCount}/8 (${pct(evalSnap.winCount, 8)}). ${NO_DEVICE}`;
+      modePart = `With the loop, exactly 1 outcome fits every round, and this plan wins ${evalSnap.winCount}/8 (${pct(evalSnap.winCount, 8)}). ${NO_DEVICE}`;
     }
     put(message, `${modePart} ${roundPart}`);
   }
@@ -802,7 +803,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       ? '0 outcomes: contradiction (no joint state fits both reactions).'
       : fits.length === 1
         ? `1 outcome (${fits[0]}): fits cleanly.`
-        : `${fits.length} outcomes (${fits.join(', ')}): fails AtMostOneOutcome.`;
+        : `${fits.length} outcomes (${fits.join(', ')}): nothing decides which one happens.`;
     twoOut.replaceChildren(
       el('b', '', `${ruleName}: `),
       el('span', cls, detail),

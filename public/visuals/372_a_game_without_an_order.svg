@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Three players: in turns they win at most 6 of 8 rounds, with a consistent loop all of them</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0536 · CausalOrderGame · each player has one fair bit x and must say 1 exactly if the next has 0 and the one after has 1</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">A loop: everybody hears from both others</text>
+<line x1="265.4202024350266" y1="209.5269706614369" x2="313.24111031257377" y2="283.91504958206576" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M309.5 286.3 L317.0 281.5 L317.6 290.6 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<line x1="226.48565586045473" y1="203.03787956567493" x2="178.66474798290764" y2="277.4259584863038" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M174.9 275.0 L182.5 279.9 L174.3 284.2 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<line x1="326.5797975649734" y1="282.4730293385631" x2="278.75888968742623" y2="208.08495041793427" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M282.5 205.7 L275.0 210.5 L274.4 201.4 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<line x1="305.0" y1="310.0" x2="203.0" y2="310.0" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M203.0 305.5 L203.0 314.5 L195.0 310.0 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<line x1="185.51434413954527" y1="288.9621204343251" x2="233.33525201709236" y2="214.57404151369624" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M237.1 217.0 L229.5 212.1 L237.7 207.8 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<line x1="197.0" y1="322.0" x2="299.0" y2="322.0" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M299.0 326.5 L299.0 317.5 L307.0 322.0 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="251" cy="176" r="29" fill="#0B101A" stroke="#EEF2F8" stroke-width="2"/>
+<text x="251" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">player 0</text>
+<text x="251" y="189" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">bit x₀</text>
+<circle cx="341" cy="316" r="29" fill="#0B101A" stroke="#EEF2F8" stroke-width="2"/>
+<text x="341" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">player 1</text>
+<text x="341" y="329" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">bit x₁</text>
+<circle cx="161" cy="316" r="29" fill="#0B101A" stroke="#EEF2F8" stroke-width="2"/>
+<text x="161" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">player 2</text>
+<text x="161" y="329" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">bit x₂</text>
+<text x="251" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#EEF2F8" text-anchor="middle">Whatever the three do, exactly one outcome fits.</text>
+<text x="50" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">No device is known that does this.</text>
+<rect x="494" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">All 8 cases with the best plans</text>
+<text x="530" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">bits</text>
+<text x="612" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">to say</text>
+<text x="700" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">fixed order</text>
+<text x="790" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">chosen order</text>
+<text x="878" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">loop</text>
+<line x1="508" y1="177" x2="910" y2="177" stroke="#1F2735" stroke-width="1"/>
+<text x="530" y="170" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="middle">0 0 0</text>
+<text x="612" y="170" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="middle">0 0 0</text>
+<text x="700" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="790" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="878" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<line x1="508" y1="199" x2="910" y2="199" stroke="#1F2735" stroke-width="1"/>
+<text x="530" y="192" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="middle">0 0 1</text>
+<text x="612" y="192" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="middle">1 0 0</text>
+<text x="700" y="192" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="middle">✗</text>
+<text x="790" y="192" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="middle">✗</text>
+<text x="878" y="192" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<line x1="508" y1="221" x2="910" y2="221" stroke="#1F2735" stroke-width="1"/>
+<text x="530" y="214" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="middle">0 1 0</text>
+<text x="612" y="214" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="middle">0 0 1</text>
+<text x="700" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="790" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="878" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<line x1="508" y1="243" x2="910" y2="243" stroke="#1F2735" stroke-width="1"/>
+<text x="530" y="236" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="middle">0 1 1</text>
+<text x="612" y="236" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="middle">0 0 1</text>
+<text x="700" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="790" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="878" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<line x1="508" y1="265" x2="910" y2="265" stroke="#1F2735" stroke-width="1"/>
+<text x="530" y="258" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="middle">1 0 0</text>
+<text x="612" y="258" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="middle">0 1 0</text>
+<text x="700" y="258" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="790" y="258" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="878" y="258" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<line x1="508" y1="287" x2="910" y2="287" stroke="#1F2735" stroke-width="1"/>
+<text x="530" y="280" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="middle">1 0 1</text>
+<text x="612" y="280" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="middle">1 0 0</text>
+<text x="700" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="middle">✗</text>
+<text x="790" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="middle">✗</text>
+<text x="878" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<line x1="508" y1="309" x2="910" y2="309" stroke="#1F2735" stroke-width="1"/>
+<text x="530" y="302" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="middle">1 1 0</text>
+<text x="612" y="302" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="middle">0 1 0</text>
+<text x="700" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="790" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="878" y="302" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<line x1="508" y1="331" x2="910" y2="331" stroke="#1F2735" stroke-width="1"/>
+<text x="530" y="324" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="middle">1 1 1</text>
+<text x="612" y="324" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="middle">0 0 0</text>
+<text x="700" y="324" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="middle">✗</text>
+<text x="790" y="324" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="878" y="324" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">✓</text>
+<text x="700" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="middle">5 of 8</text>
+<text x="790" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="middle">6 of 8</text>
+<text x="878" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="middle">8 of 8</text>
+<text x="709" y="384" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">No plan of the same kind wins more. Dice don’t help either.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  At most 5/8 on average if the order is fixed beforehand.</text>
+<text x="50" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  At most 3/4 if the first one may choose who is next.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The loop wins always and never contradicts itself.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  With two players, a rule without contradictions leaves</text>
+<text x="61" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">an order.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Whether nature has such loops.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Players with quantum signals, or bits that aren’t fair.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Who can hear whom is given, not derived.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The game, the loop and the bound 3/4 are from Baumeler</text>
+<text x="519" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">and Wolf (2016). The 5/8 is our own finite count.</text>
+</svg>

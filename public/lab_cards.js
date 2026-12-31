@@ -71,10 +71,10 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'consistency alone: three events in a circle; quantum signals; that the order looks like a spacetime',
     INTERACT: 'connect events, choose how they react, sort all 4,096 networks of three events',
   }],
-  order: ['Beat the order', 'fixed ≤ 5/8 · adaptive ≤ 3/4 · circleRule = 1', '5/8 · 3/4 · 8/8 (E0)', 'c-pure', 'proved', '', {
+  order: ['Beat the order', 'fixed ≤ 5/8 · adaptive ≤ 3/4 · loop = 1', 'turns ≤ 3/4 · loop 8/8', 'c-pure', 'proved', '', {
     LEAN: 'fixedOrder_and_mixed_winProb_bound, adaptiveOrder_and_mixed_winProb_bound, circleRule_consistent_and_wins_always, twoPlayer_consistent_admits_fixedOrder · 3 standard axioms',
-    SCOPE: 'E0 classical 3-player binary game and finite mixtures; 2-player collapse for any consistent process',
-    'NOT COVERED': 'nobody knows a device that does this; no physical causal loops, quantum switch, or measured data',
+    SCOPE: 'deterministic players on fair bits, and finite mixtures of their plans; for two players, every consistent rule has an order',
+    'NOT COVERED': 'nobody knows a device that does this; random or quantum signals, loops in nature, measured data',
     INTERACT: 'pick first player, turn order, player rules, seed, and loop switch across random rounds',
   }],
   sprinkle: ['Mean action of sprinkled causal sets', 'S = N − 2N₀ + 4N₁ − 2N₂', 'E[S] = 1 − e^(−ρV)  → 1', 'c-pure', 'proved', 'special', {
