@@ -13,7 +13,7 @@
 .journal-bar:has(> .j-window:not([hidden])) > #journal-status{flex:1 1 0;min-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .j-window{display:flex;flex:none;align-items:center;gap:var(--gap);margin-left:auto}
 .j-brief-host{container:brief/inline-size;font-size:var(--fs-s);line-height:var(--lh)}
-.j-brief-kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) repeat(3,minmax(0,1fr)) minmax(236px,1fr)}
+.j-brief-kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(max-content,1.3fr) repeat(3,minmax(0,1fr)) minmax(max-content,1fr)}
 .j-cell{min-width:0;padding:2px var(--pad);border-left:1px solid var(--rule-lo)}
 .j-cell:first-child{padding-left:0;border-left:0}
 .j-cell-top,.j-cell-main,.j-cell-line{display:flex;gap:0 14px;min-width:0}
@@ -77,14 +77,10 @@
 .j-kpi{display:inline-flex;gap:var(--gap);white-space:nowrap}
 .j-kpi-v,.j-kpi-row,.j-x-v{color:var(--ink-0)}
 @container brief (max-width:1180px){
-.j-brief-kpis{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:var(--gap) 0}
+.j-brief-kpis{grid-template-columns:minmax(0,1fr) minmax(max-content,1.3fr) minmax(max-content,1fr);gap:var(--gap) 0}
 .j-cell:nth-child(3n+1){padding-left:0;border-left:0}
 }
-@container brief (max-width:800px){
-.j-zero .j-kpi{grid-template-columns:max-content auto;justify-content:start}
-.j-zero .j-dim{display:none}
-}
-@container brief (max-width:640px){
+@container brief (max-width:680px){
 .j-brief-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 .j-cell:nth-child(n){display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--gap);padding:2px var(--gap);border-left:1px solid var(--rule-lo)}
 .j-cell:is(:nth-child(1),:nth-child(2),:nth-child(4),:nth-child(6)){padding-left:0;border-left:0}

@@ -6,10 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.148] - 2026-12-30
+### Added
+- **Journal Entry (`chronicle/milestones.json`):** which conditions the short texts had lost, and which gaps stay.
+
 ### Changed
 - **Three Parts of the GitHub Check (`.github/workflows/ci.yml`, `package.json`):** the slow part `verify:rest`, which the 10-minute limit had stopped five times between 28 and 30 December without a failed test, is now `verify:unit` and `verify:live`. Every check still runs, and the limit stays.
 - **Views on the Files That Visitors Get:** GitHub runs the tests of the views on the committed Wasm files instead of files that it has just built. The other two parts still build theirs from the source.
 - **One Place for Size Limits (`tests/size_limits.test.mjs`):** the limits of 18 files stood in 97 places of 16 test files, some with different values. Now each stands there once, always the strictest one. `TRUST.md` therefore gives 145,000 bytes for `app.css` instead of 160,000.
+
+### Fixed
+- **Texts and Pictures for `PP-0502` to `PP-0512`:** 19 conditions of the theorems that short texts had left out are back, and six sentences that claimed too much are narrower. Two titles are more exact, and two journal entries say what was corrected.
+- **Journal View (`public/journal.css`):** labels and figures in the top row no longer overlap between about 670 and 780 and between 1,220 and 1,480 pixels. The test now looks for covered text at 12 widths.
 
 ## [0.19.147] - 2026-12-30
 ### Added

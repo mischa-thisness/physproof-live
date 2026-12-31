@@ -25,6 +25,79 @@
   },
   "milestones": [
     {
+      "id": "conditions-the-short-texts-left-out",
+      "short_label": "Lost conditions",
+      "class": "FIX",
+      "date_utc": "2026-12-31T00:05:07Z",
+      "title": "Short texts had lost conditions of their theorems, and nineteen are back",
+      "summary": "A theorem states every condition it needs. The short sentence about it often drops one to stay readable, and then it can say too much. Gemini listed 57 such gaps in the texts for the eleven numbered theorems PP-0502 to PP-0512, and a Claude session went through them. Eight sentences were false without the missing condition, and eleven said something else than the theorem. This release puts these conditions back. One example: in the usual coordinates the area belonging to a wave is infinite. That is so only if the wave has energy. Another: systems that each know one bit match quantum bits only up to limits and mirror images. A third: with another strength of its electric field, a black hole breaks Einstein’s equation at every point outside its horizon. The text said at every point. The other 38 gaps stay, because the condition stands elsewhere on the same page or in the full claim. That was judged by reading, not by comparing each one with Lean. Two titles were made more exact as well, and entries that were wrong say so now. The numbers at the top of this journal no longer overlap on medium-sized screens. No theorem changes, and no step on the map changes its status.",
+      "commits": {
+        "physproof": "eb20b9bcb9509d4e314eedbe014c824e7a132f21",
+        "physproof_system": "13a036c561faef2ae1c8b83c1ad1200b09cace57",
+        "physproof_live": "978e39ba0b01339bfcbd6686ac0341153c1503c1"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.148",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No Lean file changed. Gemini listed the missing conditions. For the eight sentences that were false without them, a Claude session compared the new wording with the Lean statements. The 38 gaps left alone were judged by reading only. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "Not affected: no theorem changed."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2281,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "A theorem keeps its conditions. The short sentence about it often loses them. We put 19 back.",
+        "text": "Eight sentences were false without the missing condition, eleven said something else than the theorem. No theorem changes. Another 38 gaps stay, because the condition stands elsewhere on the page."
+      }
+    },
+    {
       "id": "engine-page-in-six-stages",
       "short_label": "Engine page",
       "date_utc": "2026-12-30T23:13:55Z",

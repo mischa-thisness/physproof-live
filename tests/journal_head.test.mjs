@@ -45,12 +45,24 @@ test('the head of the journal shows the changes of the chosen period, fits its c
       const by = changes(days);
       assert.deepEqual(await shown(), ORDER.map((key) => by[key]).filter(Boolean), `period ${i}`);
     }
-    for (const width of [320, 390, 760, 1000, 1580, 2560]) {
+    for (const width of [320, 390, 670, 700, 760, 1000, 1230, 1280, 1366, 1440, 1580, 2560]) {
       await page.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
       const wide = await page.evalJs(`new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => {
         const cells = [...document.querySelectorAll('.j-cell')];
         const log = document.querySelector('#journal-milestones').getBoundingClientRect();
-        r([...cells.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent), ...(log.width < innerWidth - 40 ? ['the log is ' + log.width] : [])]);
+        // A label that is too long for its column covers the number beside it, and scrollWidth does not show that.
+        const texts = [];
+        const walk = document.createTreeWalker(document.querySelector('.j-brief-kpis'), NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          const range = document.createRange();
+          range.selectNodeContents(walk.currentNode);
+          const box = range.getBoundingClientRect();
+          if (box.width) texts.push([walk.currentNode.data, box]);
+        }
+        const covered = texts.flatMap(([a, p], i) => texts.slice(i + 1)
+          .filter(([, q]) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 4)
+          .map(([b]) => a + ' covers ' + b));
+        r([...cells.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent), ...covered, ...(log.width < innerWidth - 40 ? ['the log is ' + log.width] : [])]);
       })))`);
       assert.deepEqual(wide, [], `at ${width} px`);
     }
