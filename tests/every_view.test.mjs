@@ -114,7 +114,7 @@ const VIEWS = [
     built: ':is(.ls-row, .ev-ts)', // under RAW, the last button, the lines are shown instead of the entries
     on: '.live-pane-toggle',
     tabs: '.live-col-bar .fbtn',
-    own: /(?<=^\.ev-ts( aria-label| data-tip-live)? \| ).*|(?<=^#live-(history-\S+|ftr-summary) \| )[\d,]+( of [\d,]+)?(?= entries)|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
+    own: /(?<=^\.ev-ts( aria-label| data-tip-live)? \| ).*|(?<=^#live-ftr-summary \| ).*|(?<=^#live-history-\S+ \| )[\d,]+( of [\d,]+)?(?= entries)|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
   },
   { hash: '', open: `document.getElementById('agents-toggle')?.click()`, root: '#agents-pop', files: ['?log=telemetry-summary'], built: '.radar-chip' },
 ];

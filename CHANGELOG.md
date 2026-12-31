@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.154] - 2026-12-31
+### Added
+- **First Button `TOP` in the Live Feed (`public/live_stories.js`, `public/live_ui.js`):** the feed opens with the journal, dispatches, large builds that ended, findings, surprises, dead ends and summaries. Agents' steps, notes, small builds and stopped drafts are under `ALL`, and every stored line stays under `RAW`.
+- **Every Journal Entry Has Its Card (`scripts/build_live_pictures.mjs`, `public/data/live-journal.json`):** `npm run sync:copy` writes the `feed` texts of all entries to one file. Before, only the newest entry of a sync got a card.
+- **Cards for Findings, Surprises, Dead Ends and Summaries (`scripts/live_watch.py`, `scripts/live_note.py`, `scripts/live_cards.py`):** an agent puts a line `Live: DEAD END | Title. | Text.` into the message of a commit. With `--recap` the watcher also lets Claude Code write a few cards from lines that are already public. Each card names its lines, uses only their numbers, claims no result, is read a second time, and is marked as a draft that nobody has reviewed.
+- **A Line That Folds the Graphs of the Machines (`public/live_machines.js`, `public/live_panel.css`):** it names every machine with its processor load, and a click hides or shows the graphs. The browser remembers it.
+
+### Changed
+- **Start Page (`public/app.js`, `public/pre_route.js`):** without an address of its own the site shows only the index and the PhysProof feed. Below 1,024 px, where both don't fit, it shows the index, and `LIVE` opens the feed. `LIVE` and `#live` open one feed instead of three.
+- **Fewer Automatic Notes (`scripts/live_watch.py`):** at most one note an hour on a branch, no notes that only count commits, and no more counting of steps on Mischa's computers.
+
 ## [0.19.153] - 2026-12-30
 ### Added
 - **Metadata for the Permanent Archive (`.zenodo.json`):** what Zenodo shows for a GitHub release of this repository: title, author, licence, and in plain words what is proved, what is not claimed and what AI models did. The text also says that the draft paper is under CC BY 4.0 and not under the MIT licence.

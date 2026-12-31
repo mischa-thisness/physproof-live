@@ -71,7 +71,7 @@ export function storiesFromDispatches(events, { through = 0, entries = new Set()
     const title = withEnd(head);
     const [body, rest] = firstSentences(field('say') || (dp.title || plain ? dp.summary : ''), 200);
     const more = [];
-    if (field('say') && dp.summary) more.push(['As it was sent', dp.summary]);
+    if (field('say') && dp.summary) more.push([field('draft') === '1' ? 'Where it comes from' : 'As it was sent', dp.summary]);
     else if (rest) more.push([rest]);
     if (dp.physics) more.push(['Physics', dp.physics]);
     if (dp.obstacle) more.push(['What was in the way', dp.obstacle]);
