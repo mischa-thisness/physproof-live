@@ -1934,7 +1934,16 @@
     "Curved case: the map is already continuously differentiable"
    ],
    "gap": "The general theorem without smoothness (Malament) is a placeholder axiom here.",
-   "near": [],
+   "near": [
+    {
+     "name": "metricCausalOrder_conformallyFlat_iff_precedes4",
+     "file": "PhysProof/Foundations/Pregeometry/ConformalCausalAndSprinklingFaithfulness.lean",
+     "line": 309,
+     "where": "main",
+     "says": "metrics on ℝ⁴ that are flat up to a positive factor: the order of future-directed causal curves is the order of flat spacetime",
+     "mainLine": 309
+    }
+   ],
    "exp": {
     "kind": "math",
     "text": "Mathematics.",
@@ -2507,7 +2516,7 @@
     "B2"
    ],
    "title": "Points without a metric",
-   "text": "In the causal files a spacetime used to be a partial order with a number called dim and an arbitrary set function called volume. For metrics on ℝ⁴ that are flat up to a positive factor, the order is now derived from the metric: it is the order of future-directed causal curves (metricCausalOrder_conformallyFlat_iff_precedes4), and the volume is the one of the metric. This joint is closed for conformally flat metrics. Curved cases beyond that aren’t covered.",
+   "text": "In the causal files a spacetime used to be a partial order with a number called dim and an arbitrary set function called volume. For metrics on ℝ⁴ that are flat up to a positive factor, the order is now derived from the metric: it is the order of future-directed causal curves, and the volume is the one of the metric. This joint is closed for conformally flat metrics. Curved cases beyond that aren’t covered.",
    "fix": "Done for conformally flat metrics. Other curved spacetimes stay open.",
    "closed": true
   }
