@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "In a finite stretch of a line, the information of a one-way massless wave against empty space is an exact energy sum. The weight is highest in the middle and zero at both ends.",
     "formal_envelope": "One free massless current on a line, waves that run one way, and the stretch from −R to R. The state is the vacuum, shifted by any smooth wave that falls off fast, also across the ends.",
-    "proof_engine": "A map that bends the half-line onto the stretch keeps the vacuum. It carries the inner clock and the formula over."
+    "proof_engine": "A map that bends the half-line onto the stretch keeps the vacuum. It carries over the inner clock and the formula."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
