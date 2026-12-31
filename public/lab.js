@@ -634,6 +634,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Can an order of events come from consistency?', 'PROVED IN LEAN, WITH TWO CONDITIONS',
       'Who can influence whom is given. If all influences can be active in one situation and every event reads finitely many others, exactly one outcome for every choice of reactions ⇔ no loops of influence and a finite past for every event. Consistency alone is not enough: three events can influence each other in a circle and stay consistent.',
       'Wire up a few events that send each other bits. See when every way of reacting gives exactly one history, and when that rules out circles.'] },
+  { key: 'law', label: '25 SECOND LAW FLUCTUATIONS', badge: 'E0 · ISOLATED UNITARY QUANTUM', title: 'How Often Is the Second Law Broken?',
+    tip: ['How often is the second law broken?', 'PROVED IN LEAN (E0)',
+      'Finite-dimensional isolated unitary quantum systems starting in a thermal state with two-point energy measurements: exponential work average equals exp(−βΔF), average work stays at or above ΔF, and the fraction of runs at or below ΔF − x stays under exp(−βx). Excludes measurement feedback and black-hole horizons.',
+      'Push a warm quantum system and measure its energy before and after. Single tries can break the second law, yet the average holds and large violations fall off exponentially, unless feedback breaks isolation.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

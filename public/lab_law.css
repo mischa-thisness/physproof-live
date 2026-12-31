@@ -1,0 +1,83 @@
+/* #lab/law: quantum Jarzynski-Tasaki work fluctuations and tail bound. Loaded only when the page is opened. */
+@layer views{
+.law-intro{font-size:var(--fs);line-height:1.6;color:var(--ink-0);overflow-wrap:anywhere}
+.law-root .lk-verdict{margin-top:var(--gap);padding-top:var(--gap);border-top:1px solid var(--rule-lo)}
+.law-root .lk-verdict .is-warn{color:var(--sorry)}
+
+.law-controls-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:calc(var(--gap)*2);align-items:start}
+.law-ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--gap)}
+.law-ctrl-label{min-width:6.8em;font-size:var(--fs-s);font-weight:500;letter-spacing:.04em;color:var(--ink-2)}
+
+.law-sliders{display:flex;flex-direction:column;gap:8px;padding:8px 0;border-top:1px solid var(--rule-lo);border-bottom:1px solid var(--rule-lo)}
+.law-slider{display:flex;flex-direction:column;gap:3px;font-size:var(--fs-s);color:var(--ink-1);cursor:pointer}
+.law-slider-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--gap);flex-wrap:wrap}
+.law-slider-val{font-variant-numeric:tabular-nums;color:var(--ink-0);font-weight:500}
+.law-slider input{width:100%;margin:0;accent-color:var(--neon);cursor:pointer}
+
+.law-seed-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.law-seed-pill{display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:var(--s1);font-size:var(--fs-s);font-variant-numeric:tabular-nums;color:var(--ink-1)}
+
+.law-root dd.is-good{color:var(--pure)}
+.law-root dd.is-warn{color:var(--sorry)}
+.law-root dd.is-bad{color:var(--ax)}
+.law-status{padding:8px 10px;border:1px solid var(--rule-hi);background:var(--s1);min-height:4.2em}
+.law-status.is-broken{border-color:var(--ax)}
+
+.law-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--gap)*2);align-items:stretch}
+.law-chart-card{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--rule-hi);background:var(--s0)}
+.law-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--gap);flex-wrap:wrap}
+.law-chart-title{font-size:var(--fs-s);font-weight:500;letter-spacing:.04em;color:var(--ink-0)}
+.law-chart-sub{font-size:var(--fs-s);color:var(--ink-2)}
+.law-svg{height:248px;min-height:248px;border:1px solid var(--rule-lo)}
+.law-grid{stroke:var(--rule-lo);stroke-width:1}
+.law-viol-zone{fill:var(--sorry);fill-opacity:.07}
+.law-viol-zone.is-broken{fill:var(--ax);fill-opacity:.1}
+.law-bar{stroke:none}
+.law-bar.is-ok{fill:var(--neon);fill-opacity:.8}
+.law-bar.is-viol{fill:var(--sorry);fill-opacity:.85}
+.law-bar.is-bad{fill:var(--ax);fill-opacity:.85}
+.law-exact-cap{stroke:var(--ink-0);stroke-width:2}
+.law-exact-dot{fill:var(--s0);stroke:var(--ink-0);stroke-width:1.4}
+.law-df-line{stroke:var(--pure);stroke-width:1.6;stroke-dasharray:4 3}
+.law-mean-line{stroke:var(--ink-0);stroke-width:1.8}
+.law-mean-line.is-bad{stroke:var(--ax)}
+.law-ceil-fill{fill:var(--pure);fill-opacity:.07;stroke:none}
+.law-ceil-line{stroke:var(--pure);stroke-width:1.8}
+.law-exact-tail{stroke:var(--ink-1);stroke-width:1.3;stroke-dasharray:3 3}
+.law-emp-tail{stroke:var(--neon);stroke-width:2.2}
+.law-emp-tail.is-bad{stroke:var(--ax)}
+.law-breach-fill{fill:var(--ax);fill-opacity:.26;stroke:none}
+.law-breach-dot{fill:var(--ax);stroke:var(--s0);stroke-width:1.5}
+.law-lbl-pure{fill:var(--pure);font-size:var(--fs-s)}
+.law-lbl-hi{fill:var(--ink-0);font-size:var(--fs-s)}
+.law-lbl-warn{fill:var(--sorry);font-size:var(--fs-s)}
+.law-lbl-bad{fill:var(--ax);font-size:var(--fs-s)}
+.law-lbl-bg{paint-order:stroke;stroke:var(--s0);stroke-width:4px}
+
+.law-legend{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:0;padding:0;font-size:var(--fs-s);color:var(--ink-1)}
+.law-legend li{display:flex;align-items:center;gap:5px}
+.law-swatch{display:inline-block;width:11px;height:11px;border-radius:1px;flex:0 0 auto}
+.law-swatch.is-viol{background:var(--sorry)}
+.law-swatch.is-ok{background:var(--neon)}
+.law-swatch.is-pure{background:var(--pure)}
+.law-swatch.is-bad{background:var(--ax)}
+.law-swatch.is-cap{height:2px;background:var(--ink-0)}
+.law-swatch.is-dash{height:0;border-top:2px dashed var(--ink-1)}
+
+.law-details{border:1px solid var(--rule-hi);background:var(--s0);padding:var(--pad)}
+.law-summary{cursor:pointer;font-size:var(--fs);font-weight:500;letter-spacing:.03em;color:var(--pure);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--gap)}
+.law-summary::-webkit-details-marker{display:none}
+.law-summary::after{content:"EXPAND ▸";font-size:var(--fs-s);color:var(--ink-2);white-space:nowrap;flex:0 0 auto}
+.law-details[open] .law-summary::after{content:"COLLAPSE ▾"}
+.law-details-body{display:flex;flex-direction:column;gap:var(--gap);margin-top:var(--gap);padding-top:var(--gap);border-top:1px solid var(--rule-lo)}
+.law-details-body .lk-card{border:0;padding:0;background:none}
+
+@container (max-width:860px){
+  .law-controls-grid,.law-charts{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:600px){
+  .law-svg{height:228px;min-height:228px}
+  .law-ctrl-label{min-width:100%}
+  .law-root .lk-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+}
