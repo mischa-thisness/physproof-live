@@ -171,6 +171,8 @@ kbd{border:1px solid var(--rule-hi);padding:0 4px;color:var(--ink-2);font-family
 .c-wall.wh-4{color:#f87171;font-weight:600}.c-wall.wh-4::after{width:100%;background:linear-gradient(90deg,rgba(251,146,60,.75),#f87171)}
 .c-mob-meta{display:none}
 [data-pre-route] #index-pane,[data-pre-route] #hud,[data-pre-route] #index-controls,[data-pre-route] #watch-areas{display:none!important}
+[data-pre-hud] .hud-cells{display:none!important}[data-pre-hud] #hud-compact,[data-pre-verify] #kernel-drawer,[data-pre-live=room] #live-pane{display:flex!important}
+@media (max-width:767px){:is([data-pre-verify],[data-pre-live]) :is(#hud,#index-controls){display:none!important}}
 [data-pre-hydrating] #graph-view,[data-pre-hydrating] #journal-view,[data-pre-hydrating] #riscv-view,[data-pre-hydrating] #soc-view,[data-pre-hydrating] #control-view,[data-pre-hydrating] #lab-view,[data-pre-hydrating] #telemetry-view,[data-pre-hydrating] #engine-view{visibility:hidden}
 html.read-lg{--row-h:34px;font-size:var(--fs-l)}
 html.read-lg .index-pane{--fs-s:var(--fs)}
@@ -545,7 +547,7 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 .hud-cell{min-width:0;text-align:left;border-right:1px solid var(--rule-lo)}
 .hud-cell .k,.hud-cell .v,.hud-cell .s,.hud-viz-cap{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-s);line-height:1.35;color:var(--ink-2)}
 .hud-cell .v{font-size:var(--fs);font-weight:500;color:var(--ink-0)}
-.hud-cells .hud-cell{display:grid;grid-template-columns:auto minmax(48px,1fr);align-items:center;gap:0 14px;padding:6px var(--pad);box-shadow:inset 0 -2px transparent}
+.hud-cells .hud-cell{display:grid;grid-template-columns:auto minmax(48px,1fr);grid-template-rows:repeat(3,auto) minmax(calc(1.35*var(--fs-s)),auto);align-items:center;gap:0 14px;padding:6px var(--pad);box-shadow:inset 0 -2px transparent}
 .hud-cells .hud-cell.is-active-filter{background:var(--s1);box-shadow:inset 0 -2px var(--neon)}
 .hud-cells :is(.hud-main,.hud-viz){display:contents}
 .hud-cells :is(.k,.s,.hud-viz-cap){grid-column:1/-1}
@@ -800,7 +802,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 @media (max-width:1360px){.ftr-k-core{display:none}}
 @media (max-width:1359px){.hdr-top{column-gap:8px}.mode-group{column-gap:8px}#live-toggle{margin-right:4px}#stack-toggle .nav-ico{display:none}}
 @media (max-width:1279px),(max-width:1679px) and (pointer:coarse){.hud-cells{grid-template-columns:repeat(3,minmax(0,1fr))}.hud-cells .hud-cell{border-bottom:1px solid var(--rule-lo)}.hud-toggle{grid-column:1/-1;height:var(--ctrl-h)}:is(.hud-compact-txt,.hud-cells .hud-viz-cap){white-space:normal}}
-.workspace[data-drawer-open="true"] :is(.controls,.filters){flex-wrap:wrap;flex-shrink:1}
+:is(.workspace[data-drawer-open="true"],[data-pre-verify],[data-pre-live=room]) :is(.controls,.filters){flex-wrap:wrap;flex-shrink:1}
 @container hud (max-width:899px){.cl-n span:not([data-s="proved"]){display:none}}
 @container hud (max-width:1279px){.hud-cells{grid-template-columns:repeat(3,minmax(0,1fr))}.hud-cells .hud-cell{border-bottom:1px solid var(--rule-lo)}.hud-toggle{grid-column:1/-1;height:var(--ctrl-h)}}
 @media (min-width:768px){@container hud (max-width:619px){.hud-cells{display:none}#hud-compact{display:flex!important}#hud-expand{display:none}}}
