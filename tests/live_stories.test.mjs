@@ -117,6 +117,7 @@ test('builds: only an error line makes one failed, and short ones of a day share
   assert.deepEqual([now.tag, now.body, now.ts], ['BUILDING', '500 files so far, after 30 min.', NOW], 'one at work has an entry too');
   assert.match(now.title, /is compiling\.$/);
   assert.deepEqual(out.map((s) => [s.id.slice(0, 5), s.tag]), [['rok', 'BUILT'], ['rgate', 'CHECKED'], ['rcut', 'STOPPED'], ['rbad', 'FAILED'], [out[4].id.slice(0, 5), 'BUILT']]);
+  assert.deepEqual(out.filter((s) => matchesStory(s, 'TOP')).map((s) => s.id), ['rok'], 'a check that repeats one file is routine');
   assert.equal(out[0].body, '2,280 files in 1 h 38 min.');
   assert.ok(!/fail/i.test(out[2].title + out[2].body), 'a stopped build is not called failed');
   assert.equal(out[4].title, '2 short builds.');
