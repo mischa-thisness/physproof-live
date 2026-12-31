@@ -1,0 +1,140 @@
+{
+  "module": "PhysProof.Physics.Gravity.ChainObservationalEquivalence",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If every small horizon obeys heat = temperature × entropy at the fixed rate 1/(4Għ), and energy is conserved, exactly the same spacetimes and matter are allowed as in general relativity.",
+    "formal_envelope": "Smooth metrics and smooth matter on a connected region with four coordinates, no quantum effects of gravity. Assumed: the heat rule with entropy in proportion to area at that rate, and conserved energy.",
+    "proof_engine": "An older theorem turns heat rule and conservation into Einstein’s equation with a constant Λ, and back. So the two sets of solutions are equal, and so is everything computed from them."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ChainObservationalEquivalence.witness_curved_flrw_in_chain_and_gr",
+      "PhysProof.ChainObservationalEquivalence.witness_schwarzschild_in_chain_and_gr",
+      "PhysProof.ChainObservationalEquivalence.nonEquilibrium_einsteinDissipation_eq_gr_rescaled_G",
+      "PhysProof.ChainObservationalEquivalence.logArea_constant_area_eq_gr_rescaled_G"
+    ],
+    "audit_notes": "Standard axioms only. The heat rule is assumed, not derived. An expanding universe with matter and the empty outside of a round mass show that the sets aren’t empty. Five extra assumptions are worked out as well, each with a number of its own; none is derived or compared with data."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "Heat through small horizons and Einstein’s equation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "Heat through small horizons and Einstein’s equation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Jacobson derives Einstein’s equation. Here both directions are written as an equality of sets, with Λ as an unknown constant, and five changed rules are compared with it.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and derivatives, not this geometry.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth classical fields on a connected region of four-dimensional spacetime. No measurement.",
+      "where_idealization_breaks": [
+        "Quantum effects of the matter on strongly curved spacetime are left out.",
+        "The five extra assumptions are put in by hand. Nothing here says that nature uses one of them."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two recipe books with different words can describe the same dishes. One book speaks of heat, temperature and area, the other of curved spacetime. This file proves that the lists of dishes are the same. So no meal can tell you which book the cook has read. Only an extra ingredient would show, and five of them are tried.",
+    "paper_vs_kernel_trap": "`nonlinear_chain_observable_indistinguishable` sounds like a deep statement about observation. It follows at once, because the two sets are equal. And it only covers quantities that depend on metric and matter alone.",
+    "key_equation_ascii": "heat rule at 1/(4 G hbar) and conserved energy   <=>   G_ab + Lambda g_ab = 8 pi G T_ab for some Lambda",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the fifth extra: the entropy also contains the logarithm of the area, times a number up to 1000. For a horizon of radius 2950 m or more, the change is below 10⁻⁷⁰. A measurement with the Cassini probe tested gravity near the Sun to 2.3 · 10⁻⁵. This compares only two sizes."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The region is connected",
+      "formal_binder": "(hconn : IsPreconnected U)",
+      "what_breaks_if_dropped": "Two separate pieces could each have their own constant Λ.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Entropy goes with area alone",
+      "formal_binder": "ClausiusOnEveryLocalHorizon s.1 s.2 U ħ (1 / (4 * G * ħ))",
+      "what_breaks_if_dropped": "If it depends on curvature too, some solutions fit no value of G and no Λ.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ChainObservationalEquivalence.higherCurvature_separates_from_gr",
+      "witness_module": "PhysProof.Physics.Gravity.ChainObservationalEquivalence"
+    },
+    {
+      "hypothesis_label": "Energy is conserved",
+      "formal_binder": "∀ e : Fin 4, divergence s.1 s.2 e x = 0",
+      "what_breaks_if_dropped": "If it leaks away steadily, Λ changes from place to place, and some solutions fit no value of G.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ChainObservationalEquivalence.variable_lambda_separates_from_all_gr",
+      "witness_module": "PhysProof.Physics.Gravity.ChainObservationalEquivalence"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ChainObservationalEquivalence.nonlinear_chain_solutions_eq_gr_solutions",
+    "informal_claim": "On a preconnected open set U of ℝ⁴ and for ħ > 0, the set of pairs of a smooth Lorentzian metric and a smooth symmetric stress-energy that satisfy the Clausius relation on every local horizon at entropy density 1/(4Għ) and have vanishing divergence equals the set of pairs that satisfy G_ab + Λ g_ab = 8πG T_ab for some real Λ. Both sets require G > 0.",
+    "key_tactic_idioms": [
+      "ext",
+      "constructor",
+      "rintro"
+    ],
+    "anti_goodhart_lesson": "If two sets are equal, every statement about indistinguishable observables says nothing new. The page must name such a case openly.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive one extra assumption from the quantum side and compute its size."
+}

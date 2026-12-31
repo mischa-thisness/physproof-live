@@ -1,0 +1,140 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.FieldCoupledClassicalityGravity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "One and the same wave has two effects: in a model of records it weakens a quantum superposition, and if entropy and area balance, it bends spacetime as Einstein’s linear equation says.",
+    "formal_envelope": "Coherent waves of one free field with mass in flat spacetime, and a weak smooth disturbance of the metric that falls off far away. The parts of the wave don’t overlap. Assumed: entropy and area balance on every wedge.",
+    "proof_engine": "The size of the wave’s quantum overlap sets the error of each record. An older theorem turns the balance on all wedges into the linear equation for gravity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.FieldCoupledClassicalityGravity.nonzero_two_mode_field_coupled_witness",
+      "PhysProof.QuantumDarwinism.FieldCoupledClassicalityGravity.decoherence_alone_does_not_force_einstein",
+      "PhysProof.QuantumDarwinism.FieldCoupledClassicalityGravity.admissibleOfExistence"
+    ],
+    "audit_notes": "Standard axioms only. The balance of entropy and area is a hypothesis. For these waves it is equivalent to the linear equation, so gravity is assumed here and not derived. An example with a wave that isn’t zero meets every hypothesis, and a second one shows that weak superpositions alone don’t give the equation."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "Longo2019Coherent"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Phys. Rev. Lett. 75, 1260 (1995)",
+        "role": "Heat through small horizons and Einstein’s equation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Longo2019Coherent",
+        "ref": "Lett. Math. Phys. 109, 2587 (2019)",
+        "role": "The entropy of a coherent wave"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Jacobson argues with heat and horizons in general. Here the balance is assumed for one free field and weak gravity, and the same wave also runs a model of records.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Fourier transforms and matrices, not this field or gravity.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field with mass, weak gravity, coherent waves. The records are bits in a model. No measurement.",
+      "where_idealization_breaks": [
+        "The records are put together by hand to have the errors that the wave allows. The field doesn’t produce them by its own motion.",
+        "Interactions and strong gravity are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Imagine a wave with several parts that each carry a faint note about a question with two answers. The stronger the wave, the clearer the notes, and the less is left of the superposition of both answers. Such a wave also has energy, and energy bends spacetime. The file ties both effects to the same wave, so they can’t be chosen independently.",
+    "paper_vs_kernel_trap": "`field_coupled_classicality_and_linearized_gravity` takes the balance of entropy and area as a hypothesis. That a world with records must have gravity is not shown: the file has an example with records in which the equation fails.",
+    "key_equation_ascii": "coherence = 1/2 |<vacuum, wave>|   and   G_ab(h) = 8 pi G T_ab(wave)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the file’s own example: two parts, both different from zero. The superposition is then weaker than its largest value 1/2, the energy is above zero, and the matching disturbance of the metric solves the linear equation. Now keep the wave and set the disturbance to zero: the records stay, the equation fails."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Entropy and area balance",
+      "formal_binder": "(hbal : CoherentAreaBalance m hm G h (totalField f))",
+      "what_breaks_if_dropped": "Without it, flat spacetime can carry the same wave and the same records, and Einstein’s linear equation fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumDarwinism.FieldCoupledClassicalityGravity.decoherence_alone_does_not_force_einstein",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.FieldCoupledClassicalityGravity"
+    },
+    {
+      "hypothesis_label": "The parts of the wave don’t overlap",
+      "formal_binder": "(horth : PairwiseOrthogonalModes m hm f)",
+      "what_breaks_if_dropped": "If they overlap, the overlap of the whole wave is no longer the product over its parts.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The disturbance is smooth and falls off",
+      "formal_binder": "(hh : LinearizedAreaIdentity.AdmissiblePerturbation h)",
+      "what_breaks_if_dropped": "The changes of the area are integrals over infinite planes. Without the fall-off they may have no value.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumDarwinism.FieldCoupledClassicalityGravity.field_coupled_classicality_and_linearized_gravity",
+    "informal_claim": "For m, G > 0, finitely many test functions with pairwise orthogonal mass-shell restrictions, an admissible metric perturbation h, and a balance of the second derivatives of wedge relative entropy and area/4G for the total coherent field: the coherence of the record state equals half the vacuum overlap of the total coherent state, the coherence cost bounds the energy from below, h satisfies the linearised Einstein equation with the stress-energy of the field, the Clausius relation holds for all null vectors at every point, and if the coherence is below 1/2, energy and curvature are nonzero somewhere.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "simpa"
+    ],
+    "anti_goodhart_lesson": "If two statements share an object, check that neither is an assumption of the other in disguise.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Let the field itself make the records, by a motion worked out in time."
+}

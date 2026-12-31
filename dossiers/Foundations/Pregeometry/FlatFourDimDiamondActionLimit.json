@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FlatFourDimDiamondActionLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In flat 4D spacetime, the mean action of random points in a double cone grows like the area of the sphere at its waist, times the square root of the density.",
+    "formal_envelope": "Flat four-dimensional spacetime and a double cone between two events, at rest or in motion. Points fall at random with even density. The action adds up layers of pairs. The mean runs over all random sets.",
+    "proof_engine": "The mean is worked out exactly at every density, as an integral over one variable. Divided by the square root of the density, it grows towards πT² and stays below it."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.FlatFourDimDiamondActionLimit.causalSetAction4d_singleton_and_chain_witness",
+      "PhysProof.Pregeometry.FlatFourDimDiamondActionLimit.boosted_diamond_witness",
+      "PhysProof.Pregeometry.FlatFourDimDiamondActionLimit.metricFieldSpacetime_no_volumeFaithfulEmbedding"
+    ],
+    "audit_notes": "Standard axioms only. The area πT² is the known formula for a sphere of radius T/2, entered as a definition. The file also shows that an older rule for embedded points, which gives a single point a volume, can’t be met in this spacetime."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "BuckDowkerJubbSurya2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The layer action in four dimensions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BuckDowkerJubbSurya2015",
+        "ref": "Class. Quantum Grav. 32, 205004 (2015)",
+        "role": "Boundary terms in the action of point sets, among them the waist of a double cone"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper studies the boundary terms of the action. Here the mean for a flat double cone is worked out in full, with its limit.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integrals and Poisson measures, not this action.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat 4D spacetime, one double cone at a time, a mean over many random sets, divided by the square root of the density. No measurement.",
+      "where_idealization_breaks": [
+        "For a single set of points the action varies, and the file doesn’t treat this.",
+        "With curvature the total curvature should show up as well. That isn’t treated here."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two events, one after the other, enclose a region like two cones put together at their bases. Fill it with random points and count pairs with none, one, two or three points between them. Add these counts with fixed weights. Space here is flat, so there is no curvature to find. What is left on average is the widest place of the region, a sphere, measured by its area.",
+    "paper_vs_kernel_trap": "`scaledMeanAction4D_tendsto_jointArea` divides by the square root of the density. The mean action itself grows without limit, and a single set can lie far away.",
+    "key_equation_ascii": "E[S] / sqrt(rho)  ->  pi T^2 = 4 pi (T/2)^2",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take a double cone of height 2. Its waist is a sphere of radius 1 with the area 4π ≈ 12.57. At density 1 the scaled mean lies between 0 and this value. A single point alone has the action 4/√6 ≈ 1.63, and three points in a row have ten times as much."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The density grows",
+      "formal_binder": "Tendsto ... atTop",
+      "what_breaks_if_dropped": "At any finite density the scaled mean is smaller than the area.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.FlatFourDimDiamondActionLimit.flat4DActionBracket_pos_and_lt_limit",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FlatFourDimDiamondActionLimit"
+    },
+    {
+      "hypothesis_label": "Layers up to three points between a pair",
+      "formal_binder": "(hmaxK : 3 ≤ maxK)",
+      "what_breaks_if_dropped": "The four weights belong together. If one is left out, the action is a different one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.FlatFourDimDiamondActionLimit.scaledMeanAction4D_tendsto_jointArea",
+    "informal_claim": "For every causal diamond D of proper time T in four-dimensional Minkowski spacetime, the expectation of the four-dimensional Benincasa–Dowker action over Poisson sprinklings of density ρ into D, divided by √ρ, tends to πT² as ρ → ∞.",
+    "key_tactic_idioms": [
+      "refine",
+      "tendsto",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Say what a limit is divided by. A finite value after division can hide a quantity that grows without end.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Work out how far a single set strays, and add curvature."
+}

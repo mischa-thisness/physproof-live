@@ -2900,6 +2900,30 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Pregeometry.CanonicalKQuasiLayerLinkSum"],
     relPaths: ["PhysProof/Foundations/Pregeometry/CanonicalKQuasiLayerLinkSum.lean"],
   },
+  {
+    id: "points-that-count-to-an-area",
+    src: "/visuals/360_points_that_count_to_an_area.svg",
+    title: "Random points in flat 4D spacetime: on average their action measures the sphere at the waist",
+    caption: "Special case (standard axioms): flat 4D spacetime, a mean over random sets, divided by √ρ. The scatter of single sets is simulated, not proved.",
+    modules: ["PhysProof.Foundations.Pregeometry.FlatFourDimDiamondActionLimit"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/FlatFourDimDiamondActionLimit.lean"],
+  },
+  {
+    id: "one-wave-two-effects",
+    src: "/visuals/361_one_wave_two_effects.svg",
+    title: "One wave weakens a superposition and, if entropy and area balance, bends spacetime",
+    caption: "Special case (standard axioms): one free field, weak gravity, a model of records. The balance of entropy and area is assumed.",
+    modules: ["PhysProof.Foundations.QuantumDarwinism.FieldCoupledClassicalityGravity"],
+    relPaths: ["PhysProof/Foundations/QuantumDarwinism/FieldCoupledClassicalityGravity.lean"],
+  },
+  {
+    id: "same-solutions-as-general-relativity",
+    src: "/visuals/362_same_solutions_as_general_relativity.svg",
+    title: "The road to gravity, as it stands, allows exactly the spacetimes of general relativity",
+    caption: "Special case (standard axioms): the heat rule on every small horizon is assumed. As it stands, the road predicts nothing beyond general relativity.",
+    modules: ["PhysProof.Physics.Gravity.ChainObservationalEquivalence"],
+    relPaths: ["PhysProof/Physics/Gravity/ChainObservationalEquivalence.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
