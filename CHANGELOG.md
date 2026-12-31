@@ -6,8 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.160] - 2026-12-31
+### Added
+- **8 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0524` to `PP-0532`: a rest that stays when layered orders are summed as waves, cause and effect under stretching, the smallest round star (two results), two readings of one grain of spacetime, curvature from a single random set, a movement between two nested sets of measurements, and what half of a line or a window can know about a one-way wave.
+- **Pictures `363` to `369`:** one for each of these proofs, with what is not shown.
+- **10 Journal Entries (`chronicle/milestones.json`):** seven on the proofs, one on small neural networks that lost to their own straight-line part, one on exact magic values for 24 states, and one on memory isolation with an address cache.
+- **5 Documents of the Proof Engine (`public/docs_data.js`):** the receipts of the exact magic values, the controller comparisons and the search for counterexamples, and the two plans that were written before the runs.
+
 ### Changed
 - **Summaries of the Live Feed Tell What a Test Gave (`scripts/live_cards.py`):** the second reading dropped all four cards of the first real round, because it took the outcome of a single test for a claimed result. Such an outcome may be told now, unless it sounds like an answer about nature or speaks for a statement of ours, which is a question of its own for the reader. A card that sounds too certain is written once more.
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** joint `J09` is closed for conformally flat metrics; curved cases beyond that aren't covered. `B6`, `B8`, `L07`, `L08`, `L17` and `L18` name the new results and what is missing. No status of a link changes, and 5 of 14 stay proved in full.
 
 ## [0.19.159] - 2026-12-31
 ### Added

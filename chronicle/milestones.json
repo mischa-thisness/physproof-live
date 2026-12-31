@@ -25,6 +25,797 @@
   },
   "milestones": [
     {
+      "id": "a-window-on-a-wave",
+      "short_label": "A window on a wave",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T13:43:38Z",
+      "title": "What a finite window can know about a one-way wave is now an exact number: the energy in view, counted most in the middle and not at all at the ends",
+      "summary": "How much can a small region tell you about the world? For the quantum field on our road to gravity we could show that this number is finite for the simplest waves, but not what it is, unless the region is half of all space. Now there is a finite region with an exact answer, for a simpler field: waves without mass that all run one way along a line. Look at a stretch of this line and compare a wave with empty space. The information you have is 2π times the energy in view, but not every bit of energy counts the same. How much it counts follows a parabola. That is highest in the middle and zero at both ends, because empty space is restless at the edges of a window and hides the wave there. A wave that is flat inside the window can’t be seen at all. A wider window never knows less. The formula itself is known from work by Longo and others, here with a complete proof that a computer checked. It holds for empty space shifted by one wave, and not for every state. Gravity plays no part in it, and our three-dimensional space isn’t covered.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 91,743 declarations plus 80,438 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2303,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy",
+          "PhysProof.Physics.QFT.ChiralCurrentHalfLine"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0531",
+        "PP-0532"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "What a finite window can know about a one-way wave is an exact energy sum.",
+        "text": "Energy in the middle of the window counts most, and energy at its ends not at all. Empty space is restless there and hides the wave. This holds for simple waves on a line, not yet for our space."
+      }
+    },
+    {
+      "id": "a-movement-between-two-sets",
+      "short_label": "A hidden movement",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T13:42:37Z",
+      "title": "Two nested sets of quantum measurements and one shared state can hide a movement, with energy that is never negative",
+      "summary": "Where does movement in space and time come from? Our road from information to gravity still puts spacetime in by hand. Here is a hint of how it could be otherwise, proved by Araki and Zsidó in 2005 and now checked by computer for the case of one shared state. Take a set of measurements and a smaller one inside it. A quantum state gives each set an inner clock. If the clock of the larger set, run backwards, never leads out of the smaller one, then exactly one shift links the two, and its energy is never negative. Neither space nor time is mentioned in the assumptions. For a free quantum field with mass, and two regions shifted along a light ray, it is the real shift along that ray. With finitely many levels it can’t happen: there the two sets must be equal. So it takes something like a quantum field. What this doesn’t show is why nature should offer two such sets. In our example they come from flat spacetime. So the step on our map stays marked as assumed.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 91,743 declarations plus 80,438 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2301,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.HalfSidedModularTranslation"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0530"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Two nested sets of quantum measurements and one shared state can hide a movement.",
+        "text": "If they fit together in a special way, exactly one shift links them, and its energy is never negative. For a free field it is the real shift along a light ray. That nature offers such sets is assumed."
+      }
+    },
+    {
+      "id": "one-set-can-be-enough",
+      "short_label": "One set can be enough",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T13:41:37Z",
+      "title": "One single random set of points can show how space expands. No average over many sets is needed, but the points must be very dense",
+      "summary": "If our universe is made of points, there is only one such set. So far our proofs about curvature in four dimensions spoke of an average over many random sets, and that is no help if you have only one. Now it is proved for one set, in de Sitter spacetime, a model of a universe that keeps expanding at a constant rate. The trick is to blend. Each value takes in many neighbours, in a patch that shrinks while it holds more and more points. Then the chance that one set gives a wrong value of the curvature goes to zero as the points get denser. Without blending a single set always misses. If the blending is too wide, the value is wrong in the example that was worked out. There is a catch: the approach is so slow that no computer could show it with the amount of blending we looked at most closely. Also, the curvature is the same everywhere here and known beforehand, and only its value at one point is read off. The action of a whole region stays open.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 91,743 declarations plus 80,438 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2300,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalSingleSetConcentration"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0529"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "One single random set of points can show how space expands, if the points are dense enough.",
+        "text": "Until now our proofs in four dimensions needed an average over many sets. Blending over many neighbours tames the noise of a single one. It works very slowly, and only for a curvature that is the same everywhere."
+      }
+    },
+    {
+      "id": "the-smallest-star",
+      "short_label": "The smallest star",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T13:40:37Z",
+      "title": "There is a smallest size for a round star at rest, and the computer has now checked why",
+      "summary": "Squeeze a star. The pressure inside has to rise to hold it up. In Einstein’s theory pressure also adds to gravity, so it works against itself. At some point no pressure is enough. For a round body at rest that point is a radius of nine eighths of its Schwarzschild radius, the size at which a black hole of the same mass has its horizon. For the mass of our Sun that would be about 3.3 kilometres. Karl Schwarzschild described the star with the same density everywhere in 1916, and Hans Buchdahl found the general limit in 1959. Both are now proved in our library. The star solves Einstein’s equation inside, and it joins the empty space outside at its surface. The limit holds for every round body at rest whose pressure is equal in all directions and whose mean density doesn’t grow outwards. Whether such a star is stable, and what happens to a body that is squeezed further, isn’t part of the proof. The first step matters for us as well: so far our road to gravity had only reached the empty space outside a round mass.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 91,743 declarations plus 80,438 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2299,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.InteriorSchwarzschildStar"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0526",
+        "PP-0527"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "A round star at rest can’t be smaller than 9/8 of its Schwarzschild radius.",
+        "text": "For the mass of the Sun that is about 3.3 km. The limit of 1959 is now checked by computer, for equal pressure in all directions and a mean density that doesn’t grow outwards."
+      }
+    },
+    {
+      "id": "layered-orders-leave-a-rest",
+      "short_label": "Waves that don’t cancel",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T13:39:36Z",
+      "title": "Some orders that look nothing like spacetime don’t cancel out as waves: a growing rest is left at every coupling",
+      "summary": "Most large orders of points look nothing like spacetime. They have just three layers. A common hope is that they disappear by themselves, because their contributions are waves that cancel each other. Here is a family where that can be worked out exactly: three points at the bottom, three at the top and any number b in the middle. Much does cancel. There are 64 to the power b such orders, and at one coupling the largest term that is left grows only like 2 to the power b. But at least that much survives at every coupling, once b is large. So within this family the waves don’t cancel to nothing. That doesn’t decide the big question. In a full sum all sizes of layers appear together, and different sizes may still cancel each other. Our map keeps this step marked as missing.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 91,743 declarations plus 80,438 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2298,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.ThreeLayerIndepPolyLowerBound4D"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0524"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Layered orders don’t cancel to nothing: a growing rest is left at every coupling.",
+        "text": "Orders with three points below, three above and many between are added up as waves. Much cancels, but at least 2^b stays for b points in the middle. Different sizes may still cancel each other."
+      }
+    },
+    {
+      "id": "cause-and-effect-ignore-scale",
+      "short_label": "Cause ignores scale",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T13:38:36Z",
+      "title": "Stretch flat spacetime as you like: which event can influence which stays the same, and that is now proved from the metric itself",
+      "summary": "In the idea that spacetime is made of points, only the order of cause and effect is given at the start. How does that fit with a metric, the thing that Einstein’s theory works with? In our library, the files on points described spacetime only by an order and a volume. Now this order is derived from a metric, for flat spacetime in four dimensions and everything that comes from it by stretching. The amount may change from place to place, as long as it stays above zero. The order is defined by curves that never outrun light in the metric, and it turns out to be the flat one, exactly. An example with curvature at every point is included. With a negative factor the statement fails, and that is proved as well. Most curved spacetimes, such as the surroundings of a black hole, aren’t of this kind and aren’t covered. That curves of this sort keep their order under stretching has long been known. New here is that a computer has checked every step.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 91,743 declarations plus 80,438 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2297,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.ConformalCausalAndSprinklingFaithfulness"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0525"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Stretch flat spacetime as you like: which event can influence which stays the same.",
+        "text": "This is now proved from the metric itself, in four dimensions. It covers spacetimes that are flat up to a stretch, and not the surroundings of a black hole."
+      }
+    },
+    {
+      "id": "two-readings-of-one-grain",
+      "short_label": "Two readings of a grain",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T13:37:36Z",
+      "title": "If black holes and empty space both show the size of a grain of spacetime, one number fixes the other",
+      "summary": "Suppose spacetime is made of grains. Then two very different things might tell how big they are. One is the entropy of black holes: count the pairs of points at the horizon. The other is a faint noise in the energy of empty space. We added two assumptions, one for each, and asked whether they can both be right. They can, but only if eight times the count times the strength of the noise is exactly one. If one of them is dropped, nothing is tied any more. So a noise that is much weaker than the count demands would show that at least one of the two readings is wrong. It would say nothing against grains as such, because both readings are ours. The counts come from published papers, and no measured value of the noise is used. A test against sky data is planned in writing and has not been run.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 91,743 declarations plus 80,438 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2296,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.CausalSetGrainTension"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0528"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Two possible signs of a grain of spacetime turn out to be tied to each other.",
+        "text": "If black holes and a noise in empty space both show the same grain size, one number fixes the other. Both readings are assumptions of ours, so a mismatch would only count against them."
+      }
+    },
+    {
+      "id": "a-memory-aid-that-could-leak",
+      "short_label": "A memory aid that could leak",
+      "class": "RTL",
+      "date_utc": "2026-12-31T13:36:36Z",
+      "title": "A processor remembers where things are stored. That can give away secrets, unless the operating system makes it forget",
+      "summary": "Every program sees memory through a table that says where things really are. Looking it up takes time, so processors remember the last answers. If one program stops and another one starts, old answers can lead it to the memory of the first. Earlier proofs that two programs on our small operating system stay apart left this out. Now it is included: whatever the processor remembers at the start, neither program learns anything about the memory of the other, apart from the shared mailbox. For the version in which the programs take turns, nothing has to be assumed about the clock that switches them. The system makes the processor forget at two points, and both are needed. If you leave out either one, there is an example in which one program reads a private byte of the other. This holds for a model of such a memory, one without a size limit. The circuit of our chip design has no such memory yet, timing isn’t covered, and no chip has been made.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed. In physproof-system, the packages build with Lean v4.37.0. Gemini sessions wrote the proofs. A Claude session that had not written them read the main statements, built the files, checked them again with a second pass of the kernel and looked at the axioms of 1,903 theorems. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The theorems use only propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2295,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "os",
+          "label": "The small operating system (#os)",
+          "target": ""
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "A processor that remembers too much can leak a secret. Ours is proved to forget in time.",
+        "text": "Processors remember where data is stored. Our small operating system clears that at two points, and without either one a private byte leaks. Proved for a model; our chip design has no such memory yet."
+      }
+    },
+    {
+      "id": "exact-magic-of-24-states",
+      "short_label": "Exact magic numbers",
+      "class": "TOOL",
+      "date_utc": "2026-12-31T13:35:35Z",
+      "title": "How hard are 24 small quantum states for an ordinary computer? One measure of it is now known exactly for each",
+      "summary": "Some quantum states are easy to imitate on an ordinary computer. Others need a special ingredient, which physicists call magic. One measure of it asks how much you have to add and subtract the easy states to build the state you want. If the answer is 1, no magic is needed. Usually a computer finds such a number only to a few decimal places. For 24 states of three to five quantum bits it is now known exactly, for instance 23/9 or 43/12. Each value is held from both sides: a recipe shows that it isn’t larger, and a test on all easy states shows that it isn’t smaller. For five quantum bits there are 2,423,520 of them. One more state resisted. Ordinary programs with exact arithmetic checked this, not a proof kernel. We don’t claim that the values are new: programs that compute this measure for up to seven quantum bits were published in 2024, and we haven’t compared our values with theirs.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed for this entry. A Gemini session found the values and wrote the checker in physproof-forge. A Claude session wrote a second checker, which lists the easy states in another way: it confirms all 24 values and rebuilds 22 of the 24 states from their definitions. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "These values are checked by exact arithmetic in Python, not by Lean, so there is no list of axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2295,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "The report, with all 24 values",
+          "repo": "forge",
+          "target": "docs/research/2026-12-31_gpu7_magic_3q_5q_exact_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "How much “magic” do 24 small quantum states need? Now there is an exact number for each.",
+        "text": "It says how far a state is from those that an ordinary computer can imitate easily. Two programs with exact arithmetic agree on all 24, but no proof kernel has checked them. Not claimed as new."
+      }
+    },
+    {
+      "id": "a-network-that-was-a-line",
+      "short_label": "The bends did nothing",
+      "class": "TOOL",
+      "date_utc": "2026-12-31T13:34:35Z",
+      "title": "Five small neural networks seemed to beat the simple controllers. Without their bends they did just as well",
+      "summary": "Can a small neural network steer a machine better than a simple rule that only multiplies and adds? In 36 comparisons on models of machines, such as a cart with a pole or a drone, the simple rule won 17 times. Six were ties, and in eight neither could be proved safe. That left five where the network seemed to win. Then came a check that is often left out. For each of the five, the straight-line part of the network was taken by itself, and all the bends were thrown away. It passed the same proof every time. So the training had found a better simple rule, and the network around it added nothing. The networks had one layer and up to 64 bends. Deeper ones, or ones trained in another way, weren’t tried. The comparisons are measured, and only the limits for each controller are proved, for models and not for real machines.",
+      "commits": {
+        "physproof": "7176526cfedfecab7c5436df0a03bef068a457dc",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "8705be96e860728e98c9c542834f1f94703a6f84"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.160",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed for this entry. A Gemini session ran the comparisons in physproof-forge on a graphics card of our own. A Claude session that had not run them read the plan, the code and the report, counted the results again and ran the tests. It didn’t repeat the runs. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The certificates for the controllers use no axiom. The comparisons themselves are measured, not proved."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2295,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "The report, with all comparisons",
+          "repo": "forge",
+          "target": "docs/research/2026-12-31_gpu2_local_rtx5090_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Five neural networks seemed to beat a simple rule. Without their bends they did just as well.",
+        "text": "The training had found a better simple rule, and the network around it added nothing. Networks with one layer and up to 64 bends were tried, on models of machines. Deeper ones weren’t."
+      }
+    },
+    {
       "id": "no-new-prediction-yet",
       "short_label": "No new prediction yet",
       "class": "PROOF",
