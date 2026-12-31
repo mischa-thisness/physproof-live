@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.153] - 2026-12-30
+### Added
+- **Metadata for the Permanent Archive (`.zenodo.json`):** what Zenodo shows for a GitHub release of this repository: title, author, licence, and in plain words what is proved, what is not claimed and what AI models did. The text also says that the draft paper is under CC BY 4.0 and not under the MIT licence.
+- **Check `archive` (`scripts/docs_gate.py`, `tests/docs_gate.test.mjs`):** in each of the four repositories, `.zenodo.json` has to give the author, ORCID iD, title and licence of `CITATION.cff`, and must not hold an email address.
+- **Rule for Releases (`AGENTS.md`):** every published GitHub release becomes a permanent public record, so files alone never get a release of their own.
+
+### Changed
+- **Licence of the Draft Paper (`public/papers/`, `public/papers.js`, `NOTICE.md`):** the paper on the dark energy test and its whole package, programs included, are now under CC BY 4.0. The paper, the package's `README.md` and the line beside every link to the paper say so. Nothing else in the paper changed.
+- **Title of `physproof-system` in `CITATION.cff` and `src/agent_interop.ts`:** it now says “models of” an instruction set, a microkernel and a chip design. “Proof-to-Transistor Silicon” could be read as a claim about a real chip.
+
 ### Fixed
 - **Page Jumps While Opening (`public/pre_route.js`, `public/app.css`, `public/kernel.css`, `public/kernel_ui.js`):** a link to `#verify` or `#live-soc` showed the whole table first and pushed it aside when `app.js` opened the pane (layout shift 0.56 at 1440 px). The page now has its final shape before `app.js` starts, also on phones and for the folded figures above the table. The proof list no longer moves down when the panel above it is filled. A browser test in `tests/speed_legibility.test.mjs` holds `app.js` back and allows 0.01.
 

@@ -1,0 +1,42 @@
+{
+  "upload_type": "software",
+  "title": "PhysProof Live: Bare-Metal Rust WebAssembly Formal Verification Observatory, Independent Browser Kernel Checker, and Read-Only Remote MCP Hub",
+  "creators": [
+    {
+      "name": "Mischa"
+    }
+  ],
+  "description": "<p>The source of <a href=\"https://physproof.thisness.us/\">physproof.thisness.us</a>, the website of PhysProof, a library of mathematical physics in Lean 4. Visitors can browse the theorems with their grades and dependencies, read a page about each module, and run calculations and simulations in the browser. AI agents can read the same data through a read-only MCP server.</p><p><strong>Checking proofs.</strong> The browser can check exported proofs again with <code>nanoda_lib</code>, a separate checker for Lean written in Rust by ammkrn and compiled to WebAssembly here. Most of the exported proof files are stored on the website and are not part of this archive.</p><p><strong>What is not claimed.</strong> The website proves nothing by itself. What is proved, and with which limits, is stated in PhysProof and physproof-system. A simulation or a measured value on a page is not a proof.</p><p><strong>Who made it.</strong> The author directs the work and decides what is accepted. The AI models Gemini (through Google Antigravity) and Claude (through Claude Code) drafted much of the code, proofs and documentation. There has been no human peer review.</p><p><strong>Licences.</strong> The code is under the MIT licence. The archive also holds the work of others under their own licences, among them <code>nanoda_lib</code> (Apache License 2.0) and two fonts (SIL Open Font License 1.1); <code>NOTICE.md</code> lists them. Texts and data taken from PhysProof keep the licence of the file they come from, CC0 1.0 or Apache License 2.0. The draft paper and its package in <code>public/papers/</code> are under CC BY 4.0. The paper has not been peer reviewed.</p>",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "proof checking",
+    "WebAssembly",
+    "Rust",
+    "WebGPU",
+    "Model Context Protocol",
+    "open science",
+    "mathematical physics",
+    "PhysProof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mischa-thisness/PhysProof",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/mischa-thisness/physproof-system",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/mischa-thisness/physproof-forge",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

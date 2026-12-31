@@ -27,6 +27,7 @@ test('papers: every page that links to a paper exists, and so do the files', () 
     assert.equal(read(paper.pdf).subarray(0, 5).toString(), '%PDF-', paper.pdf);
     assert.equal(read(paper.zip).subarray(0, 2).toString(), 'PK', paper.zip);
     assert.match(paper.state, /^Draft .* not checked by anybody outside the project\. Others published tests with the same main conclusion before ours/, 'a link never stands without its limits');
+    assert.match(paper.state, /licence CC BY 4\.0\./, 'the licence that NOTICE.md, the paper and .zenodo.json name');
     if (place.startsWith('PhysProof.')) assert.match(paper.why, /not a proof/, `${place}: a data test is not taken for a proof`);
   }
   for (const other of ['lab/bell', 'lab/chain/L01', 'constructor', '']) assert.equal(paperAt(other), null);

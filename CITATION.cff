@@ -13,7 +13,7 @@ repository-code: "https://github.com/mischa-thisness/physproof-live"
 url: "https://physproof.thisness.us/"
 license: MIT
 license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"
-version: "0.19.152"
+version: "0.19.153"
 date-released: 2026-12-24
 identifiers:
   - type: url
@@ -111,7 +111,7 @@ references:
     license: CC0-1.0
     scope: "Layer-6 Lean 4 mathematical physics corpus indexed, graphed, and independently verified here."
   - type: software
-    title: "PhysProof System: Zero-Mathlib Lean 4 RISC-V ISA, Stage-3 Microkernel, Pure-CIC0 CMOS & Proof-to-Transistor Silicon, and Bare-Metal Enclave Stack"
+    title: "PhysProof System: Zero-Mathlib Lean 4 Models of a RISC-V Instruction Set, a Microkernel and a Chip Design, with Bare-Metal Rust"
     authors:
       - name: Mischa
         website: "https://github.com/mischa-thisness"
