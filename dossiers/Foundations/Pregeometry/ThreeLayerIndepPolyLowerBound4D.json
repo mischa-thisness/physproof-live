@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Add up all orders with layers of 3, b and 3 points as waves. Whatever the coupling, for large b the sum is at least 2^b in size.",
-    "formal_envelope": "Finite orders with three layers, the outer ones fixed at 3 points each. Every order counts as a wave of size 1. Its phase is the 4D layer action times one number, the coupling. Depending on the coupling, the bound may start at another b.",
+    "formal_envelope": "Finite orders with three layers, the outer ones fixed at 3 points each. Every order counts as a wave of size 1. Its phase is the 4D layer action of a causal set times one number, the coupling. Depending on the coupling, the bound may start at another b.",
     "proof_engine": "For fixed outer layers the sum splits into finitely many terms. Each is a polynomial in b times a power with the exponent b. The largest power wins, and its base is at least 2."
   },
   "epistemic_audit": {
