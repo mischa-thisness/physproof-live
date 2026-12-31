@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.158] - 2026-12-31
 ### Added
 - **A Hint for Touch Screens (`public/tip_hint.js`):** after the first touch on any page but `ENGINE`, which says it in its own text, one line at the bottom tells visitors that a tap on a label and a held button open the explanations. It shows once in each browser and goes with ✕, on the next page or with the first explanation.
 
