@@ -199,7 +199,7 @@ test('/datasets.json: live R2 overrides propagate dynamically without hardcoded 
     {
       'head/rlvr-dossiers.jsonl': {
         size: 1234567,
-        uploaded: new Date('2026-12-31T01:02:03Z'),
+        uploaded: new Date('2099-12-31T01:02:03Z'),
         customMetadata: { crc32: 'aabbccdd' },
       },
       'head/env-manifest.json': {
@@ -214,7 +214,7 @@ test('/datasets.json: live R2 overrides propagate dynamically without hardcoded 
   assert.equal(doc.head_sha, customSha);
   assert.equal(doc.toolchain, 'leanprover/lean4:v4.38.0');
   assert.equal(doc.version, customSha.slice(0, 12));
-  assert.equal(doc.dateModified, '2026-12-31T01:02:03.000Z');
+  assert.equal(doc.dateModified, '2099-12-31T01:02:03.000Z');
   assert.equal(doc.sources.meta, 'r2');
   assert.equal(doc.sources.proofs, 'r2');
   assert.equal(doc.sources.bench, 'assets', 'the benchmark comes with the release: an old copy in R2 must not win');
