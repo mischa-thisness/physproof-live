@@ -218,7 +218,7 @@ class Watch:
                 continue  # the same commit came to another branch or to main
             try:
                 event = card_event(tag, title, text, model=agent, is_draft=not is_main)
-                allowed = ["not_supported", *(["claims_result"] if is_main else [])]  # who writes such a line knows more than the message says
+                allowed = ["not_supported", "outdated", *(["claims_result"] if is_main else [])]  # who writes such a line knows more than the message says
                 self.state["cards_to_check"].append({"event": event, "says": f"{tag}. {title} {text}", "lines": message[:2000], "allowed": allowed})
             except ValueError as err:
                 log(f"a card in a commit: {err}")
