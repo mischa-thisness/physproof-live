@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.ArbitraryLevelDensityMatrices",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "b08526c9fe80f499cb8cc7a5232cda47c178d33886251bfcbd1cc093628aa165",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The papers use other lists of rules. Here closed sets of states, grouping and the extension of motions are named as rules of their own, and the interaction is asked of one pair only.",
+    "hypothesis_delta": "The papers use other lists of rules. Here closed sets of states, grouping and the extension of motions are named as rules of their own, and only one pair has to interact.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Has matrices and convex sets, not this theorem.",
@@ -125,7 +125,7 @@
       "refine",
       "linarith"
     ],
-    "anti_goodhart_lesson": "State a derivation together with a theory that keeps all rules and one that breaks some.",
+    "anti_goodhart_lesson": "State a derivation together with one theory that keeps all rules and one that doesn’t.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

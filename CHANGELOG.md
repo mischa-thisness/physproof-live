@@ -6,8 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.150] - 2026-12-30
 ### Added
 - **Round 6 Technical Blueprint & Cold-Read Audit (`docs/blueprints/2026-12-30_chain_round6_technical_plan.md`, `docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md`, `docs/README.md`, `public/docs_data.js`):** Published the scrubbed Round 6 engineering blueprint for open chain steps (`B6`, `B9`, `L07`, `L10` / `J04`, `L18`) and the mechanically verified cold-read audit of public pages `PP-0502`–`PP-0512` (including `v0.19.145` and `v0.19.148` resolution status).
+- **3 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0515` (`ArbitraryLevelDensityMatrices`: density matrices at every finite number of levels under six assumed rules) and the two files it builds on (`RuleSBall`, `ManyQubitsFromLevelTheory`).
+- **Picture `354`:** the six rules, how every number of levels is reached, and what the theorem does not say.
+- **2 Journal Entries (`chronicle/milestones.json`):** the six rules, and the CartPole controller on the processor's printed Verilog text in an idealised closed loop.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `L01` covers every finite number of levels under six stated rules, and names what the setting assumes besides. Joint `J01` is closed under these rules. The introduction no longer says that the first step is proved for the smallest system and for two of them only. `L01` stays a special case; 5 of 14 stay proved in full.
 
 ## [0.19.149] - 2026-12-30
 ### Added
