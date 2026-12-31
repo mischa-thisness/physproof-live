@@ -24,15 +24,36 @@ from emit_session_dispatch import ALLOWED_ROOMS, _resolve_ingest_token
 
 DRAFT = "This is a draft that nobody has reviewed yet."
 # Until work is on main, no word may sound like a result. Letters only on the left, so `x_proved` counts and `improved` does not.
+# Words that claim a result. A draft must do without them. The second reading in live_cards.py looks for claims in other words.
 CLAIM_RE = re.compile(
-    r"(?<![a-z])(prov(e|ing)|proof|disprov|refut|theorem|sorry|sorries|qed|q\.e\.d|verified|established|demonstrated|solved|solution|settled|breakthrough"
-    r"|(?:done|holds?|closed|confirmed|shown|true)(?![a-z])|no (?:more )?axioms?(?![a-z]))",
+    r"(?<![a-z])(prov(?:e|ing)|proof|disprov|refut|theorem|lemma|sorry|sorries|qed|q\.e\.d|verif(?!ier)|establish|demonstrat|solv(?!er)|solution|settle|resolv"
+    r"|breakthrough|deriv(?!ative)|certif(?!icate)|guarantee|rigorous|discover|confirm|conclusive|follow(?:s|ed)? (?:directly )?from|emerge|impl(?:y|ies|ied)"
+    r"|mass gap|riemann hypothesis|millennium"
+    r"|(?:done|holds?|held|closed|completed?|completely|finished|show(?:s|ed|n|ing)?|true|correct|accept(?:s|ed)?|succeed(?:s|ed)?|always)(?![a-z])"
+    r"|(?:no|zero) (?:more )?axioms?(?![a-z]))",
     re.I,
 )
+# Words about the work of people outside the project. What we think of it goes to them first, and never to the feed.
+OTHERS_RE = re.compile(
+    r"(?<![a-z])(?:(?:papers?|preprints?|authors?|publish\w*|publications?|journals?|arxiv|doi|literature|textbooks?|manuscripts?|articles?|et al|cited?|citations?"
+    r"|referees?|researchers?|scientists?|physicists?|mathematicians?|professors?|colleagues)(?![a-z])|peer.review)|[(\[](?:19|20)\d\d[a-z]?[)\]]",
+    re.I,
+)
+NAME_RE = re.compile(r"(?<=[a-z,;] )[A-Z][a-z]+\w*|\b[A-Z][a-z]+(?=['’]s\b)")
+OUR_NAMES = {
+    "Lean", "Claude", "Antigravity", "Gemini", "Colab", "GitHub", "Python", "Rust", "Linux", "Earth", "Moon", "Sun", "Universe", "English",
+    "Einstein", "Newton", "Planck", "Hilbert", "Euclid", "It", "That", "What", "There", "Here", "Nature", "Nobody",
+}
+
+
+def about_others(text: str) -> str:
+    """The word in a text that speaks of somebody else's work, or a name that isn't ours."""
+    if found := OTHERS_RE.search(text):
+        return found.group()
+    return next((name for name in NAME_RE.findall(text) if name not in OUR_NAMES), "")
+
 
 CARD_TAGS = ("FINDING", "SURPRISE", "DEAD END", "RECAP")
-# A card may say why a proof failed, but not that one is there.
-CARD_CLAIM_RE = re.compile(r"(?<![a-z])(proved|proven|disproved|disproven|refuted|qed|verified|confirmed|established|demonstrated|solved|settled|breakthrough|holds|(?:have|has|been) shown|(?:no|zero) (?:more )?(?:axiom|sorr(?:y|ie))s?(?![a-z])|mass gap|riemann hypothesis|millennium)", re.I)
 # Words that may be passed on: plain letters, numbers and signs. No addresses, folders, names of code, or long strings.
 PLAIN_RE = re.compile(r"[A-Za-z0-9 ,.;:'\"“”‘’()+\-–—/#%&×…²³⁺α-ωΑ-Ω−≤≥→é]+")
 UNSAFE_RE = re.compile(
@@ -88,7 +109,9 @@ def card_event(tag: str, title: str, text: str, *, source: str = "", model: str 
     for part in (title, text):
         if clean(part) != part or not PLAIN_RE.fullmatch(re.sub("[?!=≈~√∞°]", "", part)) or UNSAFE_RE.search(part):
             raise ValueError("Something in it could be private, or isn't plain text.")
-    if is_draft and (claim := CARD_CLAIM_RE.search(f"{title} {text}")):
+    if word := about_others(f"{title} {text}"):
+        raise ValueError(f"“{word}” may speak of other people's work.")
+    if is_draft and (claim := CLAIM_RE.search(f"{title} {text}")):
         raise ValueError(f"“{claim.group()}” claims a result, and this is a draft.")
     fields = [f"title={title}", f"tag={tag}", f"plain={title}", f"say={text}", *(["draft=1"] if is_draft else []), f"summary={source or text}"]
     return {"kind": "status", "module": "note:card", "model": model, "ts": ts_ms or int(time.time() * 1000), "text": "[DISPATCH|card] " + " | ".join(fields)}

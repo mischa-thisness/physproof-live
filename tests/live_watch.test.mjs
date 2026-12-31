@@ -76,11 +76,16 @@ print(json.dumps([[w.safe_words(x) for x in kept], [w.safe_words(x) for x in pri
 });
 
 test('cards: a line in an agent’s commit becomes one card, a draft until it is on main, and nothing private or claimed goes out', () => {
-  const [draft, again, main, dropped, note] = runPy(`${FAKE}
+  const [draft, again, main, dropped, note, allowed, late] = runPy(`${FAKE}
 refs["PhysProof"] = {"main": "m1", "claude/a": "1", "client/b": "1"}
 w.api = lambda path: answers.get(path, [])
-watch, logged = w.Watch({}), []
+watch, logged, read = w.Watch({}), [], []
 w.log = logged.append
+def reading(cards, log):
+    read.extend(cards)
+    if any("Broken" in c["says"] for c in cards): raise OSError
+    return [c["event"] for c in cards]
+w.second_reading = reading
 watch.look()
 card = "Live: DEAD END | Three layers were not enough. | The sum still grows. A 4th layer may help."
 def push(branch, new, *messages):
@@ -94,7 +99,8 @@ again = push("main", "m2", "Add a layer\\n\\n" + card + by)[0]
 main = push("main", "m3", "Close it\\n\\nLive: SURPRISE | Four layers are enough! Really? | Yes." + by, "Live: FINDING | Why do four layers suffice? | Each one cancels the last." + by)[0]
 bad = ["Live: NEWS | A title. | Text.", "Live: FINDING | We solved it. | Text.", "Live: FINDING | The mass gap holds. | Text.", "Live: FINDING | Lean accepts it. | No sorry left.", "Live: FINDING | Ask jane@example.com. | Text.", "Live: FINDING | A trip to Zanzibar. | Text.", "Live: FINDING | No end | Text.", "Live: FINDING | A title. | " + "word " * 60]
 dropped = push("claude/a", "3", *["Step" + "\\n\\n" + b + by for b in bad])[0], len(logged), any("Zanzibar" in x or "jane" in x for x in logged)
-print(json.dumps([draft[0], again, [e["text"] for e in main], dropped, push("client/b", "2", card)]))`);
+late = [push("claude/a", "4", "Step\\n\\nLive: FINDING | Broken? | Text." + by)[0], len(watch.state["cards_to_check"]), len(watch.look())]
+print(json.dumps([draft[0], again, [e["text"] for e in main], dropped, push("client/b", "2", card), [c["allowed"] for c in read], late]))`);
   assert.deepEqual([draft.length, draft[0].module, draft[0].model, draft[0].kind], [1, 'note:card', 'Claude', 'status']);
   const text = 'The sum still grows. A 4th layer may help.';
   assert.equal(draft[0].text, `[DISPATCH|card] title=Three layers were not enough. | tag=DEAD END | plain=Three layers were not enough. | say=${text} | draft=1 | summary=${text}`);
@@ -102,7 +108,21 @@ print(json.dumps([draft[0], again, [e["text"] for e in main], dropped, push("cli
   assert.equal(main.length, 2);
   assert.ok(main.every((t) => !t.includes('draft=1')));
   assert.deepEqual(dropped, [[], 8, false]);
+  assert.deepEqual(allowed.slice(0, 3), [['not_supported'], ['not_supported', 'claims_result'], ['not_supported', 'claims_result']], 'a claim needs main');
+  assert.deepEqual(late, [[], 1, 0], 'without the second reading a card waits');
   assert.deepEqual(note, [[], []], 'no agent wrote it, and a bare count says nothing');
+});
+
+test('cards: a draft does not claim a result, and no card speaks of other people’s work', () => {
+  const out = runPy(`${FAKE}
+def answer(line, is_draft):
+    try: return bool(w.card_event("FINDING", *line.split(" | "), is_draft=is_draft))
+    except ValueError: return False
+claims = ["This proves that gravity follows from information. | Yes.", "The agents showed that space comes from bits. | Yes.", "A proof of the area law is finished. | Yes.", "The theorem is true for all cases. | Yes.", "The agents derived Einstein's equation from entropy. | Yes.", "Gravity emerges from bits. | Yes."]
+others = ["A published book has a slip in its first chapter. | Yes.", "The bound is too strong. | The authors forgot a case.", "The table (1987) is off. | Yes.", "A step by Miller is wrong. | Yes.", "It is off by two. | An agent read Miller's sum."]
+good = ["A sum in one of our statements is not zero. | An agent worked through a tiny case, and the slip may be on either side.", "Einstein's equation needs one more look. | What's missing is a bound, says Claude."]
+print(json.dumps([[answer(x, True) for x in claims], [answer(x, False) for x in claims], [answer(x, d) for x in others for d in (True, False)], [answer(x, True) for x in good]]))`);
+  assert.deepEqual(out, [Array(6).fill(false), Array(6).fill(true), Array(10).fill(false), [true, true]]);
 });
 
 test('summaries: a card needs lines that are there, their numbers and a second reading, and a failed try keeps the commits', () => {
@@ -115,12 +135,15 @@ given = [card("A bound was 12 times too weak.", ["L0"], "SURPRISE"), card("It is
 asked = []
 def ask(system, prompt, schema):
     asked.append(prompt)
-    return {"cards": given} if schema is c.CARDS else {"verdicts": [{"card": 1, "why": "", "holds": holds}]}
+    return {"cards": given} if schema is c.CARDS else {"verdicts": [{"card": 1, "why": "", **{f: f == fault for f in c.FAULTS}}] if fault != "silent" else []}
 logged = []
-holds = True
+fault = ""
 good = c.write_cards(lines, ["An older card."], now=now, ask=ask, log=logged.append)
-holds = False
-bad = c.write_cards(lines, [], now=now, ask=ask)
+bad = []
+for fault in (*c.FAULTS, "silent"): bad += c.write_cards(lines, [], now=now, ask=ask)
+fault = ""
+near = [{**lines[0], "id": f"L{i}", "ts": now + i * 400, "text": t} for i, t in enumerate(["An authored guess.", "The textbook has a slip.", "It skips a row.", "Something else."])]
+left = [x["text"] for x in c.ours(near)]
 many = [{"id": f"L{i}", "ts": i, "who": "loud" if i < 900 else f"quiet {i}", "text": "x" * 300} for i in range(910)]
 kept = c.pick(many)
 state = {"recap_at": now - 7200, "commits": [{"ts": now, "who": "Claude", "text": "Try a new cut-off"}], "sessions": {"a": 1}}
@@ -132,14 +155,14 @@ w.write_cards = broken
 tries = [len(watch.look()), len(state["commits"]), "sessions" in state]
 state["recap_not_before"] = 0
 w.write_cards = lambda all_lines, earlier, **k: c.write_cards(all_lines, earlier, now=now, ask=ask)
-holds = True
 tries += [[e["text"][:60] for _, e in watch.look()], state["commits"], len(watch.look())]
-print(json.dumps([[e["text"] for e in good], good[0]["model"], bad, len(logged), "An older card." in asked[0], len({x["who"] for x in kept}), sum(len(x["text"]) for x in kept) <= c.MAX_CHARS, tries]))`);
+print(json.dumps([[e["text"] for e in good], good[0]["model"], bad, len(logged), "An older card." in asked[0], len({x["who"] for x in kept}), sum(len(x["text"]) for x in kept) <= c.MAX_CHARS, tries, left]))`);
   const title = 'A bound was 12 times too weak.';
   assert.deepEqual(out, [
     [`[DISPATCH|card] title=${title} | tag=SURPRISE | plain=${title} | say=It changes the plan. | draft=1 | summary=An AI wrote this from 1 public line of the agents, and no person has checked it.`],
     'Antigravity', [], 4, true, 11, true,
     [0, 1, false, [`[DISPATCH|card] title=${title} | tag=SURPRISE | plain`.slice(0, 60)], [], 1],
+    ['Something else.'],
   ]);
 });
 

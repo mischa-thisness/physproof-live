@@ -4,7 +4,8 @@
     python3 scripts/live_watch.py --recap 3       # runs until it is stopped, one round a minute
     python3 scripts/live_watch.py --once --dry-run --catch-up 60
 
-An agent that found something worth telling adds a line to the message of its commit, and it becomes a card in the feed:
+An agent that found something worth telling adds a line to the message of its commit. It becomes a card in the feed if Claude
+Code on this computer finds in it no claim of a result, unless it is on main, and nothing about other people's work:
 
     Live: DEAD END | Three layers were not enough. | The sum still grows, so the idea needs a new cut-off.
 
@@ -26,8 +27,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from live_cards import MIN_LINES, fetch, thoughts, write_cards
-from live_note import CLAIM_RE, PLAIN_RE, UNSAFE_RE, card_event, clean, note_event, own_words, post
+from live_cards import MIN_LINES, fetch, second_reading, thoughts, write_cards
+from live_note import CLAIM_RE, PLAIN_RE, UNSAFE_RE, about_others, card_event, clean, note_event, own_words, post
 
 OWNER = "mischa-thisness"
 REPOS = {
@@ -84,7 +85,7 @@ def safe_words(raw: str, *, is_draft: bool = True) -> str:
     line = raw.strip().split("\n")[0]
     words = plain_subject(line)
     # The rules know secrets by their first letters, so the text is checked as it came and again as it will be sent.
-    if clean(line) != line or clean(words) != words or not PLAIN_RE.fullmatch(words) or UNSAFE_RE.search(words):
+    if clean(line) != line or clean(words) != words or not PLAIN_RE.fullmatch(words) or UNSAFE_RE.search(words) or about_others(words):
         return ""
     return "" if is_draft and CLAIM_RE.search(words) else words
 
@@ -128,7 +129,8 @@ class Watch:
         self.recap_url = recap_url
         for key in ("refs", "topics", "posted", "waiting"):
             state.setdefault(key, {})
-        for key in ("cards", "cards_waiting", "commits"):  # titles of cards that went out, cards that didn't yet, and commits for the next summary
+        # Titles of cards that went out, cards that wait for the second reading or for sending, and commits for the next summary.
+        for key in ("cards", "cards_to_check", "cards_waiting", "commits"):
             state.setdefault(key, [])
         for key in ("sessions", "steps"):  # until the end of 2026 it counted steps here
             state.pop(key, None)
@@ -212,10 +214,12 @@ class Watch:
     def read_message(self, message: str, agent: str, *, is_main: bool) -> None:
         """Takes the cards out of the message of a commit, and keeps the rest for the next summary."""
         for tag, title, text in CARD_RE.findall(message):
-            if title in self.state["cards"] or any(title in e["text"] for e in self.state["cards_waiting"]):
+            if title in self.state["cards"] or any(title in c["says"] for c in self.state["cards_to_check"]) or any(title in e["text"] for e in self.state["cards_waiting"]):
                 continue  # the same commit came to another branch or to main
             try:
-                self.state["cards_waiting"].append(card_event(tag, title, text, model=agent, is_draft=not is_main))
+                event = card_event(tag, title, text, model=agent, is_draft=not is_main)
+                allowed = ["not_supported", *(["claims_result"] if is_main else [])]  # who writes such a line knows more than the message says
+                self.state["cards_to_check"].append({"event": event, "says": f"{tag}. {title} {text}", "lines": message[:2000], "allowed": allowed})
             except ValueError as err:
                 log(f"a card in a commit: {err}")
         said = clean(" ".join(line for line in message.splitlines() if line and not re.match(r"[A-Z][\w-]+: ", line)))[:600]
@@ -235,8 +239,20 @@ class Watch:
         self.state["recap_at"] = now
         self.state["commits"] = []
 
+    def check_cards(self, now: float) -> None:
+        if not self.state["cards_to_check"] or now < self.state.get("check_not_before", 0):
+            return
+        self.state["check_not_before"] = now + TRY_AGAIN_S
+        self.state["cards_waiting"] += second_reading(self.state["cards_to_check"], log=log)
+        self.state["cards_to_check"] = []
+        del self.state["check_not_before"]
+
     def cards_to_post(self, now: float) -> list[tuple[str, dict]]:
-        self.write_recap(now)
+        for step in (self.check_cards, self.write_recap):
+            try:
+                step(now)
+            except Exception as err:  # noqa: BLE001  the cards that are ready go out all the same
+                log(f"cards: {type(err).__name__}")
         return [(CARD_KEY, event) for event in self.state["cards_waiting"]]
 
     # -- Colab machines ---------------------------------------------------------------------------------------------------
