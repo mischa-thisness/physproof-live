@@ -602,6 +602,26 @@ export const DOC_META = Object.freeze({
     date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 740,
     summary: 'Which sums were to be computed, which five known values the trial had to reproduce, and when it would have stopped. Written down before the run.',
   },
+  'forge:docs/research/2026-12-31_gpu7_magic_3q_5q_exact_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '24 of 24', words: 2206,
+    summary: 'Matching upper and lower bounds in exact arithmetic, the lower one over all stabilizer states, up to 2,423,520 of them. Two Python programs agree, and no proof kernel was used. One further state stays open. Not claimed as new: a paper of 2024 computes this measure numerically for up to 7 qubits.',
+  },
+  'forge:docs/research/2026-12-31_gpu2_local_rtx5090_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '0 of 36 wins', words: 2678,
+    summary: 'In 36 comparisons the linear rule won 17, six were ties, and in eight neither got a certificate. In the last five the straight-line part of the network alone earned the same certificate. One-layer networks with up to 64 units; deeper ones were not tried.',
+  },
+  'forge:docs/research/2026-12-31_gpu2_local_rtx5090_protocol.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 804,
+    summary: 'Which plants, conditions and network sizes were to be compared, and what the trial run had to show first. Written down before the run.',
+  },
+  'forge:docs/research/2026-12-31_gpu3_r6_counterexample_sweep_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '2 of 20 broken', words: 2252,
+    summary: 'Before proofs were attempted, the planned statements of 20 modules were attacked with numbers. Two modules held a false one; Lean confirmed the counterexamples, and both were changed. For the others nothing was found, which is no evidence that they hold.',
+  },
+  'forge:docs/research/2026-12-31_gpu3_r6_pilot_prereg.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 793,
+    summary: 'What the search had to find, and what it had to leave alone, before its results were to count. Written down before the run.',
+  },
   'forge:docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md': {
     date: '2026-12-28', docType: 'receipt', signal: 'AI benchmark · 16 of 20', words: 1707,
     summary: 'An AI solves 16 of 20 proof tasks after three rounds of repair (6, then 12, then 16). The extra checks catch 8 of 8 planted false proofs, plain Lean 1 of 8. On unseen tasks the learned rules bring no gain (1 of 12 before and after).',
@@ -1248,6 +1268,11 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'EXACT · NOT A KERNEL PROOF', title: 'Exact Robustness of Magic for 24 States of Three to Five Qubits, Bounded From Both Sides', repo: 'forge', path: 'docs/research/2026-12-31_gpu7_magic_3q_5q_exact_receipt.md' },
+          { kind: 'AUDIT', tag: 'MEASURED · CERTIFIED', title: 'Small Neural Controllers Against the Best Linear Rule: Five Apparent Wins, None Left After Removing the Bends', repo: 'forge', path: 'docs/research/2026-12-31_gpu2_local_rtx5090_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · CONTROLLERS', title: 'Plan for the Controller Comparisons on a Local Graphics Card (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_gpu2_local_rtx5090_protocol.md' },
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Search for Counterexamples Before Proving: 2 of 20 Modules Held a False Statement', repo: 'forge', path: 'docs/research/2026-12-31_gpu3_r6_counterexample_sweep_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · COUNTEREXAMPLES', title: 'Plan for the Search for Counterexamples: Four Planted Mistakes and Four True Controls', repo: 'forge', path: 'docs/research/2026-12-31_gpu3_r6_pilot_prereg.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'An Exact Sum Over All Layered Orders on 24 Points, and All Sizes up to 20 Points (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_gpu4_local_rtx5090_k6_and_n20_receipt.md' },
           { kind: 'SPEC', tag: 'PLAN · EXACT SUMS', title: 'Plan for the Sums Over Layered Orders on 24 Points: Checks and Stopping Rules (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_gpu4_local_rtx5090_protocol.md' },
           { kind: 'AUDIT', tag: 'SIMULATED · NO CERTIFICATE', title: 'Four Planted Chip Faults That Simulation Missed, and a Run That Caught All 81 (Computed and Simulated, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_open5_four_missed_rtl_faults_receipt.md' },
