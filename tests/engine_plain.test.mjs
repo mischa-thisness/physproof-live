@@ -70,7 +70,7 @@ test('ENGINE on a phone: plain words in every panel, in readable size, and one s
 
   for (const stage of PLAIN_KEYS.stages) {
     await cdp.evalJs(`location.hash = '#engine/${stage}'`);
-    await until(`${stage} opens`, `document.querySelector('#eg-tab-${stage}[aria-selected="true"]') && document.querySelectorAll('#engine-view .eg-stage .eg-pn').length > 1`);
+    await until(`${stage} opens`, `document.querySelector('#eg-tab-${stage}[aria-selected="true"]') && document.querySelectorAll('#engine-view .eg-stage .eg-pn').length > 1 && ![...document.querySelectorAll('#engine-view .eg-stage .eg-dim')].some((e) => /^Loading /.test(e.textContent))`); // a panel gets its words together with its file
     const seen = await cdp.evalJs(`(() => {
       const shown = (e) => e.getClientRects().length > 0, size = (e) => parseFloat(getComputedStyle(e).fontSize);
       const panels = [...document.querySelectorAll('#engine-view .eg-stage .eg-pn')].filter(shown);
