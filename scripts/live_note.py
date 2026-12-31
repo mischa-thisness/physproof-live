@@ -30,7 +30,8 @@ CLAIM_RE = re.compile(
     r"|breakthrough|deriv(?!ative)|certif(?!icate)|guarantee|rigorous|discover|confirm|conclusive|follow(?:s|ed)? (?:directly )?from|emerge|impl(?:y|ies|ied)"
     r"|mass gap|riemann hypothesis|millennium"
     r"|(?:done|holds?|held|closed|completed?|completely|finished|show(?:s|ed|n|ing)?|true|correct|accept(?:s|ed)?|succeed(?:s|ed)?|always)(?![a-z])"
-    r"|(?:no|zero) (?:more )?axioms?(?![a-z]))",
+    r"|(?:no|zero) (?:more )?axioms?(?![a-z])"
+    r"|(?:out|is|was|are|were|be|been|looks?|looked|seems?|seemed|exactly|just|all) right(?![a-z-])|agree(?:s|d) with(?![a-z])|as (?:\w+ ){0,2}(?:expected|predicted|hoped)(?![a-z]))",
     re.I,
 )
 # Words about the work of people outside the project. What we think of it goes to them first, and never to the feed.
