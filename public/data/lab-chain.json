@@ -1,8 +1,8 @@
 {
  "date": "2026-12-30",
- "stamp": "Lean statements read at PhysProof 31d3da09, 30 December 2026",
+ "stamp": "Lean statements read at PhysProof 03d45e47, 30 December 2026",
  "commits": {
-  "main": "31d3da09"
+  "main": "03d45e47"
  },
  "links": [
   {
@@ -672,7 +672,7 @@
     "A temperature ħκ/2π for every tiny horizon of a curved spacetime; the theorem behind L09 covers flat spacetime only",
     "A horizon’s entropy goes with its area at a positive rate that is smooth from place to place. The definitions bekensteinHawkingEntropy and ryuTakayanagiEntropy write area divided by 4 (or 4G) directly; they don’t derive it"
    ],
-   "gap": "Still assumed: that a horizon’s entropy goes with its area, at some positive and smooth rate, and that every tiny horizon has a temperature with heat = T dS. The number is not a third assumption: with that rule, conserved energy and dust as the only matter, the entropy per area is 1/(4Għ) everywhere, with G measured by weighing dust at two densities. If instead G is defined by Newton’s force and Einstein’s equation holds, it is a quarter only in three space dimensions. No theorem derives area/4 from an entropy of states without such inputs. For one special black hole in five dimensions it is proved that a count of states and area/4G₅ agree in a limit, with both formulas taken from string theory. The logarithm of the count is −tr ρ log ρ if all counted states are equally likely; why they should be is not shown. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all places and directions are alike, and shared information fades with distance. The rate is above zero exactly if some body made of boxes has entropy above zero, and it is the same for all bounded convex bodies with flat faces if turning a body and sets of volume zero don’t change its entropy. For cylinders and balls one more assumption is used: a convex body inside another never has more entropy. A rule without a length can’t fix a positive size, and that horizons follow the same rate is assumed. This is not S = A/4G.",
+   "gap": "Still assumed: that a horizon’s entropy goes with its area, at some positive and smooth rate, and that every tiny horizon has a temperature with heat = T dS. The number is not a third assumption: with that rule, conserved energy and dust as the only matter, the entropy per area is 1/(4Għ) everywhere, with G measured by weighing dust at two densities. If instead G is defined by Newton’s force and Einstein’s equation holds, it is a quarter only in three space dimensions. No theorem derives area/4 from an entropy of states without such inputs. For one special black hole in five dimensions it is proved that a count of states and area/4G₅ agree in a limit, with both formulas taken from string theory. The logarithm of the count is −tr ρ log ρ if all counted states are equally likely; why they should be is not shown. For exact quantum codes in finite dimension it is proved: two sides can each restore their part exactly if one operator, fixed by the code, gives the same extra term in both entropies. Models of gravity call this term an area. That it is the area of a surface is not shown. For weak gravity on flat spacetime and coherent waves of one free field, it is proved what the demand amounts to: relative entropy and area/4G balance, in their second changes and on every wedge, exactly if Einstein’s linear equation holds. Why they should balance stays open. This is the physical input that carries gravity: Newton’s constant enters the chain here and nowhere else. Growth with area at one common rate now has conditions of its own, for large boxes in flat space: tiny cells hold a limited amount for every observer, all places and directions are alike, and shared information fades with distance. The rate is above zero exactly if some body made of boxes has entropy above zero, and it is the same for all bounded convex bodies with flat faces if turning a body and sets of volume zero don’t change its entropy. For cylinders and balls one more assumption is used: a convex body inside another never has more entropy. A rule without a length can’t fix a positive size, and that horizons follow the same rate is assumed. This is not S = A/4G.",
    "near": [
     {
      "name": "bekensteinHawkingEntropy",
@@ -785,6 +785,14 @@
      "where": "main",
      "says": "one kind of 5D black hole, large momentum: −tr ρ log ρ of a mixed state on the counted states agrees with area/4G₅ exactly if the state is almost evenly mixed; the count and the radii are taken from string theory",
      "mainLine": 373
+    },
+    {
+     "name": "harlow_theorem_1_1_equivalence",
+     "file": "PhysProof/Foundations/Pregeometry/OperatorAlgebraAreaOperator.lean",
+     "line": 4401,
+     "where": "main",
+     "says": "exact quantum codes, finite dimension: both sides can restore their part exactly if one operator gives the area term in both entropies, and exactly if relative entropies agree; the operator comes from the code, not from a surface",
+     "mainLine": 4401
     },
     {
      "name": "wald_entropy_shift_pointwise_and_equiv",
@@ -2076,7 +2084,7 @@
     }
    ],
    "assumes": [],
-   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. With quantum phases, orders with at most two layers and all full orders with three layers are proved here to cancel strongly against their number, the latter at every coupling that is not resonant. The sums need not vanish. At resonant couplings the full three-layer orders even outweigh all orders that fit into flat 2D. At other couplings a bound would have to fall about like 2^(−n²/4) to decide that comparison, much faster than the one proved here. Nothing shows that orders like a spacetime win. With real weights, an easier question, orders with three layers are not suppressed.",
+   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. With quantum phases, orders with at most two layers and all full orders with three layers are proved here to cancel strongly against their number, the latter at every coupling that is not resonant. The sums need not vanish. At resonant couplings the full three-layer orders even outweigh all orders that fit into flat 2D. At other couplings a bound would have to fall about like 2^(−n²/4) to decide that comparison, much faster than the one proved here. For a simpler action, which only counts links, the comparison is decided at some couplings: for orders with a fixed number of layers and links only between neighbouring layers, the sum becomes negligible against the number of orders that fit into flat 2D. Nothing shows that orders like a spacetime win. With real weights, an easier question, orders with three layers are not suppressed.",
    "near": [
     {
      "name": "norm_twoLayerWeightSum_le_three_pow_of_norm_le_one",
@@ -2101,6 +2109,14 @@
      "where": "main",
      "says": "all full three-layer orders, each counted once: the sum divided by their number tends to 0 exactly when the coupling is not resonant",
      "mainLine": 1609
+    },
+    {
+     "name": "canonicalKQLLinkActionSum4D_div_minkowskiTwoOrderCount_tendsto_zero",
+     "file": "PhysProof/Foundations/Pregeometry/CanonicalKQuasiLayerLinkSum.lean",
+     "line": 1440,
+     "where": "main",
+     "says": "any fixed number of layers, links only between neighbours, an action that only counts links, cos(βc₄) ≤ −½: the sum is negligible against the number of orders that fit into flat 2D",
+     "mainLine": 1440
     },
     {
      "name": "minkowskiTwoOscillatingToFullSumRatio_tendsto_zero_of_abs_cos_eq_one",
@@ -2203,7 +2219,7 @@
    "b": "Wave equation",
    "claim": "E[B_ρ φ] ⟶ □φ − ½Rφ",
    "status": "special",
-   "scope": "mean: flat 4D, conformally flat 2D; single set, smeared: flat 2D",
+   "scope": "mean: flat 4D, 4D de Sitter in flat slices, conformally flat 2D; single set, smeared: flat 2D",
    "theorems": [
     {
      "name": "expected_tipDAlembertian_tendsto_conformallyFlat2d",
@@ -2222,6 +2238,14 @@
      "mainLine": 142
     },
     {
+     "name": "expected_sprinkledOperator_deSitter4_tendsto",
+     "file": "PhysProof/Foundations/Pregeometry/DeSitterFourDimensionalCurvatureLimit.lean",
+     "line": 5751,
+     "where": "main",
+     "says": "4D de Sitter spacetime: the mean over many random sets, at one point, tends to □φ − ½Rφ",
+     "mainLine": 5751
+    },
+    {
      "name": "smearedDAlembertian2d_tendsto_in_prob_minkowskiBox",
      "file": "PhysProof/Foundations/Pregeometry/SmearedCausalSetDAlembertian.lean",
      "line": 4011,
@@ -2231,7 +2255,7 @@
     }
    ],
    "assumes": [],
-   "gap": "For a single set the fluctuations grow with density unless they are smeared. With smearing, a single set is treated only in flat 2D, without curvature. In 4D and with curvature only the mean over many sets is proved.",
+   "gap": "For a single set the fluctuations grow with density unless they are smeared. With smearing, a single set is treated only in flat 2D, without curvature. In 4D and with curvature only the mean over many sets is proved, and in 4D with curvature only for de Sitter spacetime in flat slices.",
    "near": [],
    "exp": {
     "kind": "none",
@@ -2242,7 +2266,7 @@
     "bd"
    ],
    "tested": [],
-   "plain": "Averaged over many random scatterings, the dots carry waves and even feel curvature. A single scattering is noisy; smoothed over a larger patch it works too, proved in flat 2D."
+   "plain": "Averaged over many random scatterings, the dots carry waves and even feel curvature, in four dimensions too for one expanding universe. A single scattering is noisy; smoothed over a larger patch it works too, proved in flat 2D."
   },
   {
    "id": "B9",
@@ -2254,7 +2278,7 @@
    "scope": "",
    "theorems": [],
    "assumes": [],
-   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved in four dimensions. In two dimensions the mean action of a curved diamond is proved to tend to 1 plus a quarter of the total curvature. There this total is a boundary term without gravity, and single samples vary. For the Einstein–Hilbert action itself, on one patch and without matter, it is proved that being at rest means Einstein’s equation. The step from the dots to it is missing.",
+   "gap": "benincasaDowkerAction is a definition. No limit to the Einstein–Hilbert action is proved in four dimensions. One piece is: in 4D de Sitter spacetime the curvature at a point, read off as a mean over many random sets, gives the total curvature of a compact region when added up. The adding up is an integral over the given spacetime, not the action of a set of points. In two dimensions the mean action of a curved diamond is proved to tend to 1 plus a quarter of the total curvature. There this total is a boundary term without gravity, and single samples vary. For the Einstein–Hilbert action itself, on one patch and without matter, it is proved that being at rest means Einstein’s equation. The step from the dots to it is missing.",
    "near": [
     {
      "name": "benincasaDowkerAction",
@@ -2279,6 +2303,14 @@
      "where": "main",
      "says": "curved diamonds in 1+1 dimensions: the mean action tends to 1 + ¼∫R dV, which only the four corners decide; it contains no gravity",
      "mainLine": 2845
+    },
+    {
+     "name": "integral_expected_tipCurvature_deSitter4_tendsto_ehActionOn",
+     "file": "PhysProof/Foundations/Pregeometry/DeSitterFourDimensionalCurvatureLimit.lean",
+     "line": 5926,
+     "where": "main",
+     "says": "4D de Sitter: means of the curvature at single points, integrated over a compact region, tend to ∫R dV; not yet the action of a set",
+     "mainLine": 5926
     }
    ],
    "exp": {

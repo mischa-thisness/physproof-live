@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.OperatorAlgebraAreaOperator",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For an exact quantum code, two sides can each restore their part exactly if one and the same operator gives the area term in the entropy of both sides. The code fixes this operator.",
+    "formal_envelope": "An isometry from a finite-dimensional inside space into two sides A and B. The inside is a sum of sectors, each with a part for A and a part for B. Restoring is exact, and all states of the code are covered.",
+    "proof_engine": "Restoring works exactly if the other side sees nothing of the part. Then every sector shares one fixed state between A and B, and the entropy of this state is the value of the operator there."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.OperatorAlgebraAreaOperator.twoSectorNonScalarCode_state_dependent_area_and_mixing",
+      "PhysProof.OperatorAlgebraAreaOperator.oneSidedCode_reconstructsIn_but_fails_complementary_rt_jlms",
+      "PhysProof.OperatorAlgebraAreaOperator.twoSectorNonScalarCode_relative_entropy_witnesses"
+    ],
+    "audit_notes": "Standard axioms only. No hypothesis beyond the code itself and sectors that are not empty. “Area operator” is the name used in the literature: nothing in the file measures a surface."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "Harlow2017"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "JHEP 04, 163 (2015)",
+        "role": "Quantum codes as a picture of gravity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Harlow2017",
+        "ref": "Commun. Math. Phys. 354, 865 (2017)",
+        "role": "The theorem for exact codes with sectors"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Harlow states the theorem for codes with sectors, also in the language of operator algebras. Here every step is worked out for matrices, and the operator is shown to be the only one.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and isometries, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact codes in finite dimension. No measurement.",
+      "where_idealization_breaks": [
+        "Codes that restore only approximately are left out, and gravity needs those.",
+        "No geometry is given, so no surface has this area."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Lock a letter into two safes so that each safe alone gives back its own half. This needs a secret shared by both, and the secret shows up in the entropy of each safe as the same extra amount. In a code with several kinds of letters, the amount depends on the kind. In models of gravity this extra amount plays the part of an area.",
+    "paper_vs_kernel_trap": "`harlow_theorem_1_1_equivalence` says that three properties of a code go together. It doesn’t say that nature uses such a code, and it doesn’t give the factor 1/4G.",
+    "key_equation_ascii": "S(A) = <L> + S(inside, A)  and  S(B) = <L> + S(inside, B)   <=>   both sides restore their part",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take a code with two sectors. In the first the two sides share nothing, in the second one pair of linked qubits. The operator has the value 0 in the first and log 2 in the second. An even superposition of both has the mean ½ log 2."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Both sides restore",
+      "formal_binder": "C.HasComplementaryRecovery",
+      "what_breaks_if_dropped": "If only one side can restore its part, there is no such operator, and the relative entropies differ.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.OperatorAlgebraAreaOperator.oneSidedCode_reconstructsIn_but_fails_complementary_rt_jlms",
+      "witness_module": "PhysProof.Foundations.Pregeometry.OperatorAlgebraAreaOperator"
+    },
+    {
+      "hypothesis_label": "No empty sector",
+      "formal_binder": "[∀ α, Nonempty (BulkIn α)] [∀ α, Nonempty (BulkOut α)]",
+      "what_breaks_if_dropped": "An empty sector has no state, so the value of the operator there has no meaning.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.1,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.OperatorAlgebraAreaOperator.harlow_theorem_1_1_equivalence",
+    "informal_claim": "For an isometric code from a finite direct sum of nonempty blocks into two finite-dimensional sides, the following are equivalent: each side reconstructs its own algebra; one central nonnegative operator gives the area term of the von Neumann entropy on both sides for every state; relative entropies of the sides equal those of the inside algebras for every pair of states.",
+    "key_tactic_idioms": [
+      "constructor",
+      "rw",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If a quantity is called an area, ask which statement ties it to a surface.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove a version for codes that restore only approximately."
+}

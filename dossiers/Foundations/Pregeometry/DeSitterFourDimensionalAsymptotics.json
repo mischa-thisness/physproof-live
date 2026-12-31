@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalAsymptotics",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The estimates behind the curvature limit in four-dimensional de Sitter spacetime: how integrals with a sharply falling exponential behave when the density of points grows.",
+    "formal_envelope": "Integrals over one real variable with a weight that falls exponentially in ρ times a volume. The volume is the one of a region between two points in de Sitter spacetime.",
+    "proof_engine": "Near the tip the volume grows like a fourth power. The part far from the tip becomes tiny, and the part near it is expanded term by term."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The file holds estimates and no physical statement of its own."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The layer operator in four dimensions and its limit on average"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The layer operator in four dimensions and its limit on average"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper states the limit. These estimates are worked out here.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integrals, not this expansion.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Calculus for one spacetime. No measurement.",
+      "where_idealization_breaks": [
+        "Other curved spacetimes would need their own expansion."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Shine a lamp that fades fast with distance. The brighter you make the lamp and the faster it fades, the more only the closest surroundings count. In the same way, a growing density of points leaves only what is close to the tip.",
+    "paper_vs_kernel_trap": "The theorems are about integrals. That these integrals are means over random points is proved in the file that uses them.",
+    "key_equation_ascii": "integral of exp(-rho V(t)) f(t) dt  ~  terms of f and V at t = 0",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The density grows",
+      "formal_binder": "Tendsto ... atTop",
+      "what_breaks_if_dropped": "At a fixed density the parts far from the tip still count.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.DeSitterFourDimensional.ds4_master_tendsto",
+    "informal_claim": "If a function F has an expansion A₀ + A₁p + A₂p² + (B₁p + B₂p²) log p near p = 0 with a remainder of size p²√p, then the rescaled integral of F against the four-dimensional layer kernel of the de Sitter interval volume tends to (B₁ − B₂)/4π as the density grows.",
+    "key_tactic_idioms": [
+      "refine",
+      "tendsto",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Keep pure estimates apart from the statement they serve.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Work out the same expansion for a general curved spacetime."
+}

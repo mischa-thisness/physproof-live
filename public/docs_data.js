@@ -562,6 +562,34 @@ export const DOC_META = Object.freeze({
     date: '2026-12-30', docType: 'blueprint', signal: 'Rules fixed first', words: 1900,
     summary: 'The cutoff, the model, the 9,000 seeds and the way to judge the result of the repeated calibration test, written down and published before the first trial ran.',
   },
+  'forge:docs/research/2026-12-30_forge1_h2h_fair_v2_receipt.md': {
+    date: '2026-12-30', docType: 'receipt', signal: '12 of 12 each', words: 3265,
+    summary: 'One side got a page of general advice for writing proofs, the other did not. Both solved all 12 tasks within three rounds. In the first round it was 10 to 7, which can also be chance (p = 0.45). An earlier run on the same tasks was stopped halfway, and its log is included.',
+  },
+  'forge:docs/research/2026-12-30_gpu2_larger_controllers_harder_conditions_receipt.md': {
+    date: '2026-12-30', docType: 'receipt', signal: '41 certificates', words: 2457,
+    summary: 'Certificates for 41 cases of controllers in idealised models, accepted by Lean and a second kernel without axioms. Where a small network was compared with a linear controller, the network was never better. 41 certificates are not 41 comparisons, and larger networks were not tested.',
+  },
+  'forge:docs/research/2026-12-30_gpu4_layered_order_sums_cpu_receipt.md': {
+    date: '2026-12-30', docType: 'receipt', signal: 'Exact, not proved', words: 2003,
+    summary: 'Sums of phases over orders with three layers, with the action in four dimensions, for up to 20 points, and over all orders of up to 11 points. The integers are exact and checked in two ways. Finite sizes prove nothing about the limit.',
+  },
+  'forge:docs/research/2026-12-30_gpu5_desitter4d_variance_receipt.md': {
+    date: '2026-12-30', docType: 'receipt', signal: 'Scatter 9.8 million', words: 4351,
+    summary: 'With a million points, single sets scatter by about 9.8 million around the true value −6, and denser points make it worse. Smoothing over a larger patch helps if it is strong enough. One spacetime, one region, one tip. Simulated, not proved.',
+  },
+  'forge:docs/research/2026-12-30_gpu5_desitter4d_local_protocol.md': {
+    date: '2026-12-30', docType: 'blueprint', signal: 'Rules fixed first', words: 802,
+    summary: 'What is measured, at which densities, with which seed and which tests against known values, written down and published before the first run.',
+  },
+  'forge:docs/research/2026-12-30_gpu2_fp64_pilot_prereg.md': {
+    date: '2026-12-30', docType: 'blueprint', signal: 'Not run yet', words: 510,
+    summary: 'Questions, limits and rules for stopping, written down before any machine is rented. So far no suitable machine was free.',
+  },
+  'forge:docs/research/2026-12-30_gpu4_fp64_pilot_prereg.md': {
+    date: '2026-12-30', docType: 'blueprint', signal: 'Not run yet', words: 729,
+    summary: 'Which sums the trial would compute, how they are checked and when it stops, written down before any machine is rented.',
+  },
   'forge:docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md': {
     date: '2026-12-28', docType: 'receipt', signal: 'AI benchmark · 16 of 20', words: 1707,
     summary: 'An AI solves 16 of 20 proof tasks after three rounds of repair (6, then 12, then 16). The extra checks catch 8 of 8 planted false proofs, plain Lean 1 of 8. On unseen tasks the learned rules bring no gain (1 of 12 before and after).',
@@ -1208,6 +1236,13 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'BENCHMARK · DRAW', title: 'General Advice or Not: 12 Proof Tasks, 12 Solved on Both Sides (Rules Fixed First, Tasks Seen in an Aborted Run)', repo: 'forge', path: 'docs/research/2026-12-30_forge1_h2h_fair_v2_receipt.md' },
+          { kind: 'AUDIT', tag: 'CERTIFIED · MODELS', title: 'Larger Controllers and Harder Conditions: No Small Network Did Better Than the Best Linear Controller Found', repo: 'forge', path: 'docs/research/2026-12-30_gpu2_larger_controllers_harder_conditions_receipt.md' },
+          { kind: 'AUDIT', tag: 'COMPUTED · EXACT', title: 'Exact Quantum Sums Over Layered Orders of up to 20 Points (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-30_gpu4_layered_order_sums_cpu_receipt.md' },
+          { kind: 'AUDIT', tag: 'SIMULATED · 1M POINTS', title: 'How Far Single Sets of Random Points Miss the Curvature of de Sitter Spacetime (Simulated, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-30_gpu5_desitter4d_variance_receipt.md' },
+          { kind: 'SPEC', tag: 'PROTOCOL', title: 'Protocol for the Scatter of Random Points in de Sitter Spacetime, Fixed Before the First Run', repo: 'forge', path: 'docs/research/2026-12-30_gpu5_desitter4d_local_protocol.md' },
+          { kind: 'SPEC', tag: 'PILOT PLAN', title: 'Plan for a Trial Search for Larger Controllers on a Rented GPU (Not Run Yet)', repo: 'forge', path: 'docs/research/2026-12-30_gpu2_fp64_pilot_prereg.md' },
+          { kind: 'SPEC', tag: 'PILOT PLAN', title: 'Plan for a Trial of Larger Exact Sums Over Layered Orders on a Rented GPU (Not Run Yet)', repo: 'forge', path: 'docs/research/2026-12-30_gpu4_fp64_pilot_prereg.md' },
           { kind: 'AUDIT', tag: 'BENCHMARK · 20 OF 20', title: 'AI Benchmark: the Last 4 of 20 Tasks Solved, With a Log of Every Attempt (Started by Hand, Hints in the Prompts)', repo: 'forge', path: 'docs/research/2026-12-30_forge1_open4_and_logger_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCHMARK · 40 NEW', title: '40 New Proof Tasks From the Library, 20 for Practice and 20 Kept for the Test (No Solver Scored Yet)', repo: 'forge', path: 'docs/research/2026-12-30_forge3_benchmark40_receipt.md' },
           { kind: 'AUDIT', tag: 'MEASURED · 9,000', title: 'Failed Calibration Test Repeated With 9,000 Trials: 2.97% Falsely Rejected, Limit 5% (Synthetic Simulator, Same Cutoff)', repo: 'forge', path: 'docs/research/2026-12-30_gpu8_calibration_repeat_receipt.md' },

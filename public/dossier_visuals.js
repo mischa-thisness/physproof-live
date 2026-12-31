@@ -2876,6 +2876,30 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.QuantumGravity.Extremal5DMicrostateEntropy"],
     relPaths: ["PhysProof/Physics/QuantumGravity/Extremal5DMicrostateEntropy.lean"],
   },
+  {
+    id: "an-area-term-from-a-code",
+    src: "/visuals/357_an_area_term_from_a_code.svg",
+    title: "A code that both sides can restore holds the same extra entropy on each side",
+    caption: "Special case (standard axioms): Harlow’s theorem for exact codes in finite dimension. L is not shown to be the area of a surface.",
+    modules: ["PhysProof.Foundations.Pregeometry.OperatorAlgebraAreaOperator"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/OperatorAlgebraAreaOperator.lean"],
+  },
+  {
+    id: "curvature-from-random-points",
+    src: "/visuals/358_curvature_from_random_points.svg",
+    title: "Random points in de Sitter spacetime carry its curvature on average, not in a single throw",
+    caption: "Special case (standard axioms): mean over random sets in 4D de Sitter spacetime. The scatter of single sets is simulated, not proved.",
+    modules: ["PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalCurvatureLimit", "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalAsymptotics"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/DeSitterFourDimensionalCurvatureLimit.lean", "PhysProof/Foundations/Pregeometry/DeSitterFourDimensionalAsymptotics.lean"],
+  },
+  {
+    id: "layered-orders-cancel",
+    src: "/visuals/359_layered_orders_cancel.svg",
+    title: "Orders with a fixed number of flat layers cancel in a quantum sum that only counts links",
+    caption: "Special case (standard axioms): fixed number of layers, an action that only counts links, suitable couplings. The full 4D action stays open.",
+    modules: ["PhysProof.Foundations.Pregeometry.CanonicalKQuasiLayerLinkSum"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/CanonicalKQuasiLayerLinkSum.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();

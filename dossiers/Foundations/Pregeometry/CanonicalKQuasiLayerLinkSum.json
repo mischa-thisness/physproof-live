@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CanonicalKQuasiLayerLinkSum",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Orders with few layers, linked only between neighbours, nearly cancel in a quantum sum if the action counts nothing but links and the coupling is right.",
+    "formal_envelope": "All orders on n labelled points with at most k layers, k fixed, whose links join only neighbouring layers. The action counts points and links. The coupling β satisfies cos(β c₄) ≤ −1/2.",
+    "proof_engine": "The sum is worked out layer by layer. Every factor in it has a size of at most 2, so the whole sum is at most (2k−1)ⁿ, though there are at least 2^(n²/4) orders for k ≥ 2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.CanonicalKQuasiLayerLinkSum.witness_chain3_canonicalThreeQL_and_linkAction_ne_fullBD4",
+      "PhysProof.Pregeometry.CanonicalKQuasiLayerLinkSum.negative_control_theta_zero_exceeds_pow",
+      "PhysProof.Pregeometry.CanonicalKQuasiLayerLinkSum.witness_skipLink4_fullThreeLayer_not_canonicalThreeQL"
+    ],
+    "audit_notes": "Standard axioms only. The file shows by example that this action differs from the full one in four dimensions, and that orders with links that skip a layer are left out. Without the condition on the coupling the bound fails."
+  },
+  "literature": {
+    "bib_keys": [
+      "LoomisCarlip2018",
+      "CarlipCarlipSurya2023"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LoomisCarlip2018",
+        "ref": "Class. Quantum Grav. 35, 024002 (2018)",
+        "role": "Two layers: the sum of phases is small"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CarlipCarlipSurya2023",
+        "ref": "arXiv:2209.00327",
+        "role": "Orders with layers and an action that counts links"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Loomis and Carlip treat two layers. Here the number of layers is any fixed number, and the action is cut down to its first two terms.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sums, not these orders.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A finite sum over orders of labelled points, no spacetime. No measurement.",
+      "where_idealization_breaks": [
+        "The full action in four dimensions has three more terms.",
+        "Orders with links that skip a layer are left out."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Give every order an arrow that turns by a fixed angle with each link, and add up all arrows. If the angle is right, most of them point against each other. What is left is short, though there are very many arrows. This matters because orders in layers look like no spacetime at all, and they are by far the most common ones.",
+    "paper_vs_kernel_trap": "`canonicalKQLLinkActionSum4D_div_minkowskiTwoOrderCount_tendsto_zero` compares with orders that fit into flat 2D spacetime, not 4D. And it treats an action that only counts links.",
+    "key_equation_ascii": "| sum over orders of exp(i beta S_link) |  <=  (2k - 1)^n   if cos(beta c4) <= -1/2",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take three points. All 19 orders have at most three layers. With a half turn for each link the sum has the size 7. With four points there are 171 such orders, and the size is 13."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The coupling is in the right range",
+      "formal_binder": "(hcos : Real.cos (β * TwoLayerSuppression.bdCoeff4) ≤ -(1 / 2 : ℝ))",
+      "what_breaks_if_dropped": "At β = 0 all arrows point the same way, and the sum is larger than the bound.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.CanonicalKQuasiLayerLinkSum.negative_control_theta_zero_exceeds_pow",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CanonicalKQuasiLayerLinkSum"
+    },
+    {
+      "hypothesis_label": "A fixed number of layers",
+      "formal_binder": "(k : ℕ)",
+      "what_breaks_if_dropped": "If k grows with n, (2k−1)ⁿ grows faster, and the comparison isn’t covered.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CanonicalKQuasiLayerLinkSum.canonicalKQLLinkActionSum4D_div_minkowskiTwoOrderCount_tendsto_zero",
+    "informal_claim": "For every fixed k and every β with cos(β c₄) ≤ −1/2, the absolute value of the sum of exp(iβ S) over all partial orders on n labelled points with at most k canonical layers and links only between consecutive layers, with S counting points and links only, divided by the number of labelled orders that embed into two-dimensional Minkowski spacetime, tends to 0 as n → ∞.",
+    "key_tactic_idioms": [
+      "induction",
+      "gcongr",
+      "calc"
+    ],
+    "anti_goodhart_lesson": "If an action is simplified, show by example that it differs from the full one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add the other terms of the action in four dimensions, one after the other."
+}

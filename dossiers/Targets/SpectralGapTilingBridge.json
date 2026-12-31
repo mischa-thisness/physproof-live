@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Targets.SpectralGapTilingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "b2940c94bc2316afa322ddd668abcf2b646f3a1ec49594c7d71c0459a8061f3c",
-    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Sets the unit cost of mismatched Wang tiles beside the undecidability of the spectral gap.",
-    "formal_envelope": "The gap is decidable at each fixed size and undecidable in the infinite limit.",
-    "proof_engine": "Induction on lists, and a natural number above pi / sqrt(eps)."
+    "plain_thesis": "Three separate facts: a grid without a valid tiling costs energy, a clock has a state of low energy, and no algorithm decides the spectral gap in general. No link is proved.",
+    "formal_envelope": "Real matrices for a finite grid of tiles and a clock with T steps. The undecidability in the infinite limit comes from another file.",
+    "proof_engine": "Every mismatch costs at least 1. For the clock, one trial vector is worked out."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No sorry and no custom axiom; no encoding is assumed for the undecidability half."
+    "audit_notes": "No sorry and no custom axiom. The file proves no spectral gap for the tiles or the clock: a trial vector only shows that the lowest energy above the ground state is small."
   },
   "literature": {
     "bib_keys": [
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Defines the clock gap as pi^2/(T+1)^2 instead of deriving it.",
+    "hypothesis_delta": "Works out the clock energies as a matrix. The formula π²/(T+1)² stays a definition beside it.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supplies `Nat.Partrec.Code` and `ComputablePred`.",
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite lists of defects; lattice Hamiltonians given by a description.",
+      "validity_envelope": "Finite grids of tiles, a clock with T steps, lattice models given by a description.",
       "where_idealization_breaks": [
-        "No Hamiltonian is built from the tiles."
+        "The energies of tiles and clock are not joined into one lattice model."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,9 +76,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Each mismatched pair of Wang tiles costs one unit of energy, while the clock gap shrinks like pi^2/(T+1)^2.",
-    "paper_vs_kernel_trap": "The two halves stand side by side: undecidability is not derived from the tile lemmas.",
-    "key_equation_ascii": "sum(defects) = 0 <-> all d = 0;  pi^2 / (T + 1)^2 < eps for large T",
+    "physical_picture": "Lay square tiles with coloured edges on a table. Each pair of edges that doesn’t match costs one unit of energy. If no perfect tiling exists, every state of the grid costs at least one unit. The clock is another small model: the longer it runs, the less energy its cheapest change costs.",
+    "paper_vs_kernel_trap": "In the paper tiles and clock are parts of one construction. Here they stand side by side, and the undecidable gap is not derived from them.",
+    "key_equation_ascii": "no valid tiling  =>  <v, H v> >= 1 for every unit vector v",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Build a Hamiltonian whose ground state encodes a tiling."
+  "open_next_step": "Join tiles and clock into one model and derive its gap."
 }

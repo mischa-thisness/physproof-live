@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalCurvatureLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Points thrown at random into four-dimensional de Sitter spacetime carry its curvature on average: the mean of their layer operator tends to the wave operator minus half the curvature.",
+    "formal_envelope": "De Sitter spacetime in flat slices, with expansion rate H > 0. Points fall with even density per volume into the region between an earlier point and the tip. The field is smooth. The mean runs over all random sets, and the density grows.",
+    "proof_engine": "The volume of a region between two points is worked out exactly. This turns the mean into an integral over one time variable. Its leading terms cancel, and the next one is the curvature."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.DeSitterFourDimensional.scalarCurvature_deSitter4Metric",
+      "PhysProof.Pregeometry.DeSitterFourDimensional.covariantDalembertian_deSitter4Metric",
+      "PhysProof.Pregeometry.DeSitterFourDimensional.deSitter4Measure_openInterval_eq"
+    ],
+    "audit_notes": "Standard axioms only. The volume, the curvature 12H² and the wave operator are proved from the metric. A second theorem adds up the means over a compact set and gets the integral of the curvature."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The layer operator in four dimensions and its limit on average"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The layer operator in four dimensions and its limit on average"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper gives the operator and its limit for curved spacetimes in general. Here the limit is worked out in full for one spacetime.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integrals and Poisson measures, not this operator.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "De Sitter spacetime in flat slices, one tip at a time, a mean over many sets. No measurement.",
+      "where_idealization_breaks": [
+        "For a single set of points, chance variations grow with the density; the file doesn’t treat them.",
+        "The points are thrown into a given spacetime. Nothing says why there should be one."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Scatter grains of rice over a hilly field and count, for one grain, how many lie close before it, a little further, and so on. Add and subtract these counts with fixed weights. A single throw gives a noisy number. The mean over many throws tells how strongly the ground is curved at that spot.",
+    "paper_vs_kernel_trap": "`expected_sprinkledOperator_deSitter4_tendsto` is about a mean over many random sets at one point. It says nothing about one single set.",
+    "key_equation_ascii": "E[B phi](x)  ->  box phi(x) - (1/2) R phi(x),   R = 12 H^2",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the field that is 1 everywhere. It has no waves, so only curvature is left, and the mean tends to −6H². With H = 0 the spacetime would be flat, and the value 0."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The tip lies in the region described by the metric",
+      "formal_binder": "(hx : x.1 < 0)",
+      "what_breaks_if_dropped": "Time in flat slices runs over negative numbers. At 0 the metric has no value.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The field is smooth",
+      "formal_binder": "(hφ : ContDiff ℝ ∞ φ)",
+      "what_breaks_if_dropped": "The wave operator needs two derivatives. The proof expands the field around the tip.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.05,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.DeSitterFourDimensional.expected_sprinkledOperator_deSitter4_tendsto",
+    "informal_claim": "For H > 0, a tip x with negative conformal time, a point p in its chronological past and a smooth field φ, the expectation of the four-dimensional Benincasa–Dowker operator over Poisson sprinklings of density ρ into the open interval between p and x in de Sitter spacetime tends to □φ(x) − R φ(x)/2 as ρ → ∞.",
+    "key_tactic_idioms": [
+      "refine",
+      "tendsto",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "A limit of a mean is not a limit for a typical sample.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show the limit for one single set of points, with an operator that is smeared over a larger patch."
+}
