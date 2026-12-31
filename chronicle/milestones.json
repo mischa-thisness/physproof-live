@@ -25,6 +25,237 @@
   },
   "milestones": [
     {
+      "id": "a-mirror-that-turns-fermions",
+      "short_label": "Look twice in the mirror",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T15:35:04Z",
+      "title": "Swap matter and antimatter, left and right, past and future: for fermions, doing it twice leaves a full turn",
+      "summary": "There is a mirror that no quantum field theory of the usual kind can escape. It swaps matter and antimatter, turns space inside out and runs time backwards, all at once. Our library had the proof for bosons, such as the Higgs field. The electron was missing, and with it everything that matter is made of. Now fermions are included. And there is a twist. Look into an ordinary mirror twice, and you are back. For bosons this mirror works the same way. For a single fermion it doesn’t: doing it twice amounts to turning it once around by 360 degrees, and a fermion comes back from that with a minus sign. In the case we treat, a mirror that undoes itself can’t exist for a fermion field, and that is proved as well. The example is a free field with mass 1 whose particles are their own antiparticles. The theorem is known from the 1950s and 60s. It assumes the usual axioms for fields. Whether the fields of nature meet them, with all their interactions, nobody has shown.",
+      "commits": {
+        "physproof": "9dbf5b0219334c5ab5540555d194a2dfae5db2cf",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "21f11cd1ad190f3034a71e71c92bdb5ca3c02e75"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.161",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 92,528 declarations plus 81,083 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2305,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.FermionPCTAndMasslessReconstruction"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0534"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Look twice into the mirror of charge, space and time, and a fermion has turned around.",
+        "text": "For bosons, doing it twice changes nothing. A single fermion comes back with a minus sign, as after a full turn. This known theorem now holds in our library for fermions too, if the usual axioms hold."
+      }
+    },
+    {
+      "id": "a-gap-is-not-needed",
+      "short_label": "No gap needed",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T15:34:04Z",
+      "title": "Quantum fields can be rebuilt from their shadow in Euclidean space, also when their particles have no mass",
+      "summary": "There is a trick in quantum field theory: replace time by a fourth direction of space. The theory turns into something like the statistics of a warm body, which is much easier to handle. But can one get back? Osterwalder and Schrader showed in the 1970s when it works. Our library had their theorem only for fields with a mass gap, where every particle costs a least amount of energy. That leaves out all particles without mass. The gap is now gone from the assumptions. What is needed instead is weaker: far apart, things must become independent of each other. From this alone it follows that there is one vacuum and not several. The example is the simplest field without mass, and whatever theory is rebuilt from it really has no gap. A mixture of two worlds shows what goes wrong if things far apart stay linked. The result is for bosons only and needs fields that are given by real tensors. The potential of light doesn’t fit these axioms, and we haven’t worked out an example with light. No example has interactions. The theorem is an old one, now checked by a computer.",
+      "commits": {
+        "physproof": "9dbf5b0219334c5ab5540555d194a2dfae5db2cf",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "21f11cd1ad190f3034a71e71c92bdb5ca3c02e75"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.161",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 92,528 declarations plus 81,083 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2304,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.FermionPCTAndMasslessReconstruction"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0535"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Swap time for a fourth direction of space, and you can still find the way back.",
+        "text": "For quantum fields this known theorem now holds in our library without a mass gap too. It needs correlations that fade out far away. It covers bosons only, and no example has interactions."
+      }
+    },
+    {
+      "id": "a-hole-counts-like-a-wall",
+      "short_label": "A hole has walls too",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T15:33:04Z",
+      "title": "Under fixed rules, the entropy of a large hollow body counts the wall around the hole like the wall outside",
+      "summary": "On the road from information to gravity one step says that entropy goes with area, not with volume. For large boxes and round bodies in flat space we had proved it, under nine stated rules. What about a body with a hole? No rule speaks of holes, so it could have gone either way. The answer is that a hole counts by its wall, at exactly the same rate as the outside. This holds for shells, tubes, spools and a ball floating inside a shell. Along the way every solid body without dents is covered as well, not only boxes, cylinders and balls. Three examples show that the rules are needed. If directions differ, a shell gets too much. If places differ, one ball gets twice as much as an equal one elsewhere. And a bounded set made of endlessly many small balls has no finite rate at all. The size of the rate stays open. So this isn’t the famous quarter of the area for black holes, and gravity plays no part in it. That a body without dents never holds less than one inside it is still assumed.",
+      "commits": {
+        "physproof": "9dbf5b0219334c5ab5540555d194a2dfae5db2cf",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "21f11cd1ad190f3034a71e71c92bdb5ca3c02e75"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.161",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 92,528 declarations plus 81,083 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2303,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.SmoothAndNonConvexSurfaceFactor"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0533"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Under fixed rules, the wall around a hole counts for entropy like the wall outside.",
+        "text": "Shells, tubes and spools share one entropy per area with solid bodies, if all places and directions are alike and a few more rules hold. How big it is stays open, and gravity plays no part."
+      }
+    },
+    {
       "id": "a-window-on-a-wave",
       "short_label": "A window on a wave",
       "class": "PROOF",

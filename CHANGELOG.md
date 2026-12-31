@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.161] - 2026-12-31
+### Added
+- **2 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0533` to `PP-0535`: one entropy per area for solid and hollow bodies under stated rules in flat space, the mirror of charge, space and time with fermions, and quantum fields rebuilt without a mass gap.
+- **Pictures `370` and `371`:** hollow bodies whose holes count by their walls, and a mirror that leaves a full turn when used twice next to the way two points become independent with and without mass, each with what is not shown.
+- **3 Journal Entries (`chronicle/milestones.json`):** one on each of these proofs.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `L10` now says that the common rate holds for all bodies without dents and for simple hollow ones, under the same assumptions as for cylinders and balls. It stays assumed, and 5 of 14 stay proved in full.
+
 ## [0.19.160] - 2026-12-31
 ### Added
 - **8 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0524` to `PP-0532`: a rest that stays when layered orders are summed as waves, cause and effect under stretching, the smallest round star (two results), two readings of one grain of spacetime, curvature from a single random set, a movement between two nested sets of measurements, and what half of a line or a window can know about a one-way wave.
