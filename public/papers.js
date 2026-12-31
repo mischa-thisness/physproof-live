@@ -5,7 +5,7 @@ const DARK_ENERGY = {
   title: 'Is dark energy nothing but counting noise?',
   pdf: '/papers/dark-energy.pdf',
   zip: '/papers/dark-energy.zip',
-  state: 'Draft of 28 December 2026, 6 pages. Not submitted, not peer reviewed, and not checked by anybody outside the project. Others published tests with the same main conclusion before ours; the paper lists them.',
+  state: 'Draft of 28 December 2026, 6 pages, licence CC BY 4.0. Not submitted, not peer reviewed, and not checked by anybody outside the project. Others published tests with the same main conclusion before ours; the paper lists them.',
 };
 
 const NO_PROOF = 'The paper is a test against data, not a proof, and nothing in this file decides its result.';
