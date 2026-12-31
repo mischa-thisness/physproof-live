@@ -413,7 +413,11 @@ export const DOC_META = Object.freeze({
     summary: 'Hardware benchmarks on RTX 5090 (238 Hz) proving virtualized GPU-composited DOM + SIMD128 Wasm beats JS frameworks by orders of magnitude.',
   },
 
-  // --- Blueprints, Master Plans & Locked Specs (21) ---
+  // --- Blueprints, Master Plans & Locked Specs (22) ---
+  'live:docs/blueprints/2026-12-30_chain_round6_technical_plan.md': {
+    date: '2026-12-30', docType: 'blueprint', signal: 'Round 6 Plan', words: 9887,
+    summary: 'Verified Round 6 engineering blueprint for five open map steps from information to gravity (B6, B9, L07, L10/J04, and L18): exact Lean theorem signatures, explicit hypotheses, library hooks, mathematical obstructions, and honest scope limits.',
+  },
   'system:docs/metal/ARCHITECTURE.md': {
     date: '2026-12-16', docType: 'blueprint', signal: 'Metal Spec', words: 1454,
     summary: 'Specifies Proof-Carrying Bare-Metal (.pcbm) total bounded state machines across x86_64, AArch64, RV64GC, and SmartNIC hardware.',
@@ -683,7 +687,11 @@ export const DOC_META = Object.freeze({
     summary: 'Human Verdict Card #1 clearing Gate G1-MVW2 pilot with explicit boundary separating kernel Class-A vs. empirical Class-C rows.',
   },
 
-  // --- Live Site Performance, Usability & Static Corpus Audits (5) ---
+  // --- Live Site Performance, Usability & Static Corpus Audits (6) ---
+  'live:docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md': {
+    date: '2026-12-30', docType: 'audit', signal: 'PP-0502..0512', words: 16453,
+    summary: 'Mechanically verified cold-read audit of public proof pages, diagrams, plain texts, chain entries, and journal cards for PP-0502 through PP-0512 at v0.19.144 against Lean sources (41 must-fix and 57 should-fix items, with v0.19.145 and v0.19.148 resolution status).',
+  },
   'live:docs/audits/2026-12-21_helium_corpus_triage_digest.md': {
     date: '2026-12-22', docType: 'audit', signal: 'G5 · 286 Runs', words: 840,
     summary: 'CNL-20261221-1D2A Gate G5 calibrated 286-run off-board Static Helium corpus audit (101 cones, 41 4th-seat confirmed hits, 0/2 spot-check escapes).',
@@ -864,6 +872,7 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS, NOTICES & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Round 6 Technical Plan — Verified Engineering Blueprint for Open Chain Steps (B6, B9, L07, L10 / J04, L18)', repo: 'live', path: 'docs/blueprints/2026-12-30_chain_round6_technical_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Four-Wave Unbundled Vacuity Purge, Public Score/Retirement Anti-Laundering, Deletion-Only Placeholder Burn-Down & Premise-Deletion-Gated Falsifier Plan (CNL-20261227-67FF)', repo: 'physproof', path: 'docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Gate-First CC0-1.0 Discrete-Continuum Regime Separation, Mechanical Coupling Controls & 0-CU QCA LIV Calibration Plan (CNL-20261227-2F80)', repo: 'physproof', path: 'docs/blueprints/2026-12-27_discrete_qi_gate_first_implementation_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Unified 5-Wave Master Action Plan: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md' },
@@ -951,6 +960,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Round 6 Technical Plan — Verified Engineering Blueprint for Open Chain Steps (B6, B9, L07, L10 / J04, L18)', repo: 'live', path: 'docs/blueprints/2026-12-30_chain_round6_technical_plan.md' },
+          { kind: 'AUDIT', tag: 'PP-0502..0512', title: 'Verified Cold-Read Audit of Public Pages PP-0502 to PP-0512 (41 Must-Fix, 57 Should-Fix & v0.19.145/v0.19.148 Status)', repo: 'live', path: 'docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md' },
           { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge & Anti-Laundering Pilot Before Deletion-Only Placeholder Removal & Premise-Deletion-Gated Obstruction/Falsifier Roadmap (6/8 Defer)', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },
           { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035) (170 Works, Grade C · 48%)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Four-Wave Unbundled Vacuity Purge, Score Anti-Laundering, Deletion-Only Placeholder Burn-Down & Premise-Deletion-Gated Falsifier Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-27_physproof_unification_falsification_implementation_plan.md' },
@@ -1141,6 +1152,7 @@ export const PANEL_DOCS = {
       {
         label: 'EMPIRICAL GROUNDING, FORGE WAVE 2/3 & #LAB V2',
         items: [
+          { kind: 'SPEC', tag: 'ROUND 6 PLAN', title: 'Round 6 Technical Plan — Verified Engineering Blueprint for Open Chain Steps (B6, B9, L07, L10 / J04, L18)', repo: 'live', path: 'docs/blueprints/2026-12-30_chain_round6_technical_plan.md' },
           { kind: 'AUDIT', tag: 'MEASURED AGAIN', title: 'Five Measurements Repeated on 2026-12-28 (CMS Dimuons, GW250114, Dark Energy, Hardware Faults, Flavour Physics)', repo: 'forge', path: 'docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md' },
           { kind: 'AUDIT', tag: 'CONTROL · 338 REGIONS', title: 'Neural Control with a Smaller Safe Set: the Checker Accepts 338 of 338 Regions in Lean (Idealized Models; the Checker Itself Is Not Proved)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
           { kind: 'DR', tag: 'SWEEP · W3', title: 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live', repo: 'live', path: 'docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md' },
@@ -1340,6 +1352,7 @@ export const PANEL_DOCS = {
       {
         label: 'LIVE PRODUCTION AUDITS',
         items: [
+          { kind: 'AUDIT', tag: 'PP-0502..0512', title: 'Verified Cold-Read Audit of Public Pages PP-0502 to PP-0512 (41 Must-Fix, 57 Should-Fix & v0.19.145/v0.19.148 Status)', repo: 'live', path: 'docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md' },
           { kind: 'AUDIT', tag: 'G5 · 286 RUNS', title: 'Gate G5 Calibrated Static Helium Corpus Audit — 1-Page Ranked Triage Digest (9dda3185)', repo: 'live', path: 'docs/audits/2026-12-21_helium_corpus_triage_digest.md' },
           { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 12-Part Colab EPYC ABBA & Shared-REPL Benchmark Receipt', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
           { kind: 'AUDIT', tag: '2026-12-16', title: 'Full Performance, Reliability & Usability Audit (v0.18.54 → v0.18.59)', repo: 'live', path: 'docs/audits/2026-12-16_live_site_audit_v0_18_54.md' },

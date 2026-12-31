@@ -1,6 +1,6 @@
 {
   "note": "Written by physproof-live/scripts/docs_gate.py. Do not edit.",
-  "measured_on_top_of": "78ebba2a332ea7f40e0f12256657c9eb29206d3a",
+  "measured_on_top_of": "088b1cf34d478482d1996f3adedb70af0a2a5342",
   "facts": {
     "version": {
       "value": "0.19.149",
@@ -23,7 +23,7 @@
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['mcp_tools'])\""
     },
     "indexed_documents": {
-      "value": "158",
+      "value": "160",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['docs_indexed'])\""
     },
     "glossary_terms": {
