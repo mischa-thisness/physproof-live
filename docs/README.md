@@ -31,6 +31,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 ## 3. Execution Blueprints & Launch Prompts (`docs/blueprints/`)
 
+- [Round 6 Technical Plan — Verified Engineering Blueprint (`B6`, `B9`, `L07`, `L10` / `J04`, `L18`, 2026-12-30)](blueprints/2026-12-30_chain_round6_technical_plan.md)
 - [Autonomous `/goal` Launch Prompt — Waves 1–4 (`CNL-20261215-64E6` · `DR-20261215-8109`, 2026-12-15)](blueprints/2026-12-15_trust_docs_glossary_waves_1_to_4_launch_prompt.md)
 
 ---
@@ -39,6 +40,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 | Date | Release Scope | Document |
 | :--- | :--- | :--- |
+| 2026-12-30 | `PP-0502`–`PP-0512` · `v0.19.144` → `v0.19.148` | [Verified Cold-Read Audit of Public Pages `PP-0502`–`PP-0512` (41 Must-Fix, 57 Should-Fix & Resolution Status)](audits/2026-12-30_cold_read_pp0502_pp0512_audit.md) |
 | 2026-12-22 | `CNL-1D2A` Gate G5 (`9dda3185`) | [Gate G5 Calibrated Static Helium Corpus Audit — 1-Page Ranked Triage Digest (286 Runs, 0/2 Spot-Check Escapes)](audits/2026-12-21_helium_corpus_triage_digest.md) |
 | 2026-12-16 | `v0.18.54` → `v0.18.59` | [Full Performance, Reliability & Usability Audit (Waves 1–4 Roadmap & Remediation)](audits/2026-12-16_live_site_audit_v0_18_54.md) |
 | 2026-12-07 | `v0.14.1` → `v0.14.2` | [Full Re-Audit: Performance, Bare-Metal Wasm, Usability, Redundancy & `tips.wasm` Rollovers](audits/2026-12-07_live_site_re_audit.md) |

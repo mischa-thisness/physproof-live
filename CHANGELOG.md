@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **Round 6 Technical Blueprint & Cold-Read Audit (`docs/blueprints/2026-12-30_chain_round6_technical_plan.md`, `docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md`, `docs/README.md`, `public/docs_data.js`):** Published the scrubbed Round 6 engineering blueprint for open chain steps (`B6`, `B9`, `L07`, `L10` / `J04`, `L18`) and the mechanically verified cold-read audit of public pages `PP-0502`–`PP-0512` (including `v0.19.145` and `v0.19.148` resolution status).
 
 ## [0.19.148] - 2026-12-30
 ### Added
