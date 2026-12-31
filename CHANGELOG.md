@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **Summaries of the Live Feed Know Later Corrections (`scripts/live_cards.py`):** a trial card called a draft statement false that its agent had corrected six minutes later. The writer now has to look for a correction, and the second reading gets the 20 later lines, by any agent, that share the most rare words with the card. A card that leaves the correction out is written once more or dropped.
 
 ## [0.19.155] - 2026-12-31
 ### Added

@@ -108,7 +108,7 @@ print(json.dumps([draft[0], again, [e["text"] for e in main], dropped, push("cli
   assert.equal(main.length, 2);
   assert.ok(main.every((t) => !t.includes('draft=1')));
   assert.deepEqual(dropped, [[], 8, false]);
-  assert.deepEqual(allowed.slice(0, 3), [['not_supported'], ['not_supported', 'claims_result'], ['not_supported', 'claims_result']], 'a claim needs main');
+  assert.deepEqual(allowed.slice(0, 3), [['not_supported', 'outdated'], ['not_supported', 'outdated', 'claims_result'], ['not_supported', 'outdated', 'claims_result']], 'a claim needs main');
   assert.deepEqual(late, [[], 1, 0], 'without the second reading a card waits');
   assert.deepEqual(note, [[], []], 'no agent wrote it, and a bare count says nothing');
 });
@@ -150,7 +150,7 @@ def twice(first):
         n = seen.count(True)
         return {"cards": given[:1]} if schema is c.CARDS else {"verdicts": [{"card": 1, "why": "too much", **{f: n == 1 and f == first for f in c.FAULTS}}]}
     return len(c.write_cards(lines, [], now=now, ask=ask)), len(seen)
-again = [twice(f) for f in ("not_supported", "claims_result", "about_others")]
+again = [twice(f) for f in ("not_supported", "outdated", "claims_result", "about_others")]
 near = [{**lines[0], "id": f"L{i}", "ts": now + i * 400, "text": t} for i, t in enumerate(["An authored guess.", "The textbook has a slip.", "It skips a row.", "Something else."])]
 left = [x["text"] for x in c.ours(near)]
 many = [{"id": f"L{i}", "ts": i, "who": "loud" if i < 900 else f"quiet {i}", "text": "x" * 300} for i in range(910)]
@@ -172,8 +172,26 @@ print(json.dumps([[e["text"] for e in good], good[0]["model"], bad, len(logged),
     'Antigravity', [], 4, true, 11, true,
     [0, 1, false, [`[DISPATCH|card] title=${title} | tag=SURPRISE | plain`.slice(0, 60)], [], 1],
     ['Something else.'],
-    [[1, 4], [0, 2], [0, 2]],
+    [[1, 4], [1, 4], [0, 2], [0, 2]],
   ]);
+});
+
+test('summaries: whoever reads a card again also sees what was written later about the same thing', () => {
+  const out = runPy(`${FAKE}
+import live_cards as c
+now = time.time()
+texts = ["The boundary action of the two-point chain is not zero, so the statement is false.", *[f"Reading file number {i} of the kernel." for i in range(400)], "The boundary action of the chain vanishes now: I corrected the statement.", "Next file."]
+lines = [{"id": f"L{i}", "ts": now - 9000 + i, "who": "gemini (chain-1)", "text": t + " " + "pad " * 60} for i, t in enumerate(texts)]
+before = {"id": "L999", "ts": now - 9999, "who": "gemini (chain-1)", "text": "The boundary action of the chain should vanish."}
+shown = []
+def ask(system, prompt, schema):
+    shown.append(prompt)
+    if schema is c.CARDS: return {"cards": [{"tag": "SURPRISE", "title": "A sum of ours is not zero.", "text": "An agent wants to look again.", "lines": ["L0"]}]}
+    return {"verdicts": [{"card": 1, "why": "corrected later", **{f: f == "outdated" for f in c.FAULTS}}]}
+sent = c.write_cards([before, *lines], [], now=now, ask=ask)
+found = [x["id"] for x in c.later("A sum of ours is not zero.", [lines[0]], [before, *lines])]
+print(json.dumps(["L401" in found, "L999" in found, "L0" in found, len(found) <= c.MAX_LATER, "Later lines:" in shown[1] and "I corrected the statement" in shown[1], "corrected later" in shown[2], len(shown), len(sent)]))`);
+  assert.deepEqual(out, [true, false, false, true, true, true, 4, 0]);
 });
 
 test('steps: only those that work in our repositories and touch no other project count as ours', () => {
