@@ -32,7 +32,7 @@ CLAIM_RE = re.compile(
 
 CARD_TAGS = ("FINDING", "SURPRISE", "DEAD END", "RECAP")
 # A card may say why a proof failed, but not that one is there.
-CARD_CLAIM_RE = re.compile(r"(?<![a-z])(proved|proven|disproved|disproven|refuted|qed|verified|confirmed|established|demonstrated|solved|settled|breakthrough|no (?:more )?axioms?(?![a-z]))", re.I)
+CARD_CLAIM_RE = re.compile(r"(?<![a-z])(proved|proven|disproved|disproven|refuted|qed|verified|confirmed|established|demonstrated|solved|settled|breakthrough|holds|(?:have|has|been) shown|(?:no|zero) (?:more )?(?:axiom|sorr(?:y|ie))s?(?![a-z])|mass gap|riemann hypothesis|millennium)", re.I)
 # Words that may be passed on: plain letters, numbers and signs. No addresses, folders, names of code, or long strings.
 PLAIN_RE = re.compile(r"[A-Za-z0-9 ,.;:'\"“”‘’()+\-–—/#%&×…²³⁺α-ωΑ-Ω−≤≥→é]+")
 UNSAFE_RE = re.compile(

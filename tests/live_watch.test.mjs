@@ -92,7 +92,7 @@ def push(branch, new, *messages):
 draft = push("claude/a", "2", "Add a layer\\n\\n" + card + by)
 again = push("main", "m2", "Add a layer\\n\\n" + card + by)[0]
 main = push("main", "m3", "Close it\\n\\nLive: SURPRISE | Four layers are enough! Really? | Yes." + by, "Live: FINDING | Why do four layers suffice? | Each one cancels the last." + by)[0]
-bad = ["Live: NEWS | A title. | Text.", "Live: FINDING | We solved it. | Text.", "Live: FINDING | Ask jane@example.com. | Text.", "Live: FINDING | A trip to Zanzibar. | Text.", "Live: FINDING | No end | Text.", "Live: FINDING | A title. | " + "word " * 60]
+bad = ["Live: NEWS | A title. | Text.", "Live: FINDING | We solved it. | Text.", "Live: FINDING | The mass gap holds. | Text.", "Live: FINDING | Lean accepts it. | No sorry left.", "Live: FINDING | Ask jane@example.com. | Text.", "Live: FINDING | A trip to Zanzibar. | Text.", "Live: FINDING | No end | Text.", "Live: FINDING | A title. | " + "word " * 60]
 dropped = push("claude/a", "3", *["Step" + "\\n\\n" + b + by for b in bad])[0], len(logged), any("Zanzibar" in x or "jane" in x for x in logged)
 print(json.dumps([draft[0], again, [e["text"] for e in main], dropped, push("client/b", "2", card)]))`);
   assert.deepEqual([draft.length, draft[0].module, draft[0].model, draft[0].kind], [1, 'note:card', 'Claude', 'status']);
@@ -101,7 +101,7 @@ print(json.dumps([draft[0], again, [e["text"] for e in main], dropped, push("cli
   assert.deepEqual(again, [], 'the same card is not posted again from main');
   assert.equal(main.length, 2);
   assert.ok(main.every((t) => !t.includes('draft=1')));
-  assert.deepEqual(dropped, [[], 6, false]);
+  assert.deepEqual(dropped, [[], 8, false]);
   assert.deepEqual(note, [[], []], 'no agent wrote it, and a bare count says nothing');
 });
 
