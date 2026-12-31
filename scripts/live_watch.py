@@ -7,7 +7,7 @@
 An agent that found something worth telling adds a line to the message of its commit. It becomes a card in the feed if Claude
 Code on this computer finds in it no claim of a result, unless it is on main, and nothing about other people's work:
 
-    Live: DEAD END | Three layers were not enough. | The sum still grows, so the idea needs a new cut-off.
+    Live: DEAD END | An agent's trial with three layers failed. | The agent wants to try another cut-off next.
 
 With `--recap 3`, live_cards.py also writes a few cards every three hours about what the agents thought and committed. The
 rest is routine and gets at most one note an hour for each topic: the first line of the latest commit, if an agent wrote it

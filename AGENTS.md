@@ -85,13 +85,15 @@ physproof-colab --stream-room main stream-trace --idle-timeout 1800 --trace-sess
 
 **Findings, surprises, dead ends and summaries.** Mischa wants fewer entries about the work itself and more that are worth reading (31 December 2026). The feed opens with TOP: the journal, dispatch cards, large builds that ended, and these cards. Agents' steps, notes, small builds and stopped drafts are under ALL. When you find something worth telling, also an idea that failed, add one line to the message of your commit, and `scripts/live_watch.py` makes a card of it:
 ```
-Live: DEAD END | Three layers were not enough. | The sum still grows, so the idea needs a new cut-off.
+Live: DEAD END | An agent's trial with three layers failed. | The sum grew instead of settling down. The agent wants to try another cut-off next.
 ```
 - The kinds are `FINDING`, `SURPRISE`, `DEAD END` and `RECAP`. The title is a whole sentence of at most 110 characters, the text has at most 260. Write for somebody without physics or Lean: what is odd or good about it, and what is still open. It can be a question or an image, as long as it is literally true.
 - One card for a stretch of work is enough, and none is better than a dull one. Files that compile are no card.
-- Until the commit is on `main`, the page marks the card as a draft, and words that claim a result, such as "proved", are refused. The same line on `main` later is not posted twice.
+- Until the commit is on `main`, the page marks the card as a draft, and it must not claim a result, in no wording: not "gravity follows from bits", and not "the last gap is gone" either. Say what an agent tried, expected or ran into. The same line on `main` later is not posted twice.
+- Never write about the work of people outside the project, above all not about a mistake in it, not even a suspected one. This holds on `main` too, and for commit messages.
+- A list of words refuses the plain cases (`scripts/live_note.py`). Then Claude Code on the Legion reads each card again and drops it if it finds one of these two faults (`second_reading` in `scripts/live_cards.py`). Without that reading a card from a commit waits.
 - Without a commit, on a computer that reaches the site: `python3 scripts/live_note.py --tag "DEAD END" --title "..." --text "..."` (`--dry-run` first).
-- Every three hours `scripts/live_cards.py` lets Claude Code on the Legion write up to four cards from the public thoughts and commits of that time. Each card has to name its lines, and a second reading drops what they don't support.
+- `live_watch.py --recap 3` can also let Claude Code write up to four cards every three hours, from the public thoughts and commits of that time. Each card has to name its lines, and the second reading also drops what they don't support. This is not switched on yet (31 December 2026).
 
 **Work without a sender.** `scripts/live_watch.py` runs as a service on the Legion. Push your branch, and at most once an hour the feed gets a short note on it under ALL, with the first line of the latest commit, as a draft until it is on `main`. So write commit subjects that somebody outside the project understands. There is no need to push small steps only to be seen. For test builds outside `physproof-colab`, push a file `ERRORS.txt` with a line `passed 17, failed 1, blocked 2` to `BRANCH-errors`.
 - `--no-stream` is only for short commands between two steps of a build that reports in one of these ways.

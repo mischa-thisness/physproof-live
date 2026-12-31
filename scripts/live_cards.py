@@ -53,7 +53,7 @@ WRITER = f"""You write short cards for the public live feed of PhysProof, a proj
 
 Write one RECAP and up to {MAX_CARDS - 1} other cards. Fewer are better than dull ones. For the others, look for what a curious person would tell a friend: something that turned out differently than expected, an idea that failed and why, a connection, a mistake that an agent caught in our own work. Routine doesn't belong here: files that compile, clean-ups, plans, counts of commits.
 
-The kinds: FINDING is something that was learned. SURPRISE went against what was expected, and a line says so. DEAD END is an idea that failed, with the reason. RECAP tells the story of the stretch: the one or two questions that most of the lines were about, how far the agents got, and what stands in the way. Its title is about these questions, not about the agents or their number.
+The kinds: FINDING is something that was learned. SURPRISE went against what was expected, and a line says so. DEAD END is an idea that failed, with the reason. RECAP tells the story of the stretch: one or two questions that many of the lines were about, how far the agents got, and what stands in the way. It doesn't say how much of the work went into them. Its title is about these questions, not about the agents or their number.
 
 Rules for each card:
 - title: one whole sentence of at most 105 characters, with a full stop or a question mark. It can be a question or an image, as long as it is literally true.
