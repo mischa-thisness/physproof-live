@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-30T20:47:25Z",
+  "generated_at_utc": "2026-12-31T01:06:27Z",
   "sources": {
-    "references_bib_sha256": "ca5d003d7a415083445a0f5a1df94650ce3db1576abff9114a8bf643cbc273c9",
-    "tag_registry_sha256": "560ffb5443e867f02921bd9ef5174a001bd5f2c8716ac6b98bda8c4c209b37f5",
+    "references_bib_sha256": "5b1ed44edfccc32612195e2527d4768582628167bf71c709b44c9cb277d182ef",
+    "tag_registry_sha256": "ce153b6c28802d736639ede81f94a8059c514502c532f731c6cbefb61150b715",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 540,
-    "total_canonical_entries": 779
+    "references_bib_count": 541,
+    "total_canonical_entries": 780
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -460,6 +460,7 @@
     "Sinha2010": "doi:10.1126/science.1190545",
     "Slawny1972": "doi:10.1007/bf01878451",
     "Slijepcevic2026": "arxiv:2611.09361",
+    "Soares2026Gleason": "doi:10.5281/zenodo.21301924",
     "Solomonoff1964": "doi:10.1016/s0019-9958(64)90223-2",
     "Solovej2016": "doi:10.1080/00268976.2015.1130273",
     "Somaschi2016": "doi:10.1038/nphoton.2016.23",
@@ -18329,6 +18330,7 @@
       "kind": "doi",
       "identifier": "10.1103/revmodphys.90.045003",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -22128,6 +22130,34 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi_datacite"
+    },
+    "doi:10.5281/zenodo.21301924": {
+      "canonical_key": "doi:10.5281/zenodo.21301924",
+      "kind": "doi",
+      "identifier": "10.5281/zenodo.21301924",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Soares2026Gleason"
+      ],
+      "files": [],
+      "source_sha256": "05c5c089e2ee28d7af1522a8663e898b282f1e258277d607a6dc9a3a158a9383",
+      "status": "verified",
+      "retracted": false,
+      "provider": "datacite",
+      "checked_at_utc": "2026-12-31T01:06:27Z",
+      "resolved": {
+        "title": "Gleason's Theorem: A Lean 4 Formalization",
+        "authors": [
+          "Soares, Mark J."
+        ],
+        "year": 2026,
+        "container": "Zenodo"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.5281/zenodo.23339851": {
       "canonical_key": "doi:10.5281/zenodo.23339851",

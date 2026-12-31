@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.149] - 2026-12-30
+### Added
+- **2 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0513` (Gleason's theorem for infinitely many levels, with credit to the earlier and more general formalization by Mark J. Soares) and `PP-0514` (the vacuum on one wedge has no density matrix).
+- **2 Pictures (`352`, `353`):** for `PP-0513` and `PP-0514`.
+- **4 Journal Entries (`chronicle/milestones.json`):** the two proofs, the isolation of two programs on the printed Verilog text, and the CartPole controller in its closed loop.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `L02` covers projections with infinitely many levels, and `L08` names the missing density matrix on a wedge. No status changes; 5 of 14 stay proved in full.
+- **10 Older Pages (`dossiers/`):** eight pages on lattice gauge theory no longer name an article by Bałaban as their source, because its abstract says that it treats Gaussian fields and its text has not been read here. Six of them had sentences that broke off, and these are complete now. The page on memory and precision names all conditions of its bound, and the page on combined spins says that no closed formulas are derived.
+
 ## [0.19.148] - 2026-12-30
 ### Added
 - **Journal Entry (`chronicle/milestones.json`):** which conditions the short texts had lost, and which gaps stay.

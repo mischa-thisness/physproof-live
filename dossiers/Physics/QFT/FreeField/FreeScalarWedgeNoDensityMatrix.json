@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "733766cb30386612762d1a19daea495caa435380b44eb15e05de0a470d7687a1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "For one simple field, empty space seen from one wedge has no density matrix of its own, so the usual formula for entropy can’t be written down there.",
-    "formal_envelope": "The free scalar field with mass above 0 in flat 4D spacetime, in its vacuum, and the operators that belong to one wedge. A density matrix of its own means: the wedge has all bounded operators of some Hilbert space, and one operator of trace 1 gives all vacuum values.",
-    "proof_engine": "A density matrix commutes with itself, so it would belong to the operators that the wedge’s modular flow leaves unchanged. That flow is a boost, and boosts leave only the vacuum unchanged. So the density matrix would be a multiple of 1, and all operators of the wedge would commute. They don’t."
+    "formal_envelope": "The free scalar field with mass above 0 in flat 4D spacetime, in its vacuum, and the operators of one wedge. A density matrix of its own means: the wedge has all bounded operators of some Hilbert space, and one operator of trace 1 gives all vacuum values.",
+    "proof_engine": "A density matrix of its own would stay unchanged under the wedge’s modular flow. That flow is a boost, and boosts leave only the vacuum unchanged. So it would be a multiple of 1, and all operators of the wedge would commute. They don’t."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",

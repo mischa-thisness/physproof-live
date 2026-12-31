@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "States exactly what a lattice gap must do as the lattice gets finer, and proves it on coarse lattices only. For SU(N) with N at least 2 the statement stays open.",
-    "formal_envelope": "Wilson’s lattice model for SU(N) on four-dimensional tori. The coupling depends on the spacing a by the one-loop formula. The decay rate is the best one that works for all torus sizes.",
-    "proof_engine": "On coarse lattices the known rate log 2 at strong coupling is enough. For N up to 1 the group has one element and nothing fluctuates. Two test functions show which statements would be too weak or false."
+    "plain_thesis": "States what a lattice gap must do as the lattice gets finer, and proves it on coarse lattices only. For SU(N) with N ≥ 2 it stays open.",
+    "formal_envelope": "Wilson’s lattice model for SU(N) on four-dimensional tori. The coupling follows the spacing by the one-loop formula. The decay rate is the best one for all torus sizes.",
+    "proof_engine": "On coarse lattices the known strong-coupling rate log 2 is enough. Up to N = 1 nothing fluctuates. Two test functions show which statements are too weak or false."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
