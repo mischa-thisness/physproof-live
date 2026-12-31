@@ -133,7 +133,9 @@ def ours(lines: list[dict]) -> list[dict]:
 
 
 def second_reading(cards: list[dict], *, ask=ask_claude, log=lambda text: None) -> list[dict]:
-    """The events of the cards without a fault. A card has `event`, `says`, `lines`, and `allowed`, the faults that don't count for it."""
+    """The events of the cards without a fault. A card has `event`, `says`, `lines`, and `allowed`, the faults that don't count for it.
+
+    A card that only says more than its lines gets the reason as `too_much`, so that it can be written again."""
     if not cards:
         return []
     shown = "\n\n".join(f"Card {i}: {c['says']}\nIts lines:\n{c['lines']}" for i, c in enumerate(cards, 1))
@@ -144,20 +146,16 @@ def second_reading(cards: list[dict], *, ask=ask_claude, log=lambda text: None) 
         faults = [fault for fault in FAULTS if verdict.get(fault) is not False and fault not in card["allowed"]]
         if faults:
             log(f"the second reading dropped “{card['says']}”: {', '.join(faults)}: {verdict.get('why', 'no verdict')}")
+            if faults == ["not_supported"] and verdict:
+                card["too_much"] = verdict["why"]
         else:
             good.append(card["event"])
     return good
 
 
-def write_cards(lines: list[dict], earlier: list[str], *, now: float, ask=ask_claude, log=lambda text: None) -> list[dict]:
-    """The events to post for these lines. `earlier` has the titles of older cards."""
-    lines = pick(ours(lines))
-    if len(lines) < MIN_LINES:
-        return []
-    by_id = {x["id"]: x for x in lines}
-    said = "\n".join(f"- {t}" for t in earlier[-40:]) or "none"
-    answer = ask(WRITER, f"Earlier cards:\n{said}\n\nLines:\n{show(lines)}", CARDS)
-    good = []
+def checked(answer: dict, by_id: dict[str, dict], earlier: list[str], now: float, log) -> list[dict]:
+    """The cards of an answer that pass what a program can check."""
+    good: list[dict] = []
     for card in answer["cards"][:MAX_CARDS]:
         rests_on = [by_id[i] for i in dict.fromkeys(card["lines"]) if i in by_id]
         if not rests_on or len(rests_on) < len(set(card["lines"])):
@@ -174,7 +172,26 @@ def write_cards(lines: list[dict], earlier: list[str], *, now: float, ask=ask_cl
                 good.append({"event": event, "says": f"{card['tag']}. {card['title']} {card['text']}", "lines": show(rests_on), "allowed": []})
             except ValueError as err:
                 log(f"a card can't be sent: {err}")
-    return second_reading(good, ask=ask, log=log)
+    return good
+
+
+def write_cards(lines: list[dict], earlier: list[str], *, now: float, ask=ask_claude, log=lambda text: None) -> list[dict]:
+    """The events to post for these lines. `earlier` has the titles of older cards."""
+    lines = pick(ours(lines))
+    if len(lines) < MIN_LINES:
+        return []
+    by_id = {x["id"]: x for x in lines}
+    said = "\n".join(f"- {t}" for t in earlier[-40:]) or "none"
+    first = checked(ask(WRITER, f"Earlier cards:\n{said}\n\nLines:\n{show(lines)}", CARDS), by_id, earlier, now, log)
+    out = second_reading(first, ask=ask, log=log)
+    # Most cards fall for one word that the lines don't carry. They get one more try, and the same reading after it.
+    again = [c for c in first if "too_much" in c]
+    if again:
+        shown = "\n\n".join(f"{c['says']}\nWhat is wrong with it: {c['too_much']}\nIts lines:\n{c['lines']}" for c in again)
+        log(f"{len(again)} of them written again")
+        second = checked(ask(WRITER, f"A reader found that these cards of yours say more than their lines. Write only these again, each with its kind, and leave out what the reader found. Drop a card that is dull without it.\n\n{shown}", CARDS), by_id, earlier, now, log)
+        out += second_reading(second[:len(again)], ask=ask, log=log)
+    return out
 
 
 def main() -> None:

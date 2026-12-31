@@ -142,6 +142,15 @@ good = c.write_cards(lines, ["An older card."], now=now, ask=ask, log=logged.app
 bad = []
 for fault in (*c.FAULTS, "silent"): bad += c.write_cards(lines, [], now=now, ask=ask)
 fault = ""
+# A card that says more than its lines is written once more, and one that claims a result isn't.
+def twice(first):
+    seen = []
+    def ask(system, prompt, schema):
+        seen.append(system is c.READER)
+        n = seen.count(True)
+        return {"cards": given[:1]} if schema is c.CARDS else {"verdicts": [{"card": 1, "why": "too much", **{f: n == 1 and f == first for f in c.FAULTS}}]}
+    return len(c.write_cards(lines, [], now=now, ask=ask)), len(seen)
+again = [twice(f) for f in ("not_supported", "claims_result", "about_others")]
 near = [{**lines[0], "id": f"L{i}", "ts": now + i * 400, "text": t} for i, t in enumerate(["An authored guess.", "The textbook has a slip.", "It skips a row.", "Something else."])]
 left = [x["text"] for x in c.ours(near)]
 many = [{"id": f"L{i}", "ts": i, "who": "loud" if i < 900 else f"quiet {i}", "text": "x" * 300} for i in range(910)]
@@ -156,13 +165,14 @@ tries = [len(watch.look()), len(state["commits"]), "sessions" in state]
 state["recap_not_before"] = 0
 w.write_cards = lambda all_lines, earlier, **k: c.write_cards(all_lines, earlier, now=now, ask=ask)
 tries += [[e["text"][:60] for _, e in watch.look()], state["commits"], len(watch.look())]
-print(json.dumps([[e["text"] for e in good], good[0]["model"], bad, len(logged), "An older card." in asked[0], len({x["who"] for x in kept}), sum(len(x["text"]) for x in kept) <= c.MAX_CHARS, tries, left]))`);
+print(json.dumps([[e["text"] for e in good], good[0]["model"], bad, len(logged), "An older card." in asked[0], len({x["who"] for x in kept}), sum(len(x["text"]) for x in kept) <= c.MAX_CHARS, tries, left, again]))`);
   const title = 'A bound was 12 times too weak.';
   assert.deepEqual(out, [
     [`[DISPATCH|card] title=${title} | tag=SURPRISE | plain=${title} | say=It changes the plan. | draft=1 | summary=An AI wrote this from 1 public line of the agents, and no person has checked it.`],
     'Antigravity', [], 4, true, 11, true,
     [0, 1, false, [`[DISPATCH|card] title=${title} | tag=SURPRISE | plain`.slice(0, 60)], [], 1],
     ['Something else.'],
+    [[1, 4], [0, 2], [0, 2]],
   ]);
 });
 
