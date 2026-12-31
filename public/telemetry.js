@@ -307,6 +307,7 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMet
   const loadPhoneNav = () => { if (narrowMq?.matches) import(`/phone_nav.js${sbRev}`).then((m) => m.initPhoneNav()).catch(() => {}); };
   loadPhoneNav();
   narrowMq?.addEventListener?.('change', loadPhoneNav);
+  if (window.matchMedia?.('(any-pointer: coarse)').matches) import(`/tip_touch.js${sbRev}`).then((m) => m.initTouchTips()).catch(() => {});
   const sid = getSid();
   let resizeCount = 0;
   let loafCount = 0;

@@ -24,7 +24,7 @@ export const h = (tag, attrs, ...kids) => put(document.createElement(tag), attrs
 const s = (tag, attrs, ...kids) => put(document.createElementNS(SVG, tag), attrs, kids);
 const btn = (label, click, attrs = {}) => h('button', { type: 'button', class: 'btn', ...attrs, on: { click } }, label);
 /** A heading that explains itself on hover or focus, with a short note at its right. */
-export const panel = (title, note, tip, ...kids) => h('div', { class: 'eg-pn' }, h('h3', null, h('span', tip ? { tip, tabindex: 0 } : null, title), note != null && h('small', null, note)), ...kids);
+const frame = (title, note, tip, ...kids) => h('div', { class: 'eg-pn' }, h('h3', null, h('span', tip ? { tip, tabindex: 0 } : null, title), note != null && h('small', null, note)), ...kids);
 const soft = (t) => t.split(/(?<=_)/).flatMap((x, i) => (i ? [h('wbr'), x] : [x])); // names may wrap after _
 const bar = (share, tone = '') => s('svg', { class: 'eg-bar', 'aria-hidden': 'true' }, s('rect', { width: `${(100 * share).toFixed(1)}%`, height: '100%', class: tone }));
 
@@ -61,7 +61,7 @@ export function treeOrder(nodes) {
 }
 const EPOCHS = { 1: 'UV COMPLETIONS', 2: 'METAL + CONTROL', 3: 'CO-ANCHORS', 4: 'WITNESSES + REMEASUREMENT' };
 const KINDS = [['cert', 'kernel-checked'], ['num', 'numerical, class C'], ['neg', 'refuted or killed'], ['run', 'tool run']];
-const unitOf = (n) => (/^uv:|^cert2/.test(n.summary) ? ' log₁₀ B' : /rho=/.test(n.summary) ? ' = ρ, contraction per step' : n.kind !== 'neg' && /sigma|\ds\b/.test(n.summary) ? ' σ' : '');
+const unitOf = (n) => (/^uv:|^cert2/.test(n.summary) ? ' = ln B₁₀' : /rho=/.test(n.summary) ? ' = ρ, contraction per step' : n.kind !== 'neg' && /sigma|\ds\b/.test(n.summary) ? ' σ' : '');
 
 // ── The attack on the checker: the site's own stage0_lrat.wasm ──
 const CNF = [2, 0, 4, 0, 6, 0, 8, 0, 10, 0, 12, 0, 3, 5, 7, 9, 11, 13, 0];
@@ -198,6 +198,9 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
   const cx = W.WITNESSES.map((c) => ({ ...c, r: W.evaluate(c) }));
   const holds = cx.filter((c) => c.r.ok).length;
   const { dec } = W;
+  // The plain words of engine_plain.js: a paragraph for a part of the page, or one sentence about what is selected.
+  const { say = () => null, tell = () => null, faults: tricks = () => null } = opts.plain ?? {};
+  const panel = (title, note, tip, ...kids) => frame(title, note, tip, say(tip), ...kids);
 
   // ── Drawings that follow the width of the page ──
   const drawings = new Map();
@@ -282,18 +285,18 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
       on = id(e, n);
       buttons.get(on)?.setAttribute('aria-pressed', 'true');
       const ep = state.parsed.episodes.find((x) => x.episodeId === n.episodeId);
-      read.replaceChildren(h('span', { class: 'eg-w eg-read-t' }, n.summary),
+      read.replaceChildren(h('span', { class: 'eg-w eg-read-t' }, n.summary), tell(`k.${n.kind}`) || '',
         ...[['episode', `#${n.episodeId} ${ep?.target ?? ''}`], ['stored score', minus(Number(n.score.toFixed(4))) + unitOf(n), 'eng.node.score'], ['elapsed', n.elapsedMs >= 1000 ? `${(n.elapsedMs / 1000).toFixed(1)} s` : `${n.elapsedMs} ms`], ['digest', n.digestPrefix]]
           .map(([k, v, tip]) => h('span', null, h('span', tip ? { class: 'eg-dim', tip, tabindex: 0 } : { class: 'eg-dim' }, `${k} `), v)));
     }
     const trees = epochs().map((e) => {
       const shard = state.shardsByEpoch.get(e), path = `/engine-nodes-${e}.bin`, title = EPOCHS[e] ? `EPOCH ${e}, ${EPOCHS[e]}` : `EPOCH ${e}`;
-      if (shard?.status !== 'ready') return { rows: 2, el: panel(title, '', 'eng.epoch', !shard || shard.status === 'loading' ? loading(path) : shard.status === 'awaiting' ? h('p', { class: 'eg-dim' }, shard.error) : failed(path)) };
+      if (shard?.status !== 'ready') return { rows: 2, el: frame(title, '', 'eng.epoch', !shard || shard.status === 'loading' ? loading(path) : shard.status === 'awaiting' ? h('p', { class: 'eg-dim' }, shard.error) : failed(path)) };
       const own = state.parsed.episodes.filter((x) => x.epochId === e).map((x) => x.timestampMs), rows = treeOrder(shard.data.nodes);
       const span = [...new Set([day(Math.min(...own)), day(Math.max(...own))])].join(' to ');
       return {
         rows: rows.length,
-        el: panel(title, `${many(rows.length, 'node')}, ${span}`, 'eng.epoch', h('div', { class: 'eg-tree' }, rows.map((n) => {
+        el: frame(title, `${many(rows.length, 'node')}, ${span}`, 'eng.epoch', say(`epoch.${e}`), h('div', { class: 'eg-tree' }, rows.map((n) => {
           const b = h('button', { type: 'button', class: `eg-nd eg-k-${n.kind}`, 'aria-pressed': 'false', tip: n.kind === 'root' ? 'eng.epoch' : `eng.k.${n.kind}`, live: n.summary, on: { click: () => { selected = id(e, n); select(e, n); if (el.clientWidth <= 700) b.after(read); } } },
             n.depth ? [n.lines.map((v) => h('i', { class: v ? 'v' : '' })), h('i', { class: n.last ? 'e' : 't' })] : null, h('s'), h('span', null, n.summary));
           buttons.set(id(e, n), b);
@@ -339,7 +342,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
         cond.replaceChildren(...r.hyp.map(([t, ok]) => h('span', { class: ok ? 'eg-g' : 'eg-r' }, `${ok ? '✓' : '✗'} ${t}`)));
         const d = r.got.n * r.bound.d - r.bound.n * r.got.d, long = String(r.got.n).length > 24, whole = r.got.d === 1n && !long;
         res.className = `eg-res ${tone}`;
-        res.replaceChildren(h('b', { class: cls }, text), h('span', null, `${c.q} = ${long ? '' : frac(r.got)}${whole ? '' : `${long ? '' : ' = '}${dec(r.got, 8)}`}${r.raw === 'in ℤ[∛2]' ? '  exact in ℤ[∛2]' : ''}`), h('span', null, [d < 0n ? '<' : d > 0n ? '>' : '=', c.bq, frac(r.bound), c.post].filter(Boolean).join(' ')));
+        res.replaceChildren(h('b', { class: cls }, text), tell(`verdict.${r.ok ? 'holds' : r.hypOk ? 'none' : 'broken'}`) || '', h('span', null, `${c.q} = ${long ? '' : frac(r.got)}${whole ? '' : `${long ? '' : ' = '}${dec(r.got, 8)}`}${r.raw === 'in ℤ[∛2]' ? '  exact in ℤ[∛2]' : ''}`), h('span', null, [d < 0n ? '<' : d > 0n ? '>' : '=', c.bq, frac(r.bound), c.post].filter(Boolean).join(' ')));
         for (const [e, a, b] of inputs) { e.classList.toggle('is-new', v[a][b] !== c.p[a][2][b]); if (document.activeElement !== e) e.value = v[a][b]; }
       }
       function input(a, b, mirror) {
@@ -354,7 +357,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
       const near = W.neighbours(c), key = c.key;
       const forge = opts.onOpenSource && btn('RECEIPT', () => opts.onOpenSource(W.RECEIPTS[c.wave], { repo: 'forge', kind: 'md' }), { tip: 'eng.btn.receipt' });
       bench.replaceChildren(h('h3', null, h('span', { tip: 'eng.cx.exact', tabindex: 0 }, 'WITNESS, EDITABLE'), h('small', null, `wave ${c.wave}, nanoda_lib ${c.ms.toFixed(0)} ms, ${c.decls} declarations, 0 axioms`)),
-        h('p', { class: 'eg-formula' }, c.f),
+        h('p', { class: 'eg-formula' }, c.f), say(`rule.${c.id}`) || '',
         h('div', { class: 'eg-mats' }, c.p.map(([label, shape, x], a) => h('div', { class: 'eg-mat' }, h('div', { class: 'eg-mat-l' }, label), h('div', { class: `eg-cells ${shapes[shape]}` }, shape === 's' ? [input(a, 0), input(a, 1), input(a, 1, true), input(a, 2)] : x.map((_, b) => input(a, b)))))),
         cond, res,
         h('p', { class: 'eg-dim' }, h('span', { tip: 'eng.cx.near', tabindex: 0 }, '±1 neighbours'), ` that still refute: ${near.still} of ${near.total}`),
@@ -425,7 +428,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
       cols.append(panel(`${b.faults.length} FAULTS, FOUR GATES`, 'planted, labels stripped', 'eng.fault', table('eg-lie', [['planted fault'], ['plain Lean', 'eng.ax.lean', 'c'], ...AXES.map(([t, a]) => [t, `eng.ax.${a}`, 'c'])], [
         ...b.faults.map((f) => h('tr', null, h('td', { class: 'eg-w' }, h('span', { tip: `eng.fault.${f.kind}`, tabindex: 0 }, soft(f.kind))), h('td', { class: `c${f.plain ? '' : ' eg-r'}` }, f.plain ? square(true, 'lean', `${f.kind}: caught`) : 'accepts'),
           AXES.map(([name, axis], i) => h('td', { class: 'c' }, f.axes[i] ? square(true, axis, `${f.kind}: caught by ${name}`) : h('span', { class: 'eg-dim' }, '·'))))),
-        h('tr', null, h('td', { class: 'eg-dim' }, 'caught'), h('td', { class: 'c eg-r' }, `${plain} / ${b.faults.length}`), h('td', { class: 'c eg-g', colspan: 3 }, `${guard} / ${b.faults.length} together`))])));
+        h('tr', null, h('td', { class: 'eg-dim' }, 'caught'), h('td', { class: 'c eg-r' }, `${plain} / ${b.faults.length}`), h('td', { class: 'c eg-g', colspan: 3 }, `${guard} / ${b.faults.length} together`))]), tricks(b.faults)));
     } else cols.append(panel('PLANTED FAULTS, FOUR GATES', '', 'eng.fault', without(b, '/bench-v1.json')));
     if (!j) { cols.append(panel('CATCHES BY DAY', '', 'eng.catch.days', without(j, '/chronicle.json'))); return; }
 
@@ -450,7 +453,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
     const go = (d) => { const list = hits(); if (list.length) { caught = list[(list.indexOf(caught) + d + list.length) % list.length]; show(); } };
     const find = h('input', { type: 'search', class: 'eg-find', placeholder: 'module or word', value: filter.text, 'aria-label': 'search catches', on: { input: () => { filter.text = find.value.trim().toLowerCase(); show(); } } });
     cols.append(panel('CATCHES BY DAY', `${j.catches.length - late} before merge, ${late} after`, 'eng.catch.days', chart),
-      h('div', { class: 'eg-pn eg-full' }, h('h3', null, h('span', { tip: 'eng.catch.read', tabindex: 0 }, 'CATCH'), count), h('div', { class: 'eg-row' }, btn('←', () => go(-1), { 'aria-label': 'previous catch' }), btn('→', () => go(1), { 'aria-label': 'next catch' }), chips, find), reader));
+      h('div', { class: 'eg-pn eg-full' }, h('h3', null, h('span', { tip: 'eng.catch.read', tabindex: 0 }, 'CATCH'), count), say('eng.catch.read'), h('div', { class: 'eg-row' }, btn('←', () => go(-1), { 'aria-label': 'previous catch' }), btn('→', () => go(1), { 'aria-label': 'next catch' }), chips, find), reader));
     show();
     const { days } = j, top = Math.max(10, ...days.map((d) => d.before + d.after)), tick = top > 40 ? 20 : 10, every = Math.max(1, Math.ceil(days.length / 6));
     draw = grow(chart, 250, 'Catches by day, found before and after merging', (w, H) => {
@@ -499,7 +502,7 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
       bytes.forEach((b, i) => { b.textContent = w[i].toString(16).padStart(2, '0'); b.setAttribute('aria-label', `byte ${i}, ${b.textContent}`); b.classList.toggle('is-new', w[i] !== WIRE[i]); b.classList.toggle('is-on', i === picked); });
       bits.replaceChildren(h('span', { class: 'eg-dim' }, `byte ${picked}, ${picked < 19 ? 'CNF' : 'LRAT'}: ${byteTip(picked)}`), ...[7, 6, 5, 4, 3, 2, 1, 0].map((k) => { const bit = picked * 8 + k; return h('button', { type: 'button', class: flips.includes(bit) ? 'is-new' : '', 'aria-label': `bit ${k}`, tip: 'eng.att.bit', on: { click: () => set(flips.includes(bit) ? flips.filter((x) => x !== bit) : [...flips, bit]) } }, (w[picked] >> k) & 1); }));
       res.className = `eg-res ${code ? 'warn' : 'ok'}`;
-      res.replaceChildren(h('b', { class: code ? 'eg-r' : 'eg-g' }, `${!flips.length ? 'ORIGINAL' : code ? 'REJECTED' : 'ADMITTED'} ${CODES[code] ?? code}`), h('span', null, `${many(flips.length, 'bit')} flipped${flips.length ? `: ${[...flips].sort((a, b) => a - b).join(', ')}` : ''}`),
+      res.replaceChildren(h('b', { class: code ? 'eg-r' : 'eg-g' }, `${!flips.length ? 'ORIGINAL' : code ? 'REJECTED' : 'ADMITTED'} ${CODES[code] ?? code}`), tell(`code.${!flips.length ? 'original' : code ? CODES[code] : order ? 'order' : 'other'}`) || '', h('span', null, `${many(flips.length, 'bit')} flipped${flips.length ? `: ${[...flips].sort((a, b) => a - b).join(', ')}` : ''}`),
         h('span', null, h('span', { class: 'eg-dim' }, 'hints '), h('span', { class: order && !code ? 'eg-g' : 'eg-w' }, hints.join(' ')), !code && flips.length ? h('span', { class: 'eg-dim' }, order ? '  another proof of the same CNF' : '  accepted') : ''));
       mark(flips.length === 2 ? flips : null);
     }
@@ -564,7 +567,8 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
           : now.tip !== tip ? ['warn', 'eg-r', mode === 2 ? 'ALL LINKS FIT, THE TIP DOES NOT' : 'THE TIP DOES NOT FIT', `${tail(now.tip)} ≠ ${tail(tip)}`]
           : ['ok', 'eg-g', `${eps.length} OF ${eps.length} LINKS FIT`, `tip ${tail(now.tip)} as in the file header`];
         res.className = `eg-res ${tone}`;
-        res.replaceChildren(h('b', { class: cls }, title), h('span', null, text));
+        const plain = tone === 'ok' ? 'ok' : !mode || !now ? '' : mode === 2 ? 'relinked' : bad >= 0 ? 'bad' : 'tip';
+        res.replaceChildren(h('b', { class: cls }, title), tell(`chain.${plain}`) || '', h('span', null, text));
       }
       const times = eps.map((e) => e.timestampMs), set = (m) => () => { mode = m; update(); };
       cols.append(panel('EPISODE CHAIN', `${many(eps.length, 'block')}, ${day(Math.min(...times))} to ${day(Math.max(...times))}, SHA-256`, 'eng.chain', chain, res,

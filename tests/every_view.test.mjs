@@ -305,7 +305,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
 
   const carriesVersion = /\.(js|css|wasm)$/;
   const requested = [];
-  const openPage = async (t, address, { html = startPage, width = 1440 } = {}) => {
+  const openPage = async (t, address, { html = startPage, width = 1440, touch = false } = {}) => {
     const files = { ...LIVE, '/index.html': Buffer.from(html), '?src=TRUST.md&repo=physproof&sha=main&format=json': { ok: true, content: '# Trust\n' } };
     const { srv, port, pending, requests } = await startStaticServer(files);
     t.after(() => closeServer(srv));
@@ -315,6 +315,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `navigator.modelContext = {};${FAKE_SOCKETS}` });
     await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }); // the views stop in a background tab
     await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+    if (touch) await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/${address}` });
     /** Waits until the page has started and asks for nothing more. */
     const loaded = async () => {
@@ -368,7 +369,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
   await Promise.all([
     ...[...addresses].map((address) => open(address || 'start page', address)),
     // The Worker puts physproof.wasm into the page, which asks for the file only if that failed.
-    open('start page on a phone, without physproof.wasm', '', { html: startPage.replace(/"wasmB64":"[^"]+"/, '"wasmB64":""'), width: 390 }),
+    open('start page on a phone, without physproof.wasm', '', { html: startPage.replace(/"wasmB64":"[^"]+"/, '"wasmB64":""'), width: 390, touch: true }),
   ]);
 
   const names = new Set(requested.flat().map(({ pathname }) => pathname.slice(1)));

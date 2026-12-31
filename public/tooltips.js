@@ -321,28 +321,39 @@ export async function initTooltips(canHover = false, ctx = null) {
     show(targetEl, leafEl, tip, fromFocus);
   }
 
+  function textsOf(targetEl, leafEl, tip, own) {
+    const raw = String(tip.body || ''), si = raw.indexOf('\x1e');
+    const tech = si >= 0 ? raw.slice(0, si).trim() : raw;
+    const live = tip.isFallback ? '' : collectLiveFootnote(w, leafEl, targetEl);
+    return { tech, plain: own?.plain || (si >= 0 ? raw.slice(si + 1).trim() : ''), live: live !== tech && live !== raw ? live : '' };
+  }
+  /** What the rollover of `leaf` says, for the panel on touch screens: its element and texts, or null. */
+  async function readTip(leaf) {
+    const m = findMatch(leaf);
+    if (!m) return null;
+    const own = m.tip.module && await import(assetUrl('/plain_texts.js')).then((p) => p.loadPlain(m.tip.module)).catch(() => null);
+    return { el: m.el, title: m.tip.title, tag: m.tip.tag, ...textsOf(m.el, leaf, m.tip, own) };
+  }
+  if (matchMedia('(any-pointer: coarse)').matches) import(assetUrl('/tip_touch.js')).then((m) => m.provideTexts(readTip, appendRichSpan)).catch(() => {});
+
   function show(targetEl, leafEl, tip, fromFocus) {
     if (targetEl.matches(openMenuSel)) return;
     activeTarget = targetEl;
     shownTip = tip;
     const own = tip.module ? plainTexts?.peekPlain(tip.module) : null;
     if (own === undefined) fetchPlain(targetEl, leafEl, tip, fromFocus);
-    const liveNote = !tip.isFallback ? collectLiveFootnote(w, leafEl, targetEl) : '';
+    const { tech, plain, live } = textsOf(targetEl, leafEl, tip, own);
     headEl.hidden = !(tip.title || tip.tag);
     titleEl.textContent = tip.title || '';
     tagEl.hidden = !tip.tag;
     tagEl.textContent = tip.tag || '';
-    const rawBody = String(tip.body || '');
-    const si = rawBody.indexOf('\x1e');
-    const techTxt = si >= 0 ? rawBody.slice(0, si).trim() : rawBody;
-    const intTxt = own?.plain || (si >= 0 ? rawBody.slice(si + 1).trim() : '');
     bodyEl.replaceChildren();
-    appendRichSpan(bodyEl, techTxt);
-    intWrapEl.hidden = !intTxt;
+    appendRichSpan(bodyEl, tech);
+    intWrapEl.hidden = !plain;
     intWrapEl.replaceChildren();
-    if (intTxt) appendRichSpan(intWrapEl, intTxt);
-    liveEl.hidden = !(liveNote && liveNote !== techTxt && liveNote !== rawBody);
-    liveEl.textContent = liveNote || '';
+    if (plain) appendRichSpan(intWrapEl, plain);
+    liveEl.hidden = !live;
+    liveEl.textContent = live;
 
     tipEl.dataset.tone = tip.tone || 'neutral';
     tipEl.hidden = false;

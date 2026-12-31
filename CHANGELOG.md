@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.156] - 2026-12-31
+### Added
+- **Plain Words on the `ENGINE` Page (`public/engine_plain.js`, `public/engine_stages.js`, `public/engine_ui.js`, `public/engine.css`):** every stage, every panel, each of the 10 false rules, each of the 8 planted faults and each answer of the small checker has an explanation in everyday language. It stands on the page itself next to the technical text, which stays as it was, in 16 px on phones. `PLAIN WORDS: ON | OFF` in the header hides all of them, and the browser remembers it. Figures in these texts come from the files that the page loads.
+- **Rollover Texts on Touch Screens (`public/tip_touch.js`, `public/tip_touch.css`, `public/tooltips.js`):** a finger can't hover, so until now a phone showed none of them. On every page a tap on a label, a heading or a figure now opens its text in a panel at the bottom of the screen, and a button explains itself there if it is held down, without being pressed. A tap on a button still presses it. ✕, a pull downwards, Escape, Back on Android or a tap on a button closes the panel. Computers without a touch screen load nothing new. Tested in Chrome's phone emulation, not yet on an iPhone.
+
+### Fixed
+- **Unit of a Score on the `ENGINE` Page (`public/engine_stages.js`):** the score of the four ideas for new physics was labelled `log₁₀ B`. The forge stores the natural logarithm, so the label is `ln B₁₀` now. The numbers were right.
+
 ## [0.19.155] - 2026-12-31
 ### Added
 - **4 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0518` (`OperatorAlgebraAreaOperator`: Harlow's theorem for exact codes in finite dimension), `PP-0519` (`DeSitterFourDimensionalAsymptotics`, `DeSitterFourDimensionalCurvatureLimit`: the mean over random point sets gives the curvature of 4D de Sitter spacetime) and `PP-0520` (`CanonicalKQuasiLayerLinkSum`: orders with a fixed number of layers cancel in a sum that only counts links).

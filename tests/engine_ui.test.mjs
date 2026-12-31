@@ -255,7 +255,7 @@ test('Core #10 strictly lazy #engine invariants: +0 B cold boot, dynamic import 
   assert.ok(appSrc.includes("location.hash === '#engine'") && appSrc.includes("n: 'engine'"), 'app.js must wire #engine hash route and N hotkey');
 
   // 2. Strict CSP zero inline styles, zero innerHTML, in every script of the page and of the parts that moved away from it
-  for (const file of ['engine_ui.js', 'engine_stages.js', 'engine_witness.js', 'stage0_lrat.js', 'stage0_ui.js', 'stack_ray.js']) {
+  for (const file of ['engine_ui.js', 'engine_stages.js', 'engine_witness.js', 'engine_plain.js', 'stage0_lrat.js', 'stage0_ui.js', 'stack_ray.js']) {
     const src = fs.readFileSync(path.join(ROOT, 'public', file), 'utf8');
     assert.doesNotMatch(src, /\sstyle\s*=\s*["'`]|\.style\.|innerHTML\s*=/i, `${file} must not set inline styles or innerHTML`);
     assert.ok(!htmlSrc.includes(file) && !new RegExp(`^import\\s.*${file}`, 'm').test(appSrc), `${file} must load only when it is needed`);

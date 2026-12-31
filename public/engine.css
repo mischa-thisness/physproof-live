@@ -35,6 +35,23 @@
   .eg-head h2 { color: var(--ink-0); font-size: var(--fs-xl); font-weight: 500; letter-spacing: .02em; }
   .eg-head p { display: flex; flex-wrap: wrap; gap: 0 24px; color: var(--ink-2); }
 
+  /* The plain words of engine_plain.js: a paragraph on its own ground, and single sentences. One switch hides them all. */
+  .eg-say { display: grid; gap: var(--gap); max-width: 96ch; padding: 10px 12px; background: var(--s2); color: var(--ink-1); }
+  .engine-view .eg-say b { color: var(--ink-0); font-weight: 500; }
+  .eg-tell { max-width: 96ch; color: var(--ink-1); }
+  .eg-stage > .eg-say { margin-bottom: var(--sec); }
+  .eg-about { display: grid; gap: var(--gap); padding-bottom: var(--pad); }
+  .eg-about > .eg-tell { display: none; color: var(--ink-2); }
+  .eg-rail > .eg-tell { flex: 1 0 100%; }
+  .eg-read > .eg-tell { flex: 1 0 100%; }
+  .eg-switch { order: 1; margin-left: auto; align-self: center; }
+  .eg-fold summary { cursor: pointer; }
+  .eg-fold :is(dl, dd) { margin: 0; }
+  .eg-fold dt:not(:first-child) { margin-top: var(--gap); }
+  .eg-fold dt small { color: var(--ink-2); font-size: var(--fs-s); overflow-wrap: anywhere; }
+  .eg-terse :is(.eg-say, .eg-tell, .eg-about) { display: none; }
+  @media (any-pointer: coarse) { .engine-view:not(.eg-terse) .eg-about > .eg-tell { display: block; } }
+
   /* The strip: one drawing and one number for each stage. */
   .eg-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-block: 1px solid var(--rule-hi); }
   .eg-st { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 12px; border: 0; border-right: 1px solid var(--rule-hi); background: none; color: var(--ink-1); font: inherit; text-align: left; box-shadow: inset 0 2px 0 transparent; cursor: pointer; }
@@ -43,6 +60,7 @@
   .eg-st[aria-selected="true"] { background: var(--s2); box-shadow: inset 0 2px 0 var(--neon); }
   .eg-st b { font-weight: 500; letter-spacing: .03em; }
   .eg-st[aria-selected="true"] b { color: var(--neon); }
+  .eg-st > .eg-tell { order: 1; margin-top: 4px; }
   .eg-mini { display: block; height: 84px; margin: 6px 0 4px; }
   .eg-mini-svg { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
   .eg-n { color: var(--ink-0); font-size: var(--fs-xl); line-height: 1.3; white-space: nowrap; }
@@ -267,7 +285,10 @@
     .eg-st[aria-selected="true"] { box-shadow: inset 2px 0 0 var(--neon); }
     .eg-st:last-child { border-bottom: 0; }
     .eg-st > * { grid-column: 1; }
-    .eg-st > .eg-mini { grid-column: 2; grid-row: 1 / 5; align-self: center; height: 64px; margin: 0; }
+    .eg-switch { order: 0; }
+    .eg-say, .eg-res > .eg-tell, .eg-read > .eg-tell { font-size: var(--fs-l); }
+    .eg-st > .eg-tell { order: 0; grid-column: 1 / -1; margin: 0 0 2px; }
+    .eg-st > .eg-mini { grid-column: 2; grid-row: span 4; align-self: center; height: 64px; margin: 0; }
     .eg-cx { grid-template-columns: 14px repeat(2, minmax(0, 1fr)); }
     .eg-cx-h { display: none; }
     .eg-cx-f { grid-column: 2 / -1; }

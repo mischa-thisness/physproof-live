@@ -587,7 +587,7 @@ const DEFAULT_STAGE = 'refute';
 export async function mountEngineObservatory(rootEl, opts = {}) {
   if (!rootEl) return null;
   ensureEngineCss();
-  const [parts, witness] = await Promise.all([import(assetUrl('./engine_stages.js')), import(assetUrl('./engine_witness.js'))]);
+  const [parts, witness, words] = await Promise.all([import(assetUrl('./engine_stages.js')), import(assetUrl('./engine_witness.js')), import(assetUrl('./engine_plain.js'))]);
   const { h, nf, day } = parts;
 
   const state = {
@@ -609,6 +609,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
   // ── The frame ──
   const chip = (text, tip) => h('span', { tip, tabindex: 0 }, text);
+  const plain = words.createPlain({ h, state, W: witness, root: rootEl });
+  const about = h('div', { class: 'eg-about' }), returned = plain.tell('rail');
   const facts = h('p');
   const alert = h('p', { class: 'eg-r', role: 'alert', hidden: true });
   const stageEl = h('section', { class: 'eg-stage', role: 'tabpanel', id: 'eg-stage', tabindex: -1 });
@@ -619,7 +621,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   const button = (label, tip, click) => h('button', { type: 'button', class: 'btn', tip, on: { click } }, label);
   const integrity = h('details', { class: 'eg-integrity' },
     h('summary', null, chip('INTEGRITY', 'eng.integrity'), ' ', wholeLine),
-    wholeFacts,
+    plain.say('integrity'), wholeFacts,
     h('div', { class: 'eg-row' }, button('REFRESH', 'eng.tb.refresh', refresh), button('INSPECT LOCAL .BIN', 'eng.tb.inspect', () => localFile.click()), localFile));
   const moved = h('p', { class: 'eg-moved' }, chip('MOVED', 'eng.moved'),
     h('a', { class: 'eg-link', href: '#soc/stage0' }, 'stage-0 monitor and gates 01–04: SILICON'),
@@ -627,11 +629,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     opts.onOpenStack ? h('button', { type: 'button', class: 'eg-link', on: { click: (e) => { e.stopPropagation(); opts.onOpenStack(); } } }, 'vertical proof ray: STACK') : null);
 
   const stage0 = { rest };
-  const S = parts.createStages({ state, witness, stage0, refresh, opts: { ...opts, root: rootEl, targetModule: resolveEngineTargetModule, awaiting: AWAITING } });
+  const S = parts.createStages({ state, witness, stage0, refresh, opts: { ...opts, plain, root: rootEl, targetModule: resolveEngineTargetModule, awaiting: AWAITING } });
   const { stages } = S;
   const cells = stages.map(({ id, name }, i) => {
     const mini = h('span', { class: 'eg-mini' }), n = h('span', { class: 'eg-n' }, '…'), unit = h('span', { class: 'eg-u' }), extra = h('span');
-    const tab = h('button', { type: 'button', class: 'eg-st', role: 'tab', id: `eg-tab-${id}`, 'aria-controls': 'eg-stage', 'aria-selected': 'false', tabindex: -1, tip: `eng.s.${id}`, on: { click: () => open(i, true) } }, h('b', null, name), mini, n, unit, extra);
+    const tab = h('button', { type: 'button', class: 'eg-st', role: 'tab', id: `eg-tab-${id}`, 'aria-controls': 'eg-stage', 'aria-selected': 'false', tabindex: -1, tip: `eng.s.${id}`, on: { click: () => open(i, true) } }, h('b', null, name), plain.tell(`stage.${id}`), mini, n, unit, extra);
     return { tab, mini, n, unit, extra };
   });
   const strip = h('div', { class: 'eg-strip', role: 'tablist', 'aria-label': 'Stages of the engine', on: { keydown: (e) => {
@@ -642,7 +644,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     open(i);
     cells[i].tab.focus();
   } } }, cells.map((c) => c.tab));
-  rootEl.replaceChildren(h('header', { class: 'eg-head' }, h('h2', null, 'ENGINE'), facts), alert, strip, rail, stageEl, integrity, moved);
+  rootEl.replaceChildren(h('header', { class: 'eg-head' }, h('h2', null, 'ENGINE'), plain.button, facts), about, alert, strip, rail, stageEl, integrity, moved);
 
   /** The number, the drawing and the notes of one stage in the strip. */
   function fill(i) {
@@ -668,7 +670,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     ].filter(Boolean));
     alert.textContent = state.errorMsg;
     alert.hidden = !state.errorMsg;
-    rail.replaceChildren(h('span', null, 'RETURNS TO PROPOSE'), ...S.returns().map(([from, text, open]) => h('span', null, h('i', null, `${from} `), text, open ? h('span', { class: 'eg-a' }, open) : '')));
+    rail.replaceChildren(h('span', null, 'RETURNS TO PROPOSE'), ...S.returns().map(([from, text, open]) => h('span', null, h('i', null, `${from} `), text, open ? h('span', { class: 'eg-a' }, open) : '')), returned);
+    about.replaceChildren(plain.say('page'), plain.tell('touch'));
 
     const chain = state.chainStatus, head = parsed?.header;
     const links = !chain ? '' : chain.ok ? `${chain.checked} of ${head.episodeCount} links` : chain.available ? `chain broken: ${chain.reason}` : 'chain not checked, no SHA-256 here';
@@ -707,7 +710,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const active = globalThis.document?.activeElement, inside = active && stageEl.contains?.(active) && active !== stageEl;
     const place = inside && controls().filter((n) => label(n) === label(active)).indexOf(active);
     S.release();
-    stageEl.replaceChildren();
+    stageEl.replaceChildren(plain.say(`s.${stages[shown].id}`));
     progress = stages[shown].draw(stageEl) || null;
     if (inside) controls().filter((n) => label(n) === label(active))[Math.max(0, place)]?.focus({ preventScroll: true });
   }
@@ -827,7 +830,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   // ── The forgeries run in short pieces after the first paint, and stop while the page is hidden ──
   function rest(phase) {
     if (phase === 'two') arrived('attack');
-    else { fill(stages.findIndex((s) => s.id === 'attack')); progress?.(); }
+    else {
+      fill(stages.findIndex((s) => s.id === 'attack'));
+      progress?.();
+      if (phase === 'three' && state.attack.three.done && stages[shown]?.id === 'attack') stageEl.firstChild?.replaceWith(plain.say('s.attack')); // it now knows the count
+    }
     return new Promise((go, stop) => {
       const next = () => { if (destroyed) stop(new Error('closed')); else if (paused) waiting.push(next); else go(); };
       setTimeout(next, 0);
