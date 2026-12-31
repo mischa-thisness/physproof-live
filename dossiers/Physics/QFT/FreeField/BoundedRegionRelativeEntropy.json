@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.BoundedRegionRelativeEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For a smooth wave of a free field with mass, relative entropy to the vacuum is finite in every bounded region, never shrinks when the region grows, and tends to the value of half of space.",
+    "formal_envelope": "The free scalar field with mass m > 0 in flat 4D spacetime. Regions are open, bounded and not empty. For the limit they lie inside each other and together fill a wedge. The states are coherent; some results also cover the vacuum changed by a unitary operator of a bounded region.",
+    "proof_engine": "The vacuum is cyclic and separating for each region. A smaller algebra gives a smaller number. The cut-off versions converge as the algebras grow, and so does relative entropy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.BoundedRegionRelativeEntropy.bounded_region_coherent_nonzero_and_exhaustion_witness",
+      "PhysProof.Physics.QFT.FreeField.BoundedRegionRelativeEntropy.bounded_region_causalComplement_zero_vs_wedge_pos_witness",
+      "PhysProof.Physics.QFT.FreeField.BoundedRegionRelativeEntropy.bounded_region_non_weyl_unitary_witness"
+    ],
+    "audit_notes": "Standard axioms only. For unitary changes, a finite value and the bound by the boost energy need two conditions: the region lies in the wedge, and the generator of the boosts can be applied to the changed state. The limit needs neither a finite value nor this second condition."
+  },
+  "literature": {
+    "bib_keys": [
+      "Araki1975",
+      "Longo2019Coherent",
+      "ReehSchlieder1961"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Araki1975",
+        "ref": "Publ. RIMS 11, 809 (1975)",
+        "role": "Relative entropy, and that it does not grow for a smaller algebra"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReehSchlieder1961",
+        "ref": "Nuovo Cimento 22, 1051 (1961)",
+        "role": "The vacuum is cyclic for every open region"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Longo computes the value on a wedge. That relative entropy converges along growing algebras is a known property. Here it is proved for cyclic and separating vectors.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has von Neumann algebras, not this entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field with mass in flat 4D spacetime, coherent waves, open and bounded regions. No measurement.",
+      "where_idealization_breaks": [
+        "Fields that interact or have no mass are left out.",
+        "So is curved spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Look at the sea through a small window. You notice a wave only by what passes there. A larger window never tells you less. As the windows grow and fill half of space, what they tell you rises to what the whole half would tell. You don’t see a wave whose source no signal can link to the window.",
+    "paper_vs_kernel_trap": "`bounded_region_coherent_arakiRelativeEntropy_tendsto_wedge` gives a limit and an upper bound. It gives no formula for a single bounded region, and it compares two states: it isn’t the entropy of the region.",
+    "key_equation_ascii": "O1 in O2 in ... , union = W  =>  S_On(wave || vacuum) rises to S_W(wave || vacuum)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "Take the balls of radius 1, 2, 3 and so on, and keep of each the part inside the wedge. These pieces are bounded, lie inside each other and fill the wedge. The value rises from piece to piece or stays the same."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The field has mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "The field in this library is built for m > 0. Fields without mass aren’t covered.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The regions fill the wedge",
+      "formal_binder": "(hO_union : (⋃ n, O n) = rightRindlerWedge)",
+      "what_breaks_if_dropped": "If they stop growing earlier, the values still rise, but nothing says that they reach the value of the wedge.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.BoundedRegionRelativeEntropy.bounded_region_coherent_arakiRelativeEntropy_tendsto_wedge",
+    "informal_claim": "For the free scalar field with mass m > 0 on flat 4D spacetime and a monotone sequence of nonempty bounded open regions whose union is the right wedge, the Araki relative entropy of the coherent state of any Schwartz function to the vacuum is monotone along the sequence, bounded by the wedge value, and converges to it; the supremum equals the wedge value.",
+    "key_tactic_idioms": [
+      "refine",
+      "tendsto_atTop_iSup",
+      "le_antisymm"
+    ],
+    "anti_goodhart_lesson": "State what a limit theorem leaves open for each single member of the sequence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a formula or a lower bound for one bounded region."
+}

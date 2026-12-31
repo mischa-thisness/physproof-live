@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.QuantumGravity.Extremal5DMicrostateEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For one special black hole in five dimensions, a mixed state on the counted string states has an entropy close to a quarter of the area for large momentum exactly if it is almost evenly mixed.",
+    "formal_envelope": "The extremal black hole with charges Q₁, Q₅ > 0 and momentum N, with N growing. String theory supplies the count and the radii. “Almost evenly mixed” means: the relative entropy to the evenly mixed state, divided by area/4G₅, tends to 0.",
+    "proof_engine": "On d states, −tr ρ log ρ plus the relative entropy to the evenly mixed state is always log d. An older file shows: log d matches area/4G₅ in the limit. Only the relative entropy can spoil the match."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumGravity.Extremal5DMicrostateEntropy.pure_microstate_family_fails_horizonArea_match",
+      "PhysProof.QuantumGravity.Extremal5DMicrostateEntropy.witness_nonuniform_family_still_matches_horizonArea",
+      "PhysProof.QuantumGravity.Extremal5DMicrostateEntropy.witness_Q1_Q5_one_exact_entropies_and_sharpness"
+    ],
+    "audit_notes": "Standard axioms only. The count is a definition in the older file, and the three relations between charges and radii are hypotheses. The space of states is built from the count: it has as many dimensions as the number says."
+  },
+  "literature": {
+    "bib_keys": [
+      "StromingerVafa1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StromingerVafa1996",
+        "ref": "Phys. Lett. B 379, 99 (1996)",
+        "role": "The count of the states and its match with the area"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StromingerVafa1996",
+        "ref": "Phys. Lett. B 379, 99 (1996)",
+        "role": "The count of the states and its match with the area"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper counts states. Here the count becomes the entropy −tr ρ log ρ of a mixed state, and it is worked out for which states the match with the area holds.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and logarithms, not this entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One kind of extremal black hole with three charges in five dimensions, for large momentum. No measurement.",
+      "where_idealization_breaks": [
+        "Every other black hole is left out, also the ones in the sky.",
+        "Nothing says in which state the black hole is."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Think of a lock with d possible codes. If you know nothing about the code, your ignorance is log d. If you know the code, it is 0. For this black hole, log d is close to a quarter of the area. So here the area says about how much somebody misses who can’t tell the string states apart.",
+    "paper_vs_kernel_trap": "`microstate_family_matches_5D_horizonArea_iff_subarea_relativeEntropy` tells for which states the match holds. It doesn’t say that the black hole is in one of them, and it doesn’t explain the factor 1/4G.",
+    "key_equation_ascii": "S(rho_N) / (A / 4 G5) -> 1   <=>   D(rho_N || even mixture) / (A / 4 G5) -> 0",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take Q₁ = Q₅ = 1. For N = 1, 2, 3 there are 8, 40 and 160 states. The evenly mixed state then has the entropy log 8, log 40 and log 160, and every pure state has 0."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The state is almost evenly mixed",
+      "formal_binder": "",
+      "what_breaks_if_dropped": "A pure state has entropy 0 at every N, and then the match fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumGravity.Extremal5DMicrostateEntropy.pure_microstate_family_fails_horizonArea_match",
+      "witness_module": "PhysProof.Physics.QuantumGravity.Extremal5DMicrostateEntropy"
+    },
+    {
+      "hypothesis_label": "The radius for the charge Q₅ is the one from string theory",
+      "formal_binder": "h_string_D5",
+      "what_breaks_if_dropped": "Without the link between charges and radii, the area has nothing to do with the count.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumGravity.Extremal5DMicrostateEntropy.microstate_family_matches_5D_horizonArea_iff_subarea_relativeEntropy",
+    "informal_claim": "For fixed Q₁, Q₅ > 0, positive G₅, string coupling, string scale and circle radius, and radii given by the three string theory charge relations for N ≥ 1, a family of density matrices ρ_N on stateCount(Q₁Q₅, N) states satisfies S(ρ_N)/(A/4G₅) → 1 if and only if D(ρ_N ‖ uniform)/(A/4G₅) → 0.",
+    "key_tactic_idioms": [
+      "constructor",
+      "refine",
+      "simpa"
+    ],
+    "anti_goodhart_lesson": "If an entropy is a logarithm of a count only for one state, say for which other states the claim still holds.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a reason why the black hole should be in an almost evenly mixed state."
+}

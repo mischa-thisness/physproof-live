@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">For one black hole, the count of its states is an entropy, if all states are almost equally likely</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0517 · Extremal5DMicrostateEntropy · one extremal black hole in 5D, charges Q₁, Q₅ &gt; 0, momentum N → ∞</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">Two numbers, put in</text>
+<rect x="56" y="140" width="180" height="96" rx="4" fill="#111724" stroke="#34D399" stroke-width="1.2"/>
+<text x="146" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#EEF2F8" text-anchor="middle">Count of states d(N)</text>
+<text x="146" y="186" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">from string theory</text>
+<text x="146" y="216" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#34D399" text-anchor="middle">log d(N)</text>
+<rect x="266" y="140" width="180" height="96" rx="4" fill="#111724" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="356" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#EEF2F8" text-anchor="middle">Area A of the horizon</text>
+<text x="356" y="186" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">radii from string theory</text>
+<text x="356" y="216" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#A78BFA" text-anchor="middle">A / 4G₅</text>
+<text x="251" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#EEF2F8" text-anchor="middle">proved before: their ratio tends to 1 for large N</text>
+<line x1="50" y1="290" x2="452" y2="290" stroke="#1F2735" stroke-width="1"/>
+<text x="50" y="314" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#EEF2F8" text-anchor="start">Counts for Q₁ = Q₅ = 1</text>
+<text x="50" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8B97AC" text-anchor="start">N = 1:</text>
+<text x="98" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#34D399" text-anchor="start">8 states</text>
+<text x="184" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8B97AC" text-anchor="start">N = 2:</text>
+<text x="232" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#34D399" text-anchor="start">40 states</text>
+<text x="318" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8B97AC" text-anchor="start">N = 3:</text>
+<text x="366" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#34D399" text-anchor="start">160 states</text>
+<text x="50" y="368" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">The space of states is built from this number: d(N) dimensions.</text>
+<rect x="494" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">Entropy of a mixed state ρ on these states</text>
+<line x1="540" y1="330" x2="900" y2="330" stroke="#38445A" stroke-width="1.2"/>
+<line x1="540" y1="170" x2="900" y2="170" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="900" y="162" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#A78BFA" text-anchor="end">log d(N)</text>
+<rect x="560" y="170.0" width="46" height="160.0" fill="#34D399" fill-opacity="0.75"/>
+<text x="583" y="347" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">even</text>
+<text x="583" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">mixture</text>
+<rect x="646" y="181.2" width="46" height="148.8" fill="#34D399" fill-opacity="0.75"/>
+<rect x="646" y="170" width="46" height="11.2" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="669" y="347" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">almost</text>
+<text x="669" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">even</text>
+<rect x="732" y="250.0" width="46" height="80.0" fill="#F87171" fill-opacity="0.75"/>
+<rect x="732" y="170" width="46" height="80.0" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="755" y="347" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">far from</text>
+<text x="755" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">even</text>
+<rect x="818" y="170" width="46" height="160.0" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="841" y="347" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">pure</text>
+<text x="841" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">state</text>
+<text x="508" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Dashed: relative entropy to the even mixture. Heights are drawn, not computed.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#EEF2F8" text-anchor="start">S(ρ) + D(ρ ‖ even mixture) = log d(N)</text>
+<text x="50" y="492" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  S(ρ) agrees with A/4G₅ for large N exactly if D stays small</text>
+<text x="61" y="512" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">against the area.</text>
+<text x="50" y="532" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  No family of pure states does. Some uneven mixtures do.</text>
+<text x="50" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  So the match alone doesn’t show an even mixture.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Why the black hole should be in an almost even mixture.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Where the count and the radii come from. They are put in,</text>
+<text x="519" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">from Strominger and Vafa 1996.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Where the factor 1/4G comes from. S = A/4G stays assumed.</text>
+<text x="508" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Nothing about any other black hole, or those in the sky.</text>
+</svg>

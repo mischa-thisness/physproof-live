@@ -546,6 +546,22 @@ export const DOC_META = Object.freeze({
     date: '2026-12-28', docType: 'receipt', signal: '5 known counterexamples', words: 2031,
     summary: 'Kernel-checked proofs of five known counterexamples: KCBS contextuality, magic of two qubits, positive matrix words of degree 6, a 3D quantum cellular automaton, and the Bell inequality I3322. The counterexamples were known before; new are the proofs in Lean without axioms. 7 of 7 planted faults were caught.',
   },
+  'forge:docs/research/2026-12-30_forge1_open4_and_logger_receipt.md': {
+    date: '2026-12-30', docType: 'receipt', signal: 'AI benchmark · 20 of 20', words: 1127,
+    summary: 'The last four of the 20 proof tasks are solved: small inequalities about whole numbers, accepted by Lean and a second kernel, without axioms. A log lists all 17 attempts. Every attempt was started by hand, and later prompts held a written hint. Whether the engine beats a plain prompt is not measured here.',
+  },
+  'forge:docs/research/2026-12-30_forge3_benchmark40_receipt.md': {
+    date: '2026-12-30', docType: 'receipt', signal: '40 new tasks', words: 1328,
+    summary: 'Forty statements from PhysProof with their proofs removed, in four grades of difficulty. A hash decides which 20 are for practice and which 20 for the test, and the code blocks the test half. The original proofs are public, and no solver has been scored yet.',
+  },
+  'forge:docs/research/2026-12-30_gpu8_calibration_repeat_receipt.md': {
+    date: '2026-12-30', docType: 'receipt', signal: '2.97% of 9,000', words: 1467,
+    summary: 'On 28 December a flow model wrongly rejected 10 of 150 true cases, above the limit of 5%. With the same cutoff, the rules fixed beforehand and 9,000 trials on five trained ensembles it rejects 267, or 2.97% (95% interval 2.63% to 3.34%). Computed on a mostly synthetic simulator, not proved.',
+  },
+  'forge:docs/research/2026-12-30_gpu8_calibration_repeat_protocol.md': {
+    date: '2026-12-30', docType: 'blueprint', signal: 'Rules fixed first', words: 1900,
+    summary: 'The cutoff, the model, the 9,000 seeds and the way to judge the result of the repeated calibration test, written down and published before the first trial ran.',
+  },
   'forge:docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md': {
     date: '2026-12-28', docType: 'receipt', signal: 'AI benchmark · 16 of 20', words: 1707,
     summary: 'An AI solves 16 of 20 proof tasks after three rounds of repair (6, then 12, then 16). The extra checks catch 8 of 8 planted false proofs, plain Lean 1 of 8. On unseen tasks the learned rules bring no gain (1 of 12 before and after).',
@@ -1192,6 +1208,10 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'BENCHMARK · 20 OF 20', title: 'AI Benchmark: the Last 4 of 20 Tasks Solved, With a Log of Every Attempt (Started by Hand, Hints in the Prompts)', repo: 'forge', path: 'docs/research/2026-12-30_forge1_open4_and_logger_receipt.md' },
+          { kind: 'AUDIT', tag: 'BENCHMARK · 40 NEW', title: '40 New Proof Tasks From the Library, 20 for Practice and 20 Kept for the Test (No Solver Scored Yet)', repo: 'forge', path: 'docs/research/2026-12-30_forge3_benchmark40_receipt.md' },
+          { kind: 'AUDIT', tag: 'MEASURED · 9,000', title: 'Failed Calibration Test Repeated With 9,000 Trials: 2.97% Falsely Rejected, Limit 5% (Synthetic Simulator, Same Cutoff)', repo: 'forge', path: 'docs/research/2026-12-30_gpu8_calibration_repeat_receipt.md' },
+          { kind: 'SPEC', tag: 'PROTOCOL', title: 'Protocol for the Repeated Calibration Test, Fixed Before the First Trial', repo: 'forge', path: 'docs/research/2026-12-30_gpu8_calibration_repeat_protocol.md' },
           { kind: 'AUDIT', tag: 'CONTROL · 338 REGIONS', title: 'Neural Control with a Smaller Safe Set: the Checker Accepts 338 of 338 Regions in Lean (Idealized Models; the Checker Itself Is Not Proved)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
           { kind: 'AUDIT', tag: 'FALSIFIER · 5', title: 'Kernel-Checked Proofs of Five Known Counterexamples (KCBS, Magic, Word-6, BCC QCA, I3322)', repo: 'forge', path: 'docs/research/forge_falsifier_wave2_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCHMARK · 16 OF 20', title: 'AI Benchmark: 16 of 20 Tasks After Three Rounds, 8 of 8 Planted False Proofs Caught, No Gain on Unseen Tasks', repo: 'forge', path: 'docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md' },

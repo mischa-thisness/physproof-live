@@ -2860,6 +2860,22 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.ItFromBit.ArbitraryLevelDensityMatrices", "PhysProof.Foundations.ItFromBit.RuleSBall", "PhysProof.Foundations.ItFromBit.ManyQubitsFromLevelTheory"],
     relPaths: ["PhysProof/Foundations/ItFromBit/ArbitraryLevelDensityMatrices.lean", "PhysProof/Foundations/ItFromBit/RuleSBall.lean", "PhysProof/Foundations/ItFromBit/ManyQubitsFromLevelTheory.lean"],
   },
+  {
+    id: "relative-entropy-in-bounded-regions",
+    src: "/visuals/355_relative_entropy_in_bounded_regions.svg",
+    title: "What bounded regions can tell about a wave rises to what half of space can tell",
+    caption: "Special case (standard axioms): coherent waves, massive free scalar field, flat 4D. Finite, monotone, tends to the wedge value. No formula inside a bounded region.",
+    modules: ["PhysProof.Physics.QFT.FreeField.BoundedRegionRelativeEntropy"],
+    relPaths: ["PhysProof/Physics/QFT/FreeField/BoundedRegionRelativeEntropy.lean"],
+  },
+  {
+    id: "count-of-states-as-an-entropy",
+    src: "/visuals/356_count_of_states_as_an_entropy.svg",
+    title: "For one black hole, the count of its states is an entropy, if all states are almost equally likely",
+    caption: "Special case (standard axioms): one extremal 5D black hole, large momentum. Count and radii come from string theory. S = A/4G stays assumed.",
+    modules: ["PhysProof.Physics.QuantumGravity.Extremal5DMicrostateEntropy"],
+    relPaths: ["PhysProof/Physics/QuantumGravity/Extremal5DMicrostateEntropy.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
