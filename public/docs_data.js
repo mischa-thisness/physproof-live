@@ -590,6 +590,10 @@ export const DOC_META = Object.freeze({
     date: '2026-12-30', docType: 'blueprint', signal: 'Not run yet', words: 729,
     summary: 'Which sums the trial would compute, how they are checked and when it stops, written down before any machine is rented.',
   },
+  'forge:docs/research/2026-12-31_open5_four_missed_rtl_faults_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '81 of 81, one run', words: 2057,
+    summary: 'A solver found an input that exposes each of the four faults missed on 28 December. One simulation run with 1,601 newer test cases caught all 81 planted faults, which says nothing about other faults. The second tool passed its self-check on 10 of 11 unchanged blocks and failed on the outer one, so no certificate was issued.',
+  },
   'forge:docs/research/2026-12-28_physproof_bench_wave3_and_strict_ood_forgesim_receipt.md': {
     date: '2026-12-28', docType: 'receipt', signal: 'AI benchmark · 16 of 20', words: 1707,
     summary: 'An AI solves 16 of 20 proof tasks after three rounds of repair (6, then 12, then 16). The extra checks catch 8 of 8 planted false proofs, plain Lean 1 of 8. On unseen tasks the learned rules bring no gain (1 of 12 before and after).',
@@ -1236,6 +1240,7 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'SIMULATED · NO CERTIFICATE', title: 'Four Planted Chip Faults That Simulation Missed, and a Run That Caught All 81 (Computed and Simulated, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_open5_four_missed_rtl_faults_receipt.md' },
           { kind: 'AUDIT', tag: 'BENCHMARK · DRAW', title: 'General Advice or Not: 12 Proof Tasks, 12 Solved on Both Sides (Rules Fixed First, Tasks Seen in an Aborted Run)', repo: 'forge', path: 'docs/research/2026-12-30_forge1_h2h_fair_v2_receipt.md' },
           { kind: 'AUDIT', tag: 'CERTIFIED · MODELS', title: 'Larger Controllers and Harder Conditions: No Small Network Did Better Than the Best Linear Controller Found', repo: 'forge', path: 'docs/research/2026-12-30_gpu2_larger_controllers_harder_conditions_receipt.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · EXACT', title: 'Exact Quantum Sums Over Layered Orders of up to 20 Points (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-30_gpu4_layered_order_sums_cpu_receipt.md' },
