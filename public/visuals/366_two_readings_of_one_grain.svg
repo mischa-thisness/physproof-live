@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">If two effects show the same grain of spacetime, one fixes the other: 8 · c · α = 1</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0528 · CausalSetGrainTension · arithmetic on two assumptions that we added</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">Two readings of one grain size</text>
+<rect x="56" y="140" width="180" height="96" rx="4" fill="#111724" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="68" y="162" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#FBBF24" text-anchor="start">Black holes</text>
+<text x="68" y="184" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">c counts the point pairs</text>
+<text x="68" y="204" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">on a horizon. Their number</text>
+<text x="68" y="224" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">gives the entropy.</text>
+<rect x="266" y="140" width="180" height="96" rx="4" fill="#111724" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="278" y="162" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#A78BFA" text-anchor="start">Empty space</text>
+<text x="278" y="184" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">α is the strength of a</text>
+<text x="278" y="204" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">noise in its energy.</text>
+<line x1="146" y1="236" x2="226" y2="290" stroke="#FBBF24" stroke-width="2"/>
+<line x1="356" y1="236" x2="276" y2="290" stroke="#A78BFA" stroke-width="2"/>
+<rect x="161" y="290" width="180" height="44" rx="4" fill="#111724" stroke="#34D399" stroke-width="1.2"/>
+<text x="251" y="317" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#34D399" text-anchor="middle">the size of one grain</text>
+<text x="50" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#EEF2F8" text-anchor="start">grain = 2√c Planck lengths  and  grain = 1/√(2α) Planck lengths</text>
+<text x="50" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#EEF2F8" text-anchor="start">Both can only be right if 8 · c · α = 1.</text>
+<rect x="494" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#A78BFA" text-anchor="start">Pairs of c and α that fit together</text>
+<line x1="545" y1="350" x2="895" y2="350" stroke="#38445A" stroke-width="1.2"/>
+<line x1="545" y1="152" x2="545" y2="350" stroke="#38445A" stroke-width="1.2"/>
+<path d="M603.3 160.0 L609.2 177.3 L615.0 191.7 L620.8 203.8 L626.7 214.3 L632.5 223.3 L638.3 231.2 L644.2 238.2 L650.0 244.4 L655.8 250.0 L661.7 255.0 L667.5 259.5 L673.3 263.6 L679.2 267.4 L685.0 270.8 L690.8 274.0 L696.7 276.9 L702.5 279.6 L708.3 282.1 L714.2 284.5 L720.0 286.7 L725.8 288.7 L731.7 290.6 L737.5 292.4 L743.3 294.1 L749.2 295.7 L755.0 297.2 L760.8 298.6 L766.7 300.0 L772.5 301.3 L778.3 302.5 L784.2 303.7 L790.0 304.8 L795.8 305.8 L801.7 306.8 L807.5 307.8 L813.3 308.7 L819.2 309.6 L825.0 310.4 L830.8 311.2 L836.7 312.0 L842.5 312.7 L848.3 313.5 L854.2 314.2 L860.0 314.8 L865.8 315.5 L871.7 316.1 L877.5 316.7 L883.3 317.2 L889.2 317.8 L895.0 318.3" fill="none" stroke="#34D399" stroke-width="2.4"/>
+<circle cx="651.2" cy="245.6" r="5" fill="#FBBF24"/>
+<text x="661.1666666666666" y="237.6043956043956" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">c = 0.091, α ≈ 1.37</text>
+<text x="661.1666666666666" y="252.6043956043956" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">count of 2024</text>
+<circle cx="747.1" cy="295.2" r="5" fill="#FBBF24"/>
+<text x="757.072594216369" y="273.15172442698554" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">c ≈ 0.173, α ≈ 0.72</text>
+<text x="757.072594216369" y="288.15172442698554" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">count of 2019</text>
+<text x="545.0" y="367" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">0</text>
+<text x="661.6666666666667" y="367" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">0.1</text>
+<text x="778.3333333333334" y="367" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">0.2</text>
+<text x="895.0" y="367" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">0.3</text>
+<text x="537" y="354.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="end">0</text>
+<text x="537" y="278.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="end">1</text>
+<text x="537" y="202.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="end">2</text>
+<text x="895" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">count c</text>
+<text x="553" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">noise α</text>
+<text x="508" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Both counts are taken from papers. No value of the noise is used.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Both readings together give 8 · c · α = 1.</text>
+<text x="50" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  A noise weaker than 1/(8c) rules out the pair of</text>
+<text x="61" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">readings.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Drop one of them, and every noise strength above</text>
+<text x="61" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">zero fits again.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Nothing against the idea that spacetime has grains:</text>
+<text x="519" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">both readings are our own additions.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The strength of the noise isn’t known.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  A test with sky data is planned in writing. It has</text>
+<text x="519" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">not been run.</text>
+</svg>

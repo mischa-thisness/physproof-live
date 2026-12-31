@@ -1,8 +1,8 @@
 {
  "date": "2026-12-31",
- "stamp": "Lean statements read at PhysProof 5e034eb9, 31 December 2026",
+ "stamp": "Lean statements read at PhysProof f5d484e2, 31 December 2026",
  "commits": {
-  "main": "5e034eb9"
+  "main": "f5d484e2"
  },
  "links": [
   {
@@ -1353,7 +1353,7 @@
     "For Birkhoff: coordinates in which the area gives the radius, outside the horizon",
     "Light and planets are small, move in one plane, and are taken to first order in the mass"
    ],
-   "gap": "Birkhoff is proved on one patch outside the horizon, not for a whole spacetime. The waves are weak, plane and without a source, so their emission and the merger of black holes are left out. Nothing is proved inside matter. The measured numbers stand beside the proofs, not in them.",
+   "gap": "Birkhoff is proved on one patch outside the horizon, not for a whole spacetime. The waves are weak, plane and without a source, so their emission and the merger of black holes are left out. Inside matter one simple star is treated: round, at rest, with the same density everywhere. It solves the equation and joins the empty outside. For round bodies at rest with equal pressure in all directions and a mean density that doesn’t grow outwards, the radius is proved to be above 9/8 of the Schwarzschild radius. Real matter, rotation and stability are left out. The measured numbers stand beside the proofs, not in them.",
    "near": [
     {
      "name": "kerr_vacuum_einstein",
@@ -1378,6 +1378,22 @@
      "where": "main",
      "says": "Newton’s law for matter at rest, from an assumed balance of its energy flow with area; relative entropy does not enter",
      "mainLine": 3538
+    },
+    {
+     "name": "starPiecewiseMetric_global_solution",
+     "file": "PhysProof/Physics/Gravity/InteriorSchwarzschildStar.lean",
+     "line": 1676,
+     "where": "main",
+     "says": "star of even density at rest, inside and outside: Einstein’s equation holds on both sides and the metric joins at the surface",
+     "mainLine": 1676
+    },
+    {
+     "name": "buchdahl_compactness_bound_physical",
+     "file": "PhysProof/Physics/Gravity/InteriorSchwarzschildStar.lean",
+     "line": 1945,
+     "where": "main",
+     "says": "round body at rest, equal pressure in all directions, mean density not growing outwards: 2GM/(Rc²) is below 8/9",
+     "mainLine": 1945
     }
    ],
    "exp": {
@@ -1404,7 +1420,7 @@
    "scope": "",
    "theorems": [],
    "assumes": [],
-   "gap": "The chain ends in the equation we already had. It is proved that this can’t be otherwise as things stand: on a connected patch the heat rule at the fixed rate 1/(4Għ) and conserved energy have the same solutions as Einstein’s equation with some Λ. A prediction needs an extra assumption. For five of them the changed equation is worked out: entropy that depends on curvature, extra entropy that is produced, energy that leaks into Λ, a field whose entropy depends on curvature, and a logarithm of the area. None is derived from the quantum side or compared with data. The second in one case and the last at one size only look like another value of G. Without a number that differs, no experiment can favour the information story over general relativity.",
+   "gap": "The chain ends in the equation we already had. It is proved that this can’t be otherwise as things stand: on a connected patch the heat rule at the fixed rate 1/(4Għ) and conserved energy have the same solutions as Einstein’s equation with some Λ. A prediction needs an extra assumption. For five of them the changed equation is worked out: entropy that depends on curvature, extra entropy that is produced, energy that leaks into Λ, a field whose entropy depends on curvature, and a logarithm of the area. None is derived from the quantum side or compared with data. The second in one case and the last at one size only look like another value of G. On the other road, two readings of a grain size were tied to each other: if the number of point pairs at a horizon gives the entropy and a noise in the energy of empty space shows the same grain, then 8 × count × noise = 1. Both readings are assumptions of ours, and the test with sky data has not been run. Without a number that differs, no experiment can favour the information story over general relativity.",
    "near": [
     {
      "name": "nonlinear_chain_solutions_eq_gr_solutions",
@@ -1429,6 +1445,14 @@
      "where": "main",
      "says": "extra assumption “logarithm of the area”: at one size of horizon it is general relativity with another G",
      "mainLine": 2634
+    },
+    {
+     "name": "added_grain_identifications_lock_product",
+     "file": "PhysProof/Foundations/Pregeometry/CausalSetGrainTension.lean",
+     "line": 89,
+     "where": "main",
+     "says": "two added assumptions about one grain size: 8 × count × noise strength = 1; arithmetic, neither assumption is derived",
+     "mainLine": 89
     }
    ],
    "exp": {
@@ -2109,7 +2133,7 @@
     }
    ],
    "assumes": [],
-   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. With quantum phases, orders with at most two layers and all full orders with three layers are proved here to cancel strongly against their number, the latter at every coupling that is not resonant. The sums need not vanish. At resonant couplings the full three-layer orders even outweigh all orders that fit into flat 2D. At other couplings a bound would have to fall about like 2^(−n²/4) to decide that comparison, much faster than the one proved here. For a simpler action, which only counts links, the comparison is decided at some couplings: for orders with a fixed number of layers and links only between neighbouring layers, the sum becomes negligible against the number of orders that fit into flat 2D. Nothing shows that orders like a spacetime win. With real weights, an easier question, orders with three layers are not suppressed.",
+   "gap": "Counted fairly, almost all large orders have three layers and look like no spacetime. Some rule must suppress them. With quantum phases, orders with at most two layers and all full orders with three layers are proved here to cancel strongly against their number, the latter at every coupling that is not resonant. The sums need not vanish. At resonant couplings the full three-layer orders even outweigh all orders that fit into flat 2D. At other couplings a bound would have to fall about like 2^(−n²/4) to decide that comparison, much faster than the one proved here. Within one family it is proved that a rest stays: for three points in each outer layer and b in the middle, the sum is at least 2^b at every coupling, once b is large. Whether different layer sizes cancel each other is open. For a simpler action, which only counts links, the comparison is decided at some couplings: for orders with a fixed number of layers and links only between neighbouring layers, the sum becomes negligible against the number of orders that fit into flat 2D. Nothing shows that orders like a spacetime win. With real weights, an easier question, orders with three layers are not suppressed.",
    "near": [
     {
      "name": "norm_twoLayerWeightSum_le_three_pow_of_norm_le_one",
@@ -2158,6 +2182,14 @@
      "where": "main",
      "says": "with real weights, not the oscillating ones of the path integral: two-layer orders with many links become rare against those with few",
      "mainLine": 1171
+    },
+    {
+     "name": "stdLayeredOscillatingSum4D_three_three_eventually_ge_two_pow",
+     "file": "PhysProof/Foundations/Pregeometry/ThreeLayerIndepPolyLowerBound4D.lean",
+     "line": 8941,
+     "where": "main",
+     "says": "three points in each outer layer, b in the middle: at every coupling the sum of the phases is at least 2^b for large b; nothing about all layer sizes together",
+     "mainLine": 8941
     }
    ],
    "exp": {
@@ -2475,8 +2507,9 @@
     "B2"
    ],
    "title": "Points without a metric",
-   "text": "In the causal files a spacetime is a partial order with a number called dim and an arbitrary set function called volume. countingSpacetime sets dim := 4 by hand.",
-   "fix": "Embeddings into real metric fields."
+   "text": "In the causal files a spacetime used to be a partial order with a number called dim and an arbitrary set function called volume. For metrics on ℝ⁴ that are flat up to a positive factor, the order is now derived from the metric: it is the order of future-directed causal curves (metricCausalOrder_conformallyFlat_iff_precedes4), and the volume is the one of the metric. This joint is closed for conformally flat metrics. Curved cases beyond that aren’t covered.",
+   "fix": "Done for conformally flat metrics. Other curved spacetimes stay open.",
+   "closed": true
   }
  ],
  "plain": [

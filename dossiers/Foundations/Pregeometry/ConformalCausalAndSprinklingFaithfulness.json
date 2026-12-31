@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ConformalCausalAndSprinklingFaithfulness",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Multiply the flat metric of 4D spacetime by any factor above zero, which may change from place to place. Which event can influence which stays exactly the same.",
+    "formal_envelope": "Metrics on all of ℝ⁴ that are the flat one times a positive factor. An event comes before another if a causal curve made of finitely many smooth pieces leads from one to the other, towards the future.",
+    "proof_engine": "The factor doesn’t change which directions are allowed. A curve along allowed directions stays inside the flat light cone, and a straight line reaches every event in it."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ConformalCausalAndSprinklingFaithfulness.expConformalMetric4_causalOrder_witness",
+      "PhysProof.Pregeometry.ConformalCausalAndSprinklingFaithfulness.negConformalFactor4_breaks_causalOrder",
+      "PhysProof.Pregeometry.ConformalCausalAndSprinklingFaithfulness.intervalSprinklingFaithful_negative_controls"
+    ],
+    "audit_notes": "Standard axioms only. An example has a factor that varies and curvature at every point. With the factor −1 the statement fails. The file also has a sound rule for random points in place of an older one that no set of points could meet."
+  },
+  "literature": {
+    "bib_keys": [
+      "HawkingKingMcCarthy1976",
+      "Malament1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HawkingKingMcCarthy1976",
+        "ref": "J. Math. Phys. 17, 174 (1976)",
+        "role": "Causal order and the metric up to a factor"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Malament1977",
+        "ref": "J. Math. Phys. 18, 1399 (1977)",
+        "role": "Cause and effect fix the shape of spacetime"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers show that cause and effect fix the metric up to a factor. Here only the simple way back is shown, for the flat metric and its multiples.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives and curves, not causal order in spacetime.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All of ℝ⁴ with a metric that is flat up to a positive factor. No measurement.",
+      "where_idealization_breaks": [
+        "Most curved spacetimes, such as the outside of a black hole, aren’t flat up to a factor. They aren’t covered.",
+        "The order alone doesn’t give the factor. For that one has to count points."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Print a map on a rubber sheet and stretch it, more here and less there, but equally in all directions at each place. Distances change. Angles don’t, and here the angles are the light cones. So the question of which event can send a signal to which has the same answer before and after. Only the number of points in a region tells how much it was stretched.",
+    "paper_vs_kernel_trap": "`metricCausalOrder_conformallyFlat_iff_precedes4` covers metrics that are flat up to a factor. For a curved spacetime of another kind it says nothing.",
+    "key_equation_ascii": "x before y for the metric Omega * eta   <=>   x before y in the flat light cone      (Omega > 0)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the events (0; 0, 0, 0) and (1; 1, 0, 0) and any positive factor. The second lies just on the light cone of the first, so light can go from one to the other. No factor can change that. Then try the factor −1."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The factor is above zero",
+      "formal_binder": "(hΩ : ∀ x : Coordinates, 0 < Ω x)",
+      "what_breaks_if_dropped": "With the factor −1, space and time swap roles: of two events at the same time, one then comes first.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ConformalCausalAndSprinklingFaithfulness.negConformalFactor4_breaks_causalOrder",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ConformalCausalAndSprinklingFaithfulness"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ConformalCausalAndSprinklingFaithfulness.metricCausalOrder_conformallyFlat_iff_precedes4",
+    "informal_claim": "For every function Ω > 0 on ℝ⁴, two events are joined by a future-directed piecewise C¹ causal curve of the metric Ω·η if and only if the second lies in the closed future light cone of the first in Minkowski spacetime.",
+    "key_tactic_idioms": [
+      "constructor",
+      "induction",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Define the order by curves in the metric, not by the wanted answer. Otherwise the theorem repeats its own definition.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for a spacetime with curvature of another kind."
+}

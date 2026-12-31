@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CausalSetGrainTension",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Suppose spacetime has grains, and two effects both reveal their size: the entropy of black holes and a noise in the energy of empty space. Then one effect fixes the other: 8 × count × noise = 1.",
+    "formal_envelope": "Arithmetic with two assumptions that we added ourselves. First: the number of point pairs at a horizon gives exactly the known entropy. Second: the strength of the noise is half the square of Planck length over grain size.",
+    "proof_engine": "Each assumption gives the size of the grains by itself. Both sizes have to be equal, and that is one equation between the two numbers."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Foundations.Pregeometry.CausalSetGrainTension.added_grain_identifications_sharpness_witness",
+      "PhysProof.Foundations.Pregeometry.CausalSetGrainTension.relaxing_either_added_assumption_restores_consistency",
+      "PhysProof.Foundations.Pregeometry.CausalSetGrainTension.concrete_subplanck_and_superplanck_sprinkling_witnesses"
+    ],
+    "audit_notes": "Standard axioms only. This is no result against causal sets. If one of the two assumptions is dropped, or if each pair may count with a free factor, the tie is gone. No measured value of the noise is used in the file. The counts are taken from the papers and not derived."
+  },
+  "literature": {
+    "bib_keys": [
+      "BartonEtAl2019",
+      "HomsakVeroni2024",
+      "Ahmed2004Everpresent"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BartonEtAl2019",
+        "ref": "Phys. Rev. D 100, 126008 (2019)",
+        "role": "Counting points at a horizon"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Ahmed2004Everpresent",
+        "ref": "Phys. Rev. D 69, 103523 (2004)",
+        "role": "Noise in the energy of empty space"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers count pairs at horizons and study the noise. That one grain size is behind both, in this form, is an assumption of ours.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has real numbers and square roots. Nothing more is needed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A grain size, two numbers and one equation. No measurement of ours.",
+      "where_idealization_breaks": [
+        "The relation between noise and grain size is chosen by us. Another choice gives another number.",
+        "A plan for a test against sky data is written down. The test has not been run."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two clocks in one house should show the same time. One is read from black holes: how many grains fit on a horizon. The other is read from a faint noise in empty space. Both are supposed to tell the size of the same grain. Then you can’t set them separately. If the noise turned out to be much weaker than the count demands, at least one of our two readings would be wrong.",
+    "paper_vs_kernel_trap": "`added_grain_identifications_contradict_small_alpha` ends in a contradiction. It contradicts the two added assumptions together with a small noise, and not the idea that spacetime consists of points.",
+    "key_equation_ascii": "8 * c * alpha = 1,   grain / Planck length = 2 * sqrt(c)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the count c = √3/10 from the paper of 2019. The grain is then 2√c ≈ 0.83 Planck lengths, and the noise 1/(8c) ≈ 0.72. With the count 0.091, found by computer in 2024, it is 0.60 Planck lengths and 1.37."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The horizon count gives the entropy",
+      "formal_binder": "(hMol : HorizonMoleculeMatchesBH c_mol ℓ_cs ℓ_P)",
+      "what_breaks_if_dropped": "Without it the noise may be as small as you like.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.Pregeometry.CausalSetGrainTension.relaxing_either_added_assumption_restores_consistency",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CausalSetGrainTension"
+    },
+    {
+      "hypothesis_label": "The noise tells the grain size",
+      "formal_binder": "(hNoise : NoiseStrengthGrainReading α ℓ_cs ℓ_P)",
+      "what_breaks_if_dropped": "Without it the count still gives a grain size, but the noise is free.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.Pregeometry.CausalSetGrainTension.relaxing_either_added_assumption_restores_consistency",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CausalSetGrainTension"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.Pregeometry.CausalSetGrainTension.added_grain_identifications_lock_product",
+    "informal_claim": "If c·A/ℓ² = A/(4ℓ_P²) for all areas A > 0 and α = (ℓ_P/ℓ)²/2 with ℓ, ℓ_P > 0, then c > 0, α > 0, 8cα = 1 and ℓ/ℓ_P = 2√c.",
+    "key_tactic_idioms": [
+      "field_simp",
+      "nlinarith",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "A conflict between two assumptions is no verdict on the theory in which they were made. Say who added them.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the strength of the noise from the points themselves instead of choosing it."
+}

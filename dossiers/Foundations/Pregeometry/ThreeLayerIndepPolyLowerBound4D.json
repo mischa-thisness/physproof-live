@@ -1,0 +1,139 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeLayerIndepPolyLowerBound4D",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Add up all orders with layers of 3, b and 3 points as waves. Whatever the coupling, for large b the sum is at least 2^b in size.",
+    "formal_envelope": "Finite orders with three layers, the outer ones fixed at 3 points each. Every order counts as a wave of size 1. Its phase is the 4D layer action times one number, the coupling. Depending on the coupling, the bound may start at another b.",
+    "proof_engine": "For fixed outer layers the sum splits into finitely many terms. Each is a polynomial in b times a power with the exponent b. The largest power wins, and its base is at least 2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.ThreeLayerIndepPolyLowerBound4D.witness_k1_k2_exact_pi",
+      "PhysProof.Pregeometry.ThreeLayerIndepPolyLowerBound4D.witness_window_and_pi_separation",
+      "PhysProof.Pregeometry.ThreeLayerIndepPolyLowerBound4D.stdLayeredOscillatingSum4D_one_mid_one_pi"
+    ],
+    "audit_notes": "Standard axioms only. The bounds hold for one fixed size of the outer layers at a time. Sums of different sizes may still cancel each other, and the file says nothing about it."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The layer action in four dimensions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Phys. Rev. Lett. 104, 181301 (2010)",
+        "role": "The layer action in four dimensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The action is the known one in four dimensions. The sums over layered orders with fixed outer layers and their growth are our own.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has complex numbers and finite sums, not these orders.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Orders with three layers, 3 points at the bottom and 3 at the top. No measurement.",
+      "where_idealization_breaks": [
+        "In a full sum over all orders every layer size appears. Whether the sizes cancel each other is open.",
+        "Layered orders don’t look like spacetime. Why they should play no part in it is the question behind this file."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Imagine a choir in which every order of points sings one tone of the same strength, each at its own moment. If the voices were spread evenly, almost nothing would be heard. Here the middle layer grows and the outer layers stay small. The number of voices grows as 64^b. Much of it cancels, but at least 2^b remains, for every tuning.",
+    "paper_vs_kernel_trap": "`stdLayeredOscillatingSum4D_three_three_eventually_ge_two_pow` is a bound from below for one family of sizes. It doesn’t say that layered orders win in the full sum, nor that they drop out.",
+    "key_equation_ascii": "| sum over orders of exp(i beta S) |  >=  2^b   for 3 + b + 3 points, b large",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take one point below, b in the middle, one above, and the coupling π√6/4. The sum is 2(b − 1), so for b = 1 it is zero. With two points below and above and four in the middle its size is 408."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Three points in each outer layer",
+      "formal_binder": "stdLayeredOscillatingSum4D 3 b 3 maxK β",
+      "what_breaks_if_dropped": "With one point below and one above, the sum at one special coupling is only 2(b − 1).",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ThreeLayerIndepPolyLowerBound4D.stdLayeredOscillatingSum4D_one_mid_one_pi",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeLayerIndepPolyLowerBound4D"
+    },
+    {
+      "hypothesis_label": "The middle layer is large",
+      "formal_binder": "∀ᶠ b in atTop",
+      "what_breaks_if_dropped": "At the same coupling, the sum for a single middle point is exactly zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.ThreeLayerIndepPolyLowerBound4D.witness_window_and_pi_separation",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeLayerIndepPolyLowerBound4D"
+    },
+    {
+      "hypothesis_label": "Layers up to three points between a pair",
+      "formal_binder": "(hK : 3 ≤ maxK)",
+      "what_breaks_if_dropped": "The weights of the action belong together. With fewer layers it is a different action.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.ThreeLayerIndepPolyLowerBound4D.stdLayeredOscillatingSum4D_three_three_eventually_ge_two_pow",
+    "informal_claim": "For every real coupling β and every cut-off K ≥ 3, the sum of exp(iβS) over all three-layer partial orders with layers of 3, b and 3 points, with S the four-dimensional Benincasa–Dowker action, has absolute value at least 2^b for all sufficiently large b.",
+    "key_tactic_idioms": [
+      "filter_upwards",
+      "tendsto",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "A sum that stays large for fixed sizes says nothing about the sum over all sizes. Name the variable that is held fixed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add up the layer sizes too and find out how much of them cancels out."
+}

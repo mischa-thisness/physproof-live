@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Stretch flat spacetime by any positive factor: cause and effect stay as they are</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0525 · ConformalCausalAndSprinklingFaithfulness · metrics on ℝ⁴ that are flat up to a factor</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">Flat: the same scale everywhere</text>
+<path d="M81 157 L111 157 L96 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M81 187 L111 187 L96 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M81 213 L111 213 L96 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M81 243 L111 243 L96 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M81 269 L111 269 L96 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M81 299 L111 299 L96 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M81 325 L111 325 L96 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M81 355 L111 355 L96 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M143 157 L173 157 L158 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M143 187 L173 187 L158 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M143 213 L173 213 L158 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M143 243 L173 243 L158 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M143 269 L173 269 L158 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M143 299 L173 299 L158 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M143 325 L173 325 L158 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M143 355 L173 355 L158 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M205 157 L235 157 L220 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M205 187 L235 187 L220 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M205 213 L235 213 L220 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M205 243 L235 243 L220 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M205 269 L235 269 L220 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M205 299 L235 299 L220 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M205 325 L235 325 L220 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M205 355 L235 355 L220 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M267 157 L297 157 L282 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M267 187 L297 187 L282 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M267 213 L297 213 L282 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M267 243 L297 243 L282 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M267 269 L297 269 L282 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M267 299 L297 299 L282 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M267 325 L297 325 L282 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M267 355 L297 355 L282 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M329 157 L359 157 L344 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M329 187 L359 187 L344 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M329 213 L359 213 L344 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M329 243 L359 243 L344 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M329 269 L359 269 L344 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M329 299 L359 299 L344 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M329 325 L359 325 L344 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M329 355 L359 355 L344 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M391 157 L421 157 L406 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M391 187 L421 187 L406 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M391 213 L421 213 L406 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M391 243 L421 243 L406 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M391 269 L421 269 L406 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M391 299 L421 299 L406 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M391 325 L421 325 L406 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M391 355 L421 355 L406 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<rect x="494" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#A78BFA" text-anchor="start">Stretched: another scale at each place</text>
+<path d="M537.5 155.5 L570.5 155.5 L554 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M537.5 188.5 L570.5 188.5 L554 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M530.8417212681663 204.8417212681664 L577.1582787318337 204.8417212681664 L554 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M530.8417212681663 251.1582787318336 L577.1582787318337 251.1582787318336 L554 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M529.2222951375353 259.22229513753535 L578.7777048624647 259.22229513753535 L554 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M529.2222951375353 308.77770486246465 L578.7777048624647 308.77770486246465 L554 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M533.8672710180124 319.86727101801245 L574.1327289819876 319.86727101801245 L554 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M533.8672710180124 360.13272898198755 L574.1327289819876 360.13272898198755 L554 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M591.9247374394778 147.9247374394778 L640.0752625605222 147.9247374394778 L616 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M591.9247374394778 196.0752625605222 L640.0752625605222 196.0752625605222 L616 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M591.7709718719817 203.77097187198171 L640.2290281280183 203.77097187198171 L616 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M591.7709718719817 252.22902812801829 L640.2290281280183 252.22902812801829 L616 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M597.4663807016811 265.46638070168115 L634.5336192983189 265.46638070168115 L616 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M597.4663807016811 302.53361929831885 L634.5336192983189 302.53361929831885 L616 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M604.7007920730131 328.70079207301313 L627.2992079269869 328.70079207301313 L616 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M604.7007920730131 351.29920792698687 L627.2992079269869 351.29920792698687 L616 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M654.6277805675335 148.62778056753348 L701.3722194324665 148.62778056753348 L678 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M654.6277805675335 195.37221943246652 L701.3722194324665 195.37221943246652 L678 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M661.146564369317 211.14656436931705 L694.853435630683 211.14656436931705 L678 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M661.146564369317 244.85343563068295 L694.853435630683 244.85343563068295 L678 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M667.9328212101174 273.93282121011737 L688.0671787898826 273.93282121011737 L678 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M667.9328212101174 294.06717878988263 L688.0671787898826 294.06717878988263 L678 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M669.8508472073069 331.8508472073068 L686.1491527926931 331.8508472073068 L678 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M669.8508472073069 348.1491527926932 L686.1491527926931 348.1491527926932 L678 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M724.8408384002176 156.84083840021762 L755.1591615997824 156.84083840021762 L740 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M724.8408384002176 187.15916159978238 L755.1591615997824 187.15916159978238 L740 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M730.9083940655155 218.9083940655155 L749.0916059344845 218.9083940655155 L740 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M730.9083940655155 237.0916059344845 L749.0916059344845 237.0916059344845 L740 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M731.3694247997857 275.36942479978575 L748.6305752002143 275.36942479978575 L740 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M731.3694247997857 292.63057520021425 L748.6305752002143 292.63057520021425 L740 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M725.8750317346909 325.8750317346909 L754.1249682653091 325.8750317346909 L740 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M725.8750317346909 354.1249682653091 L754.1249682653091 354.1249682653091 L740 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M793.5886176280609 163.5886176280609 L810.4113823719391 163.5886176280609 L802 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M793.5886176280609 180.4113823719391 L810.4113823719391 180.4113823719391 L802 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M792.5742732589032 218.57427325890316 L811.4257267410968 218.57427325890316 L802 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M792.5742732589032 237.42572674109684 L811.4257267410968 237.42572674109684 L802 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M786.2062599239487 268.2062599239487 L817.7937400760513 268.2062599239487 L802 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M786.2062599239487 299.7937400760513 L817.7937400760513 299.7937400760513 L802 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M779.30376315893 317.30376315893005 L824.69623684107 317.30376315893005 L802 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M779.30376315893 362.69623684106995 L824.69623684107 362.69623684106995 L802 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M853.4970927673484 161.49709276734833 L874.5029072326516 161.49709276734833 L864 172 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M853.4970927673484 182.50290723265167 L874.5029072326516 182.50290723265167 L864 172 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M846.5093317587708 210.5093317587708 L881.4906682412292 210.5093317587708 L864 228 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M846.5093317587708 245.4906682412292 L881.4906682412292 245.4906682412292 L864 228 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M840.2712887246572 260.2712887246572 L887.7287112753428 260.2712887246572 L864 284 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M840.2712887246572 307.7287112753428 L887.7287112753428 307.7287112753428 L864 284 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<path d="M839.5037902682219 315.5037902682219 L888.4962097317781 315.5037902682219 L864 340 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.18"/>
+<path d="M839.5037902682219 364.4962097317781 L888.4962097317781 364.4962097317781 L864 340 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.14"/>
+<text x="50" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Yellow: what an event can reach. Blue: what can reach it.</text>
+<text x="508" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Sizes change, the opening angle of the light cones doesn’t.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  For every factor above zero, also one that varies: event</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">x can influence y exactly if it can in flat spacetime.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  An example has curvature at every point.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Random points: on average their number in a region gives</text>
+<text x="61" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">its volume, whatever the smooth factor.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Nothing about spacetimes that aren’t flat up to a factor,</text>
+<text x="519" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">such as the outside of a black hole.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The way back, from the order to the metric, isn’t shown.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  With a factor below zero it fails: space and time would</text>
+<text x="519" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">swap roles. The file has an example.</text>
+</svg>

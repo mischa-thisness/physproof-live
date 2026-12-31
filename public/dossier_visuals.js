@@ -2924,6 +2924,38 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.Gravity.ChainObservationalEquivalence"],
     relPaths: ["PhysProof/Physics/Gravity/ChainObservationalEquivalence.lean"],
   },
+  {
+    id: "waves-that-do-not-cancel",
+    src: "/visuals/363_waves_that_do_not_cancel.svg",
+    title: "Orders with three layers, added up as waves: much cancels, but at least 2^b stays",
+    caption: "Special case (standard axioms): outer layers of 3 points, middle layer large. Different layer sizes may still cancel each other.",
+    modules: ["PhysProof.Foundations.Pregeometry.ThreeLayerIndepPolyLowerBound4D"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/ThreeLayerIndepPolyLowerBound4D.lean"],
+  },
+  {
+    id: "light-cones-keep-their-angle",
+    src: "/visuals/364_light_cones_keep_their_angle.svg",
+    title: "Stretch flat spacetime by any positive factor: cause and effect stay as they are",
+    caption: "Special case (standard axioms): metrics on ℝ⁴ that are flat up to a positive factor. Other curved spacetimes aren’t covered.",
+    modules: ["PhysProof.Foundations.Pregeometry.ConformalCausalAndSprinklingFaithfulness"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/ConformalCausalAndSprinklingFaithfulness.lean"],
+  },
+  {
+    id: "the-smallest-star",
+    src: "/visuals/365_the_smallest_star.svg",
+    title: "A round star at rest has a smallest size: 9/8 of its Schwarzschild radius",
+    caption: "Special case (standard axioms): static, round, equal pressure in all directions. Known since 1916 and 1959; stability isn’t treated.",
+    modules: ["PhysProof.Physics.Gravity.InteriorSchwarzschildStar"],
+    relPaths: ["PhysProof/Physics/Gravity/InteriorSchwarzschildStar.lean"],
+  },
+  {
+    id: "two-readings-of-one-grain",
+    src: "/visuals/366_two_readings_of_one_grain.svg",
+    title: "If two effects show the same grain of spacetime, one fixes the other: 8 · c · α = 1",
+    caption: "Special case (standard axioms): arithmetic on two assumptions of ours. No verdict on causal sets, and no measured noise.",
+    modules: ["PhysProof.Foundations.Pregeometry.CausalSetGrainTension"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/CausalSetGrainTension.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();

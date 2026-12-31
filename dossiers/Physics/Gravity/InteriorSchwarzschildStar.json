@@ -1,0 +1,141 @@
+{
+  "module": "PhysProof.Physics.Gravity.InteriorSchwarzschildStar",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A round star at rest with the same density everywhere obeys Einstein’s equation inside and joins the empty space outside, as long as its radius is above 9/8 of its Schwarzschild radius.",
+    "formal_envelope": "Classical gravity, a round body at rest, no rotation, no cosmological constant. For the solution: the same density everywhere. For the limit: equal pressure in all directions, a mean density that doesn’t grow outwards, a radius above the Schwarzschild radius and no negative pressure at the surface.",
+    "proof_engine": "All parts of the curvature are computed from two functions of the radius. The pressure then follows from an equation of balance. The limit comes from comparing any such body with the star of even density."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.InteriorSchwarzschildStar.concrete_star_half_compactness_witness",
+      "PhysProof.Physics.Gravity.InteriorSchwarzschildStar.tolmanIV_nonconstant_buchdahl_witness",
+      "PhysProof.Physics.Gravity.InteriorSchwarzschildStar.negative_control_buchdahl_limit_eight_ninths",
+      "PhysProof.Physics.Gravity.InteriorSchwarzschildStar.negative_control_perturbed_grr_breaks_einstein"
+    ],
+    "audit_notes": "Standard axioms only. A star with a radius of twice its Schwarzschild radius is worked out, and a second body whose density varies. At the limit itself no such pressure exists. If one part of the metric is doubled, Einstein’s equation fails."
+  },
+  "literature": {
+    "bib_keys": [
+      "Schwarzschild1916Interior",
+      "Buchdahl1959"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Schwarzschild1916Interior",
+        "ref": "Sitzungsber. Preuss. Akad. Wiss., 424 (1916)",
+        "role": "The solution for a star of even density"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Buchdahl1959",
+        "ref": "Phys. Rev. 116, 1027 (1959)",
+        "role": "The limit 8/9 for round bodies"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Schwarzschild and Buchdahl work with formulas for a round body. Here every hypothesis on the functions inside is written out, also those on their derivatives.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives and matrices, not this geometry.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Static, round bodies in classical general relativity. The centre and the axis of the coordinates are left out. No measurement.",
+      "where_idealization_breaks": [
+        "No real matter has the same density at every pressure: sound would travel infinitely fast in it.",
+        "Nothing is said about whether such a star is stable or what happens to a body that is squeezed further."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pile up matter until its own weight becomes huge. Deep inside, the pressure has to carry everything above it. In Einstein’s theory pressure also adds to gravity, so it makes its own task harder. For a star of even density the pressure at the centre grows without limit as the radius comes down to 9/8 of the Schwarzschild radius. Below that nothing can hold it at rest.",
+    "paper_vs_kernel_trap": "`starPiecewiseMetric_global_solution` checks the equation inside and outside. At the surface it compares the metric and its bending there. One part of the metric has a kink at the surface, in these coordinates.",
+    "key_equation_ascii": "2 G M / (R c^2)  <  8/9",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Put the mass of the Sun into even density. Its Schwarzschild radius is about 2.95 km, so the smallest radius is 9/8 of that, about 3.3 km. The real Sun is about 700,000 km in radius, very far from the limit."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Below the limit",
+      "formal_binder": "(hbuch : starCompactness G (starEnclosedMass ρ₀ R) R c < 8 / 9)",
+      "what_breaks_if_dropped": "At 8/9 the pressure at the centre has no finite value, and no other solution takes its place.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.InteriorSchwarzschildStar.negative_control_buchdahl_limit_eight_ninths",
+      "witness_module": "PhysProof.Physics.Gravity.InteriorSchwarzschildStar"
+    },
+    {
+      "hypothesis_label": "Equal pressure in all directions",
+      "formal_binder": "(hiso : ∀ x ∈ U_int R, raise ... x 1 1 = raise ... x 2 2)",
+      "what_breaks_if_dropped": "If the pressure differs with direction, the comparison with the star of even density no longer works.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Mean density doesn’t grow outwards",
+      "formal_binder": "(hψ_anti : ∀ r ∈ Ioo 0 R, deriv ψ r ≤ 0)",
+      "what_breaks_if_dropped": "The proof compares the body with one of even density. With a heavy shell around a light core this fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.95,
+    "computation_weight": 0.02,
+    "information_weight": 0.03,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.InteriorSchwarzschildStar.starPiecewiseMetric_global_solution",
+    "informal_claim": "For G, ρ₀, R, c > 0 and 2GM/(Rc²) < 8/9 with M = (4/3)πR³ρ₀, the metric that is the interior Schwarzschild metric for r ≤ R and the exterior one for r > R solves Einstein’s equation with the perfect-fluid stress-energy inside and with zero outside. The metrics, the radial derivatives of g_00 and the extrinsic curvatures agree at r = R, and the pressure is positive at the centre and zero at the surface.",
+    "key_tactic_idioms": [
+      "field_simp",
+      "nlinarith",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "If a limit is strict, test the limit itself. A formula that only blows up there needs a separate proof that nothing else fits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add slow rotation, or ask whether the star is stable."
+}
