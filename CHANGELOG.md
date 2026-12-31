@@ -6,8 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.155] - 2026-12-31
+### Added
+- **4 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0518` (`OperatorAlgebraAreaOperator`: Harlow's theorem for exact codes in finite dimension), `PP-0519` (`DeSitterFourDimensionalAsymptotics`, `DeSitterFourDimensionalCurvatureLimit`: the mean over random point sets gives the curvature of 4D de Sitter spacetime) and `PP-0520` (`CanonicalKQuasiLayerLinkSum`: orders with a fixed number of layers cancel in a sum that only counts links).
+- **Pictures `357`, `358` and `359`:** the extra entropy of a code, curvature from random points with the simulated scatter, and the sum over layered orders, each with what is not shown.
+- **5 Journal Entries (`chronicle/milestones.json`):** the three proofs, the serial port in the isolation theorems of the chip design, and two comparisons without a winner: general advice for the proof engine, and small neural networks against a linear controller.
+- **7 Documents of the Proof Engine (`public/docs_data.js`):** three receipts of simulations and computed sums, the comparison with and without advice, one protocol and two plans for GPU runs that have not happened yet.
+
 ### Changed
 - **Stricter Cards for the Live Feed (`scripts/live_note.py`, `scripts/live_cards.py`, `scripts/live_watch.py`):** a draft card can't claim a result, and no card speaks about the work of people outside the project. A list of words refuses the plain cases, and a second reading by Claude Code looks for other wordings, now also in the cards that agents put into their commits. Tried with 46 cards that must not go out, some with instructions hidden in their lines: none got through in two runs. Since this version, the Legion also writes the automatic summaries (`--recap 3`).
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `L10`, `B6`, `B8` and `B9` name the new results and what is missing. No status changes: `L10` stays assumed, `B6` and `B9` stay missing, `B8` stays a special case, and 5 of 14 stay proved in full.
+- **Serial Port of the Chip Design (`public/lab_core.js`, 3 journal entries):** the texts said that serial output isn't compared. Now it is, and the texts say under which conditions, and that a program can still give its own secret away there.
+- **Page `SpectralGapTilingBridge`:** new theorems about tile grids and a clock, and a plain statement that they prove neither a spectral gap nor a link to the undecidable gap.
+- **Pages `FaithfulEmbedding`, `PoissonMinkowskiEmbeddingBoundary` and `PregeometryTarget`:** they say now that the volume rule in `VolumeFaithfulEmbedding` is flawed. It measures the image points and not the region between them, so in flat spacetime no causal set with an event meets it.
+
+### Fixed
+- **Theorems and Lines in the Header of the Index (`public/app.js`, `src/ssr_hydrate.ts`, `scripts/extract_physproof.py`):** the header also counted 41 files by other people, the journal only our own. Both count only our own now (new fields `project_loc`, `project_decls` and `project_theorems` in `meta.json`).
 
 ## [0.19.154] - 2026-12-31
 ### Added

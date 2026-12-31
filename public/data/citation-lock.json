@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-31T05:36:48Z",
+  "generated_at_utc": "2026-12-31T07:42:33Z",
   "sources": {
-    "references_bib_sha256": "5b1ed44edfccc32612195e2527d4768582628167bf71c709b44c9cb277d182ef",
-    "tag_registry_sha256": "68d7c91f8c696a16d0d11fab58372e99069ff9153bf8293544ed69914ccc1c4b",
+    "references_bib_sha256": "eb3732ad14ca3383f5ad2a5aa11b97ff29f6fe9e38d2390c7e4317770d44a6f3",
+    "tag_registry_sha256": "dbbef76e7266e56c5c68a3f190d3fb79d691d5c5a3910cc1d5006ee2f4e482ca",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 541,
-    "total_canonical_entries": 780
+    "references_bib_count": 542,
+    "total_canonical_entries": 782
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -234,6 +234,7 @@
     "Haldane1983": "doi:10.1103/physrevlett.51.605",
     "Hall2015": "doi:10.1007/978-3-319-13467-3",
     "Hardy2001FiveAxioms": "arxiv:quant-ph/0101012",
+    "Harlow2017": "doi:10.1007/s00220-017-2904-z",
     "HartleHawking1983": "doi:10.1103/physrevd.28.2960",
     "Hasse1936": "doi:10.1515/crll.1936.175.193",
     "Hastings2007": "doi:10.1088/1742-5468/2007/08/p08024",
@@ -1710,6 +1711,33 @@
           "Margherita Zuppardo",
           "Mauro Paternostro",
           "Tomasz Paterek"
+        ],
+        "year": 2016,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1607.03901": {
+      "canonical_key": "arxiv:1607.03901",
+      "kind": "arxiv",
+      "identifier": "1607.03901",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Harlow2017"
+      ],
+      "files": [],
+      "source_sha256": "f5d63a667f4730471958b757bda6a3911f9abba7d15e7fece4f6c6fc8e69dc8e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-31T06:47:41Z",
+      "resolved": {
+        "title": "The Ryu-Takayanagi Formula from Quantum Error Correction",
+        "authors": [
+          "Daniel Harlow"
         ],
         "year": 2016,
         "container": "arXiv"
@@ -7665,6 +7693,34 @@
           "Renner, Renato"
         ],
         "year": 2015,
+        "container": "Communications in Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/s00220-017-2904-z": {
+      "canonical_key": "doi:10.1007/s00220-017-2904-z",
+      "kind": "doi",
+      "identifier": "10.1007/s00220-017-2904-z",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Harlow2017"
+      ],
+      "files": [],
+      "source_sha256": "fe6fddd1121f1be734417d928d916b315c23505e9493c2dfa97d77921886598c",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-31T06:47:41Z",
+      "resolved": {
+        "title": "The Ryu–Takayanagi Formula from Quantum Error Correction",
+        "authors": [
+          "Harlow, Daniel"
+        ],
+        "year": 2017,
         "container": "Communications in Mathematical Physics"
       },
       "semantic_match": true,

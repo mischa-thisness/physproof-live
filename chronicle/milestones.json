@@ -25,6 +25,396 @@
   },
   "milestones": [
     {
+      "id": "an-area-made-by-a-code",
+      "short_label": "An area from a code",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T08:07:02Z",
+      "title": "If two sides can each restore their half of a hidden message, both hold the same extra entropy, and gravity calls it an area",
+      "summary": "In some models of gravity, space works like a code: what is inside is stored on the edge, spread out so that parts of the edge can restore parts of the inside. Daniel Harlow showed in 2017 what follows from this alone, and the computer has now checked his theorem for codes of finite size. Split the edge into two sides. Suppose each can restore its own part of the inside exactly. Then the entropy of each side is the entropy of its part inside plus an extra term, the same for both, and the code alone fixes it. It works the other way round, too: if there is such a term, both sides can restore their part. In gravity this extra term is an area. An example has two kinds of messages, one with extra term 0 and one with log 2, so the “area” depends on what is stored. If only one side can restore its part, all of it breaks down, and a second example proves that. The limits: nothing in the proof is a surface. That the term is the area of one, with a factor of a quarter, is still assumed. The codes are exact and finite, and those needed for gravity are neither. On the map the step stays “assumed”, and 5 of 14 steps on the main road are proved in full.",
+      "commits": {
+        "physproof": "9a2410c14a1b413a0219c67e47b813c67a7e3270",
+        "physproof_system": "1629299013d28f1ac73d9ab3af1fe589babc86f5",
+        "physproof_live": "d94267d7525908c7f952619e5637d779721ee9f0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.155",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 90,123 declarations plus 78,403 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2292,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.OperatorAlgebraAreaOperator"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0518"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "A code that two sides can each half restore contains something that behaves like an area.",
+        "text": "Both sides then hold the same extra entropy, fixed by the code alone. A theorem by Daniel Harlow, checked for finite codes. That it is the area of a real surface stays assumed."
+      }
+    },
+    {
+      "id": "curvature-from-random-points",
+      "short_label": "Curvature from points",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T08:06:02Z",
+      "title": "Random points carry the curvature of a four-dimensional expanding universe, on average; a single throw misses it by millions",
+      "summary": "Throw points at random into a spacetime and keep only their order: which one could have influenced which. Is the curvature still in there? Yes, on average, and now this is proved for a curved spacetime with four dimensions: de Sitter spacetime, the simplest expanding universe. Pick one point, count the points shortly before it in layers, and combine the counts with fixed weights. The mean over many throws comes closer and closer to the curvature the denser the points are. For a field that is 1 everywhere it tends to −6H², where H is the rate of expansion. And how far off is one single throw? We simulated that with a million points. The true value is −6, and single throws scatter by almost ten million. With denser points it even gets worse. Smoothing over a larger patch helps: if it is strong enough, the scatter shrinks as the points get denser. That part is computed, not proved, and a proof for a single throw is the next goal. The idea and the operator come from Benincasa and Dowker in 2010. The points are thrown into a spacetime that is already there. Why there should be one stays open, and on the map no status changes.",
+      "commits": {
+        "physproof": "9a2410c14a1b413a0219c67e47b813c67a7e3270",
+        "physproof_system": "1629299013d28f1ac73d9ab3af1fe589babc86f5",
+        "physproof_live": "d94267d7525908c7f952619e5637d779721ee9f0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.155",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 90,123 declarations plus 78,403 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them. The simulation was repeated in part with separate code.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2291,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalAsymptotics",
+          "PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalCurvatureLimit"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0519"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Random points know how strongly a universe is curved, but only on average.",
+        "text": "Proved for a simple expanding universe in four dimensions. In a simulation with a million points, single throws scatter by almost ten million around the true value −6."
+      }
+    },
+    {
+      "id": "flat-orders-cancel",
+      "short_label": "Flat orders cancel",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T08:05:02Z",
+      "title": "If spacetime is made of points in an order, any fixed number of flat layers cancels out, for a simple rule that only counts links",
+      "summary": "Suppose spacetime is not smooth, but a huge set of points, and all that is given is which point comes before which. Then there is a problem. Almost all such orders look like a cake with a few layers and like no spacetime at all. Why don’t we live in a cake? Quantum theory offers a way out: every order gets an arrow, all arrows are added up, and arrows that point against each other cancel. For two layers, Loomis and Carlip showed this in 2018. The computer has now checked it for any fixed number of layers, if links join only neighbouring layers and the rule that turns the arrows counts nothing but links. From two layers on there are at least 2^(n²/4) such orders of n points, yet for suitable strengths of the rule the sum of their arrows is no longer than (2k−1)ⁿ, with k the number of layers. That is tiny even next to the number of orders that fit into a flat spacetime with one space dimension. The limits: the real rule in four dimensions has more terms, orders with links that skip a layer are left out, and nothing here shows that orders like our spacetime win. On the map this step stays “missing”.",
+      "commits": {
+        "physproof": "9a2410c14a1b413a0219c67e47b813c67a7e3270",
+        "physproof_system": "1629299013d28f1ac73d9ab3af1fe589babc86f5",
+        "physproof_live": "d94267d7525908c7f952619e5637d779721ee9f0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.155",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 90,123 declarations plus 78,403 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2289,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.CanonicalKQuasiLayerLinkSum"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0520"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Why don’t we live in a cake? Orders with a few flat layers can cancel in a quantum sum.",
+        "text": "Proved for any fixed number of layers and a simple rule that only counts links. The full rule in four dimensions is still open, and so is why spacetime wins."
+      }
+    },
+    {
+      "id": "serial-port-between-programs",
+      "short_label": "The serial port, too",
+      "class": "RTL",
+      "date_utc": "2026-12-31T08:04:02Z",
+      "title": "What two separated programs send over the serial port is now part of the proof, and so are two ways to give a secret away",
+      "summary": "Two programs take turns on our processor and share only a mailbox. Earlier entries proved that neither learns more about the other, but left out the serial port, the line on which text leaves the chip. Now it is included. If the second program and the mailbox look the same to it in two runs, then every byte sent while it runs is the same too. For the first program, the records of the messages it sent are the same, and all bytes are if the second one never asks for a check. More interesting are two proofs of the opposite kind. A program that asks for a check only if its own secret byte isn’t zero shows on the serial port whether it is. The other program can do the same with the text that is printed at the end. In both cases the program gives its own secret away, and the small operating system doesn’t stop it. So the proof says that the system leaks nothing by itself, not that programs can’t talk. It holds for the model of the processor, for the circuit, and for the printed Verilog text, read by our own rules. When the bytes appear isn’t covered, the keys of the mailbox are public, and no chip has been made.",
+      "commits": {
+        "physproof": "9a2410c14a1b413a0219c67e47b813c67a7e3270",
+        "physproof_system": "1629299013d28f1ac73d9ab3af1fe589babc86f5",
+        "physproof_live": "d94267d7525908c7f952619e5637d779721ee9f0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.155",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed. In physproof-system, the packages build with Lean v4.37.0 on GitHub. A Gemini session wrote the proofs. A Claude session that had not written them read every statement before landing. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The main theorems use only propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2288,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "soc",
+          "label": "The chip design (#soc)",
+          "target": ""
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "The proof that two programs stay apart now covers the serial port, and shows two ways to leak.",
+        "text": "The system gives nothing away by itself. A program that acts on its own secret still can, and two examples prove it. About a model and its Verilog text, not a real chip."
+      }
+    },
+    {
+      "id": "two-honest-draws",
+      "short_label": "Two honest draws",
+      "class": "TOOL",
+      "date_utc": "2026-12-31T08:03:01Z",
+      "title": "Two honest draws: general advice doesn’t help the proof engine overall, and small neural networks don’t beat a simple controller",
+      "summary": "Two comparisons came out differently from what one might hope. First, the proof engine. It gives a language model a page of general advice for writing proofs. Does that help? On 12 tasks, one side got the advice and the other didn’t; the rest was the same, and the compiler’s errors were passed on in the same way. Both sides solved all 12 within three rounds. In the first round the advice led with 10 to 7, but such a gap also comes about by chance. It seemed to help with tasks that allow no axioms at all, and to get in the way with ordinary ones. An earlier run on the same tasks was stopped halfway; its log is published too. Second, control: for models of machines such as a cart with a pole, the computer proved limits for several small neural networks. For every machine where a network was compared, the best simple controller found, one that only multiplies and adds, did at least as well. Larger networks weren’t tried. So a proof that a network is safe is no sign that a network was needed.",
+      "commits": {
+        "physproof": "9a2410c14a1b413a0219c67e47b813c67a7e3270",
+        "physproof_system": "1629299013d28f1ac73d9ab3af1fe589babc86f5",
+        "physproof_live": "d94267d7525908c7f952619e5637d779721ee9f0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.155",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed for this entry. Gemini sessions ran both comparisons in physproof-forge. A Claude session that had not run them read the rules, the logs and the reports, and ran the tests: 1,304 pass, and all 471 planted faults in the checks were caught. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The certificates for the controllers use no axiom. The comparisons themselves are measured, not proved."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2288,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "engine",
+          "label": "How the engine proves (#engine/prove)",
+          "target": "prove"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Two honest draws: our engine’s advice and our small neural networks bring no overall gain.",
+        "text": "With or without the advice, all 12 proof tasks were solved. And where we compared, a simple controller did at least as well as a small network. Larger networks weren’t tried."
+      }
+    },
+    {
       "id": "a-wave-in-bounded-regions",
       "short_label": "A wave in small regions",
       "class": "PROOF",
