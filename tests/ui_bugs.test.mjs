@@ -1029,7 +1029,7 @@ test('stats strip in Chrome: the page starts without some figures of meta.json a
     return;
   }
   const meta = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'meta.json'), 'utf8'));
-  for (const key of ['project_modules', 'total_decls', 'areas']) delete meta.stats[key];
+  for (const key of ['project_modules', 'project_decls', 'total_decls', 'areas']) delete meta.stats[key];
   for (const key of ['native_decide_hits', 'native_decide_ceiling']) delete meta.trust_surface.physproof[key];
   delete meta.trust_contracts.repos.live.live_actuals.wasm_cores;
   const { srv, port } = await startStaticServer({ '/data/meta.json': meta });
