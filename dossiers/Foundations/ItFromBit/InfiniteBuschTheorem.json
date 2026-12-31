@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Quantum systems with countably many levels. Mathematics about chances, no measurement.",
       "where_idealization_breaks": [
-        "Sharp yes-or-no questions alone (Gleason’s theorem) are not treated for infinitely many levels.",
+        "Sharp yes-or-no questions alone (Gleason’s theorem) are treated in another file, InfiniteGleasonTheorem.",
         "Spaces without a countable basis are left out."
       ],
       "missing_omnibus_upgrade": null
@@ -119,5 +119,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove Gleason’s theorem for projections in a separable space."
+  "open_next_step": "Treat spaces without a countable basis."
 }

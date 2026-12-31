@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Realizes Wilson block averaging on Lp 2 of wilsonGibbs as a unit-norm self-adjoint positive star-projection aligned.",
-    "formal_envelope": "Covers continuous linear operator blockOperator on Lp 2 of finite-link wilsonGibbs measures, with SU(2).",
-    "proof_engine": "Wraps Mathlib L2 conditional expectation, identifying range as outsideSubspace and kernel as its orthogonal complement."
+    "plain_thesis": "Block averaging on a lattice is an orthogonal projection: symmetric, never longer than before, and the same when done twice.",
+    "formal_envelope": "Square-integrable real quantities of SU(N) links on a finite lattice, at any real coupling, with an example for SU(2).",
+    "proof_engine": "Takes Mathlib’s conditional expectation on square-integrable functions and shows what it keeps and what it sends to 0."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,12 +23,12 @@
     "adversarial_guards": [
       "PhysProof.WilsonBlockOperator.proper_block_not_strict_contraction"
     ],
-    "audit_notes": "Pure-kernel proof with zero sorrys and zero custom axioms, wrapping Mathlib condExpL2 projections alongside."
+    "audit_notes": "Standard axioms only, no sorry. The example is a quantity with mean 0 that one block leaves unchanged."
   },
   "literature": {
     "bib_keys": [
       "ReedSimon1980",
-      "Balaban1984"
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
@@ -37,20 +37,20 @@
         "role": "Self-adjoint Hilbert-space projections and orthogonal complements"
       },
       "direct_formalized_source": {
-        "bib_key": "Balaban1984",
-        "ref": "Sec. 1",
-        "role": "Block-averaging projection operator on finite-volume lattice L2 spaces"
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The block average as an operator"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Papers extend smooth block averages by density, whereas Lean defines blockOperator on all Lp.",
+    "hypothesis_delta": "Defined for all square-integrable quantities at once, not only for smooth ones.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has abstract orthogonal projections, not.",
+      "mathlib4": "Has orthogonal projections and the conditional expectation, not this model.",
       "physlib_physlean": "No Hilbert-space block-averaging operators for.",
       "coq_rocq": "None.",
       "isabelle_afp": "None.",
-      "other_lean": "First interacting lattice gauge L2."
+      "other_lean": "Builds on WilsonBlockL2."
     }
   },
   "empirical": {
@@ -61,9 +61,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Square-integrable real observables on finite SU(N) configuration spaces weighted by wilsonGibbs P.",
+      "validity_envelope": "Square-integrable quantities on finitely many links.",
       "where_idealization_breaks": [
-        "Infinite-volume lattices requiring inductive Hilbert-space limits"
+        "Infinite lattices are not covered."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Projecting L2 gauge states onto outsideSigma eliminates intra-block fluctuations while preserving expectations and fixing nonzero outside-block.",
-    "paper_vs_kernel_trap": "Textbooks derive self-adjointness from Boltzmann symmetry, whereas Lean gets IsStarProjection from condExpL2 and bridges pointwise heatBath.",
+    "physical_picture": "Think of a quantity as an arrow and of a block average as its shadow on a wall. The shadow is never longer than the arrow, and the shadow of the shadow is the same.",
+    "paper_vs_kernel_trap": "`norm_blockOperator` says that the operator has size 1, not less. As `proper_block_not_strict_contraction` proves, one block alone doesn’t shrink every quantity with mean 0.",
     "key_equation_ascii": "P_B^* = P_B, P_B^2 = P_B, ||P_B|| <= 1, ker(P_B) = range(P_B)^perp",
     "glossary_anchors": [
       "mathlib4",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Uniform bound for toLp lifting",
       "formal_binder": "(hbound : ∀ U, |F U| ≤ M)",
-      "what_breaks_if_dropped": "Without hbound, blockOperator works on Lp 2, yet blockOperator_toLp cannot lift F via memLp_two_of_bound.",
+      "what_breaks_if_dropped": "The operator itself needs no bound. Only its link to the average computed link by link does.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,16 +107,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "blockOperator_isStarProjection",
-    "informal_claim": "For any finite link set, plaquette set, block, and coupling, blockOperator forms a star-projection.",
+    "informal_claim": "For any finite set of SU(N) links, any block and any real coupling, the block average on square-integrable quantities is a self-adjoint idempotent operator.",
     "key_tactic_idioms": [
       "exact",
       "have",
       "rw",
       "simp"
     ],
-    "anti_goodhart_lesson": "Constructs centeredOriginState_ne_zero fixed by a proper block projection so the operator cannot.",
+    "anti_goodhart_lesson": "Say what a tool can’t do: a proper block fixes a quantity with mean 0 that isn’t 0.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Bound operator norms of alternating overlapping block projections for finite-volume Glauber spectral."
+  "open_next_step": "Bound the size of a product of several block averages on quantities with mean 0."
 }

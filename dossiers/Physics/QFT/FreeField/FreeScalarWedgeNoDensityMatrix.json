@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For one simple field, empty space seen from one wedge has no density matrix of its own, so the usual formula for entropy can’t be written down there.",
+    "formal_envelope": "The free scalar field with mass above 0 in flat 4D spacetime, in its vacuum, and the operators that belong to one wedge. A density matrix of its own means: the wedge has all bounded operators of some Hilbert space, and one operator of trace 1 gives all vacuum values.",
+    "proof_engine": "A density matrix commutes with itself, so it would belong to the operators that the wedge’s modular flow leaves unchanged. That flow is a boost, and boosts leave only the vacuum unchanged. So the density matrix would be a multiple of 1, and all operators of the wedge would commute. They don’t."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix.wedge_noncommuting_witness",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix.twoLevelModularData_has_density_matrix",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix.wedge_boost_vacuum_vs_oneParticle_control"
+    ],
+    "audit_notes": "Standard axioms only. As a control the same definitions do find the density matrix of a two-level system. The file doesn’t name the type of the algebra and doesn’t compute an entropy."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2018QFTEntanglement",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Rev. Mod. Phys. 90, 045003 (2018)",
+        "role": "Explains why regions have no density matrix in field theory"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "J. Math. Phys. 16, 985 (1975)",
+        "role": "The modular flow of a wedge is a boost"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Textbooks say this for regions in general and by the type of the algebra. The file treats one wedge of one field and argues with the modular flow directly.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Hilbert spaces and von Neumann algebras, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field with mass, its vacuum, one wedge, flat spacetime.",
+      "where_idealization_breaks": [
+        "Bounded regions, other states, interactions and curved spacetime are left out.",
+        "That the entropy is infinite is not proved."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Someone who accelerates forever sees only a wedge of spacetime, on one side of a plane. For an ordinary quantum system, a part has a density matrix, a table with all chances, and its entropy follows from this table. For the vacuum on the wedge there is no such table. The vacuum of the whole field does have one.",
+    "paper_vs_kernel_trap": "`freeScalar_wedge_no_density_matrix` speaks about the wedge’s own algebra. In the Hilbert space of the whole field the projector on the vacuum gives all these values. And “no density matrix” isn’t the same as “infinite entropy”.",
+    "key_equation_ascii": "no rho with  <Omega, a Omega> = tr(rho pi(a))  for all a in the wedge algebra",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "Take two levels with the chances 1/3 and 2/3. The diagonal matrix with these entries gives every expectation value. For the wedge no such table exists."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The modular flow leaves only multiples of 1 unchanged",
+      "formal_binder": "wedge_state_centralizer_eq_scalars",
+      "what_breaks_if_dropped": "For a two-level system more operators stay unchanged, and there a density matrix exists.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix.twoLevelModularData_has_density_matrix",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix"
+    },
+    {
+      "hypothesis_label": "π maps the wedge algebra onto all bounded operators of K",
+      "formal_binder": "(π : (wedgeVN m hm).toStarSubalgebra ≃⋆ₐ[ℂ] (K →L[ℂ] K))",
+      "what_breaks_if_dropped": "If the wedge algebra may be a part of the bounded operators, the space of the whole field and the projector on the vacuum will do.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix.freeScalar_wedge_no_density_matrix",
+    "informal_claim": "For the free scalar field of mass m > 0 in flat 4D spacetime there is no Hilbert space K, density operator ρ on K and *-isomorphism π from the algebra of the right wedge onto all bounded operators on K with ⟨Ω, aΩ⟩ = tr(ρ π(a)) for every a in this algebra.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "simpa"
+    ],
+    "anti_goodhart_lesson": "Say on which space an object does not exist; on a larger one it may exist.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for bounded regions, or show that the entropy grows without limit on finer and finer grids."
+}

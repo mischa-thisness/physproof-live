@@ -12,21 +12,21 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs finite-lattice SU(N) block heat-bath resampling operators and proves fiber probability normalization, idempotence, detailed balance.",
-    "formal_envelope": "Covers finite edge sets E, link blocks B, continuous Wilson actions, and uniformly bounded.",
-    "proof_engine": "Combines compact product-Haar continuity for fiberZ_pos with involutive two-copy block swaps."
+    "plain_thesis": "Redraws the links inside a block of a finite lattice with the right weights and proves: the chances add up to 1, doing it twice changes nothing, and the model’s balance is kept.",
+    "formal_envelope": "SU(N) variables on finitely many links, any block, any real coupling. Balance is proved for bounded measurable quantities.",
+    "proof_engine": "The weight inside a block is continuous on a compact space, so its integral is positive. Balance follows by swapping the block between two copies of the lattice."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verified pure-kernel finite-lattice heat-bath formalization with zero sorrys, zero custom axioms, and explicit SU(2)."
+    "audit_notes": "Standard axioms only, no sorry. Examples for SU(2) show a block with a positive average and one that kills all variation."
   },
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "Balaban1984"
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
@@ -35,20 +35,20 @@
         "role": "Compact SU(N) Wilson Boltzmann weights on product Haar space"
       },
       "direct_formalized_source": {
-        "bib_key": "Balaban1984",
-        "ref": "Sec. 1",
-        "role": "Conditional fiber partition functions over finite link blocks"
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The redrawing step and its properties"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires Fintype E for product Haar integration and explicit uniform observable bounds to justify.",
+    "hypothesis_delta": "Finitely many links, and quantities with a common bound.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Provides product measures, not conditional.",
+      "mathlib4": "Has product measures, not this step.",
       "physlib_physlean": "No lattice gauge heat-bath kernels.",
       "coq_rocq": "None.",
       "isabelle_afp": "None.",
-      "other_lean": "Core heat-bath resampling layer for."
+      "other_lean": "The later files on lattice blocks build on this one."
     }
   },
   "empirical": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Arbitrary finite link blocks B on finite compact SU(N) configuration spaces.",
       "where_idealization_breaks": [
-        "Non-compact gauge variables lacking finite invariant fiber partition functions"
+        "Infinite lattices are not covered."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A block heat-bath step freezes gauge links outside finite block B and resamples internal links.",
-    "paper_vs_kernel_trap": "Dividing by fiberZ inside two-copy integrals requires proving strict positivity, parametric measurability, and uniform compact lower bounds.",
+    "physical_picture": "Keep all links outside a block fixed and draw the links inside anew, as if the block sat in a heat bath. Then average the result. This is one step of a standard simulation method for lattice models.",
+    "paper_vs_kernel_trap": "The new chances are divided by `fiberZ`. Lean lets you divide by zero, so `fiberZ_pos`, that this number is positive, has to be proved first.",
     "key_equation_ascii": "E_mu[F * heatBath_B(G)] = E_mu[heatBath_B(F) * G]; fiberZ_B(U) > 0",
     "glossary_anchors": [
       "mathlib4",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Finite lattice edge set",
       "formal_binder": "[Fintype E]",
-      "what_breaks_if_dropped": "Without Fintype E, product Haar measure configMeasure cannot be constructed, preventing definition.",
+      "what_breaks_if_dropped": "With infinitely many links the measure used here is not defined.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,16 +105,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "fiberLaw_isProbability",
-    "informal_claim": "For any finite lattice E, link block B, coupling beta, and external configuration U.",
+    "informal_claim": "For finitely many SU(N) links, any block and any real coupling, the redrawing step has probability weights, is idempotent and satisfies detailed balance for bounded measurable quantities.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "exact",
       "rw"
     ],
-    "anti_goodhart_lesson": "Prove strict positivity fiberZ_pos before dividing so fiberLaw probability normalization never silently divides by zero.",
+    "anti_goodhart_lesson": "Prove that a number is positive before you divide by it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Package fiberLaw into a measurable Markov kernel in WilsonBlockKernel for nested sigma-algebra."
+  "open_next_step": "Extend the step to infinite lattices."
 }

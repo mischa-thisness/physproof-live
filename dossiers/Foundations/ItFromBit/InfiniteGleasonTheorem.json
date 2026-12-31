@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.InfiniteGleasonTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With infinitely many levels, too, sharp yes-or-no questions have chances of one kind only: those of one density matrix, if chances add up over countably many outcomes.",
+    "formal_envelope": "A complex Hilbert space with a countable, infinite basis. Every projection, a sharp yes-or-no question, gets a chance: never negative, 1 for the certain answer, additive for questions that exclude each other, also for countably many of them.",
+    "proof_engine": "The theorem for finitely many levels gives a density matrix on every finite part. Together they form one bounded positive operator. Countable additivity makes its trace 1 and carries the rule over to every projection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.infinite_gleason_normal_witness",
+      "PhysProof.ItFromBit.singular_gleason_counterexample",
+      "PhysProof.ItFromBit.gleason_opProjector_fails_dim_two"
+    ],
+    "audit_notes": "Standard axioms only. Not the first formalization: Mark J. Soares published one in July 2026 that is more general, for real and complex spaces and all separable dimensions from three on. This file was written separately."
+  },
+  "literature": {
+    "bib_keys": [
+      "Gleason1957",
+      "Soares2026Gleason"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Gleason1957",
+        "ref": "Indiana Univ. Math. J. 6, 885 (1957)",
+        "role": "The theorem, for real and complex separable spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Gleason1957",
+        "ref": "Indiana Univ. Math. J. 6, 885 (1957)",
+        "role": "The theorem, for real and complex separable spaces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Gleason also covers real spaces and gives finite and infinite dimensions in one statement. Here the finite case has its own file, and real spaces are left out.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Hilbert spaces and projections, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Quantum systems with countably many levels. Mathematics about chances, no measurement.",
+      "where_idealization_breaks": [
+        "Real Hilbert spaces and spaces without a countable basis are left out.",
+        "That chances in nature follow the two conditions is assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Ask an atom sharp yes-or-no questions about its infinitely many levels. Suppose each chance depends only on the question, and chances of answers that exclude each other add up, even for infinitely many answers. Then one density matrix holds all chances. If only finitely many have to add up, a strange rule appears: each single level has the chance 0, but the chance to be in some level is 1.",
+    "paper_vs_kernel_trap": "`separable_infinite_gleason_born_rule` assumes countable additivity, and it assumes that a chance doesn’t depend on the rest of the measurement. The theorem doesn’t explain why nature should do either.",
+    "key_equation_ascii": "mu(P) = tr(rho P)   for every projection P, with exactly one rho",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice"
+    ],
+    "try_it": "Give level n the chance 1/2 to the power n + 1, for n = 0, 1, 2 and so on. Then the question “is n even?” gets 1/2 + 1/8 + 1/32 + … = 2/3. This is part of `infinite_gleason_normal_witness`."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Chances add up over countably many outcomes",
+      "formal_binder": "(hσ : IsCountablyAdditiveProj μ)",
+      "what_breaks_if_dropped": "A rule built with an ultrafilter gives 0 to every single level and 1 to all together. No density matrix gives these chances.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.singular_gleason_counterexample",
+      "witness_module": "PhysProof.Foundations.ItFromBit.InfiniteGleasonTheorem"
+    },
+    {
+      "hypothesis_label": "There are more than two levels",
+      "formal_binder": "(hinf : ¬ Module.Finite ℂ H0)",
+      "what_breaks_if_dropped": "With two levels there are chances that add up and come from no density matrix.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.gleason_opProjector_fails_dim_two",
+      "witness_module": "PhysProof.Foundations.ItFromBit.InfiniteGleasonTheorem"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.separable_infinite_gleason_born_rule",
+    "informal_claim": "On an infinite-dimensional separable complex Hilbert space, every countably additive probability on the orthogonal projections is P ↦ tr(ρP) for exactly one positive operator ρ with trace 1.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Before you claim a theorem, look for an earlier proof and name it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat real Hilbert spaces, or spaces without a countable basis."
+}

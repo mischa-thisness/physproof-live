@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">The vacuum on one wedge has no density matrix of its own, for the free field with mass</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0514 · FreeScalarWedgeNoDensityMatrix · free scalar field, mass above 0, flat 4D spacetime</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">The wedge, on one side of a plane</text>
+<polygon points="190,262 302,150 302,374" fill="#38BDF8" fill-opacity="0.13"/>
+<line x1="78" y1="150" x2="302" y2="374" stroke="#8B97AC" stroke-width="1.1" stroke-dasharray="5 4"/>
+<line x1="78" y1="374" x2="302" y2="150" stroke="#8B97AC" stroke-width="1.1" stroke-dasharray="5 4"/>
+<line x1="65" y1="262" x2="320" y2="262" stroke="#38445A" stroke-width="1"/>
+<line x1="190" y1="384" x2="190" y2="140" stroke="#38445A" stroke-width="1"/>
+<text x="326" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B97AC" text-anchor="start">x</text>
+<text x="197" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B97AC" text-anchor="start">t</text>
+<path d="M229.2 289.4 Q209.6 262 229.2 234.6" fill="none" stroke="#A78BFA" stroke-width="1.7"/>
+<polygon points="229.2,231.6 222.2,237.6 230.2,241.6" fill="#A78BFA"/>
+<path d="M262.8 313.0 Q226.4 262 262.8 211.0" fill="none" stroke="#A78BFA" stroke-width="1.7"/>
+<polygon points="262.8,208.0 255.8,214.0 263.8,218.0" fill="#A78BFA"/>
+<path d="M296.4 336.5 Q243.2 262 296.4 187.5" fill="none" stroke="#A78BFA" stroke-width="1.7"/>
+<polygon points="296.4,184.5 289.4,190.5 297.4,194.5" fill="#A78BFA"/>
+<text x="338" y="190" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#A78BFA" text-anchor="start">Purple: boosts,</text>
+<text x="338" y="206" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#A78BFA" text-anchor="start">the wedge’s own</text>
+<text x="338" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#A78BFA" text-anchor="start">flow of time</text>
+<text x="338" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#38BDF8" text-anchor="start">Blue: points that</text>
+<text x="338" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#38BDF8" text-anchor="start">belong to it</text>
+<rect x="494" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">Why there is no density matrix</text>
+<circle cx="520" cy="146" r="10" fill="#111724" stroke="#F87171" stroke-width="1.2"/>
+<text x="520" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="650" fill="#EEF2F8" text-anchor="middle">1</text>
+<text x="540" y="147" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#EEF2F8" text-anchor="start">Suppose there is one, ρ.</text>
+<text x="540" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">It gives every vacuum value: ⟨Ω, aΩ⟩ = tr(ρ a).</text>
+<circle cx="520" cy="195" r="10" fill="#111724" stroke="#F87171" stroke-width="1.2"/>
+<text x="520" y="199" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="650" fill="#EEF2F8" text-anchor="middle">2</text>
+<text x="540" y="196" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#EEF2F8" text-anchor="start">ρ commutes with itself.</text>
+<text x="540" y="213" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">So the wedge’s flow leaves ρ unchanged.</text>
+<circle cx="520" cy="244" r="10" fill="#111724" stroke="#F87171" stroke-width="1.2"/>
+<text x="520" y="248" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="650" fill="#EEF2F8" text-anchor="middle">3</text>
+<text x="540" y="245" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#EEF2F8" text-anchor="start">That flow is a boost.</text>
+<text x="540" y="262" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">It leaves only multiples of 1 unchanged in the wedge.</text>
+<circle cx="520" cy="293" r="10" fill="#111724" stroke="#F87171" stroke-width="1.2"/>
+<text x="520" y="297" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="650" fill="#EEF2F8" text-anchor="middle">4</text>
+<text x="540" y="294" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#EEF2F8" text-anchor="start">So ρ is a multiple of 1.</text>
+<text x="540" y="311" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">Then tr(ρ ab) = tr(ρ ba): order wouldn’t matter.</text>
+<circle cx="520" cy="342" r="10" fill="#111724" stroke="#F87171" stroke-width="1.2"/>
+<text x="520" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="650" fill="#EEF2F8" text-anchor="middle">5</text>
+<text x="540" y="343" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#EEF2F8" text-anchor="start">But order does matter.</text>
+<text x="540" y="360" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">The wedge has operators that don’t commute.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What it means for entropy</text>
+<text x="50" y="468" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#EEF2F8" text-anchor="start">S = −tr(ρ log ρ)</text>
+<text x="212" y="468" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#C5CEDB" text-anchor="start">can’t even be written down there.</text>
+<text x="50" y="498" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">What works is a comparison of two states: relative entropy.</text>
+<text x="50" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">It is finite for simple waves and checked elsewhere in the library.</text>
+<text x="50" y="536" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">The vacuum of the whole field does have a density matrix,</text>
+<text x="50" y="555" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">the projector on it.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="468" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  That the entropy is infinite. That isn’t proved.</text>
+<text x="508" y="489" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Anything about regions of finite size.</text>
+<text x="508" y="510" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Anything about other fields, other states or mass 0.</text>
+<text x="508" y="531" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  “Of its own” means: on a Hilbert space whose bounded operators</text>
+<text x="519" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">are exactly the wedge’s operators.</text>
+</svg>

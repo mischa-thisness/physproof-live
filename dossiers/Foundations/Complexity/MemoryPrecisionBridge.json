@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "A learner with at most d^2 bits of memory needs at least c d log(1/eps) random linear equations to find d unknowns to precision eps.",
+    "plain_thesis": "A learner with at most d² bits of memory that finds every direction in d dimensions with chance 2/3 or more, to an error of at most eps, needs at least c·d·log(1/eps) random equations.",
     "formal_envelope": "Pure-kernel wrapper (assert_pure_kernel, scope=clauses) projecting components .2.2.2.2.2.2.2.2.1 and .2.2.2.2.2.2.2.2.2.",
     "proof_engine": "Extracts two clauses of the vendored theorem, one for a cube of signals and one for a sphere."
   },
@@ -37,7 +37,7 @@
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "OAI.MemoryPrecision",
-        "role": "Vendored Lean 4 proof of the two sample bounds in OpenAI's manuscript \"Memory and precision in noiseless Gaussian regression\" (27 September 2026)."
+        "role": "Vendored Lean 4 proof. The file keeps the bound for memory up to d² bits and worst-case signals, and a bound on the success for signals spread evenly over the sphere. From OpenAI, “Memory and precision in noiseless Gaussian regression” (27 September 2026)."
       },
       "modern_refinements": []
     },
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.Complexity.MemoryPrecision.memory_precision_cube_sample_lower_bound",
-    "informal_claim": "A learner with at most d^2 bits of memory needs at least c d log(1/eps) random linear equations to find d unknowns to precision eps.",
+    "informal_claim": "For d large enough, memory of at most d² bits and 0 < eps ≤ 1/10: a learner that finds every unit signal to angle eps with chance at least 2/3 needs at least c·d·log(1/eps) exact Gaussian equations.",
     "key_tactic_idioms": [
       "vendored existence proof",
       "Universe-polymorphic Mea",

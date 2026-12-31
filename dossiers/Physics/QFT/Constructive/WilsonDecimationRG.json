@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines the single-step block-marginal Wilson effective action on finite SU(N) lattices and proves exact.",
-    "formal_envelope": "Covers finite-edge SU(N) blockEffAction, Fubini-Haar coarse expectation identity, boundary limits.",
-    "proof_engine": "Combines strict fiberZ positivity, Fubini-Tonelli product Haar splitting, and positive."
+    "plain_thesis": "Average away some links of a finite lattice, and an exact energy rule for the remaining ones gives the same averages.",
+    "formal_envelope": "SU(N) variables on finitely many links, any block, any real coupling, for bounded measurable quantities that depend only on links outside the block.",
+    "proof_engine": "The new rule is minus the logarithm of the integral over the block. That integral is positive, and the order of integration can be exchanged."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -24,12 +24,12 @@
       "PhysProof.WilsonDecimationRG.const_mutant_fails_exactness",
       "PhysProof.WilsonDecimationRG.retained_blockEffAction_nonconstant"
     ],
-    "audit_notes": "Pure-kernel verified across all fifteen declarations with zero sorrys or custom axioms."
+    "audit_notes": "Standard axioms only, no sorry. For SU(2) at positive coupling an example shows that the new rule isn’t constant, and that a constant one gives a wrong average."
   },
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "Balaban1984"
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
@@ -38,20 +38,20 @@
         "role": "Finite-lattice Wilson action and positive plaquette expectations"
       },
       "direct_formalized_source": {
-        "bib_key": "Balaban1984",
-        "ref": "Sec. 1",
-        "role": "Single-step block-marginal effective action S_eff = -log Z_fiber"
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The exact rule for the remaining links"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Continuum perturbative RG truncates saddle-point expansions, whereas Lean uses finite-edge compactness.",
+    "hypothesis_delta": "Exact on a finite lattice. Textbook calculations mostly expand the new rule and cut off the series.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has Real.log and Fubini integration.",
+      "mathlib4": "Has logarithms and exchange of integrals, not this model.",
       "physlib_physlean": "No constructive lattice Wilsonian RG.",
       "coq_rocq": "None.",
       "isabelle_afp": "None.",
-      "other_lean": "First exact nonperturbative Wilsonian block."
+      "other_lean": "Builds on WilsonBlockResampling."
     }
   },
   "empirical": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact for arbitrary finite link blocks B on finite SU(N).",
+      "validity_envelope": "Finitely many links and any block. The rule is exact, but it is given as an integral, not as a formula.",
       "where_idealization_breaks": [
-        "Single-plaquette local truncations omitting generated multi-loop RG couplings"
+        "How the new rule looks for large blocks or in the limit of a fine lattice is not studied."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Integrating out SU(N) gauge links inside a finite block B defines an exact coarse.",
-    "paper_vs_kernel_trap": "A constant mutant action minus log Z reproduces the partition function under probability Haar measure.",
+    "physical_picture": "Blur a photo by averaging small groups of pixels. Here links are averaged away, and the file writes down which energy rule the remaining links obey. Nothing is neglected, but the rule may be complicated.",
+    "paper_vs_kernel_trap": "A constant rule also gives the right total, as `const_mutant_normalizes` shows. So the right total alone proves nothing; the averages have to agree.",
     "key_equation_ascii": "S_eff(B, U) = -log(fiberZ_B(U)); E_Gibbs[F] = (1/Z) * int F * exp(-S_eff) dU",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Positive coupling for non-constancy",
       "formal_binder": "(hβ : 0 < β)",
-      "what_breaks_if_dropped": "At beta = 0, blockEffAction vanishes identically by blockEffAction_zero_coupling, losing non-constancy.",
+      "what_breaks_if_dropped": "At coupling 0 the new rule is 0 everywhere, so it is constant.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.WilsonDecimationRG.blockEffAction_zero_coupling",
       "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG"
@@ -108,16 +108,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "integral_wilsonGibbs_eq_effective",
-    "informal_claim": "For any bounded measurable observable depending only on links outside finite block.",
+    "informal_claim": "For a bounded measurable quantity that depends only on links outside a block, its average in the Wilson model equals its average with the exact effective action of the remaining links.",
     "key_tactic_idioms": [
       "have",
       "simp",
       "rw",
       "apply"
     ],
-    "anti_goodhart_lesson": "Proves const_mutant_normalizes alongside const_mutant_fails_exactness, showing partition-function normalization alone fails.",
+    "anti_goodhart_lesson": "Test a new rule on averages, not only on the total: a constant rule passes the second test and fails the first.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Expand blockEffAction into local coarse plaquette interactions for small beta."
+  "open_next_step": "Expand the new rule in powers of the coupling, with a bound on the error."
 }

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Chances for sharp questions with infinitely many levels: one density matrix, no other rule</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0513 · InfiniteGleasonTheorem · complex Hilbert space with a countable, infinite basis</text>
+<rect x="36" y="98" width="430" height="250" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">Chances add up over countably many answers</text>
+<text x="50" y="139" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">Example: level n has the chance 1/2 to the power n + 1</text>
+<rect x="66" y="180.0" width="26" height="105.0" fill="#34D399" fill-opacity="0.75"/>
+<text x="79" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">1/2</text>
+<rect x="108" y="232.5" width="26" height="52.5" fill="#34D399" fill-opacity="0.75"/>
+<text x="121" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">1/4</text>
+<rect x="150" y="258.8" width="26" height="26.2" fill="#34D399" fill-opacity="0.75"/>
+<text x="163" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">1/8</text>
+<rect x="192" y="271.9" width="26" height="13.1" fill="#34D399" fill-opacity="0.75"/>
+<text x="205" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">1/16</text>
+<rect x="234" y="278.4" width="26" height="6.6" fill="#34D399" fill-opacity="0.75"/>
+<text x="247" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">1/32</text>
+<rect x="276" y="281.7" width="26" height="3.3" fill="#34D399" fill-opacity="0.75"/>
+<text x="289" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">1/64</text>
+<rect x="318" y="283.4" width="26" height="1.6" fill="#34D399" fill-opacity="0.75"/>
+<text x="331" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">1/128</text>
+<line x1="58" y1="285" x2="376" y2="285" stroke="#38445A" stroke-width="1"/>
+<text x="366" y="279" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8B97AC" text-anchor="start">…</text>
+<text x="50" y="324" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#EEF2F8" text-anchor="start">All levels together:  1/2 + 1/4 + 1/8 + …  =  1</text>
+<text x="50" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">“Is it in some level?” gets the same chance, 1.</text>
+<rect x="494" y="98" width="430" height="250" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">Only finitely many have to add up</text>
+<text x="508" y="139" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">The counterexample in the file</text>
+<rect x="524" y="283.5" width="26" height="1.5" fill="#F87171" fill-opacity="0.75"/>
+<text x="537" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="566" y="283.5" width="26" height="1.5" fill="#F87171" fill-opacity="0.75"/>
+<text x="579" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="608" y="283.5" width="26" height="1.5" fill="#F87171" fill-opacity="0.75"/>
+<text x="621" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="650" y="283.5" width="26" height="1.5" fill="#F87171" fill-opacity="0.75"/>
+<text x="663" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="692" y="283.5" width="26" height="1.5" fill="#F87171" fill-opacity="0.75"/>
+<text x="705" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="734" y="283.5" width="26" height="1.5" fill="#F87171" fill-opacity="0.75"/>
+<text x="747" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="776" y="283.5" width="26" height="1.5" fill="#F87171" fill-opacity="0.75"/>
+<text x="789" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="516" y1="285" x2="834" y2="285" stroke="#38445A" stroke-width="1"/>
+<text x="824" y="279" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8B97AC" text-anchor="start">…</text>
+<rect x="840" y="178" width="60" height="107" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="870" y="235" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="20" font-weight="650" fill="#EEF2F8" text-anchor="middle">1</text>
+<text x="870" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B97AC" text-anchor="middle">all levels</text>
+<text x="508" y="324" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#EEF2F8" text-anchor="start">All levels together:  0 + 0 + 0 + …  =  0</text>
+<text x="508" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="start">But “is it in some level?” gets the chance 1. No density matrix does that.</text>
+<rect x="36" y="366" width="430" height="238" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">The theorem</text>
+<text x="50" y="418" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#EEF2F8" text-anchor="start">μ(P) = tr(ρ P)   for every projection P</text>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#EEF2F8" text-anchor="start">with exactly one density matrix ρ</text>
+<text x="50" y="470" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#EEF2F8" text-anchor="start">Assumed for the chances μ(P):</text>
+<text x="50" y="488" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  never negative, and 1 for the certain answer</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  each depends on its question P alone, not on the rest</text>
+<text x="61" y="524" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">of the measurement</text>
+<text x="50" y="542" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  they add up for answers that exclude each other,</text>
+<text x="61" y="560" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">also for countably many of them</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="366" width="430" height="238" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="508" y="390" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="418" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Why nature should keep to these conditions stays open.</text>
+<text x="508" y="439" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Real Hilbert spaces and those that need uncountably</text>
+<text x="519" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">many levels aren’t covered.</text>
+<text x="508" y="481" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#EEF2F8" text-anchor="start">•  It isn’t the first computer-checked proof. Mark J. Soares</text>
+<text x="519" y="502" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#EEF2F8" text-anchor="start">published a more general one in July 2026, for real and</text>
+<text x="519" y="523" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#EEF2F8" text-anchor="start">complex spaces and all sizes from three levels on.</text>
+<text x="508" y="544" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Gleason proved it on paper in 1957.</text>
+</svg>

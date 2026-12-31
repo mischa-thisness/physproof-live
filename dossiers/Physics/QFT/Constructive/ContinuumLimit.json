@@ -25,14 +25,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Balaban1984",
-      "JaffeWitten2000"
+      "JaffeWitten2000",
+      "GrossWilczek1973"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Balaban1984",
-        "ref": "Section 1",
-        "role": "Renormalization group on the lattice."
+        "bib_key": "GrossWilczek1973",
+        "ref": "Phys. Rev. Lett. 30, 1343 (1973)",
+        "role": "The coupling of non-Abelian gauge theories fades at short distance"
       },
       "direct_formalized_source": {
         "bib_key": "JaffeWitten2000",

@@ -12,22 +12,22 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Identifies finite-lattice Wilson block heat-bath averaging with Mathlib condExpL2 and proves the Pythagorean variance decomposition.",
-    "formal_envelope": "Covers uniformly bounded measurable observables on finite SU(N) link spaces under wilsonGibbs, plus SU(2).",
-    "proof_engine": "Bridges pointwise fiber expectations to Mathlib condExpL2 with non-degenerate side-4 torus variance."
+    "plain_thesis": "Averaging over a block of the lattice splits the variance of a quantity exactly into what is left and what was removed.",
+    "formal_envelope": "Bounded measurable quantities of SU(N) links on a finite lattice, at any real coupling, with two examples for SU(2).",
+    "proof_engine": "The block average equals Mathlib’s conditional expectation almost everywhere, and that is an orthogonal projection. The balance is the theorem of Pythagoras."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verified pure-kernel proof with zero sorrys and zero custom axioms across general finite link."
+    "audit_notes": "Standard axioms only, no sorry."
   },
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "Balaban1984",
-      "Mathlib4"
+      "Mathlib4",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
@@ -36,20 +36,20 @@
         "role": "Finite-volume compact lattice Wilson-Gibbs measure"
       },
       "direct_formalized_source": {
-        "bib_key": "Balaban1984",
-        "ref": "Sec. 1",
-        "role": "Block-averaging conditional expectations on lattice gauge fields"
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The link to conditional expectation and the balance of variances"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Papers assume L2 integrability implicitly, whereas Lean requires finite link sets, measurability.",
+    "hypothesis_delta": "Assumes a common bound on the quantity.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Has abstract condExpL2, not Wilson-Gibbs.",
+      "mathlib4": "Has the abstract conditional expectation, not this model.",
       "physlib_physlean": "No constructive lattice gauge measures.",
       "coq_rocq": "None.",
       "isabelle_afp": "None.",
-      "other_lean": "Unique to PhysProof constructive QFT."
+      "other_lean": "Builds on WilsonBlockResampling."
     }
   },
   "empirical": {
@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Bounded measurable observables on finite compact SU(N) lattices at any real coupling.",
       "where_idealization_breaks": [
-        "Unbounded observables lacking finite second moments"
+        "Quantities without a common bound are not covered by this version."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Resampling gauge links inside a finite edge block while freezing outside links removes intra-block fluctuations.",
-    "paper_vs_kernel_trap": "Pointwise heatBath functions differ from Lp equivalence classes, so Lean links them almost everywhere using uniform bounds.",
+    "physical_picture": "Averaging over the links of a block removes the variation that comes from inside it. What is left and what was removed add up like the squares of the sides of a right triangle.",
+    "paper_vs_kernel_trap": "The two averages agree almost everywhere, not at every point. The theorem says that, and the bound on the quantity is used to show it.",
     "key_equation_ascii": "Var(F) = Var(heatBath_B(F)) + E[(F - heatBath_B(F))^2]",
     "glossary_anchors": [
       "mathlib4",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Uniform observable bound",
       "formal_binder": "(hbound : ∀ U, |F U| ≤ M)",
-      "what_breaks_if_dropped": "Without hbound, MemLp.of_bound cannot certify L2 membership for F under wilsonGibbs.",
+      "what_breaks_if_dropped": "Without the bound this proof can’t show that the square of the quantity has a finite average.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,16 +106,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "heatBath_ae_eq_condExpL2",
-    "informal_claim": "For uniformly bounded measurable observables on finite SU(N) link spaces, heatBath equals condExpL2.",
+    "informal_claim": "For a bounded measurable quantity F on finitely many SU(N) links, Var F = Var(E F) + mean of (F − E F)², where E is the block average.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "funext"
     ],
-    "anti_goodhart_lesson": "Companion theorems proper_block_retains_variance and killed_openPath_variance certify positive side-4 torus variance, ruling out degenerate zero-variance L2 projections.",
+    "anti_goodhart_lesson": "Check that the variance isn’t zero from the start: `proper_block_retains_variance` gives a positive one.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Iterate L2 variance decomposition across multi-scale block filtrations for RG stability bounds."
+  "open_next_step": "Apply the balance block after block to the whole lattice."
 }

@@ -27,14 +27,14 @@
   },
   "literature": {
     "bib_keys": [
-      "Balaban1984",
-      "PhysProof2026"
+      "PhysProof2026",
+      "JaffeWitten2000"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Balaban1984",
-        "ref": "Sec. 1",
-        "role": "Frames uniform mass-gap persistence across shrinking lattice spacings a -> 0"
+        "bib_key": "JaffeWitten2000",
+        "ref": "Clay Mathematics Institute, problem description",
+        "role": "Asks for a mass gap in the continuum"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",

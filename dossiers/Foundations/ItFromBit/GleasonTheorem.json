@@ -65,7 +65,7 @@
       "validity_envelope": "Finite-dimensional quantum theory with at least three levels. Mathematics about chances, not a measurement.",
       "where_idealization_breaks": [
         "With two levels the statement is false.",
-        "Fields and other systems with infinitely many levels are not covered."
+        "Systems with infinitely many levels are not covered here; InfiniteGleasonTheorem treats them."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Carry the proof to infinitely many levels."
+  "open_next_step": "Shorten the proof for three real dimensions."
 }

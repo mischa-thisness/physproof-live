@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines pinned Rung-4 continuum-limit specification objects coupling one-loop SU(N) running coupling wilsonBetaOneLoop to 4D.",
-    "formal_envelope": "Proves wilsonBetaOneLoop divergence as a approaches zero, strong-coupling log 2 cluster bounds.",
-    "proof_engine": "One-loop RG algebra, ENNReal supremum inequalities, and asymptotic scaling refutations."
+    "plain_thesis": "States exactly what a lattice gap must do as the lattice gets finer, and proves it on coarse lattices only. For SU(N) with N at least 2 the statement stays open.",
+    "formal_envelope": "Wilson’s lattice model for SU(N) on four-dimensional tori. The coupling depends on the spacing a by the one-loop formula. The decay rate is the best one that works for all torus sizes.",
+    "proof_engine": "On coarse lattices the known rate log 2 at strong coupling is enough. For N up to 1 the group has one element and nothing fluctuates. Two test functions show which statements would be too weak or false."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -25,34 +25,34 @@
       "PhysProof.LatticeGapRung4Objects.not_rung4Shape_zero",
       "PhysProof.LatticeGapRung4Objects.not_subsingleton_gaugeGroup_two"
     ],
-    "audit_notes": "Pure kernel without sorry or custom axioms; LatticeGapRung4 is proved unconditionally only for N <= 1."
+    "audit_notes": "Standard axioms only, no sorry. `LatticeGapRung4` is proved for N = 0 and N = 1 only, where the group is trivial."
   },
   "literature": {
     "bib_keys": [
-      "Balaban1984",
-      "PhysProof2026"
+      "PhysProof2026",
+      "GrossWilczek1973"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Balaban1984",
-        "ref": "Sec. 1",
-        "role": "Frames multiscale lattice gauge control along asymptotic-freedom trajectories"
+        "bib_key": "GrossWilczek1973",
+        "ref": "Phys. Rev. Lett. 30, 1343 (1973)",
+        "role": "The one-loop running of the coupling"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Rung-4 Architecture",
-        "role": "Couples wilsonBetaOneLoop with clusterRateAt and proves weak-coupling prefactor necessities"
+        "ref": "PhysProof",
+        "role": "The definitions, the bound on coarse lattices and the trivial cases"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Pins beta(a) to wilsonBetaOneLoop and decay rate to 4D torus clusterRateAt; nontrivial.",
+    "hypothesis_delta": "The coupling is fixed by the one-loop formula, not by the full theory.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Uses Filter.Tendsto and ENNReal suprema.",
+      "mathlib4": "Has limits and suprema, no lattice gauge theory.",
       "physlib_physlean": "none",
       "coq_rocq": "none",
       "isabelle_afp": "none",
-      "other_lean": "Hardens LatticeLimit using RenormalizationGroup and."
+      "other_lean": "LatticeLimit says what follows for the limit if such a gap exists."
     }
   },
   "empirical": {
@@ -63,9 +63,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure SU(N) lattice gauge scaling along one-loop wilsonBetaOneLoop for 0.",
+      "validity_envelope": "The bound holds for spacings from `strongWindowSpacing N` up to 1. For SU(2) that starts above 0.97.",
       "where_idealization_breaks": [
-        "Verified strong-coupling bound stops at finite spacing strongWindowSpacing N."
+        "On finer lattices nothing is proved for N at least 2, and those are the ones that matter."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Maintaining a positive physical mass gap r(beta(a))/a as lattice spacing vanishes requires dimensionless cluster.",
+    "physical_picture": "A force of short range fades by a fixed factor per metre. Counted in lattice steps, the fading per step must then shrink in proportion to the spacing. The file turns this into one inequality, with the coupling tied to the spacing.",
     "paper_vs_kernel_trap": "Leaving beta(a) unpinned lets a constant strong coupling satisfy Rung4Shape; this module pins it explicitly to wilsonBetaOneLoop and bounds clusterRateAt.",
     "key_equation_ascii": "m_phys(a) = clusterRateAt(N, wilsonBetaOneLoop(N, a)) / a >= c > 0",
     "glossary_anchors": [
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Asymptotic-freedom scaling exponent match in Rung4Shape",
       "formal_binder": "(hN : 1 ≤ N)",
-      "what_breaks_if_dropped": "For N=0 one-loop running vanishes and N<=1 collapses SU(N) to subsingleton.",
+      "what_breaks_if_dropped": "A rate that falls like the square of the spacing fails the inequality.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.LatticeGapRung4Objects.not_rung4Shape_exp_neg_two_log",
       "witness_module": "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects"
@@ -110,16 +110,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "log_two_le_clusterRateAt",
-    "informal_claim": "Proves the 4D torus SU(N) Wilson cluster decay rate clusterRateAt.",
+    "informal_claim": "For spacings between `strongWindowSpacing N` and 1, the decay rate of the SU(N) Wilson model in four dimensions is at least log 2 times the spacing.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "norm_num",
       "exact"
     ],
-    "anti_goodhart_lesson": "Never leave beta(a) or decay maps unpinned in continuum-limit theorems.",
+    "anti_goodhart_lesson": "Tie the coupling to the spacing. With a constant strong coupling the statement is easily true and says nothing.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Push multiscale renormalization decay bounds past strongWindowSpacing N toward weak."
+  "open_next_step": "Prove a positive rate at weaker coupling than 1/160."
 }

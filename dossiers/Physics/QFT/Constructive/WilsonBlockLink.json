@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes factor-two periodic torus block-link decimation for SU(N) gauge fields and proves SU(2) coarse.",
-    "formal_envelope": "Covers SU(N) blockLink decimation and effMeasure on nonzero even periodic tori.",
-    "proof_engine": "Combines ZMod(2m) doubling homomorphisms, two-link path multiplication, site-gauge equivariance."
+    "plain_thesis": "Joins two links of a fine lattice into one of a lattice with half as many sites per side. Small squares there are two by two squares on the fine one.",
+    "formal_envelope": "SU(N) variables on periodic lattices of even side in any dimension. For SU(2) at positive coupling the result is proved to be not evenly random.",
+    "proof_engine": "Doubles the coordinates and multiplies two links in a row. Evenly random links stay evenly random, because distinct coarse links use distinct fine ones."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -24,12 +24,11 @@
       "PhysProof.WilsonBlockLink.firstHalf_fails_plaquette_pin",
       "PhysProof.WilsonBlockLink.plaquette_one_one_mutant_false"
     ],
-    "audit_notes": "Verified pure-kernel proof with zero sorrys and zero custom axioms, proving SU(N)."
+    "audit_notes": "Standard axioms only, no sorry. Two wrong versions, one with half links and one with small squares on both sides, are refuted."
   },
   "literature": {
     "bib_keys": [
       "OsterwalderSeiler1978",
-      "Balaban1984",
       "PhysProof2026"
     ],
     "lineage": {
@@ -39,20 +38,20 @@
         "role": "Gauge-invariant Wilson loop expectations on periodic lattices"
       },
       "direct_formalized_source": {
-        "bib_key": "Balaban1984",
-        "ref": "Sec. 2",
-        "role": "Block-link product decimation between fine and coarse periodic lattices"
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof",
+        "role": "The map from the fine to the coarse lattice"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Informal notes double integer coordinates directly, whereas Lean lifts doubling through ZMod.lift.",
+    "hypothesis_delta": "Joins the two links along a straight line only; other averaging schemes also use detours.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Supplies ZMod homomorphisms and Measure.map.",
+      "mathlib4": "Has the rings of coordinates and image measures, not this map.",
       "physlib_physlean": "No lattice RG block-link pushforward.",
       "coq_rocq": "None.",
       "isabelle_afp": "None.",
-      "other_lean": "First mechanized lattice gauge block-link."
+      "other_lean": "Builds on the files about loops on the lattice."
     }
   },
   "empirical": {
@@ -63,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite periodic d-tori of even side 2m with compact SU(N).",
+      "validity_envelope": "Finite periodic lattices with even side and compact groups SU(N).",
       "where_idealization_breaks": [
-        "Odd-side tori lacking period-preserving factor-2 site doubling"
+        "Lattices with an odd side can’t be halved this way."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Factor-two decimation on an even periodic torus multiplies consecutive fine links so each coarse.",
-    "paper_vs_kernel_trap": "Distinct ZMod m and ZMod 2m types require ZMod.lift for site doubling and fineParity homomorphisms.",
+    "physical_picture": "Zoom out by a factor of two: walk two steps on the fine lattice and call it one step. A square of side 1 on the coarse lattice is then a square of side 2 on the fine one.",
+    "paper_vs_kernel_trap": "Coordinates on a ring of m sites and on one of 2m sites are different types in Lean. Doubling has to be proved compatible with going around the ring.",
     "key_equation_ascii": "plaq_m(blockLink(U)) = rect_{2x2,2m}(U); effMeasure = map(blockLink, wilsonGibbs)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -91,7 +90,7 @@
     {
       "hypothesis_label": "Two-link ordered holonomy product",
       "formal_binder": "(fineLink : Edge d m ⊕ Edge d m → Edge d (2 * m))",
-      "what_breaks_if_dropped": "Keeping only the first fine half-link fails 2x2 rectangle holonomy equality, refuted by firstHalf_fails_plaquette_pin.",
+      "what_breaks_if_dropped": "If only the first of the two links is kept, a coarse square no longer equals the two by two square.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.WilsonBlockLink.firstHalf_fails_plaquette_pin",
       "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink"
@@ -109,16 +108,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "effMeasure_plaquette_pos",
-    "informal_claim": "For SU(2) at positive coupling on nonzero side-m d-tori, every distinct-direction unit.",
+    "informal_claim": "On periodic lattices of even side, the ordered product around a unit square of the coarse SU(N) field equals the product around the two by two square of the fine field.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Mutant theorems firstHalf_fails_plaquette_pin and effMeasure_ne_haar refute broken half-link maps.",
+    "anti_goodhart_lesson": "Refute the near misses too: half links and unit squares on both sides both fail.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Compare the pushforward effMeasure density against single-plaquette coarse Wilson laws."
+  "open_next_step": "Compare the result with a Wilson model on the coarse lattice."
 }

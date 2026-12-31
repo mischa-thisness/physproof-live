@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "One free field, coherent states, one wedge and its shifts.",
       "where_idealization_breaks": [
-        "That the entropy itself is infinite is not proved here.",
+        "That the entropy itself is infinite is not proved. That the vacuum on a wedge has no density matrix is, in FreeScalarWedgeNoDensityMatrix.",
         "That differences of entropy are finite is not proved here.",
         "Other states, bounded regions, interactions and curved spacetime are left out."
       ],

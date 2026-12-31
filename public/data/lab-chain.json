@@ -1,8 +1,8 @@
 {
  "date": "2026-12-30",
- "stamp": "Lean statements read at PhysProof eb20b9bc, 30 December 2026",
+ "stamp": "Lean statements read at PhysProof 5b2e8dd7f, 30 December 2026",
  "commits": {
-  "main": "eb20b9bc"
+  "main": "5b2e8dd7f"
  },
  "links": [
   {
@@ -151,6 +151,14 @@
      "mainLine": 1580
     },
     {
+     "name": "separable_infinite_gleason_born_rule",
+     "file": "PhysProof/Foundations/ItFromBit/InfiniteGleasonTheorem.lean",
+     "line": 1507,
+     "where": "main",
+     "says": "infinitely many levels, projections: if chances add up over countably many outcomes, exactly one density matrix gives them all",
+     "mainLine": 1507
+    },
+    {
      "name": "singular_busch_counterexample",
      "file": "PhysProof/Foundations/ItFromBit/InfiniteBuschTheorem.lean",
      "line": 2048,
@@ -163,9 +171,9 @@
     "Every outcome of a measurement stands for a matrix between 0 and 1 (an effect), or for a projection",
     "The chance of an outcome depends on this matrix alone, not on the other outcomes of the measurement",
     "Chances add up",
-    "Finitely many levels, for projections at least three; or, for effects only, infinitely many levels in a separable space"
+    "Finitely many levels, for projections at least three; or infinitely many levels in a separable space"
    ],
-   "gap": "That nature keeps to these rules; they are assumed. Projections in infinite systems, and spaces that are not separable. Which matrix belongs to which measurement stays an input. Two older theorems here are named after the Born rule, but carry it in their hypotheses, up to normalisation.",
+   "gap": "That nature keeps to these rules; they are assumed. Spaces that are not separable. Which matrix belongs to which measurement stays an input. Two older theorems here are named after the Born rule, but carry it in their hypotheses, up to normalisation.",
    "near": [
     {
      "name": "ItFromBit.quantum_questions_are_effects",
@@ -460,7 +468,7 @@
    "b": "Entropy of a region",
    "claim": "S(ρ_V) = ∞,  D(ρ_V‖ρ⁰_V) and ΔS_V finite",
    "status": "special",
-   "scope": "relative entropy only; coherent states on a wedge; free scalar field with mass above 0, flat 4D spacetime",
+   "scope": "the vacuum has no density matrix there; relative entropy finite for coherent states; one wedge, free scalar field with mass above 0, flat 4D spacetime",
    "theorems": [
     {
      "name": "wedge_coherent_arakiRelativeEntropy",
@@ -485,13 +493,21 @@
      "where": "main",
      "says": "two such waves compared with each other: only their difference counts, D(ρ₁‖ρ₂) is that of the difference wave and the vacuum",
      "mainLine": 709
+    },
+    {
+     "name": "freeScalar_wedge_no_density_matrix",
+     "file": "PhysProof/Physics/QFT/FreeField/FreeScalarWedgeNoDensityMatrix.lean",
+     "line": 1125,
+     "where": "main",
+     "says": "the vacuum on one wedge has no density matrix on the wedge’s own algebra, so the usual entropy formula has nothing to act on",
+     "mainLine": 1125
     }
    ],
    "assumes": [
     "One free scalar field with mass above 0, in flat 4D spacetime",
     "The state is a coherent one: the vacuum, shifted by a smooth source that falls off fast. The wave may cross the edge"
    ],
-   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. Relative entropy is worked out only for coherent states on a wedge; the waves may cross its edge. Two general rules are proved for cyclic and separating vectors: less can be seen with a smaller algebra, and no upward jump in a limit. Other states, bounded regions, interacting fields and curved spacetime are left out.",
+   "gap": "Two parts of the claim are not proved here: that the entropy of a region is infinite, and that differences of entropy are finite. That the vacuum on a wedge has no density matrix of its own is proved, but this is not the same as an infinite entropy. Relative entropy is worked out only for coherent states on a wedge; the waves may cross its edge. Two general rules are proved for cyclic and separating vectors: less can be seen with a smaller algebra, and no upward jump in a limit. Other states, bounded regions, interacting fields and curved spacetime are left out.",
    "near": [
     {
      "name": "arakiRelativeEntropy_mono_of_le",
@@ -544,7 +560,7 @@
     "cew"
    ],
    "tested": [],
-   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many, and textbooks say its entropy is infinite. What stays finite is a comparison of two states. For one simple field, half of flat space and the gentlest kind of excitation, the computer has checked that this comparison is finite and equals an energy."
+   "plain": "The entropy proved above belongs to small systems with finitely many states. A patch of empty space holds infinitely many, and textbooks say its entropy is infinite. For one simple field and the half of space on one side of a plane, the computer has checked that empty space has no density matrix there, so the usual formula can’t even be written down. What stays finite is a comparison of two states. For the same field and the excitation most like a classical wave, it is finite and equals an energy; that is checked too."
   },
   {
    "id": "L09",
@@ -2280,7 +2296,7 @@
     "L08"
    ],
    "title": "Matrices and regions",
-   "text": "Sᵥₙ and qRelativeEnt take finite matrices. A region of a field has no density matrix; its entropy is infinite. Araki’s relative entropy covers both kinds of algebra, for faithful states, and for invertible density matrices it equals qRelativeEnt. For coherent states of the free field on a wedge it is worked out and finite.",
+   "text": "Sᵥₙ and qRelativeEnt take finite matrices. For the vacuum of the free field on a wedge it is proved that there is no density matrix on the wedge’s own algebra. Textbooks say this of regions in general and call their entropy infinite. Araki’s relative entropy covers both kinds of algebra, for faithful states, and for invertible density matrices it equals qRelativeEnt. For coherent states of the free field on a wedge it is worked out and finite.",
    "fix": "Do the same for other states and for bounded regions."
   },
   {

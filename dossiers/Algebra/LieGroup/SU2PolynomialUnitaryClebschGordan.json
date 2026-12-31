@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Gives the exact change of basis that sorts two combined spins by total spin, for every pair of spins, and proves that it preserves probabilities.",
+    "plain_thesis": "Constructs a change of basis that sorts two combined spins by total spin, for every pair of spins, and proves that it preserves probabilities. Closed formulas for its entries aren’t derived.",
     "formal_envelope": "Covers all pairs of SU(2) representations, built from polynomials.",
     "proof_engine": "Different total spins are orthogonal because no nonzero map connects them."
   },
@@ -32,7 +32,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Section 22",
+        "ref": "Section 7, Exercise 6",
         "role": "Background: decomposition of tensor products."
       },
       "direct_formalized_source": {
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.SU2PolynomialUnitaryClebschGordan.unitaryEquiv_equivariant",
-    "informal_claim": "Gives the exact change of basis that sorts two combined spins by total spin, for every pair of spins, and proves that it preserves probabilities.",
+    "informal_claim": "Constructs a change of basis that sorts two combined spins by total spin, for every pair of spins, and proves that it preserves probabilities. Closed formulas for its entries aren’t derived.",
     "key_tactic_idioms": [
       "matrix extensionality ov",
       "Schur cross-Gram intertw"

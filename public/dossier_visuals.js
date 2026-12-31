@@ -2836,6 +2836,22 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Pregeometry.FullThreeLayerVsTwoDimBound"],
     relPaths: ["PhysProof/Foundations/Pregeometry/FullThreeLayerVsTwoDimBound.lean"],
   },
+  {
+    id: "infinite-gleason-theorem",
+    src: "/visuals/352_infinite_gleason_theorem.svg",
+    title: "Chances for sharp questions with infinitely many levels: one density matrix, no other rule",
+    caption: "Special case (standard axioms): with countable additivity μ(P) = tr(ρP) for exactly one ρ; finite additivity isn’t enough. Soares (July 2026) has a more general proof.",
+    modules: ["PhysProof.Foundations.ItFromBit.InfiniteGleasonTheorem"],
+    relPaths: ["PhysProof/Foundations/ItFromBit/InfiniteGleasonTheorem.lean"],
+  },
+  {
+    id: "free-scalar-wedge-no-density-matrix",
+    src: "/visuals/353_free_scalar_wedge_no_density_matrix.svg",
+    title: "The vacuum on one wedge has no density matrix of its own, for the free field with mass",
+    caption: "Special case (standard axioms): no trace-class ρ on the wedge’s own algebra gives the vacuum’s values. Infinite entropy isn’t shown; bounded regions aren’t covered.",
+    modules: ["PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix"],
+    relPaths: ["PhysProof/Physics/QFT/FreeField/FreeScalarWedgeNoDensityMatrix.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
