@@ -634,6 +634,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Can an order of events come from consistency?', 'PROVED IN LEAN, WITH TWO CONDITIONS',
       'Who can influence whom is given. If all influences can be active in one situation and every event reads finitely many others, exactly one outcome for every choice of reactions ⇔ no loops of influence and a finite past for every event. Consistency alone is not enough: three events can influence each other in a circle and stay consistent.',
       'Wire up a few events that send each other bits. See when every way of reacting gives exactly one history, and when that rules out circles.'] },
+  { key: 'order', label: '25 BEAT THE ORDER', badge: 'E0 · 3-PLAYER GAME · 5/8 · 3/4 · 1', title: 'Beat the Order: Fixed Order (5/8), Adaptive Order (3/4), and the Loop Switch (8/8)',
+    tip: ['Can three players beat every turn order without a contradiction?', 'E0 · CLASSICAL 3-PLAYER GAME',
+      'Three players in a circle each guess ¬x_{j+1} ∧ x_{j+2}. Any fixed turn order or mixture wins at most 5/8; any adaptive turn order or mixture wins at most 3/4; circleRule is consistent and wins 8/8. With two players, consistency leaves a fixed order. Pure math (E0): nobody knows a device that does this.',
+      'Three players try to guess each other’s bits in fixed order, adaptive order, or with a loop switch. Random rounds settle at 5/8 or 3/4, then the loop switch sends the bar to 8/8. Nobody knows a device that does this.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

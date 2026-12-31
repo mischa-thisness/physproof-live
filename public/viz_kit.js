@@ -193,6 +193,11 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['path', { d: 'M5.9 3.6L3.7 8.9M4.5 11H9.5M10.3 8.9L8.1 3.6' }],
     ...[[7, 2.4], [2.9, 10.6], [11.1, 10.6]].map(([cx, cy]) => ['circle', { cx, cy, r: 1.4, fill: 'currentColor', stroke: 'none' }]),
   ],
+  'lab-order': [
+    ['circle', { cx: 7, cy: 7, r: 4.5, 'stroke-dasharray': '5.8 3.6' }],
+    ['path', { d: 'M9.6 2.5L11.2 4.3L8.8 4.8' }],
+    ...[[7, 2.5], [3.1, 9.3], [10.9, 9.3]].map(([cx, cy]) => ['circle', { cx, cy, r: 1.35, fill: 'currentColor', stroke: 'none' }]),
+  ],
   goal: [
     ['circle', { cx: 7, cy: 7, r: 5.1 }],
     ['circle', { cx: 7, cy: 7, r: 2.6 }],
