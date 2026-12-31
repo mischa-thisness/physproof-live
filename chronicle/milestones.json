@@ -25,6 +25,322 @@
   },
   "milestones": [
     {
+      "id": "no-new-prediction-yet",
+      "short_label": "No new prediction yet",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T10:32:21Z",
+      "title": "Our road from information to gravity predicts nothing that general relativity doesn’t, and now that is proved",
+      "summary": "A new story about gravity earns its place by predicting something the old one doesn’t. Ours can’t, as it stands. The last part of the road assumes that every small horizon obeys a rule of heat: heat is temperature times entropy, with entropy in proportion to area at a fixed rate. It also assumes that energy is conserved. Now it is proved that these assumptions allow exactly the same spacetimes and matter as Einstein’s equation with some cosmological constant. So whatever one computes from spacetime and matter, both give the same answers, and no such measurement can tell them apart. That is a dead end with a signpost: a prediction needs an extra assumption. Five are worked out, such as entropy that also depends on curvature, or energy that slowly leaks away. Each has its own number that would have to be measured. Two of them can also hide as nothing but another strength of gravity. None of the five follows from the quantum side yet, and none has been compared with data. The proof is for smooth spacetimes on one connected region, without quantum effects of gravity.",
+      "commits": {
+        "physproof": "6f11c51eb4158352a92b32be82a411b7239ba21b",
+        "physproof_system": "e72089f6c36c08d6345cffd0f65b1bf5368a1a63",
+        "physproof_live": "eb4278755afc6310e842284b2c692b6a3b1c5e03"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.159",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 90,415 declarations plus 78,684 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2295,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.ChainObservationalEquivalence"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0523"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Proved: as it stands, our road from information to gravity predicts nothing new.",
+        "text": "Its assumptions allow exactly the spacetimes that general relativity allows. A prediction of its own needs an extra assumption. Five were worked out, and none of them is derived yet."
+      }
+    },
+    {
+      "id": "points-that-find-an-area",
+      "short_label": "Points that find an area",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T10:31:20Z",
+      "title": "Scatter points at random in a piece of flat spacetime, count pairs, and on average an area comes out",
+      "summary": "Suppose spacetime were made of single points, and all we knew were which point can influence which. There is a rule that turns such an order into one number, the action. What does it give in flat spacetime, where there is no curvature to report? Take everything that lies between two events, a double cone, and scatter points in it at random. The mean of the action, divided by the square root of how densely the points lie, comes closer and closer to an area: that of the sphere where the two cones meet. So the rule sees the edge of the region. For a cone of length 2 in natural units the limit is 4π, about 12.57. With ten points per unit of volume the mean is still 6.7, with ten thousand it is 12.05. All of this is about means over many random sets. A single set can lie far away: with ten points per unit, single results scattered by about 10. Flat spacetime only, and Einstein’s equation doesn’t follow from it.",
+      "commits": {
+        "physproof": "6f11c51eb4158352a92b32be82a411b7239ba21b",
+        "physproof_system": "e72089f6c36c08d6345cffd0f65b1bf5368a1a63",
+        "physproof_live": "eb4278755afc6310e842284b2c692b6a3b1c5e03"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.159",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 90,415 declarations plus 78,684 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project. The numbers for the scatter come from a simulation and are not proved."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2294,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.FlatFourDimDiamondActionLimit"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0521"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Random points in empty, flat spacetime know the area of the region’s edge, on average.",
+        "text": "Knowing only which point can influence which is enough. The mean of a counting rule tends to the area of a sphere. Single throws scatter widely, and curved spacetime isn’t covered."
+      }
+    },
+    {
+      "id": "one-wave-two-effects",
+      "short_label": "One wave, two effects",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T10:30:20Z",
+      "title": "One wave can blur a quantum superposition and bend spacetime a little, if entropy and area balance",
+      "summary": "Why does the everyday world look classical, and where does gravity come from? Our map treats these as two questions, and until now nothing connected the two halves. Now one theorem has an object that both share: a wave of a simple quantum field. In a model of records, where the surroundings keep imperfect copies of what happened, the wave weakens a superposition of two states. And the same wave is the source in Einstein’s equation for weak gravity. The catch is in the second half. It holds if entropy and area balance on every wedge of spacetime, and for these waves that is just another way to write Einstein’s equation. So gravity is assumed here, not derived, and an example shows that a weakened superposition alone doesn’t bring it about. The field has no interactions, the spacetime is flat except for a small disturbance, and the parts of the wave don’t overlap. On the map this joint stays open.",
+      "commits": {
+        "physproof": "6f11c51eb4158352a92b32be82a411b7239ba21b",
+        "physproof_system": "e72089f6c36c08d6345cffd0f65b1bf5368a1a63",
+        "physproof_live": "eb4278755afc6310e842284b2c692b6a3b1c5e03"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.159",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 90,415 declarations plus 78,684 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2293,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.QuantumDarwinism.FieldCoupledClassicalityGravity"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0522"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "One wave, two effects: it blurs a quantum superposition, and it can bend spacetime a little.",
+        "text": "The second effect needs an assumption, a balance of entropy and area, which here amounts to Einstein’s equation for weak gravity. So gravity is put in, not derived."
+      }
+    },
+    {
+      "id": "four-faults-that-hid",
+      "short_label": "Four faults that hid",
+      "class": "RTL",
+      "date_utc": "2026-12-31T10:29:20Z",
+      "title": "Four planted faults in our chip design had slipped through the tests. Now an input is known for each, and a newer set of tests caught all 81",
+      "summary": "To find out how good the tests of our chip design are, we plant faults in it on purpose and look which ones get noticed. On 28 December four of 81 went unnoticed. One could suspect that these four change nothing. They do: a solver found an input for each on which the faulty circuit answers differently from the sound one. One example is a malformed command to erase secrets, which gets carried out instead of refused. A newer set of 1,601 test cases, computed from the definitions in Lean, then caught all 81 in a simulation. That is a statement about these 81 faults and not about every possible one, and the simulation was run once. A second tool was meant to compare the circuits as well. First it had to show that it finds an unchanged circuit equal to itself. It managed 10 of 11 blocks and failed on the outer one, so no certificate was issued. The likely reason is a missing step before the comparison. No chip has been made.",
+      "commits": {
+        "physproof": "6f11c51eb4158352a92b32be82a411b7239ba21b",
+        "physproof_system": "e72089f6c36c08d6345cffd0f65b1bf5368a1a63",
+        "physproof_live": "eb4278755afc6310e842284b2c692b6a3b1c5e03"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.159",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed for this entry. A Gemini session ran the solver, the simulation and the comparison. A Claude session that had not done so repeated the solver’s part and the unit tests and compared the report with the raw data. It couldn’t repeat the simulation. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "No Lean theorem belongs to this entry: the results are computed and simulated, not proved."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2292,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "soc",
+          "label": "The chip design (#soc)",
+          "target": ""
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Four planted chip faults had slipped through our tests. Now all 81 were caught in a simulation.",
+        "text": "A solver found an input that exposes each of the four. The simulation was run once, and it says nothing about other faults. A second tool failed its own self-check, so there is no certificate."
+      }
+    },
+    {
       "id": "an-area-made-by-a-code",
       "short_label": "An area from a code",
       "class": "PROOF",

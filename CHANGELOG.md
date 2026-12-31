@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.159] - 2026-12-31
+### Added
+- **3 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for `PP-0521` (`FlatFourDimDiamondActionLimit`: the mean action of random points in a flat 4D double cone tends to the area at its waist), `PP-0522` (`FieldCoupledClassicalityGravity`: one wave behind records and weak gravity, with the balance of entropy and area assumed) and `PP-0523` (`ChainObservationalEquivalence`: the assumptions of the chain and general relativity have the same solutions).
+- **Pictures `360`, `361` and `362`:** points that count to an area, one wave with two effects, and the two equal sets of solutions, each with what is not shown.
+- **4 Journal Entries (`chronicle/milestones.json`):** the three proofs, and the run in which a simulation caught all 81 planted faults of the chip design while a second tool failed its self-check.
+- **3 Documents of the Proof Engine (`public/docs_data.js`):** the receipt of that run, and the plan and receipt of an exact sum over all layered orders on 24 points, computed and not proved.
+
+### Changed
+- **Map From Information to Gravity (`public/data/lab-chain.json`):** `B9`, `L18` and joint `J08` name the new results and what is missing. No status changes: `B9` and `L18` stay missing, `J08` stays open, and 5 of 14 stay proved in full.
+
 ## [0.19.158] - 2026-12-31
 ### Added
 - **A Hint for Touch Screens (`public/tip_hint.js`):** after the first touch on any page but `ENGINE`, which says it in its own text, one line at the bottom tells visitors that a tap on a label and a held button open the explanations. It shows once in each browser and goes with ✕, on the next page or with the first explanation.
