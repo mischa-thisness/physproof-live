@@ -868,6 +868,9 @@ interface MetaSsrShape {
     total_loc?: number;
     total_decls?: number;
     total_theorems?: number;
+    project_loc?: number;
+    project_decls?: number;
+    project_theorems?: number;
     vendored_modules?: number;
   };
 }

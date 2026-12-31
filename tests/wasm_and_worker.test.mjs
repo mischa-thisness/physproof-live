@@ -3774,6 +3774,9 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
       total_loc: 821641,
       total_decls: 42600,
       total_theorems: 31600,
+      project_loc: 810005,
+      project_decls: 42000,
+      project_theorems: 31061,
       vendored_modules: 53,
     },
   };
@@ -3793,8 +3796,8 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     'stat-sorry-sub': 'max blast ↓213',
     'stat-axioms': '92',
     'stat-axioms-sub': '1,077 guarded · 5 !ND',
-    'stat-loc': '821,641',
-    'stat-decls': '31,600',
+    'stat-loc': '810,005', // our own files, not the vendored ones
+    'stat-decls': '31,061',
     'stat-vendored': '53',
     'stat-pillars': '37 PP',
     'stat-pillars-sub': '37 scoped · 20 areas',

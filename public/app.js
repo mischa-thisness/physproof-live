@@ -1180,10 +1180,11 @@ function populateHeader(edgeInfo) {
   setTxt('stat-sorry-sub', s.max_blast != null ? `max blast ↓${f(s.max_blast)}` : 'open proof debt');
   setTxt('stat-axioms', f(s.total_custom_axioms));
   setTxt('stat-axioms-sub', [s.guarded_modules != null && `${f(s.guarded_modules)} guarded`, s.native_decide_modules != null && `${s.native_decide_modules} !ND`].filter(Boolean).join(' · ') || 'trust surface');
-  setTxt('stat-loc', f(s.total_loc));
+  const loc = s.project_loc ?? s.total_loc, thm = s.project_theorems ?? s.total_theorems, dec = s.project_decls ?? s.total_decls;
+  setTxt('stat-loc', f(loc));
   const fc = fmtCompactNum, ppN = s.pillar_tags ?? s.pillar_modules, pilEl = el('stat-pillars');
-  setTxt('stat-decls', f(s.total_theorems ?? s.total_decls));
-  el('stat-decls').title = s.total_theorems != null ? `${f(s.total_theorems)} theorems+lemmas / ${f(s.total_decls)} total declarations` : '';
+  setTxt('stat-decls', f(thm ?? dec));
+  el('stat-decls').title = thm != null ? `${f(thm)} theorems+lemmas / ${f(dec)} declarations, without vendored files` : '';
   setTxt('stat-pillars', ppN != null ? `${f(ppN)} PP` : dep);
   if (pilEl && ppN != null) pilEl.title = `${f(ppN)} PP-XXXX tags · ${f(s.pillar_modules)} mods · ${f(s.scope_headlines)} scoped · ${dep} · ${areas}`;
   setTxt('stat-pillars-sub', s.pillar_tags != null && s.pillar_modules != null && s.scope_headlines > 0 ? `${f(s.pillar_modules)} mod · ${f(s.scope_headlines)} scoped` : s.scope_headlines > 0 ? `${f(s.scope_headlines)} scoped · ${areas}` : s.scoped_modules != null ? `${f(s.scoped_modules)} scoped · ${areas}` : 'PP-XXXX pillars');
@@ -1196,7 +1197,7 @@ function populateHeader(edgeInfo) {
   setTxt('st-sys-line', `${hooks(sy)} · ${f(sy.native_decide_hits)} !ND · Zero-Mathlib Core (${f(sy.lean_files)} files)`);
   if (meta?.bin_bytes) setTxt('stat-engine-sub', `PPL3 · ${(meta.bin_bytes / 1024).toFixed(0)} KB`);
   if (hudCompactTxtEl) {
-    const declBrief = s.total_theorems != null ? `${fc(s.total_theorems)}t / ${fc(s.total_loc)} LOC` : `${fc(s.total_loc)} LOC`;
+    const declBrief = thm != null ? `${fc(thm)}t / ${fc(loc)} LOC` : `${fc(loc)} LOC`;
     hudCompactTxtEl.textContent = `${f(s.project_modules)} mod (+${f(s.vendored_modules)}v) · ${pure} pure · ${f(s.total_sorrys)} sorry (↓${f(s.max_blast)}) · ${f(s.total_custom_axioms)} ax · ${declBrief}${ppN != null ? ` · ${f(ppN)} PP · ${dep}` : ''}`;
   }
   if (qInput && s.total_modules) qInput.placeholder = window.innerWidth < 768 ? 'Search…' : 'Search modules, concepts, PP-0001, is:nd…';

@@ -492,7 +492,7 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
     for (const slice of stackSlices(slices, W)) svg.appendChild(svgNode('rect', { ...slice, height: H - 2 }));
     mountHudViz(el, 'hud-viz-axioms', svg, `${stdOnly} std · ${axUnsafe} axiom/unsafe${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
   }
-  const thmPct = Math.round((100 * meta?.stats?.total_theorems) / meta?.stats?.total_decls);
+  const st = meta?.stats, thmPct = Math.round((100 * (st?.project_theorems ?? st?.total_theorems)) / (st?.project_decls ?? st?.total_decls));
   mountHudViz(el, 'hud-viz-decls', mkBars(0, 16, 1.4, false, (i) => (i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar')), `${Number.isFinite(thmPct) ? thmPct : '—'}% theorems · med ${medLoc} LOC`);
   mountHudViz(el, 'hud-viz-pillars', mkBars(18, 12, 1.6, true, () => 'hsvg-bar-pillar'), `depth L${meta?.stats?.max_depth ?? '—'} · med ${medDepth} · p90 ${p90Depth}`);
   renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast, meta });

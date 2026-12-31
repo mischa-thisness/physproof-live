@@ -2706,6 +2706,10 @@ def main() -> None:
             "total_loc": total_loc,
             "total_decls": total_decls,
             "total_theorems": total_theorems,
+            # Without the vendored modules, as the journal counts and as `project_modules` does.
+            "project_loc": sum(m["loc"] for m in modules if not m["vendored"]),
+            "project_decls": sum(m["decls"] for m in modules if not m["vendored"]),
+            "project_theorems": sum(m["theorems"] for m in modules if not m["vendored"]),
             "total_sorrys": total_sorrys,
             "total_custom_axioms": total_axioms,
             "pure_project_modules": pure_count,

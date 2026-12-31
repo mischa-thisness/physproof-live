@@ -32,6 +32,9 @@ export interface MetaSsrShape {
     total_loc?: number;
     total_decls?: number;
     total_theorems?: number;
+    project_loc?: number;
+    project_decls?: number;
+    project_theorems?: number;
     vendored_modules?: number;
   };
 }
@@ -117,8 +120,8 @@ export function ssrInjectHeaderMetrics(
       : shown(s.pure_pct, fmtPct);
   const sorryStr = shown(s.total_sorrys);
   const axStr = shown(s.total_custom_axioms);
-  const locStr = shown(s.total_loc);
-  const declsStr = shown(s.total_theorems ?? s.total_decls);
+  const locStr = shown(s.project_loc ?? s.total_loc);
+  const declsStr = shown(s.project_theorems ?? s.total_theorems ?? s.project_decls ?? s.total_decls);
   const vendStr = shown(s.vendored_modules);
   const ppCount = typeof s.pillar_tags === 'number' ? s.pillar_tags : s.pillar_modules;
   const pilStr =
