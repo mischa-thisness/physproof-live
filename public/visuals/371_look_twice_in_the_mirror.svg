@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">The mirror of charge, space and time: for a fermion, looking twice is a full turn</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0534 · FermionPCTAndMasslessReconstruction · Wightman fields in four dimensions, bosons and fermions</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">A boson</text>
+<circle cx="116" cy="232" r="40" fill="#38BDF8" stroke="#38BDF8" stroke-width="2" fill-opacity="0.12"/>
+<line x1="116" y1="254" x2="116" y2="212" stroke="#EEF2F8" stroke-width="2.4"/>
+<path d="M110.0 214.0 L122.0 214.0 L116.0 202.0 Z" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="1"/>
+<text x="116" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">state</text>
+<circle cx="251" cy="232" r="40" fill="#8B97AC" stroke="#8B97AC" stroke-width="2" fill-opacity="0.12"/>
+<text x="251" y="238" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">mirror image</text>
+<text x="251" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">after one look</text>
+<circle cx="386" cy="232" r="40" fill="#38BDF8" stroke="#38BDF8" stroke-width="2" fill-opacity="0.12"/>
+<line x1="386" y1="254" x2="386" y2="212" stroke="#EEF2F8" stroke-width="2.4"/>
+<path d="M380.0 214.0 L392.0 214.0 L386.0 202.0 Z" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="1"/>
+<text x="386" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">after two looks</text>
+<line x1="162" y1="232" x2="200" y2="232" stroke="#FBBF24" stroke-width="2"/>
+<path d="M200.0 227.0 L200.0 237.0 L208.0 232.0 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<text x="184" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#FBBF24" text-anchor="middle">Θ</text>
+<line x1="297" y1="232" x2="335" y2="232" stroke="#FBBF24" stroke-width="2"/>
+<path d="M335.0 227.0 L335.0 237.0 L343.0 232.0 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<text x="319" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#FBBF24" text-anchor="middle">Θ</text>
+<text x="251" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#EEF2F8" text-anchor="middle">Θ² = 1</text>
+<text x="251" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="middle">The old state comes back.</text>
+<rect x="494" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#A78BFA" text-anchor="start">A single fermion</text>
+<circle cx="574" cy="232" r="40" fill="#A78BFA" stroke="#A78BFA" stroke-width="2" fill-opacity="0.12"/>
+<line x1="574" y1="254" x2="574" y2="212" stroke="#EEF2F8" stroke-width="2.4"/>
+<path d="M568.0 214.0 L580.0 214.0 L574.0 202.0 Z" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="1"/>
+<text x="574" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">state</text>
+<circle cx="709" cy="232" r="40" fill="#8B97AC" stroke="#8B97AC" stroke-width="2" fill-opacity="0.12"/>
+<text x="709" y="238" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">mirror image</text>
+<text x="709" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">after one look</text>
+<circle cx="844" cy="232" r="40" fill="#A78BFA" stroke="#A78BFA" stroke-width="2" fill-opacity="0.12"/>
+<line x1="844" y1="210" x2="844" y2="252" stroke="#EEF2F8" stroke-width="2.4"/>
+<path d="M838.0 250.0 L850.0 250.0 L844.0 262.0 Z" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="1"/>
+<text x="844" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">after two looks</text>
+<line x1="620" y1="232" x2="658" y2="232" stroke="#FBBF24" stroke-width="2"/>
+<path d="M658.0 227.0 L658.0 237.0 L666.0 232.0 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<text x="642" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#FBBF24" text-anchor="middle">Θ</text>
+<line x1="755" y1="232" x2="793" y2="232" stroke="#FBBF24" stroke-width="2"/>
+<path d="M793.0 227.0 L793.0 237.0 L801.0 232.0 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<text x="777" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#FBBF24" text-anchor="middle">Θ</text>
+<text x="709" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#EEF2F8" text-anchor="middle">Θ² = −1</text>
+<text x="709" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="middle">The old state with a minus sign, as after a turn by 360 degrees.</text>
+<text x="50" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">The arrow stands for the sign of the state, not for a direction in space.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Fields that obey the usual axioms have such a mirror,</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">bosons and fermions alike.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Its square is the rotation by 360 degrees.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  For a fermion field of the kind treated here, no mirror</text>
+<text x="61" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">that undoes itself can exist.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Whether the fields of nature meet the axioms.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The example is a free field with mass 1. There is none</text>
+<text x="519" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">with interactions.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Gauge fields with an indefinite metric are left out.</text>
+<text x="508" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The theorem is known, from Jost (1957) and others.</text>
+</svg>

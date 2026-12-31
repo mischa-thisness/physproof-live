@@ -1,0 +1,143 @@
+{
+  "module": "PhysProof.Physics.QFT.FermionPCTAndMasslessReconstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Quantum fields that obey the usual rules have a mirror that swaps charge, space and time, also if they are fermions. Applied twice, it is a full turn. And fields without a mass gap can be rebuilt from their Euclidean correlations.",
+    "formal_envelope": "First part: finitely many Wightman fields in four dimensions, each a boson or a fermion, with boost matrices that extend to all complex angles. Second part: finitely many real tensor fields, bosons only, whose correlations split at large distance.",
+    "proof_engine": "First part: the correlations are continued to complex points, where a turn links them to their mirror image. Second part: splitting at large distance alone gives a single vacuum, so no mass gap is needed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FermionPCTAndMasslessOS.exists_nontrivial_fermionic_gradedWightmanTheory",
+      "PhysProof.FermionPCTAndMasslessOS.fermion_involutive_pct_impossible",
+      "PhysProof.FermionPCTAndMasslessOS.masslessHierarchy_meets_reconstruction_hypotheses",
+      "PhysProof.FermionPCTAndMasslessOS.evenMixture_fails_cluster"
+    ],
+    "audit_notes": "Standard axioms only. Examples: a free Majorana field with mass 1 for the first part, the free scalar field without mass for the second. Neither has interactions."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964",
+      "Jost1957",
+      "OsterwalderSchrader1973",
+      "OsterwalderSchrader1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "PCT, Spin and Statistics, and All That, Section 4-3",
+        "role": "The PCT theorem for Wightman fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Commun. Math. Phys. 42, 281 (1975)",
+        "role": "The growth condition that makes rebuilding work"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Both theorems are known. The first extends the library’s PCT theorem from bosons to fermions. The second drops the mass gap that our earlier reconstruction assumed.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has operators on Hilbert spaces, not these theorems on quantum fields.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four flat dimensions, fields that meet the stated axioms.",
+      "where_idealization_breaks": [
+        "No field with interactions in four dimensions is known to meet these axioms.",
+        "Light and the gluon field, written with potentials, need a metric that isn’t positive, and that isn’t covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Turn an electron once around, by 360 degrees, and its state comes back with a minus sign. Only after two turns is it the old one. The mirror that swaps charge, space and time remembers this. Look into it twice, and for bosons everything is as before. For fermions there is a full turn left over, and with it the minus sign.",
+    "paper_vs_kernel_trap": "`graded_pct_theorem` assumes the axioms. It doesn’t show that the fields of nature meet them. `massless_family_reconstruction` covers bosons only, although it stands in the same file.",
+    "key_equation_ascii": "Theta^2 = U(rotation by 2 pi)     (+1 on bosonic states, -1 on fermionic ones)",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ],
+    "try_it": "Two fermion modes have four states. The mirror in the file, applied twice, gives plus one on the empty and on the full state and minus one on the two states with a single particle."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fermions anticommute, bosons commute",
+      "formal_binder": "gradedLocality",
+      "what_breaks_if_dropped": "The minus sign of fermions and the full turn belong together. In the case treated here, no mirror that undoes itself can fit a fermion field.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FermionPCTAndMasslessOS.fermion_involutive_pct_impossible",
+      "witness_module": "PhysProof.Physics.QFT.FermionPCTAndMasslessReconstruction"
+    },
+    {
+      "hypothesis_label": "Correlations split at large distance",
+      "formal_binder": "(hA : OSSchwartz.FamilyOSAxioms T S)",
+      "what_breaks_if_dropped": "A mixture of two worlds has correlations that stay linked at every distance. It breaks this axiom, although it meets the one on positivity.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FermionPCTAndMasslessOS.evenMixture_fails_cluster",
+      "witness_module": "PhysProof.Physics.QFT.FermionPCTAndMasslessReconstruction"
+    },
+    {
+      "hypothesis_label": "Boosts extend to complex angles",
+      "formal_binder": "complexBoost_differentiable",
+      "what_breaks_if_dropped": "The proof turns a boost into a rotation by going through complex angles. What happens without this isn’t treated.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.05,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FermionPCTAndMasslessOS.graded_pct_theorem",
+    "informal_claim": "For finitely many Wightman fields in four dimensions that commute or anticommute at spacelike distance according to their grading, with Hermitian, tempered and cyclic fields and boost matrices that extend to entire functions, there is an antiunitary operator Θ that fixes the vacuum, reverses translations, maps every field to its PCT image, and satisfies Θ² = U(0, −1).",
+    "key_tactic_idioms": [
+      "refine",
+      "simpa",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Look at the square of a symmetry too. A version that undoes itself would have left out all fermions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Rebuild fermion fields from Euclidean correlations."
+}

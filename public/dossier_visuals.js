@@ -2980,6 +2980,30 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.QFT.ChiralIntervalRelativeEntropy", "PhysProof.Physics.QFT.ChiralCurrentHalfLine"],
     relPaths: ["PhysProof/Physics/QFT/ChiralIntervalRelativeEntropy.lean", "PhysProof/Physics/QFT/ChiralCurrentHalfLine.lean"],
   },
+  {
+    id: "a-hole-counts-by-its-wall",
+    src: "/visuals/370_a_hole_counts_by_its_wall.svg",
+    title: "A hole counts by its wall: hollow bodies have the same entropy per area as solid ones",
+    caption: "Special case (standard axioms): flat space, nine rules, one of which is no quantum rule. The size of the common rate is open. The drawings are cuts, not to scale.",
+    modules: ["PhysProof.Physics.Gravity.SmoothAndNonConvexSurfaceFactor"],
+    relPaths: ["PhysProof/Physics/Gravity/SmoothAndNonConvexSurfaceFactor.lean"],
+  },
+  {
+    id: "look-twice-in-the-mirror",
+    src: "/visuals/371_look_twice_in_the_mirror.svg",
+    title: "The mirror of charge, space and time: for a fermion, looking twice is a full turn",
+    caption: "Special case (standard axioms): finitely many fields that meet the usual axioms. A known theorem. Example with fermions: a free Majorana field.",
+    modules: ["PhysProof.Physics.QFT.FermionPCTAndMasslessReconstruction"],
+    relPaths: ["PhysProof/Physics/QFT/FermionPCTAndMasslessReconstruction.lean"],
+  },
+  {
+    id: "no-gap-needed",
+    src: "/visuals/372_no_gap_needed.svg",
+    title: "Rebuilding a quantum field without a mass gap: how fast things far apart become independent",
+    caption: "Special case (standard axioms): bosonic fields. The curves are the known formulas for free fields, computed for this picture. The axis upwards is logarithmic.",
+    modules: ["PhysProof.Physics.QFT.FermionPCTAndMasslessReconstruction"],
+    relPaths: ["PhysProof/Physics/QFT/FermionPCTAndMasslessReconstruction.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();

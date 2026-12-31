@@ -1,0 +1,141 @@
+{
+  "module": "PhysProof.Physics.Gravity.SmoothAndNonConvexSurfaceFactor",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Under the same rules in flat space as before, every large body without dents has the same entropy per area. So do shells, tubes and spools, and there the inner walls count like the outer ones.",
+    "formal_envelope": "The nine assumptions of the module RoundBodySurfaceFactor, none added. Bodies are bounded, without dents and with an inside. Hollow ones are shells between two such bodies, tubes, spools, and a ball in a shell. Also finitely many separate bodies.",
+    "proof_engine": "A body without dents is squeezed between bodies with flat faces. For a hollow one, the space around the hole is filled with such pieces, and the rules for joined and separate bodies fix what is left."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.isotropic_witness_smooth_and_nonconvex",
+      "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.axis_rules_fail_on_nonconvex_shells",
+      "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.inhomogeneous_breaks_universal_factor",
+      "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.irregular_open_set_diverges"
+    ],
+    "audit_notes": "Standard axioms only. One example meets all rules, so they are free of contradictions. It has a rate above zero for six concrete bodies, among them an egg shape and a spool."
+  },
+  "literature": {
+    "bib_keys": [
+      "Casini2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Casini2002",
+        "ref": "Finite dimensions and the covariant entropy bound (2002)",
+        "role": "Limits a region’s entropy by its boundary"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SmoothAndNonConvexSurfaceFactor",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Casini’s limit by the walls is the starting point. That all bodies without dents and these hollow ones share one number is worked out here.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has volume, turns and convex sets, not entropy of regions.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat space, large bodies: all bounded ones without dents, shells, tubes, spools, separate pieces.",
+      "where_idealization_breaks": [
+        "The rule that a dent-free body holds no less than one inside it doesn’t follow from the quantum rules.",
+        "Hollow bodies of other shapes, horizons, gravity and the size of the number are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Paint a hollow ball: you need paint for the outside and for the inside. The entropy here behaves like that paint. If a body grows, its entropy is the same amount for every piece of wall, whether the wall is flat, round, outside or around a hole. It’s not a matter of course: the inner wall belongs to a hole, and nothing in the rules speaks of holes.",
+    "paper_vs_kernel_trap": "`entropy_has_smoothAndNonConvex_factor` has nine assumptions, among them ConvexMonotone, which is no quantum rule. It gives no size for the common number and says nothing about S = A/4G.",
+    "key_equation_ascii": "S(tX) / t^2  ->  sigma * (outer walls + inner walls)   for t -> infinity",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take a shell between balls of radius 1 and 2. Its walls are 4π + 16π = 20π, about 62.8. Counted along a grid, as stairs, they are 30π, about 94.2. The example without the rule on turning gives just this wrong answer."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All directions are alike",
+      "formal_binder": "(hrot : RotationInvariant (atRest S))",
+      "what_breaks_if_dropped": "An entropy exists that meets the other rules and gives shells and tubes more than their walls.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.axis_rules_fail_on_nonconvex_shells",
+      "witness_module": "PhysProof.Physics.Gravity.SmoothAndNonConvexSurfaceFactor"
+    },
+    {
+      "hypothesis_label": "All places are alike",
+      "formal_binder": "(hreg : IsRegionEntropy (atRest S))",
+      "what_breaks_if_dropped": "Without this part of the assumption a rule exists that gives one ball twice as much as an equal ball elsewhere.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.inhomogeneous_breaks_universal_factor",
+      "witness_module": "PhysProof.Physics.Gravity.SmoothAndNonConvexSurfaceFactor"
+    },
+    {
+      "hypothesis_label": "The body is one of the listed kinds",
+      "formal_binder": "Convex ℝ K",
+      "what_breaks_if_dropped": "A bounded open set made of endlessly many small balls has no finite value per area at all.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.irregular_open_set_diverges",
+      "witness_module": "PhysProof.Physics.Gravity.SmoothAndNonConvexSurfaceFactor"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.SmoothAndNonConvexSurfaceFactor.entropy_has_smoothAndNonConvex_factor",
+    "informal_claim": "Under the nine hypotheses of entropy_has_roundBody_factor, there is one σ ≥ 0 such that S(tX)/t² tends to σ times the wall area for every bounded measurable convex body X with nonempty interior, for shells between such bodies at a positive distance, tubes, spools, a ball in a shell, and finite unions of bodies at positive distances.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Check holes by themselves. A rule about bodies without dents says nothing about them until it is proved.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Hollow bodies of any smooth shape."
+}
