@@ -689,7 +689,7 @@ test('#lab/magic in Chrome: a certificate passes only with both verdicts, and th
     both,
     'AXIOMS = EMPTY · KERNEL AUTHORITY = 0 OFF-KERNEL',
     ' decls · 0 axioms',
-    /DUAL-WASM PASS \([\d.]+ ms \+ [\d.]+ ms\)/,
+    /PROOF AND FILE PASS \([\d.]+ ms \+ [\d.]+ ms\)/,
     /PROVES TARGET · [\d.]+ ms · \d+ decls · axioms = empty \(pure CIC_0\) · changed_builtins = \[\]/,
     'ACCEPT (rc=0, flags=0)',
     /MUTANT GATE +: 1\/2 tamper mutants/
