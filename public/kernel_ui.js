@@ -409,7 +409,7 @@ export function createKernelVerifier({
             })
           );
         })
-        .catch(() => {});
+        .catch(() => host.remove());
     }
     return manifest;
   }

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- **Page Jumps While Opening (`public/pre_route.js`, `public/app.css`, `public/kernel.css`, `public/kernel_ui.js`):** a link to `#verify` or `#live-soc` showed the whole table first and pushed it aside when `app.js` opened the pane (layout shift 0.56 at 1440 px). The page now has its final shape before `app.js` starts, also on phones and for the folded figures above the table. The proof list no longer moves down when the panel above it is filled. A browser test in `tests/speed_legibility.test.mjs` holds `app.js` back and allows 0.01.
 
 ## [0.19.151] - 2026-12-30
 ### Changed

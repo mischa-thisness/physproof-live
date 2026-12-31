@@ -7,6 +7,45 @@
   } catch {}
 
   const h = location.hash || '';
+  const curScript = document.currentScript;
+  const revQ = (() => {
+    try {
+      const s = curScript && curScript.src ? new URL(curScript.src).search : '';
+      return s || '';
+    } catch {
+      return '';
+    }
+  })();
+  const loadCss = (id, href) => new Promise((res) => {
+    if (document.getElementById(id)) { res(); return; }
+    const l = document.createElement('link');
+    l.id = id;
+    l.rel = 'stylesheet';
+    l.href = `${href}${revQ}`;
+    l.addEventListener('load', res, { once: true });
+    l.addEventListener('error', res, { once: true });
+    document.head.appendChild(l);
+  });
+
+  // app.js opens the pane of #verify or #live-soc beside the table, takes the figures away under it on phones, and folds them elsewhere, often after the first paint.
+  // The page has this shape from the start, until app.js sets `hidden` on the element, or 5 s at the most.
+  const holdUntilHiddenChanges = (key, id, value = '') => {
+    root.dataset[key] = value;
+    const observer = new MutationObserver((records) => { if (records.some((r) => r.target.id === id)) release(); });
+    const timer = setTimeout(() => release(), 5000);
+    const release = () => { observer.disconnect(); clearTimeout(timer); delete root.dataset[key]; };
+    observer.observe(root, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  };
+  if (h === '#verify' || h.startsWith('#verify/')) {
+    holdUntilHiddenChanges('preVerify', 'kernel-drawer');
+    loadCss('kernel-css-link', '/kernel.css');
+    loadCss('metal-soc-css-link', '/metal_soc.css');
+  } else if (/^#live(-physproof|-lean-os|-soc)?$/.test(h)) holdUntilHiddenChanges('preLive', 'live-pane', h === '#live' ? 'all' : 'room');
+  try {
+    const saved = localStorage.getItem('ppl_hud_collapsed');
+    if (saved === '1' || (saved === null && window.innerWidth <= 1440)) holdUntilHiddenChanges('preHud', 'hud-compact');
+  } catch {}
+
   let mode = '';
   let labSub = '';
   if (h === '#graph') mode = 'graph';
@@ -25,16 +64,6 @@
   if (mode) {
     root.dataset.preRoute = mode;
     root.dataset.preHydrating = mode;
-
-    const curScript = document.currentScript;
-    const revQ = (() => {
-      try {
-        const s = curScript && curScript.src ? new URL(curScript.src).search : '';
-        return s || '';
-      } catch {
-        return '';
-      }
-    })();
 
     const cssByMode = {
       graph: [['graph-css-link', '/graph.css']],
@@ -63,16 +92,7 @@
     const list = [...(cssByMode[mode] || [])];
     if (mode === 'lab' && subCss[labSub]) list.push(subCss[labSub]);
 
-    const waits = list.map(([id, href]) => new Promise((res) => {
-      if (document.getElementById(id)) { res(); return; }
-      const l = document.createElement('link');
-      l.id = id;
-      l.rel = 'stylesheet';
-      l.href = `${href}${revQ}`;
-      l.addEventListener('load', res, { once: true });
-      l.addEventListener('error', res, { once: true });
-      document.head.appendChild(l);
-    }));
+    const waits = list.map(([id, href]) => loadCss(id, href));
     cssReady = Promise.race([
       Promise.all(waits),
       new Promise((res) => setTimeout(res, 650)),

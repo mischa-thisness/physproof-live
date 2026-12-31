@@ -360,3 +360,62 @@ test('Package 6A: direct links achieve CLS <= 0.1 across all 9 views at 1440x900
     }
   }
 });
+
+test('the page has its final shape before app.js starts: the panes of #verify and #live-soc and the folded figures do not push the table around', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chrome binary available');
+    return;
+  }
+  const hold = {};
+  const certificate = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/epistemic_manifest.json'), 'utf8'));
+  const { srv, port } = await startStaticServer({ '/epistemic-manifest.json': certificate }, hold);
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const waitFor = async (cdp, expression, what) => {
+    for (let i = 0; i < 100 && !(await cdp.evalJs(expression)); i++) await new Promise((r) => setTimeout(r, 100));
+    assert.ok(await cdp.evalJs(expression), what);
+  };
+
+  for (const [hash, width, height, mobile] of [['#verify', 1440, 900, false], ['#verify', 390, 844, true], ['#live-soc', 1440, 900, false], ['#live', 390, 844, true], ['', 1440, 900, false], ['', 1920, 1080, false]]) {
+    const label = `${hash || '/'} at ${width}`;
+    let start;
+    let addPanel;
+    hold['/app.js'] = new Promise((r) => { start = r; });
+    hold['/noetheron_ui.js'] = new Promise((r) => { addPanel = r; }); // it fills the panel above the proof list
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    try {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `window.__cls = 0; window.__moved = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) { window.__cls += e.value; for (const s of e.sources) window.__moved.push(s.node?.id || s.node?.className || s.node?.nodeName); } }).observe({ type: 'layout-shift', buffered: true });`,
+      });
+      await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/${hash}` });
+      await waitFor(cdp, `performance.getEntriesByName('first-contentful-paint').length > 0`, `${label} paints before app.js is there`);
+      await new Promise((r) => setTimeout(r, 600)); // Chrome counts no shift in the first 500 ms after a new window size
+      const verify = hash === '#verify';
+      const drawer = `document.getElementById('${verify ? 'kernel-drawer' : 'live-pane'}').checkVisibility()`;
+      const figures = `document.getElementById('hud-cells').checkVisibility()`;
+      const before = await cdp.evalJs(`[${drawer}, ${figures}]`);
+      start();
+      const filled = (selector) => waitFor(cdp, `Boolean(document.querySelector('${selector}')?.checkVisibility())`, `${label} shows ${selector}`);
+      await filled(verify ? '#kernel-list .k-verify-btn' : '#index-pane .vrow .c-leaf');
+      addPanel();
+      if (verify) await filled('.k-coanchor-host .noeth-summary');
+      await new Promise((r) => setTimeout(r, 1700));
+      assert.deepEqual(before, [verify || hash === '#live-soc', width > 1440], `${label}: [drawer, figures] before app.js`);
+      assert.deepEqual(await cdp.evalJs(`[${drawer}, ${figures}]`), [Boolean(hash), width > 1440], `${label}: [drawer, figures] after app.js`);
+      assert.deepEqual(await cdp.evalJs(`Object.keys(document.documentElement.dataset).filter((k) => k.startsWith('pre'))`), [], `${label}: nothing is held any more`);
+      const { cls, moved } = await cdp.evalJs('({ cls: window.__cls, moved: [...new Set(window.__moved)].join(", ") })');
+      assert.ok(cls <= 0.01, `${label}: CLS=${cls.toFixed(4)} is above 0.01, moved: ${moved}`);
+      if (verify) {
+        await cdp.evalJs(`document.getElementById('kernel-close').click()`);
+        assert.equal(await cdp.evalJs(drawer), false, `${label}: the drawer closes`);
+      }
+    } finally {
+      start();
+      addPanel();
+      await cdp.close();
+    }
+  }
+});

@@ -16,6 +16,10 @@
 .k-map i.is-out{opacity:.25}
 .k-map i.is-active{background:var(--neon);box-shadow:none}
 .k-map i:hover{outline:1px solid var(--ink-0)}
+/* The height of its closed panel, which arrives later than the list below it. */
+.k-coanchor-host{flex:none;min-height:104px}
+@container (min-width:425px){.k-coanchor-host{min-height:87px}}
+@container (min-width:577px){.k-coanchor-host{min-height:71px}}
 .kernel-body .k-coanchor-host .noeth-coanchor-box{margin:0;padding:var(--gap) 0 0;border-width:1px 0 0;border-radius:0;background:none}
 .k-coanchor-host .noeth-summary-title{font-weight:400;color:var(--ink-1)}
 
