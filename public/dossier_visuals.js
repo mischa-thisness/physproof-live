@@ -2680,7 +2680,7 @@ export const DOSSIER_VISUALS = [
     id: "many-qubits-from-balls",
     src: "/visuals/332_many_qubits_from_balls.svg",
     title: "n interacting 3-balls with local turns & part_given yield n-qubit states (up to mirrors)",
-    caption: "Clauses (E0, standard axioms): n 3-balls with part_given, affine [0,1] questions, local turns & all-pairs interaction match n-qubit states; qubits only (J01 open >2 levels).",
+    caption: "Clauses (E0, standard axioms): n 3-balls with part_given, affine [0,1] questions, local turns & all-pairs interaction match n-qubit states; qubits only.",
     modules: ["PhysProof.Foundations.ItFromBit.ManyQubitsFromBalls"],
     relPaths: ["PhysProof/Foundations/ItFromBit/ManyQubitsFromBalls.lean"],
   },
@@ -2752,7 +2752,7 @@ export const DOSSIER_VISUALS = [
     id: "many-qubits-connected-graph",
     src: "/visuals/341_many_qubits_connected_graph.svg",
     title: "Connected interaction graph on n 3-balls gives n-qubit states, up to mirrors and closure",
-    caption: "Clauses (E0, standard axioms): n 3-balls with local turns, affine [0,1] questions, part_given & connected pairs yield relabeled n-qubits; cut graph fails; >2 levels open.",
+    caption: "Clauses (E0, standard axioms): n 3-balls with local turns, affine [0,1] questions, part_given & connected pairs yield relabeled n-qubits; cut graph fails.",
     modules: ["PhysProof.Foundations.ItFromBit.ManyQubitsConnectedGraph"],
     relPaths: ["PhysProof/Foundations/ItFromBit/ManyQubitsConnectedGraph.lean"],
   },
@@ -2851,6 +2851,14 @@ export const DOSSIER_VISUALS = [
     caption: "Special case (standard axioms): no trace-class ρ on the wedge’s own algebra gives the vacuum’s values. Infinite entropy isn’t shown; bounded regions aren’t covered.",
     modules: ["PhysProof.Physics.QFT.FreeField.FreeScalarWedgeNoDensityMatrix"],
     relPaths: ["PhysProof/Physics/QFT/FreeField/FreeScalarWedgeNoDensityMatrix.lean"],
+  },
+  {
+    id: "density-matrices-at-every-level",
+    src: "/visuals/354_density_matrices_at_every_level.svg",
+    title: "Six rules about systems with N levels leave only the density matrices of quantum theory",
+    caption: "Special case (standard axioms): under six assumed rules, states at every finite N are MState (Fin N) with all probabilities. The rules aren’t derived; infinite N is open.",
+    modules: ["PhysProof.Foundations.ItFromBit.ArbitraryLevelDensityMatrices", "PhysProof.Foundations.ItFromBit.RuleSBall", "PhysProof.Foundations.ItFromBit.ManyQubitsFromLevelTheory"],
+    relPaths: ["PhysProof/Foundations/ItFromBit/ArbitraryLevelDensityMatrices.lean", "PhysProof/Foundations/ItFromBit/RuleSBall.lean", "PhysProof/Foundations/ItFromBit/ManyQubitsFromLevelTheory.lean"],
   },
 ];
 

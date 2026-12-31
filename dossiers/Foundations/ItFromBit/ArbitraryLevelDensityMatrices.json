@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.ArbitraryLevelDensityMatrices",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Six rules about systems with 1, 2, 3 and more levels leave one possibility: at every level the states are the density matrices of quantum theory, with its rule for chances.",
+    "formal_envelope": "A theory has one system for every number of levels. The six rules: ruling out one of N answers leaves the system with one level less; the sets of states are closed; two levels can be turned freely; one pair interacts; grouping makes no difference; a motion of a part extends to the whole.",
+    "proof_engine": "With 2, 4, 8 and more levels the system is made of qubits. To reach 3 levels, start with 4 and rule out one answer. This works for every number."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.quantumTheory_satisfies_all_rules",
+      "PhysProof.ItFromBit.classicalTheory_satisfies_nonmotion_rules_and_fails_motions",
+      "PhysProof.ItFromBit.qutrit_density_matrices_witness"
+    ],
+    "audit_notes": "Standard axioms only. The definition of a theory also asks for finite dimension, for pairs fixed by questions on their parts, and for more independent questions with more levels. Every question allowed mathematically can be asked. Quantum theory keeps all six rules. Classical theory keeps four of them and has no turning and no interaction."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hardy2001FiveAxioms",
+      "Chiribella2011InformationalQM",
+      "Masanes2011DerivationQM"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hardy2001FiveAxioms",
+        "ref": "arXiv:quant-ph/0101012",
+        "role": "Quantum theory from a few axioms, with systems of N levels"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Masanes2011DerivationQM",
+        "ref": "New J. Phys. 13, 063001 (2011)",
+        "role": "Derives finite-dimensional quantum theory with the rule for subspaces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers use other lists of rules. Here closed sets of states, grouping and the extension of motions are named as rules of their own, and the interaction is asked of one pair only.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and convex sets, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Theories with one system for every finite number of levels. Mathematics about chances, no measurement.",
+      "where_idealization_breaks": [
+        "Infinitely many levels are left out.",
+        "That nature keeps the six rules is assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Think of a system by what can be asked, not by what it is made of. Ask which of four answers is right, and rule one out. The rule says that a system with three levels is left, no matter which answer went. Together with five other rules this fixes everything: the states of three levels are the 3 × 3 density matrices, and so on for every number.",
+    "paper_vs_kernel_trap": "`levelTheory_density_matrices_all_levels` has the rules as conditions. It doesn’t derive them from anything simpler, and it doesn’t show that nature keeps them.",
+    "key_equation_ascii": "six rules  =>  states(N) = density matrices on C^N,  chance = tr(rho E)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "A density matrix for N levels has N² − 1 free numbers: 3 for two levels, 8 for three, 15 for four. Rule out one of four answers, and 8 of the 15 are left."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Two levels can be turned",
+      "formal_binder": "(hTurns : (Θ.system 2).Turns)",
+      "what_breaks_if_dropped": "Classical theory keeps the rule for subspaces, closed states, grouping and extension. It has neither turning nor interaction, and its bit is no qubit.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.classicalTheory_satisfies_nonmotion_rules_and_fails_motions",
+      "witness_module": "PhysProof.Foundations.ItFromBit.ArbitraryLevelDensityMatrices"
+    },
+    {
+      "hypothesis_label": "One of N answers can be ruled out",
+      "formal_binder": "(hS : Θ.RuleS)",
+      "what_breaks_if_dropped": "Without this rule nothing ties three levels to four. The step from 2, 4 and 8 levels to the numbers between is then missing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.levelTheory_density_matrices_all_levels",
+    "informal_claim": "For a theory with one state space for every number of levels, pairs read by their parts and finite dimension, which keeps the subspace rule and has closed state sets, free turns of two levels, one interacting pair, associative pairs and extension of motions, there is at every level N of at least 1 a bijection between states and N×N density matrices and one between questions and effects that preserves mixtures and all probabilities.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "State a derivation together with a theory that keeps all rules and one that breaks some.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find out which of the six rules follow from the others."
+}

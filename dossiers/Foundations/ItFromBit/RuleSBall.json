@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.RuleSBall",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The states of a two-level system form a ball with three directions, like those of a qubit. This now follows from rules; before, the ball was put in by hand.",
+    "formal_envelope": "A theory with one system for every number of levels. Ruling out one of two answers leaves a system with one level, which has a single state. The states of two levels form a closed set, each of two parts can be turned from any pure state to any other, and the pair can interact.",
+    "proof_engine": "With one level nothing is left to ask, so the boundary has no flat parts. Turning makes the shape round: a ball. An interaction is possible only with three directions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.levelTheory_system2_ball_three_nonvacuous",
+      "PhysProof.ItFromBit.classicalTheory_not_turns",
+      "PhysProof.ItFromBit.classicalTheory_not_interacts"
+    ],
+    "audit_notes": "Standard axioms only. The definition of a theory also asks for finite dimension, for pairs fixed by questions on their parts, and for more independent questions with more levels. Every question allowed mathematically can be asked. That the states are bounded is proved, not assumed. The file also defines classical theory and checks which rules it keeps."
+  },
+  "literature": {
+    "bib_keys": [
+      "Masanes2011DerivationQM",
+      "Masanes2014BlochBall"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Masanes2011DerivationQM",
+        "ref": "New J. Phys. 13, 063001 (2011)",
+        "role": "Derives finite-dimensional quantum theory with the rule for subspaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "J. Math. Phys. 55, 122203 (2014)",
+        "role": "Interaction and the ball with three directions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper of 2014 starts with a ball of unknown dimension. Here the ball itself comes from the rule for subspaces, as in the paper of 2011.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has balls and compact sets, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One system with two levels in a theory that has pairs. Mathematics about chances, no measurement.",
+      "where_idealization_breaks": [
+        "More than two levels are treated in other files.",
+        "The turns and the interaction are assumed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Draw the states of a system as points of a solid body. Mixing two states gives the points between them. For a classical bit the body is a line with two ends. For a qubit it is a ball. The rules of this file allow no corners and no flat sides, and the turns make the body round.",
+    "paper_vs_kernel_trap": "`levelTheory_system2_ball_three` assumes that both parts of a pair can be turned and that the pair can interact. The ball follows from these conditions, not from the rule for subspaces alone.",
+    "key_equation_ascii": "rule for subspaces + turns + interaction  =>  states(2) = ball with 3 directions",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take a square instead of a ball. The question that is certain on one whole side has many states that make it so. The rule for subspaces allows only one, so the square is out."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The two parts can be turned",
+      "formal_binder": "(h₁ : (Θ.pair 2 2).TurnsFirst)",
+      "what_breaks_if_dropped": "A classical bit keeps the rule for subspaces, but its two pure states can’t be turned into each other. Its states form a line.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.classicalTheory_not_turns",
+      "witness_module": "PhysProof.Foundations.ItFromBit.RuleSBall"
+    },
+    {
+      "hypothesis_label": "The pair can interact",
+      "formal_binder": "(hInt : (Θ.pair 2 2).Interacts)",
+      "what_breaks_if_dropped": "Classical pairs never interact in this sense. For balls with other numbers of directions there is no interaction either.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ItFromBit.classicalTheory_not_interacts",
+      "witness_module": "PhysProof.Foundations.ItFromBit.RuleSBall"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.1,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.levelTheory_system2_ball_three",
+    "informal_claim": "In a theory with one state space for every number of levels, if the subspace rule is kept from two levels to one, the two-level state set is closed, and pairs of two-level systems have free turns of both parts and an interaction, then two levels have four independent readings, their states form a 3-ball, and they match the qubit density matrices with all probabilities.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "When a shape is assumed, ask which rule could force it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the turns from a weaker rule."
+}

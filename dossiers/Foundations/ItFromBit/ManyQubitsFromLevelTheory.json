@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.ManyQubitsFromLevelTheory",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A system with 2, 4, 8 or more levels has exactly the density matrices of that many qubits, if two levels form a ball with three directions and pairs keep four rules.",
+    "formal_envelope": "A theory with one system for every number of levels. Two levels have the states of a ball with three directions and can be turned freely. One pair interacts, grouping of parts makes no difference, a motion of a part extends to the whole, and the sets of states are closed.",
+    "proof_engine": "Split 8 levels into 2 times 4 and 4 into 2 times 2. Then the theorem on many linked balls applies. Mirrored parts are only a matter of naming, so the states are those of qubits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.quantumTheory_many_qubits_witness",
+      "PhysProof.ItFromBit.quantumTheory_pairAssoc",
+      "PhysProof.ItFromBit.quantumTheory_pairExtendsMotion"
+    ],
+    "audit_notes": "Standard axioms only. The definition of a theory also asks for finite dimension, for pairs fixed by questions on their parts, and for more independent questions with more levels. Every question allowed mathematically can be asked. The file also proves that every reversible motion of quantum states comes from a unitary flow, and that quantum theory keeps the rules."
+  },
+  "literature": {
+    "bib_keys": [
+      "delaTorreMasanesShortMuller2012",
+      "Masanes2014BlochBall"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "delaTorreMasanesShortMuller2012",
+        "ref": "Phys. Rev. Lett. 109, 090403 (2012)",
+        "role": "Quantum theory from local structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Masanes2014BlochBall",
+        "ref": "J. Math. Phys. 55, 122203 (2014)",
+        "role": "Interaction and the ball with three directions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The paper speaks of n equal systems. Here the parts come from splitting one system with 2 to the power n levels, and one interacting pair is enough.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and tensor products, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Systems whose number of levels is a power of two. Mathematics about chances, no measurement.",
+      "where_idealization_breaks": [
+        "Other numbers of levels need the rule for subspaces, in another file.",
+        "That two levels form a ball is a condition here."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A system with eight levels can be read as three systems with two levels each, as a number from 0 to 7 can be written with three binary digits. If it makes no difference how the parts are grouped, and one pair can interact, the whole has the states of three qubits. No other theory fits.",
+    "paper_vs_kernel_trap": "`levelTheory_pow_two_mState_equiv` holds for 2, 4, 8 and so on, and it takes the ball as a condition. Three levels are not covered here.",
+    "key_equation_ascii": "states(2^n) = density matrices of n qubits",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Write 6 as 110. The first digit is one question, the last two are another system with four levels. Group the digits the other way, and the answers stay the same."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One pair can interact",
+      "formal_binder": "(hInt : (Θ.pair 2 2).Interacts)",
+      "what_breaks_if_dropped": "Without an interaction the parts may share nothing but ordinary chance. What then remains isn’t treated here.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Grouping makes no difference",
+      "formal_binder": "(hAssoc : Θ.PairAssoc)",
+      "what_breaks_if_dropped": "The proof splits a system again and again. Without this rule two ways of splitting need not give the same parts.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.1,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.levelTheory_pow_two_mState_equiv",
+    "informal_claim": "In a theory with one state space for every number of levels whose two-level system is a 3-ball with free turns, with one interacting pair, associative pairs, extension of motions and closed state sets, the system with 2^n levels has a bijection between states and 2^n × 2^n density matrices and one between questions and effects that preserves mixtures and all probabilities.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Reuse a theorem on many parts for one system by splitting the system.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Drop the rule on grouping, or derive it."
+}

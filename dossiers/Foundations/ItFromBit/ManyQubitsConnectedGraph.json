@@ -65,7 +65,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Any finite number of systems with a ball of states.",
       "where_idealization_breaks": [
-        "Systems with more than two levels are left out.",
+        "Systems with other numbers of levels are treated in ArbitraryLevelDensityMatrices.",
         "That states form a ball, and that the interactions link all systems, are assumptions."
       ],
       "missing_omnibus_upgrade": null
@@ -129,5 +129,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Allow more than two levels."
+  "open_next_step": "Weaken the rule for given answers on the other parts."
 }

@@ -1,8 +1,8 @@
 {
  "date": "2026-12-30",
- "stamp": "Lean statements read at PhysProof d75dae25, 30 December 2026",
+ "stamp": "Lean statements read at PhysProof 333037ba, 30 December 2026",
  "commits": {
-  "main": "d75dae25"
+  "main": "333037ba"
  },
  "links": [
   {
@@ -12,8 +12,24 @@
    "b": "Quantum states",
    "claim": "operational axioms ⟹ states = density matrices on ℂᵈ",
    "status": "special",
-   "scope": "any number of yes-or-no systems, if the states of each form a ball with three directions and the pairs that can interact link all of them",
+   "scope": "every finite number of levels, if the theory keeps six stated rules, among them the subspace rule and one interacting pair",
    "theorems": [
+    {
+     "name": "levelTheory_density_matrices_all_levels",
+     "file": "PhysProof/Foundations/ItFromBit/ArbitraryLevelDensityMatrices.lean",
+     "line": 761,
+     "where": "main",
+     "says": "a theory that keeps the six rules: at every number of levels its states are exactly the density matrices, its questions the quantum effects, and all chances agree",
+     "mainLine": 761
+    },
+    {
+     "name": "levelTheory_system2_ball_three",
+     "file": "PhysProof/Foundations/ItFromBit/RuleSBall.lean",
+     "line": 1672,
+     "where": "main",
+     "says": "two levels: the ball with three directions follows from the subspace rule, closed states, turns and an interaction",
+     "mainLine": 1672
+    },
     {
      "name": "levelTheory_ball_isomorphic_to_qubit_mState",
      "file": "PhysProof/Foundations/ItFromBit/BlochBallQuantumEquiv.lean",
@@ -48,12 +64,13 @@
     }
    ],
    "assumes": [
-    "The states of the smallest system form a ball",
-    "Each system can be turned on its own, and the pairs that some reversible motion makes interact link all systems, as in a row",
-    "The whole is fixed by yes-or-no questions on its parts, and given answers on the other parts, a part is in a state of its ball",
-    "For systems with more than two levels, the papers assume: local distinguishability, purification or continuity, finite dimension"
+    "Six rules. One: ruling out one of N answers leaves the system with one level less (the subspace rule)",
+    "Two and three: the sets of states are closed, and a two-level system can be turned from any pure state to any other",
+    "Four: some reversible motion makes one pair of two-level systems interact",
+    "Five and six: the grouping of parts makes no difference, and a motion of a part extends to the whole",
+    "Built into the definition: finite dimension, a pair is fixed by questions on its parts, more levels need more independent questions, and every question allowed mathematically can be asked"
    ],
-   "gap": "Systems with more than two levels. Parts may appear mirrored; with three or more systems this is proved to be a matter of naming. The interacting pairs must link all systems; a paper of 2012 needs only one interaction, for systems that are all alike. That the states form a ball is put in, not derived. In the rest of the library quantum states enter as a definition: MState d, a complex d×d density matrix. Why a two-level system has three independent questions follows from conditions on pairs that are themselves assumed (L25).",
+   "gap": "The rules are put in, not derived from anything simpler. Built into the definition: finite dimension, that a pair is fixed by questions on its parts, that more levels need more independent questions, and that every question allowed mathematically can be asked. Infinitely many levels aren’t covered.",
    "near": [
     {
      "name": "ItFromBit.one_bit_does_not_fix_theory",
@@ -107,7 +124,7 @@
     "H9",
     "H10"
    ],
-   "plain": "The chain is meant to start from rules about information alone: what can be told apart, copied, combined. Papers show that a handful of such rules single out quantum theory. This library has proved that for any number of yes-or-no systems, if the states of each form a ball and the pairs that can interact link all of them. Systems with more than two levels are taken from the papers."
+   "plain": "The chain is meant to start from rules about information alone: what can be told apart, turned, combined. Papers show that a handful of such rules single out quantum theory. The computer has now checked one such derivation for systems with any finite number of levels: six rules, and the states can only be those of quantum theory. Why nature keeps these rules stays open."
   },
   {
    "id": "L02",
@@ -2286,8 +2303,9 @@
     "L03"
    ],
    "title": "Axioms about what?",
-   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. It has types for yes-or-no systems (StateSpace) and for any number of them (ReadByNParts). For two levels, the conditions of L25 lead to density matrices, and for n such systems, linked by interacting pairs, to MState of n qubits. For more than two levels nothing leads there, so L01 is a special case.",
-   "fix": "More than two levels, then prove that the axioms give an equivalence with MState d for every d."
+   "text": "The information axioms speak of operational theories: preparations, tests, wires. The library speaks of MState d, a complex density matrix. Under the six rules of L01 the two are the same: for every finite number of levels there is a one-to-one map between the states of the theory and MState, and one between its questions and the quantum effects, and all chances agree (levelTheory_density_matrices_all_levels).",
+   "fix": "Done under the six rules of L01. The rules themselves stay assumptions, and infinitely many levels stay open.",
+   "closed": true
   },
   {
    "id": "J02",
@@ -2374,9 +2392,9 @@
  ],
  "plain": [
   "Can gravity be derived from information? The page draws the two known roads and marks every step for what it is. Press SEND SIGNAL: the light runs as far as the steps you accept will carry it.",
-  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Six more are proved for a special case only: the start from rules about information, for the smallest system and for two of them (L01), the rule for chances (L02), the comparison of simple states of one field on half of flat space (L08), the warmth of that field (L09), conserved energy for classical matter (L19), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the eleven.",
-  "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, is proved here for the smallest system and for two of them together, if their states form a ball. For everything larger it was done by others on paper and is not in this library.",
-  "Accept the special cases and two assumptions as well, and the upper road does reach Einstein’s equation. The two assumptions are the price: a spacetime that is already there, and a temperature for every tiny horizon in it, with heat equal to temperature times the change of entropy, and entropy that goes with area. The number in it, a quarter, is not a third one: given that rule, conserved energy and dust as the only matter, weighing dust gives it. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example that the papers are right about larger systems, that the rule for chances also holds for fields, and that quantum matter in curved spacetime conserves energy too, which is proved for classical matter only. And that chances add up and depend only on the outcome is assumed, not explained.",
+  "Five of the 14 steps on the upper road are proofs that the computer has checked (L03, L06, L14, L15, L16). They run inside quantum theory or inside the geometry of horizons. Six more are proved for a special case only: the start from rules about information, for finitely many levels and six assumed rules (L01), the rule for chances (L02), the comparison of simple states of one field on half of flat space (L08), the warmth of that field (L09), conserved energy for classical matter (L19), and the space outside a round mass (L17). The step that joins heat to gravity (L10) is not among the eleven.",
+  "With proofs alone the light does not leave the station. The first step, from rules about information to quantum theory, is proved here for systems with any finite number of levels, but only for theories that keep six stated rules. The rules are assumed.",
+  "Accept the special cases and two assumptions as well, and the upper road does reach Einstein’s equation. The two assumptions are the price: a spacetime that is already there, and a temperature for every tiny horizon in it, with heat equal to temperature times the change of entropy, and entropy that goes with area. The number in it, a quarter, is not a third one: given that rule, conserved energy and dust as the only matter, weighing dust gives it. Gravity enters with the second. The special cases have a price too. You accept that they hold beyond what is proved, for example that nature keeps the six rules, that the first step also holds for infinitely many levels, that the rule for chances also holds for fields, and that quantum matter in curved spacetime conserves energy too, which is proved for classical matter only. And that chances add up and depend only on the outcome is assumed, not explained.",
   "So the upper road shows that gravity is what you get when heat, entropy and horizons fit together. It does not show that space itself is made of information. The lower road tries that, and it has two holes and an unproved conjecture. Its first step is proved only under a strong extra condition.",
   "Neither road yet gives a confirmed number that differs from the physics we already have."
  ],
