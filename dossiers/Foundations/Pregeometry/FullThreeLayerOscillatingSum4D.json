@@ -94,7 +94,7 @@
     {
       "hypothesis_label": "The coupling isn’t resonant",
       "formal_binder": "|Real.cos (bd4CouplingAngle β / 2)|",
-      "what_breaks_if_dropped": "At a phase of a full turn per link all hands point the same way, and the sum equals the number of orders.",
+      "what_breaks_if_dropped": "If each link turns the phase by a whole number of turns, all hands point the same way, and the sum equals the number of orders.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Pregeometry.FullThreeLayerOscillatingSum4D.fullThreeLayerOscillatingAvg4D_eq_one_of_abs_cos_eq_one",
       "witness_module": "PhysProof.Foundations.Pregeometry.FullThreeLayerOscillatingSum4D"

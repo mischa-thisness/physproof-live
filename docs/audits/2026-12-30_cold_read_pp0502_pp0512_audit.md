@@ -26,7 +26,8 @@ This report preserves the complete, mechanically verified cold-read audit snapsh
   - The remaining `38` of the `57` Should-Fix precision items in `physproof-live` (not yet re-checked line by line against `978e39ba`).
   - All `PhysProof`-side Lean source text fixes: the inaccurate `"L10 assumed"` 1-line module headers in `Extremal5DEinsteinMaxwell.lean` (`PP-0503`) and `ThreeCharge5DSupergravity.lean` (`PP-0508`), the `TagRegistry.lean` label `"All three-layer orders"` for `PP-0511`, and the `HeadlineScopeLedger.lean` wording updates for `PP-0507`, `PP-0508`, `PP-0509`, and `PP-0510`.
 
-- **Fixed in the library on 30 December 2026 (`PhysProof` `e2c335b2`, site version 0.19.149):** the two module headers of `PP-0503` and `PP-0508`, the label of `PP-0511`, and the ledger entry of `PP-0507`. The suggested ledger wordings for `PP-0508`, `PP-0509` and `PP-0510` and the 38 precision items are still open.
+- **Fixed in the library on 30 December 2026 (`PhysProof` `e2c335b2`, site version 0.19.149):** the two module headers of `PP-0503` and `PP-0508` and the label of `PP-0511`. (Corrected later the same day: this note also named the ledger entry of `PP-0507`. Only its `not_verified` text had changed then, not the `grade` line that this report criticises.)
+- **Fixed in site version 0.19.151 and the library commit it goes with:** the `grade` line of `PP-0507`, with the wording suggested here. All 57 Should-Fix items were gone through again, and those still open were compared with the Lean statements and corrected in the module headers, the ledger, the label of `PP-0512`, the pages, the map, the pictures and the journal. Texts for readers without physics name the missing conditions in plain words instead of the formulas suggested here. Two kinds of suggestions were not taken over: cards that already stand in the live feed can't be changed, and texts on their pages were not made longer where another field of the same page states the condition.
 
 ---
 

@@ -26,7 +26,7 @@
       "PhysProof.ConvergentAreaObstruction.convergentArea_nonzero_energy_area_unbounded_below",
       "PhysProof.ConvergentAreaObstruction.localizedVacuumGW_convergentArea"
     ],
-    "audit_notes": "Standard axioms only. The file shows the limits of its own result: no change of coordinates that ends at a finite distance makes the areas finite, and the harmonic condition is lost as soon as the wave has energy."
+    "audit_notes": "Standard axioms only. The file shows the limits of its own result. If the wave has energy, a change of the usual coordinates that ends at a finite distance never makes the areas finite, and the coordinates chosen here lose the harmonic condition."
   },
   "literature": {
     "bib_keys": [
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "A map of a mountain can be drawn so that its margin has a finite length or an endless one; the mountain doesn’t care. It is the same here. The gravity of the wave is one thing, and the coordinates that describe it another. If the wave has energy, the change of area in the usual coordinates doesn’t add up to a finite number. In the ones chosen here it does. Both have the same curvature.",
     "paper_vs_kernel_trap": "`convergentAreaSolution_araki_area_balance` speaks about one choice of coordinates. It doesn’t say that the wave has a finite total area, and it doesn’t derive S = A/4G.",
-    "key_equation_ascii": "h' = h + (change of coordinates):  same curvature,  finite area on every wedge,  S'' + A''/(4G) = 0",
+    "key_equation_ascii": "h' = h + (change of coordinates):  same curvature,  finite area on every wedge,  S'' + A''/(4G) = 0   (weak gravity, 1/(4G) assumed)",
     "glossary_anchors": [
       "tomita-takesaki",
       "mathlib4"

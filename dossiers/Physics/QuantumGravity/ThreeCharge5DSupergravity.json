@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The black hole in five dimensions whose string states were counted solves Einstein’s equation for any three charges. It takes three electric fields of fixed strength and further fields, called scalars.",
+    "plain_thesis": "Outside its horizon, the black hole in five dimensions whose string states were counted solves Einstein’s equation for any three positive charges, if three radial electric fields of fixed strength and further fields, called scalars, are put in by hand.",
     "formal_envelope": "The extremal black hole with three charges of any size, outside its horizon and away from the poles of the angles. The electric fields and the scalars are written down by hand, not derived from strings.",
-    "proof_engine": "All curvatures are worked out from the metric with exact derivatives. Then only three numbers are left to compare: 2κq² has to be 1 for each of the three electric fields."
+    "proof_engine": "All curvatures are worked out from the metric with exact derivatives. Einstein’s equation then fixes a weighted sum of the numbers 2κq² of the three electric fields. The equations of the scalars force each of these numbers to be 1."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Each field has the right strength",
       "formal_binder": "∀ i : Fin 3, 2 * κ * q i ^ 2 = 1",
-      "what_breaks_if_dropped": "If one of the three has another strength, the equations fail at every point outside the horizon.",
+      "what_breaks_if_dropped": "If one of the three has another strength, the equations fail together at every point outside the horizon, the poles of the angles left aside.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumGravity.ThreeCharge5DSupergravity.negative_control_unequal_not_vacuum_and_wrong_charge",
       "witness_module": "PhysProof.Physics.QuantumGravity.ThreeCharge5DSupergravity"

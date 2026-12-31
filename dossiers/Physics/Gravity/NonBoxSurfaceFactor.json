@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Measure the length of a sloping line by climbing stairs, and you get too much, however small the steps are. The entropy of a slanted wall could have the same flaw: a rule that knows only the three directions of a grid charges more for a slope. If all directions are alike, the flaw is gone, and a slope costs as much per area as a straight wall.",
     "paper_vs_kernel_trap": "`entropy_has_triPrism_factor` starts from assumptions about entropy. It doesn’t show that nature meets them, and it says nothing about S = A/4G.",
-    "key_equation_ascii": "S(tX) = sigma t^2 area(X) + o(t^2)   for blocks and right triangular prisms, in any position",
+    "key_equation_ascii": "S(tX) = sigma t^2 area(X) + o(t^2)   under the stated rules, for blocks and right triangular prisms, in any position",
     "glossary_anchors": [
       "mathlib4"
     ],

@@ -783,7 +783,7 @@
      "file": "PhysProof/Physics/QuantumGravity/ThreeCharge5DSupergravity.lean",
      "line": 2501,
      "where": "main",
-     "says": "the same for any three charges, with three electric fields and scalars put in by hand",
+     "says": "the same outside the horizon for any three positive charges, if three radial electric fields of the right strength and scalars are put in by hand",
      "mainLine": 2501
     }
    ],
@@ -2009,7 +2009,7 @@
      "file": "PhysProof/Foundations/Pregeometry/PoissonSprinklingGeometryRecovery.lean",
      "line": 1108,
      "where": "main",
-     "says": "a factor times flat 4D, finite volume: from random sprinkling at one density, the chances of all orders without labels fix the spacetime up to isometry, its size included; one single order is not enough",
+     "says": "a positive continuous factor times flat 4D, finite volume: from Poisson sprinkling at one density above zero, the chances of all orders without labels fix the spacetime up to isometry, its size included; one single order is not enough",
      "mainLine": 1108
     }
    ],

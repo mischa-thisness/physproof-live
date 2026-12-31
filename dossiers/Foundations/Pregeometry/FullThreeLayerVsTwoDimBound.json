@@ -102,7 +102,7 @@
     {
       "hypothesis_label": "n grows",
       "formal_binder": "atTop",
-      "what_breaks_if_dropped": "For three points all 19 orders fit into flat 2D, and just 6 of them have three layers.",
+      "what_breaks_if_dropped": "For three points the file counts 6 orders with three full layers and at least one that fits into flat 2D. In fact all 19 orders of three points fit, but the file doesn’t prove that number.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

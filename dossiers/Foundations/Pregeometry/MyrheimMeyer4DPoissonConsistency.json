@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Sprinkle points at random into a flat diamond of spacetime and count which pairs are related. With growing density the share of such pairs tells four dimensions from two.",
+    "plain_thesis": "Sprinkle points at random into a flat diamond of spacetime and count which pairs are related. With growing density the share of such pairs tells four dimensions from two: for any threshold between 1/10 and 1/2, the chance of error tends to zero.",
     "formal_envelope": "Causal diamonds in flat spacetime with two or four dimensions. The points fall by the Poisson law, so their number is random. Two points are related if one can influence the other. The density of points grows.",
-    "proof_engine": "For each fixed number of points the older file bounds how far the share strays from 1/10. The Poisson law makes small numbers of points rare when the density is high. Both bounds together give the limit, and a threshold between 1/10 and 1/2 tells the dimensions apart."
+    "proof_engine": "For each fixed number of points the older file bounds how far the share strays from 1/10. The Poisson law makes small numbers of points rare when the density is high. Both bounds together give the limit."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -88,7 +88,7 @@
       "causal-set-pregeometry",
       "mathlib4"
     ],
-    "try_it": "A diamond that lasts one unit of time has the volume π/24, about 0.13. At density 1,000 about 131 points fall into it on average, and about 857 pairs of them are related on average."
+    "try_it": "A diamond in four dimensions, with one unit of proper time from tip to tip, has the volume π/24, about 0.13. At density 1,000 about 131 points fall into it on average, and about 857 pairs of them are related on average."
   },
   "counterfactuals": [
     {

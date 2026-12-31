@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Systems whose states form a ball together have the states of qubits, up to limits and mirror images. It is enough that the interacting pairs link them all, as in a row.",
-    "formal_envelope": "Each system answers yes-or-no questions, and a state of the whole is fixed by the answers of the parts. Each part can be turned on its own. Given answers on the other parts, a part is in a state of its ball.",
-    "proof_engine": "Two interacting pairs that share a system make its two neighbours act like an interacting pair. Step by step along the links, every pair gets one. A closed loop can’t hold an odd number of mirrored pairs, so mirroring some parts removes all mirrors."
+    "formal_envelope": "Finitely many systems, each with a 3D ball of states and every yes-or-no question that fits it. The answers of the parts fix the whole state. Given answers on the other parts, a part is in a state of its ball. Each part can be turned.",
+    "proof_engine": "Two interacting pairs that share a system make its two neighbours act like an interacting pair. Step by step, every pair gets one. A closed loop can’t hold an odd number of mirrored pairs, so mirroring some parts removes all mirrors."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Put systems that each know one bit in a row, and let each touch only its neighbour. The first and the last never meet. Still, up to limits and mirror images, the row as a whole has the states of quantum bits, because the influence can be handed on from one to the next. Cut the row in two, and this fails: the halves may then share nothing but ordinary chance.",
     "paper_vs_kernel_trap": "`closure_ntable_eq_relabeled_nQubitTables_of_connected` doesn’t derive quantum theory from nothing. The balls, the turns, the linked interactions and the rule for given answers are conditions.",
-    "key_equation_ascii": "linked pairs  =>  closure(states of n balls) = states of n qubits, after mirroring some parts",
+    "key_equation_ascii": "linked pairs, turns of each part  =>  closure(states of n 3-balls) = states of n qubits, after mirroring some parts",
     "glossary_anchors": [
       "mathlib4",
       "quantum-darwinism"

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The black hole in five dimensions whose string states were counted solves Einstein’s equation together with an electric field, if its three charges are equal. The strength of the field is then fixed.",
+    "plain_thesis": "The black hole in five dimensions whose string states were counted solves Einstein’s equation outside its horizon, if its three charges are equal and a radial electric field is added. The strength of the field is then fixed, up to its sign.",
     "formal_envelope": "The extremal black hole with three equal charges, outside its horizon and away from the poles of the angles. The electric field is radial and has a strength q of either sign. It is put in by hand, not derived from strings.",
     "proof_engine": "All curvatures are worked out from the metric with exact derivatives. The two sides of Einstein’s equation then have the same shape, and only one number is left to compare: 2κq² has to be 3."
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An earlier file compared a count of string states with the area of a black hole. But is that hole a solution of Einstein’s equation at all? Here it is checked, for equal charges. Space around the hole is filled with an electric field, and the energy of the field bends space in just the way the metric says.",
+    "physical_picture": "An earlier file compared a count of string states with the area of a black hole. But is that hole a solution of Einstein’s equation at all? Here it is checked outside the horizon, for equal charges. An electric field that points straight in or out is put in by hand. If it has one certain strength, its energy bends space in just the way the metric says.",
     "paper_vs_kernel_trap": "`equalCharge_einstein_maxwell_iff` assumes the metric and the form of the field. It doesn’t derive the entropy of a black hole, and it doesn’t show that string theory gives this field.",
-    "key_equation_ascii": "G_ab = kappa T_ab  <=>  2 kappa q^2 = 3     (outside the horizon)",
+    "key_equation_ascii": "G_ab = kappa T_ab (radial field put in by hand)  <=>  2 kappa q^2 = 3   (outside the horizon and the poles of the angles)",
     "glossary_anchors": [
       "mathlib4"
     ],
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "The field has the right strength",
       "formal_binder": "2 * κ * q ^ 2 = 3",
-      "what_breaks_if_dropped": "With any other strength Einstein’s equation fails at every point outside the horizon.",
+      "what_breaks_if_dropped": "With any other strength Einstein’s equation fails at every point outside the horizon, the poles of the angles left aside.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumGravity.Extremal5DEinsteinMaxwell.negative_control_wrong_charge",
       "witness_module": "PhysProof.Physics.QuantumGravity.Extremal5DEinsteinMaxwell"

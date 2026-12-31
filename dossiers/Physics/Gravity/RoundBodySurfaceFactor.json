@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Under stated rules, large bodies with flat faces and no dents have the same entropy per area as boxes. Cylinders and balls do too, if one more rule is assumed: a dent-free body inside another never has more entropy.",
-    "formal_envelope": "The rules of the module NonBoxSurfaceFactor: limited cells for every observer, quantum rules, all places alike, fading, and entropy that turning or a set of volume zero doesn’t change. The extra rule is used for cylinders and balls.",
+    "plain_thesis": "Under stated rules in flat space, large bounded bodies with flat faces and no dents have the same entropy per area as boxes. Round cylinders and balls do too, if one more rule is assumed: a dent-free body inside another never has more entropy.",
+    "formal_envelope": "The rules of the module NonBoxSurfaceFactor: limited cells for every observer, quantum rules, all places alike, fading, and entropy that turning or a set of volume zero doesn’t change. Only cylinders and balls need the extra rule.",
     "proof_engine": "A body with flat faces is carved out of a large cube, one flat cut after another. A round body is squeezed between two bodies with many flat faces. The extra rule passes the squeeze on to the entropy."
   },
   "epistemic_audit": {
@@ -81,7 +81,7 @@
   "pedagogy": {
     "physical_picture": "Archimedes found the size of a circle by squeezing it between polygons with more and more sides. This file does the same with entropy: a ball sits between two bodies with many flat faces, and their areas close in on that of the ball. But area behaves in such a squeeze, and entropy need not. A small part of a quantum system can have more entropy than the whole. That it doesn’t happen here is an assumption.",
     "paper_vs_kernel_trap": "`entropy_has_roundBody_factor` has the extra rule ConvexMonotone among its assumptions. Strong subadditivity doesn’t imply it. The theorem says nothing about S = A/4G.",
-    "key_equation_ascii": "S(tX) = sigma t^2 area(X) + o(t^2)   for flat-faced bodies without dents, and with one more rule for cylinders and balls",
+    "key_equation_ascii": "S(tX) = sigma t^2 area(X) + o(t^2)   under the stated rules, for bounded flat-faced bodies without dents, and with one more rule for round cylinders and balls",
     "glossary_anchors": [
       "mathlib4"
     ],
@@ -89,7 +89,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "A larger convex body holds no less",
+      "hypothesis_label": "A convex body holds no less than one inside it",
       "formal_binder": "(hmono : ConvexMonotone (atRest S))",
       "what_breaks_if_dropped": "The squeeze between flat-faced bodies no longer limits the entropy of a round one. What happens without this isn’t treated here.",
       "witness_kind": "structural_boundary",

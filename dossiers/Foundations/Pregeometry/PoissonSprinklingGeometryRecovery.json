@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Sprinkle points at random into a 4D spacetime and keep only who can influence whom. The chances of all patterns that come out fix the spacetime, its size included, if it is a factor times flat spacetime.",
-    "formal_envelope": "Metrics Ω times the flat one on 4D spacetime, with a positive continuous factor Ω and finite volume. The points fall by the Poisson law at one density ρ above zero, and they carry no labels.",
+    "plain_thesis": "Sprinkle points at random into a 4D spacetime and keep only who can influence whom. The chances of all patterns that come out fix the spacetime up to isometry, its size included, if it is a positive continuous factor times flat spacetime, with finite volume.",
+    "formal_envelope": "Metrics Ω times the flat one on 4D spacetime, with a positive continuous factor Ω and finite volume. The points fall by the Poisson law at one density ρ above zero, without labels.",
     "proof_engine": "The chance that no point falls is exp(−ρV), so equal chances mean equal volumes. Labels can be put back, because the order of drawing makes no difference. The older theorem on fixed numbers of points then gives the shape."
   },
   "epistemic_audit": {
