@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves nonempty causal sets admit no exact discrete-image volume-faithful embedding into atomless spacetime.",
-    "formal_envelope": "Separates inhabited order-faithful embeddings from uninhabited exact volume-faithful embeddings.",
-    "proof_engine": "Evaluates the reflexive causal interval of a singleton, forcing zero volume on atomless manifolds."
+    "plain_thesis": "Shows that a definition in this library is flawed. It asks for the volume of the image points instead of the region between them, so no causal set with an event meets it in flat spacetime.",
+    "formal_envelope": "Holds wherever single points have volume zero. At positive density almost every random sample fails the volume rule, though its order is kept.",
+    "proof_engine": "Takes the interval from a point to itself: it holds one event, but its image has volume zero."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.PoissonMinkowskiEmbeddingBoundary.legacyMinkowski_not_zeroVolume"
     ],
-    "audit_notes": "Pure-kernel epistemic boundary and no-go audit with zero custom axioms."
+    "audit_notes": "Zero custom axioms. The result is about the definition `VolumeFaithfulEmbedding`, not about causal sets as physicists use them."
   },
   "literature": {
     "bib_keys": [
@@ -43,10 +43,10 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates inhabited order-faithful embeddings from uninhabited exact discrete-image volume embeddings.",
+    "hypothesis_delta": "The usual condition compares the count with the volume of a region, on average. The condition refuted here compares it with the volume of the image points.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Lebesgue singleton-zero measure exists; no.",
+      "mathlib4": "Mathlib has the fact that single points have volume zero, but no causal sets.",
       "physlib_physlean": "None",
       "coq_rocq": "None",
       "isabelle_afp": "None",
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Continuum Lorentzian manifolds whose volume measure is atomless.",
       "where_idealization_breaks": [
-        "Discrete counting-measure manifolds with positive singleton atomic."
+        "If volume counts points, the volume rule can be met."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Every singleton in legacyMinkowski has zero measure, ruling out exact discrete-image volume embeddings.",
-    "paper_vs_kernel_trap": "Interval volume in VolumeFaithfulEmbedding evaluates the finite image, so zero singleton volume makes it empty.",
+    "physical_picture": "Single points in flat spacetime have no volume, so a rule that measures only the points of a sample always gives zero.",
+    "paper_vs_kernel_trap": "This isn't a limit on discrete spacetime. It shows that the volume rule in `VolumeFaithfulEmbedding` measures the wrong set: the image points instead of the region between them.",
     "key_equation_ascii": "(forall y, vol({y}) = 0) & Nonempty(C) => IsEmpty(VolumeFaithfulEmbedding C M)",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -88,9 +88,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Strictly positive sprinkling density forcing nonempty c",
+      "hypothesis_label": "Positive density, so that a sample has events",
       "formal_binder": "(hρ : 0 < ρ)",
-      "what_breaks_if_dropped": "At zero density the retained event set is almost.",
+      "what_breaks_if_dropped": "At density zero almost every sample is empty, and an empty set meets the volume rule trivially.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.PoissonMinkowskiEmbeddingBoundary.zero_density_volumeEmbedding",
       "witness_module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary"
@@ -108,16 +108,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "no_volumeFaithfulEmbedding_of_singleton_zero",
-    "informal_claim": "If every singleton point of a Lorentzian manifold has zero.",
+    "informal_claim": "If single points of a spacetime have volume zero, no causal set with an event has a volume-faithful embedding into it, in the sense of `VolumeFaithfulEmbedding`.",
     "key_tactic_idioms": [
       "exact",
       "rw",
       "intro",
       "have"
     ],
-    "anti_goodhart_lesson": "Always test formal geometric interfaces on at least.",
+    "anti_goodhart_lesson": "Test a definition on the example it was made for: this one has no example with an event in flat spacetime.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formulate an epsilon-delta statistical diamond-volume faithfulness predicate inhabited."
+  "open_next_step": "Replace the definition by one that compares the count with the volume of the region between two points, on average."
 }

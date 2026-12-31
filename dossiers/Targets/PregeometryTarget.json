@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Wheeler asked whether space, time and matter could come from yes-or-no answers. This page only gathers examples for single steps. None of them gets a spacetime from bits alone.",
-    "paper_vs_kernel_trap": "`causalSet_embeds_in_itself_as_spacetime` uses the causal set itself as the spacetime. The number 4 for its dimension is written in by hand.",
+    "paper_vs_kernel_trap": "`causalSet_embeds_in_itself_as_spacetime` uses the causal set itself as the spacetime, and the dimension 4 is written in by hand. `bits_to_geometry_unconditional_strong` adds volume, but its volume rule is flawed: in flat spacetime no causal set with an event meets it.",
     "key_equation_ascii": "C -> (C, <=, dim := 4, volume := 0)",
     "glossary_anchors": [
       "causal-set-pregeometry",

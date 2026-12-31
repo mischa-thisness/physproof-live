@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes order-faithful and volume-faithful embeddings of causal sets into abstract causal-volume spacetimes with constructive separation.",
-    "formal_envelope": "Proves causal-order preservation and reflection, constructs counting, floor, Bool, and PUnit toy spacetimes.",
+    "plain_thesis": "Defines how a discrete set of events fits into a spacetime, by order alone or by order and volume. The volume rule is flawed: it measures only the image points, so in flat spacetime no causal set with an event meets it.",
+    "formal_envelope": "Order is kept and reflected by definition. If volume counts points, each causal set fits into itself under both rules. If all volumes are zero, no causal set with an event meets the volume rule.",
     "proof_engine": "Combines elementary order-equivalence rewriting and finite counterexample constructions using rw, simp, intro, and explicit witnesses."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Pregeometry.pointSpacetime_no_spacelike_pair"
     ],
-    "audit_notes": "No sorry. Two project axioms remain, for the Hauptvermutung and for Malament's theorem; both have no content. A third, on the number of partial orders, was withdrawn."
+    "audit_notes": "No sorry. `VolumeFaithfulEmbedding` is flawed: it measures the image of an interval, not the region between the points. A corrected definition is planned. Two project axioms remain, for the Hauptvermutung and for Malament's theorem; both have no content."
   },
   "literature": {
     "bib_keys": [
@@ -44,10 +44,10 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models LorentzianManifold as an abstract partial-order and set-volume record with an unconstrained dim.",
+    "hypothesis_delta": "The spacetime is only a set with an order, a volume for every subset and a free number for the dimension. In the source, the count in a region matches its volume on average, for random points. Here the volume of the image points must equal the count exactly.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Mathlib4 provides OrderIso and measure theory but no.",
+      "mathlib4": "Mathlib has order isomorphisms and measure theory, but no causal sets.",
       "physlib_physlean": "No causal-set embedding theory in PhysLean.",
       "coq_rocq": "No causal-set faithful-embedding or volume-faithfulness counterexamples formalized.",
       "isabelle_afp": "No causal-set spacetime embedding or Malament/Hauptvermutung formalization.",
@@ -64,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Order-preserving/reflecting maps and finite volume-mismatch counterexamples over an abstract carrier-order-volume LorentzianManifold.",
       "where_idealization_breaks": [
-        "LorentzianManifold here is an abstract order-and-volume carrier record, not."
+        "The spacetime here is a set with an order and volumes, not a smooth space with a metric."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -79,8 +79,8 @@
   },
   "pedagogy": {
     "physical_picture": "A discrete causal set approximates a continuum spacetime only when embedded events preserve light-cone order.",
-    "paper_vs_kernel_trap": "`hauptvermutung` and `malament_theorem` ignore their premises and rest on axioms without content. The count of partial orders is a theorem in `KleitmanRothschildAsymptotics`, to leading order.",
-    "key_equation_ascii": "x <= y <=> J-(f(x)) subset J-(f(y)),   |f^-1(R)| ~ Vol(R)",
+    "paper_vs_kernel_trap": "`VolumeFaithfulEmbedding` compares the count with the volume of the image points, which is zero in flat spacetime. Surya compares it with the volume of the region. `hauptvermutung` and `malament_theorem` rest on axioms without content.",
+    "key_equation_ascii": "x <= y <=> f(x) before f(y);   volume rule as coded: vol(f([x,y])) = #[x,y]",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "custom-axiom",
@@ -90,8 +90,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Volume-proportionality condition on causal embeddings",
-      "formal_binder": "(e : VolumeFaithfulEmbedding C M) extending FaithfulEmb",
-      "what_breaks_if_dropped": "Dropping interval_volume allows order-faithful embeddings into zero-volume spacetimes (such as floorEmbedding).",
+      "formal_binder": "interval_volume in VolumeFaithfulEmbedding C M",
+      "what_breaks_if_dropped": "Without the volume rule, a causal set also fits into a spacetime in which every volume is zero.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Pregeometry.floorSpacetime_no_volumeFaithfulEmbedding",
       "witness_module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding"
@@ -109,11 +109,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.floorSpacetime_no_volumeFaithfulEmbedding",
-    "informal_claim": "For any inhabited causal set C with witness x : C, floorSpacetime C.",
+    "informal_claim": "If a causal set has an event, it has no volume-faithful embedding into a spacetime in which every volume is zero.",
     "key_tactic_idioms": [
-      "Order-isomorphism bidire",
-      "Constructive finite spac",
-      "Contradiction refutation"
+      "constructor",
+      "intro",
+      "rw",
+      "norm_num"
     ],
     "anti_goodhart_lesson": "Don't count `hauptvermutung` or `malament_theorem` as proved: each only repeats an axiom.",
     "difficulty_tier": "grad_research"
@@ -130,5 +131,5 @@
       }
     ]
   },
-  "open_next_step": "State both with real definitions. Partial results are in the files on Minkowski space and on chronology."
+  "open_next_step": "Compare the count with the volume of the region between two points, on average over random points, and check each theorem that uses the old definition."
 }
