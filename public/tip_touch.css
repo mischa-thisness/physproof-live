@@ -11,6 +11,8 @@
 .tip-sheet-tech{padding-top:10px;border-top:1px solid var(--rule-hi);color:var(--ink-2);font-size:var(--fs)}
 .tip-sheet-live{color:var(--ink-1);font-size:var(--fs-s)}
 .tip-sheet-text p.tip-sheet-hint{margin:0;color:var(--ink-3);font-size:var(--fs-s)}
+.tip-hint{position:fixed;inset:auto 0 0;z-index:129;max-width:640px;margin:0 auto;padding:0 0 env(safe-area-inset-bottom);border-top:1px solid var(--rule-bright);background:var(--s2);color:var(--ink-1)}
+.tip-hint p{margin:0;padding:12px 52px 12px 14px;font-size:var(--fs);line-height:var(--lh)}
 [data-explained]{outline:2px solid var(--neon);outline-offset:2px}
 /* A button that is held explains itself, so holding it must not select its text or open the browser's menu. */
 @media (pointer:coarse){button,summary,[role="tab"],[role="button"],[role="option"],a[href^="#"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}

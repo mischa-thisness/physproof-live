@@ -31,7 +31,7 @@ const texts = new Promise((done) => { handOver = done; });
 /** Called by tooltips.js: `read(element)` gives the texts of a rollover, `append(node, text)` writes one. */
 export const provideTexts = (read, append) => handOver({ read, append });
 
-let sheet = null, parts = null, shown = null, watcher = null;
+let sheet = null, parts = null, shown = null, watcher = null, hint = null;
 
 function build(append) {
   const mk = (tag, cls, text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text });
@@ -63,6 +63,7 @@ function build(append) {
 
 function open({ el, title, tag, plain, tech, live }) {
   close();
+  hint?.learned();
   shown = el;
   const fill = (node, text) => { node.hidden = !text; node.replaceChildren(); if (text) parts.append(node, text); };
   // A text of the browser's own kind has no title: then its first line stands for it.
@@ -117,6 +118,7 @@ export function initTouchTips() {
   css.rel = 'stylesheet';
   css.href = `/tip_touch.css${V}`;
   document.head.append(css);
+  import(`./tip_hint.js${V}`).then((m) => { hint = m; m.offerHint(); }).catch(() => {});
 
   let press = null, timer = 0, held = null, scrolledAt = 0;
   const release = () => { clearTimeout(timer); press = null; };

@@ -140,6 +140,25 @@ test('rollover texts on a touch screen: a tap explains a label, holding explains
     await until('it opens on the page again', OPEN);
   });
 
+  await t.test('the first touch on another page brings one line about it, once', async () => {
+    await cdp.evalJs('localStorage.clear()');
+    const HINT = `document.querySelector('.tip-hint')`;
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/?hint#journal` });
+    await until('the page is there', `document.querySelector('#journal-view .j-kpi-row') && document.querySelector('link[href^="/tip_touch.css"]')?.sheet`);
+    await sleep(1000);
+    assert.equal(await cdp.evalJs(`Boolean(${HINT})`), false, 'nothing before the first touch');
+    await press('#tab-telemetry');
+    await until('the line is there', HINT);
+    const { width, bottom, text } = await cdp.evalJs(`(() => { const r = ${HINT}.getBoundingClientRect(); return { width: r.width, bottom: Math.round(r.bottom), text: ${HINT}.textContent }; })()`);
+    assert.deepEqual([width, bottom], [390, 844]);
+    assert.match(text, /Tap a label.*Hold a button/);
+    await press('.tip-hint button');
+    await until('✕ takes it away', `!${HINT}`);
+    await press('#tab-journal');
+    await sleep(1200);
+    assert.equal(await cdp.evalJs(`Boolean(${HINT})`), false, 'and it does not come back');
+  });
+
   await t.test('without a touch screen nothing of it is loaded', async () => {
     const mouse = await openPhone('#engine/refute', false);
     await mouse.until('the page is there', `document.querySelector('${LABEL}')`);

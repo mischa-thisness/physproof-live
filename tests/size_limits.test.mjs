@@ -23,6 +23,7 @@ const LIMITS = {
   'public/engine_witness.js': 17_000,
   'public/engine_plain.js': 21_000,
   'public/tip_touch.js': 9_000,
+  'public/tip_hint.js': 2_500,
   'public/tips.wasm': 640_000,
   'public/ui.wasm': 16_383,
   'public/log.wasm': 16_383,
