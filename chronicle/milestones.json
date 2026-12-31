@@ -25,6 +25,87 @@
   },
   "milestones": [
     {
+      "id": "three-player-game-without-turn-order",
+      "short_label": "A game without turns",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T23:55:23Z",
+      "title": "Three players can win a game every time, if nobody has to go first",
+      "summary": "Three players sit in a circle, and each gets a random bit, 0 or 1. Each has to say 1 exactly if the next player got 0 and the one after that got 1. If they speak in turns, the first one has to guess. The best plan then wins 5 of 8 rounds on average, or 6 of 8 if the first player may decide who speaks next. Shared dice don’t help. Now drop the turns. Let everybody hear something that depends on what both others send, all at once. That sounds like a paradox. But there is a rule for which exactly one course of events always fits, whatever the players do, and with it they win every round. Two players can’t do this: without contradictions, one of them always hears nothing from the other. The game and the rule are from Baumeler and Wolf (2016). The 5 of 8 is our own count. It’s mathematics about players who follow fixed plans. Nobody knows a device that does this. In the lab you can play all three versions.",
+      "commits": {
+        "physproof": "85a65c6e2bfa562907c8e7eac1f17bfd5d1435ea",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "cf730cbed05340dce3f832f2d9639b29cab63bbf"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.163",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 92,592 declarations plus 81,131 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headline uses propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2306,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.CausalOrderGame"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0536"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Play the game in the lab (#lab/order)",
+          "target": "order"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Three players win a game every time, if nobody has to go first.",
+        "text": "In turns they win at most 6 of 8 rounds. A rule in which each hears from both others at once wins all, without contradiction. With two players that’s impossible. Nobody knows a device that does this."
+      }
+    },
+    {
       "id": "magic-numbers-in-your-browser",
       "short_label": "Check the magic",
       "class": "PROOF",

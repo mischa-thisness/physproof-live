@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.163] - 2026-12-31
+### Added
+- **Lab Page `#lab/order` (`public/lab_order.*`, `crates/physproof-order/`):** a game for three players in a fixed order, in an order chosen on the way, and with a loop. Every plan is counted in the browser, and two players can be connected one way or both ways.
+- **1 Proof Page (`dossiers/`, `plain/`):** page and plain text for the module behind `PP-0536`: how much an order of events limits three players, and a consistent rule that needs none.
+- **Picture `372`:** the loop, and all 8 cases with the best plan of each kind.
+- **1 Journal Entry (`chronicle/milestones.json`):** the game without turns.
+
+### Fixed
+- **Source Line (`dossiers/Foundations/Pregeometry/CausalOrderFromBitsLimits.json`):** the statement on two events now names Section III of its paper.
+
 ## [0.19.162] - 2026-12-31
 ### Added
 - **5 Browser Proofs (`public/data/proofs.json`):** the exact robustness of magic of `|H>` (√2), `|T>` (√3) and the qutrit state `|Strange>` (3), and both bounds for `|CCZ>` (23/9) over 1,080 listed vertices. No axioms; `nanoda_lib`, `con-ron` and `con-leche` accept each file.
