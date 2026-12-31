@@ -576,7 +576,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const t0Canvas = document.createElement('canvas');
   t0Canvas.className = 'lsw-canvas';
   t0Wrap.appendChild(t0Canvas);
-  const c2RightNote = domEl('div', 'lsw-readout', 'The bars leave out the uncertainty of the initial area, which is one fixed number, so they are too short for a verdict on the area law. The evidence curve over all 50 mergers is withdrawn: its final areas came from general relativity itself, so the test was circular.');
+  const c2RightNote = domEl('div', 'lsw-readout', 'The bars leave out the uncertainty of the initial area, which is one fixed number, so they are too short for a verdict on the area law. Repeated on 30 December with the published lists of initial areas: at the main start times the growth stays clear, at 19M and, with the overtone, at 14M and 16M it does not. The evidence curve over all 50 mergers is withdrawn: its final areas came from general relativity itself, so the test was circular.');
   c2BoxR.append(t0Wrap, c2RightNote);
   c2Dual.append(c2BoxL, c2BoxR);
   inst1.append(inst1Hdr, c2Kpis, c2Dual);

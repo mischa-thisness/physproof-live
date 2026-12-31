@@ -293,6 +293,16 @@ async function fetchMagicManifest() {
 const axiomsOf = (certs) =>
   certs.length && certs.every((c) => Array.isArray(c.axioms)) ? [...new Set(certs.flatMap((c) => c.axioms))].join(', ') || 'EMPTY' : MISSING;
 
+/** What a certificate proves: the exact value, one of its two bounds, or only the bound of a nearby or smaller problem. */
+export function provedBy(cert) {
+  if (cert.full_rom_exact_proved === true) return { exact: true, short: 'proved: RoM exact', long: 'this exact value' };
+  const value = cert.full_rom_exact_label ?? MISSING;
+  if (cert.kind === 'rom_lower_bound') return { exact: false, short: `proved: RoM ≥ ${value}`, long: `RoM >= ${value}; magic_3q_ccz_rom_attained proves the other half` };
+  if (cert.kind === 'rom_attained') return { exact: false, short: `proved: RoM ≤ ${value}`, long: `RoM <= ${value}; magic_3q_ccz_rom_lower proves the other half` };
+  const bound = fig(cert.spec_summary?.rom_lower_bound, fixed(4));
+  return { exact: false, short: `proved: RoM ≥ ${bound}, not the exact value`, long: `RoM >= ${bound} for the projected state; this certificate does not prove the exact value` };
+}
+
 /** How many of the damaged certificates were rejected, or a dash if the manifest has none. */
 const rejectedOf = (mutants) => (mutants?.length ? `${mutants.filter((m) => m.rejected === true).length}/${mutants.length}` : MISSING);
 
@@ -786,14 +796,12 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       const btn = el('button', `mg-cert-card${cert.id === selectedCertId ? ' active' : ''}`);
       btn.type = 'button';
       btn.setAttribute('aria-pressed', String(cert.id === selectedCertId));
-      const provedHere = cert.kind === 'strong_duality_exact_rom'
-        ? 'proved: RoM exact'
-        : `proved: RoM ≥ ${fig(cert.spec_summary?.rom_lower_bound, fixed(4))}, not the exact value`;
-      const detailLine = cert.kind === 'strong_duality_exact_rom'
-        ? `CIC_0 full ${plain(cert.full_dim)} dim: ${plain(cert.full_vertex_count)}v dual + ${plain(cert.primal_support_vertices)}v primal · ${plain(cert.axioms?.length)} axioms`
+      const provedHere = provedBy(cert).short;
+      const detailLine = Number.isFinite(cert.primal_support_vertices)
+        ? `CIC_0 full ${plain(cert.full_dim)} dim: ${[cert.kind !== 'rom_attained' && `${plain(cert.full_vertex_count)}v dual`, cert.kind !== 'rom_lower_bound' && `${plain(cert.primal_support_vertices)}v primal`].filter(Boolean).join(' + ')} · ${plain(cert.axioms?.length)} axioms`
         : `CIC_0 proj: ${plain(cert.projected_vertex_count)} verts · ${plain(cert.kernel_decls)} decls · ${plain(cert.axioms?.length)} axioms`;
       btn.append(
-        el('div', 'mg-cert-card-h', `${cert.state_symbol ?? MISSING} · ${plain(cert.n_qubits)}q (${plain(cert.full_vertex_count)} verts)`),
+        el('div', 'mg-cert-card-h', `${cert.state_symbol ?? MISSING} · ${cert.qudit_dim === 3 ? '1 qutrit' : `${plain(cert.n_qubits)}q`} (${plain(cert.full_vertex_count)} verts)`),
         el('div', 'mg-cert-card-m', `RoM = ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})`),
         el('div', 'mg-cert-card-m', provedHere),
         el('div', 'mg-cert-card-m', detailLine)
@@ -845,15 +853,11 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
       if (breakFarkasTamper) {
         lines.push(`CERTIFICATE : damaged copy of ${tamperFile.replace('_tamper.bdag', '')}; the selected ${cert.id} is not checked in this mode`);
       } else {
-        const provesExact = cert.kind === 'strong_duality_exact_rom';
+        const proved = provedBy(cert);
         lines.push(`CERTIFICATE : ${cert.id} (${cert.decl})`);
-        lines.push(`POLYTOPE    : ${plain(cert.n_qubits)}-qubit stabilizer hull (${plain(cert.full_vertex_count)} exact vertices -> ${plain(cert.projected_vertex_count)} support-projected vertices)`);
-        lines.push(`EXACT RoM   : ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})${provesExact ? '' : ' · from the manifest, NOT proved by this certificate'}`);
-        lines.push(
-          provesExact
-            ? 'PROVED HERE : this exact value'
-            : `PROVED HERE : RoM >= ${fig(cert.spec_summary?.rom_lower_bound, fixed(4))} for the projected state; this certificate does not prove the exact value`
-        );
+        lines.push(`POLYTOPE    : ${cert.qudit_dim === 3 ? '1-qutrit' : `${plain(cert.n_qubits)}-qubit`} stabilizer hull (${plain(cert.full_vertex_count)} exact vertices -> ${plain(cert.projected_vertex_count)} support-projected vertices)`);
+        lines.push(`EXACT RoM   : ${cert.full_rom_exact_label ?? MISSING} (${fig(cert.full_rom_exact_value, fixed(4))})${proved.exact ? '' : ' · from the manifest, NOT proved by this certificate'}`);
+        lines.push(`PROVED HERE : ${proved.long}`);
       }
 
       if (breakFarkasTamper) {
@@ -926,13 +930,13 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
           ? `PROVES TARGET · ${fig(kRes.ms, fixed(1, ' ms'))} · ${plain(kRes.decls)} decls · axioms = ${zeroAxioms ? 'empty (pure CIC_0)' : JSON.stringify(kRes.axioms) ?? MISSING} · changed_builtins = []`
           : `FAILED (${kRes.report?.objection || kRes.error || 'proves_target=false'})`;
         lines.push(`[1] nanoda_lib 0.4.33 (kernel.wasm)  : ${kDetail}`);
-        lines.push(`[2] noetheron-core-bdag (wasm32)     : ${noethOk ? 'ACCEPT' : 'REJECT'} (rc=${rc}, flags=${plain(flags)}) · ${nMs.toFixed(2)} ms · ${bytes.length} B · H_sig=${hSig}...`);
+        lines.push(`[2] noetheron, file check only       : ${noethOk ? 'ACCEPT' : 'REJECT'} (rc=${rc}, flags=${plain(flags)}) · ${nMs.toFixed(2)} ms · ${bytes.length} B · H_sig=${hSig}...`);
         lines.push(`MUTANT GATE                          : ${rejectedOf(manifestState.data.tamper_mutants)} tamper mutants killed fail-closed (recorded in the manifest, not run here)`);
         verifyConsole.textContent = lines.join('\n');
         verifyConsole.className = `mg-console ${allPass ? 'is-pass' : 'is-fail'}`;
         verifyStatusBadge.className = `mg-badge ${allPass ? 'is-pass' : 'is-fail'}`;
         verifyStatusBadge.textContent = allPass
-          ? `DUAL-WASM PASS (${fig(kRes.ms, fixed(0, ' ms'))} + ${nMs.toFixed(1)} ms)`
+          ? `PROOF AND FILE PASS (${fig(kRes.ms, fixed(0, ' ms'))} + ${nMs.toFixed(1)} ms)`
           : 'VERIFICATION FAILED';
       }
     } catch (err) {
@@ -1264,9 +1268,9 @@ export async function mountMagicLabPanel(containerEl, opts = {}) {
   const honestyList = el('ul', 'mg-list');
   for (const item of [
     'Open here: facet enumeration of STAB_n for general n; asymptotic distillation overhead thresholds.',
-    'Proved: RoM(|CS⟩) = 11/5 over all 60 vertices (Lean PP-0262 and CIC₀ closure magic_2q_cs_exact_rom); Hudson for one qutrit, pure states, d = 3 (PP-0263), RoM(|S⟩) = 3; one qudit of any odd prime dimension (PP-0277).',
-    'Not proved here: Hudson for composite odd d or for several qudits; strong duality in CIC₀ for |CCZ⟩ over 1,080 vertices in 63 dimensions (its 27-vertex projected separation is checked, axioms = ∅).',
-    'Canvas and sliders are FP64 pictures. Proof authority: the Lean v4.37.0 kernel and the two Wasm checkers.',
+    'Proved: RoM(|CS⟩) = 11/5 over all 60 vertices (Lean PP-0262 and CIC₀ closure magic_2q_cs_exact_rom); RoM(|T⟩) = √3, RoM(|H⟩) = √2 and RoM(|S⟩) = 3, each in one CIC₀ closure, and RoM(|CCZ⟩) = 23/9 over 1,080 listed vertices in two; Hudson for one qutrit, pure states, d = 3 (PP-0263), RoM(|S⟩) = 3; one qudit of any odd prime dimension (PP-0277).',
+    'Not proved here: Hudson for composite odd d or for several qudits; in CIC₀, that the 1,080 listed vertices are all three-qubit stabilizer states. For |T⟩ and |H⟩ the weights have the form (a + b√3)/n and (a + b√2)/n.',
+    'Canvas and sliders are FP64 pictures. Proof authority: the Lean v4.37.0 kernel and nanoda_lib. noetheron.wasm checks only that a file is intact and well formed, not the proof in it.',
   ]) {
     honestyList.appendChild(el('li', '', item));
   }

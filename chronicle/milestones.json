@@ -25,6 +25,164 @@
   },
   "milestones": [
     {
+      "id": "magic-numbers-in-your-browser",
+      "short_label": "Check the magic",
+      "class": "PROOF",
+      "date_utc": "2026-12-31T15:56:47Z",
+      "title": "How much magic does a quantum state hold? Your browser can now check the exact answer for four states",
+      "summary": "Some quantum states are easy for an ordinary computer. To build the others from the easy ones, you have to add some and subtract some. The least total you need is a measure of what physicists call magic. For four well-known states this number is now proved exactly, in a form that your browser can check by itself: √2, √3, 3 and 23/9. Each proof has two sides. A recipe reaches the number, and an argument shows that no recipe gets below it. A small program in the browser, a proof kernel, goes through every step and accepts no axiom, in about a tenth of a second on our computer. For the largest state the two sides are two files, and they speak about a list of 1,080 easy states. That this list is complete is not part of the proof. For √2 and √3 the recipes may use only numbers built from that root and fractions. We don’t claim that the values are new. We also compared our exact numbers for 24 larger states with the paper of 2024: it lists three of them, and the first fifteen digits agree.",
+      "commits": {
+        "physproof": "9dbf5b0219334c5ab5540555d194a2dfae5db2cf",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "d037175ba25869cf2a19ac1966e4c7c03a8db31e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.162",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed for this entry. Gemini sessions wrote the proofs in physproof-forge. A Claude session that had not written them read the statements and ran three checkers on each file: nanoda_lib, con-ron and con-leche accept all of them. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The five new proof files use no axioms, no quotients and no opaque constants."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2305,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 5
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Check them in the lab (#lab/magic)",
+          "target": "magic"
+        },
+        {
+          "kind": "article",
+          "label": "The 24 larger states and the three papers",
+          "repo": "forge",
+          "target": "docs/research/2026-12-31_gpu7_magic_3q_5q_exact_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "How much “magic” is in a quantum state? For four states your browser can now check the exact number.",
+        "text": "It says how much you must add and subtract the easy states to build the hard one: √2, √3, 3 and 23/9. The proofs need no axiom and take about a tenth of a second. Not claimed as new."
+      }
+    },
+    {
+      "id": "two-black-holes-both-errors",
+      "short_label": "Did the area grow?",
+      "class": "TOOL",
+      "date_utc": "2026-12-31T15:55:47Z",
+      "title": "Two black holes became one. Did their surface grow? Yes, as long as the test doesn’t start too late",
+      "summary": "When two black holes merge, the surface of the new one can’t be smaller than the two old ones together. That is Hawking’s area theorem. The signal GW250114 of January 2025 is loud enough to test it. The team that measured it published long lists of possible areas from before and from after the merger. Our earlier check took one fixed number for the time before, and that made the answer look surer than it was. The new check compares every entry of one list with every entry of the other. At the main starting point the surface has grown in 99.99 percent of 32.7 million pairs, close to what the team itself reports. The later the test starts, the fainter the ringing. At three late starting points the growth looked clear with the fixed number, and now it no longer does. Nothing points to a shrinking surface. The published lists assume general relativity, so this is a test within that theory. It is a calculation and not a proof.",
+      "commits": {
+        "physproof": "9dbf5b0219334c5ab5540555d194a2dfae5db2cf",
+        "physproof_system": "3774257b486548bbdc534c0daa94c156faa0fa7c",
+        "physproof_live": "d037175ba25869cf2a19ac1966e4c7c03a8db31e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.162",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No file of the PhysProof library changed for this entry. A Gemini session wrote the program in physproof-forge and ran it on the public data. A Claude session compared its statistics with a direct count over all pairs on random lists, with the same result, but did not run it on the data again. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "This is a calculation in Python, not a Lean proof, so there is no list of axioms."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2305,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 146
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "The report, with all start times",
+          "repo": "forge",
+          "target": "docs/research/2026-12-30_gpu6_gw250114_disjoint_area_receipt.md"
+        },
+        {
+          "kind": "lab",
+          "label": "The earlier check (#lab/sweep)",
+          "target": "sweep"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Two black holes merged. Did their surface grow? In 99.99 percent of the pairs we compared, yes.",
+        "text": "The new check uses the published uncertainty on both sides. If it starts late in the signal, three results that looked clear no longer are. It is a calculation that assumes general relativity."
+      }
+    },
+    {
       "id": "a-mirror-that-turns-fermions",
       "short_label": "Look twice in the mirror",
       "class": "PROOF",

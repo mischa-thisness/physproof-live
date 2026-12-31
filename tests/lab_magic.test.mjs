@@ -11,6 +11,7 @@ import {
   evaluateBlochMagic,
   evaluatePeresMermin,
   evaluateQutritWigner,
+  provedBy,
   sphericalToBloch,
 } from '../public/lab_magic.js';
 import { checkLabModule } from './helpers/lab_module.mjs';
@@ -100,7 +101,14 @@ test('lab_magic module: +0 B cold boot, strict CSP, OLED black, zero emojis/keyf
   const manifest = JSON.parse(read('public/data/lab-magic.json'));
   assert.equal(manifest.schema, 'physproof-magic-farkas-cert/v1');
   assert.equal(manifest.kernel_authority, 0);
-  assert.equal(manifest.certificates.length, 5);
+  assert.equal(manifest.certificates.length, 10);
+  const proved = Object.fromEntries(manifest.certificates.map((c) => [c.id, provedBy(c).short]));
+  assert.equal(proved.magic_1q_t, 'proved: RoM ≥ 1.7308, not the exact value');
+  assert.equal(proved.magic_3q_ccz_rom_lower, 'proved: RoM ≥ 23/9');
+  assert.equal(proved.magic_3q_ccz_rom_attained, 'proved: RoM ≤ 23/9');
+  for (const id of ['magic_2q_cs_exact_rom', 'magic_qutrit_strange_exact_rom', 'magic_1q_h_exact_rom', 'magic_1q_t_exact_rom']) {
+    assert.equal(proved[id], 'proved: RoM exact');
+  }
   const sdCert = manifest.certificates.find((c) => c.id === 'magic_2q_cs_exact_rom');
   assert.ok(sdCert, 'manifest must include full 60-vertex strong-duality closure magic_2q_cs_exact_rom');
   assert.equal(sdCert.full_vertex_count, 60);

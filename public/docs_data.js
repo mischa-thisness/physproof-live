@@ -603,8 +603,12 @@ export const DOC_META = Object.freeze({
     summary: 'Which sums were to be computed, which five known values the trial had to reproduce, and when it would have stopped. Written down before the run.',
   },
   'forge:docs/research/2026-12-31_gpu7_magic_3q_5q_exact_receipt.md': {
-    date: '2026-12-31', docType: 'receipt', signal: '24 of 24', words: 2206,
-    summary: 'Matching upper and lower bounds in exact arithmetic, the lower one over all stabilizer states, up to 2,423,520 of them. Two Python programs agree, and no proof kernel was used. One further state stays open. Not claimed as new: a paper of 2024 computes this measure numerically for up to 7 qubits.',
+    date: '2026-12-31', docType: 'receipt', signal: '24 of 24', words: 3356,
+    summary: 'Matching upper and lower bounds in exact arithmetic, the lower one over all stabilizer states, up to 2,423,520 of them. Two Python programs agree, and no proof kernel was used. One further state stays open. Compared with three papers: a paper of 2024 lists three of the states, with the same decimals. Not claimed as new.',
+  },
+  'forge:docs/research/2026-12-30_gpu6_gw250114_disjoint_area_receipt.md': {
+    date: '2026-12-30', docType: 'receipt', signal: '4.3 × spread', words: 4342,
+    summary: 'The areas before and after the merger, compared over all pairs from the published lists. At the main start times the growth stays clear. At three later ones it is clear only if the uncertainty of the first area is left out. The lists assume general relativity. Computed, not proved.',
   },
   'forge:docs/research/2026-12-31_gpu2_local_rtx5090_receipt.md': {
     date: '2026-12-31', docType: 'receipt', signal: '0 of 36 wins', words: 2678,
@@ -628,7 +632,7 @@ export const DOC_META = Object.freeze({
   },
   'forge:docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md': {
     date: '2026-12-28', docType: 'receipt', signal: 'Measured again · class C', words: 4854,
-    summary: 'Five measurements repeated after the audit of 2026-12-26. Collider: 17 of 55 masses excluded for the tested coupling, no significant excess. Dark energy: the preference disappears if the nearby supernovae are off by about 0.044 magnitudes compared with the distant ones, in one direction. GW250114: without the uncertainty of the initial area. Hardware faults: of 81, simulation found 77; the other four were only flagged by a comparison tool. No certificate issued. Flavour physics: one of two methods passes, the report as a whole does not.',
+    summary: 'Five measurements repeated after the audit of 2026-12-26. Collider: 17 of 55 masses excluded for the tested coupling, no significant excess. Dark energy: the preference disappears if the nearby supernovae are off by about 0.044 magnitudes compared with the distant ones, in one direction. GW250114: without the uncertainty of the initial area (repeated with it on 30 December, in a report of its own). Hardware faults: of 81, simulation found 77; the other four were only flagged by a comparison tool. No certificate issued. Flavour physics: one of two methods passes, the report as a whole does not.',
   },
   'forge:docs/research/2026-12-23_physproof_bench_wave2_receipt.md': {
     date: '2026-12-23', docType: 'receipt', signal: 'Arena W2 · 10/10 Traps', words: 1217,
@@ -1268,6 +1272,7 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Black Hole Areas Before and After the Merger GW250114, With Both Uncertainties', repo: 'forge', path: 'docs/research/2026-12-30_gpu6_gw250114_disjoint_area_receipt.md' },
           { kind: 'AUDIT', tag: 'EXACT · NOT A KERNEL PROOF', title: 'Exact Robustness of Magic for 24 States of Three to Five Qubits, Bounded From Both Sides', repo: 'forge', path: 'docs/research/2026-12-31_gpu7_magic_3q_5q_exact_receipt.md' },
           { kind: 'AUDIT', tag: 'MEASURED · CERTIFIED', title: 'Small Neural Controllers Against the Best Linear Rule: Five Apparent Wins, None Left After Removing the Bends', repo: 'forge', path: 'docs/research/2026-12-31_gpu2_local_rtx5090_receipt.md' },
           { kind: 'SPEC', tag: 'PLAN · CONTROLLERS', title: 'Plan for the Controller Comparisons on a Local Graphics Card (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_gpu2_local_rtx5090_protocol.md' },

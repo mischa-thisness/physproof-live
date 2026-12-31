@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.162] - 2026-12-31
+### Added
+- **5 Browser Proofs (`public/data/proofs.json`):** the exact robustness of magic of `|H>` (√2), `|T>` (√3) and the qutrit state `|Strange>` (3), and both bounds for `|CCZ>` (23/9) over 1,080 listed vertices. No axioms; `nanoda_lib`, `con-ron` and `con-leche` accept each file.
+- **2 Journal Entries (`chronicle/milestones.json`):** the exact magic numbers in the browser, and the black hole areas of GW250114 with both uncertainties.
+- **Document List (`public/docs_data.js`):** the report on GW250114 with the published lists of areas before the merger.
+
+### Changed
+- **Magic Lab (`#lab/magic`):** a card for each of the 10 certificates, which says whether it proves the exact value or one bound. The text now says that `noetheron.wasm` checks only that a file is intact and well formed, not the proof in it.
+- **5 Older Magic Proofs:** the same statements in files of about half the size.
+- **Sweep Lab (`#lab/sweep`):** a note beside the GW250114 bars gives the result with the uncertainty of the initial area.
+
 ## [0.19.161] - 2026-12-31
 ### Added
 - **2 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0533` to `PP-0535`: one entropy per area for solid and hollow bodies under stated rules in flat space, the mirror of charge, space and time with fermions, and quantum fields rebuilt without a mass gap.

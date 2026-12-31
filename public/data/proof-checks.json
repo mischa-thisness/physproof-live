@@ -470,35 +470,63 @@
     },
     "magic_1q_h": {
       "decl": "MagicFarkas.cert_magic_1q_h",
-      "gz_sha256": "eb30c1ee4b089e5158ac62f7b913412aef1757a35e66bb2105926f2a30485f35",
+      "gz_sha256": "efc63d1ca23d3fbb08a3190e354bd2a14eebd06d8aaab9891e097c675f8f9fd6",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_1q_h_exact_rom": {
+      "decl": "MagicFarkas.cert_magic_1q_h_exact_rom",
+      "gz_sha256": "32ca7a991cb4e83df2ed8d8488b9934192be63a8f4514c2a59dfc034f629ce56",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
     "magic_1q_t": {
       "decl": "MagicFarkas.cert_magic_1q_t",
-      "gz_sha256": "7c8edfa405844c28454a0942849ed4319a11006518315e1aa93f9526d0b03f9a",
+      "gz_sha256": "48342d032c72c7ef5da8add53f2054964d1bc42127f4b77d7d8c80031fc3e449",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_1q_t_exact_rom": {
+      "decl": "MagicFarkas.cert_magic_1q_t_exact_rom",
+      "gz_sha256": "22fdbad868214b4e5ef87076d5c883ec6805a57199dbbf18051987e6178f3ec3",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
     "magic_2q_cs": {
       "decl": "MagicFarkas.cert_magic_2q_cs",
-      "gz_sha256": "56c84ff679a89586ff6210749b08602520a881aa5674e4b63c9be168aa2d8cb9",
+      "gz_sha256": "76a918f9b1c08034ccafb81c4562619b4a375bd312c9a57d6eb5ccf6759665cd",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
     "magic_2q_cs_exact_rom": {
       "decl": "MagicFarkas.cert_magic_2q_cs_exact_rom",
-      "gz_sha256": "7d13efb50f4f0e9d80b25d58f123d897eed4a42492e9cae5b8c035995f37ed10",
+      "gz_sha256": "eabcf020bf5157f272c812dac3b07d637861ada9d91abd71581d98e67296bcc1",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
     "magic_3q_ccz": {
       "decl": "MagicFarkas.cert_magic_3q_ccz",
-      "gz_sha256": "f68146605c426d305a5467921c0ab7ba7a9dee25c0eb138f3f04a8746757ba41",
+      "gz_sha256": "2d07d96d0d6479a282611405013a5102c34b62849877bfd85d68bb178e6b3b37",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_3q_ccz_rom_attained": {
+      "decl": "MagicFarkas.cert_magic_3q_ccz_rom_attained",
+      "gz_sha256": "13b838a95f7a9e3d6606a64cd8137ca0b5893c695b4276e904aeeec88d141e0f",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_3q_ccz_rom_lower": {
+      "decl": "MagicFarkas.cert_magic_3q_ccz_rom_lower",
+      "gz_sha256": "2a9cc1a721ca04d3efe1209e6166f300a3c94fe6f9c29bfec701194fbad89c3c",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
@@ -506,6 +534,13 @@
     "magic_peres_mermin_cic0": {
       "decl": "PhysProof.Quantum.Contextuality.PeresMerminCert.peres_mermin_cic0_certificate",
       "gz_sha256": "cc588aca0afde720cd2ab1187ce5b98db782df0a66c24c60816764c062edb4fb",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
+    "magic_qutrit_strange_exact_rom": {
+      "decl": "MagicFarkas.cert_magic_qutrit_strange_exact_rom",
+      "gz_sha256": "c1964389d106eff5821be9ab69be3857c3110fe2be3bfc532e6560d6e494d91d",
       "nanoda_lib_hardened": "pass",
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
