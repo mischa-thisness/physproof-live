@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.169] - 2026-12-31
+### Added
+- **Lab Page `#lab/doors` (`public/lab_doors.*`):** seven doors out of general relativity, if Einstein's equation comes from heat. Some are shut by a theorem, some are open, and each says what was assumed. The small program in the browser draws and proves nothing.
+- **9 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0564` to `PP-0574`.
+- **Pictures `386` to `394`:** energy from two points, one statement in two forms, one number for a light ray, what can shift, noise against coherence, links that fade with distance, entropy that stops growing, noise that limits the steps, and the classical class inside the quantum one.
+- **6 Journal Entries (`chronicle/milestones.json`):** three more empty gaps, the chain of springs, noise or lost coherence, energy from two points, what can still differ in the heat argument, and the layered universes up to 24 points.
+- **2 Engine Reports in Docs (`public/docs_data.js`):** plan and result of the exact sums over layered orders.
+
+### Changed
+- **Pages on Open Gaps (`Sun`, `GaiaSimulation`, `AwarenessGaps`, `MetatheoryGaps`):** three empty statements are gone and replaced by theorems. Whether the class NP lies in BQP stays open, with a statement that now says so.
+- **Engine (`#engine`, records of the repository):** 576 planted errors in 82 modules, all caught.
+- **Data of Long Pages (`scripts/metadata_v2.py`):** sent without repeated field names, 107 KB less, with the same content. The limit for all pages together stays at 5 MB.
+
 ## [0.19.168] - 2026-12-31
 ### Added
 - **Papers Section in PhysProof Live Docs (`docs/papers/dark-energy-counting-noise.md`, `public/docs_data.js`, `public/docs_catalog.js`, `public/lean_viewer.css`, `docs/README.md`):** added a dedicated `PAPERS & PREPRINTS` section at the top of the Documentation Archive (`PAPERS` view scope and quick header toggle, plus inline `PDF`, `DATA & CODE (ZIP)`, and `ZENODO DOI` links) indexing *Is dark energy nothing but counting noise?* under its archived Zenodo DOI (`10.5281/zenodo.25858954`, CC BY 4.0, not peer reviewed), exposed via `physproof_docs_catalog` (`kind: "paper"`, `panel: "papers"`).
