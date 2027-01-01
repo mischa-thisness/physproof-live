@@ -28,7 +28,7 @@
     {
       "name": "physproof-live:TRUST.md",
       "digest": {
-        "sha256": "c6169d131efef0b9f8482c5342d583ddedb259b96d3dfa2e0fd0d2725ce2830c"
+        "sha256": "bbd1d1bb74c505bd856b09acac38afa1fccfcf6e632a0b19cd676c4dbf67e488"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "ab68953c4b7e1bf87f4316fd047414f4229fb0c23888cc793f9d766ca65818f2"
+        "sha256": "555d746d7a0e4a80266d50c6ac71a2514978da840dcd63c1268c34e301ebbf5d"
       }
     }
   ],
@@ -67,7 +67,7 @@
         "physproof_sha": "aa62580010fae0553f38cf466d49420d4fa423ca",
         "system_sha": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
         "forge_sha": "2abe638a7e077683673dfc85cad800dc9dc2a794",
-        "live_sha": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+        "live_sha": "e70854ca6ca95f8d3ec3e8540cb6e89dad93b889"
       },
       "resolvedDependencies": [
         {
@@ -97,7 +97,7 @@
         {
           "uri": "pkg:physproof/physproof-live:TRUST.md",
           "digest": {
-            "sha256": "c6169d131efef0b9f8482c5342d583ddedb259b96d3dfa2e0fd0d2725ce2830c"
+            "sha256": "bbd1d1bb74c505bd856b09acac38afa1fccfcf6e632a0b19cd676c4dbf67e488"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "ab68953c4b7e1bf87f4316fd047414f4229fb0c23888cc793f9d766ca65818f2"
+            "sha256": "555d746d7a0e4a80266d50c6ac71a2514978da840dcd63c1268c34e301ebbf5d"
           }
         }
       ]
@@ -277,7 +277,7 @@
         },
         "live": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "c6169d131efef0b9f8482c5342d583ddedb259b96d3dfa2e0fd0d2725ce2830c",
+          "trust_md_sha256": "bbd1d1bb74c505bd856b09acac38afa1fccfcf6e632a0b19cd676c4dbf67e488",
           "ratchets_count": 8,
           "contract_pins": {
             "pinned_sha": "f393e846fb36b9df1fb089e802eb68a3528260b0",
@@ -287,7 +287,7 @@
             "verified_closures": "143",
             "mcp_tools": "23",
             "mcp_resources": "20",
-            "docs_indexed": "180",
+            "docs_indexed": "186",
             "glossary_terms": "222",
             "app_js_cap_bytes": "132000",
             "app_css_cap_bytes": "145000",

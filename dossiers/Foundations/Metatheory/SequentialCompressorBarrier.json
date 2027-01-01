@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "You play against someone who guesses your next coin. You know their method exactly. Then you simply always show the side they think less likely. They do no better than someone who guesses blindly.",
+    "physical_picture": "You play against a sequential compressor: a prediction rule that guesses your next coin. You know the rule exactly. Then you simply always show the side it thinks less likely. It does no better than someone who guesses blindly.",
     "paper_vs_kernel_trap": "The theorem doesn’t say that compression is hopeless. For each rule only some sources are bad, and real data aren’t chosen by an opponent.",
     "key_equation_ascii": "for every computable q there is a computable mu with loss(mu, q, n) >= n bits",
     "glossary_anchors": [
