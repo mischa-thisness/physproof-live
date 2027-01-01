@@ -6,8 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-
-## [0.19.170] - 2026-12-31
 ### Added
 - **Lab Page `#lab/doors` (`public/lab_doors.*`):** seven doors out of general relativity, if Einstein's equation comes from heat. Some are shut by a theorem, some are open, and each says what was assumed. The small program in the browser draws and proves nothing.
 - **9 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0564` to `PP-0574`.
@@ -19,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Pages on Open Gaps (`Sun`, `GaiaSimulation`, `AwarenessGaps`, `MetatheoryGaps`):** three empty statements are gone and replaced by theorems. Whether the class NP lies in BQP stays open, with a statement that now says so.
 - **Engine (`#engine`, records of the repository):** 576 planted errors in 82 modules, all caught.
 - **Data of Long Pages (`scripts/metadata_v2.py`):** sent without repeated field names, 107 KB less, with the same content. The limit for all pages together stays at 5 MB.
+
+## [0.19.170] - 2026-12-31
+### Added
+- **Inline Processor Preprint Links on `#os` and `#soc` (`public/papers.js`, `public/riscv_ui.js`, `public/soc_metal_panel.js`, `public/riscv.css`, `public/metal_soc.css`, `tests/papers.test.mjs`):** linked *Two programs kept apart, proved down to the processor's Verilog text* (PDF, source/simulation ZIP, Zenodo DOI `10.5281/zenodo.25858984`, and explicit scope limits) directly in always-visible strips on `#os` (`#rv-paper`) and `#soc` (`#soc-paper`).
 
 ## [0.19.169] - 2026-12-31
 ### Added

@@ -35,6 +35,8 @@ const PLACES = {
   'PhysProof.Foundations.Pregeometry.PoissonCount': [DARK_ENERGY, `It tests a model of dark energy that starts from the law of the count proved here. ${NO_PROOF}`],
   'PhysProof.Foundations.Pregeometry.CountingNoise': [DARK_ENERGY, `It tests a model of dark energy that is built on this noise: the variance of a count grows with the volume. ${NO_PROOF}`],
   'PhysProof.Foundations.Pregeometry.CountingNoisePersistence': [DARK_ENERGY, `It tests the model of dark energy that this formula is about. ${NO_PROOF}`],
+  os: [TWO_PROGRAMS, 'Reports the Lean 4 noninterference and liveness proofs for this 322-word round-robin kernel and 64-bit RISC-V processor model down to its Verilog text, including timing and UART limits.'],
+  soc: [TWO_PROGRAMS, 'Reports the Lean 4 isolation proofs down to the 762-line RISC-V Verilog text of this processor model, with Lean-defined cycle semantics and explicit timing and serial-port limits.'],
 };
 
 export const PAPER_PLACES = Object.freeze(Object.keys(PLACES));

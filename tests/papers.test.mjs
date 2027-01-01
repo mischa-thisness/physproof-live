@@ -29,14 +29,16 @@ test('papers: every page that links to a paper exists, and so do the files', () 
   for (const place of PAPER_PLACES) {
     const known = place.startsWith('PhysProof.')
       ? fs.existsSync(path.join(ROOT, 'dossiers', `${place.replace('PhysProof.', '').replaceAll('.', '/')}.json`))
-      : place === 'lab/noise' || exhibits.includes(place) || links.includes(place);
+      : place === 'lab/noise' || place === 'os' || place === 'soc' || exhibits.includes(place) || links.includes(place);
     assert.ok(known, `${place} is no page`);
     const paper = paperAt(place);
     assert.equal(read(paper.pdf).subarray(0, 5).toString(), '%PDF-', paper.pdf);
     assert.equal(read(paper.zip).subarray(0, 2).toString(), 'PK', paper.zip);
-    assert.match(paper.state, /^Preprint .* not checked by anybody outside the project\. Others published tests with the same main conclusion before ours/, 'a link never stands without its limits');
+    assert.match(paper.state, /^Preprint .* not peer reviewed, and not checked by anybody outside the project/, 'a link never stands without its limits');
     assert.match(paper.state, /licence CC BY 4\.0/, 'the licence that NOTICE.md, the paper and .zenodo.json name');
-    assert.match(paper.state, /10\.5281\/zenodo\.25858954/, 'the archived Zenodo DOI');
+    assert.match(paper.state, /10\.5281\/zenodo\.\d+/, 'the archived Zenodo DOI');
+    if (paper.pdf.includes('dark-energy')) assert.match(paper.state, /Others published tests with the same main conclusion before ours/);
+    if (paper.pdf.includes('two-programs')) assert.match(paper.state, /no hardware has been built/);
     if (place.startsWith('PhysProof.')) assert.match(paper.why, /not a proof/, `${place}: a data test is not taken for a proof`);
   }
   for (const other of ['lab/bell', 'lab/chain/L01', 'constructor', '']) assert.equal(paperAt(other), null);
@@ -69,7 +71,7 @@ test('papers in Chrome: each page shows its link with the limits, and the other 
       return await cdp.evalJs(`(() => {
         const [a, ...more] = [...document.querySelectorAll('a[href^="/papers/"][href$=".pdf"]')].filter((n) => n.getClientRects().length);
         if (!a) return null;
-        const box = a.closest('#cd-paper, .ch-block, .pn .exh-list, .md-line');
+        const box = a.closest('#cd-paper, .ch-block, .pn .exh-list, .md-line, .rv-paper');
         const host = box.matches('.exh-list') ? box.parentElement : box;
         return { text: host.textContent, hrefs: [...host.querySelectorAll('a')].map((n) => n.getAttribute('href')), more: more.length };
       })()`);
@@ -85,6 +87,8 @@ test('papers in Chrome: each page shows its link with the limits, and the other 
   };
 
   check(await boxOn('#lab/noise', `document.getElementById('cd-paper')`), 'lab/noise');
+  check(await boxOn('#os', `document.getElementById('rv-paper')`), 'os');
+  check(await boxOn('#soc', `document.getElementById('soc-paper')`), 'soc');
   check(await boxOn('#lab/exhibits/dark-energy', `document.querySelector('.exh-detail')`), 'lab/exhibits/dark-energy');
   assert.equal(await boxOn('#lab/exhibits/broken-chips', `document.querySelector('.exh-detail')`), null);
   const linkOf = (id) => [`[...document.querySelectorAll('.ch-top .ch-row-id')][0]?.textContent === '${id}'`, `[...document.querySelectorAll('.ch-row')].find((n) => n.querySelector('.ch-row-id').textContent === '${id}')?.click()`];

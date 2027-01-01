@@ -171,10 +171,11 @@ export function readTraceStatsFromMemory(memory, ptr) {
  */
 export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof } = {}) {
   if (!hostEl) return false;
-  const [cssOk, metal, vizKit] = await Promise.all([
+  const [cssOk, metal, vizKit, papers] = await Promise.all([
     ensureMetalSocCss(),
     import(assetUrl('./metal_status.js')).then((m) => m.loadMetalStatus()).catch(() => null),
     import(assetUrl('./viz_kit.js')).catch(() => null),
+    import(assetUrl('./papers.js')).catch(() => null),
   ]);
   if (!cssOk) return false;
 
@@ -240,6 +241,28 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   hdr.append(hdrActs);
   if (vizKit) vizKit.decorateHeader(hdr, 'soc');
   frag.append(hdr);
+
+  const paper = papers?.paperAt?.('soc');
+  if (paper) {
+    const pRow = el('div', 'rv-paper rv-paper-soc');
+    pRow.id = 'soc-paper';
+    const pLinks = el('div', 'rv-paper-links');
+    const pLink = (label, href) => {
+      const a = el('a', 'rv-paper-link', `${label} ↗`);
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      return a;
+    };
+    pLinks.append(
+      el('span', 'rv-paper-tag', 'PREPRINT'),
+      pLink(`${paper.title} (PDF)`, paper.pdf),
+      pLink('source and simulation (ZIP)', paper.zip),
+      pLink('Zenodo DOI', paper.doiUrl),
+    );
+    pRow.append(pLinks, el('div', 'rv-paper-note', `${paper.why} ${paper.state}`));
+    frag.append(pRow);
+  }
 
   // 1. Figures from /metal-status.json: the ISAs and the two recorded runs
   frag.append(metal ? buildStatusFigures(metal) : el('div', 'soc-metal-out is-cex', METAL_STATUS_MISSING));

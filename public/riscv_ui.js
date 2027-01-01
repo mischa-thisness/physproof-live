@@ -5,7 +5,10 @@
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
-const { MISSING, axiomText, customAxioms, fig, fixed, sumOf } = await import(assetUrl('./figures.js'));
+const [{ MISSING, axiomText, customAxioms, fig, fixed, sumOf }, { paperAt }] = await Promise.all([
+  import(assetUrl('./figures.js')),
+  import(assetUrl('./papers.js')),
+]);
 
 function ensureRiscvCss() {
   if (typeof document === 'undefined' || document.getElementById('riscv-css-link')) return;
@@ -1725,6 +1728,33 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     } catch (_) {
       return false;
     }
+  }
+
+  const paper = paperAt('os');
+  const gridEl = rootEl.querySelector('.rv-grid');
+  if (paper && gridEl && !rootEl.querySelector('#rv-paper')) {
+    const pRow = document.createElement('div');
+    pRow.id = 'rv-paper';
+    pRow.className = 'rv-paper rv-paper-bar';
+    const pLinks = document.createElement('div');
+    pLinks.className = 'rv-paper-links';
+    const pLink = (label, href) => {
+      const a = document.createElement('a');
+      a.className = 'rv-paper-link';
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = `${label} ↗`;
+      return a;
+    };
+    pLinks.append(
+      make('span', 'rv-paper-tag', 'PREPRINT'),
+      pLink(`${paper.title} (PDF)`, paper.pdf),
+      pLink('source and simulation (ZIP)', paper.zip),
+      pLink('Zenodo DOI', paper.doiUrl),
+    );
+    pRow.append(pLinks, make('div', 'rv-paper-note', `${paper.why} ${paper.state}`));
+    rootEl.insertBefore(pRow, gridEl);
   }
 
   syncRomButtons();
