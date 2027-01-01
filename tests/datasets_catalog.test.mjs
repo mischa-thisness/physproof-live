@@ -75,8 +75,11 @@ test('/datasets.json: Schema.org DataCatalog & Dataset completeness, live parity
   assert.equal(doc.isAccessibleForFree, true);
   assert.equal(doc.inLanguage, 'en');
   assert.equal(doc.creator?.name, 'Mischa');
+  assert.equal(doc.creator?.identifier, 'https://orcid.org/0009-0007-6862-8864');
   assert.equal(doc.publisher?.name, 'PhysProof');
-  assert.equal(doc.sameAs?.length, 4);
+  assert.equal(doc.sameAs?.length, 11);
+  assert.ok(doc.sameAs.includes('https://zenodo.org/communities/physproof/'));
+  assert.equal(doc.citation?.length, 2);
   assert.equal(doc.datasetCount, doc.dataset.length);
   assert.equal(doc.dataset.length, 15);
   assert.ok(typeof doc.dateModified === 'string' && !Number.isNaN(Date.parse(doc.dateModified)));

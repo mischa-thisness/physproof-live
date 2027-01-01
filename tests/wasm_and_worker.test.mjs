@@ -3405,7 +3405,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.172');
+  assert.equal(initJson.result.serverInfo.version, '0.19.173');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3438,7 +3438,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.172');
+    assert.equal(doc.version, '0.19.173');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3820,7 +3820,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.172');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.173');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -5235,7 +5235,9 @@ test('v0.18.28 Maximal AI/Bot/Spider Welcome & LLM Ingestion: /ai.txt, W3C TDMRe
   const robotsSrc = fs.readFileSync(path.join(ROOT, 'public', 'robots.txt'), 'utf8');
   const headersSrc = fs.readFileSync(path.join(ROOT, 'public', '_headers'), 'utf8');
   assert.ok(htmlSrc.includes('name="robots"') && htmlSrc.includes('name="tdm-reservation" content="0"'));
-  assert.ok(htmlSrc.includes('rel="canonical"') && htmlSrc.includes('type="application/ld+json"') && htmlSrc.includes('creativecommons.org/publicdomain/zero/1.0/'));
+  assert.ok(htmlSrc.includes('rel="canonical"') && htmlSrc.includes('rel="me" href="https://orcid.org/0009-0007-6862-8864"') && htmlSrc.includes('type="application/ld+json"') && htmlSrc.includes('creativecommons.org/publicdomain/zero/1.0/'));
+  assert.ok(htmlSrc.includes('id="footer-zenodo-link"') && htmlSrc.includes('https://zenodo.org/communities/physproof/') && htmlSrc.includes('id="footer-orcid-link"'));
+  assert.ok(htmlSrc.includes('10.5281/zenodo.25858984') && htmlSrc.includes('10.5281/zenodo.25858954'));
   assert.ok(htmlSrc.includes('WE LOVE AI') && htmlSrc.includes('href="/ai.txt"') && htmlSrc.includes('/dossier-physics.json'));
   assert.ok(robotsSrc.includes('GPTBot') && robotsSrc.includes('ClaudeBot') && robotsSrc.includes('Google-Extended') && robotsSrc.includes('CCBot') && robotsSrc.includes('Allow: /'));
   assert.ok(headersSrc.includes('TDM-Reservation: 0') && headersSrc.includes('X-Robots-Tag: all'));

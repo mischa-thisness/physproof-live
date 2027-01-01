@@ -2892,7 +2892,24 @@ def main() -> None:
                     "description": "Mechanically generated RO-Crate export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, and Autophysis epistemology manifest (CNL-20261220-3702).",
                     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
                     "datePublished": _dt.fromtimestamp(head_ts, tz=_tz.utc).strftime("%Y-%m-%d"),
+                    "creator": {"@id": "https://orcid.org/0009-0007-6862-8864"},
+                    "sameAs": [
+                        "https://zenodo.org/communities/physproof/",
+                        "https://doi.org/10.5281/zenodo.25855823",
+                        "https://doi.org/10.5281/zenodo.25855609",
+                        "https://doi.org/10.5281/zenodo.25855667",
+                        "https://doi.org/10.5281/zenodo.25628749",
+                        "https://doi.org/10.5281/zenodo.25858984",
+                        "https://doi.org/10.5281/zenodo.25858954",
+                    ],
                     "hasPart": [{"@id": f"urn:sha256:{s['digest']['sha256']}"} for s in subjects],
+                },
+                {
+                    "@id": "https://orcid.org/0009-0007-6862-8864",
+                    "@type": "Person",
+                    "name": "Mischa",
+                    "identifier": "https://orcid.org/0009-0007-6862-8864",
+                    "url": "https://github.com/mischa-thisness",
                 },
                 *[
                     {

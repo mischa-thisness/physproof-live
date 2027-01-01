@@ -6,7 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.173] - 2027-01-01
 ### Added
+- **ORCID & Zenodo Scholarly Identity Loop and Footer Links (`public/index.html`, `src/agent_interop.ts`, `scripts/extract_physproof.py`):** added direct `Zenodo ↗` (PhysProof Community) and `ORCID ↗` (`0009-0007-6862-8864`) links to the live footer and `<noscript>` fallback, added `<link rel="me">` for ORCID, and wired the ORCID identifier, Zenodo community URL, four repository Concept DOIs, and two preprint DOIs (`10.5281/zenodo.25858984`, `10.5281/zenodo.25858954`) into the Schema.org JSON-LD (`index.html`), `/datasets.json` DataCatalog, and `/ro-crate-metadata.json` RO-Crate exports.
 - **Seven Documents of Round 7 (`public/docs_data.js`):** plans and receipts for the controllers with a limited push, the 25 extra assumptions, the blind prover test and the count of the round.
 - **Papers, Archive and ORCID iD (`docs/shared/papers.md`, `README.md`):** one text with Mischa's ORCID iD, the two preprints and the Zenodo DOIs of the four repositories. It says that the papers are not peer reviewed and that AI systems drafted them. The README files of all four repositories and the GitHub profile carry the same text, and `docs_gate.py check` compares them.
 

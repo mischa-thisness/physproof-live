@@ -800,7 +800,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 }
 @media (max-width:1580px){.bt-desc{display:none}}
 @media (max-width:1480px){.ftr-k-ext{display:none}}
-@media (max-width:1436px){.ftr-k-core{display:none}}
+@media (max-width:1500px){.ftr-k-core{display:none}.ftr-grp{gap:10px}.ftr-right{gap:14px}}
 @media (max-width:1360px){.ftr-k-core{display:none}}
 @media (max-width:1359px){.hdr-top{column-gap:8px}.mode-group{column-gap:8px}#live-toggle{margin-right:4px}#stack-toggle .nav-ico{display:none}}
 @media (max-width:1279px),(max-width:1679px) and (pointer:coarse){.hud-cells{grid-template-columns:repeat(3,minmax(0,1fr))}.hud-cells .hud-cell{border-bottom:1px solid var(--rule-lo)}.hud-toggle{grid-column:1/-1;height:var(--ctrl-h)}:is(.hud-compact-txt,.hud-cells .hud-viz-cap){white-space:normal}}

@@ -8,7 +8,7 @@ import test from 'node:test';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SCRIPTS = path.join(ROOT, 'scripts');
 const PYTHON = process.platform === 'win32' ? 'python' : 'python3';
-const python = (code, input = null) => JSON.parse(execFileSync(PYTHON, ['-B', '-c', `import json, sys\nsys.path.insert(0, ${JSON.stringify(SCRIPTS)})\ndata = json.load(sys.stdin)\n${code}`], { input: JSON.stringify(input), encoding: 'utf8' }));
+const python = (code, input = null) => JSON.parse(execFileSync(PYTHON, ['-B', '-c', `import json, sys\nsys.path.insert(0, ${JSON.stringify(SCRIPTS)})\ndata = json.load(sys.stdin)\n${code}`], { input: JSON.stringify(input), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }));
 
 test('the privacy scan finds a Windows home path with single and with doubled backslashes', (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'l21-scan-'));
