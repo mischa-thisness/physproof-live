@@ -119,5 +119,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove that the whole evolution in time is positive if the block matrix is."
+  "open_next_step": "Prove that the whole evolution in time is positive for a positive block matrix."
 }

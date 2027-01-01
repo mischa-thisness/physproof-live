@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Every yes/no question that a classical computer decides in polynomial time is also decided by small quantum circuits. Whether all of NP is, too, stays an open statement in the library.",
     "formal_envelope": "Questions with an answer for every input. A classical program writes one circuit of H, T and CNOT gates for each input, and the right answer comes with chance at least 2/3.",
-    "proof_engine": "The program may look at the input before it writes the circuit. So it solves the question itself and writes a circuit that always says yes or always says no."
+    "proof_engine": "The program may look at the input before it writes the circuit. So it solves the question itself and writes a circuit that always gives this one answer."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",
@@ -121,5 +121,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Use one circuit for each length of input, which needs reversible computing."
+  "open_next_step": "Use one circuit for each length of input. For that, every step has to be made reversible."
 }

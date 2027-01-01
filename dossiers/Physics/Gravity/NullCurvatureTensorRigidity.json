@@ -85,7 +85,7 @@
     "glossary_anchors": [
       "mathlib4"
     ],
-    "try_it": "Scale a light direction by 2. Ric(k, k) becomes four times as large. That is what degree two means, and it holds for positive factors only."
+    "try_it": "Scale a light direction by 2. Ric(k, k) becomes four times as large. That is what degree two means, and it holds only for positive factors."
   },
   "counterfactuals": [
     {

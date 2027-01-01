@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "A finite version with explicit constants. Positions are coupled to positions only.",
+    "hypothesis_delta": "A finite version with explicit constants. Only positions are coupled.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Has matrix functions, not this decay.",

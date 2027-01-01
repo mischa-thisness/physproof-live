@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "The function solves the wave equation",
       "formal_binder": "∀ᶠ y in 𝓝 x, kleinGordonX g m w x y = 0",
-      "what_breaks_if_dropped": "The divergence is then the slope of what the wave equation leaves over.",
+      "what_breaks_if_dropped": "The divergence then comes from the part that fails the wave equation.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

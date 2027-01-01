@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Add to Jacobson’s heat rule a curvature term that is additive, of degree two and the same for all observers. The solutions are then those of general relativity with another value of G.",
-    "formal_envelope": "A connected patch in four dimensions with conserved energy and 1 + 4Għc > 0, where c is the constant of the extra term. The heat rule is put in.",
+    "formal_envelope": "A connected patch in four dimensions with conserved energy and 1 + 4Għc > 0, where c is the constant of the extra term. The heat rule is an assumption.",
     "proof_engine": "Only a constant times the Ricci curvature is possible as an extra term. It joins the area term, and the sum is the old rule with a shifted entropy per area."
   },
   "epistemic_audit": {

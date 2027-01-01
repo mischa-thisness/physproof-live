@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "With energy read off a smooth function of two points, Jacobson’s heat rule on every light ray holds exactly if Einstein’s equation holds with some cosmological constant.",
-    "formal_envelope": "A connected patch of four-dimensional spacetime and a smooth symmetric function of two points that solves the free wave equation. The entropy per area, 1/(4Għ), is put in.",
+    "formal_envelope": "A connected patch of four-dimensional spacetime and a smooth symmetric function of two points that solves the free wave equation. The entropy per area, 1/(4Għ), is an assumption.",
     "proof_engine": "The energy read off two points is conserved and symmetric, so it may take the place of ordinary matter in the equivalence that the library had already proved."
   },
   "epistemic_audit": {
