@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.19.164] - 2026-12-31
+## [0.19.164] - 2027-01-01
 ### Changed
 - **Build Cards in `#live` (`public/tel_icons.js`, `public/live_machines.js`, `public/live_panel.css`):** the Legion laptop has the emblem of its maker, a ring cut in three by a blue star; the ring with a dot that stood there looked like the Chrome logo. All marks of computers are larger, and a rollover names the computer. A computer of ours without a known make no longer gets the Colab mark.
 
