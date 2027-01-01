@@ -25,17 +25,17 @@ const TWO_PROGRAMS = {
 };
 
 const GRAVITY_HALTING = {
-  title: 'How Horizons Tame Uncomputable Gravity',
+  title: 'How a Softened Core Tames Uncomputable Gravity',
   pdf: '/papers/gravity-halting.pdf',
   zip: '/papers/gravity-halting.zip',
-  state: 'Draft of 1 January 2027, 4 pages, licence CC BY 4.0. Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Credits OpenAI Math (31 Dec 2026) for the idealized Newtonian N-body and discrete-curvature theorems; adds our own Lean proofs on universal halting uncomputability, Plummer-cutoff global completeness, uniform r_min -> 0+ convergence with the N = 5 to 6 cutoff cliff, and discrete-curvature Regge deficit. Newton’s inverse-square pull is assumed, not derived from information; nothing changes #lab/chain.',
+  state: 'Draft of 1 January 2027, 4 pages, licence CC BY 4.0. Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Credits OpenAI Math (31 Dec 2026) for the idealized Newtonian N-body and discrete-curvature theorems; adds our own Lean proofs on universal halting uncomputability, smooth Plummer-cutoff global completeness, uniform r_min -> 0+ convergence with the N = 5 to 6 cutoff cliff, and discrete-curvature Regge deficit. Newton’s inverse-square pull is assumed, not derived from information; no horizon appears in any proof, and nothing changes #lab/chain.',
 };
 
 export const ALL_PAPERS = Object.freeze([TWO_PROGRAMS, DARK_ENERGY]);
 export const DRAFT_PAPERS = Object.freeze([GRAVITY_HALTING]);
 
 const NO_PROOF = 'The paper is a test against data, not a proof, and nothing in this file decides its result.';
-const NO_GR_PROOF = 'Newton’s inverse-square pull is assumed, not derived from information, and nothing alters #lab/chain. The paper connects formal E0 Lean theorems (idealized point-mass blow-up, halting uncomputability, and smooth r_min > 0 cutoff completeness) to physical horizon intuition; full general-relativistic 6-body dynamics are not formalized.';
+const NO_GR_PROOF = 'Newton’s inverse-square pull is assumed, not derived from information, no horizon appears in any proof, and nothing alters #lab/chain. The paper states formal E0 Lean theorems on idealized point-mass blow-up, halting uncomputability, and smooth Plummer softening r_min > 0; full general-relativistic 6-body dynamics are not formalized.';
 
 const PLACES = {
   'lab/noise': [DARK_ENERGY, 'The test on this page, with all numbers, checks and limits.'],

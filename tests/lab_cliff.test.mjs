@@ -35,14 +35,24 @@ test('#lab/cliff: lab_cliff.wasm conserved orbits, limit algebra, exact decoder,
     assert.equal(gotW, expW, `w for e=${e}`);
   }
 
-  // Prefix-free Kraft sum
+  // Prefix-free Kraft sum & real conflict check
   assert.equal(w.cliff_eval_kraft(0b000000), 0.0);
+  assert.equal(w.cliff_kraft_out(3), 0.0);
   assert.equal(w.cliff_eval_kraft(0b000111), 0.875);
+  assert.equal(w.cliff_kraft_out(3), 0.0);
   assert.equal(w.cliff_eval_kraft(0b111111), 63 / 64);
+  assert.equal(w.cliff_kraft_out(3), 0.0);
 
-  // Symplectic patch stamp preserves area
+  // Entanglement curve zeroed for N != 6, populated for N = 6
+  w.cliff_eval_semiclassical(5, 100.0, 0.01);
+  assert.equal(w.cliff_semi_summary(5), 0.0);
+  w.cliff_eval_semiclassical(6, 100.0, 0.01);
+  assert.ok(w.cliff_semi_summary(5) > 0.0);
+
+  // Symplectic patch stamp preserves area & checks disjointness
   assert.equal(w.cliff_eval_stamp(5, 0.28), 72);
   assert.ok(w.cliff_stamp_summary(2) < 1e-3, 'area preservation error < 1e-3');
+  assert.equal(w.cliff_stamp_summary(4), 1.0, 'image patches disjoint at n=5, kappa=0.28');
 });
 
 test('#lab/cliff keeps to site rules, strict CSP, attribution, and honest wording', () => {
@@ -56,6 +66,8 @@ test('#lab/cliff keeps to site rules, strict CSP, attribution, and honest wordin
   assert.match(page, /not derived/);
   assert.match(page, /No Lean proof covers the Wasm code/);
   assert.match(page, /Evidence grade E0/);
+  assert.match(page, /VALUES INVENTED TO SHOW THE SHAPE/);
+  assert.doesNotMatch(page, /HORIZON CUTOFF|Max C\^0 offset/);
   assert.doesNotMatch(page, /\bnovel\b|\bnew result\b|\bunique\b|breakthrough|revolutionary|gravity from information|first (formal|machine|ever|proof)|PP-\d|—/i);
 });
 

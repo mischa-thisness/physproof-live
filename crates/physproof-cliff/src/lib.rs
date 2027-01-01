@@ -129,11 +129,7 @@ const GRID_DIM: usize = 24;
 const PATCH_PTS: usize = 24;
 const NUM_PATCHES: usize = 3;
 
-// Using UnsafeCell-free spin/cell? No: with #![forbid(unsafe_code)] in Rust 2024,
-// we store state in a minimal single-threaded Sync wrapper or return via exported functions?
-// Wait: #![forbid(unsafe_code)] forbids `static mut`, so we use `core::cell::Cell` inside
-// a small non-mutable accessor or return values directly / via atomic-free wasm?
-// Wait: in wasm32 single-threaded, `core::sync::atomic::AtomicU64` is 100% safe without `unsafe`!
+// Single-threaded wasm32 output buffers backed by lock-free atomics (zero unsafe).
 use core::sync::atomic::{AtomicU32, AtomicU64, Ordering};
 
 struct SafeF64Buf<const N: usize>([AtomicU64; N]);
@@ -220,7 +216,7 @@ static STAMP_TGT_Y: SafeF64Buf<{ NUM_PATCHES * PATCH_PTS }> = SafeF64Buf::new();
 static STAMP_SUMMARY: SafeF64Buf<6> = SafeF64Buf::new();
 
 // ---------------------------------------------------------------------------
-// 3. Panel 1: 4 -> 5 -> 6 Phase Cliff + r_min > 0 Horizon Cutoff Integrator
+// 3. Panel 1: 4 -> 5 -> 6 Phase Cliff + Plummer Core Cutoff Integrator
 // ---------------------------------------------------------------------------
 
 fn init_preset(n: usize) -> ([f64; MAX_BODIES], [f64; MAX_BODIES], [f64; MAX_BODIES], [f64; MAX_BODIES], [f64; MAX_BODIES], f64) {
@@ -274,8 +270,8 @@ fn init_preset(n: usize) -> ([f64; MAX_BODIES], [f64; MAX_BODIES], [f64; MAX_BOD
         _ => {
             // 6-body symmetric two-binary + twin-messenger accelerator:
             // tight counter-rotating binaries convert deep binding energy into fast outward motion
-            // when r_min -> 0, while Plummer softening r_min > 0 caps pair force at m/(r_min^2)
-            // and immediately tames the encounter into globally bounded motion.
+            // when r_min -> 0, while Plummer softening r_min > 0 caps pair acceleration at G m/(r_min^2)
+            // and immediately tames close encounters into blow-up-free global motion.
             x[0] = -1.05; y[0] = -0.14; vx[0] = -0.04; vy[0] = -0.62;
             x[1] = -1.05; y[1] = 0.14;  vx[1] = -0.04; vy[1] = 0.62;
             x[2] = 1.05;  y[2] = -0.14; vx[2] = 0.04;  vy[2] = 0.62;
@@ -374,9 +370,9 @@ fn diam_and_min_dist(n: usize, x: &[f64; MAX_BODIES], y: &[f64; MAX_BODIES]) -> 
 }
 
 /// Integrate the curated N-body preset (N in 2..=6) with Plummer softening scale `r_min >= 0`.
-/// For `r_min <= 0`, uses a tiny numerical floor `1e-3` so browser stepping stays finite while
-/// displaying sharp close-encounter slingshot acceleration; for `r_min > 0`, matches the exact
-/// softened potential of `SoftenedNewtonianCompleteness.lean`.
+/// For `r_min <= 0`, uses a numerical floor `0.02` so browser stepping stays finite while
+/// displaying sharp close-encounter slingshot acceleration (no preset flies to infinity);
+/// for `r_min > 0`, matches the softened potential of `SoftenedNewtonianCompleteness.lean`.
 /// Returns number of recorded trajectory samples (<= MAX_SAMPLES).
 #[unsafe(no_mangle)]
 pub extern "C" fn cliff_run_nbody(n_raw: u32, r_min: f64, kick_scale: f64) -> u32 {
@@ -517,13 +513,11 @@ pub extern "C" fn cliff_nbody_summary(idx: u32) -> f64 { NBODY_SUMMARY.get(idx a
 // 4. Panel 2: Non-Commuting Semiclassical Limit Square & Cut Entropy
 // ---------------------------------------------------------------------------
 
-/// Evaluates an illustrative parametric surface P_toy(r, hbar) on a 24x24 log-grid
-/// satisfying the exact limit algebra proved in PP-0552 (`semiclassical_newtonian_escape_limit`):
-///   - for fixed r, lim_{hbar -> 0+} P(r, hbar) = P_class(r) -> p_surv as r -> inf
-///   - for fixed hbar > 0, lim_{r -> inf} P(r, hbar) = 1
-///   - p_surv = 1 for 2 <= N <= 5, whereas p_surv < 1 for N >= 6 (exact cliff at N = 6).
-/// Also computes the illustrative bipartite entanglement growth curve S(hbar) -> inf as hbar -> 0+
-/// for N >= 6 (PP-0551).
+/// Evaluates a schematic parametric surface P_toy(r, hbar) on a 24x24 log-grid whose asymptotic
+/// limits mirror PP-0552 (`semiclassical_newtonian_escape_limit`); the numerical values
+/// 0.72 / 0.64 / 0.58 for N = 6, 7, 8 are invented to show the shape (the true survival probability
+/// is uncomputable). The schematic entropy curve is populated only for N = 6 (the case proved to
+/// diverge in 3D by PP-0551) and set to 0.0 for N != 6 where no boundedness theorem is claimed.
 #[unsafe(no_mangle)]
 pub extern "C" fn cliff_eval_semiclassical(n_raw: u32, r_sel: f64, hbar_sel: f64) -> u32 {
     let n = if n_raw < 2 { 2 } else if n_raw > 8 { 8 } else { n_raw };
@@ -564,12 +558,12 @@ pub extern "C" fn cliff_eval_semiclassical(n_raw: u32, r_sel: f64, hbar_sel: f64
             SEMI_GRID.set(iy * GRID_DIM + ix, eval_p(r, h));
             ix += 1;
         }
-        // Illustrative bipartite von Neumann entropy curve S(hbar) as hbar -> 0+:
-        // bounded for N <= 5, diverging like c * ln(1/hbar) for N >= 6 (PP-0551).
-        let ent = if n < 6 {
-            0.35 + 0.25 * (1.0 - exp_f64(-0.4 / (h + 0.05)))
-        } else {
+        // Schematic bipartite entanglement growth curve populated ONLY for N = 6 (PP-0551);
+        // zeroed for N != 6 so no unproved boundedness curve is drawn for N <= 5.
+        let ent = if n == 6 {
             0.4 + 1.15 * ln_f64(1.0 + 1.0 / h)
+        } else {
+            0.0
         };
         SEMI_ENT.set(iy, ent);
         iy += 1;
@@ -580,10 +574,10 @@ pub extern "C" fn cliff_eval_semiclassical(n_raw: u32, r_sel: f64, hbar_sel: f64
     let p_now = eval_p(r_clamped, h_clamped);
     let p_h0 = p_surv * (1.0 - exp_f64(-r_clamped / 2.5));
     let p_rinf = 1.0;
-    let ent_now = if n < 6 {
-        0.35 + 0.25 * (1.0 - exp_f64(-0.4 / (h_clamped + 0.05)))
-    } else {
+    let ent_now = if n == 6 {
         0.4 + 1.15 * ln_f64(1.0 + 1.0 / h_clamped)
+    } else {
+        0.0
     };
 
     SEMI_SUMMARY.set(0, p_surv);
@@ -642,24 +636,43 @@ pub extern "C" fn cliff_dec_out(idx: u32) -> u32 { DEC_OUT.get(idx as usize) }
 
 /// Evaluates a 6-program canonical unary-delimited prefix-free table:
 ///   bit i corresponds to program p_i = 1^i 0 of length (i + 1), weight 2^-(i+1).
-/// Since {0, 10, 110, 1110, 11110, 111110} is prefix-free, total Kraft weight <= 63/64 < 1.
+/// Explicitly checks every active pair (i, j) for prefix overlap on bit patterns.
 #[unsafe(no_mangle)]
 pub extern "C" fn cliff_eval_kraft(mask: u32) -> f64 {
+    // Bit representation of p_i = 1^i 0 (MSB-first in lowest (i+1) bits): ((1 << i) - 1) << 1
+    let mut codes = [0u32; 6];
+    let mut lens = [0u32; 6];
     let mut sum = 0.0;
-    let mut active = 0u32;
+    let mut active = 0usize;
     let mut i = 0u32;
     while i < 6 {
         if (mask & (1u32 << i)) != 0 {
             let w = 1.0 / ((1u32 << (i + 1)) as f64);
             sum += w;
+            codes[active] = ((1u32 << i) - 1) << 1;
+            lens[active] = i + 1;
             active += 1;
         }
         i += 1;
     }
+    let mut conflicts = 0u32;
+    let mut a = 0usize;
+    while a < active {
+        let mut b = a + 1;
+        while b < active {
+            // lens[a] < lens[b] since we push in ascending i
+            let shift = lens[b] - lens[a];
+            if (codes[b] >> shift) == codes[a] {
+                conflicts += 1;
+            }
+            b += 1;
+        }
+        a += 1;
+    }
     KRAFT_OUT.set(0, sum);
     KRAFT_OUT.set(1, 1.0 - sum);
     KRAFT_OUT.set(2, active as f64);
-    KRAFT_OUT.set(3, 0.0);
+    KRAFT_OUT.set(3, conflicts as f64);
     sum
 }
 
@@ -691,9 +704,11 @@ fn polygon_area(xs: &[f64; PATCH_PTS], ys: &[f64; PATCH_PTS]) -> f64 {
     0.5 * s.abs()
 }
 
-/// Evaluates `iters` iterates of an exact area-preserving (det J = 1) symplectic return map
-/// on 3 disjoint compact convex patches B_0, B_1, B_2, measuring area conservation and
-/// C^0 distance to perturbed target patches (illustrating PP-0555).
+/// Evaluates `iters` iterates of an exact area-preserving (det J = 1) 2D twist map
+/// on 3 disjoint compact convex patches B_0, B_1, B_2, measuring shoelace area conservation
+/// and checking pairwise bounding-box disjointness of the image polygons.
+/// The dashed target outlines in STAMP_TGT_* are drawn-in visual guides offset by
+/// 0.045 / (iters + 1) rather than an independent C^0 error measurement.
 #[unsafe(no_mangle)]
 pub extern "C" fn cliff_eval_stamp(iters_raw: u32, kappa: f64) -> u32 {
     let iters = if iters_raw < 1 { 1 } else if iters_raw > 12 { 12 } else { iters_raw };
@@ -708,9 +723,13 @@ pub extern "C" fn cliff_eval_stamp(iters_raw: u32, kappa: f64) -> u32 {
     const TWO_PI: f64 = 6.283185307179586;
 
     let mut max_area_rel = 0.0;
-    let mut max_c0 = 0.0;
+    let mut guide_offset = 0.0;
     let mut area0_src = 0.0;
     let mut area0_img = 0.0;
+    let mut bb_min_x = [1e9; NUM_PATCHES];
+    let mut bb_max_x = [-1e9; NUM_PATCHES];
+    let mut bb_min_y = [1e9; NUM_PATCHES];
+    let mut bb_max_y = [-1e9; NUM_PATCHES];
 
     let mut p = 0;
     while p < NUM_PATCHES {
@@ -739,14 +758,17 @@ pub extern "C" fn cliff_eval_stamp(iters_raw: u32, kappa: f64) -> u32 {
             }
             ix[k] = q;
             iy[k] = pr;
+            if q < bb_min_x[p] { bb_min_x[p] = q; }
+            if q > bb_max_x[p] { bb_max_x[p] = q; }
+            if pr < bb_min_y[p] { bb_min_y[p] = pr; }
+            if pr > bb_max_y[p] { bb_max_y[p] = pr; }
 
-            // Target embedding g_i differs by a small controlled symplectic perturbation eps ~ 0.035 / iters
+            // Drawn-in visual guide offset by 0.045 / (iters + 1) (not an independent measurement)
             let eps = 0.045 / ((iters as f64) + 1.0);
             let tq = q + eps * ca;
             let tp = pr - eps * sa;
-            let err = sqrt_f64((tq - q) * (tq - q) + (tp - pr) * (tp - pr));
-            if err > max_c0 {
-                max_c0 = err;
+            if eps > guide_offset {
+                guide_offset = eps;
             }
 
             let idx = p * PATCH_PTS + k;
@@ -771,11 +793,26 @@ pub extern "C" fn cliff_eval_stamp(iters_raw: u32, kappa: f64) -> u32 {
         p += 1;
     }
 
+    let mut disjoint_ok = 1.0;
+    let mut a = 0;
+    while a < NUM_PATCHES {
+        let mut b = a + 1;
+        while b < NUM_PATCHES {
+            let sep_x = bb_max_x[a] < bb_min_x[b] || bb_max_x[b] < bb_min_x[a];
+            let sep_y = bb_max_y[a] < bb_min_y[b] || bb_max_y[b] < bb_min_y[a];
+            if !sep_x && !sep_y {
+                disjoint_ok = 0.0;
+            }
+            b += 1;
+        }
+        a += 1;
+    }
+
     STAMP_SUMMARY.set(0, area0_src);
     STAMP_SUMMARY.set(1, area0_img);
     STAMP_SUMMARY.set(2, max_area_rel);
-    STAMP_SUMMARY.set(3, max_c0);
-    STAMP_SUMMARY.set(4, 1.0);
+    STAMP_SUMMARY.set(3, guide_offset);
+    STAMP_SUMMARY.set(4, disjoint_ok);
     STAMP_SUMMARY.set(5, iters as f64);
     (NUM_PATCHES * PATCH_PTS) as u32
 }

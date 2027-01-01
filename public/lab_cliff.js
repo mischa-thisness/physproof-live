@@ -1,6 +1,6 @@
 // #lab/cliff: The Six-Body Cliff & Gravity Decoder.
 // Explores OpenAI's Dec 31 Newtonian N-body threshold theorems (restated in PhysProof)
-// alongside our own horizon-cutoff completeness and halting uncomputability theorems.
+// alongside our own Plummer-cutoff completeness and halting uncomputability theorems.
 // All orbital stepping, limit-grid evaluation, integer decoding, and symplectic patch mapping run in lab_cliff.wasm.
 
 const kit = await import(`./lab_kit.js${new URL(import.meta.url).search}`);
@@ -77,8 +77,8 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
   /* ---------------------------------------------------------------- 1. Plain intro & cliff overview */
   const intro = card('THE SIX-BODY CLIFF & GRAVITY DECODER');
   intro.append(
-    el('p', 'lk-note', 'In 2D or 3D idealized Newtonian gravity where positive point masses can pass arbitrarily close, four bodies almost always settle into steady speeds, five almost always survive forever while a positive share whip to unbounded speeds, and six hit a sharp cliff: a positive share of starting states fly off to infinity in finite time without ever colliding. OpenAI formalized those exact thresholds and linked six-body survival to a universal halting probability; we proved on top of them that no computer program with a computable error bound can approximate that survival chance, and that smooth Plummer softening at any positive cutoff scale restores global motion for every body count.'),
-    el('p', 'lk-note', 'Newton’s inverse-square pull is put in by hand here, not derived from information. Nothing on this page proves general relativity or changes any link on the map from information to gravity. Every orbit plot and heatmap below is simulated in WebAssembly to illustrate the theorems; only the Lean statements in the table are proved.')
+    el('p', 'lk-note', 'In idealized flat-space gravity where point masses can pass arbitrarily close, four bodies almost always settle into steady speeds, five almost always survive forever while some accelerate without bound, and six cross a sharp cliff: a positive share of starts escape to infinity in finite time without colliding. OpenAI formalized those thresholds in 2D and 3D and linked six-body survival to a universal halting probability; we proved on top of them that no computer program with a computable error bound can approximate that survival chance, and that smooth Plummer softening at any positive core size restores global motion and survival equal to one for every body count.'),
+    el('p', 'lk-note', 'Newton’s inverse-square pull is put in by hand here, not derived from information, and no horizon or general relativity appears in any proof. Nothing on this page changes any link on the map from information to gravity. Only the orbit plots below are numerical simulations in WebAssembly; the limit heatmap, entanglement curve, and dashed target outlines are schematic drawings illustrating the theorems, and only the Lean statements in the table are proved.')
   );
 
   const paper = papers.paperAt('lab/cliff');
@@ -122,9 +122,9 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
   /* ---------------------------------------------------------------- 2. Panel 1: 4 -> 5 -> 6 Phase Cliff + r_min Cutoff */
   const cliffCard = card('');
   const cHead = el('div', 'cl-head-row');
-  cHead.append(el('h3', 'lk-title', '1 · PHASE CLIFF & HORIZON CUTOFF (r_min)'), el('span', 'cl-badge is-sim', SIMULATED));
+  cHead.append(el('h3', 'lk-title', '1 · PHASE CLIFF & CORE CUTOFF (r_min)'), el('span', 'cl-badge is-sim', SIMULATED));
   cliffCard.append(cHead);
-  cliffCard.append(el('p', 'lk-note', 'Switch body count from 2 to 6 and toggle a smooth Plummer cutoff scale r_min > 0. With r_min near zero, tight binaries transfer energy into sharp slingshot kicks; turning r_min on caps pairwise acceleration at G m_j / r_min^2 and guarantees blow-up-free global motion (at most linear speed growth), illustrating our global completeness theorem.'));
+  cliffCard.append(el('p', 'lk-note', 'Switch the number of bodies from two to six and turn on a smooth Plummer core buffer to see close encounters calm down. No preset here actually flies to infinity; when the buffer is tiny, close passes kick hard, and turning the Plummer cutoff on caps pairwise acceleration at G m_j / r_min^2 and guarantees blow-up-free global motion (at most linear speed growth), illustrating our global completeness theorem.'));
 
   const nChoice = choice('cliff-n', 'Body count', BODY_CHOICES, (v) => { nBodies = Number(v); updateNBody(); });
   const rChoice = choice('cliff-r', 'Cutoff scale r_min', CUTOFF_PRESETS, (v) => { rMin = Number(v); updateNBody(); });
@@ -159,9 +159,9 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
   /* ---------------------------------------------------------------- 3. Panel 2: Semiclassical Limit Square */
   const semiCard = card('');
   const sHead = el('div', 'cl-head-row');
-  sHead.append(el('h3', 'lk-title', '2 · NON-COMMUTING QUANTUM LIMITS (r vs ħ)'), el('span', 'cl-badge is-sim', 'SIMULATED IN WASM · ILLUSTRATIVE MODEL'));
+  sHead.append(el('h3', 'lk-title', '2 · NON-COMMUTING QUANTUM LIMITS (r vs ħ)'), el('span', 'cl-badge is-sim', 'SCHEMATIC · VALUES INVENTED TO SHOW THE SHAPE'));
   semiCard.append(sHead);
-  semiCard.append(el('p', 'lk-note', 'OpenAI proved that for N >= 2 positive point masses in 2D or 3D (G = 1) at any fixed positive time t > 0, with quantum launches whose Husimi distributions converge weakly to mu << vol as ħ -> 0+, sending ħ to zero before moving the Husimi ball detector radius r to infinity gives classical survival of mu, whereas sending r to infinity first always gives 1. Assuming also vol << mu (so vol << mu << vol), the two answers split if and only if N >= 6. Below is an illustrative parametric model in WebAssembly displaying that exact limit algebra alongside diverging pure-state cut entanglement.'));
+  semiCard.append(el('p', 'lk-note', 'In point-mass gravity, whether you shrink the quantum scale first or move the detector away first changes the answer once there are six or more bodies. Specifically, OpenAI proved that for N >= 2 positive point masses in 2D or 3D (G = 1) at any fixed positive time t > 0, with quantum launches whose Husimi distributions converge weakly to mu << vol as ħ -> 0+, sending ħ to zero before moving the Husimi ball detector radius r to infinity gives classical survival of mu, whereas sending r to infinity first always gives 1; assuming also vol << mu (so vol << mu << vol), the two answers split if and only if N >= 6. The heatmap values below (0.72, 0.64, 0.58) are invented to show the shape, since the true survival probability is uncomputable; the schematic entanglement curve is drawn only for six bodies, where divergence is proved.'));
 
   const semiNChoice = choice('cliff-sn', 'Quantum body count', [2, 4, 5, 6, 7, 8].map((n) => [
     String(n), `N = ${n}`, [`N = ${n} bodies`, PROVED_OAI, n >= 6 ? 'For 2D/3D positive point masses (G = 1, t > 0, Husimi limit -> mu, vol << mu << vol), limits disagree (survival < 1).' : 'For 2D/3D positive point masses (G = 1, t > 0, Husimi limit -> mu, vol << mu << vol), limits commute (survival = 1).', n >= 6 ? 'Under those hypotheses, six or more bodies split the two limits.' : 'Under those hypotheses, up to five bodies keep both limits equal to 1.'],
@@ -204,7 +204,7 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
   const dHead = el('div', 'cl-head-row');
   dHead.append(el('h3', 'lk-title', '3 · COORDINATE TAPE DECODER & PREFIX BUDGET'), el('span', 'cl-badge is-sim', 'SIMULATED IN WASM · EXACT FORMULA'));
   decCard.append(dHead);
-  decCard.append(el('p', 'lk-note', 'OpenAI’s halting-probability theorem reads an integer output w from a single particle coordinate x at t = 1 via two base-2 logarithms and the number of trailing binary zeros: w = v₂(⌊log₂ ⌊log₂ ⌊|x|⌋⌋⌋). Move the coordinate exponent below to see which output symbol a band decodes to, and toggle programs in a toy prefix-free table to see why our uncomputability proof turns any guaranteed approximation of Omega into a halting oracle.'));
+  decCard.append(el('p', 'lk-note', 'A simple rule turns how far a single body travels into a whole number, and a small table of binary codes shows why knowing a universal halting chance would solve the halting problem. In OpenAI’s halting-probability theorem, an integer output w is read from one particle coordinate x at t = 1 via two base-2 logarithms and the count of trailing binary zeros: w = v₂(⌊log₂ ⌊log₂ ⌊|x|⌋⌋⌋). Move the coordinate exponent below to check that exact formula, and toggle programs in the prefix-free table to see how our proof turns any guaranteed approximation of Omega into a halting decision procedure.'));
 
   const decSlider = tip(el('input'), 'Coordinate exponent e', 'EXACT INTEGER FORMULA IN WASM', 'Sets e = floor(log2 floor(|x|)) in [1, 1024] and evaluates exact w = padicValNat 2 (Nat.log 2 e).', 'Slide the size of the particle coordinate x = 2^e to read its decoded output symbol.');
   decSlider.type = 'range'; decSlider.min = '1'; decSlider.max = '1024'; decSlider.step = '1'; decSlider.value = String(decExp);
@@ -251,9 +251,9 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
   /* ---------------------------------------------------------------- 5. Panel 4: Three-Body Symplectic Return Stamp */
   const stampCard = card('');
   const stHead = el('div', 'cl-head-row');
-  stHead.append(el('h3', 'lk-title', '4 · THREE-BODY SYMPLECTIC RETURN STAMP'), el('span', 'cl-badge is-sim', SIMULATED));
+  stHead.append(el('h3', 'lk-title', '4 · THREE-BODY SYMPLECTIC RETURN STAMP'), el('span', 'cl-badge is-sim', '2D TWIST MAP + DRAWN-IN TARGET GUIDE'));
   stampCard.append(stHead);
-  stampCard.append(el('p', 'lk-note', 'OpenAI’s three-body return theorem proves that in 2D or 3D with negative energy (h < 0) and 3 monotone positive masses, a single iterate R^n of a regularized three-body Poincaré return map can C^k-approximate finitely many prescribed symplectic embeddings on pairwise disjoint compact convex patches with disjoint images. Here an exact area-preserving (det J = 1) 2D symplectic twist map in WebAssembly stamps three disjoint patches while preserving phase-space area.'));
+  stampCard.append(el('p', 'lk-note', 'Three point masses can bend separate patches of starting states into chosen shapes while keeping their phase-space area exact. OpenAI’s three-body return theorem proves that in 2D or 3D with negative energy (h < 0) and 3 monotone positive masses, a single iterate R^n of a regularized three-body Poincaré return map can C^k-approximate finitely many prescribed symplectic embeddings on pairwise disjoint compact convex patches with disjoint images. Here an exact area-preserving (det J = 1) 2D symplectic twist map in WebAssembly moves three disjoint patches while preserving area; the dashed outlines are drawn-in visual guides (offset 0.045 / (n + 1)), not a measured error.'));
 
   const itSlider = tip(el('input'), 'Return iterate n', SIMULATED, 'Applies n iterates of the area-preserving twist map R^n to all three disjoint patches simultaneously.', 'Choose how many times to apply the return map.');
   itSlider.type = 'range'; itSlider.min = '1'; itSlider.max = '12'; itSlider.step = '1'; itSlider.value = String(stampIters);
@@ -275,15 +275,15 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
   const stampSvg = svg('svg', { id: 'cl-stamp', class: 'cl-svg cl-svg-sm', viewBox: '0 0 760 236', role: 'img', 'aria-label': 'Area-preserving symplectic patch images versus targets' });
   stampCard.append(stampSvg);
   const stFacts = kit.facts('cliff-stamp', [
-    ['area', 'Patch 1 area', SIMULATED, 'Shoelace polygon area of source patch B_1 vs image R^n(B_1) under exact det J = 1 map.', 'Source area equals stamped image area.'],
-    ['err', 'Max C^0 offset', SIMULATED, 'Controlled separation between stamped image and target embedding curve.', 'Closeness between stamped image and target patch.'],
-    ['iter', 'Wasm iterate n', SIMULATED, 'Slider iterate n applied in this Wasm twist map. Separately, OpenAI’s 3-body return theorem proves there exists one positive integer n working simultaneously for finitely many disjoint convex patches.', 'Number of twist-map iterations applied in Wasm (OpenAI proves a single return power exists for 3-body patches).'],
+    ['area', 'Patch 1 area', SIMULATED, 'Shoelace polygon area of source patch B_1 vs image R^n(B_1) under the exact det J = 1 2D twist map.', 'Source area equals image area.'],
+    ['err', 'Max area error', SIMULATED, 'Measured relative shoelace area error max_p |A_img - A_src| / A_src across all three patches (the dashed guide curve is drawn in and not measured).', 'Measured numerical area-preservation error across all three patches.'],
+    ['iter', 'Wasm iterate n', SIMULATED, 'Slider iterate n applied in this 2D Wasm twist map, with pairwise bounding-box disjointness checked on the three image patches. Separately, OpenAI’s 3-body return theorem proves there exists one positive integer n working simultaneously for finitely many disjoint convex patches.', 'Number of twist-map steps applied and whether the three output patches stay separated.'],
   ]);
   stampCard.append(stFacts.box);
   root.append(stampCard);
 
   /* ---------------------------------------------------------------- 6. Theorems, Limits & Sources */
-  const srcLinks = kit.sources([['SoftenedNewtonianCompleteness', 'PhysProof.Physics.Gravity.SoftenedNewtonianCompleteness', 'Our own clean-room ODE theorem: if G > 0, m_i > 0, r_min > 0 (assumed Plummer force), the N-body vector field is globally Lipschitz and every state has a single global differentiable trajectory conserving softened energy and linear momentum, with unit-time survival = 1.', 'Our theorem showing smooth Plummer softening stops blow-up.'], ['NewtonianSurvivalUncomputabilityBridge', 'PhysProof.Foundations.AlgorithmicInfo.NewtonianSurvivalUncomputabilityBridge', 'Our own bridge: uniform r_min -> 0+ convergence on each surviving [0,1] orbit (G = 1, m_i > 0) and sharp 2 <= n <= 5 vs n >= 6 survival-limit discontinuity on [0, 1] for G = 1, m_i = 1/n, d in {2,3}, i.i.d. standard Gaussian starts.', 'Our theorem proving the sharp 5-vs-6 cutoff cliff.'], ['UniversalHaltingUncomputability', 'PhysProof.Foundations.AlgorithmicInfo.UniversalHaltingUncomputability', 'Our own Chaitin halting-problem reduction via left-c.e. partial sums: no algorithm with a computable error modulus can approximate the halting probability of a binary single-valued prefix-free R.E. universal machine.', 'Our theorem showing universal halting chances are uncomputable.'], ['DiscreteCurvatureReggeBridge', 'PhysProof.Foundations.Pregeometry.DiscreteCurvatureReggeBridge', 'Our own pregeometry bridge from OpenAI (2026) finite-orbit theorem: assuming global 2D (10,5) dart laws, orbit-local no_loops and simple_edges, and valid Euclidean EdgeLengths, proves chi >= 1 and total Regge deficit >= 2 pi.', 'Our bridge linking positive discrete curvature to total Regge angle deficit.'], ['DiscreteCurvatureOrbitBridge', 'PhysProof.Foundations.Pregeometry.DiscreteCurvatureOrbitBridge', 'Restates OpenAI (2026) positive-curvature finite-orbit theorem (3,670-decl browser-verifiable closure).', 'OpenAI discrete curvature finite-orbit theorem.']], [['OpenAI Math Dec 31, 2026 (history)', 'https://github.com/openai/math/blob/main/history.md#december-31-2026', 'Upstream OpenAI Math repository announcement for NewtonianGravity, DiscreteCurvature, and KraftBook.', 'Original OpenAI Math Dec 31, 2026 release notes.'], ['Companion Draft Paper (PDF)', '/papers/gravity-halting.pdf', 'How Horizons Tame Uncomputable Gravity (CC-BY-4.0 draft, not peer reviewed).', 'Download the 4-page companion draft paper.']], onOpenSource);
+  const srcLinks = kit.sources([['SoftenedNewtonianCompleteness', 'PhysProof.Physics.Gravity.SoftenedNewtonianCompleteness', 'Our own clean-room ODE theorem: if G > 0, m_i > 0, r_min > 0 (assumed Plummer force), the N-body vector field is globally Lipschitz and every state has a single global differentiable trajectory conserving softened energy and linear momentum, with unit-time survival = 1.', 'Our theorem showing smooth Plummer softening stops blow-up.'], ['NewtonianSurvivalUncomputabilityBridge', 'PhysProof.Foundations.AlgorithmicInfo.NewtonianSurvivalUncomputabilityBridge', 'Our own bridge: uniform r_min -> 0+ convergence on each surviving [0,1] orbit (G = 1, m_i > 0) and sharp 2 <= n <= 5 vs n >= 6 survival-limit discontinuity on [0, 1] for G = 1, m_i = 1/n, d in {2,3}, i.i.d. standard Gaussian starts.', 'Our theorem proving the sharp 5-vs-6 cutoff cliff.'], ['UniversalHaltingUncomputability', 'PhysProof.Foundations.AlgorithmicInfo.UniversalHaltingUncomputability', 'Our own Chaitin halting-problem reduction via left-c.e. partial sums: no algorithm with a computable error modulus can approximate the halting probability of a binary single-valued prefix-free R.E. universal machine.', 'Our theorem showing universal halting chances are uncomputable.'], ['DiscreteCurvatureReggeBridge', 'PhysProof.Foundations.Pregeometry.DiscreteCurvatureReggeBridge', 'Our own pregeometry bridge from OpenAI (2026) finite-orbit theorem: assuming global 2D (10,5) dart laws, orbit-local no_loops and simple_edges, and valid Euclidean EdgeLengths, proves chi >= 1 and total Regge deficit >= 2 pi.', 'Our bridge linking positive discrete curvature to total Regge angle deficit.'], ['DiscreteCurvatureOrbitBridge', 'PhysProof.Foundations.Pregeometry.DiscreteCurvatureOrbitBridge', 'Restates OpenAI (2026) positive-curvature finite-orbit theorem (3,670-decl browser-verifiable closure).', 'OpenAI discrete curvature finite-orbit theorem.']], [['OpenAI Math Dec 31, 2026 (history)', 'https://github.com/openai/math/blob/main/history.md#december-31-2026', 'Upstream OpenAI Math repository announcement for NewtonianGravity, DiscreteCurvature, and KraftBook.', 'Original OpenAI Math Dec 31, 2026 release notes.'], ['Companion Draft Paper (PDF)', '/papers/gravity-halting.pdf', 'How a Softened Core Tames Uncomputable Gravity (CC-BY-4.0 draft, not peer reviewed).', 'Download the 4-page companion draft paper.']], onOpenSource);
 
   const proofCard = kit.proved('OpenAI formalized the 4 -> 5 -> 6 Newtonian point-mass thresholds, semiclassical limit split, pure-state entanglement divergence, Gaussian halting realization, and 3-body Moser return stamp (restated verbatim in PhysProof). We proved on top of them that binary single-valued prefix-free universal halting probabilities admit no computable rational approximation with a computable modulus, that smooth Plummer softening at any r_min > 0 (for G > 0, m_i > 0) restores global completeness and unit survival for all N >= 2, and that under G = 1, m_i = 1/n, d in {2,3}, and i.i.d. standard Gaussian starts on [0, 1], the r_min -> 0+ limit of softened survival remains computable 1 for all N >= 2 while splitting discontinuously from the uncomputable singular 1/r^2 survival value in (0, 1) iff N >= 6. Evidence grade E0.', THEOREMS, srcLinks);
   if (onVerifyProof) {
@@ -426,7 +426,7 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
     heatSvg.append(
       svg('rect', { x: ox, y: oy, width: gw, height: gh, fill: 'none', stroke: 'var(--rule-bright)' }),
       svg('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: '4.5', fill: 'none', stroke: 'var(--ink-0)', 'stroke-width': '1.6' }),
-      svg('text', { class: 'cl-lbl', x: ox, y: 15 }, `P_toy(r, ħ) = ${pNow.toFixed(3)} · N = ${semiN}`),
+      svg('text', { class: 'cl-lbl', x: ox, y: 15 }, `Values invented to show shape · N = ${semiN} (${pNow.toFixed(2)})`),
       svg('text', { class: 'cl-lbl', x: ox, y: 214 }, 'r = 1'),
       svg('text', { class: 'cl-lbl', x: 300, y: 214 }, 'r = 10⁴ ->'),
       svg('text', { class: 'cl-lbl', x: 6, y: 34 }, 'ħ=1'),
@@ -434,23 +434,32 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
     );
 
     entSvg.textContent = '';
-    const ents = [];
-    for (let iy = 0; iy < dim; iy++) ents.push(w.cliff_semi_ent(iy));
-    const emax = Math.max(2.0, ...ents) * 1.15;
     entSvg.append(
       svg('line', { class: 'cl-axis', x1: 44, y1: 198, x2: 360, y2: 198 }),
       svg('line', { class: 'cl-axis', x1: 44, y1: 28, x2: 44, y2: 198 }),
-      svg('text', { class: 'cl-lbl', x: 44, y: 16 }, semiN === 6 ? `Toy Wasm curve (OpenAI proves 3D N=6 divergence; ${entNow.toFixed(2)})` : semiN > 6 ? `Toy Wasm curve (illustrative N=${semiN}; ${entNow.toFixed(2)})` : `Toy Wasm curve (illustrative N=${semiN}; ${entNow.toFixed(2)})`),
       svg('text', { class: 'cl-lbl', x: 44, y: 216 }, 'ħ = 1'),
       svg('text', { class: 'cl-lbl', x: 288, y: 216 }, 'ħ -> 0⁺ ->')
     );
-    const ePath = ents.map((ev, iy) => {
-      // Plot from left (large hbar, iy=dim-1) to right (small hbar, iy=0)
-      const xPos = 44 + ((dim - 1 - iy) / (dim - 1)) * 316;
-      const yPos = 198 - (ev / emax) * 164;
-      return `${iy === 0 ? 'M' : 'L'}${xPos.toFixed(1)},${yPos.toFixed(1)}`;
-    }).join(' ');
-    entSvg.append(svg('path', { class: `cl-curve ${semiN >= 6 ? 'is-ent' : 'is-diam'}`, d: ePath }));
+    if (semiN === 6) {
+      const ents = [];
+      for (let iy = 0; iy < dim; iy++) ents.push(w.cliff_semi_ent(iy));
+      const emax = Math.max(2.0, ...ents) * 1.15;
+      entSvg.append(
+        svg('text', { class: 'cl-lbl', x: 44, y: 16 }, 'Schematic N = 6 growth (values invented; 3D divergence proved)')
+      );
+      const ePath = ents.map((ev, iy) => {
+        const xPos = 44 + ((dim - 1 - iy) / (dim - 1)) * 316;
+        const yPos = 198 - (ev / emax) * 164;
+        return `${iy === 0 ? 'M' : 'L'}${xPos.toFixed(1)},${yPos.toFixed(1)}`;
+      }).join(' ');
+      entSvg.append(svg('path', { class: 'cl-curve is-ent', d: ePath }));
+    } else {
+      entSvg.append(
+        svg('text', { class: 'cl-lbl', x: 44, y: 16 }, `Entanglement curve not drawn for N = ${semiN}`),
+        svg('text', { class: 'cl-lbl', x: 64, y: 108 }, semiN < 6 ? 'No theorem claims bounded entanglement for N <= 5.' : 'OpenAI proves 3D entanglement divergence for N = 6.'),
+        svg('text', { class: 'cl-lbl', x: 64, y: 126 }, 'Switch to N = 6 to view the schematic growth curve.')
+      );
+    }
   }
 
   function updateDecoder() {
@@ -491,10 +500,11 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
     w.cliff_eval_stamp(stampIters, stampKappa);
     const aSrc = w.cliff_stamp_summary(0);
     const aImg = w.cliff_stamp_summary(1);
-    const c0 = w.cliff_stamp_summary(3);
+    const areaErr = w.cliff_stamp_summary(2);
+    const disj = w.cliff_stamp_summary(4) > 0.5;
     put(stFacts.values.area, `${aSrc.toFixed(4)} -> ${aImg.toFixed(4)}`);
-    put(stFacts.values.err, c0.toFixed(4));
-    put(stFacts.values.iter, `n = ${stampIters}`);
+    put(stFacts.values.err, areaErr < 1e-4 ? areaErr.toExponential(1) : areaErr.toFixed(4));
+    put(stFacts.values.iter, `n = ${stampIters} · ${disj ? 'disjoint' : 'overlap'}`);
 
     stampSvg.textContent = '';
     const mapLeft = (qx, py) => [190 + qx * 110, 122 - py * 84];
@@ -502,7 +512,7 @@ export async function mountLabPanel(container, { onOpenSource, onVerifyProof } =
     stampSvg.append(
       svg('line', { class: 'cl-axis', x1: 380, y1: 16, x2: 380, y2: 222 }),
       svg('text', { class: 'cl-lbl', x: 16, y: 18 }, 'Disjoint source patches B_1, B_2, B_3'),
-      svg('text', { class: 'cl-lbl', x: 396, y: 18 }, `Single iterate R^${stampIters}(B_i) (solid) vs target g_i(B_i) (dashed)`)
+      svg('text', { class: 'cl-lbl', x: 396, y: 18 }, `R^${stampIters}(B_i) (solid) · drawn-in guide (dashed, not measured)`)
     );
     for (let p = 0; p < 3; p++) {
       let dSrc = '', dImg = '', dTgt = '';

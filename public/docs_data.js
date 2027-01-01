@@ -1330,7 +1330,7 @@ export const PANEL_DOCS = {
       {
         label: 'EMPIRICAL GROUNDING, FORGE WAVE 2/3 & #LAB V2',
         items: [
-          { kind: 'DR', tag: 'SIX-BODY CLIFF', title: 'How Horizons Tame Uncomputable Gravity (OpenAI Dec 31 Bridges, Halting Uncomputability, Core-Cutoff Completeness & Discrete Regge Deficit)', repo: 'physproof', path: 'docs/research/2027-01-01_horizons_tame_uncomputable_gravity.md' },
+          { kind: 'DR', tag: 'SIX-BODY CLIFF', title: 'How a Softened Core Tames Uncomputable Gravity (OpenAI Dec 31 Bridges, Halting Uncomputability, Plummer-Cutoff Completeness & Discrete Regge Deficit)', repo: 'physproof', path: 'docs/research/2027-01-01_horizons_tame_uncomputable_gravity.md' },
           { kind: 'SPEC', tag: 'ROUND 6 PLAN', title: 'Round 6 Technical Plan — Verified Engineering Blueprint for Open Chain Steps (B6, B9, L07, L10 / J04, L18)', repo: 'live', path: 'docs/blueprints/2026-12-30_chain_round6_technical_plan.md' },
           { kind: 'AUDIT', tag: 'MEASURED AGAIN', title: 'Five Measurements Repeated on 2026-12-28 (CMS Dimuons, GW250114, Dark Energy, Hardware Faults, Flavour Physics)', repo: 'forge', path: 'docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md' },
           { kind: 'AUDIT', tag: 'CONTROL · 338 REGIONS', title: 'Neural Control with a Smaller Safe Set: the Checker Accepts 338 of 338 Regions in Lean (Idealized Models; the Checker Itself Is Not Proved)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },
