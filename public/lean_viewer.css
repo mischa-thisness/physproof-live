@@ -615,6 +615,12 @@ button.docs-col:hover { color: var(--neon); }
 .docs-signal.is-ax { color: var(--ax); }
 .docs-gh-ico { color: var(--ink-3); line-height: 1; padding-top: 2px; }
 .docs-gh-ico:hover { color: var(--neon); }
+.docs-paper-wrap { border-bottom: 1px solid var(--rule-lo); }
+.docs-paper-wrap > .docs-card { border-bottom: 0; }
+.docs-paper-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 0 var(--pad) 6px calc(var(--pad) + 24ch + 24px); font-size: var(--fs-s); line-height: var(--lh); }
+.docs-paper-link { color: var(--neon); text-decoration: none; }
+.docs-paper-link:hover { text-decoration: underline; }
+.docs-paper-lic { color: var(--ink-2); }
 .docs-empty { display: flex; align-items: center; gap: var(--pad); padding: var(--pad); color: var(--ink-2); font-size: var(--fs-s); }
 ::highlight(docs-hit) { background-color: rgba(56, 232, 255, .28); color: #fff; }
 /* One line for each document */
@@ -638,6 +644,7 @@ button.docs-col:hover { color: var(--neon); }
   .docs-search-in { flex-basis: 100%; }
   .docs-hdr-title { flex: 1 1 auto; }
   .docs-stat { order: 1; flex-basis: 100%; }
+  .docs-paper-bar { padding-left: var(--pad); }
 }
 
 @media (max-width: 1039px) {

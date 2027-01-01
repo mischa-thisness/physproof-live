@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.168] - 2026-12-31
+### Added
+- **Papers Section in PhysProof Live Docs (`docs/papers/dark-energy-counting-noise.md`, `public/docs_data.js`, `public/docs_catalog.js`, `public/lean_viewer.css`, `docs/README.md`):** added a dedicated `PAPERS & PREPRINTS` section at the top of the Documentation Archive (`PAPERS` view scope and quick header toggle, plus inline `PDF`, `DATA & CODE (ZIP)`, and `ZENODO DOI` links) indexing *Is dark energy nothing but counting noise?* under its archived Zenodo DOI (`10.5281/zenodo.25858954`, CC BY 4.0, not peer reviewed), exposed via `physproof_docs_catalog` (`kind: "paper"`, `panel: "papers"`).
+
+### Changed
+- **Zenodo Preprint DOI Across Paper Links (`public/papers.js`, `public/lab_noise.js`, `public/exhibits_ui.js`, `public/lab_chain.js`, `public/dossier_ui.js`, `tests/papers.test.mjs`):** updated the dark-energy preprint cards on `#lab/noise`, `#lab/exhibits/dark-energy`, `#lab/chain/B7`, and the three linked module pages to include the permanent Zenodo DOI (`https://doi.org/10.5281/zenodo.25858954`) alongside the PDF and ZIP links.
+
 ## [0.19.167] - 2026-12-31
 ### Added
 - **Lab Page `#lab/core` (`public/lab_core.*`):** our processor model checks the proof that 18 quantum questions have no fixed answers, one step at a time. Spoil a bit of the proof and it prints `F`. The program in the browser is a translation that was tested against the Lean model and not proved.

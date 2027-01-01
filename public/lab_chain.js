@@ -556,8 +556,8 @@ export async function mountLabPanel(container, { data = null, onOpenSource = nul
     const paper = paperAt(`lab/chain/${id}`);
     if (paper) {
       const files = el('p', 'ch-p');
-      files.append(outside(`${paper.title} (PDF)`, paper.pdf), ' · ', outside('data and code (ZIP)', paper.zip));
-      detail.append(block('OUR DRAFT PAPER', files, el('p', 'ch-src', `${paper.why} ${paper.state}`)));
+      files.append(outside(`${paper.title} (PDF)`, paper.pdf), ' · ', outside('data and code (ZIP)', paper.zip), ' · ', outside('Zenodo DOI', paper.doiUrl));
+      detail.append(block('OUR PREPRINT', files, el('p', 'ch-src', `${paper.why} ${paper.state}`)));
     }
     if (l.lit.length) detail.append(block('SOURCES', sources(l.lit)));
     const plain = el('details', 'ch-plain');

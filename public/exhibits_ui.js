@@ -320,8 +320,8 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         return a;
       };
       const files = el('div', 'exh-list');
-      files.append(file(`${paper.title} (PDF)`, paper.pdf), file('Data and code (ZIP)', paper.zip));
-      right.append(panel('RELATED DRAFT PAPER', '', null, files, el('p', 'exh-note', `${paper.why} ${paper.state}`)));
+      files.append(file(`${paper.title} (PDF)`, paper.pdf), file('Data and code (ZIP)', paper.zip), file('Zenodo DOI', paper.doiUrl));
+      right.append(panel('RELATED PREPRINT', '', null, files, el('p', 'exh-note', `${paper.why} ${paper.state}`)));
     }
     if (links.length) right.append(row(...links));
     cols.append(left, right);

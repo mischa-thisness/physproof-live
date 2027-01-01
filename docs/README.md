@@ -6,7 +6,15 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 ---
 
-## 1. Executive Council Decision Records (`docs/council/`)
+## 1. Papers & Preprints (`docs/papers/`)
+
+| Date | DOI / Status | Document |
+| :--- | :--- | :--- |
+| 2027-01-01 | [doi:10.5281/zenodo.25858954](https://doi.org/10.5281/zenodo.25858954) · Preprint (CC BY 4.0, not peer reviewed) | [Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae](papers/dark-energy-counting-noise.md) · [PDF](https://physproof.thisness.us/papers/dark-energy.pdf) · [Data & code (ZIP)](https://physproof.thisness.us/papers/dark-energy.zip) |
+
+---
+
+## 2. Executive Council Decision Records (`docs/council/`)
 
 | ID / Date | Verdict | Consensus | Document |
 | :--- | :--- | :---: | :--- |
@@ -16,7 +24,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 ---
 
-## 2. Research Dossiers & Design Specifications (`docs/research/`)
+## 3. Research Dossiers & Design Specifications (`docs/research/`)
 
 | Date | Scope | Document |
 | :--- | :--- | :--- |
@@ -29,14 +37,14 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 ---
 
-## 3. Execution Blueprints & Launch Prompts (`docs/blueprints/`)
+## 4. Execution Blueprints & Launch Prompts (`docs/blueprints/`)
 
 - [Round 6 Technical Plan — Verified Engineering Blueprint (`B6`, `B9`, `L07`, `L10` / `J04`, `L18`, 2026-12-30)](blueprints/2026-12-30_chain_round6_technical_plan.md)
 - [Autonomous `/goal` Launch Prompt — Waves 1–4 (`CNL-20261215-64E6` · `DR-20261215-8109`, 2026-12-15)](blueprints/2026-12-15_trust_docs_glossary_waves_1_to_4_launch_prompt.md)
 
 ---
 
-## 4. Production Performance, Reliability & UX Audits (`docs/audits/`)
+## 5. Production Performance, Reliability & UX Audits (`docs/audits/`)
 
 | Date | Release Scope | Document |
 | :--- | :--- | :--- |
@@ -49,7 +57,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 ---
 
-## 5. Cross-Stack Research & Council Archives
+## 6. Cross-Stack Research & Council Archives
 
 - **[`PhysProof/docs/`](https://github.com/mischa-thisness/PhysProof/blob/main/docs/README.md)** — Exhaustive `openai/math` Forensic Audit & 3-Wave Unification Roadmap (`DR-20261215-E0D7`, 380 families / 211,584 Lean files), 10M-Digit $\pi$ Decidability Monograph & `#lab/pi` 3-Rung Normality/Irrationality Campaign (`2026-12-14_pi_deep_analysis_dossier.md` + `2026-12-14_pi_campaign_launch_prompt.md`), Colab-GPU Empirical Grounding, 4 Measure Bridges & `#lab` v2 / `#lab/quest` (`DR-20261214-CE6C` / `CNL-20261214-15F6` + Master Plan & Launch Prompt), Tier-0 Pure-CIC Zero-Axiom Stack (`CNL-20261214-7FEF` + 5-Stage Blueprint), Clean-Room `PhysProof.QuantumInfo` Blueprint, Track 3 E4 `#lab` (`DR-20261206-T3E4` / `CNL-20261207-D2AB`), Track 5 `#control` (`DR-20261206-T5NC` / `CNL-20261207-F8B5`), LeanPDE Two-Plane Wasm (`DR-20261207-LPDE` / `CNL-20261207-D1C5`), alphaXiv / Six 2026 Upgrades (`DR-20261208-DDFC` / `CNL-20261208-CE02`), RSI 8-Layer Stack (`DR-20261208-35C9` / `CNL-20261208-15A8`), and Monorepo / Ergodis Council audits.
 - **[`physproof-system/docs/`](https://github.com/mischa-thisness/physproof-system/blob/main/docs/README.md)** — Dual-Substrate Bare-Metal Consolidation (`DR-20261220-1C48` / `CNL-20261220-BC75`), AlphaProof Code (`DR-20261209-0407` / `CNL-20261209-2612`), Agentic Verified RSI (`DR-20261209-9BB2` / `CNL-20261212-8DD8`), NoCompiler Rejection & Epistemic Gates (`DR-20261209-7728` / `CNL-20261209-F1FD`), Tacit Research Superoptimization (`DR-20261206-TACIT` / `CNL-20261207-3370`), and PhysProof-SoC Blueprint.

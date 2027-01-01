@@ -97,6 +97,14 @@ declare module '*docs_data.js' {
     title: string;
     repo: string;
     path: string;
+    paper?: {
+      pdf: string;
+      zip: string;
+      doi: string;
+      doiUrl: string;
+      conceptDoi?: string;
+      license?: string;
+    } | null;
     panels?: string[];
   }
   export interface PanelDocsGroup {

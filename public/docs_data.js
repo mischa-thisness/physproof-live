@@ -870,6 +870,18 @@ export const DOC_META = Object.freeze({
     date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 521,
     summary: 'Directory index of OLED UI specs, bare-metal Wasm/WebGPU benchmarks, and production audits inside mischa-thisness/physproof-live.',
   },
+  'live:docs/papers/dark-energy-counting-noise.md': {
+    date: '2026-12-31', docType: 'research', signal: 'PREPRINT · ZENODO DOI', words: 825,
+    summary: 'Archived CC BY 4.0 preprint (Zenodo 10.5281/zenodo.25858954) testing Everpresent Lambda Model 1 counting noise against DESI DR2 BAO and three supernova samples via tempered SMC.',
+    paper: {
+      pdf: '/papers/dark-energy.pdf',
+      zip: '/papers/dark-energy.zip',
+      doi: '10.5281/zenodo.25858954',
+      doiUrl: 'https://doi.org/10.5281/zenodo.25858954',
+      conceptDoi: '10.5281/zenodo.25858953',
+      license: 'CC BY 4.0',
+    },
+  },
   'forge:docs/README.md': {
     date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 772,
     summary: 'Directory index of Wave 2/3 discovery dossiers, Tri-Ultra blueprints, and campaign receipts inside mischa-thisness/physproof-forge.',
@@ -877,10 +889,28 @@ export const DOC_META = Object.freeze({
 });
 
 export const PANEL_DOCS = {
+  papers: {
+    title: 'PAPERS & PREPRINTS',
+    subtitle: 'Archived preprints with permanent Zenodo DOIs, PDFs, reproducible data and code packages, and explicit scope limits.',
+    groups: [
+      {
+        label: 'PAPERS & PREPRINTS',
+        items: [
+          { kind: 'PAPER', tag: '10.5281/zenodo.25858954', title: 'Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae', repo: 'live', path: 'docs/papers/dark-energy-counting-noise.md' },
+        ],
+      },
+    ],
+  },
   index: {
     title: 'PHYSPROOF RESEARCH & COUNCIL ARCHIVE',
-    subtitle: 'Executive Council decisions, primary-source Deep Research dossiers, blueprints & 4-repo TRUST.md contracts.',
+    subtitle: 'Preprints, Executive Council decisions, primary-source Deep Research dossiers, blueprints & 4-repo TRUST.md contracts.',
     groups: [
+      {
+        label: 'PAPERS & PREPRINTS',
+        items: [
+          { kind: 'PAPER', tag: '10.5281/zenodo.25858954', title: 'Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae', repo: 'live', path: 'docs/papers/dark-energy-counting-noise.md' },
+        ],
+      },
       {
         label: '4-REPO TRUST-SCHEMA-v1 CONTRACTS',
         items: [...TRUST_CONTRACTS],
@@ -1222,8 +1252,14 @@ export const PANEL_DOCS = {
   },
   lab: {
     title: 'EMPIRICAL GROUNDING & EXPERIMENTAL LAB DOCS',
-    subtitle: 'Council charters, Deep Research dossiers, master plans, Forge Wave 2/3 receipts & launch prompts governing #lab.',
+    subtitle: 'Preprints, Council charters, Deep Research dossiers, master plans, Forge Wave 2/3 receipts & launch prompts governing #lab.',
     groups: [
+      {
+        label: 'PAPERS & PREPRINTS',
+        items: [
+          { kind: 'PAPER', tag: '10.5281/zenodo.25858954', title: 'Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae', repo: 'live', path: 'docs/papers/dark-energy-counting-noise.md' },
+        ],
+      },
       {
         label: 'CONSTRUCTIVE YANG-MILLS, FMS HIGGS & 3D SINGER-GRIBOV LAB (#LAB/YM)',
         items: [
@@ -1529,6 +1565,7 @@ export function enrichDocItem(item, panels = null) {
     ref_id: refId,
     words,
     read_min: readMin,
+    paper: meta.paper || null,
     panels: panels ? [...panels] : Array.isArray(item.panels) ? [...item.panels] : [],
   };
 }
