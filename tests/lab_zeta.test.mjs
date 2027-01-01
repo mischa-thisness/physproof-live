@@ -122,7 +122,6 @@ test('v0.18.7 #lab/zeta: manifest schema, +0 B cold boot, strict CSP, routing & 
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const labSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8');
-  const palSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   const labZetaSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab_zeta.js'), 'utf8');
   const labZetaCss = fs.readFileSync(path.join(ROOT, 'public', 'lab_zeta.css'), 'utf8');
   const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_data.js'), 'utf8');
@@ -133,7 +132,6 @@ test('v0.18.7 #lab/zeta: manifest schema, +0 B cold boot, strict CSP, routing & 
   assert.ok(!appSrc.includes('lab_zeta.js') && !appSrc.includes('lab_zeta.css') && !appSrc.includes('lab-zeta.json'), 'app.js must not eagerly load #lab/zeta assets');
   assert.ok(appSrc.includes("'#lab/zeta'") && appSrc.includes("'#lab/pi'") && appSrc.includes("'#lab/quest'"));
   assert.ok(hasCard('zeta') && labSrc.includes('./lab_zeta.js') && labSrc.includes('./lab_pi.js') && labSrc.includes('./lab_quest.js'));
-  assert.ok(palSrc.includes("'#lab/zeta'"));
   assert.ok(!/\.style\.|innerHTML\s*=/.test(labZetaSrc) && !labZetaSrc.includes('⚡'), 'public/lab_zeta.js must have zero inline styles, zero innerHTML, and zero ⚡');
   assert.ok(labZetaCss.includes('.zt-lab-root') && labZetaCss.includes('.zt-unseen-badge') && labZetaCss.includes('.zt-atlas-foot .zt-pill'));
   for (const docPath of [

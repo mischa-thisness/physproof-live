@@ -365,7 +365,7 @@ export function createLiveMachines(root, d) {
   function numbersNode(m, nowMs) {
     const nums = node('div', 'lm-nums');
     const add = (value, word, cls = '') => value && nums.append(...(nums.childNodes.length ? [' · '] : []), strong(value.toLocaleString('en-US'), cls), ` ${word}`);
-    nums.append(strong(m.built.toLocaleString('en-US')), ' built');
+    nums.append(strong(m.built.toLocaleString('en-US'), 'lm-built'), ' built');
     add(m.failed, '✖', 'is-bad');
     add(m.waiting, 'queued');
     add(m.tally?.cached, 'cached');

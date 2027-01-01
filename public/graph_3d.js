@@ -2372,68 +2372,14 @@ export async function createGraph3DEngine(ctx) {
     cam.dist = clamp(cam.dist * (e.deltaY > 0 ? 1.12 : 0.89), 0.45, 6.5);
   }, { passive: false, signal: cSig });
 
-  // W3C CSS Spatial Navigation / D-Pad / Remote keyboard controls while 3D α is active
-  // Capture on window + stopImmediatePropagation prevents global app.js shortcuts (Escape/V) from firing underneath!
+  // Escape dismisses ambient mode and 3D overlays without firing app-level Escape underneath.
   window.addEventListener('keydown', (e) => {
-    if (!active || paused || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!active || paused || e.key !== 'Escape' || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target?.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
-    if (e.key === 'Escape') {
-      if (ambientMode) { e.preventDefault(); e.stopImmediatePropagation(); setAmbientMode(false); return; }
-      if (verbatimEl && !verbatimEl.hidden) { e.preventDefault(); e.stopImmediatePropagation(); verbatimEl.hidden = true; return; }
-      if (disambigEl && !disambigEl.hidden) { e.preventDefault(); e.stopImmediatePropagation(); disambigEl.hidden = true; return; }
-      return;
-    }
-    if (e.key === 'd' || e.key === 'D') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      setDirectorEnabled(!director.enabled);
-      return;
-    }
-    if (e.key === 'v' || e.key === 'V') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      setAmbientMode(!ambientMode);
-      return;
-    }
-    if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      director.notifyManualInput(performance.now());
-      const vs = ctx.getViewState();
-      const cur = vs.selectedId;
-      if (cur < 0) {
-        // Select highest-depth non-barrel pillar/node as spatial starting point
-        let pick = 0, bestD = -1;
-        for (let i = 0; i < nodeCount; i++) {
-          if (!ctx.barrelIds.has(i) && ctx.layerDepth[i] > bestD) { bestD = ctx.layerDepth[i]; pick = i; }
-        }
-        ctx.onSelectNode(pick);
-        flyToNode(pick);
-        return;
-      }
-      if (e.key === 'ArrowUp') {
-        const dns = (ctx.inAdj[cur] || []).filter((id) => !ctx.barrelIds.has(id));
-        if (dns.length) { ctx.onSelectNode(dns[0]); flyToNode(dns[0]); }
-      } else if (e.key === 'ArrowDown') {
-        const ups = (ctx.outAdj[cur] || []).filter((id) => !ctx.barrelIds.has(id));
-        if (ups.length) { ctx.onSelectNode(ups[0]); flyToNode(ups[0]); }
-      } else {
-        const dir = e.key === 'ArrowRight' ? 1 : -1;
-        const myArea = ctx.areaIds[cur];
-        const myDepth = ctx.layerDepth[cur];
-        let best = -1, bestDelta = 1e9;
-        for (let step = 1; step < nodeCount; step++) {
-          const cand = (cur + dir * step + nodeCount) % nodeCount;
-          if (ctx.barrelIds.has(cand)) continue;
-          if (ctx.areaIds[cand] === myArea) {
-            const dd = Math.abs(ctx.layerDepth[cand] - myDepth);
-            if (dd < bestDelta) { bestDelta = dd; best = cand; if (dd <= 1) break; }
-          }
-        }
-        if (best >= 0) { ctx.onSelectNode(best); flyToNode(best); }
-      }
-    }
+    if (ambientMode) { e.preventDefault(); e.stopImmediatePropagation(); setAmbientMode(false); return; }
+    if (verbatimEl && !verbatimEl.hidden) { e.preventDefault(); e.stopImmediatePropagation(); verbatimEl.hidden = true; return; }
+    if (disambigEl && !disambigEl.hidden) { e.preventDefault(); e.stopImmediatePropagation(); disambigEl.hidden = true; return; }
   }, { capture: true, signal: cSig });
 
   document.addEventListener('fullscreenchange', () => {

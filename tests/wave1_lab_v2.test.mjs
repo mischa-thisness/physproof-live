@@ -250,7 +250,6 @@ test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollov
   const labSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8');
   const v2Js = fs.readFileSync(path.join(ROOT, 'public', 'lab_v2.js'), 'utf8');
   const v2Css = fs.readFileSync(path.join(ROOT, 'public', 'lab_v2.css'), 'utf8');
-  const palSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
 
   // +0 B cold boot & lazy import invariants
   assert.ok(!appSrc.includes('lab_v2'), 'app.js must NOT eager-import lab_v2.js (+0 B cold boot on /)');
@@ -260,8 +259,6 @@ test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollov
   for (const name of ['bell', 'landauer', 'crypto', 'spectral', 'pi', 'quest', 'zeta', 'v2']) {
     assert.ok(hasCard(name), `lab_cards.js missing card ${name}`);
   }
-  assert.ok(palSrc.includes('#lab/v2') && palSrc.includes('#lab/bridges') && palSrc.includes('#lab/omnibus'));
-  assert.ok(palSrc.includes('#lab/pi') && palSrc.includes('#lab/quest') && palSrc.includes('#lab/zeta'));
 
   // Strict CSP on lab_v2.js and OLED #000000 on lab_v2.css
   const v2Code = v2Js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');

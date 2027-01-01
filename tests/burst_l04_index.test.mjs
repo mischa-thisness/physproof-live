@@ -64,12 +64,9 @@ test('index in Chrome: the vendor menu, SOLO and an area filter leave the rows a
   // A list of modules from elsewhere on the page replaces SOLO
   const near = `document.querySelector('#index-cell-lbl')?.textContent.match(/\\((\\d+)\\)$/)?.[1]`;
   const openNear = async () => {
-    await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);
-    await until(`document.querySelector('#cmd-palette input')`, 'the command palette should open');
-    await cdp.evalJs(`(() => { const i = document.querySelector('#cmd-palette input'); i.value = 'near-0'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-    const item = `[...document.querySelectorAll('#cmd-palette button')].find((b) => b.textContent.includes('Near-Zero-Mathlib'))`;
-    await until(item, 'the palette should list the near-zero filter');
-    await cdp.evalJs(`${item}.click()`);
+    await cdp.evalJs(`if (document.getElementById('more-filters-pop').hidden) ${click('#more-filters-btn')}`);
+    await until(`!document.getElementById('more-filters-pop').hidden`, 'the +FILTERS popover should open');
+    await cdp.evalJs(click('#mfp-grad-near'));
     await until(`${near} && !document.getElementById('index-cell-pill').hidden`, 'the near-zero filter should be on');
     await sleep(300);
   };

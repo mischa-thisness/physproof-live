@@ -103,11 +103,11 @@ test('Package 3: MCP tools/call returns invalid-argument error for unknown or mi
   }
 });
 
-test('Package 3: single shared synonym table used by INDEX, GRAPH, the palette and agent_interop.ts, and WebMCP stays in step', () => {
+test('Package 3: single shared synonym table used by INDEX, GRAPH and agent_interop.ts, and WebMCP stays in step', () => {
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const scripts = fs.readdirSync(path.join(ROOT, 'public')).filter((name) => name.endsWith('.js'));
   assert.deepEqual(scripts.filter((name) => read(`public/${name}`).includes("label: 'awareness'")), ['search_concepts.js'], 'only one file may hold CONCEPT_CLUSTERS');
-  for (const rel of ['public/app.js', 'public/graph.js', 'public/palette.js', 'src/agent_interop.ts']) {
+  for (const rel of ['public/app.js', 'public/graph.js', 'src/agent_interop.ts']) {
     assert.ok(read(rel).includes('search_concepts.js'), `${rel} must import from search_concepts.js`);
   }
 });

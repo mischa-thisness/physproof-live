@@ -8046,19 +8046,6 @@ export function createLiveUi(ctx) {
     wantsFocus = Boolean(livePaneEl.dataset.wait);
     if (!wantsFocus && !livePaneEl.hidden && document.activeElement?.matches('body,#live-toggle')) feedOf(roomAt())?.focus({ preventScroll: true });
   }
-  livePaneEl?.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const inField = Boolean(e.target.closest('input,textarea,select'));
-    // The index moves its cursor with these keys. Here they press the focused button or move the feed.
-    if (/^(?:Arrow(?:Up|Down)|Page(?:Up|Down)|Home|End|Enter| )$/.test(e.key)) {
-      e.stopPropagation();
-      if (!inField && !/^(?:Enter| )$/.test(e.key) && !e.target.closest('.ls-list,.live-feed')) feedOf(roomAt(e.target))?.focus({ preventScroll: true });
-      return;
-    }
-    if (e.key !== '/' || inField) return;
-    e.preventDefault();
-    roomAt(e.target).openSearch();
-  });
   let panGroupEl = null, panPrevBtn = null, panNextBtn = null;
   const liveHdrRightEl = livePaneEl?.querySelector?.('.live-hdr-right');
   if (liveHdrRightEl && liveStreamsEl && !liveHdrRightEl.querySelector('#live-pan-group')) {

@@ -1,4 +1,4 @@
-// The keys that the footer and the card under "?" promise, pressed as a real keyboard does it, so that the browser also does its own part.
+// Verifies that all keyboard shortcut functionality and header number hints are removed, while reading size and LIVE "who is at work" stay working.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -15,133 +15,60 @@ function hands(cdp) {
     for (let i = 0; i < 120 && !(await cdp.evalJs(expression)); i++) await sleep(50);
     assert.ok(await cdp.evalJs(expression), what);
   };
-  const press = async (key) => {
-    const text = key === 'Enter' ? '\r' : key.length === 1 ? key : undefined;
-    const code = { key, modifiers: /^[A-Z]$/.test(key) ? 8 : 0, windowsVirtualKeyCode: CODES[key] ?? key.toUpperCase().charCodeAt(0) };
+  const press = async (key, modifiers = 0) => {
+    const text = key === 'Enter' ? '\r' : !modifiers && key.length === 1 ? key : undefined;
+    const effMod = modifiers || (/^[A-Z]$/.test(key) ? 8 : 0);
+    const code = { key, modifiers: effMod, windowsVirtualKeyCode: CODES[key] ?? key.toUpperCase().charCodeAt(0) };
     await cdp.send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', text, ...code });
     await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...code });
-    await sleep(150);
+    await sleep(80);
   };
-  const click = async (element) => {
-    const [x, y] = await cdp.evalJs(`(() => { const r = ${element}.getBoundingClientRect(); return [r.x + Math.min(20, r.width / 2), r.y + r.height / 2]; })()`);
-    for (const type of ['mousePressed', 'mouseReleased']) await cdp.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
-    await sleep(200);
-  };
-  return { until, press, click };
+  return { until, press };
 }
 
 const KIND = (name) => `[...document.querySelectorAll('#live-bar-main .fbtn')].find((b) => b.textContent === '${name}')`;
 const SEEN = `({
   live: !document.getElementById('live-pane').hidden,
   dossier: !document.getElementById('mod-dossier').hidden,
-  card: !document.getElementById('shortcuts-pop').hidden,
-  row: document.querySelector('#viewport [aria-rowindex][aria-selected="true"]')?.getAttribute('aria-rowindex'),
+  verify: !document.getElementById('kernel-drawer').hidden,
+  stack: !document.getElementById('stack-pop').hidden,
+  agents: !document.getElementById('agents-pop').hidden,
+  prov: !document.getElementById('prov-pop').hidden,
+  palette: Boolean(document.getElementById('cmd-palette') && !document.getElementById('cmd-palette').hidden),
   view: location.hash,
+  focused: document.activeElement?.id || '',
 })`;
 
-test('LIVE in Chrome: the keys move the feed, press the button with the focus and search the feed', async (t) => {
-  const cdp = await openLive(t, 1600, 1000);
-  if (!cdp) return;
-  const { until, press } = hands(cdp);
-  const start = await cdp.evalJs(SEEN);
-  assert.equal(await cdp.evalJs('document.activeElement.className'), 'ls-list', 'who opens LIVE can use the keys at once');
-  for (const key of ['ArrowDown', 'PageDown', ' ', 'End']) {
-    // Chrome itself loses a key that comes in the very frame in which the last scroll ends, so wait for that end.
-    const before = await cdp.evalJs(`(() => { const list = document.activeElement; window.ended = false; list.addEventListener('scrollend', () => { window.ended = true; }, { once: true }); return list.scrollTop; })()`);
-    await press(key);
-    await until(`window.ended && document.querySelector('#live-col-main .ls-list').scrollTop > ${before}`, `"${key}" moves the feed down`);
-  }
-  assert.deepEqual(await cdp.evalJs(SEEN), start, 'the index and its cursor stay as they are');
-
-  await cdp.evalJs(`${KIND('ALL')}.focus()`);
-  await press('Enter');
-  assert.equal(await cdp.evalJs(`${KIND('ALL')}.getAttribute('aria-pressed')`), 'true', 'Enter presses ALL');
-  await cdp.evalJs(`${KIND('RAW')}.focus()`);
-  await press(' ');
-  assert.equal(await cdp.evalJs(`${KIND('RAW')}.getAttribute('aria-pressed')`), 'true', 'Space presses RAW');
-  assert.deepEqual(await cdp.evalJs(SEEN), start, 'and no module opens');
-  await press('ArrowDown');
-  assert.equal(await cdp.evalJs('document.activeElement.id'), 'live-feed', 'from a button, an arrow goes on to the feed');
-
-  await press('/');
-  assert.ok(await cdp.evalJs("Boolean(document.activeElement.closest('#live-bar-main'))"), '/ opens the search of the feed');
-  await press('2');
-  assert.equal(await cdp.evalJs('document.activeElement.value'), '2', 'a field keeps its keys');
-});
-
-test('LIVE in Chrome: ] folds the feed and brings it back, and every key works after a choice from a menu', async (t) => {
-  const cdp = await openLive(t, 1600, 1000);
-  if (!cdp) return;
-  const { until, press, click } = hands(cdp);
-  const live = (isOpen) => `document.getElementById('live-pane').hidden === ${!isOpen}`;
-  await press(']');
-  await until(live(false), '] folds the feed');
-  await press(']');
-  await until(live(true), '] brings the feed back');
-
-  // The menu keeps its own keys while it is open.
-  const row = (await cdp.evalJs(SEEN)).row;
-  const sort = "document.getElementById('sort-select')";
-  const was = await cdp.evalJs(`${sort}.value`);
-  await click(sort);
-  await press('ArrowDown');
-  await press('Enter');
-  assert.notEqual(await cdp.evalJs(`${sort}.value`), was, 'an arrow and Enter choose another order');
-  assert.equal((await cdp.evalJs(SEEN)).dossier, false, 'and open no module');
-  assert.equal((await cdp.evalJs(SEEN)).row, row, 'and leave the cursor of the index alone');
-
-  await press('?');
-  assert.equal((await cdp.evalJs(SEEN)).card, true, '? opens the card after a choice from a menu');
-  await press('Escape');
-  await press('2');
-  await until("location.hash === '#graph'", '2 opens the graph after a choice from a menu');
-});
-
-test('index in Chrome: Enter presses the button that Tab led to, and after a click it opens the module under the cursor', async (t) => {
+test('index in Chrome: no header number hints, no footer shortcuts, and no shortcut keys fire', async (t) => {
   const cdp = await openLive(t, 1600, 1000, { hash: '', rows: false });
   if (!cdp) return;
-  const { until, press, click } = hands(cdp);
+  const { until, press } = hands(cdp);
   await until("document.querySelectorAll('#viewport [aria-rowindex]').length > 5", 'the index is there');
-  await press('Tab');
-  await cdp.evalJs("document.getElementById('stack-toggle').focus()");
-  await press('Enter');
-  const stack = "!document.getElementById('stack-pop').hidden";
-  assert.equal(await cdp.evalJs(stack), true, 'Enter opens the stack');
-  assert.equal((await cdp.evalJs(SEEN)).dossier, false, 'and no module');
-  await press('Escape');
-  await press('ArrowDown');
-  await press('Enter');
-  assert.equal((await cdp.evalJs(SEEN)).dossier, true, 'an arrow goes to the index, where Enter opens the module');
-  await press('Escape');
 
-  await click("document.getElementById('tab-index')");
-  await press('Enter');
-  assert.equal((await cdp.evalJs(SEEN)).dossier, true, 'after a click, Enter belongs to the index');
-});
+  const chromeUi = await cdp.evalJs(`({
+    navHints: document.querySelectorAll('header .nav-k').length,
+    footerKeys: document.querySelectorAll('.ftr-keys, #shortcuts-btn, #shortcuts-pop, footer kbd').length,
+    footerFits: document.querySelector('.ftr').scrollWidth <= document.querySelector('.ftr').clientWidth,
+  })`);
+  assert.deepEqual(chromeUi, { navHints: 0, footerKeys: 0, footerFits: true });
 
-test('views in Chrome: Shift+F maximizes a frame that can be seen, or none', async (t) => {
-  const cdp = await openLive(t, 1600, 1000, { hash: '', rows: false });
-  if (!cdp) return;
-  const { until, press } = hands(cdp);
-  for (const [view, found] of [['telemetry', []], ['control', [true]]]) {
-    await cdp.evalJs(`location.hash = '${view}'`);
-    await until(`document.querySelector('#${view}-view .pp-frame')`, `the frames of ${view}`);
-    await press('F');
-    assert.deepEqual(await cdp.evalJs(`[...document.querySelectorAll('[data-maximized="true"]')].map((f) => f.getClientRects().length > 0)`), found, view);
+  const start = await cdp.evalJs(SEEN);
+  for (const key of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'g', 'j', 'e', 'c', 'o', 'r', 's', 'l', 't', 'n', 'v', 'b', 'a', '?', '/', ']', 'F', 'H', ' ', 'Enter']) {
+    await press(key);
   }
-});
+  await press('k', 2); // Ctrl+K
+  await press('k', 4); // Meta+K
+  await press('f', 2); // Ctrl+F
+  assert.deepEqual(await cdp.evalJs(SEEN), start, 'no shortcut key opens a view, drawer, popover, palette, or search input');
 
-test('index in Chrome: the command palette has the key of this computer', async (t) => {
-  for (const [platform, key] of [['Linux x86_64', 'Ctrl+K'], ['MacIntel', '⌘K']]) {
-    const cdp = await openLive(t, 1600, 1000, { hash: '', rows: false, before: `Object.defineProperty(navigator, 'platform', { get: () => '${platform}' });` });
-    if (!cdp) return;
-    const shown = await cdp.evalJs(`[...document.querySelectorAll('.ftr-keys kbd')].filter((k) => k.getClientRects().length).map((k) => k.textContent)`);
-    assert.deepEqual(shown, ['/', key, '0–9', ']', 'V'], platform);
-    for (const width of [1440, 1400, 1361]) {
-      await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });
-      assert.equal(await cdp.evalJs("document.querySelector('.ftr').scrollWidth <= document.querySelector('.ftr').clientWidth"), true, `the footer fits at ${width} px`);
-    }
-  }
+  // Reading size toggle lives inside the PHYSPROOF provenance popover and works by click.
+  await cdp.evalJs("document.getElementById('prov-toggle').click()");
+  await until("!document.getElementById('prov-pop').hidden", 'provenance popover opens');
+  assert.equal(await cdp.evalJs("document.getElementById('reading-size-toggle')?.getAttribute('aria-pressed')"), 'false');
+  await cdp.evalJs("document.getElementById('reading-size-toggle').click()");
+  assert.equal(await cdp.evalJs("document.documentElement.classList.contains('read-lg')"), true, 'reading size toggles on');
+  await cdp.evalJs("document.getElementById('reading-size-toggle').click()");
+  assert.equal(await cdp.evalJs("document.documentElement.classList.contains('read-lg')"), false, 'reading size toggles off');
 });
 
 test('who is at work: an agent whose last line is at most ten minutes old, and else for how long none came', () => {

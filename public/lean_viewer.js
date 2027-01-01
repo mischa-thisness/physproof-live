@@ -1391,28 +1391,6 @@ export function createLeanViewer(ctx = {}) {
     }
   }
 
-  function stepDecl(dir) {
-    const out = curSource?.kind === 'lean' ? curSource.analysis.outline : [];
-    if (out.length) selectDecl(Math.max(0, Math.min(out.length - 1, curDecl < 0 ? 0 : curDecl + dir)), true);
-  }
-
-  // Keys that no view uses. They work while the viewer is open and nobody types.
-  document.addEventListener('keydown', (ev) => {
-    if (drawerEl.hidden || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    if (/^(?:INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
-    if (ev.key === '.' || ev.key === ',') { if (railBtn.hidden) return; stepDecl(ev.key === '.' ? 1 : -1); }
-    else if (ev.key === 'p' && !foldBtn.hidden) foldBtn.click();
-    else if (ev.key === 'm' && !modeBtn.hidden) modeBtn.click();
-    else return;
-    ev.preventDefault();
-  });
-  drawerEl.addEventListener('keydown', (ev) => {
-    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.target === searchIn) return;
-    if (ev.key === '/') { ev.preventDefault(); ev.stopPropagation(); searchIn.focus(); searchIn.select(); return; }
-    // The index moves its cursor with these keys. Here they scroll the text or press the focused button.
-    if (/^(?:Arrow(?:Up|Down)|Page(?:Up|Down)|Home|End|Enter| )$/.test(ev.key)) ev.stopPropagation();
-  });
-
   function resolveCorpusModuleId(modPath, relPath = '', title = '') {
     const map = ctx.getPathToRowId?.();
     if (!map) return -1;

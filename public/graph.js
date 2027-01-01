@@ -5457,16 +5457,6 @@ function isNoiseTraceEvent(ev) {
       exitDrillToAtlas();
     }, { signal: sig });
   }
-  const onGraphKeyDown = (e) => {
-    if (paused || e.ctrlKey || e.metaKey || e.altKey) return;
-    const tag = (e.target?.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
-    if (e.key === 'b' || e.key === 'B') {
-      e.preventDefault();
-      setAtlasOpen(!atlasOpen, true);
-    }
-  };
-  document.addEventListener('keydown', onGraphKeyDown, { signal: sig });
 
   // Populate Group View selector (domain clusters + PP-XXXX Pillars)
   if (groupSelectEl) {
@@ -7838,7 +7828,7 @@ function isNoiseTraceEvent(ev) {
     btnDirector3d.className = 'btn g-3d-sub-btn';
     btnDirector3d.type = 'button';
     btnDirector3d.setAttribute('aria-pressed', 'false');
-    btnDirector3d.title = 'Bounded Kinematic Hysteresis Auto-Director (D)';
+    btnDirector3d.title = 'Bounded Kinematic Hysteresis Auto-Director';
     btnDirector3d.textContent = 'DIRECTOR';
     btnDirector3d.hidden = true;
     zGroup3dEl.insertAdjacentElement('afterend', btnDirector3d);
@@ -7849,7 +7839,7 @@ function isNoiseTraceEvent(ev) {
     btnAmbient3d.className = 'btn g-3d-sub-btn g-3d-ambient-btn';
     btnAmbient3d.type = 'button';
     btnAmbient3d.setAttribute('aria-pressed', 'false');
-    btnAmbient3d.title = '32-inch 4K Chromeless Ambient Active-Screensaver Mode (V)';
+    btnAmbient3d.title = '32-inch 4K Chromeless Ambient Active-Screensaver Mode';
     btnAmbient3d.textContent = '⛶ AMBIENT';
     btnDirector3d.insertAdjacentElement('afterend', btnAmbient3d);
   }

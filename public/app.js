@@ -89,7 +89,7 @@ const [
   tabTelBtn, tabRiscvBtn, tabSocBtn, tabJournalBtn, tabControlBtn, tabLabBtn, tabEngineBtn,
   verifyToggleBtn, liveCloseBtn, kernelCloseBtn, kernelStatusEl, kernelListEl, kernelResultEl,
   graphCanvasEl, graphOverlayEl, graphStatusEl, graphInspectorEl, graphRelaxBtn, graphResetBtn,
-  shortcutsBtn, shortcutsPop, shortcutsCloseBtn, stackToggleBtn, stackPop, stackCloseBtn,
+  stackToggleBtn, stackPop, stackCloseBtn,
   agentsToggleBtn, agentsPop, agentsCloseBtn, agPopOpenTelBtn, agTestMcpBtn,
   agMcpTestOutEl, agCopyMcpUrlBtn, agCopyMcpJsonBtn, agCopyMdCurlBtn, rvViewRtlBtn,
   rvLiveToggleBtn, rvLiveLabelEl,
@@ -104,7 +104,7 @@ const [
   'tab-telemetry', 'tab-riscv', 'tab-soc', 'tab-journal', 'tab-control', 'tab-lab', 'tab-engine',
   'verify-toggle', 'live-close', 'kernel-close', 'kernel-status', 'kernel-list', 'kernel-result',
   'graph-canvas', 'graph-overlay', 'graph-status', 'graph-inspector', 'graph-relax', 'graph-reset',
-  'shortcuts-btn', 'shortcuts-pop', 'shortcuts-close', 'stack-toggle', 'stack-pop', 'stack-close',
+  'stack-toggle', 'stack-pop', 'stack-close',
   'agents-toggle', 'agents-pop', 'agents-close', 'ag-pop-open-tel', 'ag-test-mcp',
   'ag-mcp-test-out', 'ag-copy-mcp-url', 'ag-copy-mcp-json', 'ag-copy-md-curl', 'rv-view-rtl',
   'rv-live-toggle', 'rv-live-label',
@@ -1404,7 +1404,7 @@ function syncNavState() {
   }
 }
 
-let frameManager = null, frameP = null, paletteCtl = null, paletteP = null;
+let frameManager = null, frameP = null;
 function ensureFramesLoaded(vk = null) {
   if (frameManager) { if (vk) frameManager.enhanceView(vk); return Promise.resolve(frameManager); }
   frameP ||= import(assetUrl('/frames.js')).then((m) => (frameManager = m.createFrameManager({
@@ -1415,28 +1415,6 @@ function ensureFramesLoaded(vk = null) {
     },
   }))).catch(() => { frameP = null; return null; });
   return frameP.then((f) => { if (f && vk) f.enhanceView(vk); return f; });
-}
-function openCommandPalette() {
-  if (paletteCtl) { paletteCtl.toggle(); return; }
-  paletteP ||= import(assetUrl('/palette.js')).then((m) => (paletteCtl = m.createCommandPalette({
-    switchView, toggleLive, toggleVerify: () => ensureKernelDrawer(),
-    toggleStack: () => el('stack-toggle')?.click(), toggleAgents: () => el('agents-toggle')?.click(), toggleProv: () => el('prov-toggle')?.click(),
-    openGlossary: () => openLeanViewer('glossary', { kind: 'glossary' }),
-    openDocs: () => el('footer-docs-btn')?.click(),
-    focusFrame: () => ensureFramesLoaded(currentMode).then((f) => f?.focusActiveFrame()),
-    toggleRightCol: () => ensureFramesLoaded(currentMode).then((f) => f?.toggleRightColumn(currentMode)),
-    toggleHud: () => el(hudEl.classList.contains('is-collapsed') ? 'hud-expand' : 'hud-toggle')?.click(),
-    resetFrames: () => ensureFramesLoaded(currentMode).then((f) => f?.resetActiveView()),
-    applyAudit: (v) => { switchView('index'); applyAuditPreset(v); },
-    openWhatIf: () => openWhatIfBoard(-1),
-    filterGrad: filterByGradMode,
-    conceptRay: async (q, mode) => {
-      await ensureToolbarLoaded(); qInput.value = q; const cnt = runSearch(true);
-      if (mode === 'graph' && cnt > 0) { const ps = getCoreMatchedPaths(cnt); if (ps.length) isolateGraphModuleSet(ps, `Ray: ${q} (${ps.length})`); }
-      else switchView('index');
-    },
-  }))).catch(() => { paletteP = null; return null; });
-  paletteP.then((p) => p?.toggle());
 }
 
 const LIVE_HASH = { '#live': 'main', '#live-physproof': 'main', '#live-lean-os': 'lean-os', '#live-soc': 'soc' };
@@ -1820,10 +1798,9 @@ function wireEvents() {
   const provPop = el('prov-pop'), provToggleBtn = el('prov-toggle');
   const setPop = (p, b, o, rf = false) => { if (!p) return; const w = !p.hidden; p.hidden = !o; b?.setAttribute('aria-expanded', o ? 'true' : 'false'); if (w && !o && rf) b?.focus?.(); };
   const setProvOpen = (o, rf = false) => setPop(provPop, provToggleBtn, o, rf);
-  const setShortcutsOpen = (o, rf = false) => setPop(shortcutsPop, shortcutsBtn, o, rf);
   const setStackOpen = (o, rf = false) => { setPop(stackPop, stackToggleBtn, o, rf); if (o) import(assetUrl('/stack_ray.js')).then((m) => m.mountStackRay(el('stack-ray'), paneOpts)).catch(() => {}); };
   const setAgentsOpen = (o, rf = false) => { setPop(agentsPop, agentsToggleBtn, o, rf); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
-  const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'short') setShortcutsOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'pil') pilC?.close(); };
+  const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'pil') pilC?.close(); };
   setAgentsOpenRef = setAgentsOpen; closePopsRef = closePops;
   if (provToggleBtn && provPop) {
     onClick(provToggleBtn, (e) => { e.stopPropagation(); closePops('prov'); setProvOpen(provPop.hidden); });
@@ -1853,11 +1830,6 @@ function wireEvents() {
     const o = controlsEl.classList.toggle('is-mobile-filters-open');
     e.currentTarget.setAttribute('aria-expanded', o ? 'true' : 'false');
   });
-  if (shortcutsBtn && shortcutsPop) {
-    onClick(shortcutsBtn, (e) => { e.stopPropagation(); closePops('short'); setShortcutsOpen(shortcutsPop.hidden); });
-    onClick(shortcutsCloseBtn, () => setShortcutsOpen(false, true));
-    document.addEventListener('click', (e) => { if (!shortcutsPop.hidden && !e.target.closest('#shortcuts-pop,#shortcuts-btn')) setShortcutsOpen(false); });
-  }
   if (stackToggleBtn && stackPop) {
     onClick(stackToggleBtn, (e) => { e.stopPropagation(); closePops('stack'); setStackOpen(stackPop.hidden); });
     onClick(stackCloseBtn, () => setStackOpen(false, true));
@@ -1957,71 +1929,24 @@ function wireEvents() {
 
   window.addEventListener('hashchange', () => routeHash(true));
 
-  // After a click the keys belong to the page again: a menu lets go of them, and Space and Enter press a button only if Tab led to it.
-  let byMouse = false;
-  window.addEventListener('pointerdown', () => { byMouse = true; }, true);
-  for (const ev of ['change', 'click']) document.addEventListener(ev, ({ target: t }) => { const m = byMouse && (ev === 'change' || t.tagName === 'OPTION') && t.closest('select'); if (m) { m.blur(); m.addEventListener('focus', () => m.blur(), { once: true, signal: AbortSignal.timeout(300) }); } }); // newer Chrome hands the focus back after the change
+  // Standard WAI-ARIA Escape dismissal for open overlays, popovers, drawers, and maximized frames (zero shortcut keys).
   window.addEventListener('keydown', (e) => {
-    const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
-    if (k === 'tab') byMouse = false;
-    const activeEl = document.activeElement, inMenu = activeEl?.closest('select'); // the focus is on an option while a menu is open
-    const inInput = Boolean(inMenu || activeEl?.isContentEditable || activeEl?.matches('input,textarea'));
-    if (mod && k === 'k') { e.preventDefault(); openCommandPalette(); return; }
-    if (mod ? k === 'f' : !inInput && !e.altKey && k === '/') {
-      e.preventDefault();
-      if (currentMode === 'graph' && graphController?.focusSearch) { graphController.focusSearch(); return; }
-      if (currentMode !== 'index') switchView('index');
-      qInput.focus(); if (mod) qInput.select(); return;
-    }
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if ((k === ' ' || k === 'enter') && (e.defaultPrevented || (!byMouse && activeEl?.closest('button,a,summary,[role=button]')))) return;
-    if (!inInput) {
-      const go = (fn) => { e.preventDefault(); fn(); };
-      if (e.shiftKey && k === 'f') return go(() => ensureFramesLoaded(currentMode).then((fm) => fm?.focusActiveFrame()));
-      if (k === ']') return go(() => ensureFramesLoaded(currentMode).then((fm) => fm?.toggleRightColumn(currentMode) || toggleLive()));
-      if (e.shiftKey && k === 'h' && currentMode === 'index') return go(() => setHudCollapsed(!hudEl.classList.contains('is-collapsed')));
-      if (currentMode === 'graph') {
-        if (k === ' ') return go(() => graphController?.togglePlay());
-        if (k === 'f') return go(() => el('graph-follow')?.click());
-      }
-      if (k === '?') return go(() => { closePops('short'); setShortcutsOpen(shortcutsPop?.hidden); });
-      if (k === 'b') return go(() => { closePops('stack'); setStackOpen(stackPop?.hidden); });
-      if (k === 'a') return go(() => { closePops('ag'); setAgentsOpen(agentsPop?.hidden); });
-      if (k === '1') return go(() => switchView('index'));
-      if (k === '8' || k === 'l') return go(() => toggleLive());
-      if (k === 'v') return go(() => ensureKernelDrawer());
-      const target = { 2: 'graph', g: 'graph', 3: 'journal', j: 'journal', 4: 'lab', e: 'lab', 5: 'control', c: 'control', 6: 'riscv', o: 'riscv', r: 'riscv', 7: 'soc', s: 'soc', 9: 'telemetry', t: 'telemetry', 0: 'engine', n: 'engine' }[k];
-      if (target) return go(() => switchView(currentMode === target ? 'index' : target));
-    }
-    if (e.key === 'Escape') {
-      if (leanViewer?.isOpen()) leanViewer.back();
-      else if (paletteCtl?.isOpen()) paletteCtl.close();
-      else if (frameManager?.isMenuOpen()) frameManager.closeMenu(true);
-      else if (provPop && !provPop.hidden) setProvOpen(false, true);
-      else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false, true);
-      else if (stackPop && !stackPop.hidden) setStackOpen(false, true);
-      else if (pilC?.isOpen()) pilC.close(true);
-      else if (shortcutsPop && !shortcutsPop.hidden) setShortcutsOpen(false, true);
-      else if (moreFiltersPop && !moreFiltersPop.hidden) { moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); moreFiltersBtn?.focus?.(); }
-      else if (frameManager?.isMaximized()) frameManager.exitMaximize();
-      else if (document.activeElement === qInput && qInput.value) { qInput.value = ''; runSearch(true); }
-      else if (inInput) { document.activeElement?.blur?.(); if (currentMode === 'index') viewportEl.focus(); }
-      else if (modDossierEl && !modDossierEl.hidden) closeModuleDossier();
-      else if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
-      else if (!livePaneEl.hidden) toggleLive(false);
-      else if (currentMode !== 'index') switchView('index');
-      return;
-    }
-    if (currentMode !== 'index' || inMenu || e.defaultPrevented) return;
-    const page = Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2);
-    const step = { arrowdown: 1, arrowup: -1, k: inInput ? 0 : -1, pagedown: page, pageup: -page }[k];
-    if (step) { e.preventDefault(); if (!inInput) viewportEl.focus({ preventScroll: true }); setCursor(activeCursor + step); return; }
-    if (e.key === ' ' && !inInput && activeCount > 0) { e.preventDefault(); openModuleDossier(activeIds[activeCursor]); return; }
-    if (e.key === 'Enter' && !inInput && activeCount > 0) {
-      e.preventDefault();
-      const id = activeIds[activeCursor], m = rowAt(id);
-      if (m) (!m.isVirtual && openDossierId === id && modDossierEl && !modDossierEl.hidden) ? openLeanViewer(m.path) : openModuleDossier(id);
-    }
+    if (e.key !== 'Escape' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const activeEl = document.activeElement;
+    const inInput = Boolean(activeEl?.isContentEditable || activeEl?.matches('input,textarea,select'));
+    if (leanViewer?.isOpen()) leanViewer.back();
+    else if (frameManager?.isMenuOpen()) frameManager.closeMenu(true);
+    else if (provPop && !provPop.hidden) setProvOpen(false, true);
+    else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false, true);
+    else if (stackPop && !stackPop.hidden) setStackOpen(false, true);
+    else if (pilC?.isOpen()) pilC.close(true);
+    else if (moreFiltersPop && !moreFiltersPop.hidden) { moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); moreFiltersBtn?.focus?.(); }
+    else if (frameManager?.isMaximized()) frameManager.exitMaximize();
+    else if (document.activeElement === qInput && qInput.value) { qInput.value = ''; runSearch(true); }
+    else if (inInput) document.activeElement?.blur?.();
+    else if (modDossierEl && !modDossierEl.hidden) closeModuleDossier();
+    else if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
+    else if (!livePaneEl.hidden) toggleLive(false);
   });
 }
 
@@ -2226,7 +2151,7 @@ async function boot() {
         dirty = true;
         const n = pR.value.proofs.length, spCnt = el('stack-proof-cnt');
         if (spCnt) spCnt.textContent = String(n);
-        if (verifyToggleBtn) verifyToggleBtn.title = `Verify ${n} Physics, Symplectic, OS & Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)`;
+        if (verifyToggleBtn) verifyToggleBtn.title = `Verify ${n} Physics, Symplectic, OS & Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm)`;
         if (pathMapComplete) renderHudMicroViz(rows);
       }
       if (dirty && currentMode === 'index') { renderPool(true); if (openDossierId >= 0) openModuleDossier(openDossierId); }

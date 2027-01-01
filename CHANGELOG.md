@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.174] - 2027-01-01
+### Removed
+- **Shortcut Keys & Header Key Hints (`public/index.html`, `public/app.js`, `public/app.css`, `public/graph.js`, `public/graph_3d.js`, `public/lean_viewer.js`, `public/live_ui.js`, `public/docs_catalog.js`, `public/palette.js`, `crates/physproof-tips/`):** removed all keyboard shortcut handlers (`0`–`9`, letter shortcuts, `/`, `Ctrl/Cmd+K`, `Ctrl/Cmd+F`, `Shift+F`, `Shift+H`, `]`, `?`, viewer `.`/`,`/`p`/`m`, graph `B`/`D`/`V`), header `.nav-k` number/letter badges, footer shortcut strip, shortcuts popover, and command palette; moved the opt-in reading size toggle into the `PHYSPROOF` mission & provenance menu and updated `tips.wasm` tooltips.
+
 ## [0.19.173] - 2027-01-01
 ### Added
 - **ORCID & Zenodo Scholarly Identity Loop and Footer Links (`public/index.html`, `src/agent_interop.ts`, `scripts/extract_physproof.py`):** added direct `Zenodo ↗` (PhysProof Community) and `ORCID ↗` (`0009-0007-6862-8864`) links to the live footer and `<noscript>` fallback, added `<link rel="me">` for ORCID, and wired the ORCID identifier, Zenodo community URL, four repository Concept DOIs, and two preprint DOIs (`10.5281/zenodo.25858984`, `10.5281/zenodo.25858954`) into the Schema.org JSON-LD (`index.html`), `/datasets.json` DataCatalog, and `/ro-crate-metadata.json` RO-Crate exports.

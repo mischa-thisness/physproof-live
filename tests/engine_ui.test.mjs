@@ -252,7 +252,7 @@ test('Core #10 strictly lazy #engine invariants: +0 B cold boot, dynamic import 
     'app.js must load engine_ui.js strictly via dynamic import()'
   );
   assert.ok(!/^import\s+.*engine_ui\.js/m.test(appSrc), 'app.js must NOT statically import engine_ui.js at top level');
-  assert.ok(appSrc.includes("location.hash === '#engine'") && appSrc.includes("n: 'engine'"), 'app.js must wire #engine hash route and N hotkey');
+  assert.ok(appSrc.includes("location.hash === '#engine'"), 'app.js must wire #engine hash route');
 
   // 2. Strict CSP zero inline styles, zero innerHTML, in every script of the page and of the parts that moved away from it
   for (const file of ['engine_ui.js', 'engine_stages.js', 'engine_witness.js', 'engine_plain.js', 'stage0_lrat.js', 'stage0_ui.js', 'stack_ray.js']) {

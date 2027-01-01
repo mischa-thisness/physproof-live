@@ -832,7 +832,6 @@ const ID_ALIASES: &[u8] = pack_rules![
     ("\x01", "live-rate-telemetry", "live-rate"),
     ("\x01", "ctrl-h-val", "ctrl-h-slider"),
     ("\x01", "index-cell-clear", "index-cell-pill"),
-    ("\x01", "shortcuts-close", "shortcuts-btn"),
 ];
 
 const TH_ALIASES: &[u8] = pack_rules![

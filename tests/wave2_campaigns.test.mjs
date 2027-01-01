@@ -123,7 +123,6 @@ test('Wave 2 Anti-Theater Campaign State Machine (achieved, gated and planned re
 test('Wave 2 Multi-Closure UI Wiring, Receipt Honesty & DataCite DOI Fallback', () => {
   const v2Js = fs.readFileSync(path.join(ROOT, 'public', 'lab_v2.js'), 'utf8');
   const questJs = fs.readFileSync(path.join(ROOT, 'public', 'lab_quest.js'), 'utf8');
-  const palJs = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   const vdPy = fs.readFileSync(path.join(ROOT, 'scripts', 'verify_dossiers.py'), 'utf8');
 
   // Honest receipt separation in lab_v2.js (Colab run receipt vs cryptographic Ed25519 attestation)
@@ -142,7 +141,6 @@ test('Wave 2 Multi-Closure UI Wiring, Receipt Honesty & DataCite DOI Fallback', 
   assert.ok(!/innerHTML\s*=/.test(questJs), 'lab_quest.js must never use innerHTML');
   assert.ok(!/\.style\.|setAttribute\(\s*['"]style['"]|style\s*=/.test(qCode), 'lab_quest.js must contain zero inline styles');
 
-  // Palette reads live proof count from single-source COUNTS & verify_dossiers.py supports DataCite DOI fallback
-  assert.ok(palJs.includes('COUNTS.proofs_total') && palJs.includes('Proofs in Browser (nanoda_lib)'));
+  // verify_dossiers.py supports DataCite DOI fallback
   assert.ok(vdPy.includes('def _fetch_datacite_doi') && vdPy.includes('api.datacite.org/dois/'));
 });

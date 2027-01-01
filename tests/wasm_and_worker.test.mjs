@@ -1875,7 +1875,7 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
 
   for (const room of ['main', 'lean-os', 'soc', 'lab', 'telemetry']) assert.ok(htmlSrc.includes(`id="live-bar-${room}" class="live-col-bar"`), `${room} has filters of its own`);
   assert.ok(!htmlSrc.includes('live-filter-bar'), 'no filters are shared by all feeds');
-  assert.ok(htmlSrc.includes('id="live-tz-pill"') && htmlSrc.includes('id="shortcuts-pop"') && htmlSrc.includes('id="shortcuts-btn"'));
+  assert.ok(htmlSrc.includes('id="live-tz-pill"') && !htmlSrc.includes('id="shortcuts-pop"') && !htmlSrc.includes('id="shortcuts-btn"'));
   assert.ok(htmlSrc.includes('id="kernel-domain-group"') && htmlSrc.includes('id="kernel-verify-all"'));
   assert.ok(cssSrc.includes('animation: live-glow-dissolve 2.6s') && cssSrc.includes('.ev-fold'));
   const appAll = readAppBundle();
@@ -1935,7 +1935,7 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
     'graph-follow', 'graph-relax', 'graph-reset', 'gscrub-play',
     'rv-step', 'rv-run', 'rv-auto', 'rv-reset', 'rv-rom-s3-opt',
     'soc-attack-btn', 'soc-zeroize-btn', 'soc-mac-btn', 'soc-step-1', 'soc-step-4', 'soc-run',
-    'build-run-select', 'copy-sql', 'shortcuts-btn',
+    'build-run-select', 'copy-sql', 'reading-size-toggle',
   ]) {
     const r = resolve(1, id);
     assert.ok(r && r.title.length >= 4 && r.body.length >= 65, `Missing tips.wasm KIND_ID for #${id}`);
@@ -3405,7 +3405,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.173');
+  assert.equal(initJson.result.serverInfo.version, '0.19.174');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3438,7 +3438,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.173');
+    assert.equal(doc.version, '0.19.174');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3820,7 +3820,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.173');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.174');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -3878,15 +3878,13 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
   // 4. Phase 1-2 Contract-First Deep Obsidian OLED Refit & Modular Frames invariants
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const framesSrc = fs.readFileSync(path.join(ROOT, 'public', 'frames.js'), 'utf8');
-  const paletteSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   const gscBytes = fs.statSync(path.join(ROOT, 'public', 'fonts', 'google-sans-code-latin.woff2')).size;
   assert.ok(gscBytes > 15_000 && gscBytes < 50_000, `Unexpected Google Sans Code WOFF2 size: ${gscBytes}`);
   assert.ok(cssSrc.includes('@layer reset, tokens, base, layout, index, views, components, responsive, utilities;'));
   assert.ok(cssSrc.includes('--s0: #000000;') && cssSrc.includes('--s1: #040608;') && cssSrc.includes('--neon-notch:'));
   assert.ok(cssSrc.includes('.pp-frame[data-folded="true"]') && cssSrc.includes('border-left: 2px solid var(--neon-notch);'));
-  assert.ok(appSrc.includes("import(assetUrl('/frames.js'))") && appSrc.includes("import(assetUrl('/palette.js'))"), 'frames.js and palette.js must stay strictly lazy-loaded');
+  assert.ok(appSrc.includes("import(assetUrl('/frames.js'))") && !appSrc.includes("palette.js"), 'frames.js must stay strictly lazy-loaded and shortcut palette removed');
   assert.ok(framesSrc.includes('ppl_frames_v1') && framesSrc.includes('dataset.cols') && framesSrc.includes('dataset.colCollapsed'));
-  assert.ok(paletteSrc.includes('COMMAND PALETTE'));
   assert.ok(htmlSrc.includes('id="prov-pop"') && htmlSrc.includes('id="prov-toggle"') && htmlSrc.includes('id="mobile-filters-toggle"'));
   assert.equal((htmlSrc.match(/class="nav-grp"/g) || []).length, 3, 'Top bar must organize 9 views into 3 semantic .nav-grp groups');
   assert.ok(!/\sstyle\s*=\s*["']/i.test(htmlSrc), 'public/index.html must contain zero inline styles under strict CSP');
@@ -4006,7 +4004,7 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   assert.ok(appSrc.includes('parse_and_search_v4'), 'app.js must call physproof.wasm parse_and_search_v4');
   const rpBlock = appSrc.slice(appSrc.indexOf('function renderPool('), appSrc.indexOf('function scheduleRender('));
   assert.ok(rpBlock.indexOf('viewportEl.scrollTop') < rpBlock.indexOf('spacerEl.style.height'), 'renderPool must read scrollTop BEFORE writing spacer height (zero forced reflow)');
-  for (const f of ['frames.js', 'palette.js', 'lab.js']) {
+  for (const f of ['frames.js', 'lab.js']) {
     const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
     assert.ok(src.includes('./ui_wasm.js'), `public/${f} must execute compute via bare-metal public/ui.wasm`);
   }
@@ -4215,8 +4213,8 @@ test('v0.17.6 Side-by-Side Paired Module Dossier + Lean Source Viewer Docking & 
 });
 
 test('v0.17.7 Full-Repository Audit Hardening: 8192-cap PPL3 map, ?v= ui_wasm cache-busting, ZIP overflow immunity, RV64M mulh/mulhsu & illegal R-type traps, read-only log=archive & Ed25519 headers', async () => {
-  // 1. ui_wasm.js ?v= cache-busting across all 4 consumers
-  for (const f of ['frames.js', 'palette.js', 'lab.js', 'telemetry_ui.js']) {
+  // 1. ui_wasm.js ?v= cache-busting across all 3 consumers
+  for (const f of ['frames.js', 'lab.js', 'telemetry_ui.js']) {
     const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
     assert.ok(
       src.includes('`./ui_wasm.js${new URL(import.meta.url).search}`'),
@@ -4514,10 +4512,9 @@ test('Live feed & HUD v0.17.12: smooth FLIP slide-fade arrival, collapsible live
   assert.ok(liveSrc.includes('ch.slideAnim = vWin.animate(') && liveSrc.includes("node.classList.add('ev-enter')"));
   assert.ok(cssSrc.includes('@keyframes live-enter') && cssSrc.includes('.ev-enter{animation:live-enter'));
 
-  // 2. Collapsible live search bar + magnifying lens toggle + / shortcut
+  // 2. Collapsible live search bar + magnifying lens toggle
   const liveRowsSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_rows.js'), 'utf8');
   assert.ok(liveRowsSrc.includes("field.hidden = true;") && liveRowsSrc.includes('btn btn-xs lf-search-btn'));
-  assert.ok(liveSrc.includes("e.key !== '/'"));
   assert.ok(cssSrc.includes('.lf-search-btn{') && cssSrc.includes('.live-search-bar[hidden]{display:none}'));
 
   // 3. HUD: large number and its chart on one line, label above, two caption lines below.
@@ -5495,8 +5492,9 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
   assert.ok(!htmlSrc.includes('id="live-status-text"') && !htmlSrc.includes('id="live-viewers-top"'), 'Redundant top-row live indicator & viewer count must be removed');
   assert.ok(htmlSrc.includes('data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false">OS</button>'));
   assert.ok(/<span class="live-col-title"[^>]*>OS \/\/ RV64GC<\/span>/.test(htmlSrc));
-  const tabOrder = [...htmlSrc.matchAll(/id="tab-(\w+)"[^>]*><i class="nav-k" aria-hidden="true">(\d)</g)].map((m) => m[1] + m[2]).join(' ');
-  assert.equal(tabOrder, 'index1 graph2 journal3 lab4 control5 riscv6 soc7 telemetry9 engine0', 'tabs follow their number keys');
+  const tabOrder = [...htmlSrc.matchAll(/id="tab-(\w+)"[^>]*><span>/g)].map((m) => m[1]).join(' ');
+  assert.equal(tabOrder, 'index graph journal lab control riscv soc telemetry engine', 'tabs keep their semantic order with no key hints');
+  assert.ok(!htmlSrc.includes('class="nav-k"'), 'header must not render number or letter shortcut hints');
   assert.ok(liveIntelCss.includes('.live-state-pill.is-live{') && liveIntelCss.includes('.live-state-pill.is-standby{') && liveIntelCss.includes('.live-viewers{'));
   assert.ok(liveIntelCss.includes('#live-pane .live-col-ftr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);'));
 
@@ -5708,9 +5706,8 @@ test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
-test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsible compressed shortcuts', () => {
+test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & zero footer shortcuts', () => {
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
 
   const hdrBlock = htmlSrc.slice(htmlSrc.indexOf('<header '), htmlSrc.indexOf('</header>'));
@@ -5720,9 +5717,7 @@ test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsi
   assert.ok(ftrBlock.includes('id="agents-toggle"') && ftrBlock.includes('ftr-mcp-btn'), 'MCP button must live in footer with compact button styling');
   assert.ok(ftrBlock.indexOf('id="agents-toggle"') < ftrBlock.indexOf('id="copy-agent-prompt"'), 'MCP button must sit directly next to Agent Prompt');
   assert.ok(htmlSrc.includes('id="agents-pop" class="shortcuts-pop agents-pop"'), 'MCP popover must anchor upward above footer without top-anchored stack-pop');
-  assert.ok(!ftrBlock.includes('Shift+F'), 'Footer shortcut strip must omit Shift+F');
-  assert.ok(ftrBlock.includes('class="ftr-k-core"') && ftrBlock.includes('class="ftr-k-ext"') && ftrBlock.includes('id="shortcuts-btn"'));
-  assert.ok(cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'));
+  assert.ok(!ftrBlock.includes('ftr-keys') && !ftrBlock.includes('shortcuts-btn') && !ftrBlock.includes('<kbd>'), 'Footer must omit shortcut strip and ? button');
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
@@ -6370,7 +6365,6 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
   const machinesJs = fs.readFileSync(path.join(ROOT, 'public', 'live_machines.js'), 'utf8');
   const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
   const engUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
-  const palSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
 
   // 1. +0 B cold boot & strict CSP on all new lazy modules
   assert.ok(!htmlSrc.includes('index_toolbar.js') && !htmlSrc.includes('index_toolbar.css'), 'index_toolbar must be strictly lazy (+0 B cold boot)');
@@ -6463,8 +6457,8 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
     globalThis.fetch = origFetch;
   }
 
-  // 7. Unified Footer Docs Hub (zero per-panel DOCS buttons + Command Palette entry)
-  assert.ok(!engUiSrc.includes('data-docs-panel') && palSrc.includes('Docs Hub:') && palSrc.includes('actions.openDocs'));
+  // 7. Unified Footer Docs Hub (zero per-panel DOCS buttons)
+  assert.ok(!engUiSrc.includes('data-docs-panel') && htmlSrc.includes('id="footer-docs-btn"'));
 
   // 8. Local build watcher
   const telemPy = fs.readFileSync(path.join(ROOT, 'scripts', 'compute_telem.py'), 'utf8');
@@ -6474,7 +6468,6 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
 test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm What-If Transitive Purity Simulator, Zero-Mathlib Graduation Distance Frontier', async () => {
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const graphJs = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
-  const palJs = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   const whatIfJs = fs.readFileSync(path.join(ROOT, 'public', 'whatif_ui.js'), 'utf8');
   const dossierJs = fs.readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
 
@@ -6490,7 +6483,6 @@ test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm Wh
   assert.equal(matchesHybridText('physproof.foundations.landauererasure heat dissipation', 'landuer', true), true);
   assert.ok(htmlSrc.includes('id="search-graph-btn"') && htmlSrc.includes('id="mfp-whatif-btn"') && htmlSrc.includes('id="mfp-grad-zero"') && htmlSrc.includes('id="mfp-grad-near"'));
   assert.ok(graphJs.includes("import(assetUrl('/search_concepts.js'))") && graphJs.includes('searchModeLabel'));
-  assert.ok(palJs.includes('What-If Purity Simulator') && palJs.includes('Zero-Mathlib Graduation Frontier') && palJs.includes('Concept Ray'));
 
   // 3. Pillar 2: Bare-metal Rust ui.wasm What-If Transitive Purity & Marginal Unlock Simulator
   const { loadUiWasm, uiWhatIfLoadPplg, uiWhatIfSimulate, uiWhatIfRankMarginal } = await import('../public/ui_wasm.js');

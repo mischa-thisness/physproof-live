@@ -664,7 +664,7 @@ function updateDocsFrame() {
 function wireGlobalListeners() {
   if (wiredListeners) return;
   wiredListeners = true;
-  // Capture phase so Esc and `/` target the open Docs sidebar before app.js closes Live Feed or focuses #q
+  // Capture phase so Esc targets the open Docs sidebar before app.js closes other drawers
   document.addEventListener('keydown', (e) => {
     if (!popEl || popEl.hidden) return;
     if (e.key === 'Escape') {
@@ -676,12 +676,6 @@ function wireGlobalListeners() {
     // Another field, such as the sort menu or the index search, keeps its own keys
     const field = document.activeElement;
     if (field !== frameDom?.searchIn && (/^(INPUT|TEXTAREA|SELECT)$/.test(field?.tagName) || field?.isContentEditable)) return;
-    if (e.key === '/' && document.activeElement !== frameDom?.searchIn && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      e.preventDefault();
-      e.stopPropagation();
-      frameDom?.searchIn?.focus();
-      return;
-    }
     if (e.key === 'Enter' && document.activeElement === frameDom?.searchIn) {
       e.preventDefault();
       popEl.querySelector('.docs-pop-item')?.click();

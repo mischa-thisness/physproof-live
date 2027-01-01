@@ -313,8 +313,8 @@ test('Package 6E: faint selectors meet >= 4.5:1 WCAG AA on #000000 & #0a0d13 pre
   assert.ok(lum0 > lum1 && lum1 > lum2 && lum2 > lum3, 'Age luminance order must remain strictly decreasing (older looks older)');
   assert.ok(relLum(rules.rev1Sub.rgb) > relLum(rules.sub.rgb), 'rev-1 .idx-sub must remain brighter than base .idx-sub');
 
-  // Opt-in larger reading size toggle in shortcuts-pop, off by default
-  assert.ok(html.includes('id="reading-size-toggle"') && html.includes('aria-pressed="false"'), 'Shortcuts pop-up must expose opt-in reading size toggle off by default');
+  // Opt-in larger reading size toggle in prov-pop, off by default
+  assert.ok(html.includes('id="reading-size-toggle"') && html.includes('aria-pressed="false"'), 'Provenance pop-up must expose opt-in reading size toggle off by default');
   assert.ok(css.includes('html.read-lg{'), 'app.css must scope larger reading size strictly to html.read-lg');
   assert.ok(!html.includes('<html lang="en" class="read-lg"'), 'Default html must not activate read-lg');
 });

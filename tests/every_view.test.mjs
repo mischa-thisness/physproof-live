@@ -114,7 +114,8 @@ const VIEWS = [
     built: ':is(.ls-row, .ev-ts)', // under RAW, the last button, the lines are shown instead of the entries
     on: '.live-pane-toggle',
     tabs: '.live-col-bar .fbtn',
-    own: /(?<=^\.ev-ts( aria-label| data-tip-live)? \| ).*|(?<=^#live-ftr-summary \| ).*|(?<=^#live-history-\S+ \| )[\d,]+( of [\d,]+)?(?= entries)|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN/g,
+    // Also counts modules.length itself in .lm-built when tally.built is omitted from the build record.
+    own: /(?<=^\.ev-ts( aria-label| data-tip-live)? \| ).*|(?<=^#live-ftr-summary( data-tip-live)? \| ).*|(?<=^#live-history-\S+ \| )[\d,]+( of [\d,]+)?(?= entries)|(?<=^#live-history-\S+( data-tip-live)? \| (\S+ · )?)\d+(?=\/)|(?<=^#live-rate.* )#[\d\/]+|(?<=^\.fbtn \| )CLEAN|(?<=^\.lm-built \| )[\d,]+$/g,
   },
   { hash: '', open: `document.getElementById('agents-toggle')?.click()`, root: '#agents-pop', files: ['?log=telemetry-summary'], built: '.radar-chip' },
 ];
@@ -356,7 +357,6 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
       '#ctrl-verify-all', '#tab-control', '.ctrl-fold > summary', '#tab-soc', '#soc-stage0 > summary', '#stack-toggle', '#tab-journal', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '#live-bar-main [data-lf-cat="dispatch"]', '#verify-toggle', '.lc-fold', '.lc-back',
       '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '#hud-expand', '#hud-cell-pillars', '#pillars-close', '.vrow',
     ]) await press(selector);
-    await cdp.evalJs(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);
     await loaded();
     assert.deepEqual(withoutVersion(), []);
   });
