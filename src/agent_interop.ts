@@ -2523,7 +2523,7 @@ const FALLBACK_CITATION_CFF_BY_REPO: Record<string, string> = {
   ].join('\n'),
   forge: [
     'cff-version: 1.2.0',
-    'title: "PhysProof Forge: Zero-Trust Off-Kernel Synthesis, Exact Q4.11 CROWN BaB & Pure-CIC0 Certificate Compilation, Empirical Campaigns, and Gate-0 Anti-Goodhart Guards"',
+    'title: "PhysProof Forge: Zero-Trust Off-Kernel Synthesis, Exact Q4.11 CROWN BaB and Pure-CIC0 Certificate Compilation, Empirical Campaigns, and Gate-0 Anti-Goodhart Guards"',
     'message: "If you use or reference physproof-forge, please cite it using the metadata below and record the verified Git commit SHA."',
     'type: software',
     'authors:',
