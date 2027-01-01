@@ -293,7 +293,7 @@ test('v0.18.59 Wave 4 structural performance: O(1) incremental session_agg, lazy
   const appCss = readText('public/app.css');
   const appJs = readText('public/app.js');
   const htmlSrc = readText('public/index.html');
-  assert.ok(appCss.includes('@media (max-width:1279px){.hdr-top{flex-wrap:wrap}'), 'public/app.css must prevent 768px tablet header clipping');
+  assert.ok(appCss.includes('@media (max-width:1023px){.hdr-top{flex-wrap:wrap}'), 'public/app.css must prevent 768px tablet header clipping');
   for (const [cssFile, loaderFile, loaderFn] of [
     ['public/riscv.css', 'public/riscv_ui.js', 'ensureRiscvCss'],
     ['public/control.css', 'public/control_ui.js', 'ensureControlCss'],

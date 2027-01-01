@@ -45,12 +45,38 @@ test('index in Chrome: no header number hints, no footer shortcuts, and no short
   const { until, press } = hands(cdp);
   await until("document.querySelectorAll('#viewport [aria-rowindex]').length > 5", 'the index is there');
 
-  const chromeUi = await cdp.evalJs(`({
-    navHints: document.querySelectorAll('header .nav-k').length,
-    footerKeys: document.querySelectorAll('.ftr-keys, #shortcuts-btn, #shortcuts-pop, footer kbd').length,
-    footerFits: document.querySelector('.ftr').scrollWidth <= document.querySelector('.ftr').clientWidth,
-  })`);
-  assert.deepEqual(chromeUi, { navHints: 0, footerKeys: 0, footerFits: true });
+  const chromeUi = await cdp.evalJs(`(() => {
+    const ftr = document.querySelector('.ftr');
+    const fl = document.querySelector('.ftr-left')?.getBoundingClientRect();
+    const fr = document.querySelector('.ftr-right')?.getBoundingClientRect();
+    return {
+      navHints: document.querySelectorAll('header .nav-k').length,
+      footerKeys: document.querySelectorAll('.ftr-keys, #shortcuts-btn, #shortcuts-pop, footer kbd').length,
+      footerFits: ftr.scrollWidth <= ftr.clientWidth,
+      footerBalanced: Boolean(fl && fr && fl.left < 24 && fr.right > ftr.clientWidth - 24 && fl.right < fr.left),
+    };
+  })()`);
+  assert.deepEqual(chromeUi, { navHints: 0, footerKeys: 0, footerFits: true, footerBalanced: true });
+
+  // Single-row header down to 1024px, clean 2-row wrap at <=1023px, zero horizontal overflow in header or footer across laptop/tablet widths.
+  for (const [w, expectSingleRow] of [[1200, true], [1150, true], [1024, true], [960, false], [768, false]]) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
+    await sleep(60);
+    const lay = await cdp.evalJs(`(() => {
+      const ht = document.querySelector('.hdr-top');
+      const ftr = document.querySelector('.ftr');
+      return {
+        hdrH: Math.round(ht.getBoundingClientRect().height),
+        hdrFits: ht.scrollWidth <= ht.clientWidth,
+        ftrFits: ftr.scrollWidth <= ftr.clientWidth,
+      };
+    })()`);
+    assert.equal(lay.hdrFits, true, `header fits at ${w}px`);
+    assert.equal(lay.ftrFits, true, `footer fits at ${w}px`);
+    assert.equal(lay.hdrH <= 72, expectSingleRow, `header single-row=${expectSingleRow} at ${w}px (got ${lay.hdrH}px)`);
+  }
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await sleep(60);
 
   const start = await cdp.evalJs(SEEN);
   for (const key of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'g', 'j', 'e', 'c', 'o', 'r', 's', 'l', 't', 'n', 'v', 'b', 'a', '?', '/', ']', 'F', 'H', ' ', 'Enter']) {

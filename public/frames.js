@@ -78,13 +78,12 @@ const saveStore = (s) => { try { localStorage.setItem(STORAGE_KEY, JSON.stringif
 
 const DRAWER_IDS = ['live-pane', 'kernel-drawer', 'mod-dossier'];
 
-export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) {
+export function createFrameManager({ onFrameStateChange } = {}) {
   const store = loadStore();
   const enhanced = new Set();
   const registry = new Map();
   const lastSig = new Map();
   let maximized = null; // { viewKey, idx }
-  let hovered = null; // { viewKey, idx }
   let popEl = null;
   let menuView = null;
   let menuBtn = null;
@@ -218,7 +217,6 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     const homeOrder = homeParent ? Array.from(homeParent.children).indexOf(frameEl) : idx;
     const rec = { id, idx, title, frameEl, hdrEl, tierEl, maxBtn, homeParent, homeOrder };
 
-    frameEl.addEventListener('mouseenter', () => { hovered = { viewKey, idx }; });
     hdrEl.addEventListener('click', (e) => {
       if (e.target.closest('button, a, input, select')) {
         if (e.target.closest('.f-max-btn')) { e.stopPropagation(); toggleMaximize(viewKey, idx); }
@@ -517,39 +515,5 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     closeMenu,
     isMaximized() { return Boolean(maximized); },
     exitMaximize,
-    focusActiveFrame() {
-      const m = getCurrentMode?.();
-      const recs = registry.get(m);
-      if (!m || !recs?.length) return false;
-      if (maximized?.viewKey === m) return exitMaximize();
-      const isSeen = (r) => r.frameEl.getClientRects().length > 0;
-      const first = recs.find((r) => r.tier === 'P0' && isSeen(r)) || recs.find(isSeen);
-      if (hovered?.viewKey !== m && !first) return false;
-      toggleMaximize(m, hovered?.viewKey === m ? hovered.idx : recs.indexOf(first));
-      return true;
-    },
-    toggleRightColumn(viewKey) {
-      const m = viewKey || getCurrentMode?.();
-      const cfg = VIEW_META[m];
-      const recs = registry.get(m);
-      const sol = solveWasm(m);
-      if (!cfg || !recs || !sol) return false;
-      const mask = ui.frame_right_col_mask(cfg.vid, paneWidth());
-      if (!mask) return false;
-      let allFolded = true;
-      for (let i = 0; i < recs.length; i++) if (((mask >>> i) & 1) && ((sol.states[i] >>> 2) & 1) === 0) allFolded = false;
-      for (let i = 0; i < recs.length; i++) {
-        if (!((mask >>> i) & 1)) continue;
-        delete recs[i].frameEl.dataset.shown;
-        store[sol.bucket][recs[i].id] = { ...(store[sol.bucket][recs[i].id] || {}), folded: !allFolded, hidden: false };
-      }
-      saveStore(store); applyViewLayout(m);
-      if (menuView === m) renderMenu(m);
-      return true;
-    },
-    resetActiveView() {
-      const m = getCurrentMode?.();
-      if (m && registry.has(m)) applyPreset(m, 'reset');
-    },
   };
 }

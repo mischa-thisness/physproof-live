@@ -3405,7 +3405,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.174');
+  assert.equal(initJson.result.serverInfo.version, '0.19.175');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3438,7 +3438,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.174');
+    assert.equal(doc.version, '0.19.175');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3820,7 +3820,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.174');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.175');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -3915,7 +3915,7 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   assert.equal(pureRes.liveOnly, 0);
   assert.equal(runV4('is:live bell').liveOnly, 1, 'is:live must set live_only bit in hud_viz_ptr()[127]');
 
-  // 2. Lazy public/ui.wasm: frames 6-tier layout + 4K 3-col + auto-reclaim + palette_search + lab math + pi/zeta explorers
+  // 2. Lazy public/ui.wasm: frames 6-tier layout + 4K 3-col + auto-reclaim + lab math + pi/zeta explorers (dead palette_search removed)
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
   const { instance: uiInst } = await WebAssembly.instantiate(uiBytes);
   const ue = uiInst.exports;
@@ -3930,14 +3930,7 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   const rightMask = ue.frame_right_col_mask(1, 1400);
   const socReclaim = ue.solve_frames_layout(1, 1400, 0, rightMask, rightMask, 0, -1);
   assert.equal((socReclaim >>> 9) & 1, 1, 'folding all secondary frames on 1400px must trigger auto column reclaim');
-  // Command palette scorer ranks exact prefix above subsequence
-  const palBlob = enc.encode('views 5 silicon\0views 1 index\0audit sorry\0');
-  const pbPtr = ue.bulk_ptr(palBlob.byteLength);
-  new Uint8Array(ue.memory.buffer, pbPtr, palBlob.byteLength).set(palBlob);
-  const { written: pql } = enc.encodeInto('audit', new Uint8Array(ue.memory.buffer, ue.query_ptr(), 256));
-  const pCnt = ue.palette_search(pql, palBlob.byteLength);
-  assert.equal(pCnt, 1);
-  assert.equal(new Uint16Array(ue.memory.buffer, ue.out_ptr(), 1)[0], 2);
+  assert.equal(typeof ue.palette_search, 'undefined', 'dead palette_search export must remain removed from ui.wasm');
 
   // 3. Cloudflare Edge src/edge.wasm: check_scanner_path + ssr_hydrate_html 100% parity with JS
   const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));

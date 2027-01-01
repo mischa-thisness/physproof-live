@@ -22,15 +22,13 @@ fn heap_base() -> usize {
 
 // Fixed control region at heap_base():
 //   +0x0000 .. +0x0100 (256 B) : query / suffix UTF-8 input
-//   +0x0100 .. +0x0300 (512 B) : output buffer (frame bytes / palette u16 / lab u32[41] / zip u32[6])
+//   +0x0100 .. +0x0300 (512 B) : output buffer (frame bytes / lab u32[41] / zip u32[6])
 //   +0x0300 .. +0x0380 (128 B) : lab heralding spec (i64[8])
-//   +0x0380 .. +0x0580 (512 B) : palette score scratch (u32[128])
-//   +0x0600 .. end             : growable bulk input buffer (palette blob / CSV / ZIP)
+//   +0x0380 .. end             : growable bulk input buffer (CSV / ZIP / graph / histograms)
 const OFF_QUERY: usize = 0x0000;
 const OFF_OUT: usize = 0x0100;
 const OFF_SPEC: usize = 0x0300;
-const OFF_SCORES: usize = 0x0380;
-const OFF_BULK: usize = 0x0600;
+const OFF_BULK: usize = 0x0380;
 
 #[inline(always)]
 unsafe fn ensure_bytes(end: usize) -> bool {
@@ -241,98 +239,7 @@ pub extern "C" fn frame_right_col_mask(view_id: u32, vw_px: u32) -> u32 {
 }
 
 // ============================================================================
-// 2. Bare-Metal Command Palette Prefix/Substring/Subsequence Fuzzy Ranker
-// ============================================================================
-
-#[inline(never)]
-unsafe fn bytes_contains(hay: *const u8, hlen: usize, q: *const u8, qlen: usize) -> i32 {
-    if qlen == 0 { return 0; }
-    if qlen > hlen { return -1; }
-    let lim = hlen - qlen;
-    let mut i = 0usize;
-    while i <= lim {
-        let mut k = 0usize;
-        while k < qlen && unsafe { *hay.add(i + k) == *q.add(k) } { k += 1; }
-        if k == qlen { return i as i32; }
-        i += 1;
-    }
-    -1
-}
-
-/// Rank NUL-delimited lowercase records in `bulk_ptr()[0..items_len]` against `query_ptr()[0..qlen]`.
-/// Writes top matched indices as `u16` to `out_ptr()` and returns match count.
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn palette_search(qlen: u32, items_len: u32) -> u32 {
-    let base = heap_base();
-    unsafe {
-        let q = (base + OFF_QUERY) as *mut u8;
-        let ql = (qlen as usize).min(256);
-        let mut i = 0usize;
-        while i < ql {
-            let b = *q.add(i);
-            if b >= b'A' && b <= b'Z' { *q.add(i) = b | 32; }
-            i += 1;
-        }
-        let buf = (base + OFF_BULK) as *const u8;
-        let ilen = items_len as usize;
-        let scores = (base + OFF_SCORES) as *mut u32;
-        let mut count = 0usize;
-        let mut rec_idx = 0usize;
-        let mut pos = 0usize;
-        while pos < ilen && count < 128 {
-            let start = pos;
-            while pos < ilen && *buf.add(pos) != 0 { pos += 1; }
-            let rlen = pos - start;
-            if pos < ilen { pos += 1; }
-            let rp = buf.add(start);
-            let mut score = 0u32;
-            if ql == 0 {
-                score = 1000u32.saturating_sub(rec_idx as u32);
-            } else {
-                let hit = bytes_contains(rp, rlen, q, ql);
-                if hit == 0 {
-                    score = 500;
-                } else if hit > 0 {
-                    score = 300u32.saturating_sub(hit as u32).max(150);
-                } else {
-                    let mut qi = 0usize;
-                    let mut ri = 0usize;
-                    while qi < ql && ri < rlen {
-                        if *rp.add(ri) == *q.add(qi) { qi += 1; }
-                        ri += 1;
-                    }
-                    if qi == ql { score = 100u32.saturating_sub(ri as u32).max(1); }
-                }
-            }
-            if score > 0 {
-                *scores.add(count) = (score << 16) | (rec_idx as u32 & 0xFFFF);
-                count += 1;
-            }
-            rec_idx += 1;
-        }
-        let mut a = 1usize;
-        while a < count {
-            let v = *scores.add(a);
-            let mut b = a;
-            while b > 0 && (*scores.add(b - 1) >> 16) < (v >> 16) {
-                *scores.add(b) = *scores.add(b - 1);
-                b -= 1;
-            }
-            *scores.add(b) = v;
-            a += 1;
-        }
-        let out = (base + OFF_OUT) as *mut u16;
-        let mut k = 0usize;
-        while k < count {
-            *out.add(k) = (*scores.add(k) & 0xFFFF) as u16;
-            k += 1;
-        }
-        count as u32
-    }
-}
-
-// ============================================================================
-// 3. Bare-Metal Track 3 v1 (#lab) Hensen 2015 Admissibility, Heralding & ZIP
+// 2. Bare-Metal Track 3 v1 (#lab) Hensen 2015 Admissibility, Heralding & ZIP
 // ============================================================================
 
 /// Exact u64 setting-conditional LHV admissibility check matching MicroKernel.lean.
