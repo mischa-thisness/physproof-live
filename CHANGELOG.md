@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **Library Audit Preprint (`public/papers/library-audit-paper.{pdf,zip}`, `docs/papers/library-audit.md`, `public/papers.js`, `public/docs_data.js`, `docs/shared/papers.md`):** *What a proof checker does not check: an audit of our own Lean library* (8 pages, CC BY 4.0, Zenodo DOI `10.5281/zenodo.25883744`, not peer reviewed) with all 338 findings as open data. The Docs section `PAPERS & PREPRINTS`, the README, the page's metadata and the shared text for all four repositories list it as the third paper, and say that AI systems did the audit and no person has checked it.
 
 ## [0.19.174] - 2027-01-01
 ### Removed

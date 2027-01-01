@@ -16,13 +16,14 @@ const json = (name) => JSON.parse(read(name));
 const modules = PAPER_PLACES.filter((place) => place.startsWith('PhysProof.'));
 
 test('papers: every page that links to a paper exists, and so do the files', () => {
-  assert.ok(ALL_PAPERS.length >= 2, 'Both archived preprints must be listed in ALL_PAPERS');
+  assert.ok(ALL_PAPERS.length >= 3, 'All three archived preprints must be listed in ALL_PAPERS');
   for (const paper of ALL_PAPERS) {
     assert.equal(read(paper.pdf).subarray(0, 5).toString(), '%PDF-', paper.pdf);
     assert.equal(read(paper.zip).subarray(0, 2).toString(), 'PK', paper.zip);
     assert.match(paper.doi, /^10\.5281\/zenodo\.\d+$/, paper.title);
     assert.match(paper.state, /licence CC BY 4\.0/, paper.title);
     assert.match(paper.state, /not peer reviewed, and not checked by anybody outside the project/, paper.title);
+    if (paper.pdf.includes('library-audit')) assert.match(paper.state, /AI systems did the audit .* no person has checked the texts/);
   }
   const exhibits = json('data/exhibits.json').exhibits.map((e) => `lab/exhibits/${e.slug}`);
   const links = json('data/lab-chain.json').links.map((l) => `lab/chain/${l.id}`);

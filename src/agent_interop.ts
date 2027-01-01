@@ -2977,6 +2977,7 @@ export async function buildRoCrateDocument(
           'https://doi.org/10.5281/zenodo.25855667',
           'https://doi.org/10.5281/zenodo.25628749',
           'https://doi.org/10.5281/zenodo.25858984',
+          'https://doi.org/10.5281/zenodo.25883744',
           'https://doi.org/10.5281/zenodo.25858954',
         ],
         hasPart: [
@@ -3810,6 +3811,7 @@ export async function buildDatasetsCatalog(
       'https://doi.org/10.5281/zenodo.25855667',
       'https://doi.org/10.5281/zenodo.25628749',
       'https://doi.org/10.5281/zenodo.25858984',
+      'https://doi.org/10.5281/zenodo.25883744',
       'https://doi.org/10.5281/zenodo.25858954',
     ],
     citation: [
@@ -3819,6 +3821,15 @@ export async function buildDatasetsCatalog(
         identifier: 'https://doi.org/10.5281/zenodo.25858984',
         url: `${origin}/papers/two-programs-kept-apart.pdf`,
         sameAs: 'https://doi.org/10.5281/zenodo.25858984',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        author: creator,
+      },
+      {
+        '@type': 'ScholarlyArticle',
+        name: 'What a proof checker does not check: an audit of our own Lean library',
+        identifier: 'https://doi.org/10.5281/zenodo.25883744',
+        url: `${origin}/papers/library-audit-paper.pdf`,
+        sameAs: 'https://doi.org/10.5281/zenodo.25883744',
         license: 'https://creativecommons.org/licenses/by/4.0/',
         author: creator,
       },

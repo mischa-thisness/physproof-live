@@ -5234,7 +5234,7 @@ test('v0.18.28 Maximal AI/Bot/Spider Welcome & LLM Ingestion: /ai.txt, W3C TDMRe
   assert.ok(htmlSrc.includes('name="robots"') && htmlSrc.includes('name="tdm-reservation" content="0"'));
   assert.ok(htmlSrc.includes('rel="canonical"') && htmlSrc.includes('rel="me" href="https://orcid.org/0009-0007-6862-8864"') && htmlSrc.includes('type="application/ld+json"') && htmlSrc.includes('creativecommons.org/publicdomain/zero/1.0/'));
   assert.ok(htmlSrc.includes('id="footer-zenodo-link"') && htmlSrc.includes('https://zenodo.org/communities/physproof/') && htmlSrc.includes('id="footer-orcid-link"'));
-  assert.ok(htmlSrc.includes('10.5281/zenodo.25858984') && htmlSrc.includes('10.5281/zenodo.25858954'));
+  assert.ok(['25858984', '25883744', '25858954'].every((id) => htmlSrc.includes(`10.5281/zenodo.${id}`)));
   assert.ok(htmlSrc.includes('WE LOVE AI') && htmlSrc.includes('href="/ai.txt"') && htmlSrc.includes('/dossier-physics.json'));
   assert.ok(robotsSrc.includes('GPTBot') && robotsSrc.includes('ClaudeBot') && robotsSrc.includes('Google-Extended') && robotsSrc.includes('CCBot') && robotsSrc.includes('Allow: /'));
   assert.ok(headersSrc.includes('TDM-Reservation: 0') && headersSrc.includes('X-Robots-Tag: all'));

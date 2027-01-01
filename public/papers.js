@@ -24,7 +24,18 @@ const TWO_PROGRAMS = {
   state: 'Preprint of 1 January 2027 (Zenodo 10.5281/zenodo.25858984, 10 pages, licence CC BY 4.0). Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Covers a Lean semantics of our Verilog text; no hardware has been built.',
 };
 
-export const ALL_PAPERS = Object.freeze([TWO_PROGRAMS, DARK_ENERGY]);
+const LIBRARY_AUDIT = {
+  title: 'What a proof checker does not check: an audit of our own Lean library',
+  pdf: '/papers/library-audit-paper.pdf',
+  zip: '/papers/library-audit-paper.zip',
+  doi: '10.5281/zenodo.25883744',
+  doiUrl: 'https://doi.org/10.5281/zenodo.25883744',
+  conceptDoi: '10.5281/zenodo.25883743',
+  docPath: 'docs/papers/library-audit.md',
+  state: 'Preprint of 1 January 2027 (Zenodo 10.5281/zenodo.25883744, 8 pages, licence CC BY 4.0). Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. AI systems did the audit and checked a sample; no person has checked the texts.',
+};
+
+export const ALL_PAPERS = Object.freeze([TWO_PROGRAMS, LIBRARY_AUDIT, DARK_ENERGY]);
 
 const NO_PROOF = 'The paper is a test against data, not a proof, and nothing in this file decides its result.';
 
