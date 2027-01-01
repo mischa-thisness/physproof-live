@@ -314,7 +314,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   tip(histSvg, 'Work distribution W', SIM_TAG, 'Filled bars show empirical fractions from lab_law.wasm xoshiro256++ tries; white caps mark exact discrete probabilities. Amber/red bars are single runs below the free-energy cost (W < ΔF).', 'Each bar shows how often a work value came up. Bars left of the green ΔF line are tries that cost less than ΔF.');
   const histLegend = el('ul', 'law-legend');
   for (const [cls, text] of [
-    ['is-viol', 'W < ΔF (breaks 2nd law)'],
+    ['is-viol', 'W < ΔF (a lucky run)'],
     ['is-ok', 'W ≥ ΔF'],
     ['is-cap', 'exact probability'],
     ['is-pure', 'ΔF'],
