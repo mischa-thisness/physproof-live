@@ -17,7 +17,7 @@
     "proof_engine": "A rotation may swap or re-phase any two basis states without changing the average. That leaves two unknown averages of fourth order, and the condition that all chances add up to one fixes them."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "special_case",
+    "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
