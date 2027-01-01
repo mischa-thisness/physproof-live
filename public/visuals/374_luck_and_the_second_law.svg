@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">One push of a system with two levels: half of all runs cost less than the free-energy change</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0547 · JarzynskiTasakiEquality · thermal start · energies 0 and 1 before, 0 and 2 after · the push mixes both levels evenly</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">How often each amount of work occurs</text>
+<line x1="86" y1="346" x2="436" y2="346" stroke="#8B97AC" stroke-width="1"/>
+<line x1="86" y1="140" x2="86" y2="346" stroke="#8B97AC" stroke-width="1"/>
+<line x1="82.0" y1="346.0" x2="86.0" y2="346.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="78.0" y="350.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">0%</text>
+<line x1="82.0" y1="300.22222222222223" x2="86.0" y2="300.22222222222223" stroke="#8B97AC" stroke-width="1"/>
+<text x="78.0" y="304.22222222222223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">10%</text>
+<line x1="82.0" y1="254.44444444444446" x2="86.0" y2="254.44444444444446" stroke="#8B97AC" stroke-width="1"/>
+<text x="78.0" y="258.44444444444446" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">20%</text>
+<line x1="82.0" y1="208.66666666666669" x2="86.0" y2="208.66666666666669" stroke="#8B97AC" stroke-width="1"/>
+<text x="78.0" y="212.66666666666669" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">30%</text>
+<line x1="82.0" y1="162.88888888888889" x2="86.0" y2="162.88888888888889" stroke="#8B97AC" stroke-width="1"/>
+<text x="78.0" y="166.88888888888889" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">40%</text>
+<rect x="114.0" y="284.4" width="44" height="61.6" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.35"/>
+<text x="136.0" y="277.4422968864233" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="middle">13.4%</text>
+<line x1="136.0" y1="346.0" x2="136.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="136.0" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">−1</text>
+<rect x="197.3" y="178.7" width="44" height="167.3" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.35"/>
+<text x="210.33333333333331" y="171.66881422468776" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="middle">36.6%</text>
+<line x1="219.33333333333331" y1="346.0" x2="219.33333333333331" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="219.33333333333331" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<rect x="280.7" y="284.4" width="44" height="61.6" rx="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.35"/>
+<text x="302.6666666666667" y="277.4422968864233" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="middle">13.4%</text>
+<line x1="302.6666666666667" y1="346.0" x2="302.6666666666667" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="302.6666666666667" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<rect x="364.0" y="178.7" width="44" height="167.3" rx="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.35"/>
+<text x="386.0" y="171.66881422468776" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="middle">36.6%</text>
+<line x1="386.0" y1="346.0" x2="386.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="386.0" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="234.86113970627088" y1="140" x2="234.86113970627088" y2="346" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 4"/>
+<line x1="280.25488155250036" y1="140" x2="280.25488155250036" y2="346" stroke="#A78BFA" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="228.86113970627088" y="136" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="end">free-energy change 0.19</text>
+<text x="286.25488155250036" y="136" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#A78BFA" text-anchor="start">mean work 0.73</text>
+<text x="251" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Work in units of kT. Green: cheaper than the free-energy change, 50%.</text>
+<rect x="494" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="508" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">How rare big savings have to be</text>
+<line x1="552" y1="346" x2="892" y2="346" stroke="#8B97AC" stroke-width="1"/>
+<line x1="552" y1="140" x2="552" y2="346" stroke="#8B97AC" stroke-width="1"/>
+<line x1="548.0" y1="140.0" x2="552.0" y2="140.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="544.0" y="144.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="548.0" y1="208.66666666666669" x2="552.0" y2="208.66666666666669" stroke="#8B97AC" stroke-width="1"/>
+<text x="544.0" y="212.66666666666669" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">1/1,000</text>
+<line x1="548.0" y1="277.33333333333337" x2="552.0" y2="277.33333333333337" stroke="#8B97AC" stroke-width="1"/>
+<text x="544.0" y="281.33333333333337" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁶</text>
+<line x1="548.0" y1="346.0" x2="552.0" y2="346.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="544.0" y="350.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">10⁻⁹</text>
+<line x1="552.0" y1="346.0" x2="552.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="552.0" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="637.0" y1="346.0" x2="637.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="637.0" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">5</text>
+<line x1="722.0" y1="346.0" x2="722.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="722.0" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="807.0" y1="346.0" x2="807.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="807.0" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">15</text>
+<line x1="892.0" y1="346.0" x2="892.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="892.0" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">20</text>
+<path d="M552.0 140.0 L892.0 338.8" fill="none" stroke="#FBBF24" stroke-width="2.2"/>
+<circle cx="722.0" cy="239.40518141341096" r="4" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="732.0" y="233.40518141341096" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="start">1 in 22,000</text>
+<text x="709" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Saving x in units of kT. The chance is at most e⁻ˣ.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The mean of e^(−W) is exactly e^(−ΔF), in units of kT.</text>
+<text x="50" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  So the mean work is never below ΔF.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Saving x or more has a chance of at most e^(−x).</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Finitely many levels, one temperature at the start.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Systems with a bath connected during the push.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Steering by a measurement on the way.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  With a reset on the way, all three can fail.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The equality is from Jarzynski (1997) and, in this</text>
+<text x="519" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">form, Tasaki (2000).</text>
+</svg>

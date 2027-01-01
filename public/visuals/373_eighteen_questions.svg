@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">18 questions in nine groups: exactly one yes in each group is impossible</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0538 · Cabello18KochenSpecker · four numbers are one direction in four dimensions · the four directions of a column are at right angles</text>
+<rect x="36" y="98" width="888" height="300" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">The nine groups. Yes answers that work for eight of them</text>
+<text x="92" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 1</text>
+<rect x="50" y="160" width="84" height="38" rx="4" fill="#0F2A22" stroke="#34D399" stroke-width="1.2"/>
+<text x="92" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">question 1</text>
+<text x="92" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#34D399" text-anchor="middle">0 0 0 1</text>
+<rect x="50" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="92" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 2</text>
+<text x="92" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 0 1 0</text>
+<rect x="50" y="252" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="92" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 3</text>
+<text x="92" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 1 0 0</text>
+<rect x="50" y="298" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="92" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 4</text>
+<text x="92" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 −1 0 0</text>
+<text x="92" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">1 yes</text>
+<text x="189" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 2</text>
+<rect x="147" y="160" width="84" height="38" rx="4" fill="#0F2A22" stroke="#34D399" stroke-width="1.2"/>
+<text x="189" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">question 1</text>
+<text x="189" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#34D399" text-anchor="middle">0 0 0 1</text>
+<rect x="147" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="189" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 5</text>
+<text x="189" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 1 0 0</text>
+<rect x="147" y="252" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="189" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 6</text>
+<text x="189" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 0 1 0</text>
+<rect x="147" y="298" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="189" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 7</text>
+<text x="189" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 0 −1 0</text>
+<text x="189" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">1 yes</text>
+<text x="286" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 3</text>
+<rect x="244" y="160" width="84" height="38" rx="4" fill="#0F2A22" stroke="#34D399" stroke-width="1.2"/>
+<text x="286" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">question 8</text>
+<text x="286" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#34D399" text-anchor="middle">1 −1 1 −1</text>
+<rect x="244" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="286" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 9</text>
+<text x="286" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 −1 −1 1</text>
+<rect x="244" y="252" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="286" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 3</text>
+<text x="286" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 1 0 0</text>
+<rect x="244" y="298" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="286" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 10</text>
+<text x="286" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 0 1 1</text>
+<text x="286" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">1 yes</text>
+<text x="383" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 4</text>
+<rect x="341" y="160" width="84" height="38" rx="4" fill="#0F2A22" stroke="#34D399" stroke-width="1.2"/>
+<text x="383" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">question 8</text>
+<text x="383" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#34D399" text-anchor="middle">1 −1 1 −1</text>
+<rect x="341" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="383" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 11</text>
+<text x="383" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 1 1 1</text>
+<rect x="341" y="252" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="383" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 7</text>
+<text x="383" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 0 −1 0</text>
+<rect x="341" y="298" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="383" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 12</text>
+<text x="383" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 1 0 −1</text>
+<text x="383" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">1 yes</text>
+<text x="480" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 5</text>
+<rect x="438" y="160" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="480" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 2</text>
+<text x="480" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 0 1 0</text>
+<rect x="438" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="480" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 5</text>
+<text x="480" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 1 0 0</text>
+<rect x="438" y="252" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="480" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 13</text>
+<text x="480" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 0 0 1</text>
+<rect x="438" y="298" width="84" height="38" rx="4" fill="#0F2A22" stroke="#34D399" stroke-width="1.2"/>
+<text x="480" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">question 14</text>
+<text x="480" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#34D399" text-anchor="middle">1 0 0 −1</text>
+<text x="480" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">1 yes</text>
+<text x="577" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 6</text>
+<rect x="535" y="160" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="577" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 9</text>
+<text x="577" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 −1 −1 1</text>
+<rect x="535" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="577" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 11</text>
+<text x="577" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 1 1 1</text>
+<rect x="535" y="252" width="84" height="38" rx="4" fill="#0F2A22" stroke="#34D399" stroke-width="1.2"/>
+<text x="577" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">question 14</text>
+<text x="577" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#34D399" text-anchor="middle">1 0 0 −1</text>
+<rect x="535" y="298" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="577" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 15</text>
+<text x="577" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 1 −1 0</text>
+<text x="577" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">1 yes</text>
+<text x="674" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 7</text>
+<rect x="632" y="160" width="84" height="38" rx="4" fill="#0F2A22" stroke="#34D399" stroke-width="1.2"/>
+<text x="674" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">question 16</text>
+<text x="674" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#34D399" text-anchor="middle">1 1 −1 1</text>
+<rect x="632" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="674" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 17</text>
+<text x="674" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 1 1 −1</text>
+<rect x="632" y="252" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="674" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 4</text>
+<text x="674" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 −1 0 0</text>
+<rect x="632" y="298" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="674" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 10</text>
+<text x="674" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 0 1 1</text>
+<text x="674" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">1 yes</text>
+<text x="771" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 8</text>
+<rect x="729" y="160" width="84" height="38" rx="4" fill="#0F2A22" stroke="#34D399" stroke-width="1.2"/>
+<text x="771" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#EEF2F8" text-anchor="middle">question 16</text>
+<text x="771" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#34D399" text-anchor="middle">1 1 −1 1</text>
+<rect x="729" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="771" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 18</text>
+<text x="771" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">−1 1 1 1</text>
+<rect x="729" y="252" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="771" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 6</text>
+<text x="771" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 0 1 0</text>
+<rect x="729" y="298" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="771" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 12</text>
+<text x="771" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 1 0 −1</text>
+<text x="771" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">1 yes</text>
+<text x="868" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B97AC" text-anchor="middle">group 9</text>
+<rect x="826" y="160" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="868" y="177" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 17</text>
+<text x="868" y="191" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 1 1 −1</text>
+<rect x="826" y="206" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="868" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 18</text>
+<text x="868" y="237" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">−1 1 1 1</text>
+<rect x="826" y="252" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="868" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 13</text>
+<text x="868" y="283" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">1 0 0 1</text>
+<rect x="826" y="298" width="84" height="38" rx="4" fill="#0B101A" stroke="#334055" stroke-width="1.2"/>
+<text x="868" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="middle">question 15</text>
+<text x="868" y="329" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#8B97AC" text-anchor="middle">0 1 −1 0</text>
+<text x="868" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#F87171" text-anchor="middle">0 yes</text>
+<text x="480" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="middle">In every table one group or more ends up like the last one. Every question stands in exactly two groups.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Nine groups with one yes each need 9 yes answers.</text>
+<text x="50" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Every question is counted twice, so the sum is even.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Without one of the groups, a table exists.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Also if one answer may depend on its group.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  That a quantum system has no properties at all.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Answers that depend on what else is asked.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Anything about a real experiment with errors.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The questions are from Cabello, Estebaranz and</text>
+<text x="519" y="546" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">García-Alcaine (1996).</text>
+</svg>

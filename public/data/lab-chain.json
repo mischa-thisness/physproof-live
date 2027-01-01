@@ -2522,7 +2522,7 @@
     "L10"
    ],
    "title": "Two entropies, one letter",
-   "text": "S = −tr ρ log ρ and S := A/4 are different definitions, in different units (A/4 in one file, A/4G in another). For one special black hole in five dimensions a count of states meets A/4G₅ in a limit, and that count is a formula taken from string theory. Now −tr ρ log ρ of a mixed state on that many states meets A/4G₅ too, exactly if the state is almost evenly mixed. Why a horizon should be in such a state is not shown, and for no other black hole is there a count here. No theorem derives the one entropy from the other.",
+   "text": "S = −tr ρ log ρ and S := A/4 are different definitions, in different units (A/4 in one file, A/4G in another). For one special black hole in five dimensions a count of states meets A/4G₅ in a limit, and that count is a formula taken from string theory. Now −tr ρ log ρ of a mixed state on that many states meets A/4G₅ too, exactly if the state is almost evenly mixed. Why a horizon should be in such a state is not shown, and for no other black hole is there a count here. And a matching count of states doesn’t fix how much the entropy fluctuates: the entropy of a large state can fall short of the maximum by about one unit (one nat), and its variance can still be about as large as the entropy itself. No theorem derives the one entropy from the other.",
    "fix": "None known. This is the open problem of what the horizon counts."
   },
   {

@@ -10,7 +10,7 @@
   <a href="https://physproof.thisness.us/ai.txt"><img src="https://img.shields.io/badge/AI_%26_LLM_TRAINING-WELCOME_%C2%B7_ai--train%3Dyes-00FF94?style=for-the-badge" alt="We Love AI — Maximal LLM Ingestion & Training Welcome" /></a>
   <a href="https://github.com/mischa-thisness/physproof-live/releases"><img src="https://img.shields.io/github/v/release/mischa-thisness/physproof-live?style=for-the-badge&color=06B6D4&label=RELEASE" alt="Latest Release" /></a>
   <a href="https://github.com/mischa-thisness/physproof-live/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mischa-thisness/physproof-live/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/RUST_no__std-23_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="23 Rust Wasm Cores" />
+  <img src="https://img.shields.io/badge/RUST_no__std-25_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="25 Rust Wasm Cores" />
   <img src="https://img.shields.io/badge/DOM-240Hz_OLED_%23000-141418?style=for-the-badge" alt="240Hz OLED" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-71717A?style=for-the-badge" alt="MIT License" /></a>
 </p>
