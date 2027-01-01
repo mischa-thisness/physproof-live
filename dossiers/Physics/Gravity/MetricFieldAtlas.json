@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "The library wrote 4D spacetimes in several ways. A metric field on one chart joins them, and it is proved what gets lost if one looks at a single point.",
-    "formal_envelope": "A smooth metric with one time and three space directions on an open set of four-dimensional coordinate space. One chart only.",
+    "formal_envelope": "A smooth metric with one time and three space directions on an open set of four-dimensional coordinate space, in a single chart.",
     "proof_engine": "The same metric can be written as a table of numbers or as a smooth form, and one can go back and forth. A smooth map that keeps light directions stretches the metric by one smooth factor. At a point, the heat rule fixes the field equation up to one number."
   },
   "epistemic_audit": {
@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Four maps of the same city, each by another author. This file is the key that says which street on one map is which street on the other. It also says what the smallest map leaves out: a picture of a single crossing doesn’t show how the streets run further on.",
+    "physical_picture": "Four maps of the same city, each by another author. This file is the key that says which street on one map is which street on the other. It also says what the smallest map leaves out: a picture of a single crossing doesn’t show how the streets run elsewhere.",
     "paper_vs_kernel_trap": "At one point the heat rule gives the field equation only up to a number, and this number may differ from point to point. Einstein’s equation in a region needs more, conserved energy and a connected region.",
     "key_equation_ascii": "g2(df v, df w) = Omega g1(v, w);  at a point: Ric = 8 pi G T + f g",
     "glossary_anchors": [

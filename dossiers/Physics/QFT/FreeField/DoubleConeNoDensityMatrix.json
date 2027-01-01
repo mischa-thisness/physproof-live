@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Cut a bounded piece out of empty space. Empty space is full of links across the cut, and at ever smaller distances there are ever more of them. So the piece has no list of chances that describes it, not even one that is infinitely long.",
-    "paper_vs_kernel_trap": "No density matrix is not the same as infinite entropy. Entropy isn’t defined for the region in this file. It only says that the usual formula, −Tr ρ log ρ, has no ρ to start from.",
+    "paper_vs_kernel_trap": "No density matrix is not the same as infinite entropy. Entropy isn’t defined for the region in this file. It only says that there is no ρ for the usual formula, −Tr ρ log ρ.",
     "key_equation_ascii": "no K, rho, pi with <0|x|0> = Tr(rho pi(x)) for all x in the double cone",
     "glossary_anchors": [
       "aqft-wightman",

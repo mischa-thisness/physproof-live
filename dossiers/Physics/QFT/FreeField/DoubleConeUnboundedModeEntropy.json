@@ -116,7 +116,7 @@
       "refine",
       "positivity"
     ],
-    "anti_goodhart_lesson": "A quantity that grows without bound over finite lists is not a value for the whole. Say which one you have.",
+    "anti_goodhart_lesson": "A quantity that grows without bound over finite lists is not a value for the whole. Say which of the two is meant.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

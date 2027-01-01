@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "The mean stays below 1",
       "formal_binder": "‖c‖ < 1",
-      "what_breaks_if_dropped": "A phase factor commutes with everything and has |c| = 1. Then a density matrix may exist, as an example with two levels shows.",
+      "what_breaks_if_dropped": "A phase factor commutes with everything and has |c| = 1. Then a density matrix may exist. A system with two levels is an example.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Analysis.ModularTheory.AlmostCentralUnitariesNoDensityMatrix.almost_central_unitaries_witnesses_and_controls",
       "witness_module": "PhysProof.Analysis.ModularTheory.AlmostCentralUnitariesNoDensityMatrix"
