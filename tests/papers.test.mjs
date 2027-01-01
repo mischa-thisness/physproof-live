@@ -26,8 +26,9 @@ test('papers: every page that links to a paper exists, and so do the files', () 
     const paper = paperAt(place);
     assert.equal(read(paper.pdf).subarray(0, 5).toString(), '%PDF-', paper.pdf);
     assert.equal(read(paper.zip).subarray(0, 2).toString(), 'PK', paper.zip);
-    assert.match(paper.state, /^Draft .* not checked by anybody outside the project\. Others published tests with the same main conclusion before ours/, 'a link never stands without its limits');
-    assert.match(paper.state, /licence CC BY 4\.0\./, 'the licence that NOTICE.md, the paper and .zenodo.json name');
+    assert.match(paper.state, /^Preprint .* not checked by anybody outside the project\. Others published tests with the same main conclusion before ours/, 'a link never stands without its limits');
+    assert.match(paper.state, /licence CC BY 4\.0/, 'the licence that NOTICE.md, the paper and .zenodo.json name');
+    assert.match(paper.state, /10\.5281\/zenodo\.25858954/, 'the archived Zenodo DOI');
     if (place.startsWith('PhysProof.')) assert.match(paper.why, /not a proof/, `${place}: a data test is not taken for a proof`);
   }
   for (const other of ['lab/bell', 'lab/chain/L01', 'constructor', '']) assert.equal(paperAt(other), null);
@@ -71,7 +72,7 @@ test('papers in Chrome: each page shows its link with the limits, and the other 
   const check = (box, place) => {
     const paper = paperAt(place);
     assert.ok(box, `${place}: no link to the paper`);
-    assert.deepEqual([box.hrefs, box.more], [[paper.pdf, paper.zip], 0], place);
+    assert.deepEqual([box.hrefs, box.more], [[paper.pdf, paper.zip, paper.doiUrl], 0], place);
     for (const words of [paper.title, paper.why, paper.state]) assert.ok(box.text.includes(words), `${place} does not say: ${words}`);
   };
 

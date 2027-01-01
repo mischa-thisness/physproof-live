@@ -3,10 +3,17 @@
 
 const DARK_ENERGY = {
   title: 'Is dark energy nothing but counting noise?',
+  subtitle: 'A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae',
   pdf: '/papers/dark-energy.pdf',
   zip: '/papers/dark-energy.zip',
-  state: 'Draft of 28 December 2026, 6 pages, licence CC BY 4.0. Not submitted, not peer reviewed, and not checked by anybody outside the project. Others published tests with the same main conclusion before ours; the paper lists them.',
+  doi: '10.5281/zenodo.25858954',
+  doiUrl: 'https://doi.org/10.5281/zenodo.25858954',
+  conceptDoi: '10.5281/zenodo.25858953',
+  docPath: 'docs/papers/dark-energy-counting-noise.md',
+  state: 'Preprint (draft of 28 December 2026, archived on Zenodo 10.5281/zenodo.25858954, 6 pages, licence CC BY 4.0). Not peer reviewed and not checked by anybody outside the project. Others published tests with the same main conclusion before ours; the paper lists them.',
 };
+
+export const ALL_PAPERS = Object.freeze([DARK_ENERGY]);
 
 const NO_PROOF = 'The paper is a test against data, not a proof, and nothing in this file decides its result.';
 

@@ -133,7 +133,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const paper = paperAt('lab/noise');
   const own = el('p', 'cd-paper');
   own.id = 'cd-paper';
-  own.append(el('b', '', 'DRAFT PAPER'), ' ', link(`${paper.title} (PDF)`, paper.pdf), ' · ', link('data and code (ZIP)', paper.zip), el('span', 'cd-note', `${paper.why} ${paper.state}`));
+  own.append(el('b', '', 'PREPRINT'), ' ', link(`${paper.title} (PDF)`, paper.pdf), ' · ', link('data and code (ZIP)', paper.zip), ' · ', link(`Zenodo DOI`, paper.doiUrl), el('span', 'cd-note', `${paper.why} ${paper.state}`));
 
   /* Picture */
 

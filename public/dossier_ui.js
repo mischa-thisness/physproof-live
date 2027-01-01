@@ -1071,7 +1071,7 @@ export function createDossierUi(ctx) {
         if (paper) {
           const row = labelled('md-line', 'PAPER', 'lab-t', '', '');
           row.lastChild.append(
-            extLink(paper.pdf, `${paper.title} (PDF) ↗`, 'st-link'), ' · ', extLink(paper.zip, 'data and code (ZIP) ↗', 'st-link'),
+            extLink(paper.pdf, `${paper.title} (PDF) ↗`, 'st-link'), ' · ', extLink(paper.zip, 'data and code (ZIP) ↗', 'st-link'), ' · ', extLink(paper.doiUrl, 'Zenodo DOI ↗', 'st-link'),
             el('div', 'md-prose-sub', `${paper.why} ${paper.state}`),
           );
           sec.append(row);

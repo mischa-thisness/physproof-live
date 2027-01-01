@@ -39,6 +39,7 @@ function ensureDocsCss() {
 }
 
 export const DOCS_VIEW_TABS = [
+  ['papers', 'PAPERS'],
   ['index', 'INDEX'],
   ['graph', 'GRAPH'],
   ['journal', 'JOURNAL'],
@@ -311,15 +312,29 @@ function groupDocsForDisplay(docs, panelKey, mode) {
     return [...byMonth.values()];
   }
 
-  // Default: 'newest' — crisp recency horizons
+  // Default: 'newest' — papers first, then crisp recency horizons
+  const papers = ordered.filter((d) => d.paper);
+  const regular = ordered.filter((d) => !d.paper);
+  const out = [];
+  if (papers.length) {
+    out.push({
+      key: 'papers',
+      label: 'PAPERS & PREPRINTS',
+      desc: 'Archived preprints with permanent Zenodo DOIs, PDFs, reproducible data/code packages, and explicit scope limits',
+      items: papers,
+    });
+  }
   const bucketOrder = ['latest', 'week', 'dec', 'earlier', 'living'];
   const buckets = new Map();
-  for (const d of ordered) {
+  for (const d of regular) {
     const b = getRecencyBucket(d.date, undefined, d.living);
     if (!buckets.has(b.key)) buckets.set(b.key, { key: b.key, label: b.label, desc: b.desc, items: [] });
     buckets.get(b.key).items.push(d);
   }
-  return bucketOrder.filter((k) => buckets.has(k)).map((k) => buckets.get(k));
+  for (const k of bucketOrder) {
+    if (buckets.has(k)) out.push(buckets.get(k));
+  }
+  return out;
 }
 
 const el = (tag, cls, text) => {
@@ -348,7 +363,7 @@ function buildDocRow(doc) {
   const type = el('span', 'docs-c-type');
   type.dataset.tipKey = `docs.type_${doc.doc_type}`;
   type.dataset.tipLive = `${repoInfo.slug}/${doc.path} · ${formatDocDate(doc.date)}`;
-  type.append(makeIcon(doc.doc_type), document.createTextNode(tMeta.label));
+  type.append(makeIcon(doc.doc_type), document.createTextNode(doc.paper ? 'Paper' : tMeta.label));
 
   const when = el('span', 'docs-c-when');
   const date = el('time', '', formatDocDate(doc.date));
@@ -392,7 +407,24 @@ function buildDocRow(doc) {
       closeDocsPopover(false);
     }
   });
-  return row;
+  if (!doc.paper) return row;
+  const wrap = el('div', 'docs-paper-wrap');
+  const bar = el('div', 'docs-paper-bar');
+  const pLink = (label, href) => {
+    const a = el('a', 'docs-paper-link', `${label} ↗`);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  };
+  bar.append(
+    pLink('PDF', doc.paper.pdf),
+    pLink('DATA & CODE (ZIP)', doc.paper.zip),
+    pLink(`ZENODO DOI ${doc.paper.doi}`, doc.paper.doiUrl),
+    el('span', 'docs-paper-lic', `${doc.paper.license} · Not peer reviewed`),
+  );
+  wrap.append(row, bar);
+  return wrap;
 }
 
 function docRow(doc) {
@@ -473,6 +505,11 @@ function buildFrameShell() {
   const statEl = el('span', 'docs-stat');
   statEl.setAttribute('role', 'status');
   statEl.dataset.tipKey = 'docs.stat';
+  const paperCount = ALL_DOCS.filter((d) => d.paper).length;
+  const papersBtn = makeBtn(`PAPERS ${paperCount}`, '', () => {
+    activePanel = activePanel === 'papers' ? 'all' : 'papers';
+    updateDocsFrame();
+  });
   const glossBtn = makeBtn(`GLOSSARY ${COUNTS.glossary_terms}`, 'docs.glossary_btn', () => {
     if (typeof lastOpenDocCb === 'function') lastOpenDocCb('glossary', { kind: 'glossary' });
     else closeDocsPopover(false);
@@ -485,7 +522,7 @@ function buildFrameShell() {
   }, 'docs-expand-btn');
   const xBtn = makeBtn('✕', 'docs.close', () => closeDocsPopover(true));
   xBtn.setAttribute('aria-label', 'Close documentation archive frame');
-  hdr.append(titleEl, statEl, glossBtn, expandBtn, xBtn);
+  hdr.append(titleEl, statEl, papersBtn, glossBtn, expandBtn, xBtn);
 
   // 2. Search, view, repository, order, summaries
   const barEl = el('div', 'docs-toolbar');
@@ -555,7 +592,7 @@ function buildFrameShell() {
   popEl.append(hdr, barEl, typesEl, colsEl, bodyEl);
   document.body.appendChild(popEl);
 
-  frameDom = { titleEl, statEl, expandBtn, searchIn, scopeSel, repoSel, sortSel, sumBtn, resetBtn, typeBtns, colBtns, bodyEl };
+  frameDom = { titleEl, statEl, papersBtn, expandBtn, searchIn, scopeSel, repoSel, sortSel, sumBtn, resetBtn, typeBtns, colBtns, bodyEl };
   syncExpandBtn();
   return frameDom;
 }
@@ -575,6 +612,7 @@ function updateDocsFrame() {
 
   if (dom.searchIn.value !== searchQuery) dom.searchIn.value = searchQuery;
   dom.scopeSel.value = activePanel;
+  dom.papersBtn.setAttribute('aria-pressed', String(activePanel === 'papers'));
   dom.sortSel.value = sortMode;
   dom.sumBtn.setAttribute('aria-pressed', String(summaries));
   dom.resetBtn.hidden = activeType === 'all' && activeRepo === 'all' && !searchQuery;

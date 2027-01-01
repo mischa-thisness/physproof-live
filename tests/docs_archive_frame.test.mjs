@@ -205,8 +205,13 @@ test('Docs Archive Frame: strict CSP, +0 B cold boot, 0 Hz CSS, SVG iconography 
     assert.ok(body && body.includes('\x1e'), `tips.wasm missing dual-layer tooltip for ${k}`);
   }
 
-  // Ensure all 11 PANEL_DOCS views still exist alongside ALL ARCHIVE
-  for (const p of ['index', 'graph', 'journal', 'os', 'soc', 'control', 'lab', 'engine', 'verify', 'live', 'telemetry']) {
+  // Ensure all 11 PANEL_DOCS views plus the new papers section exist alongside ALL ARCHIVE
+  for (const p of ['papers', 'index', 'graph', 'journal', 'os', 'soc', 'control', 'lab', 'engine', 'verify', 'live', 'telemetry']) {
     assert.ok(PANEL_DOCS[p] && PANEL_DOCS[p].groups.length >= 1, `PANEL_DOCS.${p} missing`);
   }
+  const darkEnergyPaper = ALL_DOCS.find((d) => d.repo === 'live' && d.path === 'docs/papers/dark-energy-counting-noise.md');
+  assert.ok(darkEnergyPaper && darkEnergyPaper.kind === 'PAPER', 'Dark-energy preprint must be indexed in ALL_DOCS');
+  assert.equal(darkEnergyPaper.paper?.doi, '10.5281/zenodo.25858954');
+  assert.equal(darkEnergyPaper.paper?.pdf, '/papers/dark-energy.pdf');
+  assert.equal(darkEnergyPaper.paper?.zip, '/papers/dark-energy.zip');
 });
