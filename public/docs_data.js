@@ -590,6 +590,14 @@ export const DOC_META = Object.freeze({
     date: '2026-12-30', docType: 'blueprint', signal: 'Not run yet', words: 729,
     summary: 'Which sums the trial would compute, how they are checked and when it stops, written down before any machine is rented.',
   },
+  'forge:docs/research/2026-12-31_map6_layered_order_sums_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: 'Up to 24 points', words: 2512,
+    summary: 'In a quantum sum over orders, the many layered ones should cancel if a spacetime is to come out. Exact sums up to 24 points for one strength of the coupling, and up to 23 for two others, show no cancellation beyond chance. A dip at 20 points was an accident. Nothing is shown for larger numbers.',
+  },
+  'forge:docs/research/2026-12-31_map6_layered_order_sums_plan.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 2601,
+    summary: 'Which sums are computed, the rule for judging whether they cancel, and seven checks that the run had to pass. Written down before the run.',
+  },
   'forge:docs/research/2026-12-31_map4b_single_order_receipt.md': {
     date: '2026-12-31', docType: 'receipt', signal: '40,960 events', words: 2148,
     summary: 'Two spacetimes with the same volume, one flat and one gently curved. Only the order of random events is known. With about 41,000 events a simple count names the right one in 95 of 100 cases. Stronger curvature needs far fewer, weaker curvature more than 131,072.',
@@ -1332,6 +1340,8 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Do Layered Universes Cancel Out? Exact Sums up to 24 Points (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_map6_layered_order_sums_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · LAYERED ORDERS', title: 'Plan for the Sums up to 24 Points: Rule and Checks (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_map6_layered_order_sums_plan.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'How Many Events Tell a Curved Spacetime From a Flat One? About 41,000 (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_map4b_single_order_receipt.md' },
           { kind: 'SPEC', tag: 'PLAN · ONE ORDER', title: 'Plan for the Test With Single Orders: Six Checks (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_map4b_single_order_plan.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'How Much Energy Would Matter Have to Lose to Match the Cosmological Term? (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_assume3b_energy_leak_receipt.md' },
