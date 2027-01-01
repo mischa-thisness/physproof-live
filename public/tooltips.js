@@ -468,7 +468,8 @@ export async function initTooltips(canHover = false, ctx = null) {
     hide(true);
   });
   // Only if that moved what the tip is about: lists elsewhere on the page scroll by themselves when news comes.
-  on(document, 'scroll', () => {
+  on(document, 'scroll', (e) => {
+    if (!activeTarget && pendingTarget && e.target.contains(pendingTarget)) hide();
     const r = activeTarget?.isConnected && activeTarget.getBoundingClientRect();
     if (r && Math.hypot(r.left - shownRect.left, r.top - shownRect.top) > 2) hide();
   }, { capture: true });
