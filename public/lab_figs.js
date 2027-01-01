@@ -1416,7 +1416,7 @@ const FIGS = {
       p.text(x(2.2), H * 0.95, 'gap D → V/S', C.dim, 'right');
     },
     parts: [
-      [0, 0.02, 0.48, 0.96, 'Seven doors beyond pointwise GR', 'Door 0 (local algebraic curvature and Einstein-tensor shear) is closed and rescales G only; Doors 1 to 6 hold 25 proposals audited against five fixed rules (0 pass all five). Open doors are shown open, not favored.', 'One door is shut by algebra because it only rescales G; the other six hold the ideas that could still differ from general relativity, none passing all five tests.'],
+      [0, 0.02, 0.48, 0.96, 'Seven doors beyond pointwise GR', 'Door 0 (local algebraic curvature and Einstein-tensor shear) is closed and rescales G only; Doors 1 to 6 hold 25 proposals checked against five rules of our own choice (13 have a row in the table and 12 were dropped in one line; 0 pass all five). Open doors are shown open, not favored.', 'One door is shut by algebra because it only rescales G; the other six hold the ideas that could still differ from general relativity, none passing all five of our rules.'],
       [0.52, 0.02, 0.48, 0.96, 'Sharp 1-nat horizon cliff', 'Finite-dimensional spectral theorem (E0): below a 1-nat gap from uniform, V < S as d → ∞; at or above 1 nat, spiky-uniform states achieve V/S → c ≥ 1 at the same microstate count.', 'Two horizons with the same count of states can stay calm or tremble loudly once the entropy gap crosses 1 nat.'],
     ],
   },

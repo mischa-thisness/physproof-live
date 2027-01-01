@@ -89,11 +89,11 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'Causal Set Hauptvermutung (open), unknown density, Weyl curvature, general manifolds; finite-N accuracy curves are computed off-kernel, not proved',
     INTERACT: 'guess flat vs curved on 24 simulated 4D causal orders, switch curvature Hτ, inspect held-out accuracy and N₉₅ scaling',
   }],
-  doors: ['What could still be different about gravity', 'F(R,k) = c·Ric(k,k) · D ≤ δ < 1 ⇒ V < S (d → ∞)  vs  D → c, V/S → c', '7 doors · 0 of 25 pass all 5 rules · sharp 1-nat cliff', 'c-sorry', 'proved', 'special', {
+  doors: ['What could still be different about gravity', 'F(R,k) = c·Ric(k,k) · D ≤ δ < 1 ⇒ V < S (d → ∞)  vs  D → c, V/S → c', '7 doors · 0 of 25 pass our 5 rules · sharp 1-nat cliff', 'c-sorry', 'proved', 'special', {
     LEAN: 'nonlinear_chain_solutions_eq_gr_solutions, entropy_fluctuation_sharp_oneNat_threshold, flrw_variable_lambda_integral_and_bounds, oppenheim_matrix_schur_tradeoff · 3 standard axioms',
-    SCOPE: 'pointwise rigidity & Clausius lift, continuum f(R)/shear/log-area, flat-FLRW leak integral, finite-jump tradeoff, single-sprinkling smearing, and 1-nat spectral cliff all proved in Lean (E0, zero sorry); 25-proposal audit computed off-kernel',
-    'NOT COVERED': 'open doors are unexcluded, not favored; energy-leak caps are mechanism-specific; analytic wave bounds do not transfer to non-analytic causal-set operators',
-    INTERACT: 'open each of the 7 doors, run Wasm sector/range checks, slide two equal-count horizons across the 1-nat cliff',
+    SCOPE: 'pointwise rigidity & Clausius lift, continuum f(R)/shear/log-area, flat-FLRW leak integral, finite-jump & continuous CQ tradeoffs, single-sprinkling smearing, and 1-nat spectral cliff proved in Lean (E0, zero sorry); 25 proposals (13 with a row in the table, 12 dropped in one line) audited off-kernel against 5 rules of our own choice',
+    'NOT COVERED': 'open doors simply lack a decisive test, not that data favor them; classical-gravity measurements are not yet compared on this page; energy-leak caps are mechanism-specific; analytic wave bounds do not transfer to non-analytic causal-set operators; Door 4 rough estimate from published data speaks against α = 1',
+    INTERACT: 'open each of the 7 doors in plain words or expand For experts, run Wasm checks, slide two equal-count horizons across the 1-nat cliff',
   }],
   sixj: ['Wigner 6j symbols & the pentagon', '{6j}{6j} = Σ (−1)^S (2x+1) {6j}{6j}{6j}', 'Biedenharn–Elliott, all SU(2) spins', 'c-pure', 'proved', 'whole', {
     LEAN: 'wigner6j_biedenharn_elliott · 3 standard axioms',

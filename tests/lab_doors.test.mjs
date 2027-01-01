@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
-import { DOORS, DOORS_META, HORIZON_PRESETS, UNIMODULAR_CUTOFFS, UNIMODULAR_SECTORS } from '../public/lab_doors.js';
+import { CARDS } from '../public/lab_cards.js';
+import { DOORS, DOORS_META, FIVE_RULES, HORIZON_PRESETS, UNIMODULAR_CUTOFFS, UNIMODULAR_SECTORS } from '../public/lab_doors.js';
 import { visitLab } from './helpers/lab_page.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
@@ -116,10 +117,6 @@ test('#lab/doors: Wasm door physics calculators match opened primary-source reco
   near(w.fr_m0_mev_from_lambda(54.0e-6), 3.6542033395999347, 1e-10, 'Eot-Wash m_0 meV');
   near(w.fr_a2_from_lambda(57.5e-6), 1.1020833333333335e-9, 1e-22, 'HUST-2020 |a_2|');
 
-  // Door 3: Osmium heating floor (F3)
-  near(w.osmium_heating_gamma_hz(1e-4), 0.0006284965833333333, 1e-14, 'osmium Gamma_G');
-  near(w.osmium_heating_q_req(0.01, 0.01, 1e-4), 20830716137.36533, 1e-2, 'osmium Q_req');
-
   // Door 4: GQuEST 5 m peak ASD at alpha = 1
   near(w.gquest_peak_asd(1.0, 5.0), 2.9253625378580164e-22, 1e-34, 'GQuEST 5 m peak ASD');
 
@@ -132,9 +129,12 @@ test('#lab/doors: Wasm door physics calculators match opened primary-source reco
   near(w.log_area_shift_solar(1.0, 1.0), 9.533875039598674e-78, 1e-90, '1 M_sun log-area shift');
 });
 
-test('#lab/doors keeps strict hygiene, epistemic honesty, and zero banned words', () => {
+test('#lab/doors keeps strict hygiene, plain wording, modest claims, and zero banned words', () => {
   assert.equal(DOORS.length, 7, 'seven doors present');
+  assert.equal(FIVE_RULES.length, 5, 'five rules written out');
   assert.equal(DOORS_META.proposals_total, 25);
+  assert.equal(DOORS_META.evaluated_rows, 13);
+  assert.equal(DOORS_META.one_line_drops, 12);
   assert.equal(DOORS_META.passing_all_five, 0);
   assert.equal(DOORS_META.kernel_authority, 0);
   assert.equal(UNIMODULAR_SECTORS.length, 4);
@@ -146,25 +146,54 @@ test('#lab/doors keeps strict hygiene, epistemic honesty, and zero banned words'
   }
   const page = text('lab_doors.js');
   const css = text('lab_doors.css');
+  const cardText = JSON.stringify(CARDS.doors);
   assert.ok(!/\.style\b|innerHTML|\beval\(|setInterval/.test(page), 'strict CSP: no inline styles, innerHTML, eval, polling');
   assert.ok(!/^import /m.test(page), 'dynamic ?v= import only');
-  assert.ok(page.includes('kit.sources(['), 'wires kit.sources([ hover chips');
+  assert.ok(/kit\.sources\(\[/.test(page), 'wires kit.sources([ hover chips on one line');
   assert.ok(!/@keyframes|gradient|font-family:(?!var\(--font\))/.test(css), 'clean OLED CSS');
 
-  // Strict banned-word & internal-ID check (no em-dash, no ASSUME-*, no Forge, no hype, no "promising")
+  // Strict banned-word & internal-ID check (no em-dash, no internal lane IDs, no hype, no "promising")
   const banned = /ASSUME-\d|SCOUT-\d|\br7-|\bForge\b|\bfirst\b|\bnew (?!URL\()|\bnovel\b|\bunique\b|breakthrough|gravity from information|spacetime emerges|\bpromising\b|PP-\d|—/i;
   assert.doesNotMatch(page, banned, 'lab_doors.js must contain zero banned words, internal lane IDs, or em-dash');
 
-  // Explicit epistemic qualifiers must be present
-  assert.match(page, /COMPUTED IN WASM/);
-  assert.match(page, /COMPUTED OFF-KERNEL \(NOT PROVED\)/);
+  // Door 0 exact theorem wording preserved inside expert details, absent from plain summary
+  assert.match(DOORS[0].expert, /positive rescaling of a future light direction/);
+  assert.doesNotMatch(DOORS[0].plain, /additive|degree-2|future-null|SO\+\(1,3\)|preconnected/i);
+
+  // Door 3: zero excluded / 9-to-11-decades / ultra-local / numerical comparison claims; both Lean tradeoffs present
+  const door3Json = JSON.stringify(DOORS[3]);
+  assert.doesNotMatch(page, /ultra-local continuous models fail|9 to 11 decades|Gisler|FOM_D2|172 kDa|osmium|Kafri|2403\.08912|2203\.01982|2507\.21211|2502\.04996|1612\.07735|2501\.13030/i);
+  assert.doesNotMatch(cardText, /ultra-local|9 to 11 decades|excluded|ruled out/i);
+  assert.doesNotMatch(door3Json, /excluded|ruled out|9 to 11/i);
+  assert.match(door3Json, /OppenheimDecoherenceTradeoff/);
+  assert.match(door3Json, /ContinuousClassicalQuantumTradeoff/);
+  assert.match(door3Json, /experimental measurements are not yet compared on this page/i);
+
+  // Door 4: modest wording only, zero "excluded" or "ruled out"
+  const door4Json = JSON.stringify(DOORS[4]);
+  assert.doesNotMatch(door4Json, /excluded|ruled out/i);
+  assert.doesNotMatch(page, /α = 1 EXCLUDED|EXCLUDED \(3σ/i);
+  assert.match(door4Json, /our rough estimate from published data speaks against α = 1/);
+  assert.match(cardText, /speaks against α = 1/);
+
+  // 25 proposals / 0 pass context: 13 rows, 12 one-line drops, 5 rules of our own choice
+  assert.match(page, /13 have a row in the table and 12 were dropped in one line/);
+  assert.match(page, /five rules of our own choice/i);
+  assert.match(cardText, /13 with a row in the table, 12 dropped in one line/);
+  assert.match(cardText, /5 rules of our own choice/);
+
+  // No ALL CAPS whole findings in door verdicts, candidate statuses, or intro verdicts
+  for (const door of DOORS) {
+    assert.ok(door.plain.split(/[.!?]+/).filter((s) => s.trim()).length >= 2, `Door ${door.num} needs 2-3 plain sentences`);
+    assert.ok(door.expert.length > 80, `Door ${door.num} needs expert technical details`);
+    assert.doesNotMatch(door.verdictLabel, /^[A-Z0-9 ·:()/-]{12,}$/, `Door ${door.num} verdictLabel must not be ALL CAPS`);
+  }
+  assert.doesNotMatch(page, /LOCAL CURVATURE DOOR: CLOSED|25 PROPOSALS CHECKED: 0 PASS ALL FIVE RULES|OPEN DOORS ARE OPEN, NOT FAVORED|RULED OUT FOR MECHANISM|FAILS AT Q3 \(NO NUMBER\)|CLOSED \(RESCALES G ONLY\)/);
   assert.doesNotMatch(page, /CONTAINS sorry|NOT YET PROVED|PINNED STATEMENT|PINNED TARGET/i);
-  assert.match(page, /RULED OUT FOR MECHANISM/);
-  assert.match(page, /FAILS AT Q3 \(NO NUMBER\)/);
   assert.match(page, /\[propext, Classical\.choice, Quot\.sound\]/);
 });
 
-test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 doors & horizon slider', async (t) => {
+test('#lab/doors in Chrome: plain doors, Q1-Q5 legend, For experts toggle, Door 3 & Door 4, horizon slider', async (t) => {
   await visitLab(
     t,
     '#lab/doors',
@@ -173,34 +202,66 @@ test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 do
       const firstCard = document.querySelector('.dr-root .lk-card');
       const firstBodyEl = firstCard.children[1];
       const details = get('dr-theorems');
-      const visibleOutsideDetails = () => {
+      const doorExpert = get('dr-door-expert');
+      const visibleOutsideExpert = () => {
         const clone = document.querySelector('.dr-root').cloneNode(true);
         clone.querySelector('#dr-theorems .dr-details-body')?.remove();
+        clone.querySelector('#dr-door-expert .dr-expert-body')?.remove();
         return clone.textContent;
       };
       const seen = {
         firstIsIntro: firstBodyEl.classList.contains('dr-intro') && firstBodyEl.tagName === 'P',
         detailsClosed: !details.open,
-        visibleText: visibleOutsideDetails(),
+        doorExpertClosed: !doorExpert.open,
+        doorExpertSummary: doorExpert.querySelector('summary')?.textContent,
+        qGuideText: value('dr-q-guide'),
+        qCount: document.querySelectorAll('#dr-q-guide dt').length,
+        visibleText: visibleOutsideExpert(),
         initDoorBadge: value('dr-insp-badge'),
         initBench: value('dr-bench-out'),
         initHRatio: value('drh-ratio'),
         initHGap: value('drh-gap'),
       };
 
-      // Switch to Door 1 (Unimodular energy leak) and test Baryons + Dark Matter
+      // Open For experts on Door 0 and confirm exact theorem wording is inside
+      doorExpert.open = true;
+      await frames();
+      seen.door0Expert = value('dr-door-expert-text');
+      doorExpert.open = false;
+      await frames();
+
+      // Switch to Door 1 (Energy leak)
       await press('dr-door-unimodular');
       seen.door1Badge = value('dr-insp-badge');
       seen.door1Baryons = value('dr-bench-out');
       seen.door1Status = value('dr-door-status');
 
-      // Switch to Door 2 (f(R)), Door 3 (Classical metric), Door 4 (Variance=mean), Door 5 (Discrete), Door 6 (Area)
+      // Switch to Door 2 (Curvature entropy)
       await press('dr-door-curvature');
       seen.door2Out = value('dr-bench-out');
+
+      // Switch to Door 3 (Classical gravity): check plain text + For experts
       await press('dr-door-classical');
+      seen.door3Visible = visibleOutsideExpert();
       seen.door3Badge = value('dr-insp-badge');
+      seen.door3Out = value('dr-bench-out');
+      doorExpert.open = true;
+      await frames();
+      seen.door3Expert = value('dr-door-expert-text');
+      doorExpert.open = false;
+      await frames();
+
+      // Switch to Door 4 (Variance = mean): check modest wording and zero excluded / ruled out
       await press('dr-door-variance');
+      seen.door4Visible = [value('dr-insp-desc'), value('dr-bench-out'), value('dr-cand-list'), value('dr-door-status')].join(' ');
       seen.door4Out = value('dr-bench-out');
+      doorExpert.open = true;
+      await frames();
+      seen.door4Expert = value('dr-door-expert-text');
+      doorExpert.open = false;
+      await frames();
+
+      // Switch to Door 5 & Door 6, then back to Door 0
       await press('dr-door-discrete');
       seen.door5Out = value('dr-bench-out');
       await press('dr-door-area');
@@ -217,7 +278,7 @@ test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 do
       await press('dr-preset-cliff');
       seen.hCliff = [value('drh-gap'), value('drh-ratio')];
 
-      // Expand theorem box and confirm all 7 Lean theorem families & source chips are marked PROVED IN LEAN
+      // Expand theorem box and confirm all 8 Lean theorem families & source chips are marked PROVED IN LEAN
       details.open = true;
       await frames();
       seen.theoremText = details.textContent;
@@ -231,30 +292,58 @@ test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 do
     (seen) => {
       assert.equal(seen.firstIsIntro, true, 'plain intro paragraph must appear first');
       assert.equal(seen.detailsClosed, true, 'theorem declarations collapsed by default');
-      for (const leanId of [
+      assert.equal(seen.doorExpertClosed, true, 'For experts collapsed by default');
+      assert.equal(seen.doorExpertSummary, 'For experts');
+      assert.equal(seen.qCount, 5, 'Q1 through Q5 written out above the table');
+      assert.match(seen.qGuideText, /Q1.*Q2.*Q3.*Q4.*Q5/);
+      assert.match(seen.qGuideText, /13 have a row in the table and 12 were dropped in one line/);
+      assert.match(seen.qGuideText, /Five rules of our own choice/);
+
+      // Technical jargon & Lean identifiers hidden behind "For experts" on initial view
+      for (const hiddenTerm of [
+        'additive',
+        'degree-2 future-null',
+        'SO+(1,3)',
+        'preconnected open U',
         'lorentzInvariant_null_curvature_scalar_eq_const_ricci',
         'pointwise_curvature_clausius_solutions_eq_gr_rescaled_G',
         'entropy_fluctuation_sharp_oneNat_threshold',
         'flrw_variable_lambda_integral_and_bounds',
         'nonlinear_chain_solutions_eq_gr_solutions',
         'oppenheim_matrix_schur_tradeoff',
+        'continuousCQ_ccp_iff_block_psd_and_tradeoffs',
         'smearedSprinkledOperator4_power_tendsto_in_prob',
         'spikyUniformStateParam',
       ]) {
-        assert.ok(!seen.visibleText.includes(leanId), `first screen must not show Lean identifier ${leanId}`);
+        assert.ok(!seen.visibleText.includes(hiddenTerm), `default visible screen must hide technical term ${hiddenTerm}`);
       }
-      assert.equal(seen.initDoorBadge, 'CLOSED (RESCALES G ONLY)');
-      assert.match(seen.initBench, /G_eff \/ G = 0\.6667/);
+      assert.match(seen.door0Expert, /positive rescaling of a future light direction/);
+      assert.match(seen.door0Expert, /SO\+\(1,3\)/);
+      assert.match(seen.door0Expert, /preconnected open U/);
 
-      assert.equal(seen.door1Badge, 'FAILS AT Q3 (NO NUMBER) · OPEN');
+      assert.equal(seen.initDoorBadge, 'CLOSED');
+      assert.match(seen.initBench, /0\.6667 × G/);
+
+      assert.equal(seen.door1Badge, 'OPEN');
       assert.match(seen.door1Baryons, /4\.159 × 10⁻³¹/);
-      assert.match(seen.door1Baryons, /WRONG SIGN/);
-      assert.match(seen.door1Status, /Shown as OPEN/);
+      assert.match(seen.door1Baryons, /wrong sign/);
+      assert.match(seen.door1Status, /Marked open/);
 
       assert.match(seen.door2Out, /9\.72 × 10⁻¹⁰ m²/);
       assert.match(seen.door2Out, /3\.65 meV/);
-      assert.equal(seen.door3Badge, 'FAILS AT Q3 (WINDOW) · OPEN');
+
+      assert.equal(seen.door3Badge, 'OPEN');
+      assert.match(seen.door3Out, /Finite-jump model/);
+      assert.doesNotMatch(seen.door3Visible, /ultra-local|9 to 11 decades|excluded/i);
+      assert.match(seen.door3Expert, /OppenheimDecoherenceTradeoff/);
+      assert.match(seen.door3Expert, /ContinuousClassicalQuantumTradeoff/);
+      assert.match(seen.door3Expert, /Experimental measurements are not yet compared on this page/);
+
       assert.match(seen.door4Out, /2\.925 × 10⁻²²/);
+      assert.match(seen.door4Out, /our rough estimate from published data speaks against α = 1/);
+      assert.doesNotMatch(seen.door4Visible, /excluded|ruled out/i);
+      assert.doesNotMatch(seen.door4Expert, /excluded|ruled out/i);
+
       assert.match(seen.door5Out, /58\.35 m/);
       assert.match(seen.door6Out, /9\.53 × 10⁻⁷⁸/);
 
@@ -266,11 +355,12 @@ test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 do
 
       assert.match(seen.theoremText, /lorentzInvariant_null_curvature_scalar_eq_const_ricci/);
       assert.match(seen.theoremText, /pointwise_curvature_clausius_solutions_eq_gr_rescaled_G/);
+      assert.match(seen.theoremText, /continuousCQ_ccp_iff_block_psd_and_tradeoffs/);
       assert.doesNotMatch(seen.theoremText, /CONTAINS sorry/i);
       assert.match(seen.theoremText, /entropy_fluctuation_sharp_oneNat_threshold/);
       assert.equal(seen.proofTitle, 'PROVED IN LEAN');
-      assert.deepEqual(seen.rowTipTags, Array(7).fill('PROVED IN LEAN'), 'all 7 theorem rows tagged PROVED IN LEAN');
-      assert.equal(seen.sourceCount, 7, 'all 7 backing Lean modules have source chips');
+      assert.deepEqual(seen.rowTipTags, Array(8).fill('PROVED IN LEAN'), 'all 8 theorem rows tagged PROVED IN LEAN');
+      assert.equal(seen.sourceCount, 8, 'all 8 backing Lean modules have source chips');
     }
   );
 });
