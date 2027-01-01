@@ -38,6 +38,7 @@ export const AREA_GLYPHS = Object.freeze({
   Computable: '#ag-computable',
   'vendor/openai-math': '#ag-openai',
   'vendor/openai-pi-exponent': '#ag-pi',
+  'vendor/openai-cosmic-censorship': '#ag-openai',
   'vendor/os-reconstruction': '#ag-physics',
   'vendor/gaussian-field': '#ag-physics',
   'lake/TauCeti': '#ag-tauceti',
@@ -58,6 +59,7 @@ export function areaGlyphId(name) {
 export const VENDOR_SPECS = Object.freeze([
   { key: 'vendor/openai-math', label: 'OpenAI Math', sub: 'vendor/openai-math · Apache-2.0', glyph: '#ag-openai', lazy: true },
   { key: 'vendor/openai-pi-exponent', label: 'OpenAI π-Exp', sub: 'vendor/openai-pi-exponent · Apache-2.0', glyph: '#ag-pi', lazy: true },
+  { key: 'vendor/openai-cosmic-censorship', label: 'OpenAI Censorship', sub: 'vendor/openai-cosmic-censorship · Apache-2.0', glyph: '#ag-openai', lazy: true },
   { key: 'vendor/os-reconstruction', label: 'OS Reconstruction', sub: 'vendor/os-reconstruction · adapted · Apache-2.0', glyph: '#ag-physics', lazy: true },
   { key: 'vendor/gaussian-field', label: 'Gaussian Field', sub: 'vendor/gaussian-field · adapted · Apache-2.0', glyph: '#ag-physics', lazy: true },
   { key: 'lake/Mathlib', label: 'Mathlib (imported)', sub: 'leanprover-community/mathlib4 · v4.37.0', glyph: '#ag-mathlib', lazy: true },

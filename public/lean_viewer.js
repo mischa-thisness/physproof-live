@@ -807,7 +807,9 @@ function oaiVendorPrefix(pathOrMod) {
   const s = String(pathOrMod || '').replace(/^\/+/, '');
   return /^OAI[./]NumberTheory[./]PiExponent(?:[./]|\.lean$|$)/i.test(s)
     ? 'vendor/openai-pi-exponent/'
-    : 'vendor/openai-math/';
+    : /^OAI[./]MathematicalPhysics[./]VacuumCollapse[./]/i.test(s)
+      ? 'vendor/openai-cosmic-censorship/'
+      : 'vendor/openai-math/';
 }
 
 const RECONSTRUCTION_ROOT_RE = /^(?:OSReconstruction|GaussianField|GeneralResults|HeatKernel|Lattice|Nuclear|SchwartzNuclear|SmoothCircle)[./]/;
@@ -1001,7 +1003,7 @@ export function normalizeLeanModuleName(modPath, relPath = '', title = '') {
   }
   const clean = String(relPath || modPath || '')
     .replace(/^\/+/, '')
-    .replace(/^vendor\/(?:lean-quantuminfo|openai-math|openai-pi-exponent|elliptic-pde|os-reconstruction|gaussian-field)\//i, '')
+    .replace(/^vendor\/(?:lean-quantuminfo|openai-math|openai-pi-exponent|openai-cosmic-censorship|elliptic-pde|os-reconstruction|gaussian-field)\//i, '')
     .replace(/^(?:os-aeneas|os|isa|silicon|integration|src\/lake|src)\//i, '')
     .replace(/\.lean$/i, '');
   return clean ? clean.replace(/\//g, '.') : String(modPath || relPath || '');

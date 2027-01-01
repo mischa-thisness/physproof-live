@@ -62,6 +62,16 @@ STALE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 
+def openai_folder(mod: str) -> str:
+    """The vendored folder that holds a module of openai/math, named with dots or slashes."""
+    name = mod.replace("/", ".") + "."
+    if name.startswith("OAI.NumberTheory.PiExponent."):
+        return "vendor/openai-pi-exponent"
+    if name.startswith("OAI.MathematicalPhysics.VacuumCollapse."):
+        return "vendor/openai-cosmic-censorship"
+    return "vendor/openai-math"
+
+
 def _coerce_val(raw: Any) -> Any:
     if isinstance(raw, (bool, int, float)):
         return raw
@@ -323,8 +333,7 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
         if rel.startswith("Lake/"):
             return ("lean4", f"src/lake/{rel}")
         if rel.startswith("OAI/"):
-            prefix = "vendor/openai-pi-exponent" if rel.startswith("OAI/NumberTheory/PiExponent/") or rel == "OAI/NumberTheory/PiExponent.lean" else "vendor/openai-math"
-            return ("physproof", f"{prefix}/{rel}")
+            return ("physproof", f"{openai_folder(rel[:-5] if rel.endswith('.lean') else rel)}/{rel}")
         if rel.startswith("EllipticPdes/"):
             return ("physproof", f"vendor/elliptic-pde/{rel}")
         if rel.startswith("OSReconstruction/"):
@@ -370,8 +379,7 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
     if p.startswith("PhysProofSystem."):
         return ("system", f"integration/{slash}")
     if p.startswith("OAI."):
-        prefix = "vendor/openai-pi-exponent" if p == "OAI.NumberTheory.PiExponent" or p.startswith("OAI.NumberTheory.PiExponent.") else "vendor/openai-math"
-        return ("physproof", f"{prefix}/{slash}")
+        return ("physproof", f"{openai_folder(p)}/{slash}")
     if p.startswith("EllipticPdes."):
         return ("physproof", f"vendor/elliptic-pde/{slash}")
     if p.startswith("OSReconstruction."):
@@ -428,7 +436,7 @@ def verify_target_existence(
                             mod_dot = mod_dot[len("vendor.openai-pi-exponent."):]
                         elif mod_dot.startswith("vendor.elliptic-pde."):
                             mod_dot = mod_dot[len("vendor.elliptic-pde."):]
-                        elif mod_dot.startswith(("vendor.os-reconstruction.", "vendor.gaussian-field.")):
+                        elif mod_dot.startswith(("vendor.openai-cosmic-censorship.", "vendor.os-reconstruction.", "vendor.gaussian-field.")):
                             mod_dot = mod_dot.split(".", 2)[2]
                         if mod_dot not in corpus_modules and rel != "PhysProof.lean" and f"{rid}:{rel}" not in lock_targets:
                             errs.append(f"[Gate 15] Glossary {eid}.{field_name} module `{mod_dot}` not in PPL3 corpus")

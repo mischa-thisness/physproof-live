@@ -25,9 +25,9 @@ function scopeGradeClass(grade) {
   return grade ? 'c-sorry' : '';
 }
 
-const AG_EX = { 'vendor/EllipticPdes': 'elliptic', QuantumInfo: 'quantum', CategoryTheory: 'category', 'vendor/openai-math': 'openai', 'vendor/openai-pi-exponent': 'pi', 'vendor/os-reconstruction': 'physics', 'vendor/gaussian-field': 'physics' };
+const AG_EX = { 'vendor/EllipticPdes': 'elliptic', QuantumInfo: 'quantum', CategoryTheory: 'category', 'vendor/openai-math': 'openai', 'vendor/openai-pi-exponent': 'pi', 'vendor/openai-cosmic-censorship': 'openai', 'vendor/os-reconstruction': 'physics', 'vendor/gaussian-field': 'physics' };
 const areaGlyph = (n) => `#ag-${AG_EX[n] || String(n || 'all').replace(/^(?:vendor|lake)\/|[()]/g, '').toLowerCase()}`;
-const LAZY_VENDOR_KEYS = ['vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/os-reconstruction', 'vendor/gaussian-field', 'lake/Mathlib', 'lake/TauCeti'];
+const LAZY_VENDOR_KEYS = ['vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/openai-cosmic-censorship', 'vendor/os-reconstruction', 'vendor/gaussian-field', 'lake/Mathlib', 'lake/TauCeti'];
 const CORE_VENDOR_KEYS = ['ThirdParty', 'vendor/EllipticPdes'];
 
 const siliconTheoryMap = new Map();
@@ -244,7 +244,7 @@ function githubUrlFor(row) {
   const pre = /^OAI\.NumberTheory\.PiExponent(?:\.|$)/.test(row.path)
     ? 'vendor/openai-pi-exponent/'
     : row.path.startsWith('OAI.')
-      ? 'vendor/openai-math/'
+      ? `vendor/openai-${row.path.startsWith('OAI.MathematicalPhysics.VacuumCollapse.') ? 'cosmic-censorship' : 'math'}/`
       : row.path.startsWith('EllipticPdes.')
         ? 'vendor/elliptic-pde/'
         : '';

@@ -89,7 +89,7 @@ function vendorSourceInfo(modPath, areaName, sha) {
   const relPath = /^OAI\.NumberTheory\.PiExponent(?:\.|$)/.test(modPath)
     ? `vendor/openai-pi-exponent/${rel}`
     : modPath.startsWith('OAI.')
-      ? `vendor/openai-math/${rel}`
+      ? `vendor/openai-${modPath.startsWith('OAI.MathematicalPhysics.VacuumCollapse.') ? 'cosmic-censorship' : 'math'}/${rel}`
       : modPath.startsWith('EllipticPdes.')
         ? `vendor/elliptic-pde/${rel}`
         : /^vendor\/(?:os-reconstruction|gaussian-field)$/.test(areaName)

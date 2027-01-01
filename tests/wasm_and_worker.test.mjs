@@ -6164,6 +6164,12 @@ test('v0.18.64 OAI.* vendor/openai-math vs vendor/openai-pi-exponent source reso
   const wrongTreePi = buildSourcePathCandidates(ppSpec, 'vendor/openai-math/OAI/NumberTheory/PiExponent/Main.lean');
   assert.equal(wrongTreePi[0], 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean');
   assert.equal(wrongTreePi[1], 'vendor/openai-math/OAI/NumberTheory/PiExponent/Main.lean');
+
+  // The cosmic censorship proof has a folder of its own, whichever folder the link names
+  const collapse = 'OAI/MathematicalPhysics/VacuumCollapse/Compat.lean';
+  for (const path of [collapse, `vendor/openai-math/${collapse}`, `vendor/openai-cosmic-censorship/${collapse}`]) {
+    assert.equal(buildSourcePathCandidates(ppSpec, path)[0], `vendor/openai-cosmic-censorship/${collapse}`);
+  }
 });
 
 test('v0.18.65 single-line live entries, push-left 3-pane Live+Dossier+Source dock & min-width horizontal multi-feed scroll', () => {
