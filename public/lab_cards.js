@@ -44,7 +44,7 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'doors', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
@@ -88,6 +88,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'E0 theorem: non-empty finite list (m > 0), continuous Ω > 0, finite 4D volume, pairwise non-isometric, known density ρ → ∞, family-dependent rule; simulation curve: equal-volume 4D double cones',
     'NOT COVERED': 'Causal Set Hauptvermutung (open), unknown density, Weyl curvature, general manifolds; finite-N accuracy curves are computed off-kernel, not proved',
     INTERACT: 'guess flat vs curved on 24 simulated 4D causal orders, switch curvature Hτ, inspect held-out accuracy and N₉₅ scaling',
+  }],
+  doors: ['What could still be different about gravity', 'F(R,k) = c·Ric(k,k) · D ≤ δ < 1 ⇒ V < S  vs  D → c, V/S → c', '7 doors · 0 of 25 pass all 5 rules · sharp 1-nat cliff', 'c-sorry', 'proved', 'special', {
+    LEAN: 'nonlinear_chain_solutions_eq_gr_solutions, entropy_fluctuation_sharp_oneNat_threshold, flrw_variable_lambda_integral_and_bounds, oppenheim_matrix_schur_tradeoff · 3 standard axioms',
+    SCOPE: 'pointwise rigidity, continuum f(R)/shear/log-area, flat-FLRW leak integral, finite-jump tradeoff, and 1-nat spectral cliff proved (E0); pointwise-Clausius lift pinned (contains sorry); 25-proposal audit computed off-kernel',
+    'NOT COVERED': 'open doors are unexcluded, not favored; energy-leak caps are mechanism-specific; analytic wave bounds do not transfer to non-analytic causal-set operators',
+    INTERACT: 'open each of the 7 doors, run Wasm sector/range checks, slide two equal-count horizons across the 1-nat cliff',
   }],
   sixj: ['Wigner 6j symbols & the pentagon', '{6j}{6j} = Σ (−1)^S (2x+1) {6j}{6j}{6j}', 'Biedenharn–Elliott, all SU(2) spins', 'c-pure', 'proved', 'whole', {
     LEAN: 'wigner6j_biedenharn_elliott · 3 standard axioms',

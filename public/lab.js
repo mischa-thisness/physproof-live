@@ -646,6 +646,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Can one random causal order tell which spacetime it came from?', 'PROVED IN LEAN (E0) + COMPUTED OFF-KERNEL',
       'Lean proves that for any non-empty finite list (m > 0) of continuous strictly positive (Ω > 0), finite-volume, pairwise non-isometric conformally flat 4D spacetimes at a known density ρ → ∞, a family-dependent rule identifies the spacetime with error → 0. Separate off-kernel GPU simulations find ~40,960 dots for 95% held-out accuracy at H τ = 0.50 (computed, not proved). Hauptvermutung remains open.',
       'Scatter dots into a flat or gently curved 4D double cone, erase all coordinates, and try to guess which world the web of cause and effect came from, beside the computer’s held-out accuracy curve.'] },
+  { key: 'doors', label: '28 WHAT COULD DIFFER · DOORS', badge: '7 DOORS · 0 OF 25 PASS · 1-NAT CLIFF', title: 'What Could Still Be Different About Gravity',
+    tip: ['What could still be different about gravity?', 'PROVED LIMITS + OFF-KERNEL AUDIT',
+      'Maps the seven mathematical doors beyond pointwise local-horizon curvature (where algebraic curvature only rescales G), audits 25 extra-assumption proposals against five fixed rules (0 pass all five; open doors stay marked OPEN), and compares two horizons with the exact same microstate count across the proved 1-nat fluctuation threshold.',
+      'Open the seven doors where gravity could still differ from general relativity, inspect what measurements allow, and slide a horizon from quiet to trembling at the exact same microstate count.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
