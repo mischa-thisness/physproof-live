@@ -26,11 +26,15 @@ and `PhysProof/**/*.lean` (leaving `vendor/lean-quantuminfo/` untouched):
  12. Optional `--vendor-audit` pass across `vendor/**/*.lean` enforcing zero
      escape hatches (incl. zero `native_decide`), zero PII/secrets, mandatory
      `vendored_trees` registration, and strict Apache-2.0 sub-license purity.
+     Files that define proof commands of their own pass only if a list in
+     `scripts/vendor_exceptions/` names them with their checksum and the whole
+     folder is, byte for byte, what Lean's kernel accepted.
 """
 from __future__ import annotations
 
 import argparse
 import functools
+import hashlib
 import json
 import os
 import re
@@ -144,6 +148,17 @@ VENDOR_SORRY_PINNED_CEILINGS: dict[str, int] = {
     "vendor/elliptic-pde": 0,
     "vendor/lean-quantuminfo": 13,
 }
+
+# Vendored folders in which a fixed number of named files may define proof commands of their own.
+# Each folder needs Mischa's yes. The list holds the checksum of each file and how often each rule
+# matches in it. It counts only while the whole folder is byte for byte what Lean's kernel accepted.
+VENDOR_EXCEPTION_DIR = Path(__file__).resolve().parent / "vendor_exceptions"
+VENDOR_EXCEPTION_LISTS: dict[str, tuple[str, int]] = {
+    "vendor/openai-cosmic-censorship": ("openai-cosmic-censorship.json", 42),
+}
+# Rules that a list may relax. Everything else stays forbidden in every vendored file.
+VENDOR_EXCEPTION_RULES: frozenset[str] = frozenset({"elab", "meta_elab_attr", "initialize", "IO.", "modifyEnv"})
+STANDARD_AXIOMS: frozenset[str] = frozenset({"propext", "Classical.choice", "Quot.sound"})
 
 # Exact per-file ceiling for `native_decide` tactic invocations (burned down permanently to 0).
 NATIVE_DECIDE_PINNED_COUNTS: dict[str, int] = {}
@@ -1116,6 +1131,62 @@ def check_third_party_manifest(repo: Path, violations: dict[str, list[str]]) -> 
     return vendored_trees
 
 
+def vendor_tree_digest(file_hashes: dict[str, str]) -> str:
+    """One checksum for a folder, from the path and the SHA-256 of each Lean file, in the format of `sha256sum`."""
+    return hashlib.sha256("".join(f"{file_hashes[k]}  {k}\n" for k in sorted(file_hashes)).encode("utf-8")).hexdigest()
+
+
+def load_vendor_exceptions(
+    repo: Path,
+    violations: dict[str, list[str]],
+    lists: dict[str, tuple[str, int]] | None = None,
+    list_dir: Path | None = None,
+) -> dict[str, dict[str, int]]:
+    """The hits that named vendored files may have: path in the repository -> rule -> number of matches.
+
+    A folder gets none of them unless its list is complete, Lean's kernel accepted the proof with the
+    standard axioms only, and every Lean file of the folder is unchanged since then.
+    """
+    allowed: dict[str, dict[str, int]] = {}
+    for tree, (name, count) in (VENDOR_EXCEPTION_LISTS if lists is None else lists).items():
+        tdir = repo / tree
+        if not tdir.is_dir():
+            continue
+        try:
+            doc = json.loads(((list_dir or VENDOR_EXCEPTION_DIR) / name).read_text(encoding="utf-8"))
+            files, kernel = doc["files"], doc["kernel_check"]
+            problems = []
+            if doc["tree"] != tree:
+                problems.append(f"the list is for `{doc['tree']}`")
+            if len(files) != count:
+                problems.append(f"the list names {len(files)} files, {count} are allowed")
+            bad_rules = sorted({r for f in files.values() for r in f["rules"]} - VENDOR_EXCEPTION_RULES)
+            if bad_rules:
+                problems.append(f"rules that no list may relax: {', '.join(bad_rules)}")
+            if kernel["accepted"] is not True:
+                problems.append("Lean's kernel has not accepted the proof yet")
+            if not kernel["axioms"] or not set(kernel["axioms"]) <= STANDARD_AXIOMS:
+                problems.append("the main theorem must rest on Lean's three standard axioms only")
+            hashes = {
+                p.relative_to(tdir).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in tdir.rglob("*.lean")
+                if ".lake" not in p.parts
+            }
+            for path, entry in sorted(files.items()):
+                if hashes.get(path) != entry["sha256"]:
+                    problems.append(f"`{path}` is missing or differs from its checksum")
+            if len(hashes) != kernel["files"] or vendor_tree_digest(hashes) != kernel["tree_sha256"]:
+                problems.append("the folder is not the one that Lean's kernel checked")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            problems = [f"the list can't be read ({type(exc).__name__}: {exc})"]
+        if problems:
+            violations["vendor_exception"].extend(f"{tree}/: {msg}" for msg in problems)
+            continue
+        for path, entry in files.items():
+            allowed[f"{tree}/{path}"] = dict(entry["rules"])
+    return allowed
+
+
 def check_vendor_tree(
     repo: Path,
     vendored_trees: list[dict[str, Any]],
@@ -1141,6 +1212,7 @@ def check_vendor_tree(
                 f"{rel_dir}/: directory under vendor/ is not registered in LICENSES/third-party-manifest.json `vendored_trees`"
             )
 
+    exceptions = load_vendor_exceptions(repo, violations)
     scanned = 0
     sorry_by_tree: dict[str, int] = defaultdict(int)
     for p in sorted(vendor_root.rglob("*.lean")):
@@ -1162,9 +1234,13 @@ def check_vendor_tree(
 
         # 2. Zero forbidden escape hatches, zero meta/IO/#eval hooks & zero native_decide in vendor/
         code_no_aesop = mask_aesop_unsafe(code_scan)
+        expected = exceptions.get(rel, {})
         for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
             target = code_no_aesop if label == "unsafe" else code_scan
-            for m in find_all(rx, target):
+            hits = list(find_all(rx, target))
+            if hits and len(hits) == expected.get(label):
+                continue
+            for m in hits:
                 pos = m.start("kw") if "kw" in rx.groupindex else m.start()
                 tok = (m.group("kw") if "kw" in rx.groupindex else m.group(0)).strip()
                 ln = target.count("\n", 0, pos) + 1
@@ -1172,7 +1248,10 @@ def check_vendor_tree(
                     f"{rel}:{ln}: forbidden escape hatch `{label}` in vendor/ (`{tok}`)"
                 )
         for label, rx in NON_TCB_META_IO_PATTERNS:
-            for m in find_all(rx, code_scan):
+            hits = list(find_all(rx, code_scan))
+            if hits and len(hits) == expected.get(label):
+                continue
+            for m in hits:
                 ln = code_scan.count("\n", 0, m.start()) + 1
                 violations["vendor_meta_io"].append(
                     f"{rel}:{ln}: forbidden elaborator/IO hook `{label}` in vendor/ (`{m.group(0).strip()}`)"
