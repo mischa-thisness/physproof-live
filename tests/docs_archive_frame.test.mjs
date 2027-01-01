@@ -214,4 +214,10 @@ test('Docs Archive Frame: strict CSP, +0 B cold boot, 0 Hz CSS, SVG iconography 
   assert.equal(darkEnergyPaper.paper?.doi, '10.5281/zenodo.25858954');
   assert.equal(darkEnergyPaper.paper?.pdf, '/papers/dark-energy.pdf');
   assert.equal(darkEnergyPaper.paper?.zip, '/papers/dark-energy.zip');
+  const verilogPaper = ALL_DOCS.find((d) => d.repo === 'live' && d.path === 'docs/papers/two-programs-kept-apart.md');
+  assert.ok(verilogPaper && verilogPaper.kind === 'PAPER', 'Processor Verilog preprint must be indexed in ALL_DOCS');
+  assert.equal(verilogPaper.paper?.doi, '10.5281/zenodo.25858984');
+  assert.equal(verilogPaper.paper?.pdf, '/papers/two-programs-kept-apart.pdf');
+  assert.equal(verilogPaper.paper?.zip, '/papers/two-programs-kept-apart.zip');
+  assert.equal(PANEL_DOCS.papers.groups[0].items.length, 2, 'PANEL_DOCS.papers must list both preprints');
 });

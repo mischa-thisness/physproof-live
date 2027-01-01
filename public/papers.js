@@ -10,10 +10,21 @@ const DARK_ENERGY = {
   doiUrl: 'https://doi.org/10.5281/zenodo.25858954',
   conceptDoi: '10.5281/zenodo.25858953',
   docPath: 'docs/papers/dark-energy-counting-noise.md',
-  state: 'Preprint (draft of 28 December 2026, archived on Zenodo 10.5281/zenodo.25858954, 6 pages, licence CC BY 4.0). Not peer reviewed and not checked by anybody outside the project. Others published tests with the same main conclusion before ours; the paper lists them.',
+  state: 'Preprint of 1 January 2027 (Zenodo 10.5281/zenodo.25858954, 6 pages, licence CC BY 4.0). Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Others published tests with the same main conclusion before ours; the paper lists them.',
 };
 
-export const ALL_PAPERS = Object.freeze([DARK_ENERGY]);
+const TWO_PROGRAMS = {
+  title: 'Two programs kept apart, proved down to the processor\'s Verilog text',
+  pdf: '/papers/two-programs-kept-apart.pdf',
+  zip: '/papers/two-programs-kept-apart.zip',
+  doi: '10.5281/zenodo.25858984',
+  doiUrl: 'https://doi.org/10.5281/zenodo.25858984',
+  conceptDoi: '10.5281/zenodo.25858983',
+  docPath: 'docs/papers/two-programs-kept-apart.md',
+  state: 'Preprint of 1 January 2027 (Zenodo 10.5281/zenodo.25858984, 10 pages, licence CC BY 4.0). Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Covers a Lean semantics of our Verilog text; no hardware has been built.',
+};
+
+export const ALL_PAPERS = Object.freeze([TWO_PROGRAMS, DARK_ENERGY]);
 
 const NO_PROOF = 'The paper is a test against data, not a proof, and nothing in this file decides its result.';
 

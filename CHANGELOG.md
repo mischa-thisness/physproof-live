@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.169] - 2026-12-31
+### Added
+- **Processor Isolation Preprint (`public/papers/two-programs-kept-apart.{pdf,zip}`, `docs/papers/two-programs-kept-apart.md`, `public/docs_data.js`, `public/papers.js`, `docs/README.md`):** published *Two programs kept apart, proved down to the processor's Verilog text* (10 pages, CC BY 4.0, Zenodo DOI `10.5281/zenodo.25858984`, not peer reviewed) alongside its source/simulation package in the Docs `PAPERS & PREPRINTS` section and under the `#os` and `#soc` doc scopes.
+
+### Changed
+- **Updated Dark-Energy Preprint Files (`public/papers/dark-energy.{pdf,zip}`, `docs/papers/dark-energy-counting-noise.md`, `NOTICE.md`, `.zenodo.json`):** replaced both files with the exact Zenodo-archived v1.0 PDF and ZIP (`10.5281/zenodo.25858954`, dated 1 January 2027 with author ORCID and DOI) and updated CC BY 4.0 attribution to cover both preprints in `public/papers/`.
+
 ## [0.19.168] - 2026-12-31
 ### Added
 - **Papers Section in PhysProof Live Docs (`docs/papers/dark-energy-counting-noise.md`, `public/docs_data.js`, `public/docs_catalog.js`, `public/lean_viewer.css`, `docs/README.md`):** added a dedicated `PAPERS & PREPRINTS` section at the top of the Documentation Archive (`PAPERS` view scope and quick header toggle, plus inline `PDF`, `DATA & CODE (ZIP)`, and `ZENODO DOI` links) indexing *Is dark energy nothing but counting noise?* under its archived Zenodo DOI (`10.5281/zenodo.25858954`, CC BY 4.0, not peer reviewed), exposed via `physproof_docs_catalog` (`kind: "paper"`, `panel: "papers"`).

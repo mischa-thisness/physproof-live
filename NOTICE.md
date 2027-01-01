@@ -10,7 +10,7 @@ The code of this repository is under the [MIT licence](LICENSE). It also ships t
 | [Google Sans Code](https://github.com/googlefonts/googlesans-code) v22 | `public/fonts/google-sans-code-latin.woff2` | Reduced to Latin characters | [SIL OFL 1.1](public/licenses/OFL-1.1-google-sans-code.txt) |
 | [JuliaMono](https://github.com/cormullion/juliamono) v0.63.2, by cormullion | `public/fonts/juliamono-lean-bmp.woff2`, `public/fonts/juliamono-lean-smp.woff2` | Reduced to the characters that Lean code uses | [SIL OFL 1.1](public/licenses/OFL-1.1-juliamono.txt) |
 
-The draft paper and its package in `public/papers/` are the project's own work. They are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) since 31 December 2026, not under the MIT licence. Please credit "Mischa, PhysProof project". The package holds no data files of others, only results of the project's own calculations.
+The preprints and their packages in `public/papers/` are the project's own work. They are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (archived on Zenodo under [10.5281/zenodo.25858954](https://doi.org/10.5281/zenodo.25858954) and [10.5281/zenodo.25858984](https://doi.org/10.5281/zenodo.25858984)), not under the MIT licence. Please credit "Mischa, PhysProof project". The packages hold no data files of others, only results of the project's own calculations and simulations.
 
 `public/lab_noise.wasm` holds measured values. They come from two papers under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), read from the Cobaya copies of their data releases, which state no licence of their own:
 
