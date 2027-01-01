@@ -2517,7 +2517,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'layers-up-to-24', 'Latest milestone must be layers-up-to-24');
+  assert.equal(chronicleDoc.milestones[0].id, 'a-processor-model-that-checks-a-proof', 'Latest milestone must be a-processor-model-that-checks-a-proof');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'timer-assumption-gone'), 'timer-assumption-gone must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'two-programs-take-turns'), 'two-programs-take-turns must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'verilog-text-matches-the-design'), 'verilog-text-matches-the-design must remain in chronicle milestones');

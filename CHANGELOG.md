@@ -9,17 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.19.169] - 2026-12-31
 ### Added
-- **Lab Page `#lab/doors` (`public/lab_doors.*`):** seven doors out of general relativity, if Einstein's equation comes from heat. Some are shut by a theorem, some are open, and each says what was assumed. The small program in the browser draws and proves nothing.
-- **9 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0564` to `PP-0574`.
-- **Pictures `386` to `394`:** energy from two points, one statement in two forms, one number for a light ray, what can shift, noise against coherence, links that fade with distance, entropy that stops growing, noise that limits the steps, and the classical class inside the quantum one.
-- **6 Journal Entries (`chronicle/milestones.json`):** three more empty gaps, the chain of springs, noise or lost coherence, energy from two points, what can still differ in the heat argument, and the layered universes up to 24 points.
-- **2 Engine Reports in Docs (`public/docs_data.js`):** plan and result of the exact sums over layered orders.
+- **Processor Isolation Preprint (`public/papers/two-programs-kept-apart.{pdf,zip}`, `docs/papers/two-programs-kept-apart.md`, `public/docs_data.js`, `public/papers.js`, `docs/README.md`):** published *Two programs kept apart, proved down to the processor's Verilog text* (10 pages, CC BY 4.0, Zenodo DOI `10.5281/zenodo.25858984`, not peer reviewed) alongside its source/simulation package in the Docs `PAPERS & PREPRINTS` section and under the `#os` and `#soc` doc scopes.
 
 ### Changed
-- **Dark Energy Paper (`public/papers/dark-energy.pdf`, `.zip`):** the final version of 1 January 2027, the same files as on Zenodo under `10.5281/zenodo.25858954`. It names its author, its date and its DOI; the numbers and the science are unchanged.
-- **Pages on Open Gaps (`Sun`, `GaiaSimulation`, `AwarenessGaps`, `MetatheoryGaps`):** three empty statements are gone and replaced by theorems. Whether the class NP lies in BQP stays open, with a statement that now says so.
-- **Engine (`#engine`, records of the repository):** 576 planted errors in 82 modules, all caught.
-- **Data of Long Pages (`scripts/metadata_v2.py`):** sent without repeated field names, 107 KB less, with the same content. The limit for all pages together stays at 5 MB.
+- **Updated Dark-Energy Preprint Files (`public/papers/dark-energy.{pdf,zip}`, `docs/papers/dark-energy-counting-noise.md`, `NOTICE.md`, `.zenodo.json`):** replaced both files with the exact Zenodo-archived v1.0 PDF and ZIP (`10.5281/zenodo.25858954`, dated 1 January 2027 with author ORCID and DOI) and updated CC BY 4.0 attribution to cover both preprints in `public/papers/`.
 
 ## [0.19.168] - 2026-12-31
 ### Added

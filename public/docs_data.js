@@ -570,6 +570,14 @@ export const DOC_META = Object.freeze({
     date: '2026-12-30', docType: 'receipt', signal: '41 certificates', words: 2457,
     summary: 'Certificates for 41 cases of controllers in idealised models, accepted by Lean and a second kernel without axioms. Where a small network was compared with a linear controller, the network was never better. 41 certificates are not 41 comparisons, and larger networks were not tested.',
   },
+  'forge:docs/research/2026-12-31_map6_layered_order_sums_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: 'Exact, not proved', words: 2512,
+    summary: 'Exact 4D Benincasa-Dowker sums over all three-layer orders through n=23 at all three couplings and n=24 at theta=pi on a local GPU, checked with seven primes. The n=20 dip levels off, finite sizes prove nothing about the limit, and link B6 stays missing.',
+  },
+  'forge:docs/research/2026-12-31_map6_layered_order_sums_plan.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Plan, fixed first', words: 2601,
+    summary: 'Pre-registered plan committed before running the n=21 to n=24 exact 4D Benincasa-Dowker layered-order sums on a local GPU, fixing decision rules, seven-prime cross-checks, and the boundary that finite-size sums prove nothing asymptotically.',
+  },
   'forge:docs/research/2026-12-30_gpu4_layered_order_sums_cpu_receipt.md': {
     date: '2026-12-30', docType: 'receipt', signal: 'Exact, not proved', words: 2003,
     summary: 'Sums of phases over orders with three layers, with the action in four dimensions, for up to 20 points, and over all orders of up to 11 points. The integers are exact and checked in two ways. Finite sizes prove nothing about the limit.',
@@ -878,8 +886,20 @@ export const DOC_META = Object.freeze({
     date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 521,
     summary: 'Directory index of OLED UI specs, bare-metal Wasm/WebGPU benchmarks, and production audits inside mischa-thisness/physproof-live.',
   },
+  'live:docs/papers/two-programs-kept-apart.md': {
+    date: '2026-12-31', docType: 'research', signal: 'PREPRINT · ZENODO DOI', words: 753,
+    summary: 'Archived CC BY 4.0 preprint (Zenodo 10.5281/zenodo.25858984) proving two-program noninterference and liveness in Lean 4 down to a 762-line RISC-V Verilog text under Lean-defined semantics.',
+    paper: {
+      pdf: '/papers/two-programs-kept-apart.pdf',
+      zip: '/papers/two-programs-kept-apart.zip',
+      doi: '10.5281/zenodo.25858984',
+      doiUrl: 'https://doi.org/10.5281/zenodo.25858984',
+      conceptDoi: '10.5281/zenodo.25858983',
+      license: 'CC BY 4.0',
+    },
+  },
   'live:docs/papers/dark-energy-counting-noise.md': {
-    date: '2026-12-31', docType: 'research', signal: 'PREPRINT · ZENODO DOI', words: 825,
+    date: '2026-12-31', docType: 'research', signal: 'PREPRINT · ZENODO DOI', words: 824,
     summary: 'Archived CC BY 4.0 preprint (Zenodo 10.5281/zenodo.25858954) testing Everpresent Lambda Model 1 counting noise against DESI DR2 BAO and three supernova samples via tempered SMC.',
     paper: {
       pdf: '/papers/dark-energy.pdf',
@@ -904,6 +924,7 @@ export const PANEL_DOCS = {
       {
         label: 'PAPERS & PREPRINTS',
         items: [
+          { kind: 'PAPER', tag: '10.5281/zenodo.25858984', title: 'Two programs kept apart, proved down to the processor\'s Verilog text', repo: 'live', path: 'docs/papers/two-programs-kept-apart.md' },
           { kind: 'PAPER', tag: '10.5281/zenodo.25858954', title: 'Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae', repo: 'live', path: 'docs/papers/dark-energy-counting-noise.md' },
         ],
       },
@@ -916,6 +937,7 @@ export const PANEL_DOCS = {
       {
         label: 'PAPERS & PREPRINTS',
         items: [
+          { kind: 'PAPER', tag: '10.5281/zenodo.25858984', title: 'Two programs kept apart, proved down to the processor\'s Verilog text', repo: 'live', path: 'docs/papers/two-programs-kept-apart.md' },
           { kind: 'PAPER', tag: '10.5281/zenodo.25858954', title: 'Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae', repo: 'live', path: 'docs/papers/dark-energy-counting-noise.md' },
         ],
       },
@@ -1162,8 +1184,14 @@ export const PANEL_DOCS = {
   },
   os: {
     title: 'VERIFIED RV64GC OS & SYSTEM DOCS',
-    subtitle: 'Zero-Mathlib physproof-system (Layers 1–4) Council decisions, Tacit superopt research, global PCC & trust contract.',
+    subtitle: 'Zero-Mathlib physproof-system (Layers 1–4) preprints, Council decisions, Tacit superopt research, global PCC & trust contract.',
     groups: [
+      {
+        label: 'PAPERS & PREPRINTS',
+        items: [
+          { kind: 'PAPER', tag: '10.5281/zenodo.25858984', title: 'Two programs kept apart, proved down to the processor\'s Verilog text', repo: 'live', path: 'docs/papers/two-programs-kept-apart.md' },
+        ],
+      },
       {
         label: 'COUNCIL & DEEP RESEARCH',
         items: [
@@ -1203,8 +1231,14 @@ export const PANEL_DOCS = {
   },
   soc: {
     title: 'PHYSPROOF-SOC SILICON & RTL DOCS',
-    subtitle: 'Verified RTL & pure-CIC_0 Cmos0 blueprints, SKY130A hardware boundary decisions & cross-stack reports for #soc.',
+    subtitle: 'Preprints, RTL & pure-CIC_0 Cmos0 blueprints, SKY130A hardware boundary decisions & cross-stack reports for #soc.',
     groups: [
+      {
+        label: 'PAPERS & PREPRINTS',
+        items: [
+          { kind: 'PAPER', tag: '10.5281/zenodo.25858984', title: 'Two programs kept apart, proved down to the processor\'s Verilog text', repo: 'live', path: 'docs/papers/two-programs-kept-apart.md' },
+        ],
+      },
       {
         label: 'SILICON BLUEPRINT & COUNCIL',
         items: [
@@ -1354,6 +1388,8 @@ export const PANEL_DOCS = {
           { kind: 'SPEC', tag: 'PLAN · CONTROLLERS', title: 'Plan for the Controller Comparisons on a Local Graphics Card (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_gpu2_local_rtx5090_protocol.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Search for Counterexamples Before Proving: 2 of 20 Modules Held a False Statement', repo: 'forge', path: 'docs/research/2026-12-31_gpu3_r6_counterexample_sweep_receipt.md' },
           { kind: 'SPEC', tag: 'PLAN · COUNTEREXAMPLES', title: 'Plan for the Search for Counterexamples: Four Planted Mistakes and Four True Controls', repo: 'forge', path: 'docs/research/2026-12-31_gpu3_r6_pilot_prereg.md' },
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Exact 4D Layered-Order Sums Through 23 Points (All 3 Couplings) and 24 Points (pi): n=20 Dip Levels Off (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_map6_layered_order_sums_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · EXACT SUMS', title: 'Pre-Registered Plan for Exact 4D Layered-Order Sums From 21 to 24 Points (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_map6_layered_order_sums_plan.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'An Exact Sum Over All Layered Orders on 24 Points, and All Sizes up to 20 Points (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_gpu4_local_rtx5090_k6_and_n20_receipt.md' },
           { kind: 'SPEC', tag: 'PLAN · EXACT SUMS', title: 'Plan for the Sums Over Layered Orders on 24 Points: Checks and Stopping Rules (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_gpu4_local_rtx5090_protocol.md' },
           { kind: 'AUDIT', tag: 'SIMULATED · NO CERTIFICATE', title: 'Four Planted Chip Faults That Simulation Missed, and a Run That Caught All 81 (Computed and Simulated, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_open5_four_missed_rtl_faults_receipt.md' },

@@ -7,7 +7,7 @@
 - **Files:** [PDF (6 pages)](https://physproof.thisness.us/papers/dark-energy.pdf) · [Data, source & code package (ZIP)](https://physproof.thisness.us/papers/dark-energy.zip)
 - **Related Views:** [Counting Noise Lab (`#lab/noise`)](https://physproof.thisness.us/#lab/noise) · [Dark Energy Exhibit (`#lab/exhibits/dark-energy`)](https://physproof.thisness.us/#lab/exhibits/dark-energy) · [Archived Software (`physproof-live`, doi:10.5281/zenodo.25628749)](https://doi.org/10.5281/zenodo.25628749)
 - **Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Status:** Preprint of 1 January 2027, first shown on this website on 28 December 2026. The PDF and the ZIP here are the same files as on Zenodo. **Not peer reviewed, not submitted to a journal, and not checked by anybody outside the project.**
+- **Status:** Preprint of 1 January 2027 (UTC, drafted 28 December 2026), archived on Zenodo. **Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project.**
 
 ---
 

@@ -640,8 +640,8 @@
           "repo": "live",
           "path": "public/lab.js",
           "label": "public/lab.js (Landauer panel)",
-          "url": "/?src=public/lab.js&repo=live&line=1758",
-          "line": 1758
+          "url": "/?src=public/lab.js&repo=live&line=1754",
+          "line": 1754
         },
         {
           "repo": "live",
@@ -1686,7 +1686,7 @@
         "extended_max_x": 2.0,
         "slider_max_x": 4.0,
         "default_x": 2.5,
-        "permanent_sorry_modules": 10,
+        "permanent_sorry_modules": 11,
         "guard_mutants_defined": 331,
         "verify_proof_key": "goodhart_divergence_cic0",
         "co_anchors_note": "Transparency note: per-closure predicate.epistemic.co_anchors arrays are currently [] (pending per-closure attachment); Plane-1 aggregate co-anchor checks (mm0-c, cake_lpr, ethos_eunoia_cpc, carcara_alethe) live in predicate.noetheron_epistemology.co_anchors.",
@@ -1698,7 +1698,7 @@
             "attack": "Silently erase a research-frontier sorry in PermanentSorryRegistry.lean to inflate theorem counts.",
             "gate": "assert_permanent_sorry_registry_valid",
             "outcome": "REJECTED",
-            "detail": "Compile-time gate guards all 10 registered frontier modules (incl. SheafOfSorries & HonestGaps); unauthorized discharge fails RootGates."
+            "detail": "Compile-time gate guards all 11 registered frontier modules (incl. SheafOfSorries & HonestGaps); unauthorized discharge fails RootGates."
           },
           {
             "id": "spoof94-dotted-axiom",
