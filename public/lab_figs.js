@@ -1375,6 +1375,55 @@ const FIGS = {
     parts: [
       [0, 0.02, 0.48, 0.96, 'One unlabelled causal order', 'Coordinates erased: only which dot lies in the future of which remains. Lean proves non-empty finite families (m > 0) of continuous Ω > 0 finite-volume pairwise non-isometric conformally flat 4D spacetimes at known density are identifiable by a family-dependent rule as ρ → ∞ (E0).', 'A bare web of cause and effect from a flat or gently curved 4D double cone, with all coordinates erased.'],
       [0.52, 0.02, 0.48, 0.96, 'Held-out accuracy vs N', 'Measured curve at Hτ = 0.50 (computed in Forge, not proved): f_2 reaches 95.0% at N = 40,960 dots, while the Hτ = 0.00 flat-vs-flat null stays near 50%.', 'How accurately the computer tells curved from flat as the dot count grows, crossing 95% around 40,960 dots.'],
+      ],
+    },
+
+  tent: {
+    draw(g, p, W, H, t, s) {
+      const N = 8, ln2 = Math.LN2;
+      const page = (k) => {
+        const m = 1 << k, n = 1 << (N - k);
+        if (m <= 1 || n <= 1) return 0;
+        const a = Math.min(m, n), b = Math.max(m, n);
+        let sum = 0;
+        for (let j = a * b; j > b; j--) sum += 1 / j;
+        return sum - (a - 1) / (2 * b);
+      };
+      const left = s ? W * 0.06 : W * 0.05, right = s ? W * 0.94 : W * 0.54;
+      const x = scale(0, N, left, right), y = scale(0, 4.2 * ln2, H * 0.84, H * 0.12);
+      const up = span(N, (_, k) => [x(k), y(Math.min(k, N - k) * ln2)]);
+      const lo = span(N, (_, k) => [x(k), y(Math.max(0, Math.min(k, N - k) - 1) * ln2)]);
+      const sharp = span(N, (_, k) => {
+        const m = 1 << k, n = 1 << (N - k);
+        return [x(k), y(Math.log((m * n + 1) / (m + n)))];
+      });
+      const pg = span(N, (_, k) => [x(k), y(page(k))]);
+      p.area([...up, ...[...lo].reverse()], C.ok, 0.14);
+      p.line([[left, y(0)], [right, y(0)]], C.edge, 1);
+      p.line(up, C.ok, 1.6);
+      p.line(lo.slice(1, -1), C.ok, 1.1, [3, 2]);
+      p.line(sharp, C.open, 1.3, [2, 2]);
+      p.line(pg, C.neon, 1.8);
+      const activeK = t ? Math.round(N * wave(t, 0.9)) : 4;
+      p.dot(x(activeK), y(page(activeK)), s ? 2.4 : 4, C.hi);
+      if (s) return;
+      p.text(x(N / 2), H * 0.1, 'min(ln m, ln n)', C.ok, 'center');
+      p.text(left, H * 0.96, `k = ${activeK} of ${N}`, C.ink);
+      const px = scale(0, N, W * 0.62, W * 0.96), py = scale(0, 1.05, H * 0.84, H * 0.14);
+      const pur = span(N, (_, k) => {
+        const m = 1 << k, n = 1 << (N - k);
+        return [px(k), py((m + n) / (m * n + 1))];
+      });
+      p.line([[px(0), py(0)], [px(N), py(0)]], C.edge, 1);
+      p.line([[px(0), py(1)], [px(N), py(1)]], C.bad, 1, [2, 3]);
+      p.line(pur, C.ok, 1.7);
+      p.dot(...pur[activeK], 4, C.hi);
+      p.text(px(N), H * 0.11, 'product = 1', C.bad, 'right');
+      p.text(px(N / 2), H * 0.96, '(m+n)/(mn+1)', C.ok, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.56, 0.96, 'Entropy tent across cuts', 'N = 8 qubits: green band [min(ln m, ln n) − ln 2, min(ln m, ln n)] and amber purity-deficit lower bound are proved in Lean for the Haar ensemble mean; cyan is the Page (1993) formula (computed reference, not proved in Lean).', 'Move qubits outside one by one: on average for a uniformly random pure state, entropy rises until halfway and then falls back to zero like a tent.'],
+      [0.58, 0.02, 0.42, 0.96, 'Exact Haar mean purity vs product control', 'Green U-curve: exact unitary-invariant mean purity (m + n)/(mn + 1) (proved in Lean). Red dashed ceiling: fixed product state |0…0⟩ with purity 1 and entropy 0 across cuts (2-qubit control proved in Lean; N = 8 plotted for comparison).', 'On average over random pure states, purity dips near the middle, whereas a fixed unentangled state stays stuck at 1 across the top.'],
     ],
   },
 };

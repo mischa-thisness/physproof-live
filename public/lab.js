@@ -646,6 +646,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Can one random causal order tell which spacetime it came from?', 'PROVED IN LEAN (E0) + COMPUTED OFF-KERNEL',
       'Lean proves that for any non-empty finite list (m > 0) of continuous strictly positive (Ω > 0), finite-volume, pairwise non-isometric conformally flat 4D spacetimes at a known density ρ → ∞, a family-dependent rule identifies the spacetime with error → 0. Separate off-kernel GPU simulations find ~40,960 dots for 95% held-out accuracy at H τ = 0.50 (computed, not proved). Hauptvermutung remains open.',
       'Scatter dots into a flat or gently curved 4D double cone, erase all coordinates, and try to guess which world the web of cause and effect came from, beside the computer’s held-out accuracy curve.'] },
+  { key: 'tent', label: '28 WHAT COMES BACK OUT', badge: 'E0 · HAAR BIPARTITE STATES', title: 'What Comes Back Out: Random-State Purity and Entropy Tent',
+    tip: ['What comes back out of a random pure quantum state?', 'PROVED IN LEAN (E0)',
+      'Assuming a unitary-invariant probability measure on finite-dimensional bipartite pure states: exact mean purity (m + n)/(mn + 1), mean von Neumann entropy (in nats) in [min(ln m, ln n) − ln 2, min(ln m, ln n)], and purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)). Excludes gravity, black-hole dynamics, single-draw concentration, and the exact Page (1993) formula (computed in Wasm).',
+      'Split a pure quantum state picked evenly at random and move one quantum bit outside at a time. On average, the outside piece looks almost like noise early on; past halfway, its entropy has to fall back down like a tent. Nothing here is about gravity or black holes.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
