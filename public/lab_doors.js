@@ -5,7 +5,7 @@
 // fluctuation threshold. All live arithmetic runs in lab_doors.wasm; no Lean proof covers the Wasm code or data tables.
 
 const kit = await import(`./lab_kit.js${new URL(import.meta.url).search}`);
-const { el, svg, tip, put, set, button, card, row, choice } = kit;
+const { el, svg, tip, put, set, button, card, row } = kit;
 
 const WASM_TAG = 'COMPUTED IN WASM';
 const OFF_KERNEL_TAG = 'COMPUTED OFF-KERNEL (NOT PROVED)';
@@ -38,12 +38,12 @@ export const UNIMODULAR_SECTORS = Object.freeze([
     label: 'BARYONS',
     scaling: 'Ω_b (1 + z)³',
     xi_needed: { rec: 7.621e-22, bbn: 2.911e-28, hadron: 4.159e-31, ew: 7.278e-34 },
-    bound_label: 'White-noise CSL X-rays (XENONnT SR0 95% CL; Majorana 95% CL)',
+    bound_label: 'White-noise CSL X-rays (XENONnT SR0 95% CL; Majorana 95% CL at z = 7×10¹¹)',
     bound_ref_cutoff: 'hadron',
     bound_xi: 1.227377996517139e-34,
     bound_xi_alt: 1.6387154872418017e-32,
     is_loss: 0, // WRONG SIGN: energy GAIN -> Delta Lambda < 0
-    mechanism_status: 'RULED OUT FOR MECHANISM (WRONG SIGN & < 0.03% XENONnT / < 3.94% Majorana); colored-noise and non-CSL baryon leaks stay OPEN',
+    mechanism_status: 'RULED OUT FOR MECHANISM (WRONG SIGN; 0.030% XENONnT SR0 and 3.94% Majorana at z = 7×10¹¹, 4.06% at +1σ_sys); colored-noise and non-CSL baryon leaks stay OPEN',
   },
   {
     key: 'photons',
@@ -95,23 +95,23 @@ export const DOORS = Object.freeze([
     blocker: 'Question 2: identical to general relativity',
     qs: ['yes', 'no', 'no', 'no', 'na'],
     qNotes: 'Every additive, degree-2 future-null, Lorentz-invariant pointwise curvature term equals c · Ric(k, k) and rescales G only.',
-    letsThrough: 'Nothing observable escapes this door. An algebraic curvature term evaluated at one point on a local horizon must be proportional to the null Ricci component (tidal Weyl curvature drops out), so it only rescales Newton’s constant G_eff = G / (1 + 4 G ħ c). Internal shear dissipation proportional to the Einstein tensor also returns exact general relativity with G′ = G / (1 − 4 G ħ ζ).',
+    letsThrough: 'Nothing observable escapes this door. If a pointwise algebraic curvature scalar on a local horizon is additive in curvature, positive degree-2 homogeneous in future-null directions, and restricted Lorentz (SO+(1,3)) invariant, then it must equal c · Ric(k, k) (tidal Weyl curvature drops out). On a preconnected open U with ħ > 0, G > 0, and positive rescaled coupling 1 + 4 G ħ c > 0, that only rescales Newton’s constant to G_eff = G / (1 + 4 G ħ c). Internal shear dissipation proportional to the Einstein tensor with 1 − 4 G ħ ζ > 0 also returns general relativity with G′ = G / (1 − 4 G ħ ζ).',
     predicted: 'G_eff = G / (1 + 4 G ħ c); Weyl curvature gives 0',
     openedData: 'Indistinguishable from general relativity because G is measured directly',
-    scope: 'Pointwise algebraic rigidity proved; pointwise-Clausius lift pinned (contains sorry); GR-viscosity shear proved',
+    scope: 'Pointwise algebraic rigidity proved; pointwise-Clausius lift pinned (contains sorry); GR-viscosity shear proved (1 − 4 G ħ ζ > 0)',
     formalStatus: 'Rigidity & shear proved; pointwise lift pinned',
     candidates: [
       {
         name: 'Pointwise algebraic horizon curvature shift',
         status: 'CLOSED',
         tone: 'is-closed',
-        detail: 'Lorentz invariance, additivity, and degree-2 future-null scaling kill all Weyl components and collapse every pointwise scalar to c · Ric(k, k), shifting G without altering any observable.',
+        detail: 'Additivity in curvature, positive degree-2 future-null scaling, and SO+(1,3) invariance kill all Weyl components and collapse every pointwise scalar to c · Ric(k, k), shifting G whenever 1 + 4 G ħ c > 0 without altering any observable.',
       },
       {
         name: 'Shear entropy with Einstein-tensor viscosity',
         status: 'CLOSED (FAILS Q2)',
         tone: 'is-closed',
-        detail: 'Solution set equals classical general relativity with G′ = G / (1 − 4 G ħ ζ), leaving zero observable deviation.',
+        detail: 'On preconnected U with ħ > 0, G > 0, and 1 − 4 G ħ ζ > 0, the solution set equals classical general relativity with G′ = G / (1 − 4 G ħ ζ), leaving zero observable deviation.',
       },
     ],
   },
@@ -127,7 +127,7 @@ export const DOORS = Object.freeze([
     blocker: 'Question 3: free rate ξ, start z_max, and Λ_(−∞)',
     qs: ['split', 'yes', 'no', 'split', 'split'],
     qNotes: 'Removes local conservation instead of adding a force, but neither information nor unimodular gravity fixes ξ, z_max (10¹²× to 3×10²³× span), or Λ_(−∞).',
-    letsThrough: 'Dropping exact local energy-momentum conservation while keeping the local horizon Clausius rule and an integrable energy current (dJ = 0) lets lost matter or radiation energy accumulate in a time-varying dark energy Λ(t). On smooth flat expanding spacetimes, Lean proves ΔΛ = 8πG ∫ ξ ρ dt with sign and upper-bound monotonicity.',
+    letsThrough: 'Dropping exact local energy-momentum conservation while keeping the local horizon Clausius rule and an integrable energy current (dJ = 0) lets lost matter or radiation energy accumulate in a time-varying dark energy Λ(t). On smooth flat expanding spacetimes (a > 0, G > 0, ħ > 0), Lean proves ΔΛ = 8πG ∫ ξ ρ dt, with sign and upper-bound monotonicity when ρ ≥ 0 (or ρ > 0) and t₁ ≤ t₂ (t₁ < t₂).',
     predicted: 'Baryons 4.16 × 10⁻³¹ s⁻¹ (z_hadron); span 10¹²× to 3.22 × 10²³×',
     openedData: 'White-CSL: −0.030% XENONnT / −3.94% Majorana (wrong sign); causal-set light ≤ +0.143%; DM & ν open',
     scope: 'Mechanism-specific bounds only (never model-independent); early leaks (z ≥ 10⁹) freeze before recombination',
@@ -191,7 +191,7 @@ export const DOORS = Object.freeze([
     blocker: 'Question 3: model-dependent 9 to 11 decade window',
     qs: ['yes', 'yes', 'no', 'yes', 'yes'],
     qNotes: 'Sole core candidate boxed in from both sides (decoherence below, metric jitter above); continuous/Markovian window stays 9 to 11 decades wide.',
-    letsThrough: 'Forcing the metric to carry classical information only (or adding residual noise to the local Clausius relation) breaks unitary quantum-gravity entanglement. Complete positivity forces a matrix tradeoff D₁ D₀⁻¹ D₁† ≤ 2 D₂ between quantum decoherence D₀ and classical gravitational jitter D₂ (proved in Lean for finitely many jumps).',
+    letsThrough: 'Forcing the metric to carry classical information only (or adding residual noise to the local Clausius relation) breaks unitary quantum-gravity entanglement. For finitely many jumps with positive-semidefinite rate matrices, assuming D₀ has a Hermitian inverse D₀⁻¹, complete positivity forces a matrix tradeoff D₁ D₀⁻¹ D₁† ≤ 2 D₂ between quantum decoherence D₀ and classical gravitational jitter D₂ (proved in Lean).',
     predicted: '9 to 11 decade open window; osmium resonant floor 0.628 mHz (Q = 2.08 × 10¹⁰)',
     openedData: 'Gisler ’22 nanowire 0.297 m² s⁻³ (14.5 dec. below Cavendish); 172 kDa Na; ⁸⁷Rb excludes LOCC',
     scope: 'Ultra-local continuous without Φ_b suppression excluded; discrete-jump GPSL evades vacuum noise',
@@ -255,7 +255,7 @@ export const DOORS = Object.freeze([
     blocker: 'Question 3: free smearing length l_k (single-point forces ≥ 58.4 m)',
     qs: ['yes', 'yes', 'no', 'no', 'yes'],
     qNotes: 'Intermediate length l_k is free; single-point cosmological curvature recovery forces a macroscopic ≥ 58.4 m floor, while ensemble averages fail Q4.',
-    letsThrough: 'Replacing local differential operators by a smeared retarded wave operator □_ρ on one fixed Planck-density Poisson sprinkling steps outside continuum pointwise rigidity. Lean proves single-sprinkling convergence at one tip for ε = ρ^(−α) with α ∈ (2/3, 1), while unsmeared sprinklings fail with probability 1.',
+    letsThrough: 'Replacing local differential operators by a smeared retarded wave operator □_ρ on one fixed Planck-density Poisson sprinkling steps outside continuum pointwise rigidity. On 4D flat-slice de Sitter causal diamonds (H > 0) for smooth (C^∞) test fields φ, Lean proves single-sprinkling convergence at one tip holds for macroscopic smearing ε = ρ^(−α) with α ∈ (2/3, 1), while for the constant-1 test field (φ ≡ 1, ρ ≥ 54 H⁴, δ ≤ 6 H²) the unsmeared operator deviates by at least δ with probability 1.',
     predicted: 'l_k ≥ 58.4 m (α = 3/5, R_H) or 673 km (Lean α = 2/3); clock ΔE ~ 2.14 × 10¹² eV',
     openedData: 'NO direct lab bound on non-analytic □_ρ yet (analytic Al/LHC bounds do not transfer)',
     scope: 'Analytic drumhead (2 × 10⁻¹⁵ m) and LHC (7 × 10⁻²⁰ m) bounds quarantined; ²⁰Na γ test proposed only',
@@ -287,7 +287,7 @@ export const DOORS = Object.freeze([
     blocker: 'Question 3 & 4: free constants or > 72 decades below tests',
     qs: ['split', 'yes', 'no', 'split', 'yes'],
     qNotes: 'Log-area rescales G at one area and sits 72 decades below Cassini for 1 M☉; Barrow power Δ ≤ 1.4 × 10⁻⁴; whole-bit horizons wait for LISA.',
-    letsThrough: 'Breaking linear area proportionality S = A / (4 G ħ) via logarithmic corrections, fractional area powers, discrete area steps, or volume terms escapes constant-G rigidity. Lean proves a log-area term γ_log ln A equals GR with rescaled G at one area, separates across two distinct areas, and stays below 10⁻⁷⁰ for solar-mass black holes.',
+    letsThrough: 'Breaking linear area proportionality S = A / (4 G ħ) via logarithmic corrections, fractional area powers, discrete area steps, or volume terms escapes constant-G rigidity. On preconnected U with ħ > 0, G > 0, A > 0, and 1 + 4 γ_log G ħ / A > 0, Lean proves a log-area term γ_log ln A equals GR with rescaled G at one area, separates across two distinct areas, and stays below 10⁻⁷⁰ for solar-mass black holes (r ≥ 2950 m, |γ_log| ≤ 1000, G ħ ≤ (17 × 10⁻³⁶)²).',
     predicted: '1 M☉ log-area shift 9.53 × 10⁻⁷⁸; Barrow Δ unfixed; whole-bit spacing α unfixed',
     openedData: 'Cassini uncertainty 2.3 × 10⁻⁵ (72.4 dec. larger); BBN Δ ≤ 1.4 × 10⁻⁴; LISA needed for bits',
     scope: 'Tiny positive couplings stay open; volume-law entropy adds multiple extra assumptions (fails Q1)',
@@ -333,51 +333,51 @@ const THEOREMS = [
   [
     'lorentzInvariant_null_curvature_scalar_eq_const_ricci',
     '∃! c : ℝ, ∀ R k, IsFutureNull k → F R k = c · ricciNull R k (and Weyl witness vanishes identically)',
-    'Pointwise 4D algebraic curvature tensor (antisymmetry + Bianchi); F additive in R, positive degree-2 homogeneous in future-null k, SO+(1,3)-invariant; 4 sharpness controls',
-    'PROVED IN LEAN (NullCurvatureTensorRigidity.lean, 3 standard axioms [propext, Classical.choice, Quot.sound]): proves Weyl curvature drops out and only c · Ric(k, k) survives pointwise.',
-    'Any Lorentz-invariant local curvature rule at a point on a horizon reduces to a single constant times the Ricci null projection.',
+    'Pointwise 4D algebraic curvature tensor (antisymmetry + Bianchi); F additive in R (hadd), positive degree-2 homogeneous on future-null k (hscale), SO+(1,3)-invariant (hlorentz); 4 sharpness controls',
+    'PROVED IN LEAN (NullCurvatureTensorRigidity.lean, 3 standard axioms [propext, Classical.choice, Quot.sound]): under hadd, hscale, and SO+(1,3) invariance, Weyl curvature drops out and only c · Ric(k, k) survives pointwise.',
+    'If a local curvature rule at a point on a horizon is additive in curvature, quadratic in future-null scaling, and SO+(1,3)-invariant, it reduces to a single constant times the Ricci null projection.',
   ],
   [
     'pointwise_curvature_clausius_solutions_eq_gr_rescaled_G & clausius_rescaled_G_witness_and_four_doors',
     'ModifiedPointwiseSolutions U ħ G F = NonlinearGRSolutions U G_eff with G_eff = G / (1 + 4 G ħ c), paired with six escape-door separation witnesses',
-    'PINNED STATEMENT (ClausiusLocalCurvatureInvariance.lean, CONTAINS sorry · NOT YET PROVED): Preconnected U, ħ > 0, G > 0, 1/(4 G ħ) + c > 0',
-    'PINNED TARGET (contains sorry, not yet kernel-discharged): lifts pointwise algebraic rigidity into full ModifiedPointwiseSolutions = NonlinearGRSolutions U G_eff and bundles the six escape doors.',
-    'Pinned blueprint statement connecting pointwise rigidity to rescaled G and the escape doors; still contains sorry and is NOT claimed proved.',
+    'PINNED STATEMENT (ClausiusLocalCurvatureInvariance.lean, CONTAINS sorry · NOT YET PROVED): IsPreconnected U, ħ > 0, G > 0, hadd, hscale, SO+(1,3) hlorentz, and positive rescaled coupling 1/(4 G ħ) + c > 0 (1 + 4 G ħ c > 0)',
+    'PINNED TARGET (contains sorry, not yet kernel-discharged): lifts pointwise algebraic rigidity into ModifiedPointwiseSolutions = NonlinearGRSolutions U G_eff under IsPreconnected U, ħ > 0, G > 0, hadd, hscale, hlorentz, and 1 + 4 G ħ c > 0, and bundles the six escape doors.',
+    'Pinned blueprint statement connecting pointwise rigidity to rescaled G (assuming positive rescaled coupling) and the escape doors; still contains sorry and is NOT claimed proved.',
   ],
   [
     'entropy_fluctuation_sharp_oneNat_threshold',
-    'Tail-split bound V ≤ (t/(t−1)) D ln d + t² + 1; if D ≤ δ < 1 eventually then V < S eventually; for every c > 0, spikyUniformStateParam c d has D → c and V/S → c; for δ > 1, ∃ family with D ≤ δ and V > S',
-    'Finite-dimensional MState (Fin d) with d n → ∞, t > 1, c > 0; pure spectral math (E0), no horizon backreaction or interferometer model',
-    'PROVED IN LEAN (EntropyFluctuationBound.lean, 3 standard axioms, zero sorry): establishes the sharp 1-nat separation between entropy count and modular variance.',
-    'Pure spectral theorem proving the sharp 1-nat threshold between quiet and trembling states with the same microstate count.',
+    'Tail-split bound V ≤ (t/(t−1)) D ln d + t² + 1; if D ≤ δ < 1 eventually as d → ∞ then V < S eventually; for every c > 0, spikyUniformStateParam c d has D → c and V/S → c; for δ > 1, ∃ family with D ≤ δ and V > S',
+    'Finite-dimensional MState (Fin d) with d n → ∞, t > 1, c > 0 (and 0 < c < ln d for the spiky branch); pure spectral math (E0), no horizon backreaction or interferometer model',
+    'PROVED IN LEAN (EntropyFluctuationBound.lean, 3 standard axioms, zero sorry): establishes the sharp 1-nat asymptotic separation between entropy count and modular variance.',
+    'Pure spectral theorem proving the sharp 1-nat asymptotic threshold between quiet and trembling states with the same microstate count.',
   ],
   [
     'flrw_variable_lambda_integral_and_bounds',
-    'ΔΛ = 8πG ∫_{t₁}^{t₂} ξ(t) ρ(t) dt with exact equivalence to VariableLambdaSolutions, sign monotonicity (ξ ≥ 0 raises Λ, ξ ≤ 0 lowers Λ), and 3 explicit dust witnesses (+leak, −leak, 0-leak)',
-    'Smooth flat FLRW (a > 0, G > 0, ħ > 0, smooth ρ, p, φ), ρ′ + 3 H (ρ + p) = −ξ ρ, local Clausius (η = 1/(4 G ħ)), 8πG ∇T = ε ∂φ',
-    'PROVED IN LEAN (VariableLambdaEnergyLeak.lean, 3 standard axioms, zero sorry): formalizes the exact integral linking energy non-conservation to ΔΛ in flat FLRW.',
-    'Proves how energy lost by matter or radiation integrates directly into a changing cosmological term in flat expanding spacetimes.',
+    'ΔΛ = 8πG ∫_{t₁}^{t₂} ξ(t) ρ(t) dt with equivalence to VariableLambdaSolutions, sign monotonicity (ξ ≥ 0 raises Λ, ξ ≤ 0 lowers Λ), and 3 explicit dust witnesses (+leak, −leak, 0-leak)',
+    'Smooth flat FLRW on timeSlab (a > 0, G > 0, ħ > 0, smooth ρ, p, φ), ρ′ + 3 H (ρ + p) = −ξ ρ, local Clausius (η = 1/(4 G ħ)), 8πG ∇T = ε ∂φ; monotonicity & upper bounds assume ρ ≥ 0 (strict ρ > 0) and t₁ ≤ t₂ (strict t₁ < t₂)',
+    'PROVED IN LEAN (VariableLambdaEnergyLeak.lean, 3 standard axioms, zero sorry): formalizes the FLRW integral linking energy non-conservation to ΔΛ and monotonicity bounds for ρ ≥ 0, t₁ ≤ t₂.',
+    'Proves how energy lost by matter or radiation integrates into a changing cosmological term in flat expanding spacetimes, and when Λ rises or falls.',
   ],
   [
     'nonlinear_chain_solutions_eq_gr_solutions (+ higherCurvature, variable_lambda, nonEquilibrium, logArea)',
     'Unmodified chain equals GR + constant Λ; quadratic f(R), variable Λ, and two-scale log-area separate from GR; Einstein-tensor shear and single-area log-area rescale G; 1 M☉ log-area shift < 10⁻⁷⁰ < Cassini 2.3 × 10⁻⁵',
-    'Preconnected open U, ħ > 0, G > 0, admissible Lorentzian metrics and smooth symmetric stress tensors',
-    'PROVED IN LEAN (ChainObservationalEquivalence.lean, 3 standard axioms, zero sorry): proves the baseline GR equivalence and individual separation/collapse theorems for the continuum doors.',
-    'Establishes that the unmodified horizon-entropy chain equals general relativity and proves which Continuum changes genuinely differ from it.',
+    'IsPreconnected U, ħ > 0, G > 0, AdmissibleSpacetime; shear assumes 1 − 4 G ħ ζ > 0; log-area assumes A > 0, 1 + 4 γ_log G ħ / A > 0; Cassini comparison assumes r ≥ 2950 m, |γ_log| ≤ 1000, G ħ ≤ (17 × 10⁻³⁶)²',
+    'PROVED IN LEAN (ChainObservationalEquivalence.lean, 3 standard axioms, zero sorry): proves the baseline GR equivalence and individual separation/collapse theorems for the continuum doors under explicit positivity and parameter bounds.',
+    'Establishes that the unmodified horizon-entropy chain equals general relativity and proves which continuum changes genuinely differ from it under their stated positivity conditions.',
   ],
   [
     'oppenheim_matrix_schur_tradeoff',
     'Block-PSD / Schur-complement tradeoff D₁ D₀⁻¹ D₁ᴴ ≤ 2 D₂, scalar bound ‖d₁‖² ≤ 2 d₂ d₀, sharp witness, and non-CP negative control',
-    'Finitely many classical jumps with positive-semidefinite rate matrices; no time evolution, no fields, and no gravity in the Lean statement',
-    'PROVED IN LEAN (OppenheimDecoherenceTradeoff.lean, 3 standard axioms, zero sorry): formalizes the algebraic complete-positivity decoherence-diffusion tradeoff.',
-    'Proves the finite-jump mathematical tradeoff forcing classical-quantum hybrids to trade decoherence against classical noise.',
+    'Finitely many classical jumps with positive-semidefinite rate matrices; matrix Schur bound additionally assumes D₀ has a Hermitian right inverse D₀⁻¹ (K.D0 * D0inv = 1, D0inv.IsHermitian); no time evolution, no fields, and no gravity in Lean',
+    'PROVED IN LEAN (OppenheimDecoherenceTradeoff.lean, 3 standard axioms, zero sorry): formalizes the algebraic complete-positivity decoherence-diffusion tradeoff assuming a Hermitian inverse D₀⁻¹ for the matrix form.',
+    'Proves the finite-jump mathematical tradeoff forcing classical-quantum hybrids to trade decoherence against classical noise (assuming invertible Hermitian D₀⁻¹ in the matrix form).',
   ],
   [
     'smearedSprinkledOperator4_power_tendsto_in_prob',
-    'Smeared 4D Benincasa-Dowker operator □_ρ converges in L² and probability to □φ − (R/2)φ at one tip for ε = ρ^(−α), α ∈ (2/3, 1); unsmeared operator deviates with probability 1',
-    '4D flat-slice de Sitter causal diamonds, single Poisson sprinkling at density ρ → ∞, smearing exponent α ∈ (2/3, 1)',
-    'PROVED IN LEAN (DeSitterFourDimensionalSingleSetConcentration.lean, 3 standard axioms, zero sorry): proves single-sprinkling convergence requires macroscopic smearing α > 2/3 (while α = 3/5 is the open lower target).',
-    'Proves single-point curvature recovery on one random sprinkling fails without smearing and requires a large smearing scale.',
+    'Smeared 4D Benincasa-Dowker operator □_ρ converges in L² and probability to □φ − (R/2)φ at one tip for ε = ρ^(−α), α ∈ (2/3, 1); unsmeared operator on φ ≡ 1 deviates by ≥ δ with probability 1',
+    '4D flat-slice de Sitter causal diamonds (H > 0, x.1 < 0, p ∈ chronologicalPast x), single Poisson sprinkling at density ρ → ∞, smooth (C^∞) test field φ, α ∈ (2/3, 1); unsmeared control assumes φ ≡ 1, ρ ≥ 54 H⁴, δ ≤ 6 H²',
+    'PROVED IN LEAN (DeSitterFourDimensionalSingleSetConcentration.lean, 3 standard axioms, zero sorry): proves single-sprinkling convergence holds for macroscopic smearing α ∈ (2/3, 1) (with α > 3/5 as the sharper open lower target), while the unsmeared operator deviates with probability 1 on φ ≡ 1.',
+    'Proves single-point curvature recovery on one random sprinkling holds for macroscopic smearing α ∈ (2/3, 1), while the unsmeared operator fails with probability 1 on the constant-1 test field.',
   ],
 ];
 
@@ -447,8 +447,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     [
       'is-yes',
       'LOCAL CURVATURE DOOR: CLOSED',
-      'Any Lorentz-invariant curvature rule evaluated at one point on a horizon only rescales Newton’s constant G. It changes nothing you can measure, and tidal Weyl curvature drops out completely.',
-      ['Pointwise local curvature rigidity', 'PROVED RIGIDITY · LIFT PINNED', 'Algebraic null-curvature rigidity proves every additive, degree-2 future-null, SO+(1,3)-invariant curvature scalar equals c · Ric(k, k) (Weyl vanishes). The full pointwise-Clausius lift is pinned (contains sorry); GR-viscosity shear collapse is proved.', 'Adding a local curvature term at a single point on a horizon cannot create a different gravity theory; it only rescales G.'],
+      'If a local curvature rule evaluated at one point on a horizon is additive in curvature, quadratic in light-ray scaling, and symmetry-preserving (with positive rescaled coupling), it can only rescale Newton’s constant G. Tidal stretching drops out completely.',
+      ['Pointwise local curvature rigidity', 'PROVED RIGIDITY · LIFT PINNED', 'Algebraic null-curvature rigidity proves every additive, degree-2 future-null, SO+(1,3)-invariant curvature scalar equals c · Ric(k, k) (Weyl vanishes). The full pointwise-Clausius lift (with positive rescaled coupling 1 + 4 G ħ c > 0) is pinned (contains sorry); GR-viscosity shear collapse (1 − 4 G ħ ζ > 0) is proved.', 'Adding a symmetric, additive local curvature term at a single point on a horizon cannot create a different gravity theory; it only rescales G.'],
     ],
     [
       'is-no',
@@ -459,14 +459,14 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     [
       'is-warn',
       'OPEN DOORS ARE OPEN, NOT FAVORED',
-      'Dark-matter and neutrino energy leaks, curvature terms shorter than 54 micrometers, classical-metric noise windows, and non-analytic discrete wave smearing remain open because no measurement excludes them, not because data point toward them.',
+      'Dark-matter and neutrino energy leaks, curvature terms shorter than 54 micrometers, classical-metric noise windows, and discrete-grid wave smearing remain open because no measurement excludes them, not because data point toward them.',
       ['Honest open-door convention', OFF_KERNEL_TAG, 'A door without a decisive experimental exclusion is marked OPEN. Every published energy-leak bound is mechanism-specific, and analytic wave-operator limits do not transfer to non-analytic causal-set operators.', 'An open door simply means measurements have not shut it yet.'],
     ],
     [
       'is-live',
       'SAME COUNT, DIFFERENT TREMOR: 1-NAT CLIFF',
-      'Knowing how many states a horizon holds does not tell you how much it trembles. Keep the entropy gap below 1 nat and fluctuations stay smaller than entropy; give up just 1 nat and variance can match or exceed entropy.',
-      ['Sharp 1-nat fluctuation threshold', 'PROVED IN LEAN (E0)', 'Pure finite-dimensional spectral theorem: if uniform entropy gap D ≤ δ < 1 eventually as d → ∞, then modular variance V < S eventually; for every c > 0, an explicit spiky-uniform family gives D → c and V/S → c.', 'Two horizons with almost the exact same entropy can behave completely differently: one completely calm, the other trembling as loudly as its entire entropy.'],
+      'Knowing how many states a horizon holds does not tell you how much it trembles. If the state count grows large while the entropy gap stays fixed below 1 nat, fluctuations stay smaller than entropy; once the gap reaches 1 nat, variance can match or exceed entropy.',
+      ['Sharp 1-nat asymptotic fluctuation threshold', 'PROVED IN LEAN (E0)', 'Pure finite-dimensional spectral theorem: if uniform entropy gap D ≤ δ < 1 eventually as d → ∞, then modular variance V < S eventually; for every c > 0, an explicit spiky-uniform family gives D → c and V/S → c as d → ∞.', 'Two large horizons with almost the exact same entropy can behave completely differently: one completely calm, the other trembling as loudly as its entire entropy.'],
     ],
   ]) {
     const term = tip(el('dt', kind, name), ...parts);
@@ -636,7 +636,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     0.01,
     () => cTarget,
     (v) => { cTarget = v; },
-    (v) => (v <= 0.005 ? 'c = 0.00 nats (quiet uniform)' : `c = ${v.toFixed(2)} nats`),
+    (v) => (v <= 0.005 ? 'c = 0.00 nats (quiet uniform)' : v >= lnD ? `c = ${v.toFixed(2)} ≥ ln d (uniform fallback)` : `c = ${v.toFixed(2)} nats`),
     'Controls the single elevated microstate weight p_0 = c / ln d of the spiky-uniform family (at c = 0, uniform state p_0 = 1/d). As d → ∞, both entropy gap D and fluctuation ratio V/S converge to c.',
     'Slides the second horizon from completely calm (0) across the sharp 1-nat cliff (1.00) to strong trembling (> 1), while keeping the exact same state count d.'
   );
@@ -696,8 +696,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     cliffSvg,
     'Fluctuation ratio V/S vs entropy gap D',
     WASM_TAG,
-    'Cyan curve: exact spiky-uniform family (D, V/S) at the selected ln d. Solid green curve: proved tail-split upper bound min_{t>1} [(t/(t−1)) D ln d + t² + 1] / S evaluated in lab_doors.wasm. White dashed diagonal: d → ∞ limit V/S = D. Vertical dashed green line: sharp 1-nat cliff.',
-    'Watch the cyan curve and green proved ceiling both tighten onto the diagonal as ln d grows: below 1 nat, variance must stay under entropy; above 1 nat, it can beat entropy.'
+    'Cyan curve: spiky-uniform family (D, V/S) evaluated in Wasm at the selected ln d. Solid green curve: proved tail-split upper bound min_{t>1} [(t/(t−1)) D ln d + t² + 1] / S evaluated in lab_doors.wasm. White dashed diagonal: d → ∞ limit V/S = D. Vertical dashed green line: sharp 1-nat cliff.',
+    'Watch the cyan curve and green proved ceiling both tighten onto the diagonal as ln d grows large: a fixed gap below 1 nat forces variance under entropy; once the gap reaches 1 nat, variance can match or beat entropy.'
   );
 
   const cliffLegend = el('ul', 'dr-legend');
@@ -753,6 +753,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       ['VARIABLE-Λ FLRW LEAK', 'PhysProof.Physics.Gravity.VariableLambdaEnergyLeak', 'Proved FLRW integral ΔΛ = 8πG ∫ ξ ρ dt and dust witnesses (zero sorry).', 'Open the proved FLRW energy-leak theorem.'],
       ['CHAIN EQUIVALENCE', 'PhysProof.Physics.Gravity.ChainObservationalEquivalence', 'Proved GR equivalence, f(R), shear, variable-Λ, and log-area separations (zero sorry).', 'Open the continuum equivalence and separation theorems.'],
       ['CLASSICAL-QUANTUM TRADEOFF', 'PhysProof.Physics.Quantum.OppenheimDecoherenceTradeoff', 'Proved finite-jump Schur-complement tradeoff D₁ D₀⁻¹ D₁ᴴ ≤ 2 D₂ (zero sorry).', 'Open the proved classical-quantum tradeoff theorem.'],
+      ['SINGLE-SET CONCENTRATION', 'PhysProof.Foundations.Pregeometry.DeSitterFourDimensionalSingleSetConcentration', 'Proved single-sprinkling 4D de Sitter convergence for α ∈ (2/3, 1) and φ ≡ 1 unsmeared control (zero sorry).', 'Open the proved causal-set single-sprinkling concentration theorem.'],
     ],
     [
       ['VERLINDE-ZUREK / GQuEST', 'https://arxiv.org/abs/2404.07524', 'arXiv:2404.07524 (GQuEST design, pixellon Eq. (3), Table I, α limits).', 'Opened GQuEST interferometer design paper.'],
@@ -764,6 +765,14 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ],
     onOpenSource)
   );
+  // Distinguish proved rows from the pinned (sorry) row explicitly in heading and tooltip tag
+  const proofHeading = proofPanel.querySelector('.lk-title');
+  if (proofHeading) put(proofHeading, 'PROVED & PINNED IN LEAN');
+  const pinnedRow = proofPanel.querySelectorAll('tbody tr')[1];
+  if (pinnedRow) {
+    pinnedRow.dataset.tipTag = 'PINNED IN LEAN (CONTAINS sorry)';
+    pinnedRow.classList.add('dr-row-pinned');
+  }
 
   const detailsBody = el('div', 'dr-details-body');
   detailsBody.append(proofPanel);
@@ -773,7 +782,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
   const computedCard = kit.list('COMPUTED IN WASM & OFF-KERNEL (NOT PROVED) · SOURCES', 'is-numerical', [
     `The 25-proposal audit (13 evaluated rows + 12 one-line drops, 0 passing all five rules), four-sector Planck 2018 energy-leak integrals, and 19 independent dual-formula recomputations (max relative diff ${DOORS_META.max_dual_formula_rel_diff.toExponential(2)}, raw SHA-256 ${DOORS_META.master_raw_sha256.slice(0, 16)}…) are computed off-kernel with kernel authority 0, not proved in Lean.`,
-    'In your browser, lab_doors.wasm computes the exact spiky-uniform entropy S, gap D, modular variance V, ratio V/S, Pinsker bound, and optimal tail-split ceiling min_{t>1} [(t/(t−1)) D ln d + t² + 1] / S, plus live door scales (G_eff/G, signed Λ shares, f(R) |a₂| and m₀, osmium Q, GQuEST ASD, causal-set l_k, and 1 M☉ log-area shifts). No Lean proof covers this Wasm crate.',
+    'In your browser, lab_doors.wasm evaluates the spiky-uniform entropy S, gap D, modular variance V, ratio V/S, Pinsker bound, and optimal tail-split ceiling min_{t>1} [(t/(t−1)) D ln d + t² + 1] / S in IEEE-754 floating-point, plus live door scales (G_eff/G, signed Λ shares, f(R) |a₂| and m₀, osmium Q, GQuEST ASD, causal-set l_k, and 1 M☉ log-area shifts). No Lean proof covers this Wasm crate.',
     'Opened literature cited directly: arXiv:2404.07524, 2209.07543, 1703.08503, 2410.09175, 1604.04183, 2202.01343, 2506.05507, 0810.5591, 2211.07424, 2203.07440, 1807.06209, 2002.11761, 2605.18212, 2203.01982, 2403.08912, 2507.21211, 2502.04996, 1612.07735, gr-qc/0603090, 2501.13030, 1611.07959, 1512.08485, 1605.03973, 2010.00986, gr-qc/9505012, 2007.13761, and 1611.02269.',
   ]);
 
@@ -850,15 +859,25 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
         );
       }
       const sec = UNIMODULAR_SECTORS.find((s) => s.key === d1Sector) || UNIMODULAR_SECTORS[0];
+      const cutObj = UNIMODULAR_CUTOFFS.find((c) => c.key === d1Cutoff) || UNIMODULAR_CUTOFFS[2];
       const xiNeed = sec.xi_needed[d1Cutoff];
       const share = w.unimodular_signed_share(sec.bound_xi, xiNeed, sec.is_loss);
       const signWord = sec.is_loss ? 'right sign (+ΔΛ)' : 'WRONG SIGN (−ΔΛ, heats matter)';
-      let extra = '';
-      if (sec.key === 'baryons' && d1Cutoff === 'hadron') {
+      let boundSummary = `Bound share = ${fmtSignedPct(share)}`;
+      if (sec.key === 'baryons') {
         const majShare = w.unimodular_signed_share(sec.bound_xi_alt, xiNeed, 0);
-        extra = ` (Majorana 95% CL: ${fmtSignedPct(majShare)})`;
+        boundSummary = `XENONnT white-CSL share = ${fmtSignedPct(share)} · Majorana = ${fmtSignedPct(majShare)}`;
+      } else if (sec.key === 'photons') {
+        const csExtra = d1Cutoff === 'rec'
+          ? ` · causal-set n_γ (z = 1100) = ${fmtSignedPct(w.unimodular_signed_share(9.838e-22, sec.causal_set_rec_needed, 1))}`
+          : '';
+        boundSummary = `COBE/FIRAS (1+z)⁴ RMS share = ${fmtSignedPct(share)}${csExtra}`;
+      } else if (sec.key === 'neutrinos') {
+        boundSummary = `Planck N_eff share = ${fmtSignedPct(share)}`;
+      } else if (sec.key === 'dm') {
+        boundSummary = `DCDM proxy share = ${fmtSignedPct(share)}`;
       }
-      put(benchOut, `ξ_needed = ${fmtSci(xiNeed, 3)} s⁻¹  ·  Bound share = ${fmtSignedPct(share)}${extra}  ·  ${signWord}`);
+      put(benchOut, `At ${cutObj.label}: ξ_needed = ${fmtSci(xiNeed, 3)} s⁻¹  ·  ${boundSummary}  ·  ${signWord}`);
       put(benchNote, `${sec.bound_label}. ${sec.mechanism_status}.`);
       return;
     }
@@ -984,7 +1003,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     const shift = w.log_area_shift_solar(d6Mass, 1.0);
     const decades = Math.log10(DOORS_META.cassini_ppn_gamma_unc / shift);
     put(benchOut, `M = ${d6Mass >= 1e5 ? '4.3 × 10⁶' : d6Mass} M☉  →  4 ℓ_P² / A = ${fmtSci(shift, 2)}  (${decades.toFixed(1)} decades below Cassini)`);
-    put(benchNote, 'Lean proves this shift stays below 10⁻⁷⁰ for solar-mass horizons, far underneath Cassini’s 2.3 × 10⁻⁵ PPN γ uncertainty. Barrow power Δ ≤ 1.4 × 10⁻⁴ (BBN) and whole-bit horizons (waiting for LISA) also stay open.');
+    put(benchNote, 'Lean proves this shift stays below 10⁻⁷⁰ for solar-mass horizons when r ≥ 2950 m, |γ_log| ≤ 1000, and G ħ ≤ (17 × 10⁻³⁶)², far underneath Cassini’s 2.3 × 10⁻⁵ PPN γ uncertainty. Barrow power Δ ≤ 1.4 × 10⁻⁴ (BBN) and whole-bit horizons (waiting for LISA) also stay open.');
   }
 
   function drawMatrix() {
@@ -1193,7 +1212,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       parts.push(svg('path', { class: 'dr-line-bound', d: ubPts.map(([x, y], i) => `${i ? 'L' : 'M'}${f1(x)} ${f1(y)}`).join('') }));
     }
 
-    // Exact spiky-uniform curve at current lnD (save and restore current Wasm state after sweeping)
+    // Spiky-uniform curve at current lnD (save and restore current Wasm state after sweeping)
     const curGap = w.horizon_gap();
     const curRatio = w.horizon_ratio();
     const spPts = [[px(0), py(0)]];
@@ -1220,7 +1239,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       svg('line', { class: 'dr-guide', x1: f1(nx), x2: f1(nx), y1: f1(ny), y2: bottom }),
       svg('line', { class: 'dr-guide', x1: left, x2: f1(nx), y1: f1(ny), y2: f1(ny) }),
       svg('circle', { class: `dr-pt-now ${dotCls}`.trim(), cx: f1(nx), cy: f1(ny), r: '5.0' }),
-      svg('text', { class: 'dr-lbl-pure dr-lbl-bg', x: f1(px(1.0) + 5), y: top + 12, 'text-anchor': 'start' }, '1-nat cliff'),
+      svg('text', { class: 'dr-lbl-pure dr-lbl-bg', x: f1(px(1.0) - 6), y: top + 12, 'text-anchor': 'end' }, '1-nat cliff'),
       svg('path', { class: 'lk-axis', d: `M${left} ${top}V${bottom}H${right}` }),
       svg('text', { class: 'lk-tick', x: right, y: height - 3, 'text-anchor': 'end' }, 'entropy gap D = ln d − S (nats)')
     );
@@ -1250,7 +1269,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     hv.gap.className = gap >= 1.0 ? 'is-warn' : 'is-live';
     put(hv.ratio, `${ratio.toFixed(3)} (${ratio >= 1.0 ? 'V ≥ S' : 'V < S'})`);
     hv.ratio.className = ratio <= 1e-9 ? 'is-good' : ratio >= 1.0 ? 'is-warn' : 'is-live';
-    put(hv.bound, `≤ ${tsRatio.toFixed(3)} (exact V/S = ${ratio.toFixed(3)})`);
+    const outOfDomain = w.horizon_out_of_domain() === 1;
+    put(hv.bound, `≤ ${tsRatio.toFixed(3)} (computed V/S = ${ratio.toFixed(3)})`);
     hv.bound.className = 'is-good';
 
     horizonStatus.classList.toggle('is-closed', ratio < 1.0);
@@ -1258,7 +1278,9 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     horizonStatus.classList.remove('is-bad');
 
     let summaryText;
-    if (gap <= 1e-9) {
+    if (outOfDomain) {
+      summaryText = `At ln d = ${lnD.toFixed(2)}, c = ${cTarget.toFixed(2)} ≥ ln d lies outside the spiky branch domain (0 < c < ln d), so the Lean definition falls back to the uniform state (D = 0, V/S = 0.000). Lower c below ${lnD.toFixed(2)} or raise ln d to inspect the spiky state.`;
+    } else if (gap <= 1e-9) {
       summaryText = `Both horizons hold ${fmtCount(lnD)} states (ln d = ${lnD.toFixed(1)}) and are identically uniform: entropy S = ${lnD.toFixed(2)} nats, gap D = 0, and modular variance V = 0. Raise c above 0 to concentrate a small probability spike p_0 = c / ln d on one state.`;
     } else if (ratio >= 1.0) {
       summaryText = `Same count d ≈ ${fmtCount(lnD)}, nearly the same entropy (${pctS}% of ln d, giving up only ${gap.toFixed(3)} nats), yet modular variance beats entropy: V/S = ${ratio.toFixed(3)} ≥ 1 with spike p_0 = ${(p0 * 100).toFixed(2)}%. Knowing S alone does not fix V.`;

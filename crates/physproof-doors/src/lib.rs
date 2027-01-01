@@ -38,6 +38,7 @@ static mut H_LOG_SPIKE_RATIO: f64 = 0.0;
 static mut H_PINSKER_VAR: f64 = 0.0;
 static mut H_TAILSPLIT_VAR: f64 = 0.0;
 static mut H_TAILSPLIT_T: f64 = 2.0;
+static mut H_OUT_OF_DOMAIN: u32 = 0;
 
 /* ---------------------------------------------------------------- elementary math */
 
@@ -147,10 +148,11 @@ fn optimal_tailsplit(gap: f64, ln_d: f64) -> (f64, f64) {
 
 /* ---------------------------------------------------------------- Part B: Quiet vs Trembling Horizons */
 
-/// Evaluates the exact `spikyUniformStateParam(c, d)` family at `L = ln(d) > 1`:
-/// - `p_0 = max(exp(-L), min(c / L, 1 - 1e-12))` (uniform when `c <= L * exp(-L)`)
-/// - Remaining `d - 1` states share `q = (1 - p_0) / (d - 1)` equally.
-/// Computes exact entropy `S`, gap `D = L - S`, modular variance `V`, ratio `V / S`,
+/// Evaluates the `spikyUniformStateParam(c, d)` family at `L = ln(d) >= ln(3)` in IEEE-754 `f64`:
+/// - Domain `0 < c < L` matching Lean's `spikyUniformProbParam`: falls back to the uniform state
+///   (`D = 0, V = 0, S = L`) when `c >= L` (sets `horizon_out_of_domain() = 1`) or `c / L <= exp(-L)`.
+/// - Otherwise `p_0 = c / L` and the remaining `d - 1` states share `q = (1 - p_0) / (d - 1)` equally.
+/// Computes IEEE-754 `f64` entropy `S`, gap `D = L - S`, modular variance `V`, ratio `V / S`,
 /// Pinsker upper bound, and optimal tail-split upper bound from `EntropyFluctuationBound.lean`.
 #[unsafe(no_mangle)]
 pub extern "C" fn horizon_eval(ln_d_in: f64, c_in: f64) {
@@ -164,12 +166,13 @@ pub extern "C" fn horizon_eval(ln_d_in: f64, c_in: f64) {
     let c = if c_in < 0.0 { 0.0 } else { c_in };
     let inv_d = exp(-l);
     let p_raw = c / l;
+    let out_of_domain = c >= l || p_raw >= 1.0;
 
-    let (p0, s, gap, var, log_ratio) = if p_raw <= inv_d {
-        // Uniform (quiet) state: exact D = 0, V = 0, S = L
+    let (p0, s, gap, var, log_ratio) = if out_of_domain || p_raw <= inv_d {
+        // Uniform (quiet) state: D = 0, V = 0, S = L
         (inv_d, l, 0.0, 0.0, 0.0)
     } else {
-        let p = if p_raw > 1.0 - 1e-12 { 1.0 - 1e-12 } else { p_raw };
+        let p = p_raw;
         let r = ln1m(p) - ln1m(inv_d);
         let ln_p = ln(p);
         let ln_q = -l + r;
@@ -199,11 +202,12 @@ pub extern "C" fn horizon_eval(ln_d_in: f64, c_in: f64) {
         H_PINSKER_VAR = pinsker;
         H_TAILSPLIT_VAR = tailsplit;
         H_TAILSPLIT_T = t_opt;
+        H_OUT_OF_DOMAIN = if out_of_domain { 1 } else { 0 };
     }
 }
 
-/// Evaluates the exact `perturbedUniformState(d)` witness (`p_0 = (d+1)/d^2`, `p_1 = (d-1)/d^2`,
-/// rest `1/d`) for `d >= 2` from `EntropyFluctuationBound.lean`.
+/// Evaluates the `perturbedUniformState(d)` witness (`p_0 = (d+1)/d^2`, `p_1 = (d-1)/d^2`,
+/// rest `1/d`) for `d >= 2` from `EntropyFluctuationBound.lean` in IEEE-754 `f64`.
 #[unsafe(no_mangle)]
 pub extern "C" fn horizon_eval_perturbed(d_in: u32) {
     let d = if d_in < 2 { 2 } else { d_in } as f64;
@@ -238,6 +242,7 @@ pub extern "C" fn horizon_eval_perturbed(d_in: u32) {
         H_PINSKER_VAR = pinsker;
         H_TAILSPLIT_VAR = tailsplit;
         H_TAILSPLIT_T = t_opt;
+        H_OUT_OF_DOMAIN = 0;
     }
 }
 
@@ -263,6 +268,8 @@ pub extern "C" fn horizon_pinsker_var() -> f64 { unsafe { H_PINSKER_VAR } }
 pub extern "C" fn horizon_tailsplit_var() -> f64 { unsafe { H_TAILSPLIT_VAR } }
 #[unsafe(no_mangle)]
 pub extern "C" fn horizon_tailsplit_t() -> f64 { unsafe { H_TAILSPLIT_T } }
+#[unsafe(no_mangle)]
+pub extern "C" fn horizon_out_of_domain() -> u32 { unsafe { H_OUT_OF_DOMAIN } }
 
 /// Direct tail-split upper bound on `V / S` for an arbitrary gap `gap >= 0` and `ln_d > gap`.
 #[unsafe(no_mangle)]

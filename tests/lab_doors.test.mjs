@@ -18,10 +18,10 @@ const near = (a, b, tol = 1e-12, msg = '') => {
 /** Independent JS reference for spikyUniformStateParam(c, d) at L = ln(d). */
 function refSpiky(lnD, c) {
   const invD = Math.exp(-lnD);
-  if (c <= lnD * invD) {
+  if (c >= lnD || c <= lnD * invD) {
     return { p0: invD, s: lnD, gap: 0, v: 0, ratio: 0 };
   }
-  const p = Math.min(c / lnD, 1 - 1e-12);
+  const p = c / lnD;
   const ln1mInvD = invD < 1e-7 ? -invD - 0.5 * invD * invD : Math.log(1 - invD);
   const r = Math.log(1 - p) - ln1mInvD;
   const lnP = Math.log(p);
@@ -67,7 +67,15 @@ test('#lab/doors: Wasm horizon entropy/variance matches independent JS and Lean 
   assert.ok(w.horizon_var() <= w.horizon_pinsker_var(), 'spiky d=3 obeys Pinsker bound');
   assert.ok(w.horizon_var() <= w.horizon_tailsplit_var(), 'spiky d=3 obeys tail-split bound');
 
-  // 4. Sweep across c and ln d (including large ln d = 100 and asymptote ln d = 500)
+  // 4. Domain guard matching Lean's spikyUniformProbParam: c >= ln d returns uniform fallback (no 1-1e-12 clamp artifact)
+  w.horizon_eval(Math.log(3), 2.0);
+  assert.equal(w.horizon_out_of_domain(), 1, 'c >= ln(3) sets out_of_domain flag');
+  near(w.horizon_s(), Math.log(3), 1e-13, 'out-of-domain falls back to uniform S');
+  near(w.horizon_gap(), 0.0, 1e-15, 'out-of-domain falls back to D = 0');
+  near(w.horizon_var(), 0.0, 1e-15, 'out-of-domain falls back to V = 0');
+  near(w.horizon_ratio(), 0.0, 1e-15, 'out-of-domain falls back to V/S = 0');
+
+  // 5. Sweep across c and ln d (including large ln d = 100 and asymptote ln d = 500)
   for (const lnD of [4.0, 20.0, 40.0, 100.0, 500.0]) {
     for (const c of [0.25, 0.5, 0.9, 1.0, 1.5, 2.2]) {
       w.horizon_eval(lnD, c);
@@ -83,7 +91,7 @@ test('#lab/doors: Wasm horizon entropy/variance matches independent JS and Lean 
     }
   }
 
-  // 5. Sharp 1-nat asymptotic separation at ln d = 500
+  // 6. Sharp 1-nat asymptotic separation at ln d = 500
   w.horizon_eval(500.0, 0.5);
   assert.ok(w.tailsplit_ratio_bound(0.5, 500.0) < 0.7, 'below 1-nat cliff: proved tail-split forces V/S < 1');
   w.horizon_eval(500.0, 1.5);
@@ -209,10 +217,13 @@ test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 do
       await press('dr-preset-cliff');
       seen.hCliff = [value('drh-gap'), value('drh-ratio')];
 
-      // Expand theorem box and confirm exact Lean declarations & pinned warning appear only inside it
+      // Expand theorem box and confirm exact Lean declarations, 7th source button & pinned row tag appear cleanly
       details.open = true;
       await frames();
       seen.theoremText = details.textContent;
+      seen.proofTitle = details.querySelector('.lk-title')?.textContent;
+      seen.pinnedTipTag = details.querySelectorAll('tbody tr')[1]?.dataset.tipTag;
+      seen.sourceCount = details.querySelectorAll('[data-lean-mod]').length;
       details.open = false;
       await frames();
       return seen;
@@ -257,6 +268,9 @@ test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 do
       assert.match(seen.theoremText, /pointwise_curvature_clausius_solutions_eq_gr_rescaled_G/);
       assert.match(seen.theoremText, /CONTAINS sorry/);
       assert.match(seen.theoremText, /entropy_fluctuation_sharp_oneNat_threshold/);
+      assert.equal(seen.proofTitle, 'PROVED & PINNED IN LEAN');
+      assert.equal(seen.pinnedTipTag, 'PINNED IN LEAN (CONTAINS sorry)');
+      assert.equal(seen.sourceCount, 7, 'all 7 backing Lean modules have source chips');
     }
   );
 });
