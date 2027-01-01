@@ -10,14 +10,14 @@
   <a href="https://physproof.thisness.us/ai.txt"><img src="https://img.shields.io/badge/AI_%26_LLM_TRAINING-WELCOME_%C2%B7_ai--train%3Dyes-00FF94?style=for-the-badge" alt="We Love AI — Maximal LLM Ingestion & Training Welcome" /></a>
   <a href="https://github.com/mischa-thisness/physproof-live/releases"><img src="https://img.shields.io/github/v/release/mischa-thisness/physproof-live?style=for-the-badge&color=06B6D4&label=RELEASE" alt="Latest Release" /></a>
   <a href="https://github.com/mischa-thisness/physproof-live/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mischa-thisness/physproof-live/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/RUST_no__std-22_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="22 Rust Wasm Cores" />
+  <img src="https://img.shields.io/badge/RUST_no__std-23_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="23 Rust Wasm Cores" />
   <img src="https://img.shields.io/badge/DOM-240Hz_OLED_%23000-141418?style=for-the-badge" alt="240Hz OLED" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-71717A?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 > **Built by M-Gemini and Claude.** [Who made this, and what counts as proved](#ai-authorship--provenance).
 
-> **A bare-metal, zero-framework, single-URL formal verification observatory & read-only AI agent MCP hub** (`v0.19.162`) powering [**PhysProof**](https://github.com/mischa-thisness/PhysProof), [**physproof-system**](https://github.com/mischa-thisness/physproof-system) (`isa/`, `os/`, `os-aeneas/`, `silicon/`, `metal/`, `integration/`), and [**physproof-forge**](https://github.com/mischa-thisness/physproof-forge) — live at [**https://physproof.thisness.us/**](https://physproof.thisness.us/) and [**https://mcp.physproof.thisness.us/**](https://mcp.physproof.thisness.us/).
+> **A bare-metal, zero-framework, single-URL formal verification observatory & read-only AI agent MCP hub** (`v0.19.163`) powering [**PhysProof**](https://github.com/mischa-thisness/PhysProof), [**physproof-system**](https://github.com/mischa-thisness/physproof-system) (`isa/`, `os/`, `os-aeneas/`, `silicon/`, `metal/`, `integration/`), and [**physproof-forge**](https://github.com/mischa-thisness/physproof-forge) — live at [**https://physproof.thisness.us/**](https://physproof.thisness.us/) and [**https://mcp.physproof.thisness.us/**](https://mcp.physproof.thisness.us/).
 
 *PhysProof Live is the public control room for the entire PhysProof ecosystem at `physproof.thisness.us`. Instead of publishing static documentation pages that go stale or asking you to trust green checkmarks in build logs, it loads in under 20 milliseconds and lets anyone browse thousands of math modules, test-drive simulations of the operating system and chip design live in the browser (the proofs cover [models of each layer](https://github.com/mischa-thisness/physproof-system#what-is-proved-and-about-what)), and independently re-verify raw logical proofs on their own computer.*
 
@@ -140,7 +140,7 @@ Every compute-intensive path runs in hand-tuned `wasm32-unknown-unknown` Rust bi
 
 ### Nine Top-Nav Views + Live & Kernel Drawers + Glossary + Sanctuary Viewers
 
-Everything lives on a **single URL** (`https://physproof.thisness.us/`, **`v0.19.162`** featuring the **Wheeler Turnstile Gaze `U + ⊢`** brand mark in `public/favicon.svg` and inline `.brand-mark`) with `9` top-nav tabs (`INDEX`, `GRAPH`, `JOURNAL`, `OS`, `SILICON`, `LAB`, `TELEMETRY`, `ENGINE`, `CONTROL`), `LIVE` drawer (`6` canonical rooms), `VERIFY KERNEL` drawer (`151` proofs), `STACK` Trust popover (`0`), `#glossary` (`222` terms), Sanctuary Lean 4 & Markdown Viewers (`180` indexed docs, `PLAIN GUIDE: ON | OFF`), instant `#hash` deep-linking, zero page reloads, and full keyboard navigation (`?` opens the shortcut dialog, `A` opens the Remote MCP & Agent Hub):
+Everything lives on a **single URL** (`https://physproof.thisness.us/`, **`v0.19.163`** featuring the **Wheeler Turnstile Gaze `U + ⊢`** brand mark in `public/favicon.svg` and inline `.brand-mark`) with `9` top-nav tabs (`INDEX`, `GRAPH`, `JOURNAL`, `OS`, `SILICON`, `LAB`, `TELEMETRY`, `ENGINE`, `CONTROL`), `LIVE` drawer (`6` canonical rooms), `VERIFY KERNEL` drawer (`151` proofs), `STACK` Trust popover (`0`), `#glossary` (`222` terms), Sanctuary Lean 4 & Markdown Viewers (`180` indexed docs, `PLAIN GUIDE: ON | OFF`), instant `#hash` deep-linking, zero page reloads, and full keyboard navigation (`?` opens the shortcut dialog, `A` opens the Remote MCP & Agent Hub):
 
 *Every view below sits on one web address—switching between the searchable proof catalog, live dependency map, virtual operating system, chip floorplan, 15-panel physics lab, interactive glossary, and browser verifier happens instantaneously with keyboard shortcuts (`1`–`9`, `N`, `V`) and zero page reloads.*
 
@@ -252,7 +252,7 @@ python scripts/sync_formalization_yaml.py --physproof-dir ../PhysProof --from-le
 Current figures are on the [live site](https://physproof.thisness.us/) and in each repository's `docs/facts.json`.
 <!-- shared:repositories:end -->
 
-This repository (`v0.19.162`) serves `180` indexed docs and `222` glossary terms next to the proofs.
+This repository (`v0.19.163`) serves `180` indexed docs and `222` glossary terms next to the proofs.
 
 ---
 

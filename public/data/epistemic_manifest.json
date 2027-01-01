@@ -4,13 +4,13 @@
     {
       "name": "physproof:TRUST.md",
       "digest": {
-        "sha256": "a853c199b0b0cb69fb1e0b482b53a920087302ddef20fa5f28aadc0dfc83f1a2"
+        "sha256": "7533431f548ac293ae62d1121b5013868b75da5d1c60f88e477e330fa0a052ef"
       }
     },
     {
       "name": "physproof:formalization.yaml",
       "digest": {
-        "sha256": "f7c4c333352928ecf527ab15b678339a431a7ae1b8f44bef157cb0d32b8aea0e"
+        "sha256": "ad7ede0354ddfc3fb072f056cc308a82b5b7ecb5b7224f53496a53fc028401c4"
       }
     },
     {
@@ -28,7 +28,7 @@
     {
       "name": "physproof-live:TRUST.md",
       "digest": {
-        "sha256": "8e232f724478abbff33c2a54661119ce79877f1f40d982cece48af05b3473878"
+        "sha256": "8829b0f82550a8fd067893b66399adb326b3aa4438bcc144f3fdabeb47d451b7"
       }
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "64594ff723e8c777d3172ed1dedfc2624cced74907d04a0dca6d808240f2baeb"
+        "sha256": "7cee5a1d13c6c071e4e315683e2ffa263d2772089e9b36d2e73fff33ee3e6117"
       }
     }
   ],
@@ -64,22 +64,22 @@
         "council_authority": "CNL-20261220-3702",
         "toolchain": "leanprover/lean4:v4.37.0",
         "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-        "physproof_sha": "9dbf5b0219334c5ab5540555d194a2dfae5db2cf",
-        "system_sha": "3774257b486548bbdc534c0daa94c156faa0fa7c",
-        "forge_sha": "57314826321de6642d1b4cc48d098458bfdb15c7",
-        "live_sha": "d037175ba25869cf2a19ac1966e4c7c03a8db31e"
+        "physproof_sha": "98e1ed76ee5fdfedb92d7754b7827b1643cfe95b",
+        "system_sha": "65a803648c50beef8f96030a2f36669359264630",
+        "forge_sha": "f799d96b4c34166db3b99e198b5e03348e5d06fa",
+        "live_sha": "581d4f6eccc5321c7fe02e024cf734877366dbca"
       },
       "resolvedDependencies": [
         {
           "uri": "pkg:physproof/physproof:TRUST.md",
           "digest": {
-            "sha256": "a853c199b0b0cb69fb1e0b482b53a920087302ddef20fa5f28aadc0dfc83f1a2"
+            "sha256": "7533431f548ac293ae62d1121b5013868b75da5d1c60f88e477e330fa0a052ef"
           }
         },
         {
           "uri": "pkg:physproof/physproof:formalization.yaml",
           "digest": {
-            "sha256": "f7c4c333352928ecf527ab15b678339a431a7ae1b8f44bef157cb0d32b8aea0e"
+            "sha256": "ad7ede0354ddfc3fb072f056cc308a82b5b7ecb5b7224f53496a53fc028401c4"
           }
         },
         {
@@ -97,7 +97,7 @@
         {
           "uri": "pkg:physproof/physproof-live:TRUST.md",
           "digest": {
-            "sha256": "8e232f724478abbff33c2a54661119ce79877f1f40d982cece48af05b3473878"
+            "sha256": "8829b0f82550a8fd067893b66399adb326b3aa4438bcc144f3fdabeb47d451b7"
           }
         },
         {
@@ -121,7 +121,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "64594ff723e8c777d3172ed1dedfc2624cced74907d04a0dca6d808240f2baeb"
+            "sha256": "7cee5a1d13c6c071e4e315683e2ffa263d2772089e9b36d2e73fff33ee3e6117"
           }
         }
       ]
@@ -131,8 +131,8 @@
         "id": "https://physproof.thisness.us/scripts/extract_physproof/v1"
       },
       "metadata": {
-        "invocationId": "epistemic-9dbf5b021933",
-        "finishedOn": "2026-12-31T15:26:23Z"
+        "invocationId": "epistemic-98e1ed76ee5f",
+        "finishedOn": "2027-01-01T00:41:18Z"
       }
     },
     "epistemic": {
@@ -230,14 +230,14 @@
       "trust_contracts_summary": {
         "physproof": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "a853c199b0b0cb69fb1e0b482b53a920087302ddef20fa5f28aadc0dfc83f1a2",
+          "trust_md_sha256": "7533431f548ac293ae62d1121b5013868b75da5d1c60f88e477e330fa0a052ef",
           "ratchets_count": 9,
           "contract_pins": {
             "pinned_sha": "a3418d307259403f0cf826dbaf59ae32a127101e",
             "toolchain": "leanprover/lean4:v4.37.0",
             "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
             "lean_files": "1849",
-            "audited_decls": "92528",
+            "audited_decls": "92592",
             "unused_physics_hyp": "4",
             "forbidden_escape_hatches": "0",
             "native_decide_hits": "0",
@@ -277,12 +277,12 @@
         },
         "live": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "8e232f724478abbff33c2a54661119ce79877f1f40d982cece48af05b3473878",
+          "trust_md_sha256": "8829b0f82550a8fd067893b66399adb326b3aa4438bcc144f3fdabeb47d451b7",
           "ratchets_count": 8,
           "contract_pins": {
             "pinned_sha": "f393e846fb36b9df1fb089e802eb68a3528260b0",
             "nanoda_lib_version": "0.4.33",
-            "wasm_cores": "22",
+            "wasm_cores": "23",
             "allowlisted_source_repos": "17",
             "verified_closures": "143",
             "mcp_tools": "23",

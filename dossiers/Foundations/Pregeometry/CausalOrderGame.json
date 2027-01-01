@@ -1,0 +1,142 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CausalOrderGame",
+  "fingerprints": {
+    "decl_sig_sha256": "c01b4dab1e68cc72f74460c95b83408316335501b4ed1f11ed4681b27c06659b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A game for three that nobody can always win by taking turns. A rule with a loop, in which nobody is first, wins it every time and never leads to a contradiction. For two players no such rule exists.",
+    "formal_envelope": "Three players with one fair bit each, who follow fixed plans or pick a plan with shared dice that have finitely many outcomes. For two players, any signals without chance.",
+    "proof_engine": "Whoever speaks first knows only a bit that doesn’t help and is wrong in at least 2 of 8 cases. If the order was fixed beforehand, one more case is lost. For the loop, the 8 cases are gone through one by one."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.CausalOrderGame.fixedOrder_and_mixed_winProb_bound",
+      "PhysProof.Pregeometry.CausalOrderGame.adaptiveOrder_and_mixed_winProb_bound",
+      "PhysProof.Pregeometry.CausalOrderGame.twoPlayer_consistent_admits_fixedOrder"
+    ],
+    "audit_notes": "Standard axioms only. Both bounds are reached by plans written out in the file, so neither can be improved."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaumelerWolf2016",
+      "Baumeler2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaumelerWolf2016",
+        "ref": "New J. Phys. 18, 013036 (2016), Example 4 and Table I",
+        "role": "The game, the rule with the loop and the bound 3/4"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CausalOrderGame",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The game, the rule and the bound 3/4 are from Baumeler and Wolf (2016), the statement on two players from Baumeler and others (2019). The bound 5/8 for a fixed order is our own finite count.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sets and permutations, not games about the order of events.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Three players, one fair bit each, plans without chance and finite mixtures of them.",
+      "where_idealization_breaks": [
+        "No device is known that connects three places in this way.",
+        "Random or quantum signals, bits that aren’t fair, and more than three players are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Three people sit in a circle, each with a bit on a card. Each must say something about the cards of the other two. If they speak in turns, the first one has to guess. Now imagine that each one hears something that depends on what both others send, all at once. It sounds like a paradox, but here exactly one course of events always fits, and nobody has to guess.",
+    "paper_vs_kernel_trap": "`circleRule_consistent_and_wins_always` is about a rule on paper. It doesn’t say that nature has loops. The bounds 5/8 and 3/4 are for fair bits and for players who send no quantum signals.",
+    "key_equation_ascii": "fixed order: 5/8 < order chosen on the way: 3/4 < consistent loop: 1",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "The first player must say 1 in 2 of the 8 cases: next one 0, the one after 1. Their own bit doesn’t tell which. Always saying 0 is right 6 times in 8, and nothing does better. So no order gets above 3/4."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The players act in some order",
+      "formal_binder": "AdaptiveOrderStrategy",
+      "what_breaks_if_dropped": "With the loop there is no order, and all 8 cases are won. In the case 0, 0, 1 both of the plans written out in the file lose.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.CausalOrderGame.circleRule_consistent_and_wins_always",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CausalOrderGame"
+    },
+    {
+      "hypothesis_label": "The order is fixed beforehand",
+      "formal_binder": "FixedOrderStrategy",
+      "what_breaks_if_dropped": "If the first player may choose who is next, 6 of 8 cases can be won, and no fixed order does the same.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.CausalOrderGame.adaptiveOrder_and_mixed_winProb_bound",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CausalOrderGame"
+    },
+    {
+      "hypothesis_label": "There are three players",
+      "formal_binder": "(ω : ∀ j : Fin 2, (∀ i, A i) → X j)",
+      "what_breaks_if_dropped": "With two players, a rule that never allows two outcomes leaves one of them without news from the other. Then they have an order.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.CausalOrderGame.twoPlayer_consistent_admits_fixedOrder",
+      "witness_module": "PhysProof.Foundations.Pregeometry.CausalOrderGame"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.25,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.CausalOrderGame.circleRule_consistent_and_wins_always",
+    "informal_claim": "The process function circleRule on three parties with one bit each is consistent (exactly one fixed point for all local reactions). With the strategy that sends the own bit and reports the incoming one it wins the game on all 8 inputs, while every finite mixture of adaptive-order strategies has winning probability at most 3/4 on uniform inputs.",
+    "key_tactic_idioms": [
+      "decide",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "State the class of players with every bound. “Nobody can win more” means nothing until it says who is allowed to play.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow signals with chance, and quantum ones."
+}

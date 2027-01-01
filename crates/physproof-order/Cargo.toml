@@ -1,0 +1,16 @@
+[package]
+name = "physproof-order"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Bare-metal Rust no_std WebAssembly core of #lab/order: 3-player causal order game (fixed 5/8, adaptive 3/4, circleRule 8/8), seeded simulation, exhaustive strategy search, and 2-player collapse."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

@@ -2996,6 +2996,14 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.QFT.FermionPCTAndMasslessReconstruction"],
     relPaths: ["PhysProof/Physics/QFT/FermionPCTAndMasslessReconstruction.lean"],
   },
+  {
+    id: "a-game-without-an-order",
+    src: "/visuals/372_a_game_without_an_order.svg",
+    title: "Three players: in turns they win at most 6 of 8 rounds, with a consistent loop all of them",
+    caption: "Clauses (standard axioms): players without chance or with finitely many shared dice, fair bits. The ticks are computed from the plans written out in the file.",
+    modules: ["PhysProof.Foundations.Pregeometry.CausalOrderGame"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/CausalOrderGame.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
