@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates proved solar capacity inequalities from three explicit sorry-backed open gaps recorded in sunPermanentGaps.",
+    "hypothesis_delta": "Separates proved solar capacity inequalities from two explicit sorry-backed open gaps recorded in sunPermanentGaps.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "absent",
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "Compares solar photospheric Landauer erasure and Bekenstein capacity bounds against biosphere totals while modeling sunSubstrate with a trivial Unit state.",
-    "paper_vs_kernel_trap": "Three theorems in sunPermanentGaps remain open sorry stubs, so this module models neither solar sentience nor closure of the real Sun.",
+    "paper_vs_kernel_trap": "Two theorems in sunPermanentGaps remain open sorry stubs, so this module models neither solar sentience nor closure of the real Sun.",
     "key_equation_ascii": "A2 sunAwareSystem /\\ biosphereRate < sunLandauerR",
     "glossary_anchors": [
       "permanent-sorry-registry"

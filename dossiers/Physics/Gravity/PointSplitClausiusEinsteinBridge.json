@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Gravity.PointSplitClausiusEinsteinBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With energy read off a smooth function of two points, Jacobson’s heat rule on every light ray holds exactly if Einstein’s equation holds with some cosmological constant.",
+    "formal_envelope": "A connected patch of four-dimensional spacetime and a smooth symmetric function of two points that solves the free wave equation. The entropy per area, 1/(4Għ), is put in.",
+    "proof_engine": "The energy read off two points is conserved and symmetric, so it may take the place of ordinary matter in the equivalence that the library had already proved."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PointSplitClausiusEinsteinBridge.pointSplit_coherent_match_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. In flat space the energy agrees with that of a coherent quantum state of the free field. No curved example with both sides true is shown."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "Christensen1976",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of spacetime: the Einstein equation of state, Phys. Rev. Lett. 75, 1260",
+        "role": "The heat rule on local horizons"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PointSplitClausiusEinsteinBridge",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Jacobson takes matter as given. Here its energy comes from a function of two points, and the rate 1/(4Għ) is an assumption.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Leading order on each light ray; connected patch in four dimensions.",
+      "where_idealization_breaks": [
+        "Quantum states that act back on space.",
+        "Removing the infinite part of a quantum state in curved space.",
+        "Corrections beyond leading order."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Jacobson’s idea: a light ray that grazes a point belongs to a tiny horizon. Heat that crosses it raises its entropy, and entropy means area. Ask this of every light ray, and curvature must follow energy just as Einstein wrote. Here energy is read off two nearby points, as one does for quantum fields.",
+    "paper_vs_kernel_trap": "The heat rule and its rate go in as assumptions, so gravity isn’t derived from nothing. And the energy comes from a given smooth function. A full quantum field in curved space is still out of reach here.",
+    "key_equation_ascii": "heat rule with 1/(4 G hbar)  <=>  Ric - R g/2 + Lambda g = 8 pi G T[w]",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Read the formula from right to left as well: if Einstein’s equation holds for this energy, every tiny horizon obeys the heat rule. The two are one statement in two forms."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The patch is connected",
+      "formal_binder": "IsPreconnected U",
+      "what_breaks_if_dropped": "On separate pieces the cosmological constant could differ from piece to piece.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.0,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PointSplitClausiusEinsteinBridge.pointSplit_clausius_iff_einstein_on_curved_patch",
+    "informal_claim": "On a connected Lorentzian patch in four dimensions, for the point-split stress tensor of a smooth symmetric solution of the free wave equation, the leading-order Clausius relation with entropy density 1/(4Għ) on all local horizons is equivalent to the Einstein equation with some cosmological constant.",
+    "key_tactic_idioms": [
+      "refine",
+      "exact",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Say what is put in before you say what comes out.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show a curved example in which both sides hold."
+}

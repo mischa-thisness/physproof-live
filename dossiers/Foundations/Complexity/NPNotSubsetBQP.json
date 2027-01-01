@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Complexity.NPNotSubsetBQP",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Every yes/no question that a classical computer decides in polynomial time is also decided by small quantum circuits. Whether all of NP is, too, stays an open statement in the library.",
+    "formal_envelope": "Questions with an answer for every input. A classical program writes one circuit of H, T and CNOT gates for each input, and the right answer comes with chance at least 2/3.",
+    "proof_engine": "The program may look at the input before it writes the circuit. So it solves the question itself and writes a circuit that always says yes or always says no."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Complexity.parity_in_p_bqp_np",
+      "PhysProof.Complexity.inBQP_countable_and_proper",
+      "PhysProof.Complexity.bqpAcceptance_circuit_witnesses"
+    ],
+    "audit_notes": "Standard axioms only. Parity is an example. There are questions outside the class, because it has only countably many members."
+  },
+  "literature": {
+    "bib_keys": [
+      "BernsteinVazirani1997",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BernsteinVazirani1997",
+        "ref": "Quantum complexity theory, SIAM J. Comput. 26, 1411",
+        "role": "The class BQP"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NPNotSubsetBQP",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The usual definition uses one circuit for each length of input, and then the proof needs reversible computing. Here each input has its own circuit.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Turing machines with polynomial time, not quantum classes.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Questions with a yes or no for every input.",
+      "where_idealization_breaks": [
+        "Questions that leave some inputs open.",
+        "Whether NP lies in this class.",
+        "Real quantum computers."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "P holds the questions that an ordinary computer answers quickly. BQP holds those that a quantum computer answers quickly and mostly correctly. NP holds those whose answers are easy to check. The file shows that P lies in BQP and BQP in QMA, the quantum cousin of NP. If NP had a question outside BQP, then P and NP would differ.",
+    "paper_vs_kernel_trap": "The inclusion of P is easy in this form. It doesn’t show that quantum computers are faster. And “NP is not in BQP” is a question here, not a result: the library marks it as unproved.",
+    "key_equation_ascii": "P ⊆ BQP ⊆ QMA;  NP ⊄ BQP  =>  P ≠ NP",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Flip the answer of one input. The question is still in the class: with finitely many exceptions a program can keep a list."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The circuit must be right with chance 2/3",
+      "formal_binder": "2 / 3 ≤ bqpAcceptance",
+      "what_breaks_if_dropped": "A single H gate says yes with chance one half, which decides nothing.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Complexity.bqpAcceptance_circuit_witnesses",
+      "witness_module": "PhysProof.Foundations.Complexity.NPNotSubsetBQP"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.7,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Complexity.p_subset_bqp",
+    "informal_claim": "Every total decision problem in P, by a polynomial-time Turing machine, is in the class of problems decided with error at most 1/3 by polynomial-size circuits of Hadamard, T and CNOT gates written by a polynomial-time machine from the input.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Keep an open question open, with a clear mark on it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use one circuit for each length of input, which needs reversible computing."
+}

@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QuantumGravity.ContinuousClassicalQuantumTradeoff",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A classical quantity that acts on a quantum system in a continuous way passes the positivity test exactly if a matrix built from its noise constants is positive. For a mass at two places this gives a least amount of noise.",
+    "formal_envelope": "Finitely many quantum levels and classical quantities, constant coefficients, and couplings that are independent of the identity. Newton’s pull is put in for the example.",
+    "proof_engine": "States that touch the edge of the allowed region test the sign of the generator. Choosing them well turns the test into positivity of one block matrix, and a two-by-two corner of it gives the product bound."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QuantumGravity.ContinuousClassicalQuantumTradeoff.continuousCQ_witnesses_and_negative_controls"
+    ],
+    "audit_notes": "Standard axioms only. One example reaches the bound exactly. With half of its decoherence the test fails."
+  },
+  "literature": {
+    "bib_keys": [
+      "Oppenheim2023Decoherence",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Oppenheim2023Decoherence",
+        "ref": "Gravitationally induced decoherence vs space-time diffusion, Nat. Commun. 14, 7910",
+        "role": "The tradeoff between noise and coherence"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ContinuousClassicalQuantumTradeoff",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "After Oppenheim and others, in our own normalization; the factor 1/8 belongs to it. Positivity is tested on null vectors of states.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has positive matrices, not this generator.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Constant coefficients, finite dimension, slow motion.",
+      "where_idealization_breaks": [
+        "Coefficients that depend on the state.",
+        "Gravity near the speed of light.",
+        "A comparison with experiments."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Put a mass in two places at once. A classical force must pick a value, and the two places want different ones. If the force were sharp, it would reveal where the mass is, and the link between the two places would be gone at once. So either the force trembles enough to hide the answer, or the link decays.",
+    "paper_vs_kernel_trap": "The theorem doesn’t say that gravity is classical, nor that it isn’t. It gives the price of a classical force within a small model. And the test uses null vectors; it isn’t the positivity of the whole evolution in time.",
+    "key_equation_ascii": "D2 * Gamma >= (m2 * Delta a)^2 / 8",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Halve the trembling, and the least rate at which the link decays doubles. Move the two places together, and the bound goes to zero."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The positivity test holds",
+      "formal_binder": "G.IsConditionallyCompletelyPositive",
+      "what_breaks_if_dropped": "With half the decoherence of the best example, the product falls below the bound.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QuantumGravity.ContinuousClassicalQuantumTradeoff.continuousCQ_witnesses_and_negative_controls",
+      "witness_module": "PhysProof.Physics.QuantumGravity.ContinuousClassicalQuantumTradeoff"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.0,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QuantumGravity.ContinuousClassicalQuantumTradeoff.continuousCQ_ccp_iff_block_psd_and_tradeoffs",
+    "informal_claim": "For a constant-coefficient continuous classical-quantum generator on finitely many levels with symmetric diffusion matrix and couplings independent of the identity, conditional complete positivity on null vectors of positive states is equivalent to positivity of the block matrix of diffusion, half the back-reaction and decoherence.",
+    "key_tactic_idioms": [
+      "positivity",
+      "nlinarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Write down the normalization with every factor.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the whole evolution in time is positive if the block matrix is."
+}

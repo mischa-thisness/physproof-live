@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Gravity.ClausiusLocalCurvatureInvariance",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Add to Jacobson’s heat rule a curvature term that is additive, of degree two and the same for all observers. The solutions are then those of general relativity with another value of G.",
+    "formal_envelope": "A connected patch in four dimensions with conserved energy and 1 + 4Għc > 0, where c is the constant of the extra term. The heat rule is put in.",
+    "proof_engine": "Only a constant times the Ricci curvature is possible as an extra term. It joins the area term, and the sum is the old rule with a shifted entropy per area."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ClausiusLocalCurvatureInvariance.clausius_rescaled_G_witness_and_four_doors"
+    ],
+    "audit_notes": "Standard axioms only. Examples on an expanding or flat space leave general relativity, among them higher curvature, a preferred frame, an area term with a logarithm, and noise."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "ElingGuedensJacobson2006",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of spacetime: the Einstein equation of state, Phys. Rev. Lett. 75, 1260",
+        "role": "The heat rule on local horizons"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ClausiusLocalCurvatureInvariance",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers discuss which terms may be added. Here one class of terms is treated in full, and the heat rule is an assumption.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Leading order; the extra term uses curvature at the point only.",
+      "where_idealization_breaks": [
+        "Terms with derivatives or powers of curvature.",
+        "Energy that leaks.",
+        "Noise and memory."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The heat rule compares heat with the change of a horizon’s area. Suppose the entropy had a second part that feels curvature directly. For the kind of term treated here, that second part always grows in step with the area part. Nobody can tell the two apart, since only their sum is measured, as the strength of gravity G.",
+    "paper_vs_kernel_trap": "It is not a proof that gravity must be Einstein’s. The heat rule is put in, and the theorem covers one class of extra terms. The file itself contains several ways out.",
+    "key_equation_ascii": "G_eff = G / (1 + 4 G hbar c)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Choose units in which 4Għ = 1. With c = 1/2 the new G is G/1.5, two thirds of the old one. With c = -1 the formula breaks down, which is why the condition is there."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The extra term is the same for all observers",
+      "formal_binder": "hlorentz",
+      "what_breaks_if_dropped": "With a preferred frame there is a solution that solves Einstein’s equation for no value of G.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ClausiusLocalCurvatureInvariance.clausius_rescaled_G_witness_and_four_doors",
+      "witness_module": "PhysProof.Physics.Gravity.ClausiusLocalCurvatureInvariance"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.0,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ClausiusLocalCurvatureInvariance.pointwise_curvature_clausius_solutions_eq_gr_rescaled_G",
+    "informal_claim": "On a connected patch in four dimensions, adding a pointwise curvature term that is additive, of degree two in the future null direction and invariant under the restricted Lorentz group to the leading-order Clausius relation gives the solution set of general relativity with G replaced by G/(1 + 4Għc), provided 1 + 4Għc > 0.",
+    "key_tactic_idioms": [
+      "refine",
+      "field_simp",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Show the ways out of a theorem in the same file as the theorem.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat terms with derivatives of curvature, which the class leaves out."
+}

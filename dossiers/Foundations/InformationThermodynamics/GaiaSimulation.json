@@ -18,10 +18,10 @@
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
-    "permanent_sorry_protected": true,
+    "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 rational constant-comparison ledger carrying one open placeholder."
+    "audit_notes": "CC0-1.0 rational constant-comparison ledger. No sorry is left in this file."
   },
   "literature": {
     "bib_keys": [
@@ -37,11 +37,11 @@
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "InformationThermodynamics.GaiaSimulation",
-        "role": "Rational planetary simulation cost-ladder inequalities and open self-model regress frontier"
+        "role": "Rational planetary simulation cost-ladder inequalities"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models classicalMD and abInitioDFT simulation costs over rational atom counts rather than many-body quantum Hamiltonians; one witness theorem remains open.",
+    "hypothesis_delta": "Models classicalMD and abInitioDFT simulation costs over rational atom counts rather than many-body quantum Hamiltonians.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Data.Rat.Order",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Compares order-of-magnitude rational operation budgets for classicalMD and abInitioDFT planetary simulations against solar Landauer and rest-energy ceilings.",
-    "paper_vs_kernel_trap": "Beyond hardcoded rational constants, `a1_selfmodel_regress_unpriced_open` remains an explicit open sorry placeholder in this file. The cost of exact quantum states is treated in `QuantumStateCodebookLowerBound`.",
+    "paper_vs_kernel_trap": "The inputs are rational constants typed in by hand, not measurements. An empty gap statement on machines that model themselves has been removed; what counting says about small stores is in `NoisyComputeAndSelfModelBounds`. The cost of exact quantum states is treated in `QuantumStateCodebookLowerBound`.",
     "key_equation_ascii": "SimCostModel.cost m atoms = atoms * opsPerAtomSte",
     "glossary_anchors": [
       "permanent-sorry-registry"
@@ -109,7 +109,7 @@
       "norm_num",
       "simp"
     ],
-    "anti_goodhart_lesson": "Keep genuinely open self-referential physical.",
+    "anti_goodhart_lesson": "Remove a gap statement that says nothing and put one that says something in its place.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

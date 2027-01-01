@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Sorts 24 PvsNPClaim tags alongside P subseteq NP and brute-force 2^n bounds; three open theorems remain sorry.",
-    "paper_vs_kernel_trap": "pvsnp_claims_audit counts hardcoded classifyPvsNPClaim tags while p_ne_np_open and two companion theorems stay sorry.",
+    "paper_vs_kernel_trap": "pvsnp_claims_audit counts hardcoded classifyPvsNPClaim tags while p_ne_np_open, np_not_subset_bqp_open and the threshold statement stay sorry.",
     "key_equation_ascii": "InP(L) -> InNP(L) /\\ satProb(n, m) <= 2^n * (7/8)",
     "glossary_anchors": [
       "computability-bb-ck"

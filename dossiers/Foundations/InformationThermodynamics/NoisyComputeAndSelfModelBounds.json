@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.NoisyComputeAndSelfModelBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If every step of a random process shrinks differences by a fixed share, a yes/no question about the start can be answered for a limited number of steps only. And a store with too few places makes errors at a least rate.",
+    "formal_envelope": "A finite set of states with the same random step each time, and finite sets with exact recovery.",
+    "proof_engine": "Dobrushin’s coefficient says how much one step shrinks the distance of two distributions. Repeating the step gives a power, and a logarithm turns it into a number of steps. The second part is counting."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.InformationThermodynamics.noisy_compute_horizon_controls",
+      "PhysProof.InformationThermodynamics.exact_recovery_error_controls"
+    ],
+    "audit_notes": "Standard axioms only. A noisy bit with error 1/4 reaches the limit of two steps exactly. Without noise the question stays answerable forever."
+  },
+  "literature": {
+    "bib_keys": [
+      "Dobrushin1956",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Dobrushin1956",
+        "ref": "Central limit theorem for nonstationary Markov chains, Theory Probab. Appl. 1, 65",
+        "role": "The coefficient that shrinks differences"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NoisyComputeAndSelfModelBounds",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A classical coefficient, applied to telling two starting points apart.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Markov kernels, not this bound on steps.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite sets; the same step each time.",
+      "where_idealization_breaks": [
+        "Error correction, which changes the steps.",
+        "Models that are allowed to be rough.",
+        "Real machines, the Sun, and minds."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Whisper a yes or a no down a long line of people who each mishear now and then. After a few of them you can still guess the message. After many, yes and no sound alike. The theorem puts a number on “many”. The second part is simpler: with fewer boxes than things, some things share a box, and you’ll pick the wrong one.",
+    "paper_vs_kernel_trap": "These two statements replace empty ones about the Sun and about programs that model themselves. They are about finite random processes and boxes. Nothing about awareness follows.",
+    "key_equation_ascii": "t <= log(1/delta) / log(1/(1 - gamma))",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "A bit that flips with chance 1/4 at every step: the difference halves each time. After two steps you still guess right in 5 of 8 cases. Ask for that quality, and two steps are the limit."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Every step shrinks differences",
+      "formal_binder": "dobrushinCoeff K ≤ 1 - γ",
+      "what_breaks_if_dropped": "If a step changes nothing, the two starting points stay perfectly distinguishable at all times.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationThermodynamics.noisy_compute_horizon_controls",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.NoisyComputeAndSelfModelBounds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.45,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.noisy_compute_horizon_bound",
+    "informal_claim": "For a time-homogeneous Markov kernel on a finite set with Dobrushin coefficient at most 1 - γ, 0 < γ < 1, any yes/no readout that tells two starting states apart with error at most (1 - δ)/2 after t steps requires t ≤ log(1/δ)/log(1/(1 - γ)).",
+    "key_tactic_idioms": [
+      "calc",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Replace an empty statement by a smaller one that is true and says something.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow steps that correct errors and ask what they cost."
+}

@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLaw1D",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In a chain of oscillators with a gap and springs of finite reach, the ground state’s entropy of any stretch stays below one bound, whatever the length of the chain or of the stretch.",
+    "formal_envelope": "Finite chains with a real symmetric coupling matrix, eigenvalues between g > 0 and M, and reach R. The entropy is computed from the covariance matrices.",
+    "proof_engine": "Each mode’s entropy is bounded by how far its number in the normal form lies above one half, the value without links. Adding up, only correlations across the cut count, and these fall off exponentially with distance."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Quantum.HarmonicLatticeAreaLaw1D.harmonic_lattice_1d_area_law_witnesses_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. With springs between far-away sites the entropy grows at least like L/100. The constant is generous: 481 in an example where the entropy is about 0.11."
+  },
+  "literature": {
+    "bib_keys": [
+      "PlenioEisertDreissigCramer2005",
+      "CramerEisertPlenioDreissig2006",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PlenioEisertDreissigCramer2005",
+        "ref": "Entropy, entanglement, and area, Phys. Rev. Lett. 94, 060503",
+        "role": "Decay of correlations and entropy by area"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HarmonicLatticeAreaLaw1D",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Known since 2005 and 2006, there also in more dimensions. Here for one dimension, with an explicit constant.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and logarithms, not this entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One dimension, finite chains, a gap.",
+      "where_idealization_breaks": [
+        "That this number is the entropy of the quantum state, which is not proved here.",
+        "Two or more dimensions.",
+        "Fields in the continuum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cut a piece out of a long chain of springs at rest. What links the piece to the rest? Mostly the springs near the two cuts, since the trembling of far-away weights is hardly linked at all. Make the piece longer, and you add weights in the middle that know nothing of the cut. So the entropy stops growing.",
+    "paper_vs_kernel_trap": "Black holes have an entropy that goes with area, and this looks alike. But the theorem is about springs on a line, where the “area” is just two end points. It says nothing about gravity or about fields in empty space.",
+    "key_equation_ascii": "S(A) <= C(g, M, R) * |boundary of A|",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Compare two springs with a thousand. In both cases the bound for a stretch is the same number. For springs that join far-away sites, no such number exists."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Springs have finite reach",
+      "formal_binder": "R < (chainDist N).dist i j → V i j = 0",
+      "what_breaks_if_dropped": "With a spring from each site of one half to a site of the other, the entropy is at least L/100 although the cut is a single point.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLaw1D.harmonic_lattice_1d_area_law_witnesses_and_controls",
+      "witness_module": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLaw1D"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.05,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLaw1D.harmonic_lattice_1d_area_law",
+    "informal_claim": "For finite chains with a real symmetric coupling matrix with spectrum in [g, M], g > 0, and range R, the symplectic entropy of the ground state covariance of any set of sites is at most a constant depending only on g, M and R times the number of its boundary sites, and for intervals at most twice that constant.",
+    "key_tactic_idioms": [
+      "calc",
+      "nlinarith",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Give the size of a constant next to the true value.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the entropy from the matrices is that of the quantum state."
+}

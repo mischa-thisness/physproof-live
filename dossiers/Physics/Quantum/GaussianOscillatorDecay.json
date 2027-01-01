@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Quantum.GaussianOscillatorDecay",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For finitely many oscillators joined by springs of finite reach, with a gap, the correlations of positions and of momenta in the ground state fall off exponentially with distance.",
+    "formal_envelope": "A real symmetric coupling matrix on finitely many sites whose eigenvalues lie between g > 0 and M and whose entries vanish beyond distance R. Mass and ħ are 1.",
+    "proof_engine": "The square root of a matrix and its inverse are written as power series in 1 - V/M. Each power reaches one step R further, so far entries begin with a high power of a number below one."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Quantum.GaussianOscillatorDecay.gaussian_oscillator_decay_witnesses_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. With springs between far-away sites the correlation stays above 1/10 at any distance. Without a gap there is no such inverse."
+  },
+  "literature": {
+    "bib_keys": [
+      "PlenioEisertDreissigCramer2005",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PlenioEisertDreissigCramer2005",
+        "ref": "Entropy, entanglement, and area, Phys. Rev. Lett. 94, 060503",
+        "role": "Decay of correlations and entropy by area"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GaussianOscillatorDecay",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A finite version with explicit constants. Positions are coupled to positions only.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrix functions, not this decay.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finitely many sites; a positive lowest eigenvalue.",
+      "where_idealization_breaks": [
+        "Couplings between position and momentum.",
+        "Infinitely many sites.",
+        "Fields in the continuum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Push one weight in a row of springs that are also tied to the floor. Its neighbours feel it, weights further away feel less, and far away nothing moves. The tie to the floor makes the gap. Even at absolute zero the weights tremble a little, and this trembling is linked in the same way: strongly nearby, hardly at all far away.",
+    "paper_vs_kernel_trap": "The theorem needs both conditions. Let springs join distant weights, or remove the gap, and the decay can be lost. Nothing here is about a field on continuous space.",
+    "key_equation_ascii": "|X_ij| <= (1/(2 sqrt g)) (1 - g/M)^(d(i,j)/R)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take g = 1, M = 2 and R = 1. Then 1 - g/M is one half, and the bound halves with every step along the chain."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Springs have finite reach",
+      "formal_binder": "R < dm.dist i j → V i j = 0",
+      "what_breaks_if_dropped": "With a spring between the two ends, their correlation stays at least 1/10 for any length.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Quantum.GaussianOscillatorDecay.gaussian_oscillator_decay_witnesses_and_controls",
+      "witness_module": "PhysProof.Physics.Quantum.GaussianOscillatorDecay"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Quantum.GaussianOscillatorDecay.gaussian_oscillator_sqrt_invSqrt_exp_decay",
+    "informal_claim": "For a real symmetric matrix on a finite metric set with spectrum in [g, M], g > 0, and range R, the entries of half its inverse square root and half its square root decay like (1 - g/M)^(d/R) with explicit constants.",
+    "key_tactic_idioms": [
+      "calc",
+      "positivity",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Show with an example that each condition is needed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow couplings between position and momentum."
+}

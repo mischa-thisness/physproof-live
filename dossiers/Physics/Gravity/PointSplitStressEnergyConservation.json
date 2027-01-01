@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Gravity.PointSplitStressEnergyConservation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Energy and momentum read off a smooth function of two nearby points have a divergence that we can write down. If the function is symmetric and solves the wave equation, the divergence is zero.",
+    "formal_envelope": "A smooth metric on an open set of a coordinate space with finitely many dimensions, and a function of two points that is smooth near equal points.",
+    "proof_engine": "Taking the divergence of the limit turns derivatives at one point into derivatives at both points. The terms with curvature cancel, and what is left is the wave equation in each of the two points."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PointSplitStressEnergyConservation.pointSplit_stressEnergy_product_reduction_and_witnesses"
+    ],
+    "audit_notes": "Standard axioms only. Examples on an expanding space show that energy is not conserved if the wave equation or the symmetry is missing."
+  },
+  "literature": {
+    "bib_keys": [
+      "Christensen1976",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Christensen1976",
+        "ref": "Vacuum expectation value of the stress tensor in an arbitrary curved background, Phys. Rev. D 14, 2490",
+        "role": "Energy read off two nearby points"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PointSplitStressEnergyConservation",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Christensen subtracts the infinite part of a quantum state first. Here the smooth function that remains is given.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives in several variables, not this stress tensor.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth functions of two points near the diagonal; free fields.",
+      "where_idealization_breaks": [
+        "Removing the infinite part of a quantum state.",
+        "Fields that act on each other.",
+        "Space that reacts to the field."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The energy of a wave at a point is built from products of its slopes at that point. For a quantum field such a product is infinite. So one takes the slopes at two nearby points, removes the infinite part and lets the points meet. This file starts after the removal and shows that the energy found this way is neither made nor lost.",
+    "paper_vs_kernel_trap": "The smooth function of two points is an input. The theorem doesn’t say how a quantum state gives one, and it leaves out the energy of the state used for comparison.",
+    "key_equation_ascii": "div T = 1/2 (d_y KG_x w + d_x KG_y w) at y = x",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take w(x, y) = f(x) f(y) for an ordinary wave f. Then the two points play no role, and the result is the usual energy of f. The file proves this as a check."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The function solves the wave equation",
+      "formal_binder": "∀ᶠ y in 𝓝 x, kleinGordonX g m w x y = 0",
+      "what_breaks_if_dropped": "The divergence is then the slope of what the wave equation leaves over.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.0,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PointSplitStressEnergyConservation.pointSplit_stressEnergy_divergence_and_conservation",
+    "informal_claim": "For a smooth biscalar near the diagonal on a metric patch, the point-split stress tensor is symmetric and smooth with an explicit divergence, and is conserved if the biscalar is locally symmetric and solves the free Klein-Gordon equation in its first argument.",
+    "key_tactic_idioms": [
+      "simp only",
+      "ring",
+      "filter_upwards"
+    ],
+    "anti_goodhart_lesson": "Name the input: a smooth function of two points is given, not derived from a state.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Start from a quantum state and prove that subtracting the infinite part leaves a smooth function."
+}

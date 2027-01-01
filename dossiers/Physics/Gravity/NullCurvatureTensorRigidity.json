@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Gravity.NullCurvatureTensorRigidity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Make a number from the curvature at a point and a light direction. If it is additive in the curvature, of degree two in the direction and the same for all observers, it is a constant times the Ricci curvature along that direction.",
+    "formal_envelope": "Curvature tensors at one point in four dimensions, light directions toward the future, and changes of observer that keep time and orientation.",
+    "proof_engine": "Invariance is used on a fixed light direction and the rotations and boosts that keep it. They remove every component of curvature except one sum, which is the Ricci curvature."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NullCurvatureTensorRigidity.null_curvature_rigidity_witnesses_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. Without invariance, without additivity or with another degree there are other numbers; each case has an example in the file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Lovelock1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Lovelock1971",
+        "ref": "The Einstein tensor and its generalizations, J. Math. Phys. 12, 498",
+        "role": "Few tensors can be built from a metric"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NullCurvatureTensorRigidity",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Lovelock classifies tensors built from a metric and its derivatives. This statement is ours: numbers made from curvature at a point and a light direction.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and groups, not this classification.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four dimensions, one point, no derivatives of curvature.",
+      "where_idealization_breaks": [
+        "Terms with derivatives of curvature or with its square.",
+        "Further fields or a preferred frame.",
+        "Rules that look at more than one point."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Curvature at a point has twenty independent numbers. Ten of them say how volumes shrink, the Ricci part. The other ten say how shapes are stretched, as in tides. A light ray asks for a single number. If all observers are to agree on it, and it is to add up, only the Ricci part can answer.",
+    "paper_vs_kernel_trap": "The theorem is about numbers that add up when curvatures add. The square of the tidal part isn’t such a number, and physics beyond Einstein often uses exactly that. So this closes one door and not all of them.",
+    "key_equation_ascii": "F(R, k) = c Ric(k, k)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Scale a light direction by 2. Ric(k, k) becomes four times as large. That is what degree two means, and it holds for positive factors only."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All observers agree",
+      "formal_binder": "hlorentz",
+      "what_breaks_if_dropped": "A single component in a fixed frame then gives another number. It is nonzero even for a tidal curvature without Ricci part.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NullCurvatureTensorRigidity.null_curvature_rigidity_witnesses_and_controls",
+      "witness_module": "PhysProof.Physics.Gravity.NullCurvatureTensorRigidity"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.0,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NullCurvatureTensorRigidity.lorentzInvariant_null_curvature_scalar_eq_const_ricci",
+    "informal_claim": "A real function of an algebraic curvature tensor in four dimensions and a future null vector that is additive in the curvature, homogeneous of degree two under positive scaling of the vector and invariant under the restricted Lorentz group is a unique constant times the Ricci curvature contracted twice with the vector.",
+    "key_tactic_idioms": [
+      "fin_cases",
+      "linarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "List what the class of rules leaves out next to the theorem.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same for terms with one or two derivatives of curvature."
+}
