@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.AlgorithmicInfo.UniversalHaltingUncomputability",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Feed a universal machine with coin tosses. The chance that it stops lies strictly between zero and one, and no program can calculate it to any wished accuracy.",
+    "formal_envelope": "Machines that read programs made of zeros and ones, where no program is the beginning of another and each has one result. Universal: it can imitate every other machine of this kind by putting a fixed beginning in front.",
+    "proof_engine": "If the number could be calculated, one could wait until the programs that have stopped make up nearly all of it. Every program of a given length that still runs would then never stop. That would solve Turing’s halting problem."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.AlgorithmicInfo.finite_prefix_machine_controls",
+      "PhysProof.AlgorithmicInfo.exists_universal_uncomputable_halting_prob"
+    ],
+    "audit_notes": "Standard axioms only. That such a universal machine exists is proved in the same file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chaitin1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chaitin1975",
+        "ref": "A Theory of Program Size Formally Identical to Information Theory, J. ACM 22, 329",
+        "role": "The number, and that it can’t be computed"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "UniversalHaltingUncomputability",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Chaitin’s result, without his measure of randomness. The proof goes straight to the halting problem.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the halting problem, not this number.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Programs made of zeros and ones, none the beginning of another.",
+      "where_idealization_breaks": [
+        "How random the digits are.",
+        "Machines with other alphabets.",
+        "Any real computer: it has a finite memory."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "You can come close to the number from below: run all programs, and add the weight of each one that stops. The sum only grows and tends to the right value. What you never learn is how close you already are. That is exactly what the theorem says: no program can tell you.",
+    "paper_vs_kernel_trap": "The number is defined and has a value. It isn’t vague. And single digits can be known for a given machine: with other machines than universal ones, the whole number can be simple. The file has one with the value 3/4.",
+    "key_equation_ascii": "Omega = sum over programs p that stop of 2^(-length p),  0 < Omega < 1,  no computable error bound",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ],
+    "try_it": "Toss a coin. Heads is 0, tails is 1. Stop as soon as you have tossed one of the programs 0 or 10. The chance is 1/2 + 1/4 = 3/4. For a universal machine the same sum has endlessly many terms, and nobody can say which of them belong to it."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The machine is universal",
+      "formal_binder": "U.IsUniversal",
+      "what_breaks_if_dropped": "A machine with the two programs 0 and 10 stops with chance 3/4, and that is easy to calculate.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.AlgorithmicInfo.finite_prefix_machine_controls",
+      "witness_module": "PhysProof.Foundations.AlgorithmicInfo.UniversalHaltingUncomputability"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.6,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.AlgorithmicInfo.universal_prefix_halting_prob_uncomputable",
+    "informal_claim": "For every prefix-free, single-valued, recursively enumerable machine on binary programs that can simulate every other such machine by a fixed prefix, the halting probability lies strictly between 0 and 1, and there are no computable functions that give rational approximations of it with a computable error bound.",
+    "key_tactic_idioms": [
+      "simp",
+      "omega",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Give a machine for which the claim fails. Then nobody can read it as a claim about all machines.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that its digits are random in Chaitin’s sense."
+}

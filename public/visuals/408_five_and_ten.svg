@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Five or ten triangles at every corner, no two tens side by side: the surface closes up</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0575 · DiscreteCurvatureReggeBridge · after OpenAI’s theorem that the surface is finite (PP-0556)</text>
+<rect x="36" y="98" width="400" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">Five equal triangles, laid flat</text>
+<path d="M236.0 246.0 L315.7 200.0 L236.0 154.0 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.6" fill-opacity="0.16"/>
+<path d="M236.0 246.0 L236.0 154.0 L156.3 200.0 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.6" fill-opacity="0.16"/>
+<path d="M236.0 246.0 L156.3 200.0 L156.3 292.0 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.6" fill-opacity="0.16"/>
+<path d="M236.0 246.0 L156.3 292.0 L236.0 338.0 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.6" fill-opacity="0.16"/>
+<path d="M236.0 246.0 L236.0 338.0 L315.7 292.0 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.6" fill-opacity="0.16"/>
+<path d="M236.0 246.0 L315.7 292.0 L315.7 200.0 Z" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.1"/>
+<circle cx="236" cy="246" r="4" fill="#FBBF24" stroke="#FBBF24" stroke-width="2"/>
+<text x="332" y="250" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">60° missing</text>
+<text x="236" y="372" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">Close the gap, and the corner points out like a ball.</text>
+<text x="236" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">With six there is no gap. With ten there is far too much angle.</text>
+<rect x="456" y="98" width="468" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="470" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">Each corner with ten needs at least five with five</text>
+<rect x="490.0" y="170" width="35.2" height="30" rx="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="527.2" y="170" width="35.2" height="30" rx="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="564.4" y="170" width="35.2" height="30" rx="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="601.6" y="170" width="35.2" height="30" rx="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="638.8" y="170" width="35.2" height="30" rx="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.45"/>
+<text x="490" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">five corners with five triangles: + 60° each</text>
+<rect x="490" y="236" width="148.8" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.45"/>
+<text x="490" y="226" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F87171" text-anchor="start">one corner with ten triangles: 360° − 600° = − 240°</text>
+<rect x="490" y="302" width="37.2" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.6"/>
+<text x="490" y="292" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="start">at least + 60° is left over</text>
+<text x="690" y="358" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">So the sum of the missing angles is above zero. For a ball it is 720°.</text>
+<text x="690" y="376" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Shown for equal triangles. The sum is the same for all lengths that fit.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Corners with ten are at most a fifth as many as</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">corners with five.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The missing angles add up to at least 360°, for</text>
+<text x="61" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">all lengths that fit the triangles.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Surfaces only: nothing in three or four dimensions.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  No worked example has a corner of ten yet. The one</text>
+<text x="519" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">we checked is the die with twenty faces.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  That it is finite is OpenAI’s theorem, not ours.</text>
+</svg>

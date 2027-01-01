@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Gravity.SoftenedNewtonianCompleteness",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Point masses can fly to infinity in finite time under Newton’s attraction. If the attraction is softened at any short distance, this can’t happen: every start has exactly one motion for all times.",
+    "formal_envelope": "Any number of positive masses in any dimension. In the distance r between two bodies, r² is replaced by r² + a² with a fixed length a above zero (Plummer’s form). No relativity.",
+    "proof_engine": "With softening no pair can pull harder than a fixed value, and the pull changes at a limited rate. A general theorem on differential equations then gives one motion for all times."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.SoftenedNewtonianCompleteness.softened_newtonian_nontrivial_controls",
+      "PhysProof.Physics.Gravity.SoftenedNewtonianCompleteness.softened_newtonian_unit_survival_prob_eq_one"
+    ],
+    "audit_notes": "Standard axioms only. Controls: the pull is not zero for two and for six bodies, and its largest value grows without limit as the softening shrinks."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "SoftenedNewtonianCompleteness",
+        "role": "The statement and its proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SoftenedNewtonianCompleteness",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Plummer’s softened force is standard in simulations of star clusters. The proof is our own.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the general theorem on differential equations, not this motion.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Point masses with a softened attraction, for all times.",
+      "where_idealization_breaks": [
+        "Where a softening would come from. It is put in, like the attraction.",
+        "How the motion depends on the start, beyond being unique.",
+        "Horizons and general relativity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Without softening, two bodies that come close enough can give up any amount of energy, and others can take it. With softening there is a floor: the pull has a largest value, so a speed can only grow evenly with time. Nothing reaches infinity while the clock shows a finite time.",
+    "paper_vs_kernel_trap": "This doesn’t say that nature softens gravity. Simulations do it to keep their steps finite. And it says nothing about the limit without softening; that is the next file.",
+    "key_equation_ascii": "pull ~ r / (r^2 + a^2)^(3/2),  a > 0  =>  every start: one motion for all t,  |v(t) - v(0)| <= C |t|",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take two bodies of mass 1 at a distance equal to the softening length a = 1, with G = 1. Newton’s pull would be 1. Softened it is 1/(2√2), about 0.35. Halve the distance and Newton’s pull is 4, the softened one about 0.36. It never gets above 0.39."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Some softening",
+      "formal_binder": "0 < r_min",
+      "what_breaks_if_dropped": "Without it, six or more bodies reach infinite distance in finite time from a whole volume of starts (OpenAI).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "Positive masses",
+      "formal_binder": "0 < m i",
+      "what_breaks_if_dropped": "The proof uses it for the bounds. Attraction between positive masses is the case of interest.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.95,
+    "computation_weight": 0.0,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.SoftenedNewtonianCompleteness.softened_newtonian_global_flow_and_conservation",
+    "informal_claim": "For G > 0, r_min > 0 and positive masses, every initial state of n bodies in d dimensions has exactly one differentiable motion on all of ℝ under Plummer-softened attraction. It conserves softened energy and momentum, each velocity changes by at most (∑ G mⱼ/r_min²)·|t|, and under every probability law on the starts the chance to survive is 1.",
+    "key_tactic_idioms": [
+      "positivity",
+      "nlinarith",
+      "field_simp"
+    ],
+    "anti_goodhart_lesson": "If you change a law to make a problem go away, say that you changed it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Ask which softening a theory of spacetime would give, instead of putting one in."
+}

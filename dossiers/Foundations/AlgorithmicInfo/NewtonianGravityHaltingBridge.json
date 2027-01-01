@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive in our library that this chance can’t be computed."
+  "open_next_step": "That this chance can’t be computed is proved now, in NewtonianSurvivalUncomputabilityBridge. Next: one machine for all coordinates."
 }

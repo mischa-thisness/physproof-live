@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.DiscreteCurvatureReggeBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Put a surface together from triangles so that five or ten meet at each corner, and never let two corners with ten be neighbours. It closes up, and its missing angles add up to at least a full turn.",
+    "formal_envelope": "Surfaces given by two rules for their half-edges, with no edge from a corner to itself and no two edges between the same corners. For the angles, any lengths that fit the triangles.",
+    "proof_engine": "OpenAI’s theorem says that the surface is finite. A count of neighbours shows that corners with ten are at most a fifth as many as corners with five. Euler’s formula and the theorem on missing angles do the rest."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.DiscreteCurvature.positive_curvature_regge_witnesses_and_controls",
+      "PhysProof.Pregeometry.DiscreteCurvature.icosahedron_simplicial_orbit"
+    ],
+    "audit_notes": "Standard axioms only. The worked example is the icosahedron, where every corner has five triangles. There is no worked example yet with a corner of ten."
+  },
+  "literature": {
+    "bib_keys": [
+      "OpenAIMath2026",
+      "Regge1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math, commit a2bbc6fd of 31 December 2026, Geometry/DiscreteCurvature",
+        "role": "Such a surface is finite"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DiscreteCurvatureReggeBridge",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "OpenAI’s theorem ends with “finite”. Added here: the shape as a surface, the count of corners and the missing angles.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has graphs and sums over finite sets, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed surfaces made of triangles in two dimensions.",
+      "where_idealization_breaks": [
+        "Three and four dimensions, where gravity would need it.",
+        "Corners with other numbers of triangles.",
+        "An example with a corner of ten triangles."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Five equal triangles at a corner leave a gap when you lay them flat; close the gap, and the corner points out. That gap is the missing angle, a kind of curvature. Corners with ten have too much angle and count against it. The theorem shows that they can never outweigh the others.",
+    "paper_vs_kernel_trap": "Nothing is said about lengths: the sum is the same for all that fit, because it depends only on how the triangles are joined. And it is a statement about surfaces. Nothing follows for spacetime.",
+    "key_equation_ascii": "5 V10 <= V5,  6 chi = V5 - 4 V10 > 0,  sum of missing angles = 2 pi chi >= 2 pi",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the die with twenty faces. It has 12 corners with five triangles each. At each corner five angles of 60 degrees make 300, so 60 are missing. Twelve times 60 is 720 degrees, two full turns. That is the value for everything shaped like a ball."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One good end per edge",
+      "formal_binder": "r⁵x = x or r⁵(sx) = sx",
+      "what_breaks_if_dropped": "With six triangles at every corner the surface can be a flat ring that closes on itself, where the missing angles add up to zero, or an endless plane.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.DiscreteCurvature.positive_curvature_regge_witnesses_and_controls",
+      "witness_module": "PhysProof.Foundations.Pregeometry.DiscreteCurvatureReggeBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.DiscreteCurvature.simplicial_positive_curvature_orbit_regge_deficit_pos",
+    "informal_claim": "Let r¹⁰ = id, s² = id, (r∘s)³ = id and r⁵x = x or r⁵(sx) = sx for all half-edges, and let the orbit of x₀ have no loops and no double edges. Then the orbit is a finite closed triangulation with 5·V₁₀ ≤ V₅ and Euler characteristic at least 1, and for all Euclidean edge lengths the angle deficits add up to 2πχ ≥ 2π.",
+    "key_tactic_idioms": [
+      "decide",
+      "linarith",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Name the example that is still missing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Build an example with a corner of ten triangles, or show that there is none."
+}

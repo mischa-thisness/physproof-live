@@ -3268,6 +3268,30 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.Gravity.HigherCurvatureWeakFieldYukawa"],
     relPaths: ["PhysProof/Physics/Gravity/HigherCurvatureWeakFieldYukawa.lean"],
   },
+  {
+    id: "soft-core-no-escape",
+    src: "/visuals/406_soft_core_no_escape.svg",
+    title: "Soften gravity at short distance, and six points can no longer fly to infinity",
+    caption: "Special cases (standard axioms only). Left: calculated. Right: proved, except for the height of the red point, which is invented.",
+    modules: ["PhysProof.Physics.Gravity.SoftenedNewtonianCompleteness", "PhysProof.Foundations.AlgorithmicInfo.NewtonianSurvivalUncomputabilityBridge"],
+    relPaths: ["PhysProof/Physics/Gravity/SoftenedNewtonianCompleteness.lean", "PhysProof/Foundations/AlgorithmicInfo/NewtonianSurvivalUncomputabilityBridge.lean"],
+  },
+  {
+    id: "number-nobody-can-find",
+    src: "/visuals/407_number_nobody_can_find.svg",
+    title: "The chance that a random program stops: a fixed number that no program can find",
+    caption: "Proved for binary programs (standard axioms only). Left: an invented example. Right: the idea of the proof.",
+    modules: ["PhysProof.Foundations.AlgorithmicInfo.UniversalHaltingUncomputability"],
+    relPaths: ["PhysProof/Foundations/AlgorithmicInfo/UniversalHaltingUncomputability.lean"],
+  },
+  {
+    id: "five-and-ten",
+    src: "/visuals/408_five_and_ten.svg",
+    title: "Five or ten triangles at every corner, no two tens side by side: the surface closes up",
+    caption: "Special case (standard axioms only). The angles are worked out for equal triangles; the theorem holds for all lengths that fit.",
+    modules: ["PhysProof.Foundations.Pregeometry.DiscreteCurvatureReggeBridge"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/DiscreteCurvatureReggeBridge.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
