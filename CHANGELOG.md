@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.171] - 2027-01-01
 ### Added
 - **Lab Page `#lab/doors` (`public/lab_doors.*`):** seven doors out of general relativity, if Einstein's equation comes from heat. Some are shut by a theorem, some are open, and each says what was assumed. The small program in the browser draws and proves nothing.
 - **9 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0564` to `PP-0574`.

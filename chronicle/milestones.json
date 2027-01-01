@@ -37,7 +37,7 @@
         "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.170",
+      "worker_rev": "0.19.171",
       "audit_verdict": {
         "status": "PASS",
         "lean_audit": "Exact whole-number calculation on a graphics card, not a proof. Gemini sessions wrote the program and fixed the rule for reading the result before the run. A Claude session that had not written it repeated all complete sums up to 16 points and the sums with small outer layers up to 23 with a program of its own. No person outside the project has reviewed it.",
@@ -110,7 +110,7 @@
         "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.170",
+      "worker_rev": "0.19.171",
       "audit_verdict": {
         "status": "PASS",
         "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
@@ -208,7 +208,7 @@
         "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.170",
+      "worker_rev": "0.19.171",
       "audit_verdict": {
         "status": "PASS",
         "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
@@ -301,7 +301,7 @@
         "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.170",
+      "worker_rev": "0.19.171",
       "audit_verdict": {
         "status": "PASS",
         "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
@@ -393,7 +393,7 @@
         "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.170",
+      "worker_rev": "0.19.171",
       "audit_verdict": {
         "status": "PASS",
         "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
@@ -480,7 +480,7 @@
         "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.170",
+      "worker_rev": "0.19.171",
       "audit_verdict": {
         "status": "PASS",
         "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
