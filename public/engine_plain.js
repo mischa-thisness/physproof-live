@@ -85,6 +85,7 @@ const TEXTS = {
   'verdict.none': () => 'These numbers meet the conditions, and the rule survives them. That doesn’t make it true: they are only no counterexample.',
   'verdict.broken': () => 'These numbers don’t meet the conditions. They cheat, so they say nothing about the rule.',
   'eng.cx.mirage': () => ['Sometimes the computer sees things.', 'The search uses rounded numbers, because they are fast, and rounding can invent a success. In the first row it saw a gain of about a millionth. With exact fractions nothing was left of it. The other two gains shrank, but they are real.'],
+  'eng.r7.funnel': ({ r7 }) => ['Count what got stopped, too.', r7 ? `In the log of round 7: ${r7.funnel.critic} sent back by critics before the proof, ${r7.funnel.blindReader} by blind readers after it, ${r7.funnel.passed} passed. We also planted statements whose answer we knew, to test the critics, and count those apart.` : 'The log of a round also holds the drafts that were sent back. Statements planted to test the critics are counted apart.'],
 
   // ── 3 PROVE ──
   's.prove': ({ bench: b }) => ['The same exam, again and again.', `The model gets the same ${b ? `${b.targets.length} ` : ''}tasks in every round, reads the error messages and tries again. It doesn’t mark its own work: the gates in the table do. This is one exam of one model, and no more than that.`],
@@ -92,6 +93,7 @@ const TEXTS = {
   'eng.bench.rounds': ({ bench: b }) => ['Error messages help.', `${b.rounds.map((r) => r.solved).join(', then ')} of ${b.rounds.at(-1).total}. Only the first figure is a first try.`],
   'eng.bench.transfer': ({ bench: { strict: { evolve: a, held_out: u } } }) => [u.after.solved > u.before.solved ? 'Does it learn something general?' : 'It memorised more than it understood.', `The engine wrote down rules for itself. With them it solves ${a.after.solved} of the ${a.after.total} tasks that they came from, instead of ${a.before.solved}. Of ${u.after.total} new tasks it solves ${u.after.solved}, and without the rules it was ${u.before.solved}.${u.after.probes < u.before.probes ? ` They do save attempts there: ${u.after.probes} instead of ${u.before.probes}.` : ''}`],
   'eng.bench.loop': ({ bench: b }) => ['Give up before you cheat.', `If a proof doesn’t work, it is tempting to make the task easier. After ${b.loop[0].patience} failures at the same place the engine stops instead, and says where.`],
+  'eng.r7.paired': ({ r7 }) => ['Not every lead is real.', r7 ? `One setup could look up definitions, the other couldn’t: ${r7.paired.frozen.final_solved} against ${r7.paired.baseline.final_solved} of ${r7.paired.n} unseen tasks. Chance alone makes such a gap about one time in ${Math.round(1 / r7.paired.final.mcnemar_p)}, so it stays undecided.` : 'Both setups try the same unseen tasks. A gap that chance could make stays undecided.'],
 
   // ── 4 AUDIT ──
   's.audit': () => ['Correct is not yet honest.', 'A proof can be without mistakes and still say almost nothing, because its statement was made easier on the way. A proof checker can’t see that. So somebody who didn’t write it looks for such tricks.'],
