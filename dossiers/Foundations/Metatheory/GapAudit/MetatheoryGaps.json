@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves 14 gap statements on metatheory with trivial witnesses. As written they don't capture the open questions.",
-    "formal_envelope": "The 14 Lean statements only; the questions in words stay open.",
+    "plain_thesis": "Proves nine gap statements on metatheory with trivial witnesses. As written they don't capture the open questions.",
+    "formal_envelope": "The nine Lean statements only; the questions in words stay open.",
     "proof_engine": "Gives an explicit witness for each statement."
   },
   "epistemic_audit": {
@@ -58,7 +58,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "The 14 Lean statements only; the questions in words stay open.",
+      "validity_envelope": "The nine Lean statements only; the questions in words stay open.",
       "where_idealization_breaks": [
         "Settles none of the questions."
       ],
