@@ -1305,7 +1305,7 @@ const FIGS = {
       p.text(px(N / 2), H * 0.96, '(m+n)/(mn+1)', C.ok, 'center');
     },
     parts: [
-      [0, 0.02, 0.56, 0.96, 'Entropy tent across cuts', 'N = 8 qubits: green band [min(ln m, ln n) − ln 2, min(ln m, ln n)] and amber sharp purity-deficit lower bound are proved in Lean for the Haar ensemble mean; cyan is the Page (1993) formula (computed reference, not proved in Lean).', 'Move qubits outside one by one: on average for a uniformly random pure state, entropy rises until halfway and then falls back to zero like a tent.'],
+      [0, 0.02, 0.56, 0.96, 'Entropy tent across cuts', 'N = 8 qubits: green band [min(ln m, ln n) − ln 2, min(ln m, ln n)] and amber purity-deficit lower bound are proved in Lean for the Haar ensemble mean; cyan is the Page (1993) formula (computed reference, not proved in Lean).', 'Move qubits outside one by one: on average for a uniformly random pure state, entropy rises until halfway and then falls back to zero like a tent.'],
       [0.58, 0.02, 0.42, 0.96, 'Exact Haar mean purity vs product control', 'Green U-curve: exact unitary-invariant mean purity (m + n)/(mn + 1) (proved in Lean). Red dashed ceiling: fixed product state |0…0⟩ with purity 1 and entropy 0 across cuts (2-qubit control proved in Lean; N = 8 plotted for comparison).', 'On average over random pure states, purity dips near the middle, whereas a fixed unentangled state stays stuck at 1 across the top.'],
     ],
   },

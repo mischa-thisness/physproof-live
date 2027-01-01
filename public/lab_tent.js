@@ -31,7 +31,7 @@ const THEOREMS = [
     'haar_average_entropy_tent_bounds',
     '0 < |a| ∧ 0 < |b|; Integrable Sᵥₙ; min(ln |a|, ln |b|) − ln 2 ≤ ∫ Sᵥₙ ∂μ ≤ min(ln |a|, ln |b|); and ln |a| − ln(1 + (|a|² − 1)/(|a|·|b| + 1)) ≤ ∫ Sᵥₙ ∂μ',
     'Finite a, b; probability measure μ on Ket (a × b) with IsUnitaryInvariant μ',
-    'Unitary-invariant mean subsystem von Neumann entropy (in nats) obeys both the symmetric tent band [min(ln m, ln n) − ln 2, min(ln m, ln n)] and the sharp purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)).',
+    'Unitary-invariant mean subsystem von Neumann entropy (in nats) obeys both the symmetric tent band [min(ln m, ln n) − ln 2, min(ln m, ln n)] and the tighter purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)).',
     'On average over uniformly random pure states, subsystem entropy in nats stays inside a triangular tent of width ln 2 and hugs ln m closely whenever the outside piece is much smaller than the inside.',
   ],
   [
@@ -84,7 +84,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       'is-yes',
       'EARLY ON: NEARLY NOISE',
       'Under that same random-state average, Lean proves the exact mean purity for every finite split and a tighter lower bound that stays near maximum noise while the outside piece is small.',
-      ['Exact mean purity and sharp lower bound', 'PROVED IN LEAN (E0)', 'haar_average_purity_eq proves ∫ purity ∂μ = (|a| + |b|)/(|a|·|b| + 1); haar_average_entropy_tent_bounds proves Real.log |a| - Real.log(1 + (|a|² - 1)/(|a|·|b| + 1)) ≤ ∫ Sᵥₙ ∂μ.', 'On average, a small piece of a random pure state looks almost maximally mixed, because nearly all correlations sit across the split.'],
+      ['Exact mean purity and tighter lower bound', 'PROVED IN LEAN (E0)', 'haar_average_purity_eq proves ∫ purity ∂μ = (|a| + |b|)/(|a|·|b| + 1); haar_average_entropy_tent_bounds proves Real.log |a| - Real.log(1 + (|a|² - 1)/(|a|·|b| + 1)) ≤ ∫ Sᵥₙ ∂μ.', 'On average, a small piece of a random pure state looks almost maximally mixed, because nearly all correlations sit across the split.'],
     ],
     [
       'is-no',
@@ -258,7 +258,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const facts = kit.facts('tent', [
     ['entropy', 'ENTROPY S(ρ_A)', SIM_TAG, 'Von Neumann entropy −∑ λᵢ ln λᵢ computed numerically (IEEE-754 f64) from the reduced density matrix eigenvalues in lab_tent.wasm (averaged over draws when M > 1).', 'Entropy of the k quantum bits outside, computed numerically in your browser.'],
     ['band', 'PROVED MEAN BAND', 'PROVED IN LEAN (E0)', 'Proved Haar mean corridor [min(ln m, ln n) − ln 2, min(ln m, ln n)] (in nats, scaled by 1/ln 2 when viewing bits). At k = 0 or k = N, the exact boundary theorem gives 0.', 'The upper and lower tent walls proved for the average over random pure states.'],
-    ['sharp', 'PROVED SHARP LOWER', 'PROVED IN LEAN (E0)', 'Proved purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)) = ln((mn + 1)/(m + n)) for the Haar ensemble mean.', 'Tighter lower bound proved from the exact Haar mean purity. Near the edges it hugs the ceiling.'],
+    ['sharp', 'PROVED DEFICIT LOWER', 'PROVED IN LEAN (E0)', 'Proved purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)) = ln((mn + 1)/(m + n)) for the Haar ensemble mean.', 'Tighter lower bound proved from the exact Haar mean purity. Near the edges it hugs the ceiling.'],
     ['page', 'PAGE (1993) REF', WASM_TAG, 'Page (1993) finite-dimensional formula H_{mn} − H_q − (p − 1)/(2q) with p = min(m, n), q = max(m, n). Computed in lab_tent.wasm as a reference only; not proved in Lean.', 'The exact mean entropy formula from Page (1993), computed here for comparison.'],
     ['purity', 'PURITY vs HAAR MEAN', SIM_TAG, 'Computed sample purity tr(ρ_A²) compared with the exact proved Haar mean purity (m + n)/(mn + 1). Purity 1 means a pure subsystem; 1/min(m, n) is maximum noise.', 'How pure the outside piece is compared with the exact random-state average.'],
     ['check', 'CUT STATUS', WASM_TAG, 'Compares the computed sample entropy at cut k against the proved ensemble-mean bounds. Single draws are not forced inside mean bounds by theorem, though they cluster closely.', 'Whether the current browser draw or average sits inside the proved mean bounds at this cut.'],
@@ -286,7 +286,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     tentSvg,
     'Page curve entropy tent',
     WASM_TAG,
-    'Green shaded band: proved Haar mean corridor [min(ln m, ln n) − ln 2, min(ln m, ln n)]. Dotted amber: proved sharp lower bound ln m − ln(1 + (m² − 1)/(mn + 1)). Dashed white: Page (1993) formula (computed reference, not proved in Lean). Solid cyan (Haar) or red (product control): von Neumann entropy computed in lab_tent.wasm.',
+    'Green shaded band: proved Haar mean corridor [min(ln m, ln n) − ln 2, min(ln m, ln n)]. Dotted amber: proved purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)). Dashed white: Page (1993) formula (computed reference, not proved in Lean). Solid cyan (Haar) or red (product control): von Neumann entropy computed in lab_tent.wasm.',
     'Shows entropy rising as qubits leave and falling back down past halfway. Green and amber lines are proved bounds for the random-state mean; the cyan or red curve is computed in your browser.'
   );
   const tentLegend = el('ul', 'tent-legend');
@@ -297,7 +297,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   tentLegend.append(sampleLegLi);
   for (const [cls, text] of [
     ['is-band', 'proved tent band (mean)'],
-    ['is-sharp', 'proved sharp lower'],
+    ['is-sharp', 'proved deficit lower'],
     ['is-page', 'Page (1993) ref (computed)'],
   ]) {
     const li = el('li');
@@ -727,7 +727,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       put(v.check, 'BELOW BAND (CONTROL)');
       v.check.className = 'is-bad';
     } else if (aboveSharp) {
-      put(v.check, 'ABOVE SHARP LOWER');
+      put(v.check, 'ABOVE DEFICIT LOWER');
       v.check.className = 'is-good';
     } else if (inTentBand) {
       put(v.check, draws === 1 ? 'IN BAND (DRAW DIP)' : 'IN BAND (MEAN DIP)');
@@ -753,7 +753,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       } else {
         put(
           statusMsg,
-          `Product-state control breaks unitary invariance (|0…0⟩, N = ${nQubits}, cut k = ${cutK}, m = ${m}, n = ${n}): computed S = 0.000 ${uLbl} and purity = 1.000, falling strictly below the proved Haar sharp lower bound (${fmtE(sharpLo, 3)} ${uLbl}) and Haar mean purity (${fmt(haarP, 3)}).${witnessNote}`
+          `Product-state control breaks unitary invariance (|0…0⟩, N = ${nQubits}, cut k = ${cutK}, m = ${m}, n = ${n}): computed S = 0.000 ${uLbl} and purity = 1.000, falling strictly below the proved Haar purity-deficit lower bound (${fmtE(sharpLo, 3)} ${uLbl}) and Haar mean purity (${fmt(haarP, 3)}).${witnessNote}`
         );
       }
     } else if (isBoundary) {
@@ -766,9 +766,9 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
         ? `Single random draw (N = ${nQubits}, cut k = ${cutK}, m = ${m}, n = ${n}, seed ${seed})`
         : `Average of ${draws} random draws (N = ${nQubits}, cut k = ${cutK}, m = ${m}, n = ${n}, seed ${seed})`;
       const meanClause = aboveSharp
-        ? `sits above the proved mean sharp lower bound (${fmtE(sharpLo, 3)} ${uLbl}) and below the ceiling (${fmtE(upper, 3)} ${uLbl})`
+        ? `sits above the proved mean purity-deficit lower bound (${fmtE(sharpLo, 3)} ${uLbl}) and below the ceiling (${fmtE(upper, 3)} ${uLbl})`
         : inTentBand
-          ? `sits inside the proved mean tent band [${fmtE(tentLo, 3)}, ${fmtE(upper, 3)}] ${uLbl} while dipping below the sharp mean lower bound (${fmtE(sharpLo, 3)} ${uLbl}) by finite-sample scatter`
+          ? `sits inside the proved mean tent band [${fmtE(tentLo, 3)}, ${fmtE(upper, 3)}] ${uLbl} while dipping below the mean purity-deficit lower bound (${fmtE(sharpLo, 3)} ${uLbl}) by finite-sample scatter`
           : `dipped below the proved mean tent band [${fmtE(tentLo, 3)}, ${fmtE(upper, 3)}] ${uLbl} by finite-sample scatter`;
       const qualifier = draws === 1
         ? 'The Lean theorems bound the ensemble mean over Haar states, not individual draws, though in Wasm single draws tend to stay near the computed Page (1993) reference = '

@@ -398,7 +398,7 @@ test('#lab/tent in Chrome: plain intro first, zero Lean names on first screen, c
       assert.equal(seen.initDots, 9);
       assert.match(seen.initEnt, /nats$/);
       assert.equal(seen.singleDrawDip[0], 'IN BAND (DRAW DIP)');
-      assert.match(seen.singleDrawDip[1], /dipping below the sharp mean lower bound .* finite-sample scatter/);
+      assert.match(seen.singleDrawDip[1], /dipping below the mean purity-deficit lower bound .* finite-sample scatter/);
       assert.equal(seen.afterNewSeed[0], 'SEED 20270102');
       assert.equal(seen.qubits10Dots, 11, 'N = 10 plots 11 cut points (k = 0..10)');
       assert.match(seen.draws24Ent, /±.*nats$/);
