@@ -27,6 +27,7 @@ a:hover{color:var(--live)}
 .mono-link{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{display:inline-flex;align-items:center;gap:4px;min-height:var(--pill-h);padding:1px 6px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);font-size:var(--fs-s);line-height:1.3;color:var(--ink-2);white-space:nowrap}
 kbd{border:1px solid var(--rule-hi);padding:0 4px;color:var(--ink-2);font-family:inherit}
+:root:not([data-mac]) .k-mac,[data-mac] .k-pc{display:none}
 .watch-areas { display: none; }
 .noscript-box { padding: 16px; border-top: 1px solid var(--rule); }
 }
@@ -598,7 +599,7 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 .sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px var(--sec)}
 .sp-title,.prov-k,.ag-pop-k{color:var(--ink-2)}
 .sp-row,.prov-row,.st-row,.ag-pop-row,.stack-row{border-top:1px solid var(--rule-lo);padding:4px 0}
-.sp-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:var(--gap)}
+.sp-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:var(--gap)}
 .sp-pref,.prov-row,.st-hdr,.ag-pop-live-hdr{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);flex-wrap:wrap}
 .sp-pref{margin-top:var(--gap);padding-top:var(--gap);border-top:1px solid var(--rule-hi);color:var(--ink-2)}
 .prov-about{margin:0 0 var(--gap);color:var(--ink-1)}
@@ -799,6 +800,7 @@ body:not(.has-lv-dossier) .workspace:has(#live-pane:not([hidden],.is-parallel),#
 }
 @media (max-width:1580px){.bt-desc{display:none}}
 @media (max-width:1480px){.ftr-k-ext{display:none}}
+@media (max-width:1436px){.ftr-k-core{display:none}}
 @media (max-width:1360px){.ftr-k-core{display:none}}
 @media (max-width:1359px){.hdr-top{column-gap:8px}.mode-group{column-gap:8px}#live-toggle{margin-right:4px}#stack-toggle .nav-ico{display:none}}
 @media (max-width:1279px),(max-width:1679px) and (pointer:coarse){.hud-cells{grid-template-columns:repeat(3,minmax(0,1fr))}.hud-cells .hud-cell{border-bottom:1px solid var(--rule-lo)}.hud-toggle{grid-column:1/-1;height:var(--ctrl-h)}:is(.hud-compact-txt,.hud-cells .hud-viz-cap){white-space:normal}}

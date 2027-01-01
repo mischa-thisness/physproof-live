@@ -106,6 +106,14 @@
 .ls-day-strip svg{display:block;flex:1 1 0;align-self:stretch;min-width:0;height:auto;min-height:18px;max-height:110px}
 .ls-day-strip rect{fill:var(--s3)}.ls-day-strip .is-on{fill:var(--pure)}.ls-day-strip .is-ours{fill:var(--rule-bright)}.ls-day-strip .is-out{fill:var(--live)}
 .ls-list{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--rule-bright) var(--bg)}
+.ls-now{display:flex;flex:none;flex-wrap:wrap;align-items:baseline;gap:0 16px;width:100%;margin:0;padding:3px var(--gap);border:0;border-bottom:1px solid var(--rule-lo);background:none;color:var(--ink-2);font:inherit;font-size:var(--fs-s);line-height:18px;text-align:left;cursor:pointer}
+.ls-now[hidden]{display:none}
+.ls-now:hover{background:var(--s1)}.ls-now:focus-visible{outline-offset:-2px}
+.ls-now b{color:var(--ink-0);font-weight:500}
+.ls-agent::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border:1px solid var(--ink-2);border-radius:50%}
+.ls-agent.is-on::before{border-color:var(--pure);background:var(--pure)}
+.ls-go{margin-left:auto;color:var(--live)}
+.ls-list:focus-visible,.live-feed:focus-visible{outline:1px solid var(--live);outline-offset:-1px}
 .ls-day{padding:2px var(--gap);border-bottom:1px solid var(--rule-lo);background:var(--s1);font-size:var(--fs-s);line-height:18px;color:var(--ink-2)}
 .ls-row{border-bottom:1px solid var(--rule-lo)}
 .ls-row:hover{background:var(--s1)}

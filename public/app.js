@@ -1447,6 +1447,7 @@ function startLiveUi(mode) {
     if (mode) ui.setLiveMode(mode);
     else ui.syncLiveConnections();
     ui.refreshAllRooms();
+    if (!homeLive) ui.focusFeed();
   });
 }
 function toggleLive(forceState, forceMode = null) {
@@ -1955,34 +1956,41 @@ function wireEvents() {
 
   window.addEventListener('hashchange', () => routeHash(true));
 
+  // After a click the keys belong to the page again: a menu lets go of them, and Space and Enter press a button only if Tab led to it.
+  let byMouse = false;
+  window.addEventListener('pointerdown', () => { byMouse = true; }, true);
+  for (const ev of ['change', 'click']) document.addEventListener(ev, ({ target: t }) => { if (byMouse && (ev === 'change' || t.tagName === 'OPTION')) t.closest('select')?.blur(); });
   window.addEventListener('keydown', (e) => {
-    const activeEl = document.activeElement;
-    const activeTag = activeEl?.tagName;
-    const inInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT' || Boolean(activeEl?.isContentEditable);
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      openCommandPalette();
-      return;
-    }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+    const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (k === 'tab') byMouse = false;
+    const activeEl = document.activeElement, inMenu = activeEl?.closest('select'); // the focus is on an option while a menu is open
+    const inInput = Boolean(inMenu || activeEl?.isContentEditable || activeEl?.matches('input,textarea'));
+    if (mod && k === 'k') { e.preventDefault(); openCommandPalette(); return; }
+    if (mod ? k === 'f' : !inInput && !e.altKey && k === '/') {
       e.preventDefault();
       if (currentMode === 'graph' && graphController?.focusSearch) { graphController.focusSearch(); return; }
       if (currentMode !== 'index') switchView('index');
-      qInput.focus(); qInput.select(); return;
+      qInput.focus(); if (mod) qInput.select(); return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (!inInput && e.key === '/') {
-      e.preventDefault();
-      if (currentMode === 'graph' && graphController?.focusSearch) { graphController.focusSearch(); return; }
-      if (currentMode !== 'index') switchView('index');
-      qInput.focus(); return;
-    }
-    if (!inInput && e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); ensureFramesLoaded(currentMode).then((fm) => fm?.focusActiveFrame()); return; }
-    if (!inInput && !e.shiftKey && e.key === ']') { e.preventDefault(); ensureFramesLoaded(currentMode).then((fm) => fm?.toggleRightColumn(currentMode)); return; }
-    if (!inInput && e.shiftKey && e.key.toLowerCase() === 'h' && currentMode === 'index') { e.preventDefault(); setHudCollapsed(!hudEl.classList.contains('is-collapsed')); return; }
-    if (currentMode === 'graph' && !inInput) {
-      if (e.key === ' ') { e.preventDefault(); graphController?.togglePlay(); return; }
-      if (!e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); el('graph-follow')?.click(); return; }
+    if ((k === ' ' || k === 'enter') && (e.defaultPrevented || (!byMouse && activeEl?.closest('button,a,summary,[role=button]')))) return;
+    if (!inInput) {
+      const go = (fn) => { e.preventDefault(); fn(); };
+      if (e.shiftKey && k === 'f') return go(() => ensureFramesLoaded(currentMode).then((fm) => fm?.focusActiveFrame()));
+      if (k === ']') return go(() => ensureFramesLoaded(currentMode).then((fm) => fm?.toggleRightColumn(currentMode) || toggleLive()));
+      if (e.shiftKey && k === 'h' && currentMode === 'index') return go(() => setHudCollapsed(!hudEl.classList.contains('is-collapsed')));
+      if (currentMode === 'graph') {
+        if (k === ' ') return go(() => graphController?.togglePlay());
+        if (k === 'f') return go(() => el('graph-follow')?.click());
+      }
+      if (k === '?') return go(() => { closePops('short'); setShortcutsOpen(shortcutsPop?.hidden); });
+      if (k === 'b') return go(() => { closePops('stack'); setStackOpen(stackPop?.hidden); });
+      if (k === 'a') return go(() => { closePops('ag'); setAgentsOpen(agentsPop?.hidden); });
+      if (k === '1') return go(() => switchView('index'));
+      if (k === '8' || k === 'l') return go(() => toggleLive());
+      if (k === 'v') return go(() => ensureKernelDrawer());
+      const target = { 2: 'graph', g: 'graph', 3: 'journal', j: 'journal', 4: 'lab', e: 'lab', 5: 'control', c: 'control', 6: 'riscv', o: 'riscv', r: 'riscv', 7: 'soc', s: 'soc', 9: 'telemetry', t: 'telemetry', 0: 'engine', n: 'engine' }[k];
+      if (target) return go(() => switchView(currentMode === target ? 'index' : target));
     }
     if (e.key === 'Escape') {
       if (leanViewer?.isOpen()) leanViewer.back();
@@ -2003,23 +2011,10 @@ function wireEvents() {
       else if (currentMode !== 'index') switchView('index');
       return;
     }
-    if (!inInput) {
-      const k = e.key.toLowerCase();
-      if (e.key === '?') { e.preventDefault(); closePops('short'); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
-      if (k === 'b') { e.preventDefault(); closePops('stack'); setStackOpen(stackPop ? stackPop.hidden : false); return; }
-      if (k === 'a') { e.preventDefault(); closePops('ag'); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
-      if (e.key === '1') { e.preventDefault(); switchView('index'); return; }
-      if (e.key === '8' || k === 'l') { e.preventDefault(); toggleLive(); return; }
-      const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'lab', e: 'lab', '5': 'control', c: 'control', '6': 'riscv', o: 'riscv', r: 'riscv', '7': 'soc', s: 'soc', '9': 'telemetry', t: 'telemetry', '0': 'engine', n: 'engine' };
-      const target = vMap[e.key] || vMap[k];
-      if (target) { e.preventDefault(); switchView(currentMode === target ? 'index' : target); return; }
-    }
-    if (!inInput && e.key.toLowerCase() === 'v') { e.preventDefault(); ensureKernelDrawer(); return; }
-    if (currentMode !== 'index' || activeTag === 'SELECT') return;
-    if (e.key === 'ArrowDown') { e.preventDefault(); setCursor(activeCursor + 1); return; }
-    if (e.key === 'ArrowUp' || (!inInput && e.key === 'k')) { e.preventDefault(); setCursor(activeCursor - 1); return; }
-    if (e.key === 'PageDown') { e.preventDefault(); setCursor(activeCursor + Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2)); return; }
-    if (e.key === 'PageUp') { e.preventDefault(); setCursor(activeCursor - Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2)); return; }
+    if (currentMode !== 'index' || inMenu || e.defaultPrevented) return;
+    const page = Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2);
+    const step = { arrowdown: 1, arrowup: -1, k: inInput ? 0 : -1, pagedown: page, pageup: -page }[k];
+    if (step) { e.preventDefault(); if (!inInput) viewportEl.focus({ preventScroll: true }); setCursor(activeCursor + step); return; }
     if (e.key === ' ' && !inInput && activeCount > 0) { e.preventDefault(); openModuleDossier(activeIds[activeCursor]); return; }
     if (e.key === 'Enter' && !inInput && activeCount > 0) {
       e.preventDefault();
