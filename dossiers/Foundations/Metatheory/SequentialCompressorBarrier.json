@@ -115,7 +115,7 @@
       "omega",
       "linarith"
     ],
-    "anti_goodhart_lesson": "A statement about an “optimal” something must name the rules it is compared with.",
+    "anti_goodhart_lesson": "A statement about an “optimal” something must name the competitors.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

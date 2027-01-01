@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Through every point of a smooth 4D spacetime, in every light direction, runs a beam of light rays that doesn't spread, shear or twist at that point.",
-    "formal_envelope": "A smooth 4D metric on an open patch, near one point. The theorem that works both ways also needs a connected patch, Lorentzian signature and a smooth, symmetric, conserved source. Its heat rule holds at every point, up to an error that vanishes faster than the square of the stretch.",
-    "proof_engine": "Starts a field of light directions on a slice, constant to first order, and follows the geodesics with a smooth flow."
+    "formal_envelope": "A smooth 4D metric on an open patch, near one point. The theorem that works both ways also needs a connected patch, Lorentzian signature and a smooth, symmetric, conserved source. Its heat rule allows a small error at every point.",
+    "proof_engine": "Starts a field of light directions on a slice and follows the geodesics with a smooth flow."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",

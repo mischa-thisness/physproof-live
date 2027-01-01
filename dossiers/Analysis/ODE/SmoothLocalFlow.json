@@ -97,9 +97,9 @@
     }
   ],
   "unification_pci": {
-    "physics_weight": 0.3,
-    "computation_weight": 0.1,
-    "information_weight": 0.1,
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
     "unification_role": "plumbing_or_gate",
     "primary_pillar": "classical-pde",
     "cross_pillar_bridges": []
