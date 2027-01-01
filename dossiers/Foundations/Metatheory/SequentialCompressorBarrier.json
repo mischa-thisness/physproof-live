@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.SequentialCompressorBarrier",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For every computable prediction rule there is a computable, chance-free source on which it loses at least one bit per symbol.",
+    "formal_envelope": "Strings of bits. The rule gives every string a rational probability above zero, and a program computes it.",
+    "proof_engine": "The source always sends the bit that the rule finds less likely. So each bit costs the rule at least one bit of surprise."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.SequentialCompressorBarrier.sequential_compressor_example_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. The example with equal chances loses exactly n bits after n symbols."
+  },
+  "literature": {
+    "bib_keys": [
+      "Legg2006Prediction",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Legg2006Prediction",
+        "ref": "Is there an elegant universal theory of prediction?, Lemma 3.3",
+        "role": "The same kind of argument for predictors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SequentialCompressorBarrier",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The argument is the usual one. The bound in bits for these rules is our own statement; it takes the place of an empty stand-in.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has computable functions, not this bound.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Computable rules with rational probabilities above zero, on two symbols.",
+      "where_idealization_breaks": [
+        "Rules with irrational probabilities, or whose probabilities add up to less than one.",
+        "The step from a prediction rule to a compressor as software."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "You play against someone who guesses your next coin. You know their method exactly. Then you simply always show the side they think less likely. They do no better than someone who guesses blindly.",
+    "paper_vs_kernel_trap": "The theorem doesn’t say that compression is hopeless. For each rule only some sources are bad, and real data aren’t chosen by an opponent.",
+    "key_equation_ascii": "for every computable q there is a computable mu with loss(mu, q, n) >= n bits",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ],
+    "try_it": "Let the rule say: after 0, 1 the next bit is 1 with chance 2/3. The source then sends 0, which costs log2(3), about 1.6 bits. That is more than one bit."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Every string gets a probability above zero",
+      "formal_binder": "(∀ w, 0 < q.prob w)",
+      "what_breaks_if_dropped": "A rule that gives zero to what then happens has no finite loss to speak of.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Metatheory.SequentialCompressorBarrier.sequential_compressor_example_and_controls",
+      "witness_module": "PhysProof.Foundations.Metatheory.SequentialCompressorBarrier"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.6,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.SequentialCompressorBarrier.no_computable_universal_sublinear_compressor",
+    "informal_claim": "For every strictly positive computable rational additive measure q on binary strings there is a computable deterministic measure μ whose relative entropy to q on length n is at least n bits for all n.",
+    "key_tactic_idioms": [
+      "refine",
+      "omega",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A statement about an “optimal” something must say optimal among which.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow probabilities that a program can only approach."
+}

@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Metatheory.TegmarkIPAM.self_export_must_be_architected"
     ],
-    "audit_notes": "Carries 3 permanent-by-design frontier sorry declarations listed in tegmarkPermanentGaps (perm_sorry=True)."
+    "audit_notes": "Carries 2 permanent-by-design frontier sorry declarations listed in tegmarkPermanentGaps (perm_sorry=True)."
   },
   "literature": {
     "bib_keys": [
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Audits 25 TegmarkClaim tags via proxy theorems such as clock_is_a_character; three open gaps retain sorry.",
-    "paper_vs_kernel_trap": "classifyTegmarkClaim assigns verdict tags directly, while three named gap theorems remain sorry.",
+    "physical_picture": "Audits 25 TegmarkClaim tags via proxy theorems such as clock_is_a_character; two open gaps retain sorry. A third is answered in `AlgorithmicDenominatorUncomputable`.",
+    "paper_vs_kernel_trap": "classifyTegmarkClaim assigns verdict tags directly, while two named gap theorems remain sorry.",
     "key_equation_ascii": "classifyTegmarkClaim : TegmarkClaim -> TegmarkVerdict",
     "glossary_anchors": [
       "permanent-sorry-registry",

@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SingleOrderSpacetimeIdentification",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "You know a finite list of spacetimes and get one random set of events, of which only the order is left. A rule then names the right spacetime almost surely, if the events are dense enough.",
+    "formal_envelope": "Finitely many 4D spacetimes of finite volume, flat up to a factor, no two with the same geometry, and a known density.",
+    "proof_engine": "If the volumes differ, counting events is enough. If not, some small pattern of events has a different share, and its share in one large set comes close to the mean."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.SingleOrderSpacetimeIdentification.singleOrder_identification_nonvacuity_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. In a pair with equal volumes counting alone fails, and at every finite density some error is left."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bombelli1987",
+      "Braun2026Reconstruction",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bombelli1987",
+        "ref": "Space-time as a causal set",
+        "role": "The idea that an order and a count make up a spacetime"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SingleOrderSpacetimeIdentification",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Own statement: a single order instead of the law of all orders, for a finite list.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has the limit theorems that are used, not random orders of a spacetime.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A finite list of 4D spacetimes of finite volume, flat up to a factor, with known density.",
+      "where_idealization_breaks": [
+        "A spacetime that isn’t on the list, or an unknown density.",
+        "How many events are needed. Our simulation gives numbers for one family; it proves nothing."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Someone hands you a long list that says only which event could have influenced which. No places, no times. You also have a short list of worlds it may come from. With enough events, the web of influences gives its world away.",
+    "paper_vs_kernel_trap": "This doesn’t settle the main conjecture of causal set theory, which asks about all spacetimes at once. Here the list is finite and known, and the rule may be made for that list.",
+    "key_equation_ascii": "P(wrong name) -> 0 as the density grows",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "Take two worlds whose volumes differ by 10% and a mean of 10,000 events in the smaller one. Typical counts are 10,000 ± 100 against 11,000 ± 105. Counting alone already tells them apart."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No two with the same geometry",
+      "formal_binder": "(hΩ_noniso : ∀ i j, i ≠ j → ¬ ConformallyFlatIsometric (Ω i) (Ω j))",
+      "what_breaks_if_dropped": "Two copies of one world give the same orders, so nobody can tell them apart.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.SingleOrderSpacetimeIdentification.singleOrder_identification_nonvacuity_and_controls",
+      "witness_module": "PhysProof.Foundations.Pregeometry.SingleOrderSpacetimeIdentification"
+    },
+    {
+      "hypothesis_label": "The density is known",
+      "formal_binder": "(ρ : ℝ)",
+      "what_breaks_if_dropped": "A world and its enlarged copy give the same orders at different densities.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.SingleOrderSpacetimeIdentification.singleOrder_identification_nonvacuity_and_controls",
+      "witness_module": "PhysProof.Foundations.Pregeometry.SingleOrderSpacetimeIdentification"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.1,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.SingleOrderSpacetimeIdentification.singleOrder_identifies_finite_conformallyFlat_family",
+    "informal_claim": "For finitely many pairwise non-isometric conformally flat 4D spacetimes of finite volume there are measurable rules, one for each density, that read one unlabelled Poisson causal order and whose error probability tends to zero for every spacetime as the density grows.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Write down what the rule may know: the list and the density. Both matter.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Drop the finite list, or find how many events a given list needs."
+}

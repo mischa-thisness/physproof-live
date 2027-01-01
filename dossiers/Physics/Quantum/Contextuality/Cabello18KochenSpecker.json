@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Physics.Quantum.Contextuality.Cabello18KochenSpecker",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Eighteen yes-or-no questions about a four-level system can’t all have answers fixed beforehand, if each of nine groups of four must contain exactly one yes.",
+    "formal_envelope": "18 directions in four real dimensions, in nine groups of four directions at right angles. An answer may not depend on the group in which the question is asked.",
+    "proof_engine": "Each question stands in exactly two groups. So a fixed table gives an even number of yes answers over all groups, while nine groups need nine."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.Contextuality.Cabello18.cabello18_quantum_completeness_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. The controls show that eight of the nine groups do allow a table, and so does one answer that depends on its group."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cabello1996Eighteen",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cabello1996Eighteen",
+        "ref": "Phys. Lett. A 212, 183–187 (1996), Eqs. (1)–(9)",
+        "role": "The 18 directions, their nine groups and the count"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Cabello18KochenSpecker",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The 18 directions and the count are from the paper. The two controls are our own.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and projections, not this theorem.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "These 18 directions; for the probabilities every state with four levels.",
+      "where_idealization_breaks": [
+        "Answers that depend on which other questions are asked with them.",
+        "Measurements that aren’t projections, and any real experiment."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Write 18 questions on cards and lay them out in nine rows of four, each card in two rows. In every row exactly one card must say yes. Try to write the answers on the cards beforehand. Whatever you choose, some row ends up with no yes or with more than one.",
+    "paper_vs_kernel_trap": "The theorem rules out fixed tables in which an answer doesn’t depend on the group. It doesn’t say that quantum systems have no properties at all. A table with a single answer that depends on its group passes.",
+    "key_equation_ascii": "9 groups x 1 yes = 9 (odd), but every question counts twice (even)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Count the yes answers group by group. Nine groups with one yes each make 9. But each card is counted twice, so the sum is even. 9 isn’t even."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All nine groups count",
+      "formal_binder": "(b : Fin 9)",
+      "what_breaks_if_dropped": "Leave out any one group and a table exists.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.Contextuality.Cabello18.cabello18_quantum_completeness_and_controls",
+      "witness_module": "PhysProof.Physics.Quantum.Contextuality.Cabello18KochenSpecker"
+    },
+    {
+      "hypothesis_label": "Answers don’t depend on the group",
+      "formal_binder": "(val : Fin 18 → Bool)",
+      "what_breaks_if_dropped": "If one answer may change with its group, a table exists.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.Contextuality.Cabello18.cabello18_quantum_completeness_and_controls",
+      "witness_module": "PhysProof.Physics.Quantum.Contextuality.Cabello18KochenSpecker"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.Contextuality.Cabello18.cabello18_no_noncontextual_value_assignment",
+    "informal_claim": "For the 18 rays and nine orthogonal tetrads of Cabello, Estebaranz and García-Alcaine in R^4 there is no 0/1 assignment to the rays with exactly one 1 in every tetrad.",
+    "key_tactic_idioms": [
+      "decide",
+      "simp",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "State the rule “exactly one yes in each group” in every text. Without it there are tables.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Join it with a bound on how often an experiment must disagree with every table."
+}

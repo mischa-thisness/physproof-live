@@ -21,7 +21,7 @@
     "permanent_sorry_protected": true,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Carries perm_sorry=True via three guarded."
+    "audit_notes": "Carries perm_sorry=True via two guarded."
   },
   "literature": {
     "bib_keys": [
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pairs discrete cross-entropy claims with finite EntropyClaim and CrossEntropyClaim audit tables; three frontier theorems retain sorry.",
-    "paper_vs_kernel_trap": "compression_claims_audit and part2_claims_audit count hardcoded enum labels, while three named gap theorems remain sorry.",
+    "physical_picture": "Pairs discrete cross-entropy claims with finite EntropyClaim and CrossEntropyClaim audit tables; two frontier theorems retain sorry.",
+    "paper_vs_kernel_trap": "compression_claims_audit and part2_claims_audit count hardcoded enum labels, while two named gap theorems remain sorry.",
     "key_equation_ascii": "H(p) <= H(p, q) = H(p) + D_KL(p || q); |provenInH",
     "glossary_anchors": [
       "permanent-sorry-registry"
