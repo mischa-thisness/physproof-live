@@ -5828,6 +5828,7 @@ export function createLiveUi(ctx) {
         statusOf: effectiveRunStatus,
         notesOf: (id) => lineNotes.get(id),
         isAbove: (id) => machines.shows(id),
+        buildersAtWork: () => machines.builders(),
         getSnapshot: (id) => buildSnapshotsByRunId.get(id),
         loadRun: loadBuildRun,
         lookupModule: describeModule,
