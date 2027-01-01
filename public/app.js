@@ -1959,7 +1959,7 @@ function wireEvents() {
   // After a click the keys belong to the page again: a menu lets go of them, and Space and Enter press a button only if Tab led to it.
   let byMouse = false;
   window.addEventListener('pointerdown', () => { byMouse = true; }, true);
-  for (const ev of ['change', 'click']) document.addEventListener(ev, ({ target: t }) => { if (byMouse && (ev === 'change' || t.tagName === 'OPTION')) t.closest('select')?.blur(); });
+  for (const ev of ['change', 'click']) document.addEventListener(ev, ({ target: t }) => { const m = byMouse && (ev === 'change' || t.tagName === 'OPTION') && t.closest('select'); if (m) { m.blur(); m.addEventListener('focus', () => m.blur(), { once: true, signal: AbortSignal.timeout(300) }); } }); // newer Chrome hands the focus back after the change
   window.addEventListener('keydown', (e) => {
     const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
     if (k === 'tab') byMouse = false;
