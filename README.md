@@ -12,6 +12,7 @@
   <a href="https://github.com/mischa-thisness/physproof-live/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mischa-thisness/physproof-live/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status" /></a>
   <img src="https://img.shields.io/badge/RUST_no__std-23_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="23 Rust Wasm Cores" />
   <img src="https://img.shields.io/badge/DOM-240Hz_OLED_%23000-141418?style=for-the-badge" alt="240Hz OLED" />
+  <a href="https://doi.org/10.5281/zenodo.25628749"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25628749-06B6D4?style=for-the-badge" alt="DOI 10.5281/zenodo.25628749: permanent archive on Zenodo" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-71717A?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
@@ -260,6 +261,7 @@ This repository (`v0.19.164`) serves `180` indexed docs and `222` glossary terms
 
 - **Trust Surface Contract:** [TRUST.md](TRUST.md) (`TRUST-SCHEMA-v1` — Layers 5 & 7 Observatory, `nanoda_lib 0.4.33` Wasm verifier, `17`-repo `?src=` proxy, `23`-tool / `20`-resource MCP/WebMCP parity, Ed25519 `PPLE v1`, forever logs, and strict CSP)
 - **Citation Metadata:** [CITATION.cff](CITATION.cff) (CFF `1.2.0` · live proxy at [`/CITATION.cff?repo=live`](https://physproof.thisness.us/CITATION.cff?repo=live))
+- **Permanent Archive:** releases since 25 December 2026 are on Zenodo under [`10.5281/zenodo.25628749`](https://doi.org/10.5281/zenodo.25628749), a DOI that stands for all of them
 - **Research, Council & Live Audit Archive:** [docs/README.md](docs/README.md) *(UI/UX OLED Redesign Council `CNL-20261208-E8E3`, 4-Repo Trust/Docs/Glossary Charter `CNL-20261215-64E6`, Bare-Metal Wasm/GPU/Edge Benchmark Dossier, Design Spec, and Production Telemetry Audits)*
 - **Release History:** [CHANGELOG.md](CHANGELOG.md)
 - **License:** [MIT](LICENSE)

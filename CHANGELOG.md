@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (permanent archive, 1 January 2027)
+- **DOI (`CITATION.cff`, `README.md`, `.zenodo.json`):** all four repositories are in the permanent archive on Zenodo. This one has the DOI [`10.5281/zenodo.25628749`](https://doi.org/10.5281/zenodo.25628749), which stands for all its archived versions. From the next release on, its entry there names the other three by their DOI.
+
 ## [0.19.164] - 2027-01-01
 ### Changed
 - **Build Cards in `#live` (`public/tel_icons.js`, `public/live_machines.js`, `public/live_panel.css`):** the Legion laptop has the emblem of its maker, a ring cut in three by a blue star; the ring with a dot that stood there looked like the Chrome logo. All marks of computers are larger, and a rollover names the computer. A computer of ours without a known make no longer gets the Colab mark.
