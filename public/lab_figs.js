@@ -1426,6 +1426,68 @@ const FIGS = {
       [0.58, 0.02, 0.42, 0.96, 'Exact Haar mean purity vs product control', 'Green U-curve: exact unitary-invariant mean purity (m + n)/(mn + 1) (proved in Lean). Red dashed ceiling: fixed product state |0…0⟩ with purity 1 and entropy 0 across cuts (2-qubit control proved in Lean; N = 8 plotted for comparison).', 'On average over random pure states, purity dips near the middle, whereas a fixed unentangled state stays stuck at 1 across the top.'],
     ],
   },
+
+  cliff: {
+    draw(g, p, W, H, t, s) {
+      const left = s ? W * 0.08 : W * 0.05, right = s ? W * 0.92 : W * 0.48;
+      const x = scale(2, 6.4, left, right), y = scale(0, 1.15, H * 0.84, H * 0.14);
+      p.line([[left, y(0)], [right, y(0)]], C.edge, 1);
+      const bars = [[2, 1.0, C.ok], [3, 1.0, C.ok], [4, 1.0, C.ok], [5, 1.0, C.open], [6, 0.72, C.bad]];
+      const bw = Math.max(5, (right - left) * 0.13);
+      for (const [n, v, col] of bars) p.box(x(n) - bw / 2, y(v), bw, y(0) - y(v), col, 0.85);
+      p.line([[x(5.5), H * 0.12], [x(5.5), y(0)]], C.bad, 1.3, [3, 2]);
+      if (s) return;
+      p.text(x(3), H * 0.96, 'N = 2..4 · 5 · 6 (cliff)', C.dim, 'center');
+      p.text(x(6), y(0.72) - 6, '< 1', C.bad, 'center');
+      const gx = scale(0, 1, W * 0.56, W * 0.96), gy = scale(0, 1.1, H * 0.84, H * 0.16);
+      const pulse = t ? 0.08 * Math.sin(t * 2.2) : 0;
+      const blow = span(32, (f) => [gx(f), gy(Math.min(1.06, 0.18 + 0.14 / Math.max(0.14, 1.08 - f) + pulse * f))]);
+      const soft = span(32, (f) => [gx(f), gy(0.24 + 0.22 * f)]);
+      p.line([[gx(0), gy(0)], [gx(1), gy(0)]], C.edge, 1);
+      p.line(blow, C.bad, 1.8);
+      p.line(soft, C.ok, 1.6, [4, 2]);
+      p.text(gx(0.98), gy(0.98), 'r_min = 0', C.bad, 'right');
+      p.text(gx(0.98), gy(0.46) - 6, 'r_min > 0', C.ok, 'right');
+      p.text(gx(0.5), H * 0.96, 'cutoff arrests blow-up', C.dim, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.5, 0.96, 'The 4 -> 5 -> 6 cliff', 'OpenAI PP-0554 (restated): idealized 2D/3D point masses survive a.e. for 2..5 bodies (superhyperbolic growth at 5) and blow up in finite time on a positive-volume set for N >= 6.', 'Survival stays at 100% up to 5 point masses, then drops strictly below 1 at 6 bodies.'],
+      [0.52, 0.02, 0.48, 0.96, 'Cutoff completeness contrast', 'Own PP-0577: any positive Plummer cutoff r_min > 0 restores global C^1 flow and survival = 1 for every body count N >= 2.', 'Red curve illustrates point-mass blow-up; dashed green curve shows how any nonzero cutoff scale tames it.'],
+    ],
+  },
+
+  'exhibits/gravity-halting': {
+    draw(g, p, W, H, t, s) {
+      const left = s ? W * 0.08 : W * 0.05, right = s ? W * 0.92 : W * 0.50;
+      const x = scale(0, 1, left, right), y = scale(0, 1, H * 0.82, H * 0.16);
+      const segs = [[0, 0.5, C.live], [0.5, 0.75, C.ok], [0.75, 0.875, C.open], [0.875, 0.9375, C.neon]];
+      const cy = H * 0.48, bh = H * 0.24;
+      p.box(left, cy - bh / 2, right - left, bh, C.rule, 0.7);
+      for (const [a, b, col] of segs) p.box(x(a), cy - bh / 2, x(b) - x(a) - 1, bh, col, 0.85);
+      const wMark = t ? 0.72 + 0.04 * Math.sin(t * 2) : 0.72;
+      p.line([[x(wMark), H * 0.18], [x(wMark), H * 0.80]], C.bad, 1.5, [3, 2]);
+      if (s) return;
+      p.text(x(wMark), H * 0.14, 'Ω_U (uncomputable)', C.bad, 'center');
+      p.text((left + right) / 2, H * 0.96, 'Kraft budget Σ 2^-|p| ≤ 1', C.dim, 'center');
+      const cx = W * 0.76, r = H * 0.30;
+      const pts = Array.from({ length: 5 }, (_, i) => {
+        const a = -Math.PI / 2 + (TAU * i) / 5 + (t ? 0.25 * Math.sin(t) : 0);
+        return [cx + Math.cos(a) * r, H * 0.48 + Math.sin(a) * r];
+      });
+      p.area(pts, C.ok, 0.12);
+      p.line([...pts, pts[0]], C.ok, 1.5);
+      for (const [px, py] of pts) {
+        p.line([[cx, H * 0.48], [px, py]], C.edge, 1);
+        p.dot(px, py, 2.6, C.neon);
+      }
+      p.dot(cx, H * 0.48, 3.2, C.hi);
+      p.text(cx, H * 0.96, 'PP-0556 · χ ≥ 1 · Σδ ≥ 2π', C.ok, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.52, 0.96, 'Gravity as a halting probability', 'OpenAI PP-0553 + own PP-0576/PP-0578: idealized 6-body Gaussian survival equals Omega_U of a universal prefix machine, which admits no computable rational approximation with a computable modulus.', 'Each halting program takes a binary slice of probability; knowing the total accurately would solve the halting problem.'],
+      [0.54, 0.02, 0.46, 0.96, 'Positive discrete curvature -> Regge deficit', 'OpenAI PP-0556 (browser-verified in nanoda_lib) + own PP-0575: (10, 5) positive-curvature triangulations close into finite surfaces with chi >= 1 and total Regge deficit >= 2 pi.', 'A discrete five-fold vertex cap closes the mesh and forces positive total curvature deficit, checkable directly in your browser.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */

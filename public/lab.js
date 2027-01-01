@@ -650,6 +650,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['What comes back out of a random pure quantum state?', 'PROVED IN LEAN (E0)',
       'Assuming a unitary-invariant probability measure on finite-dimensional bipartite pure states: exact mean purity (m + n)/(mn + 1), mean von Neumann entropy (in nats) in [min(ln m, ln n) − ln 2, min(ln m, ln n)], and purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)). Excludes gravity, black-hole dynamics, single-draw concentration, and the exact Page (1993) formula (computed in Wasm).',
       'Split a pure quantum state picked evenly at random and move one quantum bit outside at a time. On average, the outside piece looks almost like noise early on; past halfway, its entropy has to fall back down like a tent. Nothing here is about gravity or black holes.'] },
+  { key: 'cliff', label: '29 SIX-BODY CLIFF · N = 6', badge: 'OPENAI E0 + OWN CUTOFF & UNCOMPUTABILITY', title: 'The Six-Body Cliff & Gravity Decoder: Blow-Up, Halting & Core Cutoffs',
+    tip: ['Why does idealized Newtonian gravity hit a cliff at six bodies?', 'PROVED IN LEAN (E0) + SIMULATED IN WASM',
+      'Restates OpenAI’s Dec 31 Newtonian N-body theorems (PP-0551..PP-0555: 4->5->6 escape thresholds, non-commuting r vs ħ limits iff N >= 6, cut-entanglement divergence, Gaussian halting realization, 3-body Moser stamp), paired with our own theorems proving universal halting probabilities are uncomputable (PP-0576), any Plummer cutoff r_min > 0 restores unique global trajectories and unit survival (PP-0577), and softened trajectories converge uniformly on surviving orbits while Gaussian survival jumps discontinuously at r_min = 0 iff N >= 6 (PP-0578). Newton’s pull is assumed, not derived; browser plots are simulated in Wasm.',
+      'Explore why idealized 6-body point gravity flies off to infinity in finite time, splits its quantum limits, and encodes an uncomputable halting chance — and watch a nonzero cutoff distance immediately calm it down.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
@@ -1006,7 +1010,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     page.loading = true;
     try {
       const { mountLabPanel } = await import(`./lab_${page.key}.js${new URL(import.meta.url).search}`);
-      page.controller = await mountLabPanel(page.panel, { onOpenSource });
+      page.controller = await mountLabPanel(page.panel, { onOpenSource, onVerifyProof });
       syncChildLabPause();
     } catch (err) {
       page.panel.textContent = `LAB ERR (${page.key}): ${err.message || err}`;

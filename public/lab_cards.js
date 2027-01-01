@@ -44,7 +44,7 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'cliff', 'exhibits/gravity-halting', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'tent', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
@@ -302,6 +302,18 @@ export const CARDS = Object.freeze({
     SCOPE: 'a hand-picked pair of functions',
     'NOT COVERED': 'real reward models; the exploits are tests, not theorems',
     INTERACT: 'push the score, watch the value fall',
+  }],
+  cliff: ['The Six-Body Cliff & Gravity Decoder', 'N ≤ 4 settle · N = 5 superhyperbolic · N ≥ 6 blow-up & Ω_U;  r_min > 0 ⇒ survival = 1', 'OpenAI E0 thresholds + own cutoff & uncomputability', 'c-pure', 'proved', 'special', {
+    LEAN: 'softened_newtonian_global_flow_and_conservation, newtonian_cutoff_cliff_sharp_threshold, universal_prefix_halting_prob_uncomputable, positive_curvature_triangulation_finite_orbit · 3 standard axioms',
+    SCOPE: 'OpenAI Math (Dec 31, 2026) PP-0551..0556 (2D/3D idealized point masses, G = 1, & (10,5) dart finiteness, restated) + own PP-0576 (binary single-valued prefix-free R.E.), PP-0577 (G > 0, m_i > 0, r_min > 0 smooth Plummer ODE), and PP-0578 (n >= 2, G = 1, m_i = 1/n, d in {2,3}, i.i.d. stdGaussian on [0,1] cliff)',
+    'NOT COVERED': 'Newton’s pull is assumed, not derived; no #lab/chain link; browser trajectories and limit heatmaps are simulated in Wasm; full GR horizons stay open',
+    INTERACT: 'switch 2..6 bodies & cutoff r_min, probe (r, ħ), decode v₂(log₂ log₂ |x|), stamp 3-body patches',
+  }],
+  'exhibits/gravity-halting': ['Gravity as a Halting Machine', 'μ{survives [0,1]} = Ω_U (uncomputable, singular 1/r²)  vs  1 (r_min > 0);  χ ≥ 1, Σδ_v ≥ 2π', 'N ≥ 6 uncomputable · r_min > 0 tames all N · 3,670-decl browser proof', 'c-pure', 'proved', 'special', {
+    LEAN: 'positive_curvature_triangulation_finite_orbit, simplicial_positive_curvature_orbit_regge_deficit_pos, universal_prefix_halting_prob_uncomputable, softened_newtonian_global_flow_and_conservation, newtonian_cutoff_cliff_sharp_threshold · 3 standard axioms',
+    SCOPE: 'OpenAI Math (Dec 31, 2026) PP-0551..0556 (restated) + own uncomputability (binary single-valued prefix-free R.E.), G > 0 / m_i > 0 / r_min > 0 Plummer ODE, n >= 2 / G = 1 / m_i = 1/n / 2D-3D i.i.d. stdGaussian [0,1] cliff, and 2D (10,5) dart laws + orbit-local no_loops/simple_edges + Euclidean EdgeLengths Regge bridge (all E0)',
+    'NOT COVERED': 'Newton’s pull is assumed, not derived; does not move any #lab/chain link; full 6-body GR black-hole evolution stays open',
+    INTERACT: 'compare N = 2..6 vs r_min > 0 cutoff, test the v₂(log₂ log₂ |x|) decoder, verify discrete curvature in kernel.wasm',
   }],
 });
 

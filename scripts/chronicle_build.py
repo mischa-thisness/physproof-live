@@ -489,7 +489,7 @@ def verify_chronicle_against_corpus(
                 errors.append(f"[Gate 13] milestone {mid}: link verify target {ltgt!r} absent from proofs.json")
             elif lkind == "soc" and ltgt and ltgt != "soc" and ltgt not in rtl_set:
                 errors.append(f"[Gate 13] milestone {mid}: link soc target {ltgt!r} absent from soc.json")
-            elif lkind == "lab" and ltgt not in {"law", "which", "tent", "bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "core", "cone", "influence", "antiparticles", "noise", "regime", "bits", "sixj", "foam", "sprinkle", "posets", "chain", "order", "omnibus", "campaigns", "v2"}:
+            elif lkind == "lab" and ltgt not in {"law", "which", "tent", "cliff", "bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "core", "cone", "influence", "antiparticles", "noise", "regime", "bits", "sixj", "foam", "sprinkle", "posets", "chain", "order", "omnibus", "campaigns", "v2"}:
                 errors.append(f"[Gate 13] milestone {mid}: link lab target {ltgt!r} invalid")
             elif lkind == "engine" and ltgt not in {"propose", "refute", "prove", "audit", "attack", "admit"}:
                 errors.append(f"[Gate 13] milestone {mid}: link engine target {ltgt!r} invalid")
@@ -526,7 +526,7 @@ def verify_chronicle_against_corpus(
                 errors.append(f"[Gate 13] open_expedition {eid}: link verify target {ltgt!r} absent from proofs.json")
             elif lkind == "soc" and ltgt and ltgt != "soc" and ltgt not in rtl_set:
                 errors.append(f"[Gate 13] open_expedition {eid}: link soc target {ltgt!r} absent from soc.json")
-            elif lkind == "lab" and ltgt not in {"law", "which", "tent", "bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "core", "cone", "influence", "antiparticles", "noise", "regime", "bits", "sixj", "foam", "sprinkle", "posets", "chain", "order", "omnibus", "campaigns", "v2"}:
+            elif lkind == "lab" and ltgt not in {"law", "which", "tent", "cliff", "bell", "pi", "zeta", "silicon", "quest", "sweep", "gap", "magic", "ym", "core", "cone", "influence", "antiparticles", "noise", "regime", "bits", "sixj", "foam", "sprinkle", "posets", "chain", "order", "omnibus", "campaigns", "v2"}:
                 errors.append(f"[Gate 13] open_expedition {eid}: link lab target {ltgt!r} invalid")
             elif lkind == "article" and not ltgt.endswith(".md"):
                 errors.append(f"[Gate 13] open_expedition {eid}: link article target {ltgt!r} must end with .md")

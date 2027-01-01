@@ -191,6 +191,7 @@ const STATEMENT = {
   'kerr-spin-paradox': () => 'A(M, χ) = 8π (GM/c²)² (1 + √(1 − χ²))',
   'neural-to-cmos-envelope': (d) => `V(x′) ≤ ${d.rho_label ?? MISSING} · V(x)`,
   'cheat-the-kernel': () => 'x > 1: regimeValue(x) = 2 − x < countProxy(x) = x',
+  'gravity-halting': () => 'N ≥ 6 (r_min = 0): μ(survives) = Ω_U uncomputable · r_min > 0 ⇒ 1 · (10, 5) ⇒ χ ≥ 1',
 };
 const statementOf = (ex) => STATEMENT[ex.slug]?.(ex.data || {}) || ex.metric || MISSING;
 
@@ -320,8 +321,9 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
         return a;
       };
       const files = el('div', 'exh-list');
-      files.append(file(`${paper.title} (PDF)`, paper.pdf), file('Data and code (ZIP)', paper.zip), file('Zenodo DOI', paper.doiUrl));
-      right.append(panel('RELATED PREPRINT', '', null, files, el('p', 'exh-note', `${paper.why} ${paper.state}`)));
+      files.append(file(`${paper.title} (PDF)`, paper.pdf), file('Data and code (ZIP)', paper.zip));
+      if (paper.doiUrl) files.append(file('Zenodo DOI', paper.doiUrl));
+      right.append(panel(paper.doiUrl ? 'RELATED PREPRINT' : 'RELATED DRAFT PAPER', '', null, files, el('p', 'exh-note', `${paper.why} ${paper.state}`)));
     }
     if (links.length) right.append(row(...links));
     cols.append(left, right);
@@ -1319,6 +1321,88 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     });
   }
 
+  // 14: Gravity as a Halting Machine (OpenAI Dec 31 + PhysProof uncomputability, cutoff completeness, Regge closure)
+  function renderGravityHalting(ex) {
+    const d = ex.data || {};
+    const regimes = Array.isArray(d.regimes) ? d.regimes : [];
+    let sel = Math.min(2, Math.max(0, regimes.length - 1));
+    let decE = 16;
+    const now = el('span', 'exh-now', '');
+    const decNow = el('span', 'exh-now', '');
+    const kv = el('div', 'exh-kv');
+    const decKv = el('div', 'exh-kv');
+    const regBtns = regimes.map((r, i) => mkToggle(false, r.label, () => { sel = i; updateReg(); }));
+    const decSl = mkSlider(2, 1024, 1, decE, 'Coordinate exponent e = floor(log2 floor(|x|))');
+    const decPresets = [4, 16, 64, 256].map((v) => [v, mkToggle(false, `e = ${v}`, () => { decE = v; decSl.value = String(v); updateDec(); })]);
+    const chart = stage(230, 'Idealized Newtonian regimes vs Plummer softening r_min > 0', (svg, W, H) => {
+      const L = 44, R = W - 14, T = 26, B = H - 36;
+      const items = [
+        ['N = 2..4', 1.0, 'exh-b-ok'],
+        ['N = 5', 1.0, 'exh-b-warn'],
+        ['N ≥ 6 (1/r²)', 0.72, 'exh-b-bad'],
+        ['r_min > 0', 1.0, 'exh-b-ok'],
+      ];
+      const step = (R - L) / items.length;
+      const sy = (v) => B - v * (B - T);
+      svg.append(
+        line(L, sy(1), R, sy(1), 'exh-g'),
+        line(L, sy(0), R, sy(0), 'exh-g'),
+        label(L - 6, sy(1) + 4, '1', 'exh-tick', 'end'),
+        label(L - 6, sy(0) + 4, '0', 'exh-tick', 'end'),
+        label(0, 14, 'unit-time survival (illustrative < 1 for N ≥ 6)', 'exh-t-hi'),
+      );
+      items.forEach(([lbl, v, cls], i) => {
+        const y = sy(v);
+        svg.append(
+          rect(L + i * step + step * 0.18, y, step * 0.64, Math.max(2, B - y), `${cls}${i === sel ? ' is-sel' : ''}`),
+          label(L + (i + 0.5) * step, B + 16, lbl, i === sel ? 'exh-t-hi' : 'exh-t', 'middle'),
+        );
+      });
+    });
+    const updateReg = () => {
+      const r = regimes[sel] || {};
+      regBtns.forEach((b, i) => press(b, i === sel));
+      now.textContent = r.verdict || MISSING;
+      now.className = `exh-now ${r.tone === 'ok' ? 'c-pure' : r.tone === 'bad' ? 'c-ax' : 'c-sorry'}`;
+      fillKv(kv, [
+        ['REGIME', r.label || MISSING, '', r.source || '', 'exh.gravity-halting'],
+        ['SURVIVAL', r.survival || MISSING, r.tone === 'bad' ? 'c-ax' : 'c-pure', r.computability || '', 'exh.gravity-halting'],
+        ['THEOREM', r.theorem || MISSING, '', r.attribution || '', 'exh.gravity-halting'],
+        ['LIMITS', r.not_covered || MISSING, '', 'grade E0', 'exh.gravity-halting'],
+      ]);
+      chart.paint();
+    };
+    const updateDec = () => {
+      const k = Math.floor(Math.log2(decE));
+      let w = 0;
+      if (k > 0) {
+        let tmp = k;
+        while ((tmp & 1) === 0) { w += 1; tmp >>= 1; }
+      }
+      decNow.textContent = `e = ${decE} → k = ${k} → w = ${w}`;
+      for (const [v, b] of decPresets) press(b, v === decE);
+      fillKv(decKv, [
+        ['|x| SCALE', `≈ 2^${decE}`, 'c-live', 'e = floor(log₂ floor(|x|))', 'exh.gravity-halting'],
+        ['BAND INDEX k', String(k), '', `e ∈ [${1 << k}, ${1 << (k + 1)})`, 'exh.gravity-halting'],
+        ['OUTPUT w = v₂(k)', String(w), 'c-pure', 'trailing binary zeros of k (OpenAI PP-0553)', 'exh.gravity-halting'],
+        ['BROWSER PROOF', `${plain(d.closure_decls)} decls`, 'c-pure', 'OpenAI PP-0556 verified by nanoda_lib, con-ron & con-leche', 'exh.gravity-halting'],
+      ]);
+    };
+    decSl.addEventListener('input', () => { decE = Number(decSl.value); updateDec(); });
+    updateReg();
+    updateDec();
+    return detail(ex, {
+      state: 'OpenAI E0 + own bridges · 3-kernel proof',
+      tone: 'c-pure',
+      main: [
+        panel('A · NEWTONIAN CLIFF VS CORE CUTOFF r_min > 0', 'exh.gravity-halting', now, row(...regBtns), chart, kv),
+        panel('B · COORDINATE TAPE DECODER (PP-0553) & CURVATURE CLOSURE', 'exh.gravity-halting', decNow, row(decSl, ...decPresets.map(([, b]) => b)), decKv),
+      ],
+      notes: [d.attribution_note, d.regge_note, d.scope_note].filter(Boolean),
+      links: [linkBtn('SIX-BODY CLIFF LAB #lab/cliff', 'lab', 'cliff')],
+    });
+  }
+
   function renderDetail(ex) {
     runTeardowns();
     pop.textContent = '';
@@ -1336,6 +1420,7 @@ export function mountExhibitsPanel(host, { assetUrl, openLeanViewer, ensureKerne
     else if (slug === 'kerr-spin-paradox') pop.append(renderKerrSpinParadox(ex));
     else if (slug === 'neural-to-cmos-envelope') pop.append(renderNeuralToCmos(ex));
     else if (slug === 'cheat-the-kernel') pop.append(renderCheatTheKernel(ex));
+    else if (slug === 'gravity-halting') pop.append(renderGravityHalting(ex));
   }
 
   function render() {

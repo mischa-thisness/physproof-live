@@ -24,9 +24,18 @@ const TWO_PROGRAMS = {
   state: 'Preprint of 1 January 2027 (Zenodo 10.5281/zenodo.25858984, 10 pages, licence CC BY 4.0). Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Covers a Lean semantics of our Verilog text; no hardware has been built.',
 };
 
+const GRAVITY_HALTING = {
+  title: 'How Horizons Tame Uncomputable Gravity',
+  pdf: '/papers/gravity-halting.pdf',
+  zip: '/papers/gravity-halting.zip',
+  state: 'Draft of 1 January 2027, 4 pages, licence CC BY 4.0. Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Credits OpenAI Math (31 Dec 2026) for the idealized Newtonian N-body and discrete-curvature theorems; adds our own Lean proofs on universal halting uncomputability, Plummer-cutoff global completeness, uniform r_min -> 0+ convergence with the N = 5 to 6 cutoff cliff, and discrete-curvature Regge deficit. Newton’s inverse-square pull is assumed, not derived from information; nothing changes #lab/chain.',
+};
+
 export const ALL_PAPERS = Object.freeze([TWO_PROGRAMS, DARK_ENERGY]);
+export const DRAFT_PAPERS = Object.freeze([GRAVITY_HALTING]);
 
 const NO_PROOF = 'The paper is a test against data, not a proof, and nothing in this file decides its result.';
+const NO_GR_PROOF = 'Newton’s inverse-square pull is assumed, not derived from information, and nothing alters #lab/chain. The paper connects formal E0 Lean theorems (idealized point-mass blow-up, halting uncomputability, and smooth r_min > 0 cutoff completeness) to physical horizon intuition; full general-relativistic 6-body dynamics are not formalized.';
 
 const PLACES = {
   'lab/noise': [DARK_ENERGY, 'The test on this page, with all numbers, checks and limits.'],
@@ -35,6 +44,8 @@ const PLACES = {
   'PhysProof.Foundations.Pregeometry.PoissonCount': [DARK_ENERGY, `It tests a model of dark energy that starts from the law of the count proved here. ${NO_PROOF}`],
   'PhysProof.Foundations.Pregeometry.CountingNoise': [DARK_ENERGY, `It tests a model of dark energy that is built on this noise: the variance of a count grows with the volume. ${NO_PROOF}`],
   'PhysProof.Foundations.Pregeometry.CountingNoisePersistence': [DARK_ENERGY, `It tests the model of dark energy that this formula is about. ${NO_PROOF}`],
+  'lab/cliff': [GRAVITY_HALTING, `Short companion paper explaining the 4 -> 5 -> 6 Newtonian cliff, halting uncomputability, and core-cutoff completeness. ${NO_GR_PROOF}`],
+  'lab/exhibits/gravity-halting': [GRAVITY_HALTING, `Short companion paper covering the formal theorems behind this exhibit. ${NO_GR_PROOF}`],
 };
 
 export const PAPER_PLACES = Object.freeze(Object.keys(PLACES));

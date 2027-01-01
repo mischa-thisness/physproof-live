@@ -167,6 +167,13 @@
       "con_ron_verified": "pass",
       "con_leche_verified": "pass"
     },
+    "discrete_curvature_orbit": {
+      "decl": "PhysProof.Pregeometry.DiscreteCurvature.positive_curvature_triangulation_finite_orbit",
+      "gz_sha256": "a2e5afc87a1d80a15714f48a69345464e016558715f60436c8e09cd6cbd3d227",
+      "nanoda_lib_hardened": "pass",
+      "con_ron_verified": "pass",
+      "con_leche_verified": "pass"
+    },
     "elitzur_theorem_full": {
       "decl": "PhysProof.elitzur_theorem_statement",
       "gz_sha256": "68f6d5517465163efbe25d25078e09d34fcef1049795a4a82fc644b42664f0a2",

@@ -1,0 +1,16 @@
+[package]
+name = "physproof-cliff"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Bare-metal Rust no_std WebAssembly core of #lab/cliff: 4->5->6 N-body phase cliff & r_min>0 softening integrator, non-commuting (r, hbar) limit grid, exact v2(log2 log2 |x|) coordinate decoder, and 2D symplectic patch stamp."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
