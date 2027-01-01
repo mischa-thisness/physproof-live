@@ -25,6 +25,477 @@
   },
   "milestones": [
     {
+      "id": "nine-light-directions-are-enough",
+      "short_label": "Nine directions of light",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T19:45:47Z",
+      "title": "Our road to gravity needs its heat rule in only nine directions of light at each point, not in all of them",
+      "summary": "On our road from information to gravity one rule does most of the work: where light passes, heat equals temperature times change of entropy, and entropy goes with area. Until now we asked for it in every direction that light can take. Nine directions at each point are enough, if they are well chosen. The rule then holds in all of them, and if energy is conserved, Einstein’s equation follows on a connected region, and the other way round. Why nine? At each point ten numbers describe matter, and light can’t notice one combination of them, the one where the cosmological constant hides. In flat space eight fixed directions never do: some source obeys the rule along all eight and still breaks Einstein’s equation. But nine isn’t magic. If the direction may jump from point to point, one per point of a countable list is enough. All this removes repetition, not physics. The heat rule is still assumed. That nine light directions fix such numbers was known; Martínez and others use it in a paper of 2026.",
+      "commits": {
+        "physproof": "1ab3fce0f79c294402562f657bef16579d23e6bf",
+        "physproof_system": "731828fe8c8b7a315751e9be8c094877734d8a4c",
+        "physproof_live": "75c3d0877a3e5135ff051469c01247ee9e0fd6e0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.172",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 94,105 declarations plus 82,914 generated ones. A Claude session wrote the proofs, and two others that had not seen them looked for mistakes. The files were checked again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2341,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.NineLightDirections"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0584",
+        "PP-0585",
+        "PP-0586"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "NINE-DIRECTIONS-01",
+          "title": "Nine is not the smallest number in every case",
+          "module": "PhysProof.Physics.Gravity.NineLightDirections",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The idea started as “fewer than nine can’t be enough”. That is false if the directions may change from point to point.",
+          "kernel_fix": "The theorem on eight is about directions that are the same everywhere in flat space. A second theorem shows that one direction at each point of a countable list is enough."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Want to test gravity’s heat rule at a point? Nine directions of light are enough. Eight can be fooled.",
+        "text": "If heat equals temperature times entropy change along nine well-chosen light directions, it holds along all. In flat space a source can hide from any eight fixed ones. Proved. The rule itself is still an assumption."
+      }
+    },
+    {
+      "id": "curvature-from-dots-in-de-sitter",
+      "short_label": "Curvature from dots",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T19:44:47Z",
+      "title": "Count random dots in an expanding universe, and on average you get its curvature, plus a waist",
+      "summary": "Some physicists think that spacetime is made of dots, and that all that matters is which dot comes before which. Then gravity’s basic quantity, the total curvature, has to come out of counting. In 2021 Fay Dowker conjectured what you get for a diamond, the region between two events: half the total curvature, and on top the area of the sphere where the diamond is widest. The first step beyond flat space had been checked. We proved it for de Sitter’s universe, which expands at a steady rate, in four dimensions and for diamonds of every size. In one example the answer is 14.5; the waist alone would give 7.3 and the curvature alone 7.2. So the extra term at the waist is no detail. Before the proof Gemini’s sessions computed the number on a second route, and so did we. What is proved is a mean over all random sets of dots. A single set can be far off. And Einstein’s equation needs more: one would have to compare many spacetimes, not one.",
+      "commits": {
+        "physproof": "1ab3fce0f79c294402562f657bef16579d23e6bf",
+        "physproof_system": "731828fe8c8b7a315751e9be8c094877734d8a4c",
+        "physproof_live": "75c3d0877a3e5135ff051469c01247ee9e0fd6e0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.172",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 94,105 declarations plus 82,914 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2340,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.DeSitterFourDimDiamondActionLimit"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0580"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-DS4-01",
+          "title": "Whose waist?",
+          "module": "PhysProof.Foundations.Pregeometry.DeSitterFourDimDiamondActionLimit",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft called the extra term the area of the waist for every diamond.",
+          "kernel_fix": "For a diamond at rest it is proved to be that area. For a moving one it is the same expression in the two end points, and the texts say so where it matters."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Counting dots in an expanding universe gives its curvature on average, plus the area of a waist.",
+        "text": "Dowker conjectured it in 2021. It’s now proved in Lean for 4D de Sitter space and diamonds of every size. A mean over random sets, not what one set gives, and not yet Einstein’s equation."
+      }
+    },
+    {
+      "id": "two-nested-algebras",
+      "short_label": "Time from algebra",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T19:43:47Z",
+      "title": "Two lists of measurable things, nested in a third, already carry the symmetries of a small flat world",
+      "summary": "Could space and time come out of algebra? Take everything that can be measured in some region, and call the list M. Modular theory gives M a flow of its own, without any clock. Now put two smaller lists inside M, so that the flow carries one into itself forwards and the other one backwards, and let all three share one vacuum. Each smaller list gives a shift along light. We proved that if the two shifts commute, they fit exactly one version of the symmetries of a flat world with one dimension of space and one of time, and that energy is never below the size of the momentum there. The idea is Wiesbrock’s, from 1993. The condition can’t be dropped: for waves that run only one way the lists nest as asked, the shifts don’t commute, and no such world fits. Why nature should contain such lists is a question this theorem doesn’t touch. And four dimensions take more algebras than two.",
+      "commits": {
+        "physproof": "1ab3fce0f79c294402562f657bef16579d23e6bf",
+        "physproof_system": "731828fe8c8b7a315751e9be8c094877734d8a4c",
+        "physproof_live": "75c3d0877a3e5135ff051469c01247ee9e0fd6e0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.172",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 94,105 declarations plus 82,914 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2339,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.TwoHalfSidedModularPoincare2D"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0579"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-NEST-01",
+          "title": "Energy and the sign of momentum",
+          "module": "PhysProof.Physics.QFT.TwoHalfSidedModularPoincare2D",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft said “energy at least momentum”. That would allow negative energy when the momentum is negative.",
+          "kernel_fix": "The theorem is about the size of the momentum, and so is the text."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Nest two lists of measurable things in a third, and the symmetries of a small flat world can appear.",
+        "text": "If the two shifts they define along light commute, they fit one 2D spacetime, with energy never below the size of the momentum. For one-way waves they don’t commute, and no such world fits. After Wiesbrock, 1993."
+      }
+    },
+    {
+      "id": "no-list-of-chances-for-a-region",
+      "short_label": "No list of chances",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T19:42:47Z",
+      "title": "A bounded piece of empty space has no density matrix, and its vibrations hold entropy without limit",
+      "summary": "How much entropy does a piece of empty space have? The usual recipe starts from a density matrix, a list of chances. For half of space we had proved that there is none. Now we have it for a bounded piece, the region between two events, for the simplest field with mass in flat spacetime. The proof looks for operations close to the edge that almost nobody inside notices. If such operations do more than turn a phase, no density matrix can describe the state, and near the edge they exist. Physicists have known this for decades, and textbooks prove more, the type of the algebra; new is the proof in Lean. It doesn’t say that the entropy is infinite, because the formula has nothing to start from. So we proved a second statement: in any region, however small, there are finitely many vibrations whose entropy is larger than any number you name. An entropy of the region as a whole isn’t defined yet. That is why our road to gravity compares two states instead of measuring one.",
+      "commits": {
+        "physproof": "1ab3fce0f79c294402562f657bef16579d23e6bf",
+        "physproof_system": "731828fe8c8b7a315751e9be8c094877734d8a4c",
+        "physproof_live": "75c3d0877a3e5135ff051469c01247ee9e0fd6e0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.172",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 94,105 declarations plus 82,914 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2338,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Analysis.ModularTheory.AlmostCentralUnitariesNoDensityMatrix",
+          "PhysProof.Physics.QFT.FreeField.DoubleConeNoDensityMatrix",
+          "PhysProof.Physics.QFT.FreeField.DoubleConeUnboundedModeEntropy"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0581",
+        "PP-0582",
+        "PP-0583"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-CONE-01",
+          "title": "No density matrix isn’t infinite entropy",
+          "module": "PhysProof.Physics.QFT.FreeField.DoubleConeNoDensityMatrix",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Drafts went from “no density matrix” straight to “infinite entropy”.",
+          "kernel_fix": "They are two theorems now, and the texts say that an entropy of the whole region isn’t defined."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Cut a bounded piece out of empty space, and no list of chances describes it. Not even an endless one.",
+        "text": "Proved for the free field with mass in flat spacetime: the piece has no density matrix. And finitely many of its vibrations hold more entropy than any number you name. An entropy of the whole piece isn’t defined yet."
+      }
+    },
+    {
+      "id": "one-metric-many-words",
+      "short_label": "One metric, many words",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T19:41:47Z",
+      "title": "Our library had several words for spacetime. Now one metric joins them, and we know what gets lost at a point",
+      "summary": "A library written by many hands ends up with several words for one thing. Ours had flat spacetime, flat spacetime times a factor, smooth forms that say which directions are light, and the two tables of numbers that the heat rule sees at a single point. Now one metric on an open piece of four-dimensional space joins all four, and the translations are proved. Two of them are more than bookkeeping. A smooth map that sends light to light can only stretch the metric, by one smooth factor, and there is no second choice for that factor. And a single point isn’t enough. We take flat spacetime and the same spacetime times exp(2t³). At the origin the heat rule sees no difference at all. One unit of time later the first has curvature zero and the second about 12. So whoever reads gravity off one point has to say what happens next to it. All of this is for one chart; spacetimes that need several, and spacetimes given only by an order of events, stay outside.",
+      "commits": {
+        "physproof": "1ab3fce0f79c294402562f657bef16579d23e6bf",
+        "physproof_system": "731828fe8c8b7a315751e9be8c094877734d8a4c",
+        "physproof_live": "75c3d0877a3e5135ff051469c01247ee9e0fd6e0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.172",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 94,105 declarations plus 82,914 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2335,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.MetricFieldAtlas"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0587",
+        "PP-0588"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-ATLAS-01",
+          "title": "Four headlines or two?",
+          "module": "PhysProof.Physics.Gravity.MetricFieldAtlas",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Four theorems were handed in as headlines. Two of them say in the new words what the library already had.",
+          "kernel_fix": "Two are headlines. The other two stay in the file as theorems."
+        },
+        {
+          "id": "R7-ATLAS-02",
+          "title": "Not Einstein’s equation",
+          "module": "PhysProof.Physics.Gravity.MetricFieldAtlas",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "An early name called the relation at one point “einstein”.",
+          "kernel_fix": "At one point a free number is left, which may change from place to place. The name and the texts say “proportional”."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Two spacetimes can look the same to the heat rule at one point and still bend differently next to it.",
+        "text": "Flat spacetime and flat spacetime times exp(2t³) give the same numbers at the origin. One unit of time later one has curvature 0, the other about 12. Proved in Lean, together with a common metric for four of our descriptions."
+      }
+    },
+    {
       "id": "layers-up-to-24",
       "short_label": "Up to 24 points",
       "class": "TOOL",

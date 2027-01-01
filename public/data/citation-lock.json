@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2027-01-01T05:42:07Z",
+  "generated_at_utc": "2027-01-01T19:02:38Z",
   "sources": {
-    "references_bib_sha256": "64754a6688c4f15477d883afff902d92b5a79a304fcd78ed7028b9a58ef8568c",
-    "tag_registry_sha256": "8ebf6a0c3741b82caebedf7aebb9544a8738a14f3ee0e4c8638645e5f4c51a7e",
+    "references_bib_sha256": "567e7bc8ce561857073721d70a24a6a4f26b64b88d758b87d7e64bad64c93123",
+    "tag_registry_sha256": "c2e5d0b0838d599f7dfe0a9a347c8e0234a7815a3b6103344f90c91a0b069e22",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 565,
-    "total_canonical_entries": 814
+    "references_bib_count": 570,
+    "total_canonical_entries": 820
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -182,6 +182,7 @@
     "DorauMuch2026": "doi:10.1103/lmq8-nsty",
     "DouglasBochner2026": "manual:DouglasBochner2026",
     "Dourdent2026": "arxiv:2609.39735",
+    "Dowker2021": "doi:10.1088/1361-6382/abc2fd",
     "Duda2013": "doi:10.48550/arxiv.1311.2540",
     "Dupuis2021": "doi:10.1109/tit.2023.3301812",
     "DurhuusFrohlich1980": "doi:10.1007/bf01222514",
@@ -293,6 +294,7 @@
     "Jun2014": "doi:10.1103/physrevlett.113.190601",
     "JungeRennerSutterWildeWinter2018": "doi:10.1007/s00023-018-0716-0",
     "KadisonKastler1972": "doi:10.2307/2373592",
+    "KahlerWiesbrock2001": "doi:10.1063/1.1327597",
     "KamLAND2003": "doi:10.1103/physrevlett.90.021802",
     "KamLAND2005": "doi:10.1103/physrevlett.94.081801",
     "KamLAND2008": "doi:10.1103/physrevlett.100.221803",
@@ -353,6 +355,7 @@
     "Luscher1977": "doi:10.1007/bf01614090",
     "Lyapunov1992": "doi:10.1080/00207179208934253",
     "Macchi1975": "doi:10.2307/1425855",
+    "MachetWang2021": "doi:10.1088/1361-6382/abc274",
     "MagnenRivasseauSeneor1993": "doi:10.1007/bf02097397",
     "Maisenbacher2026": "doi:10.1038/s41586-026-10124-3",
     "Malament1977": "doi:10.1063/1.523436",
@@ -365,6 +368,7 @@
     "MarsdenWest2001": "doi:10.1017/s096249290100006x",
     "MarsdenWest2001DiscreteMechanics": "doi:10.1017/s096249290100006x",
     "MartinLof1966": "doi:10.1016/s0019-9958(66)80018-9",
+    "MartinezRodriguezRuizRodriguez2026": "doi:10.1002/andp.70214",
     "Masanes2011DerivationQM": "doi:10.1088/1367-2630/13/6/063001",
     "Masanes2014BlochBall": "doi:10.1063/1.4903510",
     "MassarPopescu1995": "doi:10.1103/physrevlett.74.1259",
@@ -540,6 +544,7 @@
     "Weyl1912": "doi:10.1007/bf01456804",
     "Weyl1916": "doi:10.1007/bf01475864",
     "Wheeler1990": "manual:Wheeler1990",
+    "Wiesbrock1993": "doi:10.1007/bf02098019",
     "Wigner1939": "doi:10.2307/1968551",
     "Wigner1957": "manual:Wigner1957",
     "Wigner1958": "doi:10.2307/1970008",
@@ -3722,6 +3727,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:2602.00422": {
+      "canonical_key": "arxiv:2602.00422",
+      "kind": "arxiv",
+      "identifier": "2602.00422",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "MartinezRodriguezRuizRodriguez2026"
+      ],
+      "files": [],
+      "source_sha256": "03eaaf175cb4d1457fccc568bb44b76cf6270192b2db0de5b8f20e4be2145477",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-01T07:02:13Z",
+      "resolved": {
+        "title": "Jacobson's thermodynamic approach to classical gravity applied to non-Riemannian geometries: remarks on the simplicity of Nature",
+        "authors": [
+          "Jhan N. Martinez",
+          "Jose F. Rodriguez-Ruiz",
+          "Yeinzon Rodriguez"
+        ],
+        "year": 2026,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:2603.08139": {
       "canonical_key": "arxiv:2603.08139",
       "kind": "arxiv",
@@ -5572,6 +5606,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1002/andp.70214": {
+      "canonical_key": "doi:10.1002/andp.70214",
+      "kind": "doi",
+      "identifier": "10.1002/andp.70214",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "MartinezRodriguezRuizRodriguez2026"
+      ],
+      "files": [],
+      "source_sha256": "7a65338575ee164ade0c0b9e9e44ba3213fbbacaccea176fde5dbd4cdb850882",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T07:02:13Z",
+      "resolved": {
+        "title": "Jacobson's Thermodynamic Approach to Classical Gravity Applied to Non‐Riemannian Geometries: Remarks on the Simplicity of Nature",
+        "authors": [
+          "Martínez, Jhan N.",
+          "Rodríguez‐Ruiz, José F.",
+          "Rodríguez, Yeinzon"
+        ],
+        "year": 2026,
+        "container": "Annalen der Physik"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1002/cne.21974": {
       "canonical_key": "doi:10.1002/cne.21974",
       "kind": "doi",
@@ -7158,6 +7222,34 @@
           "Magnen, Jacques",
           "Rivasseau, Vincent",
           "Sénéor, Roland"
+        ],
+        "year": 1993,
+        "container": "Communications in Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/bf02098019": {
+      "canonical_key": "doi:10.1007/bf02098019",
+      "kind": "doi",
+      "identifier": "10.1007/bf02098019",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Wiesbrock1993"
+      ],
+      "files": [],
+      "source_sha256": "9dd8dd79536abab73dfd1ba82f280be3b8a7afd157da43bec9c77d027b93859b",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T06:42:53Z",
+      "resolved": {
+        "title": "Half-Sided modular inclusions of von-Neumann-Algebras",
+        "authors": [
+          "Wiesbrock, Hans-Werner"
         ],
         "year": 1993,
         "container": "Communications in Mathematical Physics"
@@ -11272,6 +11364,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1063/1.1327597": {
+      "canonical_key": "doi:10.1063/1.1327597",
+      "kind": "doi",
+      "identifier": "10.1063/1.1327597",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "KahlerWiesbrock2001"
+      ],
+      "files": [],
+      "source_sha256": "2956a4f39a3fcfb0a39bb3db371b9643481024b5144c9a7a30219e9f793557c7",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T06:42:53Z",
+      "resolved": {
+        "title": "Modular theory and the reconstruction of four-dimensional quantum field theories",
+        "authors": [
+          "Kähler, Ralf",
+          "Wiesbrock, Hans-Werner"
+        ],
+        "year": 2001,
+        "container": "Journal of Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1063/1.1459754": {
       "canonical_key": "doi:10.1063/1.1459754",
       "kind": "doi",
@@ -12754,6 +12875,63 @@
           "Zych, Magdalena"
         ],
         "year": 2019,
+        "container": "Classical and Quantum Gravity"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1088/1361-6382/abc274": {
+      "canonical_key": "doi:10.1088/1361-6382/abc274",
+      "kind": "doi",
+      "identifier": "10.1088/1361-6382/abc274",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "MachetWang2021"
+      ],
+      "files": [],
+      "source_sha256": "1c440bee875d0b59290b0935ddf58c58402936ef89977da091e261e304a14a09",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T06:42:53Z",
+      "resolved": {
+        "title": "On the continuum limit of Benincasa–Dowker–Glaser causal set action",
+        "authors": [
+          "Machet, Ludovico",
+          "Wang, Jinzhao"
+        ],
+        "year": 2021,
+        "container": "Classical and Quantum Gravity"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1088/1361-6382/abc2fd": {
+      "canonical_key": "doi:10.1088/1361-6382/abc2fd",
+      "kind": "doi",
+      "identifier": "10.1088/1361-6382/abc2fd",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Dowker2021"
+      ],
+      "files": [],
+      "source_sha256": "c8ab6aabc54addf0c5f4f7a99ebc991087e454c4a82f838bce038c00d4995c92",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T06:42:53Z",
+      "resolved": {
+        "title": "Boundary contributions in the causal set action",
+        "authors": [
+          "Dowker, Fay"
+        ],
+        "year": 2021,
         "container": "Classical and Quantum Gravity"
       },
       "semantic_match": true,

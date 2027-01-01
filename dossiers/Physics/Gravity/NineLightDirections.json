@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.Gravity.NineLightDirections",
   "fingerprints": {
-    "decl_sig_sha256": "224835fd67a0be14961ccccbb58e54c800ea700859f7d3d3aaa1d54980a74e3c",
+    "decl_sig_sha256": "d07eb13f9ff1c33c1f6fc281c98c9e4a81f4c199ed774ea4b63788e4fe197dc8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
+    "empirical_links_sha256": "413dcdd9857865383b18aa4b27e55b236ca92635c3a35206639ce21d9e53abf5"
   },
   "coverage_tier": "standard",
   "provenance": {

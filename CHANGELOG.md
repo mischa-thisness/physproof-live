@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.172] - 2027-01-01
+### Added
+- **7 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0579` to `PP-0588`.
+- **Pictures `395` to `401`:** nine directions of light, two shifts along light, curvature and a waist from counted dots, hidden operations, a region without a list of chances, always one more vibration, and one metric behind several descriptions.
+- **5 Journal Entries (`chronicle/milestones.json`):** one metric for four descriptions of spacetime, a bounded region without a density matrix, two nested algebras, the action of a de Sitter diamond, and nine directions of light.
+- **Named Exceptions for Vendored Proofs (`scripts/check_lean_hygiene.py`, `scripts/vendor_exceptions/`):** 42 files of OpenAI's cosmic censorship proof define proof commands of their own. They may pass the check by name, checksum and number of places, and only while the whole folder is the one that Lean's kernel accepted. One changed byte switches the exception off (`tests/vendor_exceptions.test.mjs`). The proof itself is not in the library yet.
+
+### Changed
+- **Map from Information to Gravity (`#lab/chain`):** the steps with the heat rule, the entropy of a region and the missing step from dots to Einstein's equation name what is proved now. Two of the gaps between the steps are smaller. No step changes its status.
+- **Smaller Page Data (`scripts/metadata_v2.py`, `public/index_toolbar.js`):** pages of check files no longer repeat the usual licence entry.
+
 ### Fixed
 - **Who Is at Work (`public/live_stories.js`, `public/live_machines.js`, `public/live_ui.js`):** the first line of TOP said "Quiet for 25 min" while two builds of Claude ran right above it. An agent whose build runs now counts as at work.
 
