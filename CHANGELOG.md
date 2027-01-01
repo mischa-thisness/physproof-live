@@ -7,8 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.165] - 2027-01-01
 ### Added
 - **DOI (`CITATION.cff`, `README.md`, `.zenodo.json`):** all four repositories are in the permanent archive on Zenodo. This one has the DOI [`10.5281/zenodo.25628749`](https://doi.org/10.5281/zenodo.25628749), which stands for all its archived versions. From the next release on, its entry there names the other three by their DOI.
+- **Lab Page `#lab/law` (`public/lab_law.*`):** push a tiny system many times and count how often a single run costs less than the free energy it gains. On average no run does.
+- **Lab Page `#lab/which` (`public/lab_which.*`):** random events from a flat and a gently curved spacetime, of which only the order is known. The page counts how many are needed to tell the two apart.
+- **12 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0537` to `PP-0550`, and for a helper on smooth flows.
+- **Pictures `373` to `379`:** one each for seven of the new pages.
+- **Six Reports in the Archive (`public/docs_data.js`):** plans and reports on single orders, on the table of energy losses and on the chip test of the outermost part.
+- **8 Journal Entries (`chronicle/milestones.json`):** the chip test, the three empty gaps, 18 questions, single runs, the limit of one nat, one random order, lost energy, and light beams.
+
+### Changed
+- **Pages on Open Gaps (`HonestGaps`, `TegmarkIPAM`, `CompressionIntelligence`):** each has two protected gaps left, because one statement per page was empty and is replaced by a theorem.
+- **Joint `J04` of the Map (`public/data/lab-chain.json`):** one more sentence: a matching count of states doesn't fix how much the entropy fluctuates. The joint stays open.
+- **Texts on Light Beams:** beams that the map's theorems need are no longer called an assumption. The heat rule, its temperature and entropy = area/4G stay assumptions.
 
 ## [0.19.164] - 2027-01-01
 ### Changed

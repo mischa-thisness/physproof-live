@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-31T23:19:06Z",
+  "generated_at_utc": "2027-01-01T02:05:53Z",
   "sources": {
-    "references_bib_sha256": "4763107c998ca35b87113e4d89f4cd059c92065b3cd7941ba3e16303dfb38bfc",
-    "tag_registry_sha256": "cf80272c5d3c626d1b9f8ca649a9122bd15fc675336e9b2e403bf60264383514",
+    "references_bib_sha256": "844bb5554667116b8a974c77ae9980918aa5710013cb955987db58501eb07a19",
+    "tag_registry_sha256": "9bdcdd26bdbb812611d6b624cb4877a1efa37c02a9b7723c1949487a55f7b070",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 549,
-    "total_canonical_entries": 793
+    "references_bib_count": 557,
+    "total_canonical_entries": 806
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -98,6 +98,7 @@
     "Buchdahl1959": "doi:10.1103/physrev.116.1027",
     "BuchholzYngvason1994": "doi:10.1103/physrevlett.73.613",
     "BuckDowkerJubbSurya2015": "doi:10.1088/0264-9381/32/20/205004",
+    "Burnett1989": "doi:10.1063/1.528594",
     "Burns2024PRyMordial": "doi:10.1140/epjc/s10052-024-12442-0",
     "Bursuc2025": "arxiv:2509.22908",
     "Busch2003": "doi:10.1103/physrevlett.91.120403",
@@ -105,6 +106,7 @@
     "CHSH1969": "doi:10.1103/physrevlett.23.880",
     "CODATA2018": "doi:10.1103/revmodphys.93.025010",
     "CODATA2022": "doi:10.1103/revmodphys.97.025002",
+    "Cabello1996Eighteen": "doi:10.1016/0375-9601(96)00134-x",
     "CardonaMirandaPeraltaSalasPresas2021": "doi:10.1073/pnas.2026818118",
     "CarlipCarlipSurya2023": "doi:10.1088/1361-6382/acc50c",
     "Carneiro2024": "arxiv:2403.14064",
@@ -171,6 +173,7 @@
     "DeutschMarletto2015Info": "doi:10.1098/rspa.2014.0540",
     "DiBiagio2026": "doi:10.1103/r8ry-sp35",
     "DiPernaLions1989": "doi:10.2307/1971423",
+    "DongHarlowMarolf2019Flat": "doi:10.1007/jhep10(2019)240",
     "DoplicherHaagRoberts1971": "doi:10.1007/bf01877742",
     "DorauMuch2026": "doi:10.1103/lmq8-nsty",
     "DouglasBochner2026": "manual:DouglasBochner2026",
@@ -275,6 +278,7 @@
     "Jacobson1995": "doi:10.1103/physrevlett.75.1260",
     "JaffeWitten2000": "manual:JaffeWitten2000",
     "Jain2026": "arxiv:2610.21410",
+    "Jarzynski1997": "doi:10.1103/physrevlett.78.2690",
     "Jebsen1921Birkhoff": "doi:10.1007/s10714-005-0168-y",
     "Jensen2023GeneralizedEntropy": "doi:10.1007/jhep12(2023)020",
     "Ji2021MIPStarRE": "doi:10.1145/3485628",
@@ -318,6 +322,7 @@
     "LamasLinares2002": "doi:10.1126/science.1068972",
     "Landauer1961": "doi:10.1147/rd.53.0183",
     "LeOlayaCastro2019": "doi:10.1103/physrevlett.122.010403",
+    "Legg2006Prediction": "doi:10.1007/11894841_23",
     "Lessmann2026TheoremHashing": "arxiv:2611.29603",
     "LewisJenningsBarrettRudolph2012": "doi:10.1103/physrevlett.109.150404",
     "Li2026MathlibNetwork": "arxiv:2604.24797",
@@ -488,6 +493,7 @@
     "Tao2025Mathstodon0725": "manual:Tao2025Mathstodon0725",
     "Tao2026ICM": "manual:Tao2026ICM",
     "Tao2026Mathstodon0827": "manual:Tao2026Mathstodon0827",
+    "Tasaki2000Jarzynski": "arxiv:cond-mat/0009244",
     "Taylor1997": "manual:Taylor1997",
     "TaylorWitt1989": "doi:10.1088/0026-1394/26/1/004",
     "Tegmark2026IPAM": "manual:Tegmark2026IPAM",
@@ -496,6 +502,7 @@
     "ToobySmith2024IndexNotation": "arxiv:2411.07667",
     "ToobySmith2025Wick": "arxiv:2505.07939",
     "ToobySmith2026TwoHiggs": "arxiv:2603.08139",
+    "Touati2025": "doi:10.5802/crmeca.288",
     "Toussaint1980": "doi:10.1016/0031-3203(80)90066-7",
     "Toyabe2010": "doi:10.1038/nphys1821",
     "Tran2021PowerLawLR": "doi:10.1103/physrevlett.127.160401",
@@ -555,6 +562,7 @@
     "Zurek2009": "doi:10.1038/nphys1202",
     "ZwolakRiedelZurek2014": "doi:10.1103/physrevlett.112.140406",
     "bbchallenge2025": "arxiv:2509.12337",
+    "deBoer2019Capacity": "doi:10.1103/physrevd.99.066012",
     "delaTorreMasanesShortMuller2012": "doi:10.1103/physrevlett.109.090403",
     "vanLuijk2026Purification": "doi:10.1103/d7nm-gx37",
     "vonNeumann1929": "doi:10.1140/epjh/e2010-00008-5",
@@ -2138,6 +2146,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1807.07357": {
+      "canonical_key": "arxiv:1807.07357",
+      "kind": "arxiv",
+      "identifier": "1807.07357",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "deBoer2019Capacity"
+      ],
+      "files": [],
+      "source_sha256": "486dff993d6052b6c4bcd57a7765c40198b99910b04d3015c1d671af4b4d1652",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Aspects of capacity of entanglement",
+        "authors": [
+          "Jan de Boer",
+          "Jarkko Järvelä",
+          "Esko Keski-Vakkuri"
+        ],
+        "year": 2018,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1811.00866": {
       "canonical_key": "arxiv:1811.00866",
       "kind": "arxiv",
@@ -2162,6 +2199,35 @@
           "Pin-Yu Chen",
           "Cho-Jui Hsieh",
           "Luca Daniel"
+        ],
+        "year": 2018,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1811.05382": {
+      "canonical_key": "arxiv:1811.05382",
+      "kind": "arxiv",
+      "identifier": "1811.05382",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DongHarlowMarolf2019Flat"
+      ],
+      "files": [],
+      "source_sha256": "cfee16e959f63f714b1aab447cc02794d550334584aa110e9dddf2e0a6cc1709",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Flat entanglement spectra in fixed-area states of quantum gravity",
+        "authors": [
+          "Xi Dong",
+          "Daniel Harlow",
+          "Donald Marolf"
         ],
         "year": 2018,
         "container": "arXiv"
@@ -4276,6 +4342,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:cond-mat/0009244": {
+      "canonical_key": "arxiv:cond-mat/0009244",
+      "kind": "arxiv",
+      "identifier": "cond-mat/0009244",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Tasaki2000Jarzynski"
+      ],
+      "files": [],
+      "source_sha256": "b4a9f9008b7ed96e5d1d6c5e045fbabf38c3b44e703f53b266c6f65a0f3da17c",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Jarzynski Relations for Quantum Systems and Some Applications",
+        "authors": [
+          "Hal Tasaki"
+        ],
+        "year": 2000,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:cond-mat/0212631": {
       "canonical_key": "arxiv:cond-mat/0212631",
       "kind": "arxiv",
@@ -4331,6 +4425,33 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:cond-mat/9610209": {
+      "canonical_key": "arxiv:cond-mat/9610209",
+      "kind": "arxiv",
+      "identifier": "cond-mat/9610209",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Jarzynski1997"
+      ],
+      "files": [],
+      "source_sha256": "b2385775ce3ce843c5d444f044de35605df1859510f24c7ed46d7ca1d12429e5",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "A nonequilibrium equality for free energy differences",
+        "authors": [
+          "C. Jarzynski"
+        ],
+        "year": 1996,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:cs/0101028": {
       "canonical_key": "arxiv:cs/0101028",
       "kind": "arxiv",
@@ -4356,6 +4477,33 @@
           "Yiqun Yin"
         ],
         "year": 2001,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:cs/0606070": {
+      "canonical_key": "arxiv:cs/0606070",
+      "kind": "arxiv",
+      "identifier": "cs/0606070",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Legg2006Prediction"
+      ],
+      "files": [],
+      "source_sha256": "27cc1d332fc0239e01908ba67506feafd8f4b5cf683459823d2bdffd3d278386",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Is there an Elegant Universal Theory of Prediction?",
+        "authors": [
+          "Shane Legg"
+        ],
+        "year": 2006,
         "container": "arXiv"
       },
       "semantic_match": true,
@@ -5088,6 +5236,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:quant-ph/9706009": {
+      "canonical_key": "arxiv:quant-ph/9706009",
+      "kind": "arxiv",
+      "identifier": "quant-ph/9706009",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Cabello1996Eighteen"
+      ],
+      "files": [],
+      "source_sha256": "6226a05ad285c3365d734ff25032d0a5be275e2eba209e5f3375a94e9108b066",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Bell-Kochen-Specker theorem: A proof with 18 vectors",
+        "authors": [
+          "Adan Cabello",
+          "Jose M. Estebaranz",
+          "Guillermo Garcia Alcaine"
+        ],
+        "year": 1997,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:quant-ph/9710043": {
       "canonical_key": "arxiv:quant-ph/9710043",
       "kind": "arxiv",
@@ -5529,6 +5706,34 @@
         ],
         "year": 1952,
         "container": "Journal of Mathematics and Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/11894841_23": {
+      "canonical_key": "doi:10.1007/11894841_23",
+      "kind": "doi",
+      "identifier": "10.1007/11894841_23",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Legg2006Prediction"
+      ],
+      "files": [],
+      "source_sha256": "fdf3e5a418774fcbbb0f8ed6fee4d074b56bd4e6495a5fc17c5d645e8bd27386",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Is There an Elegant Universal Theory of Prediction?",
+        "authors": [
+          "Legg, Shane"
+        ],
+        "year": 2006,
+        "container": "Lecture Notes in Computer Science"
       },
       "semantic_match": true,
       "notes": ""
@@ -7508,6 +7713,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1007/jhep10(2019)240": {
+      "canonical_key": "doi:10.1007/jhep10(2019)240",
+      "kind": "doi",
+      "identifier": "10.1007/jhep10(2019)240",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "DongHarlowMarolf2019Flat"
+      ],
+      "files": [],
+      "source_sha256": "964168b360b077edb7357e57c47d2efd686fbe03639ac057393b4bfba8a91cb3",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Flat entanglement spectra in fixed-area states of quantum gravity",
+        "authors": [
+          "Dong, Xi",
+          "Harlow, Daniel",
+          "Marolf, Donald"
+        ],
+        "year": 2019,
+        "container": "Journal of High Energy Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1007/jhep10(2022)008": {
       "canonical_key": "doi:10.1007/jhep10(2022)008",
       "kind": "doi",
@@ -8535,6 +8770,36 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1016/0375-9601(96)00134-x": {
+      "canonical_key": "doi:10.1016/0375-9601(96)00134-x",
+      "kind": "doi",
+      "identifier": "10.1016/0375-9601(96)00134-x",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Cabello1996Eighteen"
+      ],
+      "files": [],
+      "source_sha256": "7349ec88b8bfef5f36b1730c7b7611ac28b0a3d5c1fe1e70fdc7b0810151f126",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Bell-Kochen-Specker theorem: A proof with 18 vectors",
+        "authors": [
+          "Cabello, Adán",
+          "Estebaranz, JoséM.",
+          "García-Alcaine, Guillermo"
+        ],
+        "year": 1996,
+        "container": "Physics Letters A"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1016/0378-4363(88)90141-6": {
       "canonical_key": "doi:10.1016/0378-4363(88)90141-6",
@@ -11281,6 +11546,34 @@
           "Werner, Reinhard"
         ],
         "year": 1987,
+        "container": "Journal of Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1063/1.528594": {
+      "canonical_key": "doi:10.1063/1.528594",
+      "kind": "doi",
+      "identifier": "10.1063/1.528594",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Burnett1989"
+      ],
+      "files": [],
+      "source_sha256": "53dfe1a803622423464d7385527f9daa731783274d9c676ec380c906f774475d",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "The high-frequency limit in general relativity",
+        "authors": [
+          "Burnett, Gregory A."
+        ],
+        "year": 1989,
         "container": "Journal of Mathematical Physics"
       },
       "semantic_match": true,
@@ -15472,6 +15765,36 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1103/physrevd.99.066012": {
+      "canonical_key": "doi:10.1103/physrevd.99.066012",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.99.066012",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "deBoer2019Capacity"
+      ],
+      "files": [],
+      "source_sha256": "766c01cb63060427e1e5c17154fdd2c04e89e7afb22682dc9128aa5ef794e3e9",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Aspects of capacity of entanglement",
+        "authors": [
+          "de Boer, Jan",
+          "Järvelä, Jarkko",
+          "Keski-Vakkuri, Esko"
+        ],
+        "year": 2019,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.100.150404": {
       "canonical_key": "doi:10.1103/physrevlett.100.150404",
       "kind": "doi",
@@ -17810,6 +18133,34 @@
           "Englert, Berthold-Georg"
         ],
         "year": 1996,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevlett.78.2690": {
+      "canonical_key": "doi:10.1103/physrevlett.78.2690",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.78.2690",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Jarzynski1997"
+      ],
+      "files": [],
+      "source_sha256": "6e5857711010fa71cb71955bcc26f67e10d39f79209ba8a763c5dcd0052f2ee9",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Nonequilibrium Equality for Free Energy Differences",
+        "authors": [
+          "Jarzynski, C."
+        ],
+        "year": 1997,
         "container": "Physical Review Letters"
       },
       "semantic_match": true,
@@ -22633,6 +22984,33 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi_datacite"
+    },
+    "doi:10.5802/crmeca.288": {
+      "canonical_key": "doi:10.5802/crmeca.288",
+      "kind": "doi",
+      "identifier": "10.5802/crmeca.288",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Touati2025"
+      ],
+      "files": [],
+      "source_sha256": "f2edf14d5198fb04bebd310f1de0ac1ad649a29ad784e2a03d7aefbb3b8fe19e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T02:03:59Z",
+      "resolved": {
+        "title": "Burnett’s conjecture in general relativity",
+        "authors": [
+          "Touati, Arthur"
+        ],
+        "year": 2025,
+        "container": "Comptes Rendus. Mécanique"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.7483/opendata.cms.uzd7.z50m": {
       "canonical_key": "doi:10.7483/opendata.cms.uzd7.z50m",
