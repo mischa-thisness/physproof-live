@@ -565,6 +565,8 @@ export function createLiveMachines(root, d) {
     },
     /** Whether this build has a row here as one at work, so that the feed below does not repeat it. */
     shows: (runId) => effectiveRunStatus(known.get(runId)) === 'running',
+    /** The model behind each build at work, or '' where no line of the build names one. */
+    builders: () => [...known.values()].filter((r) => effectiveRunStatus(r) === 'running').map((r) => notes.get(r.run_id)?.model || ''),
   };
 }
 

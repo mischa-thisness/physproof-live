@@ -55,16 +55,21 @@ const agentOf = (model) => (/claude/i.test(model) ? 'Claude' : /gemini|antigravi
 
 /**
  * Who is at work, for the line at the head of TOP. `steps` holds the newest line of each agent, as `lastSteps` gives it.
- * An agent is at work if that line is at most ten minutes old. Without one, `quietMs` says for how long none has come.
+ * `builders` holds the model behind each build that runs now, or '' if nobody knows it.
+ * An agent is at work if that line is at most ten minutes old or a build of its own runs.
+ * With no agent at work and no build, `quietMs` says for how long no line has come.
  */
-export function whoIsAtWork(steps, nowMs) {
-  const agents = Object.entries(steps).sort(([, a], [, b]) => b.ts - a.ts).map(([name, { ts, isNote }]) => {
+export function whoIsAtWork(steps, nowMs, builders = []) {
+  const builds = {};
+  for (const name of builders.map(agentOf)) if (name) builds[name] = (builds[name] || 0) + 1;
+  const agents = Object.entries({ ...Object.fromEntries(Object.keys(builds).map((name) => [name, { ts: 0 }])), ...steps }).map(([name, { ts, isNote }]) => {
     const ms = Math.max(0, nowMs - ts);
-    const isOn = ms <= 10 * MIN;
+    const n = builds[name];
+    const isOn = n > 0 || ms <= 10 * MIN;
     const ago = ms < 10000 ? 'just now' : `${ms < MIN ? `${Math.floor(ms / 10000)}0 s` : ms < 60 * MIN ? `${Math.floor(ms / MIN)} min` : ms < DAY ? `${Math.floor(ms / MIN / 60)} h` : plural(Math.floor(ms / DAY), 'day')} ago`;
-    return { name, isOn, ms, text: `${isOn ? ' at work' : ''}, last ${isNote ? 'note' : 'step'} ${ago}` };
-  });
-  return { agents, quietMs: agents.length && !agents[0].isOn ? agents[0].ms : 0 };
+    return { name, isOn, ms, text: `${isOn ? ' at work' : ''}${n ? `, ${n === 1 ? 'a build is' : `${n} builds are`} running` : ''}${ts ? `, last ${isNote ? 'note' : 'step'} ${ago}` : ''}` };
+  }).sort((a, b) => b.isOn - a.isOn || a.ms - b.ms);
+  return { agents, quietMs: agents.length && !agents[0].isOn && !builders.length ? agents[0].ms : 0 };
 }
 
 const withEnd = (title) => (/[.!?…]$/.test(title) ? title : `${title}.`);
@@ -557,7 +562,7 @@ export async function loadRunsSince(since, { ask, offset = 0, onRuns = () => {},
  * list only shows them.
  */
 export function createStoryList(root, d) {
-  const { room, top, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo, isAbove } = d;
+  const { room, top, assetUrl, isVisible, lines, statusOf, notesOf, getSnapshot, loadRun, lookupModule, makeWhoNode, openModule, onCount, onSearchRaw, loadLines, hasLines, source, onGo, isAbove, buildersAtWork = () => [] } = d;
   const strip = node('div', 'ls-day-strip');
   const list = node('div', 'ls-list');
   list.tabIndex = 0;
@@ -677,7 +682,7 @@ export function createStoryList(root, d) {
     if (!atWork || root.hidden || !isVisible()) return;
     atWork.hidden = filter !== 'TOP' || Boolean(query);
     if (atWork.hidden) return;
-    const { agents, quietMs } = whoIsAtWork(lines.lastSteps(), Date.now());
+    const { agents, quietMs } = whoIsAtWork(lines.lastSteps(), Date.now(), buildersAtWork());
     if (!agents.length && (!stepsState || stepsState === 'asked')) return;
     const parts = agents.map(({ name, isOn, text }) => {
       const part = node('span', isOn ? 'ls-agent is-on' : 'ls-agent');

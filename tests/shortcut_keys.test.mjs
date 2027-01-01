@@ -155,6 +155,12 @@ test('who is at work: an agent whose last line is at most ten minutes old, and e
   assert.equal(whoIsAtWork({ Gemini: at(10 * MIN) }, now).quietMs, 0);
   assert.equal(whoIsAtWork({ Gemini: at(185 * MIN), Claude: at(42 * MIN, true) }, now).quietMs, 42 * MIN);
   assert.deepEqual(whoIsAtWork({}, now), { agents: [], quietMs: 0 });
+
+  // A build can run for hours without a step or a note of the agent that started it.
+  const building = (steps, builders) => { const { agents, quietMs } = whoIsAtWork(steps, now, builders); return [...agents.map(({ name, text }) => name + text), quietMs]; };
+  assert.deepEqual(building({ Gemini: at(20 * MIN), Claude: at(25 * MIN, true) }, ['Claude', 'Claude']), ['Claude at work, 2 builds are running, last note 25 min ago', 'Gemini, last step 20 min ago', 0]);
+  assert.deepEqual(building({}, ['gemini-4-neon-xhigh']), ['Gemini at work, a build is running', 0]);
+  assert.deepEqual(building({ Gemini: at(20 * MIN) }, ['']), ['Gemini, last step 20 min ago', 0], 'nobody knows whose build it is, but it is not quiet');
 });
 
 const step = (kind, model, minutes, more = {}) => ({ events: [{ seq: 900_000 - minutes, ts: Date.now() - minutes * MIN, kind, module: '', model, text: 'invoked: read_file', ...more }] });
@@ -165,13 +171,20 @@ const WORK = (gemini, claude) => ({
 const LINE = "document.querySelector('#live-col-main .ls-now')";
 
 test('LIVE in Chrome: TOP says who is at work, for how long it has been quiet, and leads to ALL', async (t) => {
-  for (const [width, answers, said] of [
+  const { build } = LIVE['?message=main'];
+  const atWork = { ...build.recent_runs[0], run_id: 'run-one', status: 'running', started_at: Date.now() - 14 * MIN, updated_at: Date.now(), finished_at: 0 };
+  const BUILDING = {
+    build: { ...build, recent_runs: [atWork, ...build.recent_runs] },
+    events: [{ seq: 950_000, ts: Date.now() - MIN, kind: 'lean', module: 'PhysProof.All', model: 'Claude', text: 'A line of the build.', run_id: 'run-one' }],
+  };
+  for (const [width, answers, said, more = {}] of [
     [1600, WORK(2, 42), 'Gemini at work, last step 2 min ago Claude, last note 42 min ago ALL'],
     [390, WORK(200, 42), 'Quiet for 42 min: Claude, last note 42 min ago Gemini, last step 3 h ago ALL'],
     [1600, {}, 'No agent among the latest lines. ALL'],
     [1600, { '?log=live&room=main&kind=tool': null }, 'The last steps of the agents could not be loaded. ALL'],
+    [390, WORK(200, 42), 'Claude at work, a build is running, last note 42 min ago Gemini, last step 3 h ago ALL', BUILDING],
   ]) {
-    const main = { ...LIVE['?message=main'], events: [] };
+    const main = { ...LIVE['?message=main'], events: [], ...more };
     const cdp = await openLive(t, width, 900, { answers: { '?message=main': main, ...answers } });
     if (!cdp) return;
     const { until, press } = hands(cdp);
