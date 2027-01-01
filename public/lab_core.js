@@ -756,16 +756,21 @@ export async function mountCoreLabPanel(container) {
       ['Resolution checker soundness', 'PROVED IN LEAN', 'PhysProofSystem.ResolutionChecker64.checkResolution64_sound (import Init only, axioms: propext, Classical.choice, Quot.sound): checkResolution64 formula steps = true → ¬ FormulaSat formula.', 'Even if someone feeds garbage steps, out-of-range indices, or tautologies, a passing verdict guarantees the puzzle is impossible.'],
     ],
     [
-      'is-live',
-      'KS-18 ON CORE64: 135 STEPS',
-      'Try the 18-direction Kochen–Specker impossibility (63 clauses) on the circuit below; the machine-code theorem is pinned and awaiting proof.',
-      ['Machine-code checker on Core64', 'PINNED STATEMENT (AWAITING PROOF)', 'PhysProofSystem.ResolutionCore64 pins open-length and bounded hardware soundness plus the 63-clause, 135-step KS-18 benchmark on Core64. Proofs in ResolutionCore64.lean are currently sorry; browser runs execute core64.wasm lockstep with riscv.wasm.', 'The checker program runs live on the compiled circuit below, while the formal Lean proof connecting its 76 machine instructions to Core64 is still being completed.'],
+      'is-yes',
+      'CORE64 CHECKER: PROVED',
+      'From reset with the 76-instruction checker at 0x80000000 (any GPRs/DRAM), emitting R proves the RAM formula is UNSAT (1–512 clauses, ≤ 1,024 steps) and RO DRAM never changes; KS-18 (135 steps) and controls are proved.',
+      [
+        'Machine-code checker on Core64',
+        'PROVED IN LEAN',
+        'PhysProofSystem.ResolutionCore64 (import PhysProofSoC.Core64Correct + PhysProofSystem.ResolutionChecker64; zero Mathlib; axioms = {propext, Classical.choice, Quot.sound}; 0 sorry, 0 escape hatches) proves resolutionCore64_uart_refuted_implies_unsat, resolutionCore64_bounded_steps_uart_refuted_implies_unsat, and resolutionCore64_ks18_refutation_and_controls. Browser runs execute core64.wasm ∥ riscv.wasm (computed in browser Wasm, not a formal kernel proof).',
+        'If Core64 starts from hardware reset with the 76-instruction RV64I (+ wfi) checker at 0x80000000 and arbitrary initial registers and DRAM, emitting UART R (0x52) implies the decoded RAM formula is unsatisfiable, checkResolution64 = true with valid header bounds (1–512 clauses, ≤ 1,024 steps), and every DRAM byte outside WORK_BASE stays unchanged at every cycle; the 63-clause, 135-step KS-18 refutation and spoiled-pivot/SAT/OOB/v=64 controls (UART F) are proved too. Browser runs below are computed in browser Wasm, not a formal kernel proof.',
+      ],
     ],
     [
       'is-warn',
       'BROWSER RUNS ARE COMPUTED',
-      'Runs on this page execute compiled Verilog and a Rust emulator in browser WebAssembly; no physical chip was fabricated.',
-      ['Browser execution scope', 'COMPUTED IN WASM', 'core64.wasm is compiled from printed Verilog via Yosys and clang (unverified toolchain) and cross-checked against riscv.wasm in your browser. Browser runs are tests, not formal proofs.', 'Watching the circuit run here checks the compiled model live, but a browser run is a test, not a proof or a silicon chip.'],
+      'Runs on this page execute compiled Verilog and a Rust emulator in browser WebAssembly (not a formal kernel proof); no physical chip was fabricated.',
+      ['Browser execution scope', 'COMPUTED IN WASM', 'core64.wasm is compiled from printed Verilog via Yosys and clang (unverified toolchain) and cross-checked against riscv.wasm in your browser. Browser runs are computed in browser Wasm, not formal kernel proofs.', 'Watching the circuit run here checks the compiled model live, but a browser run is a test computed in browser Wasm, not a formal kernel proof or a silicon chip.'],
     ],
   ]) {
     const item = el('div', 'cr-vitem');
@@ -790,13 +795,27 @@ export async function mountCoreLabPanel(container) {
       'Proved theorem for the 64-variable bitmask resolution checker: accepting any step list guarantees no truth assignment satisfies the formula.'
     ),
     explain(
-      el('p', 'fx-t cr-fx cr-fx-pinned', 'resolutionCore64_uart_refuted_implies_unsat [pinned, awaiting proof] : Core64ResolutionReset s → UART_REFUTED_BYTE ∈ sent T s → ¬ FormulaSat (decodeFormula64FromMem (ramByte s)) ∧ ... ∧ (∀ d a, inDram a = true → inWorkRegion a = false → ramByte (core.run d s) a = ramByte s a)'),
-      'resolutionCore64_uart_refuted_implies_unsat',
-      'PINNED STATEMENT · SORRY',
-      'PhysProofSystem.ResolutionCore64 (pinned statement, proof in progress): connects the 76-instruction RV64I resolutionCheckerProg on Core64 to checkResolution64_sound and every-cycle read-only DRAM isolation outside WORK_BASE.',
-      'Statement pinned for the full machine-code proof on Core64; not yet proved in Lean (currently sorry).'
+      el('p', 'fx-t cr-fx', 'PhysProofSystem.ResolutionCore64.resolutionCore64_uart_refuted_implies_unsat : Core64ResolutionReset s → UART_REFUTED_BYTE ∈ sent T s → ¬ FormulaSat (decodeFormula64FromMem (ramByte s)) ∧ checkResolution64 ... = true ∧ 1 ≤ numClauses ≤ 512 ∧ numSteps ≤ 1024 ∧ (∀ d a, inDram a = true → inWorkRegion a = false → ramByte (core.run d s) a = ramByte s a)'),
+      'PhysProofSystem.ResolutionCore64.resolutionCore64_uart_refuted_implies_unsat',
+      'PROVED IN LEAN (ZERO-MATHLIB)',
+      'Proved in PhysProofSystem.ResolutionCore64 (import PhysProofSoC.Core64Correct + PhysProofSystem.ResolutionChecker64; zero Mathlib; axioms = {propext, Classical.choice, Quot.sound}; 0 sorry, 0 escape hatches). From Core64 hardware reset with the 76-instruction RV64I (+ wfi) resolutionCheckerProg at 0x80000000 and arbitrary initial GPRs/DRAM, emitting UART R (0x52) at any cycle horizon T implies the decoded RAM formula is UNSAT, checkResolution64 = true with valid header bounds (1 ≤ numClauses ≤ 512, numSteps ≤ 1024), and every DRAM byte outside WORK_BASE (0x80004000..0x80007FFF) stays unchanged at every cycle.',
+      'If Core64 starts from hardware reset with the 76-instruction checker loaded at 0x80000000 (any initial registers or DRAM), emitting UART R guarantees the decoded RAM formula has no solution, checkResolution64 accepted it within 1–512 clauses and ≤ 1,024 steps, and no read-only DRAM byte ever changed.'
     ),
-    tip(el('p', 'cr-note', 'Proved theorems above use axioms = {propext, Classical.choice, Quot.sound} (0 custom axioms, 0 sorry). ResolutionCore64 statements are pinned and awaiting proof.'), 'axioms')
+    explain(
+      el('p', 'fx-t cr-fx', 'PhysProofSystem.ResolutionCore64.resolutionCore64_bounded_steps_uart_refuted_implies_unsat : Core64ResolutionReset s → bound ≤ 1024 → numSteps ≤ bound → (∃ c ≤ 75 * (32 + 39 * bound), ∀ d ≥ c, halted ∧ ((1 ≤ numClauses ≤ 512 ∧ checkResolution64 = true) → sent = [\'R\'] ∧ ¬ FormulaSat formula) ∧ (otherwise → sent = [\'F\'] ∧ ∀ t, \'R\' ∉ sent t)) ∧ (FormulaSat → ∀ t, \'R\' ∉ sent t) ∧ RO DRAM unchanged ∀ d'),
+      'PhysProofSystem.ResolutionCore64.resolutionCore64_bounded_steps_uart_refuted_implies_unsat',
+      'PROVED IN LEAN (ZERO-MATHLIB)',
+      'Proved in PhysProofSystem.ResolutionCore64 (import PhysProofSoC.Core64Correct + PhysProofSystem.ResolutionChecker64; zero Mathlib; axioms = {propext, Classical.choice, Quot.sound}; 0 sorry, 0 escape hatches). Assuming Core64 starts from reset with resolutionCheckerProg at 0x80000000 and numSteps ≤ bound ≤ 1024, Core64 halts within 75 · (32 + 39 · bound) cycles with UART R iff 1 ≤ numClauses ≤ 512 and checkResolution64 = true (else UART F, never R), never emits R on any SAT formula, and preserves all DRAM outside WORK_BASE at every cycle.',
+      'Assuming Core64 starts from reset with the checker at 0x80000000 and at most bound ≤ 1,024 proof steps, it halts within 75 × (32 + 39 × bound) cycles, printing R if and only if header bounds (1–512 clauses) and the checker succeed (else F), never printing R on any solvable formula, and leaving read-only RAM untouched.'
+    ),
+    explain(
+      el('p', 'fx-t cr-fx', 'PhysProofSystem.ResolutionCore64.resolutionCore64_ks18_refutation_and_controls (r0 bg) : ks18Formula (63 clauses) ∧ ks18Proof (135 steps) → halted with [\'R\'] in ≤ 75 * (32 + 39 * 135) cycles ∧ ¬ ∃ α, IsKs18Coloring α; spoiled-pivot, SAT (∀ reset states), OOB i = 3, and v = 64 controls halt with [\'F\'], never emit \'R\', and preserve RO DRAM'),
+      'PhysProofSystem.ResolutionCore64.resolutionCore64_ks18_refutation_and_controls',
+      'PROVED IN LEAN (ZERO-MATHLIB)',
+      'Proved in PhysProofSystem.ResolutionCore64 (import PhysProofSoC.Core64Correct + PhysProofSystem.ResolutionChecker64; zero Mathlib; axioms = {propext, Classical.choice, Quot.sound}; 0 sorry, 0 escape hatches) for arbitrary initial GPRs r0 and background DRAM bg. Proves the 63-clause, 135-step KS-18 refutation halts with UART R and four negative controls (1-bit spoiled final pivot, SAT formula + missing negative pivot, out-of-bounds index i = 3, and pivot v = 64) halt with UART F (0x46) while preserving read-only DRAM at every cycle.',
+      'For any starting registers and background RAM, Core64 is proved to accept the 63-clause, 135-step KS-18 refutation with R and reject the spoiled-pivot, satisfiable, out-of-bounds, and v = 64 controls with F without modifying read-only RAM.'
+    ),
+    tip(el('p', 'cr-note', 'All proved theorems above use axioms = {propext, Classical.choice, Quot.sound} (0 custom axioms, 0 sorry, 0 escape hatches; zero Mathlib in ResolutionChecker64 and ResolutionCore64). Browser runs below execute core64.wasm ∥ riscv.wasm (computed in browser Wasm, not a formal kernel proof).'), 'axioms')
   );
   intro.section.append(introPlain, verdictStrip, theoremBox);
 
@@ -815,8 +834,8 @@ export async function mountCoreLabPanel(container) {
       el('span', 'cr-res-badge', 'COMPUTED IN WASM · CORE64 ∥ RISCV'),
       'Browser execution provenance',
       'TESTED, NOT PROVED',
-      'core64.wasm (compiled Verilog) and riscv.wasm (Rust emulator) execute the 76-instruction checker live in your browser. Browser runs verify the compiled artifact experimentally and do not replace a Lean proof.',
-      'Computed live in WebAssembly by running the compiled circuit and emulator side by side.'
+      'core64.wasm (compiled Verilog) and riscv.wasm (Rust emulator) execute the 76-instruction checker live in your browser. Browser runs are computed in browser Wasm (not a formal kernel proof) and verify the compiled artifact experimentally.',
+      'Computed live in browser WebAssembly (not a formal kernel proof) by running the compiled circuit and emulator side by side.'
     )
   );
   resCard.section.append(resCard.head);
@@ -1207,10 +1226,10 @@ export async function mountCoreLabPanel(container) {
   claim('PROVED', 'Taking turns, on that Verilog', 'the same about A and B, now stated on the text of the circuit with the timer and read with the same model: A learns nothing about B, and B learns only the mailbox. Both runs get equally far within a stated bound, and B starts even if A loops forever. Compared at instructions, not in elapsed time. That our .v file equals this text is tested, not proved', 'B starts at c ≤ 1,347,300 cycles', 'verilog_roundRobin_A_learns_nothing_no_timer');
   claim('PROVED', '64-var resolution checker', '∀ formula : Array Clause64, ∀ steps : List ResStep64: if checkResolution64 formula steps = true, then ¬ FormulaSat formula and every assignment α : BitVec 64 falsifies at least one clause. Zero-Mathlib (import Init only); axioms = {propext, Classical.choice, Quot.sound}. Bundled controls check unsatFormula3, bit-63 boundary, SAT/empty/tautology non-refutability, OOB indices, v = 64, flipped/swapped/missing pivots, and truncated prefixes', '≤ 64 variables · 0 sorry', 'checkResolution64_sound, resolutionChecker64_controls');
   claim('PROVED', 'KS-18 non-colorability', '18 directions in ℝ⁴ in 9 orthogonal tetrads (each ray in 2 tetrads): every 4-level quantum state\'s Born probabilities sum to 1 per tetrad, yet no noncontextual 0/1 coloring satisfies all 9 tetrads; dropping any 1 tetrad or letting 1 ray flip in 1 tetrad admits a coloring. Axioms = {propext, Classical.choice, Quot.sound}', '18 rays · 9 tetrads · 0 sorry', 'cabello18_no_noncontextual_value_assignment, cabello18_quantum_completeness_and_controls');
-  claim('PINNED', 'Resolution checker on Core64', 'Pinned statements in ResolutionCore64.lean (awaiting proof, currently sorry): from Core64 reset with the 76-instruction RV64I resolutionCheckerProg at 0x80000000 and arbitrary GPRs/DRAM, emitting UART R (0x52) implies the decoded RAM formula is UNSAT, checkResolution64 = true, 1 ≤ numClauses ≤ 512, numSteps ≤ 1024, and all DRAM outside WORK_BASE is unchanged at every cycle; plus bounded halting and the 63-clause, 135-step KS-18 and spoiled-pivot/SAT/OOB/v=64 controls', '76 insns · ≤ 512 clauses · ≤ 1,024 steps', 'ResolutionCore64.lean (pinned)');
+  claim('PROVED', 'Resolution checker on Core64', 'From Core64 hardware reset with the 76-instruction RV64I (+ wfi) resolutionCheckerProg at 0x80000000 and arbitrary initial GPRs/DRAM: emitting UART R (0x52) implies the decoded RAM formula is UNSAT, checkResolution64 = true, valid header bounds (1 ≤ numClauses ≤ 512, numSteps ≤ 1024), and every DRAM byte outside WORK_BASE (0x80004000..0x80007FFF) is unchanged at every cycle; assuming numSteps ≤ bound ≤ 1024, Core64 halts within 75 · (32 + 39 · bound) cycles with R iff 1 ≤ numClauses ≤ 512 and checkResolution64 = true (else F, never R, and never R on any SAT formula); for all initial GPRs and background DRAM, the 63-clause, 135-step KS-18 refutation halts with R while the spoiled-pivot, SAT, OOB (i = 3), and v = 64 controls halt with F (0x46). Imports PhysProofSoC.Core64Correct + PhysProofSystem.ResolutionChecker64 (zero Mathlib); axioms = {propext, Classical.choice, Quot.sound}, 0 sorry, 0 escape hatches', '76 insns · ≤ 512 clauses · ≤ 1,024 steps · 0 sorry', 'PhysProofSystem.ResolutionCore64.resolutionCore64_uart_refuted_implies_unsat, resolutionCore64_bounded_steps_uart_refuted_implies_unsat, resolutionCore64_ks18_refutation_and_controls');
   claim('MEASURED', 'CPI', 'most other instructions; + 3, 5 or 7 per translated address (3-level walk, no TLB)', '3 cycles', 'core64.wasm');
   claim('MEASURED', 'Area, ECP5', 'synthesis only', '≈ 18,300 LUT4 · 1,760 FF', 'Yosys 0.33');
-  claim('TESTED', 'KS-18 & guards in browser Wasm', 'Exact 76-instruction resolutionCheckerProg on core64.wasm lockstep with riscv.wasm: KS-18 refutation (63 clauses, 135 steps → R in 5,044 insns / 16,081 cycles), 1-bit spoiled final pivot (9 → 8 → F in 5,027 insns / 16,030 cycles), plus bit-63, SAT, v = 64, OOB, tautology, and truncated controls; 0 lockstep diffs and 0 read-only DRAM bytes changed. Computed in browser Wasm, not a formal proof', '5,044 insns · 16,081 cycles · 0 diffs', 'core64.wasm ∥ riscv.wasm');
+  claim('TESTED', 'KS-18 & guards in browser Wasm', 'Exact 76-instruction resolutionCheckerProg on core64.wasm lockstep with riscv.wasm: KS-18 refutation (63 clauses, 135 steps → R in 5,044 insns / 16,081 cycles), 1-bit spoiled final pivot (9 → 8 → F in 5,027 insns / 16,030 cycles), plus bit-63, SAT, v = 64, OOB, tautology, and truncated controls; 0 lockstep diffs and 0 read-only DRAM bytes changed. Computed in browser Wasm (not a formal kernel proof)', '5,044 insns · 16,081 cycles · 0 diffs', 'core64.wasm ∥ riscv.wasm');
   claim('TESTED', 'Lean → Verilog → Yosys → clang → wasm', 'Yosys and clang are not verified, and our model of Verilog is only tested against other programs. core64.wasm against the Lean model after each instruction, mostly random programs', `${count(compared?.programs)} programs · ${count(compared?.instructions)} instructions · ${count(compared?.differences)} differences`, 'core64.json');
   claim('TESTED', 'Lockstep on this page', 'riscv.wasm (Rust emulator, not the Lean model): x0..x31, CSRs, pc, UART after each instruction; RAM at halt', '64 KB RAM', 'riscv.wasm');
   claim('TESTED', 'Verilog of the larger circuit', 'Verilator against stepIrq after each step, mostly random programs with random interrupts', '4,583 programs · 1,345,423 steps · 0 differences', 'core_irq_lockstep.py');
@@ -1713,7 +1732,7 @@ export async function mountCoreLabPanel(container) {
     // Verdict status box
     let vKind = '';
     let vTitle = `READY · ${activePreset.formula.length} CLAUSES · ${activeSteps.length} STEPS`;
-    let vText = `Click RUN ON CORE64 or STEP 1 PROOF STEP to execute the 76-instruction checker on core64.wasm ∥ riscv.wasm. Browser mirror predicts ${mirror.accepted ? 'R (refuted)' : `F (rejected: ${mirror.failure?.reason})`}.`;
+    let vText = `Click RUN ON CORE64 or STEP 1 PROOF STEP to execute the 76-instruction checker on core64.wasm ∥ riscv.wasm (computed in browser Wasm, not a formal kernel proof). Browser mirror predicts ${mirror.accepted ? 'R (refuted)' : `F (rejected: ${mirror.failure?.reason})`}.`;
     let vCounts = `Expected cycle bound ≤ ${count(bound)} · WORK_BASE writable only (0x80004000..0x80007fff)`;
 
     if (resolutionMode && resolutionImage) {

@@ -538,6 +538,10 @@ test('#lab/core in Chrome: resolution proof checker runs KS-18, spoils a bit, st
       await until(() => get('cr-res-run') && get('cr-theorems'));
       const out = {};
       out.theoremsClosed = !get('cr-theorems').open;
+      out.verdictText = document.querySelector('.cr-verdict').innerText;
+      out.theoremsText = get('cr-theorems').textContent;
+      out.claimsRows = [...document.querySelectorAll('.cr-claims tbody tr')].map((tr) => [...tr.children].map((td) => td.textContent));
+      out.resBadge = document.querySelector('.cr-res-badge').textContent;
       out.parityInit = get('cr-ks-parity').textContent;
       get('cr-res-run').click();
       out.ks18Verdict = get('cr-res-verdict').innerText;
@@ -571,10 +575,28 @@ test('#lab/core in Chrome: resolution proof checker runs KS-18, spoils a bit, st
       out.ksStep2Pick = get('cr-res-step-pick').value;
       out.ksStep2Detail = get('cr-res-detail').innerText;
       const view = get('lab-view');
+      const tbl = document.querySelector('.cr-claims');
       out.overflow = view.scrollWidth - view.clientWidth;
+      out.claimsClipped = Math.max(0, Math.round(tbl.getBoundingClientRect().right - view.getBoundingClientRect().right));
       return out;
     })()`);
     assert.equal(seen.theoremsClosed, true, `${width}px: formal Lean statements start collapsed`);
+    assert.match(seen.verdictText, /CORE64 CHECKER: PROVED/);
+    assert.match(seen.verdictText, /BROWSER RUNS ARE COMPUTED/);
+    assert.doesNotMatch(seen.verdictText, /PINNED|awaiting proof|currently sorry/i);
+    for (const thm of [
+      'PhysProofSystem.ResolutionCore64.resolutionCore64_uart_refuted_implies_unsat',
+      'PhysProofSystem.ResolutionCore64.resolutionCore64_bounded_steps_uart_refuted_implies_unsat',
+      'PhysProofSystem.ResolutionCore64.resolutionCore64_ks18_refutation_and_controls',
+    ]) assert.ok(seen.theoremsText.includes(thm), `${width}px: theorem box names ${thm}`);
+    assert.doesNotMatch(seen.theoremsText, /pinned|awaiting proof|currently sorry/i);
+    const resCoreRow = seen.claimsRows.find((r) => r[1] === 'Resolution checker on Core64');
+    assert.ok(resCoreRow, `${width}px: Resolution checker on Core64 ledger row exists`);
+    assert.equal(resCoreRow[0], 'PROVED', `${width}px: Resolution checker on Core64 must be PROVED`);
+    assert.match(resCoreRow[4], /resolutionCore64_uart_refuted_implies_unsat[^]*resolutionCore64_bounded_steps_uart_refuted_implies_unsat[^]*resolutionCore64_ks18_refutation_and_controls/);
+    const hwRow = seen.claimsRows.find((r) => r[1] === 'Hardware');
+    assert.equal(hwRow?.[0], 'OPEN', `${width}px: Hardware must stay OPEN`);
+    assert.match(seen.resBadge, /COMPUTED IN WASM/);
     assert.match(seen.parityInit, /8 \/ 9.*always even, never 9/);
     assert.match(seen.ks18Verdict, /UART R \(0x52\) · REFUTED ON CORE64[^]*5,044 instructions · 16,081 clock cycles[^]*lockstep 0 diffs · RO DRAM 0 \/ 49,152 B changed/);
     assert.match(seen.spoiledVerdict, /UART F \(0x46\) · REJECTED ON CORE64[^]*Bit 0 flipped in step 135 v \(9 → 8\)[^]*5,027 instructions · 16,030 clock cycles[^]*RO DRAM 0 \/ 49,152 B changed/);
@@ -588,5 +610,6 @@ test('#lab/core in Chrome: resolution proof checker runs KS-18, spoils a bit, st
     assert.equal(seen.ksStep2Pick, '1', `${width}px: KS-18 spoiled step 2 failure advances inspector to index 1`);
     assert.match(seen.ksStep2Detail, /STEP 2 \/ 135[^]*REJECTED/);
     assert.equal(seen.overflow, 0, `${width}px overflow`);
+    assert.equal(seen.claimsClipped, 0, `${width}px claims table clipped past #lab-view`);
   }
 });
