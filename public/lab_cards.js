@@ -77,11 +77,11 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'variance, single sprinklings, curvature, higher dimensions',
     INTERACT: 'sprinkle points, pick a pair, average many sprinklings',
   }],
-  which: ['Which spacetime is this?', 'P(classify ρ C ≠ i) → 0  (ρ → ∞) · N₉₅ ≈ 40,960 (Hτ = 0.50)', 'finite families: error → 0 (E0) · ~40,960 dots (Forge)', 'c-pure', 'proved', 'special', {
+  which: ['Which spacetime is this?', 'P(classify ρ C ≠ i) → 0  (ρ → ∞) · N₉₅ ≈ 40,960 (computed, Hτ = 0.50)', 'finite families: error → 0 (E0) · ~40,960 dots (computed, not proved)', 'c-pure', 'proved', 'special', {
     LEAN: 'singleOrder_identifies_finite_conformallyFlat_family, singleOrder_identification_nonvacuity_and_controls · 3 standard axioms',
-    SCOPE: 'E0 theorem: finite non-isometric finite-volume conformally flat 4D families at known density ρ → ∞; Forge curve: equal-volume 4D double cones',
-    'NOT COVERED': 'Causal Set Hauptvermutung (open), unknown density, Weyl curvature, general manifolds; finite-N accuracy curves are computed in Forge, not proved',
-    INTERACT: 'guess flat vs curved on 24 real causal orders, switch curvature Hτ, inspect held-out accuracy and N₉₅ scaling',
+    SCOPE: 'E0 theorem: non-empty finite list (m > 0), continuous Ω > 0, finite 4D volume, pairwise non-isometric, known density ρ → ∞, family-dependent rule; simulation curve: equal-volume 4D double cones',
+    'NOT COVERED': 'Causal Set Hauptvermutung (open), unknown density, Weyl curvature, general manifolds; finite-N accuracy curves are computed off-kernel, not proved',
+    INTERACT: 'guess flat vs curved on 24 simulated 4D causal orders, switch curvature Hτ, inspect held-out accuracy and N₉₅ scaling',
   }],
   sixj: ['Wigner 6j symbols & the pentagon', '{6j}{6j} = Σ (−1)^S (2x+1) {6j}{6j}{6j}', 'Biedenharn–Elliott, all SU(2) spins', 'c-pure', 'proved', 'whole', {
     LEAN: 'wigner6j_biedenharn_elliott · 3 standard axioms',

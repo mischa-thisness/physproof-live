@@ -21,7 +21,7 @@ const THEOREMS = [
   ],
   [
     'singleOrder_identification_nonvacuity_and_controls',
-    'Four controls: (1) equal-volume non-isometric Gaussian pair (V = π²/4) where count-only rules have error ≥ 1/2 and every finite-ρ rule has positive error; (2) distinct isometric conformal factors where no classifier has error → 0; (3) same-spacetime baseline ≥ 1/2; (4) homothetic pair (Ω₀, 2·Ω₀) with Law(4ρ, Ω₀) = Law(ρ, 2·Ω₀), defeating density-blind classifiers',
+    'Four controls: (1) equal-volume non-isometric Gaussian pair (V = π²/4) where count-only rules have error sum = 1 (≥ 1/2 on at least one world) and every finite-ρ rule has positive total error; (2) distinct isometric conformal factors where no classifier has error → 0; (3) same-spacetime baseline ≥ 1/2; (4) homothetic pair (Ω₀, 2·Ω₀) with Law(4ρ, Ω₀) = Law(ρ, 2·Ω₀), defeating density-blind classifiers',
     'Explicit 4D Gaussian conformal factors Ω₀, Ω_aniso, Lorentz-boosted/dilated/translated Ω_iso, and homothetic 2·Ω₀',
     'Proves the main theorem is non-vacuous and sharp: equal volumes require genuine causal order structure beyond dot counts, finite density always leaves positive error, isometric worlds cannot be separated, and unknown density confounds uniform rescaling.',
     'Shows four sharp limits: equal volume defeats dot counting alone, finite density never gives zero error, isometric worlds give identical orders, and without knowing the density a rescaled copy looks identical.',
@@ -59,15 +59,15 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const intro = el(
     'p',
     'wh-intro',
-    'Scatter dots at random into two equal-volume four-dimensional double cones: one flat, and one gently curved (de Sitter). Erase every coordinate, ruler, and clock, keeping only which dot lies in the future of which. From that single bare web of cause and effect, can you tell which spacetime the cloud came from? For any finite list of non-isometric finite-volume conformally flat four-dimensional spacetimes at a known sprinkling density, a Lean theorem proves that a single-order classifier achieves error tending to zero as the density grows without bound. In our separate Forge GPU study on equal-volume double cones, reaching 95% held-out accuracy at mild curvature (H τ = 0.50) takes about 40,960 dots, and halving the curvature requires roughly 16 times more dots.'
+    'Drop random dots into two equal-volume rooms of spacetime, one flat and one gently curved, then throw away every ruler, clock, and coordinate so only which dot lies in the future of which remains. Try to guess which world a cloud came from, and watch how the computer fares as the clouds grow: with a few dozen dots the two worlds look almost alike, yet around 40,960 dots one bare causal web tells gentle curvature from flat space 95% of the time, and halving the curvature takes roughly 16 times as many dots (computed, not proved). For any non-empty finite list (m > 0) of continuous strictly positive (Ω > 0), finite-volume, pairwise non-isometric conformally flat 4D spacetimes at a known sprinkling density, a Lean theorem proves that a family-dependent rule achieves error tending to zero as the density grows without bound.'
   );
   const verdict = el('dl', 'lk-verdict');
   for (const [kind, name, text, parts] of [
     [
       'is-yes',
       'FINITE FAMILIES AT KNOWN DENSITY: YES',
-      'For any finite list of non-isometric finite-volume conformally flat 4D spacetimes at known density ρ → ∞, one unlabelled random order identifies the spacetime with error probability tending to 0 (PROVED IN LEAN, E0).',
-      ['Finite-family single-order identification', 'PROVED IN LEAN (E0)', 'singleOrder_identifies_finite_conformallyFlat_family ([propext, Classical.choice, Quot.sound]): asymptotic error → 0 for any finite pairwise non-isometric finite-volume conformally flat 4D family at known density ρ → ∞.', 'Given a finite menu of distinct finite-volume worlds and a known dot density, one large enough random causal web identifies which world it came from.'],
+      'For any non-empty finite list (m > 0) of continuous strictly positive (Ω > 0), finite-volume, pairwise non-isometric conformally flat 4D spacetimes at a known density ρ → ∞, a family-dependent rule identifies the spacetime from one unlabelled random order with error probability tending to 0 (PROVED IN LEAN, E0).',
+      ['Finite-family single-order identification', 'PROVED IN LEAN (E0)', 'singleOrder_identifies_finite_conformallyFlat_family ([propext, Classical.choice, Quot.sound]): for m > 0 continuous strictly positive (Ω > 0), finite 4D volume, pairwise non-isometric conformally flat spacetimes at known density ρ → ∞, a family-dependent classifier achieves asymptotic error → 0.', 'Given a non-empty finite menu of distinct finite-volume worlds and a known dot density, a family-tailored rule on one large enough random causal web identifies which world it came from.'],
     ],
     [
       'is-warn',
@@ -84,7 +84,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     [
       'is-claim',
       'LIMITS & GRADE (E0 + FORGE)',
-      'Finite conformally flat 4D families at known density only. The Causal Set Hauptvermutung (all spacetimes, near-isometry) remains open, and unknown density breaks identification under uniform rescaling. All clouds, counts, and curves below are computed in Wasm or Forge, never proved.',
+      'Non-empty finite lists (m > 0) of continuous strictly positive (Ω > 0), finite-volume, pairwise non-isometric conformally flat 4D spacetimes at known density with a family-dependent rule only. The Causal Set Hauptvermutung (all spacetimes, near-isometry) remains open, and unknown density breaks identification under uniform rescaling. All clouds, counts, and curves below are computed in Wasm or off-kernel GPU simulation, never proved.',
       ['Explicit scope and open conjectures', 'GRADE E0 + COMPUTED IN FORGE', 'singleOrder_identification_nonvacuity_and_controls proves equal-volume count failure, finite-ρ positive error, isometric unidentifiability, and unknown-density homothety confounding. Hauptvermutung remains open.', 'What is proved in Lean, what stays open, and what is measured by simulation outside the kernel.'],
     ],
   ]) {
@@ -243,7 +243,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['f2', 'PAIR FRACTION f_2', WASM_TAG, 'Exact fraction of dot pairs with one in the future of the other: f_2 = 2 C_2 / (N(N−1)), reconstructed live from 4D coordinates in lab_which.wasm.', 'Share of pairs in this cloud connected by cause and effect.'],
     ['thr', 'FORGE CUTOFF θ*', FORGE_TAG, 'Threshold calibrated on 200 flat + 200 curved training orders in MAP-4b for this (H τ, N) cell. Clouds with f_2 > θ* are classified as curved.', 'The dividing line the computer learned before seeing held-out clouds.'],
     ['comp', 'COMPUTER f_2 CALL', WASM_TAG, 'Output of classify_f2(f_2, θ*) inside lab_which.wasm for this single cloud, compared against its true label.', 'What the computer guessed for this cloud, and whether it got it right.'],
-    ['you', 'YOUR SCORE', WASM_TAG, 'Your running count of right guesses across clouds you answered in this session (with Wasm Wilson 95% CI once you guess).', 'How many clouds you guessed right so far.'],
+    ['you', 'YOUR SCORE', WASM_TAG, 'Your running count of right guesses across clouds you answered in this session.', 'How many clouds you guessed right so far.'],
     ['cell', 'CELL HELD-OUT ACC.', FORGE_TAG, 'MAP-4b held-out accuracy across 1,000 unseen clouds at this cloud’s (H τ, N), with exact Wilson 95% CI computed in lab_which.wasm.', 'How often the computer gets clouds of this exact size and curvature right out of 1,000 unseen tests.'],
   ]);
 
@@ -310,7 +310,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     accSvg,
     'Held-out accuracy vs dot count N (MAP-4b)',
     FORGE_TAG,
-    'Each point is the held-out accuracy of f_2 > θ* on 1,000 strictly independent equal-volume 4D double cones (500 flat + 500 de Sitter), with exact Wilson 95% vertical error bars computed in lab_which.wasm. Amber diamonds show the H τ = 0.00 null control (~50%).',
+    'Each point is the held-out accuracy of f_2 > θ* on 1,000 strictly independent equal-volume 4D double cones (500 flat + 500 de Sitter), with exact Wilson 95% vertical error bars computed in lab_which.wasm. Amber diamonds show the H τ = 0.00 null control (~50%, when toggled on).',
     'How accurately the computer tells curved from flat as the number of dots grows. The dashed green line marks 95% accuracy.'
   );
 
@@ -400,7 +400,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Credits: causal sets were introduced by Bombelli, Lee, Meyer, and Sorkin (Phys. Rev. Lett. 59, 521–524, 1987); the ordering-fraction dimension estimator comes from Jan Myrheim (CERN-TH-2538, 1978) and David A. Meyer (MIT PhD thesis, 1988).',
   ]);
   const limitsCard = kit.list('NOT COVERED & LIMITS', '', [
-    'Scope of the Lean theorem (E0): finite families of non-isometric, finite-volume, conformally flat 4D spacetimes at a known sprinkling density in the asymptotic ρ → ∞ limit only.',
+    'Scope of the Lean theorem (E0): non-empty finite lists (m > 0) of continuous strictly positive (Ω > 0), finite-volume, pairwise non-isometric, conformally flat 4D spacetimes at a known sprinkling density in the asymptotic ρ → ∞ limit only, using a family-dependent rule.',
     'The Causal Set Hauptvermutung (recovering an arbitrary Lorentzian manifold up to near-isometry from a single sprinkling) remains OPEN and is untouched.',
     'Unknown sprinkling density breaks identification: multiplying the conformal factor by 2 gives the exact same unlabelled Poisson law as running the original spacetime at 4 times the density.',
     'The Forge measurements test only equal-volume 4D flat Minkowski vs constant-curvature flat-slice de Sitter double cones at known curvature H τ using single-number invariants (f_2, f_3, s_14). They do not test Weyl curvature (black holes or gravitational waves), negative curvature, arbitrary boundaries, or rule out stronger multi-feature classifiers.',

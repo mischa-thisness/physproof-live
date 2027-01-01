@@ -1293,7 +1293,7 @@ const FIGS = {
       p.text(x(131072), H * 0.96, 'dots N (Hτ = 0.50)', C.dim, 'right');
     },
     parts: [
-      [0, 0.02, 0.48, 0.96, 'One unlabelled causal order', 'Coordinates erased: only which dot lies in the future of which remains. Lean proves finite conformally flat families are identifiable as ρ → ∞ (E0).', 'A bare web of cause and effect from a flat or gently curved 4D double cone, with all coordinates erased.'],
+      [0, 0.02, 0.48, 0.96, 'One unlabelled causal order', 'Coordinates erased: only which dot lies in the future of which remains. Lean proves non-empty finite families (m > 0) of continuous Ω > 0 finite-volume pairwise non-isometric conformally flat 4D spacetimes at known density are identifiable by a family-dependent rule as ρ → ∞ (E0).', 'A bare web of cause and effect from a flat or gently curved 4D double cone, with all coordinates erased.'],
       [0.52, 0.02, 0.48, 0.96, 'Held-out accuracy vs N', 'MAP-4b local GPU curve at Hτ = 0.50 (computed in Forge, not proved): f_2 reaches 95.0% at N = 40,960 dots, while the Hτ = 0.00 flat-vs-flat null stays near 50%.', 'How accurately the computer tells curved from flat as the dot count grows, crossing 95% around 40,960 dots.'],
     ],
   },
