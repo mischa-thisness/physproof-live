@@ -248,7 +248,7 @@ export async function initTooltips(canHover = false, ctx = null) {
   intWrapEl.hidden = true;
   tipEl.replaceChildren(headEl, intWrapEl, bodyEl, liveEl); // the plain explanation first, then the technical line
   // shownX, shownRect: where the pointer and the target were when the tip opened
-  let shownTip = null, activeTarget = null, pendingTarget = null, suppressedTarget = null, showTimer = null, hideTimer = null, lastHiddenAt = 0, focusedTrigger = null, lastClientX = -1, shownX = -1, shownRect = null;
+  let shownTip = null, activeTarget = null, pendingTarget = null, suppressedTarget = null, showTimer = null, hideTimer = null, lastHiddenAt = 0, focusedTrigger = null, lastClientX = -1, shownX = -1, shownRect = null, open;
   const stashedTitles = new Map();
 
   function stashNodeTitle(node) {
@@ -381,17 +381,6 @@ export async function initTooltips(canHover = false, ctx = null) {
   function hide(keepStashed = false) {
     clearTimeout(showTimer);
     pendingTarget = null;
-    conceal();
-    if (!keepStashed && !suppressedTarget) restoreTitles();
-  }
-
-  function unmark() {
-    if (focusedTrigger?.getAttribute('aria-describedby') === 'ppl-tooltip') focusedTrigger.removeAttribute('aria-describedby');
-    focusedTrigger = null;
-  }
-
-  /** Takes the tip away. One that is about to open still opens. */
-  function conceal() {
     hideTimer = clearTimeout(hideTimer);
     unmark();
     if (activeTarget) { lastHiddenAt = performance.now(); activeTarget = null; }
@@ -401,10 +390,22 @@ export async function initTooltips(canHover = false, ctx = null) {
     }
     tipEl.hidden = true;
     tipEl.setAttribute('aria-hidden', 'true');
+    if (!keepStashed && !suppressedTarget) restoreTitles();
   }
 
-  /** The pointer went on. The tip stays for a moment, so that a neighbour's takes its place without a blink. */
-  const linger = () => { if (activeTarget) hideTimer ??= setTimeout(() => (pendingTarget ? conceal() : hide()), LINGER_MS); };
+  function unmark() {
+    if (focusedTrigger?.getAttribute('aria-describedby') === 'ppl-tooltip') focusedTrigger.removeAttribute('aria-describedby');
+    focusedTrigger = null;
+  }
+
+  /** The pointer went on. The tip stays for a moment, and then the one that is about to open takes its place without a blink. */
+  const linger = () => {
+    if (activeTarget) hideTimer ??= setTimeout(() => {
+      const old = shownTip;
+      if (pendingTarget) open();
+      if (shownTip === old) hide();
+    }, LINGER_MS);
+  };
 
   function schedule(leafEl, fromFocus) {
     const m = findMatch(leafEl);
@@ -429,11 +430,12 @@ export async function initTooltips(canHover = false, ctx = null) {
     linger();
     pendingTarget = targetEl;
     const warm = Boolean(activeTarget) || performance.now() - lastHiddenAt < WARM_WINDOW_MS;
-    showTimer = setTimeout(() => {
-      if (pendingTarget !== targetEl || !targetEl.isConnected) return;
+    open = () => {
+      clearTimeout(showTimer);
       pendingTarget = null;
-      show(targetEl, leafEl, tip, fromFocus);
-    }, fromFocus ? 120 : warm ? WARM_DELAY_MS : SHOW_DELAY_MS);
+      if (targetEl.isConnected) show(targetEl, leafEl, tip, fromFocus);
+    };
+    showTimer = setTimeout(open, fromFocus ? 120 : warm ? WARM_DELAY_MS : SHOW_DELAY_MS);
   }
 
   const on = (t, ev, fn, o = { passive: true }) => t.addEventListener(ev, fn, o);
@@ -470,7 +472,7 @@ export async function initTooltips(canHover = false, ctx = null) {
   // Only if that moved what the tip is about: lists elsewhere on the page scroll by themselves when news comes.
   on(document, 'scroll', (e) => {
     if (!activeTarget && pendingTarget && e.target.contains(pendingTarget)) hide();
-    const r = activeTarget?.isConnected && activeTarget.getBoundingClientRect();
+    const r = activeTarget?.isConnected && e.target.contains(activeTarget) && activeTarget.getBoundingClientRect();
     if (r && Math.hypot(r.left - shownRect.left, r.top - shownRect.top) > 2) hide();
   }, { capture: true });
   on(window, 'wheel', hideIfAny);

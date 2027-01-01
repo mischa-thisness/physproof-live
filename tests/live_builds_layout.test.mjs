@@ -144,6 +144,26 @@ test('LIVE in Chrome: the rollover of a build stays as it is when news comes, an
   await moveTo('.is-io');
   await shows('Disk and Network');
   assert.deepEqual(await names(), ['Memory', 'Disk and Network']);
+  // The gap after a chart belongs to it: a mouse that crosses it slowly, or stops there, still has a rollover.
+  const [gapX, gapY] = await cdp.evalJs(`(() => { const r = document.querySelector('#live-machines .is-ram').getBoundingClientRect(); return [r.right + 3, r.y + r.height / 2]; })()`);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: gapX, y: gapY });
+  await shows('Memory');
+  await wait(300);
+  assert.deepEqual(await names(), ['Memory'], 'between two charts');
+  // News moves the chart a little under the mouse, and then the list below scrolls by itself.
+  await cdp.evalJs(`document.getElementById('live-machines').style.marginTop = '5px'; document.getElementById('live-col-main').dispatchEvent(new Event('scroll'))`);
+  await wait(150);
+  assert.deepEqual(await names(), [], 'a list elsewhere scrolls');
+  // A quick sweep: the mouse is on each chart for less time than a rollover needs to open.
+  await cdp.evalJs(`(async () => {
+    for (const name of ['io', 'cpu', 'pace', 'cpu', 'io', 'cpu', 'pace']) {
+      const chart = document.querySelector('#live-machines .is-' + name), r = chart.getBoundingClientRect();
+      chart.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse', clientX: r.x + 9, clientY: r.y + 9 }));
+      await new Promise((done) => setTimeout(done, 35));
+    }
+  })()`);
+  await shows('Modules per Hour');
+  assert.ok(!(await names()).includes('none'), 'a quick sweep over the charts');
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 450 });
   await shows(undefined);
 });

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.165] - 2027-01-01
+### Fixed
+- **Rollovers after a Quick Sweep (`public/tooltips.js`):** a mouse that crossed several labels, each in less time than a rollover needs to open, left none in sight for up to 0.12 seconds. Now the old one stays until the one under the mouse takes its place.
+- **Gaps between the Charts of a Build (`public/live_panel.css`):** the gap belongs to the chart before it, so the rollover doesn't go away while the mouse crosses it slowly.
+- **A List that Scrolls Elsewhere on the Page (`public/tooltips.js`):** it no longer takes away the rollover of a label that news has moved a little.
+
 ## [0.19.164] - 2027-01-01
 ### Changed
 - **Build Cards in `#live` (`public/tel_icons.js`, `public/live_machines.js`, `public/live_panel.css`):** the Legion laptop has the emblem of its maker, a ring cut in three by a blue star; the ring with a dot that stood there looked like the Chrome logo. All marks of computers are larger, and a rollover names the computer. A computer of ours without a known make no longer gets the Colab mark.

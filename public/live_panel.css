@@ -48,6 +48,9 @@
 .lm-nums{margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
 /* Charts over the same span of time: speed, processor, memory, graphics card if it is measured, traffic */
 .lm-gauges{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap);margin:2px 0 3px}
+/* The gap between two charts belongs to the first, or the rollover would go away between two charts. */
+.lm-gauge{position:relative}
+.lm-gauge:not(:last-child)::after{content:"";position:absolute;inset:0 calc(var(--gap)*-1) 0 100%}
 .lm-gauge-hdr{display:flex;justify-content:space-between;gap:4px;overflow:hidden;white-space:nowrap;color:var(--ink-2)}
 .lm-gauge svg{display:block;width:100%;height:20px;border-bottom:1px solid var(--rule-hi)}
 .lm-gauge path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
