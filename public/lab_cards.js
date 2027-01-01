@@ -44,7 +44,7 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
@@ -70,6 +70,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'any number of events and any signals; each event reads finitely many others; who can influence whom is given',
     'NOT COVERED': 'consistency alone: three events in a circle; quantum signals; that the order looks like a spacetime',
     INTERACT: 'connect events, choose how they react, sort all 4,096 networks of three events',
+  }],
+  order: ['Beat the order', 'fixed ≤ 5/8 · adaptive ≤ 3/4 · loop = 1', 'turns ≤ 3/4 · loop 8/8', 'c-pure', 'proved', '', {
+    LEAN: 'fixedOrder_and_mixed_winProb_bound, adaptiveOrder_and_mixed_winProb_bound, circleRule_consistent_and_wins_always, twoPlayer_consistent_admits_fixedOrder · 3 standard axioms',
+    SCOPE: 'deterministic players on fair bits, and finite mixtures of their plans; for two players, every consistent rule has an order',
+    'NOT COVERED': 'nobody knows a device that does this; random or quantum signals, loops in nature, measured data',
+    INTERACT: 'pick first player, turn order, player rules, seed, and loop switch across random rounds',
   }],
   sprinkle: ['Mean action of sprinkled causal sets', 'S = N − 2N₀ + 4N₁ − 2N₂', 'E[S] = 1 − e^(−ρV)  → 1', 'c-pure', 'proved', 'special', {
     LEAN: 'bdAction2d_flat_diamond_continuum_limit · 3 standard axioms',

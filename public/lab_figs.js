@@ -266,6 +266,47 @@ const FIGS = {
     ],
   },
 
+  order: {
+    draw(g, p, W, H, t, s) {
+      const mode = t ? Math.floor(t * 0.75) % 3 : 2;
+      const cx = s ? W / 2 : W * 0.21, cy = H * (s ? 0.56 : 0.54), k = H * (s ? 0.4 : 0.36), r = s ? 4 : 11;
+      const at = (i) => [cx + k * 1.12 * Math.sin((TAU * i) / 3), cy - k * Math.cos((TAU * i) / 3)];
+      const pairs = mode === 0 ? [[0, 1], [1, 2]] : mode === 1 ? [[0, 2], [2, 1]] : [[0, 1], [1, 2], [2, 0]];
+      const tone = mode === 0 ? C.live : mode === 1 ? C.ok : C.open;
+      for (const [i, j] of pairs) {
+        const [[ax, ay], [bx, by]] = [at(i), at(j)];
+        const d = Math.hypot(bx - ax, by - ay), [dx, dy] = [(bx - ax) / d, (by - ay) / d];
+        const sx = ax + dx * (r + 2), sy = ay + dy * (r + 2);
+        const ex = bx - dx * (r + (s ? 4 : 7)), ey = by - dy * (r + (s ? 4 : 7));
+        p.line([[sx, sy], [ex, ey]], tone, s ? 1.6 : 2);
+        const h = s ? 3 : 5;
+        p.area([[ex + dx * h, ey + dy * h], [ex - dy * h * 0.65, ey + dx * h * 0.65], [ex + dy * h * 0.65, ey - dx * h * 0.65]], tone, 1);
+      }
+      for (const i of [0, 1, 2]) {
+        const [x, y] = at(i);
+        if (s) { p.dot(x, y, 2.6, C.hi); continue; }
+        p.dot(x, y, r, '#000');
+        p.ring(x, y, r, i === 0 && mode !== 2 ? C.hi : tone, 1.4);
+        p.text(x, y + 4, String(i), C.hi, 'center');
+      }
+      if (s) return;
+      const x = W * 0.47, w = W * 0.49;
+      [['fixed order', 5 / 8, C.live, '≤ 5/8'], ['adaptive order', 3 / 4, C.ok, '≤ 3/4'], ['loop', 1, C.open, '8/8']].forEach(([name, frac, c, word], i) => {
+        const y = H * (0.18 + i * 0.27);
+        const on = i === mode;
+        p.text(x, y, name, on ? C.hi : C.ink);
+        p.text(x + w, y, word, c, 'right');
+        p.box(x, y + 6, w, 6, C.rule);
+        p.box(x, y + 6, w * frac, 6, c, on ? 0.95 : 0.55);
+      });
+      p.text(x + w, H * 0.96, 'no known device for 8/8', C.open, 'right');
+    },
+    parts: [
+      [0, 0.02, 0.45, 0.96, 'Three players in a circle', 'Players 0, 1 and 2 each receive a bit x_j and guess ¬x_{j+1} ∧ x_{j+2}. Fixed order runs 0 → 1 → 2; adaptive order switches branch on x₀; circleRule closes the loop consistently.', 'Three players sit in a circle. Choosing a turn order caps their score; closing the loop lets all three win every round.'],
+      [0.46, 0.02, 0.54, 0.96, 'Three win-rate ceilings', 'On fair bits, fixed order: at most 5/8 (62.5%). Adaptive order: at most 3/4 (75%). Mixtures change neither. circleRule + forwardAndReport: 8/8 (100%). Pure math (E0): nobody knows a device that does this.', 'Fixed order tops out at 5 out of 8, adaptive order at 6 out of 8, and the loop rule hits 8 out of 8, though nobody knows a device that does it.'],
+    ],
+  },
+
   sprinkle: {
     draw(g, p, W, H, t, s) {
       const cx = s ? W / 2 : W * 0.23, cy = s ? H / 2 : H * 0.46, k = H * (s ? 0.44 : 0.4);

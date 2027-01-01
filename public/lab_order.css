@@ -1,0 +1,101 @@
+/* #lab/order: Beat the order (3-player causal order game). Loaded only when the page is opened. */
+@layer views{
+.or-net{width:100%;height:278px;border:1px solid var(--rule-hi)}
+.or-gauge{width:100%;height:256px;border:1px solid var(--rule-hi)}
+.or-edge{stroke-width:1.8}
+.or-edge.is-fixed{stroke:var(--live)}
+.or-edge.is-adapt{stroke:var(--pure)}
+.or-edge.is-skip{stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:3 4}
+.or-edge.is-loop{stroke:var(--sorry);stroke-width:2.2}
+.or-edge.is-idle{stroke:var(--rule-bright);stroke-width:1.1;stroke-dasharray:2 4}
+.or-head{fill:var(--ink-2)}
+.or-head.is-fixed{fill:var(--live)}
+.or-head.is-adapt{fill:var(--pure)}
+.or-head.is-loop{fill:var(--sorry)}
+.or-node{cursor:pointer}
+.or-node circle{fill:var(--s0);stroke:var(--rule-bright);stroke-width:1.6}
+.or-node.is-one circle{fill:var(--s2);stroke:var(--ink-0)}
+.or-node.is-win circle{stroke:var(--pure)}
+.or-node.is-miss circle{stroke:var(--ax)}
+.or-node:is(:hover,:focus-visible) circle{stroke:var(--neon)}
+.or-node:focus-visible{outline:none}
+.or-role{fill:var(--ink-2);font-size:var(--fs-s);letter-spacing:.04em}
+.or-role.is-loop{fill:var(--sorry)}
+.or-pid{fill:var(--ink-0);font-size:var(--fs);font-weight:500}
+.or-sub{fill:var(--ink-1);font-size:var(--fs-s)}
+.or-sub.is-ok{fill:var(--pure)}
+.or-sub.is-bad{fill:var(--ax)}
+.or-center{fill:var(--ink-2);font-size:var(--fs-s)}
+.or-center.is-loop{fill:var(--sorry)}
+.or-round-win{fill:var(--pure);font-size:var(--fs-s);font-weight:500}
+.or-round-miss{fill:var(--ax);font-size:var(--fs-s);font-weight:500}
+
+.or-track{fill:var(--s2);stroke:var(--rule-hi);stroke-width:1}
+.or-bar{fill:var(--live)}
+.or-bar.is-adapt{fill:var(--pure)}
+.or-bar.is-loop{fill:var(--sorry)}
+.or-ceil{stroke:var(--rule-bright);stroke-width:1;stroke-dasharray:3 3}
+.or-ceil.is-fixed{stroke:var(--live)}
+.or-ceil.is-adapt{stroke:var(--pure)}
+.or-ceil.is-loop{stroke:var(--sorry)}
+.or-exact-mark{fill:var(--ink-0)}
+.or-curve{fill:none;stroke:var(--live);stroke-width:1.8}
+.or-curve.is-adapt{stroke:var(--pure)}
+.or-curve.is-loop{stroke:var(--sorry)}
+.or-glabel{fill:var(--ink-1);font-size:var(--fs-s)}
+.or-gval{fill:var(--ink-0);font-size:var(--fs);font-weight:500}
+.or-gdim{fill:var(--ink-2);font-size:var(--fs-s)}
+.or-gfixed{fill:var(--live);font-size:var(--fs-s)}
+.or-gadapt{fill:var(--pure);font-size:var(--fs-s)}
+.or-gloop{fill:var(--sorry);font-size:var(--fs-s)}
+
+.or-loop-note{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:7px 10px;border:1px solid var(--rule-hi);background:var(--s1);font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1)}
+.or-loop-note strong{font-weight:500;color:var(--sorry)}
+.or-loop-note.is-active{border-color:var(--sorry);background:var(--s2);color:var(--ink-0)}
+
+.or-seed-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.or-seed-pill{display:inline-flex;align-items:center;min-height:var(--ctrl-h);padding:0 8px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);font-size:var(--fs-s);font-variant-numeric:tabular-nums;color:var(--ink-0);background:var(--s1)}
+
+.or-controls{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--rule-hi)}
+.or-ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.or-ctrl-row .lk-label{min-width:118px}
+.or-ctrl-row .lk-row{gap:4px}
+.or-root dd.is-good{color:var(--pure)}
+.or-root dd.is-bad{color:var(--ax)}
+.or-root dd.is-warn{color:var(--sorry)}
+.or-root .lk-verdict .is-warn{color:var(--sorry)}
+
+.or-scroll{overflow-x:auto}
+.or-table{width:100%;border-collapse:collapse;font-size:var(--fs-s);line-height:1.35;font-variant-numeric:tabular-nums}
+.or-table :is(th,td){padding:4px 6px;border-bottom:1px solid var(--rule-lo);text-align:left;font-weight:400;color:var(--ink-1);white-space:nowrap}
+.or-table thead th{color:var(--ink-2);border-bottom-color:var(--rule-hi)}
+.or-table tbody tr.is-now{background:var(--s2)}
+.or-table tbody tr.is-now :is(th,td){color:var(--ink-0)}
+.or-table .is-yes{color:var(--pure)}
+.or-table .is-no{color:var(--ax)}
+.or-table .or-num{text-align:right}
+.or-pick{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:0 5px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:var(--s0);color:var(--ink-0);font:inherit;cursor:pointer}
+.or-pick:is(:hover,:focus-visible){border-color:var(--neon);color:var(--neon);outline:none}
+.or-mark{color:var(--sorry);font-size:var(--fs-s)}
+
+.or-census{display:flex;flex-direction:column;gap:6px;margin-bottom:var(--gap)}
+.or-cbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:6px 8px;border:1px solid var(--rule-hi);background:var(--s1);font-size:var(--fs-s);line-height:1.4}
+.or-cbox b{font-weight:500;color:var(--ink-0)}
+.or-cbox span{color:var(--ink-2)}
+.or-cbox .is-pure{color:var(--pure)}
+.or-cbox .is-live{color:var(--live)}
+.or-cbox .is-warn{color:var(--sorry)}
+
+.or-two{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--rule-hi)}
+.or-two-out{font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1);overflow-wrap:anywhere}
+.or-two-out b{font-weight:500;color:var(--ink-0)}
+.or-two-out .is-bad{color:var(--ax)}
+.or-two-out .is-good{color:var(--pure)}
+
+@container (max-width:600px){
+  .or-ctrl-row .lk-label{min-width:0;width:100%}
+  .or-net{height:262px}
+  .or-gauge{height:248px}
+  .or-table :is(th,td){padding:3px 4px}
+}
+}

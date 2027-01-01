@@ -634,6 +634,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Can an order of events come from consistency?', 'PROVED IN LEAN, WITH TWO CONDITIONS',
       'Who can influence whom is given. If all influences can be active in one situation and every event reads finitely many others, exactly one outcome for every choice of reactions ⇔ no loops of influence and a finite past for every event. Consistency alone is not enough: three events can influence each other in a circle and stay consistent.',
       'Wire up a few events that send each other bits. See when every way of reacting gives exactly one history, and when that rules out circles.'] },
+  { key: 'order', label: '25 BEAT THE ORDER', badge: 'E0 · 3-PLAYER GAME · 5/8 · 3/4 · 1', title: 'Beat the Order: A Game No Turn Order Always Wins',
+    tip: ['Can three players beat every turn order without a contradiction?', 'E0 · CLASSICAL 3-PLAYER GAME',
+      'Three players in a circle each guess ¬x_{j+1} ∧ x_{j+2}. On fair bits, a fixed turn order wins at most 5/8 and an adaptive one at most 3/4, also with shared dice; circleRule is consistent and wins 8/8. With two players, a consistent deterministic rule leaves a fixed order. Pure math (E0): nobody knows a device that does this.',
+      'Three players must say something about each other’s bits. In turns they win 5 or 6 of 8 rounds at best. With a loop in which nobody is first, they win all of them. Nobody knows a device that does this.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
