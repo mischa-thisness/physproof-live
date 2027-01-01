@@ -1,0 +1,167 @@
+{
+ "tree": "vendor/openai-math/OAI/MathematicalPhysics/NewtonianGravity",
+ "kernel_check": {
+  "accepted": true,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "theorem": "OAI.MathematicalPhysics.NewtonianMotion.positiveVolumeEscape",
+  "date": "2027-01-01",
+  "how": "Built with Lean 4.37.0. Then Lean's kernel checked the statements of all 1,429 compiled files again, file by file, with the files they import taken as given: the 1,428 files of this folder and NewtonianGravity.lean beside it, which only imports them. For Two/VF/BVP.lean the kernel saw the imported definitions as that file itself sees them, without their private bodies. The five theorems that PhysProof takes from the folder rest on the three axioms named here.",
+  "files": 1428,
+  "tree_sha256": "5364072a3a86efca2ccd6ba09a39081a6924ed2e6ab2f710bc837442a2a4a255"
+ },
+ "chance_letters": "Two/VF/Checker/Tile1.lean and Two/VF/Checker/Tile3.lean store tables of numbers as text. The letters GPL stand in that text by chance, once in Tile1 and three times in Tile3. They are no licence: both files are under Apache-2.0 like the rest.",
+ "files": {
+  "AutoDiff/Engine.lean": {
+   "sha256": "9e145a7088b65c5a38251fe52595325ad3707839b8ac7112a0f6652437f20117",
+   "rules": {
+    "initialize": 4,
+    "elab": 2,
+    "IO.": 1
+   }
+  },
+  "Close.lean": {
+   "sha256": "7aa9c3139c315f9d3b0b91df4983b2cb582e5ef2d8a1d898f6abd1aaffafab48",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "Est.lean": {
+   "sha256": "74dbc15170fe70c9904ffaae57331c9961db227171a42cbf0f657ab8fd3aa432",
+   "rules": {
+    "initialize": 1,
+    "elab": 1
+   }
+  },
+  "Four/Effective/Tactic.lean": {
+   "sha256": "9e30ce57be039b312ad79123e56735dc69b5162d581d6deea0172dfe6593d903",
+   "rules": {
+    "initialize": 4,
+    "elab": 1
+   }
+  },
+  "Growth/Tactic.lean": {
+   "sha256": "a726214186785b3c97919899cc7b8541a972ec1b06227d590bce776cf6c9f3ca",
+   "rules": {
+    "initialize": 1,
+    "elab": 1
+   }
+  },
+  "NC/Tactic.lean": {
+   "sha256": "55d5c8afae9ec54f3beaac0c3b0626c064a19faf445c7e37629337c246d2d96d",
+   "rules": {
+    "initialize": 2
+   }
+  },
+  "NC/Tactic/Auto/Automation.lean": {
+   "sha256": "d66634204c36ac0f0d4dafd19fbd7e40430b2c688c38a66705dae9b9c70b2f15",
+   "rules": {
+    "initialize": 4,
+    "elab": 1
+   }
+  },
+  "One/UTrop.lean": {
+   "sha256": "65427604aa27a8b00dc2c5207a455ffbc8f0053f5bb6f616bca2c380830656d7",
+   "rules": {
+    "initialize": 1,
+    "elab": 1
+   }
+  },
+  "PowerBound.lean": {
+   "sha256": "b7e51bf444d8ce873d0326921afedee3e684f0e7733c401274e8e7ad700525e2",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "Three/KnobTac.lean": {
+   "sha256": "fec875d52fb364735b134ebdb46ab63f27b1af00c8e05b1ec0bff0f6d07b8d89",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "Three/Rates.lean": {
+   "sha256": "dbedf1156bb58128cec55bb5938bfbb83a416544c4d61a7b7f738580ebe9d1ca",
+   "rules": {
+    "elab": 2
+   }
+  },
+  "Trop/Tactic.lean": {
+   "sha256": "b25aee1a7e1a650c2d42816878604b2ec91300317bfd7c8721b7dc5358884a15",
+   "rules": {
+    "initialize": 2,
+    "elab": 1
+   }
+  },
+  "Two/Checks/Optimizer/Optimize.lean": {
+   "sha256": "27180ddc4a5d365636a9a78be3f72a4bc09815accaaa862dd0c12d91c7cacf03",
+   "rules": {
+    "modifyEnv": 1,
+    "elab": 1
+   }
+  },
+  "Two/Euler/Delay/Check/Verify.lean": {
+   "sha256": "e743e703f343ba012849e7c4058eb3d8d8060f4587f74c37c446158ace1aa3fe",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "Two/F/Dimer/Flights.lean": {
+   "sha256": "77f139884d489fb9572bca9b4a2c5a3bf43e8be03e444f673bf59692f9e7c640",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "Two/F/Grade.lean": {
+   "sha256": "2c3229f109518a28b96f2d15ba9f5273a73cec91c276a5b68f92649ea6d0080a",
+   "rules": {
+    "elab": 2
+   }
+  },
+  "Two/F/VGrade.lean": {
+   "sha256": "68ed2ae7ba24e5a84081769e6eb0cb524b3db64576c36c4fe415fbb5b75455ab",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "Two/VF/Checker/Format/Elab.lean": {
+   "sha256": "6e1e7bfec3892be085a0d09b5cf20c7d167bf8480d59c16eb6ded3ee9579f93d",
+   "rules": {
+    "elab": 3
+   }
+  },
+  "Two/VF/Checker/Tile1.lean": {
+   "sha256": "65f5a76c41e6a0936905767ea6584c572f4026c699f86af1362342bd9c0c6a83",
+   "rules": {
+    "GPL/AGPL copyleft": 1
+   }
+  },
+  "Two/VF/Checker/Tile3.lean": {
+   "sha256": "1612aaeb27152c26707017f888f07eb21bf35449a2c35406f71ae635291b29dc",
+   "rules": {
+    "GPL/AGPL copyleft": 3
+   }
+  },
+  "UJetTac/UJet.lean": {
+   "sha256": "69ad5d0b6bcc04d54c8169a3fbc4d108a5c4a22d0a4109771f9e15e439b45917",
+   "rules": {
+    "elab": 3
+   }
+  },
+  "Ul/Transfer.lean": {
+   "sha256": "ad54899e73e5ec5541c3b00c2f180f832532027ed67a23b1a30cab562c0cdb52",
+   "rules": {
+    "initialize": 1,
+    "elab": 2
+   }
+  },
+  "VectorTactic/Vector.lean": {
+   "sha256": "fd219405e71b018b2b14a25f70d42b9397ea3cd36a321fe14c23afd7b11187ea",
+   "rules": {
+    "elab": 2
+   }
+  }
+ }
+}

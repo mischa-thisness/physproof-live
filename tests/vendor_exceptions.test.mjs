@@ -95,7 +95,46 @@ assert all("A/Twin.lean" in m for m in exact(twin, {"elab": 1, "initialize": 1, 
 for bad in ["@[csimp] theorem c : 0 = 0 := rfl", "unsafe def u := 0", "theorem n : 1 = 1 := by native_decide", "theorem s : 1 = 2 := sorry"]:
     v = exact(dict(SRC, **{"A/Tactic.lean": SRC["A/Tactic.lean"] + bad + "\\n"}), {"elab": 1, "initialize": 1, "IO.": 2})
     assert v and "vendor_exception" not in v and "vendor_meta_io" not in v, (bad, v)
+
+# The licence rule: only a file that the script itself names may hold the letters by chance, and only as often as the list says.
+GPL = "GPL/AGPL copyleft"
+data = dict(SRC, **{"A/Tactic.lean": SRC["A/Tactic.lean"] + 'def d := "3[GPL[IB ;GpL]o"\\n'})
+rules = {"elab": 1, "initialize": 1, "IO.": 2, GPL: 2}
+assert exact(data, rules)["vendor_exception"] and exact(data, rules)["vendor_sublicense_mismatch"], "a list alone relaxed the licence rule"
+h.VENDOR_CHANCE_LETTERS = {TREE + "/A/Tactic.lean": frozenset({GPL})}
+assert exact(data, rules) == {}, exact(data, rules)
+assert exact(data, {**rules, GPL: 1})["vendor_sublicense_mismatch"], "a wrong number passed"
+assert exact(data, {k: n for k, n in rules.items() if k != GPL})["vendor_sublicense_mismatch"], "an unlisted match passed"
+mit = dict(data, **{"A/Tactic.lean": data["A/Tactic.lean"] + "-- MIT License\\n"})
+assert exact(mit, rules)["vendor_sublicense_mismatch"], "another licence passed"
+other = dict(data, **{"A/Plain.lean": "-- GPL\\n"})
+assert any("A/Plain.lean" in m for m in exact(other, rules)["vendor_sublicense_mismatch"]), "another file passed"
 print("VENDOR_EXCEPTIONS_OK")
 `;
   assert.match(execFileSync('python3', ['-c', py], { encoding: 'utf8' }), /VENDOR_EXCEPTIONS_OK/);
+});
+
+test('the lists for vendored files name as many files as allowed, and only rules that a list may relax', () => {
+  const py = `
+import json, re, sys
+sys.path.insert(0, r'${path.join(ROOT, 'scripts')}')
+import check_lean_hygiene as h
+on_disk = {p.name for p in h.VENDOR_EXCEPTION_DIR.iterdir()}
+assert on_disk == {name for name, _ in h.VENDOR_EXCEPTION_LISTS.values()}, on_disk
+named = set()
+for tree, (name, count) in h.VENDOR_EXCEPTION_LISTS.items():
+    doc = json.loads((h.VENDOR_EXCEPTION_DIR / name).read_text(encoding="utf-8"))
+    assert doc["tree"] == tree and len(doc["files"]) == count, name
+    assert doc["kernel_check"]["accepted"] is True and set(doc["kernel_check"]["axioms"]) <= h.STANDARD_AXIOMS
+    assert re.fullmatch(r"[0-9a-f]{64}", doc["kernel_check"]["tree_sha256"])
+    for path, entry in doc["files"].items():
+        full = f"{tree}/{path}"
+        extra = set(entry["rules"]) - h.VENDOR_EXCEPTION_RULES
+        assert extra <= h.VENDOR_CHANCE_LETTERS.get(full, frozenset()), (full, extra)
+        assert re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]) and all(n > 0 for n in entry["rules"].values())
+        if extra: named.add(full)
+assert named == set(h.VENDOR_CHANCE_LETTERS), named
+print("LISTS_OK")
+`;
+  assert.match(execFileSync('python3', ['-c', py], { encoding: 'utf8' }), /LISTS_OK/);
 });
