@@ -636,8 +636,8 @@ const RESULT_PAGES = Object.freeze([
       'Wire up a few events that send each other bits. See when every way of reacting gives exactly one history, and when that rules out circles.'] },
   { key: 'tent', label: 'WHAT COMES BACK OUT · TENT', badge: 'E0 · HAAR BIPARTITE STATES', title: 'What Comes Back Out: Random-State Purity and Entropy Tent',
     tip: ['What comes back out of a random pure quantum state?', 'PROVED IN LEAN (E0)',
-      'Finite-dimensional bipartite pure states under a unitary-invariant probability measure: exact mean purity (m + n)/(mn + 1), mean von Neumann entropy tent bounds min(ln m, ln n) − ln 2 ≤ ⟨S⟩ ≤ min(ln m, ln n), and sharp deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)). Excludes gravity, black-hole dynamics, and single-draw concentration.',
-      'Split a random pure quantum state and send out one quantum bit at a time. Early on, the outside piece looks almost like noise; past halfway, its entropy has to fall back down like a tent. Nothing here is about gravity or black holes.'] },
+      'Assuming a unitary-invariant probability measure on finite-dimensional bipartite pure states: exact mean purity (m + n)/(mn + 1), mean von Neumann entropy (in nats) in [min(ln m, ln n) − ln 2, min(ln m, ln n)], and sharp deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)). Excludes gravity, black-hole dynamics, single-draw concentration, and the exact Page (1993) formula (computed in Wasm).',
+      'Split a pure quantum state picked evenly at random and move one quantum bit outside at a time. On average, the outside piece looks almost like noise early on; past halfway, its entropy has to fall back down like a tent. Nothing here is about gravity or black holes.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

@@ -23,7 +23,7 @@ const THEOREMS = [
   [
     'haar_purity_exists_measure_and_witnesses',
     'Existence of unitary-invariant probability measure μ on Ket (a × b); boundary purity = 1 on Fin 1 × Fin n and Fin m × Fin 1 for any probability measure; mean purity 4/5 < 1 on Fin 2 × Fin 2 and 2/3 on Fin 2 × Fin 4',
-    'Nonempty finite a, b for existence; explicit finite dimensions for witnesses and boundaries',
+    'Nonempty finite a, b for existence; any n, m : ℕ with a probability measure for boundaries; explicit finite dimensions for witnesses',
     'Constructs a genuine unitary-invariant probability measure by pushing forward Haar measure on U(a × b) and certifies boundary and small-dimension purity values.',
     'Proves that the uniform random distribution on pure states exists, gives purity 1 whenever either piece is trivial, and hits 4/5 on two qubits and 2/3 on 1 vs 2 qubits.',
   ],
@@ -37,7 +37,7 @@ const THEOREMS = [
   [
     'page_tent_witnesses_and_controls',
     'Witnesses on 2×2 (ln(5/4) ≤ ∫S ≤ ln 2), 2×32 (ln 2 − ln(1 + 3/65) ≤ ∫S ≤ ln 2, > ln 2 − 0.046), 8×8 (ln 8 − ln 2 ≤ ∫S ≤ ln 8), 32×2 (same 2×32 band); boundaries 1×n and m×1 have ∫S = 0; Measure.dirac (Ket.basis (0, 0)) is a probability measure, ¬IsUnitaryInvariant, with ∫S = 0 < ln(5/4)',
-    'Explicit finite witnesses, arbitrary measures on trivial boundaries, and fixed product-state Dirac control',
+    'none (explicit finite witnesses, arbitrary measures on trivial boundaries, and fixed 2×2 product-state Dirac control)',
     'Pins concrete 2-qubit and 6-qubit tent witnesses, exact zero entropy at trivial cuts, and a non-unitary-invariant product-state control that breaks the Haar lower bound.',
     'Concrete checks for 2 and 6 qubits, exact zero at empty or full cuts, and a product-state counterexample showing that dropping unitary invariance breaks the tent lower bound.',
   ],
@@ -70,32 +70,32 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const intro = el(
     'p',
     'tent-intro',
-    'Take a random pure quantum state split into two pieces, and send out one quantum bit after another. Early on, the piece outside looks almost completely like noise; past halfway, its entropy has to fall back down like a tent because the whole state is pure and the remaining piece is shrinking, so information has to come back out. What is assumed: the joint state is drawn uniformly at random from a unitary-invariant distribution on a finite Hilbert space. Nothing here is about gravity, and nothing proves that black holes do this.'
+    'Take a pure quantum state picked evenly at random, split it into two pieces, and move one quantum bit outside at a time. On average, the piece outside looks almost like pure noise at the start; past halfway, the piece left inside is too small to hide all the links, so the outside entropy has to fall back down to zero like a tent. Nothing here is about gravity, and nothing proves that black holes do this.'
   );
   const verdict = el('dl', 'lk-verdict');
   for (const [kind, name, text, parts] of [
     [
       'is-yes',
-      'TENT SHAPE (MEAN)',
-      'Assuming a unitary-invariant probability measure on finite bipartite pure states, the mean subsystem entropy in nats stays between min(ln m, ln n) − ln 2 and min(ln m, ln n), rising up to halfway and falling back to 0.',
-      ['Mean entropy tent band', 'PROVED IN LEAN (E0)', 'haar_average_entropy_tent_bounds proves min(Real.log |a|, Real.log |b|) - Real.log 2 ≤ ∫ Sᵥₙ ≤ min(Real.log |a|, Real.log |b|) for any unitary-invariant probability measure μ on Ket (a × b).', 'On average over random pure states, the entropy rises linearly until halfway and then falls back to zero inside a strip of width ln 2 (one bit).'],
+      'TENT SHAPE ON AVERAGE',
+      'If the whole state is picked evenly at random from a finite system, the average outside entropy climbs until halfway and falls back to zero inside a strip one bit wide.',
+      ['Mean entropy tent band', 'PROVED IN LEAN (E0)', 'haar_average_entropy_tent_bounds proves min(Real.log |a|, Real.log |b|) - Real.log 2 ≤ ∫ Sᵥₙ ≤ min(Real.log |a|, Real.log |b|) (in nats) for any unitary-invariant probability measure μ on Ket (a × b).', 'On average over uniformly random pure states, the entropy rises linearly until halfway and then falls back to zero inside a strip of width ln 2 (one bit).'],
     ],
     [
       'is-yes',
-      'NEARLY NOISE AT FIRST',
-      'When the outside piece of size m is much smaller than the inside piece of size n, exact mean purity equals (m + n)/(mn + 1) and mean entropy stays at or above ln m − ln(1 + (m² − 1)/(mn + 1)), close to maximum noise ln m.',
-      ['Exact mean purity and sharp lower bound', 'PROVED IN LEAN (E0)', 'haar_average_purity_eq proves ∫ purity ∂μ = (|a| + |b|)/(|a|·|b| + 1); haar_average_entropy_tent_bounds proves Real.log |a| - Real.log(1 + (|a|² - 1)/(|a|·|b| + 1)) ≤ ∫ Sᵥₙ ∂μ.', 'A small piece of a random pure state looks almost maximally mixed, because nearly all correlations sit across the split.'],
+      'EARLY ON: NEARLY NOISE',
+      'Under that same random-state average, Lean proves the exact mean purity for every finite split and a tighter lower bound that stays near maximum noise while the outside piece is small.',
+      ['Exact mean purity and sharp lower bound', 'PROVED IN LEAN (E0)', 'haar_average_purity_eq proves ∫ purity ∂μ = (|a| + |b|)/(|a|·|b| + 1); haar_average_entropy_tent_bounds proves Real.log |a| - Real.log(1 + (|a|² - 1)/(|a|·|b| + 1)) ≤ ∫ Sᵥₙ ∂μ.', 'On average, a small piece of a random pure state looks almost maximally mixed, because nearly all correlations sit across the split.'],
     ],
     [
       'is-no',
       'DROP RANDOMNESS, LOSE THE TENT',
-      'Unitary invariance is an assumption, not a free law. A fixed product state (|0⟩ ⊗ |0⟩) defines a valid probability measure that is not unitary-invariant, and its subsystem entropy is 0 at every cut.',
-      ['Non-typical product-state control', 'PROVED IN LEAN (E0)', 'page_tent_witnesses_and_controls proves Measure.dirac (Ket.basis (0, 0)) is a probability measure, ¬IsUnitaryInvariant, and gives ∫ Sᵥₙ = 0 < Real.log (5 / 4).', 'If the joint state is an unentangled product state instead of a typical random state, nothing looks noisy and the tent vanishes completely.'],
+      'Uniform randomness is an assumption, not a free law: a fixed unentangled state (proved for two qubits in Lean and shown for N qubits in Wasm) breaks it and has zero entropy.',
+      ['Non-typical product-state control', 'PROVED IN LEAN (E0)', 'page_tent_witnesses_and_controls proves Measure.dirac (Ket.basis (0, 0)) on Fin 2 × Fin 2 is a probability measure, ¬IsUnitaryInvariant, and gives ∫ Sᵥₙ = 0 < Real.log (5 / 4).', 'If the joint state is an unentangled product state instead of a typical random state, nothing looks noisy and the tent vanishes completely.'],
     ],
     [
       'is-claim',
-      'QUALIFIERS & GRADE (E0)',
-      'Pure mathematical physics theorems (grade E0) for ensemble means on finite-dimensional bipartite pure states. Excludes gravity, spacetime, black-hole dynamics, and single-draw concentration. All random states, spectra, and curves below are computed in Wasm.',
+      'SCOPE & GRADE (E0)',
+      'Pure math theorems (grade E0) for averages on finite systems, not single draws, gravity, or black holes. Every random draw, spectrum, and Page curve below is computed in Wasm.',
       ['Scope and evidence grade', 'GRADE E0 · MATH THEOREM', 'Pure mathematical physics theorems (E0) in HaarRandomStatePurity.lean and PageCurveTentBounds.lean over finite nonempty bipartite Hilbert spaces. Browser draws and Page (1993) values run in IEEE-754 f64 inside lab_tent.wasm.', 'What the Lean proofs actually establish, and what the browser simulator computes numerically.'],
     ],
   ]) {
@@ -113,7 +113,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'tent-mode',
     'State ensemble',
     [
-      ['0', 'HAAR RANDOM', ['Haar-random pure states', 'ENSEMBLE', 'Draws normalized complex Gaussian vectors in C^(2^N), which are exactly invariant under U(2^N). Matches the unitary-invariance assumption of the theorems.', 'Uniform random pure quantum states: the ensemble covered by the tent bounds.']],
+      ['0', 'HAAR RANDOM', ['Haar-random pure states', SIM_TAG, 'Draws normalized complex Gaussian vectors in C^(2^N) in IEEE-754 f64 via xoshiro256++, numerically sampling the U(2^N)-invariant Haar distribution assumed by the theorems.', 'Uniform random pure quantum states simulated in your browser: the ensemble covered by the tent bounds.']],
       ['1', 'PRODUCT STATE (CONTROL)', ['Non-typical product-state control', 'BREAKS ASSUMPTION', 'Fixed computational basis state |0...0>, matching the Measure.dirac (Ket.basis (0, 0)) control in page_tent_witnesses_and_controls: not unitary-invariant, purity = 1 and entropy = 0 at every cut.', 'An unentangled product state with zero entanglement anywhere, showing why uniform randomness is an assumption.']],
     ],
     (val) => {
@@ -151,8 +151,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Random draws',
     [
       ['1', '1 DRAW', ['Single random pure state', SIM_TAG, 'Draws one pure state from the seeded complex Gaussian generator and evaluates all cuts k = 0..N on that same state. Single draws can fluctuate slightly around the proved ensemble mean bounds.', 'Watch one single random state as you send out its qubits one by one.']],
-      ['8', '8 DRAWS', ['Average of 8 random draws', SIM_TAG, 'Averages exact reduced entropy and purity over 8 independent seeded draws in lab_tent.wasm and shows the min-to-max spread.', 'Averages 8 independent random draws to approach the ensemble mean.']],
-      ['24', '24 DRAWS', ['Average of 24 random draws', SIM_TAG, 'Averages exact reduced entropy and purity over 24 independent seeded draws in lab_tent.wasm and shows the min-to-max spread.', 'Averages 24 independent random draws for a tight estimate of the mean curve.']],
+      ['8', '8 DRAWS', ['Average of 8 random draws', SIM_TAG, 'Averages reduced entropy and purity (IEEE-754 f64) over 8 independent seeded draws in lab_tent.wasm and shows the min-to-max spread.', 'Averages 8 independent random draws to approach the ensemble mean.']],
+      ['24', '24 DRAWS', ['Average of 24 random draws', SIM_TAG, 'Averages reduced entropy and purity (IEEE-754 f64) over 24 independent seeded draws in lab_tent.wasm and shows the min-to-max spread.', 'Averages 24 independent random draws for a tight estimate of the mean curve.']],
     ],
     (val) => {
       draws = Number(val);
@@ -256,7 +256,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   controlsCol.append(modeRow, qubitRow, drawRow, unitRow, slidersBox, seedBar);
 
   const facts = kit.facts('tent', [
-    ['entropy', 'ENTROPY S(ρ_A)', SIM_TAG, 'Exact von Neumann entropy −∑ λᵢ ln λᵢ computed from the reduced density matrix eigenvalues in lab_tent.wasm (averaged over draws when M > 1).', 'Entropy of the k quantum bits outside, computed directly in your browser.'],
+    ['entropy', 'ENTROPY S(ρ_A)', SIM_TAG, 'Von Neumann entropy −∑ λᵢ ln λᵢ computed numerically (IEEE-754 f64) from the reduced density matrix eigenvalues in lab_tent.wasm (averaged over draws when M > 1).', 'Entropy of the k quantum bits outside, computed numerically in your browser.'],
     ['band', 'PROVED MEAN BAND', 'PROVED IN LEAN (E0)', 'Proved Haar mean corridor [min(ln m, ln n) − ln 2, min(ln m, ln n)] (in nats, scaled by 1/ln 2 when viewing bits). At k = 0 or k = N, the exact boundary theorem gives 0.', 'The upper and lower tent walls proved for the average over random pure states.'],
     ['sharp', 'PROVED SHARP LOWER', 'PROVED IN LEAN (E0)', 'Proved purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)) = ln((mn + 1)/(m + n)) for the Haar ensemble mean.', 'Tighter lower bound proved from the exact Haar mean purity. Near the edges it hugs the ceiling.'],
     ['page', 'PAGE (1993) REF', WASM_TAG, 'Page (1993) finite-dimensional formula H_{mn} − H_q − (p − 1)/(2q) with p = min(m, n), q = max(m, n). Computed in lab_tent.wasm as a reference only; not proved in Lean.', 'The exact mean entropy formula from Page (1993), computed here for comparison.'],
@@ -315,7 +315,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Right chart view',
     [
       ['purity', 'PURITY', ['Purity curve tr(ρ_A²)', WASM_TAG, 'Plots computed sample purity tr(ρ_A²) across cuts k = 0..N against the exact proved Haar mean purity (m + n)/(mn + 1) and the maximally mixed floor 1/min(m, n).', 'Compare computed purity with the exact random-state average across every cut.']],
-      ['spectrum', 'SPECTRUM AT k', ['Reduced density matrix eigenspectrum', WASM_TAG, 'Plots the sorted eigenvalues λ₁ ≥ … ≥ λᵣ (r = min(m, n)) of ρ_A at the selected cut k against flat uniform noise 1/r, computed via Householder-QL in lab_tent.wasm.', 'See the individual probabilities inside the outside piece at this cut, compared with pure noise.']],
+      ['spectrum', 'SPECTRUM AT k', ['Reduced density matrix eigenspectrum', WASM_TAG, 'Plots the sorted eigenvalues λ₁ ≥ … ≥ λᵣ (r = min(m, n)) of ρ_A at the selected cut k (averaged per rank index across draws when M > 1) against flat uniform noise 1/r, computed via Householder-QL in lab_tent.wasm.', 'See the individual probabilities inside the outside piece at this cut, compared with pure noise.']],
     ],
     (val) => {
       auxView = val;
@@ -653,7 +653,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
           ['is-floor', 'noise floor 1/min(m, n)'],
         ]
       : [
-          [mode === 1 ? 'is-control' : 'is-sample', 'eigenvalues λᵢ of ρ_A (Wasm)'],
+          [mode === 1 ? 'is-control' : 'is-sample', draws > 1 && mode === 0 ? `mean sorted eigenvalues λᵢ (${draws} draws, Wasm)` : 'eigenvalues λᵢ of ρ_A (Wasm)'],
           ['is-pure', 'flat uniform noise 1/min(m, n)'],
         ];
     for (const [cls, text] of items) {
@@ -771,8 +771,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
           ? `sits inside the proved mean tent band [${fmtE(tentLo, 3)}, ${fmtE(upper, 3)}] ${uLbl} while dipping below the sharp mean lower bound (${fmtE(sharpLo, 3)} ${uLbl}) by finite-sample scatter`
           : `dipped below the proved mean tent band [${fmtE(tentLo, 3)}, ${fmtE(upper, 3)}] ${uLbl} by finite-sample scatter`;
       const qualifier = draws === 1
-        ? 'The Lean theorems bound the ensemble mean over Haar states, not individual draws, though single draws cluster tightly around Page (1993) = '
-        : 'Computed ensemble average tracks the proved mean bounds and Page (1993) = ';
+        ? 'The Lean theorems bound the ensemble mean over Haar states, not individual draws, though in Wasm single draws tend to stay near the computed Page (1993) reference = '
+        : 'Computed ensemble average tracks the proved mean bounds and computed Page (1993) reference = ';
       put(
         statusMsg,
         `${drawDesc}: computed S = ${fmtE(sMean, 3)} ${uLbl} ${meanClause}. ${qualifier}${fmtE(pageRef, 3)} ${uLbl}; sample purity ${fmt(pMean, 3)} vs exact Haar mean ${fmt(haarP, 3)} (rank ${r}).${witnessNote}`

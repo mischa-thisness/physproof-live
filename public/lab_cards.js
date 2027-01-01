@@ -125,7 +125,7 @@ export const CARDS = Object.freeze({
     'NOT COVERED': 'that the tail bounds every LHV model (Elkouss–Wehner), event selection, closing of the loopholes',
     INTERACT: 'edit the counts, break the rules, replay the proof in the browser',
   }],
-  tent: ['What comes back out', 'min(ln m, ln n) − ln 2 ≤ ⟨S⟩ ≤ min(ln m, ln n)', 'purity (m+n)/(mn+1) · E0', 'c-pure', 'proved', 'special', {
+  tent: ['What comes back out', 'min(ln m, ln n) − ln 2 ≤ ⟨S⟩ ≤ min(ln m, ln n)', 'mean purity (m+n)/(mn+1)', 'c-pure', 'proved', 'special', {
     LEAN: 'haar_average_entropy_tent_bounds, haar_average_purity_eq · 3 standard axioms',
     SCOPE: 'E0 math theorem · finite bipartite pure states under a unitary-invariant probability measure',
     'NOT COVERED': 'gravity, black-hole dynamics, single-draw concentration, exact Page formula; browser draws are computed in Wasm',
