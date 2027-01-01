@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.167] - 2026-12-31
+### Added
+- **Lab Page `#lab/core` (`public/lab_core.*`):** our processor model checks the proof that 18 quantum questions have no fixed answers, one step at a time. Spoil a bit of the proof and it prints `F`. The program in the browser is a translation that was tested against the Lean model and not proved.
+- **Lab Page `#lab/tent` (`public/lab_tent.*`):** let the quantum bits of a random state out one by one and watch the average entropy rise and fall inside its proved limits.
+- **7 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0557` to `PP-0563`.
+- **Pictures `380` to `385`:** random states, three worlds with one record, a monitor, names for all states, the heat rule and area, and the order of events.
+- **6 Journal Entries (`chronicle/milestones.json`):** the corrected volume rule, three more empty gaps, the order of two and three events, the heat rule and area, random states, and the processor model that checks a proof.
+
+### Changed
+- **Joint `J08` of the Map (`public/data/lab-chain.json`):** for the waves of this example, the heat rule along single light rays and the balance of entropy and area are equivalent, so this half rests on one assumption. It's still assumed, and the joint stays open.
+- **Page on Pregeometry (`dossiers/Targets/PregeometryTarget.json`):** says first that Wheeler's thesis isn't proved. The theorem that seemed to give a geometry from bits alone has been removed from the library, because it used a flawed rule for volumes. The map names another theorem for link `B1`.
+- **Pages on Open Gaps (`GaiaSimulation`, `CompressionIntelligence`, `GlobalWorkspace`):** each has one protected gap left, because one statement per page was empty and is replaced by a theorem.
+
 ## [0.19.166] - 2027-01-01
 ### Fixed
 - **Rollovers after a Quick Sweep (`public/tooltips.js`):** a mouse that crossed several labels, each in less time than a rollover needs to open, left none in sight for up to 0.12 seconds. Now the old one stays until the one under the mouse takes its place.
