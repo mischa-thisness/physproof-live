@@ -25,6 +25,546 @@
   },
   "milestones": [
     {
+      "id": "layers-up-to-24",
+      "short_label": "Up to 24 points",
+      "class": "TOOL",
+      "date_utc": "2027-01-01T06:54:02Z",
+      "title": "Do layered universes cancel out? Up to 24 points, they don’t",
+      "summary": "If spacetime is made of points with an order, most large collections look nothing like a spacetime. They are three flat layers. In a quantum sum each collection counts as an arrow, and the hope is that the arrows of the layered ones point every way and cancel. We had added them up exactly for up to 20 points, and at 20 the sum had dipped. A trend or an accident? This time the rule was written down first, and then we went on, to 24 points for one strength of the coupling and to 23 for two others. The dip was an accident. On a scale where 1 means that all arrows agree and one half is what a random walk gives, the sum goes 0.724, 0.729, 0.744, 0.732 after 0.716 at 20. At the weakest coupling it even rises, to 0.896. So there is no cancellation here beyond chance, up to 24 points. For larger numbers we have shown nothing, and the link on our map stays missing. These are exact calculations, not proofs. A second program repeated all sums up to 16 points and the smaller kinds up to 23. For the full sums beyond 16 we have no second calculation of our own.",
+      "commits": {
+        "physproof": "0f29c240d835a99ad70cc45f36e1fefde1885e41",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.170",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Exact whole-number calculation on a graphics card, not a proof. Gemini sessions wrote the program and fixed the rule for reading the result before the run. A Claude session that had not written it repeated all complete sums up to 16 points and the sums with small outer layers up to 23 with a program of its own. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "No Lean theorem belongs to this entry."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2334,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "The layered universes still don’t cancel. We went from 20 to 24 points, and the dip was an accident.",
+        "text": "We fixed the rule first and then added up exactly. The sum climbs back to 0.732 on a scale where a random walk gives one half. Computed, not proved, and it says nothing about more than 24 points."
+      }
+    },
+    {
+      "id": "only-the-strength-can-change",
+      "short_label": "What can still differ?",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T06:53:02Z",
+      "title": "Add curvature to the heat rule, and only the strength of gravity changes",
+      "summary": "Jacobson’s argument gets Einstein’s equation from heat and entropy. Could a small extra term in the entropy give us a different gravity, one that a telescope could tell apart? We looked at the simplest kind: a term made from the curvature at one point. It adds up when curvatures add, gets four times as large when the arrow along the light ray is twice as long, and looks the same to every observer. We proved that only one such term exists, up to a factor. And if you put it in, with energy conserved and the factor not too negative, you get general relativity again, with another value of G. Nobody could notice, because G is measured anyway. So a different gravity has to come from elsewhere: from how curvature changes from place to place, from higher powers of it, from energy that leaks, or from noise. Our new lab has seven such doors. Some are shut, some are open, and behind each one it says what has been proved and what hasn’t. Open doesn’t mean likely.",
+      "commits": {
+        "physproof": "0f29c240d835a99ad70cc45f36e1fefde1885e41",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.170",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2334,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.NullCurvatureTensorRigidity",
+          "PhysProof.Physics.Gravity.ClausiusLocalCurvatureInvariance"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0566",
+        "PP-0567"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-DOORS-01",
+          "title": "Any rule? No, this kind",
+          "module": "PhysProof.Physics.Gravity.NullCurvatureTensorRigidity",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The lab said that any symmetric rule at a point only shifts G.",
+          "kernel_fix": "It is proved for terms that add up and grow with the square of the light direction. The lab names both conditions."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Seven doors out of general relativity (#lab/doors)",
+          "target": "doors"
+        },
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Add the simplest curvature term to the heat rule, and nothing changes except the strength of gravity.",
+        "text": "Only one such term exists, and it does no more than shift G. If gravity differs from Einstein’s, the difference must come from elsewhere: leaks, noise, higher powers. The new lab shows seven doors, shut and open."
+      }
+    },
+    {
+      "id": "energy-from-two-points",
+      "short_label": "Two points, one energy",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T06:52:01Z",
+      "title": "Heat and gravity again, with energy read off two nearby points",
+      "summary": "In quantum theory the energy at a point comes out infinite. One way around it, from the 1970s: take two nearby points, subtract what is infinite, and let the points come together. We start where the subtraction is done, with a smooth function of two points. If it is symmetric and solves the wave equation on curved space, the energy read off it is conserved; that is proved now. So it fits into Jacobson’s argument of 1995: if heat through every tiny horizon raises entropy at the rate 1/(4Għ), Einstein’s equation follows for this energy, and the other way round. What is put in matters more than what comes out. The heat rule and its rate are assumed. How a quantum state leaves such a smooth function behind is not covered. And we haven’t shown a curved example where both sides hold. So the road from information to gravity has no new proved link today, but one step on it now accepts a kind of energy closer to the quantum one.",
+      "commits": {
+        "physproof": "0f29c240d835a99ad70cc45f36e1fefde1885e41",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.170",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2332,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.PointSplitStressEnergyConservation",
+          "PhysProof.Physics.Gravity.PointSplitClausiusEinsteinBridge"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0564",
+        "PP-0565"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-SPLIT-01",
+          "title": "Two missing brackets",
+          "module": "PhysProof.Physics.Gravity.PointSplitClausiusEinsteinBridge",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Without brackets, Lean read the example with “if and only if” in a way that is false when a constant is zero.",
+          "kernel_fix": "The brackets are there, and the example is proved as meant."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Read the energy off two nearby points, and the heat rule still gives Einstein’s equation.",
+        "text": "Put in: the heat rule with its rate, and a smooth function of two points that solves the wave equation. Out comes conserved energy and Einstein’s equation for it. Removing the quantum infinities isn’t covered."
+      }
+    },
+    {
+      "id": "noise-or-lost-coherence",
+      "short_label": "Noise or blur",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T06:51:01Z",
+      "title": "If gravity were classical, it would have to tremble or to blur",
+      "summary": "Could gravity be classical while matter is quantum? Oppenheim and others showed what that would cost. Put a mass in two places at once and let a classical force act on it. Either the force trembles, or the two places lose their quantum link, and the less there is of one, the more there must be of the other. We had this in Lean for forces that jump. Now we have it for forces that change smoothly, in a small model: finitely many levels and constant coefficients. The size of the trembling times the rate at which the link is lost is at least one eighth of the squared difference of the two forces. One example reaches the eighth exactly, so it can’t be improved. The factor belongs to our way of measuring both quantities. In the model Newton’s pull is put in by hand. We haven’t proved that gravity is classical, or that it isn’t, and we compare nothing with experiments here.",
+      "commits": {
+        "physproof": "0f29c240d835a99ad70cc45f36e1fefde1885e41",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.170",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2330,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QuantumGravity.ContinuousClassicalQuantumTradeoff"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0568",
+        "PP-0569"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-NOISE-01",
+          "title": "Positive on what?",
+          "module": "PhysProof.Physics.QuantumGravity.ContinuousClassicalQuantumTradeoff",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The text spoke of complete positivity of the whole evolution.",
+          "kernel_fix": "The theorem uses a condition on null vectors, and that is what page and journal say now."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Seven doors out of general relativity (#lab/doors)",
+          "target": "doors"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "A classical force on a quantum mass must tremble or blur. The less of one, the more of the other.",
+        "text": "In our small model with Newton’s pull put in, trembling times blurring is at least one eighth of the squared force difference, and one example reaches it. After Oppenheim and others. No comparison with experiments."
+      }
+    },
+    {
+      "id": "springs-and-the-area-law",
+      "short_label": "Entropy at the cut",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T06:50:01Z",
+      "title": "Cut a long chain of springs: the entropy doesn’t care how long the piece is",
+      "summary": "Take a row of weights joined by springs and let it come to rest as far as quantum mechanics allows. Cut out a piece. It is still linked to the rest, and entropy measures how much. You might expect a longer piece to have more of it. For a chain in which every vibration costs at least a fixed energy and springs reach only so far, we proved that it stays below one bound, however long the chain or the piece. The links sit at the cut. This is the area law in its simplest form, known since 2005 and 2006 from Plenio, Cramer, Eisert and Dreißig; the proof in Lean is ours. Our bound is generous: in one example it allows 481, while the entropy is about 0.11. Both conditions matter. In one of our examples springs join far-away weights, and the entropy grows with the length. Black holes have an entropy that goes with area too, and that is why we care. But this theorem is about springs on a line. It says nothing about gravity.",
+      "commits": {
+        "physproof": "0f29c240d835a99ad70cc45f36e1fefde1885e41",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.170",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2329,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.GaussianOscillatorDecay",
+          "PhysProof.Physics.Quantum.HarmonicLatticeAreaLaw1D"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0570",
+        "PP-0571"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-SPRING-01",
+          "title": "One chain, not all chains",
+          "module": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLaw1D",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft said that every chain with springs between neighbours has some entropy at the cut.",
+          "kernel_fix": "It is proved for one family of chains, and the text says so."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Cut a piece out of a long chain of springs. Its entropy doesn’t grow with its length.",
+        "text": "With a smallest energy for every vibration and springs of limited reach, the entropy stays below one bound for every length. Known since 2006, now proved in Lean. Let springs join far-away weights and it can grow."
+      }
+    },
+    {
+      "id": "three-more-gaps-now-say-something",
+      "short_label": "Three more gaps filled",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T06:49:00Z",
+      "title": "How long can a noisy memory answer, and when is a copy too small?",
+      "summary": "Our list of open gaps still had entries that were empty as written. Three more now say something. First, on noise. Something random happens at every step, and each step shrinks the difference between two starting points by a fixed share. Then a yes-or-no question about the start can be answered with a given margin for a limited number of steps only, and we have a formula for that number. Without the shrinking there is no limit. The mathematics is Dobrushin’s, from 1956. Second, on size. Store one of W things in S places and read it back: if all are equally likely, you are wrong in at least a share 1 - S/W of cases. That is plain counting. Third, on quantum computers. We wrote down what they can decide quickly and proved that it includes everything a classical computer decides quickly. Whether they can solve the famous hard puzzles, the class NP, is now an honest open question in our library, marked as unproved. None of this says anything about the Sun, about minds or about a real machine.",
+      "commits": {
+        "physproof": "0f29c240d835a99ad70cc45f36e1fefde1885e41",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "f6a600999d72d8af38061f9003102d6d6dfdade6"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.170",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,613 declarations plus 82,289 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2327,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.InformationThermodynamics.NoisyComputeAndSelfModelBounds",
+          "PhysProof.Foundations.Complexity.NPNotSubsetBQP"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0572",
+        "PP-0573",
+        "PP-0574"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-GAPS-05",
+          "title": "Shrinks by, or shrinks to?",
+          "module": "PhysProof.Foundations.InformationThermodynamics.NoisyComputeAndSelfModelBounds",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A draft said that the difference shrinks “by at most” the factor. That is the opposite of what is proved.",
+          "kernel_fix": "It shrinks to at most that factor of its size, and the texts say so."
+        },
+        {
+          "id": "R7-GAPS-06",
+          "title": "Easier than it sounds",
+          "module": "PhysProof.Foundations.Complexity.NPNotSubsetBQP",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The inclusion of classical in quantum computing looked like the textbook theorem with reversible circuits.",
+          "kernel_fix": "Here a program may look at the input before it writes the circuit, which makes the proof easy. The page says it."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "A noisy memory can answer a question about its start for a limited number of steps only.",
+        "text": "If every step blurs the past by a fixed share, there is a formula for how long a yes-or-no question stays answerable. It replaces an entry on our list of gaps that said nothing. Two more got real statements too."
+      }
+    },
+    {
       "id": "a-processor-model-that-checks-a-proof",
       "short_label": "It checks proofs itself",
       "class": "RTL",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.GapAudit.MetatheoryGaps",
   "fingerprints": {
-    "decl_sig_sha256": "e9a9598159680e76d2533cb0d2793afd1249b5142d868ee62ec90d76322f2977",
+    "decl_sig_sha256": "f997f4eff9f3fedc6f0fc5fb15def441f6092b62f1834090656e79a05eb808af",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

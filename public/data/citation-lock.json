@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2027-01-01T05:25:52Z",
+  "generated_at_utc": "2027-01-01T05:42:07Z",
   "sources": {
-    "references_bib_sha256": "761279af8de67c67f63ad5543d627a4dc2e38bd7fe43f1bcb1cdfbedff88c214",
-    "tag_registry_sha256": "ab7ef4d9a707ba7d8f6644faa31d7ace5470aaeb89559e50a5133fdd645edaca",
+    "references_bib_sha256": "64754a6688c4f15477d883afff902d92b5a79a304fcd78ed7028b9a58ef8568c",
+    "tag_registry_sha256": "8ebf6a0c3741b82caebedf7aebb9544a8738a14f3ee0e4c8638645e5f4c51a7e",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 560,
-    "total_canonical_entries": 809
+    "references_bib_count": 565,
+    "total_canonical_entries": 814
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -68,6 +68,7 @@
     "BenincasaDowkerSchmitzer2011": "doi:10.1088/0264-9381/28/10/105018",
     "Bennett1973": "doi:10.1147/rd.176.0525",
     "BennettHarrowLeungSmolin2003": "doi:10.1109/tit.2003.814935",
+    "BernsteinVazirani1997": "doi:10.1137/s0097539796300921",
     "BerryKeating1999": "doi:10.1137/s0036144598347497",
     "Bertotti2003": "doi:10.1038/nature01997",
     "Berut2012": "doi:10.1038/nature10872",
@@ -133,6 +134,7 @@
     "Choi1975": "doi:10.1016/0024-3795(75)90075-0",
     "Chou2017Holometer": "doi:10.1088/1361-6382/aa7bd3",
     "ChristandlMullerHermesWolf2019": "doi:10.1007/s00023-019-00774-7",
+    "Christensen1976": "doi:10.1103/physrevd.14.2490",
     "ChristensenEgan2002": "doi:10.1088/0264-9381/19/6/310",
     "ChristodoulouRuffini1971": "doi:10.1103/physrevd.4.3552",
     "CiolliLongoRuzzi2020": "doi:10.1007/s00220-019-03593-3",
@@ -145,6 +147,7 @@
     "Cooperman2014": "doi:10.1103/physrevd.90.124053",
     "CorreiaFaisal2026": "arxiv:2612.27195",
     "CoverThomas2006": "doi:10.1002/047174882x",
+    "CramerEisertPlenioDreissig2006": "doi:10.1103/physreva.73.012309",
     "Creutz1983": "doi:10.1017/9781009290395",
     "Crouzeix2004": "doi:10.1007/s00020-002-1188-6",
     "Cubitt2022SpectralGapForumPi": "doi:10.1017/fmp.2021.15",
@@ -173,6 +176,7 @@
     "DeutschMarletto2015Info": "doi:10.1098/rspa.2014.0540",
     "DiBiagio2026": "doi:10.1103/r8ry-sp35",
     "DiPernaLions1989": "doi:10.2307/1971423",
+    "Dobrushin1956": "doi:10.1137/1101006",
     "DongHarlowMarolf2019Flat": "doi:10.1007/jhep10(2019)240",
     "DoplicherHaagRoberts1971": "doi:10.1007/bf01877742",
     "DorauMuch2026": "doi:10.1103/lmq8-nsty",
@@ -344,6 +348,7 @@
     "LongoMorsella2020": "arxiv:2012.00565",
     "LoomisCarlip2018": "doi:10.1088/1361-6382/aa980b",
     "LopezOrtizAngelopoulosHamel2014": "doi:10.1613/jair.4360",
+    "Lovelock1971": "doi:10.1063/1.1665613",
     "Lubkin1978": "doi:10.1063/1.523763",
     "Luscher1977": "doi:10.1007/bf01614090",
     "Lyapunov1992": "doi:10.1080/00207179208934253",
@@ -11295,6 +11300,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1063/1.1665613": {
+      "canonical_key": "doi:10.1063/1.1665613",
+      "kind": "doi",
+      "identifier": "10.1063/1.1665613",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Lovelock1971"
+      ],
+      "files": [],
+      "source_sha256": "0a658a1805f85d5165cb72d2fe68cbc85be68494c51f5137e884e683a5ae8eac",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T05:15:54Z",
+      "resolved": {
+        "title": "The Einstein Tensor and Its Generalizations",
+        "authors": [
+          "Lovelock, David"
+        ],
+        "year": 1971,
+        "container": "Journal of Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1063/1.1666274": {
       "canonical_key": "doi:10.1063/1.1666274",
       "kind": "doi",
@@ -14544,6 +14577,37 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physreva.73.012309": {
+      "canonical_key": "doi:10.1103/physreva.73.012309",
+      "kind": "doi",
+      "identifier": "10.1103/physreva.73.012309",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CramerEisertPlenioDreissig2006"
+      ],
+      "files": [],
+      "source_sha256": "770290a7ec165415dbc8b0718162fd5bb955f6e39078bc6ef6ca2caf56d0b98e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T05:15:54Z",
+      "resolved": {
+        "title": "Entanglement-area law for general bosonic harmonic lattice systems",
+        "authors": [
+          "Cramer, M.",
+          "Eisert, J.",
+          "Plenio, M. B.",
+          "Dreißig, J."
+        ],
+        "year": 2006,
+        "container": "Physical Review A"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physreva.83.052101": {
       "canonical_key": "doi:10.1103/physreva.83.052101",
       "kind": "doi",
@@ -15125,6 +15189,34 @@
           "Elitzur, S."
         ],
         "year": 1975,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevd.14.2490": {
+      "canonical_key": "doi:10.1103/physrevd.14.2490",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.14.2490",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Christensen1976"
+      ],
+      "files": [],
+      "source_sha256": "be644e306ab67ae7617fd29c5516bec9a6f29f155ce09d1213ff8845e643b447",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T05:15:54Z",
+      "resolved": {
+        "title": "Vacuum expectation value of the stress tensor in an arbitrary curved background: The covariant point-separation method",
+        "authors": [
+          "Christensen, S. M."
+        ],
+        "year": 1976,
         "container": "Physical Review D"
       },
       "semantic_match": true,
@@ -20170,6 +20262,34 @@
       "semantic_match": true,
       "notes": "validation_only_doi"
     },
+    "doi:10.1137/1101006": {
+      "canonical_key": "doi:10.1137/1101006",
+      "kind": "doi",
+      "identifier": "10.1137/1101006",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Dobrushin1956"
+      ],
+      "files": [],
+      "source_sha256": "a625add85d42ace214d4a1b942a502df0ba141e383c822c78346fbbc88238ef8",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T05:15:54Z",
+      "resolved": {
+        "title": "Central Limit Theorem for Nonstationary Markov Chains. I",
+        "authors": [
+          "Dobrushin, R. L."
+        ],
+        "year": 1956,
+        "container": "Theory of Probability &amp; Its Applications"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1137/s0036144598347497": {
       "canonical_key": "doi:10.1137/s0036144598347497",
       "kind": "doi",
@@ -20221,6 +20341,35 @@
           "Raz, Ran"
         ],
         "year": 1998,
+        "container": "SIAM Journal on Computing"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1137/s0097539796300921": {
+      "canonical_key": "doi:10.1137/s0097539796300921",
+      "kind": "doi",
+      "identifier": "10.1137/s0097539796300921",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BernsteinVazirani1997"
+      ],
+      "files": [],
+      "source_sha256": "7eda576f785cf9c9d0a6757b389d224e9d63e569b646e4c6e9a7ba889a1ed1c3",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T05:15:54Z",
+      "resolved": {
+        "title": "Quantum Complexity Theory",
+        "authors": [
+          "Bernstein, Ethan",
+          "Vazirani, Umesh"
+        ],
+        "year": 1997,
         "container": "SIAM Journal on Computing"
       },
       "semantic_match": true,
