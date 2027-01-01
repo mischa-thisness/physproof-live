@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "In one family of plane waves in empty space, quickly vibrating waves change the area of a light beam over a fixed stretch nearly as light-like dust does, but not to leading order at the point where the rays run parallel.",
-    "formal_envelope": "Wave numbers from 2 on, on the slab |t - x| < 3/2. One beam runs against the waves, up to 1 before and after the point of parallel rays.",
+    "formal_envelope": "Wave numbers from 2 on, on the slab |t - x| < 3/2. One beam runs against the waves, up to 1 from the point of parallel rays.",
     "proof_engine": "Chooses the wave’s mean size so that the empty-space equation holds exactly, and bounds the rest."
   },
   "epistemic_audit": {
