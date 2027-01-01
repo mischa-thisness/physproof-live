@@ -1696,7 +1696,7 @@ export const DOSSIER_VISUALS = [
     id: "light-beam-horizon",
     src: "/visuals/209_light_beam_horizon.svg",
     title: "Clausius relation on 4D null geodesic light beams yields Einstein's equation",
-    caption: "Null geodesic vector fields derive Raychaudhuri focusing from g and give Ric − ½Rg + Λg = 8πGT under Clausius + ∇·T = 0 (clauses: beam existence assumed).",
+    caption: "Null geodesic vector fields derive Raychaudhuri focusing from g and give Ric − ½Rg + Λg = 8πGT under Clausius + ∇·T = 0 (clauses: one beam for each null direction).",
     modules: ["PhysProof.Physics.Gravity.LightBeamHorizon"],
     relPaths: ["PhysProof/Physics/Gravity/LightBeamHorizon.lean"],
   },

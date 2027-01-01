@@ -1,0 +1,114 @@
+{
+  "module": "PhysProof.Physics.Gravity.LightBeamExistence",
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Through every point of a smooth 4D spacetime, in every light direction, runs a beam of light rays that doesn't spread, shear or twist at that point.",
+    "formal_envelope": "A smooth 4D metric on an open patch, near one point. The theorem that works both ways also needs a connected patch, Lorentzian signature and a smooth, symmetric, conserved source. Its heat rule holds at every point, up to an error that vanishes faster than the square of the stretch.",
+    "proof_engine": "Starts a field of light directions on a slice, constant to first order, and follows the geodesics with a smooth flow."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "LightBeamExistence",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves the existence of beams that `LightBeamHorizon` had put into the demand.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A smooth 4D metric on an open patch, near one point. The theorem that works both ways also needs a connected patch, Lorentzian signature and a smooth, symmetric, conserved source.",
+      "where_idealization_breaks": [
+        "How far the beam reaches isn't given. The beam is a field of directions near a point, not a surface."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Light rays side by side, parallel at one point.",
+    "paper_vs_kernel_trap": "The heat rule, the temperature and entropy = area / 4G stay assumptions.",
+    "key_equation_ascii": "heat = T dS + o(e^2) on one beam per point and light direction <-> G + Lambda g = 8 pi G T for some Lambda, for conserved T",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Conserved source",
+      "formal_binder": "(hcons : ∀ x ∈ U, ∀ e, divergence g T e x = 0)",
+      "what_breaks_if_dropped": "Einstein's equation forces the source to be conserved, the heat rule alone doesn't.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EinsteinFromClausius.exists_lightBeam",
+    "informal_claim": "Every smooth 4D metric has, at each point and for each null vector there, a field of null geodesics with this value and with zero covariant derivative at the point.",
+    "key_tactic_idioms": [
+      "simp",
+      "refine",
+      "filter_upwards"
+    ],
+    "anti_goodhart_lesson": "Move an assumption one level down whenever a theorem allows it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "A horizon as a surface of light rays, with an area measured on it."
+}

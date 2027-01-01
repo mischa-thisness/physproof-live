@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Physics.Gravity.WavesThatLookLikeHeat",
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In one family of plane waves in empty space, quickly vibrating waves change the area of a light beam over a fixed stretch nearly as light-like dust does, but not to leading order at the point where the rays run parallel.",
+    "formal_envelope": "One family of plane waves with wave number n + 2, on the slab |t - x| < 3/2, and one beam that runs against them, up to a distance of 1 before and after the point where its rays are parallel.",
+    "proof_engine": "Chooses the mean size of the wave in closed form, so that the field equation for empty space holds exactly, and bounds the rest."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EinsteinFromClausius.emptyWave_tidal"
+    ],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Burnett1989",
+      "ElingGuedensJacobson2006",
+      "PhysProof2026",
+      "Touati2025"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Burnett1989",
+        "ref": "The high-frequency limit in general relativity",
+        "role": "Limits of oscillating waves, with a plane-wave example"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "WavesThatLookLikeHeat",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "ElingGuedensJacobson2006",
+          "ref": "Nonequilibrium Thermodynamics of Spacetime",
+          "role": "Shear as extra entropy"
+        },
+        {
+          "bib_key": "Touati2025",
+          "ref": "Burnett's conjecture in general relativity",
+          "role": "Review that writes out Burnett's example"
+        }
+      ]
+    },
+    "hypothesis_delta": "A close variant of Burnett's own plane-wave example, with the mean size in closed form and an error bound.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One family of plane waves with wave number n + 2, on the slab |t - x| < 3/2, and one beam that runs against them, up to a distance of 1 before and after the point where its rays are parallel.",
+      "where_idealization_breaks": [
+        "Waves from real sources, beams in other directions, and stretches beyond 1."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quick ripples squeeze the beam in one direction and stretch it in the other, and on average it gets narrower on both sides of the point.",
+    "paper_vs_kernel_trap": "The metrics converge, but the curvature of the waves grows without limit. No entropy of waves is derived.",
+    "key_equation_ascii": "|loss_n(l) - sin^2(l/sqrt 2)| <= 3/(n+2)^2 for -1 <= l <= 1",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fixed stretch instead of a shrinking one",
+      "formal_binder": "(l ∈ Icc (-1) 1)",
+      "what_breaks_if_dropped": "For each single wave the loss is o(l^2) as the stretch shrinks, unlike in dust.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EinsteinFromClausius.emptyHorizon_loss_isLittleO",
+      "witness_module": "PhysProof.Physics.Gravity.WavesThatLookLikeHeat"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EinsteinFromClausius.vacuum_waves_cost_area_like_matter",
+    "informal_claim": "An explicit sequence of vacuum plane waves converges uniformly to a null dust metric, and a beam loses area like in the dust up to 3/(n+2)^2, although each wave takes only o(l^2).",
+    "key_tactic_idioms": [
+      "field_simp",
+      "linear_combination",
+      "gcongr"
+    ],
+    "anti_goodhart_lesson": "Write the example in closed form, and the limit becomes a bound.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "The same for waves that turn or come from a source."
+}
