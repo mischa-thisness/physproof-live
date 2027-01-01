@@ -104,7 +104,7 @@ export const DOORS = Object.freeze([
     blocker: 'Question 2: gives back general relativity with a shifted G',
     qs: ['yes', 'no', 'no', 'no', 'na'],
     qNotes: 'Every allowed local curvature or simple shear rule at a single point only rescales Newton’s constant G.',
-    plain: 'Someone could try to change gravity by adding a local curvature term or simple shear friction at each single point on a horizon. No measurement could separate such a rule from Einstein’s general relativity, because its only effect is to multiply Newton’s constant G by a constant factor, and G is a measured number anyway. Our Lean proofs close this door for terms that are additive in curvature, of degree two in the light direction and the same for all observers: only general relativity with a shifted G is left.',
+    plain: 'Someone could try to change gravity by adding a local curvature term or simple shear friction at each single point on a horizon. No measurement could separate such a rule from Einstein’s general relativity, because its only effect is to multiply Newton’s constant G by a constant factor, and G is a measured number anyway. Our Lean proofs close this door for terms that add up when curvatures add, grow with the square of the light direction and look the same to all observers: only general relativity with a shifted G is left.',
     expert: 'Pointwise 4D algebraic curvature rigidity (NullCurvatureTensorRigidity.lean, lorentzInvariant_null_curvature_scalar_eq_const_ricci): if a pointwise curvature scalar F(R, k) is additive in curvature (hadd), scales quadratically under positive rescaling of a future light direction (hscale, degree-2 future-null homogeneous for s > 0), and is restricted Lorentz (SO+(1,3)) invariant (hlorentz), then F(R, k) = c · Ric(k, k) for one constant c, and all Weyl components vanish identically. Pointwise-Clausius lift (ClausiusLocalCurvatureInvariance.lean, pointwise_curvature_clausius_solutions_eq_gr_rescaled_G): on a preconnected open U with ħ > 0, G > 0, and positive rescaled coupling 1 + 4 G ħ c > 0, ModifiedPointwiseSolutions U ħ G F = NonlinearGRSolutions U G_eff with G_eff = G / (1 + 4 G ħ c). Internal shear dissipation proportional to the Einstein tensor (ChainObservationalEquivalence.lean) with 1 − 4 G ħ ζ > 0 also returns general relativity with G′ = G / (1 − 4 G ħ ζ).',
     predicted: 'G_eff = G / (1 + 4 G ħ c); Weyl curvature gives 0',
     openedData: 'Indistinguishable from general relativity because G is measured directly',
@@ -115,7 +115,7 @@ export const DOORS = Object.freeze([
         name: 'Local curvature shift at a point',
         status: 'CLOSED',
         tone: 'is-closed',
-        detail: 'A curvature term at a point that is additive, of degree two and the same for all observers only rescales Newton’s constant G.',
+        detail: 'A curvature term at a point that adds up, grows with the square of the light direction and looks the same to all observers only rescales Newton’s constant G.',
       },
       {
         name: 'Simple horizon shear friction',
