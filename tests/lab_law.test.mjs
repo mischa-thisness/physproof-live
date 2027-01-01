@@ -163,7 +163,7 @@ test('#lab/law keeps to site hygiene, epistemic qualifiers, and plain-first rule
   assert.ok(!/^import /m.test(page), 'dynamic import only');
   assert.ok(!/@keyframes|gradient|font-family:(?!var\(--font\))/.test(css), 'clean OLED CSS');
   assert.match(page, /finite-dimensional isolated quantum systems/i);
-  assert.match(page, /excludes measurement feedback and black-hole horizons/i);
+  assert.match(page, /excludes open baths, measurement feedback, and black-hole horizons/i);
   assert.match(page, /COMPUTED IN WASM/);
   assert.match(page, /SIMULATED IN WASM/);
   assert.match(page, /Jarzynski/);
@@ -232,7 +232,7 @@ test('#lab/law in Chrome: plain intro first, zero Lean names on first screen, un
       }
       assert.equal(seen.initSeed, 'SEED 20261231');
       assert.match(seen.initViol, /\/2,000\)/);
-      assert.equal(seen.initTail, 'UNDER e^(−βx)');
+      assert.equal(seen.initTail, '≤ e^(−βx)');
       assert.equal(seen.initBreachDots, 0);
       assert.equal(seen.afterNewSeed[0], 'SEED 20261232');
       assert.match(seen.after10k, /\/10,000\)/);
@@ -241,7 +241,7 @@ test('#lab/law in Chrome: plain intro first, zero Lean names on first screen, un
       assert.match(seen.reset.viol, /^100\.0%/);
       assert.match(seen.reset.status, /Unconditional ground-state reset breaks isolation/);
       assert.ok(seen.levels4Bins >= 4, '4-level system draws multiple work bars');
-      assert.deepEqual(seen.backToWitness, ['UNDER e^(−βx)', 0]);
+      assert.deepEqual(seen.backToWitness, ['≤ e^(−βx)', 0]);
       assert.match(seen.theoremText, /jarzynski_tasaki_equality_second_law_and_tail/);
       assert.match(seen.theoremText, /jarzynski_two_level_witness_and_controls/);
     }

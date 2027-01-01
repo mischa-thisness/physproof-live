@@ -181,7 +181,7 @@ export const CARDS = Object.freeze({
   }],
   law: ['How often is the second law broken?', '⟨e^(−βW)⟩ = e^(−βΔF),  P(W ≤ ΔF − x) ≤ e^(−βx)', '⟨W⟩ ≥ ΔF · single runs can break it · E0', 'c-pure', 'proved', 'special', {
     LEAN: 'jarzynski_tasaki_equality_second_law_and_tail · 3 standard axioms',
-    SCOPE: 'E0 math theorem · finite-dimensional isolated unitary systems, thermal start, two-point energy measurement',
+    SCOPE: 'E0 math theorem · finite-dimensional isolated unitary systems, positive-temperature (β > 0) thermal equilibrium, two-point energy measurement',
     'NOT COVERED': 'measurement feedback, open baths, infinite dimensions, black-hole horizons; browser runs are computed in Wasm',
     INTERACT: 'drive mixing θ, inverse temperature β, final gap, 2 or 4 levels, unitary push vs ground-state reset, seeded tries',
   }],
