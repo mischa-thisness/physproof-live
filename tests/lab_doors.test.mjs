@@ -158,7 +158,7 @@ test('#lab/doors keeps strict hygiene, epistemic honesty, and zero banned words'
   // Explicit epistemic qualifiers must be present
   assert.match(page, /COMPUTED IN WASM/);
   assert.match(page, /COMPUTED OFF-KERNEL \(NOT PROVED\)/);
-  assert.match(page, /PINNED STATEMENT.*CONTAINS sorry.*NOT YET PROVED/);
+  assert.doesNotMatch(page, /CONTAINS sorry|NOT YET PROVED|PINNED STATEMENT|PINNED TARGET/i);
   assert.match(page, /RULED OUT FOR MECHANISM/);
   assert.match(page, /FAILS AT Q3 \(NO NUMBER\)/);
   assert.match(page, /\[propext, Classical\.choice, Quot\.sound\]/);
@@ -217,12 +217,12 @@ test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 do
       await press('dr-preset-cliff');
       seen.hCliff = [value('drh-gap'), value('drh-ratio')];
 
-      // Expand theorem box and confirm exact Lean declarations, 7th source button & pinned row tag appear cleanly
+      // Expand theorem box and confirm all 7 Lean theorem families & source chips are marked PROVED IN LEAN
       details.open = true;
       await frames();
       seen.theoremText = details.textContent;
       seen.proofTitle = details.querySelector('.lk-title')?.textContent;
-      seen.pinnedTipTag = details.querySelectorAll('tbody tr')[1]?.dataset.tipTag;
+      seen.rowTipTags = [...details.querySelectorAll('tbody tr')].map((tr) => tr.dataset.tipTag);
       seen.sourceCount = details.querySelectorAll('[data-lean-mod]').length;
       details.open = false;
       await frames();
@@ -266,10 +266,10 @@ test('#lab/doors in Chrome: plain intro first, zero Lean names on screen 1, 7 do
 
       assert.match(seen.theoremText, /lorentzInvariant_null_curvature_scalar_eq_const_ricci/);
       assert.match(seen.theoremText, /pointwise_curvature_clausius_solutions_eq_gr_rescaled_G/);
-      assert.match(seen.theoremText, /CONTAINS sorry/);
+      assert.doesNotMatch(seen.theoremText, /CONTAINS sorry/i);
       assert.match(seen.theoremText, /entropy_fluctuation_sharp_oneNat_threshold/);
-      assert.equal(seen.proofTitle, 'PROVED & PINNED IN LEAN');
-      assert.equal(seen.pinnedTipTag, 'PINNED IN LEAN (CONTAINS sorry)');
+      assert.equal(seen.proofTitle, 'PROVED IN LEAN');
+      assert.deepEqual(seen.rowTipTags, Array(7).fill('PROVED IN LEAN'), 'all 7 theorem rows tagged PROVED IN LEAN');
       assert.equal(seen.sourceCount, 7, 'all 7 backing Lean modules have source chips');
     }
   );

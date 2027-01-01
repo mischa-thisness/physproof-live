@@ -115,7 +115,6 @@
 .dr-details[open] .dr-summary::after{content:"COLLAPSE ▾"}
 .dr-details-body{display:flex;flex-direction:column;gap:var(--gap);margin-top:var(--gap);padding-top:var(--gap);border-top:1px solid var(--rule-lo)}
 .dr-details-body .lk-card{border:0;padding:0;background:none}
-.dr-details-body .dr-row-pinned th{color:var(--sorry)}
 
 @container (max-width:920px){
   .dr-stage,.dr-horizon-stage,.dr-sliders{grid-template-columns:minmax(0,1fr)}

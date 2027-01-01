@@ -98,8 +98,8 @@ export const DOORS = Object.freeze([
     letsThrough: 'Nothing observable escapes this door. If a pointwise algebraic curvature scalar on a local horizon is additive in curvature, positive degree-2 homogeneous in future-null directions, and restricted Lorentz (SO+(1,3)) invariant, then it must equal c · Ric(k, k) (tidal Weyl curvature drops out). On a preconnected open U with ħ > 0, G > 0, and positive rescaled coupling 1 + 4 G ħ c > 0, that only rescales Newton’s constant to G_eff = G / (1 + 4 G ħ c). Internal shear dissipation proportional to the Einstein tensor with 1 − 4 G ħ ζ > 0 also returns general relativity with G′ = G / (1 − 4 G ħ ζ).',
     predicted: 'G_eff = G / (1 + 4 G ħ c); Weyl curvature gives 0',
     openedData: 'Indistinguishable from general relativity because G is measured directly',
-    scope: 'Pointwise algebraic rigidity proved; pointwise-Clausius lift pinned (contains sorry); GR-viscosity shear proved (1 − 4 G ħ ζ > 0)',
-    formalStatus: 'Rigidity & shear proved; pointwise lift pinned',
+    scope: 'Pointwise algebraic rigidity, pointwise-Clausius lift (1 + 4 G ħ c > 0), and GR-viscosity shear (1 − 4 G ħ ζ > 0) all proved in Lean (zero sorry)',
+    formalStatus: 'Rigidity, pointwise-Clausius lift & shear proved (zero sorry)',
     candidates: [
       {
         name: 'Pointwise algebraic horizon curvature shift',
@@ -340,9 +340,9 @@ const THEOREMS = [
   [
     'pointwise_curvature_clausius_solutions_eq_gr_rescaled_G & clausius_rescaled_G_witness_and_four_doors',
     'ModifiedPointwiseSolutions U ħ G F = NonlinearGRSolutions U G_eff with G_eff = G / (1 + 4 G ħ c), paired with six escape-door separation witnesses',
-    'PINNED STATEMENT (ClausiusLocalCurvatureInvariance.lean, CONTAINS sorry · NOT YET PROVED): IsPreconnected U, ħ > 0, G > 0, hadd, hscale, SO+(1,3) hlorentz, and positive rescaled coupling 1/(4 G ħ) + c > 0 (1 + 4 G ħ c > 0)',
-    'PINNED TARGET (contains sorry, not yet kernel-discharged): lifts pointwise algebraic rigidity into ModifiedPointwiseSolutions = NonlinearGRSolutions U G_eff under IsPreconnected U, ħ > 0, G > 0, hadd, hscale, hlorentz, and 1 + 4 G ħ c > 0, and bundles the six escape doors.',
-    'Pinned blueprint statement connecting pointwise rigidity to rescaled G (assuming positive rescaled coupling) and the escape doors; still contains sorry and is NOT claimed proved.',
+    'IsPreconnected U, ħ > 0, G > 0, hadd, hscale, SO+(1,3) hlorentz, and positive rescaled coupling 1/(4 G ħ) + c > 0 (1 + 4 G ħ c > 0); witness theorem also assumes nonzero door couplings and A₁ < A₂',
+    'PROVED IN LEAN (ClausiusLocalCurvatureInvariance.lean, 3 standard axioms [propext, Classical.choice, Quot.sound], zero sorry): lifts pointwise algebraic rigidity into ModifiedPointwiseSolutions = NonlinearGRSolutions U G_eff under IsPreconnected U, ħ > 0, G > 0, hadd, hscale, hlorentz, and 1 + 4 G ħ c > 0, and bundles six escape-door witnesses.',
+    'Proved theorem lifting pointwise rigidity to rescaled G (assuming positive rescaled coupling) and separating the six escape doors from general relativity.',
   ],
   [
     'entropy_fluctuation_sharp_oneNat_threshold',
@@ -448,7 +448,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       'is-yes',
       'LOCAL CURVATURE DOOR: CLOSED',
       'If a local curvature rule evaluated at one point on a horizon is additive in curvature, quadratic in light-ray scaling, and symmetry-preserving (with positive rescaled coupling), it can only rescale Newton’s constant G. Tidal stretching drops out completely.',
-      ['Pointwise local curvature rigidity', 'PROVED RIGIDITY · LIFT PINNED', 'Algebraic null-curvature rigidity proves every additive, degree-2 future-null, SO+(1,3)-invariant curvature scalar equals c · Ric(k, k) (Weyl vanishes). The full pointwise-Clausius lift (with positive rescaled coupling 1 + 4 G ħ c > 0) is pinned (contains sorry); GR-viscosity shear collapse (1 − 4 G ħ ζ > 0) is proved.', 'Adding a symmetric, additive local curvature term at a single point on a horizon cannot create a different gravity theory; it only rescales G.'],
+      ['Pointwise local curvature rigidity & Clausius lift', 'PROVED IN LEAN (E0)', 'Algebraic null-curvature rigidity proves every additive, degree-2 future-null, SO+(1,3)-invariant curvature scalar equals c · Ric(k, k) (Weyl vanishes), and the pointwise-Clausius lift proves that on preconnected U with ħ > 0, G > 0, and positive rescaled coupling 1 + 4 G ħ c > 0 it only rescales G to G / (1 + 4 G ħ c); GR-viscosity shear collapse (1 − 4 G ħ ζ > 0) is also proved (all zero sorry).', 'Adding a symmetric, additive local curvature term at a single point on a horizon cannot produce a different gravity theory; it only rescales G.'],
     ],
     [
       'is-no',
@@ -565,7 +565,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['number', 'CANDIDATE NUMBER', WASM_TAG, 'Key scale, rate, or window evaluated from opened constants and checked in lab_doors.wasm (not proved by Lean).', 'The characteristic number or window behind this door.'],
     ['data', 'OPENED DATA', OFF_KERNEL_TAG, 'Tightest opened published experimental limits applicable to the stated mechanisms behind this door.', 'What published measurements allow or rule out here.'],
     ['scope', 'SCOPE & CAVEAT', OFF_KERNEL_TAG, 'Explicit anti-conflation limits: mechanism specificity, non-analytic quarantines, or small-coupling escape.', 'Important warnings so a single mechanism limit is not over-generalized.'],
-    ['formal', 'LEAN STATUS', 'PROVED / PINNED', 'Distinguishes kernel-verified Lean theorems from pinned statements that still contain sorry.', 'Which part of this door is checked by Lean and which part is still pinned or off-kernel.'],
+    ['formal', 'LEAN STATUS', 'PROVED IN LEAN', 'Names which mathematical parts of this door are kernel-checked in Lean (zero sorry, 3 standard axioms) vs computed off-kernel.', 'Which part of this door is checked by Lean and which part is computed off-kernel.'],
   ]);
 
   doorFacts.box.classList.add('dr-door-facts');
@@ -736,19 +736,19 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const details = el('details', 'dr-details');
   details.id = 'dr-theorems';
   const summary = tip(
-    el('summary', 'dr-summary', 'THEOREM STATEMENTS, PINNED TARGETS & PRIMARY SOURCES (E0 · 3 STANDARD AXIOMS)'),
-    'Lean theorems, pinned statement, and opened primary papers',
-    'PROVED + PINNED IN LEAN',
-    'Expands the exact Lean theorem declarations, hypotheses, axiom lists, explicit status of the pinned pointwise-Clausius statement (contains sorry), and opened primary arXiv references.',
-    'Open to read the exact Lean theorem names, which statements are proved vs pinned, and links to the opened papers.'
+    el('summary', 'dr-summary', 'THEOREM STATEMENTS & PRIMARY SOURCES (PROVED IN LEAN · E0 · 3 STANDARD AXIOMS)'),
+    'Lean theorems and opened primary papers',
+    'PROVED IN LEAN',
+    'Expands the Lean theorem declarations, hypotheses, axiom lists (all zero sorry, [propext, Classical.choice, Quot.sound]), and opened primary arXiv references.',
+    'Open to read the Lean theorem names, hypotheses, and links to the opened papers.'
   );
 
   const proofPanel = kit.proved(
-    'Six kernel-checked theorem families (zero sorry, axioms [propext, Classical.choice, Quot.sound], grade E0) back the closed door, continuum separations, FLRW energy-leak integral, finite-jump classical-quantum tradeoff, single-sprinkling smearing, and sharp 1-nat fluctuation cliff. One bundled lift (ClausiusLocalCurvatureInvariance.lean) is PINNED (contains sorry, not yet proved) and marked explicitly below. All 25-candidate scores and published experimental bounds are computed off-kernel (kernel authority 0).',
+    'Seven kernel-checked theorem families (zero sorry, axioms [propext, Classical.choice, Quot.sound], grade E0) back the closed pointwise door, pointwise-Clausius lift, continuum separations, FLRW energy-leak integral, finite-jump classical-quantum tradeoff, single-sprinkling smearing, and sharp 1-nat fluctuation cliff. All 25-candidate scores and published experimental bounds are computed off-kernel (kernel authority 0).',
     THEOREMS,
     kit.sources([
       ['NULL CURVATURE RIGIDITY', 'PhysProof.Physics.Gravity.NullCurvatureTensorRigidity', 'Proved pointwise SO+(1,3) null curvature rigidity (zero sorry).', 'Open the proved rigidity theorem in Lean.'],
-      ['POINTWISE CLAUSIUS (PINNED)', 'PhysProof.Physics.Gravity.ClausiusLocalCurvatureInvariance', 'Pinned pointwise-Clausius lift & six doors (contains sorry).', 'Open the pinned pointwise-Clausius blueprint file.'],
+      ['POINTWISE CLAUSIUS', 'PhysProof.Physics.Gravity.ClausiusLocalCurvatureInvariance', 'Proved pointwise-Clausius lift & six escape-door witnesses (zero sorry).', 'Open the proved pointwise-Clausius theorem in Lean.'],
       ['ENTROPY FLUCTUATION', 'PhysProof.Physics.QuantumGravity.EntropyFluctuationBound', 'Proved sharp 1-nat threshold and spiky-uniform family (zero sorry).', 'Open the proved 1-nat horizon fluctuation theorem.'],
       ['VARIABLE-Λ FLRW LEAK', 'PhysProof.Physics.Gravity.VariableLambdaEnergyLeak', 'Proved FLRW integral ΔΛ = 8πG ∫ ξ ρ dt and dust witnesses (zero sorry).', 'Open the proved FLRW energy-leak theorem.'],
       ['CHAIN EQUIVALENCE', 'PhysProof.Physics.Gravity.ChainObservationalEquivalence', 'Proved GR equivalence, f(R), shear, variable-Λ, and log-area separations (zero sorry).', 'Open the continuum equivalence and separation theorems.'],
@@ -765,14 +765,6 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ],
     onOpenSource)
   );
-  // Distinguish proved rows from the pinned (sorry) row explicitly in heading and tooltip tag
-  const proofHeading = proofPanel.querySelector('.lk-title');
-  if (proofHeading) put(proofHeading, 'PROVED & PINNED IN LEAN');
-  const pinnedRow = proofPanel.querySelectorAll('tbody tr')[1];
-  if (pinnedRow) {
-    pinnedRow.dataset.tipTag = 'PINNED IN LEAN (CONTAINS sorry)';
-    pinnedRow.classList.add('dr-row-pinned');
-  }
 
   const detailsBody = el('div', 'dr-details-body');
   detailsBody.append(proofPanel);
@@ -788,7 +780,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
   const limitsCard = kit.list('NOT COVERED & LIMITS', '', [
     'Open means unexcluded, never favored: a door marked OPEN simply has no opened measurement ruling out its whole parameter space.',
-    'Proved vs pinned boundary: algebraic null curvature rigidity, the sharp 1-nat fluctuation cliff, the flat-FLRW variable-Λ integral, continuum f(R)/shear/log-area theorems, finite-jump classical-quantum tradeoff, and single-sprinkling α ∈ (2/3, 1) convergence are proved with zero sorry; the bundled pointwise-Clausius lift is pinned (contains sorry) and not yet proved.',
+    'Proved vs off-kernel boundary: algebraic null curvature rigidity, the pointwise-Clausius lift and six escape-door witnesses, the sharp 1-nat fluctuation cliff, the flat-FLRW variable-Λ integral, continuum f(R)/shear/log-area theorems, finite-jump classical-quantum tradeoff, and single-sprinkling α ∈ (2/3, 1) convergence are all proved in Lean with zero sorry; the 25-proposal scorecard and experimental limits are computed off-kernel (kernel authority 0).',
     'Mechanism specificity and non-analytic quarantine: every energy-leak experimental cap applies strictly to its stated mechanism (white-noise CSL X-rays, post-decoupling causal-set photon drift, or late jumps), never model-independently; analytic optomechanical and LHC limits do not transfer directly to non-analytic retarded causal-set wave operators.',
     'The horizon slider illustrates pure finite-dimensional spectral mathematics (E0): it proves entropy count alone never fixes modular variance, without claiming a gravitational backreaction model or interferometer signal.',
   ]);

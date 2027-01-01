@@ -91,7 +91,7 @@ export const CARDS = Object.freeze({
   }],
   doors: ['What could still be different about gravity', 'F(R,k) = c·Ric(k,k) · D ≤ δ < 1 ⇒ V < S (d → ∞)  vs  D → c, V/S → c', '7 doors · 0 of 25 pass all 5 rules · sharp 1-nat cliff', 'c-sorry', 'proved', 'special', {
     LEAN: 'nonlinear_chain_solutions_eq_gr_solutions, entropy_fluctuation_sharp_oneNat_threshold, flrw_variable_lambda_integral_and_bounds, oppenheim_matrix_schur_tradeoff · 3 standard axioms',
-    SCOPE: 'pointwise rigidity, continuum f(R)/shear/log-area, flat-FLRW leak integral, finite-jump tradeoff, and 1-nat spectral cliff proved (E0); pointwise-Clausius lift pinned (contains sorry); 25-proposal audit computed off-kernel',
+    SCOPE: 'pointwise rigidity & Clausius lift, continuum f(R)/shear/log-area, flat-FLRW leak integral, finite-jump tradeoff, single-sprinkling smearing, and 1-nat spectral cliff all proved in Lean (E0, zero sorry); 25-proposal audit computed off-kernel',
     'NOT COVERED': 'open doors are unexcluded, not favored; energy-leak caps are mechanism-specific; analytic wave bounds do not transfer to non-analytic causal-set operators',
     INTERACT: 'open each of the 7 doors, run Wasm sector/range checks, slide two equal-count horizons across the 1-nat cliff',
   }],
