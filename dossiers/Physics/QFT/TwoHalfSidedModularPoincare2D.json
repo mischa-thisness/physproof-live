@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.QFT.TwoHalfSidedModularPoincare2D",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Two nested algebras of observables with a common vacuum, one to each side, give the symmetries of two-dimensional spacetime, if the two light-like shifts they define commute.",
+    "formal_envelope": "A von Neumann algebra M, two smaller ones inside it and one unit vector, cyclic and separating. The modular flow of M moves one smaller algebra into itself forwards in time and the other one backwards. The two shifts commute.",
+    "proof_engine": "Each nested pair gives one group of shifts with positive energy. Modular flow rescales both, in opposite directions. Together with the assumption that they commute, this is the algebra of shifts and boosts."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.TwoHalfSidedModularPoincare2D.poincare2D_hsm_witness_and_noncommuting_control"
+    ],
+    "audit_notes": "Standard axioms only. The same file shows both cases: two shifted wedges of the free field, where the shifts commute, and a one-way wave on a line, where they don’t and no such representation exists."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wiesbrock1993",
+      "KahlerWiesbrock2001",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wiesbrock1993",
+        "ref": "Half-sided modular inclusions of von Neumann algebras, Commun. Math. Phys. 157, 83",
+        "role": "Two nested algebras give a shift"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "TwoHalfSidedModularPoincare2D",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers go on to three and four dimensions with more algebras. Here it is two dimensions, with one vector that stands for the vacuum.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has von Neumann algebras, no modular flow.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Algebras with a cyclic and separating vector; two dimensions.",
+      "where_idealization_breaks": [
+        "Four-dimensional symmetry.",
+        "Algebras without such a vector.",
+        "Why nature should contain such nested algebras."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cut a region out of spacetime and keep only what can be measured there. Modular theory gives this region a flow of its own, without any clock. Put a smaller region inside, at one light-like edge, and the two flows together make a shift along light. A second region at the other edge gives a second shift. Two shifts along light are time and space in disguise.",
+    "paper_vs_kernel_trap": "No spacetime is put in, but the algebras, their nesting and the commuting shifts are. The theorem doesn’t say where they come from. And the world it builds has one dimension of space.",
+    "key_equation_ascii": "U_pos(a) U_neg(b) = U_neg(b) U_pos(a)  =>  energy >= |momentum|",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "Take the wedge of points with x > |t|. Shift it along one light ray, then along the other. Both orders end at the same wedge, so the shifts commute. On a single light ray there is no second direction to go to, and the file shows that the order then matters."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The shifts commute",
+      "formal_binder": "BorchersShiftsCommute P",
+      "what_breaks_if_dropped": "For one-way waves on a half-line all other conditions hold, the shifts don’t commute, and no representation of the 2D symmetries fits.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.TwoHalfSidedModularPoincare2D.poincare2D_hsm_witness_and_noncommuting_control",
+      "witness_module": "PhysProof.Physics.QFT.TwoHalfSidedModularPoincare2D"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.0,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.TwoHalfSidedModularPoincare2D.two_halfSided_modular_inclusions_poincare2D",
+    "informal_claim": "If a von Neumann algebra with a cyclic and separating unit vector contains a negative and a positive half-sided modular inclusion whose Borchers shifts commute, there is exactly one unitary representation of the 2D Poincaré group that matches both shifts and the modular flow, with spectrum in the forward light cone.",
+    "key_tactic_idioms": [
+      "refine",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Give an example that meets every condition but one, and show that the conclusion fails for it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use more algebras for three and four dimensions."
+}

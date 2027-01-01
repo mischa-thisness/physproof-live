@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "No sorry and no project axiom in this file."
+    "audit_notes": "No sorry and no project axiom in this file. `NineLightDirections` shows that nine null directions per point are enough."
   },
   "literature": {
     "bib_keys": [

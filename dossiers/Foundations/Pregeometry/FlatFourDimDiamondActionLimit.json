@@ -128,5 +128,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Work out how far a single set strays, and add curvature."
+  "open_next_step": "Work out how far a single set strays. Constant curvature is done in DeSitterFourDimDiamondActionLimit; take one that changes from place to place."
 }

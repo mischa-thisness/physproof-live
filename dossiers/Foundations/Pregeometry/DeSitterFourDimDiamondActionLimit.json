@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.DeSitterFourDimDiamondActionLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In 4D de Sitter spacetime, the mean action of random points in a diamond, divided by the root of their density, tends to half the total curvature plus the area of the waist.",
+    "formal_envelope": "Four-dimensional de Sitter spacetime in flat slices, any expansion rate H > 0, and any diamond between two events there, at rest or moving. The points fall at random with even density. The mean runs over all random sets.",
+    "proof_engine": "The mean action is an integral over pairs of points. Ordered by the proper time between them, it becomes an integral over one variable. As the density grows, only short proper times and the waist are left."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.DeSitterFourDimDiamondActionLimit.desitter4d_upright_diamond_mean_action_limit",
+      "PhysProof.Pregeometry.DeSitterFourDimDiamondActionLimit.desitter4d_diamond_action_witnesses_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. The limit was also computed on a second route, without the file: 14.52 for H = 1 and half a duration of 1."
+  },
+  "literature": {
+    "bib_keys": [
+      "Dowker2021",
+      "MachetWang2021",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Dowker2021",
+        "ref": "Boundary contributions in the causal set action, Class. Quantum Grav. 38, 075018",
+        "role": "The conjecture: curvature plus the area of the waist"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DeSitterFourDimDiamondActionLimit",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Dowker conjectured curvature plus waist and checked it to first order. Here it is proved for de Sitter diamonds of every size.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has integrals and Poisson measures, not this action.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Diamonds inside the flat slices of 4D de Sitter spacetime; the mean over random sets.",
+      "where_idealization_breaks": [
+        "What a single random set gives.",
+        "Spacetimes whose curvature changes from place to place.",
+        "Einstein’s equation: for it one must compare many spacetimes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Replace a piece of spacetime by dots and keep only which dot comes before which. There is a way to count layers of dots that should give back the curvature. In this expanding universe it does, on average: half of the total curvature, and on top the area of the sphere where the diamond is widest. That extra term comes from the edge.",
+    "paper_vs_kernel_trap": "The result has two terms, and the second one is not curvature. In flat space it is all that is left. And this is a mean: a single set of dots can be far from it.",
+    "key_equation_ascii": "mean S / sqrt(rho) -> (1/2) integral R dV + (area of the waist)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ],
+    "try_it": "Take H = 1 and a diamond in which a clock at rest counts 2 from tip to tip. The limit is 4π · (4 ln cosh 1 − tanh² 1), about 14.5. In flat space only the waist would be left, 4π, about 12.6."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The area at the waist belongs to the limit",
+      "formal_binder": "deSitter4DiamondWaistArea H p q",
+      "what_breaks_if_dropped": "Without this term the limit is false for every diamond: the area is positive.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.DeSitterFourDimDiamondActionLimit.desitter4d_diamond_action_witnesses_and_controls",
+      "witness_module": "PhysProof.Foundations.Pregeometry.DeSitterFourDimDiamondActionLimit"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.0,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.DeSitterFourDimDiamondActionLimit.desitter4d_diamond_mean_action_limit",
+    "informal_claim": "For every H > 0 and every causal diamond in the flat slicing of 4D de Sitter spacetime, the mean 4D Benincasa–Dowker action of a Poisson sprinkling divided by the square root of its density tends to half the Einstein–Hilbert integral of the diamond plus its waist area term.",
+    "key_tactic_idioms": [
+      "calc",
+      "simp",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "If a limit has an extra term, name it in the title. Don’t call the whole limit “the Einstein action”.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show what single random sets do, or treat a family of spacetimes that is large enough to vary the metric."
+}

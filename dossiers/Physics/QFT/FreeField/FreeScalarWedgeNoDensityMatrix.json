@@ -65,7 +65,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "One free field with mass, its vacuum, one wedge, flat spacetime.",
       "where_idealization_breaks": [
-        "Bounded regions, other states, interactions and curved spacetime are left out.",
+        "Other states, interactions and curved spacetime are left out. Bounded regions have a page of their own, DoubleConeNoDensityMatrix.",
         "That the entropy is infinite is not proved."
       ],
       "missing_omnibus_upgrade": null
@@ -129,5 +129,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Do the same for bounded regions, or show that the entropy grows without limit on finer and finer grids."
+  "open_next_step": "Bounded regions are done in DoubleConeNoDensityMatrix. Next: prove the type of the algebra, or take a field without mass."
 }

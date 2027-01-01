@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.DoubleConeNoDensityMatrix",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For the free field with mass in flat 4D spacetime, the vacuum in a bounded double cone isn’t given by any density matrix.",
+    "formal_envelope": "One free scalar field with mass above zero in flat four-dimensional spacetime, and a double cone between two events, one in the future of the other. The state is the vacuum.",
+    "proof_engine": "The double cone is placed at the edge of a wedge. Near this edge the boosts of the wedge hardly move the vacuum, so there are operations that almost nobody notices. The criterion from AlmostCentralUnitariesNoDensityMatrix does the rest."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.DoubleConeNoDensityMatrix.doubleCone_no_density_matrix_of_wedge_almost_fixed_unitaries"
+    ],
+    "audit_notes": "Standard axioms only. It is also proved that the double cone with its edge and without it has the same algebra."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2018QFTEntanglement",
+      "BisognanoWichmann1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Entanglement properties of quantum field theory, Rev. Mod. Phys. 90, 045003",
+        "role": "Why regions of a field have no density matrix"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DoubleConeNoDensityMatrix",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Textbooks prove more, the type of the algebra. Here only the missing density matrix is proved, and every step is checked by computer.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The free scalar field with mass above 0 in flat 4D spacetime.",
+      "where_idealization_breaks": [
+        "Fields without mass or that act on each other.",
+        "Curved spacetime.",
+        "The entropy of the region."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cut a bounded piece out of empty space. Empty space is full of links across the cut, and at ever smaller distances there are ever more of them. So the piece has no list of chances that describes it, not even one that is infinitely long.",
+    "paper_vs_kernel_trap": "No density matrix is not the same as infinite entropy. Entropy isn’t defined for the region in this file. It only says that the usual formula, −Tr ρ log ρ, has no ρ to start from.",
+    "key_equation_ascii": "no K, rho, pi with <0|x|0> = Tr(rho pi(x)) for all x in the double cone",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "Compare with a chain of finitely many springs. There every piece has a density matrix. It is the infinitely many short waves of a field that take it away."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The two tips are time-like to each other",
+      "formal_binder": "lorentzInner (b - a) (b - a) < 0",
+      "what_breaks_if_dropped": "For other pairs of points the double cone has no inside, and there is nothing to say about a region.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.0,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.DoubleConeNoDensityMatrix.freeScalar_doubleCone_no_density_matrix",
+    "informal_claim": "For the free scalar field of mass m > 0 in 4D Minkowski spacetime and every double cone between time-like separated events, no Hilbert space K, density operator on K and *-isomorphism of the double cone’s von Neumann algebra onto all bounded operators of K reproduce the vacuum expectation values.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Say exactly what is missing: a density matrix. Don’t turn it into a sentence on entropy.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the type of the algebra, or treat the field without mass."
+}

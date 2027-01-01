@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.Gravity.MetricFieldAtlas",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The library wrote 4D spacetimes in several ways. A metric field on one chart joins them, and it is proved what gets lost if one looks at a single point.",
+    "formal_envelope": "A smooth metric with one time and three space directions on an open set of four-dimensional coordinate space. One chart only.",
+    "proof_engine": "The same metric can be written as a table of numbers or as a smooth form, and one can go back and forth. A smooth map that keeps light directions stretches the metric by one smooth factor. At a point, the heat rule fixes the field equation up to one number."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.MetricFieldAtlas.minkowskiOpenMetricField_flat_and_alexandrov_zeeman",
+      "PhysProof.MetricFieldAtlas.conformallyFlatRegion_toOpenMetricField_poisson_and_chronology"
+    ],
+    "audit_notes": "Standard axioms only. The example for the loss is flat space rescaled by a factor that is 1 at the origin and changes only at third order there."
+  },
+  "literature": {
+    "bib_keys": [
+      "Malament1977",
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Malament1977",
+        "ref": "The class of continuous timelike curves determines the topology of spacetime, J. Math. Phys. 18, 1399",
+        "role": "Light cones and what they fix"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "MetricFieldAtlas",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Malament starts from timelike curves alone. Here the chart, the metric and a smooth map are given.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has manifolds and metrics on vector bundles, not these links.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One smooth 4D chart.",
+      "where_idealization_breaks": [
+        "Spacetimes that need several charts.",
+        "Regions with one dimension of space.",
+        "Spacetimes given only by an order of events."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Four maps of the same city, each by another author. This file is the key that says which street on one map is which street on the other. It also says what the smallest map leaves out: a picture of a single crossing doesn’t show how the streets run further on.",
+    "paper_vs_kernel_trap": "At one point the heat rule gives the field equation only up to a number, and this number may differ from point to point. Einstein’s equation in a region needs more, conserved energy and a connected region.",
+    "key_equation_ascii": "g2(df v, df w) = Omega g1(v, w);  at a point: Ric = 8 pi G T + f g",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Stretch flat space by the factor exp(2t³), t being time. At t = 0 nothing in the value, the slope or the curvature tells you. One unit later the curvature is no longer zero."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "More than one point",
+      "formal_binder": "x ∈ M.domain",
+      "what_breaks_if_dropped": "Two metrics can agree in all that the heat rule sees at the origin and have different curvature one unit away.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MetricFieldAtlas.openMetricField_toJacobsonData_pointwise_proportional_and_lossiness",
+      "witness_module": "PhysProof.Physics.Gravity.MetricFieldAtlas"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.9,
+    "computation_weight": 0.0,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MetricFieldAtlas.openMetricField_nullCone_equiv_and_conformal_factor",
+    "informal_claim": "On open subsets of 4D coordinate space, smooth Lorentzian matrix fields and smooth Lorentz bilinear forms are inverse to each other, and a smooth map that sends null vectors to null vectors pulls one metric back to a unique smooth multiple of the other. The factor is positive wherever the derivative is invertible.",
+    "key_tactic_idioms": [
+      "ext",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "If two descriptions are joined, prove both directions, and prove what is lost if only one of them holds.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Let several charts overlap, and carry the results over to manifolds."
+}

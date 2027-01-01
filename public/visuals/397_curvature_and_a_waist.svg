@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Counting random dots in an expanding universe gives curvature, plus the area of a waist</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0580 · DeSitterFourDimDiamondActionLimit · de Sitter spacetime in four dimensions · the mean over all random sets of dots</text>
+<rect x="36" y="98" width="330" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">A diamond between two events, with its dots</text>
+<path d="M186.0 142.0 L292.0 248.0 L186.0 354.0 L80.0 248.0 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.8" fill-opacity="0.08"/>
+<circle cx="193.6" cy="219.5" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="92.3" cy="249.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="170.0" cy="317.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="202.3" cy="226.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="118.3" cy="265.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="215.4" cy="220.9" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="224.2" cy="232.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="146.6" cy="266.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="176.1" cy="205.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="131.7" cy="263.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="191.3" cy="327.5" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="234.6" cy="203.0" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="168.6" cy="302.5" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="112.2" cy="245.7" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="242.1" cy="263.5" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="227.4" cy="268.0" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="202.9" cy="238.7" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="180.5" cy="282.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="161.8" cy="283.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="97.1" cy="237.2" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="196.5" cy="329.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="139.0" cy="230.0" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="129.5" cy="244.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="204.9" cy="197.7" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="158.3" cy="262.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="189.3" cy="272.9" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="163.2" cy="226.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="210.2" cy="173.5" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="133.5" cy="215.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="178.8" cy="244.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="152.6" cy="198.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="192.0" cy="173.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="135.4" cy="219.7" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="192.9" cy="307.2" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="149.9" cy="189.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="128.1" cy="251.7" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="134.9" cy="288.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="258.2" cy="243.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="218.4" cy="311.5" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="239.0" cy="243.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="150.5" cy="311.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="154.3" cy="258.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="191.6" cy="339.9" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="172.0" cy="326.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="133.4" cy="204.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="131.0" cy="266.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="135.0" cy="230.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="155.0" cy="239.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="186.3" cy="254.7" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="173.3" cy="180.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="116.5" cy="242.4" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="233.7" cy="260.0" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="149.1" cy="251.9" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="197.8" cy="308.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="102.5" cy="260.8" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="132.7" cy="200.7" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="243.7" cy="249.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="199.1" cy="303.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="273.4" cy="236.0" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="209.9" cy="249.2" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="188.6" cy="288.9" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="175.9" cy="255.1" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="181.3" cy="341.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="105.8" cy="235.7" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="164.4" cy="245.3" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="114.2" cy="233.5" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="189.3" cy="213.9" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="197.5" cy="235.4" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="212.3" cy="250.6" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<circle cx="201.0" cy="290.5" r="1.7" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="0.8"/>
+<ellipse cx="186" cy="248" rx="106" ry="13" fill="none" stroke="#FBBF24" stroke-width="2"/>
+<circle cx="186" cy="142" r="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="186" cy="354" r="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<text x="198" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="start">end</text>
+<text x="198" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="start">start</text>
+<text x="300" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FBBF24" text-anchor="start">waist,</text>
+<text x="300" y="261" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FBBF24" text-anchor="start">a sphere</text>
+<text x="201" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">Only “before or after” is used.</text>
+<rect x="390" y="98" width="534" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="404" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">The limit, in units of 4π/H²</text>
+<line x1="440" y1="348" x2="900" y2="348" stroke="#8B97AC" stroke-width="1"/>
+<line x1="440" y1="136" x2="440" y2="348" stroke="#8B97AC" stroke-width="1"/>
+<line x1="436.0" y1="348.0" x2="440.0" y2="348.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="432.0" y="352.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="436.0" y1="301.9130434782609" x2="440.0" y2="301.9130434782609" stroke="#8B97AC" stroke-width="1"/>
+<text x="432.0" y="305.9130434782609" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="436.0" y1="255.82608695652175" x2="440.0" y2="255.82608695652175" stroke="#8B97AC" stroke-width="1"/>
+<text x="432.0" y="259.82608695652175" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="436.0" y1="209.7391304347826" x2="440.0" y2="209.7391304347826" stroke="#8B97AC" stroke-width="1"/>
+<text x="432.0" y="213.7391304347826" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">3</text>
+<line x1="436.0" y1="163.65217391304347" x2="440.0" y2="163.65217391304347" stroke="#8B97AC" stroke-width="1"/>
+<text x="432.0" y="167.65217391304347" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">4</text>
+<line x1="440.0" y1="348.0" x2="440.0" y2="352.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="440.0" y="365.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="555.0" y1="348.0" x2="555.0" y2="352.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="555.0" y="365.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0.5</text>
+<line x1="670.0" y1="348.0" x2="670.0" y2="352.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="670.0" y="365.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="785.0" y1="348.0" x2="785.0" y2="352.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="785.0" y="365.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1.5</text>
+<line x1="900.0" y1="348.0" x2="900.0" y2="352.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="900.0" y="365.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<path d="M440.0 348.0 L444.6 348.0 L449.2 347.9 L453.8 347.8 L458.4 347.7 L463.0 347.5 L467.6 347.3 L472.2 347.1 L476.8 346.8 L481.4 346.5 L486.0 346.2 L490.6 345.8 L495.2 345.4 L499.8 345.0 L504.4 344.6 L509.0 344.1 L513.6 343.6 L518.2 343.1 L522.8 342.5 L527.4 341.9 L532.0 341.3 L536.6 340.7 L541.2 340.1 L545.8 339.5 L550.4 338.8 L555.0 338.2 L559.6 337.5 L564.2 336.8 L568.8 336.1 L573.4 335.4 L578.0 334.7 L582.6 334.0 L587.2 333.3 L591.8 332.6 L596.4 331.9 L601.0 331.2 L605.6 330.5 L610.2 329.8 L614.8 329.1 L619.4 328.4 L624.0 327.7 L628.6 327.0 L633.2 326.3 L637.8 325.7 L642.4 325.0 L647.0 324.4 L651.6 323.7 L656.2 323.1 L660.8 322.5 L665.4 321.9 L670.0 321.3 L674.6 320.7 L679.2 320.1 L683.8 319.6 L688.4 319.0 L693.0 318.5 L697.6 317.9 L702.2 317.4 L706.8 316.9 L711.4 316.4 L716.0 316.0 L720.6 315.5 L725.2 315.1 L729.8 314.6 L734.4 314.2 L739.0 313.8 L743.6 313.4 L748.2 313.0 L752.8 312.6 L757.4 312.2 L762.0 311.9 L766.6 311.5 L771.2 311.2 L775.8 310.9 L780.4 310.5 L785.0 310.2 L789.6 309.9 L794.2 309.7 L798.8 309.4 L803.4 309.1 L808.0 308.9 L812.6 308.6 L817.2 308.4 L821.8 308.1 L826.4 307.9 L831.0 307.7 L835.6 307.5 L840.2 307.3 L844.8 307.1 L849.4 306.9 L854.0 306.7 L858.6 306.5 L863.2 306.3 L867.8 306.2 L872.4 306.0 L877.0 305.9 L881.6 305.7 L886.2 305.6 L890.8 305.4 L895.4 305.3 L900.0 305.2 L900.0 348.0 L895.4 348.0 L890.8 348.0 L886.2 348.0 L881.6 348.0 L877.0 348.0 L872.4 348.0 L867.8 348.0 L863.2 348.0 L858.6 348.0 L854.0 348.0 L849.4 348.0 L844.8 348.0 L840.2 348.0 L835.6 348.0 L831.0 348.0 L826.4 348.0 L821.8 348.0 L817.2 348.0 L812.6 348.0 L808.0 348.0 L803.4 348.0 L798.8 348.0 L794.2 348.0 L789.6 348.0 L785.0 348.0 L780.4 348.0 L775.8 348.0 L771.2 348.0 L766.6 348.0 L762.0 348.0 L757.4 348.0 L752.8 348.0 L748.2 348.0 L743.6 348.0 L739.0 348.0 L734.4 348.0 L729.8 348.0 L725.2 348.0 L720.6 348.0 L716.0 348.0 L711.4 348.0 L706.8 348.0 L702.2 348.0 L697.6 348.0 L693.0 348.0 L688.4 348.0 L683.8 348.0 L679.2 348.0 L674.6 348.0 L670.0 348.0 L665.4 348.0 L660.8 348.0 L656.2 348.0 L651.6 348.0 L647.0 348.0 L642.4 348.0 L637.8 348.0 L633.2 348.0 L628.6 348.0 L624.0 348.0 L619.4 348.0 L614.8 348.0 L610.2 348.0 L605.6 348.0 L601.0 348.0 L596.4 348.0 L591.8 348.0 L587.2 348.0 L582.6 348.0 L578.0 348.0 L573.4 348.0 L568.8 348.0 L564.2 348.0 L559.6 348.0 L555.0 348.0 L550.4 348.0 L545.8 348.0 L541.2 348.0 L536.6 348.0 L532.0 348.0 L527.4 348.0 L522.8 348.0 L518.2 348.0 L513.6 348.0 L509.0 348.0 L504.4 348.0 L499.8 348.0 L495.2 348.0 L490.6 348.0 L486.0 348.0 L481.4 348.0 L476.8 348.0 L472.2 348.0 L467.6 348.0 L463.0 348.0 L458.4 348.0 L453.8 348.0 L449.2 348.0 L444.6 348.0 L440.0 348.0 Z" fill="#FBBF24" stroke="none" stroke-width="0" fill-opacity="0.25"/>
+<path d="M440.0 348.0 L444.6 348.0 L449.2 347.9 L453.8 347.8 L458.4 347.7 L463.0 347.5 L467.6 347.3 L472.2 347.1 L476.8 346.8 L481.4 346.5 L486.0 346.1 L490.6 345.7 L495.2 345.3 L499.8 344.8 L504.4 344.3 L509.0 343.7 L513.6 343.1 L518.2 342.5 L522.8 341.8 L527.4 341.1 L532.0 340.3 L536.6 339.5 L541.2 338.6 L545.8 337.7 L550.4 336.7 L555.0 335.7 L559.6 334.6 L564.2 333.5 L568.8 332.4 L573.4 331.2 L578.0 329.9 L582.6 328.6 L587.2 327.3 L591.8 325.9 L596.4 324.4 L601.0 322.9 L605.6 321.4 L610.2 319.8 L614.8 318.2 L619.4 316.5 L624.0 314.7 L628.6 312.9 L633.2 311.1 L637.8 309.2 L642.4 307.3 L647.0 305.3 L651.6 303.3 L656.2 301.2 L660.8 299.1 L665.4 297.0 L670.0 294.8 L674.6 292.5 L679.2 290.2 L683.8 287.9 L688.4 285.6 L693.0 283.2 L697.6 280.7 L702.2 278.2 L706.8 275.7 L711.4 273.2 L716.0 270.6 L720.6 268.0 L725.2 265.3 L729.8 262.6 L734.4 259.9 L739.0 257.1 L743.6 254.4 L748.2 251.5 L752.8 248.7 L757.4 245.8 L762.0 242.9 L766.6 240.0 L771.2 237.1 L775.8 234.1 L780.4 231.1 L785.0 228.1 L789.6 225.0 L794.2 221.9 L798.8 218.9 L803.4 215.7 L808.0 212.6 L812.6 209.5 L817.2 206.3 L821.8 203.1 L826.4 199.9 L831.0 196.7 L835.6 193.4 L840.2 190.2 L844.8 186.9 L849.4 183.6 L854.0 180.3 L858.6 177.0 L863.2 173.7 L867.8 170.3 L872.4 167.0 L877.0 163.6 L881.6 160.2 L886.2 156.8 L890.8 153.4 L895.4 150.0 L900.0 146.6 L900.0 305.2 L895.4 305.3 L890.8 305.4 L886.2 305.6 L881.6 305.7 L877.0 305.9 L872.4 306.0 L867.8 306.2 L863.2 306.3 L858.6 306.5 L854.0 306.7 L849.4 306.9 L844.8 307.1 L840.2 307.3 L835.6 307.5 L831.0 307.7 L826.4 307.9 L821.8 308.1 L817.2 308.4 L812.6 308.6 L808.0 308.9 L803.4 309.1 L798.8 309.4 L794.2 309.7 L789.6 309.9 L785.0 310.2 L780.4 310.5 L775.8 310.9 L771.2 311.2 L766.6 311.5 L762.0 311.9 L757.4 312.2 L752.8 312.6 L748.2 313.0 L743.6 313.4 L739.0 313.8 L734.4 314.2 L729.8 314.6 L725.2 315.1 L720.6 315.5 L716.0 316.0 L711.4 316.4 L706.8 316.9 L702.2 317.4 L697.6 317.9 L693.0 318.5 L688.4 319.0 L683.8 319.6 L679.2 320.1 L674.6 320.7 L670.0 321.3 L665.4 321.9 L660.8 322.5 L656.2 323.1 L651.6 323.7 L647.0 324.4 L642.4 325.0 L637.8 325.7 L633.2 326.3 L628.6 327.0 L624.0 327.7 L619.4 328.4 L614.8 329.1 L610.2 329.8 L605.6 330.5 L601.0 331.2 L596.4 331.9 L591.8 332.6 L587.2 333.3 L582.6 334.0 L578.0 334.7 L573.4 335.4 L568.8 336.1 L564.2 336.8 L559.6 337.5 L555.0 338.2 L550.4 338.8 L545.8 339.5 L541.2 340.1 L536.6 340.7 L532.0 341.3 L527.4 341.9 L522.8 342.5 L518.2 343.1 L513.6 343.6 L509.0 344.1 L504.4 344.6 L499.8 345.0 L495.2 345.4 L490.6 345.8 L486.0 346.2 L481.4 346.5 L476.8 346.8 L472.2 347.1 L467.6 347.3 L463.0 347.5 L458.4 347.7 L453.8 347.8 L449.2 347.9 L444.6 348.0 L440.0 348.0 Z" fill="#34D399" stroke="none" stroke-width="0" fill-opacity="0.22"/>
+<path d="M440.0 348.0 L444.6 348.0 L449.2 347.9 L453.8 347.8 L458.4 347.7 L463.0 347.5 L467.6 347.3 L472.2 347.1 L476.8 346.8 L481.4 346.5 L486.0 346.2 L490.6 345.8 L495.2 345.4 L499.8 345.0 L504.4 344.6 L509.0 344.1 L513.6 343.6 L518.2 343.1 L522.8 342.5 L527.4 341.9 L532.0 341.3 L536.6 340.7 L541.2 340.1 L545.8 339.5 L550.4 338.8 L555.0 338.2 L559.6 337.5 L564.2 336.8 L568.8 336.1 L573.4 335.4 L578.0 334.7 L582.6 334.0 L587.2 333.3 L591.8 332.6 L596.4 331.9 L601.0 331.2 L605.6 330.5 L610.2 329.8 L614.8 329.1 L619.4 328.4 L624.0 327.7 L628.6 327.0 L633.2 326.3 L637.8 325.7 L642.4 325.0 L647.0 324.4 L651.6 323.7 L656.2 323.1 L660.8 322.5 L665.4 321.9 L670.0 321.3 L674.6 320.7 L679.2 320.1 L683.8 319.6 L688.4 319.0 L693.0 318.5 L697.6 317.9 L702.2 317.4 L706.8 316.9 L711.4 316.4 L716.0 316.0 L720.6 315.5 L725.2 315.1 L729.8 314.6 L734.4 314.2 L739.0 313.8 L743.6 313.4 L748.2 313.0 L752.8 312.6 L757.4 312.2 L762.0 311.9 L766.6 311.5 L771.2 311.2 L775.8 310.9 L780.4 310.5 L785.0 310.2 L789.6 309.9 L794.2 309.7 L798.8 309.4 L803.4 309.1 L808.0 308.9 L812.6 308.6 L817.2 308.4 L821.8 308.1 L826.4 307.9 L831.0 307.7 L835.6 307.5 L840.2 307.3 L844.8 307.1 L849.4 306.9 L854.0 306.7 L858.6 306.5 L863.2 306.3 L867.8 306.2 L872.4 306.0 L877.0 305.9 L881.6 305.7 L886.2 305.6 L890.8 305.4 L895.4 305.3 L900.0 305.2" fill="none" stroke="#FBBF24" stroke-width="2"/>
+<path d="M440.0 348.0 L444.6 348.0 L449.2 347.9 L453.8 347.8 L458.4 347.7 L463.0 347.5 L467.6 347.3 L472.2 347.1 L476.8 346.8 L481.4 346.5 L486.0 346.1 L490.6 345.7 L495.2 345.3 L499.8 344.8 L504.4 344.3 L509.0 343.7 L513.6 343.1 L518.2 342.5 L522.8 341.8 L527.4 341.1 L532.0 340.3 L536.6 339.5 L541.2 338.6 L545.8 337.7 L550.4 336.7 L555.0 335.7 L559.6 334.6 L564.2 333.5 L568.8 332.4 L573.4 331.2 L578.0 329.9 L582.6 328.6 L587.2 327.3 L591.8 325.9 L596.4 324.4 L601.0 322.9 L605.6 321.4 L610.2 319.8 L614.8 318.2 L619.4 316.5 L624.0 314.7 L628.6 312.9 L633.2 311.1 L637.8 309.2 L642.4 307.3 L647.0 305.3 L651.6 303.3 L656.2 301.2 L660.8 299.1 L665.4 297.0 L670.0 294.8 L674.6 292.5 L679.2 290.2 L683.8 287.9 L688.4 285.6 L693.0 283.2 L697.6 280.7 L702.2 278.2 L706.8 275.7 L711.4 273.2 L716.0 270.6 L720.6 268.0 L725.2 265.3 L729.8 262.6 L734.4 259.9 L739.0 257.1 L743.6 254.4 L748.2 251.5 L752.8 248.7 L757.4 245.8 L762.0 242.9 L766.6 240.0 L771.2 237.1 L775.8 234.1 L780.4 231.1 L785.0 228.1 L789.6 225.0 L794.2 221.9 L798.8 218.9 L803.4 215.7 L808.0 212.6 L812.6 209.5 L817.2 206.3 L821.8 203.1 L826.4 199.9 L831.0 196.7 L835.6 193.4 L840.2 190.2 L844.8 186.9 L849.4 183.6 L854.0 180.3 L858.6 177.0 L863.2 173.7 L867.8 170.3 L872.4 167.0 L877.0 163.6 L881.6 160.2 L886.2 156.8 L890.8 153.4 L895.4 150.0 L900.0 146.6" fill="none" stroke="#34D399" stroke-width="2.4"/>
+<circle cx="670.0" cy="294.8" r="4.5" fill="#EEF2F8" stroke="#EEF2F8" stroke-width="1"/>
+<text x="658.0" y="280.8" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="end">1.16, times 4π: 14.5</text>
+<text x="893.1" y="281.2" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#34D399" text-anchor="end">half the total curvature</text>
+<text x="773.5" y="331.9" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#FBBF24" text-anchor="start">area of the waist</text>
+<text x="670" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">H × half the time a clock at rest counts from start to end</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The mean action, divided by the root of the density of</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">dots, tends to half the total curvature plus the area</text>
+<text x="61" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">of the waist.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  For every expansion rate H and every such diamond.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  What a single set of dots gives.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Other universes, or Einstein’s equation. For that one</text>
+<text x="519" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">must compare many spacetimes.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Dowker conjectured this form in 2021.</text>
+</svg>

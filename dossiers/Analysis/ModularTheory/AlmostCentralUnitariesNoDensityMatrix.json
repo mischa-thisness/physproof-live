@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.AlmostCentralUnitariesNoDensityMatrix",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If an algebra contains isometries that commute better and better with everything in a given state, and don’t tend to a phase there, no density matrix describes the state.",
+    "formal_envelope": "An algebra of operators with its adjoints, a vector Ω, and a sequence of isometries in the algebra. Their commutators vanish in the state, evenly over all operators. Their mean tends to a number c with |c| < 1.",
+    "proof_engine": "Suppose there were a density matrix. Test the commutators on operators between two of its eigenvectors. Then the isometries must act almost like a phase on the weight of the state, and that forces |c| = 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Analysis.ModularTheory.AlmostCentralUnitariesNoDensityMatrix.almost_central_unitaries_witnesses_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. Two controls in the file: with |c| = 1 a density matrix can exist, and without isometries too."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2018QFTEntanglement",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Entanglement properties of quantum field theory, Rev. Mod. Phys. 90, 045003",
+        "role": "Why regions of a field have no density matrix"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "AlmostCentralUnitariesNoDensityMatrix",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The review explains in words why regions of a field have no density matrix. The criterion here is our own wording of a known kind of argument.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has operators and adjoints, not this criterion.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Algebras that are a copy of all bounded operators on some space; exact states.",
+      "where_idealization_breaks": [
+        "Which type the algebra has.",
+        "Density matrices on algebras that are not a full copy of all operators."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A density matrix lists chances for the states of a system. If there is one, the system can’t hide a rotation that nobody inside the system can notice, except a trivial one. This file turns that around: find such hidden rotations that are not trivial, and you know that no list of chances exists.",
+    "paper_vs_kernel_trap": "The conclusion is about one state and one algebra, and it excludes a density matrix for a full copy of all operators. It doesn’t say that the entropy is infinite.",
+    "key_equation_ascii": "[x_n, y] -> 0 in the state, mean of x_n -> c, |c| < 1  =>  no rho",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "Take a system with two levels and let every x be the same phase factor. All commutators are zero, but |c| = 1, and of course this system has a density matrix. The condition |c| < 1 is what does the work."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The mean stays below 1",
+      "formal_binder": "‖c‖ < 1",
+      "what_breaks_if_dropped": "A phase factor commutes with everything and has |c| = 1. Then a density matrix may exist, as an example with two levels shows.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Analysis.ModularTheory.AlmostCentralUnitariesNoDensityMatrix.almost_central_unitaries_witnesses_and_controls",
+      "witness_module": "PhysProof.Analysis.ModularTheory.AlmostCentralUnitariesNoDensityMatrix"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.05,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.ModularTheory.AlmostCentralUnitariesNoDensityMatrix.no_density_operator_of_almost_central_unitaries",
+    "informal_claim": "Let a *-algebra of bounded operators contain isometries whose commutators vanish in a vector state uniformly in the operator norm and that tend weakly in this state to c times it with |c| < 1. Then no *-isomorphism onto all bounded operators of a Hilbert space and no density operator there reproduce the state.",
+    "key_tactic_idioms": [
+      "calc",
+      "positivity",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Test a criterion from both sides: drop each condition and look for a system that has a density matrix.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Decide the type of the algebra from the same kind of sequence."
+}

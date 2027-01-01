@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Gravity.NineLightDirections",
+  "fingerprints": {
+    "decl_sig_sha256": "224835fd67a0be14961ccccbb58e54c800ea700859f7d3d3aaa1d54980a74e3c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The heat rule in nine well-chosen light directions at each point is enough for Einstein's equation. In flat space, eight directions that are the same everywhere don't suffice.",
+    "formal_envelope": "A smooth 4D Lorentzian metric on a connected patch and a smooth, symmetric, conserved source. The squares of the nine null directions are linearly independent. The rule's error vanishes faster than the square of the stretch.",
+    "proof_engine": "Nine independent squares leave only the metric among ten numbers. Continuity does the rest."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "MartinezRodriguezRuizRodriguez2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of Spacetime: The Einstein Equation of State",
+        "role": "The source of the idea"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NineLightDirections",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "MartinezRodriguezRuizRodriguez2026",
+          "ref": "Appendix B",
+          "role": "Uses nine particular null vectors for the same algebra"
+        }
+      ]
+    },
+    "hypothesis_delta": "`LightBeamExistence` asks for the rule in every null direction. Here nine per point, or a countable list of beams, do.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A smooth 4D Lorentzian metric on a connected patch, with a smooth, symmetric, conserved source.",
+      "where_idealization_breaks": [
+        "The source that eight fixed directions miss is constant and may not be realistic matter."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Ten numbers describe a source at a point. Light can't notice a multiple of the metric. Nine null directions read off the rest.",
+    "paper_vs_kernel_trap": "This removes repetition, not physics: for a smooth source the rule in nine directions implies it in all. The heat rule, the temperature and entropy = area / 4G stay assumptions.",
+    "key_equation_ascii": "heat = T dS + o(e^2) in nine null directions per point <-> G + Lambda g = 8 pi G T for some Lambda, for conserved T",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nine independent squares",
+      "formal_binder": "(hind : ∀ x ∈ U, LinearIndependent ℝ fun i => vecMulVec (k x i) (k x i))",
+      "what_breaks_if_dropped": "Nine directions on one circle of the sky have only five independent squares. In flat space a constant source can then obey the rule and break Einstein's equation.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EinsteinFromClausius.flat_clausius_suffices_iff_nine_directions",
+      "witness_module": "PhysProof.Physics.Gravity.NineLightDirections"
+    },
+    {
+      "hypothesis_label": "Conserved source",
+      "formal_binder": "(hcons : ∀ x ∈ U, ∀ e, divergence g T e x = 0)",
+      "what_breaks_if_dropped": "Einstein's equation forces the source to be conserved, the heat rule alone doesn't.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EinsteinFromClausius.einstein_equation_iff_clausius_in_nine_directions",
+    "informal_claim": "On a connected 4D patch with a smooth, symmetric, conserved source, the field equation with some constant Lambda holds exactly if heat = T dS to second order on a beam in each of nine null directions with independent squares at every point.",
+    "key_tactic_idioms": [
+      "linarith",
+      "refine",
+      "fin_cases"
+    ],
+    "anti_goodhart_lesson": "A smallest number needs its condition: eight fixed directions fail in flat space, but one per point can suffice.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find how few smoothly varying light directions suffice. A counter-test outside this file shows that eight can in flat space."
+}

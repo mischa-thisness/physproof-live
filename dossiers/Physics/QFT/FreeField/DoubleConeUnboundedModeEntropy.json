@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.DoubleConeUnboundedModeEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Inside any double cone of flat 4D spacetime, finitely many independent vibrations of the free field hold as much vacuum entropy as you like.",
+    "formal_envelope": "One free scalar field with mass above zero, its vacuum, and any double cone that isn’t empty. For every number B there are finitely many vibrations in it whose entropy is above B, and the sizes of their fluctuations stay below one bound.",
+    "proof_engine": "One small vibration has some entropy. Smaller copies of it, far enough from each other, hardly know of each other, so their entropies nearly add up. Many of them fit in any region."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.FreeField.DoubleConeUnboundedModeEntropy.doubleCone_mode_entropy_witness_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. Controls: vibrations in a pure state have entropy 0, and a given number of them with bounded fluctuations has bounded entropy."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2018QFTEntanglement",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Entanglement properties of quantum field theory, Rev. Mod. Phys. 90, 045003",
+        "role": "Why regions of a field have no density matrix"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DoubleConeUnboundedModeEntropy",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The review says that the entropy of a region is infinite. Here only finitely many vibrations at a time are counted.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finitely many vibrations of the free field with mass, flat 4D spacetime.",
+      "where_idealization_breaks": [
+        "An entropy of the region as a whole, which isn’t defined here.",
+        "Fields without mass or that act on each other.",
+        "Curved spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Listen to one small spot of empty space and you hear a faint noise, because the spot is linked to its surroundings. A second, smaller spot beside it adds its own noise. There is always room for one more, so the sum has no upper end.",
+    "paper_vs_kernel_trap": "The entropy is that of a finite list of vibrations, each time a longer one. The theorem doesn’t add them all up, and it doesn’t define an entropy for the region.",
+    "key_equation_ascii": "for every B there are N modes in O with S(N modes) > B",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "tomita-takesaki"
+    ],
+    "try_it": "Fix the number of vibrations at ten and keep their fluctuations bounded. Then the entropy has a ceiling. Only if the list may grow does the ceiling go away."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The number of vibrations isn’t fixed",
+      "formal_binder": "∃ N : ℕ",
+      "what_breaks_if_dropped": "With N fixed and bounded fluctuations the entropy is bounded too, so more and more vibrations are needed.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.QFT.FreeField.DoubleConeUnboundedModeEntropy.doubleCone_mode_entropy_witness_and_controls",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.DoubleConeUnboundedModeEntropy"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.0,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.FreeField.DoubleConeUnboundedModeEntropy.doubleCone_vacuum_finiteMode_entropy_unbounded",
+    "informal_claim": "For the free scalar field of mass m > 0 and any nonempty open double cone in 4D Minkowski spacetime there is a constant C such that for every B finitely many canonical modes localised in the cone, pairwise space-like and with covariances at most C, have a vacuum density operator with entropy above B.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "A quantity that grows without bound over finite lists is not a value for the whole. Say which one you have.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Define an entropy for the region and prove that it is infinite."
+}
