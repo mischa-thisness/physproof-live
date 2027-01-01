@@ -184,7 +184,7 @@ references:
     doi: "10.5281/zenodo.25858984"
     url: "https://physproof.thisness.us/papers/two-programs-kept-apart.pdf"
     license: CC-BY-4.0
-    scope: "Unreviewed Zenodo preprint (CC BY 4.0) reporting Lean 4 noninterference and liveness proofs down to the 762-line RISC-V Verilog text in physproof-system (concept DOI 10.5281/zenodo.25858983)."
+    scope: "Unreviewed Zenodo preprint (CC BY 4.0) reporting Lean 4 noninterference and progress proofs down to the 762-line RISC-V Verilog text in physproof-system (concept DOI 10.5281/zenodo.25858983)."
   - type: unpublished
     title: "Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Lambda (Model 1) with DESI DR2 and supernovae"
     authors:
