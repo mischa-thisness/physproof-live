@@ -1301,6 +1301,45 @@ const FIGS = {
       [0.03, 0.1, 0.24, 0.85, 'Where both agree', 'x ≤ 1: score and value are equal.', 'As long as nobody plays for the score, it is a fair measure.'],
     ],
   },
+
+  law: {
+    draw(g, p, W, H, t, s) {
+      const z0 = 1 + Math.exp(-1), z1 = 1 + Math.exp(-2), df = -Math.log(z1 / z0);
+      const p0 = 1 / z0, p1 = Math.exp(-1) / z0;
+      const theta = t ? Math.PI * wave(t, 0.75) : Math.PI / 2;
+      const c2 = Math.cos(theta / 2) ** 2, s2 = 1 - c2;
+      const bars = [[-1, p1 * s2], [0, p0 * c2], [1, p1 * c2], [2, p0 * s2]];
+      const meanW = bars.reduce((acc, [w, pr]) => acc + w * pr, 0);
+      const left = s ? W * 0.06 : W * 0.04, right = s ? W * 0.94 : W * 0.46;
+      const x = scale(-1.6, 2.6, left, right), y = scale(0, 0.82, H * 0.82, H * 0.14);
+      p.box(left, H * 0.14, x(df) - left, H * 0.68, C.open, 0.08);
+      p.line([[left, y(0)], [right, y(0)]], C.edge, 1);
+      const bw = Math.max(4, (right - left) * 0.13);
+      for (const [w, pr] of bars) p.box(x(w) - bw / 2, y(pr), bw, y(0) - y(pr), w < df ? C.open : C.neon, 0.85);
+      p.line([[x(df), H * 0.14], [x(df), y(0)]], C.ok, 1.4, [3, 2]);
+      p.line([[x(meanW), H * 0.14], [x(meanW), y(0)]], C.hi, 1.5);
+      if (s) return;
+      p.text(x(df) - 3, H * 0.11, 'ΔF', C.ok, 'right');
+      p.text(x(meanW) + 4, H * 0.11, '⟨W⟩', C.hi);
+      const viol = bars.filter(([w]) => w < df).reduce((a, [, pr]) => a + pr, 0);
+      p.text(left, H * 0.96, `W < ΔF: ${(100 * viol).toFixed(0)}%`, C.open);
+      const tx = scale(0, 2.2, W * 0.56, W * 0.97), ty = scale(0, 1.05, H * 0.82, H * 0.14);
+      const ceil = span(44, (f) => [tx(2.2 * f), ty(Math.exp(-2.2 * f))]);
+      p.area([...ceil, [tx(2.2), ty(0)], [tx(0), ty(0)]], C.ok, 0.1);
+      p.line(ceil, C.ok, 1.6);
+      const tail = (m) => bars.filter(([w]) => w <= df - m + 1e-9).reduce((a, [, pr]) => a + pr, 0);
+      const j0 = df, j1 = df + 1;
+      const step = [[tx(0), ty(tail(0))], [tx(j0), ty(tail(j0))], [tx(j0), ty(tail(j0 + 1e-4))], [tx(j1), ty(tail(j1))], [tx(j1), ty(0)], [tx(2.2), ty(0)]];
+      p.line(step, C.neon, 1.8);
+      p.line([[tx(0), ty(0)], [tx(2.2), ty(0)]], C.edge, 1);
+      p.text(tx(1.1), ty(Math.exp(-1.1)) - 6, 'e^(−βx)', C.ok);
+      p.text(tx(2.2), H * 0.96, 'tail margin x', C.dim, 'right');
+    },
+    parts: [
+      [0, 0.02, 0.48, 0.96, 'Two-level work distribution', 'β = 1, E₀ = [0, 1], E₁ = [0, 2] under an isolated unitary push. Amber bars have W < ΔF (50% at Hadamard θ = π/2); mean work ⟨W⟩ stays to the right of ΔF.', 'Work outcomes of a two-level quantum push. Amber bars cost less work than the free-energy change on a single try, while the white average stays above the green free-energy line.'],
+      [0.52, 0.02, 0.48, 0.96, 'Exponential ceiling on savings', 'P(W ≤ ΔF − x) (cyan steps) stays underneath the green ceiling e^(−βx) for every margin x ≥ 0 under isolated unitary evolution.', 'The chance of saving at least x stays underneath the green exponential ceiling, as long as nothing outside touches the system.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */

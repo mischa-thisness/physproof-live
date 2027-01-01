@@ -46,7 +46,7 @@ const FACT = Object.freeze({
 export const THEMES = Object.freeze([
   ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
-  ['HEAT & INFORMATION', ['landauer', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
+  ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
   ['MACHINES & SILICON', ['core', 'silicon', 'exhibits/broken-chips', 'exhibits/signed-byte-fix', 'exhibits/neural-to-cmos-envelope']],
   ['DATA & GUARDS', ['v2', 'quest', 'sweep', 'exhibits/almost-discovery', 'exhibits/cheat-the-kernel']],
@@ -184,6 +184,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'uniform input on the 1 → 0 lanes, classical bath',
     'NOT COVERED': 'that the bound can be reached, quantum baths, CMOS parasitics',
     INTERACT: 'temperature, number of bits',
+  }],
+  law: ['How often does a push beat the free-energy cost?', '⟨e^(−βW)⟩ = e^(−βΔF),  P(W ≤ ΔF − x) ≤ e^(−βx)', '⟨W⟩ ≥ ΔF · single runs can cost less · E0', 'c-pure', 'proved', 'special', {
+    LEAN: 'jarzynski_tasaki_equality_second_law_and_tail · 3 standard axioms',
+    SCOPE: 'E0 math theorem · finite-dimensional isolated unitary systems, positive-temperature (β > 0) thermal equilibrium, two-point energy measurement',
+    'NOT COVERED': 'measurement feedback, open baths, infinite dimensions, black-hole horizons; browser runs are computed in Wasm',
+    INTERACT: 'drive mixing θ, inverse temperature β, final gap, 2 or 4 levels, unitary push vs ground-state reset, seeded tries',
   }],
   'exhibits/price-of-forgetting': ['Landauer bound against a real gate', 'E_gate / (k_B T ln 2)', '2.8710 zJ at 300 K · SKY130 est. 17,416 ×', 'c-live', 'proved', '', {
     LEAN: 'cmos0_landauer_slice_sky130_300k · 0 axioms',
