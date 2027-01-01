@@ -1408,7 +1408,6 @@ let frameManager = null, frameP = null;
 function ensureFramesLoaded(vk = null) {
   if (frameManager) { if (vk) frameManager.enhanceView(vk); return Promise.resolve(frameManager); }
   frameP ||= import(assetUrl('/frames.js')).then((m) => (frameManager = m.createFrameManager({
-    getCurrentMode: () => currentMode,
     onFrameStateChange: (v, st) => {
       if (v === 'soc') socController?.setPaused(currentMode !== 'soc' || Boolean(st['soc-wave'] && st['soc-viz']));
       if (v === 'control') controlController?.setPaused(currentMode !== 'control' || Boolean(st['ctrl-phase'] && st['ctrl-osc']));

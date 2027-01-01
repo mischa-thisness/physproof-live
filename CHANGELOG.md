@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Library Audit Preprint (`public/papers/library-audit-paper.{pdf,zip}`, `docs/papers/library-audit.md`, `public/papers.js`, `public/docs_data.js`, `docs/shared/papers.md`):** *What a proof checker does not check: an audit of our own Lean library* (8 pages, CC BY 4.0, Zenodo DOI `10.5281/zenodo.25883744`, not peer reviewed) with all 338 findings as open data. The Docs section `PAPERS & PREPRINTS`, the README, the page's metadata and the shared text for all four repositories list it as the third paper, and say that AI systems did the audit and no person has checked it.
 
+## [0.19.175] - 2027-01-01
+### Changed
+- **Balanced Footer & Narrower-Laptop Single-Row Header (`public/index.html`, `public/app.css`):** anchored the commit pill and repository/documentation links on the left side of the footer (with a fixed `10ch` minimum width on `#head-sha` so neither left nor right links shift on load), kept AI spec/MCP/Agent Prompt controls on the right, hid `.ftr-specs` at `<=1240px` to eliminate the `1101–1219px` footer overflow, and lowered the header two-row wrap breakpoint from `1279px` to `1023px` (with tighter tab padding below `1100px`) so `1024–1279px` laptops stay single-row.
+
+### Removed
+- **Dead Command Palette Wasm & Frame Helpers (`crates/physproof-ui/src/lib.rs`, `public/ui.wasm`, `public/frames.js`, `public/app.js`):** removed unused `palette_search`, `bytes_contains`, and `OFF_SCORES` from `ui.wasm` (reclaiming scratch memory and binary size), plus unreachable shortcut-only frame helpers (`focusActiveFrame`, `toggleRightColumn`, `resetActiveView`, and hover tracking).
+
 ## [0.19.174] - 2027-01-01
 ### Removed
 - **Shortcut Keys & Header Key Hints (`public/index.html`, `public/app.js`, `public/app.css`, `public/graph.js`, `public/graph_3d.js`, `public/lean_viewer.js`, `public/live_ui.js`, `public/docs_catalog.js`, `public/palette.js`, `crates/physproof-tips/`):** removed all keyboard shortcut handlers (`0`–`9`, letter shortcuts, `/`, `Ctrl/Cmd+K`, `Ctrl/Cmd+F`, `Shift+F`, `Shift+H`, `]`, `?`, viewer `.`/`,`/`p`/`m`, graph `B`/`D`/`V`), header `.nav-k` number/letter badges, footer shortcut strip, shortcuts popover, and command palette; moved the opt-in reading size toggle into the `PHYSPROOF` mission & provenance menu and updated `tips.wasm` tooltips.
