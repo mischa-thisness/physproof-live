@@ -2,6 +2,7 @@
 // Runs in <head> before first paint to prevent Index flash and CLS on direct view links (#graph, #soc, #journal, etc.).
 (() => {
   const root = document.documentElement;
+  if (/^(?:Mac|iP)/.test(navigator.platform)) root.dataset.mac = ''; // its command key is ⌘, and elsewhere it is Ctrl
   try {
     if (localStorage.getItem('ppl_read_lg') === '1') root.classList.add('read-lg');
   } catch {}

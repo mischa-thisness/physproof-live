@@ -3926,8 +3926,10 @@ export function createLiveUi(ctx) {
   // everything on the panel jumps down when they come. While that takes long, a line says so (see app.css).
   let hasCss = false;
   let machinesKnown = false;
+  let wantsFocus = false; // LIVE was opened while the feed was still out of sight, where it can't take the focus
   const showParts = () => {
     livePaneEl.dataset.wait = !hasCss ? 'css' : machinesKnown ? '' : 'rows';
+    if (wantsFocus) focusFeed();
   };
   // Two frames later the parts have taken their place, still out of sight.
   const showPartsSoon = () => requestAnimationFrame(() => requestAnimationFrame(showParts));
@@ -5783,6 +5785,7 @@ export function createLiveUi(ctx) {
     storyRoot.className = 'live-stories';
     (ekgBarEl || opts.feedEl).before(storyRoot);
     opts.feedEl.hidden = true;
+    opts.feedEl.tabIndex = 0;
     let stories = null;
     const visits = opts.isTelemetryHub ? createVisitSource({ isVisible: () => isRoomVisible() && isPageVisible(), onChange: () => stories.update() }) : null;
     const pick = (next) => {
@@ -5835,6 +5838,7 @@ export function createLiveUi(ctx) {
           updateHistoryFooter();
         },
         onSearchRaw: () => pick('RAW'),
+        onGo: pick,
         hasLines: () => Boolean(ch.session),
         loadLines: () => {
           if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected) hydrateFullHistory(2);
@@ -8032,11 +8036,27 @@ export function createLiveUi(ctx) {
     }
   }
   const allLiveRooms = [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom, telemetryLiveRoom];
+  /** The room that `inside` stands in, or else the first open one. */
+  const roomAt = (inside) => allLiveRooms.find((r) => inside?.closest?.('.live-col')?.id === `live-col-${r.ch.room}`) || allLiveRooms.find((r) => activeRooms.has(r.ch.room));
+  /** The entries of a room, or its stored lines under RAW: whichever is shown. */
+  const feedOf = (room) => [...document.querySelectorAll(`#live-col-${room.ch.room} :is(.ls-list,.live-feed)`)].find((n) => n.getClientRects().length);
+  /** Who opens LIVE can move the feed with the keys at once. A focus that is elsewhere on purpose stays there. */
+  function focusFeed() {
+    wantsFocus = Boolean(livePaneEl.dataset.wait);
+    if (!wantsFocus && !livePaneEl.hidden && document.activeElement?.matches('body,#live-toggle')) feedOf(roomAt())?.focus({ preventScroll: true });
+  }
   livePaneEl?.addEventListener('keydown', (e) => {
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(input|textarea|select)$/i.test(e.target?.tagName || '')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const inField = Boolean(e.target.closest('input,textarea,select'));
+    // The index moves its cursor with these keys. Here they press the focused button or move the feed.
+    if (/^(?:Arrow(?:Up|Down)|Page(?:Up|Down)|Home|End|Enter| )$/.test(e.key)) {
+      e.stopPropagation();
+      if (!inField && !/^(?:Enter| )$/.test(e.key) && !e.target.closest('.ls-list,.live-feed')) feedOf(roomAt(e.target))?.focus({ preventScroll: true });
+      return;
+    }
+    if (e.key !== '/' || inField) return;
     e.preventDefault();
-    const inside = e.target?.closest?.('.live-col')?.id;
-    (allLiveRooms.find((r) => inside === `live-col-${r.ch.room}`) || allLiveRooms.find((r) => activeRooms.has(r.ch.room))).openSearch();
+    roomAt(e.target).openSearch();
   });
   let panGroupEl = null, panPrevBtn = null, panNextBtn = null;
   const liveHdrRightEl = livePaneEl?.querySelector?.('.live-hdr-right');
@@ -8127,6 +8147,7 @@ export function createLiveUi(ctx) {
     setLiveMode,
     syncLiveConnections,
     refreshAllRooms,
+    focusFeed,
     updateLiveHeader,
     scheduleBuildTelemetryRender,
     renderBuildTelemetry,

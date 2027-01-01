@@ -1,4 +1,4 @@
-// PhysProof Live — Thin DOM Shim for Bare-Metal Rust `ui.wasm` Command Palette (⌘K)
+// PhysProof Live — Thin DOM Shim for Bare-Metal Rust `ui.wasm` Command Palette (Ctrl+K, ⌘K on a Mac)
 const [{ COUNTS }, { loadUiWasm }] = await Promise.all([
   import(`./counts_generated.js${new URL(import.meta.url).search}`),
   import(`./ui_wasm.js${new URL(import.meta.url).search}`),
@@ -63,7 +63,7 @@ export function createCommandPalette(actions) {
 
     const hdr = document.createElement('div'); hdr.className = 'sp-hdr';
     hdr.dataset.tipKey = 'palette.hdr';
-    const title = document.createElement('span'); title.textContent = 'COMMAND PALETTE (⌘K)';
+    const title = document.createElement('span'); title.textContent = `COMMAND PALETTE (${'mac' in document.documentElement.dataset ? '⌘' : 'Ctrl+'}K)`;
     const xBtn = document.createElement('button'); xBtn.type = 'button'; xBtn.className = 'btn btn-xs btn-round'; xBtn.textContent = '✕';
     xBtn.dataset.tipKey = 'palette.close';
     xBtn.addEventListener('click', close);

@@ -50,6 +50,23 @@ export function firstSentences(text, max = 220) {
   return [`${head.slice(0, cut)} …`, clean];
 }
 
+/** The agent behind the name of a model. */
+const agentOf = (model) => (/claude/i.test(model) ? 'Claude' : /gemini|antigravity/i.test(model) ? 'Gemini' : '');
+
+/**
+ * Who is at work, for the line at the head of TOP. `steps` holds the newest line of each agent, as `lastSteps` gives it.
+ * An agent is at work if that line is at most ten minutes old. Without one, `quietMs` says for how long none has come.
+ */
+export function whoIsAtWork(steps, nowMs) {
+  const agents = Object.entries(steps).sort(([, a], [, b]) => b.ts - a.ts).map(([name, { ts, isNote }]) => {
+    const ms = Math.max(0, nowMs - ts);
+    const isOn = ms <= 10 * MIN;
+    const ago = ms < 10000 ? 'just now' : `${ms < MIN ? `${Math.floor(ms / 10000)}0 s` : ms < 60 * MIN ? `${Math.floor(ms / MIN)} min` : ms < DAY ? `${Math.floor(ms / MIN / 60)} h` : plural(Math.floor(ms / DAY), 'day')} ago`;
+    return { name, isOn, ms, text: `${isOn ? ' at work' : ''}, last ${isNote ? 'note' : 'step'} ${ago}` };
+  });
+  return { agents, quietMs: agents.length && !agents[0].isOn ? agents[0].ms : 0 };
+}
+
 const withEnd = (title) => (/[.!?…]$/.test(title) ? title : `${title}.`);
 
 /**
@@ -454,6 +471,15 @@ export function createLineStories(room) {
   }
 
   return {
+    /** The newest line of each agent. Gemini sends every step, and Claude a note when it pushes a commit. */
+    lastSteps() {
+      const out = {};
+      for (const { model, module, ts } of agent.values()) {
+        const name = agentOf(model);
+        if (name && !(out[name]?.ts >= ts)) out[name] = { ts, isNote: Boolean(module?.startsWith(NOTE)) };
+      }
+      return out;
+    },
     note(ev) {
       if (!ev?.text || !(ev.seq > 0)) return;
       if (ev.text.startsWith('[DISPATCH')) return void news.set(ev.seq, ev);
@@ -550,7 +576,17 @@ export function createStoryList(root, d) {
   // The chart stands under the title and the filters under the chart, so that it belongs to every kind of entry.
   top.append(strip);
   if (source) root.before(source.head);
-  root.append(head, list);
+  // TOP leaves the steps of the agents out. This line says that they are at work, or for how long nothing came.
+  const atWork = room === 'main' ? node('button', 'ls-now', 'Looking for the last steps of Gemini and Claude …') : null;
+  if (atWork) {
+    atWork.type = 'button';
+    atWork.title = 'The newest line of each agent in this feed. Gemini sends every step. Claude sends a note when it pushes a commit, at most one an hour for each branch, so it can be at work without a new line here. Click to see them under ALL.';
+    atWork.addEventListener('click', () => {
+      onGo('ALL');
+      list.focus({ preventScroll: true });
+    });
+  }
+  root.append(head, ...(atWork ? [atWork] : []), list);
 
   const runs = new Map();
   const held = new Map();
@@ -573,6 +609,7 @@ export function createStoryList(root, d) {
   let agentsBefore = 0; // where the next older page of agent lines ends: 0 for the newest page, -1 when all are here
   let drawn = '';
   let drawnAt = 0;
+  let stepsState = ''; // the question for the newest step of each agent: '' not asked, then 'asked', 'known' or 'missing'
 
   /** Whether an empty list only means that an answer is still missing. A room that can't be reached stops waiting. */
   const isWaiting = () => source ? source.isWaiting() : asking || (filter === 'AGENTS' && agentsAsking) || ((!newsKnown || !hasLines()) && performance.now() < waitUntil);
@@ -624,6 +661,35 @@ export function createStoryList(root, d) {
 
   /** The first page of them, once somebody looks at a list that shows them. */
   const askAgents = () => { if (!agentsBefore && filter !== 'TOP') loadAgents(); };
+
+  /** TOP needs only the newest step of each agent, and not the pages of them that the other lists show. */
+  async function askSteps() {
+    if (!atWork || stepsState === 'asked' || stepsState === 'known') return;
+    if (!stepsState) setInterval(drawAtWork, 5000).unref?.(); // the time goes on, also when nothing comes. Node has unref, and a test must be able to end.
+    stepsState = 'asked';
+    const got = await Promise.all(['kind=tool&limit=1', 'module=note:&limit=20'].map((q) => fetch(`/?log=live&room=${room}&${q}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+    for (const ev of got.flatMap((g) => g?.events || [])) lines.note(ev);
+    stepsState = got.every(Boolean) ? 'known' : 'missing';
+    drawAtWork();
+  }
+
+  function drawAtWork() {
+    if (!atWork || root.hidden || !isVisible()) return;
+    atWork.hidden = filter !== 'TOP' || Boolean(query);
+    if (atWork.hidden) return;
+    const { agents, quietMs } = whoIsAtWork(lines.lastSteps(), Date.now());
+    if (!agents.length && (!stepsState || stepsState === 'asked')) return;
+    const parts = agents.map(({ name, isOn, text }) => {
+      const part = node('span', isOn ? 'ls-agent is-on' : 'ls-agent');
+      part.append(node('b', '', name), text);
+      return part;
+    });
+    if (!agents.length) parts.push(node('span', '', stepsState === 'missing' ? 'The last steps of the agents could not be loaded.' : 'No agent among the latest lines.'));
+    if (quietMs) parts.unshift(node('span', '', `Quiet for ${spanText(Math.floor(quietMs / MIN) * MIN)}:`));
+    parts.push(node('span', 'ls-go', 'ALL'));
+    // Leave it alone while it says the same, so that a click is never lost.
+    if (atWork.textContent !== parts.map((n) => n.textContent).join('')) atWork.replaceChildren(...parts);
+  }
 
   /** A build at work changes many times a second. Its entry changes once a minute, so that the list stays still. */
   function heldRun(r, nowMs) {
@@ -796,6 +862,7 @@ export function createStoryList(root, d) {
     clearTimeout(timer);
     timer = 0;
     if (!doc || root.hidden || !isVisible()) return;
+    drawAtWork();
     const nowMs = Date.now();
     const all = collect(nowMs);
     drawStrip(nowMs, all);
@@ -866,6 +933,7 @@ export function createStoryList(root, d) {
         waitUntil = performance.now() + WAIT_MS;
         setTimeout(update, WAIT_MS + 50);
       }
+      askSteps();
       if (doc && !failed.size) {
         draw();
         return askAgents();

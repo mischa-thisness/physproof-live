@@ -522,8 +522,10 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       const recs = registry.get(m);
       if (!m || !recs?.length) return false;
       if (maximized?.viewKey === m) return exitMaximize();
-      const idx = hovered?.viewKey === m ? hovered.idx : Math.max(0, recs.findIndex((r) => r.tier === 'P0'));
-      toggleMaximize(m, idx);
+      const isSeen = (r) => r.frameEl.getClientRects().length > 0;
+      const first = recs.find((r) => r.tier === 'P0' && isSeen(r)) || recs.find(isSeen);
+      if (hovered?.viewKey !== m && !first) return false;
+      toggleMaximize(m, hovered?.viewKey === m ? hovered.idx : recs.indexOf(first));
       return true;
     },
     toggleRightColumn(viewKey) {

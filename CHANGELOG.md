@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **Who Is at Work (`public/live_stories.js`, `public/live_ui.js`, `public/live_panel.css`):** TOP hides the agents' routine steps, so it could look as if nobody worked. Its first line now says which agents are at work and how long ago each one's last step or note was, or for how long it has been quiet. A click leads to ALL.
+- **Test for the Shortcut Keys (`tests/shortcut_keys.test.mjs`):** presses the keys of the shortcut card in Chrome as a keyboard does.
+
+### Fixed
+- **Shortcut Keys (`public/app.js`, `public/live_ui.js`, `public/frames.js`):**
+  - After a choice from a menu with the mouse, the menu kept the keyboard, and no shortcut worked until the next click.
+  - `]` did nothing beside the index, where the footer shows it. It now folds the live feed there and brings it back.
+  - In the live feed, the arrows, `PageUp`, `PageDown`, `Home`, `End` and the space bar moved the index instead of the feed, and `Enter` or the space bar on a button opened a module page. `/` now opens the search of the feed there.
+  - An open menu on the index could not be moved through with the arrows.
+  - `Shift+F` in TELEMETRY could maximize a frame that is not shown.
+- **Key of the Command Palette (`public/index.html`, `public/pre_route.js`, `public/palette.js`):** the page shows `Ctrl+K`, and `⌘K` only on a Mac. The footer no longer runs past the edge between 1361 and 1436 px.
 
 ## [0.19.169] - 2026-12-31
 ### Added
