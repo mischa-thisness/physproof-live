@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Analysis.ODE.SmoothLocalFlow",
+  "fingerprints": {
+    "decl_sig_sha256": "df2c70ed8bbc4341a3ca6183345aefded5776680d72bf4beaf1905bd901c7864",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+      "source_path": "lean/OAI/Analysis/ODE/SmoothFlow/Local.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "If the rule doesn't change with time, the solution of a smooth differential equation depends smoothly on time and starting point together, near every point and for a short time.",
+    "formal_envelope": "A smooth vector field on an open set of a finite-dimensional real space that doesn't change with time; only near a point and for a short time.",
+    "proof_engine": "Solves the integral equation with the implicit function theorem on a space of paths."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Merged from ten files of openai/math under Apache 2.0. No sorry and no project axiom."
+  },
+  "literature": {
+    "bib_keys": [
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math, Analysis/ODE/SmoothFlow",
+        "role": "The source of the proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "SmoothLocalFlow",
+        "role": "The proof, merged from ten files"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Same statements as upstream; two unused lemmas left out.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "From openai/math."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A smooth vector field on an open set of a finite-dimensional real space that doesn't change with time; only near a point and for a short time.",
+      "where_idealization_breaks": [
+        "Solutions that run for a long time, and rules that change with time."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": null,
+    "paper_vs_kernel_trap": "The time and the neighbourhood come out of the proof without a size.",
+    "key_equation_ascii": "y' = v(y), y(0) = x -> y(t, x) is smooth near (0, x0)",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smooth field",
+      "formal_binder": "(hf : ContDiffOn ℝ ∞ f U)",
+      "what_breaks_if_dropped": "The theorem then says nothing about derivatives in the starting point.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "plumbing_or_gate",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.SmoothFlow.exists_smooth_local_flow",
+    "informal_claim": "The local flow of a smooth vector field in finite dimensions is smooth in time and starting point together.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Keep the licence and the list of sources with a port.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Long times, and vector fields that depend on time."
+}

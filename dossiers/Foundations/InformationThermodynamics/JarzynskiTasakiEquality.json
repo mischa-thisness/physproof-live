@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.JarzynskiTasakiEquality",
+  "fingerprints": {
+    "decl_sig_sha256": "d7c4f50504ccf971a4d844e182712f682d380835e4a71692b915c6b2d8808f23",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Push a small quantum system that starts at one temperature. A single run may cost less than the free-energy change, but on average it never does, and big savings are exponentially rare.",
+    "formal_envelope": "Finitely many levels, a closed system during the push, and two readings of its energy. The start is a thermal state at a positive temperature.",
+    "proof_engine": "The chances of all pairs of readings are written out. The thermal weights cancel, and the rest adds up because the evolution loses nothing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.InformationThermodynamics.JarzynskiTasakiEquality.jarzynski_two_level_witness_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. In the example with two levels half of all runs cost less than the free-energy change."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jarzynski1997",
+      "Tasaki2000Jarzynski",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jarzynski1997",
+        "ref": "Phys. Rev. Lett. 78, 2690–2693 (1997), Eq. (2)",
+        "role": "The equality for classical systems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "JarzynskiTasakiEquality",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The equality is from the papers. The example with two levels and the reset as a counterexample are our own.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and exponentials, not this equality.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite systems, closed during the push, one temperature at the start.",
+      "where_idealization_breaks": [
+        "A bath that stays connected during the push.",
+        "Readings that leave a superposition intact, and systems with infinitely many levels."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Lift a tiny object through warm air. Now and then the air gives it a kick upwards, and the lift costs you less than expected. Do it a million times and the kicks don’t pay off on average. Large savings in one run are rarer than small ones.",
+    "paper_vs_kernel_trap": "A cheap single run doesn’t break the second law, which speaks about averages here. If something outside resets the system during the push, the theorem doesn’t apply, and in the example in the file all three statements fail.",
+    "key_equation_ascii": "mean of exp(-bW) = exp(-b dF); mean W >= dF; P(W <= dF - x) <= exp(-b x)",
+    "glossary_anchors": [
+      "landauer-principle",
+      "mathlib4"
+    ],
+    "try_it": "At room temperature a saving of 10 units of kT has a chance of at most e^(-10), about 1 in 22,000. A saving of 50 units is below 1 in 10^21."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The system is closed during the push",
+      "formal_binder": "(U : 𝐔[α])",
+      "what_breaks_if_dropped": "A reset to the lowest level breaks the equality, the average and the bound on savings.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationThermodynamics.JarzynskiTasakiEquality.jarzynski_two_level_witness_and_controls",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.JarzynskiTasakiEquality"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.05,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.JarzynskiTasakiEquality.jarzynski_tasaki_equality_second_law_and_tail",
+    "informal_claim": "For a finite-dimensional system in a Gibbs state at β > 0, a unitary evolution and two projective energy measurements, the mean of exp(-βW) equals exp(-βΔF), the mean work is at least ΔF, and P(W ≤ ΔF - x) ≤ exp(-βx).",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Don’t write that single runs “break the second law”. The law in this form is about the mean.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a bath, or a reading in between that may steer the push."
+}

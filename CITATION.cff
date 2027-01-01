@@ -11,10 +11,11 @@ contact:
     alias: mischa-thisness
     website: "https://github.com/mischa-thisness"
 repository-code: "https://github.com/mischa-thisness/physproof-live"
+doi: "10.5281/zenodo.25628749"
 url: "https://physproof.thisness.us/"
 license: MIT
 license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"
-version: "0.19.165"
+version: "0.19.166"
 date-released: 2027-01-01
 identifiers:
   - type: url
@@ -109,6 +110,7 @@ references:
         website: "https://github.com/mischa-thisness"
         orcid: "https://orcid.org/0009-0007-6862-8864"
     repository-code: "https://github.com/mischa-thisness/PhysProof"
+    doi: "10.5281/zenodo.25855823"
     url: "https://physproof.thisness.us/"
     license: CC0-1.0
     scope: "Layer-6 Lean 4 mathematical physics corpus indexed, graphed, and independently verified here."
@@ -119,6 +121,7 @@ references:
         website: "https://github.com/mischa-thisness"
         orcid: "https://orcid.org/0009-0007-6862-8864"
     repository-code: "https://github.com/mischa-thisness/physproof-system"
+    doi: "10.5281/zenodo.25855609"
     url: "https://physproof.thisness.us/#soc"
     license: MIT
     scope: "Layers 1-4 RISC-V OS, open silicon, and bare-metal enclave stack powering #os, #soc, soc.wasm, and noetheron.wasm."
@@ -129,6 +132,7 @@ references:
         website: "https://github.com/mischa-thisness"
         orcid: "https://orcid.org/0009-0007-6862-8864"
     repository-code: "https://github.com/mischa-thisness/physproof-forge"
+    doi: "10.5281/zenodo.25855667"
     url: "https://physproof.thisness.us/#engine"
     license: MIT
     scope: "Layer 6.5 off-kernel synthesis, empirical sweeps, and Gate-0 anti-Goodhart status rendered in #engine, #control, and #lab/sweep."

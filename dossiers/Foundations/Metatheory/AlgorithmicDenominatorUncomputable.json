@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.AlgorithmicDenominatorUncomputable",
+  "fingerprints": {
+    "decl_sig_sha256": "827c91722e05b0d6836dd4bd4c9b85307aafaf65fbfbaec253823d38aeba6322",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a6187d476020713ae10371899dbac03a48fd7bf1f052e036133e659dc632f2c0"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "No program can rate the shortest description of every number to within a fixed factor. And finitely many tests put no limit on the complexity of a program’s whole table of answers.",
+    "formal_envelope": "Plain Kolmogorov complexity in Mathlib’s numbering of programs. Estimates are fractions and must hold for every input.",
+    "proof_engine": "A program with good estimates could find a number with a long shortest description, and would itself be a short description of it. For the second part the answers outside the tests are chosen freely."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.AlgorithmicDenominatorUncomputable.kPlain_examples_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. The controls show that a version with a limit on run time can be computed."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "AlgorithmicDenominatorUncomputable",
+        "role": "The statement and its proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "AlgorithmicDenominatorUncomputable",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The first part is a standard fact with our own proof. The second is our own statement and takes the place of an empty stand-in.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has partial recursive functions and their numbering, not this complexity.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One fixed numbering of programs; estimates that hold for every input.",
+      "where_idealization_breaks": [
+        "Estimates from above, which programs can improve step by step.",
+        "What a real neural network knows."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Describe a number in as few words as you can. “The smallest number that no short description names” is itself a short description of it. So no machine can find the length of the shortest description for every number.",
+    "paper_vs_kernel_trap": "This is about all inputs together. For many single numbers the complexity is known. It also doesn’t say that testing a program is useless, only that finitely many tests leave its other answers open.",
+    "key_equation_ascii": "no computable e with a (K(x)+1) <= e(x) <= K(x)+1 for all x",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ],
+    "try_it": "Test a program on 0, 1 and 2 and get 1, 2, 3. “Add one” fits. So does a program that adds one up to 2 and then answers 3 with any number you like, as complicated as you want."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The run time is not limited",
+      "formal_binder": "K_plain",
+      "what_breaks_if_dropped": "With a limit on the run time the complexity can be computed exactly.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Metatheory.AlgorithmicDenominatorUncomputable.kPlain_examples_and_controls",
+      "witness_module": "PhysProof.Foundations.Metatheory.AlgorithmicDenominatorUncomputable"
+    },
+    {
+      "hypothesis_label": "The program halts on the tests",
+      "formal_binder": "(h₀ : ∀ n ∈ S, (c₀.eval n).Dom)",
+      "what_breaks_if_dropped": "If it doesn’t halt on a test, no program that agrees with it there has a full table.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Metatheory.AlgorithmicDenominatorUncomputable.kPlain_examples_and_controls",
+      "witness_module": "PhysProof.Foundations.Metatheory.AlgorithmicDenominatorUncomputable"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.6,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.AlgorithmicDenominatorUncomputable.finite_probe_kPlain_table_unbounded",
+    "informal_claim": "For a program that halts on a finite set of inputs there is a table length M such that programs agreeing with it on the set have complete tables of length M with arbitrarily large plain Kolmogorov complexity. No computable rational estimate of K+1 from below is within a fixed factor for all inputs.",
+    "key_tactic_idioms": [
+      "refine",
+      "omega",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Name the numbering, the factor and “for every input”. Leave one out and the sentence becomes false or empty.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Carry it over to another numbering of programs."
+}

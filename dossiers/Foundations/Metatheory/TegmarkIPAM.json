@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
   "fingerprints": {
-    "decl_sig_sha256": "096ea7d8a93aa3441feccfeea8fec8dca066679f6fe2beac37f23e0348b68f89",
+    "decl_sig_sha256": "4a94b69dd01a56abfc0621766bf01c00f398f758a669e1148049272b3b4734d6",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Metatheory.TegmarkIPAM.self_export_must_be_architected"
     ],
-    "audit_notes": "Carries 3 permanent-by-design frontier sorry declarations listed in tegmarkPermanentGaps (perm_sorry=True)."
+    "audit_notes": "Carries 2 permanent-by-design frontier sorry declarations listed in tegmarkPermanentGaps (perm_sorry=True)."
   },
   "literature": {
     "bib_keys": [
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Audits 25 TegmarkClaim tags via proxy theorems such as clock_is_a_character; three open gaps retain sorry.",
-    "paper_vs_kernel_trap": "classifyTegmarkClaim assigns verdict tags directly, while three named gap theorems remain sorry.",
+    "physical_picture": "Audits 25 TegmarkClaim tags via proxy theorems such as clock_is_a_character; two open gaps retain sorry. A third is answered in `AlgorithmicDenominatorUncomputable`.",
+    "paper_vs_kernel_trap": "classifyTegmarkClaim assigns verdict tags directly, while two named gap theorems remain sorry.",
     "key_equation_ascii": "classifyTegmarkClaim : TegmarkClaim -> TegmarkVerdict",
     "glossary_anchors": [
       "permanent-sorry-registry",

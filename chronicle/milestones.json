@@ -25,6 +25,719 @@
   },
   "milestones": [
     {
+      "id": "light-beams-everywhere-and-waves-like-heat",
+      "short_label": "Waves like heat",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T02:23:56Z",
+      "title": "The light beams we need exist in every smooth spacetime, and quickly vibrating gravitational waves narrow light almost like matter",
+      "summary": "On our road from information to gravity, one rule does most of the work: where light passes, heat equals temperature times change of entropy, and entropy goes with area. To state the rule you need a bundle of light rays that, at one point, neither spreads nor shears nor twists. Until now we had proved only for flat space that such a bundle exists. Now it is proved for every point and every light direction of every smooth four-dimensional spacetime. So the main theorem works both ways, on a connected region covered by one set of coordinates: if energy is conserved, Einstein’s equation with some cosmological constant holds exactly when the rule holds on one light beam at every point and in every light direction. The rule allows an error that vanishes faster than the square of the stretch, and it is still an assumption. The second result shows a limit of the rule. In empty space there is no heat, but quickly vibrating gravitational waves narrow a beam of light too. For one family of plane waves we prove that, up to a fixed distance from the point where the rays run parallel, the area of the beam changes by nearly the same amount as in a space filled with light-like dust. With N for how quickly the waves oscillate, the difference is at most 3/N². So the rule is meant for very small stretches: it fails on stretches as long as the waves. That waves act like this was known to physicists, and Burnett gave a similar family in 1989. The closed form and its error bound are checked by the computer here. One tool, the smooth flow of a differential equation, comes from OpenAI’s public library.",
+      "commits": {
+        "physproof": "aa62580010fae0553f38cf466d49420d4fa423ca",
+        "physproof_system": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
+        "physproof_live": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.165",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "A Claude session wrote both proofs; the file on differential equations is a port from openai/math. Two more readers, also Claude, got the files without the author’s reasoning, compiled them and found all theorems sound and several sentences too strong. The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,069 declarations plus 81,666 generated ones. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The three theorems use propext, Classical.choice and Quot.sound, the standard axioms of Lean."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2318,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Analysis.ODE.SmoothLocalFlow",
+          "PhysProof.Physics.Gravity.LightBeamExistence",
+          "PhysProof.Physics.Gravity.WavesThatLookLikeHeat"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0543",
+        "PP-0544",
+        "PP-0545"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "OPENAI-DEC31-01",
+          "title": "Before the point, not after it",
+          "module": "PhysProof.Physics.Gravity.WavesThatLookLikeHeat",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft’s texts said that a beam loses area from the starting point on. The theorem was about the stretch before that point, where the beam still widens.",
+          "kernel_fix": "The theorem now covers a distance of up to 1 before and after the point. The texts speak of the point where the rays run parallel."
+        },
+        {
+          "id": "OPENAI-DEC31-02",
+          "title": "An equation that holds only to leading order",
+          "module": "PhysProof.Physics.Gravity.LightBeamExistence",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The texts said that Einstein’s equation holds exactly when heat equals temperature times change of entropy. Without an error term that is false: a gravitational wave is a counterexample.",
+          "kernel_fix": "No Lean statement changed. The texts now name the error, which vanishes faster than the square of the stretch, and the connected region."
+        },
+        {
+          "id": "OPENAI-DEC31-03",
+          "title": "Burnett had the example already",
+          "module": "PhysProof.Physics.Gravity.WavesThatLookLikeHeat",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft credited Burnett only with the general limit. A review shows that his paper of 1989 already contains a similar family of plane waves.",
+          "kernel_fix": "No Lean statement changed. The texts call the family a close variant of Burnett’s and claim only the closed form and the error bound."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "See the step on the map (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "In empty space, quickly vibrating gravitational waves squeeze a beam of light almost as matter would.",
+        "text": "Proved for one family of waves: as they vibrate faster and faster, the difference shrinks to zero. The effect was known. Also proved: the special light beams that our road to gravity needs exist in every smooth spacetime. We had assumed that."
+      }
+    },
+    {
+      "id": "lost-energy-and-a-growing-lambda",
+      "short_label": "Energy leak",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T02:22:56Z",
+      "title": "If matter loses energy, the cosmological constant must grow by a fixed amount",
+      "summary": "The expansion of the universe is speeding up, and in the equations a small constant, Λ, stands for that. Nobody knows why it has its value. One idea, by Josset, Perez and Sudarsky (2017): matter loses a little energy, and the loss piles up in Λ. We checked the bookkeeping for an evenly filled, spatially flat universe. If matter loses energy and the heat rule holds on every small horizon, Λ grows by exactly 8πG times the energy lost per volume. If it gains energy, Λ falls. With no loss Λ stays constant, and we have general relativity again. So the theorem ties two rates together. It explains neither, and it is not an explanation of dark energy. A separate calculation, which is not a proof, shows how much is open: the loss needed to match the measured Λ changes by 12 to 23 powers of ten with the moment at which it begins. Nothing in our chain from information to gravity picks that moment.",
+      "commits": {
+        "physproof": "aa62580010fae0553f38cf466d49420d4fa423ca",
+        "physproof_system": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
+        "physproof_live": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.165",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,069 declarations plus 81,666 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2315,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.VariableLambdaEnergyLeak"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0550"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "If matter in the universe slowly loses energy, the cosmological constant has to grow by a fixed amount.",
+        "text": "It grows by 8πG times the energy lost per volume. That ties two rates together and explains neither, so it is no explanation of dark energy. The loss needed depends extremely on when it begins, and nothing picks the moment."
+      }
+    },
+    {
+      "id": "one-random-order-names-its-spacetime",
+      "short_label": "Which spacetime?",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T02:21:56Z",
+      "title": "One random order of events is enough to tell which spacetime it came from",
+      "summary": "Some physicists think that spacetime is made of separate events, and that all there is to know is which event can influence which. Could you tell from that alone in which universe you are? Two new theorems go a step in this direction. Nature has only one set of events, so both are about a single random set. First: for finitely many regions, the number of events in each one gives its volume, and more surely the denser the events lie. Second: if you know a finite list of spacetimes and how dense the events are, one unlabelled order is enough to name the right one, with an error that goes to zero. The spacetimes have four dimensions and finite volume, and are flat up to a factor. We also counted how many events it takes in one case. In a simulation, which proves nothing, telling a gently curved spacetime from a flat one of the same volume took about 41,000 events for 95% right answers. In the lab you can guess yourself. The big question, about all spacetimes at once, stays open.",
+      "commits": {
+        "physproof": "aa62580010fae0553f38cf466d49420d4fa423ca",
+        "physproof_system": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
+        "physproof_live": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.165",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,069 declarations plus 81,666 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2314,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.SingleSetIntervalVolumeFaithfulness",
+          "PhysProof.Foundations.Pregeometry.SingleOrderSpacetimeIdentification"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0548",
+        "PP-0549"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Guess the spacetime (#lab/which)",
+          "target": "which"
+        },
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Throw away all rulers and clocks. Which event can influence which still tells you where you are.",
+        "text": "If you know a finite list of spacetimes and how dense the events are, one random order names the right one almost surely. In a simulation it took about 41,000 events for 95%. All spacetimes at once: still open."
+      }
+    },
+    {
+      "id": "large-states-and-the-one-nat-limit",
+      "short_label": "One nat",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T02:20:56Z",
+      "title": "How steady is an entropy? The limit is exactly one nat",
+      "summary": "The entropy of a black hole is often read as a count of hidden states. Does such a count also say how steady the entropy is? Think of the entropy as the average surprise when you look at one outcome. Its variance tells how much the surprise changes from case to case. If all states are equally likely, it doesn’t change at all. Now let the entropy fall a little below that maximum. We proved: in large systems the variance stays below the entropy as long as the shortfall stays below some fixed value under one nat, the information in about one and a half yes-or-no answers. Beyond that limit there are states whose variance is larger than their entropy. So one nat is exact. Variance isn’t a typical fluctuation, which is its square root and much smaller. And this is mathematics about finite systems. It doesn’t say in which state a horizon is.",
+      "commits": {
+        "physproof": "aa62580010fae0553f38cf466d49420d4fa423ca",
+        "physproof_system": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
+        "physproof_live": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.165",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,069 declarations plus 81,666 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2312,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 1,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QuantumGravity.EntropyFluctuationBound"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0537"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-NAT-01",
+          "title": "Called sharp too early",
+          "module": "PhysProof.Physics.QuantumGravity.EntropyFluctuationBound",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A theorem had “sharp” in its name but proved only one direction.",
+          "kernel_fix": "A new theorem has both directions: the bound below one nat, and states that break it above."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "How steady is the entropy of a large system? There is an exact limit: one nat below the maximum.",
+        "text": "If the entropy stays less than one nat below its maximum, its variance ends up smaller than the entropy itself. Beyond one nat it can be larger. So a count of states alone doesn’t fix the variance, for a horizon either."
+      }
+    },
+    {
+      "id": "single-runs-can-beat-the-free-energy",
+      "short_label": "Luck and the second law",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T02:19:56Z",
+      "title": "A single run can cost less than the second law’s price. On average it never does",
+      "summary": "Push a tiny quantum system from one state of its controls to another and measure its energy before and after. The second law gives a lower price for this, the change in free energy. Is it a limit for every run? No. We checked an example with two levels in which half of all runs cost less. But an exact equation, found by Jarzynski for classical systems (1997) and given in this quantum form by Tasaki (2000), ties lucky and unlucky runs together. From it follows that the average is never below the price, and that big savings are exponentially rare. At room temperature, a saving of 10 thermal units has a chance below 1 in 20,000. All this holds for finite systems that start at one temperature and are closed during the push. If something resets the system on the way, all three statements can fail, and the file shows a case. In the lab you can push the system yourself.",
+      "commits": {
+        "physproof": "aa62580010fae0553f38cf466d49420d4fa423ca",
+        "physproof_system": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
+        "physproof_live": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.165",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,069 declarations plus 81,666 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 136,
+        "deep_dossiers": 2311,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.InformationThermodynamics.JarzynskiTasakiEquality"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0547"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-LAW-01",
+          "title": "A reset isn’t feedback",
+          "module": "PhysProof.Foundations.InformationThermodynamics.JarzynskiTasakiEquality",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The first text called the counterexample a case of feedback, as with Maxwell’s demon. In the example nothing is measured on the way: the system is just reset.",
+          "kernel_fix": "The name, the texts and the lab now say reset. The theorem’s grade was lowered from whole to special case."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Push the system yourself (#lab/law)",
+          "target": "law"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "A tiny system can now and then beat the second law’s price. On average it never does.",
+        "text": "In our example with two levels, half of all runs cost less than the free-energy change. Yet the average never does, and big savings are exponentially rare. That holds for systems that are closed while they are pushed."
+      }
+    },
+    {
+      "id": "eighteen-questions-without-ready-answers",
+      "short_label": "18 questions",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T02:18:56Z",
+      "title": "18 questions to a quantum system that can’t all have an answer beforehand",
+      "summary": "Does a quantum system carry a ready answer to every question you might ask it? Here are 18 yes-or-no questions for which that can’t be. They come in nine groups of four, and each question belongs to two groups. In every group exactly one answer has to be yes, as quantum mechanics demands. Now try to write the answers down beforehand. Nine groups with one yes each make nine. But every card is counted twice, so the total is even. Nine isn’t even. The set of questions is from Cabello, Estebaranz and García-Alcaine (1996). The proof also shows how narrow the result is: leave out one group, or let a single answer depend on its group, and a list exists. So the theorem doesn’t say that nothing is real before you look. It says that the answers can’t all be fixed without regard to what else is asked.",
+      "commits": {
+        "physproof": "aa62580010fae0553f38cf466d49420d4fa423ca",
+        "physproof_system": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
+        "physproof_live": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.165",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,069 declarations plus 81,666 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 136,
+        "deep_dossiers": 2310,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 2,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.Contextuality.Cabello18KochenSpecker"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0538",
+        "PP-0539"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "18 yes-or-no questions to a quantum system that can’t all have an answer written down beforehand.",
+        "text": "They form nine groups of four with exactly one yes each. Every question is in two groups, so the yes answers add up to an even number. But nine is odd. It no longer works if an answer may depend on its group."
+      }
+    },
+    {
+      "id": "three-empty-gaps-now-say-something",
+      "short_label": "Three gaps filled",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T02:17:55Z",
+      "title": "Three entries in our list of open gaps were empty. Now each says something",
+      "summary": "Our library keeps a list of questions that it does not settle. A check of that list showed that many entries were empty as written: whatever you put in, they came out true. So they marked no gap at all. Three of them have been replaced by statements that could have been false, each with a proof. First: in the usual logic of duties, facts that fit together never prove that something else ought to be so. Second: no program can predict everything. Whatever program you take, some simple source without any chance costs it at least one bit per step. Third: no program can tell for every number, not even up to a fixed factor, how short its shortest description is. And finitely many tests never limit how complex the rest of a program’s answers is. The first and the third are about one fixed logic and one fixed numbering of programs. None of this settles what is right, or what a real neural network knows.",
+      "commits": {
+        "physproof": "aa62580010fae0553f38cf466d49420d4fa423ca",
+        "physproof_system": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
+        "physproof_live": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.165",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,069 declarations plus 81,666 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The theorem on facts and duties uses no axioms at all. The others use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 134,
+        "deep_dossiers": 2309,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 1,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Metatheory.DeonticNonEntailment",
+          "PhysProof.Foundations.Metatheory.SequentialCompressorBarrier",
+          "PhysProof.Foundations.Metatheory.AlgorithmicDenominatorUncomputable"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0540",
+        "PP-0541",
+        "PP-0542",
+        "PP-0546"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-GAPS-01",
+          "title": "A control that divided by zero",
+          "module": "PhysProof.Foundations.Metatheory.SequentialCompressorBarrier",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "An example was meant to show why every string needs a probability above zero. It used 1/0, which Lean sets to 0, so it showed nothing.",
+          "kernel_fix": "The example now names a string that happens although the program gave it probability zero."
+        },
+        {
+          "id": "R7-GAPS-02",
+          "title": "The order of two choices",
+          "module": "PhysProof.Foundations.Metatheory.AlgorithmicDenominatorUncomputable",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The first statement let the length of the table grow with the complexity asked for. That is much easier to meet.",
+          "kernel_fix": "The length is now fixed first, and the complexity still has no limit."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "For every program that predicts bits there is a simple source that fools it at every step.",
+        "text": "The source always sends the bit that the program thinks less likely. This replaces an empty entry in our list of open gaps. Two more were replaced: on facts and duties, and on shortest descriptions."
+      }
+    },
+    {
+      "id": "chip-self-check-says-same-again",
+      "short_label": "A check that checks",
+      "class": "FIX",
+      "date_utc": "2027-01-01T02:16:55Z",
+      "title": "A test that called two identical chip designs different now works",
+      "summary": "We test our chip design by planting faults in it and asking a tool whether the faulty design still equals the good one. Such a test is worth something only if the tool first says “equal” about two identical copies. For the outermost part of our chip it didn’t. Every planted fault there was “found”, but so was no fault at all. The cause was how the tool was asked: it treated the inner parts as sealed boxes and couldn’t handle a reset that acts at any moment. With both changed, all 11 parts pass the test with identical copies. Of 81 planted faults the tool now refuses to call 80 equal. In one, in a multiplier, it ran out of time, and we count that as undecided and not as found. A separate simulation notices all 81. This is a test of the design on a computer. It is not a proof, and no chip has been made.",
+      "commits": {
+        "physproof": "aa62580010fae0553f38cf466d49420d4fa423ca",
+        "physproof_system": "a0df758a242a87d9a3e5d98f7bd3e4fcfcbfea59",
+        "physproof_live": "dc04805d653d22d87efcc73d1f685ce514cfe523"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.165",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "This is a test on a computer and not a proof. The plan was written down before the run. A Claude session that had not written the change read it, and every planted error in the test’s own rules was caught.",
+        "escape_hatches": 0,
+        "print_axioms": "No Lean file changed."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 133,
+        "deep_dossiers": 2306,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "The plan and the results of the test",
+          "repo": "forge",
+          "target": "docs/research/2026-12-31_chip1_tt_um_yosys_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Our chip test called two identical designs different. It has been repaired.",
+        "text": "Now all 11 parts pass the test with identical copies. Of 81 planted faults, the tool refuses to call 80 equal. One ran out of time and counts as undecided, not as found. A simulation notices all 81."
+      }
+    },
+    {
       "id": "three-player-game-without-turn-order",
       "short_label": "A game without turns",
       "class": "PROOF",

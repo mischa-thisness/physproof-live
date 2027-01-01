@@ -1301,6 +1301,82 @@ const FIGS = {
       [0.03, 0.1, 0.24, 0.85, 'Where both agree', 'x ≤ 1: score and value are equal.', 'As long as nobody plays for the score, it is a fair measure.'],
     ],
   },
+
+  law: {
+    draw(g, p, W, H, t, s) {
+      const z0 = 1 + Math.exp(-1), z1 = 1 + Math.exp(-2), df = -Math.log(z1 / z0);
+      const p0 = 1 / z0, p1 = Math.exp(-1) / z0;
+      const theta = t ? Math.PI * wave(t, 0.75) : Math.PI / 2;
+      const c2 = Math.cos(theta / 2) ** 2, s2 = 1 - c2;
+      const bars = [[-1, p1 * s2], [0, p0 * c2], [1, p1 * c2], [2, p0 * s2]];
+      const meanW = bars.reduce((acc, [w, pr]) => acc + w * pr, 0);
+      const left = s ? W * 0.06 : W * 0.04, right = s ? W * 0.94 : W * 0.46;
+      const x = scale(-1.6, 2.6, left, right), y = scale(0, 0.82, H * 0.82, H * 0.14);
+      p.box(left, H * 0.14, x(df) - left, H * 0.68, C.open, 0.08);
+      p.line([[left, y(0)], [right, y(0)]], C.edge, 1);
+      const bw = Math.max(4, (right - left) * 0.13);
+      for (const [w, pr] of bars) p.box(x(w) - bw / 2, y(pr), bw, y(0) - y(pr), w < df ? C.open : C.neon, 0.85);
+      p.line([[x(df), H * 0.14], [x(df), y(0)]], C.ok, 1.4, [3, 2]);
+      p.line([[x(meanW), H * 0.14], [x(meanW), y(0)]], C.hi, 1.5);
+      if (s) return;
+      p.text(x(df) - 3, H * 0.11, 'ΔF', C.ok, 'right');
+      p.text(x(meanW) + 4, H * 0.11, '⟨W⟩', C.hi);
+      const viol = bars.filter(([w]) => w < df).reduce((a, [, pr]) => a + pr, 0);
+      p.text(left, H * 0.96, `W < ΔF: ${(100 * viol).toFixed(0)}%`, C.open);
+      const tx = scale(0, 2.2, W * 0.56, W * 0.97), ty = scale(0, 1.05, H * 0.82, H * 0.14);
+      const ceil = span(44, (f) => [tx(2.2 * f), ty(Math.exp(-2.2 * f))]);
+      p.area([...ceil, [tx(2.2), ty(0)], [tx(0), ty(0)]], C.ok, 0.1);
+      p.line(ceil, C.ok, 1.6);
+      const tail = (m) => bars.filter(([w]) => w <= df - m + 1e-9).reduce((a, [, pr]) => a + pr, 0);
+      const j0 = df, j1 = df + 1;
+      const step = [[tx(0), ty(tail(0))], [tx(j0), ty(tail(j0))], [tx(j0), ty(tail(j0 + 1e-4))], [tx(j1), ty(tail(j1))], [tx(j1), ty(0)], [tx(2.2), ty(0)]];
+      p.line(step, C.neon, 1.8);
+      p.line([[tx(0), ty(0)], [tx(2.2), ty(0)]], C.edge, 1);
+      p.text(tx(1.1), ty(Math.exp(-1.1)) - 6, 'e^(−βx)', C.ok);
+      p.text(tx(2.2), H * 0.96, 'tail margin x', C.dim, 'right');
+    },
+    parts: [
+      [0, 0.02, 0.48, 0.96, 'Two-level work distribution', 'β = 1, E₀ = [0, 1], E₁ = [0, 2] under an isolated unitary push. Amber bars have W < ΔF (50% at Hadamard θ = π/2); mean work ⟨W⟩ stays to the right of ΔF.', 'Work outcomes of a two-level quantum push. Amber bars cost less work than the free-energy change on a single try, while the white average stays above the green free-energy line.'],
+      [0.52, 0.02, 0.48, 0.96, 'Exponential ceiling on savings', 'P(W ≤ ΔF − x) (cyan steps) stays underneath the green ceiling e^(−βx) for every margin x ≥ 0 under isolated unitary evolution.', 'The chance of saving at least x stays underneath the green exponential ceiling, as long as nothing outside touches the system.'],
+    ],
+  },
+
+  which: {
+    draw(g, p, W, H, t, s) {
+      const cx = s ? W * 0.5 : W * 0.23, cy = H * 0.5, k = H * (s ? 0.42 : 0.37);
+      const rnd = seeded(41 + Math.floor(t * 0.9));
+      const pts = Array.from({ length: s ? 14 : 24 }, () => [rnd(), rnd()]);
+      const at = ([u, v]) => [cx + (u - v) * k, cy - (u + v - 1) * k];
+      const before = (a, b) => a[0] < b[0] && a[1] < b[1];
+      const curved = Math.floor(t * 0.9) % 2 === 1;
+      const bow = curved ? k * 0.16 : 0;
+      p.area([[0, 0], [1, 0], [1, 1], [0, 1]].map(at), curved ? C.open : C.ok, 0.08);
+      for (const a of pts) for (const b of pts) {
+        if (!before(a, b)) continue;
+        if (!pts.some((c) => before(a, c) && before(c, b))) p.line([at(a), at(b)], C.edge, 1);
+      }
+      p.line([[cx, cy - k], [cx + k + bow, cy], [cx, cy + k], [cx - k - bow, cy], [cx, cy - k]], curved ? C.open : C.neon, 1.4);
+      for (const a of pts) p.dot(...at(a), s ? 1.6 : 2.3, C.hi);
+      if (s) return;
+      p.text(cx, H * 0.96, curved ? 'curved (dS)?' : 'flat or curved?', C.ink, 'center');
+      const curve = [[20, 0.513], [40, 0.525], [80, 0.54], [160, 0.54], [320, 0.528], [640, 0.573], [1280, 0.643], [2560, 0.628], [5120, 0.704], [10240, 0.798], [20480, 0.891], [32768, 0.932], [40960, 0.95], [49152, 0.963], [65536, 0.978], [98304, 0.997], [131072, 0.999]];
+      const nullPts = [[80, 0.533], [640, 0.514], [5120, 0.479], [40960, 0.49]];
+      const x = (n) => scale(Math.log10(20), Math.log10(131072), W * 0.54, W * 0.96)(Math.log10(n));
+      const y = scale(0.45, 1.02, H * 0.83, H * 0.14);
+      p.line([[x(20), y(0.95)], [x(131072), y(0.95)]], C.ok, 1.2, [3, 3]);
+      p.line([[x(20), y(0.5)], [x(131072), y(0.5)]], C.dim, 1, [2, 3]);
+      p.line([[x(20), y(0.45)], [x(131072), y(0.45)]], C.edge, 1);
+      p.line(curve.map(([n, acc]) => [x(n), y(acc)]), C.neon, 1.8);
+      for (const [n, acc] of nullPts) p.dot(x(n), y(acc), 2.3, C.open);
+      p.dot(x(40960), y(0.95), 3.4, C.ok);
+      p.text(x(40960) - 4, y(0.95) - 6, '95% @ 41k', C.ok, 'right');
+      p.text(x(131072), H * 0.96, 'dots N (Hτ = 0.50)', C.dim, 'right');
+    },
+    parts: [
+      [0, 0.02, 0.48, 0.96, 'One unlabelled causal order', 'Coordinates erased: only which dot lies in the future of which remains. Lean proves non-empty finite families (m > 0) of continuous Ω > 0 finite-volume pairwise non-isometric conformally flat 4D spacetimes at known density are identifiable by a family-dependent rule as ρ → ∞ (E0).', 'A bare web of cause and effect from a flat or gently curved 4D double cone, with all coordinates erased.'],
+      [0.52, 0.02, 0.48, 0.96, 'Held-out accuracy vs N', 'Measured curve at Hτ = 0.50 (computed in Forge, not proved): f_2 reaches 95.0% at N = 40,960 dots, while the Hτ = 0.00 flat-vs-flat null stays near 50%.', 'How accurately the computer tells curved from flat as the dot count grows, crossing 95% around 40,960 dots.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */

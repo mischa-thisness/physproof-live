@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.HonestGaps",
   "fingerprints": {
-    "decl_sig_sha256": "c2f8f991eea334d885ec7edb1b956f6124d6134f7d6674aef8d54e75c6af5d27",
+    "decl_sig_sha256": "6daee836bddc09148fc5b080f219c11cd4e10e4110cef249f3ff7f8daf14c1f3",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Permanent-by-design metatheoretic boundary module (perm_sorry=True, zero physical dynamics) formalizing three philosophical gaps—Humean is-ought underdetermination, indeterminate.",
-    "formal_envelope": "Declares three intentional sorry boundary theorems—is_implies_ought_gap, predicate_extension_gap, and vagueness_ontological_gap—plus acknowledgedGaps with rfl length.",
+    "plain_thesis": "Permanent-by-design metatheoretic boundary module (perm_sorry=True, zero physical dynamics) with two philosophical gaps: what a vague word covers beyond the clear cases, and whether vagueness lies in the world itself. A third one, from facts to duties, moved to `DeonticNonEntailment`.",
+    "formal_envelope": "Declares two intentional sorry boundary theorems, predicate_extension_gap and vagueness_ontological_gap, and a list of their names.",
     "proof_engine": "Constructs bifurcating classical witnesses via simp and exact where closed."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": true,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Permanent-sorry boundary module (3 intentional sorry theorems, only rfl list-length example proved), zero."
+    "audit_notes": "Permanent-sorry boundary module (2 intentional sorry theorems, only rfl list-length example proved), zero."
   },
   "literature": {
     "bib_keys": [
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Marks three open boundaries, is_implies_ought_gap, predicate_extension_gap, and vagueness_ontological_gap, around EmpiricalBenchmark and PhysicalAwareSystem.",
-    "paper_vs_kernel_trap": "All three gap theorems in HonestGaps carry intentional sorry bodies; only acknowledgedGaps length is evaluated.",
+    "physical_picture": "Marks two open boundaries, predicate_extension_gap and vagueness_ontological_gap, around EmpiricalBenchmark and PhysicalAwareSystem.",
+    "paper_vs_kernel_trap": "Both gap theorems in HonestGaps carry intentional sorry bodies; only acknowledgedGaps length is evaluated.",
     "key_equation_ascii": "(exists b, ~determinate(b)) -> exists m1 m2, AgreeOn(determinate, m1, m2, pred) /\\ m1",
     "glossary_anchors": [
       "permanent-sorry-registry",
@@ -105,8 +105,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap",
-    "informal_claim": "Records three permanent-sorry boundary declarations for normative, indeterminate-predicate, and point-measurement non-closure.",
+    "headline_decl": "PhysProof.Metatheory.HonestGaps.predicate_extension_gap",
+    "informal_claim": "Records two permanent-sorry boundary declarations, for vague predicates and for vagueness in the world itself.",
     "key_tactic_idioms": [
       "exact",
       "simp"
@@ -121,7 +121,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "is_implies_ought_gap",
+        "decl": "predicate_extension_gap",
         "role": "primary"
       }
     ]

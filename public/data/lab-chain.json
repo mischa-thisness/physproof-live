@@ -1,8 +1,8 @@
 {
  "date": "2026-12-31",
- "stamp": "Lean statements read at PhysProof 98e1ed76, 31 December 2026",
+ "stamp": "Lean statements read at PhysProof aa625800, 31 December 2026",
  "commits": {
-  "main": "98e1ed76"
+  "main": "aa625800"
  },
  "links": [
   {
@@ -1060,15 +1060,23 @@
      "where": "main",
      "says": "every beam of null geodesics has such a horizon",
      "mainLine": 133
+    },
+    {
+     "name": "EinsteinFromClausius.exists_lightBeam",
+     "file": "PhysProof/Physics/Gravity/LightBeamExistence.lean",
+     "line": 471,
+     "where": "main",
+     "says": "through every point of a smooth 4D metric, in every null direction, runs such a beam, with ∇K = 0 at the point",
+     "mainLine": 471
     }
    ],
    "assumes": [
     "δQ = T δS with S = A/4Għ (L10) and T = ħκ/2π (L09), at every point of a curved spacetime",
     "Heat = boost energy through the horizon, area element left out (it changes nothing at order ε²)",
-    "For each null direction there is a beam of null geodesics whose θ and tr(∇K)² vanish at the point. That such a beam exists is part of the demand; proved only in flat space",
+    "The rule is demanded on one beam of null geodesics for each null direction, with θ and tr(∇K)² zero at the point. That such a beam exists is proved for every smooth 4D metric",
     "Twist of the beam is neither excluded nor needed"
    ],
-   "gap": "The physics sits in the assumptions. They are the ones Jacobson used in 1995. By itself the heat rule fixes neither conserved energy (L19), nor a constant Λ, nor the number 1/4G (L10): each is shown to stay free.",
+   "gap": "The physics sits in the assumptions. They are the ones Jacobson used in 1995. By itself the heat rule fixes neither conserved energy (L19), nor a constant Λ, nor the number 1/4G (L10): each is shown to stay free. The rule is only demanded to order ε², on tiny stretches. Over a fixed stretch it can fail without any matter: there quickly vibrating gravitational waves change the area of a beam nearly as much as light-like dust would.",
    "near": [
     {
      "name": "coherent_araki_entropy_areaAccel_iff_linearized_einstein",
@@ -1117,6 +1125,14 @@
      "where": "main",
      "says": "older definition named after Clausius: it is Ric(k,k) = 8πG T(k,k) itself, without heat, temperature or horizon",
      "mainLine": 318
+    },
+    {
+     "name": "EinsteinFromClausius.vacuum_waves_cost_area_like_matter",
+     "file": "PhysProof/Physics/Gravity/WavesThatLookLikeHeat.lean",
+     "line": 765,
+     "where": "main",
+     "says": "one family of plane waves in empty space, wave number N: up to a distance of 1 from the point where its rays are parallel, a beam loses the same area as in null dust with Ric(k,k) = 1, within 3/N²; to order ε² at the point it loses none",
+     "mainLine": 765
     }
    ],
    "exp": {
@@ -1304,6 +1320,14 @@
      "where": "main",
      "says": "a curved example with its own source: null dust and the metric it drives, Ric = 8πGρ k⊗k. Zero Weyl tensor (our calculation), so not a wave like those LIGO measures",
      "mainLine": 215
+    },
+    {
+     "name": "EinsteinFromClausius.einstein_equation_iff_clausius_on_light_beams",
+     "file": "PhysProof/Physics/Gravity/LightBeamExistence.lean",
+     "line": 491,
+     "where": "main",
+     "says": "for conserved T on a connected patch: field equation with some Λ ⟺ δQ = TδS + o(ε²) at every point, on one beam of null geodesics for each null direction",
+     "mainLine": 491
     }
    ],
    "assumes": [
@@ -1444,7 +1468,7 @@
    "scope": "",
    "theorems": [],
    "assumes": [],
-   "gap": "The chain ends in the equation we already had. It is proved that this can’t be otherwise as things stand: on a connected patch the heat rule at the fixed rate 1/(4Għ) and conserved energy have the same solutions as Einstein’s equation with some Λ. A prediction needs an extra assumption. For five of them the changed equation is worked out: entropy that depends on curvature, extra entropy that is produced, energy that leaks into Λ, a field whose entropy depends on curvature, and a logarithm of the area. None is derived from the quantum side or compared with data. The second in one case and the last at one size only look like another value of G. On the other road, two readings of a grain size were tied to each other: if the number of point pairs at a horizon gives the entropy and a noise in the energy of empty space shows the same grain, then 8 × count × noise = 1. Both readings are assumptions of ours, and the test with sky data has not been run. Without a number that differs, no experiment can favour the information story over general relativity.",
+   "gap": "The chain ends in the equation we already had. It is proved that this can’t be otherwise as things stand: on a connected patch the heat rule at the fixed rate 1/(4Għ) and conserved energy have the same solutions as Einstein’s equation with some Λ. So they share the open questions of general relativity. If the proof that OpenAI published in December 2026 holds (preprints, not checked by us), the solutions of Einstein’s equation in empty space include regions of unlimited curvature that can be seen from far away, and starting conditions from which the equation doesn’t settle everything that follows. A prediction needs an extra assumption. For five of them the changed equation is worked out: entropy that depends on curvature, extra entropy that is produced, energy that leaks into Λ, a field whose entropy depends on curvature, and a logarithm of the area. None is derived from the quantum side or compared with data. The second in one case and the last at one size only look like another value of G. On the other road, two readings of a grain size were tied to each other: if the number of point pairs at a horizon gives the entropy and a noise in the energy of empty space shows the same grain, then 8 × count × noise = 1. Both readings are assumptions of ours, and the test with sky data has not been run. Without a number that differs, no experiment can favour the information story over general relativity.",
    "near": [
     {
      "name": "nonlinear_chain_solutions_eq_gr_solutions",
@@ -2498,7 +2522,7 @@
     "L10"
    ],
    "title": "Two entropies, one letter",
-   "text": "S = −tr ρ log ρ and S := A/4 are different definitions, in different units (A/4 in one file, A/4G in another). For one special black hole in five dimensions a count of states meets A/4G₅ in a limit, and that count is a formula taken from string theory. Now −tr ρ log ρ of a mixed state on that many states meets A/4G₅ too, exactly if the state is almost evenly mixed. Why a horizon should be in such a state is not shown, and for no other black hole is there a count here. No theorem derives the one entropy from the other.",
+   "text": "S = −tr ρ log ρ and S := A/4 are different definitions, in different units (A/4 in one file, A/4G in another). For one special black hole in five dimensions a count of states meets A/4G₅ in a limit, and that count is a formula taken from string theory. Now −tr ρ log ρ of a mixed state on that many states meets A/4G₅ too, exactly if the state is almost evenly mixed. Why a horizon should be in such a state is not shown, and for no other black hole is there a count here. And a matching count of states doesn’t fix how much the entropy fluctuates: the entropy of a large state can fall short of the maximum by about one unit (one nat), and its variance can still be about as large as the entropy itself. No theorem derives the one entropy from the other.",
    "fix": "None known. This is the open problem of what the horizon counts."
   },
   {

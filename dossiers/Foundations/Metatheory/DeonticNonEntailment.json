@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.DeonticNonEntailment",
+  "fingerprints": {
+    "decl_sig_sha256": "0bd328b21ebb95255d4e25b29b5ea5ede6fcd4345c3aa482a845c67461b9fa42",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In standard deontic logic, facts alone never entail that some other fact ought to be so, unless that fact is true or false for logical reasons.",
+    "formal_envelope": "Propositional logic with “ought” (system KD), where at every world some world is ideal. The premises contain no “ought” and can all be true together.",
+    "proof_engine": "Takes a world where the premises hold, and lets it see one ideal world of free choice. The facts don’t fix which one."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.DeonticNonEntailment.kd_example_and_hypothesis_controls"
+    ],
+    "audit_notes": "Uses no axioms at all. The controls show that each condition is needed."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "DeonticNonEntailment",
+        "role": "The statement and its proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DeonticNonEntailment",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Own statement. It takes the place of an empty stand-in, which had a trivial proof.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no deontic logic.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Propositional logic with one “ought”, truth at one world.",
+      "where_idealization_breaks": [
+        "Arguments with an ought among the premises.",
+        "Ethics that doesn’t follow these rules of logic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "You know everything that is the case in a room. A rule book lies in another room. However long you describe the first room, it doesn’t tell you what ought to be done, because the same room fits with different rule books.",
+    "paper_vs_kernel_trap": "This is about one formal logic. It doesn’t decide whether ethics can rest on facts in some other way. Mixed conclusions such as “it rains or you ought to help” are left out on purpose, since they do follow from “it rains”.",
+    "key_equation_ascii": "facts |/= O(fact), facts |/= O(not fact)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take “it rains” as the only fact. In one book you ought to take an umbrella, in another you ought not. Both agree that it rains. So “it rains” can’t prove either duty."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The premises contain no ought",
+      "formal_binder": "(hΓ_desc : ∀ γ ∈ Γ, IsDescriptive γ)",
+      "what_breaks_if_dropped": "With an ought among the premises, an ought can follow.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Metatheory.DeonticNonEntailment.kd_example_and_hypothesis_controls",
+      "witness_module": "PhysProof.Foundations.Metatheory.DeonticNonEntailment"
+    },
+    {
+      "hypothesis_label": "The fact could be true or false",
+      "formal_binder": "(hφ_neg : ∃ v₂, ¬ evalClassical v₂ φ)",
+      "what_breaks_if_dropped": "What is always true for logical reasons ought to be so in this logic.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Metatheory.DeonticNonEntailment.kd_example_and_hypothesis_controls",
+      "witness_module": "PhysProof.Foundations.Metatheory.DeonticNonEntailment"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.25,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.DeonticNonEntailment.kd_descriptive_does_not_entail_ought",
+    "informal_claim": "In local KD consequence a satisfiable set of ought-free formulas entails neither O φ nor O ¬φ nor (¬O φ → O ¬φ) for a contingent ought-free φ.",
+    "key_tactic_idioms": [
+      "simp",
+      "refine",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "A gap statement must be able to fail. The old one was true for every choice of its parts.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend it to several kinds of duty or to duties over time."
+}

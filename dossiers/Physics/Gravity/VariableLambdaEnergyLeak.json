@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Gravity.VariableLambdaEnergyLeak",
+  "fingerprints": {
+    "decl_sig_sha256": "a200d351930b4fbdea9d4cfc7562d63c972d397a8cd2f60bfd52a8cd06c02086",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If matter in an expanding universe slowly loses energy, Einstein’s equation still fits, but its cosmological term must grow by 8πG times the energy lost per volume.",
+    "formal_envelope": "A spatially flat universe with a uniform fluid that loses energy at the rate ξρ. The heat rule on local horizons is assumed for one side of the equivalence.",
+    "proof_engine": "The curvature of the expanding universe is computed. The loss appears as a term that the changing Λ must balance, and integrating over time gives the sum."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.VariableLambdaEnergyLeak.flrw_variable_lambda_witnesses_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. One example has a growing Λ and one a falling Λ. With no loss Λ stays constant."
+  },
+  "literature": {
+    "bib_keys": [
+      "JossetPerezSudarsky2017",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "JossetPerezSudarsky2017",
+        "ref": "Phys. Rev. Lett. 118, 021102 (2017)",
+        "role": "The idea that lost energy adds to Λ"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "VariableLambdaEnergyLeak",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The idea is from the paper. The equivalence with the heat rule and the bounds for this universe are our own statement.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has derivatives and integrals, not expanding universes.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Spatially flat universes with a uniform fluid, over an open span of time.",
+      "where_idealization_breaks": [
+        "Uneven matter, and quantum fields.",
+        "Where the energy would go, and how much is lost."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Think of a bank account that loses a little every day and a second one that grows by just that much, times a fixed rate. The theorem is the bookkeeping between the two. It doesn’t say why money leaks or how much.",
+    "paper_vs_kernel_trap": "This relates two rates and explains neither. It is not an explanation of dark energy. In our own rough calculation with known kinds of matter the loss needed isn’t fixed by the theory.",
+    "key_equation_ascii": "L(t2) - L(t1) = 8 pi G * integral of xi rho dt",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Let matter lose one part in a thousand of its energy in some span of time. Λ, written as an energy density, then grows by about that lost amount per volume. So a small loss long ago, when matter was dense, counts for more than the same share today."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "There is a loss",
+      "formal_binder": "(ξ t ≠ 0)",
+      "what_breaks_if_dropped": "Without a loss Λ doesn’t change, as in general relativity.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.VariableLambdaEnergyLeak.flrw_variable_lambda_witnesses_and_controls",
+      "witness_module": "PhysProof.Physics.Gravity.VariableLambdaEnergyLeak"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.VariableLambdaEnergyLeak.flrw_variable_lambda_integral_and_bounds",
+    "informal_claim": "On a smooth spatially flat FLRW spacetime with a perfect fluid and energy loss ξρ, Einstein’s equation with a time-dependent Λ is equivalent to the local Clausius relation together with dΛ/dt = 8πG ξρ, so that the change of Λ is the integral of the loss.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Put “relates two rates” in the first line. “Explains dark energy” would be false.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a mechanism that fixes the rate."
+}

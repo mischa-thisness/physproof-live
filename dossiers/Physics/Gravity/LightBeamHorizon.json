@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "The same derivation of Einstein's equation, now with horizons made of beams of light whose focusing follows from the metric.",
-    "formal_envelope": "A connected 4D chart; one beam of null geodesics for each null direction, assumed to exist.",
+    "formal_envelope": "A connected 4D chart; one beam of null geodesics for each null direction. `LightBeamExistence` proves that one exists.",
     "proof_engine": "Feeds the derived Raychaudhuri equation into the one-ray argument."
   },
   "epistemic_audit": {
@@ -62,9 +62,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "A connected 4D chart; one beam of null geodesics for each null direction, assumed to exist.",
+      "validity_envelope": "A connected 4D chart; one beam of null geodesics for each null direction. `LightBeamExistence` proves that one exists.",
       "where_idealization_breaks": [
-        "Beams are shown to exist only in flat space; their twist is left open."
+        "The twist of the beams is left open."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove that such beams exist in every smooth spacetime."
+  "open_next_step": "A horizon as a surface of light rays, with an area measured on it."
 }

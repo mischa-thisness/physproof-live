@@ -590,6 +590,30 @@ export const DOC_META = Object.freeze({
     date: '2026-12-30', docType: 'blueprint', signal: 'Not run yet', words: 729,
     summary: 'Which sums the trial would compute, how they are checked and when it stops, written down before any machine is rented.',
   },
+  'forge:docs/research/2026-12-31_map4b_single_order_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '40,960 events', words: 2148,
+    summary: 'Two spacetimes with the same volume, one flat and one gently curved. Only the order of random events is known. With about 41,000 events a simple count names the right one in 95 of 100 cases. Stronger curvature needs far fewer, weaker curvature more than 131,072.',
+  },
+  'forge:docs/research/2026-12-31_map4b_single_order_plan.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 2322,
+    summary: 'Which spacetimes are compared, how the events are counted, and six checks that the run had to pass. Written down before the run.',
+  },
+  'forge:docs/research/2026-12-31_assume3b_energy_leak_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '12 to 23 powers of ten', words: 2516,
+    summary: 'For four kinds of matter the loss needed differs by 12 to 23 powers of ten, depending on when it begins. Nothing in the theory picks that moment. Some simple sources of loss are far too weak or have the wrong sign. Dark matter, neutrinos and very early losses stay open.',
+  },
+  'forge:docs/research/2026-12-31_assume3b_energy_leak_plan.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 2214,
+    summary: 'Which kinds of matter, starting times and published limits the table uses, and how it is checked. Written down before the run.',
+  },
+  'forge:docs/research/2026-12-31_chip1_tt_um_yosys_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '11 of 11', words: 2513,
+    summary: 'The tool could not show that the unchanged outermost part equals itself, so its verdicts there meant nothing. Now it can, for all 11 parts. Of 81 planted faults it can’t show 80 equal to the original. One ran out of time and counts as undecided. A simulation notices all 81.',
+  },
+  'forge:docs/research/2026-12-31_chip1_tt_um_plan.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 1398,
+    summary: 'Why the test failed on an unchanged design, what would be changed, and which result would count as a repair. Written down before the run.',
+  },
   'forge:docs/research/2026-12-31_open5_four_missed_rtl_faults_receipt.md': {
     date: '2026-12-31', docType: 'receipt', signal: '81 of 81, one run', words: 2057,
     summary: 'A solver found an input that exposes each of the four faults missed on 28 December. One simulation run with 1,601 newer test cases caught all 81 planted faults, which says nothing about other faults. The second tool passed its self-check on 10 of 11 unchanged blocks and failed on the outer one, so no certificate was issued.',
@@ -1272,6 +1296,12 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'How Many Events Tell a Curved Spacetime From a Flat One? About 41,000 (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_map4b_single_order_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · ONE ORDER', title: 'Plan for the Test With Single Orders: Six Checks (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_map4b_single_order_plan.md' },
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'How Much Energy Would Matter Have to Lose to Match the Cosmological Term? (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_assume3b_energy_leak_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · LOST ENERGY', title: 'Plan for the Table of Energy Losses (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_assume3b_energy_leak_plan.md' },
+          { kind: 'AUDIT', tag: 'TEST · NO PROOF', title: 'The Chip Test on the Outermost Part Works Now: 80 of 81 Planted Faults Not Shown Equal, 1 Undecided', repo: 'forge', path: 'docs/research/2026-12-31_chip1_tt_um_yosys_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · CHIP TEST', title: 'Plan for Repairing the Chip Test on the Outermost Part (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_chip1_tt_um_plan.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Black Hole Areas Before and After the Merger GW250114, With Both Uncertainties', repo: 'forge', path: 'docs/research/2026-12-30_gpu6_gw250114_disjoint_area_receipt.md' },
           { kind: 'AUDIT', tag: 'EXACT · NOT A KERNEL PROOF', title: 'Exact Robustness of Magic for 24 States of Three to Five Qubits, Bounded From Both Sides', repo: 'forge', path: 'docs/research/2026-12-31_gpu7_magic_3q_5q_exact_receipt.md' },
           { kind: 'AUDIT', tag: 'MEASURED · CERTIFIED', title: 'Small Neural Controllers Against the Best Linear Rule: Five Apparent Wins, None Left After Removing the Bends', repo: 'forge', path: 'docs/research/2026-12-31_gpu2_local_rtx5090_receipt.md' },

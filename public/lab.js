@@ -638,6 +638,14 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Can three players beat every turn order without a contradiction?', 'E0 · CLASSICAL 3-PLAYER GAME',
       'Three players in a circle each guess ¬x_{j+1} ∧ x_{j+2}. On fair bits, a fixed turn order wins at most 5/8 and an adaptive one at most 3/4, also with shared dice; circleRule is consistent and wins 8/8. With two players, a consistent deterministic rule leaves a fixed order. Pure math (E0): nobody knows a device that does this.',
       'Three players must say something about each other’s bits. In turns they win 5 or 6 of 8 rounds at best. With a loop in which nobody is first, they win all of them. Nobody knows a device that does this.'] },
+  { key: 'law', label: '26 WORK AND FREE ENERGY', badge: 'E0 · ISOLATED UNITARY QUANTUM', title: 'How Often Does a Push Beat the Free-Energy Cost?',
+    tip: ['How often does a push beat the free-energy cost?', 'PROVED IN LEAN (E0)',
+      'Finite-dimensional isolated unitary quantum systems starting in a thermal state with two-point energy measurements: exponential work average equals exp(−βΔF), average work stays at or above ΔF, and the fraction of runs at or below ΔF − x stays under exp(−βx). Excludes measurement feedback and black-hole horizons.',
+      'Push a warm quantum system and measure its energy before and after. A single try can cost less work than the free-energy change. On average none of it is saved, and big savings are exponentially rare. That changes if something outside resets the system.'] },
+  { key: 'which', label: '27 WHICH SPACETIME', badge: 'E0 + SIMULATED · SINGLE CAUSAL ORDER', title: 'Which Spacetime Is This? Telling Curved from Flat Using Only Causal Order',
+    tip: ['Can one random causal order tell which spacetime it came from?', 'PROVED IN LEAN (E0) + COMPUTED OFF-KERNEL',
+      'Lean proves that for any non-empty finite list (m > 0) of continuous strictly positive (Ω > 0), finite-volume, pairwise non-isometric conformally flat 4D spacetimes at a known density ρ → ∞, a family-dependent rule identifies the spacetime with error → 0. Separate off-kernel GPU simulations find ~40,960 dots for 95% held-out accuracy at H τ = 0.50 (computed, not proved). Hauptvermutung remains open.',
+      'Scatter dots into a flat or gently curved 4D double cone, erase all coordinates, and try to guess which world the web of cause and effect came from, beside the computer’s held-out accuracy curve.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

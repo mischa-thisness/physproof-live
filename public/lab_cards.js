@@ -44,9 +44,9 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
-  ['HEAT & INFORMATION', ['landauer', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
+  ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
   ['MACHINES & SILICON', ['core', 'silicon', 'exhibits/broken-chips', 'exhibits/signed-byte-fix', 'exhibits/neural-to-cmos-envelope']],
   ['DATA & GUARDS', ['v2', 'quest', 'sweep', 'exhibits/almost-discovery', 'exhibits/cheat-the-kernel']],
@@ -82,6 +82,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'Poisson sprinklings of a flat 1+1D causal diamond, mean value only',
     'NOT COVERED': 'variance, single sprinklings, curvature, higher dimensions',
     INTERACT: 'sprinkle points, pick a pair, average many sprinklings',
+  }],
+  which: ['Which spacetime is this?', 'P(classify ρ C ≠ i) → 0  (ρ → ∞) · N₉₅ ≈ 40,960 (computed, Hτ = 0.50)', 'finite families: error → 0 (E0) · ~40,960 dots (computed, not proved)', 'c-pure', 'proved', 'special', {
+    LEAN: 'singleOrder_identifies_finite_conformallyFlat_family, singleOrder_identification_nonvacuity_and_controls · 3 standard axioms',
+    SCOPE: 'E0 theorem: non-empty finite list (m > 0), continuous Ω > 0, finite 4D volume, pairwise non-isometric, known density ρ → ∞, family-dependent rule; simulation curve: equal-volume 4D double cones',
+    'NOT COVERED': 'Causal Set Hauptvermutung (open), unknown density, Weyl curvature, general manifolds; finite-N accuracy curves are computed off-kernel, not proved',
+    INTERACT: 'guess flat vs curved on 24 simulated 4D causal orders, switch curvature Hτ, inspect held-out accuracy and N₉₅ scaling',
   }],
   sixj: ['Wigner 6j symbols & the pentagon', '{6j}{6j} = Σ (−1)^S (2x+1) {6j}{6j}{6j}', 'Biedenharn–Elliott, all SU(2) spins', 'c-pure', 'proved', 'whole', {
     LEAN: 'wigner6j_biedenharn_elliott · 3 standard axioms',
@@ -184,6 +190,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'uniform input on the 1 → 0 lanes, classical bath',
     'NOT COVERED': 'that the bound can be reached, quantum baths, CMOS parasitics',
     INTERACT: 'temperature, number of bits',
+  }],
+  law: ['How often does a push beat the free-energy cost?', '⟨e^(−βW)⟩ = e^(−βΔF),  P(W ≤ ΔF − x) ≤ e^(−βx)', '⟨W⟩ ≥ ΔF · single runs can cost less · E0', 'c-pure', 'proved', 'special', {
+    LEAN: 'jarzynski_tasaki_equality_second_law_and_tail · 3 standard axioms',
+    SCOPE: 'E0 math theorem · finite-dimensional isolated unitary systems, positive-temperature (β > 0) thermal equilibrium, two-point energy measurement',
+    'NOT COVERED': 'measurement feedback, open baths, infinite dimensions, black-hole horizons; browser runs are computed in Wasm',
+    INTERACT: 'drive mixing θ, inverse temperature β, final gap, 2 or 4 levels, unitary push vs ground-state reset, seeded tries',
   }],
   'exhibits/price-of-forgetting': ['Landauer bound against a real gate', 'E_gate / (k_B T ln 2)', '2.8710 zJ at 300 K · SKY130 est. 17,416 ×', 'c-live', 'proved', '', {
     LEAN: 'cmos0_landauer_slice_sky130_300k · 0 axioms',
