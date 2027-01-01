@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- **Seven Documents of Round 7 (`public/docs_data.js`):** plans and receipts for the controllers with a limited push, the 25 extra assumptions, the blind prover test and the count of the round.
 - **Papers, Archive and ORCID iD (`docs/shared/papers.md`, `README.md`):** one text with Mischa's ORCID iD, the two preprints and the Zenodo DOIs of the four repositories. It says that the papers are not peer reviewed and that AI systems drafted them. The README files of all four repositories and the GitHub profile carry the same text, and `docs_gate.py check` compares them.
 
 ## [0.19.172] - 2027-01-01

@@ -590,6 +590,34 @@ export const DOC_META = Object.freeze({
     date: '2026-12-30', docType: 'blueprint', signal: 'Not run yet', words: 729,
     summary: 'Which sums the trial would compute, how they are checked and when it stops, written down before any machine is rented.',
   },
+  'forge:docs/research/2026-12-31_engine2_saturated_controller_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '1 of 5 systems', words: 2983,
+    summary: 'In a model with coarse time steps no linear rule gets past a distance of 1, and a network of five neurons holds to 1.24. On the other four systems both kinds tie or differ by at most 3 percent. Ten certificates are proved without axioms; the search itself is not a proof.',
+  },
+  'forge:docs/research/2026-12-31_engine2_saturated_controller_plan.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 2253,
+    summary: 'Which five systems are tested, which linear rules the network has to beat, and what counts as a win. Written down before the run.',
+  },
+  'forge:docs/research/2026-12-31_extra_assumptions_report.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '25 ideas, none passes', words: 5053,
+    summary: 'Each idea gets the same five questions: one principle, new, a number without a knob, testable, not ruled out. None gets five times yes. Most fail because nothing fixes how large the effect is. Three give a number: one is excluded, two are out of reach.',
+  },
+  'forge:docs/research/2026-12-31_extra_assumptions_plan.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 3467,
+    summary: 'The five questions, what counts as a yes, and which published numbers are calculated again. Written down before the table was filled in.',
+  },
+  'forge:docs/research/2026-12-31_engine1_benchmark40_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '13 vs 9 of 20', words: 3282,
+    summary: 'Twenty statements nobody had tried, sealed until the day. With lookup of definitions 13 were proved, without it 9. By the rule fixed beforehand that is undecided (p = 0.219). The 22 accepted proofs are in the repository.',
+  },
+  'forge:docs/research/2026-12-31_engine1_benchmark40_plan.md': {
+    date: '2026-12-31', docType: 'blueprint', signal: 'Written before', words: 3601,
+    summary: 'Which goals are practice and which stay sealed, how many tries each setup gets, and the rule for a winner. Written down before the seal was opened.',
+  },
+  'forge:docs/research/2026-12-31_engine3_round7_funnel_receipt.md': {
+    date: '2026-12-31', docType: 'receipt', signal: '341 log rows', words: 1414,
+    summary: 'A count of the log of round 7, with one example that a machine check refuted. Statements stopped by the first machine check were not logged, so their number is unknown.',
+  },
   'forge:docs/research/2026-12-31_map6_layered_order_sums_receipt.md': {
     date: '2026-12-31', docType: 'receipt', signal: 'Up to 24 points', words: 2512,
     summary: 'In a quantum sum over orders, the many layered ones should cancel if a spacetime is to come out. Exact sums up to 24 points for one strength of the coupling, and up to 23 for two others, show no cancellation beyond chance. A dip at 20 points was an accident. Nothing is shown for larger numbers.',
@@ -1366,6 +1394,13 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'MEASURED · CERTIFIED', title: 'Five Neurons Keep a Magnetic Bearing Steady Further Out Than Any Linear Rule (One System of Five)', repo: 'forge', path: 'docs/research/2026-12-31_engine2_saturated_controller_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · CONTROLLERS', title: 'Plan for Controllers With a Limited Push: Five Systems and the Rule for a Win (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_engine2_saturated_controller_plan.md' },
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: '25 Ways to Get a New Prediction Out of Information, and None That Passes All Five Questions (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_extra_assumptions_report.md' },
+          { kind: 'SPEC', tag: 'PLAN · 25 IDEAS', title: 'Plan for the Table of Extra Assumptions: Five Questions and the Calculations to Repeat (Written Before the Table)', repo: 'forge', path: 'docs/research/2026-12-31_extra_assumptions_plan.md' },
+          { kind: 'AUDIT', tag: 'MEASURED · NO PROOF', title: 'Does Looking Up Definitions Help an AI Prove Theorems? 13 Against 9 of 20, Which Could Be Chance', repo: 'forge', path: 'docs/research/2026-12-31_engine1_benchmark40_receipt.md' },
+          { kind: 'SPEC', tag: 'PLAN · BLIND TEST', title: 'Plan for the Blind Test on 20 Sealed Goals (Written Before the Seal Was Opened)', repo: 'forge', path: 'docs/research/2026-12-31_engine1_benchmark40_plan.md' },
+          { kind: 'AUDIT', tag: 'COUNTED · NO PROOF', title: 'What Happened to the Statements of One Round? Critics Sent Back 5, Blind Readers 20', repo: 'forge', path: 'docs/research/2026-12-31_engine3_round7_funnel_receipt.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Do Layered Universes Cancel Out? Exact Sums up to 24 Points (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_map6_layered_order_sums_receipt.md' },
           { kind: 'SPEC', tag: 'PLAN · LAYERED ORDERS', title: 'Plan for the Sums up to 24 Points: Rule and Checks (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_map6_layered_order_sums_plan.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'How Many Events Tell a Curved Spacetime From a Flat One? About 41,000 (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_map4b_single_order_receipt.md' },
