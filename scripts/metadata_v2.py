@@ -152,6 +152,32 @@ def _wire_benchmark(b: dict[str, Any]) -> list[Any]:
     ]
 
 
+def _wire_counterfactual(cf: dict[str, Any], mod: str | None) -> list[Any] | None:
+    """One dropped assumption as a row, or None if the row would lose something. Both readers fill in the witness module
+    if the row has none: nothing for a structural boundary, the page's own module otherwise."""
+    texts = [cf.get(k) for k in ("hypothesis_label", "formal_binder", "what_breaks_if_dropped")]
+    extra = set(cf) - {"hypothesis_label", "formal_binder", "what_breaks_if_dropped", "witness_kind", "kernel_witness_decl", "witness_module"}
+    if extra or not all(isinstance(t, str) for t in texts):
+        return None
+    kind, decl, wmod = cf.get("witness_kind") or "structural_boundary", cf.get("kernel_witness_decl"), cf.get("witness_module")
+    if kind == "structural_boundary" and decl is None and wmod is None:
+        return texts
+    return [*texts, kind, decl] if kind != "structural_boundary" and decl and wmod == mod else [*texts, kind, decl, wmod]
+
+
+def _wire_pedagogy(pd: dict[str, Any]) -> Any:
+    """The plain-words block as a row, or unchanged if the row would lose something."""
+    keys = ("physical_picture", "paper_vs_kernel_trap", "key_equation_ascii")
+    if set(pd) - {*keys, "glossary_anchors", "try_it"} or not all(isinstance(pd.get(k), str) for k in keys) or not isinstance(pd.get("glossary_anchors"), list):
+        return pd
+    row = [*(pd[k] for k in keys), pd["glossary_anchors"]]
+    if "try_it" in pd:
+        if not pd["try_it"]:
+            return pd
+        row.append(pd["try_it"])
+    return row
+
+
 def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
     """Strip duplicate fingerprints and null/empty optional fields for compact wire shard packing."""
     tier = doc.get("coverage_tier", "standard")
@@ -203,6 +229,10 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
             cfs_c = []
             for cf in out["counterfactuals"]:
                 if isinstance(cf, dict):
+                    row = _wire_counterfactual(cf, doc.get("module"))
+                    if row is not None:
+                        cfs_c.append(row)
+                        continue
                     cfc = {k: v for k, v in cf.items() if v is not None}
                     if cfc.get("witness_kind") == "structural_boundary":
                         cfc.pop("witness_kind", None)
@@ -293,6 +323,8 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
         ]
         if pd.get("try_it"):
             out["pedagogy"].append(pd["try_it"])
+    elif tier == "deep" and isinstance(out.get("pedagogy"), dict):
+        out["pedagogy"] = _wire_pedagogy(out["pedagogy"])
     if isinstance(out.get("unification_pci"), dict):
         up = dict(out["unification_pci"])
         if tier == "standard":
