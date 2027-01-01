@@ -13,6 +13,8 @@
   <img src="https://img.shields.io/badge/RUST_no__std-27_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="27 Rust Wasm Cores" />
   <img src="https://img.shields.io/badge/DOM-240Hz_OLED_%23000-141418?style=for-the-badge" alt="240Hz OLED" />
   <a href="https://doi.org/10.5281/zenodo.25628749"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25628749-06B6D4?style=for-the-badge" alt="DOI 10.5281/zenodo.25628749: permanent archive on Zenodo" /></a>
+  <a href="https://orcid.org/0009-0007-6862-8864"><img src="https://img.shields.io/badge/ORCID-0009--0007--6862--8864-A6CE39?style=for-the-badge&logo=orcid&logoColor=A6CE39" alt="ORCID iD of Mischa: 0009-0007-6862-8864" /></a>
+  <a href="#papers-archive-and-orcid-id"><img src="https://img.shields.io/badge/Papers-Preprints_on_Zenodo-06B6D4?style=for-the-badge" alt="Papers: preprints on Zenodo, not peer reviewed" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-71717A?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
@@ -254,6 +256,23 @@ Current figures are on the [live site](https://physproof.thisness.us/) and in ea
 <!-- shared:repositories:end -->
 
 This repository (`v0.19.172`) serves `190` indexed docs and `222` glossary terms next to the proofs.
+
+---
+
+## Papers, Archive and ORCID iD
+
+<!-- shared:papers:start -->
+Mischa's ORCID iD is [0009-0007-6862-8864](https://orcid.org/0009-0007-6862-8864). That page lists the two papers and the four archived repositories below.
+
+**Papers.** Both are preprints of 1 January 2027 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They have not been submitted to a journal or peer reviewed, and nobody outside the project has checked them. AI systems drafted the text, the calculations and the proofs. Mischa asked the questions and decided on publication.
+
+| Paper | What it reports | Read it |
+| :--- | :--- | :--- |
+| Two programs kept apart, proved down to the processor's Verilog text | A small RISC-V system that switches between two programs. Lean proofs say that what a program finds in its registers and memory before each of its instructions does not depend on the other program, except through one mailbox by which the first can send the second a message. The proofs are about the processor's Verilog text, as read by our own Lean model of Verilog. They do not cover timing, the serial port can reveal secrets, and no hardware has been built | [10.5281/zenodo.25858984](https://doi.org/10.5281/zenodo.25858984) · [PDF](https://physproof.thisness.us/papers/two-programs-kept-apart.pdf) · [summary](https://github.com/mischa-thisness/physproof-live/blob/main/docs/papers/two-programs-kept-apart.md) |
+| Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae | One version of the idea that dark energy is only the noise in a count of spacetime's grains, tested against published measurements. The data favour dark energy that stays constant, least clearly with the Union3 supernovae. Several unreviewed studies came to the same main conclusion before. It is a test against data, not a proof | [10.5281/zenodo.25858954](https://doi.org/10.5281/zenodo.25858954) · [PDF](https://physproof.thisness.us/papers/dark-energy.pdf) · [summary](https://github.com/mischa-thisness/physproof-live/blob/main/docs/papers/dark-energy-counting-noise.md) |
+
+**Archived software.** Zenodo keeps the releases of all four repositories. Each DOI stands for all archived versions, and its page gives the DOI of each one: [`PhysProof`](https://doi.org/10.5281/zenodo.25855823) 10.5281/zenodo.25855823, [`physproof-system`](https://doi.org/10.5281/zenodo.25855609) 10.5281/zenodo.25855609, [`physproof-forge`](https://doi.org/10.5281/zenodo.25855667) 10.5281/zenodo.25855667, [`physproof-live`](https://doi.org/10.5281/zenodo.25628749) 10.5281/zenodo.25628749.
+<!-- shared:papers:end -->
 
 ---
 

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **Papers, Archive and ORCID iD (`docs/shared/papers.md`, `README.md`):** one text with Mischa's ORCID iD, the two preprints and the Zenodo DOIs of the four repositories. It says that the papers are not peer reviewed and that AI systems drafted them. The README files of all four repositories and the GitHub profile carry the same text, and `docs_gate.py check` compares them.
 
 ## [0.19.172] - 2027-01-01
 ### Added
