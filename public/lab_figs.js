@@ -1469,6 +1469,67 @@ const FIGS = {
       [0.52, 0.02, 0.48, 0.96, 'Sharp 1-nat horizon cliff', 'Finite-dimensional spectral theorem (E0): below a 1-nat gap from uniform, V < S as d → ∞; at or above 1 nat, spiky-uniform states achieve V/S → c ≥ 1 at the same microstate count.', 'Two horizons with the same count of states can stay calm or tremble loudly once the entropy gap crosses 1 nat.'],
     ],
   },
+  cliff: {
+    draw(g, p, W, H, t, s) {
+      const left = s ? W * 0.08 : W * 0.05, right = s ? W * 0.92 : W * 0.48;
+      const x = scale(2, 6.4, left, right), y = scale(0, 1.15, H * 0.84, H * 0.14);
+      p.line([[left, y(0)], [right, y(0)]], C.edge, 1);
+      const bars = [[2, 1.0, C.ok], [3, 1.0, C.ok], [4, 1.0, C.ok], [5, 1.0, C.open], [6, 0.72, C.bad]];
+      const bw = Math.max(5, (right - left) * 0.13);
+      for (const [n, v, col] of bars) p.box(x(n) - bw / 2, y(v), bw, y(0) - y(v), col, 0.85);
+      p.line([[x(5.5), H * 0.12], [x(5.5), y(0)]], C.bad, 1.3, [3, 2]);
+      if (s) return;
+      p.text(x(3), H * 0.96, '2 to 4 · 5 · 6 bodies', C.dim, 'center');
+      p.text(x(6), y(0.72) - 6, '< 1', C.bad, 'center');
+      const gx = scale(0, 1, W * 0.56, W * 0.96), gy = scale(0, 1.1, H * 0.84, H * 0.16);
+      const pulse = t ? 0.08 * Math.sin(t * 2.2) : 0;
+      const blow = span(32, (f) => [gx(f), gy(Math.min(1.06, 0.18 + 0.14 / Math.max(0.14, 1.08 - f) + pulse * f))]);
+      const soft = span(32, (f) => [gx(f), gy(0.24 + 0.22 * f)]);
+      p.line([[gx(0), gy(0)], [gx(1), gy(0)]], C.edge, 1);
+      p.line(blow, C.bad, 1.8);
+      p.line(soft, C.ok, 1.6, [4, 2]);
+      p.text(gx(0.98), gy(0.98), 'not softened', C.bad, 'right');
+      p.text(gx(0.98), gy(0.46) - 6, 'softened', C.ok, 'right');
+      p.text(gx(0.5), H * 0.96, 'softening stops the flight', C.dim, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.5, 0.96, 'Chance to last, by number of bodies', 'OpenAI PP-0554 (restated): point masses in 2D or 3D move forever from almost every start for 2 to 5 bodies; from 6 on, a set of starts of positive volume blows up in finite time. The height of the last bar is invented.', 'Up to five point masses almost always move forever. With six the chance to last is below 1; how far below isn’t known, so the last bar only shows that it is lower.'],
+      [0.52, 0.02, 0.48, 0.96, 'With and without softening', 'Own PP-0577: with Plummer softening at any r_min > 0 every start has a unique motion for all time, for any number of bodies. The curves are sketches.', 'Red: a start that flies to infinity in finite time. Dashed green: with a softened pull every start moves forever. Both curves are sketches.'],
+    ],
+  },
+
+  'exhibits/gravity-halting': {
+    draw(g, p, W, H, t, s) {
+      const left = s ? W * 0.08 : W * 0.05, right = s ? W * 0.92 : W * 0.50;
+      const x = scale(0, 1, left, right), y = scale(0, 1, H * 0.82, H * 0.16);
+      const segs = [[0, 0.5, C.live], [0.5, 0.75, C.ok], [0.75, 0.875, C.open], [0.875, 0.9375, C.neon]];
+      const cy = H * 0.48, bh = H * 0.24;
+      p.box(left, cy - bh / 2, right - left, bh, C.rule, 0.7);
+      for (const [a, b, col] of segs) p.box(x(a), cy - bh / 2, x(b) - x(a) - 1, bh, col, 0.85);
+      const wMark = t ? 0.72 + 0.04 * Math.sin(t * 2) : 0.72;
+      p.line([[x(wMark), H * 0.18], [x(wMark), H * 0.80]], C.bad, 1.5, [3, 2]);
+      if (s) return;
+      p.text(x(wMark), H * 0.14, 'Ω_U (uncomputable)', C.bad, 'center');
+      p.text((left + right) / 2, H * 0.96, 'Kraft budget Σ 2^-|p| ≤ 1', C.dim, 'center');
+      const cx = W * 0.76, r = H * 0.30;
+      const pts = Array.from({ length: 5 }, (_, i) => {
+        const a = -Math.PI / 2 + (TAU * i) / 5 + (t ? 0.25 * Math.sin(t) : 0);
+        return [cx + Math.cos(a) * r, H * 0.48 + Math.sin(a) * r];
+      });
+      p.area(pts, C.ok, 0.12);
+      p.line([...pts, pts[0]], C.ok, 1.5);
+      for (const [px, py] of pts) {
+        p.line([[cx, H * 0.48], [px, py]], C.edge, 1);
+        p.dot(px, py, 2.6, C.neon);
+      }
+      p.dot(cx, H * 0.48, 3.2, C.hi);
+      p.text(cx, H * 0.96, 'PP-0556 · χ ≥ 1 · Σδ ≥ 2π', C.ok, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.52, 0.96, 'Gravity as a halting probability', 'OpenAI PP-0553 + own PP-0576/PP-0578: idealized 6-body Gaussian survival equals Omega_U of a universal prefix machine, which admits no computable rational approximation with a computable modulus.', 'Each halting program takes a binary slice of probability; knowing the total accurately would solve the halting problem.'],
+      [0.54, 0.02, 0.46, 0.96, 'Positive discrete curvature -> Regge deficit', 'OpenAI PP-0556 (browser-verified in nanoda_lib) + own PP-0575: (10, 5) positive-curvature triangulations close into finite surfaces with chi >= 1 and total Regge deficit >= 2 pi.', 'A discrete five-fold vertex cap closes the mesh and forces positive total curvature deficit, checkable directly in your browser.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */

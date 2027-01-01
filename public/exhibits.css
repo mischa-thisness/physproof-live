@@ -51,7 +51,7 @@
 .exh-l-ok{stroke:var(--pure)}.exh-l-bad,.exh-l-bad-d{stroke:var(--ax)}.exh-l-warn,.exh-l-warn-s{stroke:var(--sorry)}.exh-l-dim{stroke:var(--ink-3);stroke-width:1}.exh-l-now{stroke:var(--ink-1);stroke-width:1}
 .exh-l-warn,.exh-l-now,.exh-l-bad-d{stroke-dasharray:4 3}
 .exh-f-ok{fill:var(--pure);fill-opacity:.12}.exh-f-bad{fill:var(--ax);fill-opacity:.14}.exh-f-live{fill:var(--live);fill-opacity:.14}.exh-f-warn{fill:var(--sorry);fill-opacity:.24}
-.exh-b-dim{fill:var(--rule-bright)}.exh-b-warn{fill:var(--sorry)}.exh-b-ok{fill:var(--pure);fill-opacity:.45}.exh-b-ok.is-sel{fill-opacity:1}.exh-b-dim.is-sel{fill:var(--ax)}
+.exh-b-dim{fill:var(--rule-bright)}.exh-b-warn{fill:var(--sorry)}.exh-b-ok{fill:var(--pure);fill-opacity:.45}.exh-b-ok.is-sel{fill-opacity:1}.exh-b-dim.is-sel{fill:var(--ax)}.exh-b-bad{fill:var(--ax);fill-opacity:.45}.exh-b-bad.is-sel{fill-opacity:1}
 .exh-d-live{fill:var(--live)}.exh-d-ok{fill:var(--pure)}.exh-d-bad{fill:var(--ax)}.exh-d-warn{fill:var(--sorry)}.exh-d-dim{fill:var(--ink-3)}
 .exh-svg circle.is-sel{stroke:var(--ink-0);stroke-width:2}
 

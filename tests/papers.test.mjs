@@ -29,14 +29,19 @@ test('papers: every page that links to a paper exists, and so do the files', () 
   for (const place of PAPER_PLACES) {
     const known = place.startsWith('PhysProof.')
       ? fs.existsSync(path.join(ROOT, 'dossiers', `${place.replace('PhysProof.', '').replaceAll('.', '/')}.json`))
-      : place === 'lab/noise' || place === 'os' || place === 'soc' || exhibits.includes(place) || links.includes(place);
+      : place === 'lab/noise' || place === 'lab/cliff' || place === 'os' || place === 'soc' || exhibits.includes(place) || links.includes(place);
     assert.ok(known, `${place} is no page`);
     const paper = paperAt(place);
     assert.equal(read(paper.pdf).subarray(0, 5).toString(), '%PDF-', paper.pdf);
     assert.equal(read(paper.zip).subarray(0, 2).toString(), 'PK', paper.zip);
-    assert.match(paper.state, /^Preprint .* not peer reviewed, and not checked by anybody outside the project/, 'a link never stands without its limits');
     assert.match(paper.state, /licence CC BY 4\.0/, 'the licence that NOTICE.md, the paper and .zenodo.json name');
-    assert.match(paper.state, /10\.5281\/zenodo\.\d+/, 'the archived Zenodo DOI');
+    assert.match(paper.state, /not peer reviewed, and not checked by anybody outside the project/, 'a link never stands without its limits');
+    if (paper.doi) {
+      assert.match(paper.state, /^Preprint /, 'an archived paper is a preprint');
+      assert.match(paper.state, /10\.5281\/zenodo\.\d+/, 'the archived Zenodo DOI');
+    } else {
+      assert.match(paper.state, /^Draft of /, 'a paper without an archive entry is called a draft');
+    }
     if (paper.pdf.includes('dark-energy')) assert.match(paper.state, /Others published tests with the same main conclusion before ours/);
     if (paper.pdf.includes('two-programs')) assert.match(paper.state, /no hardware has been built/);
     if (place.startsWith('PhysProof.')) assert.match(paper.why, /not a proof/, `${place}: a data test is not taken for a proof`);
@@ -82,7 +87,8 @@ test('papers in Chrome: each page shows its link with the limits, and the other 
   const check = (box, place) => {
     const paper = paperAt(place);
     assert.ok(box, `${place}: no link to the paper`);
-    assert.deepEqual([box.hrefs, box.more], [[paper.pdf, paper.zip, paper.doiUrl], 0], place);
+    const wantHrefs = paper.doiUrl ? [paper.pdf, paper.zip, paper.doiUrl] : [paper.pdf, paper.zip];
+    assert.deepEqual([box.hrefs, box.more], [wantHrefs, 0], place);
     for (const words of [paper.title, paper.why, paper.state]) assert.ok(box.text.includes(words), `${place} does not say: ${words}`);
   };
 

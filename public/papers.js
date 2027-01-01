@@ -24,9 +24,18 @@ const TWO_PROGRAMS = {
   state: 'Preprint of 1 January 2027 (Zenodo 10.5281/zenodo.25858984, 10 pages, licence CC BY 4.0). Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Covers a Lean semantics of our Verilog text; no hardware has been built.',
 };
 
+const GRAVITY_HALTING = {
+  title: 'How a softened core tames uncomputable gravity',
+  pdf: '/papers/gravity-halting.pdf',
+  zip: '/papers/gravity-halting.zip',
+  state: 'Draft of 1 January 2027, 4 pages, licence CC BY 4.0. Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. The theorems about point masses and about discrete curvature are OpenAI’s (31 December 2026); the four that build on them are ours. Newton’s inverse-square pull is assumed, not derived from information; nothing changes #lab/chain.',
+};
+
 export const ALL_PAPERS = Object.freeze([TWO_PROGRAMS, DARK_ENERGY]);
+export const DRAFT_PAPERS = Object.freeze([GRAVITY_HALTING]);
 
 const NO_PROOF = 'The paper is a test against data, not a proof, and nothing in this file decides its result.';
+const NO_GR_PROOF = 'Newton’s pull and the softening are put in, not derived from information. No proof in it is about general relativity or horizons, and it changes no link on the map.';
 
 const PLACES = {
   'lab/noise': [DARK_ENERGY, 'The test on this page, with all numbers, checks and limits.'],
@@ -37,6 +46,8 @@ const PLACES = {
   'PhysProof.Foundations.Pregeometry.CountingNoisePersistence': [DARK_ENERGY, `It tests the model of dark energy that this formula is about. ${NO_PROOF}`],
   os: [TWO_PROGRAMS, 'Reports the Lean 4 noninterference and liveness proofs for this 322-word round-robin kernel and 64-bit RISC-V processor model down to its Verilog text, including timing and UART limits.'],
   soc: [TWO_PROGRAMS, 'Reports the Lean 4 isolation proofs down to the 762-line RISC-V Verilog text of this processor model, with Lean-defined cycle semantics and explicit timing and serial-port limits.'],
+  'lab/cliff': [GRAVITY_HALTING, `The theorems of this page with their exact conditions. ${NO_GR_PROOF}`],
+  'lab/exhibits/gravity-halting': [GRAVITY_HALTING, `The theorems behind this exhibit with their exact conditions. ${NO_GR_PROOF}`],
 };
 
 export const PAPER_PLACES = Object.freeze(Object.keys(PLACES));

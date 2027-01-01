@@ -136,6 +136,10 @@ export const DOC_META = Object.freeze({
     date: '2026-12-18', living: true, docType: 'trust', signal: 'CC0 / Apache-2.0', words: 1409,
     summary: 'Documents CC0-1.0 public-domain scope and separates third-party Apache-2.0 attribution boundaries across vendored libraries.',
   },
+  'physproof:docs/research/2027-01-01_softened_core_tames_uncomputable_gravity.md': {
+    date: '2027-01-01', docType: 'research', signal: 'Draft · E0', words: 2881,
+    summary: 'Short draft. From six point masses on, the chance to last is a number that no computer can find; soften the pull at any short distance and every start moves forever. Builds on theorems of OpenAI of 31 December 2026. Newton’s pull and the softening are put in, and no proof is about horizons.',
+  },
 
   // --- Executive Council Decisions (25) ---
   'physproof:docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md': {
@@ -1354,6 +1358,7 @@ export const PANEL_DOCS = {
       {
         label: 'EMPIRICAL GROUNDING, FORGE WAVE 2/3 & #LAB V2',
         items: [
+          { kind: 'DR', tag: 'SIX-BODY CLIFF', title: 'How a softened core tames uncomputable gravity', repo: 'physproof', path: 'docs/research/2027-01-01_softened_core_tames_uncomputable_gravity.md' },
           { kind: 'SPEC', tag: 'ROUND 6 PLAN', title: 'Round 6 Technical Plan — Verified Engineering Blueprint for Open Chain Steps (B6, B9, L07, L10 / J04, L18)', repo: 'live', path: 'docs/blueprints/2026-12-30_chain_round6_technical_plan.md' },
           { kind: 'AUDIT', tag: 'MEASURED AGAIN', title: 'Five Measurements Repeated on 2026-12-28 (CMS Dimuons, GW250114, Dark Energy, Hardware Faults, Flavour Physics)', repo: 'forge', path: 'docs/research/2026-12-28_empirical_and_metal_remeasurement_receipt.md' },
           { kind: 'AUDIT', tag: 'CONTROL · 338 REGIONS', title: 'Neural Control with a Smaller Safe Set: the Checker Accepts 338 of 338 Regions in Lean (Idealized Models; the Checker Itself Is Not Proved)', repo: 'forge', path: 'docs/research/2026-12-28_wave3_full_leaf_forward_invariance_receipt.md' },

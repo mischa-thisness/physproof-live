@@ -1708,8 +1708,19 @@
       "raw_bytes": 998642,
       "wasm_profile": "mobile_instant",
       "zero_axioms": true
+    },
+    {
+      "key": "discrete_curvature_orbit",
+      "tier": "PhysProof · OpenAI Dec 31 Pregeometry (<3s)",
+      "module": "PhysProof.Foundations.Pregeometry.DiscreteCurvatureOrbitBridge",
+      "decl": "PhysProof.Pregeometry.DiscreteCurvature.positive_curvature_triangulation_finite_orbit",
+      "summary": "Restates OpenAI's positive-curvature triangulation finiteness theorem (PP-0556): if dart maps (r, s) obey r^[10] = id, Involutive s, (r o s)^[3] = id, and every edge hits an endpoint with r^[5] = id, every connected <r, s>-orbit is finite [3,670 cone decls, standard axioms propext/Classical.choice/Quot.sound, 2.04 MiB gz / 13.03 MiB raw, verified in nanoda_lib kernel.wasm, con-ron, and con-leche].",
+      "url": "/proof-discrete_curvature_orbit.ndjson.gz",
+      "gz_bytes": 2135426,
+      "raw_bytes": 13662478,
+      "wasm_profile": "desktop_standard"
     }
   ],
-  "proof_count": 144,
-  "total": 151
+  "proof_count": 145,
+  "total": 152
 }
