@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.QuantumStateCodebookLowerBound",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A list that holds every pure state of N quantum bits, up to an error of 1/2, is so long that naming an entry takes at least 0.18 · 2^N - 2 bits.",
+    "formal_envelope": "Pure states as unit vectors, compared up to a phase, with a distance below 1/2 to some entry of a finite list.",
+    "proof_engine": "Each entry covers only a small part of the sphere of states. Comparing volumes gives the least number of entries."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.InformationThermodynamics.QuantumStateCodebookLowerBound.codebook_lower_bound_solar_comparison_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. The controls show that the error matters: with error 2 a single entry is enough. And the 2^N basis states alone need only N bits."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "QuantumStateCodebookLowerBound",
+        "role": "The statement and its proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QuantumStateCodebookLowerBound",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "An own statement by the usual comparison of volumes. The constant 0.18 isn’t the best possible.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has volumes of balls in finite dimension, not this bound.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Every N; errors below 1/2 in the usual distance of vectors.",
+      "where_idealization_breaks": [
+        "How hard it is to compute one particular state.",
+        "Which states nature ever reaches."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mark points on a globe so that every place has a mark nearby. On a circle a few marks do. Each further dimension multiplies the number you need, and N quantum bits have 2^N complex directions. So the number of marks grows like a power tower, and even the label of a single mark becomes very long.",
+    "paper_vs_kernel_trap": "The bound is about a list for all states together. The states that you get from simple recipes need far shorter names: the 2^N basis states need N bits. So nothing here says that a quantum computer with 280 quantum bits can’t be described or simulated.",
+    "key_equation_ascii": "log2(K) >= 0.18 * 2^N - 2",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "For 10 quantum bits the bound is 0.18 · 1024 - 2, about 182 bits. For 20 it’s already more than 188,000 bits."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The error is below 1/2",
+      "formal_binder": "CoversPureStatesUpToPhase N K (1 / 2) code",
+      "what_breaks_if_dropped": "With an allowed error of 2, a single entry covers all states.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationThermodynamics.QuantumStateCodebookLowerBound.codebook_lower_bound_solar_comparison_and_controls",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.QuantumStateCodebookLowerBound"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.25,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.QuantumStateCodebookLowerBound.pure_quantum_state_codebook_bits_lower_bound",
+    "informal_claim": "Every finite list that comes within Euclidean distance 1/2 of each pure N-qubit state, up to phase, has at least 2^(0.18·2^N − 2) entries.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Say what the list is for. A list for all states says nothing about the cost of one state.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find the best constant for this error."
+}

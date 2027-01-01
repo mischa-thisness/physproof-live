@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Quantum.PageCurveTentBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For an even random choice of the pure state of two parts, the average entropy of one part lies at most ln 2 below its largest possible value.",
+    "formal_envelope": "Two parts of finite dimension m and n, and a law on pure states that no rotation changes. Entropies are in nats; the largest value is the smaller of ln m and ln n.",
+    "proof_engine": "Entropy is never smaller than minus the logarithm of the purity. The logarithm bends one way, so the exact average purity turns into a lower bound for the average entropy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PageCurveTentBounds.page_tent_witnesses_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. A fixed state of two quantum bits without any link has entropy 0 and falls below the second lower bound, ln(5/4)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Page1993",
+      "Lubkin1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Page1993",
+        "ref": "Average entropy of a subsystem, Phys. Rev. Lett. 71, 1291",
+        "role": "The average entropy of a part, as an exact sum"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PageCurveTentBounds",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Page gives the exact average as a sum. Here only bounds are proved, from the purity.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has logarithms and the inequality for averages, not this entropy bound.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite dimension; the average over all pure states.",
+      "where_idealization_breaks": [
+        "Page’s exact value.",
+        "What a single random state does.",
+        "Black holes: their radiation isn’t shown to be a random state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Let quantum bits leave a system one by one. At first each of them looks like noise, and the entropy outside grows. Past the middle, what is outside holds the partners of most links, so its entropy has to fall again. Drawn against the number of bits outside, the average makes a tent.",
+    "paper_vs_kernel_trap": "The tent is an average over random states with a band of width ln 2. Single states may lie outside. No black hole occurs in the theorem, and nothing in it says that what comes out of one is a random state.",
+    "key_equation_ascii": "min(ln m, ln n) - ln 2 <= average S <= min(ln m, ln n)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Look at one quantum bit out of six. The largest entropy is ln 2, about 0.693. The theorem puts the average above 0.647, more than 93% of it."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No rotation changes the law",
+      "formal_binder": "IsUnitaryInvariant μ",
+      "what_breaks_if_dropped": "A fixed state without links has entropy 0, below the proved ln(5/4).",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PageCurveTentBounds.page_tent_witnesses_and_controls",
+      "witness_module": "PhysProof.Physics.Quantum.PageCurveTentBounds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.05,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PageCurveTentBounds.haar_average_entropy_tent_bounds",
+    "informal_claim": "For every unitary-invariant probability measure on pure states of a finite m × n system, the mean reduced entropy lies in [min(ln m, ln n) − ln 2, min(ln m, ln n)] and is at least ln m − ln(1 + (m² − 1)/(mn + 1)).",
+    "key_tactic_idioms": [
+      "linarith",
+      "positivity",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "If a control is meant to break a bound, check which bound. Entropy 0 breaks the second one, and it still fits in the tent for two quantum bits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Page’s exact sum for the average."
+}

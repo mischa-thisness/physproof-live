@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.RandomCausalOrderProcesses",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "With ordinary signals, two events always fit a mixture of “first before second” and “second before first”. Three events need not fit any order.",
+    "formal_envelope": "Two or three events that send and receive finite signals, and random rules that stay free of contradictions whatever the events do with their signals.",
+    "proof_engine": "For two events the rule is split into its two one-way parts by hand. For three, two small rules on bits are checked case by case."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.RandomCausalOrderProcesses.stochastic_causal_order_controls"
+    ],
+    "audit_notes": "Standard axioms only. The controls include a loop of two events, which fails, and a rule in which the first event decides the order of the others, which fits an order."
+  },
+  "literature": {
+    "bib_keys": [
+      "OreshkovCostaBrukner2012",
+      "BaumelerWolf2016",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OreshkovCostaBrukner2012",
+        "ref": "Quantum correlations with no causal order, Nature Communications 3, 1092",
+        "role": "For two parties, classical signals always fit a mixture of fixed orders"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RandomCausalOrderProcesses",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The results follow the two papers. Here they are written out for finite random rules with full proofs.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sums and weights, nothing on processes.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two or three events; finite signals; no quantum effects.",
+      "where_idealization_breaks": [
+        "Four events or more.",
+        "Quantum rules, where already two events can lack an order.",
+        "Whether nature offers any rule without an order."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two people swap notes. However the notes are passed, you can always tell the story as “sometimes Ann wrote first, sometimes Bob did”. With three people there are rules for passing notes that never lead to a contradiction, although no one can be called first, not even by rolling dice beforehand.",
+    "paper_vs_kernel_trap": "Being free of contradictions is a property of the rule on paper. The theorem doesn’t give a device that does it. And the gap for three events is shown by examples on bits; with a single possible signal all kinds of rules coincide.",
+    "key_equation_ascii": "2 events: consistent = mixture of orders; 3 events: orders < mixtures of fixed rules < all consistent rules",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ],
+    "try_it": "Let three events each guess from the signals of the other two. One fixed rule on bits lets all three react to each other and never leads to a contradiction. No order of the three explains it."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Only two events",
+      "formal_binder": "Fin 2",
+      "what_breaks_if_dropped": "For three events there is a consistent rule on bits that fits no order.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.RandomCausalOrderProcesses.three_party_stochastic_process_strict_hierarchy",
+      "witness_module": "PhysProof.Foundations.Pregeometry.RandomCausalOrderProcesses"
+    },
+    {
+      "hypothesis_label": "No contradiction for any behaviour",
+      "formal_binder": "IsStochasticProcess",
+      "what_breaks_if_dropped": "Two events that each copy the other’s signal run into a contradiction.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.RandomCausalOrderProcesses.stochastic_causal_order_controls",
+      "witness_module": "PhysProof.Foundations.Pregeometry.RandomCausalOrderProcesses"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.25,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.RandomCausalOrderProcesses.two_party_stochastic_process_classification",
+    "informal_claim": "For two parties with finite alphabets and at least one output each, a real table is a consistent stochastic process exactly if it is a mixture of one-way processes, and exactly if it is a mixture of consistent deterministic ones.",
+    "key_tactic_idioms": [
+      "decide",
+      "fin_cases",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A result for two doesn’t carry over to three. Look for the first case in which it breaks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Treat four events, or rules with quantum signals."
+}

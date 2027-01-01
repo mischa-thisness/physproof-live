@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Metatheory.GlobalWorkspace.workspace_signature_underdetermines_valence"
     ],
-    "audit_notes": "Carries perm_sorry=True via two guarded."
+    "audit_notes": "Carries perm_sorry=True via one guarded."
   },
   "literature": {
     "bib_keys": [
@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Tabulates 13 WorkspaceFinding verdicts and a 100-layer LayerRegime split (38 sensory, 54 workspace) with no neural dynamics.",
-    "paper_vs_kernel_trap": "workspace_reception_distribution checks author-assigned lookup values, while two gap theorems in the file remain sorry.",
+    "paper_vs_kernel_trap": "workspace_reception_distribution checks author-assigned lookup values, while one gap theorem in the file remains sorry. Another one is answered in `WorkspaceMonitoringChannel`.",
     "key_equation_ascii": "¬ ∀ D : DecoratedSystem, D.IsAware 0.03 → CarriesValence D",
     "glossary_anchors": [
       "permanent-sorry-registry"

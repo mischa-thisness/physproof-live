@@ -1914,7 +1914,7 @@
    "gap": "That consistency alone is enough: it isn’t, because three events can influence each other in a circle and still leave exactly one outcome. That nature obeys the extra rule. Anything about random or quantum signals. That the order looks like a spacetime. The extra rule is strong: it fails already in an ordered network of four events in which one signal only decides which of two others is heard. It also excludes every consistent case in which the direction of influence depends on the signals. In general relativity the causal structure isn’t fixed, so whether the rule fits there is open.",
    "near": [
     {
-     "name": "bits_to_geometry_unconditional_strong",
+     "name": "causalSet_embeds_in_itself_as_spacetime",
      "file": "PhysProof/Targets/PregeometryTarget.lean",
      "line": 43,
      "where": "main",
@@ -2563,7 +2563,7 @@
     "L16"
    ],
    "title": "A chain in name only",
-   "text": "ClassicalityToGravityChain puts a quantum system and Jacobson’s data side by side in one structure. Nothing connects the two; the example is empty flat space. A newer theorem has a shared object: one wave of a free field weakens a superposition in a model of records and is the source in Einstein’s linear equation. But the gravity half rests on the balance of entropy and area, and for these waves that balance is equivalent to the linear equation. So that half is assumed, not derived, and the joint stays open.",
+   "text": "ClassicalityToGravityChain puts a quantum system and Jacobson’s data side by side in one structure. Nothing connects the two; the example is empty flat space. A newer theorem has a shared object: one wave of a free field weakens a superposition in a model of records and is the source in Einstein’s linear equation. But the gravity half rests on the balance of entropy and area, and for these waves that balance is equivalent to the linear equation. For the same waves, it is also equivalent to the local heat rule to first order, along single light rays and with the rate 1/4G put in. So this half of the example rests on one assumption, not two. So that half is assumed, not derived, and the joint stays open.",
    "fix": "Let the field itself make the records, and derive the balance of entropy and area."
   },
   {

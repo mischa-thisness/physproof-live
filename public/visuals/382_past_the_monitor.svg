@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Inputs that look alike to the monitor act alike, if nothing gets past it</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0558 · WorkspaceMonitoringChannel · three small tables of chances · the monitor reads the inner state</text>
+<rect x="36" y="98" width="290" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">Everything passes the monitor</text>
+<line x1="110" y1="198.5" x2="148" y2="198.5" stroke="#8B97AC" stroke-width="1.5"/>
+<line x1="110" y1="263.5" x2="148" y2="263.5" stroke="#8B97AC" stroke-width="1.5"/>
+<line x1="218" y1="198.5" x2="252" y2="198.5" stroke="#8B97AC" stroke-width="1.5"/>
+<line x1="218" y1="263.5" x2="252" y2="263.5" stroke="#8B97AC" stroke-width="1.5"/>
+<rect x="46" y="186" width="64" height="24" rx="4" fill="#0B101A" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="78.0" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">input 0</text>
+<rect x="46" y="252" width="64" height="24" rx="4" fill="#0B101A" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="78.0" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">input 1</text>
+<rect x="148" y="186" width="70" height="24" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="183.0" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#38BDF8" text-anchor="middle">sees 0</text>
+<rect x="148" y="252" width="70" height="24" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="183.0" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#38BDF8" text-anchor="middle">sees 1</text>
+<rect x="252" y="186" width="64" height="24" rx="4" fill="#0B101A" stroke="#EEF2F8" stroke-width="1.2"/>
+<text x="284.0" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">action 0</text>
+<rect x="252" y="252" width="64" height="24" rx="4" fill="#0B101A" stroke="#EEF2F8" stroke-width="1.2"/>
+<text x="284.0" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">action 1</text>
+<text x="181" y="358" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">past the monitor: 0 bits</text>
+<text x="181" y="378" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">different actions, and they show</text>
+<rect x="335" y="98" width="290" height="300" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="349" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">One bit takes a side path</text>
+<line x1="409" y1="198.5" x2="447" y2="231.0" stroke="#8B97AC" stroke-width="1.5"/>
+<line x1="409" y1="263.5" x2="447" y2="231.0" stroke="#8B97AC" stroke-width="1.5"/>
+<path d="M375 186 C385 134 575 134 585 186" fill="none" stroke="#F87171" stroke-width="1.8"/>
+<path d="M375 276 C385 326 575 326 585 276" fill="none" stroke="#F87171" stroke-width="1.8"/>
+<rect x="345" y="186" width="64" height="24" rx="4" fill="#0B101A" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="377.0" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">input 0</text>
+<rect x="345" y="252" width="64" height="24" rx="4" fill="#0B101A" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="377.0" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">input 1</text>
+<rect x="447" y="219" width="70" height="24" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="482.0" y="235" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#38BDF8" text-anchor="middle">sees nothing</text>
+<rect x="551" y="186" width="64" height="24" rx="4" fill="#0B101A" stroke="#EEF2F8" stroke-width="1.2"/>
+<text x="583.0" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">action 0</text>
+<rect x="551" y="252" width="64" height="24" rx="4" fill="#0B101A" stroke="#EEF2F8" stroke-width="1.2"/>
+<text x="583.0" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">action 1</text>
+<text x="480" y="358" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#F87171" text-anchor="middle">past the monitor: 1 bit</text>
+<text x="480" y="378" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">same view, opposite actions</text>
+<rect x="634" y="98" width="290" height="300" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="648" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">Past the monitor, nothing hidden</text>
+<line x1="708" y1="187.66666666666666" x2="746" y2="198.5" stroke="#8B97AC" stroke-width="1.5"/>
+<line x1="708" y1="231.0" x2="746" y2="198.5" stroke="#8B97AC" stroke-width="1.5"/>
+<line x1="708" y1="274.3333333333333" x2="746" y2="198.5" stroke="#8B97AC" stroke-width="1.5"/>
+<line x1="708" y1="274.3333333333333" x2="746" y2="263.5" stroke="#8B97AC" stroke-width="1.5"/>
+<path d="M674 175 C684 134 874 134 884 186" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M674 218 C684 134 874 134 884 186" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+<path d="M674 287 C684 326 874 326 884 276" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+<rect x="644" y="176" width="64" height="24" rx="4" fill="#0B101A" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="676.0" y="192" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">input 0</text>
+<rect x="644" y="219" width="64" height="24" rx="4" fill="#0B101A" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="676.0" y="235" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">input 1</text>
+<rect x="644" y="262" width="64" height="24" rx="4" fill="#0B101A" stroke="#C5CEDB" stroke-width="1.2"/>
+<text x="676.0" y="278" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">input 2</text>
+<rect x="746" y="186" width="70" height="24" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="781.0" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#38BDF8" text-anchor="middle">sees 0</text>
+<rect x="746" y="252" width="70" height="24" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="781.0" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#38BDF8" text-anchor="middle">sees 1</text>
+<rect x="850" y="186" width="64" height="24" rx="4" fill="#0B101A" stroke="#EEF2F8" stroke-width="1.2"/>
+<text x="882.0" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">action 0</text>
+<rect x="850" y="252" width="64" height="24" rx="4" fill="#0B101A" stroke="#EEF2F8" stroke-width="1.2"/>
+<text x="882.0" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#EEF2F8" text-anchor="middle">action 1</text>
+<text x="779" y="358" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#FBBF24" text-anchor="middle">past the monitor: above 0</text>
+<text x="779" y="378" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C5CEDB" text-anchor="middle">0 and 1 look alike and act alike</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  If no information passes the monitor, two inputs with</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">the same view have the same chances for all actions.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  So a hidden difference needs information past it.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The reverse fails: see the table on the right.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  That a real system is safe.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Monitors that make random errors.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Real networks: here all chances are known.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  “Harm” in the file is any number given to an action.</text>
+</svg>

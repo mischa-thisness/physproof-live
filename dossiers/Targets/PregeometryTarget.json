@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Collects small examples for Wheeler's chain from bits to geometry, gravity and matter. The chain itself isn't proved.",
-    "formal_envelope": "Each causal set embeds in a spacetime record built from itself; one gravitational example isn't zero; one spacetime has unrelated events; Landauer's heat bound holds for finite classical systems if the heat bath starts in equilibrium. The four facts are not linked.",
+    "formal_envelope": "Single examples that are not linked: each causal set embeds in a record built from itself; in a known 4D spacetime, flat up to a factor, one random set counts finitely many regions correctly with a chance that goes to 1; Landauer’s heat bound holds for finite classical systems if the heat bath starts in equilibrium.",
     "proof_engine": "Gives each example directly."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Leaves Wheeler's full continuum emergence conjectures as six uninterpreted opaque.",
+    "hypothesis_delta": "Wheeler’s claim that bits alone give a spacetime is not stated here, and the spacetime is always given first.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Elementary finite arithmetic and propositional.",
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Records with an order, a volume and a number called dimension.",
+      "validity_envelope": "Records with an order, a volume and a number called dimension; the result on volumes needs a known spacetime and a known density.",
       "where_idealization_breaks": [
         "A `LorentzianManifold` here isn't a smooth manifold."
       ],
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Wheeler asked whether space, time and matter could come from yes-or-no answers. This page only gathers examples for single steps. None of them gets a spacetime from bits alone.",
-    "paper_vs_kernel_trap": "`causalSet_embeds_in_itself_as_spacetime` uses the causal set itself as the spacetime, and the dimension 4 is written in by hand. `bits_to_geometry_unconditional_strong` adds volume, but its volume rule is flawed: in flat spacetime no causal set with an event meets it.",
-    "key_equation_ascii": "C -> (C, <=, dim := 4, volume := 0)",
+    "paper_vs_kernel_trap": "Wheeler’s thesis is not proved here. `causalSet_embeds_in_itself_as_spacetime` uses the causal set itself as the spacetime. `conformallyFlat4D_singleSet_intervalVolumeFaithful_tendsto_one` starts from a given spacetime and throws the events into it. An earlier theorem with a stronger name held only because its spacetime was the set itself, and it has been removed.",
+    "key_equation_ascii": "P( |count/rho - volume| < eps for all chosen regions ) -> 1 as rho -> infinity",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "custom-axiom",
@@ -86,12 +86,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Volume counts points",
-      "formal_binder": "countingSpacetime C",
-      "what_breaks_if_dropped": "If the volume may be zero, an embedding exists that keeps the order and loses all sizes.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "hypothesis_label": "The spacetime is given",
+      "formal_binder": "(metricFieldSpacetime Ω)",
+      "what_breaks_if_dropped": "If the spacetime may be chosen freely, the set itself will do, and nothing is learned.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PregeometryTarget.causalSet_embeds_in_itself_as_spacetime",
+      "witness_module": "PhysProof.Targets.PregeometryTarget"
     }
   ],
   "unification_pci": {
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Ask for an embedding into Minkowski space, where it can fail."
+  "open_next_step": "Start from an order alone and ask whether a spacetime fits it."
 }

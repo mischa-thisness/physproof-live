@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.WorkspaceMonitoringChannel",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If two inputs look the same to a monitor and still lead to different actions, information about the input must reach the action past the monitor.",
+    "formal_envelope": "A finite table of chances for inputs, inner states and actions. The monitor reads a fixed function of the inner state. Harm is any number attached to an action.",
+    "proof_engine": "With no information past the monitor, the action depends only on what the monitor sees. Equal views then give equal chances for every action."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.WorkspaceMonitoringChannel.workspace_monitoring_witnesses_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. Three tables go with it: one where the monitor sees everything, one with a hidden path, and one with a path past the monitor that hides nothing."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "WorkspaceMonitoringChannel",
+        "role": "The statement and its proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "WorkspaceMonitoringChannel",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "An own statement. It uses only the usual conditional mutual information of finite tables.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has finite sums and logarithms, no channels with a monitor.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite tables of chances that are known exactly.",
+      "where_idealization_breaks": [
+        "Real networks, whose table nobody knows.",
+        "Monitors that make random errors.",
+        "Whether a system is safe."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A guard watches a corridor. Two visitors look exactly alike to the guard, yet one of them ends up in the vault and one in the café. Then something about the visitors reached their destination by another way than the corridor. If no such way exists, equal looks mean equal chances of ending up anywhere.",
+    "paper_vs_kernel_trap": "The theorem doesn’t run backwards. In the third table information does pass the monitor, yet no two inputs that look alike lead to different actions. So information past the monitor is necessary for a hidden difference and not enough for one.",
+    "key_equation_ascii": "I(input; action | monitor) = 0  =>  same view, same actions",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "In the second table the monitor sees nothing useful and one bit takes a side path. The information past the monitor is then ln 2, exactly one bit, and the two inputs lead to opposite actions."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No information past the monitor",
+      "formal_binder": "condMutualInfoGivenMon q m = 0",
+      "what_breaks_if_dropped": "With one hidden bit, inputs that look alike lead to opposite actions.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Metatheory.WorkspaceMonitoringChannel.workspace_monitoring_witnesses_and_controls",
+      "witness_module": "PhysProof.Foundations.Metatheory.WorkspaceMonitoringChannel"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.45,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.WorkspaceMonitoringChannel.bypass_info_controls_monitor_invisible_harm",
+    "informal_claim": "On a finite table of inputs, inner states and actions, if I(I; A | m(W)) = 0, two inputs with equal monitor view have equal action laws and equal expected harm; unequal action laws force I(I; A | m(W)) > 0.",
+    "key_tactic_idioms": [
+      "simp",
+      "norm_num",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Give the converse its own example, or readers will assume it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Ask what holds if the table is known only from samples."
+}

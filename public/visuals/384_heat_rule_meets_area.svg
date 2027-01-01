@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">For weak waves, the heat rule and the balance of entropy and area fail and hold together</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0560 · CoherentAreaBalanceEquiv · a wave of a free field with mass on nearly flat space · first order in its strength</text>
+<rect x="36" y="98" width="430" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">Three statements, one content</text>
+<line x1="221" y1="201" x2="167" y2="267" stroke="#EEF2F8" stroke-width="2"/>
+<line x1="241" y1="300" x2="262" y2="300" stroke="#EEF2F8" stroke-width="2"/>
+<line x1="281" y1="201" x2="335" y2="267" stroke="#EEF2F8" stroke-width="2"/>
+<rect x="136.0" y="136" width="230" height="58" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="251" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#FBBF24" text-anchor="middle">Heat rule on every light ray</text>
+<text x="251" y="179" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">heat = temperature × change of entropy</text>
+<rect x="40.0" y="272" width="200" height="58" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="140" y="296" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#38BDF8" text-anchor="middle">Entropy and area</text>
+<text x="140" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">balance for each wedge</text>
+<rect x="262.0" y="272" width="200" height="58" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="362" y="296" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#34D399" text-anchor="middle">Einstein’s equation</text>
+<text x="362" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">for weak gravity</text>
+<text x="251" y="222" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="middle">each gives</text>
+<text x="251" y="237" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="middle">the others</text>
+<text x="251" y="374" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="middle">All of them use the rate 1/(4Għ), which is put in.</text>
+<rect x="490" y="98" width="434" height="300" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="504" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">Change only the bend of space</text>
+<line x1="540" y1="350" x2="900" y2="350" stroke="#8B97AC" stroke-width="1"/>
+<line x1="540" y1="136" x2="540" y2="350" stroke="#8B97AC" stroke-width="1"/>
+<line x1="536.0" y1="337.4117647058824" x2="540.0" y2="337.4117647058824" stroke="#8B97AC" stroke-width="1"/>
+<text x="532.0" y="341.4117647058824" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">−1</text>
+<line x1="536.0" y1="274.47058823529414" x2="540.0" y2="274.47058823529414" stroke="#8B97AC" stroke-width="1"/>
+<text x="532.0" y="278.47058823529414" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="536.0" y1="211.52941176470588" x2="540.0" y2="211.52941176470588" stroke="#8B97AC" stroke-width="1"/>
+<text x="532.0" y="215.52941176470588" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="536.0" y1="148.58823529411765" x2="540.0" y2="148.58823529411765" stroke="#8B97AC" stroke-width="1"/>
+<text x="532.0" y="152.58823529411765" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="540.0" y1="350.0" x2="540.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="540.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="660.0" y1="350.0" x2="660.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="660.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="780.0" y1="350.0" x2="780.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="780.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="900.0" y1="350.0" x2="900.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="900.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<path d="M540.0 274.5 L900.0 274.5" fill="none" stroke="#8B97AC" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M540.0 337.4 L900.0 148.6" fill="none" stroke="#FBBF24" stroke-width="2.4"/>
+<circle cx="660.0" cy="274.5" r="6" fill="#34D399" stroke="#34D399" stroke-width="2" fill-opacity="0.5"/>
+<text x="672.0" y="292.47058823529414" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="start">all three hold</text>
+<circle cx="780.0" cy="211.5" r="5" fill="#F87171" stroke="#F87171" stroke-width="2" fill-opacity="0.5"/>
+<text x="770.0" y="203.52941176470588" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#F87171" text-anchor="end">twice the bend: all three fail</text>
+<text x="548" y="362" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#C5CEDB" text-anchor="start"></text>
+<text x="709" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">bend of space, compared with the right one</text>
+<text x="548" y="152" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">error of the equation, in units of its source</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Assume one of the three and the others follow.</text>
+<text x="50" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  So this part of our example rests on one</text>
+<text x="61" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">assumption, not two.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Twice the bend breaks all three together.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Why heat should follow the rule. It’s assumed.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The rate of entropy per area. It’s put in.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Strong gravity, or waves without mass.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Horizons that are more than one light ray.</text>
+</svg>

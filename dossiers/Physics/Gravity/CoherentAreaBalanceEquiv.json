@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.Gravity.CoherentAreaBalanceEquiv",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For weak waves of a free field on flat space, the heat rule along light rays and the balance of entropy and area say the same: Einstein’s weak-field equation.",
+    "formal_envelope": "Four dimensions, a small bend of flat space that is smooth and fades fast, and a wave of a free field with mass. The rate 1/(4Għ) is assumed.",
+    "proof_engine": "Both rules are reduced to one number for each light ray. It vanishes for all rays exactly if the weak-field equation holds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CoherentAreaBalanceEquiv.coherentAreaBalance_equiv_witness_and_controls"
+    ],
+    "audit_notes": "Standard axioms only. With the bend doubled, all three statements fail together. With the sign of the rate turned round, the heat rule fits the opposite bend."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jacobson1995",
+        "ref": "Thermodynamics of spacetime: the Einstein equation of state",
+        "role": "The step from heat on local horizons to gravity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CoherentAreaBalanceEquiv",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Jacobson starts from the heat rule. Here it is compared with a second rule that the library already used, for one family of waves.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No horizons and no Einstein equation.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "First order in the strength of the wave; light rays taken one at a time.",
+      "where_idealization_breaks": [
+        "Horizons that are more than a single light ray.",
+        "Waves without mass.",
+        "Waves that act back on space."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two bookkeepers check the same firm. One counts heat that crosses a tiny horizon, the other compares entropy with area. For weak waves their books always agree: if one balance is right, so is the other. So you can’t count them as two independent reasons for gravity.",
+    "paper_vs_kernel_trap": "Neither rule is proved here. The theorem says only that, for these waves, assuming one is the same as assuming the other. The rate 1/(4Għ) is part of the assumption. With a rate of the wrong sign, the heat rule holds for the opposite bend of space.",
+    "key_equation_ascii": "heat rule (first order) <=> entropy-area balance <=> linear Einstein equation",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "mathlib4"
+    ],
+    "try_it": "Double the bend of space and keep the wave. The linear equation is now wrong by a factor of two. The theorem says that then the heat rule and the area balance fail too."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The rate has the right sign and size",
+      "formal_binder": "(1 / (4 * G * ħ))",
+      "what_breaks_if_dropped": "With the opposite sign the heat rule fits the opposite bend.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CoherentAreaBalanceEquiv.coherentAreaBalance_equiv_witness_and_controls",
+      "witness_module": "PhysProof.Physics.Gravity.CoherentAreaBalanceEquiv"
+    },
+    {
+      "hypothesis_label": "The source grows like the bend",
+      "formal_binder": "fun y => s • T y",
+      "what_breaks_if_dropped": "If it grows only like the square, the heat rule holds for flat space and not for the bend.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CoherentAreaBalanceEquiv.coherentAreaBalance_equiv_witness_and_controls",
+      "witness_module": "PhysProof.Physics.Gravity.CoherentAreaBalanceEquiv"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.02,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CoherentAreaBalanceEquiv.coherentAreaBalance_iff_firstOrder_clausius",
+    "informal_claim": "For a free massive classical wave and an admissible smooth perturbation of flat 4D space, first-order Clausius balance at rate 1/(4Għ) on local light rays is equivalent to CoherentAreaBalance and to the linearized Einstein equation.",
+    "key_tactic_idioms": [
+      "constructor",
+      "filter_upwards",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "If two assumptions are equivalent, count them once.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show that one of the two rules holds without assuming it."
+}

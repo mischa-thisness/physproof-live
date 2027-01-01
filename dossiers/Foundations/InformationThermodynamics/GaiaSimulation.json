@@ -21,7 +21,7 @@
     "permanent_sorry_protected": true,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 rational constant-comparison ledger carrying two."
+    "audit_notes": "CC0-1.0 rational constant-comparison ledger carrying one open placeholder."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models classicalMD and abInitioDFT simulation costs over rational atom counts rather than many-body quantum Hamiltonians; two witness theorems remain open.",
+    "hypothesis_delta": "Models classicalMD and abInitioDFT simulation costs over rational atom counts rather than many-body quantum Hamiltonians; one witness theorem remains open.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Data.Rat.Order",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Compares order-of-magnitude rational operation budgets for classicalMD and abInitioDFT planetary simulations against solar Landauer and rest-energy ceilings.",
-    "paper_vs_kernel_trap": "Beyond hardcoded rational constants, quantum_exact_cost_open and a1_selfmodel_regress_unpriced_open remain explicit open sorry placeholders in this file.",
+    "paper_vs_kernel_trap": "Beyond hardcoded rational constants, `a1_selfmodel_regress_unpriced_open` remains an explicit open sorry placeholder in this file. The cost of exact quantum states is treated in `QuantumStateCodebookLowerBound`.",
     "key_equation_ascii": "SimCostModel.cost m atoms = atoms * opsPerAtomSte",
     "glossary_anchors": [
       "permanent-sorry-registry"

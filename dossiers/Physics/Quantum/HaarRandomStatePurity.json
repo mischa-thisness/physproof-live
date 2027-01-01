@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Quantum.HaarRandomStatePurity",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Split a quantum system into parts with m and n levels and pick its pure state evenly at random. The average purity of one part is then exactly (m + n)/(mn + 1).",
+    "formal_envelope": "Two parts of finite dimension and any probability law on the pure states of the whole that no rotation changes. Such a law is shown to exist.",
+    "proof_engine": "A rotation may swap or re-phase any two basis states without changing the average. That leaves two unknown averages of fourth order, and the condition that all chances add up to one fixes them."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.HaarRandomStatePurity.haar_purity_exists_measure_and_witnesses"
+    ],
+    "audit_notes": "Standard axioms only. Checked values: 4/5 for two quantum bits, 2/3 for one bit beside two, and 1 if a part has a single level."
+  },
+  "literature": {
+    "bib_keys": [
+      "Lubkin1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Lubkin1978",
+        "ref": "Entropy of an n-system from its correlation with a k-reservoir, J. Math. Phys. 19, 1028",
+        "role": "The exact average purity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HaarRandomStatePurity",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The same formula as Lubkin. The proof here uses only that the law doesn’t change under rotations.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has measures that no rotation changes, not this average.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite dimension; the average over all pure states.",
+      "where_idealization_breaks": [
+        "Systems with infinitely many levels.",
+        "States that nature actually prepares, which are not picked evenly."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Purity tells how far a part is from pure noise. A value of 1 means that the part has a definite state of its own. The lowest value, 1/m, means that it looks like even noise. Picked at random, a small part of a large whole comes very close to noise, because nearly all its information sits in the links to the rest.",
+    "paper_vs_kernel_trap": "This is an average. The theorem doesn’t say how far a single random state can lie from it. And “random” means even over all rotations of the whole: for a fixed state without links between the parts the purity is 1.",
+    "key_equation_ascii": "average of Tr(rho_A^2) = (m + n)/(m n + 1)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take one quantum bit beside two others: m = 2 and n = 4. The formula gives 6/9, so 2/3. Pure noise would be 1/2. With five others beside it, it’s already 34/65, about 0.52."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No rotation changes the law",
+      "formal_binder": "IsUnitaryInvariant μ",
+      "what_breaks_if_dropped": "If the law always gives the same unlinked state, the purity is 1 and not 4/5.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.05,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HaarRandomStatePurity.haar_average_purity_eq",
+    "informal_claim": "For every unitary-invariant probability measure on the pure states of a finite m × n system, the mean purity of the reduced state equals (m + n)/(mn + 1).",
+    "key_tactic_idioms": [
+      "simp",
+      "field_simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Say “on average” every time. A mean over states is not a statement about a state.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound how far single states stray from the average."
+}

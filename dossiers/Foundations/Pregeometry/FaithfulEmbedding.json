@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Pregeometry.pointSpacetime_no_spacelike_pair"
     ],
-    "audit_notes": "No sorry. `VolumeFaithfulEmbedding` is flawed: it measures the image of an interval, not the region between the points. A corrected definition is planned. Two project axioms remain, for the Hauptvermutung and for Malament's theorem; both have no content."
+    "audit_notes": "No sorry. `VolumeFaithfulEmbedding` is flawed: it measures the image of an interval, not the region between the points. The corrected rule is in `SingleSetIntervalVolumeFaithfulness`; this one stays as a counterexample. Two project axioms remain, for the Hauptvermutung and for Malament's theorem; both have no content."
   },
   "literature": {
     "bib_keys": [

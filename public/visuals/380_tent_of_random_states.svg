@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">The average entropy of a part of a random quantum state stays inside a tent</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0557 · PageCurveTentBounds, HaarRandomStatePurity · 12 quantum bits in a random joint state · k of them are taken out</text>
+<rect x="36" y="98" width="540" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">Entropy of the part outside, in bits</text>
+<line x1="84" y1="350" x2="554" y2="350" stroke="#8B97AC" stroke-width="1"/>
+<line x1="84" y1="136" x2="84" y2="350" stroke="#8B97AC" stroke-width="1"/>
+<line x1="80.0" y1="350.0" x2="84.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="76.0" y="354.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="80.0" y1="283.125" x2="84.0" y2="283.125" stroke="#8B97AC" stroke-width="1"/>
+<text x="76.0" y="287.125" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">2</text>
+<line x1="80.0" y1="216.25" x2="84.0" y2="216.25" stroke="#8B97AC" stroke-width="1"/>
+<text x="76.0" y="220.25" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">4</text>
+<line x1="80.0" y1="149.375" x2="84.0" y2="149.375" stroke="#8B97AC" stroke-width="1"/>
+<text x="76.0" y="153.375" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">6</text>
+<line x1="84.0" y1="350.0" x2="84.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="84.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="162.33333333333331" y1="350.0" x2="162.33333333333331" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="162.33333333333331" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="240.66666666666666" y1="350.0" x2="240.66666666666666" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="240.66666666666666" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="319.0" y1="350.0" x2="319.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="319.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">6</text>
+<line x1="397.3333333333333" y1="350.0" x2="397.3333333333333" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="397.3333333333333" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="475.6666666666667" y1="350.0" x2="475.6666666666667" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="475.6666666666667" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">10</text>
+<line x1="554.0" y1="350.0" x2="554.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="554.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">12</text>
+<path d="M84.0 350.0 L123.2 316.6 L162.3 283.1 L201.5 249.7 L240.7 216.2 L279.8 182.8 L319.0 149.4 L358.2 182.8 L397.3 216.2 L436.5 249.7 L475.7 283.1 L514.8 316.6 L554.0 350.0 L554.0 350.0 L514.8 350.0 L475.7 316.6 L436.5 283.1 L397.3 249.7 L358.2 216.2 L319.0 182.8 L279.8 216.2 L240.7 249.7 L201.5 283.1 L162.3 316.6 L123.2 350.0 L84.0 350.0 Z" fill="#34D399" stroke="none" stroke-width="0" fill-opacity="0.16"/>
+<path d="M84.0 350.0 L123.2 316.6 L162.3 283.1 L201.5 249.7 L240.7 216.2 L279.8 182.8 L319.0 149.4 L358.2 182.8 L397.3 216.2 L436.5 249.7 L475.7 283.1 L514.8 316.6 L554.0 350.0" fill="none" stroke="#34D399" stroke-width="1.8"/>
+<path d="M84.0 350.0 L123.2 350.0 L162.3 316.6 L201.5 283.1 L240.7 249.7 L279.8 216.2 L319.0 182.8 L358.2 216.2 L397.3 249.7 L436.5 283.1 L475.7 316.6 L514.8 350.0 L554.0 350.0" fill="none" stroke="#34D399" stroke-width="1.4" stroke-dasharray="4 3"/>
+<path d="M84.0 350.0 L123.2 316.6 L162.3 283.2 L201.5 250.1 L240.7 217.8 L279.8 188.8 L319.0 173.5 L358.2 188.8 L397.3 217.8 L436.5 250.1 L475.7 283.2 L514.8 316.6 L554.0 350.0" fill="none" stroke="#38BDF8" stroke-width="2"/>
+<circle cx="84.0" cy="350.0" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="123.2" cy="316.6" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="162.3" cy="283.2" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="201.5" cy="250.1" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="240.7" cy="217.8" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="279.8" cy="188.8" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="319.0" cy="173.5" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="358.2" cy="188.8" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="397.3" cy="217.8" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="436.5" cy="250.1" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="475.7" cy="283.2" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="514.8" cy="316.6" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<circle cx="554.0" cy="350.0" r="3" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<text x="350" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#34D399" text-anchor="start">largest possible value</text>
+<text x="319" y="262" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#34D399" text-anchor="middle">proved: the average</text>
+<text x="319" y="278" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#34D399" text-anchor="middle">lies inside this tent</text>
+<text x="319" y="312" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#38BDF8" text-anchor="middle">blue: Page’s formula,</text>
+<text x="319" y="327" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#38BDF8" text-anchor="middle">calculated, not proved here</text>
+<text x="319" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">quantum bits outside (k of 12)</text>
+<rect x="600" y="98" width="324" height="300" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="614" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">How far from noise: average purity</text>
+<line x1="652" y1="350" x2="902" y2="350" stroke="#8B97AC" stroke-width="1"/>
+<line x1="652" y1="136" x2="652" y2="350" stroke="#8B97AC" stroke-width="1"/>
+<line x1="648.0" y1="350.0" x2="652.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="644.0" y="354.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="648.0" y1="248.0952380952381" x2="652.0" y2="248.0952380952381" stroke="#8B97AC" stroke-width="1"/>
+<text x="644.0" y="252.0952380952381" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">1/2</text>
+<line x1="648.0" y1="146.1904761904762" x2="652.0" y2="146.1904761904762" stroke="#8B97AC" stroke-width="1"/>
+<text x="644.0" y="150.1904761904762" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="652.0" y1="350.0" x2="652.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="652.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="735.3333333333334" y1="350.0" x2="735.3333333333334" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="735.3333333333334" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4</text>
+<line x1="818.6666666666666" y1="350.0" x2="818.6666666666666" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="818.6666666666666" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">8</text>
+<line x1="902.0" y1="350.0" x2="902.0" y2="354.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="902.0" y="367.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">12</text>
+<path d="M652.0 146.2 L672.8 248.0 L693.7 298.9 L714.5 324.1 L735.3 336.5 L756.2 342.0 L777.0 343.6 L797.8 342.0 L818.7 336.5 L839.5 324.1 L860.3 298.9 L881.2 248.0 L902.0 146.2" fill="none" stroke="#FBBF24" stroke-width="2"/>
+<circle cx="652.0" cy="146.2" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="672.8" cy="248.0" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="693.7" cy="298.9" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="714.5" cy="324.1" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="735.3" cy="336.5" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="756.2" cy="342.0" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="777.0" cy="343.6" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="797.8" cy="342.0" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="818.7" cy="336.5" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="839.5" cy="324.1" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="860.3" cy="298.9" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="881.2" cy="248.0" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<circle cx="902.0" cy="146.2" r="2.6" fill="#FBBF24" stroke="#FBBF24" stroke-width="1"/>
+<path d="M652.0 146.2 L902.0 146.2" fill="none" stroke="#F87171" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="777" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#F87171" text-anchor="middle">no links between the parts: 1</text>
+<text x="777" y="262" font-family="&quot;Google Sans Code&quot;, &quot;JetBrains Mono&quot;, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#FBBF24" text-anchor="middle">(m + n)/(mn + 1)</text>
+<text x="777" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#FBBF24" text-anchor="middle">exact, proved</text>
+<text x="777" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">quantum bits outside</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  On average the entropy is at most one bit (ln 2) below</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">the largest possible value.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The average purity is exactly (m + n)/(mn + 1), as</text>
+<text x="61" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">Lubkin found in 1978. One bit of six: entropy above 93%.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Page’s exact value. It’s only drawn here.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  What a single random state does.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  That the radiation of a black hole is such a state.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Nothing about gravity is used or shown.</text>
+</svg>
