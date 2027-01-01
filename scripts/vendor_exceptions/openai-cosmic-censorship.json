@@ -1,0 +1,280 @@
+{
+ "tree": "vendor/openai-cosmic-censorship",
+ "kernel_check": {
+  "accepted": true,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "theorem": "OAI.MathematicalPhysics.VacuumCollapse.CosmicCensorship.cosmicCensorship",
+  "date": "2027-01-01",
+  "how": "lake build OAICosmicCensorship from nothing with Lean 4.37.0, without an error. Then Lean's kernel checked all 503,978 statements of the 4,298 compiled files again, file by file, with the files they import from Mathlib taken as given. No statement in the folder is an axiom, none uses sorryAx.",
+  "files": 4298,
+  "tree_sha256": "db0cdb60dc46a1af87fbb332cfacd1bbf9272738a2f51fcbf6c596119c0a113f"
+ },
+ "files": {
+  "OAI/MathematicalPhysics/VacuumCollapse/Attributes.lean": {
+   "sha256": "4441b3fdd401ad789a2369864fb086d05c89afbd7b1aabb6b3484921b4ee922c",
+   "rules": {
+    "elab": 2
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ana/EffBasic.lean": {
+   "sha256": "2a6b4fe8714995a3b9dcdfdfa8572948ccf444bc08051a6d2c3454be5a147ce1",
+   "rules": {
+    "initialize": 2,
+    "elab": 2,
+    "meta_elab_attr": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Assemble/TacticAssemble.lean": {
+   "sha256": "6a51145ebaf648b330261c4a40c7b02f75c1fb33f73b1912741fb2d871927e18",
+   "rules": {
+    "modifyEnv": 2,
+    "initialize": 1,
+    "elab": 3
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/CPU/CkCoarse.lean": {
+   "sha256": "48a6df577f930eddef7f69dc7025bc58686839eb8295954db92dd79915f6b3ad",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/CalBootExec.lean": {
+   "sha256": "f0a1fef9edbd4e4edbc008de1223d8cb5b420597a0bd8abba3d2ec70cb5667e3",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Computation/Orac.lean": {
+   "sha256": "be990bd1e1a5ca25fbf61e141cd8ec82c951f35b27d8b7209877906438beacb8",
+   "rules": {
+    "initialize": 6,
+    "elab": 1,
+    "meta_elab_attr": 4
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/KArith.lean": {
+   "sha256": "0ef45353a64e3b7216bb1be9f42fb0035ab582323adb215ff38e0aa1fefd7e17",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/PolyFamily.lean": {
+   "sha256": "58302768bb2e0f2ebc18a6db6f9e6c4c51c2a38d355ad5e771b4f82c25c4cd7f",
+   "rules": {
+    "elab": 2
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/RealArith.lean": {
+   "sha256": "7f2843599fe7b200fe919492aa8c05c51a41374b45a7bfeb15d64d1e4d821adc",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/RealLinear.lean": {
+   "sha256": "b3fdf7d12955a3f1483ab23b251e3264cfb5b8e510b4b570189f5f4e1d1fd0b4",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Rig/Probe/Gaussian/Grade.lean": {
+   "sha256": "18fa32eb03a60672e928dbf2aa572676d41221b9d4f40a075b3e07f3b3f67465",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Rig/Pulse/Eye.lean": {
+   "sha256": "accc8bd517fa549b8a7b72e0934eef65c26338fb77514b45a22c94d56d639a85",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Rig/Pulse/WKB/Angular.lean": {
+   "sha256": "4a19bb6cbc83ed35c6057c05584ce25a8016e102c6db209079f4066a230dfede",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Rig/Shop/RigNPolygonStock.lean": {
+   "sha256": "4571ec106ba51a9a607e30d1f22d522f5b9af8578348db139aa2b4680dbbe188",
+   "rules": {
+    "elab": 2
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Rig/Workshop/RigMCoreApparatus.lean": {
+   "sha256": "950d3b13048f3526771c11a8896b4f2777fdf25ca27661ed37649c53a23ca59e",
+   "rules": {
+    "elab": 3
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/RigNPolygonPerch.lean": {
+   "sha256": "9a1159a1f408db4b0567fe84c4d2fd0a127756a0827364f7d8d64b772778bb44",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/SmoothAt.lean": {
+   "sha256": "acc36112c6d54ea92a8066b5f469e96d4e848087ab796f41dfd925b9df0ce386",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Stab/Laser/Cross/Engine/Tally.lean": {
+   "sha256": "ece07f99e67e966882e117b33f69814f6853b2c8c39705c272c05965353362c3",
+   "rules": {
+    "elab": 1,
+    "IO.": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Stab/Laser/Focus/Algebra.lean": {
+   "sha256": "ec715c34b88d06b75790f7a845fd930aeb0631181cc80fef1ec1a65cec47ee77",
+   "rules": {
+    "elab": 2
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Stab/Laser/Focus/Drum/Frame.lean": {
+   "sha256": "9932fd9cd10c541b2499fd807683afd7f22b42f92efaf5a0783781c8eb0d16b2",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Stab/Laser/Phase/Engine/Matrix.lean": {
+   "sha256": "5919412a17063529213589b2496acffd10515716c9a2fb474b32c97d5d054612",
+   "rules": {
+    "elab": 2
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Stat/D/Base.lean": {
+   "sha256": "0352d31a67cf01a4aad28480e33a51c6574b13443bf5a317dab2ee49faa11741",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Stat/D/Err/Ledger.lean": {
+   "sha256": "e06988ca9d28bfe475f4c707686fe61ccd84f73dc03e128d4f89981a6c74a944",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Stat/FreqBasic.lean": {
+   "sha256": "18ce919690d6e4595ea65edb22af91f1d1a7e1f1752e8d6751c48497c71263df",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Stat/MGrow.lean": {
+   "sha256": "05446861c087e059cb9f55774d72ccc9ce5f2a67c296ad3e1eb83d78561136cc",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/TacticTangent.lean": {
+   "sha256": "8b62110a7d532c4e8ee00621ddc0ec9d583d017f30747789abf8eeae16aca314",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/TensorLinear.lean": {
+   "sha256": "acddd71dcb73491edd0f5d0348d8e6cac622c6f201030508af3a3059ecd28619",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/TensorRing/Gen.lean": {
+   "sha256": "e439595284b4b7a0af1f4ea31cde8c408c4e8ae066b4897eaf79c3c52753c4e4",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/Auction/Price.lean": {
+   "sha256": "dd0a4012019cfc8544d386a06da9ad818bb8e75e9b1f30f305020b3d787645c7",
+   "rules": {
+    "initialize": 5,
+    "elab": 1,
+    "meta_elab_attr": 2
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/Auction/Search.lean": {
+   "sha256": "8e03933ca5de2b96a0da4b96c89302507f21e656f2d932bc5e0edf766b5caf95",
+   "rules": {
+    "initialize": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/Giant.lean": {
+   "sha256": "ca14fbf66edcc10d3c7cb14d128183402bf00773b4f71c35c71072cfc5394407",
+   "rules": {
+    "initialize": 1,
+    "meta_elab_attr": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/Grow.lean": {
+   "sha256": "4608ea4cbb09d5bc8afc10af81b1a84b1b509f3e85f4b8891514d63f21f89f81",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/JGrow.lean": {
+   "sha256": "272e79ff68b3fd01850be88d3d14a674f13f13b5ea5ee6fbf493e348320e8518",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/JPrice.lean": {
+   "sha256": "662678cf4ca9d20e9724943f93b304a0c7282d33b7028a7388d3f32ebf74bcbd",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/Levels.lean": {
+   "sha256": "e377a46363ffe9279a06fab32868858938935cd270699ec09edb93343f47a14e",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/Local.lean": {
+   "sha256": "eb6250430b0465fb775fa4a113f3b97f320b49878f3cb511ee79df0270f698aa",
+   "rules": {
+    "elab": 2
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/LocalTools.lean": {
+   "sha256": "4879f8205cf2fb5cd4f90b16cd7d38565f00a9d360d49657caf607a9abc09321",
+   "rules": {
+    "elab": 3
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/Plateau/Tac.lean": {
+   "sha256": "cea061af3bc3a554b87934400d79c45a7ceeaa040b22e0860547406c47ecaa5d",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/ShowStd.lean": {
+   "sha256": "0cd7b814fc97dc412b5c60b113ddb1dea9ed780c28d4ceb49a42a7164e529803",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/UPar.lean": {
+   "sha256": "9480084b056642bb464ed2eeace80f173922fdc94afd47d5a1f6c02b1a5a933a",
+   "rules": {
+    "elab": 1
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/Ultra/VGrow.lean": {
+   "sha256": "b09fe9c9c8c35fd34882b8902280d06c9f5270cd450aec903581fbe84dcba71d",
+   "rules": {
+    "elab": 4
+   }
+  },
+  "OAI/MathematicalPhysics/VacuumCollapse/SmoothBranching/VRing.lean": {
+   "sha256": "df4bd5e8bf4871d9937e9863d76b49334c2902643735dea6afbeeaa46b06b5d2",
+   "rules": {
+    "elab": 1
+   }
+  }
+ }
+}

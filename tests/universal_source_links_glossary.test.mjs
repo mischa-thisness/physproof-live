@@ -55,6 +55,7 @@ test('Universal 16-repo Lean/Mathlib/leanprover-community/system module, facet &
     ['OAI.MeasureTheory.SelfSimilar.SuffixLaw', 'physproof', 'vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean'],
     ['OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean', 'physproof', 'vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean'],
     ['OAI/NumberTheory/PiExponent/Main.lean', 'physproof', 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean'],
+    ['OAI.MathematicalPhysics.VacuumCollapse.Compat', 'physproof', 'vendor/openai-cosmic-censorship/OAI/MathematicalPhysics/VacuumCollapse/Compat.lean'],
     ['EllipticPdes.Basic', 'physproof', 'vendor/elliptic-pde/EllipticPdes/Basic.lean'],
     ['OSReconstruction.PhysProofBridge.Generators', 'physproof', 'vendor/os-reconstruction/OSReconstruction/PhysProofBridge/Generators.lean'],
     ['HeatKernel/Axioms.lean', 'physproof', 'vendor/gaussian-field/HeatKernel/Axioms.lean'],

@@ -272,6 +272,17 @@ export function resolveSourceRepo(repoParam: string): SourceRepoSpec | null {
   return REPO_BY_ALIAS.get(key) || null;
 }
 
+/** The vendored folder that holds an `OAI/...` file, followed by the others as fallbacks for stale paths. */
+function openaiFolders(rest: string): string[] {
+  const all = ['vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/openai-cosmic-censorship'];
+  const home = /^OAI\/NumberTheory\/PiExponent(?:\/|\.lean$)/.test(rest)
+    ? all[1]
+    : /^OAI\/MathematicalPhysics\/VacuumCollapse\//.test(rest)
+      ? all[2]
+      : all[0];
+  return [home, ...all.filter((f) => f !== home)];
+}
+
 export function buildSourcePathCandidates(spec: SourceRepoSpec, rawPath: string): string[] {
   const out: string[] = [];
   const push = (p: string) => {
@@ -280,31 +291,8 @@ export function buildSourcePathCandidates(spec: SourceRepoSpec, rawPath: string)
   };
 
   if (spec.id === 'physproof') {
-    if (rawPath.startsWith('OAI/')) {
-      const isPiExp = /^OAI\/NumberTheory\/PiExponent(?:\/|\.lean$)/.test(rawPath);
-      push(`${isPiExp ? 'vendor/openai-pi-exponent' : 'vendor/openai-math'}/${rawPath}`);
-      push(`${isPiExp ? 'vendor/openai-math' : 'vendor/openai-pi-exponent'}/${rawPath}`);
-    } else if (rawPath.startsWith('vendor/openai-pi-exponent/OAI/')) {
-      const rest = rawPath.slice('vendor/openai-pi-exponent/'.length);
-      const isPiExp = /^OAI\/NumberTheory\/PiExponent(?:\/|\.lean$)/.test(rest);
-      if (isPiExp) {
-        push(rawPath);
-        push(`vendor/openai-math/${rest}`);
-      } else {
-        push(`vendor/openai-math/${rest}`);
-        push(rawPath);
-      }
-    } else if (rawPath.startsWith('vendor/openai-math/OAI/')) {
-      const rest = rawPath.slice('vendor/openai-math/'.length);
-      const isPiExp = /^OAI\/NumberTheory\/PiExponent(?:\/|\.lean$)/.test(rest);
-      if (isPiExp) {
-        push(`vendor/openai-pi-exponent/${rest}`);
-        push(rawPath);
-      } else {
-        push(rawPath);
-        push(`vendor/openai-pi-exponent/${rest}`);
-      }
-    }
+    const oai = /^(?:vendor\/openai-(?:math|pi-exponent|cosmic-censorship)\/)?(OAI\/.+)$/.exec(rawPath);
+    if (oai) for (const folder of openaiFolders(oai[1])) push(`${folder}/${oai[1]}`);
     if (rawPath.startsWith('EllipticPdes/')) push(`vendor/elliptic-pde/${rawPath}`);
     if (rawPath.startsWith('OSReconstruction/')) push(`vendor/os-reconstruction/${rawPath}`);
     if (/^(?:GaussianField|GeneralResults|HeatKernel|Lattice|Nuclear|SchwartzNuclear|SmoothCircle)\//.test(rawPath)) push(`vendor/gaussian-field/${rawPath}`);
