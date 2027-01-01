@@ -6,6 +6,18 @@ import test from 'node:test';
 
 import { createMachine } from '../public/core64.js';
 import { PROGRAMS } from '../public/core64_programs.js';
+import {
+  KS18_FORMULA,
+  KS18_PROOF,
+  KS18_RAYS,
+  KS18_TETRADS,
+  RESOLUTION_MEM,
+  RESOLUTION_PRESETS,
+  RESOLUTION_PROG_SOURCE,
+  buildResolutionImage,
+  checkResolution64Js,
+  readOnlyRamDiffs,
+} from '../public/lab_core.js';
 import { INSTRUCTIONS, ORIGIN, REGISTERS, assemble } from '../public/rv64_asm.js';
 import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 import { startStaticServer } from './helpers/static_server.mjs';
@@ -405,4 +417,152 @@ test('#lab/core in Chrome: type, step, run, flip a bit, and stand still afterwar
   assert.equal(seen.still, seen.paused);
   assert.match(seen.differ, /Bit \d+ of a0 was flipped in the circuit only\. a0 is 0x[\da-f]+ in the circuit and 0x[\da-f]+ in the emulator/);
   assert.equal(seen.overflow, 0);
+});
+
+test('#lab/core: 76-instruction resolution checker matches ResolutionCore64.lean word for word and runs KS-18 & guards in lockstep', () => {
+  // Independent RV64I instruction encoder matching physproof-system/isa/PhysProofISA/Rv64Isa.lean.
+  const u32 = (x) => x >>> 0;
+  const bits = (v, n) => (v >>> 0) & ((1 << n) - 1);
+  const encLui = (rd, imm20) => u32((bits(imm20, 20) << 12) | (rd << 7) | 0x37);
+  const encAuipc = (rd, imm20) => u32((bits(imm20, 20) << 12) | (rd << 7) | 0x17);
+  const encJal = (rd, off) => {
+    const o = off & 0x1fffff;
+    return u32((((o >>> 20) & 1) << 31) | (((o >>> 1) & 0x3ff) << 21) | (((o >>> 11) & 1) << 20) | (((o >>> 12) & 0xff) << 12) | (rd << 7) | 0x6f);
+  };
+  const encBr = (f3, rs1, rs2, off) => {
+    const o = off & 0x1fff;
+    return u32((((o >>> 12) & 1) << 31) | (((o >>> 5) & 0x3f) << 25) | (rs2 << 20) | (rs1 << 15) | (f3 << 12) | (((o >>> 1) & 0xf) << 8) | (((o >>> 11) & 1) << 7) | 0x63);
+  };
+  const encLd = (rd, rs1, imm12) => u32((bits(imm12, 12) << 20) | (rs1 << 15) | (3 << 12) | (rd << 7) | 0x03);
+  const encSt = (f3, rs1, rs2, imm12) => {
+    const m = bits(imm12, 12);
+    return u32(((m >>> 5) << 25) | (rs2 << 20) | (rs1 << 15) | (f3 << 12) | ((m & 0x1f) << 7) | 0x23);
+  };
+  const encI = (f3, rd, rs1, imm12) => u32((bits(imm12, 12) << 20) | (rs1 << 15) | (f3 << 12) | (rd << 7) | 0x13);
+  const encSlli = (rd, rs1, sh) => u32(((sh & 0x3f) << 20) | (rs1 << 15) | (1 << 12) | (rd << 7) | 0x13);
+  const encOp = (f7, f3, rd, rs1, rs2) => u32((f7 << 25) | (rs2 << 20) | (rs1 << 15) | (f3 << 12) | (rd << 7) | 0x33);
+  const [rX0, rI, rJ, rV, rForm, rWork, rPtr, rP1, rN1, rP2, rN2, rMask, rTmp, rProof, rWPtr, rNumC, rTot, rRem, rLP, rLN, r64, rUart] =
+    [0, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26];
+  const off = (s, d) => 4 * (d - s);
+  const expectedWords = [
+    encAuipc(rTmp, 0), encLui(rPtr, 1), encOp(0, 0, rPtr, rTmp, rPtr),
+    encLui(rForm, 2), encOp(0, 0, rForm, rTmp, rForm),
+    encLui(rWork, 4), encOp(0, 0, rWork, rTmp, rWork),
+    encLui(rProof, 8), encOp(0, 0, rProof, rTmp, rProof),
+    encI(0, rWPtr, rWork, 0), encLui(rUart, 0x10000), encI(0, r64, rX0, 64),
+    encLd(rNumC, rPtr, 0), encLd(rRem, rPtr, 8),
+    encBr(0, rNumC, rX0, off(14, 73)), encI(0, rTmp, rX0, 512), encBr(6, rTmp, rNumC, off(16, 73)),
+    encI(0, rTmp, rX0, 1024), encBr(6, rTmp, rRem, off(18, 73)),
+    encI(0, rTot, rNumC, 0), encI(0, rTmp, rNumC, 0xfff), encSlli(rTmp, rTmp, 4),
+    encOp(0, 0, rPtr, rForm, rTmp), encLd(rLP, rPtr, 0), encLd(rLN, rPtr, 8),
+    encBr(0, rRem, rX0, off(25, 68)),
+    encLd(rI, rProof, 0), encLd(rJ, rProof, 8), encLd(rV, rProof, 16),
+    encBr(7, rV, r64, off(29, 73)), encBr(7, rI, rTot, off(30, 73)), encBr(7, rJ, rTot, off(31, 73)),
+    encBr(6, rI, rNumC, off(32, 37)), encOp(0x20, 0, rTmp, rI, rNumC), encSlli(rTmp, rTmp, 4),
+    encOp(0, 0, rPtr, rWork, rTmp), encJal(rX0, off(36, 39)),
+    encSlli(rTmp, rI, 4), encOp(0, 0, rPtr, rForm, rTmp), encLd(rP1, rPtr, 0), encLd(rN1, rPtr, 8),
+    encBr(6, rJ, rNumC, off(41, 46)), encOp(0x20, 0, rTmp, rJ, rNumC), encSlli(rTmp, rTmp, 4),
+    encOp(0, 0, rPtr, rWork, rTmp), encJal(rX0, off(45, 48)),
+    encSlli(rTmp, rJ, 4), encOp(0, 0, rPtr, rForm, rTmp), encLd(rP2, rPtr, 0), encLd(rN2, rPtr, 8),
+    encI(0, rMask, rX0, 1), encOp(0, 1, rMask, rMask, rV),
+    encOp(0, 7, rTmp, rP1, rMask), encBr(0, rTmp, rX0, off(53, 73)),
+    encOp(0, 7, rTmp, rN2, rMask), encBr(0, rTmp, rX0, off(55, 73)),
+    encI(4, rMask, rMask, 0xfff), encOp(0, 7, rP1, rP1, rMask), encOp(0, 6, rLP, rP1, rP2),
+    encOp(0, 7, rN2, rN2, rMask), encOp(0, 6, rLN, rN1, rN2),
+    encSt(3, rWPtr, rLP, 0), encSt(3, rWPtr, rLN, 8),
+    encI(0, rWPtr, rWPtr, 16), encI(0, rProof, rProof, 24),
+    encI(0, rTot, rTot, 1), encI(0, rRem, rRem, 0xfff), encJal(rX0, off(67, 25)),
+    encOp(0, 6, rTmp, rLP, rLN), encBr(1, rTmp, rX0, off(69, 73)),
+    encI(0, rTmp, rX0, 0x52), encSt(0, rUart, rTmp, 0), 0x10500073,
+    encI(0, rTmp, rX0, 0x46), encSt(0, rUart, rTmp, 0), 0x10500073,
+  ];
+  const prog = assemble(RESOLUTION_PROG_SOURCE);
+  assert.deepEqual(prog.errors, []);
+  assert.deepEqual(words(prog), expectedWords);
+
+  // KS-18 geometry & double incidence independent check
+  assert.equal(KS18_RAYS.length, 18);
+  assert.equal(KS18_TETRADS.length, 9);
+  assert.equal(KS18_FORMULA.length, 63);
+  assert.equal(KS18_PROOF.length, 135);
+  const dot = (a, b) => a.reduce((acc, v, k) => acc + v * b[k], 0);
+  const freq = Array(18).fill(0);
+  for (const t of KS18_TETRADS) {
+    for (let p = 0; p < 4; p++) {
+      freq[t[p]]++;
+      for (let q = p + 1; q < 4; q++) assert.equal(dot(KS18_RAYS[t[p]], KS18_RAYS[t[q]]), 0);
+    }
+  }
+  assert.deepEqual(freq, Array(18).fill(2));
+
+  // Every preset matches on Core64 lockstep + JS mirror + zero read-only DRAM writes
+  for (const preset of RESOLUTION_PRESETS) {
+    const mirror = checkResolution64Js(preset.formula, preset.steps);
+    assert.equal(mirror.accepted ? 'R' : 'F', preset.expectedUart, `${preset.key} mirror`);
+    const image = buildResolutionImage(preset.formula, preset.steps);
+    machine.load(image);
+    while (!machine.stopped() && machine.state.instructions < 50_000) machine.instruction();
+    const uart = Buffer.from(machine.takeOutput()).toString();
+    assert.deepEqual(
+      [preset.key, machine.state.phase, machine.state.difference, machine.memoryDifference(), uart, readOnlyRamDiffs(image, machine)],
+      [preset.key, HALTED, null, -1, preset.expectedUart, 0]
+    );
+    assert.ok(machine.state.cycles <= 75 * (32 + 39 * preset.steps.length), `${preset.key} cycle bound`);
+    if (preset.key === 'ks18') {
+      assert.deepEqual([machine.state.instructions, machine.state.cycles], [5044, 16081]);
+      // Final derived clause at WORK_BASE + 16 * 134 must be (0, 0)
+      assert.deepEqual([machine.read(RESOLUTION_MEM.WORK_BASE + 16 * 134), machine.read(RESOLUTION_MEM.WORK_BASE + 16 * 134 + 8)], [0n, 0n]);
+    }
+    if (preset.key === 'ks18_spoiled') assert.deepEqual([machine.state.instructions, machine.state.cycles], [5027, 16030]);
+  }
+});
+
+test('#lab/core in Chrome: resolution proof checker runs KS-18, spoils a bit, steps, and has zero overflow', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  for (const [width, height, mobile] of [[1440, 900, false], [390, 844, true]]) {
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    t.after(() => cdp.close());
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#lab/core` });
+    const seen = await cdp.evalJs(`(async () => {
+      const until = async (ready) => { for (let i = 0; i < 400 && !ready(); i++) await new Promise((r) => setTimeout(r, 25)); };
+      const get = (id) => document.getElementById(id);
+      await until(() => get('cr-res-run') && get('cr-theorems'));
+      const out = {};
+      out.theoremsClosed = !get('cr-theorems').open;
+      out.parityInit = get('cr-ks-parity').textContent;
+      get('cr-res-run').click();
+      out.ks18Verdict = get('cr-res-verdict').innerText;
+      get('cr-res-spoil').click();
+      out.spoiledVerdict = get('cr-res-verdict').innerText;
+      get('cr-res-restore').click();
+      document.querySelector('[data-preset="v64"]').click();
+      get('cr-res-run').click();
+      out.v64Verdict = get('cr-res-verdict').innerText;
+      document.querySelector('[data-preset="unsat3"]').click();
+      get('cr-res-step').click();
+      out.step1 = get('cr-res-verdict').innerText;
+      get('cr-res-step').click();
+      out.step2 = get('cr-res-verdict').innerText;
+      const view = get('lab-view');
+      out.overflow = view.scrollWidth - view.clientWidth;
+      return out;
+    })()`);
+    assert.equal(seen.theoremsClosed, true, `${width}px: formal Lean statements start collapsed`);
+    assert.match(seen.parityInit, /8 \/ 9.*always even, never 9/);
+    assert.match(seen.ks18Verdict, /UART R \(0x52\) · REFUTED ON CORE64[^]*5,044 instructions · 16,081 clock cycles[^]*lockstep 0 diffs · RO DRAM 0 \/ 49,152 B changed/);
+    assert.match(seen.spoiledVerdict, /UART F \(0x46\) · REJECTED ON CORE64[^]*Bit 0 flipped in step 135 v \(9 → 8\)[^]*5,027 instructions · 16,030 clock cycles[^]*RO DRAM 0 \/ 49,152 B changed/);
+    assert.match(seen.v64Verdict, /UART F \(0x46\) · REJECTED ON CORE64[^]*pivot v = 64/);
+    assert.match(seen.step1, /STEPPING ON CORE64 · 1 \/ 2 STEPS DERIVED/);
+    assert.match(seen.step2, /UART R \(0x52\) · REFUTED ON CORE64/);
+    assert.equal(seen.overflow, 0, `${width}px overflow`);
+  }
 });
