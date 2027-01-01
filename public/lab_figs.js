@@ -1260,6 +1260,43 @@ const FIGS = {
       [0.03, 0.1, 0.24, 0.85, 'Where both agree', 'x ≤ 1: score and value are equal.', 'As long as nobody plays for the score, it is a fair measure.'],
     ],
   },
+
+  which: {
+    draw(g, p, W, H, t, s) {
+      const cx = s ? W * 0.5 : W * 0.23, cy = H * 0.5, k = H * (s ? 0.42 : 0.37);
+      const rnd = seeded(41 + Math.floor(t * 0.9));
+      const pts = Array.from({ length: s ? 14 : 24 }, () => [rnd(), rnd()]);
+      const at = ([u, v]) => [cx + (u - v) * k, cy - (u + v - 1) * k];
+      const before = (a, b) => a[0] < b[0] && a[1] < b[1];
+      const curved = Math.floor(t * 0.9) % 2 === 1;
+      const bow = curved ? k * 0.16 : 0;
+      p.area([[0, 0], [1, 0], [1, 1], [0, 1]].map(at), curved ? C.open : C.ok, 0.08);
+      for (const a of pts) for (const b of pts) {
+        if (!before(a, b)) continue;
+        if (!pts.some((c) => before(a, c) && before(c, b))) p.line([at(a), at(b)], C.edge, 1);
+      }
+      p.line([[cx, cy - k], [cx + k + bow, cy], [cx, cy + k], [cx - k - bow, cy], [cx, cy - k]], curved ? C.open : C.neon, 1.4);
+      for (const a of pts) p.dot(...at(a), s ? 1.6 : 2.3, C.hi);
+      if (s) return;
+      p.text(cx, H * 0.96, curved ? 'curved (dS)?' : 'flat or curved?', C.ink, 'center');
+      const curve = [[20, 0.513], [40, 0.525], [80, 0.54], [160, 0.54], [320, 0.528], [640, 0.573], [1280, 0.643], [2560, 0.628], [5120, 0.704], [10240, 0.798], [20480, 0.891], [32768, 0.932], [40960, 0.95], [49152, 0.963], [65536, 0.978], [98304, 0.997], [131072, 0.999]];
+      const nullPts = [[80, 0.533], [640, 0.514], [5120, 0.479], [40960, 0.49]];
+      const x = (n) => scale(Math.log10(20), Math.log10(131072), W * 0.54, W * 0.96)(Math.log10(n));
+      const y = scale(0.45, 1.02, H * 0.83, H * 0.14);
+      p.line([[x(20), y(0.95)], [x(131072), y(0.95)]], C.ok, 1.2, [3, 3]);
+      p.line([[x(20), y(0.5)], [x(131072), y(0.5)]], C.dim, 1, [2, 3]);
+      p.line([[x(20), y(0.45)], [x(131072), y(0.45)]], C.edge, 1);
+      p.line(curve.map(([n, acc]) => [x(n), y(acc)]), C.neon, 1.8);
+      for (const [n, acc] of nullPts) p.dot(x(n), y(acc), 2.3, C.open);
+      p.dot(x(40960), y(0.95), 3.4, C.ok);
+      p.text(x(40960) - 4, y(0.95) - 6, '95% @ 41k', C.ok, 'right');
+      p.text(x(131072), H * 0.96, 'dots N (Hτ = 0.50)', C.dim, 'right');
+    },
+    parts: [
+      [0, 0.02, 0.48, 0.96, 'One unlabelled causal order', 'Coordinates erased: only which dot lies in the future of which remains. Lean proves finite conformally flat families are identifiable as ρ → ∞ (E0).', 'A bare web of cause and effect from a flat or gently curved 4D double cone, with all coordinates erased.'],
+      [0.52, 0.02, 0.48, 0.96, 'Held-out accuracy vs N', 'MAP-4b local GPU curve at Hτ = 0.50 (computed in Forge, not proved): f_2 reaches 95.0% at N = 40,960 dots, while the Hτ = 0.00 flat-vs-flat null stays near 50%.', 'How accurately the computer tells curved from flat as the dot count grows, crossing 95% around 40,960 dots.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */

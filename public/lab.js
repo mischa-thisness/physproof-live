@@ -634,6 +634,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Can an order of events come from consistency?', 'PROVED IN LEAN, WITH TWO CONDITIONS',
       'Who can influence whom is given. If all influences can be active in one situation and every event reads finitely many others, exactly one outcome for every choice of reactions ⇔ no loops of influence and a finite past for every event. Consistency alone is not enough: three events can influence each other in a circle and stay consistent.',
       'Wire up a few events that send each other bits. See when every way of reacting gives exactly one history, and when that rules out circles.'] },
+  { key: 'which', label: '25 WHICH SPACETIME', badge: 'E0 + FORGE · SINGLE CAUSAL ORDER', title: 'Which Spacetime Is This? Telling Curved from Flat Using Only Causal Order',
+    tip: ['Can one random causal order tell which spacetime it came from?', 'PROVED IN LEAN (E0) + COMPUTED IN FORGE',
+      'Lean proves that for any finite list of non-isometric finite-volume conformally flat 4D spacetimes at known density ρ → ∞, one unlabelled Poisson order identifies the spacetime with error → 0. Separate Forge GPU runs measure ~40,960 dots for 95% held-out accuracy at H τ = 0.50 (computed, not proved). Hauptvermutung remains open.',
+      'Scatter dots into a flat or gently curved 4D double cone, erase all coordinates, and try to guess which world the web of cause and effect came from, beside the computer’s held-out accuracy curve.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
