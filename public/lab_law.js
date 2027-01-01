@@ -1,5 +1,5 @@
 // #lab/law: quantum work fluctuations, Jarzynski-Tasaki equality, second law on average, and exponential tail bound
-// for finite-dimensional isolated unitary systems vs a measure-and-reset feedback control. All arithmetic and seeded
+// for finite-dimensional isolated unitary systems vs an unconditional ground-state reset control. All arithmetic and seeded
 // Monte Carlo draws run in lab_law.wasm.
 
 const kit = await import(`./lab_kit.js${new URL(import.meta.url).search}`);
@@ -44,7 +44,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const w = await kit.core('lab_law');
 
   let levels = 2;
-  let protocol = 0; // 0 = isolated unitary push, 1 = measure-and-reset feedback
+  let protocol = 0; // 0 = isolated unitary push, 1 = unconditional ground-state reset
   let beta = 1.0;
   let gap = 2.0;
   let theta = Math.PI / 2;
@@ -76,8 +76,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     [
       'is-no',
       'BREAK ISOLATION, BREAK ALL THREE',
-      'Measure-and-reset feedback breaks unitary isolation: average work drops below ΔF, the exponential equality fails, and the violation tail punches above the e^(−βx) ceiling.',
-      ['Non-unital feedback reset control', 'PROVED IN LEAN (E0)', 'jarzynski_two_level_witness_and_controls proves groundResetChannel is non-unitary and non-unital, gives ⟨e^(−W)⟩ = 2/Z₀ ≠ Z₁/Z₀, ⟨W⟩ < ΔF, and breaks the tail bound at x = 1/10.', 'Once an outside controller measures and resets the system, the isolated-system rules no longer hold.'],
+      'Unconditional ground-state reset breaks unitary isolation: average work drops below ΔF, the exponential equality fails, and the violation tail punches above the e^(−βx) ceiling.',
+      ['Non-unital ground-state reset control', 'PROVED IN LEAN (E0)', 'jarzynski_two_level_witness_and_controls proves groundResetChannel is non-unitary and non-unital, gives ⟨e^(−W)⟩ = 2/Z₀ ≠ Z₁/Z₀, ⟨W⟩ < ΔF, and breaks the tail bound at x = 1/10.', 'Once an outside bath or reset channel cools the system to its ground state, the isolated-system rules no longer hold.'],
     ],
     [
       'is-claim',
@@ -101,7 +101,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Protocol',
     [
       ['0', 'ISOLATED PUSH (UNITARY)', ['Isolated quantum push', 'PROTOCOL', 'Unitary evolution CPTPMap.ofUnitary U(θ) on a closed finite-dimensional system starting in a thermal state.', 'No outside feedback or bath during the push: the theorem applies here.']],
-      ['1', 'MEASURE & RESET FEEDBACK', ['Measure-and-reset feedback', 'BREAKS ISOLATION', 'Non-unital replacement channel sending every state to the ground level |0⟩ (groundResetChannel on 2 levels).', 'An outside controller resets the system to its lowest energy, breaking isolation and breaking all three bounds.']],
+      ['1', 'GROUND-STATE RESET (NON-UNITAL)', ['Unconditional ground-state reset', 'BREAKS ISOLATION', 'Non-unital replacement channel sending every state to the ground level |0⟩ (groundResetChannel on 2 levels, zero measurement feedback).', 'An unconditional cooling channel resets the system to its lowest energy, breaking isolation and breaking all three bounds.']],
     ],
     (val) => {
       protocol = Number(val);
@@ -166,7 +166,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
         theta = Math.PI / 2;
         update(true);
       },
-      ['Break isolation with feedback reset', 'PRESET', 'Sets 2 levels, β = 1, E₀ = [0, 1], E₁ = [0, 2], and switches on measure-and-reset feedback (groundResetChannel control).', 'Turns on ground-state feedback reset so you can watch the average drop below ΔF and the tail cross above e^(−βx).'],
+      ['Break isolation with ground-state reset', 'PRESET', 'Sets 2 levels, β = 1, E₀ = [0, 1], E₁ = [0, 2], and switches on unconditional ground-state reset (groundResetChannel control).', 'Turns on unconditional ground-state reset so you can watch the average drop below ΔF and the tail cross above e^(−βx).'],
       'law-preset-reset'
     )
   );
@@ -290,7 +290,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['mean', 'MEAN WORK ⟨W⟩ vs ΔF', SIM_TAG, 'Sample mean ⟨W⟩ over simulated tries compared with exact free-energy difference ΔF = −ln(Z₁/Z₀)/β computed in lab_law.wasm.', 'Average work spent per push versus the free-energy cost. Isolated pushes keep ⟨W⟩ ≥ ΔF.'],
     ['expw', '⟨e^(−βW)⟩ vs e^(−βΔF)', SIM_TAG, 'Sample exponential work average ⟨e^(−βW)⟩ compared with exact Z₁/Z₀ = e^(−βΔF). Under unitary evolution they match up to Monte Carlo scatter; reset breaks the equality.', 'Exponential work average compared with the exact equilibrium ratio.'],
     ['viol', 'RUNS WITH W < ΔF', SIM_TAG, 'Empirical fraction and count of simulated tries where W < ΔF (individual second-law violations), computed in lab_law.wasm.', 'How many individual tries broke the second law by costing less work than ΔF.'],
-    ['tail', 'TAIL CEILING e^(−βx)', WASM_TAG, 'Checks max over x ≥ 0 of exact P(W ≤ ΔF − x) − e^(−βx) in lab_law.wasm. Always ≤ 0 for isolated unitary pushes; positive when feedback reset breaks the ceiling.', 'Whether the exact violation tail stays underneath the exponential ceiling everywhere.'],
+    ['tail', 'TAIL CEILING e^(−βx)', WASM_TAG, 'Checks max over x ≥ 0 of exact P(W ≤ ΔF − x) − e^(−βx) in lab_law.wasm. Always ≤ 0 for isolated unitary pushes; positive when ground-state reset breaks the ceiling.', 'Whether the exact violation tail stays underneath the exponential ceiling everywhere.'],
     ['exactw', 'EXACT ⟨W⟩ / ΔF', WASM_TAG, 'Exact discrete sum ⟨W⟩ = ∑ P(n,m)(E₁(m) − E₀(n)) and ΔF computed in IEEE-754 floating point inside lab_law.wasm.', 'Exact average work and free-energy change for the current settings, before sampling noise.'],
     ['ratio', 'EXACT ⟨e^(−βW)⟩ / Z₁/Z₀', WASM_TAG, 'Exact discrete sum ⟨e^(−βW)⟩ alongside Z₁/Z₀ = e^(−βΔF) in lab_law.wasm. Identical for every isolated unitary push; 2/Z₀ (or 4/Z₀) for ground reset.', 'Exact exponential average versus Z₁/Z₀. Watch them lock together for every unitary angle θ, and split under reset.'],
   ]);
@@ -330,13 +330,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const tailHead = el('div', 'law-chart-head');
   tailHead.append(el('span', 'law-chart-title', 'VIOLATION TAIL P(W ≤ ΔF − x) vs e^(−βx)'), el('span', 'law-chart-sub', 'COMPUTED IN WASM'));
   const tailSvg = svg('svg', { class: 'lk-svg law-svg', id: 'law-tail-chart', role: 'img', 'aria-label': 'Empirical and exact violation tail probabilities compared with exponential ceiling exp(-beta x)' });
-  tip(tailSvg, 'Exponential violation tail bound', WASM_TAG, 'Step curves show the empirical (solid) and exact (dashed) fraction of runs with W ≤ ΔF − x against the theoretical ceiling e^(−βx) (green). Feedback reset pushes the step curve above e^(−βx) (shaded red).', 'Fraction of runs that beat the second law by at least x. Under isolated unitary pushes the curve stays under the green exponential ceiling; feedback breaks right through it.');
+  tip(tailSvg, 'Exponential violation tail bound', WASM_TAG, 'Step curves show the empirical (solid) and exact (dashed) fraction of runs with W ≤ ΔF − x against the theoretical ceiling e^(−βx) (green). Ground-state reset pushes the step curve above e^(−βx) (shaded red).', 'Fraction of runs that beat the second law by at least x. Under isolated unitary pushes the curve stays under the green exponential ceiling; ground-state reset breaks right through it.');
   const tailLegend = el('ul', 'law-legend');
   for (const [cls, text] of [
     ['is-pure', 'e^(−βx) ceiling'],
     ['is-ok', 'simulated tail (Wasm)'],
     ['is-dash', 'exact tail (Wasm)'],
-    ['is-bad', 'above ceiling (feedback)'],
+    ['is-bad', 'above ceiling (reset)'],
   ]) {
     const li = el('li');
     li.append(el('span', `law-swatch ${cls}`), el('span', '', text));
@@ -365,7 +365,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     THEOREMS,
     kit.sources(
       [
-        ['LEAN SOURCE', MODULE, 'definitions, main finite-dimensional theorem, two-level witness, and feedback-reset control.', 'Open the Lean file for these theorems.'],
+        ['LEAN SOURCE', MODULE, 'definitions, main finite-dimensional theorem, two-level witness, and non-unital reset control.', 'Open the Lean file for these theorems.'],
       ],
       [
         ['JARZYNSKI 1997', 'https://doi.org/10.1103/PhysRevLett.78.2690', 'C. Jarzynski, Nonequilibrium Equality for Free Energy Differences, Phys. Rev. Lett. 78, 2690–2693 (1997).', 'The original classical nonequilibrium work equality.'],
@@ -380,12 +380,12 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
   const computedCard = kit.list('COMPUTED IN WASM · CREDITS', 'is-numerical', [
     'Every histogram bar, tail curve, partition ratio, and sample average on this page is computed in browser IEEE-754 floating-point arithmetic inside lab_law.wasm with a deterministic xoshiro256++ generator. No Lean proof covers this Wasm code or the simulated tries.',
-    'The two-level half-mix and measure-and-reset presets evaluate the exact same parameters as the pinned two-level theorem; the four-level ladder and slider settings numerically illustrate the general finite-dimensional theorem.',
+    'The two-level half-mix and ground-state reset presets evaluate the exact same parameters as the pinned two-level theorem; the four-level ladder and slider settings numerically illustrate the general finite-dimensional theorem.',
     'Credits: the nonequilibrium work equality was introduced by C. Jarzynski (Phys. Rev. Lett. 78, 2690–2693, 1997) and extended to quantum two-point energy measurements by Hal Tasaki (arXiv:cond-mat/0009244, 2000).',
   ]);
   const limitsCard = kit.list('NOT COVERED & PHYSICAL QUALIFIERS', '', [
     'Scope (E0 math theorem): applies strictly to finite-dimensional isolated quantum systems evolving unitarily from a thermal (Gibbs) initial state with two-point projective energy measurements.',
-    'Excludes measurement feedback (such as Maxwell-demon or Sagawa–Ueda protocols), open thermal baths during the drive, and non-unital channels: switching on feedback reset illustrates how average work, exponential equality, and the tail bound all fail without isolation.',
+    'Excludes measurement feedback (such as Maxwell-demon or Sagawa–Ueda protocols), open thermal baths during the drive, and non-unital channels: switching on unconditional ground-state reset illustrates how average work, exponential equality, and the tail bound all fail without isolation.',
     'Excludes infinite-dimensional Hilbert spaces, continuous spectra, quantum field theory, and black-hole horizons.',
     'Does not cover coherent work definitions without projective measurements, nor real experimental detector noise or empirical calibration.',
   ]);
@@ -722,13 +722,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     if (protocol === 0) {
       put(
         statusMsg,
-        `Isolated unitary push (${levels} levels, θ = ${(theta / Math.PI).toFixed(2)}π, β = ${fmt(beta, 2)}, seed ${seed}): ${whole(emViolCnt)} of ${whole(emN)} simulated tries (${pct(emViol)}, exact ${pct(exViol)}) broke the second law on a single run (W < ΔF = ${fmt(df, 3)}). Average work ⟨W⟩ = ${fmt(emMean, 3)} stayed above ΔF, and the exact tail stayed under e^(−βx) at every margin x.`
+        `Isolated unitary push (${levels} levels, θ = ${(theta / Math.PI).toFixed(2)}π, β = ${fmt(beta, 2)}, seed ${seed}): ${whole(emViolCnt)} of ${whole(emN)} simulated tries (${pct(emViol)}, exact ${pct(exViol)}) broke the second law on a single run (W < ΔF = ${fmt(df, 3)}). Average work ⟨W⟩ = ${fmt(emMean, 3)} stayed at or above ΔF, and the exact tail stayed under e^(−βx) at every margin x.`
       );
     } else {
       const checkX = exExcess > 1e-6 ? exExcessX : 0.1;
       put(
         statusMsg,
-        `Measure-and-reset feedback breaks isolation (${levels} levels, β = ${fmt(beta, 2)}, seed ${seed}): every try resets to the ground state, so ${whole(emViolCnt)} of ${whole(emN)} tries had W < ΔF = ${fmt(df, 3)}. Average work (${fmt(emMean, 3)}) fell below ΔF, exact ⟨e^(−βW)⟩ = ${fmt(exExpW, 3)} broke e^(−βΔF) = ${fmt(zRatio, 3)}, and at x = ${fmt(checkX, 2)} the tail ${pct(w.exact_tail(checkX))} exceeded e^(−βx) = ${pct(w.tail_bound(checkX))}.`
+        `Unconditional ground-state reset breaks isolation (${levels} levels, β = ${fmt(beta, 2)}, seed ${seed}): every try resets to the ground state, so ${whole(emViolCnt)} of ${whole(emN)} tries had W < ΔF = ${fmt(df, 3)}. Average work (${fmt(emMean, 3)}) fell below ΔF, exact ⟨e^(−βW)⟩ = ${fmt(exExpW, 3)} broke e^(−βΔF) = ${fmt(zRatio, 3)}, and at x = ${fmt(checkX, 2)} the tail ${pct(w.exact_tail(checkX))} exceeded e^(−βx) = ${pct(w.tail_bound(checkX))}.`
       );
     }
 

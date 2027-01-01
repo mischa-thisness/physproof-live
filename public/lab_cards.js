@@ -183,7 +183,7 @@ export const CARDS = Object.freeze({
     LEAN: 'jarzynski_tasaki_equality_second_law_and_tail · 3 standard axioms',
     SCOPE: 'E0 math theorem · finite-dimensional isolated unitary systems, thermal start, two-point energy measurement',
     'NOT COVERED': 'measurement feedback, open baths, infinite dimensions, black-hole horizons; browser runs are computed in Wasm',
-    INTERACT: 'drive mixing θ, inverse temperature β, final gap, 2 or 4 levels, unitary push vs feedback reset, seeded tries',
+    INTERACT: 'drive mixing θ, inverse temperature β, final gap, 2 or 4 levels, unitary push vs ground-state reset, seeded tries',
   }],
   'exhibits/price-of-forgetting': ['Landauer bound against a real gate', 'E_gate / (k_B T ln 2)', '2.8710 zJ at 300 K · SKY130 est. 17,416 ×', 'c-live', 'proved', '', {
     LEAN: 'cmos0_landauer_slice_sky130_300k · 0 axioms',

@@ -78,7 +78,7 @@ test('#lab/law: exact pinned Hadamard witness matches JarzynskiTasakiEquality.le
   assert.equal(w.exact_max_tail_excess(), 0, 'tail never exceeds exp(-βx)');
 });
 
-test('#lab/law: pinned measure-and-reset feedback control breaks all three relations', () => {
+test('#lab/law: pinned unconditional ground-state reset control breaks all three relations', () => {
   const ref = referenceTPM(2, 1.0, 2.0, Math.PI / 2, 1);
   w.configure(2, 1.0, 2.0, Math.PI / 2, 1);
 
@@ -174,7 +174,7 @@ test('#lab/law keeps to site hygiene, epistemic qualifiers, and plain-first rule
   assert.doesNotMatch(page, /\bnovel\b|\bnew result\b|\bunique\b|breakthrough|first (formal|machine|ever|proof)|ours as far as we know|PP-\d|—/i);
 });
 
-test('#lab/law in Chrome: plain intro first, zero Lean names on first screen, unitary vs feedback, seeds', async (t) => {
+test('#lab/law in Chrome: plain intro first, zero Lean names on first screen, unitary vs reset, seeds', async (t) => {
   await visitLab(
     t,
     '#lab/law',
@@ -237,9 +237,9 @@ test('#lab/law in Chrome: plain intro first, zero Lean names on first screen, un
       assert.equal(seen.afterNewSeed[0], 'SEED 20261232');
       assert.match(seen.after10k, /\/10,000\)/);
       assert.match(seen.reset.tail, /^BROKEN \(\+/);
-      assert.equal(seen.reset.breachDots, 1, 'feedback reset shows tail breach marker');
+      assert.equal(seen.reset.breachDots, 1, 'ground-state reset shows tail breach marker');
       assert.match(seen.reset.viol, /^100\.0%/);
-      assert.match(seen.reset.status, /Measure-and-reset feedback breaks isolation/);
+      assert.match(seen.reset.status, /Unconditional ground-state reset breaks isolation/);
       assert.ok(seen.levels4Bins >= 4, '4-level system draws multiple work bars');
       assert.deepEqual(seen.backToWitness, ['UNDER e^(−βx)', 0]);
       assert.match(seen.theoremText, /jarzynski_tasaki_equality_second_law_and_tail/);

@@ -637,7 +637,7 @@ const RESULT_PAGES = Object.freeze([
   { key: 'law', label: '25 SECOND LAW FLUCTUATIONS', badge: 'E0 · ISOLATED UNITARY QUANTUM', title: 'How Often Is the Second Law Broken?',
     tip: ['How often is the second law broken?', 'PROVED IN LEAN (E0)',
       'Finite-dimensional isolated unitary quantum systems starting in a thermal state with two-point energy measurements: exponential work average equals exp(−βΔF), average work stays at or above ΔF, and the fraction of runs at or below ΔF − x stays under exp(−βx). Excludes measurement feedback and black-hole horizons.',
-      'Push a warm quantum system and measure its energy before and after. Single tries can break the second law, yet the average holds and large violations fall off exponentially, unless feedback breaks isolation.'] },
+      'Push a warm quantum system and measure its energy before and after. Single tries can break the second law, yet the average holds and large violations stay below an exponential ceiling, unless a non-unital reset breaks isolation.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
