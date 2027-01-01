@@ -1426,6 +1426,49 @@ const FIGS = {
       [0.58, 0.02, 0.42, 0.96, 'Exact Haar mean purity vs product control', 'Green U-curve: exact unitary-invariant mean purity (m + n)/(mn + 1) (proved in Lean). Red dashed ceiling: fixed product state |0…0⟩ with purity 1 and entropy 0 across cuts (2-qubit control proved in Lean; N = 8 plotted for comparison).', 'On average over random pure states, purity dips near the middle, whereas a fixed unentangled state stays stuck at 1 across the top.'],
     ],
   },
+
+  doors: {
+    draw(g, p, W, H, t, s) {
+      const doors = [C.ok, C.open, C.open, C.open, C.bad, C.open, C.open];
+      const left = s ? W * 0.06 : W * 0.03;
+      const right = s ? W * 0.94 : W * 0.47;
+      const slot = (right - left) / doors.length;
+      const active = t ? Math.floor(t * 1.4) % doors.length : 1;
+      const topY = H * 0.14;
+      const botY = H * (s ? 0.86 : 0.78);
+      doors.forEach((col, i) => {
+        const x0 = left + i * slot + 2;
+        const dw = Math.max(4, slot - 4);
+        const closed = i === 0;
+        const lit = i === active;
+        p.line([[x0, botY], [x0, topY], [x0 + dw, topY], [x0 + dw, botY]], lit ? C.hi : col, lit ? 1.8 : 1.1);
+        if (closed) {
+          p.box(x0 + 1, topY + 1, dw - 2, botY - topY - 1, col, 0.25);
+        } else {
+          const swing = dw * 0.62;
+          p.area([[x0, botY], [x0, topY], [x0 + swing, topY + 4], [x0 + swing, botY - 4]], col, lit ? 0.34 : 0.15);
+          p.line([[x0, topY], [x0 + swing, topY + 4], [x0 + swing, botY - 4], [x0, botY]], col, lit ? 1.6 : 1);
+        }
+      });
+      if (s) return;
+      p.text((left + right) / 2, H * 0.95, '7 doors · 0 / 25 pass', C.ink, 'center');
+      const x = scale(0, 2.2, W * 0.56, W * 0.97);
+      const y = scale(0, 2.2, H * 0.82, H * 0.14);
+      p.box(x(0), y(1), x(1) - x(0), y(0) - y(1), C.ok, 0.09);
+      p.line([[x(1), y(0)], [x(1), y(2.2)]], C.ok, 1.2, [3, 3]);
+      p.line([[x(0), y(1)], [x(2.2), y(1)]], C.ok, 1.2, [3, 3]);
+      p.line([[x(0), y(0)], [x(2.2), y(2.2)]], C.dim, 1, [2, 3]);
+      p.line(span(32, (f) => { const c = 2.15 * f; return [x(c * 0.93), y(c * 0.90)]; }), C.neon, 1.8);
+      const now = t ? 0.15 + 1.8 * wave(t, 0.85) : 1.05;
+      p.dot(x(now * 0.93), y(now * 0.90), 3.6, now >= 1.0 ? C.open : C.neon);
+      p.text(x(1) + 4, H * 0.22, '1-nat cliff', C.ok);
+      p.text(x(2.2), H * 0.95, 'gap D → V/S', C.dim, 'right');
+    },
+    parts: [
+      [0, 0.02, 0.48, 0.96, 'Seven doors beyond pointwise GR', 'Door 0 (local algebraic curvature and Einstein-tensor shear) is closed and rescales G only; Doors 1 to 6 hold 25 proposals checked against five rules of our own choice (13 have a row in the table and 12 were dropped in one line; 0 pass all five). Open doors are shown open, not favored.', 'One door is shut by algebra because it only rescales G; the other six hold the ideas that could still differ from general relativity, none passing all five of our rules.'],
+      [0.52, 0.02, 0.48, 0.96, 'Sharp 1-nat horizon cliff', 'Finite-dimensional spectral theorem (E0): below a 1-nat gap from uniform, V < S as d → ∞; at or above 1 nat, spiky-uniform states achieve V/S → c ≥ 1 at the same microstate count.', 'Two horizons with the same count of states can stay calm or tremble loudly once the entropy gap crosses 1 nat.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */

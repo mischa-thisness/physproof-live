@@ -650,6 +650,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['What comes back out of a random pure quantum state?', 'PROVED IN LEAN (E0)',
       'Assuming a unitary-invariant probability measure on finite-dimensional bipartite pure states: exact mean purity (m + n)/(mn + 1), mean von Neumann entropy (in nats) in [min(ln m, ln n) − ln 2, min(ln m, ln n)], and purity-deficit lower bound ln m − ln(1 + (m² − 1)/(mn + 1)). Excludes gravity, black-hole dynamics, single-draw concentration, and the exact Page (1993) formula (computed in Wasm).',
       'Split a pure quantum state picked evenly at random and move one quantum bit outside at a time. On average, the outside piece looks almost like noise early on; past halfway, its entropy has to fall back down like a tent. Nothing here is about gravity or black holes.'] },
+  { key: 'doors', label: '29 WHAT COULD DIFFER · DOORS', badge: '7 DOORS · 0 OF 25 PASS · 1-NAT CLIFF', title: 'What Could Still Be Different About Gravity',
+    tip: ['What could still be different about gravity?', 'PROVED LIMITS + OFF-KERNEL AUDIT',
+      'Maps the seven mathematical doors beyond pointwise local-horizon curvature (where algebraic curvature only rescales G), audits 25 extra-assumption proposals against five rules of our own choice (13 have a row in the table and 12 were dropped in one line; 0 pass all five; open doors stay marked OPEN), and compares two horizons with the exact same microstate count across the proved 1-nat fluctuation threshold.',
+      'Open the seven doors where gravity could still differ from general relativity, read each in plain words or open For experts, and slide a horizon from quiet to trembling at the exact same microstate count.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

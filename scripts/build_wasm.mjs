@@ -270,6 +270,14 @@ for (const [key, wasmOptLevel] of [['noise', '-O3'], ['regime', '-O3'], ['sixj',
   });
 }
 
+buildCrate({
+  dir: 'physproof-doors',
+  artifact: 'physproof_doors.wasm',
+  outPath: path.join('public', 'lab_doors.wasm'),
+  wasmOptLevel: '-Oz',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=65536`,
+});
+
 // Hard guard: verify control.wasm, stage0_lrat.wasm, metal-smt.wasm, and metal-trace.wasm magic bytes and size caps
 for (const [rel, cap] of [
   [path.join('public', 'control.wasm'), 512 * 1024],
