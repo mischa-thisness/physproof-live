@@ -642,6 +642,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['How often does a push beat the free-energy cost?', 'PROVED IN LEAN (E0)',
       'Finite-dimensional isolated unitary quantum systems starting in a thermal state with two-point energy measurements: exponential work average equals exp(−βΔF), average work stays at or above ΔF, and the fraction of runs at or below ΔF − x stays under exp(−βx). Excludes measurement feedback and black-hole horizons.',
       'Push a warm quantum system and measure its energy before and after. A single try can cost less work than the free-energy change. On average none of it is saved, and big savings are exponentially rare. That changes if something outside resets the system.'] },
+  { key: 'which', label: '27 WHICH SPACETIME', badge: 'E0 + SIMULATED · SINGLE CAUSAL ORDER', title: 'Which Spacetime Is This? Telling Curved from Flat Using Only Causal Order',
+    tip: ['Can one random causal order tell which spacetime it came from?', 'PROVED IN LEAN (E0) + COMPUTED OFF-KERNEL',
+      'Lean proves that for any non-empty finite list (m > 0) of continuous strictly positive (Ω > 0), finite-volume, pairwise non-isometric conformally flat 4D spacetimes at a known density ρ → ∞, a family-dependent rule identifies the spacetime with error → 0. Separate off-kernel GPU simulations find ~40,960 dots for 95% held-out accuracy at H τ = 0.50 (computed, not proved). Hauptvermutung remains open.',
+      'Scatter dots into a flat or gently curved 4D double cone, erase all coordinates, and try to guess which world the web of cause and effect came from, beside the computer’s held-out accuracy curve.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

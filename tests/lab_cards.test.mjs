@@ -53,7 +53,7 @@ test('no card stands higher than its page', () => {
   const grades = { whole: 'whole', clauses: 'clauses', special_case: 'special', toy_model: 'toy' };
   const known = new Set([...tags.map(({ decl }) => decl), ...scopes.map(({ decl }) => decl), ...proofs.map(({ decl }) => decl)].map((decl) => decl.split('.').pop()));
   // Proved in PhysProof or physproof-system, but neither tagged nor among the browser proofs.
-  const untagged = new Set(['finite_phase_torus_orbit_recurs', 'infinite_shift_never_recurs', 'isCausalIso_iff', 'core64_correct', 'cartpole4d_crown_certificate', 'fixedOrder_and_mixed_winProb_bound', 'adaptiveOrder_and_mixed_winProb_bound', 'twoPlayer_consistent_admits_fixedOrder', 'jarzynski_two_level_witness_and_controls']);
+  const untagged = new Set(['finite_phase_torus_orbit_recurs', 'infinite_shift_never_recurs', 'isCausalIso_iff', 'core64_correct', 'cartpole4d_crown_certificate', 'fixedOrder_and_mixed_winProb_bound', 'adaptiveOrder_and_mixed_winProb_bound', 'twoPlayer_consistent_admits_fixedOrder', 'jarzynski_two_level_witness_and_controls', 'singleOrder_identification_nonvacuity_and_controls']);
   for (const key of keys) {
     const [, , , , status, grade, { LEAN = '' }] = CARDS[key];
     if (status === 'none') assert.ok(!LEAN && !grade, `${key} has no theorem`);

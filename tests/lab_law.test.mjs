@@ -163,7 +163,7 @@ test('#lab/law keeps to site hygiene, epistemic qualifiers, and plain-first rule
   assert.ok(!/^import /m.test(page), 'dynamic import only');
   assert.ok(!/@keyframes|gradient|font-family:(?!var\(--font\))/.test(css), 'clean OLED CSS');
   assert.match(page, /finite-dimensional isolated quantum systems/i);
-  assert.match(page, /excludes open baths, measurement feedback, and black-hole horizons/i);
+  assert.match(page, /Excludes measurement feedback \(such as Maxwell-demon/);
   assert.match(page, /COMPUTED IN WASM/);
   assert.match(page, /SIMULATED IN WASM/);
   assert.match(page, /Jarzynski/);

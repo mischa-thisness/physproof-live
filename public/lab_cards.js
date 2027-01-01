@@ -44,7 +44,7 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
@@ -82,6 +82,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'Poisson sprinklings of a flat 1+1D causal diamond, mean value only',
     'NOT COVERED': 'variance, single sprinklings, curvature, higher dimensions',
     INTERACT: 'sprinkle points, pick a pair, average many sprinklings',
+  }],
+  which: ['Which spacetime is this?', 'P(classify ρ C ≠ i) → 0  (ρ → ∞) · N₉₅ ≈ 40,960 (computed, Hτ = 0.50)', 'finite families: error → 0 (E0) · ~40,960 dots (computed, not proved)', 'c-pure', 'proved', 'special', {
+    LEAN: 'singleOrder_identifies_finite_conformallyFlat_family, singleOrder_identification_nonvacuity_and_controls · 3 standard axioms',
+    SCOPE: 'E0 theorem: non-empty finite list (m > 0), continuous Ω > 0, finite 4D volume, pairwise non-isometric, known density ρ → ∞, family-dependent rule; simulation curve: equal-volume 4D double cones',
+    'NOT COVERED': 'Causal Set Hauptvermutung (open), unknown density, Weyl curvature, general manifolds; finite-N accuracy curves are computed off-kernel, not proved',
+    INTERACT: 'guess flat vs curved on 24 simulated 4D causal orders, switch curvature Hτ, inspect held-out accuracy and N₉₅ scaling',
   }],
   sixj: ['Wigner 6j symbols & the pentagon', '{6j}{6j} = Σ (−1)^S (2x+1) {6j}{6j}{6j}', 'Biedenharn–Elliott, all SU(2) spins', 'c-pure', 'proved', 'whole', {
     LEAN: 'wigner6j_biedenharn_elliott · 3 standard axioms',
