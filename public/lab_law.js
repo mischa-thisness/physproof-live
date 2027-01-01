@@ -330,7 +330,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const tailHead = el('div', 'law-chart-head');
   tailHead.append(el('span', 'law-chart-title', 'VIOLATION TAIL P(W ≤ ΔF − x) vs e^(−βx)'), el('span', 'law-chart-sub', 'COMPUTED IN WASM'));
   const tailSvg = svg('svg', { class: 'lk-svg law-svg', id: 'law-tail-chart', role: 'img', 'aria-label': 'Empirical and exact violation tail probabilities compared with exponential ceiling exp(-beta x)' });
-  tip(tailSvg, 'Exponential violation tail bound', WASM_TAG, 'Step curves show the empirical (solid) and exact (dashed) fraction of runs with W ≤ ΔF − x against the theoretical ceiling e^(−βx) (green). Ground-state reset pushes the step curve above e^(−βx) (shaded red).', 'Fraction of runs that beat the second law by at least x. Under isolated unitary pushes the curve stays under the green exponential ceiling; ground-state reset breaks right through it.');
+  tip(tailSvg, 'Exponential violation tail bound', WASM_TAG, 'Step curves show the empirical (solid) and exact (dashed) fraction of runs with W ≤ ΔF − x against the theoretical ceiling e^(−βx) (green). Ground-state reset can push the step curve above e^(−βx) (shaded red) when the reset breaks the tail bound.', 'Fraction of runs that beat the second law by at least x. Under isolated unitary pushes the exact curve stays at or below the green exponential ceiling; ground-state reset can break above it.');
   const tailLegend = el('ul', 'law-legend');
   for (const [cls, text] of [
     ['is-pure', 'e^(−βx) ceiling'],
