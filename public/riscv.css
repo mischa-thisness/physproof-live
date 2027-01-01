@@ -84,6 +84,14 @@
 
 /* These cards are also the RTL proofs of #soc. */
 .rv-theorems{padding:0 var(--pad) var(--pad);display:flex;flex-direction:column;font-size:var(--fs-s);line-height:var(--lh)}
+.rv-paper{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1)}
+.rv-paper-bar{flex:0 0 auto;padding:6px var(--pad);border-bottom:1px solid var(--rule-hi)}
+.rv-paper-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.rv-paper-tag{font-size:var(--fs-s);font-weight:500;color:var(--sorry);letter-spacing:.04em}
+.rv-paper-link{color:var(--neon);text-decoration:none}
+.rv-paper-link:hover{text-decoration:underline}
+.rv-paper-note{color:var(--ink-2);overflow-wrap:anywhere}
+.riscv-view:has(.pp-frame[data-maximized="true"]) .rv-paper-bar{display:none}
 .rv-thm-row{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-top:1px solid var(--rule-lo)}
 .rv-thm-top{display:flex;align-items:center;justify-content:space-between;gap:4px var(--gap);flex-wrap:wrap}
 .rv-thm-name{color:var(--ink-0);overflow-wrap:break-word;min-width:0;flex:1 1 240px}.rv-thm-prop{color:var(--ink-2);overflow-wrap:anywhere}
