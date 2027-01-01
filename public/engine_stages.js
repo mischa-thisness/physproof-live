@@ -194,7 +194,7 @@ const STEP_NAMES = {
   'random-dots-wave-equation': 'random dots, 42 results',
 };
 
-export function createStages({ state, opts, witness: W, stage0, refresh }) {
+export function createStages({ state, opts, witness: W, stage0, refresh, r7mod }) {
   const cx = W.WITNESSES.map((c) => ({ ...c, r: W.evaluate(c) }));
   const holds = cx.filter((c) => c.r.ok).length;
   const { dec } = W;
@@ -372,7 +372,8 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
     el.append(h('div', { class: 'eg-cols eg-c-refute' },
       panel('KNOWN TO FAIL, NOW WITH AN EXACT WITNESS', `${holds} of ${cx.length} recomputed here in ${Math.max(1, cx.reduce((a, c) => a + c.r.us, 0) / 1000).toFixed(0)} ms`, 'eng.s.refute',
         h('div', null, h('div', { class: 'eg-cx eg-cx-h' }, h('span'), h('span', null, 'statement'), h('span', null, 'bound'), h('span', null, 'reached'), h('span', { tip: 'eng.cx.margin', tabindex: 0 }, 'margin, log')), rows)),
-      h('div', { class: 'eg-stack' }, bench, panel('FP32 SEARCH AGAINST EXACT FRACTIONS', 'I₃₃₂₂ − 1/4, log scale', 'eng.cx.mirage', mirage))));
+      h('div', { class: 'eg-stack' }, bench, panel('FP32 SEARCH AGAINST EXACT FRACTIONS', 'I₃₃₂₂ − 1/4, log scale', 'eng.cx.mirage', mirage)),
+      r7mod?.renderRefuteFunnelPanel({ h, nf, say, r7: state.r7, missing: without(state.r7, '/data/engine-r7.json') })));
     show(open);
     grow(mirage, 130, 'Values above one quarter: found with 32-bit numbers, and left as exact fractions', (w, H) => {
       const x = (v) => 78 + ((w - 96) * (Math.log10(v) + 7)) / 4;
@@ -394,7 +395,8 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
   const table = (cls, heads, rows) => h('table', { class: `eg-t ${cls}` }, h('thead', null, h('tr', null, heads.map(head))), h('tbody', null, rows));
   function prove(el) {
     const b = state.bench;
-    if (!b) { el.append(without(b, '/bench-v1.json')); return; }
+    const r7Panel = r7mod?.renderProvePairedPanel({ h, nf, say, r7: state.r7, missing: without(state.r7, '/data/engine-r7.json') });
+    if (!b) { el.append(without(b, '/bench-v1.json'), r7Panel || ''); return; }
     const most = Math.max(1, ...b.targets.map((t) => t.ms)), cic0 = b.targets.filter((t) => t.cic0), lib = b.targets.filter((t) => !t.cic0);
     const rows = [...cic0, ...lib].map((t) => h('tr', null, h('td', { class: t.ok[0] ? 'eg-w' : 'eg-r' }, soft(t.id)), h('td', { class: 'eg-dim' }, t.heldOut ? 'held out' : 'evolve'),
       AXES.map(([name, axis], i) => { const ok = i === 2 && !t.cic0 ? null : t.ok[i]; return h('td', { class: 'c' }, square(ok, axis, `${t.id}, ${name}: ${ok === null ? 'not applicable, the proof uses Mathlib' : ok ? 'passed' : 'failed'}`)); }),
@@ -414,7 +416,8 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
           h('p', { class: 'eg-dim' }, `probes on unseen targets ${unseen.before.probes} → ${unseen.after.probes}, solved ${unseen.before.solved} → ${unseen.after.solved}`)),
         panel('ENGINE LOOP', `${many(b.loop.length, 'episode')}, patience = ${b.loop[0]?.patience}`, 'eng.bench.loop', b.loop.map((e) => h('div', { class: 'eg-loop' },
           h('span', { class: e.promoted ? 'eg-g' : 'eg-a', tip: e.promoted ? 'eng.bench.promoted' : 'eng.bench.stopped', tabindex: 0 }, e.promoted ? 'PROMOTED' : 'STOPPED'), ' ', h('span', { class: 'eg-w' }, soft(e.name)), h('br'),
-          h('span', { class: 'eg-dim' }, e.promoted ? passed.map(([k, t]) => `${t} ${e.gates[k] ? '✓' : '✗'}`).join('  ') : [`${e.rounds} × `, soft(e.step)], e.replay ? ', replay' : ''))))))); 
+          h('span', { class: 'eg-dim' }, e.promoted ? passed.map(([k, t]) => `${t} ${e.gates[k] ? '✓' : '✗'}`).join('  ') : [`${e.rounds} × `, soft(e.step)], e.replay ? ', replay' : ''))))),
+      r7Panel || ''));
   }
 
   // ── 4 AUDIT ──
@@ -607,8 +610,8 @@ export function createStages({ state, opts, witness: W, stage0, refresh }) {
       const all = allNodes(); if (!all.length) return none;
       return [nf(all.length), '', `search nodes, ${many(epochs().filter(shardOf).length, 'tree')}`, `${all.filter((n) => n.kind === 'neg').length} refuted or killed`, 'eg-r'];
     } },
-    { id: 'refute', name: 'REFUTE', needs: [], draw: refute, mini: miniMargins, cell: () => [holds, '', 'exact counterexamples', `${W.SCREENED.stopped} of ${W.SCREENED.total} sub-lemmas stopped`, 'eg-r'] },
-    { id: 'prove', name: 'PROVE', needs: ['bench'], draw: prove, mini: miniRounds, cell() {
+    { id: 'refute', name: 'REFUTE', needs: ['r7'], draw: refute, mini: miniMargins, cell: () => [holds, '', 'exact counterexamples', `${W.SCREENED.stopped} of ${W.SCREENED.total} sub-lemmas stopped`, 'eg-r'] },
+    { id: 'prove', name: 'PROVE', needs: ['bench', 'r7'], draw: prove, mini: miniRounds, cell() {
       const b = state.bench; if (!b) return none;
       const gain = b.strict.held_out.after.solved - b.strict.held_out.before.solved;
       return [b.rounds.at(-1).solved, ` / ${b.rounds.at(-1).total}`, `targets, ${many(b.rounds.length, 'round')}`, `learned rules: ${gain < 0 ? '−' : '+'}${Math.abs(gain)} unseen`, gain > 0 ? 'eg-g' : 'eg-a'];

@@ -1,0 +1,146 @@
+{
+  "schema": "physproof-engine-r7/v1",
+  "round": "round7",
+  "kernel_authority": 0,
+  "epistemic_label": "computed_not_proved",
+  "sources": {
+    "funnel_sha256": "e6a8aa0f5642b347425470582bbc52cedb5bd5d740e1632dfda5cf3a6b2bd1d6",
+    "paired_sha256": "ba9e67f90a181d824580ebcb68dc596404a6101d194968d36ca2c89861fef15e",
+    "funnel_log_sha256": "e84b543d8af6fdea8947905746ef59d0c2edda61d554dd92eae0fa7f7777394f",
+    "paired_split_sha256": "376f746dd3cbcd09ab3bfd7d76b7777fd182547b34932ced3eb4ef393ed506e7",
+    "paired_manifest_sha256": "217995625affc18635f81d5501c26c412cb444fb8ef17db404f53e8839c28571"
+  },
+  "refute_funnel": {
+    "total_events": 341,
+    "project_events": 333,
+    "control_events": 8,
+    "controls_counted_apart": true,
+    "unmapped_events": 0,
+    "drafted": 67,
+    "stopped_by_machine": 0,
+    "sent_back_by_critic": 5,
+    "pin_changed": 4,
+    "sent_back_by_blind_reader": 20,
+    "proved": 64,
+    "passed": 28,
+    "controls_passed": 36,
+    "controls_total": 36,
+    "q_tags": {
+      "Q1": 2,
+      "Q2": 3,
+      "Q3": 2,
+      "Q4": 0,
+      "Q5": 3,
+      "Q6": 2,
+      "Q7": 0
+    },
+    "examples": [
+      {
+        "key": "drafted",
+        "count": 67,
+        "status": "observed",
+        "title": "Drafted before any proof",
+        "plain_text": "A set of draft claims compared how often three players can win a turn-order game when one player goes first versus when no fixed order exists."
+      },
+      {
+        "key": "stopped_by_machine",
+        "count": 0,
+        "status": "none_logged",
+        "title": "None logged as stopped by the machine",
+        "plain_text": "Zero events were logged as stopped by the machine in this log, because drafts that failed early machine checks were fixed before being logged."
+      },
+      {
+        "key": "sent_back_by_critic",
+        "count": 5,
+        "status": "observed",
+        "title": "Sent back by blind critics before proving",
+        "plain_text": "Two blind critics stopped a draft control claim because its formula silently relied on dividing by zero and taking the logarithm of zero to get zero."
+      },
+      {
+        "key": "pin_changed",
+        "count": 4,
+        "status": "observed",
+        "title": "Changed after the statement was fixed",
+        "plain_text": "One fixed claim had to be updated after pinning when two missing parentheses around an equivalence changed how the statement grouped its clauses."
+      },
+      {
+        "key": "sent_back_by_blind_reader",
+        "count": 20,
+        "status": "observed",
+        "title": "Sent back by a blind reader after proving",
+        "plain_text": "After a proof compiled, a blind reader rejected one clause because a key numerical factor was built into an assumption instead of derived from the equation."
+      },
+      {
+        "key": "proved_and_passed",
+        "count": 28,
+        "status": "observed",
+        "title": "Proved and passed independent review",
+        "plain_text": "A complete group of claims on three-player turn-order games was proved without gaps, cleared all five blind audit checks, and passed final review.",
+        "proved_count": 64
+      }
+    ],
+    "accounting_note": "Counts are event-log rows (computed, not proved); hidden controls are counted apart from project events."
+  },
+  "prove_paired": {
+    "n_goals": 20,
+    "max_rounds": 3,
+    "alpha": 0.05,
+    "aborted_runs": 0,
+    "isolation_violations": 0,
+    "baseline": {
+      "final_solved": 9,
+      "cold_r1": 8,
+      "attempts": 43,
+      "total_tokens": 223083,
+      "lean_wall_s": 335.5
+    },
+    "frozen": {
+      "final_solved": 13,
+      "cold_r1": 7,
+      "attempts": 41,
+      "total_tokens": 178801,
+      "lean_wall_s": 121.13
+    },
+    "paired_final": {
+      "both": 8,
+      "engine_only": 5,
+      "baseline_only": 1,
+      "neither": 6,
+      "mcnemar_p": 0.21875
+    },
+    "paired_r1": {
+      "both": 5,
+      "engine_only": 2,
+      "baseline_only": 3,
+      "neither": 10,
+      "mcnemar_p": 1.0
+    },
+    "verdict": "INCONCLUSIVE_NO_SIGNIFICANT_GAIN",
+    "token_ratio": 0.8015,
+    "wall_ratio": 0.361,
+    "zero_axiom_goals": 0,
+    "standard_goals": 20,
+    "by_difficulty": {
+      "easy": {
+        "total": 5,
+        "baseline_solved": 4,
+        "frozen_solved": 5
+      },
+      "medium": {
+        "total": 5,
+        "baseline_solved": 3,
+        "frozen_solved": 3
+      },
+      "hard": {
+        "total": 5,
+        "baseline_solved": 2,
+        "frozen_solved": 4
+      },
+      "frontier": {
+        "total": 5,
+        "baseline_solved": 0,
+        "frozen_solved": 1
+      }
+    }
+  }
+}
