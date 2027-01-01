@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Picture `372`:** the loop, and all 8 cases with the best plan of each kind.
 - **1 Journal Entry (`chronicle/milestones.json`):** the game without turns.
 
+### Changed
+- **Author ORCID iD (`CITATION.cff`, `.zenodo.json`, `src/agent_interop.ts`):** added ORCID iD `0009-0007-6862-8864` (`https://orcid.org/0009-0007-6862-8864`) for the permanent Zenodo archive metadata.
+
 ### Fixed
 - **Source Line (`dossiers/Foundations/Pregeometry/CausalOrderFromBitsLimits.json`):** the statement on two events now names Section III of its paper.
 
