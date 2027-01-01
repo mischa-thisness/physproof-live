@@ -45,7 +45,7 @@ const FACT = Object.freeze({
 /** The order of the list. */
 export const THEMES = Object.freeze([
   ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'sprinkle', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
-  ['QUANTUM & FIELDS', ['bell', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
+  ['QUANTUM & FIELDS', ['bell', 'tent', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
   ['MACHINES & SILICON', ['core', 'silicon', 'exhibits/broken-chips', 'exhibits/signed-byte-fix', 'exhibits/neural-to-cmos-envelope']],
@@ -124,6 +124,12 @@ export const CARDS = Object.freeze({
     DATA: '245 trials, 196 wins, counts printed in arXiv:1508.05949',
     'NOT COVERED': 'that the tail bounds every LHV model (Elkouss–Wehner), event selection, closing of the loopholes',
     INTERACT: 'edit the counts, break the rules, replay the proof in the browser',
+  }],
+  tent: ['What comes back out', 'min(ln m, ln n) − ln 2 ≤ ⟨S⟩ ≤ min(ln m, ln n)', 'purity (m+n)/(mn+1) · E0', 'c-pure', 'proved', 'special', {
+    LEAN: 'haar_average_entropy_tent_bounds, haar_average_purity_eq · 3 standard axioms',
+    SCOPE: 'E0 math theorem · finite bipartite pure states under a unitary-invariant probability measure',
+    'NOT COVERED': 'gravity, black-hole dynamics, single-draw concentration, exact Page formula; browser draws are computed in Wasm',
+    INTERACT: 'total qubits 6 to 10, cut slider k, 1 to 24 seeded draws, Haar random vs product-state control, purity & spectrum',
   }],
   antiparticles: ['Antiparticles & the speed limit', 'no signal faster than light ∧ E ≥ E₀ ∧ charge delivered ⇒ charge −1 exists', 'only with 2 conditions', 'c-pure', 'proved', 'clauses', {
     LEAN: 'oppositeCharge_of_noSignal_lowestEnergy_delivers · 3 standard axioms',

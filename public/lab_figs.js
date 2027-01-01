@@ -1260,6 +1260,55 @@ const FIGS = {
       [0.03, 0.1, 0.24, 0.85, 'Where both agree', 'x ≤ 1: score and value are equal.', 'As long as nobody plays for the score, it is a fair measure.'],
     ],
   },
+
+  tent: {
+    draw(g, p, W, H, t, s) {
+      const N = 8, ln2 = Math.LN2;
+      const page = (k) => {
+        const m = 1 << k, n = 1 << (N - k);
+        if (m <= 1 || n <= 1) return 0;
+        const a = Math.min(m, n), b = Math.max(m, n);
+        let sum = 0;
+        for (let j = a * b; j > b; j--) sum += 1 / j;
+        return sum - (a - 1) / (2 * b);
+      };
+      const left = s ? W * 0.06 : W * 0.05, right = s ? W * 0.94 : W * 0.54;
+      const x = scale(0, N, left, right), y = scale(0, 4.2 * ln2, H * 0.84, H * 0.12);
+      const up = span(N, (_, k) => [x(k), y(Math.min(k, N - k) * ln2)]);
+      const lo = span(N, (_, k) => [x(k), y(Math.max(0, Math.min(k, N - k) - 1) * ln2)]);
+      const sharp = span(N, (_, k) => {
+        const m = 1 << k, n = 1 << (N - k);
+        return [x(k), y(Math.log((m * n + 1) / (m + n)))];
+      });
+      const pg = span(N, (_, k) => [x(k), y(page(k))]);
+      p.area([...up, ...[...lo].reverse()], C.ok, 0.14);
+      p.line([[left, y(0)], [right, y(0)]], C.edge, 1);
+      p.line(up, C.ok, 1.6);
+      p.line(lo.slice(1, -1), C.ok, 1.1, [3, 2]);
+      p.line(sharp, C.open, 1.3, [2, 2]);
+      p.line(pg, C.neon, 1.8);
+      const activeK = t ? Math.round(N * wave(t, 0.9)) : 4;
+      p.dot(x(activeK), y(page(activeK)), s ? 2.4 : 4, C.hi);
+      if (s) return;
+      p.text(x(N / 2), H * 0.1, 'min(ln m, ln n)', C.ok, 'center');
+      p.text(left, H * 0.96, `k = ${activeK} of ${N}`, C.ink);
+      const px = scale(0, N, W * 0.62, W * 0.96), py = scale(0, 1.05, H * 0.84, H * 0.14);
+      const pur = span(N, (_, k) => {
+        const m = 1 << k, n = 1 << (N - k);
+        return [px(k), py((m + n) / (m * n + 1))];
+      });
+      p.line([[px(0), py(0)], [px(N), py(0)]], C.edge, 1);
+      p.line([[px(0), py(1)], [px(N), py(1)]], C.bad, 1, [2, 3]);
+      p.line(pur, C.ok, 1.7);
+      p.dot(...pur[activeK], 4, C.hi);
+      p.text(px(N), H * 0.11, 'product = 1', C.bad, 'right');
+      p.text(px(N / 2), H * 0.96, '(m+n)/(mn+1)', C.ok, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.56, 0.96, 'Entropy tent across cuts', 'N = 8 qubits: green band is [min(ln m, ln n) − ln 2, min(ln m, ln n)], amber is the sharp purity-deficit lower bound, cyan is the Page (1993) reference. Proved for the Haar ensemble mean.', 'Send out qubits one by one: entropy rises while most qubits stay inside, then turns over at halfway and falls back to zero like a tent.'],
+      [0.58, 0.02, 0.42, 0.96, 'Exact Haar mean purity vs product control', 'Green U-curve: exact unitary-invariant mean purity (m + n)/(mn + 1). Red dashed ceiling: fixed product state with purity 1 and entropy 0 everywhere.', 'Purity drops near the middle for a random pure state, whereas an unentangled product state stays stuck at 1 across the top.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */
