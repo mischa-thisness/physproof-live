@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Physics.Gravity.SixBodyGravitationalEntanglementBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Six equal masses under Newton’s attraction, treated by quantum mechanics, can start without entanglement. At every other time it grows beyond every bound as Planck’s constant goes to zero.",
+    "formal_envelope": "Entanglement: six masses of 1/6 in three dimensions, pure states whose picture in positions and velocities tends to a bell curve. Detection: two or more bodies in two or three dimensions, pure or mixed states.",
+    "proof_engine": "Restates two theorems of OpenAI on Schrödinger’s equation with Newton’s potential. Both compare the quantum motion with the classical one as Planck’s constant goes to zero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Gravity.SixBodyGravitationalEntanglement.semiclassical_newtonian_escape_limit"
+    ],
+    "audit_notes": "No sorry and no project axiom. The theorem is OpenAI’s. We moved its files to Lean 4.37, and Lean’s kernel checked all 1,429 of them a second time. We know of no outside review."
+  },
+  "literature": {
+    "bib_keys": [
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math, commit a2bbc6fd of 31 December 2026, folder NewtonianGravity",
+        "role": "The theorem; its proof is theirs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SixBodyGravitationalEntanglementBridge",
+        "role": "The same statement with our checks"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The same theorems as in openai/math.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Not in Mathlib as far as we know.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "openai/math has the same theorem; our file states it with our checks."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Schrödinger’s equation with the potential -m₁m₂/r between points, in the limit of a small Planck constant.",
+      "where_idealization_breaks": [
+        "Gravity as a quantum field. The attraction is a fixed law here, and no gravitons are exchanged.",
+        "How fast the entanglement grows.",
+        "Any fixed value of Planck’s constant: the theorem is about the limit."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In classical mechanics six bodies can leave every bounded region in finite time. In quantum mechanics they can’t: the chance to find them somewhere always adds up to one. For a small Planck constant the quantum motion follows the classical one until it has to differ, and the bodies end up strongly entangled.",
+    "paper_vs_kernel_trap": "This is no test of quantum gravity. Experiments that want to see gravity entangle two bodies ask another question. Here the attraction is put in by hand, and the entanglement is only shown to be unbounded in the limit, without a rate.",
+    "key_equation_ascii": "h -> 0:  entropy(S | rest) -> infinity at every t != 0;  P_quantum(bounded region) -> P_classical(survives and is there)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take six equal points, each in a state of its own. Let them attract each other for a moment. Make Planck’s constant smaller and ask again how entangled one of them is with the rest. The theorem says: more than any number you name."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least six bodies",
+      "formal_binder": "6 ≤ n",
+      "what_breaks_if_dropped": "For starts spread over all positions and velocities, the classical chance to survive is below one exactly if n is at least six. With up to five bodies it is one.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.SixBodyGravitationalEntanglement.semiclassical_newtonian_escape_limit",
+      "witness_module": "PhysProof.Physics.Gravity.SixBodyGravitationalEntanglementBridge"
+    },
+    {
+      "hypothesis_label": "A time other than the start",
+      "formal_binder": "0 ∉ J",
+      "what_breaks_if_dropped": "The states can start without any entanglement, so nothing can be said about time zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Gravity.SixBodyGravitationalEntanglement.six_body_gravitational_entanglement_divergence",
+      "witness_module": "PhysProof.Physics.Gravity.SixBodyGravitationalEntanglementBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.0,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Gravity.SixBodyGravitationalEntanglement.six_body_gravitational_entanglement_divergence",
+    "informal_claim": "For six particles of mass 1/6 in three dimensions there is a family of unitary Schrödinger evolutions such that unentangled pure starts with a Gaussian classical limit exist, and for every normalized pure family with this limit the entropy across every cut of the six bodies tends to infinity as h → 0, uniformly on compact sets of times without zero.",
+    "key_tactic_idioms": [
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "If two limits can’t be exchanged, state both orders.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a rate, or a bound for a fixed Planck constant."
+}

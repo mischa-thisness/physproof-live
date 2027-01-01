@@ -3236,6 +3236,22 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.Gravity.MetricFieldAtlas"],
     relPaths: ["PhysProof/Physics/Gravity/MetricFieldAtlas.lean"],
   },
+  {
+    id: "six-bodies-run-out-of-time",
+    src: "/visuals/402_six_bodies_run_out_of_time.svg",
+    title: "Newton’s gravity between points: five bodies almost always go on forever, six can run out of time",
+    caption: "Whole theorem (standard axioms), by OpenAI. The curves on the left are a sketch, the table on the right is proved.",
+    modules: ["PhysProof.Physics.Gravity.NewtonianEscapeThresholdsBridge"],
+    relPaths: ["PhysProof/Physics/Gravity/NewtonianEscapeThresholdsBridge.lean"],
+  },
+  {
+    id: "curvature-in-plain-sight",
+    src: "/visuals/403_curvature_in_plain_sight.svg",
+    title: "Curvature without limit, in plain sight: the heat rule doesn’t forbid it",
+    caption: "Theorem by OpenAI (standard axioms); the link to our heat rule is ours. The spacetime on the left is a sketch.",
+    modules: ["PhysProof.Physics.Gravity.CosmicCensorshipHeatRule"],
+    relPaths: ["PhysProof/Physics/Gravity/CosmicCensorshipHeatRule.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();

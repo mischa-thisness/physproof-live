@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.AlgorithmicInfo.NewtonianGravityHaltingBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Six or more equal point masses start at random. Their chance to survive until time one is exactly the chance that a universal machine, fed with coin tosses, stops.",
+    "formal_envelope": "At least six equal masses in two or three dimensions with total mass one. Every position and velocity follows a bell curve, each independent of the others. Survive means: no collision and no blow-up up to time one.",
+    "proof_engine": "Restates a theorem of OpenAI. It gives one machine for each coordinate that is read, and one fixed way to read a whole number from it."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom. The theorem is OpenAI’s. We moved its files to Lean 4.37, and Lean’s kernel checked all 1,429 of them a second time. We know of no outside review."
+  },
+  "literature": {
+    "bib_keys": [
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math, commit a2bbc6fd of 31 December 2026, folder NewtonianGravity",
+        "role": "The theorem; its proof is theirs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NewtonianGravityHaltingBridge",
+        "role": "The same statement with our checks"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The same theorem as in openai/math.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Not in Mathlib as far as we know.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "openai/math has the same theorem; our file states it with our checks."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Ideal points, exact starts and exact arithmetic.",
+      "where_idealization_breaks": [
+        "One machine for all coordinates. The theorem gives one for each coordinate that is read.",
+        "Other ways to read a number from a position.",
+        "Real bodies: the computation uses distances and speeds without any limit."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A machine is fed with coin tosses as its program. It stops or it runs forever, and the chance that it stops is a famous number. Six bodies thrown at random survive until time one or they don’t, and that chance is the same number for a machine that exists.",
+    "paper_vs_kernel_trap": "The theorem finds a universal machine for the given masses. It doesn’t say that every such machine has its system of bodies. That numbers of this kind can’t be computed is known since Chaitin; it isn’t part of this file.",
+    "key_equation_ascii": "P(six random masses survive to t = 1) = sum over halting programs p of 2^(-length p)",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ],
+    "try_it": "Toss a coin again and again and read heads and tails as a program. Ask for the chance that the program ever stops. Now throw six equal points into space at random and ask for the chance that they are still around after one unit of time. For a suitable machine the two chances are equal."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least six bodies",
+      "formal_binder": "6 ≤ n",
+      "what_breaks_if_dropped": "With up to five bodies almost every start survives, so the chance is one. No universal machine has that chance.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.AlgorithmicInfo.NewtonianGravityHalting.newtonian_gravity_gaussian_halting_probability",
+    "informal_claim": "For n ≥ 6 equal masses 1/n in two or three dimensions and every choice of one position or velocity coordinate there is a universal prefix machine whose halting probability is the probability that independent standard Gaussian starts survive to time one. For every output w, its weight is the probability to survive and to read w from that coordinate.",
+    "key_tactic_idioms": [
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Say what is fixed first and what may depend on it. Here the machine depends on the coordinate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive in our library that this chance can’t be computed."
+}

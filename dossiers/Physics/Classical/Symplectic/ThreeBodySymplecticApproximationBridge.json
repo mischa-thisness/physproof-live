@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Classical.Symplectic.ThreeBodySymplecticApproximationBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Three point masses with negative energy can imitate any smooth motion that keeps phase space intact: follow them through several returns, and the result is as close to it as you like.",
+    "formal_envelope": "Two or three dimensions, any three positive masses, negative energy and a small spin. The maps to imitate are finitely many, smooth and symplectic, on separate convex patches with separate images.",
+    "proof_engine": "Restates a theorem of OpenAI. The orbits are followed from one passage through a surface to a later one, and a fixed number of such returns gives the wanted map."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom. The theorem is OpenAI’s. We moved its files to Lean 4.37, and Lean’s kernel checked all 1,429 of them a second time. We know of no outside review."
+  },
+  "literature": {
+    "bib_keys": [
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math, commit a2bbc6fd of 31 December 2026, folder NewtonianGravity",
+        "role": "The theorem; its proof is theirs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ThreeBodySymplecticApproximationBridge",
+        "role": "The same statement with our checks"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The same theorem as in openai/math.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Not in Mathlib as far as we know.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "openai/math has the same theorem; our file states it with our checks."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Three ideal points with negative total energy; collisions of two of them are continued smoothly.",
+      "where_idealization_breaks": [
+        "That it is the first return. Orbits may pass the surface in between.",
+        "Motions without any collision of two bodies.",
+        "How many returns it takes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Watch three bodies only at the moments when they pass a certain position. From one such moment to the next the state jumps, and this jump is a map. Maps that come from mechanics keep a certain kind of area. The theorem says that this is the only rule: every smooth map with this property appears, as precisely as you like.",
+    "paper_vs_kernel_trap": "Close doesn’t mean equal. And the masses can be chosen, but the surface, the spin and the number of returns depend on what one wants to imitate.",
+    "key_equation_ascii": "for each patch B_a:  || R^n - g_a ||_(C^k on B_a) < eps,  energy < 0, 0 < spin < delta",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Draw two squares on paper and shift, turn or shear each without changing its area. Three ideal stars can move like this, if you look at them only at the right moments and accept an error that you may choose. The paper is a simplification: the true space of states has four dimensions for motion in a plane and six in space."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Maps that keep phase space intact",
+      "formal_binder": "Patches (std d) B g",
+      "what_breaks_if_dropped": "Every return map of a mechanical system keeps the symplectic form, and so do its limits. Other maps can’t be imitated.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.95,
+    "computation_weight": 0.05,
+    "information_weight": 0.0,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Symplectic.ThreeBodyApproximation.three_body_symplectic_return_approximation",
+    "informal_claim": "For three positive masses in two or three dimensions, negative energy, finitely many smooth symplectic embeddings of disjoint compact convex patches with disjoint images, every k and ε, δ > 0 and every compact set K, there are a spin below δ and a return map on a section that covers K, one of whose iterates is within ε of all the embeddings in the C^k norm.",
+    "key_tactic_idioms": [
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "If a theorem allows something unusual, such as collisions that are continued, say so where the result is stated.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Ask which of these motions survive without collisions."
+}

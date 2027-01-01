@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.DiscreteCurvatureOrbitBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A connected surface made of triangles is finite if the number of triangles at each corner divides ten and every edge has an end where this number divides five.",
+    "formal_envelope": "The surface is given by two rules for its half-edges: turn to the next one around the corner, and step to the other side of the edge. No lengths and no angles.",
+    "proof_engine": "Restates a theorem of OpenAI. We add an example with five half-edges that meets all conditions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.DiscreteCurvature.positive_curvature_triangulation_nonvacuous"
+    ],
+    "audit_notes": "No sorry and no project axiom. The theorem is OpenAI’s, moved to Lean 4.37 and checked a second time by Lean’s kernel. The example is ours."
+  },
+  "literature": {
+    "bib_keys": [
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math, commit a2bbc6fd of 31 December 2026, Geometry/DiscreteCurvature",
+        "role": "The theorem; its proof is theirs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DiscreteCurvatureOrbitBridge",
+        "role": "The same statement with our checks"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds an example that meets all conditions.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Not in Mathlib as far as we know.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "openai/math has the same theorem; our file states it with our checks."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Surfaces made of triangles, given by two rules on half-edges.",
+      "where_idealization_breaks": [
+        "Other numbers of triangles at a corner.",
+        "Higher dimensions.",
+        "Any statement about the shape beyond its being finite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Five equal triangles around a corner leave a gap when they lie flat, so the corner bends like a ball. Ten would make it wavy. If every edge has at least one end of the bending kind, the bending wins, and the surface closes up.",
+    "paper_vs_kernel_trap": "The theorem speaks of numbers that divide ten and five, so corners with one or two triangles are included. And it says finite, not how large.",
+    "key_equation_ascii": "r^10 = id, s^2 = id, (r s)^3 = id, one end of each edge with r^5 = id  =>  every connected piece is finite",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take an icosahedron, the die with twenty faces. Five triangles meet at each corner, so the condition holds at both ends of every edge, and the surface is finite indeed."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One good end per edge",
+      "formal_binder": "hsep",
+      "what_breaks_if_dropped": "With ten triangles at every corner all other conditions hold, and the surface goes on forever, as a wavy pattern does.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.2,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.DiscreteCurvature.positive_curvature_triangulation_finite_orbit",
+    "informal_claim": "Let r and s be maps of a set with r¹⁰ = id, s² = id and (r∘s)³ = id, and let every x satisfy r⁵x = x or r⁵(sx) = sx. Then every orbit under r and s is finite.",
+    "key_tactic_idioms": [
+      "exact",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Show that the conditions can be met before you use them.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "List all surfaces that the conditions allow."
+}

@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.Gravity.CoordinateChange",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A spacetime that is empty in one set of coordinates is empty in every other. Its Ricci curvature changes like a tensor.",
+    "formal_envelope": "Any finite dimension. A smooth, symmetric, invertible metric on an open set, and a smooth map from another open set into it whose matrix of derivatives is invertible at every point.",
+    "proof_engine": "The connection is the only one that fits the new metric. The curvature then follows by matrix algebra."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "No sorry and no project axiom in this file."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "CoordinateChange",
+        "role": "A textbook fact, proved here for our own definitions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CoordinateChange",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Nothing is added to the textbook statement. The map need not be one-to-one.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "Not searched."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth metrics and smooth maps between open sets of coordinates.",
+      "where_idealization_breaks": [
+        "Metrics with kinks or jumps, and points where the coordinates break down."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Curvature is like the hills in a landscape: two maps with different grids show the same hills, and flat places are flat on both maps.",
+    "paper_vs_kernel_trap": "The symbols that describe the connection do change, and not like a tensor. Only the curvature does.",
+    "key_equation_ascii": "Ric' = J^T Ric J, so Ric' = 0 <-> Ric = 0",
+    "glossary_anchors": [
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Invertible derivatives",
+      "formal_binder": "(hf : IsCoordinateChange f U V)",
+      "what_breaks_if_dropped": "Where the derivative matrix is not invertible, the pulled-back metric is degenerate and has no Ricci tensor.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CoordinateCurvature.ricciMatrix_pullback_eq_zero_iff",
+    "informal_claim": "For a smooth metric and a smooth map with invertible Jacobian, the Ricci matrix of the pulled-back metric vanishes at a point exactly if the original one vanishes at the image.",
+    "key_tactic_idioms": [
+      "rw",
+      "Finset.sum_congr",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Check that a definition written in coordinates does not depend on them before you build on it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "The same for spacetimes with matter, where the energy tensor has to change along with the metric."
+}
