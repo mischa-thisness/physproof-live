@@ -199,6 +199,48 @@ export function placeOf(host) {
   return [[name, host?.compute_pool].filter(Boolean).join(' '), host?.cpu_cores ? `${host.cpu_cores} cores` : ''].filter(Boolean).join(' · ');
 }
 
+const COMPUTERS = {
+  legion: 'Our own computer, a Lenovo Legion laptop, runs this build.',
+  apple: 'Our own computer, a MacBook, runs this build.',
+  colab: 'Google Colab, a rented computer in the cloud, runs this build.',
+  '': 'The computer that runs this build.',
+};
+
+// Set by the rollovers (tooltips.js, tip_touch.js) on elements of the page. A new drawing doesn't know them and must leave them alone.
+const NOT_OURS = new Set(['aria-describedby', 'data-explained', 'data-ppl-orig-title']);
+const identity = (n) => `${n.nodeName} ${n.dataset?.run ?? n.dataset?.lmKey ?? n.classList?.[0] ?? ''}`;
+
+/**
+ * Gives `old` the attributes and the content of `fresh`, and keeps every element that stays. News comes several times a
+ * second: if the cards were built anew each time, the rollover under the mouse would flicker and the focus would be lost.
+ */
+export function redraw(old, fresh) {
+  for (const { name } of [...old.attributes]) if (!fresh.hasAttribute(name) && !NOT_OURS.has(name)) old.removeAttribute(name);
+  for (const { name, value } of [...fresh.attributes]) {
+    // While the mouse is on an element, its title is kept in a data attribute, so that the browser doesn't show it too.
+    const now = old.getAttribute(name) ?? (name === 'title' ? old.getAttribute('data-ppl-orig-title') : null);
+    if (now !== value) old.setAttribute(name, value);
+  }
+  redrawChildren(old, [...fresh.childNodes]);
+}
+
+export function redrawChildren(old, wanted) {
+  let at = old.firstChild;
+  const drop = () => { const gone = at; at = at.nextSibling; gone.remove(); };
+  for (const want of wanted) {
+    let same = at;
+    while (same && identity(same) !== identity(want)) same = same.nextSibling;
+    if (!same) {
+      old.insertBefore(want, at);
+      continue;
+    }
+    while (at !== same) drop();
+    at = at.nextSibling;
+    if (want.nodeType !== 1) { if (same.data !== want.data) same.data = want.data; } else redraw(same, want);
+  }
+  while (at) drop();
+}
+
 const targetsOf = (run) => String(run.target || '').replace(/\s+@\s+[0-9a-f]{7,40}$/i, '').split(' + ').filter(Boolean);
 const strong = (text, cls = '') => node('b', cls, text);
 
@@ -209,7 +251,6 @@ export function createLiveMachines(root, d) {
   const { effectiveRunStatus, getSnapshot, notes, lookupModule, makeWhoNode, openModule, createBrandLogo, usdPerCu, onNeedRun } = d;
   const opened = new Set(); // the builds whose details are open
   const known = new Map(); // every run heard of, by id, with the room it came from
-  let clocks = [];
   let timer = 0;
   let endTimer = 0;
   const asked = new Set();
@@ -276,6 +317,7 @@ export function createLiveMachines(root, d) {
     const name = node('button', `lm-mod ${cls}`, title);
     name.type = 'button';
     name.title = mod;
+    name.dataset.lmKey = mod; // another file is another button, because a click opens it
     name.addEventListener('click', () => openModule(mod));
     line.append(name, note ? ` ${note}` : '');
     return line;
@@ -333,6 +375,8 @@ export function createLiveMachines(root, d) {
     return nums;
   }
 
+  const rateText = (mbs) => (mbs < 999.5 ? fixed(0, ' MB/s')(mbs) : fixed(1, ' GB/s')(mbs / 1000));
+
   /** Small charts over the same span of time, each with its newest value. They keep their place while they are empty. */
   function gaugesNode(m, nowMs) {
     const samples = m.snap?.samples || [];
@@ -352,7 +396,7 @@ export function createLiveMachines(root, d) {
       ['CPU', fig(cpu, fixed(0, '%')), over((x) => x.cpu_pct, { top: 100 }), 'tel.res.cpu', 'Processor use over the run'],
       ['RAM', `${fig(ram, fixed(0))}${ramTop ? `/${ramTop.toFixed(0)}` : ''} GB`, over((x) => x.ram_used_gb, { top: ramTop }), 'tel.res.ram', 'Memory over the run'],
       ...(gpu === undefined ? [] : [['GPU', fig(gpu, fixed(0, '%')), over((x) => x.gpu_pct, { top: 100 }), 'tel.res.gpu', 'Graphics card use over the run']]),
-      ['I/O', fig(traffic(last), fixed(0, ' MB/s')), over(traffic), 'machines.io', 'Disk and network traffic over the run'],
+      ['I/O', fig(traffic(last), rateText), over(traffic), 'machines.io', 'Disk and network traffic over the run'],
     ]) {
       const gauge = node('div', `lm-gauge is-${name.replace('/', '').toLowerCase()}`);
       gauge.dataset.tipKey = tip;
@@ -384,7 +428,10 @@ export function createLiveMachines(root, d) {
   /** `full` builds have their figures in sight. The others, which ended, are one line and a tape. */
   function machineNode(m, full, nowMs) {
     const open = opened.has(m.run.run_id);
+    const logo = createBrandLogo(m.host);
+    Object.assign(logo.dataset, { tipTitle: placeOf(m.host), tip: COMPUTERS[logo.dataset.brand] });
     const box = node('div', `lm-row is-${m.running ? 'on' : m.state === 'failed' && m.failed ? 'bad' : 'off'}${full || open ? ' is-full' : ''}`);
+    box.dataset.run = m.run.run_id;
     const head = node('button', 'lm-head');
     head.type = 'button';
     head.setAttribute('aria-expanded', String(open));
@@ -393,11 +440,11 @@ export function createLiveMachines(root, d) {
     const targets = targetsOf(m.run);
     // The number has a place of its own, so that a narrow window cuts the name and not the number.
     const name = node('span', 'lm-name', targets[0] || 'lake build');
-    head.append(createBrandLogo(m.host), name, ...(targets.length > 1 ? [node('span', 'lm-plus', `+${targets.length - 1}`)] : []));
+    head.append(logo, name, ...(targets.length > 1 ? [node('span', 'lm-plus', `+${targets.length - 1}`)] : []));
     head.append(node('span', 'lm-place', placeOf(m.host)), node('span', 'lm-state', statusText(m, nowMs)));
     if (m.running) {
       const clock = node('span', 'lm-clock', clockText(elapsed(m, nowMs)));
-      clocks.push({ clock, startTs: m.startTs });
+      clock.dataset.start = m.startTs;
       head.append(clock);
     }
     const who = makeWhoNode(m.seen?.model || '');
@@ -471,14 +518,13 @@ export function createLiveMachines(root, d) {
 
   function tick() {
     const nowMs = Date.now();
-    for (const c of clocks) c.clock.textContent = clockText(nowMs - c.startTs);
+    for (const c of root.querySelectorAll('.lm-clock')) c.textContent = clockText(nowMs - c.dataset.start);
   }
 
   function draw() {
     const nowMs = Date.now();
     const focusKey = root.contains(document.activeElement) ? document.activeElement.dataset.lmKey : '';
     clearTimeout(endTimer);
-    clocks = [];
     const list = pickRuns(known.values(), effectiveRunStatus, nowMs).map((r) => describe(r, nowMs));
     root.hidden = !list.length;
     if (!list.length) {
@@ -497,8 +543,8 @@ export function createLiveMachines(root, d) {
       onNeedRun(id, m.run.room);
     }
     root.dataset.cards = String(isFolded ? 0 : list.filter((m) => isFull(m) || opened.has(m.run.run_id)).length);
-    root.replaceChildren(fleetNode(list, running, nowMs), ...(isFolded ? [] : list.map((m) => machineNode(m, isFull(m), nowMs))));
-    if (focusKey) root.querySelector(`[data-lm-key="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
+    redrawChildren(root, [fleetNode(list, running, nowMs), ...(isFolded ? [] : list.map((m) => machineNode(m, isFull(m), nowMs)))]);
+    if (focusKey && !root.contains(document.activeElement)) root.querySelector(`[data-lm-key="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
     if (running.length && !timer) timer = setInterval(tick, 1000);
     if (!running.length && timer) {
       clearInterval(timer);

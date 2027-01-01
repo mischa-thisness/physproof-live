@@ -26,14 +26,14 @@
 .live-machines[data-cards="1"]{grid-template-columns:minmax(0,1fr)}
 @container live (min-width:700px){.live-machines:is([data-cards="2"],[data-cards="4"]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container live (min-width:1050px){.live-machines[data-cards="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.lm-row{min-width:0;padding:3px var(--gap) 5px;border-top:1px solid var(--rule-lo);box-shadow:-1px 0 var(--rule-hi)}
+.lm-row{container:card / inline-size;min-width:0;padding:3px var(--gap) 5px;border-top:1px solid var(--rule-lo);box-shadow:-1px 0 var(--rule-hi)}
 .lm-row:not(.is-full),.lm-fleet{grid-column:1 / -1}
 .lm-row:first-child{border-top:0}
 .live-machines b{color:var(--ink-0);font-weight:500}
 .live-machines b.is-bad,.is-bad .lm-state{color:var(--ax)}
 .lm-head{display:flex;align-items:center;gap:var(--gap);width:100%;height:20px;padding:0;border:0;background:none;color:var(--ink-0);font:inherit;text-align:left;cursor:pointer}
 .lm-head:hover .more-sign{color:var(--ink-0)}
-.lm-logo{flex:none;width:17px;height:10px}
+.lm-logo{flex:none;width:17px;height:16px}.lm-logo[data-brand=""]{fill:none;stroke:currentColor;stroke-width:1.3}
 .lm-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lm-plus{flex:none;color:var(--ink-2)}
 .lm-place{flex:0 4 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
@@ -47,9 +47,7 @@
 .lm-tape .is-new{animation:live-throb 1.2s ease-in-out infinite}
 .lm-nums{margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
 /* Charts over the same span of time: speed, processor, memory, graphics card if it is measured, traffic */
-.lm-gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:2px 0 3px}
-/* Five don't fit side by side in a narrow card */
-.lm-gauges.lm-has-gpu{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+.lm-gauges{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap);margin:2px 0 3px}
 .lm-gauge-hdr{display:flex;justify-content:space-between;gap:4px;overflow:hidden;white-space:nowrap;color:var(--ink-2)}
 .lm-gauge svg{display:block;width:100%;height:20px;border-bottom:1px solid var(--rule-hi)}
 .lm-gauge path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
@@ -167,6 +165,9 @@
 @container live (max-width:365px){#live-pane .live-title{display:none}}
 @container live (max-width:345px){#live-pane .live-pane-toggle{gap:3px}#live-pane .lpt-led{display:none}}
 @container live (max-width:620px){.lm-place{display:none}.lm-gauge b{font-weight:400}.lm-gauges{gap:6px}.lm-gauge-hdr{gap:2px}}
+/* The charts always stay in one row. Where a name and its value no longer fit side by side, the value goes below. */
+@container card (max-width:519px){.lm-has-gpu{gap:4px}.lm-has-gpu .lm-gauge-hdr{display:block;line-height:14px}.lm-has-gpu .lm-gauge-hdr>*{display:block}}
+@container card (max-width:401px){.lm-gauges{gap:4px}.lm-gauge-hdr{display:block;line-height:14px}.lm-gauge-hdr>*{display:block}}
 @container live (max-width:365px){.lm-name{flex:0 0 auto;max-width:52%}.lm-name:has(+ .lm-plus){max-width:42%}.lm-state{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media (max-width:640px){
   #live-pane .live-filters{display:grid;grid-template-columns:repeat(5,auto)}#live-pane .live-filters .fbtn{padding:0 2px}

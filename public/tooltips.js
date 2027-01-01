@@ -2,7 +2,7 @@
 const { appendRichSpan } = await import(`./rich_span.js${new URL(import.meta.url).search}`);
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
-const SHOW_DELAY_MS = 240, WARM_DELAY_MS = 45, WARM_WINDOW_MS = 380;
+const SHOW_DELAY_MS = 240, WARM_DELAY_MS = 45, WARM_WINDOW_MS = 380, LINGER_MS = 90;
 const TONES = ['neutral', 'live', 'pure', 'sorry', 'ax', 'pillar'];
 const [
   KIND_ID, KIND_ATTR, KIND_KEY, KIND_INDEX_COL, KIND_TH, KIND_TEL_HUD, KIND_SOC_HUD,
@@ -238,18 +238,8 @@ export async function initTooltips(canHover = false, ctx = null) {
     return;
   }
 
-  let tipEl = document.getElementById('ppl-tooltip');
-  if (!tipEl) {
-    tipEl = document.createElement('div');
-    tipEl.id = 'ppl-tooltip';
-    tipEl.className = 'ppl-tip';
-    tipEl.setAttribute('popover', 'manual');
-    tipEl.setAttribute('role', 'tooltip');
-    tipEl.hidden = true;
-    tipEl.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(tipEl);
-  }
-  const hasPopover = typeof tipEl.showPopover === 'function' && tipEl.hasAttribute('popover');
+  const tipEl = document.getElementById('ppl-tooltip'); // it is in index.html
+  const hasPopover = Boolean(tipEl.showPopover);
 
   const mk = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
   const headEl = mk('div', 'ppl-tip-head'), titleEl = mk('span', 'ppl-tip-title'), tagEl = mk('span', 'ppl-tip-tag');
@@ -257,13 +247,14 @@ export async function initTooltips(canHover = false, ctx = null) {
   const bodyEl = mk('div', 'ppl-tip-body'), intWrapEl = mk('div', 'ppl-tip-int'), liveEl = mk('div', 'ppl-tip-live');
   intWrapEl.hidden = true;
   tipEl.replaceChildren(headEl, intWrapEl, bodyEl, liveEl); // the plain explanation first, then the technical line
-  let shownTip = null, activeTarget = null, pendingTarget = null, suppressedTarget = null, showTimer = null, lastHiddenAt = 0, focusedTrigger = null, lastClientX = -1;
+  // shownX, shownRect: where the pointer and the target were when the tip opened
+  let shownTip = null, activeTarget = null, pendingTarget = null, suppressedTarget = null, showTimer = null, hideTimer = null, lastHiddenAt = 0, focusedTrigger = null, lastClientX = -1, shownX = -1, shownRect = null;
   const stashedTitles = new Map();
 
   function stashNodeTitle(node) {
     if (!node?.hasAttribute?.('title')) return;
     const v = node.getAttribute('title');
-    if (!stashedTitles.has(node)) stashedTitles.set(node, v);
+    stashedTitles.set(node, v); // the page may have given it a new one meanwhile
     if (node.dataset) node.dataset.pplOrigTitle = v;
     node.removeAttribute('title');
   }
@@ -307,7 +298,7 @@ export async function initTooltips(canHover = false, ctx = null) {
 
   /** Left edge beside a menu row, on the side with room; null when neither side has any. */
   function besideRow(r, tipW) {
-    if (r.right + 10 + tipW <= window.innerWidth) return r.right + 10;
+    if (r.right + 10 + tipW <= innerWidth) return r.right + 10;
     return r.left - 10 - tipW >= 0 ? r.left - 10 - tipW : null;
   }
 
@@ -336,8 +327,14 @@ export async function initTooltips(canHover = false, ctx = null) {
   }
   if (matchMedia('(any-pointer: coarse)').matches) import(assetUrl('/tip_touch.js')).then((m) => m.provideTexts(readTip, appendRichSpan)).catch(() => {});
 
+  /** The very element, or its successor after the page has drawn that part again. */
+  const isSame = (el, tip) => el === activeTarget || activeTarget?.isConnected === false && tip.title === shownTip.title && tip.body === shownTip.body;
+
   function show(targetEl, leafEl, tip, fromFocus) {
     if (targetEl.matches(openMenuSel)) return;
+    hideTimer = clearTimeout(hideTimer);
+    if (focusedTrigger !== targetEl) unmark();
+    if (!isSame(targetEl, tip)) shownX = fromFocus ? -1 : lastClientX; // it stays where it opened, or it would jump along
     activeTarget = targetEl;
     shownTip = tip;
     const own = tip.module ? plainTexts?.peekPlain(tip.module) : null;
@@ -362,32 +359,41 @@ export async function initTooltips(canHover = false, ctx = null) {
       try { if (!tipEl.matches(':popover-open')) tipEl.showPopover(); } catch (_) {}
     }
 
-    const r = targetEl.getBoundingClientRect();
+    const r = shownRect = targetEl.getBoundingClientRect();
     const rowX = targetEl.matches('option,[role="option"]') ? besideRow(r, tipEl.offsetWidth) : null;
     const args = [
       Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height),
-      tipEl.offsetWidth || 400, tipEl.offsetHeight || 136,
-      window.innerWidth || 1280, window.innerHeight || 720,
+      tipEl.offsetWidth, tipEl.offsetHeight,
+      innerWidth, innerHeight,
     ];
-    const packed = w.e.layout_box_at(...args, fromFocus ? -1 : lastClientX);
+    const packed = w.e.layout_box_at(...args, shownX);
     const x = rowX ?? (Number(packed >> 32n) | 0);
-    const y = rowX === null ? Number(packed & 0xffffffffn) | 0 : Math.max(10, Math.min(r.top, window.innerHeight - tipEl.offsetHeight - 10));
+    const y = rowX === null ? Number(packed & 0xffffffffn) | 0 : Math.max(10, Math.min(r.top, innerHeight - tipEl.offsetHeight - 10));
     tipEl.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;
     tipEl.classList.add('is-visible');
 
-    if (fromFocus && targetEl) {
+    if (fromFocus) {
       focusedTrigger = targetEl;
       targetEl.setAttribute('aria-describedby', 'ppl-tooltip');
     }
   }
 
   function hide(keepStashed = false) {
-    if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+    clearTimeout(showTimer);
     pendingTarget = null;
-    if (focusedTrigger) {
-      if (focusedTrigger.getAttribute('aria-describedby') === 'ppl-tooltip') focusedTrigger.removeAttribute('aria-describedby');
-      focusedTrigger = null;
-    }
+    conceal();
+    if (!keepStashed && !suppressedTarget) restoreTitles();
+  }
+
+  function unmark() {
+    if (focusedTrigger?.getAttribute('aria-describedby') === 'ppl-tooltip') focusedTrigger.removeAttribute('aria-describedby');
+    focusedTrigger = null;
+  }
+
+  /** Takes the tip away. One that is about to open still opens. */
+  function conceal() {
+    hideTimer = clearTimeout(hideTimer);
+    unmark();
     if (activeTarget) { lastHiddenAt = performance.now(); activeTarget = null; }
     tipEl.classList.remove('is-visible');
     if (hasPopover) {
@@ -395,12 +401,19 @@ export async function initTooltips(canHover = false, ctx = null) {
     }
     tipEl.hidden = true;
     tipEl.setAttribute('aria-hidden', 'true');
-    if (!keepStashed && !suppressedTarget) restoreTitles();
   }
+
+  /** The pointer went on. The tip stays for a moment, so that a neighbour's takes its place without a blink. */
+  const linger = () => { if (activeTarget) hideTimer ??= setTimeout(() => (pendingTarget ? conceal() : hide()), LINGER_MS); };
 
   function schedule(leafEl, fromFocus) {
     const m = findMatch(leafEl);
-    if (!m) { if (activeTarget || pendingTarget) hide(); return; }
+    if (!m) {
+      clearTimeout(showTimer);
+      pendingTarget = null;
+      if (activeTarget) linger(); else hide();
+      return;
+    }
     const { el: targetEl, tip } = m;
     // The press that opened a native menu must not silence the tips of its options.
     const ownOption = targetEl.tagName === 'OPTION' && suppressedTarget?.tagName === 'SELECT';
@@ -409,13 +422,14 @@ export async function initTooltips(canHover = false, ctx = null) {
       return;
     }
     stashTitles(leafEl, targetEl);
-    if (activeTarget === targetEl) { show(targetEl, leafEl, tip, fromFocus); return; }
     if (pendingTarget === targetEl) return;
-    if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+    clearTimeout(showTimer);
+    pendingTarget = null;
+    if (isSame(targetEl, tip)) { show(targetEl, leafEl, tip, fromFocus); return; }
+    linger();
     pendingTarget = targetEl;
     const warm = Boolean(activeTarget) || performance.now() - lastHiddenAt < WARM_WINDOW_MS;
     showTimer = setTimeout(() => {
-      showTimer = null;
       if (pendingTarget !== targetEl || !targetEl.isConnected) return;
       pendingTarget = null;
       show(targetEl, leafEl, tip, fromFocus);
@@ -433,15 +447,10 @@ export async function initTooltips(canHover = false, ctx = null) {
     }
     schedule(e.target, false);
   });
-  on(document, 'pointerout', (e) => {
-    if (e.pointerType === 'touch') return;
-    const next = e.relatedTarget;
-    if (suppressedTarget && (!next || !suppressedTarget.contains(next))) {
-      suppressedTarget = null;
-      if (!activeTarget && !pendingTarget) restoreTitles();
-    }
-    const anchor = activeTarget || pendingTarget;
-    if (anchor && (!next || !anchor.contains(next))) hide();
+  on(document, 'pointerout', (e) => { // out of the window: everywhere else, `pointerover` on the next element follows
+    if (e.pointerType === 'touch' || e.relatedTarget) return;
+    suppressedTarget = null;
+    hide();
   });
   on(document, 'pointermove', (e) => { if (pendingTarget && e.pointerType !== 'touch') lastClientX = Math.round(e.clientX); });
   on(document, 'focusin', (e) => {
@@ -451,14 +460,18 @@ export async function initTooltips(canHover = false, ctx = null) {
     lastClientX = -1;
     schedule(t, true);
   });
-  on(document, 'focusout', () => hide());
+  on(document, 'focusout', () => { if (focusedTrigger || !(activeTarget || pendingTarget)?.matches(':hover')) hide(); });
   on(document, 'pointerdown', (e) => {
     const t = e.target?.nodeType === 1 ? e.target : null;
     suppressedTarget = activeTarget || pendingTarget || (t ? findMatch(t)?.el : null) || t;
     if (t) stashTitles(t, suppressedTarget);
     hide(true);
   });
-  on(document, 'scroll', hideIfAny, { capture: true, passive: true });
+  // Only if that moved what the tip is about: lists elsewhere on the page scroll by themselves when news comes.
+  on(document, 'scroll', () => {
+    const r = activeTarget?.isConnected && activeTarget.getBoundingClientRect();
+    if (r && Math.hypot(r.left - shownRect.left, r.top - shownRect.top) > 2) hide();
+  }, { capture: true });
   on(window, 'wheel', hideIfAny);
   on(window, 'keydown', (e) => {
     if (e.key === 'Escape') { hide(); return; }

@@ -51,6 +51,8 @@ for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
       return {
         cards: cards().map((c) => [c.querySelector('.lm-name').textContent, c.querySelector('.lm-place').textContent, ...[...c.querySelectorAll('.lm-gauge')].map((g) => g.firstChild.firstChild.textContent), c.querySelectorAll('path.is-line').length]),
         cut: cards().flatMap((c) => [...c.querySelectorAll('.lm-gauge-hdr')].filter((h) => h.scrollWidth > h.clientWidth + 1).map((h) => h.textContent)),
+        brands: cards().map((c) => c.querySelector('.lm-logo').dataset.brand),
+        rows: cards().map((c) => new Set([...c.querySelectorAll('.lm-gauge')].map((g) => Math.round(g.getBoundingClientRect().top))).size),
         columns: new Set(cards().map((c) => Math.round(c.getBoundingClientRect().left))).size,
         ended: [...document.querySelectorAll('#live-machines .lm-row:not(.is-on)')].map((c) => c.querySelectorAll('.lm-gauge').length),
       };
@@ -61,6 +63,8 @@ for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
     ]);
     assert.equal(seen.columns, columns);
     assert.deepEqual(seen.cut, [], 'every figure is there in full');
+    assert.deepEqual(seen.rows, [1, 1, 1], 'the charts of a card stand in one row');
+    assert.deepEqual(seen.brands, ['colab', 'legion', 'colab']);
     assert.ok(seen.ended.every((n) => n === 0), 'a build that ended is one line while others are at work');
     for (const room of ROOMS) {
       assert.deepEqual((await cdp.evalJs(openRooms([room]))).map((r) => r.room), [room]);
@@ -68,6 +72,81 @@ for (const [width, height, columns] of [[390, 844, 1], [1994, 1100, 3]]) {
     }
   });
 }
+
+for (const width of [320, 360, 430, 1000, 1280]) {
+  test(`LIVE in Chrome, ${width} pixels wide: five charts with the longest figures stay in one row, and none is cut off`, async (t) => {
+    const main = LIVE['?message=main'];
+    const run = AT_WORK('wide', 'Local Workstation', 20, { compute_pool: '', runtime_tier: 'Lenovo Legion (Linux)', tally: { built: 4321 } });
+    const full = { ...main.build, ...run, host: { provider: run.provider, runtime_tier: run.runtime_tier, cpu_cores: 24, ram_total_gb: 62 }, samples: main.build.samples.map((x, i) => ({ ...x, ts: run.started_at + (i + 1) * 60_000, cpu_pct: 100, gpu_pct: 100, ram_used_gb: 48, disk_r_mbs: 1100, disk_w_mbs: 134 })) };
+    const cdp = await openLive(t, width, 844, { answers: { '?message=main': { ...main, build: { ...full, recent_runs: [run] } } } });
+    if (!cdp) return;
+    const seen = await cdp.evalJs(`(() => {
+      const gauges = [...document.querySelectorAll('#live-machines .lm-row.is-on .lm-gauge')];
+      return {
+        rows: new Set(gauges.map((g) => Math.round(g.getBoundingClientRect().top))).size,
+        cut: gauges.flatMap((g) => [g.firstChild, ...g.firstChild.children]).filter((n) => n.scrollWidth > n.clientWidth + 1 && n.clientWidth).map((n) => n.textContent),
+        figures: gauges.map((g) => [...g.firstChild.children].map((n) => n.textContent).join(' ')),
+      };
+    })()`);
+    assert.match(seen.figures[0], /^PACE 12,\d{3}\/h$/);
+    assert.deepEqual({ ...seen, figures: seen.figures.slice(1) }, { rows: 1, cut: [], figures: ['CPU 100%', 'RAM 48/62 GB', 'GPU 100%', seen.figures[4]] });
+    assert.match(seen.figures[4], /^I\/O 1\.\d GB\/s$/);
+  });
+}
+
+test('LIVE in Chrome: the rollover of a build stays as it is when news comes, and one that follows another takes its place without a blink', async (t) => {
+  const main = LIVE['?message=main'];
+  const run = AT_WORK('news', 'Local Workstation', 20, { compute_pool: '', runtime_tier: 'Lenovo Legion (Linux)' });
+  const full = { ...main.build, ...run, host: { provider: run.provider, runtime_tier: run.runtime_tier, cpu_cores: 24, ram_total_gb: 62 } };
+  const cdp = await openLive(t, 1440, 900, { answers: { '?message=main': { ...main, build: { ...full, recent_runs: [run] } } } });
+  if (!cdp) return;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const moveTo = async (sel) => {
+    const [x, y] = await cdp.evalJs(`(() => { const r = document.querySelector('#live-machines ${sel}').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+  };
+  const title = `document.querySelector('#ppl-tooltip.is-visible:not([hidden]) .ppl-tip-title')?.textContent`;
+  const shows = async (want) => {
+    for (let i = 0; i < 60 && (await cdp.evalJs(title)) !== want; i++) await wait(50);
+    assert.equal(await cdp.evalJs(title), want);
+  };
+  await moveTo('.lm-logo');
+  await shows('Legion · 24 cores');
+  // From here on, every state of the rollover that a frame shows is written down.
+  await cdp.evalJs(`(() => {
+    const tip = document.getElementById('ppl-tooltip');
+    window.__card = document.querySelector('#live-machines .is-cpu');
+    window.__states = [];
+    let last;
+    const look = () => {
+      const state = tip.hidden || !tip.classList.contains('is-visible') ? 'none' : tip.querySelector('.ppl-tip-title').textContent + ' ' + tip.style.transform;
+      if (state !== last) window.__states.push(last = state);
+      requestAnimationFrame(look);
+    };
+    look();
+  })()`);
+  const names = async () => (await cdp.evalJs('window.__states.splice(0, Infinity)')).map((s) => s.replace(/ translate.*/, ''));
+  await moveTo('.is-cpu');
+  await shows('Processor Use');
+  assert.deepEqual((await names()).filter((s) => s === 'none'), [], 'from the head of the card to a chart');
+  for (let i = 0; i < 5; i++) {
+    const news = { type: 'batch', events: [], build_delta: { run_id: 'news', status: 'running', updated_at: Date.now(), samples: [{ ...main.build.samples.at(-1), ts: Date.now(), cpu_pct: 41 + i }], modules: [], tally: { built: 10 + i } } };
+    await cdp.evalJs(`window.__sockets.main.dispatchEvent(new MessageEvent('message', { data: ${JSON.stringify(JSON.stringify(news))} }))`);
+    const cpu = `document.querySelector('#live-machines .is-cpu b').textContent`;
+    for (let k = 0; k < 40 && (await cdp.evalJs(cpu)) !== `${41 + i}%`; k++) await wait(50);
+    assert.equal(await cdp.evalJs(cpu), `${41 + i}%`, 'the news is on the card');
+  }
+  await wait(150);
+  assert.deepEqual(await names(), [], 'news changes the card, not its rollover');
+  assert.equal(await cdp.evalJs(`window.__card === document.querySelector('#live-machines .is-cpu')`), true);
+  await moveTo('.is-ram');
+  await shows('Memory');
+  await moveTo('.is-io');
+  await shows('Disk and Network');
+  assert.deepEqual(await names(), ['Memory', 'Disk and Network']);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 450 });
+  await shows(undefined);
+});
 
 test('LIVE in Chrome: a Rust build has gauges, but no words about Lean files', async (t) => {
   const main = LIVE['?message=main'];

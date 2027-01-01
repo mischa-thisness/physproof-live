@@ -7023,7 +7023,12 @@ export function createLiveUi(ctx) {
     lookupModule: describeModule,
     makeWhoNode: (model) => makeActorModelNode(model),
     openModule: (mod) => ctx.openLeanViewer?.(mod),
-    createBrandLogo: (host) => createMachineBrandLogoSvg(resolveMachineBrand(host) || 'colab', 'lm-logo'),
+    createBrandLogo: (host) => {
+      const brand = resolveMachineBrand(host);
+      const logo = createMachineBrandLogoSvg(brand, 'lm-logo') || createTelIcon('desktop', 'lm-logo');
+      logo.dataset.brand = brand;
+      return logo;
+    },
   });
   // The builds of all rooms stand together, also those of rooms that aren't open.
   const otherBuilds = new Map();

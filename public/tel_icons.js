@@ -587,14 +587,14 @@ export function createColabLogoSvg(cls = 'colab-logo-svg') {
   return svg;
 }
 
-// Lenovo Legion iconic segmented "O" circle emblem (3 beveled ring arcs split by 120-deg Y channels + cyan core)
+// Lenovo Legion emblem: the O of the wordmark, a broad ring cut in three by a blue three-pointed star (pure DOM SVG, zero external assets)
 export function createLegionLogoSvg(cls = 'legion-logo-svg') {
   const svg = iconSvg(cls);
-  const arc = { fill: 'none', 'stroke-width': 2.35, 'stroke-linecap': 'butt' };
-  svg.appendChild(svgNode('path', { ...arc, d: 'M3.99 4.39 A5.4 5.4 0 0 1 12.01 4.39', stroke: '#38e8ff' }));
-  svg.appendChild(svgNode('path', { ...arc, d: 'M13.14 6.33 A5.4 5.4 0 0 1 9.12 13.28', stroke: '#e2e8f0' }));
-  svg.appendChild(svgNode('path', { ...arc, d: 'M6.88 13.28 A5.4 5.4 0 0 1 2.86 6.33', stroke: '#e2e8f0' }));
-  svg.appendChild(svgNode('circle', { cx: 8, cy: 8, r: 1.5, fill: '#38e8ff' }));
+  svg.appendChild(svgNode('path', {
+    d: 'M1.83 3.23A7.8 7.8 0 0 1 14.17 3.23L10.96 4.1A4.9 4.9 0 0 0 5.04 4.1ZM15.22 5.04A7.8 7.8 0 0 1 9.05 15.73L9.9 12.52A4.9 4.9 0 0 0 12.86 7.39ZM6.95 15.73A7.8 7.8 0 0 1 .78 5.04L3.14 7.39A4.9 4.9 0 0 0 6.1 12.52Z',
+    fill: '#e2e8f0',
+  }));
+  svg.appendChild(svgNode('path', { d: 'M8 15.9L6.44 8.9L1.16 4.05L8 6.2L14.84 4.05L9.56 8.9Z', fill: '#1ea7ff' }));
   return svg;
 }
 

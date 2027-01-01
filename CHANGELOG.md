@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **Build Cards in `#live` (`public/tel_icons.js`, `public/live_machines.js`, `public/live_panel.css`):** the Legion laptop has the emblem of its maker, a ring cut in three by a blue star; the ring with a dot that stood there looked like the Chrome logo. All marks of computers are larger, and a rollover names the computer. A computer of ours without a known make no longer gets the Colab mark.
+
+### Fixed
+- **Charts of a Build Stay in One Row:** with a graphics card there are five, and they wrapped in every card below about 530 pixels. Where a name and its figure don't fit side by side, the figure stands below. Traffic from 1,000 MB/s on is given in GB/s.
+- **Flickering Rollovers (`public/tooltips.js`):** moving from one label to the next hid the rollover for about 50 ms and faded the next one in. Now the next one takes its place at once, and it no longer jumps along within one label. News used to build the cards of `#live` anew up to several times a second; now they keep their parts, so a rollover, a focus or an explanation opened by a tap stays. A list that scrolls by itself elsewhere no longer closes a rollover.
 
 ## [0.19.162] - 2026-12-31
 ### Added
