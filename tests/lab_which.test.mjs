@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
-import { WHICH_CURVATURES, WHICH_META, WHICH_NULL, WHICH_SAMPLES, WHICH_SCALING } from '../public/lab_which_data.js';
+import { WHICH_CURVATURES, WHICH_META, WHICH_NULL, WHICH_SAMPLES, WHICH_SCALING } from '../public/which_data.js';
 import { visitLab } from './helpers/lab_page.mjs';
 
 const PUB = path.resolve(import.meta.dirname, '..', 'public');
@@ -175,9 +175,9 @@ test('#lab/which keeps to site hygiene, epistemic qualifiers, and plain-first ru
     assert.ok(!text(name).includes('lab_which'), `${name} must not mention lab_which`);
   }
   const page = text('lab_which.js');
-  const dataFile = text('lab_which_data.js');
+  const dataFile = text('which_data.js');
   const css = text('lab_which.css');
-  for (const [label, src] of [['lab_which.js', page], ['lab_which_data.js', dataFile]]) {
+  for (const [label, src] of [['lab_which.js', page], ['which_data.js', dataFile]]) {
     assert.ok(!/\.style\b|innerHTML|\beval\(|setInterval/.test(src), `${label}: no inline styles, innerHTML, eval, polling`);
     assert.ok(!/^import /m.test(src), `${label}: dynamic import only`);
     assert.doesNotMatch(src, /\bnovel\b|\bnew result\b|\bunique\b|breakthrough|first (formal|machine|ever|proof)|ours as far as we know|PP-\d|—|gravity from information|spacetime emerges|refutes causal sets/i, `${label}: zero banned words or em-dash`);

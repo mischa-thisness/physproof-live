@@ -363,8 +363,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const proofPanel = kit.proved(
     'Two-point energy measurement equality, second law on average, and Markov violation tail bound for finite-dimensional isolated unitary systems starting in thermal (Gibbs) equilibrium at positive inverse temperature β > 0 (Tasaki Sec. 2 Eqs. 2.4–2.9, single-temperature β̃ = β), with a fixed two-level Hadamard witness (β = 1, E₀ = [0, 1], E₁ = [0, 2]) and an unconditional non-unital ground-state reset control. Axioms of both theorems: [propext, Classical.choice, Quot.sound]. Evidence grade: E0 (mathematical physics theorem).',
     THEOREMS,
-    kit.sources(
-      [
+    kit.sources([
         ['LEAN SOURCE', MODULE, 'definitions, main finite-dimensional theorem, fixed two-level witness, and non-unital reset control.', 'Open the Lean file for these theorems.'],
       ],
       [

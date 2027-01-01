@@ -2,7 +2,7 @@
 // Reconstructs causal orders, pair fractions f_2, Hasse cover links, Wilson 95% CIs, and seeded picks in lab_which.wasm.
 
 const kit = await import(`./lab_kit.js${new URL(import.meta.url).search}`);
-const data = await import(`./lab_which_data.js${new URL(import.meta.url).search}`);
+const data = await import(`./which_data.js${new URL(import.meta.url).search}`);
 const { el, svg, tip, put, set, button, card, row, choice } = kit;
 const { WHICH_META, WHICH_SCALING, WHICH_NULL, WHICH_CURVATURES, WHICH_SAMPLES } = data;
 
@@ -379,8 +379,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const proofPanel = kit.proved(
     'Single-order identification over any finite pairwise non-isometric finite-volume conformally flat 4D family at known Poisson sprinkling density ρ → ∞, paired with four explicit non-vacuity and sharpness controls (equal-volume count failure, finite-ρ positive error, isometric unidentifiability, and unknown-density homothety confounding). Axioms of both theorems: [propext, Classical.choice, Quot.sound]. Evidence grade: E0 (mathematical physics theorem).',
     THEOREMS,
-    kit.sources(
-      [
+    kit.sources([
         ['LEAN SOURCE', MODULE, 'single-order identification theorem and all four sharpness controls.', 'Open the Lean file for these theorems.'],
       ],
       [
