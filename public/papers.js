@@ -10,7 +10,7 @@ const DARK_ENERGY = {
   doiUrl: 'https://doi.org/10.5281/zenodo.25858954',
   conceptDoi: '10.5281/zenodo.25858953',
   docPath: 'docs/papers/dark-energy-counting-noise.md',
-  state: 'Preprint (draft of 28 December 2026, archived on Zenodo 10.5281/zenodo.25858954, 6 pages, licence CC BY 4.0). Not peer reviewed and not checked by anybody outside the project. Others published tests with the same main conclusion before ours; the paper lists them.',
+  state: 'Preprint by Mischa, 1 January 2027 (first shown here on 28 December 2026, archived on Zenodo 10.5281/zenodo.25858954, 6 pages, licence CC BY 4.0). Not peer reviewed and not checked by anybody outside the project. Others published tests with the same main conclusion before ours; the paper lists them.',
 };
 
 export const ALL_PAPERS = Object.freeze([DARK_ENERGY]);

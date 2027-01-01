@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **2 Engine Reports in Docs (`public/docs_data.js`):** plan and result of the exact sums over layered orders.
 
 ### Changed
+- **Dark Energy Paper (`public/papers/dark-energy.pdf`, `.zip`):** the final version of 1 January 2027, the same files as on Zenodo under `10.5281/zenodo.25858954`. It names its author, its date and its DOI; the numbers and the science are unchanged.
 - **Pages on Open Gaps (`Sun`, `GaiaSimulation`, `AwarenessGaps`, `MetatheoryGaps`):** three empty statements are gone and replaced by theorems. Whether the class NP lies in BQP stays open, with a statement that now says so.
 - **Engine (`#engine`, records of the repository):** 576 planted errors in 82 modules, all caught.
 - **Data of Long Pages (`scripts/metadata_v2.py`):** sent without repeated field names, 107 KB less, with the same content. The limit for all pages together stays at 5 MB.
