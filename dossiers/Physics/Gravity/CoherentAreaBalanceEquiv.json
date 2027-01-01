@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.Gravity.CoherentAreaBalanceEquiv",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "8c30aae3309a784b6607378c7bed5829adc9c4eb5433de94a33c85275eea07ae",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -17,7 +17,7 @@
     "proof_engine": "Both rules are reduced to one number for each light ray. It vanishes for all rays exactly if the weak-field equation holds."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "clauses",
+    "headline_scope_grade": "special_case",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [

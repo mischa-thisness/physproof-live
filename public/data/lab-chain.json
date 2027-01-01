@@ -1,8 +1,8 @@
 {
  "date": "2026-12-31",
- "stamp": "Lean statements read at PhysProof aa625800, 31 December 2026",
+ "stamp": "Lean statements read at PhysProof 9ac8dc2e, 31 December 2026",
  "commits": {
-  "main": "aa625800"
+  "main": "9ac8dc2e"
  },
  "links": [
   {
@@ -1916,10 +1916,10 @@
     {
      "name": "causalSet_embeds_in_itself_as_spacetime",
      "file": "PhysProof/Targets/PregeometryTarget.lean",
-     "line": 43,
+     "line": 37,
      "where": "main",
      "says": "takes the causal set as given and calls it the spacetime",
-     "mainLine": 43
+     "mainLine": 37
     },
     {
      "name": "quantum_vs_classical_two_party_causal_order",

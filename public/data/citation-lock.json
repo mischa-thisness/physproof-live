@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2027-01-01T02:05:53Z",
+  "generated_at_utc": "2027-01-01T05:25:52Z",
   "sources": {
-    "references_bib_sha256": "844bb5554667116b8a974c77ae9980918aa5710013cb955987db58501eb07a19",
-    "tag_registry_sha256": "9bdcdd26bdbb812611d6b624cb4877a1efa37c02a9b7723c1949487a55f7b070",
+    "references_bib_sha256": "761279af8de67c67f63ad5543d627a4dc2e38bd7fe43f1bcb1cdfbedff88c214",
+    "tag_registry_sha256": "ab7ef4d9a707ba7d8f6644faa31d7ace5470aaeb89559e50a5133fdd645edaca",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 557,
-    "total_canonical_entries": 806
+    "references_bib_count": 560,
+    "total_canonical_entries": 809
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -344,6 +344,7 @@
     "LongoMorsella2020": "arxiv:2012.00565",
     "LoomisCarlip2018": "doi:10.1088/1361-6382/aa980b",
     "LopezOrtizAngelopoulosHamel2014": "doi:10.1613/jair.4360",
+    "Lubkin1978": "doi:10.1063/1.523763",
     "Luscher1977": "doi:10.1007/bf01614090",
     "Lyapunov1992": "doi:10.1080/00207179208934253",
     "Macchi1975": "doi:10.2307/1425855",
@@ -398,6 +399,7 @@
     "PDG2022": "doi:10.1093/ptep/ptac097",
     "PDG2024": "doi:10.1103/physrevd.110.030001",
     "PDG2026BBN": "doi:10.1142/s0217751x26300115",
+    "Page1993": "doi:10.1103/physrevlett.71.1291",
     "PageWootters1983": "doi:10.1103/physrevd.27.2885",
     "Pan2000GHZ": "doi:10.1038/35000514",
     "PashayanWallmanBartlett2015": "doi:10.1103/physrevlett.115.070501",
@@ -405,6 +407,7 @@
     "Patra2025QUEST": "doi:10.1103/61j9-cjkk",
     "Pauli1925": "doi:10.1007/bf02980631",
     "Pazy1983": "doi:10.1007/978-1-4612-5561-1",
+    "Pearl2009Causality": "doi:10.1017/cbo9780511803161",
     "Penington2020Replica": "doi:10.1007/jhep09(2020)002",
     "Penrose1968": "manual:Penrose1968",
     "Penrose1969GRG": "doi:10.1023/a:1016578408204",
@@ -9712,6 +9715,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1017/cbo9780511803161": {
+      "canonical_key": "doi:10.1017/cbo9780511803161",
+      "kind": "doi",
+      "identifier": "10.1017/cbo9780511803161",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Pearl2009Causality"
+      ],
+      "files": [],
+      "source_sha256": "0d30e8df232a4890e450e1b9e8a4a3c0dac5eff5aad76cdddd36f20ac353aab0",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T04:37:50Z",
+      "resolved": {
+        "title": "Causality",
+        "authors": [
+          "Pearl, Judea"
+        ],
+        "year": 2009,
+        "container": "Cambridge University Press"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1017/cbo9780511804076": {
       "canonical_key": "doi:10.1017/cbo9780511804076",
       "kind": "doi",
@@ -11517,6 +11548,34 @@
           "Malament, David B."
         ],
         "year": 1977,
+        "container": "Journal of Mathematical Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1063/1.523763": {
+      "canonical_key": "doi:10.1063/1.523763",
+      "kind": "doi",
+      "identifier": "10.1063/1.523763",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Lubkin1978"
+      ],
+      "files": [],
+      "source_sha256": "2fc526e924d1eff38c0c62ae70f0b0b221d998fdbbb30eb28b0856a44f260f2f",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T04:37:50Z",
+      "resolved": {
+        "title": "Entropy of an\n                    <i>n</i>\n                    -system from its correlation with a\n                    <i>k</i>\n                    -reservoir",
+        "authors": [
+          "Lubkin, Elihu"
+        ],
+        "year": 1978,
         "container": "Journal of Mathematical Physics"
       },
       "semantic_match": true,
@@ -17995,6 +18054,34 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1103/physrevlett.71.1291": {
+      "canonical_key": "doi:10.1103/physrevlett.71.1291",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.71.1291",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Page1993"
+      ],
+      "files": [],
+      "source_sha256": "9f2a20e0780d725881172233aa003375be679eb88f1bc3b19ba937adcc307d78",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-01T04:37:50Z",
+      "resolved": {
+        "title": "Average entropy of a subsystem",
+        "authors": [
+          "Page, Don N."
+        ],
+        "year": 1993,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1103/physrevlett.73.613": {
       "canonical_key": "doi:10.1103/physrevlett.73.613",

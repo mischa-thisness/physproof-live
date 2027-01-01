@@ -25,6 +25,544 @@
   },
   "milestones": [
     {
+      "id": "a-processor-model-that-checks-a-proof",
+      "short_label": "It checks proofs itself",
+      "class": "RTL",
+      "date_utc": "2027-01-01T05:28:28Z",
+      "title": "If our processor model prints R, the puzzle has no solution. That is proved",
+      "summary": "Can a small computer check a logical proof, and can you trust its answer? We wrote a checker of 76 instructions for the processor we are designing. It reads a puzzle with up to 64 yes-or-no questions and a list of steps that is supposed to show that the puzzle has no solution. If every step is right it prints R, otherwise F. The theorem: start the model of our processor from reset with this program, put anything at all in the rest of its memory, and if it ever prints R, the puzzle really has no solution. It also always stops. We tried it on the puzzle of 18 quantum questions that can’t all have an answer beforehand. The proof has 135 steps, and the processor needs 5,044 instructions for it. Flip one bit in the last step and it prints F. You can do that in the lab. The theorem is about a mathematical model of the circuit. No chip has been made, and what runs in your browser is a translation that we have tested, not proved.",
+      "commits": {
+        "physproof": "9ac8dc2ee7df3145905fc18c354239b1594605a2",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "5053eb89e3a99048f9e8a3e4260797cf37f163e9"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.167",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Gemini sessions wrote the program, the proofs and the lab. A Claude session that had not written them read every public statement, built both files and checked them again with a second pass of the kernel. It also ran the 76 instructions in an interpreter of its own, with junk in the rest of the memory, and got the same answers after the same number of instructions. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The four theorems in physproof-system use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2325,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Run the checker and spoil a bit (#lab/core)",
+          "target": "core"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "If our processor model prints R, the puzzle has no solution. Whatever else is in its memory.",
+        "text": "A program of 76 instructions checks a proof step by step, and we proved that its R can be trusted. It took 5,044 instructions for 18 quantum questions. Flip one bit and it prints F. It’s a model, not yet a chip."
+      }
+    },
+    {
+      "id": "what-comes-back-out",
+      "short_label": "What comes back out",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T05:27:28Z",
+      "title": "When a random quantum system gives itself away bit by bit, how much can you read?",
+      "summary": "Take a system of quantum bits in a random joint state and let the bits come out one at a time. At first, what is outside looks almost like pure noise. Past the middle it must become readable again, since the bits outside now hold the partners of those that came before. Don Page described this curve in 1993, and it is often used to think about black holes. Our library now has two proved pieces of it. The first is exact: how far a part is from noise, on average, which Lubkin worked out in 1978. The second is a band. The average entropy of a part is never more than ln 2 below the largest possible value, and never above that value. Look at one bit of six, and on average its entropy is more than 93 percent of the maximum. All this is an average over random states. It isn’t Page’s exact formula, it doesn’t say what a single state does, and it says nothing about black holes or gravity.",
+      "commits": {
+        "physproof": "9ac8dc2ee7df3145905fc18c354239b1594605a2",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "5053eb89e3a99048f9e8a3e4260797cf37f163e9"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.167",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,250 declarations plus 81,881 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2325,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.HaarRandomStatePurity",
+          "PhysProof.Physics.Quantum.PageCurveTentBounds"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0557"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-TENT-01",
+          "title": "The control broke the other bound",
+          "module": "PhysProof.Physics.Quantum.PageCurveTentBounds",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A state without any links was said to fall out of the tent. For two quantum bits the tent reaches down to zero, so it doesn’t.",
+          "kernel_fix": "It falls below the second, higher bound. The texts and the lab name that one."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Let the bits out yourself (#lab/tent)",
+          "target": "tent"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Let a random quantum system out bit by bit. First you see noise, past the middle it gets readable.",
+        "text": "On average, the entropy of what is outside first rises and then falls, like a tent. We proved how high the tent is, up to ln 2. In the new lab you can move the bits yourself. Black holes aren’t part of the theorem."
+      }
+    },
+    {
+      "id": "heat-rule-and-area-balance-are-one",
+      "short_label": "Heat meets area",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T05:26:28Z",
+      "title": "For weak waves, two rules that lead to gravity turn out to be the same rule",
+      "summary": "Our road from information to gravity contains a small example with real waves. Two rules lead to Einstein’s equation there. One is about heat: what crosses a tiny horizon raises its entropy, as in Jacobson’s argument of 1995. The other balances the entropy of the wave with the area of a horizon. Do they support each other? Not as two separate reasons. We proved that for waves of a free field with mass, on nearly flat space and to first order, the heat rule holds exactly if the balance holds, and both say the same as Einstein’s equation for weak gravity. So this part of the example rests on one assumption, not two. It’s still an assumption: nothing here shows why heat should behave like that, and the rate of entropy per area is put in by hand. The heat rule is applied along single light rays. Strong gravity, waves without mass and waves that act back on space are not covered.",
+      "commits": {
+        "physproof": "9ac8dc2ee7df3145905fc18c354239b1594605a2",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "5053eb89e3a99048f9e8a3e4260797cf37f163e9"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.167",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,250 declarations plus 81,881 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2323,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.CoherentAreaBalanceEquiv"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0560"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-AREA-01",
+          "title": "“For all” where it was “there is”",
+          "module": "PhysProof.Physics.Gravity.CoherentAreaBalanceEquiv",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft described the controls as if they held for every wave.",
+          "kernel_fix": "They are examples: for each mass there is a wave for which the controls fail as described. The texts say that now."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "For weak waves, the heat rule and the balance of entropy and area are one and the same.",
+        "text": "Either of them gives Einstein’s equation for weak gravity, and we proved that each implies the other. So they are not two separate reasons. Both stay assumptions. Strong gravity isn’t covered."
+      }
+    },
+    {
+      "id": "two-events-need-an-order-three-do-not",
+      "short_label": "Order for two, not for three",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T05:25:28Z",
+      "title": "Two events that never lead to a contradiction have an order. Three need not",
+      "summary": "Must one of two events come first? Suppose we don’t assume it. Suppose we demand only this: whatever each event does with the signals it gets, no contradiction may arise. For two events and ordinary signals that’s already enough. Every such rule, also one with chance in it, is a mixture of “first before second” and “second before first”. Oreshkov, Costa and Brukner found this in 2012. With three events it changes. Baumeler and Wolf showed that there are rules in which nobody is first and that still never fail. And there are random rules that are more than a mixture of fixed ones. Both results now have complete proofs in our library, for rules with finitely many signals. The theorem is about rules on paper. We know of no device that works like this, and we don’t say that nature has one. Quantum rules and four or more events are not covered.",
+      "commits": {
+        "physproof": "9ac8dc2ee7df3145905fc18c354239b1594605a2",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "5053eb89e3a99048f9e8a3e4260797cf37f163e9"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.167",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,250 declarations plus 81,881 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2322,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.RandomCausalOrderProcesses"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0562",
+        "PP-0563"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-ORDER-01",
+          "title": "An event without any possible outcome",
+          "module": "PhysProof.Foundations.Pregeometry.RandomCausalOrderProcesses",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The public text left out that each event needs at least one possible outcome. Without that the theorem for two events is false.",
+          "kernel_fix": "The condition stands in the texts now, and the examples for three events are marked as examples on bits."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Three players without an order (#lab/order)",
+          "target": "order"
+        },
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Two events that can never lead to a contradiction must have an order. Three events need not.",
+        "text": "For two events, every consistent rule is a mixture of “first before second” and the reverse. For three, some rules have nobody first and still never fail. That’s about ordinary signals, and about rules on paper."
+      }
+    },
+    {
+      "id": "watching-seeing-and-writing-down",
+      "short_label": "Three more gaps filled",
+      "class": "PROOF",
+      "date_utc": "2027-01-01T05:24:28Z",
+      "title": "Watching, understanding, writing down: three more empty entries now say something",
+      "summary": "Our list of open gaps had entries that were empty as written: they came out true whatever you put in. Three more have been replaced by statements with proofs. First, on watching. A monitor sees part of what goes on inside a system. If two inputs look the same to it and still lead to different actions, something about the input got past the monitor. The reverse fails: things can get past it without hiding any difference. Second, on causes. We built three tiny worlds: X causes Y, Y causes X, or something else causes both. Everything you can observe is the same in all three. But step in and set one quantity, and the chances differ by at least a third. Third, on size. A list that names every state of N quantum bits, up to an error of one half, needs names of at least 0.18 · 2^N - 2 bits. All three are statements about small, fully known systems. They don’t show that any real machine is safe, and they don’t say what understanding is.",
+      "commits": {
+        "physproof": "9ac8dc2ee7df3145905fc18c354239b1594605a2",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "5053eb89e3a99048f9e8a3e4260797cf37f163e9"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.167",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,250 declarations plus 81,881 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2321,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 3,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Metatheory.WorkspaceMonitoringChannel",
+          "PhysProof.Foundations.Metatheory.CausalInterventionSeparation",
+          "PhysProof.Foundations.InformationThermodynamics.QuantumStateCodebookLowerBound"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0558",
+        "PP-0559",
+        "PP-0561"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-GAPS-03",
+          "title": "The common cause had an arrow too many",
+          "module": "PhysProof.Foundations.Metatheory.CausalInterventionSeparation",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The title spoke of “confounded” without saying whether X also acts on Y. Both readings are in use.",
+          "kernel_fix": "Title and texts now say it: a common cause, and no arrow between X and Y."
+        },
+        {
+          "id": "R7-GAPS-04",
+          "title": "280 isn’t a threshold",
+          "module": "PhysProof.Foundations.InformationThermodynamics.QuantumStateCodebookLowerBound",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A draft read as if 280 quantum bits were the first number that exceeds the limit used for the Sun.",
+          "kernel_fix": "280 is an example. The bound already passes that limit a little earlier, and the texts say so."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "Three tiny worlds with different causes leave exactly the same record. Until you step in.",
+        "text": "Whether X causes Y, Y causes X or something else causes both: everything you can observe is the same in our three examples. Set one of them by hand, and the chances differ by at least a third."
+      }
+    },
+    {
+      "id": "a-definition-that-asked-for-the-impossible",
+      "short_label": "A better volume rule",
+      "class": "FIX",
+      "date_utc": "2027-01-01T05:23:27Z",
+      "title": "One of our definitions asked for the impossible. It has been replaced",
+      "summary": "Could spacetime be a set of separate events, so many per volume? To talk about that in Lean, our library needed a rule for when a set of events fits a spacetime. The old rule compared the number of events with the volume of the events themselves. But a single point has no volume, so in ordinary flat spacetime no set with even one event could pass. And a theorem with a proud name, that bits alone give a geometry, held only because the “spacetime” in it was the set of events itself. That theorem is gone. The new rule counts the events between two points and compares that number with the volume between them. For a known spacetime in four dimensions, flat up to a factor, one random set of events meets it for finitely many chosen regions, with a chance that goes to one as the events get denser. The old rule stays in the library, marked as a counterexample. That spacetime comes from bits is not proved, and our page on it now says so first.",
+      "commits": {
+        "physproof": "9ac8dc2ee7df3145905fc18c354239b1594605a2",
+        "physproof_system": "16b6e6806c0e2da13df610e80836407fdfb02a40",
+        "physproof_live": "5053eb89e3a99048f9e8a3e4260797cf37f163e9"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.167",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 93,250 declarations plus 81,881 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2318,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 151
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-VOLUME-01",
+          "title": "A target that picked its own answer",
+          "module": "PhysProof.Targets.PregeometryTarget",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The theorem let the proof choose the spacetime, and it chose the set of events itself. Nothing was shown about bits and geometry.",
+          "kernel_fix": "The target now starts from a given spacetime and a random set of events in it. The theorem with the strong name has been removed."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "A definition in our library asked for the impossible. We have replaced it.",
+        "text": "It compared a number of events with the volume of the events themselves, and a point has no volume. The new rule counts what lies between two points. A theorem that looked strong only because of the old rule is gone."
+      }
+    },
+    {
       "id": "light-beams-everywhere-and-waves-like-heat",
       "short_label": "Waves like heat",
       "class": "PROOF",
