@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">One random set of dots gives the curvature only if it is smeared over enough of them</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0593, PP-0594, PP-0595 · SingleSetSmearingThreshold · four-dimensional de Sitter spacetime, at one point</text>
+<rect x="36" y="98" width="500" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">How the scatter of one set changes as the dots get denser</text>
+<line x1="96" y1="340" x2="496" y2="340" stroke="#8B97AC" stroke-width="1"/>
+<line x1="96" y1="140" x2="96" y2="340" stroke="#8B97AC" stroke-width="1"/>
+<rect x="96.0" y="140.0" width="240.0" height="200.0" rx="4" fill="#F87171" stroke="none" stroke-width="1.2" fill-opacity="0.1"/>
+<rect x="336.0" y="140.0" width="160.0" height="200.0" rx="4" fill="#34D399" stroke="none" stroke-width="1.2" fill-opacity="0.12"/>
+<line x1="96.0" y1="260.0" x2="496.0" y2="260.0" stroke="#8B97AC" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M96.0 140.0 L336.0 260.0" fill="none" stroke="#F87171" stroke-width="2.4"/>
+<path d="M336.0 260.0 L496.0 340.0" fill="none" stroke="#34D399" stroke-width="2.4"/>
+<circle cx="336.0" cy="260.0" r="5" fill="#FBBF24" stroke="#FBBF24" stroke-width="2" fill-opacity="0.9"/>
+<line x1="96.0" y1="340.0" x2="96.0" y2="344.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="96.0" y="357.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="176.0" y1="340.0" x2="176.0" y2="344.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="176.0" y="357.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1/5</text>
+<line x1="256.0" y1="340.0" x2="256.0" y2="344.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="256.0" y="357.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2/5</text>
+<line x1="336.0" y1="340.0" x2="336.0" y2="344.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="336.0" y="357.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3/5</text>
+<line x1="416.0" y1="340.0" x2="416.0" y2="344.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="416.0" y="357.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">4/5</text>
+<line x1="496.0" y1="340.0" x2="496.0" y2="344.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="496.0" y="357.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="92.0" y1="140.0" x2="96.0" y2="140.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="88.0" y="144.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">3/2</text>
+<line x1="92.0" y1="260.0" x2="96.0" y2="260.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="88.0" y="264.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="92.0" y1="340.0" x2="96.0" y2="340.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="88.0" y="344.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">−1</text>
+<text x="208.0" y="166.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F87171" text-anchor="start">the scatter grows:</text>
+<text x="208.0" y="182.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F87171" text-anchor="start">one set is not enough</text>
+<text x="438.0" y="196.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="middle">the scatter vanishes:</text>
+<text x="438.0" y="212.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="middle">one set is enough</text>
+<text x="348.0" y="251.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FBBF24" text-anchor="start">at 3/5 it stays</text>
+<text x="104.0" y="296.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">up: power of the density that</text>
+<text x="104.0" y="311.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">the scatter goes with</text>
+<text x="296.0" y="386" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">a: smeared over about ρ^a dots, ρ being the density</text>
+<rect x="556" y="98" width="368" height="300" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="570" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">In lengths, with the smallest grain imaginable</text>
+<line x1="596" y1="250" x2="884" y2="250" stroke="#8B97AC" stroke-width="1.4"/>
+<line x1="597.0" y1="240" x2="597.0" y2="260" stroke="#38BDF8" stroke-width="2.4"/>
+<text x="597.0" y="212" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">grain</text>
+<text x="597.0" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#38BDF8" text-anchor="start">1.6 · 10⁻³⁵ m</text>
+<line x1="769.6" y1="240" x2="769.6" y2="260" stroke="#FBBF24" stroke-width="2.4"/>
+<text x="769.6" y="284" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="middle">needed smearing</text>
+<text x="769.6" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#FBBF24" text-anchor="middle">about 58 m</text>
+<line x1="884.7" y1="240" x2="884.7" y2="260" stroke="#A78BFA" stroke-width="2.4"/>
+<text x="884.7" y="212" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#A78BFA" text-anchor="end">universe</text>
+<text x="884.7" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#A78BFA" text-anchor="end">1.4 · 10²⁶ m</text>
+<line x1="619.6" y1="247" x2="619.6" y2="253" stroke="#8B97AC" stroke-width="1"/>
+<line x1="666.8" y1="247" x2="666.8" y2="253" stroke="#8B97AC" stroke-width="1"/>
+<line x1="714.0" y1="247" x2="714.0" y2="253" stroke="#8B97AC" stroke-width="1"/>
+<line x1="761.2" y1="247" x2="761.2" y2="253" stroke="#8B97AC" stroke-width="1"/>
+<line x1="808.5" y1="247" x2="808.5" y2="253" stroke="#8B97AC" stroke-width="1"/>
+<line x1="855.7" y1="247" x2="855.7" y2="253" stroke="#8B97AC" stroke-width="1"/>
+<text x="740" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#EEF2F8" text-anchor="middle">length ≈ grain^(2/5) × radius^(3/5)</text>
+<text x="740" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">up to a factor that we don’t know</text>
+<text x="740" y="344" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">A tick is a factor of ten billion.</text>
+<text x="740" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">Averages over many sets need no such length.</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Any smooth field, a between 3/5 and 1: one set gives</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">the wave operator minus half the curvature.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  A constant field, a up to 3/5: the scatter doesn’t</text>
+<text x="61" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">vanish, though the mean over many sets is right.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Other curved spacetimes, or more than one point.</text>
+<text x="508" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The action of a whole region.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Whether spacetime is made of dots at all.</text>
+</svg>

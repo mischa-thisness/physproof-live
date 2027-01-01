@@ -3252,6 +3252,22 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Physics.Gravity.CosmicCensorshipHeatRule"],
     relPaths: ["PhysProof/Physics/Gravity/CosmicCensorshipHeatRule.lean"],
   },
+  {
+    id: "one-set-enough-dots",
+    src: "/visuals/404_one_set_enough_dots.svg",
+    title: "One random set of dots gives the curvature only if it is smeared over enough of them",
+    caption: "Special cases (standard axioms only). Left: the power from the proved bounds. Right: the length, without its unknown factor.",
+    modules: ["PhysProof.Foundations.Pregeometry.SingleSetSmearingThreshold"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/SingleSetSmearingThreshold.lean"],
+  },
+  {
+    id: "harder-at-short-range",
+    src: "/visuals/405_harder_at_short_range.svg",
+    title: "If entropy also depends on curvature, gravity pulls a little harder at short range",
+    caption: "Special cases (standard axioms only). Left: a calculated example with a made-up range. Right: the band is proved.",
+    modules: ["PhysProof.Physics.Gravity.HigherCurvatureWeakFieldYukawa"],
+    relPaths: ["PhysProof/Physics/Gravity/HigherCurvatureWeakFieldYukawa.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
