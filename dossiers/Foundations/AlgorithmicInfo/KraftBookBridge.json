@@ -110,9 +110,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.AlgorithmicInfo.KraftBook.kraftBook_combinators_sound",
     "informal_claim": "The one-word book, the pair of two books and the unary join of n books all satisfy Kraft’s inequality, and a property of all words of the joined book passes to the words of each part with their extra length.",
-    "key_tactic_idioms": [
-      "exact"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "A tool is a tool. Don’t give it a headline.",
     "difficulty_tier": "grad_research"
   },
