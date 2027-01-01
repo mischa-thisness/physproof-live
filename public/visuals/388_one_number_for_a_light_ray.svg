@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Of twenty numbers of curvature, a light ray’s single number can use only ten</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0566 · NullCurvatureTensorRigidity · curvature at one point in four dimensions, seen along a light direction k</text>
+<rect x="36" y="98" width="290" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">Curvature at a point</text>
+<rect x="60" y="138" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="110" y="138" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="160" y="138" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="210" y="138" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="260" y="138" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="60" y="178" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="110" y="178" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="160" y="178" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="210" y="178" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="260" y="178" width="38" height="30" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="60" y="230" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="110" y="230" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="160" y="230" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="210" y="230" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="260" y="230" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="60" y="270" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="110" y="270" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="160" y="270" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="210" y="270" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="260" y="270" width="38" height="30" rx="4" fill="#F87171" stroke="#F87171" stroke-width="1.2" fill-opacity="0.25"/>
+<text x="181" y="328" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">green: 10 numbers of the Ricci part (volumes)</text>
+<text x="181" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#F87171" text-anchor="middle">red: 10 numbers of the tidal part (shapes)</text>
+<text x="181" y="376" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">20 in all</text>
+<rect x="350" y="98" width="260" height="300" rx="4" fill="#0B101A" stroke="#FBBF24" stroke-width="1.2"/>
+<text x="364" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#FBBF24" text-anchor="start">What the number must obey</text>
+<text x="366" y="154" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">1.  It adds up when</text>
+<text x="377" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">curvatures add.</text>
+<text x="366" y="194" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">2.  It grows four times if k</text>
+<text x="377" y="214" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">is doubled.</text>
+<text x="366" y="234" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">3.  It is the same for all</text>
+<text x="377" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">observers.</text>
+<text x="366" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">Then it is always</text>
+<text x="366" y="326" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#FBBF24" text-anchor="start">constant × Ric(k, k)</text>
+<text x="366" y="352" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">and nothing else.</text>
+<rect x="634" y="98" width="290" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="648" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">Ric(k, k) as k is scaled</text>
+<line x1="676" y1="346" x2="904" y2="346" stroke="#8B97AC" stroke-width="1"/>
+<line x1="676" y1="140" x2="676" y2="346" stroke="#8B97AC" stroke-width="1"/>
+<line x1="672.0" y1="346.0" x2="676.0" y2="346.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="668.0" y="350.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">0</text>
+<line x1="672.0" y1="324.5416666666667" x2="676.0" y2="324.5416666666667" stroke="#8B97AC" stroke-width="1"/>
+<text x="668.0" y="328.5416666666667" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">1</text>
+<line x1="672.0" y1="260.16666666666663" x2="676.0" y2="260.16666666666663" stroke="#8B97AC" stroke-width="1"/>
+<text x="668.0" y="264.16666666666663" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">4</text>
+<line x1="672.0" y1="152.875" x2="676.0" y2="152.875" stroke="#8B97AC" stroke-width="1"/>
+<text x="668.0" y="156.875" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="end">9</text>
+<line x1="676.0" y1="346.0" x2="676.0" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="676.0" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">0</text>
+<line x1="749.5483870967741" y1="346.0" x2="749.5483870967741" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="749.5483870967741" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">1</text>
+<line x1="823.0967741935484" y1="346.0" x2="823.0967741935484" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="823.0967741935484" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">2</text>
+<line x1="896.6451612903226" y1="346.0" x2="896.6451612903226" y2="350.0" stroke="#8B97AC" stroke-width="1"/>
+<text x="896.6451612903226" y="363.0" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">3</text>
+<path d="M676.0 346.0 L679.7 345.9 L683.4 345.8 L687.0 345.5 L690.7 345.1 L694.4 344.7 L698.1 344.1 L701.7 343.4 L705.4 342.6 L709.1 341.7 L712.8 340.6 L716.5 339.5 L720.1 338.3 L723.8 336.9 L727.5 335.5 L731.2 333.9 L734.8 332.3 L738.5 330.5 L742.2 328.6 L745.9 326.6 L749.5 324.5 L753.2 322.3 L756.9 320.0 L760.6 317.6 L764.3 315.1 L767.9 312.5 L771.6 309.7 L775.3 306.9 L779.0 303.9 L782.6 300.9 L786.3 297.7 L790.0 294.4 L793.7 291.1 L797.4 287.6 L801.0 284.0 L804.7 280.3 L808.4 276.5 L812.1 272.6 L815.7 268.5 L819.4 264.4 L823.1 260.2 L826.8 255.8 L830.5 251.4 L834.1 246.8 L837.8 242.1 L841.5 237.4 L845.2 232.5 L848.8 227.5 L852.5 222.4 L856.2 217.2 L859.9 211.9 L863.5 206.5 L867.2 200.9 L870.9 195.3 L874.6 189.6 L878.3 183.7 L881.9 177.8 L885.6 171.7 L889.3 165.5 L893.0 159.3 L896.6 152.9 L900.3 146.4" fill="none" stroke="#34D399" stroke-width="2"/>
+<circle cx="749.5" cy="324.5" r="4" fill="#34D399" stroke="#34D399" stroke-width="1"/>
+<circle cx="823.1" cy="260.2" r="4" fill="#34D399" stroke="#34D399" stroke-width="1"/>
+<circle cx="896.6" cy="152.9" r="4" fill="#34D399" stroke="#34D399" stroke-width="1"/>
+<text x="790" y="388" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="middle">factor in front of k</text>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  A number with the three properties is one constant</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">times the Ricci curvature along k.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The constant is unique.</text>
+<text x="50" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  The tidal part can’t contribute at all.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Numbers that don’t add up, such as squares of the</text>
+<text x="519" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">tidal part, aren’t covered.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Nor are terms with derivatives of curvature.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Drop any one rule, and others appear (examples).</text>
+</svg>
