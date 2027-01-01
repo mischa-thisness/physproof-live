@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "No program can rate the shortest description of every number to within a fixed factor. And finitely many tests don’t limit how complex a program’s whole table of answers is.",
+    "plain_thesis": "No program can rate the shortest description of every number to within a fixed factor. And finitely many tests put no limit on the complexity of a program’s whole table of answers.",
     "formal_envelope": "Plain Kolmogorov complexity in Mathlib’s numbering of programs. Estimates are fractions and must hold for every input.",
     "proof_engine": "A program with good estimates could find a number with a long shortest description, and would itself be a short description of it. For the second part the answers outside the tests are chosen freely."
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Describe a number in as few words as you can. “The smallest number that no short description names” is itself a short description of it. So no machine can tell for every number how short its description can be.",
+    "physical_picture": "Describe a number in as few words as you can. “The smallest number that no short description names” is itself a short description of it. So no machine can find the length of the shortest description for every number.",
     "paper_vs_kernel_trap": "This is about all inputs together. For many single numbers the complexity is known. It also doesn’t say that testing a program is useless, only that finitely many tests leave its other answers open.",
     "key_equation_ascii": "no computable e with a (K(x)+1) <= e(x) <= K(x)+1 for all x",
     "glossary_anchors": [

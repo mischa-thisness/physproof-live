@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Every string gets a probability above zero",
       "formal_binder": "(∀ w, 0 < q.prob w)",
-      "what_breaks_if_dropped": "A rule that gives zero to what then happens has no finite loss to speak of.",
+      "what_breaks_if_dropped": "A rule that gives zero to what then happens has an infinite loss.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Metatheory.SequentialCompressorBarrier.sequential_compressor_example_and_controls",
       "witness_module": "PhysProof.Foundations.Metatheory.SequentialCompressorBarrier"
@@ -115,7 +115,7 @@
       "omega",
       "linarith"
     ],
-    "anti_goodhart_lesson": "A statement about an “optimal” something must say optimal among which.",
+    "anti_goodhart_lesson": "A statement about an “optimal” something must name the rules it is compared with.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

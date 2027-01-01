@@ -1,5 +1,10 @@
 {
   "module": "PhysProof.Physics.Gravity.WavesThatLookLikeHeat",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
   "coverage_tier": "standard",
   "provenance": {
     "dossier_version": "research_v3",

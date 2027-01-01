@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "You know everything that is the case in a room. A rule book lies in another room. However long you describe the first room, it doesn’t tell what the rule book says, because the same room fits with different books.",
+    "physical_picture": "You know everything that is the case in a room. A rule book lies in another room. However long you describe the first room, it doesn’t tell you what ought to be done, because the same room fits with different rule books.",
     "paper_vs_kernel_trap": "This is about one formal logic. It doesn’t decide whether ethics can rest on facts in some other way. Mixed conclusions such as “it rains or you ought to help” are left out on purpose, since they do follow from “it rains”.",
     "key_equation_ascii": "facts |/= O(fact), facts |/= O(not fact)",
     "glossary_anchors": [
@@ -121,7 +121,7 @@
       "refine",
       "exact"
     ],
-    "anti_goodhart_lesson": "A gap statement must be able to fail. The old one was true whatever one put in.",
+    "anti_goodhart_lesson": "A gap statement must be able to fail. The old one was true for every choice of its parts.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

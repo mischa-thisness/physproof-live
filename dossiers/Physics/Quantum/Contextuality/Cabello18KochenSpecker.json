@@ -84,7 +84,7 @@
     "glossary_anchors": [
       "mathlib4"
     ],
-    "try_it": "Count the yes answers group by group. Nine groups with one yes each make 9. But each card is counted twice, so the sum is even. 9 isn’t even."
+    "try_it": "Count the yes answers group by group. Nine groups with one yes each make 9. But each card is counted twice, so the sum is even. But 9 is an odd number."
   },
   "counterfactuals": [
     {

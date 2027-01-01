@@ -28,13 +28,13 @@
   },
   "literature": {
     "bib_keys": [
-      "deBoerJarvelaKeskiVakkuri2019",
+      "deBoer2019Capacity",
       "DongHarlowMarolf2019Flat",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "deBoerJarvelaKeskiVakkuri2019",
+        "bib_key": "deBoer2019Capacity",
         "ref": "Aspects of capacity of entanglement, Sec. 3.1",
         "role": "The largest variance in dimension N"
       },
@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The bound and the family are our own. The papers give the largest possible variance and the case without any.",
+    "hypothesis_delta": "The bound and the family are our own. The papers give the largest possible variance and the case where the variance is zero.",
     "ecosystem_parity": {
       "novelty_class": "independent_reformalization",
       "mathlib4": "Has entropy of finite distributions, not this variance bound.",

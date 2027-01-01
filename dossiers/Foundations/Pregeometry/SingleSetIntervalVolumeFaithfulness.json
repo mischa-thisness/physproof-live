@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "Scatter grains of rice evenly over a map. To compare the sizes of ten countries you count the grains in each. One throw is enough if there are many grains. For ever smaller villages it stops working.",
-    "paper_vs_kernel_trap": "Earlier statements were about averages over many random sets, but nature would have only one. This one is about a single set. It holds for finitely many regions chosen beforehand, not for all.",
+    "paper_vs_kernel_trap": "Earlier statements were about averages over many random sets, but nature would have only one. This one is about a single set. It holds for finitely many regions chosen beforehand, not for every region at once.",
     "key_equation_ascii": "P(all counts within e) >= 1 - m / (density e^2 Vmin)",
     "glossary_anchors": [
       "causal-set-pregeometry",

@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Lift a tiny object through warm air. Now and then the air gives it a kick upwards, and the lift costs you less than expected. Do it a million times and the kicks don’t pay off on average. The more you want to save in one run, the rarer it gets.",
+    "physical_picture": "Lift a tiny object through warm air. Now and then the air gives it a kick upwards, and the lift costs you less than expected. Do it a million times and the kicks don’t pay off on average. Large savings in one run are rarer than small ones.",
     "paper_vs_kernel_trap": "A cheap single run doesn’t break the second law, which speaks about averages here. If something outside resets the system during the push, the theorem doesn’t apply, and in the example in the file all three statements fail.",
     "key_equation_ascii": "mean of exp(-bW) = exp(-b dF); mean W >= dF; P(W <= dF - x) <= exp(-b x)",
     "glossary_anchors": [
