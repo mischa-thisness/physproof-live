@@ -552,6 +552,24 @@ test('#lab/core in Chrome: resolution proof checker runs KS-18, spoils a bit, st
       out.step1 = get('cr-res-verdict').innerText;
       get('cr-res-step').click();
       out.step2 = get('cr-res-verdict').innerText;
+      // Regression: stepping onto a failing step advances inspector & picker to the failing step (OOB step 1 and KS-18 spoiled step 2)
+      document.querySelector('[data-preset="oob"]').click();
+      get('cr-res-step').click();
+      out.oobPick = get('cr-res-step-pick').value;
+      out.oobDetail = get('cr-res-detail').innerText;
+      document.querySelector('[data-preset="trunc"]').click();
+      get('cr-res-run').click();
+      out.truncVerdict = get('cr-res-verdict').innerText;
+      document.querySelector('[data-preset="ks18"]').click();
+      get('cr-res-step-pick').value = '1';
+      get('cr-res-step-pick').dispatchEvent(new Event('change'));
+      get('cr-res-spoil').click();
+      get('cr-res-reset').click();
+      get('cr-res-step').click();
+      out.ksStep1Pick = get('cr-res-step-pick').value;
+      get('cr-res-step').click();
+      out.ksStep2Pick = get('cr-res-step-pick').value;
+      out.ksStep2Detail = get('cr-res-detail').innerText;
       const view = get('lab-view');
       out.overflow = view.scrollWidth - view.clientWidth;
       return out;
@@ -563,6 +581,12 @@ test('#lab/core in Chrome: resolution proof checker runs KS-18, spoils a bit, st
     assert.match(seen.v64Verdict, /UART F \(0x46\) · REJECTED ON CORE64[^]*pivot v = 64/);
     assert.match(seen.step1, /STEPPING ON CORE64 · 1 \/ 2 STEPS DERIVED/);
     assert.match(seen.step2, /UART R \(0x52\) · REFUTED ON CORE64/);
+    assert.equal(seen.oobPick, '0', `${width}px: OOB failure selects step 1 (index 0)`);
+    assert.match(seen.oobDetail, /STEP 1 \/ 2[^]*REJECTED/);
+    assert.match(seen.truncVerdict, /after step 1: final clause is not empty/);
+    assert.equal(seen.ksStep1Pick, '0', `${width}px: KS-18 step 1 selects index 0`);
+    assert.equal(seen.ksStep2Pick, '1', `${width}px: KS-18 spoiled step 2 failure advances inspector to index 1`);
+    assert.match(seen.ksStep2Detail, /STEP 2 \/ 135[^]*REJECTED/);
     assert.equal(seen.overflow, 0, `${width}px overflow`);
   }
 });

@@ -739,15 +739,15 @@ export async function mountCoreLabPanel(container) {
   const introPlain = el(
     'p',
     'cr-intro',
-    'Write a RISC-V program, boot a tiny operating system, or hand this 64-bit processor circuit a logic proof and watch every wire tick alongside a separate emulator. To test whether a yes-or-no puzzle truly has no solution, a 76-instruction checker reads each deduction step in order, writes derived lines only into its scratch area, and sends R (refuted) only if the last line reaches an empty contradiction. Flip a single bit in any step, ask for a variable past 63, or give it a puzzle that still has an answer, and it stops with F (rejected).'
+    'Write a RISC-V program, boot a tiny operating system, or hand this 64-bit processor circuit a logic proof and watch every wire tick alongside a separate emulator. To test whether a yes-or-no puzzle truly has no solution, a 76-instruction checker reads each deduction step in order, writes derived lines only into its scratch area, and sends R (refuted) only if the last line reaches an empty contradiction. Break a step (for instance, flip any bit in the KS-18 proof below), ask for a variable past 63, or give it a puzzle that still has an answer, and it stops with F (rejected).'
   );
   const verdictStrip = el('dl', 'cr-verdict');
   for (const [kind, label, copy, tipData] of [
     [
       'is-yes',
       'CIRCUIT MATCHES ITS SPEC',
-      'Every instruction of this 64-bit circuit is proved to match the RISC-V specification within 75 clock cycles.',
-      ['ISA refinement', 'PROVED IN LEAN', 'core64_correct (axioms: propext, Classical.choice, Quot.sound): ∀ RAM, registers, n, Core64 stays in lockstep with runStage3 within n ≤ c ≤ 75·n cycles.', 'Whatever program you feed the circuit, its registers, memory, and output match the instruction-set rulebook.'],
+      'Starting from reset, every instruction of this 64-bit circuit is proved to match our Lean RISC-V model within 75 clock cycles.',
+      ['ISA refinement', 'PROVED IN LEAN', 'From reset (s.reg r = core.init r), core64_correct (axioms: propext, Classical.choice, Quot.sound): ∀ RAM, registers, n, Core64 stays in lockstep with runStage3 within n ≤ c ≤ 75·n cycles.', 'Whatever program you feed the circuit, its registers, memory, and output match the instruction-set rulebook.'],
     ],
     [
       'is-yes',
@@ -790,7 +790,7 @@ export async function mountCoreLabPanel(container) {
       'Proved theorem for the 64-variable bitmask resolution checker: accepting any step list guarantees no truth assignment satisfies the formula.'
     ),
     explain(
-      el('p', 'fx-t cr-fx cr-fx-pinned', 'resolutionCore64_uart_refuted_implies_unsat [pinned, awaiting proof] : Core64ResolutionReset s → UART_REFUTED_BYTE ∈ sent T s → ¬ FormulaSat (decodeFormula64FromMem (ramByte s)) ∧ ... ∧ (∀ d a, inDram a → ¬ inWorkRegion a → ramByte (core.run d s) a = ramByte s a)'),
+      el('p', 'fx-t cr-fx cr-fx-pinned', 'resolutionCore64_uart_refuted_implies_unsat [pinned, awaiting proof] : Core64ResolutionReset s → UART_REFUTED_BYTE ∈ sent T s → ¬ FormulaSat (decodeFormula64FromMem (ramByte s)) ∧ ... ∧ (∀ d a, inDram a = true → inWorkRegion a = false → ramByte (core.run d s) a = ramByte s a)'),
       'resolutionCore64_uart_refuted_implies_unsat',
       'PINNED STATEMENT · SORRY',
       'PhysProofSystem.ResolutionCore64 (pinned statement, proof in progress): connects the 76-instruction RV64I resolutionCheckerProg on Core64 to checkResolution64_sound and every-cycle read-only DRAM isolation outside WORK_BASE.',
@@ -1206,7 +1206,7 @@ export async function mountCoreLabPanel(container) {
   claim('PROVED', 'Printed Verilog', 'the text that Lean prints for this circuit and the two larger ones: read with our own Lean model of a small part of Verilog, it gives the same state after reset and after n cycles. 0 and 1 only, definite start values, reset as a step of its own, right-hand sides without sign. UART bytes are compared on the Lean circuit, not on the output wires', '∀ n cycles', 'core64_verilog_sound');
   claim('PROVED', 'Taking turns, on that Verilog', 'the same about A and B, now stated on the text of the circuit with the timer and read with the same model: A learns nothing about B, and B learns only the mailbox. Both runs get equally far within a stated bound, and B starts even if A loops forever. Compared at instructions, not in elapsed time. That our .v file equals this text is tested, not proved', 'B starts at c ≤ 1,347,300 cycles', 'verilog_roundRobin_A_learns_nothing_no_timer');
   claim('PROVED', '64-var resolution checker', '∀ formula : Array Clause64, ∀ steps : List ResStep64: if checkResolution64 formula steps = true, then ¬ FormulaSat formula and every assignment α : BitVec 64 falsifies at least one clause. Zero-Mathlib (import Init only); axioms = {propext, Classical.choice, Quot.sound}. Bundled controls check unsatFormula3, bit-63 boundary, SAT/empty/tautology non-refutability, OOB indices, v = 64, flipped/swapped/missing pivots, and truncated prefixes', '≤ 64 variables · 0 sorry', 'checkResolution64_sound, resolutionChecker64_controls');
-  claim('PROVED', 'KS-18 non-colorability', '18 directions in ℝ⁴ in 9 orthogonal tetrads (each ray in 2 tetrads): every 4-level quantum state sums to 1 per tetrad, yet no noncontextual 0/1 coloring satisfies all 9 tetrads; dropping any 1 tetrad or letting 1 ray flip in 1 tetrad admits a coloring. Axioms = {propext, Classical.choice, Quot.sound}', '18 rays · 9 tetrads · 0 sorry', 'cabello18_no_noncontextual_value_assignment');
+  claim('PROVED', 'KS-18 non-colorability', '18 directions in ℝ⁴ in 9 orthogonal tetrads (each ray in 2 tetrads): every 4-level quantum state\'s Born probabilities sum to 1 per tetrad, yet no noncontextual 0/1 coloring satisfies all 9 tetrads; dropping any 1 tetrad or letting 1 ray flip in 1 tetrad admits a coloring. Axioms = {propext, Classical.choice, Quot.sound}', '18 rays · 9 tetrads · 0 sorry', 'cabello18_no_noncontextual_value_assignment, cabello18_quantum_completeness_and_controls');
   claim('PINNED', 'Resolution checker on Core64', 'Pinned statements in ResolutionCore64.lean (awaiting proof, currently sorry): from Core64 reset with the 76-instruction RV64I resolutionCheckerProg at 0x80000000 and arbitrary GPRs/DRAM, emitting UART R (0x52) implies the decoded RAM formula is UNSAT, checkResolution64 = true, 1 ≤ numClauses ≤ 512, numSteps ≤ 1024, and all DRAM outside WORK_BASE is unchanged at every cycle; plus bounded halting and the 63-clause, 135-step KS-18 and spoiled-pivot/SAT/OOB/v=64 controls', '76 insns · ≤ 512 clauses · ≤ 1,024 steps', 'ResolutionCore64.lean (pinned)');
   claim('MEASURED', 'CPI', 'most other instructions; + 3, 5 or 7 per translated address (3-level walk, no TLB)', '3 cycles', 'core64.wasm');
   claim('MEASURED', 'Area, ECP5', 'synthesis only', '≈ 18,300 LUT4 · 1,760 FF', 'Yosys 0.33');
@@ -1360,8 +1360,14 @@ export async function mountCoreLabPanel(container) {
       if (machine.state.pc === RESOLUTION_MEM.LOOP_HEAD_PC && totalNow >= targetTotal && machine.registers[22] > 0n) break;
     }
     syncResolutionFromCore();
-    if (resRunSteps > 0 && resRunSteps <= activeSteps.length) {
-      inspectedStep = resRunSteps - 1;
+    if (activeSteps.length > 0) {
+      if (machine.stopped() && resRunSteps < activeSteps.length && !checkResolution64Js(activePreset.formula, activeSteps).accepted) {
+        inspectedStep = Math.min(resRunSteps, activeSteps.length - 1);
+      } else if (resRunSteps > 0) {
+        inspectedStep = Math.min(resRunSteps - 1, activeSteps.length - 1);
+      } else {
+        inspectedStep = 0;
+      }
       resStepPick.value = String(inspectedStep);
     }
     draw();
@@ -1727,7 +1733,10 @@ export async function mountCoreLabPanel(container) {
       } else if (machine.stopped() && uartChar === 'F') {
         vKind = 'is-bad';
         vTitle = 'UART F (0x46) · REJECTED ON CORE64';
-        vText = `${mutNote}Core64 rejected the certificate (${mirror.failure ? `step ${mirror.failure.at + 1}: ${mirror.failure.reason}` : 'invalid header or final clause'}), sent 'F' (0x46) to UART, and halted with wfi.`;
+        const failReason = mirror.failure
+          ? `${mirror.trace[mirror.failure.at]?.ok ? 'after ' : ''}step ${mirror.failure.at + 1}: ${mirror.failure.reason}`
+          : 'invalid header or final clause';
+        vText = `${mutNote}Core64 rejected the certificate (${failReason}), sent 'F' (0x46) to UART, and halted with wfi.`;
       } else {
         vKind = 'is-warn';
         vTitle = `STEPPING ON CORE64 · ${resRunSteps} / ${activeSteps.length} STEPS DERIVED`;
