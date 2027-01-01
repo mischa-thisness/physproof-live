@@ -90,6 +90,7 @@ test('docs_gate holds the metadata for the permanent archive to CITATION.cff', (
   assert.match(findings({ creators: single }, cff('  - name: Josiah\n    website: "https://example.org"')), /archive pass/);
   assert.match(findings({ creators: single }, cff('  - given-names: Josiah')), /archive pass/);
   assert.match(findings({ license: 'apache-2.0', description: '<p>Own files: CC0 1.0.</p>' }, cff(PERSON, 'CC0-1.0'), vendored), /archive pass/);
+  assert.match(findings({ communities: [{ identifier: 'physproof' }] }), /archive pass/);
   for (const [changes, expected, citation, config] of [
     ['{', /not valid JSON/],
     [{ title: 'Four items' }, /the title is “Four items”/],
@@ -101,6 +102,8 @@ test('docs_gate holds the metadata for the permanent archive to CITATION.cff', (
     [{ license: 'cc-by-4.0', description: '<p>MIT</p>' }, /expected mit/],
     [{ version: '1.0' }, /version is not expected/],
     [{ language: undefined }, /language is missing/],
+    [{ communities: [] }, /communities must be a non-empty list/],
+    [{ communities: [{ identifier: 'Bad Slug' }] }, /communities must be a non-empty list/],
     [{ description: '<p>Write to josiah@example.org.</p>' }, /email address/],
     [{ description: '<script>x</script>' }, /<script> is not among/],
   ]) assert.match(findings(changes, citation, config), expected);

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- **Zenodo Community Routing, Preprint CFF References & `llms.txt` Academic Block (`docs/shared/papers.md`, `README.md`, `scripts/docs_gate.py`, `.zenodo.json`, `CITATION.cff`, `public/llms.txt`, `public/index.html`, `src/agent_interop.ts`):** added validated optional `communities` support to `docs_gate.py`, routed future Zenodo releases into `physproof` via `.zenodo.json`, added both unreviewed CC BY 4.0 Zenodo preprints (`10.5281/zenodo.25858984`, `10.5281/zenodo.25858954`) under `CITATION.cff` `references:`, added the Zenodo Community link to `docs/shared/papers.md`, added ORCID/Zenodo/preprint metadata to `public/llms.txt` and `FALLBACK_CITATION_CFF_BY_REPO`, and added `rel="me"` links for GitHub and the Zenodo Community in `public/index.html`.
 
 ## [0.19.175] - 2027-01-01
 ### Changed
