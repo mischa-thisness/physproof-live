@@ -156,12 +156,15 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
     """Strip duplicate fingerprints and null/empty optional fields for compact wire shard packing."""
     tier = doc.get("coverage_tier", "standard")
     if tier == "kernel_only":
+        pv = doc.get("provenance") or {}
+        pv = {
+            "dossier_version": pv.get("dossier_version", "research_v3"),
+            "code_license": pv.get("code_license", "CC0-1.0"),
+        }
         out: dict[str, Any] = {
             "coverage_tier": "kernel_only",
-            "provenance": {
-                "dossier_version": (doc.get("provenance") or {}).get("dossier_version", "research_v3"),
-                "code_license": (doc.get("provenance") or {}).get("code_license", "CC0-1.0"),
-            },
+            # Left out when it says the usual thing, as on the standard pages.
+            **({} if pv == {"dossier_version": "research_v3", "code_license": "CC0-1.0"} else {"provenance": pv}),
             "summary": doc.get("summary") or {},
             "literature": {"bib_keys": ((doc.get("literature") or {}).get("bib_keys") or ["PhysProof2026"])[:2]},
             "open_next_step": doc.get("open_next_step", "Maintain RootGates parity."),
