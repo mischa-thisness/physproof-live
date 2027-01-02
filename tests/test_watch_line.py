@@ -1,4 +1,6 @@
 import io, json, unittest
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 import watch_line as w
 
 GOOD = {"v": 1, "run": "ring-cal-07", "n": 1, "t": 1798900000, "plan": "1a2b3c4", "part": "planted signals", "done": 3, "of": 9}

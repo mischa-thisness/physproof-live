@@ -41,7 +41,6 @@
 .clk-band-scale{fill:var(--ink-2);font-size:var(--fs-s)}
 .clk-zero{stroke:var(--rule-bright);stroke-width:1;stroke-dasharray:4 4}
 .clk-zero-label{fill:var(--ink-3);font-size:var(--fs-s)}
-.clk-empty-bg{fill:var(--s1)}
 .clk-empty-svg{fill:var(--ink-2);font-size:var(--fs)}
 .clk-gap{stroke:var(--sorry);stroke-width:1.4;opacity:.72}
 .clk-mark-s1{fill:none;stroke:var(--ink-0);stroke-width:1.6}

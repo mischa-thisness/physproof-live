@@ -417,15 +417,18 @@ function renderTimelineSvg(doc, svgRoot, oldRows, newRows) {
     group.append(
       svgEl('rect', { x: 4, y: band.yTop, width: 552, height: 84, rx: 3, class: 'clk-track' }),
       svgEl('text', { x: 14, y: band.yTop + 18, class: 'clk-band-label' }, band.title),
-      svgEl('text', { x: 14, y: band.yCenter + 4, class: 'clk-zero-label' }, 'Δ=0'),
-      svgEl('line', { x1: 48, y1: band.yCenter, x2: 546, y2: band.yCenter, class: 'clk-zero' })
+      svgEl('text', { x: 14, y: band.yCenter + 4, class: 'clk-zero-label' }, 'Δ=0')
     );
     if (band.rows.length) {
-      group.append(svgEl('text', { x: 546, y: band.yTop + 18, 'text-anchor': 'end', class: 'clk-band-scale' }, `±${fmtInt(maxAbs)} cyc`));
+      group.append(
+        svgEl('line', { x1: 48, y1: band.yCenter, x2: 546, y2: band.yCenter, class: 'clk-zero' }),
+        svgEl('text', { x: 546, y: band.yTop + 18, 'text-anchor': 'end', class: 'clk-band-scale' }, `±${fmtInt(maxAbs)} cyc`)
+      );
     }
     if (!band.rows.length) {
       group.append(
-        svgEl('rect', { x: 244, y: band.yCenter - 10, width: 106, height: 20, rx: 2, class: 'clk-empty-bg' }),
+        svgEl('line', { x1: 48, y1: band.yCenter, x2: 228, y2: band.yCenter, class: 'clk-zero' }),
+        svgEl('line', { x1: 366, y1: band.yCenter, x2: 546, y2: band.yCenter, class: 'clk-zero' }),
         svgEl('text', { x: 297, y: band.yCenter + 4, 'text-anchor': 'middle', class: 'clk-empty-svg' }, EMPTY_FEED_TEXT)
       );
     } else {

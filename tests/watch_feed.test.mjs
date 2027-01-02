@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createRuns, followWatch, loadWatch, parseWatch, standing } from './watch_feed.js';
+import { createRuns, followWatch, loadWatch, parseWatch, standing } from '../public/watch_feed.js';
 
 const line = (kind, n, more = {}, job = 'ring', run = 'ring-cal-07') =>
   `[WATCH|${job}|${kind}] ${JSON.stringify({ v: 1, run, n, t: 1798900000 + n, plan: '1a2b3c4', part: 'planted signals', done: n, of: 9, ...more })}`;

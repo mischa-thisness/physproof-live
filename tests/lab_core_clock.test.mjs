@@ -186,7 +186,7 @@ test('empty feed shows "No run yet.", UNFINISHED notice, anti-peeking text, scop
   assert.equal(root.byId('clk-counter-old').textContent, EMPTY_FEED_TEXT);
   assert.equal(root.byId('clk-counter-new').textContent, EMPTY_FEED_TEXT);
 
-  // Zero plotted SVG marks and both bands say "No run yet."
+  // Zero plotted SVG marks, both bands say "No run yet.", and no dashed centerline cuts through the text
   const svg = root.byId('clk-timeline-svg');
   assert.equal(svg.findAll((n) => n.tagName === 'circle' || n.tagName === 'path').length, 0);
   assert.equal(svg.findAll((n) => n.className === 'clk-empty-svg').length, 2);
@@ -194,6 +194,13 @@ test('empty feed shows "No run yet.", UNFINISHED notice, anti-peeking text, scop
     svg.findAll((n) => n.className === 'clk-empty-svg').map((n) => n.textContent),
     [EMPTY_FEED_TEXT, EMPTY_FEED_TEXT]
   );
+  const zeroLines = svg.findAll((n) => n.className === 'clk-zero');
+  assert.equal(zeroLines.length, 4, 'each empty row breaks the dashed baseline into left and right segments');
+  for (const line of zeroLines) {
+    const x1 = Number(line.getAttribute('x1'));
+    const x2 = Number(line.getAttribute('x2'));
+    assert.ok(x2 <= 228 || x1 >= 366, `dashed line [${x1}, ${x2}] must not cross the centered "No run yet." text`);
+  }
 
   // All 8 pass marks present and unjudged; all 6 proof steps at "not started" with data-lean-mod chips
   const marks = root.findAll((n) => n.className === 'clk-mark');
