@@ -606,6 +606,26 @@ export const DOC_META = Object.freeze({
     date: '2026-12-30', docType: 'blueprint', signal: 'Not run yet', words: 729,
     summary: 'Which sums the trial would compute, how they are checked and when it stops, written down before any machine is rented.',
   },
+  'forge:docs/research/2027-01-01_r8_order_exam_receipt.md': {
+    date: '2027-01-01', docType: 'receipt', signal: '1 of 4 goals met', words: 5096,
+    summary: 'An exam with 31 kinds of orders that no model had seen. The networks err in 39 to 44 percent of cases, and each takes at least one kind of fake for spacetime every time. Counting small patterns tells curved from flat better. Only the number of dimensions was estimated better by a network, by a small margin.',
+  },
+  'forge:docs/research/2027-01-01_r8_order_4_results.md': {
+    date: '2027-01-01', docType: 'receipt', signal: '0 of 5 rules held', words: 4911,
+    summary: 'Fakes built so that they can’t come from one region without holes, gaps or narrow necks. Two networks, two short rules and simple counting each accepted between 44 and 71 percent of them. A fourth kind of fake was withdrawn, because it was two distant pieces of ordinary flat space. No short rule kept enough of what the networks gain.',
+  },
+  'forge:docs/research/2027-01-01_r8_order_5e_report.md': {
+    date: '2027-01-01', docType: 'receipt', signal: 'Proved in Lean since', words: 4612,
+    summary: 'In two dimensions, a number that needs only the order among four random events has its smallest value exactly at the flat diamond. The report gives a short proof and checks it with exact fractions. The fact about permutations behind it was known since 2019. The same statement is proved in our Lean library now.',
+  },
+  'forge:docs/research/2027-01-01_r8_order_plan.md': {
+    date: '2027-01-01', docType: 'blueprint', signal: 'Eight dated changes', words: 6881,
+    summary: 'Five questions, with limits written down before the main training: can networks recognise spacetime from order alone, tell curved from flat, estimate the dimension, be replaced by a short rule, and do so without using traces of our programs? Eight dated changes are listed with what each replaced.',
+  },
+  'forge:docs/research/2027-01-01_r8_order_stage1_pilot_receipt.md': {
+    date: '2027-01-01', docType: 'receipt', signal: 'Six faults found', words: 3959,
+    summary: 'A trial at one tenth of the size, to find mistakes while they are cheap. It found six. One of them: two programs that should build the same kind of fake built different ones, and every model could tell them apart. The scores in it are early ones and don’t count as results.',
+  },
   'forge:docs/research/2027-01-01_r8_area_breakers_results.md': {
     date: '2027-01-01', docType: 'receipt', signal: '8 families · 0 of 5', words: 4188,
     summary: 'Eight families of lattice models in which entropy can outgrow the surface, and five controls in which it should not. Growth was seen in every family up to the largest size computed, for some models only in runs added afterwards. No control showed it. Finite sizes prove nothing beyond them.',
@@ -1447,6 +1467,11 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Can Networks Recognise Spacetime From Order Alone? They Failed an Exam With 31 Kinds They Had Never Seen (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2027-01-01_r8_order_exam_receipt.md' },
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Fakes Built on Purpose, and Short Rules From Counted Patterns: No Rule Held (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2027-01-01_r8_order_4_results.md' },
+          { kind: 'AUDIT', tag: 'PAPER PROOF · CHECKED', title: 'The Order Among Four Events Is Enough to Tell a Flat Diamond in Two Dimensions (Proof on Paper, Since Proved in Lean)', repo: 'forge', path: 'docs/research/2027-01-01_r8_order_5e_report.md' },
+          { kind: 'SPEC', tag: 'PLAN · ORDER', title: 'Plan for Networks That Read the Order of Events: Five Questions, Limits and Eight Dated Changes', repo: 'forge', path: 'docs/research/2027-01-01_r8_order_plan.md' },
+          { kind: 'AUDIT', tag: 'TRIAL RUN', title: 'Trial at One Tenth of the Size: Six Faults Found Before the Main Runs', repo: 'forge', path: 'docs/research/2027-01-01_r8_order_stage1_pilot_receipt.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Eight Families of Lattices Where Entropy Outgrows the Surface, and Five Controls Where It Does Not (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2027-01-01_r8_area_breakers_results.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'How Much Entropy a Lattice With an Energy Gap Can Hold per Piece of Surface: a Curve for Each Limit, No Largest Value (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2027-01-01_r8_area_search_results.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Does Shared Information Fade With Distance? Four Free Fields and a Control on Finer and Finer Lattices (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2027-01-01_r8_area_decay_results.md' },

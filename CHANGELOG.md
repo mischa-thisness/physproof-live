@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **2 Proof Pages (`dossiers/`, `plain/`):** the share of ordered pairs in an expanding space (`PP-0606`, `PP-0607`), and one checked step of an ideal pendulum (`PP-0609`).
 - **Pictures `414` and `415`:** the share of ordered pairs in flat and in expanding space, with a simulation, and the box around every motion that starts in a cell.
 - **3 Journal Entries (`chronicle/milestones.json`):** whether the order of events can tell that space expands, how whole numbers can stand for endlessly many motions, and how neural networks failed an exam about order.
-- **Newest Forge State:** the causal-order results of round eight (computed, not proved), with their reports and raw data.
+- **Newest Forge State:** the causal-order results of round eight (computed, not proved), with five reports in the document list (`public/docs_data.js`).
 
 ### Fixed
 - **A Test That Looked Too Early (`tests/control_pages.test.mjs`):** it took a page that had not loaded yet for a page that is shown, and failed once on GitHub. It now waits for the page.
