@@ -390,7 +390,7 @@ test('MCP 2025-11-25 resource templates, guided prompts, protocol headers, SSE 4
   const infoJson = await infoGet.json();
   assert.equal(infoJson.tools_count, 23);
   assert.equal(infoJson.resources_count, 20);
-  assert.equal(infoJson.resource_templates_count, 6);
+  assert.equal(infoJson.resource_templates_count, 8);
   assert.equal(infoJson.prompts_count, 5);
   assert.equal(infoJson.rooms.length, 6);
 

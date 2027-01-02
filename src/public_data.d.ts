@@ -145,3 +145,59 @@ declare module '*search_concepts.js' {
   export function prepareAgentSearchQuery(rawQuery: string): PreparedAgentSearchQuery;
   export function scoreAgentText(hayRaw: string, prepared: PreparedAgentSearchQuery, titleBoostRaw?: string): number;
 }
+
+declare module '*lab_cards.js' {
+  export const STATUS: Readonly<Record<string, readonly [string, string, string, string]>>;
+  export const GRADE: Readonly<Record<string, string>>;
+  export const THEMES: ReadonlyArray<readonly [string, readonly string[]]>;
+  export const CARDS: Readonly<
+    Record<string, readonly [string, string, string, string, string, string, Readonly<Record<string, string>>]>
+  >;
+  export const ALIASES: Readonly<Record<string, string>>;
+  export function orderedThemes(pages?: ReadonlyArray<{ key: string }>): Array<readonly [string, readonly string[]]>;
+}
+
+declare module '*papers.js' {
+  export interface ProjectPaper {
+    title: string;
+    subtitle: string;
+    pdf: string;
+    zip: string;
+    doi: string;
+    doiUrl: string;
+    conceptDoi: string;
+    docPath: string;
+    state: string;
+  }
+  export const ALL_PAPERS: ReadonlyArray<ProjectPaper>;
+  export const PAPER_PLACES: ReadonlyArray<string>;
+  export function paperAt(place: string): (ProjectPaper & { why: string }) | null;
+}
+
+declare module '*pillars_popover.js' {
+  export const PILLAR_CATALOG: ReadonlyArray<{ id: string; code: string; label: string }>;
+  export const STACK_GRADES: ReadonlyArray<{ id: string; label: string; short: string; desc: string }>;
+  export interface PillarSummaryEntry {
+    id: string;
+    code: string;
+    label: string;
+    tagCount: number;
+    moduleCount: number;
+    scopedCount: number;
+    grades: Record<string, number>;
+    gradeModules: Record<string, string[]>;
+    modules: string[];
+    verifyKeys: string[];
+    verifyCount: number;
+  }
+  export interface PillarsSummaryResult {
+    pillars: PillarSummaryEntry[];
+    maxScoped: number;
+    totalTags: number;
+    totalScoped: number;
+    totalProofs: number;
+    totalGrades: Record<string, number>;
+    gradeModules: Record<string, string[]>;
+  }
+  export function summarizePillars(tagsDoc: unknown, proofsDoc?: unknown): PillarsSummaryResult;
+}

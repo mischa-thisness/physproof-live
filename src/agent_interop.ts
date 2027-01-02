@@ -35,6 +35,15 @@ import {
   prepareAgentSearchQuery,
   scoreAgentText,
 } from '../public/search_concepts.js';
+import {
+  ALIASES as LAB_CARD_ALIASES,
+  CARDS as LAB_CARDS,
+  GRADE as LAB_CARD_GRADE,
+  STATUS as LAB_CARD_STATUS,
+  THEMES as LAB_CARD_THEMES,
+} from '../public/lab_cards.js';
+import { ALL_PAPERS, PAPER_PLACES, paperAt } from '../public/papers.js';
+import { PILLAR_CATALOG, STACK_GRADES, summarizePillars } from '../public/pillars_popover.js';
 
 export const CONTENT_SIGNAL_HEADER = 'search=yes, ai-input=yes, ai-train=yes, use=full';
 export const TDM_RESERVATION_HEADER = '0';
@@ -222,9 +231,221 @@ export const LAB_SUITE_CONFIG = {
     hashRoute: '/#lab/v2',
     title: 'Experimental Verification Multi-Lab v2 Master Index',
   },
+  magic: {
+    r2Key: 'head/lab-magic.json',
+    assetPath: '/data/lab-magic.json',
+    publicPath: '/lab-magic.json',
+    hashRoute: '/#lab/magic',
+    title: 'Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Lab',
+  },
+  ym: {
+    r2Key: 'head/lab-ym.json',
+    assetPath: '/data/lab-ym.json',
+    publicPath: '/lab-ym.json',
+    hashRoute: '/#lab/ym',
+    title: 'Constructive Yang-Mills Area Law, FMS Higgs & 3D Singer-Gribov Observatory',
+  },
+  chain: {
+    r2Key: null, // only a site release changes it
+    assetPath: '/data/lab-chain.json',
+    publicPath: '/lab-chain.json',
+    hashRoute: '/#lab/chain',
+    title: 'From Information to Einstein’s Equation, Link by Link',
+  },
+  exhibits: {
+    r2Key: null, // only a site release changes it
+    assetPath: '/data/exhibits.json',
+    publicPath: '/exhibits.json',
+    hashRoute: '/#lab/all',
+    title: 'Curated Observatory Exhibits (13 Interactive Exhibits)',
+  },
 } as const;
 
 export type LabSuiteKey = keyof typeof LAB_SUITE_CONFIG;
+
+export const DATASET_RESOURCE_NAMES = [
+  'tours',
+  'exhibits',
+  'chain',
+  'papers',
+  'proof-checks',
+  'pillars',
+  'vertical-rays',
+  'splitk',
+  'live-stories',
+  'live-journal',
+  'live-pictures',
+  'lab-cards',
+  'counts',
+  'build-profile',
+] as const;
+
+export type DatasetResourceName = (typeof DATASET_RESOURCE_NAMES)[number];
+
+/** Canonical mirror of public/vertical_ray.js VERTICAL_PROOF_RAYS (locked 1:1 by tests/agent_feature_parity.test.mjs). */
+export const VERTICAL_PROOF_RAYS_DATA = Object.freeze([
+  Object.freeze({
+    id: 'stage0_tri_isa',
+    label: 'STAGE-0 BOOT',
+    badge: 'PURE CIC₀ · 0 AXIOMS · 3 ISAs',
+    summary: 'Lrat0 → stage0_lrat.wasm → RV64 translation validation → SKY130 vault gate.',
+    layers: Object.freeze([
+      { id: 'lrat0_lean', layer: 'L1 · LEAN 4 PURE CIC₀', label: 'PhysProofSoC.Lrat0 (#103)', kind: 'nanoda', proofKey: 'soc_lrat0_stage0_cic0', decl: 'PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle', url: '/proof-soc_lrat0_stage0_cic0.ndjson.gz', detail: 'Universal LRAT & VCG-binding soundness (0 axioms, 0 Quot)' },
+      { id: 'lrat_wasm', layer: 'L2 · 3-ISA RUST WASM', label: 'stage0_lrat.wasm', kind: 'lrat_wasm', detail: 'Live #![no_std] binary RUP+VCG gate across RV64GC, AArch64 & x86-64' },
+      { id: 'rv64_tv', layer: 'L3 · RV64 BINARY TV', label: 'Stage0LratValidation (#109)', kind: 'nanoda', proofKey: 'stage0_lrat_rv64_cic0', decl: 'PhysProofOS.Stage0LratValidation.stage0_lrat_rv64_validation_cic0_bundle', url: '/proof-stage0_lrat_rv64_cic0.ndjson.gz', detail: 'RV64GC machine-code translation validation of the compiled Stage-0 checker (0 axioms)' },
+      { id: 'cmos_vault', layer: 'L4 · SKY130 SILICON', label: 'Cmos0 Vault Gate', kind: 'nanoda', proofKey: 'cmos0_vault_gate', decl: 'PhysProofSoC.Cmos0.cmos0_vault_gate_blocks_non_mmode', url: '/proof-cmos0_vault_gate.ndjson.gz', detail: 'Transistor-level SKY130 130 nm CMOS M-mode vault gate (0 axioms)' },
+    ]),
+  }),
+  Object.freeze({
+    id: 'neural_control_pcbm',
+    label: 'NEURAL CONTROL',
+    badge: 'PURE CIC₀ · Q4.11 · BIT-EXACT',
+    summary: 'α-CROWN bound → Q4.11 Lyapunov checks on sample boxes → Stage-0 gate → PMP lock byte.',
+    layers: Object.freeze([
+      { id: 'alpha_crown', layer: 'L1 · α-CROWN SPEC', label: 'Alpha-CROWN Beats Chord', kind: 'nanoda', proofKey: 'alpha_crown_beats_chord', decl: 'PhysProof.NeuralControl.KernelReplay.alpha_zero_slope_beats_symmetric_chord_lower', url: '/proof-alpha_crown_beats_chord.ndjson.gz', detail: 'Exact integer affine relaxation beats symmetric chord lower bound (0 axioms)' },
+      { id: 'cartpole4d', layer: 'L2 · 4D CARTPOLE', label: 'CartPole4D Cert (#104)', kind: 'nanoda', proofKey: 'cartpole4d_crown_e4', decl: 'PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate', url: '/proof-cartpole4d_crown_e4.ndjson.gz', detail: '3 of 2,199 Q4.11 Aff4 boxes replayed (tightest, one outside, one inside), leaf counts, 1-LSB & u=0 rejected, lowered to 242-insn .pcbm' },
+      { id: 'lrat_gate', layer: 'L3 · .pcbm ADMISSION', label: 'stage0_lrat.wasm Gate', kind: 'lrat_wasm', detail: 'Linear-time O(|P|) VMP1 admission gate enforcing bounded WCET & locked arena' },
+      { id: 'pmp_lock', layer: 'L4 · CMOS PMP LOCK', label: 'Cmos0 PMP Lock-Byte', kind: 'nanoda', proofKey: 'cmos0_pmp_lock_byte', decl: 'PhysProofSoC.Cmos0.cmos0_pmp_lock_byte_immutable', url: '/proof-cmos0_pmp_lock_byte.ndjson.gz', detail: 'Irreversible hardware PMP lock-byte enforcing W^X actuator memory envelope' },
+    ]),
+  }),
+  Object.freeze({
+    id: 'landauer_silicon',
+    label: 'LANDAUER',
+    badge: 'DUAL B3+E3 · 300 K CMOS',
+    summary: 'Published bit-erasure measurements (E3) → zeroize RTL → 300 K SKY130 slice → Stage-0 gate.',
+    layers: Object.freeze([
+      { id: 'landauer_e4', layer: 'L1 · E3 LAB DATA', label: 'Landauer Erasure E3', kind: 'nanoda', proofKey: 'landauer_raw_trajectory_e4', decl: 'PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_certificate', url: '/proof-landauer_raw_trajectory_e4.ndjson.gz', detail: 'Zero-axiom Lean certificate over one published value' },
+      { id: 'landauer_rtl', layer: 'L2 · SILICON RTL', label: 'LandauerTile Zeroize', kind: 'nanoda', proofKey: 'soc_landauer_zeroize', decl: 'PhysProofSoC.LandauerTile.bitErasures_zeroize_exact', url: '/proof-soc_landauer_zeroize.ndjson.gz', detail: 'Exact hardware bit-erasure counter on CUSTOM0 zeroize instruction' },
+      { id: 'landauer_cmos', layer: 'L3 · SKY130 300 K', label: 'Cmos0 Landauer Slice', kind: 'nanoda', proofKey: 'cmos0_landauer_sky130', decl: 'PhysProofSoC.Cmos0.cmos0_landauer_slice_sky130_300k', url: '/proof-cmos0_landauer_sky130.ndjson.gz', detail: 'Transistor-level SKY130 300 K thermodynamic lower-bound compliance (0 axioms)' },
+      { id: 'lrat_gate', layer: 'L4 · STAGE-0 GATE', label: 'stage0_lrat.wasm Gate', kind: 'lrat_wasm', detail: 'In-TCB bare-metal proof admission gate verified locally on visitor CPU' },
+    ]),
+  }),
+  Object.freeze({
+    id: 'wcmac61_crypto',
+    label: 'CRYPTOGRAPHY',
+    badge: 'SOC-012 CT · B3 SILICON',
+    summary: 'wcMac61 over GF(2^61 − 1) → RV64 ROM → Mac61Tile → constant-time multiplier control.',
+    layers: Object.freeze([
+      { id: 'mac_spec', layer: 'L1 · ITS CRYPTO SPEC', label: 'wcMac61 Unique Key', kind: 'nanoda', proofKey: 'leanos_wc_mac61', decl: 'PhysProofISA.ItsCrypto.wcMac61_universal_unique_key', url: '/proof-leanos_wc_mac61.ndjson.gz', detail: 'Information-theoretic 2^-61 forgery bound in finite field GF(2^61 - 1)' },
+      { id: 'mac_rv64', layer: 'L2 · RV64 ROM', label: 'P61 RV64 Machine Code', kind: 'nanoda', proofKey: 'leanos_p61_rv64_mac', decl: 'PhysProofOS.P61Rv64Mac.wcMac61Routine_universal_unique_key', url: '/proof-leanos_p61_rv64_mac.ndjson.gz', detail: 'Executable RV64IM routine proved refinement-equivalent to wcMac61' },
+      { id: 'mac_rtl', layer: 'L3 · RTL TILE EQ', label: 'hwMac61 == wcMac61', kind: 'nanoda', proofKey: 'soc_mac61_eq', decl: 'PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61', url: '/proof-soc_mac61_eq.ndjson.gz', detail: 'Synthesizable Verilog Mac61Tile bit-exact equivalence' },
+      { id: 'ct_mul', layer: 'L4 · SOC-012 CT RTL', label: 'pp_ct_mul_ctrl (CT)', kind: 'nanoda', proofKey: 'soc_rtl_ir_ct_mul', decl: 'PhysProofSoC.RtlIr.ir_ct_mul_ctrl_operand_independent', url: '/proof-soc_rtl_ir_ct_mul.ndjson.gz', detail: 'Operand-independent constant-time multiplier latency (0 secret-timing leak)' },
+    ]),
+  }),
+]);
+
+function buildLabCatalogData(origin: string) {
+  const themeByKey = new Map<string, string>();
+  const themes = LAB_CARD_THEMES.map(([name, keys]) => {
+    for (const k of keys) themeByKey.set(k, name);
+    return { name, keys: [...keys] };
+  });
+  const cards = LAB_CARD_THEMES.flatMap(([themeName, keys]) =>
+    keys
+      .filter((k) => Object.prototype.hasOwnProperty.call(LAB_CARDS, k))
+      .map((key) => {
+        const [title, formula, result, tone, status, grade, facts] = LAB_CARDS[key];
+        const statusInfo = LAB_CARD_STATUS[status];
+        return {
+          key,
+          theme: themeName,
+          title,
+          formula,
+          result,
+          tone,
+          status,
+          status_label: statusInfo ? statusInfo[0] : '',
+          grade: grade || null,
+          grade_label: grade && LAB_CARD_GRADE[grade] ? LAB_CARD_GRADE[grade] : null,
+          facts,
+          view_url: `${origin}/#lab/${key}`,
+        };
+      })
+  );
+  return {
+    total_cards: cards.length,
+    themes_count: themes.length,
+    themes,
+    cards,
+    status_legend: Object.fromEntries(
+      Object.entries(LAB_CARD_STATUS).map(([k, [label, tone, tech, plain]]) => [k, { label, tone, tech, plain }])
+    ),
+    grade_legend: LAB_CARD_GRADE,
+    aliases: LAB_CARD_ALIASES,
+  };
+}
+
+function buildPapersCatalogData(origin: string) {
+  return {
+    count: ALL_PAPERS.length,
+    papers: ALL_PAPERS.map((p) => ({
+      ...p,
+      pdf_url: `${origin}${p.pdf}`,
+      zip_url: `${origin}${p.zip}`,
+      proxy_url: `${origin}/?src=${encodeURIComponent(p.docPath)}&repo=live`,
+    })),
+    places: PAPER_PLACES.map((place) => {
+      const hit = paperAt(place);
+      return {
+        place,
+        paper_title: hit?.title ?? null,
+        doi: hit?.doi ?? null,
+        pdf_url: hit ? `${origin}${hit.pdf}` : null,
+        why: hit?.why ?? null,
+      };
+    }),
+  };
+}
+
+function computeWhoIsAtWork(
+  events: Array<Record<string, unknown>>,
+  builds: Array<Record<string, unknown>>,
+  nowMs = Date.now()
+): {
+  agents: Array<{ name: string; is_active: boolean; running_builds: number; last_ts: number; age_ms: number | null }>;
+  quiet_ms: number;
+} {
+  const agentOf = (model: unknown): string => {
+    const s = String(model || '');
+    if (/claude/i.test(s)) return 'Claude';
+    if (/gemini|antigravity/i.test(s)) return 'Gemini';
+    return '';
+  };
+  const steps = new Map<string, { ts: number; isNote: boolean }>();
+  for (const ev of events) {
+    const name = agentOf(ev.model);
+    const ts = Number(ev.ts) || 0;
+    if (!name || ts <= 0) continue;
+    const prev = steps.get(name);
+    if (!prev || ts >= prev.ts) {
+      steps.set(name, { ts, isNote: String(ev.kind || '').toLowerCase() === 'status' });
+    }
+  }
+  const runningByAgent = new Map<string, number>();
+  let anyRunning = false;
+  for (const b of builds) {
+    const st = String(b.status || '').toLowerCase();
+    const last = Number(b.updated_at || b.started_at || 0);
+    if (st === 'running' && last > 0 && nowMs - last < 5 * 60 * 1000) {
+      anyRunning = true;
+      const name = agentOf(b.model || asRecord(b.host)?.model);
+      if (name) runningByAgent.set(name, (runningByAgent.get(name) || 0) + 1);
+    }
+  }
+  const names = new Set<string>([...steps.keys(), ...runningByAgent.keys()]);
+  const agents = [...names]
+    .map((name) => {
+      const st = steps.get(name);
+      const running = runningByAgent.get(name) || 0;
+      const lastTs = st?.ts || 0;
+      const ageMs = lastTs > 0 ? Math.max(0, nowMs - lastTs) : null;
+      const isActive = running > 0 || (ageMs !== null && ageMs <= 10 * 60 * 1000);
+      return { name, is_active: isActive, running_builds: running, last_ts: lastTs, age_ms: ageMs };
+    })
+    .sort((a, b) => Number(b.is_active) - Number(a.is_active) || (a.age_ms ?? Infinity) - (b.age_ms ?? Infinity));
+  const quietMs = agents.length > 0 && !agents[0].is_active && !anyRunning ? (agents[0].age_ms ?? 0) : 0;
+  return { agents, quiet_ms: quietMs };
+}
 
 /** The library's areas, for lists and descriptions. Whether an area exists at the moment is up to `libraryHasArea`. */
 export const DOSSIER_AREAS = [
@@ -670,6 +891,13 @@ export async function buildLiveOverviewData(
       vertical_threads_count: Array.isArray(chron.vertical_threads) ? chron.vertical_threads.length : null,
       head_metrics: (chron.head as { metrics?: unknown } | undefined)?.metrics || null,
     },
+    observatory_surface: {
+      lab_cards_count: Object.keys(LAB_CARDS).length,
+      lab_themes_count: LAB_CARD_THEMES.length,
+      vertical_proof_rays_count: VERTICAL_PROOF_RAYS_DATA.length,
+      preprint_papers_count: ALL_PAPERS.length,
+      pillars_count: PILLAR_CATALOG.length,
+    },
     live_feeds: liveStatus,
     telemetry: telSummary,
     endpoints: {
@@ -677,14 +905,18 @@ export async function buildLiveOverviewData(
       json_overview: `${origin}/ (Accept: application/json)`,
       llms_full: `${origin}/llms-full.txt`,
       meta: `${origin}/meta.json`,
+      counts: `${origin}/counts.json`,
       lean_tags: `${origin}/tags.json`,
       lean_env_manifest: `${origin}/env-manifest.json`,
       lean_grad_frontier: `${origin}/grad-frontier.json`,
       lean_citation_lock: `${origin}/citation-lock.json`,
       lean_dossier_template: `${origin}/dossier-{area}.json`,
+      lean_plain_template: `${origin}/plain-{area}.json`,
+      build_profile: `${origin}/build-profile.json`,
       rlvr_dossiers: `${origin}/rlvr-dossiers.jsonl`,
       epistemic_manifest: `${origin}/epistemic-manifest.json`,
       proofs_manifest: `${origin}/proofs.json`,
+      proof_checks: `${origin}/proof-checks.json`,
       riscv_os: `${origin}/lean-os.json`,
       silicon_rtl: `${origin}/soc.json`,
       metal_workbench: `${origin}/metal-status.json`,
@@ -694,16 +926,25 @@ export async function buildLiveOverviewData(
       engine_json: `${origin}/engine.json`,
       control_cert: `${origin}/control-cert.json`,
       phase2_controllers: `${origin}/phase2-controllers.json`,
+      splitk_empirical: `${origin}/splitk-empirical.json`,
       tours: `${origin}/tours.json`,
+      exhibits: `${origin}/exhibits.json`,
       raw_data_lab: `${origin}/lab.json`,
       pi_lab: `${origin}/lab-pi.json`,
       empirical_omnibus: `${origin}/lab-omnibus.json`,
       zeta_lab: `${origin}/lab-zeta.json`,
       expedition_quest: `${origin}/lab-quest.json`,
       live_gpu_sweep: `${origin}/lab-sweep.json`,
+      lab_magic: `${origin}/lab-magic.json`,
+      lab_ym: `${origin}/lab-ym.json`,
+      lab_chain: `${origin}/lab-chain.json`,
       lab_campaigns: `${origin}/lab-campaigns.json`,
       lab_silicon: `${origin}/lab-silicon.json`,
       lab_v2: `${origin}/lab-v2.json`,
+      live_stories: `${origin}/live-stories.json`,
+      live_journal: `${origin}/live-journal.json`,
+      live_pictures: `${origin}/live-pictures.json`,
+      papers: ALL_PAPERS.map((p) => `${origin}${p.pdf}`),
       source_proxy_template: `${origin}/?src={path}&repo=physproof|system|live|forge`,
       chronicle: `${origin}/chronicle.json`,
       history: `${origin}/history.json`,
@@ -827,8 +1068,7 @@ interface RlvrSummaryEntry {
   anti_goodhart_lesson: string;
 }
 
-let cachedPpl3Key = '';
-let cachedPpl3Catalog: Ppl3CatalogEntry[] | null = null;
+const cachedPpl3Catalogs = new Map<string, Ppl3CatalogEntry[]>();
 let cachedRlvrKey = '';
 let cachedRlvrMap: Map<string, RlvrSummaryEntry> | null = null;
 
@@ -842,7 +1082,8 @@ function decodePpl3Catalog(ppl3: Uint8Array): Ppl3CatalogEntry[] {
   const strLen = dv.getUint32(52, true);
   if (modCount === 0 || recOff + modCount * 32 > ppl3.byteLength || strOff + strLen > ppl3.byteLength) return [];
   const key = `${ppl3.byteLength}:${modCount}:${dv.getUint32(56, true)}`;
-  if (cachedPpl3Catalog && cachedPpl3Key === key) return cachedPpl3Catalog;
+  const cached = cachedPpl3Catalogs.get(key);
+  if (cached) return cached;
   const dec = new TextDecoder('utf-8');
   const out: Ppl3CatalogEntry[] = new Array(modCount);
   for (let i = 0; i < modCount; i++) {
@@ -862,8 +1103,8 @@ function decodePpl3Catalog(ppl3: Uint8Array): Ppl3CatalogEntry[] {
     out[i] = { module: mod, relPath, desc };
   }
   const clean = out.filter(Boolean);
-  cachedPpl3Key = key;
-  cachedPpl3Catalog = clean;
+  if (cachedPpl3Catalogs.size >= 4) cachedPpl3Catalogs.clear();
+  cachedPpl3Catalogs.set(key, clean);
   return clean;
 }
 
@@ -926,48 +1167,79 @@ export async function runUnifiedAgentSearch(
   request: Request,
   env: Env,
   queryRaw: string,
-  limitRaw = 12
+  limitRaw = 12,
+  includeVendor = false
 ): Promise<{
   query: string;
+  include_vendor: boolean;
   total_hits: number;
   hits: Array<{ layer: string; id: string; title: string; snippet: string; url: string; score: number }>;
 }> {
   const origin = new URL(request.url).origin;
   const query = queryRaw.trim().slice(0, 160);
   const limit = Math.max(1, Math.min(40, Math.floor(limitRaw || 12)));
-  if (!query) return { query: '', total_hits: 0, hits: [] };
+  if (!query) return { query: '', include_vendor: Boolean(includeVendor), total_hits: 0, hits: [] };
 
   const prepared = prepareAgentSearchQuery(query);
-  if (!prepared.slots.length) return { query, total_hits: 0, hits: [] };
+  if (!prepared.slots.length) return { query, include_vendor: Boolean(includeVendor), total_hits: 0, hits: [] };
   const scoreText = (text: string, title = ''): number => scoreAgentText(text, prepared, title);
 
-  const [tagsRes, proofsRes, socRes, osRes, chronRes, omniRes, piRes, zetaRes, silLabRes, questRes, bellRes, sweepRes, metalRes, forgeRes, ppl3Bytes, rlvrText, ...roomLives] =
-    await Promise.all([
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json'),
-      readJsonR2OrAsset<{ proofs?: Array<Record<string, unknown>> }>(env, request, 'proofs/manifest.json', '/data/proofs.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/manifest.json', '/data/soc.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
-      readJsonR2OrAsset<{ milestones?: Array<Record<string, unknown>> }>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-omnibus.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi-manifest.json', '/data/lab-pi.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta-manifest.json', '/data/lab-zeta.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/silicon-manifest.json', '/data/lab-silicon.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-quest.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-sweep.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/forge-status.json'),
-      readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
-      readTextR2OrAsset(env, request, 'head/rlvr-dossiers.jsonl', '/data/rlvr-dossiers.jsonl'),
-      ...(['main', 'lab', 'soc', 'lean-os'] as const).map(async (r) => {
-        const stub = env.LIVE_TRACE.getByName(r) as unknown as {
-          getEventsPage?: (opts: { limit?: number }) => Promise<{ events?: Array<Record<string, unknown>> }>;
-        };
-        if (typeof stub.getEventsPage !== 'function') return { room: r, page: null };
-        const page = await withTimeout(stub.getEventsPage({ limit: r === 'main' ? 80 : 30 }), 600, null);
-        return { room: r, page };
-      }),
-    ]);
+  const [
+    tagsRes,
+    proofsRes,
+    socRes,
+    osRes,
+    chronRes,
+    omniRes,
+    piRes,
+    zetaRes,
+    silLabRes,
+    questRes,
+    bellRes,
+    sweepRes,
+    magicRes,
+    ymRes,
+    chainRes,
+    exhibitsRes,
+    toursRes,
+    metalRes,
+    forgeRes,
+    ppl3Bytes,
+    vendorBytes,
+    rlvrText,
+    ...roomLives
+  ] = await Promise.all([
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json'),
+    readJsonR2OrAsset<{ proofs?: Array<Record<string, unknown>> }>(env, request, 'proofs/manifest.json', '/data/proofs.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/manifest.json', '/data/soc.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
+    readJsonR2OrAsset<{ milestones?: Array<Record<string, unknown>> }>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-omnibus.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi-manifest.json', '/data/lab-pi.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta-manifest.json', '/data/lab-zeta.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/silicon-manifest.json', '/data/lab-silicon.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-quest.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-sweep.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-magic.json', '/data/lab-magic.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-ym.json', '/data/lab-ym.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab-chain.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/exhibits.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tours.json', '/data/tours.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/metal-status.json', '/data/metal-status.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/forge-status.json'),
+    readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
+    includeVendor ? readBinaryR2OrAsset(env, request, 'head/vendor.bin', '/data/vendor.bin') : Promise.resolve(null),
+    readTextR2OrAsset(env, request, 'head/rlvr-dossiers.jsonl', '/data/rlvr-dossiers.jsonl'),
+    ...(['main', 'lab', 'soc', 'lean-os'] as const).map(async (r) => {
+      const stub = env.LIVE_TRACE.getByName(r) as unknown as {
+        getEventsPage?: (opts: { limit?: number }) => Promise<{ events?: Array<Record<string, unknown>> }>;
+      };
+      if (typeof stub.getEventsPage !== 'function') return { room: r, page: null };
+      const page = await withTimeout(stub.getEventsPage({ limit: r === 'main' ? 80 : 30 }), 600, null);
+      return { room: r, page };
+    }),
+  ]);
 
   const hits: Array<{ layer: string; id: string; title: string; snippet: string; url: string; score: number }> = [];
 
@@ -1268,6 +1540,138 @@ export async function runUnifiedAgentSearch(
       });
     }
   }
+  const magicDoc = (magicRes.data || null) as { certificates?: Array<Record<string, unknown>>; lean_modules?: string[] } | null;
+  for (const cert of magicDoc?.certificates || []) {
+    const { hay, snippet } = labRecordText(cert);
+    const sc = scoreText(`${hay} magic stabilizer polytope farkas`, String(cert.id || cert.title || cert.decl || ''));
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-magic',
+        id: String(cert.id || cert.decl || 'lab-magic'),
+        title: `Magic Lab: ${String(cert.title || cert.id || cert.decl || '')}`,
+        snippet: snippet || String(cert.decl || '').slice(0, 220),
+        url: `${origin}/lab-magic.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  const toRecordItems = (val: unknown): Array<Record<string, unknown>> =>
+    Array.isArray(val)
+      ? (val as Array<Record<string, unknown>>)
+      : val && typeof val === 'object'
+        ? Object.entries(val as Record<string, unknown>).map(([id, v]) =>
+            v && typeof v === 'object' && !Array.isArray(v)
+              ? { id, ...(v as Record<string, unknown>) }
+              : { id, value: v }
+          )
+        : [];
+  const ymDoc = (ymRes.data || null) as { title?: string; mutants?: unknown; closures?: unknown; tamper_mutants?: unknown } | null;
+  for (const item of [...toRecordItems(ymDoc?.mutants), ...toRecordItems(ymDoc?.closures), ...toRecordItems(ymDoc?.tamper_mutants)]) {
+    const { hay, snippet } = labRecordText(item);
+    const sc = scoreText(`${hay} ${item.label || ''} ${item.effect || ''} yang-mills gribov fms`, String(item.id || item.label || item.decl || ''));
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-ym',
+        id: String(item.id || item.key || 'lab-ym'),
+        title: `Yang-Mills Lab: ${String(item.label || item.title || item.decl || item.id || '')}`,
+        snippet: (snippet || String(item.effect || item.decl || '')).slice(0, 220),
+        url: `${origin}/lab-ym.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  const chainDoc = (chainRes.data || null) as { links?: Array<Record<string, unknown>>; joints?: Array<Record<string, unknown>> } | null;
+  for (const link of chainDoc?.links || []) {
+    const hay = `${link.id || ''} ${link.track || ''} ${link.a || ''} ${link.b || ''} ${link.claim || ''} ${link.status || ''} ${link.scope || ''} ${JSON.stringify(link.theorems || [])}`;
+    const sc = scoreText(hay, `${link.id || ''} ${link.a || ''} ${link.b || ''}`);
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-chain',
+        id: String(link.id || 'chain'),
+        title: `Chain [${link.id || ''}]: ${String(link.a || '')} → ${String(link.b || '')}`,
+        snippet: `${link.status || ''} · ${String(link.claim || link.scope || '').slice(0, 200)}`.trim(),
+        url: `${origin}/lab-chain.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  const exhibitsDoc = (exhibitsRes.data || null) as { exhibits?: Array<Record<string, unknown>> } | null;
+  for (const ex of exhibitsDoc?.exhibits || []) {
+    const hay = `${ex.slug || ''} ${ex.title || ''} ${ex.summary || ''} ${ex.journal_blurb || ''} ${ex.metric || ''} ${ex.pillar || ''}`;
+    const sc = scoreText(hay, `${ex.slug || ''} ${ex.title || ''}`);
+    if (sc > 0) {
+      hits.push({
+        layer: 'exhibit',
+        id: String(ex.slug || 'exhibit'),
+        title: `Exhibit: ${String(ex.title || ex.slug || '')}`,
+        snippet: `${ex.metric ? `${ex.metric} · ` : ''}${String(ex.summary || '').slice(0, 180)}`.trim(),
+        url: `${origin}/#lab/exhibits/${encodeURIComponent(String(ex.slug || ''))}`,
+        score: sc + 2,
+      });
+    }
+  }
+  const toursDoc = (toursRes.data || null) as { tours?: Array<Record<string, unknown>> } | null;
+  for (const tr of toursDoc?.tours || []) {
+    const hay = `${tr.id || ''} ${tr.short_label || ''} ${tr.title || ''} ${tr.pillar || ''} ${tr.lens || ''} ${JSON.stringify(tr.stops || [])}`;
+    const sc = scoreText(hay, `${tr.id || ''} ${tr.title || ''}`);
+    if (sc > 0) {
+      hits.push({
+        layer: 'tour',
+        id: String(tr.id || 'tour'),
+        title: `Guided Tour: ${String(tr.title || tr.short_label || tr.id || '')}`,
+        snippet: `${tr.pillar || ''} · ${Array.isArray(tr.stops) ? `${tr.stops.length} stops` : ''}`.trim(),
+        url: `${origin}/tours.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  for (const [key, entry] of Object.entries(LAB_CARDS)) {
+    const [title, formula, result, , status, , facts] = entry;
+    const factStr = Object.values(facts || {}).join(' ');
+    const hay = `${key} ${title} ${formula} ${result} ${status} ${factStr}`;
+    const sc = scoreText(hay, `${key} ${title}`);
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-card',
+        id: key,
+        title: `Lab: ${title}`,
+        snippet: `${result}${facts?.LEAN ? ` · ${facts.LEAN}` : ''}`.slice(0, 220),
+        url: `${origin}/#lab/${key}`,
+        score: sc + 1,
+      });
+    }
+  }
+  for (const paper of ALL_PAPERS) {
+    const hay = `${paper.title} ${paper.subtitle} ${paper.doi} ${paper.docPath} ${paper.state}`;
+    const sc = scoreText(hay, `${paper.title} ${paper.subtitle}`);
+    if (sc > 0) {
+      hits.push({
+        layer: 'paper',
+        id: paper.doi,
+        title: `Preprint: ${paper.title}`,
+        snippet: `${paper.subtitle} (${paper.doi})`.slice(0, 220),
+        url: `${origin}${paper.pdf}`,
+        score: sc + 2,
+      });
+    }
+  }
+  if (includeVendor && vendorBytes) {
+    const vendorCatalog = decodePpl3Catalog(vendorBytes);
+    for (const mod of vendorCatalog) {
+      const hay = `${mod.module} ${mod.desc}`;
+      const sc = scoreText(hay, mod.module);
+      if (sc > 0) {
+        hits.push({
+          layer: 'vendor-module',
+          id: mod.module,
+          title: mod.module,
+          snippet: (mod.desc || mod.relPath).slice(0, 220),
+          url: `${origin}/vendor.bin`,
+          score: sc + 2,
+        });
+      }
+    }
+  }
   const metalDoc = (metalRes.data || null) as { isas?: Array<Record<string, unknown>> } | null;
   for (const isa of metalDoc?.isas || []) {
     const hay = `${isa.id || ''} ${isa.name || ''} ${isa.maturity_stratum || ''} ${isa.isolation_mode || ''} ${isa.stage0_crate || ''} ${isa.isa_crate || ''}`;
@@ -1319,14 +1723,14 @@ export async function runUnifiedAgentSearch(
   }
 
   hits.sort((a, b) => b.score - a.score);
-  return { query, total_hits: hits.length, hits: hits.slice(0, limit) };
+  return { query, include_vendor: Boolean(includeVendor), total_hits: hits.length, hits: hits.slice(0, limit) };
 }
 
 export function buildInspectorSkillMarkdown(origin: string): string {
   return [
     `---`,
     `name: physproof-inspector`,
-    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones, prover-independent quorum & Plane-1 co-anchor records, formally modelled RISC-V OS, formally modelled Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 13 #lab panels / 9 lab JSON suites incl. live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
+    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 co-anchor records, formally modelled RISC-V OS, formally modelled Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 lab JSON suites incl. magic, ym, chain, exhibits & live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
     `---`,
     ``,
     `# PhysProof Live Inspector Skill`,
@@ -1338,19 +1742,19 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `## Fast Paths`,
     `1. **Remote MCP (Preferred)**: Connect any Streamable HTTP MCP client to \`${origin}/mcp\` (or \`https://mcp.physproof.thisness.us/\`) — zero auth, strictly read-only, ${MCP_TOOLS.length} tools + ${MCP_RESOURCES.length} resources + ${MCP_RESOURCE_TEMPLATES.length} dynamic URI templates + ${MCP_PROMPTS.length} guided prompts.`,
     `2. **Single-Request Live Briefing**: \`curl -H "Accept: text/markdown" ${origin}/\` (or \`Accept: application/json\`) · complete single-GET bundle at \`GET ${origin}/llms-full.txt\`.`,
-    `3. **Direct Lean 4 & Monograph Source**: \`GET ${origin}/?src=<path>&repo=physproof|system|live|forge\` (raw Lean 4 derivations, Verilog RTL, Rust OS, and Deep Research Markdown).`,
-    `4. **Unified Search & Live SSE**: \`GET ${origin}/.well-known/search?q=<topic>\` · tail live events via \`GET ${origin}/?log=live&room=main&format=sse\`.`,
+    `3. **Direct Lean 4 & Monograph Source**: \`GET ${origin}/?src=<path>&repo=physproof|system|live|forge\` (raw Lean 4 derivations, Verilog RTL, Rust OS, and Deep Research Markdown across all ${ALLOWLISTED_REPO_IDS.length} allowlisted repos).`,
+    `4. **Unified Search & Live SSE**: \`GET ${origin}/.well-known/search?q=<topic>\` (add \`&include_vendor=1\` for vendored Mathlib/TauCeti modules) · tail live events via \`GET ${origin}/?log=live&room=main&format=sse\`.`,
     ``,
     `## Layer Endpoints`,
-    `- **Lean 4 Corpus, Trust Surface & Frontier**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/grad-frontier.json\`, \`GET ${origin}/citation-lock.json\`, \`GET ${origin}/dossier-<area>.json\` (${DOSSIER_AREAS.length} areas), \`GET ${origin}/.well-known/graph?module=<Module>&direction=both&depth=1\`, \`GET ${origin}/rlvr-dossiers.jsonl\``,
-    `- **Prover-Independent Quorum & Non-Lean Co-Anchors**: \`GET ${origin}/epistemic-manifest.json\`, \`GET ${origin}/ro-crate-metadata.json\`, \`GET ${origin}/noetheron-fixtures.json\``,
+    `- **Lean 4 Corpus, Trust Surface & Frontier**: \`GET ${origin}/meta.json\`, \`GET ${origin}/counts.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/grad-frontier.json\`, \`GET ${origin}/citation-lock.json\`, \`GET ${origin}/dossier-<area>.json\` (${DOSSIER_AREAS.length} areas), \`GET ${origin}/plain-<area>.json\`, \`GET ${origin}/build-profile.json\`, \`GET ${origin}/.well-known/graph?module=<Module>&direction=both&depth=1\` (or \`?whatif_clear=<ModA,ModB>&rank_whatif=1\`), \`GET ${origin}/rlvr-dossiers.jsonl\``,
+    `- **Prover-Independent Quorum & Non-Lean Co-Anchors**: \`GET ${origin}/epistemic-manifest.json\`, \`GET ${origin}/proof-checks.json\`, \`GET ${origin}/ro-crate-metadata.json\`, \`GET ${origin}/noetheron-fixtures.json\``,
     `- **Formally Modelled Silicon RTL & Bare-Metal Workbench**: \`GET ${origin}/soc.json\`, \`GET ${origin}/metal-status.json\``,
     `- **Formally Modelled RISC-V OS**: \`GET ${origin}/lean-os.json\``,
     `- **Layer 6.5 Forge & Autonomous Synthesis Engine**: \`GET ${origin}/forge-status.json\`, \`GET ${origin}/engine.json\``,
-    `- **Track 5B & Phase-2 Control Certificates**: \`GET ${origin}/control-cert.json\`, \`GET ${origin}/phase2-controllers.json\`, \`GET ${origin}/tours.json\``,
-    `- **Experimental & Mathematical Physics Labs (9 suites)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (GPU sweep results), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
-    `- **Kernel Proofs (\`nanoda_lib\` + \`con-ron\`)**: \`GET ${origin}/proofs.json\` and \`GET ${origin}/proof-<key>.ndjson.gz\``,
-    `- **Epistemic Chronicle, History, Deltas & Syndication**: \`GET ${origin}/chronicle.json\`, \`GET ${origin}/history.json\`, \`GET ${origin}/changes.json\`, \`GET ${origin}/feed.xml\``,
+    `- **Track 5B, Phase-2 & Split-K Control Certificates**: \`GET ${origin}/control-cert.json\`, \`GET ${origin}/phase2-controllers.json\`, \`GET ${origin}/splitk-empirical.json\`, \`GET ${origin}/tours.json\``,
+    `- **Experimental & Mathematical Physics Labs (13 JSON suites + ${Object.keys(LAB_CARDS).length} #lab cards)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (GPU sweep results), \`GET ${origin}/lab-magic.json\` (Quantum Magic & Farkas), \`GET ${origin}/lab-ym.json\` (Yang-Mills & Gribov), \`GET ${origin}/lab-chain.json\` (Information → Einstein equation map), \`GET ${origin}/exhibits.json\` (13 curated exhibits), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
+    `- **Kernel Proofs (\`nanoda_lib\` + \`con-ron\` + \`con-leche\`)**: \`GET ${origin}/proofs.json\`, \`GET ${origin}/proof-checks.json\`, and \`GET ${origin}/proof-<key>.ndjson.gz\``,
+    `- **Epistemic Chronicle, History, Stories, Papers & Syndication**: \`GET ${origin}/chronicle.json\`, \`GET ${origin}/history.json\`, \`GET ${origin}/changes.json\`, \`GET ${origin}/live-stories.json\`, \`GET ${origin}/live-journal.json\`, \`GET ${origin}/live-pictures.json\`, \`GET ${origin}/papers/two-programs-kept-apart.pdf\`, \`GET ${origin}/papers/dark-energy.pdf\`, \`GET ${origin}/feed.xml\``,
     `- **Datasets, Citation & AI Training Opt-In**: \`GET ${origin}/datasets.json\`, \`GET ${origin}/CITATION.cff\`, \`GET ${origin}/formalization.yaml\`, \`GET ${origin}/ai.txt\`, \`GET ${origin}/.well-known/tdmrep.json\`, \`GET ${origin}/robots.txt\`, \`GET ${origin}/sitemap.xml\``,
     `- **Forever Live Feeds & Colab Builds (6 Canonical Rooms)**: \`GET ${origin}/?log=status\`, \`GET ${origin}/?log=live&room=main|lean-os|soc|lab|control|engine&limit=50\`, \`GET ${origin}/?log=live&room=main&format=sse\`, \`GET ${origin}/?log=live&room=main&format=ndjson&limit=50\`, \`GET ${origin}/?log=builds&room=main\`, \`GET ${origin}/?log=archive\``,
     `- **Live Edge Telemetry**: \`GET ${origin}/?log=telemetry-summary\`, \`GET ${origin}/?log=telemetry&limit=50\`, \`GET ${origin}/?log=sessions&limit=50\``,
@@ -1389,9 +1793,9 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_lean_query',
-    title: 'Query Lean 4 Corpus, Tags, Scopes & Area Dossiers',
+    title: 'Query Lean 4 Corpus, Tags, Scopes, Plain Texts, Pictures, Pillars & Area Dossiers',
     description:
-      `Search permanent PP-XXXX tags, HeadlineScopeLedger grades, PermanentSorryRegistry, and references.bib, or fetch one of the ${DOSSIER_AREAS.length} per-area Layer-2/3 dossier shards (e.g. physics, numbertheory, foundations, validation, algebra).`,
+      `Search permanent PP-XXXX tags, HeadlineScopeLedger grades, PermanentSorryRegistry, and references.bib, fetch any of the ${DOSSIER_AREAS.length} per-area Layer-2/3 dossier shards, optionally attach plain-English module descriptions (/plain-<area>.json), module pictures (/live-pictures.json), or the 9-pillar Depth & Pillars breakdown.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -1402,6 +1806,9 @@ export const MCP_TOOLS = [
           description: `Optional dossier area slug (${DOSSIER_AREAS.join(', ')}).`,
         },
         include_env_summary: { type: 'boolean', description: 'Include Tier-2 env-manifest.json summary.' },
+        include_plain: { type: 'boolean', description: 'Include plain-English plain/goal texts from /plain-<area>.json when area is set.' },
+        include_pictures: { type: 'boolean', description: 'Include matching module picture descriptions from /live-pictures.json.' },
+        include_pillars: { type: 'boolean', description: 'Include 9-pillar Depth & Pillars breakdown matching #pillars-pop.' },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
       },
       additionalProperties: false,
@@ -1421,12 +1828,13 @@ export const MCP_TOOLS = [
     name: 'physproof_proofs_list',
     title: 'List Kernel-Verified Lean 4 Proof Closures',
     description:
-      'List all curated lean4export v3.1.0 proof closures verified by upstream Rust nanoda_lib, with optional repo or keyword filter and direct download URLs.',
+      'List all curated lean4export v3.1.0 proof closures verified by upstream Rust nanoda_lib, with optional repo/keyword filters, per-checker SHA-256 attestations (/proof-checks.json), and direct download URLs.',
     inputSchema: {
       type: 'object',
       properties: {
         repo: { type: 'string', description: 'Optional filter by library: PhysProof, PhysProofISA, PhysProofOS or PhysProofSoC. PhysProofSystem gives all closures of the physproof-system repository. Any other text is searched in tier, module and key.' },
         query: { type: 'string', description: 'Optional keyword filter across declaration, key, and title.' },
+        include_checks: { type: 'boolean', default: false, description: 'Include per-proof 3-checker (nanoda_lib, con-ron, con-leche) verification verdicts from /proof-checks.json.' },
       },
       additionalProperties: false,
     },
@@ -1444,13 +1852,13 @@ export const MCP_TOOLS = [
     name: 'physproof_silicon_status',
     title: 'Inspect Formally Modelled Silicon RTL (PhysProof-SoC)',
     description:
-      'Return live formally modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json): 65 SoC & integration + 111 Cmos0 + 23 CmosBridge theorems, 21/21 hardware mutant kill feed (15 RTL + 6 CMOS), Yosys Lattice ECP5 PPA & 11/11 equivalence proofs, 15-entry SiliconScopeLedger (SOC-001..SOC-015), 19-edge theorem_to_silicon_chain, SKY130 metrics, and Pareto frontier.',
+      'Return live formally modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (/soc.json): 65 SoC & integration + 111 Cmos0 + 23 CmosBridge theorems, 21/21 hardware mutant kill feed (15 RTL + 6 CMOS), Yosys Lattice ECP5 PPA & 11/11 equivalence proofs, 15-entry SiliconScopeLedger (SOC-001..SOC-015), 19-edge theorem_to_silicon_chain, SKY130 metrics, Pareto frontier, and linked processor preprint metadata.',
     inputSchema: {
       type: 'object',
       properties: {
         section: {
           type: 'string',
-          enum: ['summary', 'mutants', 'eda', 'ledger', 'pareto', 'all'],
+          enum: ['summary', 'mutants', 'eda', 'ledger', 'pareto', 'chain', 'cmos', 'all'],
           default: 'summary',
         },
       },
@@ -1467,7 +1875,7 @@ export const MCP_TOOLS = [
     name: 'physproof_os_status',
     title: 'Inspect Verified RISC-V rv64gc OS (PhysProofOS)',
     description:
-      'Return live formally modelled RISC-V OS manifest (/lean-os.json): Stage-1/2/3 ROM sizes & cycle counts, superoptimization trace, QEMU UART verification outputs, security theorems, and axiom/sorry counts.',
+      'Return live formally modelled RISC-V OS manifest (/lean-os.json): Stage-1/2/3 ROM sizes & cycle counts, superoptimization trace, QEMU UART verification outputs, security theorems, axiom/sorry counts, and linked processor preprint metadata.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1490,10 +1898,16 @@ export const MCP_TOOLS = [
     name: 'physproof_chronicle',
     title: 'Inspect Epistemic Chronicle & Longitudinal Health History',
     description:
-      'Return compiler-verified Epistemic Chronicle milestones, 4x5 E×B Verification Frontier Matrix, Vertical L6→L0 Proof Threads, optional longitudinal history curves, and since-filtered metric deltas.',
+      'Return compiler-verified Epistemic Chronicle milestones, pre-merge /lean-audit catches, 4x5 E×B Verification Frontier Matrix, Vertical L6→L0 Proof Threads, optional longitudinal history curves, and since-filtered metric deltas.',
     inputSchema: {
       type: 'object',
       properties: {
+        section: {
+          type: 'string',
+          enum: ['all', 'summary', 'milestones', 'catches', 'threads', 'matrix'],
+          default: 'all',
+          description: 'Optional chronicle section slice (default "all" returns full chronicle + optional history).',
+        },
         include_history: { type: 'boolean', default: true },
         milestone_id: { type: 'string', description: 'Optional milestone ID filter.' },
         since: { type: 'string', description: 'Optional ISO date prefix (e.g. "2026-12-18") or commit SHA prefix to return incremental milestones and metric deltas.' },
@@ -1509,9 +1923,9 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_live_feed',
-    title: 'Read Forever Live Thought-Trace & Colab Build Feeds',
+    title: 'Read Forever Live Thought-Trace, TOP Stories & Colab Build Feeds',
     description:
-      'Atomically read live session status, canonical room metadata, cursor-paginated/filtered forever events, and Colab build runs from LiveTraceRoom Durable Objects across all 6 rooms (main=PhysProof Lean, lean-os=Lean OS RV64GC, soc=Silicon RTL, lab=Empirical & Math Labs, control=Neural Control CEGIS [on-demand], engine=Autonomous Engine [on-demand]) or merged across "all".',
+      'Atomically read live session status, who_is_at_work activity, canonical room metadata, cursor-paginated/filtered forever events, optional curated TOP stories & journal cards (/live-stories.json, /live-journal.json), and Colab build runs from LiveTraceRoom Durable Objects across all 6 rooms or merged across "all".',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1533,6 +1947,7 @@ export const MCP_TOOLS = [
         query: { type: 'string', description: 'Optional case-insensitive text/module substring filter.' },
         since_ts: { type: 'integer', minimum: 0, description: 'Optional epoch-ms lower timestamp bound.' },
         include_builds: { type: 'boolean', default: true },
+        include_stories: { type: 'boolean', default: false, description: 'Include curated TOP live stories (/live-stories.json) and journal feed cards (/live-journal.json).' },
       },
       additionalProperties: false,
     },
@@ -1572,11 +1987,12 @@ export const MCP_TOOLS = [
     name: 'physproof_search',
     title: 'Unified Live Search Across All PhysProof Layers',
     description:
-      `Search across Lean PP-XXXX tags & scope ledger, ${COUNTS.proofs_total} kernel proofs, all Experimental/Pi/Zeta/Quest/Omnibus Labs, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, and recent live feed events across main, lab, soc, and lean-os.`,
+      `Search across Lean modules, PP-XXXX tags & scope ledger, ${COUNTS.proofs_total} kernel proofs, all 13 Lab suites, 42 #lab cards & 13 exhibits, guided tours, preprints, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, indexed docs, recent live feeds, and optionally 9,054 vendored Mathlib/TauCeti/OAI modules (/vendor.bin).`,
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'Keywords to match across all layers (e.g. "Landauer", "PMP", "PP-0027", "BusyBeaver", "Hensen").' },
+        include_vendor: { type: 'boolean', default: false, description: 'Also search vendored Mathlib/TauCeti/OAI modules decoded from /vendor.bin.' },
         limit: { type: 'integer', minimum: 1, maximum: 40, default: 12 },
       },
       required: ['query'],
@@ -1638,25 +2054,25 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_lab_query',
-    title: 'Query Experimental & Mathematical Physics Labs',
+    title: 'Query Experimental & Mathematical Physics Labs, Exhibits & Card Catalog',
     description:
-      `Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Formally Modelled Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, GPU Sweep results (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.`,
+      `Inspect and filter all 13 PhysProof Lab JSON manifests plus the complete 42-card #lab/all catalog (incl. interactive Wasm result labs): summary dashboard, catalog (42 cards across 6 themes), Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab, Zeta & Quantum Chaos Lab, Silicon Lab, Quest, GPU Sweep (#lab/sweep), Track 3 E4 Bell Test, Campaigns, Lab v2, Quantum Magic & Farkas (#lab/magic), Constructive Yang-Mills & Gribov (#lab/ym), Information→Gravity Chain (#lab/chain), and 13 Exhibits (/exhibits.json).`,
     inputSchema: {
       type: 'object',
       properties: {
         suite: {
           type: 'string',
-          enum: ['summary', 'omnibus', 'pi', 'zeta', 'silicon', 'quest', 'sweep', 'bell', 'campaigns', 'v2'],
+          enum: ['summary', 'catalog', 'omnibus', 'pi', 'zeta', 'silicon', 'quest', 'sweep', 'bell', 'campaigns', 'v2', 'magic', 'ym', 'chain', 'exhibits'],
           default: 'summary',
-          description: 'Lab suite to inspect ("summary" returns a compact rollup of all 9 suites).',
+          description: 'Lab suite to inspect ("summary" returns a rollup of all 13 JSON suites + 42-card catalog; "catalog" lists all 42 #lab/all cards across 6 themes).',
         },
         section: {
           type: 'string',
           description:
-            'Optional suite section filter (e.g. omnibus: predictions|refutations|bands; pi: rungs|dispatches|bbp_checkpoints; zeta: stages|dispatches|rh_gates; silicon: mutants|energy_ladder|dispatches; quest: waves|solved|blockers|discoveries|entries; sweep: canaries|frames; campaigns: campaigns|bridges).',
+            'Optional suite section filter (e.g. omnibus: predictions|refutations|bands; pi: rungs|dispatches|bbp_checkpoints; zeta: stages|dispatches|rh_gates; silicon: mutants|energy_ladder|dispatches; quest: waves|solved|blockers|discoveries|entries; sweep: canaries|frames; campaigns: campaigns|bridges; magic: certificates|peres_mermin_e3_benchmarks|tamper_mutants|lean_modules; ym: mutants|closures|tamper_mutants; chain: links|joints; exhibits: exhibits; catalog: status or theme filter).',
         },
         query: { type: 'string', description: 'Optional case-insensitive keyword filter.' },
-        domain: { type: 'string', description: 'Optional physics domain filter (e.g. QED, Gravity, QCD, Cosmology).' },
+        domain: { type: 'string', description: 'Optional physics domain or theme filter (e.g. QED, Gravity, QCD, Cosmology, SPACETIME).' },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
       },
       additionalProperties: false,
@@ -1672,15 +2088,16 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_control_status',
-    title: 'Inspect Track 5A/5B & Phase-2 Neural/Quantum Control Certificates',
+    title: 'Inspect Track 5A/5B, Phase-2 & Split-K Neural/Quantum Control Certificates',
     description:
-      'Inspect the Track 5B Q4.11 Neural ZOH Duffing control certificate (/control-cert.json: 592 cells, SHA-256), the 5-system Phase-2 RV64IM .pcbm/VMP1 controller bundle (/phase2-controllers.json: quadrotor6d, symplectic4d, lindblad2q4d, acrobot_hybrid4d, toffoli3q6d), plus live room=control status.',
+      'Inspect the Track 5B Q4.11 Neural ZOH Duffing control certificate (/control-cert.json: 592 cells, SHA-256), the 5-system Phase-2 RV64IM .pcbm/VMP1 controller bundle (/phase2-controllers.json: quadrotor6d, symplectic4d, lindblad2q4d, acrobot_hybrid4d, toffoli3q6d), Split-K empirical verification benchmarks (/splitk-empirical.json), plus live room=control status.',
     inputSchema: {
       type: 'object',
       properties: {
         include_cells: { type: 'boolean', default: false, description: 'Include a bounded slice of verified partition cells.' },
         cell_limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
         include_phase2: { type: 'boolean', default: true, description: 'Include Phase-2 5-system RV64IM controller bundle summary.' },
+        include_splitk: { type: 'boolean', default: true, description: 'Include Split-K empirical verification benchmark results (/splitk-empirical.json).' },
         system: {
           type: 'string',
           enum: ['quadrotor6d', 'symplectic4d', 'lindblad2q4d', 'acrobot_hybrid4d', 'toffoli3q6d'],
@@ -1738,9 +2155,9 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_graph_query',
-    title: 'Query Lean Dependency Graph, Semantic Edge Cones, Shortest Paths & Zero-External Frontier',
+    title: 'Query Lean Dependency Graph, Semantic Cones, Guided Tours & What-If Purity Simulator',
     description:
-      'Query compiler-verified Lean 4 dependency topology, weighted semanticEdges (constUses/typeUses) 1-2 hop upstream/downstream neighborhoods, shortest dependency paths (path_to), zero-external graduation frontier (/grad-frontier.json), PageRank/type-PageRank hubs, blast radius, articulation points, constructivity, axioms, permanent sorrys, and arXiv:2604.24797 network audit.',
+      'Query compiler-verified Lean 4 dependency topology, weighted semanticEdges (constUses/typeUses) 1-2 hop upstream/downstream neighborhoods, shortest dependency paths (path_to), Guided Unification Tours (/tours.json), What-If Transitive Purity simulation & marginal debt-root ranking (matching #index ui.wasm Attack Board), zero-external graduation frontier (/grad-frontier.json), PageRank/type-PageRank hubs, blast radius, articulation points, constructivity, axioms, permanent sorrys, and arXiv:2604.24797 network audit.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1765,6 +2182,20 @@ export const MCP_TOOLS = [
         only_zero_external: { type: 'boolean', default: false, description: 'Filter to zero-external (0 Mathlib / 0 TauCeti / 0 external) modules from /grad-frontier.json.' },
         include_grad_frontier: { type: 'boolean', default: false, description: 'Include /grad-frontier.json summary counts (zero_external, zero_external_excl_meta, near_zero_le5).' },
         include_network_audit: { type: 'boolean', default: true },
+        include_tours: { type: 'boolean', default: false, description: 'Include all 5 Guided Unification Curriculum Tours from /tours.json.' },
+        tour: { type: 'string', description: 'Optional specific tour ID or keyword filter from /tours.json.' },
+        simulate_clear: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Optional list of debt-root module names to hypothetically discharge in the What-If Transitive Purity Simulator.',
+        },
+        debt_mode: {
+          type: 'string',
+          enum: ['all', 'sorry', 'axiom'],
+          default: 'all',
+          description: 'Debt bitmask for What-If simulation: all (sorry+axiom), sorry only, or axiom only.',
+        },
+        rank_whatif: { type: 'boolean', default: false, description: 'Rank remaining uncleared debt roots by marginal transitive purity unlock (Δ pure modules).' },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
       },
       additionalProperties: false,
@@ -1817,9 +2248,9 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_docs_catalog',
-    title: 'Query Unified 4-Repo Documentation Catalog & TRUST.md Contracts',
+    title: 'Query Unified 4-Repo Documentation Catalog, Preprints & TRUST.md Contracts',
     description:
-      'Search and filter all 4-repo documentation across PhysProof, physproof-system, physproof-live, and physproof-forge (all docs/**/*.md, all 4 root TRUST-SCHEMA-v1 TRUST.md contracts, Council charters CNL-*, Deep Research dossiers DR-*, specs, blueprints, and contextual panel mappings).',
+      'Search and filter all 4-repo documentation across PhysProof, physproof-system, physproof-live, and physproof-forge (all docs/**/*.md, downloadable PDF/ZIP Zenodo preprints in /papers/, all 4 root TRUST-SCHEMA-v1 TRUST.md contracts, Council charters CNL-*, Deep Research dossiers DR-*, specs, blueprints, and contextual panel mappings).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1832,6 +2263,7 @@ export const MCP_TOOLS = [
           enum: ['papers', 'index', 'graph', 'journal', 'os', 'soc', 'control', 'lab', 'engine', 'verify', 'live', 'telemetry'],
         },
         include_trust_contracts: { type: 'boolean', default: true },
+        include_papers: { type: 'boolean', default: false, description: 'Include downloadable PDF/ZIP Zenodo preprint bundle metadata and page links from public/papers.js.' },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 30 },
       },
       additionalProperties: false,
@@ -1851,13 +2283,13 @@ export const MCP_TOOLS = [
     name: 'physproof_epistemic_quorum',
     title: 'Inspect Prover-Independent Quorum, Non-Lean Co-Anchors & Defeaters',
     description:
-      'Inspect the in-toto v1.2 / SLSA v1.2 epistemic manifest (/epistemic-manifest.json) and Noetheron fixtures (/noetheron-fixtures.json): nanoda_lib + con-ron + con-leche closure quorum, Plane-1 Noetheron aggregate co-anchor runs under predicate.noetheron_epistemology.co_anchors (mm0-c, cake_lpr, Ethos 0.3.0, Carcara 1.2.0; per-closure predicate.epistemic.co_anchors arrays currently [] pending attachment), mitigated Lean/nanoda security advisories, and Justification Logic t:F / AGM isCounter defeaters.',
+      'Inspect the in-toto v1.2 / SLSA v1.2 epistemic manifest (/epistemic-manifest.json), per-proof 3-checker attestations (/proof-checks.json), and Noetheron fixtures (/noetheron-fixtures.json): nanoda_lib + con-ron + con-leche closure quorum, Plane-1 Noetheron aggregate co-anchor runs under predicate.noetheron_epistemology.co_anchors (mm0-c, cake_lpr, Ethos 0.3.0, Carcara 1.2.0; per-closure predicate.epistemic.co_anchors arrays currently [] pending attachment), mitigated Lean/nanoda security advisories, and Justification Logic t:F / AGM isCounter defeaters.',
     inputSchema: {
       type: 'object',
       properties: {
         section: {
           type: 'string',
-          enum: ['summary', 'quorum', 'co_anchors', 'advisories', 'defeaters', 'fixtures', 'all'],
+          enum: ['summary', 'quorum', 'co_anchors', 'advisories', 'defeaters', 'fixtures', 'proof_checks', 'all'],
           default: 'summary',
         },
       },
@@ -2051,9 +2483,9 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://chronicle', name: 'Epistemic Chronicle', mimeType: 'application/json', description: 'Live R2 head/chronicle.json (milestones, 4x5 E×B matrix, full-stack proof threads).' },
   { uri: 'physproof://telemetry/summary', name: 'Live Edge & Agent Telemetry Summary', mimeType: 'application/json', description: 'Live TelemetryHub snapshot across human, AI agent, and all cohorts.' },
   { uri: 'physproof://rooms', name: 'Canonical Live Rooms Catalog & Status', mimeType: 'application/json', description: 'Live status, build headers, and canonical labels/descriptions across all 6 Durable Object rooms (main, lean-os, soc, lab, control, engine).' },
-  { uri: 'physproof://control', name: 'Track 5B & Phase-2 Control Certificates', mimeType: 'application/json', description: 'Verified Q4.11 Neural ZOH Duffing certificate (/control-cert.json) paired with 5-system Phase-2 RV64IM .pcbm/VMP1 controllers (/phase2-controllers.json).' },
+  { uri: 'physproof://control', name: 'Track 5B, Phase-2 & Split-K Control Certificates', mimeType: 'application/json', description: 'Verified Q4.11 Neural ZOH Duffing certificate (/control-cert.json) paired with 5-system Phase-2 RV64IM .pcbm/VMP1 controllers (/phase2-controllers.json) and Split-K empirical benchmarks (/splitk-empirical.json).' },
   { uri: 'physproof://glossary', name: 'Full-Stack PhysProof Glossary & Concept DAG', mimeType: 'application/json', description: `Single-source ${COUNTS.glossary_terms}-entry glossary across 10 domains with layer/trustRing metadata, equations, scope traps, acyclic prereqs/next DAG, 6 guided curriculum trails, source links, and mutant/audit receipts.` },
-  { uri: 'physproof://trust', name: '4-Repo TRUST-SCHEMA-v1 Contracts, Quorum & Live Trust Surface', mimeType: 'application/json', description: 'Unified 4-repo TRUST.md contracts paired with live lexer-verified trust_surface, kernel closure inventory, and epistemic quorum summary.' },
+  { uri: 'physproof://trust', name: '4-Repo TRUST-SCHEMA-v1 Contracts, Vertical Proof Rays, Quorum & Live Trust Surface', mimeType: 'application/json', description: 'Unified 4-repo TRUST.md contracts paired with live lexer-verified trust_surface, 4 full-stack Vertical Proof Rays, kernel closure inventory, and epistemic quorum summary.' },
   { uri: 'physproof://epistemic', name: 'Prover-Independent Epistemic Manifest (in-toto v1.2 / SLSA v1.2)', mimeType: 'application/json', description: 'Content-addressed in-toto/SLSA attestation covering nanoda_lib/con-ron/con-leche quorum, Plane-1 Noetheron aggregate co-anchor records under predicate.noetheron_epistemology.co_anchors (per-closure predicate.epistemic.co_anchors arrays currently [] pending attachment), mitigated advisories, and Justification Logic defeaters.' },
   { uri: 'physproof://metal', name: 'Consolidated Bare-Metal Workbench Manifest (physproof-system/metal/)', mimeType: 'application/json', description: 'Live /metal-status.json covering physproof-system/metal/ zero-dep Rust crates, RV64GC E1 PMP monitor, x86_64/AArch64 E0 strata, stage0-lrat-check, metal-smt, and Trace2FSM.' },
   { uri: 'physproof://forge', name: 'Layer 6.5 PhysProof Forge Status Manifest', mimeType: 'application/json', description: 'Live /forge-status.json covering kernel_authority == 0, Gate-0 anti-Goodhart guards, mutation kill rate, zero-dep stdlib tests, and Wave 0-3 campaigns.' },
@@ -2080,9 +2512,9 @@ export const MCP_RESOURCE_TEMPLATES = [
   },
   {
     uriTemplate: 'physproof://lab/{suite}',
-    name: 'Experimental & Mathematical Physics Lab Manifest',
+    name: 'Experimental & Mathematical Physics Lab Manifest or Card Catalog',
     mimeType: 'application/json',
-    description: 'Live Lab manifest for suite ∈ {bell, pi, omnibus, zeta, silicon, quest, sweep, campaigns, v2}.',
+    description: 'Live Lab manifest or catalog for suite ∈ {bell, pi, omnibus, zeta, silicon, quest, sweep, campaigns, v2, magic, ym, chain, exhibits, catalog}.',
   },
   {
     uriTemplate: 'physproof://builds/{room}/{run_id}',
@@ -2101,6 +2533,18 @@ export const MCP_RESOURCE_TEMPLATES = [
     name: 'Decoded PPLE v1 Engine Epoch Node Shard',
     mimeType: 'application/json',
     description: 'Edge-decoded JSON projection of attested PPLE v1 engine-nodes-<epoch>.bin search tree nodes.',
+  },
+  {
+    uriTemplate: 'physproof://plain/{area}',
+    name: 'Plain-English Module Descriptions Shard',
+    mimeType: 'application/json',
+    description: `Plain-English plain and goal texts for Lean 4 modules in an area (/plain-{area}.json across project areas).`,
+  },
+  {
+    uriTemplate: 'physproof://dataset/{name}',
+    name: 'Direct Observatory Dataset Resource',
+    mimeType: 'application/json',
+    description: `Direct JSON resource for name ∈ {${DATASET_RESOURCE_NAMES.join(', ')}} covering guided tours, exhibits, Information→Gravity chain, preprints, per-checker proof verdicts, 9-pillar summary, 4 Vertical Proof Rays, Split-K benchmarks, curated live stories/journal/pictures, all 42 #lab cards, counts, and compiler build profile.`,
   },
 ] as const;
 
@@ -2698,7 +3142,7 @@ async function readBinaryR2OrAsset(
 function decodePpl3AndPplgGraph(
   ppl3: Uint8Array,
   pplg: Uint8Array
-): { modules: string[]; edges: Array<[number, number, number, number]> } | null {
+): { modules: string[]; flags: Uint16Array; edges: Array<[number, number, number, number]>; importEdges: Array<[number, number]> } | null {
   if (ppl3.byteLength < 64 || pplg.byteLength < 32) return null;
   if (ppl3[0] !== 0x50 || ppl3[1] !== 0x50 || ppl3[2] !== 0x4c || ppl3[3] !== 0x33) return null;
   if (pplg[0] !== 0x50 || pplg[1] !== 0x50 || pplg[2] !== 0x4c || pplg[3] !== 0x47) return null;
@@ -2713,12 +3157,14 @@ function decodePpl3AndPplgGraph(
   const gVer = dvg.getUint32(4, true);
   const gNodes = dvg.getUint32(8, true);
   const gEdges = dvg.getUint32(12, true);
+  const gNodesOff = dvg.getUint32(20, true);
   const gEdgesOff = dvg.getUint32(24, true);
   const gExtOff = dvg.getUint32(28, true);
-  if (gNodes !== modCount || gEdgesOff + gEdges * 8 > pplg.byteLength) return null;
+  if (gNodes !== modCount || gNodesOff + gNodes * 16 > pplg.byteLength || gEdgesOff + gEdges * 8 > pplg.byteLength) return null;
 
   const dec = new TextDecoder('utf-8');
   const modules: string[] = new Array(modCount);
+  const flags = new Uint16Array(modCount);
   for (let i = 0; i < modCount; i++) {
     const r = recOff + i * 32;
     const sOff = dv3.getUint32(r, true);
@@ -2726,27 +3172,206 @@ function decodePpl3AndPplgGraph(
     if (sOff + pLen > strLen) return null;
     const rawPath = dec.decode(ppl3.subarray(strOff + sOff, strOff + sOff + pLen));
     modules[i] = rawPath.endsWith('.lean') ? rawPath.slice(0, -5).replace(/\//g, '.') : rawPath;
+    flags[i] = (dvg.getUint32(gNodesOff + i * 16 + 8, true) >>> 16) & 0xffff;
   }
 
-  const hasEdgeExt = gVer >= 2 && gExtOff > 0 && gExtOff + gNodes * 16 + gEdges * 4 <= pplg.byteLength;
+  const hasEdgeExt = (gVer >= 2 || gExtOff !== 0) && gExtOff + gNodes * 16 + gEdges * 4 <= pplg.byteLength;
   const edgeExtBase = gExtOff + gNodes * 16;
   const edges: Array<[number, number, number, number]> = [];
+  const importEdges: Array<[number, number]> = [];
   for (let k = 0; k < gEdges; k++) {
     const u = dvg.getUint32(gEdgesOff + k * 8, true);
     const v = dvg.getUint32(gEdgesOff + k * 8 + 4, true);
-    if (u >= modCount || v >= modCount || u === v) continue;
+    if (u >= modCount || v >= modCount) continue;
     let cu = 0;
     let tu = 0;
+    let ekind = 0;
     if (hasEdgeExt) {
       const eOff = edgeExtBase + k * 4;
-      const ekind = dvg.getUint8(eOff + 2);
-      if (ekind === 6) continue; // skip opt-in E2 candidate edges
+      ekind = dvg.getUint8(eOff + 2);
       cu = dvg.getUint16(eOff, true);
       tu = dvg.getUint8(eOff + 3);
     }
+    if (ekind < 5) importEdges.push([u, v]);
+    if (u === v || ekind === 6) continue; // skip opt-in E2 candidate edges in semantic neighborhood
     edges.push([u, v, cu, tu]);
   }
-  return { modules, edges };
+  return { modules, flags, edges, importEdges };
+}
+
+export async function runWhatIfPuritySimulation(
+  request: Request,
+  env: Env,
+  opts: {
+    clear_modules?: string[];
+    debt_mode?: 'all' | 'sorry' | 'axiom';
+    rank_marginal?: boolean;
+    limit?: number;
+  } = {}
+): Promise<Record<string, unknown>> {
+  const [ppl3, pplg] = await Promise.all([
+    readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
+    readBinaryR2OrAsset(env, request, 'head/graph.bin', '/data/graph.bin'),
+  ]);
+  const decoded = ppl3 && pplg ? decodePpl3AndPplgGraph(ppl3, pplg) : null;
+  if (!decoded) {
+    return { available: false, reason: 'graph_binary_unavailable' };
+  }
+  const { modules, flags, importEdges } = decoded;
+  const v = modules.length;
+  const debtMode = opts.debt_mode === 'sorry' || opts.debt_mode === 'axiom' ? opts.debt_mode : 'all';
+  const mask = debtMode === 'sorry' ? 2 : debtMode === 'axiom' ? 4 : 6;
+
+  // Build reverse CSR adjacency (inAdj[d] holds modules s that import d — exact mirror of ui.wasm whatif_load_pplg)
+  const inAdj: number[][] = Array.from({ length: v }, () => []);
+  for (const [s, d] of importEdges) {
+    if (s < v && d < v) inAdj[d].push(s);
+  }
+
+  let projTotal = 0;
+  let totalDebtRoots = 0;
+  const idxByName = new Map<string, number>();
+  for (let i = 0; i < v; i++) {
+    idxByName.set(modules[i], i);
+    if ((flags[i] & 8) === 0) projTotal += 1;
+    if ((flags[i] & mask) !== 0) totalDebtRoots += 1;
+  }
+
+  const resolveIdx = (raw: string): number => {
+    const q = raw.trim();
+    if (!q) return -1;
+    const exact = idxByName.get(q);
+    if (exact !== undefined) return exact;
+    const low = q.toLowerCase();
+    for (let i = 0; i < v; i++) if (modules[i].toLowerCase() === low) return i;
+    for (let i = 0; i < v; i++) if (modules[i].toLowerCase().endsWith(`.${low}`)) return i;
+    return -1;
+  };
+
+  const cleared = new Uint8Array(v);
+  const clearedModules: string[] = [];
+  const unresolvedModules: string[] = [];
+  for (const raw of opts.clear_modules || []) {
+    if (typeof raw !== 'string' || !raw.trim()) continue;
+    const idx = resolveIdx(raw);
+    if (idx === -1) {
+      unresolvedModules.push(raw.trim());
+    } else if (!cleared[idx]) {
+      cleared[idx] = 1;
+      clearedModules.push(modules[idx]);
+    }
+  }
+
+  const queue = new Int32Array(v);
+  const bfsPure = (useCleared: boolean, taintOut: Uint8Array): number => {
+    taintOut.fill(0);
+    let head = 0;
+    let tail = 0;
+    for (let i = 0; i < v; i++) {
+      if ((flags[i] & mask) !== 0 && (!useCleared || cleared[i] === 0)) {
+        taintOut[i] = 1;
+        queue[tail++] = i;
+      }
+    }
+    while (head < tail) {
+      const cur = queue[head++];
+      const nbrs = inAdj[cur];
+      for (let j = 0; j < nbrs.length; j++) {
+        const nb = nbrs[j];
+        if (taintOut[nb] === 0) {
+          taintOut[nb] = 1;
+          queue[tail++] = nb;
+        }
+      }
+    }
+    let pure = 0;
+    for (let i = 0; i < v; i++) {
+      if ((flags[i] & 8) === 0 && taintOut[i] === 0) pure += 1;
+    }
+    return pure;
+  };
+
+  const singleBlast = (root: number, seen: Uint8Array): number => {
+    seen.fill(0);
+    seen[root] = 1;
+    queue[0] = root;
+    let head = 0;
+    let tail = 1;
+    while (head < tail) {
+      const cur = queue[head++];
+      const nbrs = inAdj[cur];
+      for (let j = 0; j < nbrs.length; j++) {
+        const nb = nbrs[j];
+        if (seen[nb] === 0) {
+          seen[nb] = 1;
+          queue[tail++] = nb;
+        }
+      }
+    }
+    let cnt = 0;
+    for (let i = 0; i < tail; i++) {
+      if ((flags[queue[i]] & 8) === 0) cnt += 1;
+    }
+    return cnt;
+  };
+
+  const baseTaint = new Uint8Array(v);
+  const simTaint = new Uint8Array(v);
+  const basePure = bfsPure(false, baseTaint);
+  const simPure = bfsPure(true, simTaint);
+  const unlockedModules: string[] = [];
+  let remainingRoots = 0;
+  for (let i = 0; i < v; i++) {
+    if ((flags[i] & 8) === 0 && baseTaint[i] !== 0 && simTaint[i] === 0) {
+      unlockedModules.push(modules[i]);
+    }
+    if ((flags[i] & mask) !== 0 && cleared[i] === 0) remainingRoots += 1;
+  }
+
+  const lim = Math.max(1, Math.min(100, Math.floor(opts.limit || 25)));
+  let topMarginalRoots: Array<{ module: string; marginal_unlock: number; raw_blast: number; has_sorry: boolean; has_axiom: boolean }> | undefined;
+  if (opts.rank_marginal) {
+    const tmpTaint = new Uint8Array(v);
+    const ranked: Array<{ id: number; module: string; marginal_unlock: number; raw_blast: number; has_sorry: boolean; has_axiom: boolean }> = [];
+    for (let i = 0; i < v; i++) {
+      if ((flags[i] & mask) !== 0 && cleared[i] === 0) {
+        cleared[i] = 1;
+        const nextPure = bfsPure(true, tmpTaint);
+        cleared[i] = 0;
+        const marginal = Math.max(0, nextPure - simPure);
+        const blast = singleBlast(i, tmpTaint);
+        ranked.push({
+          id: i,
+          module: modules[i],
+          marginal_unlock: marginal,
+          raw_blast: blast,
+          has_sorry: (flags[i] & 2) !== 0,
+          has_axiom: (flags[i] & 4) !== 0,
+        });
+      }
+    }
+    ranked.sort((a, b) => b.marginal_unlock - a.marginal_unlock || b.raw_blast - a.raw_blast || a.id - b.id);
+    topMarginalRoots = ranked.slice(0, lim).map(({ id: _id, ...rest }) => rest);
+  }
+
+  const round2 = (x: number) => Math.round(x * 100) / 100;
+  return {
+    available: true,
+    debt_mode: debtMode,
+    debt_mask: mask,
+    proj_total: projTotal,
+    total_debt_roots: totalDebtRoots,
+    remaining_roots: remainingRoots,
+    base_pure: basePure,
+    base_pct: projTotal > 0 ? round2((100 * basePure) / projTotal) : 0,
+    sim_pure: simPure,
+    sim_pct: projTotal > 0 ? round2((100 * simPure) / projTotal) : 0,
+    unlocked_count: unlockedModules.length,
+    cleared_modules: clearedModules,
+    unresolved_modules: unresolvedModules,
+    unlocked_modules: unlockedModules.slice(0, lim),
+    ...(topMarginalRoots ? { top_marginal_roots: topMarginalRoots } : {}),
+  };
 }
 
 export async function runGraphNeighborhoodQuery(
@@ -3376,6 +4001,7 @@ export async function buildDatasetsCatalog(
     makeDownload('GPU Sweep Results (lab-sweep.json)', '/lab-sweep.json', 'application/json'),
     makeDownload('Quantum Contextuality & Pure-Peano CIC_0 Farkas Lab (lab-magic.json)', '/lab-magic.json', 'application/json'),
     makeDownload('Constructive Yang-Mills, FMS Higgs & 3D Singer-Gribov Lab (lab-ym.json)', '/lab-ym.json', 'application/json'),
+    makeDownload('Information to Einstein Equation Chain Map (lab-chain.json)', '/lab-chain.json', 'application/json'),
     makeDownload('Colab-GPU Empirical Grounding Campaigns & Bridges (lab-campaigns.json)', '/lab-campaigns.json', 'application/json'),
     makeDownload('Experimental Verification Multi-Lab v2 Index (lab-v2.json)', '/lab-v2.json', 'application/json'),
     makeDownload('Track 3 v1 E4 Bell Test Lab — Hensen 2015 (lab.json)', '/lab.json', 'application/json'),
@@ -3468,6 +4094,7 @@ export async function buildDatasetsCatalog(
       contentSignal: CONTENT_SIGNAL_HEADER,
       distribution: [
         makeDownload('Kernel Proof Closures Manifest (proofs.json)', '/proofs.json', 'application/json'),
+        makeDownload('Per-Proof 3-Checker SHA-256 Attestations (proof-checks.json)', '/proof-checks.json', 'application/json'),
       ],
     },
     {
@@ -3615,6 +4242,7 @@ export async function buildDatasetsCatalog(
         makeDownload('Layer 6.5 Forge Guard & Campaign Status (forge-status.json)', '/forge-status.json', 'application/json'),
         makeDownload('Track 5B Q4.11 Neural ZOH Duffing Control Certificate (control-cert.json)', '/control-cert.json', 'application/json'),
         makeDownload('Phase-2 5-System RV64IM Controller Bundle (phase2-controllers.json)', '/phase2-controllers.json', 'application/json'),
+        makeDownload('Split-K Empirical Verification Benchmarks (splitk-empirical.json)', '/splitk-empirical.json', 'application/json'),
         makeDownload('Noetheron Plane-1 Binary Verification Fixtures (noetheron-fixtures.json)', '/noetheron-fixtures.json', 'application/json'),
         makeDownload('Decoded PPLE v1 Synthesis Engine Index (engine.json)', '/engine.json', 'application/json'),
         makeDownload('Attested Binary PPLE v1 Engine Index (engine.bin)', '/engine.bin', 'application/octet-stream'),
@@ -3725,6 +4353,9 @@ export async function buildDatasetsCatalog(
         makeDownload('Epistemic Chronicle (chronicle.json)', '/chronicle.json', 'application/json'),
         makeDownload('Longitudinal Metric History (history.json)', '/history.json', 'application/json'),
         makeDownload('Structured Milestone & Metric Deltas (changes.json)', '/changes.json', 'application/json'),
+        makeDownload('Curated TOP Live Feed Stories (live-stories.json)', '/live-stories.json', 'application/json'),
+        makeDownload('Live Journal Feed Cards (live-journal.json)', '/live-journal.json', 'application/json'),
+        makeDownload('Module Pictures Descriptions (live-pictures.json)', '/live-pictures.json', 'application/json'),
         makeDownload('Epistemic Chronicle Atom 1.0 Feed (feed.xml)', '/feed.xml', 'application/atom+xml'),
       ],
     },
@@ -3757,6 +4388,8 @@ export async function buildDatasetsCatalog(
       contentSignal: CONTENT_SIGNAL_HEADER,
       distribution: [
         makeDownload('Corpus Metadata & Trust Surface (meta.json)', '/meta.json', 'application/json'),
+        makeDownload('Single-Source Observatory Counts (counts.json)', '/counts.json', 'application/json'),
+        makeDownload('Lean Per-Module Elaboration Build Profile (build-profile.json)', '/build-profile.json', 'application/json'),
         makeDownload('Compact PPL3 Corpus Index (physproof.bin)', '/physproof.bin', 'application/x-protobuf', {
           ...(typeof meta?.bin_bytes === 'number' ? { contentSize: String(meta.bin_bytes) } : {}),
           ...(typeof meta?.bin_sha256 === 'string' ? { sha256: meta.bin_sha256 } : {}),
@@ -4126,12 +4759,21 @@ async function executeMcpTool(
     const tagRaw = typeof args.tag === 'string' ? args.tag.trim().toUpperCase() : '';
     const qRaw = typeof args.query === 'string' ? args.query.trim().toLowerCase() : '';
     const lim = Math.max(1, Math.min(100, Number(args.limit) || 25));
+    const includePlain = Boolean(args.include_plain);
+    const includePictures = Boolean(args.include_pictures);
+    const includePillars = Boolean(args.include_pillars);
 
     const out: Record<string, unknown> = {};
     if (areaRaw) {
-      const shard = (await libraryHasArea(env, request, areaRaw))
-        ? await readJsonR2OrAsset<Record<string, unknown>>(env, request, `head/dossiers/${areaRaw}.json`, `/data/dossier-${areaRaw}.json`)
-        : null;
+      const hasArea = await libraryHasArea(env, request, areaRaw);
+      const [shard, plainShard] = await Promise.all([
+        hasArea
+          ? readJsonR2OrAsset<Record<string, unknown>>(env, request, `head/dossiers/${areaRaw}.json`, `/data/dossier-${areaRaw}.json`)
+          : Promise.resolve(null),
+        hasArea && includePlain
+          ? readJsonR2OrAsset<{ modules?: Record<string, unknown> }>(env, request, null, `/data/plain-${areaRaw}.json`)
+          : Promise.resolve(null),
+      ]);
       if (shard?.data) {
         const mods = (shard.data.modules || {}) as Record<string, unknown>;
         const entries = Object.entries(mods).filter(
@@ -4140,14 +4782,37 @@ async function executeMcpTool(
         out.dossier_area = areaRaw;
         out.dossier_source = shard.source;
         out.total_area_modules = Object.keys(mods).length;
-        out.matched_modules = Object.fromEntries(entries.slice(0, lim));
+        const slicedEntries = entries.slice(0, lim);
+        out.matched_modules = Object.fromEntries(slicedEntries);
+        if (includePlain) {
+          const plainMods = (plainShard?.data?.modules || {}) as Record<string, unknown>;
+          const matchedPlain: Record<string, unknown> = {};
+          for (const [k] of slicedEntries) {
+            if (Object.prototype.hasOwnProperty.call(plainMods, k)) matchedPlain[k] = plainMods[k];
+          }
+          out.plain_texts = {
+            source: plainShard?.source ?? 'missing',
+            area: areaRaw,
+            matched_count: Object.keys(matchedPlain).length,
+            modules: matchedPlain,
+            url: `${origin}/plain-${areaRaw}.json`,
+          };
+        }
       } else {
         out.dossier_error = `area_not_found:${areaRaw}`;
         out.available_areas = DOSSIER_AREAS;
       }
     }
 
-    const tagsRes = await readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json');
+    const [tagsRes, proofsForPillars, picturesRes] = await Promise.all([
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json'),
+      includePillars
+        ? readJsonR2OrAsset<Record<string, unknown>>(env, request, 'proofs/manifest.json', '/data/proofs.json')
+        : Promise.resolve(null),
+      includePictures
+        ? readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/live-pictures.json')
+        : Promise.resolve(null),
+    ]);
     const tagsDoc = (tagsRes.data || {}) as {
       head_sha?: string;
       count?: number;
@@ -4181,6 +4846,29 @@ async function executeMcpTool(
     out.scopes = scopeList
       .filter((s) => !qRaw || JSON.stringify(s).toLowerCase().includes(qRaw))
       .slice(0, lim);
+    if (includePictures) {
+      const picMap = (picturesRes?.data || {}) as Record<string, unknown>;
+      const picEntries = Object.entries(picMap).filter(([k, v]) => {
+        if (areaRaw && !k.toLowerCase().includes(`.${areaRaw}.`) && !k.toLowerCase().startsWith(`physproof.${areaRaw}`)) {
+          return false;
+        }
+        return !qRaw || k.toLowerCase().includes(qRaw) || JSON.stringify(v).toLowerCase().includes(qRaw);
+      });
+      out.pictures = {
+        source: picturesRes?.source ?? 'missing',
+        total: Object.keys(picMap).length,
+        matched_count: picEntries.length,
+        modules: Object.fromEntries(picEntries.slice(0, lim)),
+        url: `${origin}/live-pictures.json`,
+      };
+    }
+    if (includePillars) {
+      out.pillars = {
+        catalog: PILLAR_CATALOG,
+        grades: STACK_GRADES,
+        summary: summarizePillars(tagsRes.data, proofsForPillars?.data ?? null),
+      };
+    }
     if (args.include_env_summary) {
       const envRes = await readCachedEnvManifest(env, request);
       if (envRes.data) {
@@ -4200,15 +4888,27 @@ async function executeMcpTool(
   }
 
   if (name === 'physproof_proofs_list') {
-    const res = await readJsonR2OrAsset<{ schema?: string; engine?: string; exporter?: string; proofs?: Array<Record<string, unknown>> }>(
-      env,
-      request,
-      'proofs/manifest.json',
-      '/data/proofs.json'
-    );
+    const includeChecks = Boolean(args.include_checks);
+    const [res, checksRes] = await Promise.all([
+      readJsonR2OrAsset<{ schema?: string; engine?: string; exporter?: string; proofs?: Array<Record<string, unknown>> }>(
+        env,
+        request,
+        'proofs/manifest.json',
+        '/data/proofs.json'
+      ),
+      includeChecks
+        ? readJsonR2OrAsset<{ schema?: string; checkers?: Record<string, unknown>; files?: Record<string, unknown> }>(
+            env,
+            request,
+            null,
+            '/data/proof-checks.json'
+          )
+        : Promise.resolve(null),
+    ]);
     const repoFilter = typeof args.repo === 'string' ? args.repo.trim().toLowerCase() : '';
     const repoLib = repoFilter.replace(/[^a-z0-9]/g, '');
     const qFilter = typeof args.query === 'string' ? args.query.trim().toLowerCase() : '';
+    const checkFiles = (checksRes?.data?.files || {}) as Record<string, unknown>;
     const list = (res.data?.proofs || [])
       .filter((p) => {
         const lib = String(p.module || '').split('.')[0].toLowerCase();
@@ -4221,16 +4921,26 @@ async function executeMcpTool(
         if (qFilter && !JSON.stringify(p).toLowerCase().includes(qFilter)) return false;
         return true;
       })
-      .map((p) => ({
-        ...p,
-        download_url: `${origin}/proof-${String(p.key || '')}.ndjson.gz`,
-      }));
+      .map((p) => {
+        const k = String(p.key || '');
+        return {
+          ...p,
+          download_url: `${origin}/proof-${k}.ndjson.gz`,
+          ...(includeChecks ? { checks: Object.prototype.hasOwnProperty.call(checkFiles, k) ? checkFiles[k] : null } : {}),
+        };
+      });
     return {
       source: res.source,
       engine: res.data?.engine,
       exporter: res.data?.exporter,
       total: list.length,
       proofs: list,
+      ...(includeChecks
+        ? {
+            checkers: checksRes?.data?.checkers ?? null,
+            proof_checks_url: `${origin}/proof-checks.json`,
+          }
+        : {}),
     };
   }
 
@@ -4238,11 +4948,25 @@ async function executeMcpTool(
     const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/manifest.json', '/data/soc.json');
     const soc = res.data || {};
     const section = typeof args.section === 'string' ? args.section : 'summary';
-    if (section === 'all') return { source: res.source, ...soc };
+    const linkedPaper = paperAt('soc');
+    const hydratedPaper = linkedPaper
+      ? { ...linkedPaper, pdf_url: `${origin}${linkedPaper.pdf}`, zip_url: `${origin}${linkedPaper.zip}` }
+      : null;
+    if (section === 'all') return { source: res.source, ...soc, paper: hydratedPaper };
     if (section === 'mutants') return { source: res.source, mutant_kill_feed: soc.mutant_kill_feed };
     if (section === 'eda') return { source: res.source, eda: soc.eda, emitted_rtl: soc.emitted_rtl };
     if (section === 'ledger') return { source: res.source, silicon_scope_ledger: soc.silicon_scope_ledger };
     if (section === 'pareto') return { source: res.source, pareto_frontier: soc.pareto_frontier };
+    if (section === 'chain') return { source: res.source, theorem_to_silicon_chain: soc.theorem_to_silicon_chain ?? [] };
+    if (section === 'cmos') {
+      return {
+        source: res.source,
+        cmos0: soc.cmos0 ?? null,
+        cmos_bridge: soc.cmos_bridge ?? null,
+        sky130: soc.sky130 ?? null,
+        sky130_stdcell_summary: soc.sky130_stdcell_summary ?? null,
+      };
+    }
     return {
       source: res.source,
       version: soc.version,
@@ -4253,6 +4977,8 @@ async function executeMcpTool(
       mutant_kill_feed: soc.mutant_kill_feed,
       eda: soc.eda,
       silicon_scope_ledger_count: Array.isArray(soc.silicon_scope_ledger) ? soc.silicon_scope_ledger.length : 0,
+      theorem_to_silicon_chain_count: Array.isArray(soc.theorem_to_silicon_chain) ? soc.theorem_to_silicon_chain.length : 0,
+      paper: hydratedPaper,
       full_url: `${origin}/soc.json`,
     };
   }
@@ -4261,7 +4987,11 @@ async function executeMcpTool(
     const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, 'riscv/lean-os.json', '/data/lean-os.json');
     const os = res.data || {};
     const section = typeof args.section === 'string' ? args.section : 'summary';
-    if (section === 'all') return { source: res.source, ...os };
+    const linkedPaper = paperAt('os');
+    const hydratedPaper = linkedPaper
+      ? { ...linkedPaper, pdf_url: `${origin}${linkedPaper.pdf}`, zip_url: `${origin}${linkedPaper.zip}` }
+      : null;
+    if (section === 'all') return { source: res.source, ...os, paper: hydratedPaper };
     if (section === 'roms') return { source: res.source, roms: os.roms };
     if (section === 'theorems') return { source: res.source, security_theorems: os.security_theorems };
     if (section === 'superopt') return { source: res.source, superopt_trace: os.superopt_trace };
@@ -4275,6 +5005,7 @@ async function executeMcpTool(
       qemu_uart: os.qemu_uart,
       qemu_stage3_uart: os.qemu_stage3_uart,
       security_theorems_count: Array.isArray(os.security_theorems) ? os.security_theorems.length : 0,
+      paper: hydratedPaper,
       full_url: `${origin}/lean-os.json`,
     };
   }
@@ -4284,9 +5015,10 @@ async function executeMcpTool(
     if (sinceArg) {
       return buildChangesSnapshot(request, env, { since: sinceArg, limit: 50 });
     }
+    const section = typeof args.section === 'string' ? args.section.trim().toLowerCase() : 'all';
     const [chronRes, histRes] = await Promise.all([
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
-      args.include_history !== false
+      args.include_history !== false && section === 'all'
         ? readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/history.json', '/data/history.json')
         : Promise.resolve({ data: null, source: 'missing' as const }),
     ]);
@@ -4296,6 +5028,30 @@ async function executeMcpTool(
       return {
         source: chronRes.source,
         milestone: chron.milestones.find((m: Record<string, unknown>) => m.id === mId) || null,
+      };
+    }
+    if (section === 'milestones') {
+      return { source: chronRes.source, milestones: chron.milestones ?? [], full_url: `${origin}/chronicle.json` };
+    }
+    if (section === 'catches') {
+      return { source: chronRes.source, audit_catches: chron.audit_catches ?? [], full_url: `${origin}/chronicle.json` };
+    }
+    if (section === 'threads') {
+      return { source: chronRes.source, vertical_threads: chron.vertical_threads ?? [], full_url: `${origin}/chronicle.json` };
+    }
+    if (section === 'matrix') {
+      return { source: chronRes.source, eb_matrix: chron.eb_matrix ?? null, full_url: `${origin}/chronicle.json` };
+    }
+    if (section === 'summary') {
+      return {
+        source: chronRes.source,
+        head: chron.head ?? null,
+        eb_matrix_counts: asRecord(chron.eb_matrix)?.counts ?? null,
+        milestones_count: Array.isArray(chron.milestones) ? chron.milestones.length : 0,
+        audit_catches_count: Array.isArray(chron.audit_catches) ? chron.audit_catches.length : 0,
+        vertical_threads_count: Array.isArray(chron.vertical_threads) ? chron.vertical_threads.length : 0,
+        open_expeditions_count: Array.isArray(chron.open_expeditions) ? chron.open_expeditions.length : 0,
+        full_url: `${origin}/chronicle.json`,
       };
     }
     return {
@@ -4321,23 +5077,51 @@ async function executeMcpTool(
         ? Math.floor(args.since_ts)
         : undefined;
     const lim = Math.max(1, Math.min(200, Number(args.limit) || 40));
+    const includeStories = Boolean(args.include_stories);
+
+    const loadStoriesBlock = async () => {
+      if (!includeStories) return {};
+      const [storiesRes, journalRes] = await Promise.all([
+        readJsonR2OrAsset<{ through?: Record<string, unknown>; stories?: Array<Record<string, unknown>> }>(env, request, null, '/data/live-stories.json'),
+        readJsonR2OrAsset<{ entries?: Array<Record<string, unknown>> }>(env, request, null, '/data/live-journal.json'),
+      ]);
+      const qLow = (queryStr || '').toLowerCase();
+      const stories = (storiesRes.data?.stories || []).filter((s) => !qLow || JSON.stringify(s).toLowerCase().includes(qLow));
+      const jCards = (journalRes.data?.entries || []).filter((e) => !qLow || JSON.stringify(e).toLowerCase().includes(qLow));
+      return {
+        top_stories: {
+          through: storiesRes.data?.through ?? null,
+          total: stories.length,
+          items: stories.slice(0, lim),
+          url: `${origin}/live-stories.json`,
+        },
+        journal_cards: {
+          total: jCards.length,
+          items: jCards.slice(0, lim),
+          url: `${origin}/live-journal.json`,
+        },
+      };
+    };
 
     if (roomArg === 'all') {
       const perRoomLim = Math.min(lim, 60);
-      const roomSnaps = await Promise.all(
-        LIVE_ROOM_REGISTRY.map(async (meta) => {
-          const snap = await fetchRoomFeedSnapshot(env, meta.id, {
-            limit: perRoomLim,
-            kind: kindArg,
-            module_prefix: modPrefix,
-            query: queryStr,
-            since_ts: sinceTs,
-            include_builds: false,
-            include_active_modules: false,
-          });
-          return { meta, snap };
-        })
-      );
+      const [roomSnaps, storiesBlock] = await Promise.all([
+        Promise.all(
+          LIVE_ROOM_REGISTRY.map(async (meta) => {
+            const snap = await fetchRoomFeedSnapshot(env, meta.id, {
+              limit: perRoomLim,
+              kind: kindArg,
+              module_prefix: modPrefix,
+              query: queryStr,
+              since_ts: sinceTs,
+              include_builds: false,
+              include_active_modules: false,
+            });
+            return { meta, snap };
+          })
+        ),
+        loadStoriesBlock(),
+      ]);
       const merged: Array<Record<string, unknown>> = [];
       let totalEventsAcrossRooms = 0;
       const activeRooms: string[] = [];
@@ -4366,7 +5150,9 @@ async function executeMcpTool(
         rooms: roomSummaries,
         active_rooms: activeRooms,
         total_events_across_rooms: totalEventsAcrossRooms,
+        who_is_at_work: computeWhoIsAtWork(merged, []),
         events: merged.slice(-lim),
+        ...storiesBlock,
         filters: {
           kind: kindArg ?? null,
           module: modPrefix ?? null,
@@ -4380,24 +5166,32 @@ async function executeMcpTool(
 
     const room = roomArg;
     const meta = LIVE_ROOM_MAP[room];
-    const snap = await fetchRoomFeedSnapshot(env, room, {
-      limit: lim,
-      after_seq: typeof args.after_seq === 'number' ? args.after_seq : undefined,
-      before_seq: typeof args.before_seq === 'number' ? args.before_seq : undefined,
-      kind: kindArg,
-      module_prefix: modPrefix,
-      query: queryStr,
-      since_ts: sinceTs,
-      include_builds: args.include_builds !== false,
-      include_active_modules: room === 'main' || room === 'lab',
-    });
+    const [snap, storiesBlock] = await Promise.all([
+      fetchRoomFeedSnapshot(env, room, {
+        limit: lim,
+        after_seq: typeof args.after_seq === 'number' ? args.after_seq : undefined,
+        before_seq: typeof args.before_seq === 'number' ? args.before_seq : undefined,
+        kind: kindArg,
+        module_prefix: modPrefix,
+        query: queryStr,
+        since_ts: sinceTs,
+        include_builds: args.include_builds !== false,
+        include_active_modules: room === 'main' || room === 'lab',
+      }),
+      loadStoriesBlock(),
+    ]);
     return {
       room,
       room_meta: { ...meta, view_url: `${origin}${meta.hash_route}` },
       status: snap.status,
+      who_is_at_work: computeWhoIsAtWork(
+        snap.events_page?.events || [],
+        (snap.recent_builds || []) as Array<Record<string, unknown>>
+      ),
       events_page: snap.events_page,
       recent_builds: snap.recent_builds,
       ...(room === 'main' || room === 'lab' ? { active_modules: snap.active_modules } : {}),
+      ...storiesBlock,
       sse_stream_url: `${origin}/?log=live&room=${room}&format=sse`,
       ndjson_export_url: `${origin}/?log=live&room=${room}&format=ndjson`,
       ndjson_sample_url: `${origin}/?log=live&room=${room}&format=ndjson&limit=50`,
@@ -4414,7 +5208,7 @@ async function executeMcpTool(
 
   if (name === 'physproof_search') {
     const q = typeof args.query === 'string' ? args.query : '';
-    return runUnifiedAgentSearch(request, env, q, Number(args.limit) || 12);
+    return runUnifiedAgentSearch(request, env, q, Number(args.limit) || 12, Boolean(args.include_vendor));
   }
 
   if (name === 'physproof_read_source') {
@@ -4437,6 +5231,33 @@ async function executeMcpTool(
     const sectionRaw = typeof args.section === 'string' ? args.section.trim().toLowerCase() : '';
     const lim = Math.max(1, Math.min(100, Number(args.limit) || 25));
 
+    if (suiteRaw === 'catalog') {
+      const cat = buildLabCatalogData(origin);
+      const filtered = cat.cards.filter((c) => {
+        if (sectionRaw && sectionRaw !== 'all') {
+          const hitStatus = c.status.toLowerCase() === sectionRaw;
+          const hitTheme = c.theme.toLowerCase().includes(sectionRaw);
+          if (!hitStatus && !hitTheme) return false;
+        }
+        if (domRaw && !c.theme.toLowerCase().includes(domRaw)) return false;
+        if (qRaw && !JSON.stringify(c).toLowerCase().includes(qRaw)) return false;
+        return true;
+      });
+      return {
+        suite: 'catalog',
+        source: 'static_catalog',
+        title: 'All #lab Cards & Curated Exhibits Catalog',
+        total_cards: cat.total_cards,
+        matched_count: filtered.length,
+        themes: cat.themes,
+        status_legend: cat.status_legend,
+        grade_legend: cat.grade_legend,
+        aliases: cat.aliases,
+        cards: filtered.slice(0, lim),
+        view_url: `${origin}/#lab/all`,
+      };
+    }
+
     if (suiteRaw === 'summary') {
       const suiteKeys = Object.keys(LAB_SUITE_CONFIG) as LabSuiteKey[];
       const loaded = await Promise.all(
@@ -4454,7 +5275,7 @@ async function executeMcpTool(
           title: d.title || cfg.title,
           version: d.version ?? null,
           wave: d.wave ?? null,
-          updated_at_utc: d.updated_at_utc || d.generated_at_utc || d.generated_utc || null,
+          updated_at_utc: d.updated_at_utc || d.generated_at_utc || d.generated_utc || d.date || null,
           counts: d.counts ?? undefined,
           url: `${origin}${cfg.publicPath}`,
           view_url: `${origin}${cfg.hashRoute}`,
@@ -4469,24 +5290,46 @@ async function executeMcpTool(
           ...(Array.isArray(d.solved) ? { solved_count: d.solved.length } : {}),
           ...(Array.isArray(d.campaigns) ? { campaigns_count: d.campaigns.length } : {}),
           ...(Array.isArray(d.bridges) ? { bridges_count: d.bridges.length } : {}),
+          ...(Array.isArray(d.certificates) ? { certificates_count: d.certificates.length } : {}),
+          ...(Array.isArray(d.closures)
+            ? { closures_count: d.closures.length }
+            : d.closures && typeof d.closures === 'object'
+              ? { closures_count: Object.keys(d.closures as Record<string, unknown>).length }
+              : {}),
+          ...(Array.isArray(d.links) ? { links_count: d.links.length } : {}),
+          ...(Array.isArray(d.joints) ? { joints_count: d.joints.length } : {}),
+          ...(Array.isArray(d.exhibits) ? { exhibits_count: d.exhibits.length } : {}),
         };
       }
-      return { suite: 'summary', suites };
+      return {
+        suite: 'summary',
+        catalog_cards_count: Object.keys(LAB_CARDS).length,
+        catalog_themes_count: LAB_CARD_THEMES.length,
+        suites,
+      };
     }
 
     if (!Object.prototype.hasOwnProperty.call(LAB_SUITE_CONFIG, suiteRaw)) {
-      throw new Error(`invalid_lab_suite:${suiteRaw}; valid suites: summary, ${Object.keys(LAB_SUITE_CONFIG).join(', ')}`);
+      throw new Error(`invalid_lab_suite:${suiteRaw}; valid suites: summary, catalog, ${Object.keys(LAB_SUITE_CONFIG).join(', ')}`);
     }
     const suiteKey = suiteRaw as LabSuiteKey;
     const cfg = LAB_SUITE_CONFIG[suiteKey];
     const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, cfg.r2Key, cfg.assetPath);
     const doc = res.data || {};
-    const filterList = (arr: unknown): { total: number; matched: number; items: unknown[] } => {
-      const list = Array.isArray(arr) ? arr : [];
+    const filterList = (raw: unknown): { total: number; matched: number; items: unknown[] } => {
+      const list = Array.isArray(raw)
+        ? raw
+        : raw && typeof raw === 'object'
+          ? Object.entries(raw as Record<string, unknown>).map(([id, v]) =>
+              v && typeof v === 'object' && !Array.isArray(v)
+                ? { id, ...(v as Record<string, unknown>) }
+                : { id, value: v }
+            )
+          : [];
       const filtered = list.filter((item) => {
         const obj = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
         if (domRaw) {
-          const dVal = String(obj.dom || obj.domain || '').toLowerCase();
+          const dVal = String(obj.dom || obj.domain || obj.pillar || obj.track || '').toLowerCase();
           if (!dVal.includes(domRaw)) return false;
         }
         if (qRaw && !JSON.stringify(item).toLowerCase().includes(qRaw)) return false;
@@ -4501,7 +5344,7 @@ async function executeMcpTool(
       title: doc.title || cfg.title,
       version: doc.version ?? null,
       wave: doc.wave ?? null,
-      updated_at_utc: doc.updated_at_utc || doc.generated_at_utc || doc.generated_utc || null,
+      updated_at_utc: doc.updated_at_utc || doc.generated_at_utc || doc.generated_utc || doc.date || null,
       full_url: `${origin}${cfg.publicPath}`,
       view_url: `${origin}${cfg.hashRoute}`,
     };
@@ -4516,6 +5359,10 @@ async function executeMcpTool(
       campaigns: ['campaigns', 'bridges', 'raw_e4_discharges'],
       v2: ['lenses', 'campaign_cards', 'bridge_cards'],
       bell: ['pp_tags', 'negative_controls'],
+      magic: ['lean_modules', 'peres_mermin_e3_benchmarks', 'certificates', 'tamper_mutants'],
+      ym: ['mutants', 'closures', 'tamper_mutants'],
+      chain: ['links', 'joints'],
+      exhibits: ['exhibits'],
     };
 
     if (suiteKey === 'bell') {
@@ -4538,6 +5385,30 @@ async function executeMcpTool(
     } else if (suiteKey === 'silicon') {
       if (doc.kpis) out.kpis = doc.kpis;
       if (doc.archaeology) out.archaeology = doc.archaeology;
+    } else if (suiteKey === 'magic') {
+      out.schema = doc.schema ?? null;
+      out.kernel_authority = doc.kernel_authority ?? null;
+      out.polytope_summary = doc.polytope_summary ?? null;
+      out.primal_dual_cs_2q = doc.primal_dual_cs_2q ?? null;
+      out.primal_dual_ccz_3q = doc.primal_dual_ccz_3q ?? null;
+      out.qutrit_hudson_witness = doc.qutrit_hudson_witness ?? null;
+    } else if (suiteKey === 'ym') {
+      out.schema = doc.schema ?? null;
+      out.expedition_id = doc.expedition_id ?? null;
+      out.kernel_authority = doc.kernel_authority ?? null;
+      out.epistemic_scope = doc.epistemic_scope ?? null;
+      out.wave1_axioms_retired = doc.wave1_axioms_retired ?? null;
+      out.su2_4d = doc.su2_4d ?? null;
+      out.su3_4d = doc.su3_4d ?? null;
+      out.gribov_3d = doc.gribov_3d ?? null;
+    } else if (suiteKey === 'chain') {
+      out.stamp = doc.stamp ?? null;
+      out.commits = doc.commits ?? null;
+      out.road = doc.road ?? null;
+      out.plain = doc.plain ?? null;
+      out.sources = doc.sources ?? null;
+    } else if (suiteKey === 'exhibits') {
+      out.schema = doc.schema ?? null;
     } else if (doc.counts) {
       out.counts = doc.counts;
     }
@@ -4550,7 +5421,7 @@ async function executeMcpTool(
     }
     const targetFields = sectionRaw && sectionRaw !== 'all' ? [sectionRaw] : candidateFields;
     for (const f of targetFields) {
-      if (Array.isArray(doc[f])) {
+      if (Array.isArray(doc[f]) || (doc[f] && typeof doc[f] === 'object')) {
         out[f] = filterList(doc[f]);
       }
     }
@@ -4561,12 +5432,16 @@ async function executeMcpTool(
     const includeLive = args.include_live_room !== false;
     const includeCells = Boolean(args.include_cells);
     const includePhase2 = args.include_phase2 !== false;
+    const includeSplitk = args.include_splitk !== false;
     const sysFilter = typeof args.system === 'string' ? args.system.trim().toLowerCase() : '';
     const cellLim = Math.max(1, Math.min(100, Number(args.cell_limit) || 25));
-    const [certRes, phase2Res, liveSnap] = await Promise.all([
+    const [certRes, phase2Res, splitkRes, liveSnap] = await Promise.all([
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/control-cert.json'),
       includePhase2 || sysFilter
         ? readJsonR2OrAsset<Record<string, unknown>>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json')
+        : Promise.resolve({ data: null, source: 'missing' as const }),
+      includeSplitk
+        ? readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/splitk-empirical.json', '/data/splitk-empirical.json')
         : Promise.resolve({ data: null, source: 'missing' as const }),
       includeLive ? readRoomStatusAtomic(env, 'control', false) : Promise.resolve(null),
     ]);
@@ -4634,9 +5509,11 @@ async function executeMcpTool(
       passive_baseline: cert.passive_baseline ?? null,
       ...(includeCells ? { cells_total: cells.length, cells: cells.slice(0, cellLim) } : {}),
       ...(phase2Out ? { phase2_controllers: phase2Out } : {}),
+      ...(includeSplitk && splitkRes.data ? { splitk_empirical: splitkRes.data } : {}),
       ...(includeLive ? { live_room: { ...LIVE_ROOM_MAP.control, status: liveSnap?.status ?? null, build: liveSnap?.build ?? null } } : {}),
       full_url: `${origin}/control-cert.json`,
       phase2_url: `${origin}/phase2-controllers.json`,
+      splitk_url: `${origin}/splitk-empirical.json`,
       view_url: `${origin}/#control`,
     };
   }
@@ -4659,6 +5536,48 @@ async function executeMcpTool(
     const dirArg = typeof args.direction === 'string' ? args.direction.trim().toLowerCase() : 'none';
     const pathToArg = typeof args.path_to === 'string' ? args.path_to.trim() : '';
     const modFilter = typeof args.module === 'string' ? args.module.trim() : '';
+    const simulateClear = Array.isArray(args.simulate_clear)
+      ? (args.simulate_clear as unknown[]).filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+      : [];
+    const rankWhatif = Boolean(args.rank_whatif);
+    const debtMode = (args.debt_mode === 'sorry' || args.debt_mode === 'axiom' ? args.debt_mode : 'all') as 'all' | 'sorry' | 'axiom';
+    const includeTours = Boolean(args.include_tours);
+    const tourFilter = typeof args.tour === 'string' ? args.tour.trim().toLowerCase() : '';
+
+    if ((simulateClear.length > 0 || rankWhatif) && !modFilter && !includeTours && !tourFilter) {
+      const whatif = await runWhatIfPuritySimulation(request, env, {
+        clear_modules: simulateClear,
+        debt_mode: debtMode,
+        rank_marginal: rankWhatif,
+        limit: typeof args.limit === 'number' ? args.limit : 25,
+      });
+      return {
+        whatif,
+        traversal_url: `${origin}/.well-known/graph`,
+      };
+    }
+
+    if ((includeTours || tourFilter) && !modFilter && !args.area && !args.axiom && !args.only_articulation_points && !args.only_permanent_sorrys && !args.only_zero_external && !args.include_grad_frontier && !simulateClear.length && !rankWhatif) {
+      const toursRes = await readJsonR2OrAsset<{ schema?: string; tours?: Array<Record<string, unknown>> }>(
+        env,
+        request,
+        'head/tours.json',
+        '/data/tours.json'
+      );
+      const allTours = Array.isArray(toursRes.data?.tours) ? toursRes.data!.tours! : [];
+      const matchedTours = tourFilter
+        ? allTours.filter((t) => String(t.id || '').toLowerCase() === tourFilter || JSON.stringify(t).toLowerCase().includes(tourFilter))
+        : allTours;
+      return {
+        source: toursRes.source,
+        schema: toursRes.data?.schema ?? null,
+        total_tours: allTours.length,
+        matched_count: matchedTours.length,
+        tours: matchedTours,
+        tours_url: `${origin}/tours.json`,
+      };
+    }
+
     if (modFilter && (dirArg !== 'none' || pathToArg)) {
       return runGraphNeighborhoodQuery(request, env, {
         module: modFilter,
@@ -4674,7 +5593,7 @@ async function executeMcpTool(
 
     const onlyZeroExt = Boolean(args.only_zero_external);
     const incGrad = Boolean(args.include_grad_frontier) || onlyZeroExt;
-    const [envRes, gfRes] = await Promise.all([
+    const [envRes, gfRes, toursRes, whatifRes] = await Promise.all([
       readCachedEnvManifest(env, request),
       incGrad
         ? readJsonR2OrAsset<{ summary?: Record<string, unknown>; modules?: Record<string, unknown[]> }>(
@@ -4684,6 +5603,17 @@ async function executeMcpTool(
             '/data/grad-frontier.json'
           )
         : Promise.resolve({ data: null, source: 'missing' as const }),
+      includeTours || tourFilter
+        ? readJsonR2OrAsset<{ schema?: string; tours?: Array<Record<string, unknown>> }>(env, request, 'head/tours.json', '/data/tours.json')
+        : Promise.resolve({ data: null, source: 'missing' as const }),
+      simulateClear.length > 0 || rankWhatif
+        ? runWhatIfPuritySimulation(request, env, {
+            clear_modules: simulateClear,
+            debt_mode: debtMode,
+            rank_marginal: rankWhatif,
+            limit: typeof args.limit === 'number' ? args.limit : 25,
+          })
+        : Promise.resolve(null),
     ]);
     const doc = envRes.data || {};
     const moduleMetrics = (doc.moduleMetrics || {}) as Record<string, Record<string, unknown>>;
@@ -4745,8 +5675,16 @@ async function executeMcpTool(
 
     const allKeys = Object.keys(moduleMetrics);
     const netAudit = doc.networkAudit as Record<string, unknown> | undefined;
+    const matchedToursList =
+      toursRes.data && Array.isArray(toursRes.data.tours)
+        ? tourFilter
+          ? toursRes.data.tours.filter((t) => String(t.id || '').toLowerCase() === tourFilter || JSON.stringify(t).toLowerCase().includes(tourFilter))
+          : toursRes.data.tours
+        : null;
     const extras = {
       ...(gfRes.data?.summary ? { grad_frontier_summary: gfRes.data.summary, grad_frontier_url: `${origin}/grad-frontier.json` } : {}),
+      ...(matchedToursList ? { tours: matchedToursList, tours_url: `${origin}/tours.json` } : {}),
+      ...(whatifRes ? { whatif: whatifRes } : {}),
       ...(args.include_network_audit !== false && netAudit
         ? {
             network_audit: {
@@ -4899,6 +5837,7 @@ async function executeMcpTool(
     const kindArg = typeof args.kind === 'string' ? args.kind.trim().toLowerCase() : '';
     const panelArg = typeof args.panel === 'string' ? args.panel.trim().toLowerCase() : '';
     const includeTrust = args.include_trust_contracts !== false;
+    const includePapers = Boolean(args.include_papers) || panelArg === 'papers' || kindArg === 'paper';
     const lim = Math.max(1, Math.min(100, Number(args.limit) || 30));
 
     const hydrateDoc = (d: (typeof ALL_DOCS)[number]) => ({
@@ -4916,6 +5855,7 @@ async function executeMcpTool(
         doc: hit ? hydrateDoc(hit) : null,
         docs: hit ? [hydrateDoc(hit)] : [],
         ...(includeTrust ? { trust_contracts: TRUST_CONTRACTS.map(hydrateDoc) } : {}),
+        ...(includePapers ? { papers: buildPapersCatalogData(origin) } : {}),
       };
     }
 
@@ -4927,15 +5867,19 @@ async function executeMcpTool(
       matched_count: matched.length,
       docs: matched.slice(0, lim).map(hydrateDoc),
       ...(includeTrust ? { trust_contracts: TRUST_CONTRACTS.map(hydrateDoc) } : {}),
+      ...(includePapers ? { papers: buildPapersCatalogData(origin) } : {}),
     };
   }
 
   if (name === 'physproof_epistemic_quorum') {
     const section = typeof args.section === 'string' ? args.section.trim().toLowerCase() : 'summary';
-    const [epRes, fixRes] = await Promise.all([
+    const [epRes, fixRes, checksRes] = await Promise.all([
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/epistemic_manifest.json', '/data/epistemic_manifest.json'),
       section === 'fixtures' || section === 'all'
         ? readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/noetheron-fixtures.json', '/data/noetheron-fixtures.json')
+        : Promise.resolve({ data: null, source: 'missing' as const }),
+      section === 'proof_checks'
+        ? readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/proof-checks.json')
         : Promise.resolve({ data: null, source: 'missing' as const }),
     ]);
     const manifest = (epRes.data || {}) as {
@@ -4953,6 +5897,14 @@ async function executeMcpTool(
         noetheron_fixtures: fixRes.data,
         full_url: `${origin}/epistemic-manifest.json`,
         ro_crate_url: `${origin}/ro-crate-metadata.json`,
+        proof_checks_url: `${origin}/proof-checks.json`,
+      };
+    }
+    if (section === 'proof_checks') {
+      return {
+        source: checksRes.source,
+        proof_checks: checksRes.data,
+        full_url: `${origin}/proof-checks.json`,
       };
     }
     if (section === 'quorum') {
@@ -4983,6 +5935,7 @@ async function executeMcpTool(
       full_url: `${origin}/epistemic-manifest.json`,
       ro_crate_url: `${origin}/ro-crate-metadata.json`,
       fixtures_url: `${origin}/noetheron-fixtures.json`,
+      proof_checks_url: `${origin}/proof-checks.json`,
     };
   }
 
@@ -5286,14 +6239,15 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
     return { mimeType: 'application/json', text: JSON.stringify(await buildLiveStatusSnapshot(env, origin)) };
   }
   if (uri === 'physproof://control') {
-    const [r, p2] = await Promise.all([
+    const [r, p2, sk] = await Promise.all([
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/control-cert.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/splitk-empirical.json', '/data/splitk-empirical.json'),
     ]);
-    if (!r.data && !p2.data) throw new Error(`manifest_unavailable:${uri}`);
+    if (!r.data && !p2.data && !sk.data) throw new Error(`manifest_unavailable:${uri}`);
     return {
       mimeType: 'application/json',
-      text: JSON.stringify({ track5b_duffing: r.data || null, phase2_controllers: p2.data || null }),
+      text: JSON.stringify({ track5b_duffing: r.data || null, phase2_controllers: p2.data || null, splitk_empirical: sk.data || null }),
     };
   }
   if (uri === 'physproof://glossary') {
@@ -5345,6 +6299,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
               manifest_url: `${origin}/epistemic-manifest.json`,
             }
           : null,
+        vertical_proof_rays: VERTICAL_PROOF_RAYS_DATA,
         contracts: TRUST_CONTRACTS.map((c) => ({
           ...c,
           repo_slug: REPO_SLUG[c.repo] || c.repo,
@@ -5414,9 +6369,54 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
   }
   if (uri.startsWith('physproof://lab/')) {
     const suite = uri.slice('physproof://lab/'.length).trim().toLowerCase();
+    if (suite === 'catalog') {
+      return { mimeType: 'application/json', text: JSON.stringify(buildLabCatalogData(origin)) };
+    }
     if (!Object.prototype.hasOwnProperty.call(LAB_SUITE_CONFIG, suite)) throw new Error(`unknown_lab_suite:${suite}`);
     const cfg = LAB_SUITE_CONFIG[suite as LabSuiteKey];
     const r = await readJsonR2OrAsset(env, request, cfg.r2Key, cfg.assetPath);
+    return { mimeType: 'application/json', text: manifestText(r.data) };
+  }
+  if (uri.startsWith('physproof://plain/')) {
+    const area = uri.slice('physproof://plain/'.length).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (!(await libraryHasArea(env, request, area))) throw new Error(`unknown_plain_area:${area}`);
+    const r = await readJsonR2OrAsset(env, request, null, `/data/plain-${area}.json`);
+    if (!r.data) throw new Error(`plain_not_found:${area}`);
+    return { mimeType: 'application/json', text: JSON.stringify(r.data) };
+  }
+  if (uri.startsWith('physproof://dataset/')) {
+    const name = uri.slice('physproof://dataset/'.length).trim().toLowerCase();
+    if (name === 'papers') return { mimeType: 'application/json', text: JSON.stringify(buildPapersCatalogData(origin)) };
+    if (name === 'vertical-rays') return { mimeType: 'application/json', text: JSON.stringify({ rays: VERTICAL_PROOF_RAYS_DATA }) };
+    if (name === 'lab-cards') return { mimeType: 'application/json', text: JSON.stringify(buildLabCatalogData(origin)) };
+    if (name === 'pillars') {
+      const [tagsRes, proofsRes] = await Promise.all([
+        readJsonR2OrAsset(env, request, 'head/tags.json', '/data/tags.json'),
+        readJsonR2OrAsset(env, request, 'proofs/manifest.json', '/data/proofs.json'),
+      ]);
+      if (!tagsRes.data) throw new Error(`manifest_unavailable:${uri}`);
+      return {
+        mimeType: 'application/json',
+        text: JSON.stringify({ catalog: PILLAR_CATALOG, grades: STACK_GRADES, summary: summarizePillars(tagsRes.data, proofsRes.data) }),
+      };
+    }
+    const datasetFiles: Record<string, [string | null, string]> = {
+      tours: ['head/tours.json', '/data/tours.json'],
+      exhibits: [null, '/data/exhibits.json'],
+      chain: [null, '/data/lab-chain.json'],
+      'proof-checks': [null, '/data/proof-checks.json'],
+      splitk: ['head/splitk-empirical.json', '/data/splitk-empirical.json'],
+      'live-stories': [null, '/data/live-stories.json'],
+      'live-journal': [null, '/data/live-journal.json'],
+      'live-pictures': [null, '/data/live-pictures.json'],
+      counts: [null, '/data/counts.json'],
+      'build-profile': [null, '/data/build-profile.json'],
+    };
+    if (!Object.prototype.hasOwnProperty.call(datasetFiles, name)) {
+      throw new Error(`unknown_dataset:${name}; valid: ${DATASET_RESOURCE_NAMES.join(', ')}`);
+    }
+    const [r2k, ap] = datasetFiles[name];
+    const r = await readJsonR2OrAsset(env, request, r2k, ap);
     return { mimeType: 'application/json', text: manifestText(r.data) };
   }
   if (uri.startsWith('physproof://builds/')) {
@@ -5719,7 +6719,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
-            `Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Expose ${COUNTS.mcp_tools} read-only tools, ${COUNTS.mcp_resources} static resources, 6 dynamic URI templates, 5 guided audit prompts, and MCP 2025-11-25 completions/complete across Lean 4 corpus, semantic edge graph traversal & zero-external frontier, 17-repo raw source proxy, ${COUNTS.glossary_terms}-term glossary, 4-repo docs catalog (${COUNTS.docs_indexed} docs), prover-independent quorum & Plane-1 Noetheron co-anchor records (epistemic_manifest.json; per-closure predicate.epistemic.co_anchors currently [] pending attachment), consolidated bare-metal workbench (metal-status.json), Layer 6.5 Forge guards & mutations (forge-status.json), decoded PPLE v1 Engine & Autophysis OED (engine.json), ${COUNTS.citations} locked citations, CC0-1.0 RLVR dataset sampling, 13 #lab panels / 9 lab JSON suites (incl. live GPU sweep), Track 5B & Phase-2 5-system control certificates, Silicon RTL, RISC-V OS, ${COUNTS.proofs_total} nanoda_lib/con-ron closures, Epistemic Chronicle & longitudinal deltas, all 6 Live Feed rooms, Colab build profiles, and Cloudflare edge telemetry.`,
+            `Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Expose ${COUNTS.mcp_tools} read-only tools, ${COUNTS.mcp_resources} static resources, ${MCP_RESOURCE_TEMPLATES.length} dynamic URI templates, 5 guided audit prompts, and MCP 2025-11-25 completions/complete across Lean 4 corpus, plain-English texts, module pictures & 9-pillar summary, semantic edge graph traversal, guided tours, What-If purity simulator & zero-external frontier, 17-repo raw source proxy, ${COUNTS.glossary_terms}-term glossary, 4-repo docs catalog (${COUNTS.docs_indexed} docs) & preprints, prover-independent quorum & per-proof 3-checker attestations, consolidated bare-metal workbench (metal-status.json), Layer 6.5 Forge guards & mutations (forge-status.json), decoded PPLE v1 Engine & Autophysis OED (engine.json), ${COUNTS.citations} locked citations, CC0-1.0 RLVR dataset sampling, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 lab JSON suites (incl. magic, ym, chain, exhibits & live GPU sweep), Track 5B, Phase-2 & Split-K control certificates, Silicon RTL, RISC-V OS, ${COUNTS.proofs_total} nanoda_lib/con-ron closures, Epistemic Chronicle & longitudinal deltas, all 6 Live Feed rooms + curated TOP stories, Colab build profiles, and Cloudflare edge telemetry.`,
         },
       };
     }
@@ -5784,6 +6784,12 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           }
           if (pSpec.type === 'integer' && (typeof val !== 'number' || !Number.isInteger(val))) {
             return invalidArgResult(`${toolName}: "${k}" must be an integer`);
+          }
+          if (pSpec.type === 'number' && (typeof val !== 'number' || !Number.isFinite(val))) {
+            return invalidArgResult(`${toolName}: "${k}" must be a number`);
+          }
+          if (pSpec.type === 'array' && (!Array.isArray(val) || val.some((x) => typeof x !== 'string'))) {
+            return invalidArgResult(`${toolName}: "${k}" must be an array of strings`);
           }
           if (Array.isArray(pSpec.enum) && typeof val === 'string' && !pSpec.enum.includes(val)) {
             return invalidArgResult(`${toolName}: invalid_${k}:${val} (must be one of ${pSpec.enum.join(', ')})`);
@@ -5875,7 +6881,9 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
       } else if (argName === 'area') {
         candidates = [...DOSSIER_AREAS];
       } else if (argName === 'suite') {
-        candidates = Object.keys(LAB_SUITE_CONFIG);
+        candidates = [...Object.keys(LAB_SUITE_CONFIG), 'catalog'];
+      } else if (argName === 'name') {
+        candidates = [...DATASET_RESOURCE_NAMES];
       } else if (argName === 'repo') {
         candidates = [...ALLOWLISTED_REPO_IDS];
       } else if (argName === 'epoch') {
@@ -6086,7 +7094,7 @@ export async function handleDiscoveryRoute(
         name: 'io.github.mischa-thisness/physproof-live',
         title: 'PhysProof Live Observatory (Read-Only MCP)',
         description:
-          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
+          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         websiteUrl: 'https://physproof.thisness.us/',
         repository: {
           url: 'https://github.com/mischa-thisness/physproof-live',
@@ -6114,7 +7122,7 @@ export async function handleDiscoveryRoute(
           title: 'PhysProof Live Observatory (Read-Only MCP)',
           version: '0.19.182',
           description:
-            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
+            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
         },
         transport: {
@@ -6173,6 +7181,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/engine.json`, type: 'application/json', title: 'Decoded PPLE v1 Autonomous Synthesis Engine & Autophysis OED JSON' },
             { href: `${origin}/control-cert.json`, type: 'application/json', title: 'Track 5B Verified Neural ZOH Duffing Control Certificate' },
             { href: `${origin}/phase2-controllers.json`, type: 'application/json', title: 'Phase-2 5-System RV64IM Neural/Quantum Control Bundle' },
+            { href: `${origin}/splitk-empirical.json`, type: 'application/json', title: 'Split-K Empirical Verification Benchmarks' },
             { href: `${origin}/tours.json`, type: 'application/json', title: 'Guided Unification Curriculum Tours' },
             { href: `${origin}/lab.json`, type: 'application/json', title: 'Track 3 v1 E4 Raw-Data Experimental Verification Manifest (Hensen 2015)' },
             { href: `${origin}/lab-pi.json`, type: 'application/json', title: 'The π Lab Manifest (μ(π)=2, Stoneham, BBP & Normality Barrier)' },
@@ -6185,8 +7194,15 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/lab-v2.json`, type: 'application/json', title: 'Experimental Verification Multi-Lab v2 Index' },
             { href: `${origin}/lab-magic.json`, type: 'application/json', title: 'Quantum Contextuality & Pure-Peano CIC_0 Farkas Lab Manifest' },
             { href: `${origin}/lab-ym.json`, type: 'application/json', title: 'Constructive Yang-Mills, FMS Higgs & 3D Singer-Gribov Lab Manifest' },
+            { href: `${origin}/lab-chain.json`, type: 'application/json', title: 'Information to Einstein Equation Chain Map (#lab/chain)' },
             { href: `${origin}/exhibits.json`, type: 'application/json', title: 'Curated Observatory Exhibits' },
             { href: `${origin}/proofs.json`, type: 'application/json', title: `${COUNTS.proofs_total} nanoda_lib + con-ron Kernel Proof Closures` },
+            { href: `${origin}/proof-checks.json`, type: 'application/json', title: 'Per-Proof 3-Checker (nanoda_lib, con-ron, con-leche) SHA-256 Attestations' },
+            { href: `${origin}/counts.json`, type: 'application/json', title: 'Single-Source Observatory Counts Snapshot' },
+            { href: `${origin}/build-profile.json`, type: 'application/json', title: 'Per-Module Lean Compiler Build Profile' },
+            { href: `${origin}/live-stories.json`, type: 'application/json', title: 'Curated TOP Live Feed Stories' },
+            { href: `${origin}/live-journal.json`, type: 'application/json', title: 'Live Journal Feed Cards' },
+            { href: `${origin}/live-pictures.json`, type: 'application/json', title: 'Module Picture Descriptions' },
             { href: `${origin}/tags.json`, type: 'application/json', title: 'PP-XXXX Tags & HeadlineScopeLedger' },
             { href: `${origin}/env-manifest.json`, type: 'application/json', title: 'Tier-2 Lean Environment Manifest & Semantic Edges' },
             { href: `${origin}/grad-frontier.json`, type: 'application/json', title: 'Zero-External Graduation Frontier' },
@@ -6233,7 +7249,7 @@ export async function handleDiscoveryRoute(
             name: 'physproof-inspector',
             type: 'skill-md',
             description:
-              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
+              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
             url: `${origin}/.well-known/agent-skills/physproof-inspector/SKILL.md`,
             digest: `sha256:${digest}`,
           },
@@ -6255,7 +7271,7 @@ export async function handleDiscoveryRoute(
       {
         name: 'PhysProof Live Observatory',
         description:
-          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 13 #lab panels (incl. sweep, gap, magic & ym), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
+          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
         version: '0.19.182',
         documentationUrl: `${origin}/llms-full.txt`,
@@ -6291,11 +7307,28 @@ export async function handleDiscoveryRoute(
     const depth = parseInt(url.searchParams.get('depth') || '1', 10);
     const limit = parseInt(url.searchParams.get('limit') || '50', 10);
     const pathTo = (url.searchParams.get('path_to') || '').trim();
+    const whatifClearRaw = (url.searchParams.get('whatif_clear') || '').trim();
+    const rankWhatif = url.searchParams.get('rank_whatif') === '1' || url.searchParams.get('rank_whatif') === 'true';
+    const debtModeRaw = (url.searchParams.get('debt_mode') || 'all').trim().toLowerCase();
+    const debtMode = (debtModeRaw === 'sorry' || debtModeRaw === 'axiom' ? debtModeRaw : 'all') as 'all' | 'sorry' | 'axiom';
+    if (!mod && (whatifClearRaw || rankWhatif)) {
+      const clearMods = whatifClearRaw ? whatifClearRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
+      const sim = await runWhatIfPuritySimulation(request, env, {
+        clear_modules: clearMods,
+        debt_mode: debtMode,
+        rank_marginal: rankWhatif,
+        limit: Number.isFinite(limit) ? limit : 25,
+      });
+      return agentJsonResponse(sim, sim.available ? 200 : 503, {
+        'Cache-Control': 'public, max-age=60, stale-while-revalidate=600',
+      });
+    }
     if (!mod) {
       return agentJsonResponse(
         {
           endpoint: `${origin}/.well-known/graph`,
           usage: `${origin}/.well-known/graph?module=<LeanModule>&direction=upstream|downstream|both&depth=1|2[&path_to=<TargetModule>&limit=50]`,
+          whatif_usage: `${origin}/.well-known/graph?whatif_clear=<ModA,ModB>&debt_mode=all|sorry|axiom&rank_whatif=1`,
           example: `${origin}/.well-known/graph?module=PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge&direction=both&depth=1`,
         },
         200,
@@ -6451,6 +7484,7 @@ export async function handleDiscoveryRoute(
   if (pathname === '/.well-known/search') {
     const q = url.searchParams.get('q') || url.searchParams.get('query') || '';
     const lim = parseInt(url.searchParams.get('limit') || '12', 10);
+    const includeVendor = url.searchParams.get('include_vendor') === '1' || url.searchParams.get('include_vendor') === 'true';
     const wantsJson =
       url.searchParams.get('format') === 'json' ||
       parseAcceptQuality(request.headers.get('Accept') || '', 'application/json') >
@@ -6460,20 +7494,20 @@ export async function handleDiscoveryRoute(
         return agentJsonResponse(
           {
             endpoint: `${origin}/.well-known/search`,
-            usage: `${origin}/.well-known/search?q=<keywords>&limit=12`,
-            layers: ['lean-tag', 'lean-scope', 'kernel-proof', 'silicon-rtl', 'silicon-mutant', 'riscv-os', 'chronicle', 'lab-omnibus', 'lab-pi', 'lab-zeta', 'lab-silicon', 'lab-quest', 'lab-bell', 'live-feed'],
+            usage: `${origin}/.well-known/search?q=<keywords>&limit=12[&include_vendor=1]`,
+            layers: ['lean-module', 'vendor-module', 'doc', 'paper', 'lean-tag', 'lean-scope', 'kernel-proof', 'silicon-rtl', 'silicon-mutant', 'riscv-os', 'chronicle', 'lab-omnibus', 'lab-pi', 'lab-zeta', 'lab-silicon', 'lab-quest', 'lab-bell', 'lab-sweep', 'lab-magic', 'lab-ym', 'lab-chain', 'exhibit', 'tour', 'lab-card', 'metal', 'forge', 'live-feed'],
           },
           200,
           { 'Cache-Control': 'public, max-age=60', Vary: 'Accept' }
         );
       }
       return agentMarkdownResponse(
-        `# PhysProof Live Search\n\nQuery across Lean tags/scopes, ${COUNTS.proofs_total} kernel proofs, Silicon RTL, RISC-V OS, Epistemic Chronicle, and live feeds:\n\n\`GET ${origin}/.well-known/search?q=Landauer&limit=10\`\n`,
+        `# PhysProof Live Search\n\nQuery across Lean modules, tags/scopes, ${COUNTS.proofs_total} kernel proofs, Labs, Exhibits, Tours, Preprints, Silicon RTL, RISC-V OS, Epistemic Chronicle, and live feeds (add \`&include_vendor=1\` to search vendored modules):\n\n\`GET ${origin}/.well-known/search?q=Landauer&limit=10\`\n`,
         200,
         { 'Cache-Control': 'public, max-age=60', Vary: 'Accept' }
       );
     }
-    const res = await runUnifiedAgentSearch(request, env, q, Number.isFinite(lim) ? lim : 12);
+    const res = await runUnifiedAgentSearch(request, env, q, Number.isFinite(lim) ? lim : 12, includeVendor);
     if (wantsJson) {
       return agentJsonResponse(res, 200, { 'Cache-Control': 'public, max-age=15, stale-while-revalidate=60', Vary: 'Accept' });
     }
@@ -6511,7 +7545,7 @@ export async function handleDiscoveryRoute(
               summary: 'Root app (HTML), live multi-layer agent briefing (Accept: text/markdown | application/json), raw Lean/Markdown source proxy (?src=...), or forever log query (?log=...)',
               parameters: [
                 { name: 'src', in: 'query', schema: { type: 'string' }, description: 'Repo-relative path to read raw Lean 4, Verilog, Rust, Markdown, or YAML source' },
-                { name: 'repo', in: 'query', schema: { type: 'string', enum: ['physproof', 'system', 'live', 'forge'] } },
+                { name: 'repo', in: 'query', schema: { type: 'string', enum: [...ALLOWLISTED_REPO_IDS] } },
                 { name: 'sha', in: 'query', schema: { type: 'string' } },
                 { name: 'log', in: 'query', schema: { type: 'string', enum: ['status', 'telemetry-summary', 'live', 'telemetry', 'sessions', 'visits', 'builds', 'archive'] } },
                 { name: 'room', in: 'query', schema: { type: 'string', enum: ['main', 'lean-os', 'soc', 'lab', 'control', 'engine'] } },
@@ -6532,6 +7566,9 @@ export async function handleDiscoveryRoute(
           '/.well-known/tdmrep.json': { get: { summary: 'W3C TDM Reservation Protocol opt-in (tdm-reservation: 0)', responses: { '200': { description: 'JSON TDMRep manifest' } } } },
           '/llms-full.txt': { get: { summary: `Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, ${COUNTS.proofs_total} proofs, Silicon, OS, Control, all Empirical/Pi/Zeta Labs, ${DOSSIER_AREAS.length} Area Dossiers, Chronicle, Live Status & Telemetry)`, responses: { '200': { description: 'Complete text/plain dossier' } } } },
           '/meta.json': { get: { summary: 'Live Lean corpus metadata, stats, areas, and lexer-verified trust_surface', responses: { '200': { description: 'JSON metadata' } } } },
+          '/counts.json': { get: { summary: 'Single-source observatory counts snapshot', responses: { '200': { description: 'JSON counts' } } } },
+          '/build-profile.json': { get: { summary: 'Per-module Lean compiler elaboration/kernel build profile', responses: { '200': { description: 'JSON build profile' } } } },
+          '/vendor.bin': { get: { summary: 'Compact PPL3 binary index of vendored Mathlib/TauCeti/OAI modules', responses: { '200': { description: 'Binary PPL3 vendor index' } } } },
           '/epistemic-manifest.json': { get: { summary: 'Prover-independent in-toto v1.2 / SLSA v1.2 epistemic manifest (nanoda_lib/con-ron/con-leche quorum, Plane-1 Noetheron co-anchor records [per-closure co_anchors currently [] pending attachment], advisories, defeaters)', responses: { '200': { description: 'JSON epistemic manifest' } } } },
           '/ro-crate-metadata.json': { get: { summary: 'RO-Crate 1.2 scientific provenance JSON-LD metadata', responses: { '200': { description: 'JSON-LD RO-Crate metadata' } } } },
           '/datasets.json': { get: { summary: 'Schema.org DataCatalog indexing all CC0-1.0 / Apache-2.0 / MIT datasets (RLVR JSONL, dossiers, proofs, labs)', responses: { '200': { description: 'JSON-LD DataCatalog' } } } },
@@ -6547,7 +7584,15 @@ export async function handleDiscoveryRoute(
               responses: { '200': { description: 'JSON dossier shard' } },
             },
           },
+          '/plain-{area}.json': {
+            get: {
+              summary: 'Per-area plain-English plain & goal module descriptions shard',
+              parameters: [{ name: 'area', in: 'path', required: true, schema: { type: 'string', enum: [...DOSSIER_AREAS] } }],
+              responses: { '200': { description: 'JSON plain-English module texts shard' } },
+            },
+          },
           '/proofs.json': { get: { summary: `${COUNTS.proofs_total} curated lean4export v3.1.0 proof closures manifest verified by nanoda_lib + con-ron`, responses: { '200': { description: 'JSON proofs manifest' } } } },
+          '/proof-checks.json': { get: { summary: 'Per-proof 3-checker (nanoda_lib, con-ron, con-leche) SHA-256 verification verdicts', responses: { '200': { description: 'JSON proof checks record' } } } },
           '/lean-os.json': { get: { summary: 'Verified RISC-V rv64gc OS ROMs (9 Wasm / 10 ledger / 12 QEMU), QEMU UART outputs & security theorems', responses: { '200': { description: 'JSON OS manifest' } } } },
           '/soc.json': { get: { summary: 'Formally Modelled Silicon RTL & pure-CIC_0 CMOS0 manifest (65 SoC & integration + 111 Cmos0 + 23 CmosBridge theorems, 21/21 mutants, 11/11 yosys equiv, ECP5 PPA, 15-entry SiliconScopeLedger SOC-001..SOC-015)', responses: { '200': { description: 'JSON SoC manifest' } } } },
           '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (zero-dep Rust crates, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
@@ -6567,6 +7612,7 @@ export async function handleDiscoveryRoute(
           },
           '/control-cert.json': { get: { summary: 'Track 5B Q4.11 Neural ZOH Duffing control certificate (592 cells, SHA-256 verified)', responses: { '200': { description: 'JSON control certificate' } } } },
           '/phase2-controllers.json': { get: { summary: 'Phase-2 5-system RV64IM .pcbm/VMP1 controller bundle (quadrotor6d, symplectic4d, lindblad2q4d, acrobot_hybrid4d, toffoli3q6d)', responses: { '200': { description: 'JSON Phase-2 controllers bundle' } } } },
+          '/splitk-empirical.json': { get: { summary: 'Split-K empirical hardware verification benchmarks (Class-C diagnostic)', responses: { '200': { description: 'JSON Split-K empirical benchmarks' } } } },
           '/tours.json': { get: { summary: 'Guided unification curriculum tours', responses: { '200': { description: 'JSON curriculum tours' } } } },
           '/exhibits.json': { get: { summary: 'Curated observatory exhibits', responses: { '200': { description: 'JSON observatory exhibits' } } } },
           '/lab.json': { get: { summary: 'Track 3 v1 E4 raw-data experimental verification manifest (Hensen 2015 8 published Fig. 4a counts, zero-4TU CC0 boundary, 3-state Causal Firewall)', responses: { '200': { description: 'JSON E4 lab manifest' } } } },
@@ -6578,8 +7624,14 @@ export async function handleDiscoveryRoute(
           '/lab-sweep.json': { get: { summary: 'Results of the finished GPU sweep (#lab/sweep — C2 Kerr, C4 FP64 Cosmology, C3a CERN Dimuon, CROWN-BaB, MDL)', responses: { '200': { description: 'JSON GPU sweep results' } } } },
           '/lab-magic.json': { get: { summary: 'Quantum Contextuality, Stabilizer Polytopes & Pure-Peano CIC_0 Farkas Lab manifest (#lab/magic)', responses: { '200': { description: 'JSON quantum magic lab manifest' } } } },
           '/lab-ym.json': { get: { summary: 'Constructive Yang-Mills Area Law, FMS Higgs, 3D Singer-Gribov & Pure-CIC_0 Lab manifest (#lab/ym)', responses: { '200': { description: 'JSON Yang-Mills & Gribov lab manifest' } } } },
+          '/lab-chain.json': { get: { summary: 'Information to Einstein Equation Link-by-Link Chain Map (#lab/chain)', responses: { '200': { description: 'JSON chain map manifest' } } } },
           '/lab-campaigns.json': { get: { summary: 'Colab-GPU Empirical Grounding Campaigns & 4 Measure Bridges manifest', responses: { '200': { description: 'JSON campaigns manifest' } } } },
           '/lab-v2.json': { get: { summary: 'Experimental Verification Multi-Lab v2 master index', responses: { '200': { description: 'JSON lab-v2 manifest' } } } },
+          '/live-stories.json': { get: { summary: 'Curated TOP live feed stories in plain language', responses: { '200': { description: 'JSON live stories' } } } },
+          '/live-journal.json': { get: { summary: 'Plain-language live feed cards derived from chronicle milestones', responses: { '200': { description: 'JSON live journal cards' } } } },
+          '/live-pictures.json': { get: { summary: 'Module picture descriptions displayed in the live feed', responses: { '200': { description: 'JSON module pictures' } } } },
+          '/papers/two-programs-kept-apart.pdf': { get: { summary: 'Preprint PDF: Two programs kept apart, proved down to the processor’s Verilog text (CC BY 4.0, Zenodo DOI)', responses: { '200': { description: 'PDF preprint' } } } },
+          '/papers/dark-energy.pdf': { get: { summary: 'Preprint PDF: Is dark energy nothing but counting noise? (CC BY 4.0, Zenodo DOI)', responses: { '200': { description: 'PDF preprint' } } } },
           '/chronicle.json': { get: { summary: 'Compiler-verified Epistemic Chronicle & 4x5 E×B Verification Frontier', responses: { '200': { description: 'JSON chronicle' } } } },
           '/history.json': { get: { summary: 'Longitudinal Trust Debt Burn-Down & Physical Grounding history curves', responses: { '200': { description: 'JSON history' } } } },
           '/changes.json': {
@@ -6609,23 +7661,27 @@ export async function handleDiscoveryRoute(
           },
           '/.well-known/graph': {
             get: {
-              summary: 'Surgical 1-2 hop semantic dependency graph traversal & shortest path over env-manifest.json semanticEdges',
+              summary: 'Surgical 1-2 hop semantic dependency graph traversal, shortest path, or What-If Transitive Purity simulation',
               parameters: [
-                { name: 'module', in: 'query', required: true, schema: { type: 'string' } },
+                { name: 'module', in: 'query', schema: { type: 'string' } },
                 { name: 'direction', in: 'query', schema: { type: 'string', enum: ['upstream', 'downstream', 'both'], default: 'both' } },
                 { name: 'depth', in: 'query', schema: { type: 'integer', enum: [1, 2], default: 1 } },
                 { name: 'path_to', in: 'query', schema: { type: 'string' } },
+                { name: 'whatif_clear', in: 'query', schema: { type: 'string' }, description: 'Comma-separated debt-root modules to hypothetically discharge in What-If purity simulation' },
+                { name: 'debt_mode', in: 'query', schema: { type: 'string', enum: ['all', 'sorry', 'axiom'], default: 'all' } },
+                { name: 'rank_whatif', in: 'query', schema: { type: 'integer', enum: [0, 1] } },
                 { name: 'limit', in: 'query', schema: { type: 'integer', default: 50 } },
               ],
-              responses: { '200': { description: 'JSON neighborhood & optional shortest path' } },
+              responses: { '200': { description: 'JSON neighborhood, shortest path, or What-If purity simulation' } },
             },
           },
           '/.well-known/mcp/server.json': { get: { summary: 'Official MCP Registry 2025-12-11 server.json descriptor', responses: { '200': { description: 'MCP Registry server.json' } } } },
           '/.well-known/search': {
             get: {
-              summary: 'Unified live search across Lean, Silicon, OS, Proofs, Chronicle & Live Feeds',
+              summary: 'Unified live search across Lean, Silicon, OS, Proofs, Labs, Exhibits, Tours, Preprints, Chronicle & Live Feeds',
               parameters: [
                 { name: 'q', in: 'query', required: true, schema: { type: 'string' } },
+                { name: 'include_vendor', in: 'query', schema: { type: 'integer', enum: [0, 1] } },
                 { name: 'limit', in: 'query', schema: { type: 'integer', default: 12 } },
               ],
               responses: { '200': { description: 'Markdown or JSON search hits' } },
@@ -6653,6 +7709,8 @@ export async function handleDiscoveryRoute(
       `${origin}/llms-full.txt`,
       `${origin}/ai.txt`,
       `${origin}/meta.json`,
+      `${origin}/counts.json`,
+      `${origin}/build-profile.json`,
       `${origin}/epistemic-manifest.json`,
       `${origin}/ro-crate-metadata.json`,
       `${origin}/datasets.json`,
@@ -6662,6 +7720,7 @@ export async function handleDiscoveryRoute(
       `${origin}/grad-frontier.json`,
       `${origin}/citation-lock.json`,
       `${origin}/proofs.json`,
+      `${origin}/proof-checks.json`,
       `${origin}/soc.json`,
       `${origin}/metal-status.json`,
       `${origin}/noetheron-fixtures.json`,
@@ -6671,6 +7730,7 @@ export async function handleDiscoveryRoute(
       `${origin}/engine.json`,
       `${origin}/control-cert.json`,
       `${origin}/phase2-controllers.json`,
+      `${origin}/splitk-empirical.json`,
       `${origin}/tours.json`,
       `${origin}/exhibits.json`,
       `${origin}/lab.json`,
@@ -6682,8 +7742,13 @@ export async function handleDiscoveryRoute(
       `${origin}/lab-sweep.json`,
       `${origin}/lab-magic.json`,
       `${origin}/lab-ym.json`,
+      `${origin}/lab-chain.json`,
       `${origin}/lab-campaigns.json`,
       `${origin}/lab-v2.json`,
+      `${origin}/live-stories.json`,
+      `${origin}/live-journal.json`,
+      `${origin}/live-pictures.json`,
+      ...ALL_PAPERS.map((p) => `${origin}${p.pdf}`),
       `${origin}/chronicle.json`,
       `${origin}/history.json`,
       `${origin}/changes.json`,

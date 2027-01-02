@@ -248,7 +248,7 @@ export function prepareAgentSearchQuery(rawQuery) {
   const useToks = filtered.length > 0 ? filtered : (slots.length === 0 ? rawToks.filter((t) => t.length >= 1) : []);
 
   for (const tok of useToks.slice(0, 8)) {
-    const clean = tok.replace(/[^a-z0-9_-]/g, '');
+    const clean = tok.replace(/[^a-z0-9._-]/g, '').replace(/^\.+|\.+$/g, '');
     if (!clean || seenPrimary.has(clean)) continue;
     seenPrimary.add(clean);
     const synSet = new Set();
@@ -262,7 +262,7 @@ export function prepareAgentSearchQuery(rawQuery) {
     }
     slots.push({
       primary: clean,
-      compact: clean.replace(/[_-]+/g, ''),
+      compact: clean.replace(/[._-]+/g, ''),
       synonyms: [...synSet],
       isPhrase: false,
     });

@@ -454,6 +454,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/forge-status.json',
   '/bench-v1.json',
   '/proofs.json',
+  '/proof-checks.json',
   '/tags.json',
   '/env-manifest.json',
   '/grad-frontier.json',
@@ -467,6 +468,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/formalization.yaml',
   '/control-cert.json',
   '/phase2-controllers.json',
+  '/splitk-empirical.json',
   '/tours.json',
   '/exhibits.json',
   '/lab.json',
@@ -476,10 +478,15 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lab-sweep.json',
   '/lab-magic.json',
   '/lab-ym.json',
+  '/lab-chain.json',
   '/lab-zeta.json',
   '/lab-v2.json',
   '/lab-omnibus.json',
   '/lab-campaigns.json',
+  '/live-stories.json',
+  '/live-journal.json',
+  '/live-pictures.json',
+  '/build-profile.json',
   '/engine.bin',
   '/engine.json',
   '/physproof.bin',
@@ -498,7 +505,9 @@ function isAllowedEdgeAgentPath(pathname: string): boolean {
   if (ALLOWED_EDGE_AGENT_EXACT.has(pathname)) return true;
   if (pathname.startsWith('/.well-known/') || pathname.startsWith('/mcp/')) return true;
   if (/^\/dossier-[a-zA-Z0-9_-]{1,64}\.json$/.test(pathname)) return true;
+  if (/^\/plain-[a-zA-Z0-9_-]{1,64}\.json$/.test(pathname)) return true;
   if (/^\/proof-[a-zA-Z0-9_-]{1,64}\.ndjson\.gz$/.test(pathname)) return true;
+  if (/^\/papers\/[a-zA-Z0-9._-]{1,80}\.(?:pdf|zip)$/.test(pathname)) return true;
   if (/^\/engine-nodes-[0-9]{1,8}\.bin$/.test(pathname)) return true;
   return false;
 }
@@ -2006,6 +2015,37 @@ async function handleDossierShard(
         return withReadonlyAgentHeaders(assetRes, {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': CORPUS_CACHE_CONTROL,
+          'X-Corpus-Source': 'assets',
+        });
+      }
+      return notFound();
+    },
+    bypass
+  );
+}
+
+async function handlePlainShard(
+  areaSlug: string,
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const safe = areaSlug.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  if (!safe) return readonlyJsonResponse({ error: 'invalid_plain_area' }, 400);
+  const url = new URL(request.url);
+  const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+  return withEdgeCache(
+    `${url.origin}/plain-${safe}.json`,
+    request,
+    ctx,
+    async () => {
+      const notFound = () => readonlyJsonResponse({ error: 'plain_shard_not_found', area: safe }, 404, { 'Cache-Control': 'public, max-age=60' });
+      if (!(await libraryHasArea(env, request, safe))) return notFound();
+      const assetRes = await env.ASSETS.fetch(new Request(new URL(`/data/plain-${safe}.json`, request.url)));
+      if (assetRes.status !== 404) {
+        return withReadonlyAgentHeaders(assetRes, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
           'X-Corpus-Source': 'assets',
         });
       }
@@ -3836,6 +3876,10 @@ async function dispatchFetch(
     return handleProofsManifest(request, env, ctx);
   }
 
+  if (pathname === '/proof-checks.json') {
+    return handleLabShardJson(request, env, ctx, '/proof-checks.json', null, '/data/proof-checks.json');
+  }
+
   if (pathname === '/lean-os.json') {
     return handleLeanOsManifest(request, env, ctx);
   }
@@ -3870,6 +3914,26 @@ async function dispatchFetch(
 
   if (pathname === '/lab-ym.json') {
     return handleLabShardJson(request, env, ctx, '/lab-ym.json', 'head/lab-ym.json', '/data/lab-ym.json');
+  }
+
+  if (pathname === '/lab-chain.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-chain.json', null, '/data/lab-chain.json');
+  }
+
+  if (pathname === '/live-stories.json') {
+    return handleLabShardJson(request, env, ctx, '/live-stories.json', null, '/data/live-stories.json');
+  }
+
+  if (pathname === '/live-journal.json') {
+    return handleLabShardJson(request, env, ctx, '/live-journal.json', null, '/data/live-journal.json');
+  }
+
+  if (pathname === '/live-pictures.json') {
+    return handleLabShardJson(request, env, ctx, '/live-pictures.json', null, '/data/live-pictures.json');
+  }
+
+  if (pathname === '/build-profile.json') {
+    return handleLabShardJson(request, env, ctx, '/build-profile.json', null, '/data/build-profile.json');
   }
 
   if (pathname === '/lab-v2.json') {
@@ -4034,6 +4098,11 @@ async function dispatchFetch(
   const dossierMatch = pathname.match(/^\/dossier-([a-zA-Z0-9_-]{1,64})\.json$/);
   if (dossierMatch) {
     return handleDossierShard(dossierMatch[1], request, env, ctx);
+  }
+
+  const plainMatch = pathname.match(/^\/plain-([a-zA-Z0-9_-]{1,64})\.json$/);
+  if (plainMatch) {
+    return handlePlainShard(plainMatch[1], request, env, ctx);
   }
 
   if (pathname === '/pci-simplex.bin') {
@@ -4203,7 +4272,12 @@ async function dispatchFetch(
   }
   const assetRes = await env.ASSETS.fetch(request);
   if (assetRes.status !== 404) {
-    if (pathname === '/llms.txt' || pathname === '/agent-prompt.txt' || pathname === '/robots.txt') {
+    if (
+      pathname === '/llms.txt' ||
+      pathname === '/agent-prompt.txt' ||
+      pathname === '/robots.txt' ||
+      pathname.startsWith('/papers/')
+    ) {
       return withReadonlyAgentHeaders(assetRes);
     }
     return assetRes;
