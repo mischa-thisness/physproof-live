@@ -8,8 +8,8 @@ const { createRuns, followWatch, standing } = await import(assetUrl('./watch_fee
 
 export const TRAIN_TITLE = 'TRAINING NOW · PENDULUM & CART-POLE';
 export const UNFINISHED_BADGE = 'UNFINISHED';
-export const UNFINISHED_GUARD = 'These numbers are from a run that is still going. Nobody may change a pass mark because of them.';
-export const MODEL_LIMITS = 'Model limits: idealised pendulum without friction, with a perfect motor, no delay, and one decision every 0.2 time units. The quick map below is a sampled check, not a proof.';
+export const UNFINISHED_GUARD = 'Numbers here come from runs that are still going. Nobody may change a pass mark because of them.';
+export const MODEL_LIMITS = 'Model limits: idealised pendulum without friction, with a perfect motor, no delay, and one decision every 0.2 time units. The quick map is a sampled check, not a proof.';
 export const MAP_LABEL = 'Quick check map (sampled, not proved)';
 export const EMPTY_MESSAGE = 'No run yet.';
 
@@ -945,7 +945,8 @@ export function mountControlTrain(
   kpiEl.id = 'ctrl-train-kpis';
   kpiEl.hidden = true;
 
-  sec.append(hdr, guardEl, marksEl, limitsEl, emptyEl, runBarEl, panelsEl, kpiEl);
+  // What runs now comes before the goals: on a phone the goals alone fill a screen.
+  sec.append(hdr, guardEl, emptyEl, runBarEl, panelsEl, kpiEl, limitsEl, marksEl);
 
   if (afterEl && afterEl.parentNode === rootEl) {
     afterEl.insertAdjacentElement('afterend', sec);

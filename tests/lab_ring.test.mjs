@@ -181,7 +181,7 @@ test('#lab/ring: fixed 27-merger order, flags, fixed pass marks, and max state p
   assert.equal(byName.get('GW150914').lookedAtBefore, true);
   assert.equal(byName.get('GW250114').lookedAtBefore, true);
 
-  assert.equal(INTEGRITY_SENTENCE, 'These numbers are from a run that is still going. Nobody may change a pass mark because of them.');
+  assert.equal(INTEGRITY_SENTENCE, 'Numbers here come from runs that are still going. Nobody may change a pass mark because of them.');
   assert.deepEqual(PASS_MARKS.map((m) => m.code), ['R1', 'R2', 'R3', 'R4', 'R5', 'E1', 'E2', 'E3']);
 
   const now = 1798902000;

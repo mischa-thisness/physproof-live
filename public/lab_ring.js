@@ -10,7 +10,7 @@ const { el, svg, tip, put, set, card, row, choice } = kit;
 const { RING_TIPS, mergerTip, runTip } = tipsMod;
 const { createRuns, followWatch: defaultFollowWatch, standing } = watchMod;
 
-export const INTEGRITY_SENTENCE = 'These numbers are from a run that is still going. Nobody may change a pass mark because of them.';
+export const INTEGRITY_SENTENCE = 'Numbers here come from runs that are still going. Nobody may change a pass mark because of them.';
 
 /** Rule-fixed GWOSC merger list (SNR >= 20, both masses >= 5 M_sun), ordered quietest to loudest. */
 export const MERGERS = Object.freeze([

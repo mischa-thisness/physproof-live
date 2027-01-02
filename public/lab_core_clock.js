@@ -19,7 +19,7 @@ export const COMMITTED_TURN_DATA = null;
 
 export const PLAN_PLACEHOLDER = 'awaiting committed plan';
 export const EMPTY_FEED_TEXT = 'No run yet.';
-export const ANTI_PEEK_NOTICE = 'These numbers are from a run that is still going. Nobody may change a pass mark because of them.';
+export const ANTI_PEEK_NOTICE = 'Numbers here come from runs that are still going. Nobody may change a pass mark because of them.';
 export const CLOCK_CAPTION = 'B has no clock here. Somebody who watches from outside has one.';
 export const SCOPE_STATEMENT = 'What a good result would say, and no more: on this processor, which has no cache, the start of each turn says nothing about the other program. The mailbox, the serial port, and anything outside the circuit such as power use are not covered.';
 

@@ -11,7 +11,7 @@ const ASSET_SEARCH = (() => {
 const { followWatch, standing } = await import(`./watch_feed.js${ASSET_SEARCH}`);
 
 export const ROUND9_NOTICE =
-  'These numbers are from a run that is still going. Nobody may change a pass mark because of them.';
+  'Numbers here come from runs that are still going. Nobody may change a pass mark because of them.';
 
 export const ROUND9_PASS_MARKS_NOTE =
   'Pass marks stay fixed in each job’s plan commit and are judged only when the result lands on main.';
