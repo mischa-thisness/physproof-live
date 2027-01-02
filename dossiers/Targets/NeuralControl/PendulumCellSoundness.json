@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "An ideal pendulum with a push that stays constant for each step.",
       "where_idealization_breaks": [
-        "That any trained network passes the check. The file proves what would follow, and no network has passed yet.",
+        "That any trained network passes the check. The file proves what would follow, and no network has passed in Lean yet.",
         "Friction, a motor that answers late, and numbers that overflow in a small chip.",
         "A real pendulum. This is mathematics about one equation."
       ],

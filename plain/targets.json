@@ -544,7 +544,7 @@
     "goal": "States the mass gap goal, proves its finite grid version and names the assumed steps."
   },
   "PhysProof.Targets.NeuralControl.PendulumCellSoundness": {
-    "plain": "A small neural network is to swing up a pendulum and keep it upright. Testing it a thousand times proves nothing about the next start. This file proves that a check on whole numbers is trustworthy: if it passes for a small cell of angles and speeds, every motion of the ideal pendulum that starts there goes where the check says, also between two decisions. That is the bridge from a calculation on a computer to the equation of the pendulum. No network has passed the whole check yet, and friction and real motors are left out.",
+    "plain": "A small neural network is to swing up a pendulum and keep it upright. Testing it a thousand times proves nothing about the next start. This file proves that a check on whole numbers is trustworthy: if it passes for a small cell of angles and speeds, every motion of the ideal pendulum that starts there goes where the check says, also between two decisions. That is the bridge from a calculation on a computer to the equation of the pendulum. No network has passed the whole check in Lean yet, and friction and real motors are left out.",
     "goal": "Lets a calculation with whole numbers stand for every motion of an ideal pendulum."
   }
 }
