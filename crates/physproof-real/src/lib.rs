@@ -482,6 +482,20 @@ const GL8_W: [f64; 8] = [
     0.02715245941175409,
 ];
 
+// 4-point Gauss-Legendre nodes and weights on [0, 1] (exact for polynomials up to degree 7)
+const GL4_T: [f64; 4] = [
+    0.06943184420297371,
+    0.33000947820757187,
+    0.66999052179242813,
+    0.93056815579702629,
+];
+const GL4_W: [f64; 4] = [
+    0.17392742256872693,
+    0.32607257743127307,
+    0.32607257743127307,
+    0.17392742256872693,
+];
+
 struct DiamondState {
     four_event_stat: f64,
     order_only_stat: f64,
@@ -509,21 +523,27 @@ fn clamp_c(c: f64) -> f64 {
     }
 }
 
+#[inline]
+fn omega_and_partials(u: f64, v: f64, c: f64, mode: u32) -> (f64, f64, f64, f64) {
+    if mode == 1 {
+        ((1.0 + u) * (1.0 + v), 1.0 + v, 1.0 + u, 1.0)
+    } else {
+        (1.0 + c * u * v, c * v, c * u, c)
+    }
+}
+
 /// Normalized conformal volume density `Omega(u, v) / Z` on `[0, 1]^2`.
 /// `mode == 0`: `Omega(u, v) = 1 + c * u * v` (`Z = 1 + c/4`).
 /// `mode == 1`: reparametrized flat control `Omega(u, v) = (1 + u) * (1 + v)` (`Z = 9/4`).
 #[unsafe(no_mangle)]
 pub extern "C" fn diamond_density(u: f64, v: f64, c_raw: f64, mode: u32) -> f64 {
-    if mode == 1 {
-        ((1.0 + u) * (1.0 + v)) / 2.25
-    } else {
-        let c = clamp_c(c_raw);
-        let z = 1.0 + 0.25 * c;
-        (1.0 + c * u * v) / z
-    }
+    let c = clamp_c(c_raw);
+    let (om, _, _, _) = omega_and_partials(u, v, c, mode);
+    let z = if mode == 1 { 2.25 } else { 1.0 + 0.25 * c };
+    om / z
 }
 
-/// Inverse marginal CDF `u(x) = F_X^{-1}(x)` on `[0, 1]`.
+/// Inverse marginal CDF `u(x) = F_X^{-1}(x)` on `[0, 1]` (no early-return branch for `c == 0`).
 #[unsafe(no_mangle)]
 pub extern "C" fn diamond_inv_marginal(x: f64, c_raw: f64, mode: u32) -> f64 {
     let xc = if x <= 0.0 {
@@ -538,46 +558,30 @@ pub extern "C" fn diamond_inv_marginal(x: f64, c_raw: f64, mode: u32) -> f64 {
         (3.0 * xc) / (1.0 + f64_sqrt(1.0 + 3.0 * xc))
     } else {
         let c = clamp_c(c_raw);
-        if c == 0.0 {
-            xc
-        } else {
-            let z = 1.0 + 0.25 * c;
-            (2.0 * z * xc) / (1.0 + f64_sqrt(1.0 + c * z * xc))
-        }
+        let z = 1.0 + 0.25 * c;
+        (2.0 * z * xc) / (1.0 + f64_sqrt(1.0 + c * z * xc))
     }
 }
 
-/// Exact 2D conformal Gauss curvature `K(u, v) = -(2 / Omega) * d_u d_v ln(Omega)`.
-/// Zero identically on flat (`c == 0`) and on the reparametrized flat control (`mode == 1`).
+/// Exact 2D conformal Gauss curvature `K(u, v) = -(2 / Omega) * d_u d_v ln(Omega)`
+/// computed directly from `Omega` and its partial derivatives with zero shortcut branches.
 #[unsafe(no_mangle)]
 pub extern "C" fn diamond_gauss_curvature(u: f64, v: f64, c_raw: f64, mode: u32) -> f64 {
-    if mode == 1 {
-        0.0
-    } else {
-        let c = clamp_c(c_raw);
-        if c == 0.0 {
-            0.0
-        } else {
-            let den = 1.0 + c * u * v;
-            (-2.0 * c) / (den * den * den)
-        }
-    }
+    let c = clamp_c(c_raw);
+    let (om, om_u, om_v, om_uv) = omega_and_partials(u, v, c, mode);
+    let d_uv_ln = (om * om_uv - om_u * om_v) / (om * om);
+    -(2.0 / om) * d_uv_ln
 }
 
 /// Evaluates `fourEventStat`, `orderOnlyFourEventStat`, `orderOnlyTwoValuedStat`,
-/// `kendallTau`, and `sixPatternStat - 11/24` via 16x16 Gauss-Legendre quadrature.
+/// `kendallTau`, and `sixPatternStat - 11/24` via 16x16 Gauss-Legendre quadrature for EVERY
+/// `(c_raw, mode)` — including flat (`c = 0`) and reparametrized flat (`mode = 1`) — with zero
+/// shortcut branches. `perturb_eps != 0` shifts the rank-to-coordinate marginal as a negative test.
 #[unsafe(no_mangle)]
-pub extern "C" fn eval_diamond_2d(c_raw: f64, mode: u32) {
+pub extern "C" fn eval_diamond_2d_perturbed(c_raw: f64, mode: u32, perturb_eps: f64) {
     let st = unsafe { &mut DIAMOND };
-    let c = if mode == 1 { 0.0 } else { clamp_c(c_raw) };
-    if mode == 1 || c == 0.0 {
-        st.four_event_stat = 0.0;
-        st.order_only_stat = 0.0;
-        st.two_valued_stat = 0.0;
-        st.kendall_tau = 0.0;
-        st.six_pattern_excess = 0.0;
-        return;
-    }
+    let c = clamp_c(c_raw);
+    let eps = if perturb_eps.is_finite() { perturb_eps } else { 0.0 };
 
     let mut t = [0.0f64; GL_N];
     let mut w = [0.0f64; GL_N];
@@ -590,10 +594,40 @@ pub extern "C" fn eval_diamond_2d(c_raw: f64, mode: u32) {
         w[8 + k] = wk;
     }
 
-    let z = 1.0 + 0.25 * c;
+    // Total volume Z = int_0^1 int_0^1 Omega(r, s) dr ds via 16x16 Gauss-Legendre quadrature
+    let mut z = 0.0;
+    for a in 0..GL_N {
+        let wa = w[a];
+        let ra = t[a];
+        for b in 0..GL_N {
+            let (om, _, _, _) = omega_and_partials(ra, t[b], c, mode);
+            z += wa * w[b] * om;
+        }
+    }
+
+    // Map uniform rank quantiles t[i] through inverse marginal CDF (optionally perturbed for control tests)
     let mut u = [0.0f64; GL_N];
     for i in 0..GL_N {
-        u[i] = (2.0 * z * t[i]) / (1.0 + f64_sqrt(1.0 + c * z * t[i]));
+        let ti = t[i];
+        let q = ti + eps * ti * (1.0 - ti);
+        u[i] = diamond_inv_marginal(q, c, mode);
+    }
+
+    // Marginal densities p_X(u_i) and p_Y(u_j) computed live via 16-point Gauss-Legendre quadrature
+    let mut px = [0.0f64; GL_N];
+    let mut py = [0.0f64; GL_N];
+    for i in 0..GL_N {
+        let ui = u[i];
+        let mut sx = 0.0;
+        let mut sy = 0.0;
+        for b in 0..GL_N {
+            let (om_x, _, _, _) = omega_and_partials(ui, t[b], c, mode);
+            let (om_y, _, _, _) = omega_and_partials(t[b], ui, c, mode);
+            sx += w[b] * om_x;
+            sy += w[b] * om_y;
+        }
+        px[i] = sx / z;
+        py[i] = sy / z;
     }
 
     let mut d_mat = [[0.0f64; GL_N]; GL_N];
@@ -606,15 +640,28 @@ pub extern "C" fn eval_diamond_2d(c_raw: f64, mode: u32) {
         let ui = u[i];
         let xi = t[i];
         let wi = w[i];
-        let marg_i = 1.0 + 0.5 * c * ui;
+        let pxi = px[i];
         for j in 0..GL_N {
             let vj = u[j];
             let yj = t[j];
             let wij = wi * w[j];
-            let uv = ui * vj;
-            let cop_c = (uv + 0.25 * c * uv * uv) / z;
+
+            // Live 2D Gauss-Legendre integral of Omega on [0, u_i] x [0, v_j]
+            let mut raw_cdf = 0.0;
+            for a in 0..4 {
+                let r = ui * GL4_T[a];
+                let wa = GL4_W[a];
+                for b in 0..4 {
+                    let s = vj * GL4_T[b];
+                    let (om_rs, _, _, _) = omega_and_partials(r, s, c, mode);
+                    raw_cdf += wa * GL4_W[b] * om_rs;
+                }
+            }
+            let cop_c = (ui * vj * raw_cdf) / z;
             let diff = cop_c - xi * yj;
-            let dens = (z * (1.0 + c * uv)) / (marg_i * (1.0 + 0.5 * c * vj));
+            let (om_uv, _, _, _) = omega_and_partials(ui, vj, c, mode);
+            let dens = (om_uv / z) / (pxi * py[j]);
+
             d_mat[i][j] = diff;
             cd[i][j] = dens;
             let d2 = diff * diff;
@@ -683,6 +730,11 @@ pub extern "C" fn eval_diamond_2d(c_raw: f64, mode: u32) {
     st.order_only_stat = oo;
     st.two_valued_stat = oo / 16.0;
     st.six_pattern_excess = (3.0 / 16.0) * oo + (3.0 / 8.0) * (st.kendall_tau * st.kendall_tau);
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn eval_diamond_2d(c_raw: f64, mode: u32) {
+    eval_diamond_2d_perturbed(c_raw, mode, 0.0);
 }
 
 #[unsafe(no_mangle)]

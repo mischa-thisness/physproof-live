@@ -668,7 +668,7 @@ const RESULT_PAGES = Object.freeze([
       'Pick a lattice system, grow the box with a slider, and watch entropy per wall cell flatten out or climb, beside which assumption of the surface-factor theorem that system fails.'] },
   { key: 'real', label: '33 REAL SPACETIME OR FAKE?', badge: 'COMPUTED · CAUSAL ORDERS', title: 'Real Spacetime or Fake?',
     tip: ['Can you tell a real spacetime from a fake using causal order alone?', 'COMPUTED · NO LEAN PROOF FOR MODELS',
-      'Six side-by-side causal-order riddles from a single blind exam (3,100 unseen recognition orders, 1,000 4D curvature twins, 3,600 unseen-shape dimension orders, and 61,440 adversarial fake checks), live 64-dot four-event pattern counting and 2D four-event curvature quadrature in Wasm, and links to four separate landed Lean theorems. No Lean proof covers the neural networks or blind-exam scores.',
+      'Six side-by-side causal-order riddles from a single blind exam (3,100 unseen recognition orders, 1,000 4D curvature twins, 3,600 unseen-shape dimension orders, and 46,080 adversarial fake checks across 3 non-disconnected families), live 64-dot four-event pattern counting and 2D four-event curvature quadrature in Wasm, and links to four separate landed Lean theorems. No Lean proof covers the neural networks or blind-exam scores.',
       'Pick which web of dots and arrows came from a real spacetime, see how simple counting and trained neural networks got fooled by unseen fakes, and bend a 2D diamond to watch an exact four-event Lean test climb from zero.'] },
 ]);
 

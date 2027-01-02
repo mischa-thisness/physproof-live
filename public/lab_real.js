@@ -18,30 +18,30 @@ const EXAM_TAG = 'COMPUTED IN A SINGLE BLIND EXAM (NOT PROVED)';
 const THEOREMS = [
   [
     'FourEventDiamondTest.fourEventStat_conformal_rect_zero_iff_product_and_flat',
-    'On a 2D light-ray rectangle [a1, b1] x [a2, b2] with smooth positive density Omega > 0, fourEventStat(rankLaw) = 0 iff Omega(u, v) = f(u) g(v) iff d_u d_v ln Omega = 0 everywhere; with explicit 4m i.i.d. Hoeffding bounds',
+    'On a 2D light-ray rectangle [a1, b1] x [a2, b2] with continuous positive density Omega > 0 twice smooth on the open interior, fourEventStat(rankLaw) = 0 iff Omega(u, v) = f(u) g(v) with f, g > 0, and iff d_u d_v ln Omega = 0 on the open interior',
     'a1 < b1, a2 < b2; Omega continuous and strictly positive on the closed rectangle, twice smooth on the open interior. E0, special case, 3 standard axioms.',
-    'After Yanagimoto (1970) and Bergsma-Dassios (2014, 2026). Uses directed null coordinates (left and right light rays). Excludes higher dimensions, non-rectangular regions, and random event counts.',
+    'After Yanagimoto (1970) and Bergsma-Dassios (2014, 2026). Uses directed null coordinates (left and right light rays). The file also proves fixed-4m i.i.d. Hoeffding bounds and explicit flat/curved/atomic witnesses. Excludes higher dimensions, non-rectangular regions, and random event counts.',
     'In a 2D light-ray diamond, the directed four-event average equals zero if and only if the space is flat, even if you stretch the two light-ray axes unevenly.',
   ],
   [
     'FourEventOrderOnlyTest.orderOnly_conformal_rect_zero_iff_product_and_zero_gauss_curvature',
-    'Using only which pairs are causally linked (no left/right light-ray labels), orderOnlyFourEventStat = 0 iff Omega(u, v) = f(u) g(v) iff Gauss curvature K = -(2/Omega) d_u d_v ln Omega = 0 everywhere; plus 6-pattern corollary and 2-valued Hoeffding bounds',
-    'Same 2D light-ray rectangle with continuous positive density Omega > 0, twice smooth on the interior (and atomless marginals for the general independence characterization). E0, special case, 3 standard axioms.',
-    'After Chan et al. (2020) and Crudele-Dukes-Noel (2024). Drops left/right light-ray labels completely. Excludes deriving the curvature formula from a metric, regions of other shapes, 3+ dimensions, and random event counts.',
+    'On a 2D light-ray rectangle [a1, b1] x [a2, b2] with continuous positive density Omega > 0 twice smooth on the open interior, the normalized measure is a probability measure and orderOnlyFourEventStat = 0 iff Omega(u, v) = f(u) g(v) with f, g > 0, and iff Gauss curvature K = -(2/Omega) d_u d_v ln Omega = 0 on the open interior',
+    'a1 < b1, a2 < b2; Omega continuous and strictly positive on the closed rectangle, twice smooth on the open interior. E0, special case, 3 standard axioms.',
+    'After Chan et al. (2020) and Crudele-Dukes-Noel (2024). Drops left/right light-ray labels completely. The file also proves the atomless-marginal independence theorem, the six-pattern corollary, and two-valued Hoeffding bounds. Excludes deriving the curvature formula from a metric, regions of other shapes, 3+ dimensions, and random event counts.',
     'Using only which pairs of events are linked by cause and effect, an average over four random events equals zero if and only if the 2D diamond has zero curvature everywhere.',
   ],
   [
     'MyrheimMeyer4DSprinkling.ae_dimension_consistency_4D',
-    'For independent uniform points in a 4D Minkowski diamond, the share of causally linked pairs tends almost surely to 1/10 (1/20 of ordered pairs), recovering dimension 4; with explicit 2D vs 4D finite-n misclassification bounds',
+    'For independent uniform points in a 4D Minkowski diamond, the share of causally linked pairs converges almost surely to 1/10 (1/20 of ordered pairs), so the Myrheim-Meyer estimator converges almost surely to dimension 4',
     '4D flat Minkowski diamond, independent uniform points (fixed n). E0, special case, 3 standard axioms.',
-    'After Myrheim (1978) and Meyer (1988). Proved for independent uniform points in a flat 4D diamond; excludes Poisson sprinklings, curved spacetimes, and dimensions other than 4.',
+    'After Myrheim (1978) and Meyer (1988). The file also proves explicit 2D vs 4D finite-n misclassification bounds. Excludes Poisson sprinklings, curved spacetimes, and dimensions other than 4.',
     'Scatter many uniform dots into a flat 4D causal diamond and the fraction of causally linked pairs settles to 1 in 10, pinning down dimension 4.',
   ],
   [
     'SingleOrderSpacetimeIdentification.singleOrder_identifies_finite_conformallyFlat_family',
-    'For any non-empty finite list of continuous positive finite-volume pairwise non-isometric conformally flat 4D spacetimes at known density rho -> infinity, a family-dependent rule on one unlabelled random order has misclassification error -> 0',
-    'm > 0; Omega continuous, strictly positive, finite 4D volume, pairwise non-isometric; known density rho. Paired with 4 sharpness controls (equal-volume counts, finite-rho error, isometric copies, unknown-density scaling). E0, special case, 3 standard axioms.',
-    'After Bombelli, Lee, Meyer, and Sorkin (1987). Excludes spacetimes outside the finite list, unknown density, tidal (Weyl) curvature, finite-N rates, and the open Hauptvermutung.',
+    'For every density rho >= 0, each unlabelled Poisson order law is a probability measure, and there exists a measurable family-dependent classifier whose misclassification error tends to 0 (correct share tends to 1) as rho -> infinity for every spacetime in the finite list',
+    'm > 0; Omega continuous, strictly positive, finite 4D Lorentzian volume, pairwise non-isometric; known density rho. E0, special case, 3 standard axioms.',
+    'After Bombelli, Lee, Meyer, and Sorkin (1987). The file also proves four sharpness controls (equal-volume counts, finite-rho error, isometric copies, unknown-density scaling). Excludes spacetimes outside the finite list, unknown density, tidal (Weyl) curvature, finite-N rates, and the open Hauptvermutung.',
     'If you know the finite menu of distinct conformally flat 4D worlds and the dot density, one large random web of arrows tells them apart with error shrinking to zero.',
   ],
 ];
@@ -114,7 +114,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const intro = el(
     'p',
     'rl-intro',
-    'Two webs of dots and arrows sit below with every ruler, clock, and coordinate erased: one came from a real spacetime, and one from a fake rule. Pick which web is real, compare your score against simple pattern counting and trained neural networks, then bend a 2D diamond to watch an exact four-event Lean test climb from zero.'
+    'Two webs of dots and arrows sit below with every ruler, clock, and coordinate erased: one is an even sprinkling of a single spacetime region with round light cones, and one is a fake. Pick which web is real, compare your score against simple pattern counting and trained neural networks, then bend a 2D diamond to watch an exact four-event Lean test climb from zero.'
   );
 
   // Compact visible notice: fits comfortably above the fold on 375x812 and 390x844 phones
@@ -168,8 +168,13 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Select a real-vs-fake riddle pair',
     RIDDLE_PAIRS.map((p, idx) => [
       String(idx),
-      `${p.pairId}. ${p.short}`,
-      [`Pair ${p.pairId}: ${p.headline}`, EXAM_TAG, p.takeaway, `Inspect riddle pair ${p.pairId} and try to spot the real spacetime.`],
+      `Pair ${p.pairId}`,
+      [
+        `Riddle pair ${p.pairId}`,
+        EXAM_TAG,
+        `One of two 64-dot causal orders from the 1,024-dot blind exam and adversarial suite. Details reveal after you guess or press Reveal.`,
+        `Inspect riddle pair ${p.pairId} and guess which web came from a real spacetime.`,
+      ],
     ]),
     (val) => {
       pairIdx = Number(val);
@@ -317,11 +322,20 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['chains3', '3-STEP CHAINS (A / B)', WASM_TAG, 'Exact count of 3-event causal chains (x < y < z) in the 64-dot sample, computed live in lab_real.wasm.', 'How many three-step paths exist in each 64-dot web. A two-layer fake has zero.'],
     ['height', 'LONGEST CHAIN (A / B)', WASM_TAG, 'Longest chain height h in the 64-dot sample, computed live in lab_real.wasm.', 'How many steps tall each causal web is from earliest to latest dot.'],
     ['empty', 'EMPTY INTERVALS (A / B)', WASM_TAG, 'Direct cover links N_0 (pairs x < y with zero dots strictly between them) in the 64-dot sample, computed live in lab_real.wasm.', 'Pairs joined directly with no intermediate dot between them.'],
-    ['pieces', 'PIECES / COMP. (A / B)', WASM_TAG, 'Number of undirected connected components in the 64-dot sample from lab_real.wasm (note: Pair 1 fake splits into 774 and 163 in the full 1,024-dot order).', 'How many separate disconnected pieces each web breaks into.'],
+    ['pieces', 'PIECES / COMP. (A / B)', WASM_TAG, 'Number of undirected connected components in the 64-dot sample from lab_real.wasm (Pair 1 bottleneck fake is 1 single piece pinched through universal bridge dots).', 'How many separate pieces each 64-dot sample breaks into.'],
     ['dist', 'PATTERN GAP (L1)', WASM_TAG, 'L1 total difference across all 15 non-trivial 4-event shares on the full 1,024-dot networks, computed live in lab_real.wasm.', 'Overall gap between the two networks’ four-event pattern profiles.'],
     ['pairf2', 'LINKED PAIRS (A / B)', WASM_TAG, 'Share of causally linked pairs f_2 in the 64-dot sample, computed live in lab_real.wasm (the 1,024-dot exam matched linked-pair share across 4D fakes).', 'Fraction of dot pairs connected by cause and effect.'],
   ]);
-  patPane.append(patHead, patSvg, patLegend, patFacts.box);
+  const patLockedNote = el(
+    'p',
+    'rl-note-box',
+    'Pick Network A or Network B above (or press Reveal) to unlock exact 4-event pattern counts, chain height, small intervals, and model calls without giving away the answer ahead of time.'
+  );
+  patLockedNote.id = 'rl-pat-locked';
+  const patBody = el('div', 'lk-box');
+  patBody.id = 'rl-pat-body';
+  patBody.append(patSvg, patLegend, patFacts.box);
+  patPane.append(patHead, patLockedNote, patBody);
 
   // Live session + blind-exam scoreboard
   const scoreWrap = el('div', 'rl-model-strip');
@@ -584,12 +598,19 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   }
   recTable.append(rtHead, rtBody);
 
+  const recInsightNote = el('p', 'rl-note-box');
+  recInsightNote.id = 'rl-rec-insight';
+  recInsightNote.append(
+    el('strong', '', 'Key nuances: '),
+    'the small-pattern rule seen after opening the exam caught all seven non-round-cone fake families (0% fooled) where every neural network failed, yet also rejected six genuine 4D and 5D spacetime families (tilted boxes and sphere products) every time. Leaving clustered points out barely changes blind-exam error (simple counting 48.0%, message passing 37.3%, pattern network 39.4%), so every neural model still fails.'
+  );
+
   const scopeNote = el('p', 'rl-note-box');
   scopeNote.append(
     el('strong', '', 'Prerequisite check scope: '),
     'with jointly shuffled labels, the coin-flip control finds labels that leak through the pipeline or orders that appear in both halves. It does not find traces a generator leaves in its orders. Only independent twin generators test that, and only for the three families that have twins (4D flat cone, 4D curved cone, 3-layer order).'
   );
-  examCard.append(examLead, fiveTable, recTitle, recTable, scopeNote);
+  examCard.append(examLead, fiveTable, recTitle, recTable, recInsightNote, scopeNote);
 
   /* ---------------------------------------------------------------- Collapsed Lean Theorems (ONLY green proof panel) */
 
@@ -634,10 +655,11 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Credits: causal sets by Bombelli, Lee, Meyer & Sorkin (1987); conformal causal geometry by Malament (1977); dimension estimator by Myrheim (1978) & Meyer (1988); four-point independence and pattern tests by Yanagimoto (1970), Král’ & Pikhurko (2013), Bergsma & Dassios (2014, 2026), Chan et al. (2020), and Crudele, Dukes & Noel (2024).',
   ]);
   const limitsCard = kit.list('NOT COVERED & LIMITS', '', [
-    'A trained model is evidence, never a proof: every recognition model hit 100% false-positive rate on its hardest unseen fake family and broke under adversarial fake search.',
+    'Here a "fake" means an order that is not an even sprinkling of one region without holes, with round light cones. A trained model is evidence, never a proof: every recognition model hit 100% false-positive rate on its hardest unseen fake family and broke under adversarial fake search.',
+    'We first counted orders split into two separate pieces as fakes; that was wrong (two far-apart regions of one flat spacetime produce the same order), and the reported scores leave them out.',
     'The two exact four-event Lean theorems cover 2D light-ray rectangles with smooth positive volume density; they do not extend automatically to 3+1D curvature, arbitrary boundary shapes, or unlabelled causal sets without random-count error bars.',
     'The Causal Set Hauptvermutung (whether one causal order fixes an arbitrary spacetime up to near-isometry) remains open; the landed identification theorem covers finite known lists of conformally flat 4D worlds at known density.',
-    'Failed runs stay visible: an earlier adversarial calibration attempt reached 8/10 (80%) and stopped before relocating two three-layer calibration targets to feasible density (10/10); all five tested models then failed adversarial survival, and every neural model missed compact-sphere products in dimension estimation.',
+    'Failed runs stay visible: an earlier adversarial calibration attempt reached 8/10 (80%) and stopped before relocating two three-layer calibration targets to feasible density (10/10); all five tested models then failed adversarial survival across the three remaining fake families, and every neural model missed compact-sphere products in dimension estimation.',
   ]);
 
   const root = el('div', 'lk-root rl-root');
@@ -669,13 +691,14 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
     const parts = [];
     const dense = net.edges.length / 2 > 190;
+    const edgeCls = `${dense ? 'rl-edge is-dense' : 'rl-edge'}${revealed ? (isRealSide ? ' is-real' : ' is-fake') : ''}`;
     const xy = net.xy;
     for (let e = 0; e < net.edges.length; e += 2) {
       const u = net.edges[e];
       const v = net.edges[e + 1];
       parts.push(
         svg('line', {
-          class: dense ? 'rl-edge is-dense' : 'rl-edge',
+          class: edgeCls,
           x1: f1(px(xy[2 * u])),
           y1: f1(py(xy[2 * u + 1])),
           x2: f1(px(xy[2 * v])),
@@ -708,7 +731,9 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
     const narrow = width < 360;
     const topLeft = narrow ? `${slotLabel} (64)` : `${slotLabel} · 64-dot sample`;
-    const topRight = narrow ? `↑ ${net.edges.length / 2} links` : `future ↑ · ${net.edges.length / 2} links`;
+    const topRight = revealed
+      ? narrow ? `↑ ${net.edges.length / 2} links` : `future ↑ · ${net.edges.length / 2} links`
+      : 'future ↑';
     parts.push(
       svg('text', { class: 'rl-lbl-hi rl-lbl-bg', x: 8, y: 15, 'text-anchor': 'start' }, topLeft),
       svg('text', { class: 'rl-lbl-dim rl-lbl-bg', x: width - 8, y: 15, 'text-anchor': 'end' }, topRight)
@@ -721,8 +746,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       );
     } else {
       parts.push(
-        svg('text', { class: 'rl-lbl-neon rl-lbl-bg', x: 8, y: height - 7, 'text-anchor': 'start' }, 'order only · pick real'),
-        svg('text', { class: 'rl-lbl-dim rl-lbl-bg', x: width - 8, y: height - 7, 'text-anchor': 'end' }, `height ${wStats.height}`)
+        svg('text', { class: 'rl-lbl-neon rl-lbl-bg', x: 8, y: height - 7, 'text-anchor': 'start' }, 'order only · pick real')
       );
     }
 
@@ -737,6 +761,11 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     const rec = guesses.get(pair.pairId);
     const revealed = Boolean(rec);
     patScaleChoice.show(patScale);
+
+    patLockedNote.hidden = revealed;
+    patBody.hidden = !revealed;
+    patScaleChoice.hidden = !revealed;
+    if (!revealed) return;
 
     const netA = realSide === 0 ? pair.real : pair.fake;
     const netB = realSide === 1 ? pair.real : pair.fake;
@@ -759,10 +788,10 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
 
     // Legend
     patLegend.textContent = '';
-    const legA = revealed ? (realSide === 0 ? 'Network A (real)' : 'Network A (fake)') : 'Network A';
-    const legB = revealed ? (realSide === 1 ? 'Network B (real)' : 'Network B (fake)') : 'Network B';
-    const clsA = revealed ? (realSide === 0 ? 'is-pure' : 'is-warn') : 'is-neon';
-    const clsB = revealed ? (realSide === 1 ? 'is-pure' : 'is-warn') : 'is-muted';
+    const legA = realSide === 0 ? 'Network A (real)' : 'Network A (fake)';
+    const legB = realSide === 1 ? 'Network B (real)' : 'Network B (fake)';
+    const clsA = realSide === 0 ? 'is-pure' : 'is-warn';
+    const clsB = realSide === 1 ? 'is-pure' : 'is-warn';
     for (const [c, lbl] of [[clsA, legA], [clsB, legB]]) {
       const li = el('li');
       li.append(el('span', `rl-swatch ${c}`), el('span', '', lbl));
@@ -774,50 +803,48 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     if (width < 40 || height < 40) return;
     set(patSvg, { viewBox: `0 0 ${width} ${height}` });
 
-    const left = width < 420 ? 84 : 100;
-    const right = width - 16;
-    const top = 22;
-    const bottom = height - 22;
-    const plotW = Math.max(24, right - left);
-    const plotH = Math.max(24, bottom - top);
-
     const rows = PATTERN_HIGHLIGHTS.map((sp) => {
       const valA = patScale === 'wasm64' ? stA.p4[sp.idx] : netA.p4Full[sp.idx - 1] * 100;
       const valB = patScale === 'wasm64' ? stB.p4[sp.idx] : netB.p4Full[sp.idx - 1] * 100;
       return { sp, valA, valB };
     });
+    const fmtVal = (v) => (patScale === 'wasm64' ? whole(v) : v >= 1 ? `${v.toFixed(1)}%` : `${v.toFixed(2)}%`);
+    const maxValChars = Math.max(6, ...rows.map((r) => `${fmtVal(r.valA)} / ${fmtVal(r.valB)}`.length));
+
+    // Dedicated left label column + dedicated right numeric column sized to longest value string => ZERO clipping & ZERO bar collision!
+    const left = width < 420 ? 78 : 96;
+    const rightCol = Math.max(width < 420 ? 116 : 134, Math.ceil(maxValChars * 8.0) + 12);
+    const plotRight = Math.max(left + 32, width - rightCol - 6);
+    const top = 22;
+    const bottom = height - 14;
+    const plotW = Math.max(24, plotRight - left);
+    const plotH = Math.max(24, bottom - top);
+
     const maxV = Math.max(1e-6, ...rows.flatMap((r) => [r.valA, r.valB]));
     const rowH = plotH / rows.length;
     const barH = Math.max(4, Math.min(9, (rowH - 8) / 2));
 
     const parts = [
-      svg('text', { class: 'rl-lbl-dim', x: left, y: 13, 'text-anchor': 'start' }, patScale === 'wasm64' ? 'exact count in 64 dots (Wasm)' : 'share of 1,024-dot quadruples (%)'),
+      svg('text', { class: 'rl-lbl-dim', x: left, y: 13, 'text-anchor': 'start' }, patScale === 'wasm64' ? 'count in 64 dots (Wasm)' : '1,024-dot share (%)'),
+      svg('text', { class: 'rl-lbl-dim', x: width - 6, y: 13, 'text-anchor': 'end' }, 'A / B'),
     ];
     for (const f of [0, 0.5, 1]) {
       const gx = left + f * plotW;
       parts.push(svg('line', { class: f === 0 ? 'lk-axis' : 'rl-grid', x1: f1(gx), x2: f1(gx), y1: top, y2: bottom }));
     }
 
-    const barClsA = revealed ? (realSide === 0 ? 'rl-bar-real' : 'rl-bar-fake') : 'rl-bar-a';
-    const barClsB = revealed ? (realSide === 1 ? 'rl-bar-real' : 'rl-bar-fake') : 'rl-bar-b';
+    const barClsA = realSide === 0 ? 'rl-bar-real' : 'rl-bar-fake';
+    const barClsB = realSide === 1 ? 'rl-bar-real' : 'rl-bar-fake';
     rows.forEach((r, i) => {
       const y0 = top + i * rowH + 3;
       const wA = (r.valA / maxV) * plotW;
       const wB = (r.valB / maxV) * plotW;
-      const fmtVal = (v) => (patScale === 'wasm64' ? whole(v) : v >= 1 ? `${v.toFixed(1)}%` : `${v.toFixed(2)}%`);
       parts.push(
-        svg('text', { class: 'rl-lbl-hi', x: left - 6, y: f1(y0 + barH + 2), 'text-anchor': 'end' }, r.sp.short),
+        svg('text', { class: 'rl-lbl-hi', x: left - 7, y: f1(y0 + barH + 2), 'text-anchor': 'end' }, r.sp.short),
         svg('rect', { class: barClsA, x: left, y: f1(y0), width: f1(Math.max(1, wA)), height: f1(barH) }),
-        svg('rect', { class: barClsB, x: left, y: f1(y0 + barH + 2), width: f1(Math.max(1, wB)), height: f1(barH) })
+        svg('rect', { class: barClsB, x: left, y: f1(y0 + barH + 2), width: f1(Math.max(1, wB)), height: f1(barH) }),
+        svg('text', { class: 'rl-lbl-dim', x: width - 6, y: f1(y0 + barH + 2), 'text-anchor': 'end' }, `${fmtVal(r.valA)} / ${fmtVal(r.valB)}`)
       );
-      if (width >= 340) {
-        const lblX = left + Math.max(wA, wB) + 4;
-        const txt = `${fmtVal(r.valA)} / ${fmtVal(r.valB)}`;
-        const fitsRight = lblX + txt.length * 6.2 < width - 4;
-        parts.push(
-          svg('text', { class: 'rl-lbl-dim rl-lbl-bg', x: f1(fitsRight ? lblX : right - 2), y: f1(y0 + barH + 2), 'text-anchor': fitsRight ? 'start' : 'end' }, txt)
-        );
-      }
     });
 
     patSvg.replaceChildren(...parts);
@@ -913,8 +940,8 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       } else {
         put(ui.title, `NETWORK ${letter}`);
         put(ui.sub, '64-dot sample · click to pick');
-        put(ui.metaTag, `height ${st.height} · ${st.nComp} piece${st.nComp === 1 ? '' : 's'}`);
-        put(ui.desc, 'Pick whichever web came from a real spacetime. Coordinates and model scores stay hidden until you choose or press Reveal.');
+        put(ui.metaTag, 'Pick A or B to reveal');
+        put(ui.desc, 'Pick whichever web came from a real spacetime. Coordinates, chain height, 4-event counts, and model scores stay hidden until you choose or press Reveal.');
       }
       drawNetworkSvg(ui.netSvg, net, st, revealed, isReal, `Network ${letter}`);
     }

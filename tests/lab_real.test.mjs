@@ -146,19 +146,19 @@ test('#lab/real: Wasm size cap, magic header, Wilson bounds, and side shuffle ba
   near(w.wilson_hi(0, 0), 1.0, 1e-12, 'Wilson 0/0 hi');
 });
 
-test('#lab/real: Wasm 2D four-event quadrature matches independent JS and vanishes on flat & reparametrized flat', () => {
+test('#lab/real: Wasm 2D four-event quadrature runs live on flat & reparametrized flat (no shortcuts) and passes perturbed negative control', () => {
   for (const c of [0, 0.25, 0.5, 1.0, 2.0, 3.0]) {
     w.eval_diamond_2d(c, 0);
     const ref = refDiamond2d(c, 0);
-    near(w.diamond_four_event_stat(), ref.four, 1e-15, `fourEventStat c=${c}`);
-    near(w.diamond_order_only_stat(), ref.oo, 1e-15, `orderOnlyStat c=${c}`);
-    near(w.diamond_two_valued_stat(), ref.oo / 16, 1e-15, `twoValued c=${c}`);
-    near(w.diamond_kendall_tau(), ref.tau, 1e-14, `kendallTau c=${c}`);
-    near(w.diamond_six_pattern_excess(), ref.six, 1e-14, `sixPatternExcess c=${c}`);
+    near(w.diamond_four_event_stat(), ref.four, 1e-14, `fourEventStat c=${c}`);
+    near(w.diamond_order_only_stat(), ref.oo, 1e-14, `orderOnlyStat c=${c}`);
+    near(w.diamond_two_valued_stat(), ref.oo / 16, 1e-14, `twoValued c=${c}`);
+    near(w.diamond_kendall_tau(), ref.tau, 1e-13, `kendallTau c=${c}`);
+    near(w.diamond_six_pattern_excess(), ref.six, 1e-13, `sixPatternExcess c=${c}`);
     if (c === 0) {
-      assert.equal(w.diamond_four_event_stat(), 0);
-      assert.equal(w.diamond_order_only_stat(), 0);
-      assert.equal(w.diamond_gauss_curvature(0.5, 0.5, 0, 0), 0);
+      assert.ok(w.diamond_four_event_stat() >= 0 && w.diamond_four_event_stat() < 1e-15, 'raw flat fourEventStat < 1e-15');
+      assert.ok(w.diamond_order_only_stat() >= 0 && w.diamond_order_only_stat() < 1e-15, 'raw flat orderOnlyStat < 1e-15');
+      assert.ok(Math.abs(w.diamond_gauss_curvature(0.5, 0.5, 0, 0)) < 1e-15, 'flat K_mid < 1e-15');
     } else {
       assert.ok(w.diamond_four_event_stat() > 0, `c=${c} directed > 0`);
       assert.ok(w.diamond_order_only_stat() > 0, `c=${c} order-only > 0`);
@@ -168,13 +168,20 @@ test('#lab/real: Wasm 2D four-event quadrature matches independent JS and vanish
   // Exact Lean witness check at c = 1: (1 + uv)^3 K = -2
   near((1 + 0.25) ** 3 * w.diamond_gauss_curvature(0.5, 0.5, 1.0, 0), -2.0, 1e-14, 'Lean c=1 curvature identity');
 
-  // Reparametrized flat control: Omega(u, v) = (1 + u)(1 + v) has 4x corner density ratio yet 0 curvature & 0 stats
+  // Reparametrized flat control: Omega(u, v) = (1 + u)(1 + v) computed live through 16x16 quadrature -> raw value < 1e-15
   w.eval_diamond_2d(2.5, 1);
-  assert.equal(w.diamond_four_event_stat(), 0);
-  assert.equal(w.diamond_order_only_stat(), 0);
-  assert.equal(w.diamond_six_pattern_excess(), 0);
-  assert.equal(w.diamond_gauss_curvature(0.5, 0.5, 2.5, 1), 0);
+  assert.ok(w.diamond_four_event_stat() >= 0 && w.diamond_four_event_stat() < 1e-15, 'raw reparam fourEventStat < 1e-15');
+  assert.ok(w.diamond_order_only_stat() >= 0 && w.diamond_order_only_stat() < 1e-15, 'raw reparam orderOnlyStat < 1e-15');
+  assert.ok(w.diamond_six_pattern_excess() >= 0 && w.diamond_six_pattern_excess() < 1e-15, 'raw reparam sixPatternExcess < 1e-15');
+  assert.ok(Math.abs(w.diamond_gauss_curvature(0.5, 0.5, 2.5, 1)) < 1e-15, 'reparam K_mid < 1e-15');
   near(w.diamond_density(1, 1, 2.5, 1) / w.diamond_density(0, 0, 2.5, 1), 4.0, 1e-14, 'reparam 4x corner ratio');
+
+  // Negative control proving zero early-return shortcuts: feeding a perturbed marginal into flat or reparam flat gives > 1e-4
+  for (const [label, c, mode] of [['flat perturbed', 0.0, 0], ['reparam perturbed', 1.0, 1]]) {
+    w.eval_diamond_2d_perturbed(c, mode, 0.25);
+    assert.ok(w.diamond_four_event_stat() > 1e-4, `${label}: fourEventStat must exceed 1e-4 (${w.diamond_four_event_stat()})`);
+    assert.ok(w.diamond_order_only_stat() > 1e-4, `${label}: orderOnlyStat must exceed 1e-4 (${w.diamond_order_only_stat()})`);
+  }
 });
 
 test('#lab/real: Wasm 64-dot transitive closure & 16 induced 4-event counts match independent JS across all 12 networks', () => {
@@ -204,6 +211,14 @@ test('#lab/real: Wasm 64-dot transitive closure & 16 induced 4-event counts matc
       assert.equal(sumP4, 635376, `Pair ${p.pairId} ${side} all 16 4-posets sum to C(64, 4)`);
     }
   }
+
+  // Pair 1 fake is the pinch-point bottleneck (single connected piece, caught by simple counting, fools all 3 neural nets)
+  const p1Fake = RIDDLE_PAIRS[0].fake;
+  assert.equal(p1Fake.heightFull, 31);
+  assert.ok(p1Fake.probs.simple < 0.05 && p1Fake.probs.mpnn > 0.97 && p1Fake.probs.motif > 0.97 && p1Fake.probs.attn > 0.97);
+  new Uint16Array(w.memory.buffer, w.edge_buf_ptr(), p1Fake.edges.length).set(p1Fake.edges);
+  w.analyze_order64(p1Fake.nSub, p1Fake.edges.length / 2);
+  assert.equal(w.order_n_components(), 1);
 
   // Pair 2 fake is strictly two-layer (h = 2, zero 3-chains, zero 4-chains, zero diamonds)
   const p2Fake = RIDDLE_PAIRS[1].fake;
@@ -235,12 +250,14 @@ test('#lab/real keeps strict hygiene, computed card class, label 33, zero shop t
   for (const [label, src] of [['lab_real.js', page], ['real_data.js', dataFile]]) {
     assert.ok(!/\.style\b|innerHTML|\beval\(|setInterval/.test(src), `${label}: strict CSP, no inline styles or innerHTML`);
     assert.ok(!/^import /m.test(src), `${label}: dynamic ?v= import only`);
-    const banned = /ORDER-\d|LAB-\d|\bO[1-5]\b|Trap-\d|\br8-|\bRound 8\b|\bForge\b|\bfirst\b|\bnew (?!URL\(|Float64Array|Uint16Array|Map)|\bnovel\b|\bunique\b|breakthrough|AI discovered|gravity from information|spacetime emerges|\bpromising\b|PP-\d|pending landing|\bverified\b|\bFPR\b|\bFNR\b|\bMAE\b|\bAUC\b|\bOLS\b|pnorm_|clustered_thomas|quasilattice_4d|growth_memory_poset|ds2_x_s2|flrw_radiation|tilted_box|mpnn_ens|motif_ens|logistic_l2|sparse_pattern|ridge_l2|—/i;
+    const banned = /ORDER-\d|LAB-\d|\bO[1-5]\b|Trap-\d|\br8-|\bRound 8\b|\bForge\b|first (?:ever|formal|machine|proof|theorem|verification)|\bnew (?!URL\(|Float64Array|Uint16Array|Map)|\bnovel\b|\bunique\b|breakthrough|AI discovered|gravity from information|spacetime emerges|\bpromising\b|PP-\d|pending landing|\bverified\b|\bFPR\b|\bFNR\b|\bMAE\b|\bAUC\b|\bOLS\b|pnorm_|clustered_thomas|quasilattice_4d|growth_memory_poset|ds2_x_s2|flrw_radiation|tilted_box|mpnn_ens|motif_ens|logistic_l2|sparse_pattern|ridge_l2|—/i;
     assert.doesNotMatch(src, banned, `${label}: zero shop talk, banned words, verified-on-computed, or em-dash`);
   }
   assert.ok(/kit\.sources\(/.test(page), 'wires kit.sources hover chips');
   assert.ok(css.includes('#000000') && !/@keyframes|gradient|font-family:(?!var\(--font\))/.test(css), 'clean OLED CSS');
   assert.match(page, /A trained model is evidence, never a proof/);
+  assert.match(page, /We first counted orders split into two separate pieces as fakes/);
+  assert.match(page, /not an even sprinkling of one region without holes, with round light cones/);
   assert.match(page, /\[propext, Classical\.choice, Quot\.sound\]/);
 });
 
@@ -274,6 +291,9 @@ test('#lab/real in Chrome: phone notice fits above fold, zero shop talk, riddle 
         noticeBottom: Math.round(noticeRect.bottom),
         detailsClosed: !details.open,
         visibleText: visibleOutsideDetails(),
+        pairBtnLabels: [...document.querySelectorAll('button[id^="rl-pair-"]')].map((b) => b.textContent),
+        preRevealPatHidden: get('rl-pat-body').hidden,
+        preRevealMetaA: get('rl-meta-a').textContent,
         gaps: {
           netA: topGap('rl-net-a'),
           netB: topGap('rl-net-b'),
@@ -287,18 +307,42 @@ test('#lab/real in Chrome: phone notice fits above fold, zero shop talk, riddle 
         initCurvGauss: value('rld-gauss'),
       };
 
-      // Pick Network A on Pair 1 and inspect reveal
+      // Helper to verify zero text clipping and zero bar-text overlap inside #rl-pattern-svg
+      const checkPatternSvgLayout = () => {
+        const svgEl = get('rl-pattern-svg');
+        const box = svgEl.getBoundingClientRect();
+        const rects = [...svgEl.querySelectorAll('rect')].map((r) => r.getBoundingClientRect());
+        const texts = [...svgEl.querySelectorAll('text')].map((n) => ({ t: n.textContent, r: n.getBoundingClientRect() }));
+        const clipped = texts.filter(({ r }) => r.left < box.left + 0.5 || r.right > box.right - 0.5).map((x) => x.t);
+        const overlaps = [];
+        for (const { t, r } of texts) {
+          for (const b of rects) {
+            if (r.left < b.right + 1 && r.right > b.left - 1 && r.top < b.bottom && r.bottom > b.top) {
+              overlaps.push(t);
+              break;
+            }
+          }
+        }
+        return { clipped, overlaps };
+      };
+
+      // Pick Network A on Pair 1 and inspect reveal + pattern bar layout
       await press('rl-pick-a');
       seen.afterPickA = {
         verdict: get('rl-riddle-verdict').textContent,
         you: value('rl-sbv-you'),
         simpleSub: get('rl-sbs-simple').textContent,
         mpnnWorst: value('rl-sbw-mpnn'),
+        patVisible: !get('rl-pat-body').hidden,
+        patLayout: checkPatternSvgLayout(),
       };
 
-      // Switch to Pair 2 (two-layer fake) and verify zero 3-step chains on one side
+      // Switch to Pair 2 (two-layer fake), reveal it, and verify zero 3-step chains + clean bar layout
       await press('rl-pair-1');
+      seen.pair2PreRevealHidden = get('rl-pat-body').hidden;
+      await press('rl-reveal');
       seen.pair2Chains = value('rlp-chains3');
+      seen.pair2PatLayout = checkPatternSvgLayout();
       await press('rl-pscale-full1024');
       seen.pair2Dist = value('rlp-dist');
 
@@ -324,6 +368,13 @@ test('#lab/real in Chrome: phone notice fits above fold, zero shop talk, riddle 
       assert.equal(seen.noticeVisible, true, 'trained-model-is-not-proof notice must be visible outside fold');
       assert.ok(seen.noticeBottom <= seen.viewportH, `opening + notice bottom ${seen.noticeBottom}px must fit inside ${seen.viewportW}x${seen.viewportH}`);
       assert.equal(seen.detailsClosed, true, 'Lean theorems collapsed by default');
+      assert.deepEqual(seen.pairBtnLabels, ['Pair 1', 'Pair 2', 'Pair 3', 'Pair 4', 'Pair 5', 'Pair 6'], 'riddle buttons must stay neutral before pick');
+      assert.equal(seen.preRevealPatHidden, true, '4-event pattern chart must stay hidden before pick');
+      assert.equal(seen.pair2PreRevealHidden, true, 'unrevealed Pair 2 pattern chart must stay hidden before pick');
+      assert.doesNotMatch(seen.preRevealMetaA, /height|piece/i, 'no structural spoiler before pick');
+      assert.equal(seen.afterPickA.patVisible, true, 'pattern chart appears after pick');
+      assert.deepEqual(seen.afterPickA.patLayout, { clipped: [], overlaps: [] }, `Pair 1 pattern chart clipped/overlapped at ${seen.viewportW}px`);
+      assert.deepEqual(seen.pair2PatLayout, { clipped: [], overlaps: [] }, `Pair 2 pattern chart clipped/overlapped at ${seen.viewportW}px`);
 
       for (const [k, gap] of Object.entries(seen.gaps)) {
         assert.ok(gap >= 4, `SVG ${k} top labels collided (${gap}px) at ${seen.viewportW}px`);

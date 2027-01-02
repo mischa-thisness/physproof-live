@@ -90,7 +90,7 @@ export const CARDS = Object.freeze({
     INTERACT: 'guess flat vs curved on 24 simulated 4D causal orders, switch curvature Hτ, inspect held-out accuracy and N₉₅ scaling',
   }],
   real: ['Real spacetime or fake?', '4-event stat = 0 ⇔ flat (2D) · blind exam worst fake: 100 %', 'neural nets fooled on unseen fakes · 2D Lean test exact', 'c-sorry', 'none', '', {
-    SCOPE: '3,100 unseen recognition orders, 1,000 4D curvature twins, 3,600 unseen-shape dimension orders, and 61,440 adversarial fake checks computed in a single blind exam; links to four separate Lean theorems',
+    SCOPE: '3,100 unseen recognition orders, 1,000 4D curvature twins, 3,600 unseen-shape dimension orders, and 46,080 adversarial fake checks computed in a single blind exam; links to four separate Lean theorems',
     'NOT COVERED': 'no Lean proof covers the neural networks or blind-exam scores; a trained model is evidence, not a proof; 2D four-event Lean tests do not cover 4D curvature; Hauptvermutung stays open',
     INTERACT: 'pick real vs fake across 6 causal-order pairs, compare 4-event counts in Wasm, slide 2D diamond curvature and toggle reparametrized flat',
   }],

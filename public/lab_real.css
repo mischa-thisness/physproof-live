@@ -28,8 +28,10 @@
 .rl-diamond-svg{height:252px;min-height:252px;border:1px solid var(--rule-lo)}
 .rl-stat-svg{height:252px;min-height:252px;border:1px solid var(--rule-lo)}
 
-.rl-edge{stroke:var(--rule-bright);stroke-width:.85;stroke-opacity:.58}
-.rl-edge.is-dense{stroke-width:.68;stroke-opacity:.42}
+.rl-edge{stroke:#7390b0;stroke-width:1.05;stroke-opacity:.76}
+.rl-edge.is-dense{stroke:#6480a0;stroke-width:.86;stroke-opacity:.60}
+.rl-edge.is-real{stroke:#4aa886;stroke-opacity:.70}
+.rl-edge.is-fake{stroke:#b86e79;stroke-opacity:.70}
 .rl-dot{fill:var(--ink-0)}
 .rl-dot.is-hub{fill:var(--neon)}
 .rl-dot.is-iso{fill:var(--sorry)}
