@@ -2040,6 +2040,43 @@ export const MCP_TOOLS = [
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
+  {
+    name: 'physproof_audit_quality',
+    title: 'Inspect 5-Pillar Proof Quality & Physical Reality Ledger',
+    description:
+      'Inspect the 5-Pillar AI Proof Quality & Physical Reality ledger (/quality-ledger.json, kernel_authority == 0): corpus-wide PPL3 bits 12..15 pillar summary, per-module physical law / witness grounding / COPB bridge / statement-to-text fidelity receipts, flagship bridge comparisons, and unfolded signature telemetry.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        section: {
+          type: 'string',
+          enum: ['summary', 'modules', 'bridges', 'calibration', 'all'],
+          default: 'summary',
+        },
+        module: {
+          type: 'string',
+          description: 'Optional module path substring filter (e.g. "PhysProof.Physics.Contracts" or "Landauer").',
+        },
+        pillar: {
+          type: 'string',
+          enum: ['all', 'law', 'grounded', 'bridge', 'text', 'upgrade'],
+          default: 'all',
+        },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
+      },
+      additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        source: { type: 'string' },
+        schema: { type: 'string' },
+        kernel_authority: { type: 'integer' },
+      },
+      additionalProperties: true,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
 ] as const;
 
 export const MCP_RESOURCES = [
@@ -2063,6 +2100,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://citations', name: `Locked Scientific Citations Ledger (${COUNTS.citations} entries)`, mimeType: 'application/json', description: 'Live /citation-lock.json mapping BibTeX keys to canonical DOI/arXiv/PDG/CODATA provenance.' },
   { uri: 'physproof://datasets', name: 'Schema.org DataCatalog & Open-Science Dataset Index', mimeType: 'application/ld+json', description: `Machine-readable catalog of all CC0-1.0 / Apache-2.0 / MIT datasets (RLVR JSONL, ${DOSSIER_AREAS.length} area dossiers, nanoda_lib proofs, labs, RO-Crate 1.2).` },
   { uri: 'physproof://changes', name: 'Longitudinal Changes & Trust-Debt Burndown Snapshot', mimeType: 'application/json', description: 'Structured changelog combining recent signed Chronicle milestones and longitudinal History metric deltas.' },
+  { uri: 'physproof://quality/ledger', name: '5-Pillar Proof Quality & Physical Reality Ledger', mimeType: 'application/json', description: 'Live /quality-ledger.json covering 5-Pillar physical grounding bits (PPL3 bits 12..15), COPB observable bridges, reference solver disparities, and LQAS calibration readiness (kernel_authority == 0).' },
 ] as const;
 
 export const MCP_RESOURCE_TEMPLATES = [
@@ -5127,6 +5165,87 @@ async function executeMcpTool(
     };
   }
 
+  if (name === 'physproof_audit_quality') {
+    const res = await readJsonR2OrAsset<Record<string, unknown>>(
+      env,
+      request,
+      'head/quality-ledger.json',
+      '/data/quality-ledger.json'
+    );
+    const doc = res.data || {};
+    const section = typeof args.section === 'string' ? args.section.trim().toLowerCase() : 'summary';
+    const modF = typeof args.module === 'string' ? args.module.trim().toLowerCase() : '';
+    const pillarF = typeof args.pillar === 'string' ? args.pillar.trim().toLowerCase() : 'all';
+    const lim = Math.max(1, Math.min(100, Number(args.limit) || 25));
+    const rawMods = Array.isArray(doc.headlines)
+      ? (doc.headlines as Array<Record<string, unknown>>)
+      : Array.isArray(doc.modules)
+        ? (doc.modules as Array<Record<string, unknown>>)
+        : [];
+    const filteredMods = rawMods.filter((m) => {
+      if (modF && !String(m.module || m.path || '').toLowerCase().includes(modF)) return false;
+      const flags = Number(m.pq_flags ?? m.flags ?? 0);
+      if (pillarF === 'law') return (flags & 4096) !== 0;
+      if (pillarF === 'grounded') return (flags & 8192) !== 0;
+      if (pillarF === 'bridge') return (flags & 16384) !== 0;
+      if (pillarF === 'text') return (flags & 32768) !== 0;
+      if (pillarF === 'upgrade') return (flags & 16384) === 0;
+      return true;
+    });
+    if (section === 'all') {
+      return {
+        source: res.source,
+        ...doc,
+        matched_modules: filteredMods.length,
+        modules: filteredMods.slice(0, lim),
+        full_url: `${origin}/quality-ledger.json`,
+        view_url: `${origin}/#quality`,
+      };
+    }
+    if (section === 'bridges') {
+      return {
+        source: res.source,
+        schema: doc.schema ?? 'physproof-quality-ledger/v1',
+        kernel_authority: 0,
+        bridges: doc.bridges ?? [],
+        full_url: `${origin}/quality-ledger.json`,
+        view_url: `${origin}/#quality/bridges`,
+      };
+    }
+    if (section === 'calibration') {
+      return {
+        source: res.source,
+        schema: doc.schema ?? 'physproof-quality-ledger/v1',
+        kernel_authority: 0,
+        calibration: doc.calibration_schedule ?? doc.calibration ?? null,
+        full_url: `${origin}/quality-ledger.json`,
+        view_url: `${origin}/#quality/calibrate`,
+      };
+    }
+    if (section === 'modules') {
+      return {
+        source: res.source,
+        schema: doc.schema ?? 'physproof-quality-ledger/v1',
+        kernel_authority: 0,
+        total_modules: rawMods.length,
+        matched_modules: filteredMods.length,
+        modules: filteredMods.slice(0, lim),
+        full_url: `${origin}/quality-ledger.json`,
+      };
+    }
+    return {
+      source: res.source,
+      schema: doc.schema ?? 'physproof-quality-ledger/v1',
+      kernel_authority: 0,
+      summary: doc.summary ?? null,
+      bridge_count: Array.isArray(doc.bridges) ? doc.bridges.length : 0,
+      matched_modules: filteredMods.length,
+      sample_modules: filteredMods.slice(0, Math.min(lim, 12)),
+      full_url: `${origin}/quality-ledger.json`,
+      view_url: `${origin}/#quality`,
+    };
+  }
+
   if (name === 'physproof_bench_status') {
     const res = await readJsonR2OrAsset<Record<string, unknown>>(
       env,
@@ -5387,6 +5506,10 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
   }
   if (uri === 'physproof://changes') {
     return { mimeType: 'application/json', text: JSON.stringify(await buildChangesSnapshot(request, env, { limit: 25 })) };
+  }
+  if (uri === 'physproof://quality/ledger') {
+    const r = await readJsonR2OrAsset(env, request, 'head/quality-ledger.json', '/data/quality-ledger.json');
+    return { mimeType: 'application/json', text: manifestText(r.data) };
   }
 
   // Dynamic URI Templates

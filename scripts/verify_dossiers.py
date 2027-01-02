@@ -2562,6 +2562,13 @@ def verify_all_gates(
     if not g15_ok:
         errors.extend(g15_report.get("errors") or [])
 
+    # Gate 25: Offline Proof Quality & Verify-Sigs 1:1 Parity (<35 ms, fail-closed on unbacked PPL3 bits 12..15)
+    import quality_ledger_build as qlb
+    g25_proofs_doc = json.loads(g15_proofs_p.read_text(encoding="utf-8")) if g15_proofs_p.is_file() else {}
+    g25_errors = qlb.verify_gate25_proof_quality_parity(data_dir=data_dir, proofs_doc=g25_proofs_doc)
+    if g25_errors:
+        errors.extend(g25_errors)
+
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     report = {
         "ok": len(errors) == 0,

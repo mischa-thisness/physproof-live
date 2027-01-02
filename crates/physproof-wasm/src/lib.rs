@@ -271,6 +271,15 @@ unsafe fn sort_key(rec_base: usize, idx: u32, sort_mode: u32, is_v3: bool) -> u3
                 let thms = rd_u16(r + 16) as u32;
                 (is_pillar << 20) | thms
             }
+            14 => {
+                // Proof Quality desc: popcount of PPL3 flags bits 12..15 (P1 Law, P2/3/5 Grounded, P4 Bridge, Text)
+                // followed by bitmask weight and PP-XXXX pillar tie-break (+0 B on physproof.bin)
+                let flags = rd_u16(r + 18) as u32;
+                let pq_bits = (flags >> 12) & 0x0f;
+                let pq_pop = pq_bits.count_ones();
+                let is_pillar = if (flags & 256) != 0 { 1u32 } else { 0u32 };
+                (pq_pop << 12) | (pq_bits << 4) | is_pillar
+            }
             _ => 0,
         }
     }

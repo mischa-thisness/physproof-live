@@ -34,6 +34,7 @@ const LIMITS = {
   'public/stage0_lrat.wasm': 16_383,
   'public/metal-smt.wasm': 49_151,
   'public/metal-trace.wasm': 32_767,
+  'public/quality.wasm': 16_383,
 
   // Runs on the server
   'src/edge.wasm': 16_383,

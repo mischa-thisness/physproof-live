@@ -211,7 +211,7 @@ test('PP-0260 manifests, cold-boot budget, and CSP/DOM hygiene', () => {
   const pageWasms = [...pageRows.matchAll(/\bkey: '(\w+)'(?!, core: false)/g)].map(([, key]) => `lab_${key}.wasm`).sort();
   assert.deepEqual(publicWasms.filter((f) => f.startsWith('lab_')).sort(), pageWasms, 'one lab_<key>.wasm for each page, and no other');
   const sharedWasms = publicWasms.filter((f) => !pageWasms.includes(f));
-  assert.equal(sharedWasms.length, 13, `Expected 13 shared Rust cores in public/*.wasm (+ edge.wasm = 14 total), got ${sharedWasms.length}`);
+  assert.equal(sharedWasms.length, 14, `Expected 14 shared Rust cores in public/*.wasm (+ edge.wasm = 15 total), got ${sharedWasms.length}`);
 
   const indexHtml = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   assert.ok(!indexHtml.includes('neural_gate_ui.js'), 'index.html must not cold-load neural_gate_ui.js');

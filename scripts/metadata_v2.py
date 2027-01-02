@@ -2487,6 +2487,14 @@ def build_metadata_v2_and_pplg(
                 "headline_scopes": mod_scopes,
                 "permanent_sorry": is_perm_sorry,
                 "decl_names": decl_names,
+                "proof_quality": {
+                    "schema": "pq-module-v1",
+                    "kernel_authority": 0,
+                    "scope_vector": next(
+                        (hs.get("scopeVector") for hs in mod_scopes if isinstance(hs, dict) and hs.get("scopeVector")),
+                        None,
+                    ),
+                },
             },
             "empirical_kernel": {
                 "tier": emp_tier,

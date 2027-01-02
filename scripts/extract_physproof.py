@@ -2425,6 +2425,7 @@ def main() -> None:
 
     records_buf = bytearray()
     dossiers: dict[str, dict[str, Any]] = {}
+    pq_by_mod: dict[str, dict[str, Any]] = {}
     for idx, m in enumerate(modules):
         m_tags = tags_by_mod.get(m["path"], [])
         m_scopes = scopes_by_mod.get(m["path"], [])
@@ -2472,6 +2473,17 @@ def main() -> None:
 
         is_tainted = trans_sorry[idx] or trans_axiom[idx]
         is_trans_pure = (not m["vendored"]) and (not is_tainted)
+        import quality_ledger_build as _qlb
+        pq_bits, pq_rec = _qlb.compute_module_pq(
+            m["path"],
+            sorrys=m["sorrys"],
+            axioms=m["axioms"],
+            guarded=bool(m["guarded"]),
+            vendored=bool(m["vendored"]),
+            m_scopes=m_scopes,
+            m_tags=m_tags,
+        )
+        pq_by_mod[m["path"]] = pq_rec
         flags = (
             (1 if m["pure"] else 0)
             | (2 if m["sorrys"] else 0)
@@ -2485,6 +2497,7 @@ def main() -> None:
             | (512 if m_scopes else 0)  # FLAG_SCOPED (replaces retired FLAG_PLAIN)
             | (1024 if m["perm_gap"] else 0)
             | (2048 if m["unsafe_kw"] else 0)
+            | pq_bits  # bits 12..15: FLAG_PQ_{LAW,GROUNDED,BRIDGE,TEXT} (+0 B on PPL3)
         )
         hop_nib = 15 if debt_hop[idx] < 0 else min(14, debt_hop[idx])
         if m_scopes:
@@ -2973,6 +2986,17 @@ def main() -> None:
             dossiers_dir=ddir_c,
             existing_history_path=exist_hist,
             system_sha=str(soc_doc_c.get("head_sha") or "") or None,
+        )
+        import quality_ledger_build as _qlb_out
+        _qlb_out.build_quality_ledger_and_verify_sigs(
+            out_dir=out_dir,
+            head_sha=head_sha,
+            modules=modules,
+            pq_by_mod=pq_by_mod,
+            scopes_list=scopes_list,
+            tags_by_mod=tags_by_mod,
+            env_doc=env_doc_c,
+            proofs_doc=proofs_doc_c,
         )
 
     if args.write_unicode_list:

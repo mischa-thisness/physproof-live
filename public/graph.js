@@ -61,7 +61,8 @@ const LENS_SCOPE = 8;
 const LENS_COST = 9;
 const LENS_EMPIRICAL = 10;
 const LENS_UNIFICATION = 11;
-const LENS_NAMES = ['status', 'blast', 'heat', 'silicon', 'mass', 'trust', 'churn', 'constructive', 'scope', 'cost', 'empirical', 'unification'];
+const LENS_QUALITY = 12;
+const LENS_NAMES = ['status', 'blast', 'heat', 'silicon', 'mass', 'trust', 'churn', 'constructive', 'scope', 'cost', 'empirical', 'unification', 'quality'];
 const LENS_HEADERS = [
   'COLOR · STATUS LENS (LOCAL EPISTEMIC)',
   'COLOR · BLAST LENS (TRANSITIVE TAINT)',
@@ -75,6 +76,7 @@ const LENS_HEADERS = [
   'COLOR · KERNEL COST (ELAB / EXPR DAG)',
   'COLOR · EMPIRICAL TIERS (E0..E3)',
   'COLOR · UNIFICATION SIMPLEX (GUT-PCI)',
+  'COLOR · PROOF QUALITY (5-PILLAR REALITY)',
 ];
 
 const SIZE_LOC = 0;
@@ -526,14 +528,16 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   } else if (view.lens_mode > 5.5 && view.lens_mode < 6.5) {
     let ch = max(metrics[src_id].w, metrics[dst_id].w);
     col = vec4<f32>(0.16 + ch * 0.82, 0.24 + ch * 0.42, 0.42 - ch * 0.18, base_a + ch * 0.28 * lens_scale);
-  } else if (view.lens_mode > 9.5) {
+  } else if (view.lens_mode > 9.5 && view.lens_mode < 11.5) {
     col = vec4<f32>(0.10, 0.14, 0.20, select(0.04, 0.014, is_smart));
+  } else if (view.lens_mode > 11.5) {
+    col = vec4<f32>(0.12, 0.18, 0.26, select(0.07, 0.024, is_smart));
   } else if (view.lens_mode > 6.5) {
     col = select(vec4<f32>(0.14, 0.20, 0.30, base_a), vec4<f32>(0.24, 0.48, 0.72, base_a + 0.10 * lens_scale), e_kind == 2u);
   }
 
   // Verified semantic edges: restrained in default STATUS/SMART (zero green diagonal wall!), luminous in EMPIRICAL/SILICON lenses
-  let is_emp_lens = view.lens_mode > 9.5;
+  let is_emp_lens = view.lens_mode > 9.5 && view.lens_mode < 11.5;
   let is_si_lens = view.lens_mode > 2.5 && view.lens_mode < 3.5;
   if (e_kind == 3u) {
     let ea = select(select(0.22, 0.055, is_smart), 0.54, is_emp_lens);
@@ -913,6 +917,14 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     else if (etier == 2u) { base_col = select(vec3<f32>(0.88, 0.34, 0.94), vec3<f32>(0.99, 0.44, 0.36), has_cdef); r_mult = 1.32; alpha = 0.98; }
     else if (etier == 1u) { base_col = vec3<f32>(0.22, 0.78, 0.98); r_mult = 1.24; alpha = 0.95; }
     else { base_col = vec3<f32>(0.20, 0.26, 0.36); r_mult = 0.82; alpha = 0.24; }
+  } else if (view.lens_mode > 11.5) {
+    let pq = (flags >> 12u) & 15u;
+    let pop = countOneBits(pq);
+    if (pop == 4u) { base_col = vec3<f32>(0.20, 0.88, 0.62); r_mult = 1.48; alpha = 1.0; }
+    else if (pop == 3u) { base_col = vec3<f32>(0.22, 0.78, 0.98); r_mult = 1.32; alpha = 0.96; }
+    else if (pop == 2u) { base_col = vec3<f32>(0.51, 0.55, 0.97); r_mult = 1.18; alpha = 0.92; }
+    else if (pop == 1u) { base_col = vec3<f32>(0.98, 0.75, 0.14); r_mult = 1.06; alpha = 0.88; }
+    else { base_col = vec3<f32>(0.28, 0.34, 0.44); r_mult = 0.82; alpha = 0.30; }
   } else {
     let pk = u32(em.w);
     let wp = f32((pk >> 4u) & 63u);
@@ -1150,13 +1162,13 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   } else if (view.live_focus < 0.5 && view.has_sel < 0.5 && view.has_hover < 0.5) {
     // Whisper-quiet starlight on verified landmarks when idle/standby so live activity owns HDR bloom
     let role2 = (epk >> 22u) & 3u;
-    if (view.lens_mode > 10.5 && role2 == 3u) {
+    if (view.lens_mode > 10.5 && view.lens_mode < 11.5 && role2 == 3u) {
       glow_rgb = vec3<f32>(1.00, 0.94, 0.54);
       energy = 0.24;
       r_scale = 3.1;
     } else if (etier == 4u) {
       glow_rgb = vec3<f32>(0.02, 0.96, 1.00);
-      energy = select(0.14, 0.24, view.lens_mode > 9.5);
+      energy = select(0.14, 0.24, view.lens_mode > 9.5 && view.lens_mode < 11.5);
       r_scale = 2.9;
     } else if (is_si_dir) {
       glow_rgb = vec3<f32>(0.98, 0.80, 0.14);
@@ -4985,7 +4997,14 @@ function isNoiseTraceEvent(ev) {
                                   ['c-pci-c', '●', 'computation (C)', 'complexity & RTL'],
                                   ['c-pci-i', '●', 'information (I)', 'entropy & coding'],
                                 ]
-                              : [
+                              : lensMode === LENS_QUALITY
+                                ? [
+                                    ['c-pure', '●', '4/4 pillars', 'Law+Ground+Bridge+Text'],
+                                    ['c-live', '●', '3/4 pillars', 'strong fidelity'],
+                                    ['c-pillar', '●', '2/4 pillars', 'partial / scoped'],
+                                    ['c-sorry', '●', '0–1 pillars', 'upgrade / context'],
+                                  ]
+                                : [
                                 ['c-pure', '●', 'pure', '0 local sorry/ax'],
                                 ['c-sorry', '●', 'sorry / B3★', 'debt / Gold B3'],
                                 ['c-ax', '●', 'axiom', 'custom axiom'],
@@ -6597,6 +6616,14 @@ function isNoiseTraceEvent(ev) {
           else if (et === 2) { col = nodeCitDefect[i] ? '#fc705c' : '#e057f0'; rMult = 1.32; alpha = 0.98; }
           else if (et === 1) { col = '#38c7fa'; rMult = 1.24; alpha = 0.95; }
           else { col = '#33425c'; rMult = 0.82; alpha = 0.24; }
+        } else if (lensMode === LENS_QUALITY) {
+          const pq = (flags >>> 12) & 15;
+          const pop = ((pq & 1) ? 1 : 0) + ((pq & 2) ? 1 : 0) + ((pq & 4) ? 1 : 0) + ((pq & 8) ? 1 : 0);
+          if (pop === 4) { col = '#34d399'; rMult = 1.48; alpha = 1.0; }
+          else if (pop === 3) { col = '#38bdf8'; rMult = 1.32; alpha = 0.96; }
+          else if (pop === 2) { col = '#818cf8'; rMult = 1.18; alpha = 0.92; }
+          else if (pop === 1) { col = '#fbbf24'; rMult = 1.06; alpha = 0.88; }
+          else { col = '#475569'; rMult = 0.82; alpha = 0.30; }
         } else {
           if (pcisBytes && 8 + i * 4 + 3 < pcisBytes.length) {
             const off = 8 + i * 4;

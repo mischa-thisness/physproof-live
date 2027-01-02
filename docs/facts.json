@@ -19,11 +19,11 @@
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['proofs_system'])\""
     },
     "mcp_tools": {
-      "value": "23",
+      "value": "24",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['mcp_tools'])\""
     },
     "indexed_documents": {
-      "value": "206",
+      "value": "207",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['docs_indexed'])\""
     },
     "glossary_terms": {
