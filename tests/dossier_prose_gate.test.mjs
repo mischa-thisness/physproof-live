@@ -171,23 +171,31 @@ test('deep pages keep their plain words and dropped assumptions in the compact f
 import glob, json, metadata_v2 as mv2
 n = rows = 0
 bad = []
+texts = []
 for f in sorted(glob.glob("dossiers/**/*.json", recursive=True)):
     doc = json.load(open(f, encoding="utf-8"))
-    if not isinstance(doc, dict) or doc.get("coverage_tier") != "deep":
+    if not isinstance(doc, dict) or not doc.get("module"):
         continue
     wire = mv2.wire_compact_dossier(doc)
     back = mv2.hydrate_wire_dossier(wire, doc["module"])
+    if back["summary"] != doc["summary"] or not isinstance(wire["summary"], list):
+        texts.append(doc["module"])
+    if doc.get("coverage_tier") != "deep":
+        continue
     n += 1
     rows += isinstance(wire.get("pedagogy"), list)
     if back.get("pedagogy") != doc.get("pedagogy") or back.get("counterfactuals") != (doc.get("counterfactuals") or []):
         bad.append(doc["module"])
 odd = {"hypothesis_label": "a", "formal_binder": "b", "what_breaks_if_dropped": "c", "note": "must stay"}
-print(json.dumps({"n": n, "rows": rows, "bad": bad, "odd": mv2._wire_counterfactual(odd, "M"), "far": mv2._wire_counterfactual(
+more = {"plain_thesis": "a", "formal_envelope": "b", "proof_engine": "c", "note": "must stay"}
+print(json.dumps({"n": n, "rows": rows, "bad": bad, "texts": texts, "more": mv2._wire_summary(more) == more, "odd": mv2._wire_counterfactual(odd, "M"), "far": mv2._wire_counterfactual(
     {"hypothesis_label": "a", "formal_binder": "b", "what_breaks_if_dropped": "c", "witness_kind": "k", "kernel_witness_decl": "d", "witness_module": "Other"}, "M")}))
 `);
   assert.ok(out.n > 400);
   assert.ok(out.rows > 0);
   assert.deepEqual(out.bad, []);
+  assert.deepEqual(out.texts, [], 'the three texts of every summary come back as they were');
+  assert.equal(out.more, true, 'a summary with a field more keeps its names');
   assert.equal(out.odd, null, 'a row must not drop a field it has no place for');
   assert.deepEqual(out.far, ['a', 'b', 'c', 'k', 'd', 'Other']);
 });

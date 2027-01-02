@@ -178,6 +178,12 @@ def _wire_pedagogy(pd: dict[str, Any]) -> Any:
     return row
 
 
+def _wire_summary(sm: Any) -> Any:
+    """The three texts of the summary as a row, or unchanged if the row would lose something. Both readers take either form."""
+    keys = ("plain_thesis", "formal_envelope", "proof_engine")
+    return [sm[k] for k in keys] if isinstance(sm, dict) and set(sm) == set(keys) and all(isinstance(t, str) for t in sm.values()) else sm
+
+
 def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
     """Strip duplicate fingerprints and null/empty optional fields for compact wire shard packing."""
     tier = doc.get("coverage_tier", "standard")
@@ -191,7 +197,7 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
             "coverage_tier": "kernel_only",
             # Left out when it says the usual thing, as on the standard pages.
             **({} if pv == {"dossier_version": "research_v3", "code_license": "CC0-1.0"} else {"provenance": pv}),
-            "summary": doc.get("summary") or {},
+            "summary": _wire_summary(doc.get("summary") or {}),
             "literature": {"bib_keys": ((doc.get("literature") or {}).get("bib_keys") or ["PhysProof2026"])[:2]},
             "open_next_step": doc.get("open_next_step", "Maintain RootGates parity."),
         }
@@ -203,6 +209,8 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
     if tier == "standard" and isinstance(out.get("summary"), dict):
         sm = out["summary"]
         out["summary"] = [sm.get("plain_thesis", ""), sm.get("formal_envelope", ""), sm.get("proof_engine", "")]
+    elif tier == "deep":
+        out["summary"] = _wire_summary(out.get("summary"))
     if isinstance(out.get("provenance"), dict):
         if tier == "standard" and out["provenance"].get("dossier_version") == "research_v3":
             out.pop("provenance", None)

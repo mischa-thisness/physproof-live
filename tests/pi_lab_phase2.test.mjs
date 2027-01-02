@@ -131,7 +131,7 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
     assert.equal(ent.research_dossier.fingerprints, undefined, 'Wire shards omit duplicate research_dossier.fingerprints (-470 KB)');
     assert.equal(ent.drift?.status, 'FRESH');
     const rd = ent.research_dossier;
-    const wc = `${rd.summary.plain_thesis} ${rd.summary.formal_envelope} ${rd.summary.proof_engine}`.split(/\s+/).length;
+    const wc = Object.values(rd.summary).join(' ').split(/\s+/).length;
     assert.ok(wc <= 120, `${m} summary exceeds 120 words (${wc})`);
     for (const bk of rd.literature.bib_keys) {
       const ck = lock.bib_to_canonical[bk];

@@ -20,21 +20,26 @@ test('rollover texts on a touch screen: a tap explains a label, holding explains
     await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true });
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: touch });
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: touch, maxTouchPoints: touch ? 5 : 1 });
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+      window.clicks = 0;
+      addEventListener('click', () => { window.clicks++; }, { capture: true });
+      addEventListener('scroll', () => { window.lastScroll = performance.now(); }, { capture: true, passive: true });` });
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/${address}` });
     const until = async (what, code) => {
       for (const end = Date.now() + 20_000; !(await cdp.evalJs(code)); await sleep(50)) assert.ok(Date.now() < end, what);
     };
-    /** The middle of an element, once it has come to rest there: files that arrive late move the page. */
+    /** The middle of an element, once it has come to rest there: files that arrive late move the page.
+     *  The page has to stand still as well, also behind a dialog: a finger that stops a gliding page asks for nothing. */
     const middle = async (selector) => {
       for (let last = null, calm = 0, end = Date.now() + 20_000; ;) {
         const point = await cdp.evalJs(`(() => {
           const el = document.querySelector('${selector}');
           let r = el.getBoundingClientRect();
           if (!el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) { el.scrollIntoView({ block: 'center' }); r = el.getBoundingClientRect(); }
-          return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+          return { x: r.x + r.width / 2, y: r.y + r.height / 2, glides: performance.now() - (window.lastScroll ?? -1e9) < 400 };
         })()`);
-        calm = last && last.x === point.x && last.y === point.y ? calm + 1 : 0;
-        if (calm === 4) return point;
+        calm = last && last.x === point.x && last.y === point.y && !point.glides ? calm + 1 : 0;
+        if (calm === 4) return { x: point.x, y: point.y };
         assert.ok(Date.now() < end, `${selector} does not come to rest`);
         last = point;
         await sleep(50);
@@ -98,10 +103,15 @@ test('rollover texts on a touch screen: a tap explains a label, holding explains
   });
 
   await t.test('a button that is held explains itself and is not pressed', async () => {
+    const before = await cdp.evalJs('window.clicks');
     await press(TAB, 700);
     await until('the panel opens', OPEN);
     assert.match((await sheet()).title, /Attack/);
-    await cdp.evalJs(`document.querySelector('${TAB}').click()`); // some browsers send this when the finger lifts
+    await sleep(300);
+    const own = await cdp.evalJs('window.clicks') - before;
+    assert.equal(await stage(), 'eg-tab-refute');
+    // Some browsers send a click when the finger lifts, others don't. The page has to swallow that one, so there is exactly one here.
+    if (!own) await cdp.evalJs(`document.querySelector('${TAB}').click()`);
     assert.equal(await stage(), 'eg-tab-refute');
   });
 
