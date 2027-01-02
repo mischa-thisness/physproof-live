@@ -44,7 +44,7 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'doors', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'ring', 'exhibits/kerr-spin-paradox', 'cliff', 'exhibits/gravity-halting', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'real', 'doors', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'ring', 'exhibits/kerr-spin-paradox', 'cliff', 'exhibits/gravity-halting', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'tent', 'break', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
@@ -88,6 +88,11 @@ export const CARDS = Object.freeze({
     SCOPE: 'E0 theorem: non-empty finite list (m > 0), continuous Ω > 0, finite 4D volume, pairwise non-isometric, known density ρ → ∞, family-dependent rule; simulation curve: equal-volume 4D double cones',
     'NOT COVERED': 'Causal Set Hauptvermutung (open), unknown density, Weyl curvature, general manifolds; finite-N accuracy curves are computed off-kernel, not proved',
     INTERACT: 'guess flat vs curved on 24 simulated 4D causal orders, switch curvature Hτ, inspect held-out accuracy and N₉₅ scaling',
+  }],
+  real: ['Real spacetime or fake?', '4-event stat = 0 ⇔ flat (2D) · blind exam worst fake: 100 %', 'neural nets fooled on unseen fakes · 2D Lean test exact', 'c-sorry', 'none', '', {
+    SCOPE: '3,100 unseen recognition orders, 1,000 4D curvature twins, 3,600 unseen-shape dimension orders, and 61,440 adversarial fake checks computed in a single blind exam; links to four separate Lean theorems',
+    'NOT COVERED': 'no Lean proof covers the neural networks or blind-exam scores; a trained model is evidence, not a proof; 2D four-event Lean tests do not cover 4D curvature; Hauptvermutung stays open',
+    INTERACT: 'pick real vs fake across 6 causal-order pairs, compare 4-event counts in Wasm, slide 2D diamond curvature and toggle reparametrized flat',
   }],
   doors: ['What could still be different about gravity', 'F(R,k) = c·Ric(k,k) · D ≤ δ < 1 ⇒ V < S (d → ∞)  vs  D → c, V/S → c', '7 doors · 0 of 25 pass our 5 rules · sharp 1-nat cliff', 'c-sorry', 'proved', 'special', {
     LEAN: 'nonlinear_chain_solutions_eq_gr_solutions, entropy_fluctuation_sharp_oneNat_threshold, flrw_variable_lambda_integral_and_bounds, oppenheim_matrix_schur_tradeoff · 3 standard axioms',

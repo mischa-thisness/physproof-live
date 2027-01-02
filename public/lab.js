@@ -666,6 +666,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Where does the area rule break on a lattice?', 'COMPUTED · NO LEAN PROOF FOR CURVES',
       'Compares four flat lattice controls against eight climbing lattice families, frustrated gapped range-3 springs, and 3D thick-slab sharing decay across finer grid spacings. The curves and checks are computed off-kernel (recomputed with 50 digits) and in Wasm; no Lean proof covers them (five related Lean theorems are linked separately on the page). A lattice is not spacetime.',
       'Pick a lattice system, grow the box with a slider, and watch entropy per wall cell flatten out or climb, beside which assumption of the surface-factor theorem that system fails.'] },
+  { key: 'real', label: '33 REAL SPACETIME OR FAKE?', badge: 'COMPUTED · CAUSAL ORDERS', title: 'Real Spacetime or Fake?',
+    tip: ['Can you tell a real spacetime from a fake using causal order alone?', 'COMPUTED · NO LEAN PROOF FOR MODELS',
+      'Six side-by-side causal-order riddles from a single blind exam (3,100 unseen recognition orders, 1,000 4D curvature twins, 3,600 unseen-shape dimension orders, and 61,440 adversarial fake checks), live 64-dot four-event pattern counting and 2D four-event curvature quadrature in Wasm, and links to four separate landed Lean theorems. No Lean proof covers the neural networks or blind-exam scores.',
+      'Pick which web of dots and arrows came from a real spacetime, see how simple counting and trained neural networks got fooled by unseen fakes, and bend a 2D diamond to watch an exact four-event Lean test climb from zero.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
