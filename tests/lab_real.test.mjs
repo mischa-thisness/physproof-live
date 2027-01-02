@@ -257,7 +257,7 @@ test('#lab/real keeps strict hygiene, computed card class, label 33, zero shop t
   assert.ok(css.includes('#000000') && !/@keyframes|gradient|font-family:(?!var\(--font\))/.test(css), 'clean OLED CSS');
   assert.match(page, /A trained model is evidence, never a proof/);
   assert.match(page, /We first counted orders split into two separate pieces as fakes/);
-  assert.match(page, /not an even sprinkling of one region without holes or pinch points, with round light cones/);
+  assert.match(page, /not an even sprinkling of one region without holes, gaps or narrow necks, with round light cones/);
   assert.match(page, /\[propext, Classical\.choice, Quot\.sound\]/);
 });
 
