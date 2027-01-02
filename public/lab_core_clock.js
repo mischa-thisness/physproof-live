@@ -215,10 +215,15 @@ function latestProgressLine(run) {
 
 /** Extracts a complete display snapshot from live `watch:turn` runs plus optional committed data. */
 export function extractTurnSnapshot(runsList = [], committed = COMMITTED_TURN_DATA, planCommit = TURN_PLAN_COMMIT, now = Date.now() / 1000) {
-  const list = Array.isArray(runsList) ? runsList : [];
+  const allRuns = Array.isArray(runsList) ? runsList : [];
+  const candidatePrimary = allRuns.find((r) => !isBuildRun(r)) || allRuns[0] || null;
+  const activePlan = committed?.plan_commit || planCommit || candidatePrimary?.plan || null;
+  // Never mix numbers or statuses from a different plan commit under the displayed plan header.
+  const list = activePlan ? allRuns.filter((r) => r.plan === activePlan) : allRuns;
+  const otherPlanRunsCount = allRuns.length - list.length;
   const hasLive = list.length > 0;
   const primaryRun = list.find((r) => !isBuildRun(r)) || list[0] || null;
-  const latestPlan = committed?.plan_commit || primaryRun?.plan || list[0]?.plan || planCommit || null;
+  const latestPlan = activePlan;
 
   let oldRows = normalizeSeriesRows(committed?.old_kernel?.rows);
   let newRows = normalizeSeriesRows(committed?.new_kernel?.rows);
@@ -334,6 +339,7 @@ export function extractTurnSnapshot(runsList = [], committed = COMMITTED_TURN_DA
     hasAnyData,
     isFinalCommitted,
     planCommit: latestPlan,
+    otherPlanRunsCount,
     resultCommit: committed?.result_commit || null,
     primaryRun,
     runsCount: list.length,
@@ -472,6 +478,8 @@ function renderTimelineSvg(doc, svgRoot, oldRows, newRows) {
   svgRoot.replaceChildren(...children);
 }
 
+const SILENCE_REFRESH_MS = 30_000;
+
 /**
  * Mounts the "When does each turn start?" section for `#lab/core`.
  * Returns `{ section, setPaused, destroy, render, getSnapshot }`.
@@ -483,6 +491,9 @@ export function mountCoreClockSection({
   now = () => Date.now() / 1000,
   doc = typeof document !== 'undefined' ? document : null,
   watchOpts = undefined,
+  setIntervalImpl = globalThis.setInterval,
+  clearIntervalImpl = globalThis.clearInterval,
+  refreshMs = SILENCE_REFRESH_MS,
 } = {}) {
   if (!doc) throw new Error('mountCoreClockSection requires a document');
   addClockStylesheet(doc);
@@ -527,7 +538,9 @@ export function mountCoreClockSection({
   planLine.append(el('span', 'clk-plan-lbl', 'Plan commit: '));
   const planCode = el('code', 'clk-plan-id', planCommit || PLAN_PLACEHOLDER);
   planCode.id = 'clk-plan-commit';
-  planLine.append(planCode);
+  const planNote = el('span', 'clk-plan-note', '');
+  planNote.id = 'clk-plan-note';
+  planLine.append(planCode, planNote);
   const linkState = el('span', 'clk-link-state', 'feed: waiting');
   linkState.id = 'clk-link-state';
   noticeTop.append(planLine, linkState);
@@ -646,6 +659,7 @@ export function mountCoreClockSection({
   let paused = false;
   let destroyed = false;
   let unsubscribe = null;
+  let refreshTimer = null;
   let lastSnapshot = null;
 
   function render(sourceRuns = runs, timestamp = now()) {
@@ -657,6 +671,11 @@ export function mountCoreClockSection({
     standingBadge.className = `clk-pill clk-pill-standing ${standingClass(snap.runStanding, snap.hasLive)}`;
     put(standingBadge, snap.runStanding);
     put(planCode, snap.planCommit || PLAN_PLACEHOLDER);
+    if (snap.otherPlanRunsCount > 0) {
+      put(planNote, ` (${snap.otherPlanRunsCount} run${snap.otherPlanRunsCount === 1 ? '' : 's'} from another plan omitted)`);
+    } else {
+      put(planNote, '');
+    }
 
     put(oldCounter.val, snap.oldKernel.text);
     put(
@@ -720,8 +739,23 @@ export function mountCoreClockSection({
     fn();
   }
 
+  function startRefreshTimer() {
+    if (destroyed || paused || refreshTimer !== null || typeof setIntervalImpl !== 'function') return;
+    refreshTimer = setIntervalImpl(() => {
+      if (!destroyed && !paused) render(runs);
+    }, refreshMs);
+  }
+
+  function stopRefreshTimer() {
+    if (refreshTimer === null) return;
+    const id = refreshTimer;
+    refreshTimer = null;
+    clearIntervalImpl?.(id);
+  }
+
   render(runs);
   startWatch();
+  startRefreshTimer();
 
   return {
     section,
@@ -731,13 +765,20 @@ export function mountCoreClockSection({
       const flag = Boolean(next);
       if (flag === paused || destroyed) return;
       paused = flag;
-      if (paused) stopWatch();
-      else startWatch();
+      if (paused) {
+        stopWatch();
+        stopRefreshTimer();
+      } else {
+        render(runs);
+        startWatch();
+        startRefreshTimer();
+      }
     },
     destroy() {
       if (destroyed) return;
       destroyed = true;
       stopWatch();
+      stopRefreshTimer();
     },
   };
 }

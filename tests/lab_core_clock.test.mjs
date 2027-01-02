@@ -424,6 +424,136 @@ test('setPaused closes/reopens socket cleanly and destroy stops all updates', as
   assert.equal(mounted.section.byId('clk-counter-new').textContent, EMPTY_FEED_TEXT);
 });
 
+test('30-second local silence clock flips RUNNING · UNFINISHED to NO SIGNAL FOR 10 MINUTES without new feed lines and clears on pause/destroy', async () => {
+  const doc = createMockDocument();
+  const sockets = [];
+  class FakeSocket extends EventTarget {
+    constructor(url) {
+      super();
+      this.url = url;
+      this.closed = false;
+      sockets.push(this);
+    }
+    close() {
+      this.closed = true;
+    }
+  }
+  const intervals = new Map();
+  let nextTimerId = 1;
+  const cleared = [];
+  const fakeSetInterval = (fn, ms) => {
+    const id = nextTimerId++;
+    intervals.set(id, { fn, ms });
+    return id;
+  };
+  const fakeClearInterval = (id) => {
+    cleared.push(id);
+    intervals.delete(id);
+  };
+
+  let fakeNow = 1798900050;
+  const mounted = mountCoreClockSection({
+    doc,
+    now: () => fakeNow,
+    setIntervalImpl: fakeSetInterval,
+    clearIntervalImpl: fakeClearInterval,
+    watchOpts: {
+      Socket: FakeSocket,
+      fetchImpl: async () => ({ ok: true, json: async () => ({ events: [] }) }),
+      doc,
+      place: { protocol: 'https:', host: 'physproof.thisness.us' },
+    },
+  });
+  await new Promise((r) => setTimeout(r, 10));
+
+  assert.equal(intervals.size, 1);
+  const [firstId, firstEntry] = [...intervals.entries()][0];
+  assert.equal(firstEntry.ms, 30_000);
+
+  sockets[0].dispatchEvent(
+    Object.assign(new Event('message'), {
+      data: JSON.stringify({
+        events: [{ text: makeWatchLine('tick', 1, { t: 1798900040, done: 10, of: 1000, num: { max_diff: 0 } }) }],
+      }),
+    })
+  );
+  assert.equal(mounted.section.byId('clk-standing').textContent, 'RUNNING · UNFINISHED');
+
+  // Advance wall clock > 10 minutes with ZERO new network events; fire the 30s local tick
+  fakeNow = 1798900040 + 605;
+  firstEntry.fn();
+  assert.equal(mounted.section.byId('clk-standing').textContent, 'NO SIGNAL FOR 10 MINUTES');
+
+  // Pause clears interval; resume starts a fresh one; destroy clears it cleanly
+  mounted.setPaused(true);
+  assert.equal(intervals.size, 0);
+  assert.ok(cleared.includes(firstId));
+
+  mounted.setPaused(false);
+  assert.equal(intervals.size, 1);
+  const [secondId] = [...intervals.keys()];
+
+  mounted.destroy();
+  assert.equal(intervals.size, 0);
+  assert.ok(cleared.includes(secondId));
+});
+
+test('plan-commit scoping omits runs from a different plan commit instead of mixing them under the displayed plan', () => {
+  const runs = createRuns();
+  // Older run under an earlier plan commit '0001111'
+  runs.add(
+    parseWatch(
+      makeWatchLine(
+        'state',
+        1,
+        {
+          t: 1798900010,
+          plan: '0001111',
+          done: 50,
+          of: 100,
+          num: { old_max_diff: 999, turn_1: 'compiled' },
+          series: { old_kernel: [[1, 0, 999]] },
+        },
+        'turn-test-00'
+      )
+    )
+  );
+  // Newer run under active plan commit 'a1b2c3d'
+  runs.add(
+    parseWatch(
+      makeWatchLine(
+        'state',
+        1,
+        {
+          t: 1798900100,
+          plan: 'a1b2c3d',
+          done: 100,
+          of: 1000,
+          num: { max_diff: 0 },
+          series: { old_kernel: [[1, 0, 42]], new_kernel: [[100, 0, 0]] },
+        },
+        'turn-test-01'
+      )
+    )
+  );
+
+  const snap = extractTurnSnapshot(runs.list(), null, null, 1798900120);
+  assert.equal(snap.planCommit, 'a1b2c3d');
+  assert.equal(snap.otherPlanRunsCount, 1);
+  assert.equal(snap.oldKernel.maxDiff, 42, 'must not mix 999 from another plan commit');
+  assert.equal(snap.newKernel.text, '100 of 1,000 pairs, largest difference 0 cycles');
+  assert.equal(snap.stepStatuses.turn_1, 'not started', 'must not import step status from another plan commit');
+
+  // When a specific planCommit is pinned, runs from any other plan commit are excluded
+  const pinnedSnap = extractTurnSnapshot(runs.list(), null, 'feedface', 1798900120);
+  assert.equal(pinnedSnap.planCommit, 'feedface');
+  assert.equal(pinnedSnap.hasLive, false);
+  assert.equal(pinnedSnap.otherPlanRunsCount, 2);
+  assert.equal(pinnedSnap.runStanding, 'NO RUN YET');
+  assert.equal(pinnedSnap.newKernel.text, EMPTY_FEED_TEXT);
+  assert.equal(pinnedSnap.oldKernel.text, EMPTY_FEED_TEXT);
+});
+
 test('only a committed result object can set landed status or mark verdicts', () => {
   const runs = createRuns();
   runs.add(parseWatch(makeWatchLine('tick', 1, { num: { turn_1: 'landed' } }, 'turn-build-02')));
