@@ -1568,6 +1568,44 @@ const FIGS = {
       [0.54, 0.02, 0.46, 0.96, 'Positive discrete curvature -> Regge deficit', 'OpenAI PP-0556 (browser-verified in nanoda_lib) + own PP-0575: (10, 5) positive-curvature triangulations close into finite surfaces with chi >= 1 and total Regge deficit >= 2 pi.', 'A discrete five-fold vertex cap closes the mesh and forces positive total curvature deficit, checkable directly in your browser.'],
     ],
   },
+
+  break: {
+    draw(g, p, W, H, t, s) {
+      const sizes = [3, 4, 5, 6, 7, 8, 10, 12, 14, 16];
+      const settle = [0.0208, 0.0215, 0.0219, 0.0223, 0.0225, 0.0227, 0.0230, 0.0232, 0.0233, 0.0234];
+      const fermi = [0.1988, 0.2243, 0.2448, 0.2619, 0.2766, 0.2894, 0.3112, 0.3291, 0.3445, 0.3578];
+      const thermal = [0.2087, 0.2707, 0.3331, 0.3956, 0.4582, 0.5208, 0.6462, 0.7717, 0.8972, 1.0227];
+      const left = s ? W * 0.06 : W * 0.05;
+      const right = s ? W * 0.94 : W * 0.56;
+      const x = scale(3, 16, left, right);
+      const y = scale(0, 1.08, H * 0.84, H * 0.14);
+      p.line([[left, y(0)], [right, y(0)]], C.edge, 1);
+      p.line(sizes.map((L, i) => [x(L), y(settle[i])]), C.ok, 1.8);
+      p.line(sizes.map((L, i) => [x(L), y(fermi[i])]), C.neon, 1.8);
+      p.line(sizes.map((L, i) => [x(L), y(thermal[i])]), C.open, 1.6, [3, 2]);
+      const idx = t ? Math.min(sizes.length - 1, Math.floor(sizes.length * wave(t, 0.8))) : sizes.length - 1;
+      p.dot(x(sizes[idx]), y(settle[idx]), s ? 2 : 3.2, C.ok);
+      p.dot(x(sizes[idx]), y(fermi[idx]), s ? 2 : 3.2, C.neon);
+      p.dot(x(sizes[idx]), y(thermal[idx]), s ? 2 : 3.2, C.open);
+      if (s) return;
+      p.text(right, y(thermal.at(-1)) - 5, 'heated (L)', C.open, 'right');
+      p.text(right, y(fermi.at(-1)) - 5, 'fermions (ln L)', C.neon, 'right');
+      p.text(right, y(settle.at(-1)) - 5, '3D springs', C.ok, 'right');
+      p.text(left, H * 0.96, `per wall up to L = ${sizes[idx]}`, C.ink);
+      const bx0 = W * 0.65, bw = W * 0.31;
+      const rows = [['fades', C.bad], ['speeds', C.bad], ['light cone', C.ok], ['places', C.ok], ['directions', C.ok]];
+      rows.forEach(([lbl, col], i) => {
+        const ry = H * (0.19 + i * 0.14);
+        p.dot(bx0 + 4, ry, 3, col);
+        p.text(bx0 + 12, ry + 3.5, lbl, col === C.bad ? C.hi : C.dim);
+      });
+      p.text(bx0 + bw / 2, H * 0.96, '5 rules', C.dim, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.6, 0.96, 'Flattening vs climbing per wall cell', '3D lattice cubes up to L = 16 (computed off-kernel, recomputed with 50 digits; not proved): 3D massless springs flatten near 0.0243 nats per face (green), 3D free fermions climb as ln L (cyan), and heated 3D springs climb linearly with L (amber).', 'Compare a quiet lattice whose entropy per wall flattens out against systems whose entropy per wall keeps climbing up to size L.'],
+      [0.62, 0.02, 0.38, 0.96, 'Five rules of the surface-factor theorem', 'Pre-run structural map of OneSurfaceFactor.entropy_has_factor: shared information fades, limited cells at every speed, causal bending, equal places, and equal directions. A lattice is not spacetime.', 'Shows which rule of the Lean surface-factor theorem each climbing lattice family fails to meet.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */
