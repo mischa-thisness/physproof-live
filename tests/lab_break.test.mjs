@@ -220,6 +220,15 @@ test('#lab/break in Chrome: visible notice fits phone screen, zero shop talk, re
         initCell: value('bk-assume-cell'),
       };
 
+      // Both labels above the curve share one line: for every system there is a gap between them.
+      seen.labelGaps = [];
+      for (const b of document.querySelectorAll('button[id^="bk-sys-"]')) {
+        await press(b.id);
+        const labels = [...get('bk-curve-svg').querySelectorAll('text')];
+        const [unit, tag] = [/^per (wall )?cell/, /^(CLIMBS|FLATTENS) /].map((s) => labels.find((n) => s.test(n.textContent)).getBoundingClientRect());
+        seen.labelGaps.push([b.id, Math.round(tag.left - unit.right)]);
+      }
+
       // Switch to flat control (3D massless springs) and verify flattening
       await press('bk-sys-nc_boson3d');
       seen.ncBoson = {
@@ -282,6 +291,8 @@ test('#lab/break in Chrome: visible notice fits phone screen, zero shop talk, re
       // On both desktop and 375x812 phone screens, intro + visible lattice notice must fit comfortably above the fold!
       assert.ok(seen.noticeBottom <= seen.viewportH, `opening + notice bottom ${seen.noticeBottom}px must fit inside ${seen.viewportW}x${seen.viewportH}`);
       assert.equal(seen.detailsClosed, true, 'theorem declarations collapsed by default');
+      assert.equal(seen.labelGaps.length, 12);
+      assert.deepEqual(seen.labelGaps.filter(([, gap]) => gap < 6), [], `labels above the curve overlap at ${seen.viewportW}px`);
 
       // Zero Lean identifiers and zero shop talk on visible page text outside details
       for (const forbidden of [

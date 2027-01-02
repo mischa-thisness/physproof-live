@@ -799,12 +799,15 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
       svg('circle', { class: 'bk-pt-now', cx: f1(cx), cy: f1(cy), r: 4.5 })
     );
 
-    const upTo = width < 340 ? '' : 'UP TO '; // on a phone both labels share one line
-    const tagText = `${isSettle ? 'FLATTENS' : 'CLIMBS'} ${upTo}L = ${xMax}`;
+    // Both labels share one line: shorten them when the chart has no room for two and a gap.
+    const fits = (...texts) => texts.join('').length * 7.3 + 14 <= right - left;
+    const word = isSettle ? 'FLATTENS' : 'CLIMBS';
+    const tagText = [`${word} UP TO L = ${xMax}`, `${word} L = ${xMax}`].find((s, i) => i || fits('per wall cell (nats)', s));
+    const unitText = ['per wall cell (nats)', 'per wall cell', 'per cell'].find((s, i) => i === 2 || fits(s, tagText));
     parts.push(
       svg('path', { class: 'lk-axis', d: `M${left} ${top}V${bottom}H${right}` }),
       svg('text', { class: `${isSettle ? 'bk-lbl-pure' : 'bk-lbl-warn'} bk-lbl-bg`, x: right, y: top - 6, 'text-anchor': 'end' }, tagText),
-      svg('text', { class: 'lk-tick', x: left + 4, y: top - 6, 'text-anchor': 'start' }, 'per wall cell (nats)'),
+      svg('text', { class: 'lk-tick', x: left + 4, y: top - 6, 'text-anchor': 'start' }, unitText),
       svg('text', { class: 'lk-tick', x: right, y: height - 4, 'text-anchor': 'end' }, cur.logX ? 'box side L (log scale)' : 'box side L')
     );
 
