@@ -240,6 +240,10 @@ export const DOC_META = Object.freeze({
   },
 
   // --- Deep Research Dossiers & Monographs (41) ---
+  'physproof:docs/research/DR-20270101-6AF8_sixty_texts_checked_by_gemini.md': {
+    date: '2027-01-01', docType: 'research', signal: 'Checked by Gemini · 60 Texts', words: 14370,
+    summary: 'Blind 36-agent check by Gemini Carbon High (no human check and not peer review) of 60 historical short texts from PhysProof and physproof-live at pinned commits against exact Lean 4 declarations and 78 primary papers: before they saw the Part B explanations, the two readers agreed on 58/60 texts and both called the text wrong or misleading in 44 of the 50 audit findings (59/60 agreement, 49/50 audit findings after the explanations alongside 10 controls, 16 Part B quote mismatches; Zenodo 10.5281/zenodo.25883744).',
+  },
   'physproof:docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md': {
     date: '2026-12-27', docType: 'research', signal: 'Grade C · 48%', words: 13644,
     summary: 'Literature survey with Claude blind review across 170 unique primary works (0 retractions; four claims C14/C79/C81/C83 had initial quote or link defects logged in the dossier) finding none that derives 3+1D chiral gauge QFT and 4D nonlinear gravity without geometric/symmetry/holographic assumptions, mapping four excluded or strongly constrained regimes, constrained Everpresent Lambda, and four 2026-2035 test windows.',
@@ -863,7 +867,7 @@ export const DOC_META = Object.freeze({
     summary: 'Earliest Astro/Cloudflare Pages v2 monograph strategy preserved for provenance after pivoting to bare-metal Rust Wasm physproof-live.',
   },
   'physproof:docs/README.md': {
-    date: '2026-12-27', living: true, docType: 'archive', signal: 'Repo Index', words: 1980,
+    date: '2027-01-01', living: true, docType: 'archive', signal: 'Repo Index', words: 2042,
     summary: 'Master directory index of all Executive Council decisions, Deep Research dossiers, and blueprints inside mischa-thisness/PhysProof.',
   },
   'physproof:docs/GUIDE.md': {
@@ -994,6 +998,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20270101-6AF8', title: 'Sixty Short Texts From PhysProof Checked Against the Exact Proofs — Checked by Gemini Carbon High (58/60 Pre-Explanation & 59/60 Post-Explanation Agreement · No Human Check · Not Peer Review)', repo: 'physproof', path: 'docs/research/DR-20270101-6AF8_sixty_texts_checked_by_gemini.md' },
           { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035) (170 Works, Grade C · 48%)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
           { kind: 'DR', tag: 'DR-20261227-62D9', title: 'Locally Finite Quantum-Information Networks and Continuum Limits: 4D Lorentz Symmetry, Chiral Gauge Fields, Definite Records, Light-Speed Dispersion & 21-Module PhysProof Audit (118 Sources, Grade D Ceiling)', repo: 'physproof', path: 'docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md' },
           { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
@@ -1144,6 +1149,7 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'DR-20270101-6AF8', title: 'Sixty Short Texts From PhysProof Checked Against the Exact Proofs — Checked by Gemini Carbon High (58/60 Pre-Explanation & 59/60 Post-Explanation Agreement · No Human Check · Not Peer Review)', repo: 'physproof', path: 'docs/research/DR-20270101-6AF8_sixty_texts_checked_by_gemini.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Round 6 Technical Plan — Verified Engineering Blueprint for Open Chain Steps (B6, B9, L07, L10 / J04, L18)', repo: 'live', path: 'docs/blueprints/2026-12-30_chain_round6_technical_plan.md' },
           { kind: 'AUDIT', tag: 'PP-0502..0512', title: 'Verified Cold-Read Audit of Public Pages PP-0502 to PP-0512 (41 Must-Fix, 57 Should-Fix & v0.19.145/v0.19.148 Status)', repo: 'live', path: 'docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md' },
           { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge & Anti-Laundering Pilot Before Deletion-Only Placeholder Removal & Premise-Deletion-Gated Obstruction/Falsifier Roadmap (6/8 Defer)', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },
