@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Take a box of oscillators in any dimension, with a gap and springs of finite reach. The ground state’s entropy of any part is at most a constant times the size of its edge, and the constant is the same for every box.",
+    "formal_envelope": "Finite boxes with open sides, a real symmetric coupling matrix with eigenvalues between g > 0 and M, and reach R. The entropy is computed from the covariance matrices.",
+    "proof_engine": "Correlations fall off exponentially with distance. In more dimensions more sites lie at each distance, and the constant pays for that with a power. So the sum over all pairs across the cut is bounded by the number of edge sites."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND.harmonic_lattice_nd_area_law_witnesses_and_controls",
+      "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND.harmonic_lattice_nd_recovers_1d"
+    ],
+    "audit_notes": "Standard axioms only. In one dimension the constant is the one of our file on chains. With springs between far-away sites the entropy is at least L²/100, while the edge has only L sites. If the gap may shrink to zero, no constant works."
+  },
+  "literature": {
+    "bib_keys": [
+      "PlenioEisertDreissigCramer2005",
+      "CramerEisertPlenioDreissig2006",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PlenioEisertDreissigCramer2005",
+        "ref": "Entropy, entanglement, and area, Phys. Rev. Lett. 94, 060503",
+        "role": "Decay of correlations and entropy by area"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HarmonicLatticeAreaLawND",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Known since 2006. Here with one explicit constant for all boxes, and with an example for what goes wrong without each condition.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and logarithms, not this entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Any dimension, finite boxes, a gap.",
+      "where_idealization_breaks": [
+        "That this number is the entropy of the quantum state, which is not proved here.",
+        "Endless lattices, closed rings and warm states.",
+        "Fields in the continuum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Take a big block of weights joined by springs, all at rest, and mark some part of it. What links the part to the rest? Mostly the springs at its edge, since far-away weights hardly know of each other. Make the part bigger: its inside grows faster than its edge, but only the edge counts. So the entropy follows the surface.",
+    "paper_vs_kernel_trap": "Black holes have an entropy that goes with area, and this looks alike. But nothing bends here, and the constant depends on the springs. The theorem shows one simple kind of matter in which entropy goes with the surface. It says nothing about gravity.",
+    "key_equation_ascii": "S(A) <= C(d, g, M, R) * |edge of A|",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take a 2 by 2 box and mark one corner, so the edge is one site. In the example in the file its entropy is above 1/200. Now make the gap smaller and smaller: the entropy of this one corner grows beyond every number."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Springs have finite reach",
+      "formal_binder": "R < (boxDist L).dist x y → V x y = 0",
+      "what_breaks_if_dropped": "In a plane, with springs that join far-away sites in pairs, the entropy is at least L²/100 although the edge has only L sites.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND.harmonic_lattice_nd_area_law_witnesses_and_controls",
+      "witness_module": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND"
+    },
+    {
+      "hypothesis_label": "A gap",
+      "formal_binder": "0 < g",
+      "what_breaks_if_dropped": "Let the gap shrink, and the entropy of a single corner of a 2 by 2 box grows beyond every number.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND.harmonic_lattice_nd_area_law_witnesses_and_controls",
+      "witness_module": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.05,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND.harmonic_lattice_nd_area_law",
+    "informal_claim": "For finite open boxes in d dimensions with a real symmetric coupling matrix with spectrum in [g, M], g > 0, and range R, the symplectic entropy of the ground state covariance of any set of sites is at most an explicit constant depending only on d, g, M and R times the number of its boundary sites.",
+    "key_tactic_idioms": [
+      "calc",
+      "nlinarith",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Take each condition away once, and show what breaks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that the entropy from the matrices is that of the quantum state."
+}

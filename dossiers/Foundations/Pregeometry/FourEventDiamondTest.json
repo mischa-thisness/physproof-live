@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FourEventDiamondTest",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Throw random points on a plane. A certain number, averaged over four points at a time, is never negative. It is zero exactly if the two coordinates of a point are independent.",
+    "formal_envelope": "The two coordinates are read as the two light rays through an event, in a spacetime with one dimension of space. No single value of a coordinate may have positive weight. Events are independent.",
+    "proof_engine": "The number equals the average of a square plus twice another such average. The square measures how far the joint distribution lies from the product of the two separate ones. So it vanishes only if the two are equal."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.FourEventDiamondTest.fourEventStat_witnesses_and_controls",
+      "PhysProof.Pregeometry.FourEventDiamondTest.fourEventStat_conformal_rect_zero_iff_product_and_flat"
+    ],
+    "audit_notes": "Standard axioms only. Controls: for points on a diagonal the number is 1/18. For a flat triangle it is positive, so a flat region doesn’t always give zero. If all weight sits on one point, it is 8/9 although the coordinates are independent."
+  },
+  "literature": {
+    "bib_keys": [
+      "Yanagimoto1970",
+      "BergsmaDassios2014",
+      "BergsmaDassios2026",
+      "KralPikhurko2013",
+      "ChanKralNoelPehovaSharifzadehVolec2020",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Yanagimoto1970",
+        "ref": "On measures of association and a related problem, Ann. Inst. Statist. Math. 22, 57",
+        "role": "The combined number"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "FourEventDiamondTest",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Known in statistics since 1970 and 2014. Added here: the reading as events in a two-dimensional spacetime, all conditions, and a bound on how often the test errs.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has distribution functions and bounds for averages, not this test.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two dimensions, independent events, coordinates without single heavy values.",
+      "where_idealization_breaks": [
+        "Random numbers of events. The test takes a fixed number of groups of four.",
+        "Three or more dimensions.",
+        "Events of which only the order is known. That is the next file."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a world with one dimension of space, two light rays pass through every event, one going left and one going right. Note both for many random events. Do the two notes have anything to do with each other? The usual correlation can miss a link. This number never does: its average over four events at a time is zero only if no link exists.",
+    "paper_vs_kernel_trap": "You might expect zero for every flat spacetime. But a flat triangle gives a positive number, because its shape already links the two light rays. On a rectangle of light rays, zero means that the density splits into a left part and a right part.",
+    "key_equation_ascii": "T = integral (F - uv)^2 dmu + 2 * integral (F - uv)^2 du dv >= 0",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ],
+    "try_it": "Throw points at random on the diagonal line of a square. Both coordinates are then equal, which is a very strong link. The average of the number is 1/18, about 0.056. For points spread evenly over the whole square it is 0."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No single heavy value",
+      "formal_binder": "NoAtoms (ν.map Prod.fst)",
+      "what_breaks_if_dropped": "If all weight sits on one point, the coordinates are independent and the number is still 8/9.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.FourEventDiamondTest.fourEventStat_witnesses_and_controls",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FourEventDiamondTest"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.FourEventDiamondTest.fourEventStat_atomless_zero_iff_indep",
+    "informal_claim": "For a probability measure on ℝ² whose two marginals have no atoms, the four-event statistic is nonnegative and equals its value for the rank law, and it vanishes exactly if the measure is the product of its marginals.",
+    "key_tactic_idioms": [
+      "simp",
+      "measurability",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "A test that is zero for the right answer is worth little until you prove that it is never zero for a wrong one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Do the same with the order of the events alone."
+}

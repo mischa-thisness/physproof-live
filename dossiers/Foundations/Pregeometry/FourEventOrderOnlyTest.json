@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FourEventOrderOnlyTest",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In a world with one dimension of space, take random events from a rectangle of light rays. Note for four at a time only which pairs could be cause and effect. The average of one number made from that is zero exactly if this spacetime is flat.",
+    "formal_envelope": "Two dimensions. The events are spread evenly in spacetime volume, with a positive density that is twice smooth inside the rectangle. The curvature is given by its formula in light-ray coordinates.",
+    "proof_engine": "The number is written as a sum of squares. All of them vanish only if the two light-ray coordinates are independent. On a rectangle the density then splits into two factors, and that is the same as zero curvature."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.FourEventOrderOnlyTest.orderOnly_witnesses_and_controls",
+      "PhysProof.Pregeometry.FourEventOrderOnlyTest.crudele_dukes_noel_six_pattern_corollary"
+    ],
+    "audit_notes": "Standard axioms only. Controls: an even rectangle gives 0, points on a diagonal 8/9, a curved example a positive number, and flat space in stretched coordinates 0. A flat triangle gives a positive number, so the shape of the region matters."
+  },
+  "literature": {
+    "bib_keys": [
+      "ChanKralNoelPehovaSharifzadehVolec2020",
+      "CrudeleDukesNoel2024",
+      "BergsmaDassios2014",
+      "Malament1977",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ChanKralNoelPehovaSharifzadehVolec2020",
+        "ref": "Characterization of quasirandom permutations by a pattern sum, Random Struct. Algorithms 57, 920",
+        "role": "The sum of patterns"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "FourEventOrderOnlyTest",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The sum of patterns and its zero are known for permutations. Added here: distributions on the plane, the step to curvature, and how many groups of four are enough for a wished certainty.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has measures and bounds for averages, not this test.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two dimensions, rectangles of light rays, a fixed number of independent events.",
+      "where_idealization_breaks": [
+        "Three or more dimensions, like our own world.",
+        "Regions of other shapes: a flat triangle gives a positive number.",
+        "That the formula for the curvature follows from the metric. It is put in.",
+        "Random numbers of events."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "You are told only which events could have influenced each other, for four events at a time. No clock, no ruler, not even which of two came first. Is that enough to tell a flat world from a curved one? With one dimension of space and a rectangle of light rays it is, if you may repeat it often enough.",
+    "paper_vs_kernel_trap": "This isn’t about the universe we live in, which has three dimensions of space. And the test needs a rectangle of light rays. On a flat triangle the number is positive, because the shape itself leaves a trace in the order.",
+    "key_equation_ascii": "average of s12 * s23 * s34 * s41 over four events = 1/9  <=>  curvature = 0",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ],
+    "try_it": "Draw a square that stands on one corner, and mark four random dots in it. A pair counts +1 if one dot lies within 45 degrees of straight above the other, and −1 if not. Go around the four dots and multiply the four signs. Do it many times: the average tends to 1/9."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "A rectangle of light rays",
+      "formal_binder": "lightRayRect a₁ b₁ a₂ b₂",
+      "what_breaks_if_dropped": "On a flat triangle the number is positive, although nothing is curved.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.FourEventOrderOnlyTest.orderOnly_witnesses_and_controls",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FourEventOrderOnlyTest"
+    },
+    {
+      "hypothesis_label": "No single heavy value",
+      "formal_binder": "NoAtoms (ν.map Prod.fst)",
+      "what_breaks_if_dropped": "If one coordinate always has the same value, the two are independent and the number is still 8/9.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.FourEventOrderOnlyTest.orderOnly_witnesses_and_controls",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FourEventOrderOnlyTest"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.FourEventOrderOnlyTest.orderOnly_conformal_rect_zero_iff_product_and_zero_gauss_curvature",
+    "informal_claim": "For a positive density Ω on a closed rectangle in null coordinates, continuous there and C² inside, the order-only four-event statistic of the normalized measure Ω du dv vanishes exactly if Ω = f(u) g(v), and exactly if K = -(2/Ω) ∂u∂v log Ω vanishes on the open rectangle. For laws with atomless marginals it vanishes exactly for product laws.",
+    "key_tactic_idioms": [
+      "simp",
+      "fin_cases",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Try a criterion on a case that looks right and isn’t: here a flat region of another shape.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find out what the order of a few events says about curvature with two or three dimensions of space."
+}

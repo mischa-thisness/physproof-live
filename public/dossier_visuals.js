@@ -3292,6 +3292,30 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Pregeometry.DiscreteCurvatureReggeBridge"],
     relPaths: ["PhysProof/Foundations/Pregeometry/DiscreteCurvatureReggeBridge.lean"],
   },
+  {
+    id: "surface-and-beyond",
+    src: "/visuals/409_surface_and_beyond.svg",
+    title: "Entropy of a piece: it follows the surface for springs, and outgrows it for free particles",
+    caption: "Special cases (standard axioms only). Solid curves: calculated for lattices. Dashed: the bound from the Lean file.",
+    modules: ["PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND", "PhysProof.Physics.CondensedMatter.GaplessBundle3DAreaViolation"],
+    relPaths: ["PhysProof/Physics/Quantum/HarmonicLatticeAreaLawND.lean", "PhysProof/Physics/CondensedMatter/GaplessBundle3DAreaViolation.lean"],
+  },
+  {
+    id: "order-knows-flatness",
+    src: "/visuals/410_order_knows_flatness.svg",
+    title: "One dimension of space: the order of four random events tells flat from curved",
+    caption: "Special case (standard axioms only). The value 1/9 is exact. The other two bars are simulated with millions of groups.",
+    modules: ["PhysProof.Foundations.Pregeometry.FourEventOrderOnlyTest"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/FourEventOrderOnlyTest.lean"],
+  },
+  {
+    id: "four-points-see-a-link",
+    src: "/visuals/411_four_points_see_a_link.svg",
+    title: "Four points at a time: a number that is zero only if two coordinates are independent",
+    caption: "Special case (standard axioms only). The points are random. The values under the pictures are proved.",
+    modules: ["PhysProof.Foundations.Pregeometry.FourEventDiamondTest"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/FourEventDiamondTest.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();

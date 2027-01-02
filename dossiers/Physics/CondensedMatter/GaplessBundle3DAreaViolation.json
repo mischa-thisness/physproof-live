@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.GaplessBundle3DAreaViolation",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Particles that hop freely along chains, without a gap, break the area rule. For a cube cut out of such chains the ground state’s entropy grows faster than the surface. For a slab this stays true if the chains are weakly linked.",
+    "formal_envelope": "Free fermions, half filled, on growing three-dimensional lattices that close on themselves. Cubes only with chains that don’t touch. Full slabs with hopping between neighbouring chains below 1/4 of the hopping along them.",
+    "proof_engine": "Along one chain without a gap, the entropy of a stretch grows like the logarithm of its length. A cube cuts L² chains, so together they give at least a constant times L² log L. Linked chains are separated by a Fourier transform across them."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.CondensedMatter.GaplessBundle3DAreaViolation.gapless_bundle_3d_witnesses_and_controls",
+      "PhysProof.Physics.CondensedMatter.GaplessBundle3DAreaViolation.staggeredBundle3DHam_uniform_area_law_vonNeumann"
+    ],
+    "audit_notes": "Standard axioms only. Control: with a strong enough alternating energy on the sites there is a gap again. Then the entropy of every part stays below a constant times its edge."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wolf2006Fermions",
+      "GioevKlich2006",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wolf2006Fermions",
+        "ref": "Violation of the entropic area law for fermions, Phys. Rev. Lett. 96, 010404",
+        "role": "The broken area law"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GaplessBundle3DAreaViolation",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Known physics since 2006. Here only from below and for growing finite lattices, with explicit constants and for the entropy of the quantum state itself.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has matrices and Fourier sums, not this entropy.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free particles at half filling on growing finite lattices.",
+      "where_idealization_breaks": [
+        "Forces between the particles.",
+        "Cubes whose chains are linked, and stronger links.",
+        "How fast the entropy grows at most. Only a bound from below is proved.",
+        "Gravity: nothing here is about black holes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Picture a bundle of wires, side by side, in which particles run freely. Mark a cube in the bundle. Each wire that goes through it is cut, and each cut wire adds some entropy, more for longer stretches. The number of wires goes with the surface. But what each one adds grows too, slowly and without end. So no multiple of the surface is enough.",
+    "paper_vs_kernel_trap": "You could think that entropy by surface is a general rule for matter at rest. It isn’t. What saves the rule is a gap, some smallest energy that it costs to excite anything. Without it, this simple matter breaks the rule.",
+    "key_equation_ascii": "S(cube) >= (2 ln 2 / pi^2) * L^2 * ln(L + 1)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take the bound in the file, about 0.14 · L² · ln(L + 1). Compare a cube of side 10 with one of side 1,000. The surface grows by a factor of 10,000, the bound by almost 29,000."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No gap",
+      "formal_binder": "gaplessBundle3DHam L",
+      "what_breaks_if_dropped": "With a strong alternating energy on the sites there is a gap, and the entropy of every part stays below a constant times its edge.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.CondensedMatter.GaplessBundle3DAreaViolation.staggeredBundle3DHam_uniform_area_law_vonNeumann",
+      "witness_module": "PhysProof.Physics.CondensedMatter.GaplessBundle3DAreaViolation"
+    },
+    {
+      "hypothesis_label": "Weak links between the chains",
+      "formal_binder": "|t_perp| < 1 / 4",
+      "what_breaks_if_dropped": "For stronger links the proof stops. Nothing is claimed there.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.05,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.GaplessBundle3DAreaViolation.gapless_bundle_3d_no_uniform_area_law_vonNeumann",
+    "informal_claim": "For half-filled free fermions on growing (2L+2)² × (4L+2) tori made of uncoupled gapless chains, no constant C satisfies S(cube of side L) ≤ C·|∂| for all large L. For chains coupled by |t| < 1/4 the same holds for full slabs of thickness L.",
+    "key_tactic_idioms": [
+      "positivity",
+      "nlinarith",
+      "calc"
+    ],
+    "anti_goodhart_lesson": "Next to a rule that holds, prove a case where it fails.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the bound from below for cubes whose chains are linked."
+}
