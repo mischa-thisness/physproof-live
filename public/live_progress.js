@@ -1,6 +1,15 @@
-// PhysProof Live — Lazy Live Progress Bar Widget & Percentage-Tick Consolidator (+0 B cold boot)
-// Consolidates consecutive git checkout/clone and Mathlib/TauCeti cache download percentage lines
-// into a single animated OLED progress bar right inside the activity feed (click to unfold raw ticks).
+// PhysProof Live — Lazy Live Progress Bar Widget, Watch-Run Folder & Percentage-Tick Consolidator (+0 B cold boot)
+// Consolidates consecutive git checkout/clone and Mathlib/TauCeti cache download percentage lines,
+// and folds `[WATCH|job|kind]` lines of the same run into one expandable row showing the newest line.
+
+const ASSET_SEARCH = (() => {
+  try {
+    return new URL(import.meta.url).search || '';
+  } catch {
+    return '';
+  }
+})();
+const { parseWatch, standing } = await import(`./watch_feed.js${ASSET_SEARCH}`);
 
 const SUB_STATUS = 0;
 const SUB_LEAN = 3;
@@ -213,6 +222,138 @@ export function buildProgressBurstItem(progressRun, expandedSet, fallbackIdx = 0
   };
 }
 
+function formatWatchNums(num) {
+  if (!num || typeof num !== 'object') return '';
+  return Object.entries(num)
+    .slice(0, 4)
+    .map(([k, v]) => `${k}=${v}`)
+    .join(' · ');
+}
+
+function formatWatchLabel(w) {
+  const nums = formatWatchNums(w.num);
+  return [w.run, w.part, nums || w.note].filter(Boolean).join(' · ');
+}
+
+function watchPctOf(w) {
+  if (!(w.of > 0)) return 0;
+  return Math.max(0, Math.min(100, Math.floor((w.done / w.of) * 100)));
+}
+
+function watchShortBadge(endLine) {
+  if (!endLine) return 'UNFINISHED';
+  if (endLine.status === 'done') return 'ENDED · NOT JUDGED';
+  if (endLine.status === 'failed') return 'FAILED';
+  return 'STOPPED';
+}
+
+export function foldWatchRuns(items, expandedSet) {
+  if (!Array.isArray(items) || !items.length) return [];
+  const groups = new Map();
+  const tagged = items.map((item) => {
+    if (item && item.type === 'ev' && !item.inFold) {
+      const w = parseWatch(item.ev?.text);
+      if (w) {
+        const gk = `${w.job}:${w.run}`;
+        let g = groups.get(gk);
+        if (!g) {
+          g = { job: w.job, run: w.run, entries: [], emitted: false };
+          groups.set(gk, g);
+        }
+        g.entries.push({ item, w });
+        return { item, group: g };
+      }
+    }
+    return { item, group: null };
+  });
+  if (!groups.size) return items;
+
+  const out = [];
+  for (const row of tagged) {
+    if (!row.group) {
+      out.push(row.item);
+      continue;
+    }
+    const g = row.group;
+    if (g.emitted) continue;
+    g.emitted = true;
+
+    let latest = g.entries[0];
+    let earliest = g.entries[g.entries.length - 1];
+    let endLine = null;
+    let minSeq = Infinity;
+    let maxSeq = 0;
+    let firstTs = 0;
+    let latestTs = 0;
+    let model = '';
+
+    for (const entry of g.entries) {
+      const seq = Number(entry.item.ev?.seq) || 0;
+      const ts = Number(entry.item.ev?.ts) || 0;
+      if (seq > 0 && seq < minSeq) minSeq = seq;
+      if (seq > maxSeq) maxSeq = seq;
+      if (ts > 0) {
+        if (!latestTs || ts > latestTs) latestTs = ts;
+        if (!firstTs || ts < firstTs) firstTs = ts;
+      }
+      if (!model && entry.item.ev?.model) model = entry.item.ev.model;
+      const latSeq = Number(latest.item.ev?.seq) || 0;
+      if (entry.w.n > latest.w.n || (entry.w.n === latest.w.n && seq > latSeq)) latest = entry;
+      const earSeq = Number(earliest.item.ev?.seq) || 0;
+      if (entry.w.n < earliest.w.n || (entry.w.n === earliest.w.n && seq < earSeq)) earliest = entry;
+      if (entry.w.kind === 'end' && (!endLine || entry.w.n >= endLine.n)) endLine = entry.w;
+    }
+
+    const key = `wb-${g.job}-${g.run}`;
+    const expanded = Boolean(expandedSet && expandedSet.has(key));
+    const lw = latest.w;
+    const pct = watchPctOf(lw);
+    const hasTotal = lw.of > 0;
+    out.push({
+      type: 'progress_burst',
+      key,
+      phaseKey: `watch:${g.job}|${g.run}`,
+      family: 'watch',
+      watchJob: g.job,
+      watchRun: g.run,
+      watchKind: lw.kind,
+      watchPlan: lw.plan,
+      watchPart: lw.part,
+      watchDone: lw.done,
+      watchOf: lw.of,
+      watchNum: lw.num,
+      watchNote: lw.note,
+      watchEndStatus: endLine ? endLine.status : '',
+      watchLastT: lw.t,
+      code: g.job.toUpperCase(),
+      icon: 'step',
+      tone: 'pb-net',
+      label: formatWatchLabel(lw),
+      pct,
+      done: hasTotal ? Math.min(lw.done, lw.of) : 0,
+      total: hasTotal ? lw.of : 1,
+      isDone: false,
+      rate: watchShortBadge(endLine),
+      bytes: '',
+      elapsedMs: firstTs > 0 && latestTs > firstTs ? latestTs - firstTs : 0,
+      firstPct: watchPctOf(earliest.w),
+      count: g.entries.length,
+      mod: latest.item.ev?.module || `watch:${g.job}`,
+      model,
+      rawLatest: String(latest.item.ev?.text || ''),
+      firstTs,
+      latestTs,
+      minSeq: Number.isFinite(minSeq) ? minSeq : 0,
+      maxSeq,
+      expanded,
+    });
+    if (expanded) {
+      for (const entry of g.entries) out.push({ ...entry.item, inFold: true });
+    }
+  }
+  return out;
+}
+
 export function renderProgressBurstRow(item, room, onToggle, deps) {
   const {
     ctxMod = '',
@@ -226,11 +367,23 @@ export function renderProgressBurstRow(item, room, onToggle, deps) {
     makeActorModelNode,
     makeEventTimestampNode,
   } = deps;
+  const isWatch = item.family === 'watch';
   const bp = fmtBuildProgress(item.done, item.total);
-  const pctNum = item.isDone ? 100 : Math.max(0, Math.min(100, Number.isFinite(item.pct) ? item.pct : Math.floor(bp.pct)));
+  const pctNum = !isWatch && item.isDone ? 100 : Math.max(0, Math.min(100, Number.isFinite(item.pct) ? item.pct : Math.floor(bp.pct)));
   const pctLabel = `${pctNum}%`;
-  const isActive = !item.isDone && item.latestTs > 0 && (nowMs - item.latestTs) < 90_000;
-  const stateCls = item.isDone ? 'is-done' : isActive ? 'is-active' : 'is-partial';
+  const watchStanding = isWatch
+    ? standing(
+        {
+          end: item.watchEndStatus ? { status: item.watchEndStatus } : null,
+          last: { t: Number(item.watchLastT) || 0 },
+        },
+        nowMs / 1000
+      )
+    : '';
+  const isActive = isWatch
+    ? watchStanding === 'RUNNING · UNFINISHED'
+    : !item.isDone && item.latestTs > 0 && (nowMs - item.latestTs) < 90_000;
+  const stateCls = isWatch ? (isActive ? 'is-active' : 'is-partial') : (item.isDone ? 'is-done' : isActive ? 'is-active' : 'is-partial');
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = `ev-prog-burst ${item.tone || 'pb-git'} ${stateCls}${item.expanded ? ' is-open' : ''}`;
@@ -239,15 +392,17 @@ export function renderProgressBurstRow(item, room, onToggle, deps) {
   const elapsedTxt = item.elapsedMs >= 1000
     ? (item.elapsedMs >= 60_000 ? fmtShortElapsed(item.elapsedMs) : `${(item.elapsedMs / 1000).toFixed(1)}s`)
     : '';
+  const fracLabel = isWatch && !(item.watchOf > 0) ? String(item.watchDone ?? 0) : bp.exactFrac;
   const tipParts = [
-    `${item.label}: ${pctLabel} (${bp.exactFrac})`,
-    item.rate || '',
+    isWatch ? `${watchStanding} · plan ${item.watchPlan || '—'}` : '',
+    `${item.label}: ${pctLabel} (${fracLabel})`,
+    !isWatch ? (item.rate || '') : '',
     elapsedTxt ? `in ${elapsedTxt}` : '',
-    item.count > 1 ? `${item.count} ticks (${item.firstPct}% → ${pctNum}%)` : '1 tick',
+    item.count > 1 ? `${item.count} ${isWatch ? 'watch lines' : `ticks (${item.firstPct}% → ${pctNum}%)`}` : (isWatch ? '1 watch line' : '1 tick'),
     item.expanded ? 'click to collapse' : 'click to inspect raw lines',
   ].filter(Boolean);
   btn.dataset.tipLive = tipParts.join(' · ');
-  btn.setAttribute('aria-label', `${item.label} ${pctLabel} (${bp.exactFrac})`);
+  btn.setAttribute('aria-label', isWatch ? `${watchStanding} · ${item.label} ${pctLabel}` : `${item.label} ${pctLabel} (${bp.exactFrac})`);
 
   const top = document.createElement('div');
   top.className = 'ev-pb-top';
@@ -265,7 +420,7 @@ export function renderProgressBurstRow(item, room, onToggle, deps) {
     dot.setAttribute('aria-hidden', 'true');
     badge.appendChild(dot);
   } else {
-    badge.appendChild(createToolGlyphSvg(item.isDone ? 'check' : item.icon || 'sync', 'ev-fp-ico'));
+    badge.appendChild(createToolGlyphSvg(!isWatch && item.isDone ? 'check' : item.icon || 'sync', 'ev-fp-ico'));
   }
   const bCode = document.createElement('span');
   bCode.className = 'ev-tchip-code';
@@ -278,13 +433,17 @@ export function renderProgressBurstRow(item, room, onToggle, deps) {
 
   top.append(caret, badge, lbl);
 
-  const rateTxt = item.rate || (item.isDone && elapsedTxt ? elapsedTxt : '');
+  const rateTxt = isWatch
+    ? (watchStanding === 'NO SIGNAL FOR 10 MINUTES' ? 'NO SIGNAL 10M' : item.rate || 'UNFINISHED')
+    : (item.rate || (item.isDone && elapsedTxt ? elapsedTxt : ''));
   if (rateTxt) {
     const rateEl = document.createElement('span');
     rateEl.className = 'ev-pb-rate';
-    rateEl.textContent = item.bytes && item.rate ? `${item.bytes} · ${item.rate}` : rateTxt;
+    rateEl.textContent = !isWatch && item.bytes && item.rate ? `${item.bytes} · ${item.rate}` : rateTxt;
     rateEl.dataset.tipKey = 'live.progress_rate';
-    rateEl.dataset.tipLive = [item.bytes, item.rate, elapsedTxt ? `elapsed ${elapsedTxt}` : ''].filter(Boolean).join(' · ');
+    rateEl.dataset.tipLive = isWatch
+      ? `${watchStanding} · plan ${item.watchPlan || '—'}`
+      : [item.bytes, item.rate, elapsedTxt ? `elapsed ${elapsedTxt}` : ''].filter(Boolean).join(' · ');
     top.appendChild(rateEl);
   }
 
@@ -304,17 +463,24 @@ export function renderProgressBurstRow(item, room, onToggle, deps) {
 
   const fracEl = document.createElement('span');
   fracEl.className = 'ev-pb-frac';
-  const compactBig = bp.total >= 100_000;
-  const numEl = document.createElement('span');
-  numEl.className = 'ev-pr-num';
-  numEl.textContent = compactBig ? bp.numStr : bp.done.toLocaleString('en-US');
-  const denEl = document.createElement('span');
-  denEl.className = 'ev-pr-den';
-  denEl.textContent = `/${compactBig ? bp.denStr : bp.total.toLocaleString('en-US')}`;
-  fracEl.append(numEl, denEl);
+  if (isWatch && !(item.watchOf > 0)) {
+    const numEl = document.createElement('span');
+    numEl.className = 'ev-pr-num';
+    numEl.textContent = String(item.watchDone ?? 0);
+    fracEl.append(numEl);
+  } else {
+    const compactBig = bp.total >= 100_000;
+    const numEl = document.createElement('span');
+    numEl.className = 'ev-pr-num';
+    numEl.textContent = compactBig ? bp.numStr : bp.done.toLocaleString('en-US');
+    const denEl = document.createElement('span');
+    denEl.className = 'ev-pr-den';
+    denEl.textContent = `/${compactBig ? bp.denStr : bp.total.toLocaleString('en-US')}`;
+    fracEl.append(numEl, denEl);
+  }
   tail.append(pctEl, fracEl);
 
-  const pbSrc = resolveLiveEventSourceTarget({ text: item.rawLatest || '', module: item.mod || '' }, room, ctxMod);
+  const pbSrc = isWatch ? null : resolveLiveEventSourceTarget({ text: item.rawLatest || '', module: item.mod || '' }, room, ctxMod);
   if (pbSrc?.target) {
     const sSpan = document.createElement('span');
     sSpan.className = 'ev-src-btn ev-pb-src';
@@ -345,11 +511,13 @@ export function renderProgressBurstRow(item, room, onToggle, deps) {
   track.setAttribute('aria-valuenow', String(bp.done));
   track.setAttribute('aria-label', `${item.label} progress ${pctLabel}`);
   track.dataset.tipKey = 'live.progress_bar';
-  track.dataset.tipLive = `${bp.exactFrac} (${pctLabel}${bp.remaining > 0 ? ` · ${bp.remaining.toLocaleString()} left` : ' · complete'})`;
+  track.dataset.tipLive = isWatch
+    ? `${watchStanding} · ${fracLabel} (${pctLabel})`
+    : `${bp.exactFrac} (${pctLabel}${bp.remaining > 0 ? ` · ${bp.remaining.toLocaleString()} left` : ' · complete'})`;
 
   const fill = document.createElement('span');
   fill.className = `ev-pb-fill ${stateCls}`;
-  const clampedPct = item.isDone ? 100 : Math.max(bp.done > 0 ? 2 : 0, Math.min(100, pctNum));
+  const clampedPct = !isWatch && item.isDone ? 100 : Math.max(bp.done > 0 ? 2 : 0, Math.min(100, pctNum));
   fill.style.width = `${clampedPct.toFixed(1)}%`;
   track.appendChild(fill);
 

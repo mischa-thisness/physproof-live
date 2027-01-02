@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Library Audit Preprint (`public/papers/library-audit-paper.{pdf,zip}`, `docs/papers/library-audit.md`, `public/papers.js`, `public/docs_data.js`, `docs/shared/papers.md`):** *What a proof checker does not check: an audit of our own Lean library* (8 pages, CC BY 4.0, Zenodo DOI `10.5281/zenodo.25883744`, not peer reviewed) with all 338 findings as open data. The Docs section `PAPERS & PREPRINTS`, the README, the page's metadata and the shared text for all four repositories list it as the third paper, and say that AI systems did the audit and no person has checked it.
 
+## [0.19.178] - 2027-01-01
+### Added
+- **Three Pages That Follow Runs While They Happen:** each one reads short status lines from the live feed and shows them as they come. A run is marked UNFINISHED until its result is on main, a run without a word for ten minutes is marked as silent, and no goal is judged on these pages.
+  - **Black Hole Mergers (`#lab/ring`, `public/lab_ring.js`):** 27 loud mergers open one by one, with the size of the horizons before and after, planted signals that test our own program, and a search for echoes.
+  - **Training Now (`#control`, `public/control_train.js`):** a small neural network learns to lift a pendulum; the page shows its latest swing, a sampled map of the starts from which it works, and two curves beside two simpler methods.
+  - **When Does Each Turn Start (`#lab/core`, `public/lab_core_clock.js`):** the moment at which a program gets its turn on our processor, for two different neighbours, with the old and the new kernel.
+- **Round 9 Now (`#engine`, `public/engine_rounds.js`):** how many statements each of the three jobs has drafted, stopped, fixed and proved.
+- **Live Lines (`scripts/watch_line.py`, `public/watch_feed.js`, `scripts/compute_telem.py`):** one short, checked form for the status lines of long runs. The sender takes at most 20 lines every 15 seconds and sends again what did not arrive; the feed folds the lines of one run into one row.
+
+## [0.19.177] - 2027-01-01
+### Added
+- **Docs Archive — Pollack's Gap & Five-Pillar AI Physical-Reality Verification Dossiers (`public/docs_data.js`, `public/data/exhibits.json`):** indexed `physproof:docs/research/DR-20270102-69D6_ai_physical_proof_quality_engine.md` (`Grade B · 81%`, `82` primary/code/academic sources, staged 5-pillar pre/post-proof AI physical-fidelity and proof-quality verification engine covering all `15/15` serious formal failures from `PhysProof@87dc11c5`) and `physproof:docs/research/DR-20270102-9330_pollack_gap_semantic_alignment_architecture.md` (`Grade B · 78%`, `79` primary/code/academic sources, `338`-finding statement-to-text replay, offline `MetaM` exports, 5-axis `ScopeVector`, blind back-translation, 3-stratum sampling, and `+0 B` cold-boot UI provenance separation) across `#index` and `#journal`.
+
 ## [0.19.176] - 2027-01-01
 ### Added
 - **Zenodo Community Routing, Preprint CFF References & `llms.txt` Academic Block (`docs/shared/papers.md`, `README.md`, `scripts/docs_gate.py`, `.zenodo.json`, `CITATION.cff`, `public/llms.txt`, `public/index.html`, `src/agent_interop.ts`):** added validated optional `communities` support to `docs_gate.py`, routed future Zenodo releases into `physproof` via `.zenodo.json`, added both unreviewed CC BY 4.0 Zenodo preprints (`10.5281/zenodo.25858984`, `10.5281/zenodo.25858954`) under `CITATION.cff` `references:`, added the Zenodo Community link to `docs/shared/papers.md`, added ORCID/Zenodo/preprint metadata to `public/llms.txt` and `FALLBACK_CITATION_CFF_BY_REPO`, and added `rel="me"` links for GitHub and the Zenodo Community in `public/index.html`.

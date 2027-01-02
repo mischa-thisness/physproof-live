@@ -645,7 +645,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     open(i);
     cells[i].tab.focus();
   } } }, cells.map((c) => c.tab));
-  rootEl.replaceChildren(h('header', { class: 'eg-head' }, h('h2', null, 'ENGINE'), plain.button, facts), about, alert, strip, rail, stageEl, integrity, moved);
+  const rounds = h('section', { class: 'eg-r9' });
+  rootEl.replaceChildren(h('header', { class: 'eg-head' }, h('h2', null, 'ENGINE'), plain.button, facts), about, alert, strip, rail, stageEl, rounds, integrity, moved);
+  let stopRounds = null;
+  import(assetUrl('./engine_rounds.js')).then((m) => !destroyed && (stopRounds = m.mountEngineRounds(rounds, { h, assetUrl }))).catch(() => {});
 
   /** The number, the drawing and the notes of one stage in the strip. */
   function fill(i) {
@@ -874,6 +877,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     },
     destroy: () => {
       destroyed = true;
+      stopRounds?.();
       waiting.splice(0).forEach((next) => next());
       S.release();
       globalThis.window?.removeEventListener?.('hashchange', route);
