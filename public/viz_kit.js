@@ -223,6 +223,11 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['path', { d: 'M2.2 9.2H11.8', 'stroke-dasharray': '1.8 1.2' }],
     ['path', { d: 'M2.2 9.2C5.2 8.2 8.4 5.8 11.8 2.6' }],
   ],
+  'lab-real': [
+    ['path', { d: 'M4.2 11.4L2.2 7L4.2 2.6L6.2 7Z' }],
+    ['path', { d: 'M8.4 10.6L11.6 3.4M11.6 10.6L8.4 3.4', 'stroke-opacity': 0.78 }],
+    ...[[4.2, 2.6], [4.2, 11.4], [8.4, 3.4], [11.6, 3.4], [8.4, 10.6], [11.6, 10.6]].map(([cx, cy]) => ['circle', { cx, cy, r: 0.9, fill: 'currentColor', stroke: 'none' }]),
+  ],
   goal: [
     ['circle', { cx: 7, cy: 7, r: 5.1 }],
     ['circle', { cx: 7, cy: 7, r: 2.6 }],

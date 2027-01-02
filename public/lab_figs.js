@@ -1606,6 +1606,53 @@ const FIGS = {
       [0.62, 0.02, 0.38, 0.96, 'Five rules of the surface-factor theorem', 'Pre-run structural map of OneSurfaceFactor.entropy_has_factor: shared information fades, limited cells at every speed, causal bending, equal places, and equal directions. A lattice is not spacetime.', 'Shows which rule of the Lean surface-factor theorem each climbing lattice family fails to meet.'],
     ],
   },
+
+  real: {
+    draw(g, p, W, H, t, s) {
+      const lx = s ? W * 0.25 : W * 0.19;
+      const rx = s ? W * 0.72 : W * 0.48;
+      const cy = H * 0.49;
+      const rad = Math.min(W * 0.13, H * 0.31);
+      // Left mini-web: connected 4-layer causal order (real spacetime)
+      const rPts = [
+        [lx, cy + rad],
+        [lx - rad * 0.65, cy + rad * 0.22],
+        [lx + rad * 0.55, cy + rad * 0.28],
+        [lx - rad * 0.2, cy - rad * 0.28],
+        [lx + rad * 0.62, cy - rad * 0.32],
+        [lx, cy - rad],
+      ];
+      for (const [a, b] of [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 5]]) {
+        p.line([rPts[a], rPts[b]], C.ok, 1.3);
+      }
+      for (const pt of rPts) p.dot(pt[0], pt[1], s ? 2.2 : 2.8, C.ok);
+      // Middle mini-web: two-layer bipartite fake (zero 3-chains)
+      const fBot = [[rx - rad * 0.72, cy + rad * 0.72], [rx, cy + rad * 0.72], [rx + rad * 0.72, cy + rad * 0.72]];
+      const fTop = [[rx - rad * 0.72, cy - rad * 0.72], [rx, cy - rad * 0.72], [rx + rad * 0.72, cy - rad * 0.72]];
+      for (const a of fBot) for (const b of fTop) p.line([a, b], C.open, 1.0);
+      for (const pt of [...fBot, ...fTop]) p.dot(pt[0], pt[1], s ? 2.0 : 2.5, C.bad);
+      if (s) return;
+      p.text(lx, H * 0.95, 'real', C.ok, 'center');
+      p.text(rx, H * 0.95, '2-layer fake', C.bad, 'center');
+      // Right mini-plot: 2D four-event curvature test rising from 0
+      const x0 = W * 0.65, x1 = W * 0.95, y0 = H * 0.80, y1 = H * 0.20;
+      p.line([[x0, y0], [x1, y0]], C.edge, 1);
+      p.line([[x0, y0], [x0, y1]], C.edge, 1);
+      const cs = [0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0];
+      const oo = [0, 0.578, 1.517, 2.341, 2.926, 3.309, 3.554];
+      const sx = scale(0, 3, x0, x1);
+      const sy = scale(0, 3.8, y0, y1);
+      p.line(cs.map((c, i) => [sx(c), sy(oo[i])]), C.neon, 1.8);
+      const idx = t ? Math.min(cs.length - 1, Math.floor(cs.length * wave(t, 0.9))) : 2;
+      p.dot(sx(cs[idx]), sy(oo[idx]), 3.2, C.hi);
+      p.text(x1, y1 - 3, '4-event stat', C.neon, 'right');
+      p.text((x0 + x1) / 2, H * 0.95, `c = ${cs[idx].toFixed(1)}`, C.ink, 'center');
+    },
+    parts: [
+      [0, 0.02, 0.6, 0.96, 'Real spacetime vs fake causal order', 'Six side-by-side causal-order riddles from a single blind exam (3,100 unseen orders): neural nets and simple counting still hit 100% false-positive rate on unseen geometric and two-layer fakes.', 'Compare a real spacetime web against a fake order with all coordinates erased, and see how easily trained models get fooled.'],
+      [0.62, 0.02, 0.38, 0.96, 'Exact 2D four-event curvature test', 'Exact 16-point quadrature in lab_real.wasm for the order-only and directed four-event flatness statistics proved zero iff flat on 2D light-ray rectangles in Lean.', 'Slide 2D curvature from flat to bent and watch both exact four-event numbers lift off zero, while staying 0.0000 on reparametrized flat.'],
+    ],
+  },
 };
 
 /** The parts of a drawing that have their own rollover. */
