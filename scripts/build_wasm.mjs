@@ -259,6 +259,15 @@ buildCrate({
   rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
+// 12b. Lazy-loaded bare-metal Proof Quality & Physical Reality reference solver + LQAS/Ville core (#![no_std], #quality only, <= 16 KB)
+buildCrate({
+  dir: 'physproof-quality',
+  artifact: 'physproof_quality.wasm',
+  outPath: path.join('public', 'quality.wasm'),
+  wasmOptLevel: '-Oz',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
+});
+
 // 13. Lazy-loaded arithmetic of single lab pages (#![no_std], one crate per page)
 for (const [key, wasmOptLevel] of [['noise', '-O3'], ['regime', '-O3'], ['sixj', '-Oz'], ['foam', '-Oz'], ['sprinkle', '-Oz'], ['posets', '-O3'], ['antiparticles', '-O3'], ['influence', '-O3'], ['order', '-O3'], ['law', '-Oz'], ['which', '-Oz'], ['tent', '-Oz'], ['cliff', '-O3'], ['break', '-Oz']]) {
   buildCrate({

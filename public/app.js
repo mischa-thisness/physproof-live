@@ -15,6 +15,7 @@ if (new URLSearchParams(location.search).get('mode') === 'tv') {
 
 const FLAG_PURE = 1, FLAG_SORRY = 2, FLAG_AXIOM = 4, FLAG_VENDOR = 8, FLAG_TRANS_PURE = 16, FLAG_TRANS_TAINT = 32;
 const FLAG_GUARDED = 64, FLAG_ND = 128, FLAG_PILLAR = 256, FLAG_SCOPED = 512, FLAG_PERM_GAP = 1024, FLAG_UNSAFE = 2048;
+const FLAG_PQ_LAW = 4096, FLAG_PQ_GROUNDED = 8192, FLAG_PQ_BRIDGE = 16384, FLAG_PQ_TEXT = 32768;
 const SCOPE_GRADES = ['whole', 'more_general', 'clauses', 'special_case', 'conditional_on', 'toy_model', 'statement_only', 'refutes'];
 const SCOPE_SHORT = { whole: 'WHOLE', more_general: 'MORE+', clauses: 'CLAUSE', special_case: 'SPEC', conditional_on: 'COND', toy_model: 'TOY', statement_only: 'STMT', refutes: 'REFUTE' };
 
@@ -61,6 +62,7 @@ const PRESET_HEADERS = {
     H_MOD, H_DESC, H_STAT, H_BLAST, H_DEP, H_THMD, H_LOC, H_IO, H_CHURN, H_THMP, H_TRUST, H_SCOPE, H_FLAGS,
     { label: 'AGE', sort: 4, num: true, tip: 'Days since last Git commit touching this module' },
     { label: 'LIVE', sort: 13, num: true, tip: 'Live trace touches or latest Google Colab build duration' },
+    { label: 'QUALITY', sort: 14, tip: '5-Pillar Proof Quality & Physical Reality fidelity (PPL3 bits 12..15)' },
   ],
   core: [H_MOD, H_DESC, H_STAT, H_BLAST, H_DEP, H_THMD, H_LOC, H_IO, H_AGER],
   audit: [H_MOD, H_DESC, H_TRUST, H_SCOPE, H_FLAGS, H_BLAST, H_DEP, H_THMP, H_CHURN],
@@ -84,9 +86,9 @@ const [
   moreFiltersBtn, moreFiltersPop, moreFlagChipsEl, scopeSelect, filtersResetBtn, tblHdrEl,
   modDossierEl, mdBodyEl, mdCloseBtn, mdGraphBtn, mdGhLink, matchCountEl, viewportEl, spacerEl,
   watchAreasEl, hudEl, controlsEl, indexPaneEl, graphViewEl, riscvViewEl, socViewEl, journalViewEl,
-  controlViewEl, labViewEl, engineViewEl, livePaneEl, kernelDrawerEl, telemetryViewEl, headShaBtn,
+  controlViewEl, labViewEl, engineViewEl, qualityViewEl, livePaneEl, kernelDrawerEl, telemetryViewEl, headShaBtn,
   indexCellPillEl, indexCellLblEl, indexCellClearBtn, tabIndexBtn, tabGraphBtn, liveToggleBtn,
-  tabTelBtn, tabRiscvBtn, tabSocBtn, tabJournalBtn, tabControlBtn, tabLabBtn, tabEngineBtn,
+  tabTelBtn, tabRiscvBtn, tabSocBtn, tabJournalBtn, tabControlBtn, tabLabBtn, tabEngineBtn, tabQualityBtn,
   verifyToggleBtn, liveCloseBtn, kernelCloseBtn, kernelStatusEl, kernelListEl, kernelResultEl,
   graphCanvasEl, graphOverlayEl, graphStatusEl, graphInspectorEl, graphRelaxBtn, graphResetBtn,
   stackToggleBtn, stackPop, stackCloseBtn,
@@ -99,9 +101,9 @@ const [
   'more-filters-btn', 'more-filters-pop', 'more-flag-chips', 'scope-select', 'filters-reset-btn', 'tbl-hdr',
   'mod-dossier', 'md-body', 'md-close', 'md-graph-btn', 'md-gh-link', 'match-count', 'viewport', 'spacer',
   'watch-areas', 'hud', 'index-controls', 'index-pane', 'graph-view', 'riscv-view', 'soc-view', 'journal-view',
-  'control-view', 'lab-view', 'engine-view', 'live-pane', 'kernel-drawer', 'telemetry-view', 'head-sha',
+  'control-view', 'lab-view', 'engine-view', 'quality-view', 'live-pane', 'kernel-drawer', 'telemetry-view', 'head-sha',
   'index-cell-pill', 'index-cell-lbl', 'index-cell-clear', 'tab-index', 'tab-graph', 'live-toggle',
-  'tab-telemetry', 'tab-riscv', 'tab-soc', 'tab-journal', 'tab-control', 'tab-lab', 'tab-engine',
+  'tab-telemetry', 'tab-riscv', 'tab-soc', 'tab-journal', 'tab-control', 'tab-lab', 'tab-engine', 'tab-quality',
   'verify-toggle', 'live-close', 'kernel-close', 'kernel-status', 'kernel-list', 'kernel-result',
   'graph-canvas', 'graph-overlay', 'graph-status', 'graph-inspector', 'graph-relax', 'graph-reset',
   'stack-toggle', 'stack-pop', 'stack-close',
@@ -137,6 +139,7 @@ let lastSpacerCount = -1, lastKnownScrollTop = 0, engineVizScheduled = false, ro
 let graphController = null, graphMountPromise = null, riscvController = null, riscvMountPromise = null, socController = null, socMountPromise = null;
 let journalController = null, journalMountPromise = null, customModuleSet = null, controlController = null, controlLoading = false;
 let labController = null, labLoading = false, pendingLabTab = null, engineController = null, engineLoading = false;
+let qualityController = null, qualityLoading = false, pendingQualityTab = null;
 let kernelVerifier = null, dossierUi = null, dossierUiPromise = null, liveUi = null, liveUiPromise = null;
 let telemetryUi = null, telemetryUiPromise = null, leanViewer = null, leanViewerP = null;
 let proofMap = new Map(), tagsByModPath = new Map(), scopesByModPath = new Map(), dossiersByModPath = new Map(), bibByKey = new Map();
@@ -428,7 +431,7 @@ const mkEl = (tag, cls, txt, tip) => {
   if (tip) n.title = tip;
   return n;
 };
-const CELL_CLS = Array.from({ length: 13 }, (_, i) => `c-num ${i > 6 ? 'c-w ' : ''}c-s${i + 1}`);
+const CELL_CLS = Array.from({ length: 14 }, (_, i) => `c-num ${i > 6 ? 'c-w ' : ''}c-s${i + 1}`);
 const splitModPath = (p) => {
   const s = p.startsWith('PhysProof.') ? p.slice(10) : p, d = s.indexOf('.');
   return d > 0 ? [s.slice(0, d + 1), s.slice(d + 1)] : ['', s];
@@ -479,12 +482,12 @@ function initPool(minCount = 0) {
     const sDesc = mkEl('span', 'c-desc'), sMobMeta = mkEl('span', 'c-mob-meta');
     sDesc.setAttribute('role', 'gridcell');
     rowEl.append(sMod, sDesc, ...cs, sMobMeta);
-    const [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13] = cs;
+    const [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14] = cs;
     const slot = {
       el: rowEl, sLdot, sAg, sAgU, sPp, sSil, sVend, sPath, sArea, sLeaf, btnGraph, btnVer, btnSrc,
-      s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, sDesc, sMobMeta,
+      s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, sDesc, sMobMeta,
       boundIdx: -2, boundY: -9999, rowPos: -1, isActive: false, ag: '',
-      t: new Array(15), c: new Array(15), hPp: true, hSil: true, hVend: true, hDot: true, hVer: true, pA: '', pL: '',
+      t: new Array(16), c: new Array(16), hPp: true, hSil: true, hVend: true, hDot: true, hVer: true, pA: '', pL: '',
     };
     rowEl.addEventListener('mouseenter', () => {
       if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
@@ -611,6 +614,11 @@ function bindRowSlot(slot, modId) {
       setCell(slot.s12, slot, 12, m.ageStr, `c-num c-w c-s12 c-age ${m.ageCls}`);
       const [liIco, lt, lc] = !li ? ['', '—', ''] : li.status === 'working' ? ['#ig-work', li.traces ? `LIVE ${li.traces}` : 'LIVE', ' c-live'] : li.status === 'failed' ? ['#ig-fail', 'FAIL', ' c-ax'] : li.status === 'sorry' ? ['#ig-sorry', li.traces ? `${li.traces}` : 'SORRY', ' c-sorry'] : li.wallMs > 0 && li.traces ? ['#ig-built', `${li.traces} ${fmtMsCompact(li.wallMs)}`, isFresh ? ' c-live' : ' st-built'] : li.wallMs > 0 ? ['#ig-built', fmtMsCompact(li.wallMs), ' st-built'] : li.traces ? [isFresh ? '#ig-work' : '', `${li.traces}`, isFresh ? ' c-live' : ' st-traced'] : li.status === 'built' ? ['#ig-built', 'BUILT', ' st-built'] : isFresh ? ['#ig-work', 'LIVE', ' c-live'] : ['', 'TRACED', ' st-traced'];
       setCell(slot.s13, slot, 13, lt, `c-num c-w c-s13 c-stat-r${lc}`, liIco);
+      const pq = ((m.flags || 0) >>> 12) & 15;
+      const pqPop = ((pq & 1) ? 1 : 0) + ((pq & 2) ? 1 : 0) + ((pq & 4) ? 1 : 0) + ((pq & 8) ? 1 : 0);
+      const pqStr = pq ? `${pq & 1 ? '●' : '·'}${pq & 2 ? '●' : '·'}${pq & 4 ? '●' : '·'}${pq & 8 ? '●' : '·'}` : '—';
+      const pqCls = pqPop >= 4 ? 'c-pure' : pqPop === 3 ? 'c-live' : pqPop === 2 ? 'c-pillar' : pqPop === 1 ? 'c-sorry' : 'c-dim';
+      setCell(slot.s14, slot, 14, pqStr, `c-stat c-w c-s14 pq-pips ${pqCls}`);
     }
   } else if (colPreset === 'audit' && !isCompact) {
     trust(slot.s1, 1);
@@ -640,7 +648,7 @@ function bindRowSlot(slot, modId) {
     age();
   } else {
     setCell(slot.s1, slot, 1, m.mobileStatStr, `c-stat c-s1 ${m.statClass}`);
-    if (slot.t[14] !== m.mobileMetaStr) { slot.t[14] = m.mobileMetaStr; slot.sMobMeta.textContent = m.mobileMetaStr; }
+    if (slot.t[15] !== m.mobileMetaStr) { slot.t[15] = m.mobileMetaStr; slot.sMobMeta.textContent = m.mobileMetaStr; }
   }
 }
 
@@ -969,16 +977,24 @@ function ensureToolbarLoaded() {
 function runSearch(resetScroll = true) {
   if (!wasmInstance) return 0;
   const hq = toolbarMod ? toolbarMod.expandHybridQuery(qInput.value) : { query: qInput.value, expanded: false, labels: [] };
-  const effQuery = hq.query;
+  let effReq = reqFlags, effForbid = forbidFlags;
+  const effQuery = hq.query.replace(/(^|\s)(-?)is:pq-(law|grounded|bridge|text|full|upgrade)(?=\s|$)/gi, (_, sp, neg, tok) => {
+    const k = tok.toLowerCase();
+    const bits = k === 'law' ? FLAG_PQ_LAW : k === 'grounded' ? FLAG_PQ_GROUNDED : k === 'bridge' ? FLAG_PQ_BRIDGE : k === 'text' ? FLAG_PQ_TEXT : k === 'full' ? (FLAG_PQ_LAW | FLAG_PQ_GROUNDED | FLAG_PQ_BRIDGE | FLAG_PQ_TEXT) : FLAG_PQ_BRIDGE;
+    if (k === 'upgrade') effForbid |= FLAG_PQ_BRIDGE;
+    else if (neg) effForbid |= bits;
+    else effReq |= bits;
+    return sp;
+  }).trim();
   const { written } = encoder.encodeInto(effQuery, queryView);
   const t0 = performance.now();
-  const wasmSort = sortMode >= 12 ? 0 : sortMode;
+  const wasmSort = (sortMode === 12 || sortMode === 13) ? 0 : sortMode;
   const isVendArea = areaFilter >= VENDOR_AREA_BASE;
   const soloLazy = Boolean(soloVendorKey && LAZY_VENDOR_KEYS.includes(soloVendorKey));
   const coreAreaByName = (nm) => (meta?.areas || []).find((a) => a.name === nm)?.id ?? -1;
   const effCoreArea = soloVendorKey && !soloLazy ? coreAreaByName(soloVendorKey) : areaFilter;
   const skipCore = isVendArea || soloLazy || (vendorOnlyMode && !CORE_VENDOR_KEYS.some((k) => selectedVendors.has(k)));
-  let hits = skipCore ? 0 : wasmInstance.exports.parse_and_search_v4(written, effCoreArea, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
+  let hits = skipCore ? 0 : wasmInstance.exports.parse_and_search_v4(written, effCoreArea, effReq, effForbid, scopeFilter, wasmSort, sortDir);
   const hvTail = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 504, 2);
   const wasmTier = skipCore ? 0 : hvTail[0];
   let parsedLiveOnly = skipCore ? /(^|\s)is:(live|built|colab)(\s|$)/i.test(effQuery) : hvTail[1] !== 0;
@@ -1394,7 +1410,7 @@ function syncNavState() {
   const showBaseTabs = !mobileOverlayOpen;
   for (const [btn, m] of [
     [tabIndexBtn, 'index'], [tabGraphBtn, 'graph'], [tabTelBtn, 'telemetry'], [tabRiscvBtn, 'riscv'],
-    [tabSocBtn, 'soc'], [tabJournalBtn, 'journal'], [tabControlBtn, 'control'], [tabLabBtn, 'lab'], [tabEngineBtn, 'engine'],
+    [tabSocBtn, 'soc'], [tabJournalBtn, 'journal'], [tabControlBtn, 'control'], [tabLabBtn, 'lab'], [tabEngineBtn, 'engine'], [tabQualityBtn, 'quality'],
   ]) {
     if (!btn) continue;
     const on = showBaseTabs && currentMode === m;
@@ -1591,6 +1607,7 @@ function routeHash(fb = false) {
   else if (location.hash === '#journal' || location.hash.startsWith('#journal/')) openJournalFocus(location.hash.length > 9 ? { milestoneId: decodeURIComponent(location.hash.slice(9)) } : {});
   else if (location.hash === '#control') switchView('control');
   else if (location.hash === '#engine' || location.hash.startsWith('#engine/')) switchView('engine');
+  else if (location.hash === '#quality' || location.hash.startsWith('#quality/')) switchView('quality', location.hash.length > 9 ? location.hash.slice(9) : null);
   else if (location.hash === '#verify' || location.hash.startsWith('#verify/')) ensureKernelDrawer(true, location.hash.length > 8 ? decodeURIComponent(location.hash.slice(8)) : null);
   else if (location.hash === '#glossary' || location.hash.startsWith('#glossary/')) openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(location.hash.slice(10)) });
   else if (location.hash === '#exhibits' || location.hash.startsWith('#exhibits/')) {
@@ -1631,6 +1648,23 @@ async function ensureEngineMounted() {
     engineController?.setPaused?.(currentMode !== 'engine');
   } catch (err) { engineViewEl.textContent = `ENGINE ERR: ${err.message || err}`; } finally { engineLoading = false; }
 }
+async function ensureQualityMounted(subTab = null) {
+  if (subTab) pendingQualityTab = subTab;
+  if (qualityController) { if (subTab) qualityController.setSub?.(subTab); return; }
+  if (qualityLoading || !qualityViewEl) return;
+  qualityLoading = true;
+  try {
+    const { mountQualityView } = await import(assetUrl('/quality_ui.js'));
+    qualityController = await mountQualityView(qualityViewEl, {
+      assetUrl, initialSub: pendingQualityTab || 'matrix',
+      onSubChange: (s) => { const nh = s === 'matrix' ? '#quality' : `#quality/${s}`; if (currentMode === 'quality' && location.hash !== nh) history.replaceState(null, '', nh); },
+      onOpenDossier: (p) => { const id = pathToRowId.get(p); if (id != null) { switchView('index'); openModuleDossier(id); } },
+      onOpenSource: (p) => openLeanViewer(p),
+      onOpenVerify: (k) => ensureKernelDrawer(true, k),
+    });
+    if (pendingQualityTab) qualityController?.setSub?.(pendingQualityTab);
+  } catch (err) { qualityViewEl.textContent = `QUALITY ERR: ${err.message || err}`; } finally { qualityLoading = false; }
+}
 
 function switchView(mode, subTab = null) {
   if (mode !== 'index') closeModuleDossier();
@@ -1644,7 +1678,7 @@ function switchView(mode, subTab = null) {
   const isGraph = mode === 'graph', isTel = mode === 'telemetry', isRiscv = mode === 'riscv', isSoc = mode === 'soc', isControl = mode === 'control';
   for (const [elRef, key] of [
     [indexPaneEl, 'index'], [graphViewEl, 'graph'], [telemetryViewEl, 'telemetry'], [riscvViewEl, 'riscv'],
-    [socViewEl, 'soc'], [journalViewEl, 'journal'], [controlViewEl, 'control'], [labViewEl, 'lab'], [engineViewEl, 'engine'],
+    [socViewEl, 'soc'], [journalViewEl, 'journal'], [controlViewEl, 'control'], [labViewEl, 'lab'], [engineViewEl, 'engine'], [qualityViewEl, 'quality'],
   ]) if (elRef) elRef.hidden = mode !== key;
   graphController?.setPaused(!isGraph); riscvController?.setPaused?.(!isRiscv); socController?.setPaused(!isSoc); controlController?.setPaused(!isControl); labController?.setPaused?.(mode !== 'lab'); engineController?.setPaused?.(mode !== 'engine');
   if (!isTel) telemetryUi?.deactivate();
@@ -1658,10 +1692,11 @@ function switchView(mode, subTab = null) {
   else if (isControl) { doneR(ensureControlMounted(), 'control'); setHash('#control'); }
   else if (mode === 'lab') { doneR(ensureLabMounted(subTab), 'lab'); const effTab = subTab || labController?.getActiveLab?.() || null; setHash(effTab && effTab !== 'list' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab')); }
   else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); if (!location.hash.startsWith('#engine/')) setHash('#engine'); }
+  else if (mode === 'quality') { doneR(ensureQualityMounted(subTab), 'quality'); setHash(subTab && subTab !== 'matrix' ? `#quality/${subTab}` : '#quality'); }
   else {
     window.__pplRouteReady?.('index');
     const h = location.hash, keepVerify = h === '#verify' && !kernelDrawerEl.hidden;
-    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal(?:\/.*)?|control|lab(?:\/[a-z0-9_-]+)?|engine(?:\/[a-z]+)?|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
+    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal(?:\/.*)?|control|lab(?:\/[a-z0-9_-]+)?|engine(?:\/[a-z]+)?|quality(?:\/[a-z0-9_-]+)?|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
     renderPool(false);
   }
   syncLiveConnections(); syncNavState();
@@ -1923,7 +1958,7 @@ function wireEvents() {
   onClick(el('hud-cell-pillars'), (e) => { e.stopPropagation(); openPillars(true); });
   onClick(el('hud-cell-engine'), () => el('tel-wasm-diag')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
 
-  for (const [b, v, cl] of [[tabIndexBtn, 'index', false], [tabGraphBtn, 'graph', true], [tabTelBtn, 'telemetry', true], [tabRiscvBtn, 'riscv', true], [tabSocBtn, 'soc', true], [tabJournalBtn, 'journal', true], [tabControlBtn, 'control', true], [tabLabBtn, 'lab', true], [tabEngineBtn, 'engine', true]]) onClick(b, () => openTabView(v, cl));
+  for (const [b, v, cl] of [[tabIndexBtn, 'index', false], [tabGraphBtn, 'graph', true], [tabTelBtn, 'telemetry', true], [tabRiscvBtn, 'riscv', true], [tabSocBtn, 'soc', true], [tabJournalBtn, 'journal', true], [tabControlBtn, 'control', true], [tabLabBtn, 'lab', true], [tabEngineBtn, 'engine', true], [tabQualityBtn, 'quality', true]]) onClick(b, () => openTabView(v, cl));
   onClick(liveToggleBtn, () => { if (!kernelDrawerEl.hidden) ensureKernelDrawer(false); toggleLive(); });
   onClick(liveCloseBtn, () => toggleLive(false));
   onClick(el('chain-line'), (e) => { e.currentTarget.dataset.at = e.target.dataset.l || ''; }); // read by #lab/chain

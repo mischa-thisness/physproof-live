@@ -15,6 +15,10 @@ const FLAG_GUARDED = 64;
 const FLAG_ND = 128;
 const FLAG_PERM_GAP = 1024;
 const FLAG_UNSAFE = 2048;
+const FLAG_PQ_LAW = 4096;
+const FLAG_PQ_GROUNDED = 8192;
+const FLAG_PQ_BRIDGE = 16384;
+const FLAG_PQ_TEXT = 32768;
 
 /** What Lean's ProbeDegenerate found in one statement, in the words that the tooltip dossier.degen explains. */
 function findingsOf({ syntacticallyVacuous, cheaplyProvable, unusedExplicitBinders }) {
@@ -236,7 +240,9 @@ export function createDossierUi(ctx) {
     const box = el('details', 'md-plain');
     const fill = (text) => {
       box.hidden = text === null; // undefined: not loaded
-      if (text && box.childNodes.length === 1) box.append(el('p', 'md-prose', text.plain), el('p', 'md-prose-sub', text.goal));
+      if (text && box.childNodes.length === 1) {
+        box.append(el('span', 'pq-zone-b', 'ZONE B · PLAIN SUMMARY · NOT CHECKED BY LEAN'), el('p', 'md-prose', text.plain), el('p', 'md-prose-sub', text.goal));
+      }
     };
     const load = () => plainTexts.loadPlain(row).then(fill);
     box.append(el('summary', '', 'In plain words', 'dossier.plain'));
@@ -795,6 +801,36 @@ export function createDossierUi(ctx) {
       }
       flow.append(kernel);
 
+      // ---------- ZONE 1.5: PROOF QUALITY & PHYSICAL REALITY (PPL3 bits 12..15 + quality.wasm) ----------
+      const pqBits = (m.flags || 0) & (FLAG_PQ_LAW | FLAG_PQ_GROUNDED | FLAG_PQ_BRIDGE | FLAG_PQ_TEXT);
+      const pqMeta = kt.proof_quality || null;
+      if (pqBits || pqMeta) {
+        const pqSec = panel('PROOF QUALITY & PHYSICAL REALITY', 'dossier.zone.kernel', 'md-pq-card');
+        pqSec.id = 'md-proof-quality';
+        const pqPop = ((pqBits & FLAG_PQ_LAW) ? 1 : 0) + ((pqBits & FLAG_PQ_GROUNDED) ? 1 : 0) + ((pqBits & FLAG_PQ_BRIDGE) ? 1 : 0) + ((pqBits & FLAG_PQ_TEXT) ? 1 : 0);
+        pqSec.firstChild.append(el('span', `md-chip ${pqPop >= 3 ? 'is-pure' : ''}`.trim(), `${pqPop}/4 PILLAR BITS`));
+        const strip = el('div', 'md-pq-strip');
+        for (const [bit, label] of [
+          [FLAG_PQ_LAW, 'P1 LAW/SCALE'],
+          [FLAG_PQ_GROUNDED, 'P2/P3 GROUNDED'],
+          [FLAG_PQ_BRIDGE, 'P4 COPB BRIDGE'],
+          [FLAG_PQ_TEXT, 'P5 TEXT FIDELITY'],
+        ]) {
+          const on = (pqBits & bit) !== 0;
+          strip.append(el('span', `md-chip ${on ? 'is-pure' : ''}`.trim(), `${on ? '✓' : '·'} ${label}`));
+        }
+        pqSec.append(strip);
+        if (pqMeta?.scope_vector) {
+          const sv = pqMeta.scope_vector;
+          pqSec.append(labelled('md-line', 'SCOPE VECTOR', 'lab-t', [sv.generality, sv.canonical_object, sv.hypothesis_load, sv.empirical_leaf, sv.target_binding].filter(Boolean).join(' · '), 'md-prose-sub'));
+        }
+        const pqActs = el('div', 'md-actions');
+        pqActs.append(actionButton('RUN IN #QUALITY/SANDBOX ↗', () => ctx.switchView?.('quality', 'sandbox')));
+        pqActs.append(actionButton('OPEN #QUALITY/MATRIX ↗', () => ctx.switchView?.('quality', 'matrix')));
+        pqSec.append(pqActs);
+        flow.append(pqSec);
+      }
+
       // ---------- METRICS ----------
       const metrics = panel('METRICS', 'dossier.zone.kernel');
       const grid = el('div', 'md-kpis');
@@ -990,6 +1026,7 @@ export function createDossierUi(ctx) {
       const glossary = ped.glossary_anchors || [];
       if (ped.physical_picture || ped.paper_vs_kernel_trap || ped.try_it || glossary.length) {
         const sec = panel('PAPER ⟷ KERNEL', 'dossier.sec.pedagogy');
+        sec.firstChild.append(el('span', 'pq-zone-b', 'ZONE B · PROSE · NOT CHECKED BY LEAN'));
         if (ped.physical_picture) sec.append(el('p', 'md-prose', ped.physical_picture));
         if (ped.try_it) sec.append(labelled('md-line', 'TRY IT', 'lab-t', ped.try_it, 'md-prose-sub', 'dossier.try_it'));
         if (ped.paper_vs_kernel_trap) sec.append(labelled('md-line', 'TRAP', 'lab-t c-sorry', ped.paper_vs_kernel_trap, 'md-prose', 'dossier.trap'));

@@ -1,5 +1,5 @@
 // Strictly read-only W3C WebMCP tool registration (lazy-loaded post-paint ONLY when navigator.modelContext exists)
-// Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 23/23 1:1 tool-name & 17-repo enum parity with Remote MCP (/mcp).
+// Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 24/24 1:1 tool-name & 17-repo enum parity with Remote MCP (/mcp).
 
 const [
   { COUNTS },
@@ -650,6 +650,45 @@ export const READONLY_TOOLS = [
         planted_anti_goodhart_controls: doc?.planted_anti_goodhart_controls,
         leaderboard: board,
       };
+    },
+  },
+  {
+    name: 'physproof_audit_quality',
+    description:
+      'Inspect the 5-Pillar AI Proof Quality & Physical Reality ledger (/quality-ledger.json, kernel_authority == 0): corpus-wide PPL3 bits 12..15 pillar summary, per-module physical law / witness grounding / COPB bridge / statement-to-text fidelity receipts, flagship bridge comparisons, and unfolded signature telemetry.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        section: { type: 'string', enum: ['summary', 'modules', 'bridges', 'calibration', 'all'], default: 'summary' },
+        module: { type: 'string' },
+        pillar: { type: 'string', enum: ['all', 'law', 'grounded', 'bridge', 'text', 'upgrade'], default: 'all' },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+    async execute(args = {}) {
+      const doc = await fetchJson('/quality-ledger.json');
+      const section = String(args.section || 'summary').trim().toLowerCase();
+      const modF = String(args.module || '').trim().toLowerCase();
+      const pillarF = String(args.pillar || 'all').trim().toLowerCase();
+      const lim = Math.max(1, Math.min(100, Number(args.limit) || 25));
+      const rawMods = Array.isArray(doc?.headlines) ? doc.headlines : Array.isArray(doc?.modules) ? doc.modules : [];
+      const filteredMods = rawMods.filter((m) => {
+        if (modF && !String(m.module || m.path || '').toLowerCase().includes(modF)) return false;
+        const flags = Number(m.pq_flags ?? m.flags ?? 0);
+        if (pillarF === 'law') return (flags & 4096) !== 0;
+        if (pillarF === 'grounded') return (flags & 8192) !== 0;
+        if (pillarF === 'bridge') return (flags & 16384) !== 0;
+        if (pillarF === 'text') return (flags & 32768) !== 0;
+        if (pillarF === 'upgrade') return (flags & 16384) === 0;
+        return true;
+      });
+      if (section === 'all') return { ...doc, matched_modules: filteredMods.length, modules: filteredMods.slice(0, lim) };
+      if (section === 'bridges') return { schema: doc?.schema, kernel_authority: 0, bridges: doc?.bridges || [] };
+      if (section === 'calibration') return { schema: doc?.schema, kernel_authority: 0, calibration: doc?.calibration_schedule || doc?.calibration || null };
+      if (section === 'modules') return { schema: doc?.schema, kernel_authority: 0, total_modules: rawMods.length, matched_modules: filteredMods.length, modules: filteredMods.slice(0, lim) };
+      return { schema: doc?.schema, kernel_authority: 0, summary: doc?.summary || null, bridge_count: Array.isArray(doc?.bridges) ? doc.bridges.length : 0, matched_modules: filteredMods.length, sample_modules: filteredMods.slice(0, Math.min(lim, 12)) };
     },
   },
 ];

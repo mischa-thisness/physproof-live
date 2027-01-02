@@ -4,7 +4,7 @@
 //  2. Phones: LIVE opened from TELEMETRY returns there when closed, because LIVE covers the whole screen.
 //  3. The selected tab stays in view when the tab strip scrolls sideways.
 
-const VIEWS = { graph: '#graph', telemetry: '#telemetry', riscv: '#os', soc: '#soc', journal: '#journal', control: '#control', lab: '#lab', engine: '#engine' };
+const VIEWS = { graph: '#graph', telemetry: '#telemetry', riscv: '#os', soc: '#soc', journal: '#journal', control: '#control', lab: '#lab', engine: '#engine', quality: '#quality' };
 // Top-most drawer first: Back closes one at a time.
 const DRAWERS = [
   ['.lv-drawer', '.lv-drawer button[aria-label="Close Lean source viewer"]'],

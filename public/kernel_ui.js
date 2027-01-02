@@ -43,6 +43,15 @@ function bumpWorkerIdle() {
 }
 const verifiedStats = new Map(); // shared key -> { ms, decls, axioms, zero_axioms, target_cone_decls, target_cone_axioms, target_cone_quots, target_cone_opaques }
 const verifiedListeners = new Set();
+let verifySigsPromise = null;
+function loadVerifySigs() {
+  if (!verifySigsPromise) {
+    verifySigsPromise = fetch(assetUrl('/verify-sigs.json'))
+      .then((r) => (r.ok ? r.json() : fetch(assetUrl('/data/verify-sigs.json')).then((r2) => (r2.ok ? r2.json() : null))))
+      .catch(() => null);
+  }
+  return verifySigsPromise;
+}
 
 export { verifiedStats as sharedVerifiedStats };
 
@@ -550,7 +559,21 @@ export function createKernelVerifier({
     const row = node('tr', 'k-more');
     const cell = node('td');
     cell.colSpan = 5;
-    cell.append(node('div', 'k-more-sum', item.summary || MISSING));
+    const sumWrap = node('div', 'k-more-sum');
+    sumWrap.append(node('span', 'pq-zone-b', 'ZONE B · SUMMARY · NOT CHECKED BY LEAN'), document.createTextNode(` ${item.summary || MISSING}`));
+    cell.append(sumWrap);
+    const sigHost = node('div');
+    cell.append(sigHost);
+    loadVerifySigs().then((doc) => {
+      const rec = doc?.sigs?.[item.key || item.decl] || doc?.by_key?.[item.key || item.decl] || doc?.by_decl?.[item.decl];
+      const sigTxt = rec?.formal_type_pp || rec?.unfolded_signature;
+      if (!sigTxt || !sigHost.isConnected) return;
+      const pre = node('pre', 'k-pq-sig', sigTxt);
+      sigHost.replaceChildren(node('div', 'lab-t c-pure', 'ZONE A · UNFOLDED LEAN TYPE SIGNATURE (KERNEL-CHECKED)'), pre);
+      if (rec.checked_leaves != null && rec.total_leaves != null) {
+        sigHost.append(node('div', 'md-prose-sub c-pure', `Certificate tree: ${rec.checked_leaves}/${rec.total_leaves} leaves checked${rec.live_neurons != null ? ` · ${rec.live_neurons} live neurons` : ''}`));
+      }
+    });
     const kv = node('div', 'kv-t');
     const line = (k, v, tipKey) => kv.append(node('span', '', k, tipKey), node('span', '', v));
     line('tier', item.tier || MISSING, 'kernel.more.tier');
@@ -860,6 +883,19 @@ export function createKernelVerifier({
               pre.textContent = r.target_type;
               cert.append(tyLbl, pre);
             }
+            const unfoldedSlot = document.createElement('div');
+            cert.appendChild(unfoldedSlot);
+            loadVerifySigs().then((doc) => {
+              const rec = doc?.sigs?.[myKey] || doc?.by_key?.[myKey] || doc?.by_decl?.[item.decl];
+              const sigTxt = rec?.formal_type_pp || rec?.unfolded_signature;
+              if (!sigTxt || !unfoldedSlot.isConnected) return;
+              const ulbl = node('div', 'lab-t c-pure', 'ZONE A · UNFOLDED SIGNATURE & CERTIFICATE COVERAGE');
+              const upre = node('pre', 'k-pq-sig', sigTxt);
+              unfoldedSlot.replaceChildren(ulbl, upre);
+              if (rec.checked_leaves != null && rec.total_leaves != null) {
+                unfoldedSlot.append(node('div', 'md-prose-sub c-pure', `CertTree leaves: ${rec.checked_leaves}/${rec.total_leaves}${rec.live_neurons != null ? ` · Live neurons: ${rec.live_neurons}` : ''}`));
+              }
+            });
 
             const listed = (axioms, none) => (Array.isArray(axioms) ? axioms.join(', ') || none : 'axioms not reported');
             const coneAxiomsTxt = listed(stats.target_cone_axioms, '0 axioms');

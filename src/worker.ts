@@ -453,6 +453,8 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lean-os.json',
   '/forge-status.json',
   '/bench-v1.json',
+  '/quality-ledger.json',
+  '/verify-sigs.json',
   '/proofs.json',
   '/tags.json',
   '/env-manifest.json',
@@ -2198,7 +2200,8 @@ async function handleLabShardJson(
   ctx: ExecutionContext,
   routePath: string,
   r2Key: string | null, // null: only a site release changes this file
-  assetFallbackPath: string
+  assetFallbackPath: string,
+  cacheControl = 'public, max-age=120, stale-while-revalidate=86400'
 ): Promise<Response> {
   const url = new URL(request.url);
   const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
@@ -2214,9 +2217,7 @@ async function handleLabShardJson(
             status: 200,
             headers: {
               'Content-Type': 'application/json; charset=utf-8',
-              'Cache-Control': bypassCache
-                ? 'no-store'
-                : 'public, max-age=120, stale-while-revalidate=86400',
+              'Cache-Control': bypassCache ? 'no-store' : cacheControl,
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
@@ -2229,7 +2230,7 @@ async function handleLabShardJson(
         await env.ASSETS.fetch(new Request(new URL(assetFallbackPath, request.url))),
         {
           'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=120, stale-while-revalidate=86400',
+          'Cache-Control': bypassCache ? 'no-store' : cacheControl,
           'X-Corpus-Source': 'assets',
         }
       );
@@ -3700,6 +3701,16 @@ async function handleSyncUpload(
       purge: ['/lab-magic.json', '/datasets.json'],
       maxBytes: 512 * 1024,
     },
+    'quality-ledger.json': {
+      r2Key: 'head/quality-ledger.json',
+      purge: ['/quality-ledger.json', '/datasets.json'],
+      maxBytes: 4 * 1024 * 1024,
+    },
+    'verify-sigs.json': {
+      r2Key: 'head/verify-sigs.json',
+      purge: ['/verify-sigs.json', '/datasets.json'],
+      maxBytes: 4 * 1024 * 1024,
+    },
   };
   if (target && Object.prototype.hasOwnProperty.call(genericJsonTargets, target)) {
     const spec = genericJsonTargets[target];
@@ -3936,6 +3947,14 @@ async function dispatchFetch(
 
   if (pathname === '/bench-v1.json') {
     return handleLabShardJson(request, env, ctx, '/bench-v1.json', null, '/data/bench-v1.json');
+  }
+
+  if (pathname === '/quality-ledger.json') {
+    return handleLabShardJson(request, env, ctx, '/quality-ledger.json', 'head/quality-ledger.json', '/data/quality-ledger.json', CORPUS_CACHE_CONTROL);
+  }
+
+  if (pathname === '/verify-sigs.json') {
+    return handleLabShardJson(request, env, ctx, '/verify-sigs.json', 'head/verify-sigs.json', '/data/verify-sigs.json', CORPUS_CACHE_CONTROL);
   }
 
   if (pathname === '/engine.json') {

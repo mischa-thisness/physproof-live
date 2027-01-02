@@ -139,8 +139,8 @@ test('Tier 1+2: PPLE v1 X-PhysProof-CRC32 & crc32_meta heal legacy IEEE residue 
 test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges graph, chronicle since), 8 new resources & completions/complete', async () => {
   const env = makeTier12MockEnv();
 
-  assert.equal(MCP_TOOLS.length, 23);
-  assert.equal(MCP_RESOURCES.length, 20);
+  assert.equal(MCP_TOOLS.length, 24);
+  assert.equal(MCP_RESOURCES.length, 21);
   assert.equal(MCP_RESOURCE_TEMPLATES.length, 6);
   assert.equal(MCP_PROMPTS.length, 5);
   assert.ok(Object.prototype.hasOwnProperty.call(LAB_SUITE_CONFIG, 'sweep'));

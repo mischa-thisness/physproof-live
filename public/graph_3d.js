@@ -893,6 +893,14 @@ function evalNode12Lens(i, ctx, vs, avramiFrac = 0) {
     else if (etier === 2) { col = hasCdef ? [0.99, 0.44, 0.36] : [0.88, 0.34, 0.94]; rMult = 1.28; alpha = 0.98; }
     else if (etier === 1) { col = [0.22, 0.78, 0.98]; rMult = 1.20; alpha = 0.95; }
     else { col = [0.22, 0.28, 0.38]; rMult = 0.82; alpha = 0.20; }
+  } else if (lens === 12) {
+    const pq = (flags >>> 12) & 15;
+    const pop = ((pq & 1) ? 1 : 0) + ((pq & 2) ? 1 : 0) + ((pq & 4) ? 1 : 0) + ((pq & 8) ? 1 : 0);
+    if (pop === 4) { col = [0.20, 0.88, 0.62]; rMult = 1.48; alpha = 1.0; }
+    else if (pop === 3) { col = [0.22, 0.78, 0.98]; rMult = 1.32; alpha = 0.96; }
+    else if (pop === 2) { col = [0.51, 0.55, 0.97]; rMult = 1.18; alpha = 0.92; }
+    else if (pop === 1) { col = [0.98, 0.75, 0.14]; rMult = 1.06; alpha = 0.88; }
+    else { col = [0.28, 0.34, 0.44]; rMult = 0.82; alpha = 0.30; }
   } else {
     const pk = Math.round(em3);
     const wp = (pk >>> 4) & 63;

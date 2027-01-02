@@ -342,6 +342,12 @@ jobs:
             if [ -f "_fresh/rlvr-dossiers.jsonl" ]; then
               curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: rlvr-dossiers.jsonl" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/rlvr-dossiers.jsonl "$SYNC_URL/"
             fi
+            if [ -f "_fresh/quality-ledger.json" ]; then
+              curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: quality-ledger.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/quality-ledger.json "$SYNC_URL/"
+            fi
+            if [ -f "_fresh/verify-sigs.json" ]; then
+              curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: verify-sigs.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/verify-sigs.json "$SYNC_URL/"
+            fi
             LIVE_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/meta.json?nocache=1" | python -c "import json,sys; print(json.load(sys.stdin).get('head_sha',''))")
             echo "Verified live /meta.json head_sha=$LIVE_AFTER (expected $SHA)"
             test "$LIVE_AFTER" = "$SHA"

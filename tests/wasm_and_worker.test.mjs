@@ -3004,8 +3004,8 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(estimateMarkdownTokens('# PhysProof Live\nHello world') >= 4);
 
   // 2. Strictly read-only MCP tool invariants (zero write/ingest/sync/delete mutations)
-  assert.equal(MCP_TOOLS.length, 23);
-  assert.equal(MCP_RESOURCES.length, 20);
+  assert.equal(MCP_TOOLS.length, 24);
+  assert.equal(MCP_RESOURCES.length, 21);
   for (const t of MCP_TOOLS) {
     assert.equal(t.annotations.readOnlyHint, true, `MCP tool ${t.name} must set readOnlyHint=true`);
     assert.equal(t.annotations.destructiveHint, false, `MCP tool ${t.name} must set destructiveHint=false`);
@@ -3138,7 +3138,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.equal(initResp.result.serverInfo.name, 'physproof-live');
 
   const toolsResp = await callMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(toolsResp.result.tools.length, 23);
+  assert.equal(toolsResp.result.tools.length, 24);
 
   const leanTagResp = await callMcp({
     jsonrpc: '2.0',
@@ -5486,7 +5486,7 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
   assert.ok(htmlSrc.includes('data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false">OS</button>'));
   assert.ok(/<span class="live-col-title"[^>]*>OS \/\/ RV64GC<\/span>/.test(htmlSrc));
   const tabOrder = [...htmlSrc.matchAll(/id="tab-(\w+)"[^>]*><span>/g)].map((m) => m[1]).join(' ');
-  assert.equal(tabOrder, 'index graph journal lab control riscv soc telemetry engine', 'tabs keep their semantic order with no key hints');
+  assert.equal(tabOrder, 'index graph journal lab control riscv soc telemetry engine quality', 'tabs keep their semantic order with no key hints');
   assert.ok(!htmlSrc.includes('class="nav-k"'), 'header must not render number or letter shortcut hints');
   assert.ok(liveIntelCss.includes('.live-state-pill.is-live{') && liveIntelCss.includes('.live-state-pill.is-standby{') && liveIntelCss.includes('.live-viewers{'));
   assert.ok(liveIntelCss.includes('#live-pane .live-col-ftr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);'));

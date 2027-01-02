@@ -59,6 +59,7 @@
   else if (h === '#soc' || h.startsWith('#soc/')) mode = 'soc';
   else if (h === '#control') mode = 'control';
   else if (h === '#engine' || h.startsWith('#engine/')) mode = 'engine';
+  else if (h === '#quality' || h.startsWith('#quality/')) mode = 'quality';
   else if (h === '#telemetry' || h.startsWith('#telemetry/')) mode = 'telemetry';
   else if (h === '#lab' || h.startsWith('#lab/')) {
     mode = 'lab';
@@ -77,6 +78,7 @@
       soc: [['riscv-css-link', '/riscv.css'], ['metal-soc-css-link', '/metal_soc.css']],
       control: [['control-css-link', '/control.css']],
       engine: [['engine-css-link', '/engine.css']],
+      quality: [['quality-css-link', '/quality.css']],
       telemetry: [['tel-viz-css-link', '/telemetry_viz.css'], ['viz-kit-css-link', '/viz_kit.css']],
       lab: [['lab-css-link', '/lab.css']],
     };
