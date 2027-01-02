@@ -57,7 +57,7 @@
   else if (h === '#journal' || h.startsWith('#journal/')) mode = 'journal';
   else if (h === '#os' || h === '#riscv') mode = 'riscv';
   else if (h === '#soc' || h.startsWith('#soc/')) mode = 'soc';
-  else if (h === '#control') mode = 'control';
+  else if (h === '#control' || h.startsWith('#control/')) mode = 'control';
   else if (h === '#engine' || h.startsWith('#engine/')) mode = 'engine';
   else if (h === '#telemetry' || h.startsWith('#telemetry/')) mode = 'telemetry';
   else if (h === '#lab' || h.startsWith('#lab/')) {
@@ -96,6 +96,7 @@
     };
     const list = [...(cssByMode[mode] || [])];
     if (mode === 'lab' && subCss[labSub]) list.push(subCss[labSub]);
+    if (h === '#control/training') list.push(['control-train-css-link', '/control_train.css']);
 
     const waits = list.map(([id, href]) => loadCss(id, href));
     cssReady = Promise.race([

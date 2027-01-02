@@ -1421,7 +1421,7 @@ function ensureFramesLoaded(vk = null) {
   frameP ||= import(assetUrl('/frames.js')).then((m) => (frameManager = m.createFrameManager({
     onFrameStateChange: (v, st) => {
       if (v === 'soc') socController?.setPaused(currentMode !== 'soc' || Boolean(st['soc-wave'] && st['soc-viz']));
-      if (v === 'control') controlController?.setPaused(currentMode !== 'control' || Boolean(st['ctrl-phase'] && st['ctrl-osc']));
+      if (v === 'control') controlController?.setFolded(Boolean(st['ctrl-phase'] && st['ctrl-osc']));
     },
   }))).catch(() => { frameP = null; return null; });
   return frameP.then((f) => { if (f && vk) f.enhanceView(vk); return f; });
@@ -1568,8 +1568,8 @@ async function ensureControlMounted() {
   if (controlController || controlLoading || !controlViewEl) return;
   controlLoading = true;
   try {
-    const { mountControlLab } = await import(assetUrl('/control_ui.js'));
-    controlController = await mountControlLab(controlViewEl, paneOpts);
+    const { mountControlPages } = await import(assetUrl('/control_pages.js'));
+    controlController = await mountControlPages(controlViewEl, paneOpts);
     controlController?.setPaused(currentMode !== 'control');
   } catch (e) { const st = el('ctrl-status'); if (st) st.textContent = `CONTROL ERR: ${e.message || e}`; } finally { controlLoading = false; }
 }
@@ -1589,7 +1589,7 @@ function routeHash(fb = false) {
   else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
   else if (location.hash === '#soc' || location.hash.startsWith('#soc/')) location.hash.length > 5 ? openSiliconView(decodeURIComponent(location.hash.slice(5)), 'block') : switchView('soc');
   else if (location.hash === '#journal' || location.hash.startsWith('#journal/')) openJournalFocus(location.hash.length > 9 ? { milestoneId: decodeURIComponent(location.hash.slice(9)) } : {});
-  else if (location.hash === '#control') switchView('control');
+  else if (location.hash.startsWith('#control/') || location.hash === '#control') switchView('control');
   else if (location.hash === '#engine' || location.hash.startsWith('#engine/')) switchView('engine');
   else if (location.hash === '#verify' || location.hash.startsWith('#verify/')) ensureKernelDrawer(true, location.hash.length > 8 ? decodeURIComponent(location.hash.slice(8)) : null);
   else if (location.hash === '#glossary' || location.hash.startsWith('#glossary/')) openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(location.hash.slice(10)) });
@@ -1655,13 +1655,13 @@ function switchView(mode, subTab = null) {
   else if (isRiscv) { doneR(ensureRiscvMounted(), 'riscv'); if (location.hash !== '#os') history.replaceState(null, '', '#os'); }
   else if (isSoc) { doneR(ensureSocMounted(), 'soc'); setHash('#soc'); }
   else if (mode === 'journal') { doneR(ensureJournalMounted(), 'journal'); if (!location.hash.startsWith('#journal/')) setHash('#journal'); }
-  else if (isControl) { doneR(ensureControlMounted(), 'control'); setHash('#control'); }
+  else if (isControl) { if (!/^#control(?:\/|$)/.test(location.hash)) setHash(subTab || '#control'); doneR(ensureControlMounted(), 'control'); }
   else if (mode === 'lab') { doneR(ensureLabMounted(subTab), 'lab'); const effTab = subTab || labController?.getActiveLab?.() || null; setHash(effTab && effTab !== 'list' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab')); }
   else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); if (!location.hash.startsWith('#engine/')) setHash('#engine'); }
   else {
     window.__pplRouteReady?.('index');
     const h = location.hash, keepVerify = h === '#verify' && !kernelDrawerEl.hidden;
-    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal(?:\/.*)?|control|lab(?:\/[a-z0-9_-]+)?|engine(?:\/[a-z]+)?|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
+    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal(?:\/.*)?|control(?:\/[a-z]+)?|lab(?:\/[a-z0-9_-]+)?|engine(?:\/[a-z]+)?|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
     renderPool(false);
   }
   syncLiveConnections(); syncNavState();
@@ -1669,8 +1669,9 @@ function switchView(mode, subTab = null) {
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: mode } }));
 }
 function openTabView(targetMode, toggleToIndex = true) {
-  if (isCompactViewport() && (!livePaneEl.hidden || !kernelDrawerEl.hidden)) { switchView(targetMode); return; }
-  switchView(toggleToIndex && currentMode === targetMode ? 'index' : targetMode);
+  const covered = isCompactViewport() && (!livePaneEl.hidden || !kernelDrawerEl.hidden);
+  const next = !covered && toggleToIndex && currentMode === targetMode ? 'index' : targetMode;
+  switchView(next, next === 'control' ? controlController?.address() : null); // the tab leads back to the page of CONTROL that was open
 }
 
 function wireEvents() {

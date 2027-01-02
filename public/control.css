@@ -1,6 +1,10 @@
 /* PhysProof Live — Strictly Lazy #control Symplectic & Neural Control Lab Stylesheet (+0 B cold boot) */
 @layer views{
 .control-view{container-type:inline-size;position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;background:var(--bg)}
+.ctrl-pages{display:flex;flex-wrap:wrap;gap:var(--gap);padding:var(--gap) var(--sec);border-bottom:1px solid var(--rule-hi)}
+#ctrl-tab-training-run{margin-left:var(--gap);color:var(--sorry)}
+/* A maximized frame of the controllers stops their scrolling, not that of the training. */
+.control-view:has(> #ctrl-page-training:not([hidden])){overflow-y:auto !important}
 .ctrl-toolbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:var(--gap);padding:var(--gap) var(--sec);border-bottom:1px solid var(--rule-hi);background:var(--bg);flex-wrap:wrap}
 .ctrl-toolbar-left{display:contents}
 #control-view .frames-menu-btn{margin-left:auto}
@@ -104,7 +108,7 @@
 @layer responsive{
 @container (max-width:767px){
   .ctrl-toolbar{position:static}
-  .ctrl-toolbar,.ctrl-eqs{padding-inline:var(--pad)}
+  .ctrl-pages,.ctrl-toolbar,.ctrl-eqs{padding-inline:var(--pad)}
   .ctrl-grid{padding-inline:var(--pad)}
   #ctrl-sys-select{width:100%}
   #ctrl-status{max-width:100%;white-space:normal}

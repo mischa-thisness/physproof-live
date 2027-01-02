@@ -167,4 +167,6 @@ test('phone_nav.js: loads lazily on narrow screens only, and names the view behi
   assert.equal(viewUrl('lab', '#verify', 'bell'), '/#lab/bell');
   assert.equal(viewUrl('lab', '#verify'), '/#lab');
   assert.equal(viewUrl('lab', '#lab/zeta', 'pi'), '/#lab/zeta');
+  assert.equal(viewUrl('control', '#verify', 'training'), '/#control/training');
+  assert.equal(viewUrl('control', '#verify', ''), '/#control');
 });

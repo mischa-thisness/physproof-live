@@ -1,4 +1,4 @@
-// Lazy-loaded "Training now" live pendulum & cart-pole watcher for #control.
+// Lazy-loaded "Training now" live pendulum & cart-pole watcher, the page #control/training.
 // Connects to room `lab` (module `watch:swing`) via watch_feed.js. Pure Canvas2D, strict CSP, zero green verdicts for running jobs.
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -805,13 +805,14 @@ export function drawCurvesPanel(ctx, w, h, data, fontPx = 11) {
 }
 
 /**
- * Mounts the "Training now" section prominently inside `#control-view` (right after `#ctrl-explainer`, before `.ctrl-grid`).
+ * Mounts the "Training now" section. `onRunning` gets the words for a run that is going on right now, or ''.
+ * While the page is not shown (`setShown`) it keeps listening and draws nothing.
  */
 export function mountControlTrain(
   rootEl,
   {
-    afterEl = null,
-    beforeEl = null,
+    shown = true,
+    onRunning = () => {},
     follow = followWatch,
     runs = createRuns(),
     nowFn = () => Date.now() / 1000,
@@ -948,13 +949,7 @@ export function mountControlTrain(
   // What runs now comes before the goals: on a phone the goals alone fill a screen.
   sec.append(hdr, guardEl, emptyEl, runBarEl, panelsEl, kpiEl, limitsEl, marksEl);
 
-  if (afterEl && afterEl.parentNode === rootEl) {
-    afterEl.insertAdjacentElement('afterend', sec);
-  } else if (beforeEl && beforeEl.parentNode === rootEl) {
-    rootEl.insertBefore(sec, beforeEl);
-  } else {
-    rootEl.prepend(sec);
-  }
+  rootEl.prepend(sec);
 
   let selectedRunId = null;
   let userPickedRun = false;
@@ -1009,7 +1004,7 @@ export function mountControlTrain(
 
   function stepAnim(nowMs) {
     rafId = 0;
-    if (destroyed || paused || doc.hidden || prefersReducedMotion || currentParsed.points.length <= 1) return;
+    if (destroyed || paused || !shown || doc.hidden || prefersReducedMotion || currentParsed.points.length <= 1) return;
     if (!animOriginMs) animOriginMs = nowMs;
     renderMotionFrame((nowMs - animOriginMs) / 1000);
     if (typeof win?.requestAnimationFrame === 'function') {
@@ -1018,6 +1013,7 @@ export function mountControlTrain(
   }
 
   function syncAnim() {
+    if (!shown) { stopAnim(); return; }
     if (destroyed || paused || doc.hidden || prefersReducedMotion || currentParsed.points.length <= 1) {
       stopAnim();
       if (currentRun) {
@@ -1037,6 +1033,9 @@ export function mountControlTrain(
   function render() {
     if (destroyed) return;
     const list = runs.list();
+    const newest = list[0] ? standing(list[0], nowFn()) : '';
+    onRunning(standingClass(newest) === 'ctr-st-run' ? newest : '');
+    if (!shown) return;
     const run = currentActiveRun();
     currentRun = run;
 
@@ -1241,6 +1240,12 @@ export function mountControlTrain(
       doc.removeEventListener?.('visibilitychange', onVisibility);
       resizeObs?.disconnect?.();
       sec.remove?.();
+    },
+    setShown(next) {
+      if (shown === Boolean(next)) return;
+      shown = Boolean(next);
+      if (shown) render();
+      else stopAnim();
     },
     selectRun(runId) {
       selectedRunId = runId;

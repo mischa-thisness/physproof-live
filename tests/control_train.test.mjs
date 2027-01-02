@@ -202,13 +202,8 @@ function makeFakeDom() {
   }
 
   const head = new FakeNode('head');
-  const root = new FakeNode('section');
-  root.id = 'control-view';
-  const explainer = new FakeNode('div');
-  explainer.id = 'ctrl-explainer';
-  const grid = new FakeNode('div');
-  grid.className = 'ctrl-grid';
-  root.append(explainer, grid);
+  const root = new FakeNode('div');
+  root.id = 'ctrl-page-training';
 
   const docListeners = new Map();
   const doc = {
@@ -241,15 +236,14 @@ function makeFakeDom() {
     rafs,
   };
 
-  return { doc, win, head, root, explainer, grid };
+  return { doc, win, head, root };
 }
 
 test('empty state: shows UNFINISHED, verbatim guard sentence, S1-S5 marks, model limits, Plan commit pending, and "No run yet." with zero fake numbers', () => {
-  const { doc, win, head, root, explainer } = makeFakeDom();
+  const { doc, win, head, root } = makeFakeDom();
   let followedJob = null;
   let stopped = 0;
   const ctrl = mountControlTrain(root, {
-    afterEl: explainer,
     doc,
     win,
     follow: (job, _onChange, opts) => {
@@ -260,9 +254,7 @@ test('empty state: shows UNFINISHED, verbatim guard sentence, S1-S5 marks, model
   });
 
   assert.equal(followedJob, 'swing');
-  assert.equal(root.children[0], explainer);
-  assert.equal(root.children[1].id, 'ctrl-train-sec', 'mounted right after #ctrl-explainer and before .ctrl-grid');
-  assert.equal(root.children[2].className, 'ctrl-grid');
+  assert.deepEqual(root.children.map((c) => c.id), ['ctrl-train-sec']);
 
   const cssLink = head.querySelector('#control-train-css-link');
   assert.ok(cssLink, 'lazily injects control_train.css link');
@@ -464,14 +456,13 @@ test('two curves, competitor baselines (both % and 0..1 scales), and collision-f
 });
 
 test('running, silent, ended, failed, and stopped states NEVER use green, checkmarks, or "passed"', () => {
-  const { doc, win, root, explainer } = makeFakeDom();
+  const { doc, win, root } = makeFakeDom();
   const runs = createRuns();
   let trigger = null;
   let nowSec = 1798900050;
   let stopCalls = 0;
 
   const ctrl = mountControlTrain(root, {
-    afterEl: explainer,
     doc,
     win,
     runs,
@@ -580,7 +571,7 @@ test('running, silent, ended, failed, and stopped states NEVER use green, checkm
   ctrl.destroy();
 });
 
-test('source hygiene: control_train.{js,css} have zero green verdicts, zero innerHTML, zero inline styles, and control_ui.js keeps room=control untouched', () => {
+test('source hygiene: control_train.{js,css} have zero green verdicts, zero innerHTML, zero inline styles, and the controllers keep room=control and know nothing of the training', () => {
   const trainJs = fs.readFileSync(path.join(PUB, 'control_train.js'), 'utf8');
   const trainCss = fs.readFileSync(path.join(PUB, 'control_train.css'), 'utf8');
   const ctrlJs = fs.readFileSync(path.join(PUB, 'control_ui.js'), 'utf8');
@@ -596,8 +587,9 @@ test('source hygiene: control_train.{js,css} have zero green verdicts, zero inne
     assert.doesNotMatch(trainJs, rx, `banned phrase in control_train.js: ${rx}`);
   }
 
-  // control_ui.js retains existing LIVE FEED room=control untouched and dynamically imports ./control_train.js
-  assert.ok(ctrlJs.includes("import(assetUrl('./control_train.js'))"), 'control_ui.js must lazily import ./control_train.js with assetUrl');
-  assert.ok(ctrlJs.includes('trainCtrl?.setPaused?.(paused)'), 'control_ui.js must pause control_train on setPaused');
+  // The training has its own page: control_pages.js loads it, with the version in the address. The button LIVE FEED of the controllers stays as it was.
+  const pagesJs = fs.readFileSync(path.join(PUB, 'control_pages.js'), 'utf8');
+  assert.ok(pagesJs.includes("import(assetUrl('./control_train.js'))"), 'control_pages.js must lazily import ./control_train.js with assetUrl');
+  assert.ok(!ctrlJs.includes('control_train.js'), 'control_ui.js must not load the training');
   assert.ok(ctrlJs.includes('/?ch=live&room=control'), 'existing LIVE FEED button room=control must stay untouched');
 });

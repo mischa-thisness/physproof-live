@@ -2798,7 +2798,8 @@ test('Track 5A #control v0: control.wasm (exact HO shadow invariant, Duffing Ver
   assert.equal(certDoc.sha256, '3cebea99286e7cb10d0b1fd1cac1de0cc33748bf1cb61b71ab6face93c2b98c4');
   assert.ok(htmlSrc.includes('id="tab-control"') && htmlSrc.includes('id="control-view"'), 'index.html must expose #tab-control and #control-view');
   assert.ok(!/\sstyle\s*=\s*["']/i.test(htmlSrc), 'index.html must preserve zero inline style= attributes');
-  assert.ok(appSrc.includes("import(assetUrl('/control_ui.js'))"), 'app.js must dynamically import /control_ui.js only on #control activation');
+  assert.ok(appSrc.includes("import(assetUrl('/control_pages.js'))") && !appSrc.includes('control_ui.js'), 'app.js must dynamically import /control_pages.js only on #control activation');
+  assert.ok(fs.readFileSync(path.join(ROOT, 'public', 'control_pages.js'), 'utf8').includes("import(assetUrl('./control_ui.js'))"), 'control_pages.js must load the controllers only when their page is opened');
   assert.ok(!/requestAdapter|createShaderModule|WGSL/i.test(ctrlSrc), 'control_ui.js v1 must remain strictly Canvas2D (no WebGPU WGSL in v1)');
   assert.ok(ctrlSrc.includes('let liveOn = false;') && ctrlSrc.includes('UNVERIFIED / CANDIDATE'), 'control_ui.js v1 must default to offline (liveOn=false) and badge streamed candidates UNVERIFIED / CANDIDATE');
 

@@ -1,6 +1,6 @@
-/* PhysProof Live — Strictly Lazy #control "Training now" Pendulum & Cart-Pole Watch Stylesheet */
+/* PhysProof Live — Strictly Lazy #control/training Pendulum & Cart-Pole Watch Stylesheet */
 @layer views{
-.ctrl-train-sec{display:flex;flex-direction:column;gap:var(--gap);padding:var(--pad) var(--sec);border-bottom:1px solid var(--rule-hi);background:var(--bg);color:var(--ink-1);min-width:0}
+.ctrl-train-sec{display:flex;flex-direction:column;gap:var(--gap);padding:var(--pad) var(--sec);background:var(--bg);color:var(--ink-1);min-width:0}
 .ctr-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px var(--pad);min-width:0}
 .ctr-hdr-left,
 .ctr-hdr-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--gap);min-width:0}
@@ -40,7 +40,7 @@
 .ctr-panel{display:flex;flex-direction:column;gap:4px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:var(--s1);padding:var(--gap);min-width:0}
 .ctr-panel-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px var(--gap);font-size:var(--fs-s);letter-spacing:.05em;color:var(--ink-0);border-bottom:1px solid var(--rule-lo);padding-bottom:4px;min-width:0}
 .ctr-panel-sub{color:var(--ink-2);letter-spacing:0;overflow-wrap:anywhere}
-.ctr-canvas-wrap{width:100%;height:240px;position:relative;contain:layout style;background:var(--bg);border:1px solid var(--rule-lo)}
+.ctr-canvas-wrap{width:100%;height:clamp(240px,42vh,480px);position:relative;contain:layout style;background:var(--bg);border:1px solid var(--rule-lo)}
 .ctr-canvas{width:100%;height:100%;display:block}
 .ctr-caption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px var(--gap);font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-1);font-variant-numeric:tabular-nums;min-width:0}
 .ctr-caption-meta{color:var(--ink-2);overflow-wrap:anywhere}

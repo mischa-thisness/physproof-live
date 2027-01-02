@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **The Training Has Its Own Page (`#control/training`, `public/control_pages.js`):** the live pendulum and cart training stood between the formulas and the pictures of the controllers. `CONTROL` now has two pages, `CONTROLLERS` (`#control`, without the training) and `TRAINING`, with larger pictures. A link to the training loads nothing of the controllers. Behind the controllers the training keeps listening, and its tab says when something is running. `ENGINE` links straight to it, and the tab `CONTROL` leads back to the page that was open.
+
+### Fixed
+- **Folding the Pictures of the Controllers Stopped the Training (`public/app.js`):** with both pictures folded, no new line arrived. Now only their own simulation rests.
 
 ## [0.19.182] - 2027-01-01
 ### Added

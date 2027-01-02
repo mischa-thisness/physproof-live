@@ -342,11 +342,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     return docs.some(Boolean);
   }
 
-  const [{ instance, size }, kernelMod, vizKit, trainMod] = await Promise.all([
+  const [{ instance, size }, kernelMod, vizKit] = await Promise.all([
     loadControlWasm(),
     import(assetUrl('/kernel_ui.js')),
     import(assetUrl('./viz_kit.js')).catch(() => null),
-    import(assetUrl('./control_train.js')).catch(() => null),
     loadMissingFiles(),
   ]);
   if (hudEngineEl) hudEngineEl.textContent = `control.wasm (${(size / 1024).toFixed(1)} KB)`;
@@ -386,8 +385,6 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
   };
   let phase2SimCtrl = null;
-  const trainCtrl = trainMod?.mountControlTrain?.(rootEl, { afterEl: explainerEl }) ?? null;
-  await trainCtrl?.ready;
 
   let sysId = 2;
   let q0 = 0.52;
@@ -1813,7 +1810,6 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     setPaused(nextPaused) {
       paused = Boolean(nextPaused);
       phase2SimCtrl?.setPaused?.(paused);
-      trainCtrl?.setPaused?.(paused);
       if (paused) {
         if (rafId) {
           cancelAnimationFrame(rafId);
@@ -1831,7 +1827,6 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       }
     },
     destroy() {
-      trainCtrl?.destroy?.();
       phase2SimCtrl?.destroy?.();
     },
   };

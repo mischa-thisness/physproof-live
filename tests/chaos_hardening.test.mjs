@@ -273,7 +273,10 @@ test('Chaos 6: graph.wasm on a broken graph, & frontend/worker hardening invaria
   assert.ok(appSrc.includes('riscvController?.setPaused?.(!isRiscv)'));
   assert.ok(appSrc.includes('labController?.setPaused?.(mode !== \'lab\')'));
   assert.ok(appSrc.includes("currentMode !== 'soc' || Boolean(st['soc-wave'] && st['soc-viz'])"), 'a folded logic analyser must not stop the canvas above it');
-  assert.ok(appSrc.includes("currentMode !== 'control' || Boolean(st['ctrl-phase'] && st['ctrl-osc'])"));
+  assert.ok(appSrc.includes("controlController?.setPaused(currentMode !== 'control')"));
+  assert.ok(appSrc.includes("controlController?.setFolded(Boolean(st['ctrl-phase'] && st['ctrl-osc']))"), 'one folded picture must not stop the other');
+  const controlPagesSrc = fs.readFileSync(path.join(ROOT, 'public', 'control_pages.js'), 'utf8');
+  assert.ok(controlPagesSrc.includes('view.setPaused(away || folded || !isShown)'), 'the controllers rest behind another view, folded, and behind the training');
 
   const counts = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'counts.json'), 'utf8'));
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');

@@ -17,12 +17,12 @@ const $ = (sel) => document.querySelector(sel);
 const isShown = (sel) => { const n = $(sel); return Boolean(n && !n.hidden); };
 const currentView = () => Object.keys(VIEWS).find((v) => isShown(`#${v}-view`)) || 'index';
 
-/** URL of the view behind the drawers, without any drawer hash such as #live or #verify. */
-export function viewUrl(view, hash, labTab = '') {
+/** URL of the view behind the drawers, without any drawer hash such as #live or #verify. `part` is the open lab, or the open page of CONTROL. */
+export function viewUrl(view, hash, part = '') {
   const root = VIEWS[view];
   if (!root) return '/';
   if (hash === root || hash.startsWith(`${root}/`)) return `/${hash}`;
-  return view === 'lab' && labTab ? `/${root}/${labTab}` : `/${root}`;
+  return part ? `/${root}/${part}` : `/${root}`;
 }
 
 let started = false;
@@ -55,8 +55,9 @@ export function initPhoneNav() {
     const open = phone.matches && anyOpen;
     if (open && baseUrl === null) {
       const openUrl = location.href;
-      const labTab = $('.lc-card.active')?.dataset.lab || '';
-      history.replaceState(null, '', viewUrl(returnTo || view, location.hash, labTab));
+      const under = returnTo || view;
+      const part = under === 'lab' ? $('.lc-card.active')?.dataset.lab : under === 'control' && isShown('#ctrl-page-training') ? 'training' : '';
+      history.replaceState(null, '', viewUrl(under, location.hash, part));
       baseUrl = location.href;
       history.pushState(null, '', openUrl);
     } else if (!open && baseUrl !== null) {

@@ -1336,6 +1336,11 @@ LIMIT 50</pre>
     </section>
 
     <section id="control-view" class="control-view" hidden aria-label="Symplectic Mechanics and Control Laboratory">
+      <nav class="ctrl-pages" aria-label="Pages of CONTROL">
+        <a id="ctrl-tab-controllers" class="btn" href="#control" aria-current="page" data-tip-title="Controllers" data-tip-tag="CONTROL" data-tip="Q4.11 ReLU controller and symplectic integrators in control.wasm, the CROWN certificate and the proofs in nanoda_lib.&#30;Watch how a small neural network steers a swinging system to its rest point, and run the proofs behind it in your own browser.">CONTROLLERS</a>
+        <a id="ctrl-tab-training" class="btn" href="#control/training" data-tip-title="Training" data-tip-tag="UNFINISHED" data-tip-tone="sorry" data-tip="Runs of job SWING from room lab, module watch:swing: last path, quick check map, simulation against quick check.&#30;Watch small neural networks learn to swing up a pendulum that hangs still, alone or on a moving cart. The numbers arrive while a run is still going, so none of them is a result.">TRAINING<span id="ctrl-tab-training-run" hidden></span></a>
+      </nav>
+      <div id="ctrl-page-controllers">
       <div class="ctrl-toolbar">
         <div class="ctrl-toolbar-left">
           <label class="sr-only" for="ctrl-sys-select">Dynamical system</label>
@@ -1450,6 +1455,8 @@ LIMIT 50</pre>
           <div id="ctrl-mlp-panel" class="ctrl-mlp-panel"></div>
         </aside>
       </div>
+      </div>
+      <div id="ctrl-page-training" hidden></div>
     </section>
 
     <section id="lab-view" class="lab-view" hidden aria-label="Experimental Verification Laboratories"></section>

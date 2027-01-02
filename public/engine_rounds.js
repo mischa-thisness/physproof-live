@@ -29,8 +29,8 @@ export const ROUND9_JOBS = Object.freeze([
     id: 'swing',
     name: 'SWING',
     run: 'r9-swing',
-    href: '#control',
-    where: '#control',
+    href: '#control/training',
+    where: '#control/training',
     question: 'Can a small neural network lift a pendulum from hanging still, and can one prove that it always works?',
   }),
   Object.freeze({
