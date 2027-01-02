@@ -243,7 +243,15 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (41) ---
+  // --- Deep Research Dossiers & Monographs (43) ---
+  'physproof:docs/research/DR-20270102-69D6_ai_physical_proof_quality_engine.md': {
+    date: '2027-01-01', docType: 'research', signal: 'Grade B · 81%', words: 9922,
+    summary: 'Evaluates all 15 serious formal model failures from PhysProof@87dc11c5 (Zenodo 10.5281/zenodo.25883744) across 82 primary/code/academic sources (3 text-projected medium claims flagged and clamped), proving no single AI check exceeds 10/15 (66.7%) recall while a staged 5-pillar pre/post-proof engine (polymorphic physics-law and scale-covariance contracts, adversarial counterexample and smuggling probes, Mathlib-totalized differential fuzzing against 25 reference physics solvers, forced-dissimilarity canonical-observable bridges, and two-regime loophole simulators) covers 15/15 without burdening inner-loop proving.',
+  },
+  'physproof:docs/research/DR-20270102-9330_pollack_gap_semantic_alignment_architecture.md': {
+    date: '2027-01-01', docType: 'research', signal: 'Grade B · 78%', words: 9039,
+    summary: 'Deterministic replay of all 338 statement-to-text findings from the 1 January 2027 self-audit across 79 primary/code/academic sources (0 laundering flags), showing 92.60% (313/338) still evade zero-token static gates and specifying a 4-layer defense: offline Colab MetaM signature/leaf/grade exports with 5-axis ScopeVector enums, alpha-scrubbed blind back-translation with post-edit hash re-audits and explanation-free Claude x Gemini voting, 3-stratum human acceptance sampling, and +0 B cold-boot UI provenance separation.',
+  },
   'physproof:docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md': {
     date: '2026-12-27', docType: 'research', signal: 'Grade C · 48%', words: 13644,
     summary: 'Literature survey with Claude blind review across 170 unique primary works (0 retractions; four claims C14/C79/C81/C83 had initial quote or link defects logged in the dossier) finding none that derives 3+1D chiral gauge QFT and 4D nonlinear gravity without geometric/symmetry/holographic assumptions, mapping four excluded or strongly constrained regimes, constrained Everpresent Lambda, and four 2026-2035 test windows.',
@@ -867,7 +875,7 @@ export const DOC_META = Object.freeze({
     summary: 'Earliest Astro/Cloudflare Pages v2 monograph strategy preserved for provenance after pivoting to bare-metal Rust Wasm physproof-live.',
   },
   'physproof:docs/README.md': {
-    date: '2026-12-27', living: true, docType: 'archive', signal: 'Repo Index', words: 1980,
+    date: '2027-01-01', living: true, docType: 'archive', signal: 'Repo Index', words: 2099,
     summary: 'Master directory index of all Executive Council decisions, Deep Research dossiers, and blueprints inside mischa-thisness/PhysProof.',
   },
   'physproof:docs/GUIDE.md': {
@@ -998,6 +1006,8 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20270102-69D6', title: 'AI-Native Proof-Quality & Physical-Reality Verification Engine for Lean 4 Physics (15/15 Serious Model Failures Covered Across 5 Staged Pre/Post-Proof Pillars · 82 Primary Sources, Grade B · 81%)', repo: 'physproof', path: 'docs/research/DR-20270102-69D6_ai_physical_proof_quality_engine.md' },
+          { kind: 'DR', tag: 'DR-20270102-9330', title: 'Closing Pollack\'s Gap in PhysProof: A 4-Layer Semantic-Alignment Architecture (338-Finding Replay, Offline MetaM Exports, 5-Axis ScopeVector, Blind Back-Translation & +0 B Provenance UI · 79 Primary Sources, Grade B · 78%)', repo: 'physproof', path: 'docs/research/DR-20270102-9330_pollack_gap_semantic_alignment_architecture.md' },
           { kind: 'DR', tag: 'DR-20261227-BF3D', title: 'Minimal Informational & Computational Constraints for Emergent QFT, Gravity & Empirical Falsification Windows (2026-2035) (170 Works, Grade C · 48%)', repo: 'physproof', path: 'docs/research/DR-20261227-BF3D_minimal_info_comp_constraints_qft_gravity.md' },
           { kind: 'DR', tag: 'DR-20261227-62D9', title: 'Locally Finite Quantum-Information Networks and Continuum Limits: 4D Lorentz Symmetry, Chiral Gauge Fields, Definite Records, Light-Speed Dispersion & 21-Module PhysProof Audit (118 Sources, Grade D Ceiling)', repo: 'physproof', path: 'docs/research/DR-20261227-62D9_discrete_quantum_networks_continuum_limits.md' },
           { kind: 'DR', tag: 'DR-20261225-A8D6', title: 'Next-Gen 3D Ray-Traced Live Graph & Observatory Architecture (113 Primary Sources, 79 Audited Claims)', repo: 'live', path: 'docs/research/DR-20261225-A8D6_3d_ray_traced_live_graph_observatory.md' },
@@ -1148,6 +1158,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'DR-20270102-69D6', title: 'AI-Native Proof-Quality & Physical-Reality Verification Engine for Lean 4 Physics (15/15 Serious Model Failures Covered Across 5 Staged Pre/Post-Proof Pillars · 82 Primary Sources, Grade B · 81%)', repo: 'physproof', path: 'docs/research/DR-20270102-69D6_ai_physical_proof_quality_engine.md' },
+          { kind: 'DR', tag: 'DR-20270102-9330', title: 'Closing Pollack\'s Gap in PhysProof: A 4-Layer Semantic-Alignment Architecture (338-Finding Replay, Offline MetaM Exports, 5-Axis ScopeVector, Blind Back-Translation & +0 B Provenance UI · 79 Primary Sources, Grade B · 78%)', repo: 'physproof', path: 'docs/research/DR-20270102-9330_pollack_gap_semantic_alignment_architecture.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Round 6 Technical Plan — Verified Engineering Blueprint for Open Chain Steps (B6, B9, L07, L10 / J04, L18)', repo: 'live', path: 'docs/blueprints/2026-12-30_chain_round6_technical_plan.md' },
           { kind: 'AUDIT', tag: 'PP-0502..0512', title: 'Verified Cold-Read Audit of Public Pages PP-0502 to PP-0512 (41 Must-Fix, 57 Should-Fix & v0.19.145/v0.19.148 Status)', repo: 'live', path: 'docs/audits/2026-12-30_cold_read_pp0502_pp0512_audit.md' },
           { kind: 'CNL', tag: 'CNL-20261227-67FF', title: 'Unbundled Vacuity Purge & Anti-Laundering Pilot Before Deletion-Only Placeholder Removal & Premise-Deletion-Gated Obstruction/Falsifier Roadmap (6/8 Defer)', repo: 'physproof', path: 'docs/council/CNL-20261227-67FF_physproof_unification_falsification_roadmap.md' },

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.177] - 2027-01-01
+### Added
+- **Docs Archive — Pollack's Gap & Five-Pillar AI Physical-Reality Verification Dossiers (`public/docs_data.js`, `public/data/exhibits.json`):** indexed `physproof:docs/research/DR-20270102-69D6_ai_physical_proof_quality_engine.md` (`Grade B · 81%`, `82` primary/code/academic sources, staged 5-pillar pre/post-proof AI physical-fidelity and proof-quality verification engine covering all `15/15` serious formal failures from `PhysProof@87dc11c5`) and `physproof:docs/research/DR-20270102-9330_pollack_gap_semantic_alignment_architecture.md` (`Grade B · 78%`, `79` primary/code/academic sources, `338`-finding statement-to-text replay, offline `MetaM` exports, 5-axis `ScopeVector`, blind back-translation, 3-stratum sampling, and `+0 B` cold-boot UI provenance separation) across `#index` and `#journal`.
+
 ## [0.19.176] - 2027-01-01
 ### Added
 - **Zenodo Community Routing, Preprint CFF References & `llms.txt` Academic Block (`docs/shared/papers.md`, `README.md`, `scripts/docs_gate.py`, `.zenodo.json`, `CITATION.cff`, `public/llms.txt`, `public/index.html`, `src/agent_interop.ts`):** added validated optional `communities` support to `docs_gate.py`, routed future Zenodo releases into `physproof` via `.zenodo.json`, added both unreviewed CC BY 4.0 Zenodo preprints (`10.5281/zenodo.25858984`, `10.5281/zenodo.25858954`) under `CITATION.cff` `references:`, added the Zenodo Community link to `docs/shared/papers.md`, added ORCID/Zenodo/preprint metadata to `public/llms.txt` and `FALLBACK_CITATION_CFF_BY_REPO`, and added `rel="me"` links for GitHub and the Zenodo Community in `public/index.html`.
