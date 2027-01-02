@@ -322,7 +322,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     ['chains3', '3-STEP CHAINS (A / B)', WASM_TAG, 'Exact count of 3-event causal chains (x < y < z) in the 64-dot sample, computed live in lab_real.wasm.', 'How many three-step paths exist in each 64-dot web. A two-layer fake has zero.'],
     ['height', 'LONGEST CHAIN (A / B)', WASM_TAG, 'Longest chain height h in the 64-dot sample, computed live in lab_real.wasm.', 'How many steps tall each causal web is from earliest to latest dot.'],
     ['empty', 'EMPTY INTERVALS (A / B)', WASM_TAG, 'Direct cover links N_0 (pairs x < y with zero dots strictly between them) in the 64-dot sample, computed live in lab_real.wasm.', 'Pairs joined directly with no intermediate dot between them.'],
-    ['pieces', 'PIECES / COMP. (A / B)', WASM_TAG, 'Number of undirected connected components in the 64-dot sample from lab_real.wasm (Pair 1 bottleneck fake is 1 single piece pinched through universal bridge dots).', 'How many separate pieces each 64-dot sample breaks into.'],
+    ['pieces', 'PIECES / COMP. (A / B)', WASM_TAG, 'Number of undirected connected components in the 64-dot sample from lab_real.wasm.', 'How many separate pieces each 64-dot sample breaks into.'],
     ['dist', 'PATTERN GAP (L1)', WASM_TAG, 'L1 total difference across all 15 non-trivial 4-event shares on the full 1,024-dot networks, computed live in lab_real.wasm.', 'Overall gap between the two networks’ four-event pattern profiles.'],
     ['pairf2', 'LINKED PAIRS (A / B)', WASM_TAG, 'Share of causally linked pairs f_2 in the 64-dot sample, computed live in lab_real.wasm (the 1,024-dot exam matched linked-pair share across 4D fakes).', 'Fraction of dot pairs connected by cause and effect.'],
   ]);
@@ -655,7 +655,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
     'Credits: causal sets by Bombelli, Lee, Meyer & Sorkin (1987); conformal causal geometry by Malament (1977); dimension estimator by Myrheim (1978) & Meyer (1988); four-point independence and pattern tests by Yanagimoto (1970), Král’ & Pikhurko (2013), Bergsma & Dassios (2014, 2026), Chan et al. (2020), and Crudele, Dukes & Noel (2024).',
   ]);
   const limitsCard = kit.list('NOT COVERED & LIMITS', '', [
-    'Here a "fake" means an order that is not an even sprinkling of one region without holes, with round light cones. A trained model is evidence, never a proof: every recognition model hit 100% false-positive rate on its hardest unseen fake family and broke under adversarial fake search.',
+    'Here a "fake" means an order that is not an even sprinkling of one region without holes or pinch points, with round light cones. A trained model is evidence, never a proof: every recognition model hit 100% false-positive rate on its hardest unseen fake family and broke under adversarial fake search.',
     'We first counted orders split into two separate pieces as fakes; that was wrong (two far-apart regions of one flat spacetime produce the same order), and the reported scores leave them out.',
     'The two exact four-event Lean theorems cover 2D light-ray rectangles with smooth positive volume density; they do not extend automatically to 3+1D curvature, arbitrary boundary shapes, or unlabelled causal sets without random-count error bars.',
     'The Causal Set Hauptvermutung (whether one causal order fixes an arbitrary spacetime up to near-isometry) remains open; the landed identification theorem covers finite known lists of conformally flat 4D worlds at known density.',

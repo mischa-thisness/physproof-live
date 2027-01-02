@@ -3332,6 +3332,22 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Holography.KerrAreaGrowthRatio"],
     relPaths: ["PhysProof/Foundations/Holography/KerrAreaGrowthRatio.lean"],
   },
+  {
+    id: "order-in-expanding-space",
+    src: "/visuals/414_order_in_expanding_space.svg",
+    title: "In an expanding space, two random events are in order more often than in flat space",
+    caption: "Left: calculated from the formula in the Lean file (standard axioms only). Right: a computer simulation, 200 draws for each world.",
+    modules: ["PhysProof.Foundations.Pregeometry.FourDimDeSitterOrderingFractionGap"],
+    relPaths: ["PhysProof/Foundations/Pregeometry/FourDimDeSitterOrderingFractionGap.lean"],
+  },
+  {
+    id: "pendulum-cell-check",
+    src: "/visuals/415_pendulum_cell_check.svg",
+    title: "Checking an ideal pendulum with whole numbers: one box for every motion that starts in a cell",
+    caption: "Left: cells from the formulas in the Lean file (standard axioms only), with 44 simulated motions. Right: the example from the same file.",
+    modules: ["PhysProof.Targets.NeuralControl.PendulumCellSoundness"],
+    relPaths: ["PhysProof/Targets/NeuralControl/PendulumCellSoundness.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();

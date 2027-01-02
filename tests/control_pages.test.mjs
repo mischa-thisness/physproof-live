@@ -22,7 +22,7 @@ const says = (event) => `window.__sockets.filter((s) => !s.closed && s.url.inclu
 
 const SHOWN = `['controllers', 'training'].filter((p) => document.getElementById('ctrl-page-' + p).checkVisibility()).join()`;
 const TAB = `document.querySelector('.ctrl-pages [aria-current="page"]').id`;
-const TRAINING_SHOWN = `${SHOWN} === 'training' && !document.getElementById('ctrl-train-panels')?.hidden`;
+const TRAINING_SHOWN = `${SHOWN} === 'training' && document.getElementById('ctrl-train-panels')?.hidden === false`;
 const CONTROLLERS_SHOWN = `${SHOWN} === 'controllers' && document.querySelector('.ctrl-proof-title')`;
 const STEPS = `document.getElementById('ctrl-hud-step').textContent`;
 

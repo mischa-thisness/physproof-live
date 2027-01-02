@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.PendulumCellSoundness",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A computer check on whole numbers that is proved to hold for the real equation of an ideal pendulum: every motion that starts in a small cell ends in the cells it computes, and stays in the computed range between the samples.",
+    "formal_envelope": "The pendulum without friction, θ″ = sin θ + push, with one of nine fixed pushes for 0.2 time units and a disturbance of bounded size. Cells of angle and speed; whole numbers with 30 binary places. The motion itself is assumed to exist.",
+    "proof_engine": "Each step is cut into four parts. A reference motion is computed in whole numbers with rounding bounds. How far a real motion can drift from it is bounded by Gronwall’s inequality, with cosh and sinh for the growth near upright."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NeuralControl.pendulum_witnesses_and_controls",
+      "PhysProof.NeuralControl.pendulum_gronwall_cosh_sinh_enclosure"
+    ],
+    "audit_notes": "Standard axioms only. Control: an arc that is inside 0.3 at two samples in a row and outside 0.3 between them. A check at the samples alone would miss it."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "PendulumCellSoundness",
+        "role": "The statement and its proof"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PendulumCellSoundness",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Gronwall’s inequality and boxes around motions are known methods. Added here: the proof that this check on whole numbers is right for the equation, also between the samples.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Gronwall’s inequality, not this check.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "An ideal pendulum with a push that stays constant for each step.",
+      "where_idealization_breaks": [
+        "That any trained network passes the check. The file proves what would follow, and no network has passed yet.",
+        "Friction, a motor that answers late, and numbers that overflow in a small chip.",
+        "A real pendulum. This is mathematics about one equation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "You can’t test every motion, there are endlessly many. So cut the plane of angle and speed into small cells. For each cell, compute a box that surely holds every motion that starts there, one decision later. The box must include what happens in between, because a pendulum can lean too far and come back before anybody looks.",
+    "paper_vs_kernel_trap": "This file is half of a proof about a controller. It says: if the check passes, the ideal pendulum obeys. It doesn’t say that the check passes for the networks trained on this site. That needs a concrete network and a large calculation that Lean checks.",
+    "key_equation_ascii": "start in cell, check ok  =>  end in computed cells, and in the computed range for all t in [0, 0.2]",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take a calculator. Push a pendulum near upright so that its angle is 0.2998 + 0.01045·t − 0.05225·t². At t = 0 and at t = 0.2 the angle is 0.2998, below the limit of 0.3. At t = 0.1 it is 0.30032, above the limit. Whoever looks only every 0.2 time units sees nothing."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The result is marked ok",
+      "formal_binder": "(q30FlowStep nθ nω deltaQ30 i j k).ok = true",
+      "what_breaks_if_dropped": "Otherwise the box leaves the range of speeds or angles for which the rounding bounds are proved.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The disturbance is bounded",
+      "formal_binder": "δ ≤ toRealQ30 deltaQ30",
+      "what_breaks_if_dropped": "With an unlimited disturbance, the pendulum could be anywhere after one step.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.5,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.q30_flow_step_sound",
+    "informal_claim": "If the integer flow step for cell (i, j) and torque k is marked ok, every solution of the pendulum equation with disturbance at most δ that starts in the cell ends after 1/5 in one of the computed end cells, and its angle and speed stay in the computed hull on the whole interval.",
+    "key_tactic_idioms": [
+      "nlinarith",
+      "norm_num",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Check the time between the samples too. An arc that looks safe at every sample can be unsafe in the middle, and this file contains one.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "A Lean proof that one concrete network passes this check."
+}

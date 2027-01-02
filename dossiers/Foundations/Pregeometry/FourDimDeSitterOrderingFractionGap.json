@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FourDimDeSitterOrderingFractionGap",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "In an expanding space, two random events in a diamond are in order more often than in flat space. The exact chance is proved for de Sitter space in four dimensions, with a number of events that is enough to tell the two apart.",
+    "formal_envelope": "De Sitter space in flat slices with H > 0, three space dimensions and one of time, and every diamond between two events in order. Events are drawn independently and evenly by volume, a fixed number N of them.",
+    "proof_engine": "Shifts, stretchings and an inversion are symmetries of de Sitter space: they keep volumes and the pairs that are in order. With them, the chance becomes one integral over volumes, and it has a closed form with a dilogarithm. For N events, the share is an average over ways to form independent pairs, and Hoeffding’s bound does the rest."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.FourDimDeSitterOrderingFractionGap.deSitter4OrderingFraction_bounds_and_limits",
+      "PhysProof.Pregeometry.FourDimDeSitterOrderingFractionGap.orderingFraction_controls_and_witnesses"
+    ],
+    "audit_notes": "Standard axioms only. Controls: two flat diamonds can’t be told apart by this number, two events are too few, and a flat diamond of the same volume still gives 1/10. A simulation written for this page, separate from the proof, gave 0.1132 for one Hubble time; the formula gives 0.1133."
+  },
+  "literature": {
+    "bib_keys": [
+      "Myrheim1978",
+      "Meyer1988",
+      "RoySinhaSurya2013",
+      "Hoeffding1963",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Myrheim1978",
+        "ref": "Statistical geometry, CERN preprint TH-2538",
+        "role": "The share of ordered pairs as a measure of dimension; flat value 1/10"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "FourDimDeSitterOrderingFractionGap",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The flat value 1/10 is known from Myrheim and Meyer, and the first correction from Roy, Sinha and Surya. Added here: the exact chance for every diamond, a proved lower bound, and a proved number of events.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no diamonds of de Sitter space.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "A space that expands at a constant rate, seen in flat slices.",
+      "where_idealization_breaks": [
+        "Other curved spaces. A higher share of ordered pairs alone doesn’t say which space it is.",
+        "A random number of events, as in a Poisson sprinkling. Here the number is fixed.",
+        "An observation. Nobody can count the events of our universe."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Throw darts at random into a region of space and time. For some pairs, light from one dart can reach the other: these are in order. In flat space that holds for one pair in ten. If space expands, the region has more volume late than early, so the darts crowd near the end, and more pairs are in order.",
+    "paper_vs_kernel_trap": "The theorem compares two worlds that are known beforehand: flat, and expanding at a constant rate for one Hubble time. It doesn’t find out the shape of an unknown world. And 33,200 events are proved to be enough, but nobody has shown that fewer would fail.",
+    "key_equation_ascii": "p(r) > 1/10 + (4/75) r,   r = tanh(H T / 2)^2;   H T = 1:  0.113 < p < 0.114",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ],
+    "try_it": "Take a calculator. For one Hubble time, r is tanh(1/2) squared, that is 0.2136. The proved lower bound gives 1/10 + 4 · 0.2136 / 75 = 0.1114, and the exact formula 0.1133. For a tenth of a Hubble time the gap is so small that the general rule in this file asks for almost 700 million events."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The space expands",
+      "formal_binder": "0 < H",
+      "what_breaks_if_dropped": "With H = 0 the space is flat, and the chance is 1/10 for every diamond.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "At least 33,200 events",
+      "formal_binder": "33200 ≤ N",
+      "what_breaks_if_dropped": "With two events the share is 0 or 1, and the two worlds can’t be told apart reliably.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.FourDimDeSitterOrderingFractionGap.orderingFraction_controls_and_witnesses",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FourDimDeSitterOrderingFractionGap"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.FourDimDeSitterOrderingFractionGap.deSitter4DiamondLaw_exact_orderingFraction",
+    "informal_claim": "For H > 0 and two events p, q of flat-slice 4D de Sitter space in order, two independent events drawn by volume from the diamond between them are in order with the probability given by deSitter4OrderingFraction at r = σ/(1+σ), where σ is the invariant of the diamond.",
+    "key_tactic_idioms": [
+      "field_simp",
+      "nlinarith",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Name the two worlds that are compared. “Tells curved from flat” would claim far more than “tells this one expanding space from flat”.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "The same number when the count of events is random."
+}

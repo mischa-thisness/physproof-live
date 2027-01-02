@@ -1626,5 +1626,9 @@
   "PhysProof.Foundations.Holography.KerrAreaGrowthRatio": {
     "plain": "When two black holes merge, the area of their horizons is supposed to grow. By how much at most? This file takes the known formula for the area and works it out. Without spin the area can double at most, and with spin it can grow fourfold at most. It also shows how much mass can leave as waves if the area doesn’t shrink: never more than half. The formula and the rule that no mass is gained are put in, and there are no measured data.",
     "goal": "Says which answers are possible before the areas of real mergers are measured."
+  },
+  "PhysProof.Foundations.Pregeometry.FourDimDeSitterOrderingFractionGap": {
+    "plain": "Scatter events at random in a region of space and time, and write down only which one could have caused which. Can this list alone tell whether space expands? This file proves it for two known cases in four dimensions. In flat space one pair in ten is in order. In a space that expands at a constant rate it is more, and the file gives the exact share. For a region that lasts one Hubble time, 33,200 events are enough to tell the two apart, wrong at most once in twenty. Other curved spaces are not covered, and nobody can count such events in our universe.",
+    "goal": "Shows with exact numbers that the order of events alone can carry information about expansion."
   }
 }
