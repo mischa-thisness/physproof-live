@@ -87,7 +87,7 @@ const [
   { STORY_FILTERS, createLineStories, createStoryList },
   { VISIT_FILTERS, createVisitSource },
   { fillFeedBar },
-  { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
+  { parseProgressTick, buildProgressBurstItem, foldWatchRuns, renderProgressBurstRow },
   { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip, createLakeCount },
   { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration, parseLiveSearchQuery: _parseLiveSearchQuery, buildDispatchOnlyItems, describeDispatches, mergeServerDispatchesIntoItems, parseDispatchEvent },
   { fig, fixed, percentOf, plain, ratioOf, sumOf },
@@ -3379,7 +3379,7 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
   flushProgressRun();
   flushMutantRun();
   flushBurst();
-  return out;
+  return foldWatchRuns(out, expandedSet);
 }
 
 export function shortTelemetryBrowser(raw) {

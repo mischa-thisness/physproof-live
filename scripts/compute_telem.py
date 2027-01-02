@@ -46,9 +46,14 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 import physproof_streamd as streamd  # noqa: E402
+import watch_line  # noqa: E402
 
 DEFAULT_ENDPOINT = "https://physproof.thisness.us/"
 TELEM_PREFIX = "__PP_TELEM_JSON__:"
+WATCH_PREFIX = "[WATCH|"
+WATCH_MAX_EVENTS_PER_POST = 20
+WATCH_MIN_POST_INTERVAL_S = 15.0
+WATCH_BUFFER_COMPACT_AT = 200
 
 # Standard Colab Compute Unit rates (CU/hr) by accelerator/tier
 COLAB_CU_RATES: tuple[tuple[re.Pattern[str], float, str], ...] = (
@@ -860,6 +865,8 @@ class BatchShipper:
         extra_redactions: list[str],
         dry_run: bool = False,
     ) -> None:
+        self.base_endpoint = endpoint
+        self.room = room
         self.endpoint = streamd.build_room_endpoint(endpoint, room) if hasattr(streamd, "build_room_endpoint") else endpoint
         self.token = token
         self.extra_redactions = extra_redactions
@@ -868,12 +875,12 @@ class BatchShipper:
         self._failures = 0
         self._retry_at = 0.0
 
-    def post(self, batch: dict[str, Any]) -> bool:
+    def _post_to(self, target_endpoint: str, batch: dict[str, Any]) -> bool:
         clean = streamd.scrub_obj(batch, self.extra_redactions)
         if self.dry_run:
             b = clean.get("build") or {}
             print(
-                f"[dry-run] POST {self.endpoint} run={b.get('run_id')} status={b.get('status','-')} "
+                f"[dry-run] POST {target_endpoint} run={b.get('run_id') or clean.get('session_id')} status={b.get('status','-')} "
                 f"samples={len(b.get('samples') or [])} mods={len(b.get('modules') or [])} "
                 f"events={len(clean.get('events') or [])} host={bool(b.get('host'))}",
                 flush=True,
@@ -887,7 +894,7 @@ class BatchShipper:
             if self._failures >= 8 and not is_last and time.monotonic() < self._retry_at:
                 return False
             try:
-                streamd.post_batch(self.endpoint, self.token, clean)
+                streamd.post_batch(target_endpoint, self.token, clean)
                 if self._failures >= 8:
                     print("[compute-telem] stream works again", file=sys.stderr, flush=True)
                 self._failures = 0
@@ -900,6 +907,245 @@ class BatchShipper:
                 elif self._failures == 8:
                     print(f"[compute-telem] stream paused after 8 failures, next try in 30 s: {exc}", file=sys.stderr, flush=True)
                 return False
+
+    def post(self, batch: dict[str, Any]) -> bool:
+        return self._post_to(self.endpoint, batch)
+
+    def post_to_room(self, room: str, batch: dict[str, Any]) -> bool:
+        # Never reuse another room's key (e.g. `engine`) for a different room.
+        if room and room != self.room:
+            return False
+        return self._post_to(self.endpoint, batch)
+
+
+def parse_watch_line_event(line: str, *, run_id: str = "") -> dict[str, Any] | None:
+    """Validate one `[WATCH|...]` line with `watch_line.parse` and return an unchanged status event, or None."""
+    try:
+        parsed = watch_line.parse(line)
+    except Exception:
+        return None
+    if parsed is None:
+        return None
+    job, _kind, _data = parsed
+    ev: dict[str, Any] = {
+        "kind": "status",
+        "module": f"watch:{job}",
+        "text": line.strip(),
+    }
+    if run_id:
+        ev["run_id"] = run_id
+    return ev
+
+
+def select_watch_batch(
+    entries: list[tuple[int, str, str, str, dict[str, Any]]],
+    *,
+    cap: int = WATCH_MAX_EVENTS_PER_POST,
+) -> tuple[list[tuple[int, str, str, str, dict[str, Any]]], int]:
+    """Select at most `cap` watch entries: all `end` lines, newest `state` per run, and newest `tick`s.
+
+    Returns `(selected_in_arrival_order, dropped_count)`.
+    """
+    limit = max(1, int(cap))
+    if len(entries) <= limit:
+        return list(entries), 0
+
+    chosen: set[int] = set()
+
+    # 1. Keep all `end` lines (newest first if more than `limit` ends arrived).
+    for e in reversed(entries):
+        if len(chosen) >= limit:
+            break
+        if e[2] == "end":
+            chosen.add(e[0])
+
+    # 2. Keep the newest `state` line per `(job, run)`.
+    if len(chosen) < limit:
+        newest_state: dict[tuple[str, str], tuple[int, str, str, str, dict[str, Any]]] = {}
+        for e in entries:
+            if e[2] == "state":
+                newest_state[(e[1], e[3])] = e
+        for e in sorted(newest_state.values(), key=lambda x: x[0], reverse=True):
+            if len(chosen) >= limit:
+                break
+            chosen.add(e[0])
+
+    # 3. Keep newest `tick` per `(job, run)` first, then newest remaining `tick`s.
+    if len(chosen) < limit:
+        newest_tick: dict[tuple[str, str], tuple[int, str, str, str, dict[str, Any]]] = {}
+        for e in entries:
+            if e[2] == "tick":
+                newest_tick[(e[1], e[3])] = e
+        for e in sorted(newest_tick.values(), key=lambda x: x[0], reverse=True):
+            if len(chosen) >= limit:
+                break
+            chosen.add(e[0])
+
+    if len(chosen) < limit:
+        for e in reversed(entries):
+            if len(chosen) >= limit:
+                break
+            if e[2] == "tick" and e[0] not in chosen:
+                chosen.add(e[0])
+
+    # 4. Fill any remaining slots with newest leftover entries (e.g., extra states).
+    if len(chosen) < limit:
+        for e in reversed(entries):
+            if len(chosen) >= limit:
+                break
+            if e[0] not in chosen:
+                chosen.add(e[0])
+
+    selected = [e for e in entries if e[0] in chosen]
+    return selected, len(entries) - len(selected)
+
+
+def post_watch_events(
+    shipper: BatchShipper,
+    run_id: str,
+    model: str,
+    events: list[dict[str, Any]],
+    *,
+    max_per_post: int = WATCH_MAX_EVENTS_PER_POST,
+) -> int:
+    """Post at most one batch of `<= max_per_post` watch events to room `lab`.
+
+    Refuses to post when the shipper's room is not `lab` (room/key isolation).
+    Counts only events for which the shipper returned `True`.
+    """
+    if not events:
+        return 0
+    shipper_room = getattr(shipper, "room", watch_line.ROOM)
+    if shipper_room != watch_line.ROOM:
+        return 0
+    cap = max(1, int(max_per_post))
+    chunk = events[:cap]
+    batch: dict[str, Any] = {
+        "session_id": run_id,
+        "model": model,
+        "events": chunk,
+    }
+    try:
+        if hasattr(shipper, "post_to_room"):
+            ok = bool(shipper.post_to_room(watch_line.ROOM, batch))
+        else:
+            ok = bool(shipper.post(batch))
+    except Exception:
+        return 0
+    return len(chunk) if ok else 0
+
+
+class WatchRelay:
+    """Rate-limited, room-isolated `[WATCH|...]` forwarder (<= 20 lines/post, <= 1 post/15s, +1 final flush)."""
+
+    def __init__(
+        self,
+        shipper: BatchShipper,
+        run_id: str,
+        model: str,
+        *,
+        max_per_post: int = WATCH_MAX_EVENTS_PER_POST,
+        min_interval_s: float = WATCH_MIN_POST_INTERVAL_S,
+        clock: Any = None,
+    ) -> None:
+        self.shipper = shipper
+        self.run_id = run_id
+        self.model = model
+        self.max_per_post = max(1, int(max_per_post))
+        self.min_interval_s = max(0.0, float(min_interval_s))
+        self.clock = clock or time.monotonic
+        self._lock = threading.Lock()
+        self._seq = 0
+        self._pending: list[tuple[int, str, str, str, dict[str, Any]]] = []
+        self._last_post_at: float | None = None
+        self._final_flushed = False
+        self._room_warned = False
+        self.sent_count = 0
+        self.post_count = 0
+        self.dropped_count = 0
+        self.bad_count = 0
+
+    def add_line(self, line: str) -> bool:
+        """Validate and buffer one `[WATCH|...]` line. Never raises."""
+        try:
+            parsed = watch_line.parse(line)
+        except Exception:
+            parsed = None
+        if parsed is None:
+            with self._lock:
+                self.bad_count += 1
+                bad_n = self.bad_count
+            if bad_n <= 3:
+                print(f"[compute-telem] watch: skipped invalid line ({bad_n})", file=sys.stderr, flush=True)
+            return False
+        job, kind, data = parsed
+        ev: dict[str, Any] = {
+            "kind": "status",
+            "module": f"watch:{job}",
+            "text": line.strip(),
+        }
+        if self.run_id:
+            ev["run_id"] = self.run_id
+        with self._lock:
+            self._seq += 1
+            self._pending.append((self._seq, job, kind, str(data.get("run") or ""), ev))
+            if len(self._pending) >= WATCH_BUFFER_COMPACT_AT:
+                self._pending, inc = select_watch_batch(self._pending, cap=self.max_per_post)
+                self.dropped_count += inc
+        return True
+
+    def flush(self, *, final: bool = False) -> int:
+        """Send at most one batch of `<= 20` watch lines if eligible under the 15s window (or once at final flush)."""
+        with self._lock:
+            if not self._pending:
+                return 0
+            shipper_room = getattr(self.shipper, "room", watch_line.ROOM)
+            if shipper_room != watch_line.ROOM:
+                self.dropped_count += len(self._pending)
+                self._pending.clear()
+                if not self._room_warned:
+                    self._room_warned = True
+                    print(
+                        f"[compute-telem] watch: sender room is '{shipper_room}', not 'lab'; watch lines not sent (use --room lab)",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                return 0
+            now = float(self.clock())
+            if final:
+                if self._final_flushed:
+                    return 0
+                self._final_flushed = True
+            elif self._last_post_at is not None and (now - self._last_post_at) < self.min_interval_s:
+                return 0
+            selected, dropped_now = select_watch_batch(self._pending, cap=self.max_per_post)
+            self._pending.clear()
+            self.dropped_count += dropped_now
+            self._last_post_at = now
+            events = [e[4] for e in selected]
+            sent = post_watch_events(
+                self.shipper,
+                self.run_id,
+                self.model,
+                events,
+                max_per_post=self.max_per_post,
+            )
+            if sent > 0:
+                self.post_count += 1
+                self.sent_count += sent
+            return sent
+
+    def report_summary(self) -> None:
+        with self._lock:
+            dropped = self.dropped_count
+            bad = self.bad_count
+        parts: list[str] = []
+        if dropped > 0:
+            parts.append(f"{dropped} left out")
+        if bad > 0:
+            parts.append(f"{bad} invalid skipped")
+        if parts:
+            print(f"[compute-telem] watch: {', '.join(parts)}", file=sys.stderr, flush=True)
 
 
 
@@ -1045,6 +1291,7 @@ def cmd_local(args: argparse.Namespace, shipper: BatchShipper) -> int:
     sample_q: queue.Queue[dict[str, Any]] = queue.Queue()
     mod_q: queue.Queue[dict[str, Any]] = queue.Queue()
     ev_q: queue.Queue[dict[str, Any]] = queue.Queue()
+    watch_relay = WatchRelay(shipper, run_id, args.model)
     stop_ev = threading.Event()
 
     def sample_loop() -> None:
@@ -1058,6 +1305,7 @@ def cmd_local(args: argparse.Namespace, shipper: BatchShipper) -> int:
     def flush_loop() -> None:
         while not stop_ev.is_set():
             stop_ev.wait(1.2)
+            watch_relay.flush(final=False)
             _flush_queues(shipper, run_id, target_label, args.model, sample_q, mod_q, ev_q, active=True)
 
     t_s = threading.Thread(target=sample_loop, daemon=True)
@@ -1085,6 +1333,9 @@ def cmd_local(args: argparse.Namespace, shipper: BatchShipper) -> int:
                 ln = raw.rstrip("\r\n")
                 if not ln:
                     continue
+                if ln.startswith(WATCH_PREFIX):
+                    watch_relay.add_line(ln)
+                    continue
                 mi = parse_built_module_line(ln)
                 if mi:
                     mod_q.put(mi)
@@ -1110,6 +1361,8 @@ def cmd_local(args: argparse.Namespace, shipper: BatchShipper) -> int:
         t_s.join(timeout=1.5)
         t_f.join(timeout=1.5)
         sampler.close()
+        watch_relay.flush(final=True)
+        watch_relay.report_summary()
         elap = round(max(0.01, time.monotonic() - t0), 2)
         status = "completed" if rc == 0 else "failed"
         _flush_queues(
@@ -1332,12 +1585,14 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
     pending_samples: list[dict[str, Any]] = []
     pending_mods: list[dict[str, Any]] = []
     pending_events: list[dict[str, Any]] = []
+    watch_relay = WatchRelay(shipper, run_id, args.model)
     host_update: dict[str, Any] | None = None
     last_flush = time.monotonic()
     saw_done = False
 
     def flush(final_status: str | None = None, summary: dict[str, Any] | None = None) -> None:
         nonlocal host_update, last_flush
+        watch_relay.flush(final=bool(final_status))
         if not pending_samples and not pending_mods and not pending_events and not host_update and not final_status:
             return
         bp: dict[str, Any] = {"run_id": run_id, "target": target_label}
@@ -1383,6 +1638,8 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
                 if prefix_txt:
                     sys.stdout.write(prefix_txt + "\n")
                     sys.stdout.flush()
+                    if prefix_txt.startswith(WATCH_PREFIX):
+                        watch_relay.add_line(prefix_txt)
                 try:
                     obj = json.loads(ln[idx + len(TELEM_PREFIX) :])
                 except json.JSONDecodeError:
@@ -1399,11 +1656,14 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
             else:
                 sys.stdout.write(raw)
                 sys.stdout.flush()
-                mi = parse_built_module_line(ln)
-                if mi:
-                    pending_mods.append(mi)
-                if mi or re.search(r"\berror\b|Built |\[\d+/\d+\]", ln):
-                    pending_events.append({"kind": "lean", "module": mi["module"] if mi else "", "text": streamd.scrub_text(ln)[:280]})
+                if ln.startswith(WATCH_PREFIX):
+                    watch_relay.add_line(ln)
+                else:
+                    mi = parse_built_module_line(ln)
+                    if mi:
+                        pending_mods.append(mi)
+                    if mi or re.search(r"\berror\b|Built |\[\d+/\d+\]", ln):
+                        pending_events.append({"kind": "lean", "module": mi["module"] if mi else "", "text": streamd.scrub_text(ln)[:280]})
             if time.monotonic() - last_flush >= 1.2:
                 flush()
         rc = proc.wait()
@@ -1412,6 +1672,8 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
             tmp_path.unlink(missing_ok=True)
         except OSError:
             pass
+        watch_relay.flush(final=True)
+        watch_relay.report_summary()
         if not saw_done and rc == 0:
             pending_events.append({"kind": "status", "text": "The end of the job was not seen, so its result is not known."})
             print("[compute-telem] colab ended without the job's last message: its result is not known", file=sys.stderr, flush=True)

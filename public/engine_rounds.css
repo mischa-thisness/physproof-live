@@ -1,0 +1,144 @@
+/* Round 9 live counts block on #engine (public/engine_rounds.js). Strict CSP, OLED #000000, never green for running jobs. */
+@layer views {
+  .eg-r9 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: var(--sec);
+    padding-top: 10px;
+    border-top: 1px solid var(--rule-bright);
+    background: var(--s0);
+  }
+  .eg-r9-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+  }
+  .eg-r9-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .eg-r9-title h3 {
+    color: var(--ink-0);
+    font-size: var(--fs);
+    font-weight: 500;
+    letter-spacing: .03em;
+  }
+  .eg-r9-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border: 1px solid var(--sorry);
+    border-radius: var(--radius-ctrl);
+    color: var(--sorry);
+    font-size: var(--fs-s);
+    font-weight: 500;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  .eg-r9-link {
+    color: var(--ink-2);
+    font-size: var(--fs-s);
+  }
+  .eg-r9-warn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 6px 10px;
+    border-left: 3px solid var(--sorry);
+    background: var(--s2);
+    color: var(--ink-1);
+    font-size: var(--fs-s);
+  }
+  .eg-r9-warn b {
+    color: var(--sorry);
+    font-weight: 500;
+    letter-spacing: .03em;
+  }
+  .eg-r9-t :is(th, td):nth-child(n + 4) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .eg-r9-job {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .eg-r9-job a {
+    font-weight: 500;
+  }
+  .eg-r9-job small,
+  .eg-r9-plan small {
+    color: var(--ink-2);
+    font-size: var(--fs-s);
+    overflow-wrap: anywhere;
+  }
+  .eg-r9-st {
+    font-size: var(--fs-s);
+    white-space: nowrap;
+  }
+  .eg-r9-st.is-live { color: var(--live); }
+  .eg-r9-st.is-warn { color: var(--sorry); }
+  .eg-r9-st.is-fail { color: var(--ax); }
+  .eg-r9-st.is-dim { color: var(--ink-2); }
+  .eg-r9-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .eg-r9-num {
+    color: var(--ink-0);
+  }
+  .eg-r9-num.is-dim {
+    color: var(--ink-2);
+  }
+  .eg-r9-foot {
+    color: var(--ink-2);
+    font-size: var(--fs-s);
+  }
+
+  @container (max-width: 700px) {
+    .eg-r9-t thead { display: none; }
+    .eg-r9-t,
+    .eg-r9-t tbody,
+    .eg-r9-t tr,
+    .eg-r9-t td { display: block; width: 100%; }
+    .eg-r9-t tr {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule-hi);
+    }
+    .eg-r9-t td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 2px 0;
+      border-bottom: 0;
+      text-align: right;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .eg-r9-t td::before {
+      content: attr(data-col);
+      color: var(--ink-2);
+      font-size: var(--fs-s);
+      text-align: left;
+      flex: 0 1 auto;
+    }
+    .eg-r9-t td:first-child {
+      display: block;
+      text-align: left;
+      padding-bottom: 4px;
+    }
+    .eg-r9-t td:first-child::before { display: none; }
+    .eg-r9-st,
+    .eg-r9-plan { white-space: normal; }
+  }
+}
