@@ -471,6 +471,44 @@ const FIGS = {
     ],
   },
 
+  ring: {
+    draw(g, p, W, H, t, s) {
+      const cy = H * 0.52;
+      const pulse = t ? wave(t, 1.4) : 0.45;
+      const cxA = s ? W * 0.26 : W * 0.11;
+      const cxB = s ? W * 0.66 : W * 0.34;
+      const rSmall = H * (s ? 0.13 : 0.12);
+      const rFinal = H * (s ? 0.28 : 0.25);
+      p.dot(cxA, cy - rSmall * 1.15, rSmall, '#000');
+      p.ring(cxA, cy - rSmall * 1.15, rSmall, C.ink, 1.3);
+      p.dot(cxA, cy + rSmall * 1.15, rSmall, '#000');
+      p.ring(cxA, cy + rSmall * 1.15, rSmall, C.ink, 1.3);
+      p.line([[cxA + rSmall + 4, cy], [cxB - rFinal - 4, cy]], C.dim, 1.1, [2, 2]);
+      p.dot(cxB, cy, rFinal, '#000');
+      p.ring(cxB, cy, rFinal, C.live, s ? 1.8 : 2.1);
+      p.ring(cxB, cy, rFinal * (1.1 + 0.05 * pulse), C.open, 1.2, 0.9, 0, TAU, [3, 3]);
+      if (s) return;
+      p.text(W * 0.23, H * 0.14, 'area before → after', C.ink, 'center');
+      p.text(W * 0.23, H * 0.95, '27 mergers · area g', C.dim, 'center');
+      const x = scale(0, 120, W * 0.54, W * 0.97);
+      const y0 = H * 0.52;
+      const amp = H * 0.28;
+      const waveAt = (ms) => (ms < 0 ? Math.exp(ms / 3) : Math.exp(-ms / 8)) * Math.cos((TAU * ms) / 6.5);
+      p.line([[x(0), y0], [x(120), y0]], C.edge, 1);
+      p.line(span(140, (f) => { const ms = 120 * f; return [x(ms), y0 - amp * waveAt(ms - 14)]; }), C.live, 1.5);
+      const echoMs = 88;
+      p.line([[x(echoMs), H * 0.2], [x(echoMs), H * 0.84]], C.open, 1.4, [3, 3]);
+      p.line(span(50, (f) => { const ms = 68 + 44 * f; return [x(ms), y0 - amp * 0.22 * waveAt(ms - echoMs)]; }), C.open, 1.2, null, 0.45 + 0.35 * pulse);
+      p.text(x(10), H * 0.14, 'after peak', C.live);
+      p.text(x(echoMs), H * 0.14, '1-bit echo?', C.open, 'center');
+      p.text(W * 0.97, H * 0.95, 'live · unfinished', C.open, 'right');
+    },
+    parts: [
+      [0, 0.02, 0.48, 0.96, 'Before and after horizon area', 'Compares horizon area from before the peak with horizon area after the peak across 27 loud public GWOSC mergers (SNR >= 20, both masses >= 5 solar masses), opened from quietest to loudest. Schematic drawing; live runs are unfinished.', 'Two black holes merge into a larger one. This test checks whether the horizon area grew as predicted.'],
+      [0.52, 0.02, 0.48, 0.96, 'Listening for a 1-bit echo', 'Searches the signal after the peak for a delayed echo from 1-bit horizon area steps against 1,000 stretches of pure detector noise per merger. Schematic drawing; live runs are unfinished.', 'After the merger settles down, the program listens for a faint delayed echo and compares it with pure noise.'],
+    ],
+  },
+
   'exhibits/kerr-spin-paradox': {
     draw(g, p, W, H, t, s) {
       const chi = 1 - 0.98 * wave(t, 0.8);

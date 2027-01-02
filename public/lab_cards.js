@@ -44,7 +44,7 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'doors', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'cliff', 'exhibits/gravity-halting', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'doors', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'ring', 'exhibits/kerr-spin-paradox', 'cliff', 'exhibits/gravity-halting', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'tent', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
@@ -118,6 +118,12 @@ export const CARDS = Object.freeze({
     SCOPE: 'idea of Bekenstein 1974 and Mukhanov 1986; echo strength is our own calculation',
     'NOT COVERED': 'one merger; a newborn hole may wash the echo out',
     INTERACT: 'spin, mass, entropy step, line width',
+  }],
+  ring: ['Black hole mergers: area & echo', 'g = (A_after − A_before) / (A_pred − A_before) · r = e^(−πΓ/Δ)', '27 mergers · live unfinished runs', 'c-sorry', 'none', '', {
+    DATA: '27 loud public GWOSC mergers (SNR ≥ 20, both masses ≥ 5 M☉); raw strain computed off-kernel',
+    SCOPE: 'disjoint before/after area growth, planted-signal mistake checks, and 1-bit echo search with fixed pass marks',
+    'NOT COVERED': 'computed numbers are unfinished and unchecked by Lean; no pass mark is judged on the live page',
+    INTERACT: 'follow live merger boxes, planted checks, echo traces, and active runs from the feed',
   }],
   'exhibits/kerr-spin-paradox': ['Kerr horizon area A(M, χ)', 'A = 8πM² (1 + √(1 − χ²))', 'A(M, 1) = ½ A(M, 0)', 'c-live', 'data', 'special', {
     LEAN: 'c2_lvk_kerr_area_e35_certificate · 0 axioms',

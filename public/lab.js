@@ -658,6 +658,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['What goes wrong with gravity at six bodies?', 'PROVED IN LEAN (E0) + SIMULATED IN WASM',
       'Restates OpenAI’s Dec 31 Newtonian N-body theorems (PP-0551 to PP-0555), with our own: halting probabilities of universal machines are not computable (PP-0576), Plummer softening at any r_min > 0 gives every start a unique motion for all time (PP-0577), and as r_min goes to zero the chance to last stays 1, which for equal masses with Gaussian starts is Newton’s value exactly for n <= 5 (PP-0578). Newton’s pull is put in, not derived. Orbits are calculated in your browser; two pictures are drawn with invented values.',
       'Six point masses can fly to infinity in finite time, and how likely they are not to is a number that no computer can find. Soften the pull a little and both problems are gone.'] },
+  { key: 'ring', core: false, label: '31 BLACK HOLE MERGERS · AREA & ECHO', badge: 'LIVE · UNFINISHED', title: 'Black hole mergers: did they grow, and did any echo?',
+    tip: ['Black hole mergers: did they grow, and did any echo?', 'LIVE UNFINISHED RUNS · NO LEAN PROOF',
+      'Live watcher for 27 loud public GWOSC mergers (SNR >= 20, both masses >= 5 solar masses): disjoint before/after horizon area growth g, planted-signal mistake checks, and 1-bit horizon echo searches. Computed off-kernel; no Lean proof covers it.',
+      'Watch 27 black hole mergers open one by one from quietest to loudest, alongside planted signals that test whether our program catches mistakes and a search for echoes. Numbers from a running job are unfinished.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
