@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **The Receipt of a Journal Entry Is a Picture You Can See (`public/journal.js`, `public/receipt_card.js`):** `COPY SVG` put the source text of a drawing on the clipboard that the page never showed. `SHOW RECEIPT` now shows the card under the buttons of the entry, `COPY PICTURE` puts it on the clipboard as a PNG, and `DOWNLOAD PNG` saves it. If a browser doesn't let the page copy pictures, the page says so, and the download still works.
+- **Nothing on That Card Is Cut Off:** the whole title (160 of 190 were shortened), the whole label and the whole link. The two commits have a field each, and `COPY MD` has them too. The receipts of `VERIFY KERNEL`, `STACK` and the Stage-0 gate are as before.
 
 ## [0.19.181] - 2027-01-01
 ### Fixed

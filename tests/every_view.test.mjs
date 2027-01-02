@@ -354,7 +354,7 @@ test('every view in Chrome, by click and by address: scripts, style sheets and W
     await press('#tab-lab');
     for (const id of await cdp.evalJs(`[...document.querySelectorAll('#lab-view .lc-card')].map((card) => card.id)`)) await press(`#${id}`);
     for (const selector of [
-      '#ctrl-verify-all', '#tab-control', '.ctrl-fold > summary', '#tab-soc', '#soc-stage0 > summary', '#stack-toggle', '#tab-journal', '.j-log .j-open', '[data-tip-key="journal.copy_svg"]', '#live-toggle', '#live-bar-main [data-lf-cat="dispatch"]', '#verify-toggle', '.lc-fold', '.lc-back',
+      '#ctrl-verify-all', '#tab-control', '.ctrl-fold > summary', '#tab-soc', '#soc-stage0 > summary', '#stack-toggle', '#tab-journal', '.j-log .j-open', '[data-tip-key="journal.receipt"]', '#live-toggle', '#live-bar-main [data-lf-cat="dispatch"]', '#verify-toggle', '.lc-fold', '.lc-back',
       '#vendor-toggle', '#mfp-whatif-btn', '#footer-docs-btn', 'footer [data-doc-path]', '#glossary-link', '#tab-graph', '#graph-3d-alpha', '#tab-index', '#hud-expand', '#hud-cell-pillars', '#pillars-close', '.vrow',
     ]) await press(selector);
     await loaded();

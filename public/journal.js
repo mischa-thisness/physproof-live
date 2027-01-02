@@ -111,13 +111,7 @@ const METRICS = [
   ['val_404_dois', '404 DOI', 'dead DOIs, Validation', -1],
 ];
 
-let _receiptModPromise = null;
-function loadReceiptCardMod() {
-  if (!_receiptModPromise) {
-    _receiptModPromise = import(assetUrl('./receipt_card.js'));
-  }
-  return _receiptModPromise;
-}
+const loadReceiptCardMod = () => import(assetUrl('./receipt_card.js'));
 
 function svgEl(tag, attrs = {}) {
   const node = document.createElementNS(SVG_NS, tag);
@@ -1107,12 +1101,14 @@ export async function mountJournalView(rootEl, opts = {}) {
   // ── Log ──────────────────────────────────────────────────────────────────────────────────
   let logFilter = 'ENTRIES';
   const openEntries = new Set();
+  const openReceipts = new Set();
   let logRows = new Map();
 
   function receiptSpec(m) {
     const audit = verdict(m.audit_verdict?.status);
     return {
       tier: 'milestone',
+      whole: true,
       badge: `${m.short_label || m.id} · ${audit}`,
       title: m.title || m.id,
       subtitle: `${String(m.date_utc || '').slice(0, 10)} · ${m.toolchain || 'Lean 4'} · Worker v${m.worker_rev || ''}`,
@@ -1121,11 +1117,48 @@ export async function mountJournalView(rootEl, opts = {}) {
         ['LIVE AXIOMS / ND', `${fig(m.metrics?.live_axioms)} axioms · ${fig(m.metrics?.native_decide)} native_decide`],
         ['E3 / B3 GROUNDING', `${fig(m.metrics?.e3_modules)} E3 mods · ${fig(m.metrics?.b3_edges)} B3 edges`],
         ['HEADLINE / DOSSIER', `${fig(m.metrics?.whole_headlines)} headlines · ${fig(m.metrics?.deep_dossiers)} dossiers`],
+        ['PHYSPROOF COMMIT', m.commits?.physproof?.slice(0, 10) || MISSING],
+        ['SYSTEM COMMIT', m.commits?.physproof_system?.slice(0, 10) || MISSING],
       ],
-      footer: `PhysProof ${String(m.commits?.physproof || '').slice(0, 10)} · System ${String(m.commits?.physproof_system || '').slice(0, 10)}`,
+      footer: 'JOURNAL',
       url: `https://physproof.thisness.us/#journal/${m.id}`,
       filename: `physproof-milestone-${m.id}`,
     };
+  }
+
+  /** The button that shows the receipt of an entry, and the receipt: the picture that its two buttons copy and save. */
+  function receipt(m) {
+    const box = domEl('div', 'j-receipt');
+    const show = async (on) => {
+      openReceipts[on ? 'add' : 'delete'](m.id);
+      toggle.textContent = on ? 'HIDE RECEIPT' : 'SHOW RECEIPT';
+      toggle.setAttribute('aria-expanded', String(on));
+      box.hidden = !on;
+      if (!on || box.querySelector('canvas')) return;
+      const mod = await loadReceiptCardMod().catch(() => null);
+      if (!mod) return box.replaceChildren('receipt_card.js DID NOT LOAD');
+      const spec = receiptSpec(m);
+      const canvas = domEl('canvas');
+      const note = domEl('span', 'c-sorry');
+      note.setAttribute('role', 'status');
+      const act = (text, tipKey, run, failed) => {
+        const b = button('btn', text, () => run(b).then(() => { note.textContent = ''; }, () => { note.textContent = failed; }), tipKey);
+        return b;
+      };
+      const acts = domEl('div', 'j-acts');
+      acts.append(
+        act('COPY PICTURE', 'journal.receipt_copy', (b) => mod.copyReceiptPicture(canvas, b), 'NOT COPIED · THIS BROWSER BLOCKS IT · USE DOWNLOAD PNG'),
+        act('DOWNLOAD PNG', 'journal.receipt_save', (b) => mod.downloadReceiptPicture(canvas, spec.filename, b), 'NOT SAVED · THIS BROWSER MADE NO PICTURE'),
+        note
+      );
+      box.replaceChildren(canvas, acts);
+      await mod.drawReceipt(canvas, spec);
+    };
+    const toggle = button('btn', '', () => {
+      show(box.hidden).then(() => box.scrollIntoView({ block: 'nearest' }));
+    }, 'journal.receipt');
+    show(openReceipts.has(m.id));
+    return [toggle, box];
   }
 
   function entryDetail(m) {
@@ -1154,14 +1187,11 @@ export async function mountJournalView(rootEl, opts = {}) {
       }, 'journal.ms_switch'));
     }
     acts.append(...linkButtons(m.links));
-    const copy = (text, tipKey, fn) => {
-      const b = button('btn', text, () => {
-        loadReceiptCardMod().then((mod) => mod[fn](receiptSpec(m), b)).catch(() => {});
-      }, tipKey);
-      return b;
-    };
-    acts.append(copy('COPY SVG', 'journal.copy_svg', 'copyReceiptSvg'), copy('COPY MD', 'journal.copy_md', 'copyReceiptMarkdown'));
-    acts.append(link('btn', '#', `#journal/${m.id}`, 'journal.x.link'));
+    const [receiptToggle, receiptBox] = receipt(m);
+    const copyMd = button('btn', 'COPY MD', () => {
+      loadReceiptCardMod().then((mod) => mod.copyReceiptMarkdown(receiptSpec(m), copyMd)).catch(() => {});
+    }, 'journal.copy_md');
+    acts.append(receiptToggle, copyMd, link('btn', '#', `#journal/${m.id}`, 'journal.x.link'));
 
     box.append(
       columns(facts([
@@ -1181,7 +1211,8 @@ export async function mountJournalView(rootEl, opts = {}) {
         ['PILLARS', (m.pp_tags || []).join(' ')],
         ['RTL', (m.rtl_blocks || []).map((blk) => button('j-mod-chip', blk, () => onOpenSiliconBlock?.(blk)))],
       ])),
-      acts
+      acts,
+      receiptBox
     );
     const own = catches.filter((c) => c.entry === m);
     if (own.length) box.append(catchTable(own, false));
