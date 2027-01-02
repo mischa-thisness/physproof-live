@@ -934,6 +934,7 @@ def extract_headline_scopes(
         r'\(pillar\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+'
         r'\(source\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+'
         r'\(grade\s*:=\s*([a-z_]+)(?:\s+"((?:\\.|[^"\\])*)")?\)\s+'
+        r'(?:\(not_verified\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+)?'
         r"\(axioms\s*:=\s*\[([^\]]*)\]\)"
         r'(?:\s+\(not_verified\s*:=\s*"((?:\\.|[^"\\])*)"\))?',
         re.DOTALL,
@@ -949,8 +950,8 @@ def extract_headline_scopes(
         source = _unescape_lean_string(m.group(3))
         grade = m.group(4).strip()
         detail = _unescape_lean_string(m.group(5) or "")
-        ax_raw = m.group(6)
-        not_verified = _unescape_lean_string(m.group(7) or "")
+        ax_raw = m.group(7)
+        not_verified = _unescape_lean_string(m.group(6) or m.group(8) or "")
         axioms = [_unescape_lean_string(a) for a in re.findall(r'"((?:\\.|[^"\\])*)"', ax_raw)]
         mod = resolve_decl_module(decl)
         entry: dict[str, Any] = {
@@ -970,6 +971,11 @@ def extract_headline_scopes(
             by_mod.setdefault(mod, []).append(entry)
         if grade in counts:
             counts[grade] += 1
+
+    # Lean checks these numbers. An entry in a form that the pattern above doesn't know would otherwise vanish without a word.
+    stated = sum(int(n) for n in re.findall(r"^assert_headline_scope_count\s+(\d+)", code, re.M))
+    if stated and stated != len(scopes):
+        raise SystemExit(f"headline_scope: read {len(scopes)} entries, but the Lean files state {stated}")
 
     return scopes, by_decl, by_mod, counts
 

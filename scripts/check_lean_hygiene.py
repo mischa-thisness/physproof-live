@@ -155,9 +155,16 @@ VENDOR_SORRY_PINNED_CEILINGS: dict[str, int] = {
 VENDOR_EXCEPTION_DIR = Path(__file__).resolve().parent / "vendor_exceptions"
 VENDOR_EXCEPTION_LISTS: dict[str, tuple[str, int]] = {
     "vendor/openai-cosmic-censorship": ("openai-cosmic-censorship.json", 42),
+    "vendor/openai-math/OAI/MathematicalPhysics/NewtonianGravity": ("openai-newtonian-gravity.json", 23),
 }
 # Rules that a list may relax. Everything else stays forbidden in every vendored file.
 VENDOR_EXCEPTION_RULES: frozenset[str] = frozenset({"elab", "meta_elab_attr", "initialize", "IO.", "modifyEnv"})
+# These two files store tables of numbers as text, and the letters GPL stand in that text by chance.
+# Only here may a list name the licence rule. In every other file the rule stays as it is.
+VENDOR_CHANCE_LETTERS: dict[str, frozenset[str]] = {
+    f"vendor/openai-math/OAI/MathematicalPhysics/NewtonianGravity/Two/VF/Checker/{name}.lean": frozenset({"GPL/AGPL copyleft"})
+    for name in ("Tile1", "Tile3")
+}
 STANDARD_AXIOMS: frozenset[str] = frozenset({"propext", "Classical.choice", "Quot.sound"})
 
 # Exact per-file ceiling for `native_decide` tactic invocations (burned down permanently to 0).
@@ -1160,7 +1167,10 @@ def load_vendor_exceptions(
                 problems.append(f"the list is for `{doc['tree']}`")
             if len(files) != count:
                 problems.append(f"the list names {len(files)} files, {count} are allowed")
-            bad_rules = sorted({r for f in files.values() for r in f["rules"]} - VENDOR_EXCEPTION_RULES)
+            bad_rules = sorted({
+                r for path, f in files.items()
+                for r in set(f["rules"]) - VENDOR_EXCEPTION_RULES - VENDOR_CHANCE_LETTERS.get(f"{tree}/{path}", frozenset())
+            })
             if bad_rules:
                 problems.append(f"rules that no list may relax: {', '.join(bad_rules)}")
             if kernel["accepted"] is not True:
@@ -1277,9 +1287,9 @@ def check_vendor_tree(
         tree_meta = registered.get(tree_key)
         if tree_meta and str(tree_meta.get("license") or "").strip().lower() == "apache-2.0":
             for label, rx in APACHE_FORBIDDEN_SUBLICENSE_PATTERNS:
-                m = rx.search(src)
-                if m:
-                    ln = src.count("\n", 0, m.start()) + 1
+                hits = list(rx.finditer(src))
+                if hits and len(hits) != expected.get(label):
+                    ln = src.count("\n", 0, hits[0].start()) + 1
                     violations["vendor_sublicense_mismatch"].append(
                         f"{rel}:{ln}: unexpected `{label}` inside pure Apache-2.0 tree `{tree_key}`"
                     )

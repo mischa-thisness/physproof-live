@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+<rect width="960" height="640" fill="#000000"/>
+<text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="650" fill="#EEF2F8" text-anchor="start">Curvature without limit, in plain sight: the heat rule doesn’t forbid it</text>
+<line x1="36" y1="58" x2="924" y2="58" stroke="#1F2735" stroke-width="1"/>
+<text x="36" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B97AC" text-anchor="start">PP-0591, PP-0592 · CosmicCensorshipHeatRule · empty space, four dimensions · theorem by OpenAI, the link to the heat rule is ours</text>
+<rect x="36" y="98" width="420" height="300" rx="4" fill="#0B101A" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="50" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#38BDF8" text-anchor="start">A spacetime with nothing in it but gravity (sketch)</text>
+<path d="M70.0 340.0 L290.0 340.0 L290.0 240.0 L180.0 172.0 Z" fill="#38BDF8" stroke="none" stroke-width="0" fill-opacity="0.14"/>
+<path d="M180.0 172.0 L290.0 240.0 L290.0 128.0 L236.0 128.0 Z" fill="#FBBF24" stroke="none" stroke-width="0" fill-opacity="0.14"/>
+<line x1="70" y1="340" x2="300" y2="340" stroke="#EEF2F8" stroke-width="2.4"/>
+<text x="178" y="360" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#EEF2F8" text-anchor="middle">starting conditions</text>
+<path d="M70 340 L180 172" fill="none" stroke="#8B97AC" stroke-width="1.2"/>
+<line x1="180" y1="172" x2="290" y2="240" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="180" cy="172" r="6" fill="#F87171" stroke="#F87171" stroke-width="2" fill-opacity="0.9"/>
+<text x="150" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#F87171" text-anchor="middle">curvature without limit</text>
+<text x="304" y="240" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FBBF24" text-anchor="start">edge: up to here the start</text>
+<text x="304" y="255" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FBBF24" text-anchor="start">settles everything</text>
+<text x="304" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#FBBF24" text-anchor="start">beyond: it goes on, smooth</text>
+<text x="304" y="175" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#FBBF24" text-anchor="start">and empty</text>
+<line x1="140" y1="300" x2="262" y2="262" stroke="#34D399" stroke-width="1.8"/>
+<line x1="262" y1="262" x2="256.0" y2="268.7" stroke="#34D399" stroke-width="1.8"/>
+<line x1="262" y1="262" x2="253.3" y2="259.9" stroke="#34D399" stroke-width="1.8"/>
+<text x="304" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#34D399" text-anchor="start">every event can signal a light</text>
+<text x="304" y="315" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#34D399" text-anchor="start">ray that never ends</text>
+<circle cx="140" cy="300" r="3.5" fill="#34D399" stroke="#34D399" stroke-width="1"/>
+<rect x="476" y="98" width="448" height="300" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="490" y="120" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">Why the heat rule can’t forbid it</text>
+<rect x="560" y="140" width="280" height="52" rx="4" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.2" fill-opacity="0.12"/>
+<text x="700.0" y="162" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#FBBF24" text-anchor="middle">heat rule on light beams</text>
+<text x="700.0" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">heat = temperature × change of entropy</text>
+<rect x="560" y="232" width="280" height="52" rx="4" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2" fill-opacity="0.12"/>
+<text x="700.0" y="254" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#38BDF8" text-anchor="middle">empty space: no heat</text>
+<text x="700.0" y="272" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">light beams lose no area to this order</text>
+<rect x="560" y="324" width="280" height="52" rx="4" fill="#34D399" stroke="#34D399" stroke-width="1.2" fill-opacity="0.12"/>
+<text x="700.0" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12" font-weight="650" fill="#34D399" text-anchor="middle">Einstein’s equation</text>
+<text x="700.0" y="364" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C5CEDB" text-anchor="middle">with any cosmological constant</text>
+<line x1="700" y1="194" x2="700" y2="228" stroke="#8B97AC" stroke-width="1.8"/>
+<line x1="700" y1="228" x2="695.4" y2="220.3" stroke="#8B97AC" stroke-width="1.8"/>
+<line x1="700" y1="228" x2="704.6" y2="220.3" stroke="#8B97AC" stroke-width="1.8"/>
+<line x1="692" y1="286" x2="692" y2="320" stroke="#8B97AC" stroke-width="1.8"/>
+<line x1="692" y1="320" x2="687.4" y2="312.3" stroke="#8B97AC" stroke-width="1.8"/>
+<line x1="692" y1="320" x2="696.6" y2="312.3" stroke="#8B97AC" stroke-width="1.8"/>
+<line x1="708" y1="320" x2="708" y2="286" stroke="#8B97AC" stroke-width="1.8"/>
+<line x1="708" y1="286" x2="712.6" y2="293.7" stroke="#8B97AC" stroke-width="1.8"/>
+<line x1="708" y1="286" x2="703.4" y2="293.7" stroke="#8B97AC" stroke-width="1.8"/>
+<rect x="36" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#34D399" stroke-width="1.2"/>
+<text x="50" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#34D399" text-anchor="start">What is proved</text>
+<text x="50" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  OpenAI: a whole open set of starts leads to such</text>
+<text x="61" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">a spacetime. 4,295 files, checked again by Lean’s kernel.</text>
+<text x="50" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Ours: the heat rule holds in every chart of it, also</text>
+<text x="61" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">beyond the edge.</text>
+<text x="50" y="592" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B97AC" text-anchor="start">Standard axioms only.</text>
+<rect x="494" y="416" width="430" height="188" rx="4" fill="#0B101A" stroke="#F87171" stroke-width="1.2"/>
+<text x="508" y="440" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F87171" text-anchor="start">What it doesn’t say</text>
+<text x="508" y="466" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  That such a start is typical, or that it happens in our</text>
+<text x="519" y="486" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">universe. Open only means: small changes don’t undo it.</text>
+<text x="508" y="506" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  Anything about matter or quantum effects.</text>
+<text x="508" y="526" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C5CEDB" text-anchor="start">•  No review by outside experts is known to us.</text>
+</svg>

@@ -62,6 +62,7 @@ LOCKED_AUTHORS = 8
 ARCHIVE_KEYS = {
     "upload_type", "title", "creators", "description", "access_right", "license", "language", "keywords", "related_identifiers",
 }
+ARCHIVE_OPTIONAL_KEYS = {"communities"}
 ARCHIVE_TAGS = {"a", "br", "code", "em", "li", "ol", "p", "strong", "ul"}
 RUN_BLOCK = re.compile(r"<!-- docs-gate:run -->\s*\n```bash\n(.*?)```", re.S)
 
@@ -303,7 +304,14 @@ def check_archive(repo: Repo) -> list[str]:
     title, licence, authors = citation(repo.read(CITATION))
     about = data.get("description", "")
     found = [f"{ARCHIVE}: {key} is missing" for key in sorted(ARCHIVE_KEYS - data.keys())]
-    found += [f"{ARCHIVE}: {key} is not expected here" for key in sorted(data.keys() - ARCHIVE_KEYS)]
+    found += [f"{ARCHIVE}: {key} is not expected here" for key in sorted(data.keys() - ARCHIVE_KEYS - ARCHIVE_OPTIONAL_KEYS)]
+    if "communities" in data:
+        comms = data["communities"]
+        if not isinstance(comms, list) or not comms or not all(
+            isinstance(c, dict) and set(c.keys()) == {"identifier"} and isinstance(c["identifier"], str) and bool(re.fullmatch(r"[a-z0-9][a-z0-9-]*", c["identifier"]))
+            for c in comms
+        ):
+            found.append(f"{ARCHIVE}: communities must be a non-empty list of {{\"identifier\": \"slug\"}} entries")
     if data.get("title") != title:
         found.append(f"{ARCHIVE}: the title is “{data.get('title')}”, {CITATION} has “{title}”")
     if not authors or data.get("creators") != authors:

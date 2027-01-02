@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.AlgorithmicInfo.NewtonianSurvivalUncomputabilityBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "ab8d36701639ed7265c65fc5190f612587b89fe287e8ed8a914140229b75a43f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Soften Newton’s attraction and let the softening go to zero. The chance that random bodies last stays 1 all the way. For up to five bodies that is Newton’s value. From six on, Newton’s value is lower, and no program can calculate it.",
+    "formal_envelope": "At least two equal masses with total mass one in two or three dimensions, G = 1. Every position and velocity follows a bell curve. Last means: a motion without collision from time zero to one.",
+    "proof_engine": "Puts three results together: OpenAI’s theorems on up to five and on six bodies, our proof that halting probabilities can’t be calculated, and our theorem on softened attraction. New is that softened orbits tend to Newton’s orbit wherever that lasts."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.AlgorithmicInfo.NewtonianSurvivalUncomputability.softened_converges_uniformly_to_newtonian_on_surviving"
+    ],
+    "audit_notes": "Standard axioms only. OpenAI’s theorems were checked a second time by Lean’s kernel. We know of no outside review of them."
+  },
+  "literature": {
+    "bib_keys": [
+      "OpenAIMath2026",
+      "Chaitin1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math, commit a2bbc6fd of 31 December 2026, folder NewtonianGravity",
+        "role": "Six bodies and the halting probability"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "NewtonianSurvivalUncomputabilityBridge",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "OpenAI gives the chance as a halting probability. That it can’t be calculated, and the comparison with softening, are added here.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not in Mathlib.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Ideal points, equal masses, bell-curve starts, one unit of time.",
+      "where_idealization_breaks": [
+        "Other masses or other laws for the starts.",
+        "How large the jump is.",
+        "Real bodies and general relativity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each single orbit that lasts is reached by the softened ones, as closely as you like. So you would expect the chances to agree in the limit. They do for up to five bodies. From six on, some starts have no orbit in Newton’s theory, but the softened theory has one for them as well, for every softening. That is the whole difference.",
+    "paper_vs_kernel_trap": "The softened chance is 1 for every start, so nothing subtle happens on that side. The jump comes only from Newton’s side. And “can’t be calculated” doesn’t mean that nothing is known: a program can come closer and closer from below. It can never name the gap that remains.",
+    "key_equation_ascii": "P_soft(a) = 1 for all a > 0;  a -> 0:  limit 1 = P_Newton for n <= 5,  limit 1 > P_Newton for n >= 6",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ],
+    "try_it": "Simulate six equal points many times with a small softening. Every run reaches time one. Make the softening a thousand times smaller: still every run does. No such series of runs tells you Newton’s own chance, because that one is below 1."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At most five bodies",
+      "formal_binder": "n ≤ 5",
+      "what_breaks_if_dropped": "From six bodies on Newton’s chance is below 1, and the limit misses it.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.AlgorithmicInfo.NewtonianSurvivalUncomputability.newtonian_cutoff_cliff_sharp_threshold",
+      "witness_module": "PhysProof.Foundations.AlgorithmicInfo.NewtonianSurvivalUncomputabilityBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.AlgorithmicInfo.NewtonianSurvivalUncomputability.newtonian_cutoff_cliff_sharp_threshold",
+    "informal_claim": "For n ≥ 2 equal masses 1/n with G = 1 in two or three dimensions and independent standard Gaussian starts, the probability that the Plummer-softened motion lasts on [0, 1] is 1 for every r_min > 0. For n ≤ 5 the unsoftened probability is 1 as well. For n ≥ 6 it lies strictly between 0 and 1 and is not a computable real number, so the softened probabilities don’t converge to it as r_min → 0.",
+    "key_tactic_idioms": [
+      "positivity",
+      "linarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "If a limit jumps, say which side does the jumping.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find a law for the starts for which the jump can be bounded by a number."
+}

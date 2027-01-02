@@ -65,7 +65,7 @@ const TEXTS = {
   rail: () => 'A dead end helps if the next attempt knows about it. This goes back to the start.',
   integrity: () => ['Is the file complete and unchanged?', 'Your browser has just worked out its checksums again. They would show a missing or a changed byte. They don’t say whether the results in it are right.'],
 
-  // ── 1 PROPOSE ──
+  // 1 PROPOSE
   's.propose': () => ['Most ideas are wrong, so try many.', 'Each point is one attempt, hanging below the one that it grew out of. The dead ends stay in the picture, because whoever shows only the winners hides how many tickets were bought.', 'Green: a proof checker accepted it. Amber ring: calculated, not proved. Red cross: failed, or a fake that had to be caught. Grey square: a test of the tools.'],
   'k.cert': () => 'A green point: a proof checker read this result and found no mistake. The label is only shorthand for it.',
   'k.num': () => 'An amber ring: a number from a long calculation. It is a good hint, but nobody has proved it.',
@@ -78,22 +78,24 @@ const TEXTS = {
   epoch: () => ['One campaign, from its first question to its last attempt.', 'The lines show which attempt grew out of which.'],
   'eng.frontier': ({ sim }) => ['What the library still takes on trust.', `Red is assumed, not proved. Amber is a proof with a hole in it. Neither can hide, because Lean lists what a proof rests on.${sim?.frontier.open.some((o) => /riemann_hypothesis/.test(o.name)) ? ' Some are famous open problems, such as the Riemann hypothesis, so this list won’t be empty soon.' : ''}`],
 
-  // ── 2 REFUTE ──
+  // 2 REFUTE
   's.refute': ({ W }) => ['One counterexample is enough.', `A million examples don’t prove a rule, but a single one kills it. So before anybody spends days on a proof, the engine looks for numbers that break the statement. In a trial it stopped ${W.SCREENED.stopped} of ${W.SCREENED.total} planned steps.`],
   'eng.s.refute': ({ W }) => [`${W.WITNESSES.length} rules that sound right and are wrong.`, 'Each promises that a value never crosses a limit, and one example crosses it. A long bar: by a lot. A short one: by a hair. That they fail was known. New are the exact numbers and a proof for each. Pick a rule to read its story.'],
   'verdict.holds': () => 'These numbers meet every condition and still break the rule. So the rule is false.',
   'verdict.none': () => 'These numbers meet the conditions, and the rule survives them. That doesn’t make it true: they are only no counterexample.',
   'verdict.broken': () => 'These numbers don’t meet the conditions. They cheat, so they say nothing about the rule.',
   'eng.cx.mirage': () => ['Sometimes the computer sees things.', 'The search uses rounded numbers, because they are fast, and rounding can invent a success. In the first row it saw a gain of about a millionth. With exact fractions nothing was left of it. The other two gains shrank, but they are real.'],
+  'eng.r7.funnel': ({ r7 }) => ['Count what got stopped, too.', r7 ? `Log of round 7: ${r7.funnel.critic} sent back by critics before the proof, ${r7.funnel.blindReader} by blind readers after it, ${r7.funnel.passed} passed. Statements planted to test the critics are counted apart.` : 'The log also holds the drafts that were sent back.'],
 
-  // ── 3 PROVE ──
+  // 3 PROVE
   's.prove': ({ bench: b }) => ['The same exam, again and again.', `The model gets the same ${b ? `${b.targets.length} ` : ''}tasks in every round, reads the error messages and tries again. It doesn’t mark its own work: the gates in the table do. This is one exam of one model, and no more than that.`],
   'eng.bench.table': () => ['One row for each task, one square for each hurdle.', 'First: does it prove what was asked, without extra assumptions? Second: does a reader who doesn’t know the author find a trick? Third: does a second checker agree? That square stays empty if the proof uses the large library Mathlib.'],
   'eng.bench.rounds': ({ bench: b }) => ['Error messages help.', `${b.rounds.map((r) => r.solved).join(', then ')} of ${b.rounds.at(-1).total}. Only the first figure is a first try.`],
   'eng.bench.transfer': ({ bench: { strict: { evolve: a, held_out: u } } }) => [u.after.solved > u.before.solved ? 'Does it learn something general?' : 'It memorised more than it understood.', `The engine wrote down rules for itself. With them it solves ${a.after.solved} of the ${a.after.total} tasks that they came from, instead of ${a.before.solved}. Of ${u.after.total} new tasks it solves ${u.after.solved}, and without the rules it was ${u.before.solved}.${u.after.probes < u.before.probes ? ` They do save attempts there: ${u.after.probes} instead of ${u.before.probes}.` : ''}`],
   'eng.bench.loop': ({ bench: b }) => ['Give up before you cheat.', `If a proof doesn’t work, it is tempting to make the task easier. After ${b.loop[0].patience} failures at the same place the engine stops instead, and says where.`],
+  'eng.r7.paired': ({ r7 }) => ['Not every lead is real.', r7 ? `One setup could look up definitions, the other couldn’t: ${r7.paired.frozen.final_solved} against ${r7.paired.baseline.final_solved} of ${r7.paired.n} unseen tasks. Chance makes such a gap about one time in ${Math.round(1 / r7.paired.final.mcnemar_p)}, so it stays undecided.` : 'A gap that chance could make stays undecided.'],
 
-  // ── 4 AUDIT ──
+  // 4 AUDIT
   's.audit': () => ['Correct is not yet honest.', 'A proof can be without mistakes and still say almost nothing, because its statement was made easier on the way. A proof checker can’t see that. So somebody who didn’t write it looks for such tricks.'],
   'eng.fault': ({ bench: b }) => {
     if (!b) return ['A fire drill.', 'Proofs with a known trick are mixed in without a label, to see whether the gates notice.'];
@@ -103,7 +105,7 @@ const TEXTS = {
   'eng.catch.days': ({ journal: j }) => ['Mistakes, day by day.', `Light: found in time. Red: found only when the work was already in the library${j ? `, ${j.catches.filter((c) => !c.before).length} of ${j.catches.length}` : ''}. Red shows what the review misses.`],
   'eng.catch.read': () => ['One mistake and its repair.', 'First the shortcut that somebody took, then what was done instead. The words come straight from the journal, so they are technical.'],
 
-  // ── 5 ATTACK ──
+  // 5 ATTACK
   's.attack': ({ attack: a }) => {
     const done = a?.three?.done, runs = ['one', 'two', 'three'].map((k) => a?.[k]), sum = (k) => runs.reduce((s, r) => s + (r?.[k] ?? 0), 0);
     return ['Try to forge a proof.', `This is a real proof of only 30 bytes, and the real program that checks it. ${done ? `Your browser has just forged it in ${sum('n').toLocaleString('en-US')} ways. ${sum('a')} got through${a.others ? '' : ', and each of them is a correct proof with its steps in another order'}.` : 'Your browser forges it in more than two million ways and asks the program each time.'} All this is about the small checker for a bare chip, not about Lean.`];
@@ -116,7 +118,7 @@ const TEXTS = {
   'eng.att.admitted': ({ attack: a }) => (a?.others ? null : ['The ones that got through.', 'Each button is one of them, with its hints in the new order. It is like a recipe in which some steps can change places. Press one to load it.']),
   'eng.att.codes': () => ['Who caught what.', 'How many double forgeries each rule of the checker stopped. The bars are squeezed: a little more length can stand for ten times as many.'],
 
-  // ── 6 ADMIT ──
+  // 6 ADMIT
   's.admit': () => ['A diary that nobody can quietly rewrite.', 'Every entry carries a fingerprint of the one before. If somebody changes an old one, the next no longer fits. The chain protects the record. Whether a result is right is decided in the stages before.'],
   'eng.chain': () => ['Play the forger.', 'Green blocks passed a proof checker, amber ones were calculated or measured. FLIP ONE BIT changes one block, and the links behind it break. FLIP AND RE-LINK repairs the links as well. Then only the last fingerprint gives it away, and that is why the file is signed.'],
   'chain.ok': () => 'Every fingerprint fits. This copy hangs together.',

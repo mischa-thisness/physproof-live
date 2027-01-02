@@ -1306,6 +1306,113 @@ def build_cheat_the_kernel(physproof_dir: pathlib.Path, live_dir: pathlib.Path) 
     }
 
 
+def build_gravity_halting(physproof_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
+    dc_rel = "PhysProof/Foundations/Pregeometry/DiscreteCurvatureOrbitBridge.lean"
+    dcr_rel = "PhysProof/Foundations/Pregeometry/DiscreteCurvatureReggeBridge.lean"
+    uhu_rel = "PhysProof/Foundations/AlgorithmicInfo/UniversalHaltingUncomputability.lean"
+    snc_rel = "PhysProof/Physics/Gravity/SoftenedNewtonianCompleteness.lean"
+
+    dc_src = (physproof_dir / dc_rel).read_text(encoding="utf-8")
+    dcr_src = (physproof_dir / dcr_rel).read_text(encoding="utf-8")
+    uhu_src = (physproof_dir / uhu_rel).read_text(encoding="utf-8")
+    snc_src = (physproof_dir / snc_rel).read_text(encoding="utf-8")
+
+    dc_line = _find_line(dc_src, "theorem positive_curvature_triangulation_finite_orbit")
+    dcr_line = _find_line(dcr_src, "theorem simplicial_positive_curvature_orbit_regge_deficit_pos")
+    uhu_line = _find_line(uhu_src, "theorem universal_prefix_halting_prob_uncomputable")
+    snc_line = _find_line(snc_src, "theorem softened_newtonian_global_flow_and_conservation")
+
+    proofs_map = _proof_by_key(live_dir)
+    closure = proofs_map.get("discrete_curvature_orbit")
+    if not closure:
+        raise ValueError("Missing discrete_curvature_orbit entry in public/data/proofs.json")
+    raw_bytes = int(_need(closure, "raw_bytes"))
+    gz_bytes = int(_need(closure, "gz_bytes"))
+
+    regimes = [
+        {
+            "id": "n24",
+            "label": "2 to 4 bodies",
+            "verdict": "Almost every start moves forever and ends up with steady speeds",
+            "tone": "ok",
+            "survival": "1 (a.e.)",
+            "computability": "Global collision-free motion for almost all starts",
+            "theorem": "newtonian_sharp_escape_thresholds (PP-0554)",
+            "attribution": "OpenAI Math Dec 31 (restated in PhysProof)",
+            "source": "2D/3D idealized positive point masses, G = 1",
+            "not_covered": "Newton's pull is assumed, not derived; solid bodies and GR excluded",
+        },
+        {
+            "id": "n5",
+            "label": "5 bodies",
+            "verdict": "Almost every start moves forever, some faster and faster",
+            "tone": "warn",
+            "survival": "1 (a.e.)",
+            "computability": "diam(q(t))/t -> inf on a positive-volume set",
+            "theorem": "newtonian_sharp_escape_thresholds (PP-0554)",
+            "attribution": "OpenAI Math Dec 31 (restated in PhysProof)",
+            "source": "2D/3D idealized positive point masses, G = 1",
+            "not_covered": "Newton's pull is assumed, not derived; no finite-time blow-up a.e.",
+        },
+        {
+            "id": "n6",
+            "label": "6 bodies or more",
+            "verdict": "A real share of the starts reaches infinity in finite time",
+            "tone": "bad",
+            "survival": "Omega_U, between 0 and 1",
+            "computability": "Not a computable real (no computable error modulus)",
+            "theorem": "PP-0553 (OpenAI) + universal_prefix_halting_prob_uncomputable (PP-0576 / PP-0578)",
+            "attribution": "OpenAI halting realization + PhysProof uncomputability proof",
+            "source": "G = 1, d in {2, 3}, equal masses 1/N, i.i.d. stdGaussian starts on [0, 1], fixed v2(log2 log2 |x|) decoder; binary single-valued prefix-free R.E. universal machine",
+            "not_covered": "Newton's pull is assumed, not derived; fixed decoder and idealized point masses only",
+        },
+        {
+            "id": "cutoff",
+            "label": "softened pull",
+            "verdict": "Every start moves forever",
+            "tone": "ok",
+            "survival": "1 (every start)",
+            "computability": "Computable constant 1; converges uniformly on surviving [0,1] orbits as r_min -> 0+",
+            "theorem": "softened_newtonian_global_flow_and_conservation (PP-0577) & newtonian_cutoff_cliff_sharp_threshold (PP-0578)",
+            "attribution": "PhysProof, own proofs",
+            "source": "PP-0577: G > 0, m_i > 0, r_min > 0 Plummer ODE (all N >= 2, d >= 1); PP-0578: G = 1, m_i > 0 on [0, 1] for convergence, and N >= 2, G = 1, m_i = 1/N, d in {2, 3}, i.i.d. stdGaussian on [0, 1] for cutoff cliff",
+            "not_covered": "The softened (Plummer) pull is put in, not derived. Nothing here is about horizons in general relativity",
+        },
+    ]
+
+    return {
+        "slug": "gravity-halting",
+        "index": "14",
+        "title": "Gravity as a halting machine",
+        "summary": "Give six equal point masses random starts under Newton's pull. The chance that they all last until time one is the chance that a random computer program stops (OpenAI, 31 December 2026), and no computer can calculate it to any wished accuracy (our proof). Soften the pull at any short distance and the chance is 1. Newton's pull and the softening are put in, not derived.",
+        "journal_blurb": "Six point masses, a chance that no computer can find, and how a softened pull removes the problem.",
+        "metric": f"six bodies: not computable · softened: 1 · {gz_bytes // 1024} KiB proof",
+        "tone": "ok",
+        "pillar": "gravity-holography",
+        "pillar_label": "Gravity & Algorithmic Info",
+        "pillars": ["gravity-holography", "compute-info-silicon"],
+        "scope_badge": "OpenAI E0 + Own Bridges · 3-Kernel Proof",
+        "spdx_cone": "CC0-1.0 / Apache-2.0",
+        "verify_keys": ["discrete_curvature_orbit"],
+        "sources": [
+            _src_entry("physproof", uhu_rel, "UniversalHaltingUncomputability.lean (PP-0576)", line=uhu_line),
+            _src_entry("physproof", snc_rel, "SoftenedNewtonianCompleteness.lean (PP-0577)", line=snc_line),
+            _src_entry("physproof", dcr_rel, "DiscreteCurvatureReggeBridge.lean (PP-0575)", line=dcr_line),
+            _src_entry("physproof", dc_rel, "DiscreteCurvatureOrbitBridge.lean (PP-0556)", line=dc_line),
+        ],
+        "data": {
+            "closure_key": "discrete_curvature_orbit",
+            "closure_decls": 3670,
+            "closure_raw_bytes": raw_bytes,
+            "closure_gz_bytes": gz_bytes,
+            "regimes": regimes,
+            "attribution_note": "Credit: PP-0551 to PP-0556 are OpenAI's Lean theorems of 31 December 2026, restated in PhysProof. PP-0575 (Regge deficit), PP-0576 (halting probabilities are not computable), PP-0577 (softened pull) and PP-0578 (the cliff as the softening goes to zero) are PhysProof's own.",
+            "regge_note": "Also here: a triangulation whose corners have degree 5 or 10, with no two corners of degree 10 next to each other, closes up (OpenAI) with a positive total angle deficit (ours). Exactly, PP-0575 assumes globally on D that r^[10] = id, s^2 = id, (r o s)^[3] = id, and every edge hits r^[5] = id (OpenAI PP-0556), plus orbit-local no_loops and simple_edges on the connected orbit; proves chi >= 1 and, for every valid Euclidean EdgeLengths metric, total Regge angle deficit sum delta_v = 2 pi chi >= 2 pi (3D/4D Regge and GR stay open).",
+            "scope_note": "Newton's pull and the softening are put in, not derived from information. Nothing in this exhibit changes a link on the map from information to gravity (#lab/chain), and no proof here is about horizons in general relativity.",
+        },
+    }
+
+
 def generate_payload(physproof_dir: pathlib.Path, system_dir: pathlib.Path, forge_dir: pathlib.Path, live_dir: pathlib.Path) -> dict:
     return {
         "schema": "physproof-exhibits-v2",
@@ -1323,6 +1430,7 @@ def generate_payload(physproof_dir: pathlib.Path, system_dir: pathlib.Path, forg
             build_kerr_spin_paradox(physproof_dir),
             build_neural_to_cmos_envelope(physproof_dir, system_dir, live_dir),
             build_cheat_the_kernel(physproof_dir, live_dir),
+            build_gravity_halting(physproof_dir, live_dir),
         ],
     }
 

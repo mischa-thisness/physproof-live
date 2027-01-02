@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SingleSetSmearingThreshold",
+  "fingerprints": {
+    "decl_sig_sha256": "f5098d7d45b6b3830066a7ecee74178aa1e75988031cc073f7dc228f2ebd75b7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "b6c9c5150777c48f671a48dc029544a046e90d703d1a3f9494bc1f6afc17b0b5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "To read the curvature at one point of 4D de Sitter space from a single random set of dots, one must blend over a far longer length than the spacing of the dots. The exact limit is an exponent of 3/5.",
+    "formal_envelope": "Four-dimensional de Sitter spacetime in flat slices, a diamond between two events, and dots that fall at random with even density ρ. The count around the later event is blended with weight ε = ρ^(−α).",
+    "proof_engine": "The scatter of the count is an integral over pairs of dots. A sharper estimate of it has the size ρ ε² √(ερ), and for the constant field it is matched by a bound from below. Both meet at α = 3/5."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.SingleSetSmearingThreshold.smearedSprinkledOperator4_const_one_lower_threshold",
+      "PhysProof.Pregeometry.SingleSetSmearingThreshold.witness_single_set_smearing_threshold"
+    ],
+    "audit_notes": "Standard axioms only. The scaling of the scatter was also worked out by hand. An earlier file of the library needed α above 2/3."
+  },
+  "literature": {
+    "bib_keys": [
+      "Sorkin2007Nonlocality",
+      "BenincasaDowker2010",
+      "BelenchiaBenincasaDowker2016",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Sorkin2007Nonlocality",
+        "ref": "Does Locality Fail at Intermediate Length-Scales, arXiv:gr-qc/0703099",
+        "role": "The idea of blending over many neighbours"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SingleSetSmearingThreshold",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The papers treat the mean over many sets and estimate the scatter. Here the scatter of one set is bounded from both sides.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Poisson measures, not this operator.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One point in one flat-sliced chart of 4D de Sitter spacetime; smooth fields for α between 3/5 and 1, the constant field for the bound from below.",
+      "where_idealization_breaks": [
+        "Other curved spacetimes.",
+        "The action of a whole region.",
+        "Experiments: limits on waves in a smooth spacetime don’t carry over to random dots without a further argument."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "You want to know how space bends at one spot, and all you have is a cloud of random dots. Count them, and the result jumps about, because the dots are random. So you average over neighbours. Over too few, and the noise wins. This file finds the exact point where one cloud becomes enough.",
+    "paper_vs_kernel_trap": "If you may average over many independent clouds, no long blending length is needed. The limit is about a single one. And nature, if it is made of dots, has only one.",
+    "key_equation_ascii": "one set works for 3/5 < alpha < 1;  length ~ d^(2/5) R^(3/5)",
+    "glossary_anchors": [
+      "causal-set-pregeometry"
+    ],
+    "try_it": "Take dots a Planck length apart, 1.6 · 10⁻³⁵ m, and a universe of today’s size, 1.37 · 10²⁶ m. Then d^(2/5) R^(3/5) is about 58 m. In the example in the file, the scatter stays below the curvature itself only if the blending length is above 10 m."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "More blending than the exponent 3/5",
+      "formal_binder": "3 / 5 < α",
+      "what_breaks_if_dropped": "For the constant field the scatter of a single set grows without limit below 3/5, and at 3/5 it stays above a positive number.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.SingleSetSmearingThreshold.smearedSprinkledOperator4_const_one_lower_threshold",
+      "witness_module": "PhysProof.Foundations.Pregeometry.SingleSetSmearingThreshold"
+    },
+    {
+      "hypothesis_label": "Less blending than the exponent 1",
+      "formal_binder": "α < 1",
+      "what_breaks_if_dropped": "At α = 1 the blending covers so much that the mean itself is wrong. The file shows it for one diamond.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.SingleSetSmearingThreshold.witness_single_set_smearing_threshold",
+      "witness_module": "PhysProof.Foundations.Pregeometry.SingleSetSmearingThreshold"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.0,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.SingleSetSmearingThreshold.smearedSprinkledOperator4_above_threeFifths_limit",
+    "informal_claim": "In 4D de Sitter spacetime, for a smooth field and 3/5 < α < 1, the smeared Benincasa–Dowker operator of a single Poisson sprinkling with smearing ε = ρ^(−α) tends to □φ − Rφ/2 at the tip of the diamond, in mean square and in probability, and almost surely along densities 2^m.",
+    "key_tactic_idioms": [
+      "calc",
+      "positivity",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "If a limit holds from some exponent on, prove what happens below it, or say that you don’t know.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the scatter for the action of a whole region, or for a spacetime whose curvature changes."
+}

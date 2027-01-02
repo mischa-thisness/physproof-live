@@ -587,7 +587,7 @@ const DEFAULT_STAGE = 'refute';
 export async function mountEngineObservatory(rootEl, opts = {}) {
   if (!rootEl) return null;
   ensureEngineCss();
-  const [parts, witness, words] = await Promise.all([import(assetUrl('./engine_stages.js')), import(assetUrl('./engine_witness.js')), import(assetUrl('./engine_plain.js'))]);
+  const [parts, witness, words, r7mod] = await Promise.all([import(assetUrl('./engine_stages.js')), import(assetUrl('./engine_witness.js')), import(assetUrl('./engine_plain.js')), import(assetUrl('./engine_r7.js'))]);
   const { h, nf, day } = parts;
 
   const state = {
@@ -602,6 +602,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     sim: undefined, // the figures of /forge-status.json
     bench: undefined, // the figures of /bench-v1.json
     journal: undefined, // the catches and axiom counts of /chronicle.json
+    r7: undefined, // the Round 7 funnel & paired benchmark of /data/engine-r7.json
     attack: undefined, // the forgeries that this browser tried on stage0_lrat.wasm
   };
   let destroyed = false, paused = false, loads = 0;
@@ -629,7 +630,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     opts.onOpenStack ? h('button', { type: 'button', class: 'eg-link', on: { click: (e) => { e.stopPropagation(); opts.onOpenStack(); } } }, 'vertical proof ray: STACK') : null);
 
   const stage0 = { rest };
-  const S = parts.createStages({ state, witness, stage0, refresh, opts: { ...opts, plain, root: rootEl, targetModule: resolveEngineTargetModule, awaiting: AWAITING } });
+  const S = parts.createStages({ state, witness, stage0, refresh, r7mod, opts: { ...opts, plain, root: rootEl, targetModule: resolveEngineTargetModule, awaiting: AWAITING } });
   const { stages } = S;
   const cells = stages.map(({ id, name }, i) => {
     const mini = h('span', { class: 'eg-mini' }), n = h('span', { class: 'eg-n' }, '…'), unit = h('span', { class: 'eg-u' }), extra = h('span');
@@ -677,7 +678,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const links = !chain ? '' : chain.ok ? `${chain.checked} of ${head.episodeCount} links` : chain.available ? `chain broken: ${chain.reason}` : 'chain not checked, no SHA-256 here';
     const signed = seal?.source === 'local-ram' ? 'local file' : seal?.hasEd25519Header ? 'Ed25519' : 'no signature header';
     wholeLine.textContent = head ? `/engine.bin ${nf(head.byteLength)} B, CRC32 ${head.crc32Hex}, ${links}, ${signed}` : state.sourceMode === 'awaiting' ? AWAITING : state.sourceMode === 'loading' ? 'Loading /engine.bin…' : '/engine.bin could not be read, so none of its figures are shown.';
-    const raw = ['/engine.bin', ...(parsed ? [...new Set(parsed.episodes.map((e) => e.epochId))].map((e) => `/engine-nodes-${e}.bin`) : []), '/forge-status.json', '/bench-v1.json', '/chronicle.json'];
+    const raw = ['/engine.bin', ...(parsed ? [...new Set(parsed.episodes.map((e) => e.epochId))].map((e) => `/engine-nodes-${e}.bin`) : []), '/forge-status.json', '/bench-v1.json', '/data/engine-r7.json', '/chronicle.json'];
     wholeFacts.replaceChildren(...[
       head && ['container', `PPLE v${head.version}, ${head.episodeCount} episodes, ${head.cellCount} cells`],
       head && ['chain tip', head.chainTipSha256],
@@ -737,6 +738,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     sim: () => fetch('/forge-status.json', { credentials: 'same-origin' }).then(json).then(summarizeForgeStatus),
     bench: () => fetch('/bench-v1.json', { credentials: 'same-origin' }).then(json).then(summarizeBench),
     journal: () => Promise.resolve(opts.loadChronicle ? opts.loadChronicle() : fetch('/chronicle.json', { credentials: 'same-origin' }).then(json)).then(parts.summarizeJournal),
+    r7: () => fetch('/data/engine-r7.json', { credentials: 'same-origin' }).then(json).then(r7mod.summarizeEngineR7),
   };
   const loadFile = async (key) => { state[key] = await FILES[key]().catch(() => null); arrived(key); };
 

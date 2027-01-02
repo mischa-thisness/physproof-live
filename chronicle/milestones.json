@@ -25,6 +25,885 @@
   },
   "milestones": [
     {
+      "id": "cosmic-censorship-fails-in-empty-space",
+      "short_label": "Curvature in plain sight",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T01:31:20Z",
+      "title": "OpenAI’s proof that cosmic censorship fails in empty space is now in our library, and our heat rule doesn’t forbid it",
+      "summary": "Cosmic censorship is a pair of guesses that go back to Roger Penrose: from typical starting conditions, nature hides every place of unlimited curvature inside a black hole, and the starting conditions settle everything that follows. In December 2026 OpenAI published a proof that both fail in empty space for a whole open set of starting conditions, together with a version for the proof checker Lean. We moved its 4,295 files to our version of Lean, which meant changing 762 of them, and let Lean’s kernel check them again. The theorem says: there are smooth starting conditions, ever flatter far away and with nothing in them but gravity, from which the curvature grows without limit, while every event can still send a signal to a light ray that never ends. And through part of its edge the spacetime goes on smoothly beyond what the starting conditions settle. Open means that small changes of a certain kind don’t undo this. It doesn’t mean that such a collapse is typical or that it happens in our universe. The theorem and its proof are OpenAI’s. Ours is one small step: we proved that these spacetimes also obey the heat rule from our road from information to gravity, on every map of them, also beyond that edge. So the rule doesn’t rule them out. That was to be expected: in empty space it says the same as Einstein’s equation with any cosmological constant.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 94,331 declarations plus 83,255 generated ones, and the files from OpenAI on top. A Claude session moved the files and wrote the link to our heat rule. Two other Claude sessions read it without being told what to expect. After a build from nothing, Lean’s kernel checked all 503,978 statements of the 4,298 files a second time. We ran no checker written by others. We compared the final statement with OpenAI’s, 5,037 definitions and facts without a difference, and read its definitions, but we haven’t judged the 732-page paper. We found no review by outside experts up to 1 January 2027.",
+        "escape_hatches": 0,
+        "print_axioms": "The theorems use propext, Classical.choice and Quot.sound, the standard axioms of Lean."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2360,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 4,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.CoordinateChange",
+          "PhysProof.Physics.Gravity.VacuumCollapseBridge",
+          "PhysProof.Physics.Gravity.CosmicCensorshipHeatRule",
+          "PhysProof.Validation.Shards.CosmicCensorshipGates"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.Shards.CosmicCensorshipGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0591",
+        "PP-0592"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "CC-01",
+          "title": "“No horizon hides it” said too much",
+          "module": "PhysProof.Physics.Gravity.CosmicCensorshipHeatRule",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Our first text said that no horizon hides the curvature. The Lean theorem has no black holes and no infinity in it.",
+          "kernel_fix": "The texts now say what it does say: every event can signal a light ray that never ends."
+        },
+        {
+          "id": "CC-02",
+          "title": "The rule could never have forbidden it",
+          "module": "PhysProof.Physics.Gravity.CosmicCensorshipHeatRule",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Our first text sounded as if the heat rule had passed a test. In empty space it says the same as Einstein’s equation with any cosmological constant.",
+          "kernel_fix": "The texts now say so. The theorem also names the same extension in both of its parts."
+        },
+        {
+          "id": "CC-03",
+          "title": "A wrapped line that no longer compiled",
+          "module": "PhysProof.Physics.Gravity.CoordinateChange",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "We had wrapped a long line for style. The file no longer compiled, and an older compiled copy hid it.",
+          "kernel_fix": "Two spaces. Everything was compiled from its source again."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Gravity alone can make curvature without limit, in sight of light rays that never end.",
+        "text": "OpenAI proved it for empty space in December 2026. We ported the 4,295 proof files to our Lean version and checked them again. Our heat rule doesn’t forbid it: in empty space it only restates Einstein’s equation. Nobody says that it is typical."
+      }
+    },
+    {
+      "id": "soften-gravity-and-miss-newton",
+      "short_label": "Softer isn’t closer",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T01:30:20Z",
+      "title": "Soften gravity a little, and six random points never run out of time. Under Newton’s own law they may",
+      "summary": "If you simulate stars, you cheat a little: at very short distances you make gravity softer, so that no step gets too large. Then you make the softening smaller and hope to come closer to Newton. Does that work? For each single path that lasts, yes, and we proved it. For the odds, no. Throw six equal points at random and ask how likely they are to last one unit of time. With softening the answer is always yes, for every start and for every softening, however small. Under Newton’s own law some starts fling the points infinitely far apart before the time is up, so the odds are lower. The limit misses them. It gets stranger. OpenAI showed that Newton’s odds equal the chance that some universal computer, fed with coin tosses, ever stops. We added a proof that no program can calculate such a number to any accuracy you like. You can creep up on it from below and never learn how close you are. For up to five points none of this happens: both odds are one. These are ideal points, and real stars have a size. The softening is put in by hand, and nothing here says that nature does it.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 94,331 declarations plus 83,255 generated ones. Gemini sessions wrote the proofs around OpenAI’s theorem. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. We know of no review by outside experts.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2356,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 4,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.AlgorithmicInfo.UniversalHaltingUncomputability",
+          "PhysProof.Physics.Gravity.SoftenedNewtonianCompleteness",
+          "PhysProof.Foundations.AlgorithmicInfo.NewtonianSurvivalUncomputabilityBridge",
+          "PhysProof.Validation.Shards.Wave4SurvivalGates"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.Shards.Wave4CurvatureKraftGates",
+          "PhysProof.Validation.Shards.Wave4SurvivalGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0576",
+        "PP-0577",
+        "PP-0578"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-CLIFF-01",
+          "title": "A horizon that no proof has",
+          "module": "PhysProof.Foundations.AlgorithmicInfo.NewtonianSurvivalUncomputabilityBridge",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft note said in its title that horizons tame the force. No proof has a horizon in it.",
+          "kernel_fix": "The note, the page and the pictures now speak of a softened force, which is what is proved."
+        },
+        {
+          "id": "R7-CLIFF-02",
+          "title": "Invented numbers called simulated",
+          "module": "PhysProof.Foundations.AlgorithmicInfo.NewtonianSurvivalUncomputabilityBridge",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The lab page showed survival odds for six, seven and eight points and called them simulated. They can’t be calculated, and the values were made up to show the shape.",
+          "kernel_fix": "The page says that the values are invented. Only the orbits are simulated."
+        },
+        {
+          "id": "R7-CLIFF-03",
+          "title": "Just try many times?",
+          "module": "PhysProof.Foundations.AlgorithmicInfo.UniversalHaltingUncomputability",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A text said that one can still estimate the number by trying many starts.",
+          "kernel_fix": "With a guarantee on the error that would make it computable. The text now says: closer and closer from below, without knowing how close."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Play with six bodies (#lab/cliff)",
+          "target": "cliff"
+        },
+        {
+          "kind": "article",
+          "label": "The four results in one draft note",
+          "repo": "physproof",
+          "target": "docs/research/2027-01-01_softened_core_tames_uncomputable_gravity.md"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Soften gravity as little as you like, and six random points always last. Under Newton’s own law they may not.",
+        "text": "From six points on, Newton’s odds are below one, and no program can calculate them to any wished accuracy. With five both odds are one. It rests on OpenAI’s proof about ideal points. The softening is put in by hand."
+      }
+    },
+    {
+      "id": "five-or-ten-at-each-corner",
+      "short_label": "Five or ten",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T01:29:20Z",
+      "title": "Glue triangles so that five or ten meet at each corner, and the surface has to close",
+      "summary": "Here is a small puzzle with a surprising answer. Glue triangles together, edge to edge. At every corner exactly five or exactly ten may meet, and two corners with ten must never be neighbours. How big can the surface get? Six at every corner would let you tile a floor without end. With five or ten you can’t go on: the surface always closes up. OpenAI proved that on 31 December 2026. We added what the closed surface looks like. Corners with ten are rare, at most one for every five corners with five. And bending, counted as the angle missing at each corner, adds up to at least one full turn, whatever lengths the edges have. Why do we care? We ask whether space could grow out of plain connections, and this is a clean small case: only the links are given, and overall bending follows. Two examples are worked out in Lean: the die with twenty faces, which has only fives, and a longer shape with two corners of ten and twenty of five. A short calculation by hand, not in Lean, says that no such surface has more than 72 corners. But it’s all about surfaces, and nothing follows for spacetime.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 94,331 declarations plus 83,255 generated ones. Gemini sessions wrote the proofs around OpenAI’s theorem. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. We know of no review by outside experts.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2352,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.DiscreteCurvatureReggeBridge",
+          "PhysProof.Validation.Shards.Wave4CurvatureKraftGates"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.Shards.Wave4CurvatureKraftGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0575"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-TRIANGLES-01",
+          "title": "No example with a ten",
+          "module": "PhysProof.Foundations.Pregeometry.DiscreteCurvatureReggeBridge",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft was about corners with five and ten, but its only worked example had no corner with ten. So nobody could see whether the second kind ever occurs.",
+          "kernel_fix": "An example with two such corners is in the file now: two caps of ten triangles, joined by a band of twenty."
+        }
+      ],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Check this proof in your browser",
+          "target": "discrete_curvature_orbit"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Glue triangles with five or ten at every corner, no two tens side by side: the surface must close up.",
+        "text": "OpenAI proved that it closes. New here: its missing angles add up to at least a full turn, whatever the lengths. Only the links are given, and the overall bending follows. True for surfaces, not for spacetime."
+      }
+    },
+    {
+      "id": "six-points-can-run-out-of-time",
+      "short_label": "Six points, no future",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T01:28:19Z",
+      "title": "Five points under Newton’s gravity almost always have a future. Six can run out of time, and a computer hides in their chances",
+      "summary": "On 31 December 2026 OpenAI published proofs about point masses that attract each other by Newton’s law. We moved 1,431 of its files to our version of Lean, let Lean’s kernel check them a second time, and state six of the results in our own words. The first has a sharp edge. With up to five points almost every start leads to a motion that goes on forever. From six on there is a whole volume of starts from which the points fling each other infinitely far apart in finite time. Single cases with five were known since 1992; how common they are was open. The others grow out of this. The chance that six points thrown at random survive one unit of time equals the chance that some universal computer, fed with coin tosses, ever stops. In quantum mechanics nothing can vanish to infinity in finite time, so there the quantum world and the everyday one part ways: six points that start without entanglement get more and more of it, without limit, the smaller Planck’s constant is. And three points can imitate any smooth motion that keeps phase space intact, as precisely as one likes. All this is about ideal points. Real stars have a size, and nothing outruns light. Newton’s attraction is put in and not derived, so our map from information to gravity stays as it is.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 94,331 declarations plus 83,255 generated ones, and the files from OpenAI on top. The theorems and proofs are OpenAI’s. Gemini sessions moved the files and wrote ours around them. A Claude session read the statements and the definitions behind them. Lean’s kernel checked the 1,429 files about gravity a second time. We used no checker written by others, and we know of no review by outside experts.",
+        "escape_hatches": 0,
+        "print_axioms": "The theorems use propext, Classical.choice and Quot.sound, the standard axioms of Lean."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2350,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 6,
+        "deep_dossiers": 7,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.AlgorithmicInfo.KraftBookBridge",
+          "PhysProof.Foundations.AlgorithmicInfo.NewtonianGravityHaltingBridge",
+          "PhysProof.Foundations.Pregeometry.DiscreteCurvatureOrbitBridge",
+          "PhysProof.Physics.Classical.Symplectic.ThreeBodySymplecticApproximationBridge",
+          "PhysProof.Physics.Gravity.NewtonianEscapeThresholdsBridge",
+          "PhysProof.Physics.Gravity.SixBodyGravitationalEntanglementBridge",
+          "PhysProof.Validation.Shards.Wave4NewtonianGates"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.Shards.Wave4NewtonianGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0551",
+        "PP-0552",
+        "PP-0553",
+        "PP-0554",
+        "PP-0555",
+        "PP-0556"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "POINT-MASSES-01",
+          "title": "23 files that broke our rules",
+          "module": "PhysProof.Validation.Shards.Wave4NewtonianGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Some of the files define proof commands of their own. Our check on imported files forbids that, because such a command could hide something.",
+          "kernel_fix": "The rule stays for everything else. 21 files are named one by one with their checksums, after the kernel had checked what they produce. In two more, the letters GPL stand by chance in a table of numbers."
+        },
+        {
+          "id": "POINT-MASSES-02",
+          "title": "Area in two dimensions, something stricter in four",
+          "module": "PhysProof.Physics.Classical.Symplectic.ThreeBodySymplecticApproximationBridge",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Our first short text said that three bodies can imitate every map that keeps areas.",
+          "kernel_fix": "The states of three bodies in a plane have four dimensions at each passage. There the rule is stricter than keeping the volume, and the texts now say so."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Six points under Newton’s gravity can fly infinitely far apart in finite time. Five almost never do.",
+        "text": "OpenAI proved it, and Lean’s kernel checked all 1,429 files again here. From six points on, a whole volume of starts ends like this. Real stars can’t do it: they have a size and can’t outrun light."
+      }
+    },
+    {
+      "id": "one-cloud-of-dots",
+      "short_label": "58 metres",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T01:27:19Z",
+      "title": "How far must you look to see curvature, if space is made of dots?",
+      "summary": "Suppose spacetime is made of dots, scattered at random. Then curvature has to come out of counting dots. Averaged over many random clouds, that works. But we live in one cloud, and a single count is mostly noise. You can calm it by blending over a longer stretch. How long? For one kind of universe, the evenly expanding one called de Sitter, and for one point in it, we proved the exact border. Blend over more dots than the density to the power 3/5, and the noise dies out as the dots get denser. At 3/5 or below, it doesn’t, not even for the simplest field. As a length: if the dots are as close as the Planck length and the universe is as large as ours, it comes to something like 58 metres, give or take a factor we don’t know. That’s no measurement and no contradiction, since a real average might run over many independent patches. But it shows what the dots cost: to read curvature at a point, you can’t stay near the point.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 94,331 declarations plus 83,255 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2343,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.SingleSetSmearingThreshold"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0593",
+        "PP-0594",
+        "PP-0595"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-DOTS-01",
+          "title": "Faster or slower?",
+          "module": "PhysProof.Foundations.Pregeometry.SingleSetSmearingThreshold",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The draft had the direction of the blending the wrong way round and left out its upper limit.",
+          "kernel_fix": "Both limits are named now: more than 3/5 and less than 1."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "If space is made of dots, one cloud of them shows its curvature only when blended over tens of metres.",
+        "text": "Proved for one point of an evenly expanding universe: the border is the density to the power 3/5. With Planck-sized gaps and a universe like ours that’s about 58 m, up to an unknown factor."
+      }
+    },
+    {
+      "id": "a-third-more-pull",
+      "short_label": "A third more pull",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T01:26:18Z",
+      "title": "If a horizon’s entropy also depends on curvature, tiny weights would feel it",
+      "summary": "Jacobson showed that gravity follows from heat, if the entropy of a horizon is its area. What if the entropy also depends, a little, on how strongly space is curved? For weak fields we worked out what happens. There is an extra pull that fades after a short distance. And its strength is not free: for a ball of dust it is at least a third of Newton’s pull, and very close to a third if the ball is small. That was known for this kind of theory, from Stelle in 1978. New is the way to it in Lean, from the heat rule to the strength, with the one third coming out of the equations instead of being put in. What is free is the distance over which the pull fades. A torsion balance in Seattle, read for this strength, has seen nothing above about 0.055 millimetres. So either there is no such term, or it is hidden below that. Two things are assumed: the shape of the field outside the ball, and that such a ball exists. We didn’t build one in Lean.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The whole library, the root gates and the ten check groups build on stock Lean v4.37.0: 94,331 declarations plus 83,255 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2342,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Gravity.HigherCurvatureWeakFieldYukawa"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0596",
+        "PP-0597"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-YUKAWA-01",
+          "title": "The third that was put in",
+          "module": "PhysProof.Physics.Gravity.HigherCurvatureWeakFieldYukawa",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "In a first version the one third came from an assumption about the edge of the field. The theorem would have given back what was put in.",
+          "kernel_fix": "It now comes from the equation inside the ball, and no assumption contains it."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Seven doors out of general relativity (#lab/doors)",
+          "target": "doors"
+        },
+        {
+          "kind": "lab",
+          "label": "The map from information to gravity (#lab/chain)",
+          "target": "chain"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "If horizon entropy also depends on curvature, small bodies pull a third harder, at very short range.",
+        "text": "The strength follows from the equations, the range doesn’t. Measurements with tiny weights have seen nothing like it above about 0.055 mm. Proved for weak fields, if the field outside has the expected shape."
+      }
+    },
+    {
+      "id": "twenty-five-ideas-five-questions",
+      "short_label": "25 ideas, 5 questions",
+      "class": "TOOL",
+      "date_utc": "2027-01-02T01:25:18Z",
+      "title": "Twenty-five ways to get a new prediction out of information, and none that passes",
+      "summary": "Our road from information to gravity ends at Einstein’s equation. To predict something new, it needs one more assumption. We collected 25 of them, from our own list and from the literature, and asked each the same five questions, fixed beforehand. Does it follow from one idea about information? Does it differ from the theories we have? Does it give a number, without a knob to turn? Could an experiment see it? And has no experiment ruled it out already? None gets five times yes. Most ideas fail because of the knob: nothing says how large the effect is, so no measurement could refute them. Three do give a number. One of these is excluded by measurements with falling atoms. The other two predict effects far too small for any experiment we know of. The idea that gravity stays classical is the only one of our five main candidates with limits from both sides, and even there a wide window is left. This is a table of calculations, not a proof that no such idea exists.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Calculated, not proved. Gemini sessions collected the ideas, wrote down the five questions first and did the calculations in two ways. A Claude session that had not written them got the published numbers again from the program, byte for byte, and worked out eight of them with formulas of its own. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "No theorem belongs to the table itself. Where it uses one of ours, it names it."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2341,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-TABLE-01",
+          "title": "Upside down",
+          "module": "PhysProof",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The plan had one factor in a formula the wrong way round: how well heat noise can be subtracted.",
+          "kernel_fix": "The formula was worked out again and now gives the value in the source."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Seven doors out of general relativity (#lab/doors)",
+          "target": "doors"
+        },
+        {
+          "kind": "article",
+          "label": "The whole table with its sources",
+          "repo": "forge",
+          "target": "docs/research/2026-12-31_extra_assumptions_report.md"
+        }
+      ],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "We asked 25 ideas for going beyond Einstein the same five questions. None passes all five.",
+        "text": "Most have a knob: nothing fixes how large the effect is. Three give a number, but one is excluded by falling atoms and two are out of reach of experiments. Calculated, not proved."
+      }
+    },
+    {
+      "id": "five-neurons-and-a-magnet",
+      "short_label": "Five neurons, one magnet",
+      "class": "TOOL",
+      "date_utc": "2027-01-02T01:24:18Z",
+      "title": "A five-neuron controller reaches further than any straight-line rule. On one system of five",
+      "summary": "To keep something steady, engineers often use a linear rule: twice the error, twice the push. Can a tiny neural network do better, in a way that can be proved? So far we had found no example. Now we have one. Picture a shaft held in the middle by magnets that pull harder the further it drifts, and a controller that may act only at coarse time steps. No linear rule gets past a distance of 1 here. Too weak, and further out the magnet wins. Too strong, and each coarse step overshoots. Five simple neurons can push gently near the middle and harder further out, and they hold up to 1.24. The best of 394 linear rules we tested holds up to 0.63, and our own later search found one that gets to about 0.69. On the other four systems, a cart with a pole among them, both kinds tie or differ by at most 3 percent. So it’s one case out of five, in an idealised model. With finer time steps this limit for linear rules fades away. Nobody has tried it on a real bearing.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Gemini sessions wrote the search and the certificates. Lean and a second checker, nanoda, accept all ten. A Claude session that had not written them calculated the winning controller again with exact numbers at 40,001 points and found no violation. The search for the best controllers is a calculation, not a proof. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "The ten certificates, one for each controller and system, pass two proof checkers without any axiom."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2341,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-MAGNET-01",
+          "title": "A limit nobody had mentioned",
+          "module": "PhysProof",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The program stopped every search at a fixed size. On one system both controllers ended exactly there, so their tie said nothing.",
+          "kernel_fix": "We repeated that system with higher limits. The tie stays, and the limits are written down now."
+        },
+        {
+          "id": "R7-MAGNET-02",
+          "title": "Twice as far as what?",
+          "module": "PhysProof",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A draft said that the network reaches nearly twice as far as linear control.",
+          "kernel_fix": "That was against the best of 394 tested rules. Against one that we found later it’s about 1.8 times."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "The plan, the results and what the review added",
+          "repo": "forge",
+          "target": "docs/research/2026-12-31_engine2_saturated_controller_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Five neurons keep a magnet steady further out than any linear rule can. On one test system of five.",
+        "text": "In a model with coarse time steps, linear rules can’t get past 1, and the network holds to 1.24. On the other four systems they tie. The ten certificates are proved without axioms; the search is not a proof."
+      }
+    },
+    {
+      "id": "twenty-unseen-goals",
+      "short_label": "13 against 9",
+      "class": "TOOL",
+      "date_utc": "2027-01-02T01:23:17Z",
+      "title": "Does looking things up help an AI prove theorems? Twenty goals, and no clear answer",
+      "summary": "Our proofs are written by AI sessions, and we’d like to know what makes them better at it. So we ran a test. Twenty statements nobody had tried were kept sealed until the day. Two setups got the same model, the same number of tries and the same error messages. One of them could also look up what the definitions in a statement say. The rules were fixed before the seal was opened. Result: with looking up, 13 of 20 proved; without, 9. Five statements fell only to the first setup, one only to the second. That sounds like a win, but a fair coin gives a gap like this about one time in five. By our own rule it counts as undecided, and we say so. What we can see is where it helped: four of the five extra proofs are about definitions from our own library, which a model can’t know by heart. On standard mathematics the extra reading was mostly ballast. In the first round the setup without it was even ahead, 8 to 7. We keep both findings and will need a larger test.",
+      "commits": {
+        "physproof": "c80d251510ef1316997db9f8266e3eeb0aa29d08",
+        "physproof_system": "b9595194de375aaf321d758c29c725ee91314612",
+        "physproof_live": "518de0d2a6eb56214bc0a3c38c5751372c881b40"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.176",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "A measurement, not a proof. Gemini sessions built the test and ran it. A Claude session that had not built it checked that the rules were not changed after they were fixed, that all 84 attempts are the recorded ones, and that Lean accepts all 22 proofs counted as solved. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "No theorem of the library belongs to this entry. Every accepted proof uses only the standard axioms of Lean."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 137,
+        "deep_dossiers": 2341,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 1
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R7-TEST-01",
+          "title": "Only fingerprints of the proofs",
+          "module": "PhysProof",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The first version published fingerprints of the accepted proofs, so a reader couldn’t check them.",
+          "kernel_fix": "The 22 proofs are now in the repository."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "The plan, the results and the 22 accepted proofs",
+          "repo": "forge",
+          "target": "docs/research/2026-12-31_engine1_benchmark40_receipt.md"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "Looking up definitions helped our AI prove 13 of 20 unseen theorems instead of 9. It could be chance.",
+        "text": "Five fell only with the lookup, one only without. A fair coin does that about one time in five, so by our own rule it’s undecided. It helped where statements use our own library."
+      }
+    },
+    {
       "id": "nine-light-directions-are-enough",
       "short_label": "Nine directions of light",
       "class": "PROOF",

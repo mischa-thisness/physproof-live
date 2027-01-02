@@ -44,7 +44,7 @@ const FACT = Object.freeze({
 
 /** The order of the list. */
 export const THEMES = Object.freeze([
-  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'doors', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'noise', 'exhibits/dark-energy']],
+  ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'doors', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'exhibits/kerr-spin-paradox', 'cliff', 'exhibits/gravity-halting', 'noise', 'exhibits/dark-energy']],
   ['QUANTUM & FIELDS', ['bell', 'tent', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
@@ -308,6 +308,18 @@ export const CARDS = Object.freeze({
     SCOPE: 'a hand-picked pair of functions',
     'NOT COVERED': 'real reward models; the exploits are tests, not theorems',
     INTERACT: 'push the score, watch the value fall',
+  }],
+  cliff: ['Six bodies and infinity', 'n ≤ 5: P(lasts) = 1 · n ≥ 6: 0 < P(lasts) < 1, not computable · softened: P = 1', 'up to five bodies: safe; from six on: a cliff', 'c-pure', 'proved', 'special', {
+    LEAN: 'softened_newtonian_global_flow_and_conservation, newtonian_cutoff_cliff_sharp_threshold, universal_prefix_halting_prob_uncomputable · 3 standard axioms',
+    SCOPE: 'point masses in 2D or 3D, G = 1; for the chance: equal masses 1/n, Gaussian starts, time 0 to 1. The thresholds are OpenAI’s (31 Dec 2026, restated), the softening and the non-computability are ours',
+    'NOT COVERED': 'Newton’s pull and the softening are put in, not derived; no general relativity; orbits are calculated and two pictures drawn with invented values, not proved',
+    INTERACT: 'choose two to six bodies, soften the pull, read a program’s answer from a coordinate',
+  }],
+  'exhibits/gravity-halting': ['Gravity as a halting machine', 'n ≥ 6: P(all last until time 1) = Ω_U · softened: P = 1', 'a chance that no computer can find', 'c-pure', 'proved', 'special', {
+    LEAN: 'universal_prefix_halting_prob_uncomputable, newtonian_cutoff_cliff_sharp_threshold, softened_newtonian_global_flow_and_conservation, positive_curvature_triangulation_finite_orbit · 3 standard axioms',
+    SCOPE: 'at least six equal point masses in 2D or 3D with Gaussian starts, and a fixed way to read a coordinate (OpenAI, restated); non-computability and softening are ours. Also: triangulations with corners of degree 5 and 10 close up (OpenAI), with a positive total Regge deficit (ours)',
+    'NOT COVERED': 'Newton’s pull and the softening are put in, not derived; no general relativity, no link on the map changes',
+    INTERACT: 'compare the cases, read a program’s answer from a coordinate, check the curvature proof in your browser',
   }],
 });
 

@@ -15,7 +15,7 @@ doi: "10.5281/zenodo.25628749"
 url: "https://physproof.thisness.us/"
 license: MIT
 license-url: "https://github.com/mischa-thisness/physproof-live/blob/main/LICENSE"
-version: "0.19.175"
+version: "0.19.176"
 date-released: 2027-01-01
 identifiers:
   - type: url
@@ -173,3 +173,39 @@ references:
     version: "2025-11-25"
     url: "https://modelcontextprotocol.io/"
     scope: "Stateless Streamable HTTP JSON-RPC 2.0 Remote MCP protocol served at https://mcp.physproof.thisness.us/."
+  - type: unpublished
+    title: "Two programs kept apart, proved down to the processor's Verilog text"
+    authors:
+      - name: Mischa
+        website: "https://github.com/mischa-thisness"
+        orcid: "https://orcid.org/0009-0007-6862-8864"
+    year: 2027
+    date-released: 2027-01-01
+    doi: "10.5281/zenodo.25858984"
+    url: "https://physproof.thisness.us/papers/two-programs-kept-apart.pdf"
+    license: CC-BY-4.0
+    scope: "Unreviewed Zenodo preprint (CC BY 4.0) reporting Lean 4 noninterference and progress proofs down to the 762-line RISC-V Verilog text in physproof-system (concept DOI 10.5281/zenodo.25858983)."
+  - type: unpublished
+    title: "What a proof checker does not check: an audit of our own Lean library"
+    authors:
+      - name: Mischa
+        website: "https://github.com/mischa-thisness"
+        orcid: "https://orcid.org/0009-0007-6862-8864"
+    year: 2027
+    date-released: 2027-01-01
+    doi: "10.5281/zenodo.25883744"
+    url: "https://physproof.thisness.us/papers/library-audit-paper.pdf"
+    license: CC-BY-4.0
+    scope: "Unreviewed Zenodo preprint (CC BY 4.0) reporting an audit by AI readers of 275 headline theorems in PhysProof, with its 338 findings as open data. No person has checked the texts (concept DOI 10.5281/zenodo.25883743)."
+  - type: unpublished
+    title: "Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Lambda (Model 1) with DESI DR2 and supernovae"
+    authors:
+      - name: Mischa
+        website: "https://github.com/mischa-thisness"
+        orcid: "https://orcid.org/0009-0007-6862-8864"
+    year: 2027
+    date-released: 2027-01-01
+    doi: "10.5281/zenodo.25858954"
+    url: "https://physproof.thisness.us/papers/dark-energy.pdf"
+    license: CC-BY-4.0
+    scope: "Unreviewed Zenodo preprint (CC BY 4.0) reporting the tempered SMC Bayesian test of Everpresent Lambda Model 1 against DESI DR2 BAO and three supernova samples (concept DOI 10.5281/zenodo.25858953)."

@@ -2517,7 +2517,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'nine-light-directions-are-enough', 'Latest milestone must be nine-light-directions-are-enough');
+  assert.equal(chronicleDoc.milestones[0].id, 'cosmic-censorship-fails-in-empty-space', 'Latest milestone must be cosmic-censorship-fails-in-empty-space');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'timer-assumption-gone'), 'timer-assumption-gone must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'two-programs-take-turns'), 'two-programs-take-turns must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'verilog-text-matches-the-design'), 'verilog-text-matches-the-design must remain in chronicle milestones');
@@ -3405,7 +3405,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.175');
+  assert.equal(initJson.result.serverInfo.version, '0.19.176');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3438,7 +3438,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.175');
+    assert.equal(doc.version, '0.19.176');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3820,7 +3820,7 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
     assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
   }
   const withTagsMeta = { ...sampleMeta, stats: { ...sampleMeta.stats, pillar_tags: 254, pillar_modules: 189, scope_headlines: 181, max_depth: 67 } };
-  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.175');
+  const hydratedTags = ssrInjectHeaderMetrics(htmlSrc, withTagsMeta, 'SEA', 'HTTP/3', '0.19.176');
   assert.equal(hydratedTags.match(/id="stat-pillars"[^>]*>([^<]*)</)?.[1], '254 PP');
   assert.equal(hydratedTags.match(/id="stat-pillars-sub"[^>]*>([^<]*)</)?.[1], '189 mod · 181 scoped');
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
@@ -6004,7 +6004,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
-  assert.equal(manifestDoc.predicate.epistemic.closures.total, 151);
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 152);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
   const bsdMs = milestonesDoc.milestones.find((m) => m.id === 'bsd-w01-soundness-zeta-cic0');
   assert.ok(bsdMs && bsdMs.adversarial_audit_catches.length >= 4 && Array.isArray(bsdMs.links) && bsdMs.links.length >= 5);
@@ -6257,7 +6257,7 @@ test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B
     assert.ok(vi.count >= 9000, `Expected >= 9000 lazy vendor modules, got ${vi.count}`);
     assert.equal(vi.totalSorrys, 0);
     assert.equal(vi.totalAxioms, 0);
-    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/gaussian-field', 'vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/os-reconstruction'],
+    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/gaussian-field', 'vendor/openai-cosmic-censorship', 'vendor/openai-math', 'vendor/openai-pi-exponent', 'vendor/os-reconstruction'],
       'vendor.bin must list the Mathlib and TauCeti modules PhysProof imports, not only the vendored trees');
 
     const sampleIdx = vi.idForPath('OAI.MeasureTheory.SelfSimilar.SuffixLaw');

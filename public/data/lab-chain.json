@@ -1,8 +1,8 @@
 {
  "date": "2027-01-01",
- "stamp": "Lean statements read at PhysProof 1ab3fce0, 1 January 2027",
+ "stamp": "Lean statements read at PhysProof c80d2515, 1 January 2027",
  "commits": {
-  "main": "1ab3fce0"
+  "main": "c80d2515"
  },
  "links": [
   {
@@ -1157,6 +1157,14 @@
      "where": "main",
      "says": "flat space, the same null directions at every point: the rule along them gives Einstein’s equation for every conserved source exactly if nine of them have independent squares, so eight never do",
      "mainLine": 500
+    },
+    {
+     "name": "VacuumCollapseBridge.vacuum_in_every_chart",
+     "file": "PhysProof/Physics/Gravity/VacuumCollapseBridge.lean",
+     "line": 183,
+     "where": "main",
+     "says": "an empty smooth 4D spacetime, given as a whole and not only in one patch: in every chart the rule holds on a light beam through each point in each light direction, with heat zero",
+     "mainLine": 183
     }
    ],
    "exp": {
@@ -1516,7 +1524,7 @@
    "scope": "",
    "theorems": [],
    "assumes": [],
-   "gap": "The chain ends in the equation we already had. It is proved that this can’t be otherwise as things stand: on a connected patch the heat rule at the fixed rate 1/(4Għ) and conserved energy have the same solutions as Einstein’s equation with some Λ. So they share the open questions of general relativity. If the proof that OpenAI published in December 2026 holds (preprints, not checked by us), the solutions of Einstein’s equation in empty space include regions of unlimited curvature that can be seen from far away, and starting conditions from which the equation doesn’t settle everything that follows. A prediction needs an extra assumption. For five of them the changed equation is worked out: entropy that depends on curvature, extra entropy that is produced, energy that leaks into Λ, a field whose entropy depends on curvature, and a logarithm of the area. None is derived from the quantum side or compared with data. The second in one case and the last at one size only look like another value of G. On the other road, two readings of a grain size were tied to each other: if the number of point pairs at a horizon gives the entropy and a noise in the energy of empty space shows the same grain, then 8 × count × noise = 1. Both readings are assumptions of ours, and the test with sky data has not been run. Without a number that differs, no experiment can favour the information story over general relativity.",
+   "gap": "The chain ends in the equation we already had. It is proved that this can’t be otherwise as things stand: on a connected patch the heat rule at the fixed rate 1/(4Għ) and conserved energy have the same solutions as Einstein’s equation with some Λ. So they share the open questions of general relativity. OpenAI answered one of them in December 2026, with a Lean proof that we compiled again: in empty space there are starting conditions from which the curvature grows without limit, while every event can still signal a light ray that never ends, and from which spacetime goes on smoothly beyond what they settle. Those spacetimes obey the heat rule too, so the chain doesn’t rule them out. A prediction needs an extra assumption. For five of them the changed equation is worked out: entropy that depends on curvature, extra entropy that is produced, energy that leaks into Λ, a field whose entropy depends on curvature, and a logarithm of the area. For the first of them the weak field is worked out too: an extra pull at short range, about a third of Newton’s for a small body. A torsion balance in Seattle has found no pull of this strength with a range above about 0.055 mm, so the term must be small, but nothing in the chain fixes its size. None of the five is derived from the quantum side. The second in one case and the last at one size only look like another value of G. On the other road, two readings of a grain size were tied to each other: if the number of point pairs at a horizon gives the entropy and a noise in the energy of empty space shows the same grain, then 8 × count × noise = 1. Both readings are assumptions of ours, and the test with sky data has not been run. Without a number that differs, no experiment can favour the information story over general relativity.",
    "near": [
     {
      "name": "nonlinear_chain_solutions_eq_gr_solutions",
@@ -1549,6 +1557,22 @@
      "where": "main",
      "says": "two added assumptions about one grain size: 8 × count × noise strength = 1; arithmetic, neither assumption is derived",
      "mainLine": 89
+    },
+    {
+     "name": "CosmicCensorshipHeatRule.cosmicCensorship_fails_under_heat_rule",
+     "file": "PhysProof/Physics/Gravity/CosmicCensorshipHeatRule.lean",
+     "line": 29,
+     "where": "main",
+     "says": "OpenAI’s theorem with our rule added: for a nonempty open set of starting conditions in empty space, curvature grows without limit, while every event can still signal a light ray that never ends, and the spacetime goes on smoothly beyond what they settle. The heat rule holds in every chart, also beyond",
+     "mainLine": 29
+    },
+    {
+     "name": "higherCurvature_static_dust_body_yukawa_strength",
+     "file": "PhysProof/Physics/Gravity/HigherCurvatureWeakFieldYukawa.lean",
+     "line": 2359,
+     "where": "main",
+     "says": "extra assumption “entropy depends on curvature”, weak fields, Λ = 0: if the field outside a static round dust ball is Newton’s plus a part that dies off, that part is at least a third of Newton’s, and close to a third for a small ball",
+     "mainLine": 2359
     }
    ],
    "exp": {
@@ -2381,7 +2405,7 @@
    "b": "Wave equation",
    "claim": "E[B_ρ φ] ⟶ □φ − ½Rφ",
    "status": "special",
-   "scope": "mean: flat 4D, 4D de Sitter in flat slices, conformally flat 2D; single set, smeared: flat 2D",
+   "scope": "mean: flat 4D, 4D de Sitter in flat slices, conformally flat 2D; single set, smeared: flat 2D, one point of 4D de Sitter",
    "theorems": [
     {
      "name": "expected_tipDAlembertian_tendsto_conformallyFlat2d",
@@ -2417,15 +2441,31 @@
     }
    ],
    "assumes": [],
-   "gap": "For a single set the fluctuations grow with density unless they are smeared. With smearing, a single set is treated in flat 2D and at one point of 4D de Sitter spacetime in flat slices, where the curvature is the same everywhere and known beforehand. The approach there is very slow, too slow for sets that a computer can handle. For other curved spacetimes in 4D nothing is proved.",
+   "gap": "For a single set the fluctuations grow with density unless they are smeared. With smearing, a single set is treated in flat 2D and at one point of 4D de Sitter spacetime in flat slices, where the curvature is the same everywhere and known beforehand. There the border is sharp: smeared over ρ^a dots, the scatter of a single set vanishes for a between 3/5 and 1, and for a constant field it doesn’t at 3/5 or below. In lengths, a grain d in a universe of radius R needs a smearing length of order d^(2/5) R^(3/5), which is tens of metres for a Planck grain and our universe. The approach is very slow, too slow for sets that a computer can handle. For other curved spacetimes in 4D nothing is proved.",
    "near": [
     {
      "name": "smearedSprinkledOperator4_power_tendsto_in_prob",
      "file": "PhysProof/Foundations/Pregeometry/DeSitterFourDimensionalSingleSetConcentration.lean",
      "line": 4465,
      "where": "main",
-     "says": "4D de Sitter spacetime, one point: smeared over about ρ^a dots with a between 2/3 and 1, a single random set comes close to □φ − ½Rφ with a probability that tends to 1; very slow",
+     "says": "4D de Sitter spacetime, one point: smeared over about ρ^a dots with a between 2/3 and 1, a single random set comes close to □φ − ½Rφ with a probability that tends to 1",
      "mainLine": 4465
+    },
+    {
+     "name": "smearedSprinkledOperator4_above_threeFifths_limit",
+     "file": "PhysProof/Foundations/Pregeometry/SingleSetSmearingThreshold.lean",
+     "line": 6009,
+     "where": "main",
+     "says": "the same from a = 3/5 up, in mean square too; almost surely along densities that double",
+     "mainLine": 6009
+    },
+    {
+     "name": "smearedSprinkledOperator4_const_one_lower_threshold",
+     "file": "PhysProof/Foundations/Pregeometry/SingleSetSmearingThreshold.lean",
+     "line": 8554,
+     "where": "main",
+     "says": "the border is sharp: for a constant field the scatter of a single set grows without limit for a below 3/5 and doesn’t vanish at 3/5, though the mean is right",
+     "mainLine": 8554
     }
    ],
    "exp": {

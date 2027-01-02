@@ -1,17 +1,17 @@
 {
   "note": "Written by physproof-live/scripts/docs_gate.py. Do not edit.",
-  "measured_on_top_of": "55523d9ba8b535f65d6313c7d97e3881d6230181",
+  "measured_on_top_of": "7edadabdd7bac7db3e1634960b0af8986352d6d2",
   "facts": {
     "version": {
-      "value": "0.19.175",
+      "value": "0.19.176",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['version'])\""
     },
     "browser_proofs": {
-      "value": "151",
+      "value": "152",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['proofs_total'])\""
     },
     "browser_proofs_physproof": {
-      "value": "105",
+      "value": "106",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['proofs_physproof'])\""
     },
     "browser_proofs_system": {
@@ -23,7 +23,7 @@
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['mcp_tools'])\""
     },
     "indexed_documents": {
-      "value": "198",
+      "value": "199",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['docs_indexed'])\""
     },
     "glossary_terms": {
@@ -31,7 +31,7 @@
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['glossary_terms'])\""
     },
     "locked_citations": {
-      "value": "820",
+      "value": "822",
       "command": "python3 -c \"import json; print(json.load(open('public/data/counts.json'))['citations'])\""
     }
   }

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Gravity.CosmicCensorshipHeatRule",
+  "fingerprints": {
+    "decl_sig_sha256": "f72f00c920482e437051117f45abe2f34c112110073f80cd4174fc13f671cdc5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Both forms of cosmic censorship fail in empty space for an open set of starting conditions, as OpenAI proved. We add that these spacetimes obey our heat rule, which in empty space only restates Einstein’s equation.",
+    "formal_envelope": "For every large enough j, a nonempty set of smooth, asymptotically flat starting conditions, open in a weighted topology of finite order. Open doesn’t mean typical.",
+    "proof_engine": "Reads the vacuum equation out of OpenAI’s theorem and applies `vacuum_in_every_chart`."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CosmicCensorshipHeatRule.not_singular_of_kretsch_eq_zero"
+    ],
+    "audit_notes": "No sorry and no project axiom. The theorem it rests on is OpenAI’s, recompiled by us on Lean 4.37 (4,295 files)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jacobson1995",
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "Part of Theorem A of the preprint of 30 December 2026 (family 390)",
+        "role": "The theorem; its proof is theirs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CosmicCensorshipHeatRule",
+        "role": "The link to the heat rule"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds the heat rule to OpenAI’s theorem, on the spacetime and on its extension beyond the Cauchy horizon.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Not searched.",
+      "physlib_physlean": "Not searched.",
+      "coq_rocq": "Not searched.",
+      "isabelle_afp": "Not searched.",
+      "other_lean": "openai/math has the theorem without the heat rule."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Empty space, general relativity without quantum effects, starting conditions in the open set of the theorem.",
+      "where_idealization_breaks": [
+        "Matter, quantum effects near the singularity, and starting conditions outside the open set."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "You start with nothing but gravity. The curvature grows without limit, and every event can still send a signal to a light ray that never ends.",
+    "paper_vs_kernel_trap": "Not in this Lean theorem on censorship: that no trapped surfaces form, that there are many different extensions, and infinity as a boundary. OpenAI lists other Lean theorems on part of this; we haven’t imported them. We know of no outside review.",
+    "key_equation_ascii": "open set of vacuum data -> unbounded curvature in finite time, every event visible from an endless light ray, smooth extension beyond a Cauchy horizon; heat = T dS + o(e^2) throughout",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "kerr-cauchy-horizon-scc"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Large j",
+      "formal_binder": "∀ᶠ j : ℕ in atTop",
+      "what_breaks_if_dropped": "The theorem holds from some j on and doesn’t say from which. For smaller j it says nothing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CosmicCensorshipHeatRule.cosmicCensorship_fails_under_heat_rule",
+    "informal_claim": "For all large j there is an open nonempty set of vacuum data whose maximal developments are complete to the past, have singularities visible from endless light rays, pass the test for incomplete null infinity and extend smoothly as vacuum across a Cauchy horizon. In every chart of both, heat = T dS + o(ε²) holds on at least one light beam per point and null direction.",
+    "key_tactic_idioms": [
+      "filter_upwards",
+      "rintro",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Say whose theorem it is. A link to a big result is a small result.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find an assumption on the information side that would exclude such spacetimes, or show that none is needed."
+}

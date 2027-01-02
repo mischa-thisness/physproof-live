@@ -200,7 +200,7 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
         {
             "id": "https://github.com/openai/math",
             "relationship": "adapts",
-            "note": "Adapted Coulomb form, plane coloring, complexity, quantum, and measure modules plus vendored vendor/openai-pi-exponent/ (869 files) and vendor/openai-math/ (8,185 module-sealed files across all 41 unification cones, commit d8a83e95; Apache-2.0, see NOTICE.md).",
+            "note": "Adapted Coulomb form, plane coloring, complexity, quantum, and measure modules plus vendored vendor/openai-pi-exponent/ (869 files), vendor/openai-math/ (9,616 module-sealed files: all 41 unification cones, commit d8a83e95, and three works of 31 December 2026, commit a2bbc6fd) and vendor/openai-cosmic-censorship/ (4,298 files, commit a2bbc6fd; Apache-2.0, see NOTICE.md).",
         },
         {
             "id": "https://github.com/xiyin137/OSreconstruction",
@@ -294,7 +294,7 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
     "acknowledgements": (
         "Builds on Mathlib4, TauCeti, physproof-system (MIT), vendored zero-MIT EllipticPDE A1c "
         "(41 files, Apache-2.0), vendored openai/math OAI.NumberTheory.PiExponent (869 files, Apache-2.0), "
-        "vendored openai/math OAIMath unification cones (8,185 files across 41 cones, Apache-2.0), and "
+        "vendored openai/math OAIMath (9,616 files, Apache-2.0), vendored openai/math OAI.MathematicalPhysics.VacuumCollapse (4,298 files, Apache-2.0), and "
         "adapted slices of xiyin137/OSreconstruction (682 files, Apache-2.0) and mrdouglasny/gaussian-field "
         "(35 files, Apache-2.0); "
         "adapts verified components from AxiomMath/Stacks, google-deepmind/formal-papers*, openai/math, "
