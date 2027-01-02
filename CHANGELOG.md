@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - **Library Audit Preprint (`public/papers/library-audit-paper.{pdf,zip}`, `docs/papers/library-audit.md`, `public/papers.js`, `public/docs_data.js`, `docs/shared/papers.md`):** *What a proof checker does not check: an audit of our own Lean library* (8 pages, CC BY 4.0, Zenodo DOI `10.5281/zenodo.25883744`, not peer reviewed) with all 338 findings as open data. The Docs section `PAPERS & PREPRINTS`, the README, the page's metadata and the shared text for all four repositories list it as the third paper, and say that AI systems did the audit and no person has checked it.
+- **Docs Archive — Sixty Short Texts Check by Gemini (`public/docs_data.js`):** indexed `physproof:docs/research/DR-20270101-6AF8_sixty_texts_checked_by_gemini.md` (`checked by Gemini` on `Gemini Carbon (High)`, no human check and not peer review; compared with [doi:10.5281/zenodo.25883744](https://doi.org/10.5281/zenodo.25883744): `58/60` dual-reader agreement and `44/50` audit findings flagged by both readers before seeing the Part B explanations, `59/60` agreement and `49/50` audit findings after the explanations alongside `10` controls, `16` Part B quote mismatches, and full 60-item JSON dataset) across `#index` and `#journal`.
+- **Packed Page Data (`scripts/metadata_v2.py`):** the summaries of the detailed and the short pages are stored as a row, as those of ordinary pages already were. That saves 38 KB of the 5 MB that all page data may take, and no text changes.
+### Fixed
+- **Touch Test on Busy Machines (`tests/tip_touch.test.mjs`):** the test waits until the page stands still before it taps, since the page ignores a finger that stops a gliding page.
 
 ## [0.19.178] - 2027-01-01
 ### Added
