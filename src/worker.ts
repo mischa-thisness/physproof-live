@@ -3977,7 +3977,7 @@ async function dispatchFetch(
   }
 
   if (pathname === '/splitk-empirical.json') {
-    return handleLabShardJson(request, env, ctx, '/splitk-empirical.json', 'head/splitk-empirical.json', '/data/splitk-empirical.json');
+    return handleLabShardJson(request, env, ctx, '/splitk-empirical.json', null, '/data/splitk-empirical.json');
   }
 
   if (pathname === '/tours.json') {
