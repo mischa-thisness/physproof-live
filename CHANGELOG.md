@@ -12,6 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Folding the Pictures of the Controllers Stopped the Training (`public/app.js`):** with both pictures folded, no new line arrived. Now only their own simulation rests.
 
+## [0.19.183] - 2027-01-01
+### Added
+- **AI Agents Can Read What the Pages Show (`src/agent_interop.ts`, `public/webmcp.js`, #194):** the 23 read-only tools also give the plain texts and pictures of a proof page, the nine-part summary of the library, every card of the lab list, all four laboratories that were missing (`magic`, `ym`, `chain`, `exhibits`), guided tours, preprints, the verdict of each proof checker, and which agents are at work. Two new resource templates, `physproof://plain/{area}` and `physproof://dataset/{name}`, make 8. The tools in the browser take the same parameters as those on the server.
+- **What If a Gap Were Closed (`/.well-known/graph?whatif_clear=`):** names up to 32 modules, and the answer says how many others would then rest on no open gap. It matches the calculation in the browser.
+- **Addresses for Data Files:** `/lab-chain.json`, `/proof-checks.json`, `/live-stories.json`, `/live-journal.json`, `/live-pictures.json`, `/build-profile.json`, `/engine-r7.json` and `/plain-<area>.json`. `/openapi.json` lists them, with all three preprints.
+- **Test of Agent Access (`tests/agent_feature_parity.test.mjs`):** the same tools in both places, an address for every data file, and no typed-in counts.
+
+### Fixed
+- **Counts in Texts for Agents:** they said 42 lab cards and 13 exhibits when there were 47 and 14. They now follow the lists.
+- **Search for Names With Dots (`public/search_concepts.js`):** a module name such as `GaussianField.NuclearSVD` is found as it is written.
+
 ## [0.19.182] - 2027-01-01
 ### Added
 - **2 Proof Pages (`dossiers/`, `plain/`):** evenly spaced lines and fading echoes as one and the same sum (`PP-0604`), and how far the area of two horizons can grow in a merger (`PP-0605`).
