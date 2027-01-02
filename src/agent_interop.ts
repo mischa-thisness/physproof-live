@@ -5441,7 +5441,7 @@ async function executeMcpTool(
         ? readJsonR2OrAsset<Record<string, unknown>>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json')
         : Promise.resolve({ data: null, source: 'missing' as const }),
       includeSplitk
-        ? readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/splitk-empirical.json', '/data/splitk-empirical.json')
+        ? readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/splitk-empirical.json')
         : Promise.resolve({ data: null, source: 'missing' as const }),
       includeLive ? readRoomStatusAtomic(env, 'control', false) : Promise.resolve(null),
     ]);
@@ -6242,7 +6242,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
     const [r, p2, sk] = await Promise.all([
       readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/control-cert.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'control/phase2-controllers.json', '/data/phase2-controllers.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/splitk-empirical.json', '/data/splitk-empirical.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/splitk-empirical.json'),
     ]);
     if (!r.data && !p2.data && !sk.data) throw new Error(`manifest_unavailable:${uri}`);
     return {
@@ -6405,7 +6405,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
       exhibits: [null, '/data/exhibits.json'],
       chain: [null, '/data/lab-chain.json'],
       'proof-checks': [null, '/data/proof-checks.json'],
-      splitk: ['head/splitk-empirical.json', '/data/splitk-empirical.json'],
+      splitk: [null, '/data/splitk-empirical.json'],
       'live-stories': [null, '/data/live-stories.json'],
       'live-journal': [null, '/data/live-journal.json'],
       'live-pictures': [null, '/data/live-pictures.json'],
