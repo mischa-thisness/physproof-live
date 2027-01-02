@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.180] - 2027-01-01
+### Added
+- **Where the Area Rule Breaks (`#lab/break`, `public/lab_break.js`, `public/break_data.js`, `crates/physproof-break`):** twelve lattice systems, four that stay flat and eight that climb. A slider grows the box, and the page shows which assumption of the surface theorem each system fails. Runs that failed the plan fixed before stay visible beside the ones chosen afterwards. Two more parts show how much entropy springs and free fermions with an energy gap can hold, and whether two slabs share less as they move apart. All curves are computed, not proved; five related theorems are linked separately.
+- **4 Documents (`public/docs_data.js`):** the plan and the three results behind that page, from `physproof-forge`.
+
 ## [0.19.179] - 2027-01-01
 ### Added
 - **Library Audit Preprint (`public/papers/library-audit-paper.{pdf,zip}`, `docs/papers/library-audit.md`, `public/papers.js`, `public/docs_data.js`, `docs/shared/papers.md`):** *What a proof checker does not check: an audit of our own Lean library* (8 pages, CC BY 4.0, Zenodo DOI `10.5281/zenodo.25883744`, not peer reviewed) with all 338 findings as open data. The Docs section `PAPERS & PREPRINTS`, the README, the page's metadata and the shared text for all four repositories list it as the third paper, and say that AI systems did the audit and no person has checked it.

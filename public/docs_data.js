@@ -606,6 +606,22 @@ export const DOC_META = Object.freeze({
     date: '2026-12-30', docType: 'blueprint', signal: 'Not run yet', words: 729,
     summary: 'Which sums the trial would compute, how they are checked and when it stops, written down before any machine is rented.',
   },
+  'forge:docs/research/2027-01-01_r8_area_breakers_results.md': {
+    date: '2027-01-01', docType: 'receipt', signal: '8 families · 0 of 5', words: 4188,
+    summary: 'Eight families of lattice models in which entropy can outgrow the surface, and five controls in which it should not. Growth was seen in every family up to the largest size computed, for some models only in runs added afterwards. No control showed it. Finite sizes prove nothing beyond them.',
+  },
+  'forge:docs/research/2027-01-01_r8_area_search_results.md': {
+    date: '2027-01-01', docType: 'receipt', signal: 'No largest value', words: 5404,
+    summary: 'A search over models with an energy gap and couplings of up to three steps. Every search ran into the limit put on the couplings, so there is no largest value, only a curve for each limit and gap. At the smallest gap counted, the best models hold 21 times (2D) and 55 times (3D) the entropy of the simplest.',
+  },
+  'forge:docs/research/2027-01-01_r8_area_decay_results.md': {
+    date: '2027-01-01', docType: 'receipt', signal: 'First plan: 0 of 4', words: 4706,
+    summary: 'Does the information shared by two thick slabs fade with their distance? In the runs planned first, none of four free fields met the limits. With finer spacings, set after that, the two scalar fields did and the two fermion fields did not. In the control with a Fermi surface it did not fade.',
+  },
+  'forge:docs/research/2027-01-01_r8_area_plan.md': {
+    date: '2027-01-01', docType: 'blueprint', signal: 'Amended the same day', words: 7471,
+    summary: 'Questions, models, limits and checks for the lattice runs, with six dated changes of the same day and what each replaced. It also says why a lattice, which has one frame at rest, cannot be a counterexample to the theorem about spacetime.',
+  },
   'forge:docs/research/2026-12-31_engine2_saturated_controller_receipt.md': {
     date: '2026-12-31', docType: 'receipt', signal: '1 of 5 systems', words: 2983,
     summary: 'In a model with coarse time steps no linear rule gets past a distance of 1, and a network of five neurons holds to 1.24. On the other four systems both kinds tie or differ by at most 3 percent. Ten certificates are proved without axioms; the search itself is not a proof.',
@@ -1431,6 +1447,10 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Eight Families of Lattices Where Entropy Outgrows the Surface, and Five Controls Where It Does Not (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2027-01-01_r8_area_breakers_results.md' },
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'How Much Entropy a Lattice With an Energy Gap Can Hold per Piece of Surface: a Curve for Each Limit, No Largest Value (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2027-01-01_r8_area_search_results.md' },
+          { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: 'Does Shared Information Fade With Distance? Four Free Fields and a Control on Finer and Finer Lattices (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2027-01-01_r8_area_decay_results.md' },
+          { kind: 'SPEC', tag: 'PLAN · LATTICES', title: 'Plan for the Lattice Runs: Questions, Limits and Checks, With Six Dated Changes', repo: 'forge', path: 'docs/research/2027-01-01_r8_area_plan.md' },
           { kind: 'AUDIT', tag: 'MEASURED · CERTIFIED', title: 'Five Neurons Keep a Magnetic Bearing Steady Further Out Than Any Linear Rule (One System of Five)', repo: 'forge', path: 'docs/research/2026-12-31_engine2_saturated_controller_receipt.md' },
           { kind: 'SPEC', tag: 'PLAN · CONTROLLERS', title: 'Plan for Controllers With a Limited Push: Five Systems and the Rule for a Win (Written Before the Run)', repo: 'forge', path: 'docs/research/2026-12-31_engine2_saturated_controller_plan.md' },
           { kind: 'AUDIT', tag: 'COMPUTED · NOT PROVED', title: '25 Ways to Get a New Prediction Out of Information, and None That Passes All Five Questions (Computed, Not Proved)', repo: 'forge', path: 'docs/research/2026-12-31_extra_assumptions_report.md' },
