@@ -9,6 +9,7 @@ import {
   MAP_LABEL,
   MAP_ROWS,
   MODEL_LIMITS,
+  MARKS_HEAD,
   PASS_MARKS,
   TRAIN_TITLE,
   UNFINISHED_BADGE,
@@ -276,6 +277,7 @@ test('empty state: shows UNFINISHED, verbatim guard sentence, S1-S5 marks, model
   assert.ok(fullText.includes('Plan commit:pending'));
   assert.ok(fullText.includes(MODEL_LIMITS));
   assert.ok(fullText.includes(EMPTY_MESSAGE));
+  assert.ok(fullText.includes(MARKS_HEAD), 'the marks must be called goals, not results');
   for (const mark of PASS_MARKS) {
     assert.ok(fullText.includes(`${mark.id}:`), `missing ${mark.id}`);
     assert.ok(fullText.includes(mark.text), `missing text for ${mark.id}`);

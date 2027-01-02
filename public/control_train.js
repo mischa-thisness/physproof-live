@@ -13,6 +13,8 @@ export const MODEL_LIMITS = 'Model limits: idealised pendulum without friction, 
 export const MAP_LABEL = 'Quick check map (sampled, not proved)';
 export const EMPTY_MESSAGE = 'No run yet.';
 
+export const MARKS_HEAD = 'GOALS FIXED BEFORE THE RUNS · NOT RESULTS, AND NEVER JUDGED ON THIS PAGE';
+
 export const PASS_MARKS = [
   { id: 'S1', text: 'A network with at most 5,001 whole-number weights lifts the pendulum from every start near hanging still and from at least 85% of all states, keeps it within 0.3 of the top under pushes of at least 0.005 on at most 400,000 cells, and two independent exact programs agree on every cell.' },
   { id: 'S2', text: 'A hand-designed rule, a full table, a decision tree, and a small table of the same memory are checked on the same cells with the same tuning effort and shown side by side.' },
@@ -782,7 +784,7 @@ export function drawCurvesPanel(ctx, w, h, data, fontPx = 11) {
     ctx.fill();
   };
 
-  // curve_sim: dashed amber ("works in simulation"), curve_sure: solid sky-blue ("sure by the check")
+  // curve_sim: dashed amber ("works in simulation"), curve_sure: solid sky-blue ("holds in the quick check")
   strokeCurve(data.curveSim, AMBER, [6, 3], 1.8);
   strokeCurve(data.curveSure, SKY, [], 2.2);
 
@@ -861,6 +863,7 @@ export function mountControlTrain(
   // Pre-registered pass marks S1-S5 (always visible)
   const marksEl = el('div', 'ctr-marks');
   marksEl.id = 'ctrl-train-marks';
+  marksEl.append(el('span', 'ctr-marks-head', MARKS_HEAD));
   for (const m of PASS_MARKS) {
     const row = el('div', 'ctr-mark-item');
     row.append(el('span', 'ctr-mark-k', `${m.id}:`), el('span', '', m.text));
@@ -926,7 +929,7 @@ export function mountControlTrain(
 
   const p2 = makePanel('ctr-panel-map', MAP_LABEL, '32×48 · θ ∈ [−π, π] · ω ∈ [−2.5, 2.5]', 'ctrl-train-map-canvas');
   const p2CapEl = el('div', 'ctr-caption');
-  const p2CapHeadEl = el('span', '', 'Light = sure by quick check · Dark = not yet');
+  const p2CapHeadEl = el('span', '', 'Light = holds in the quick check · Dark = not yet');
   const p2CapMetaEl = el('span', 'ctr-caption-meta', '');
   p2CapEl.append(p2CapHeadEl, p2CapMetaEl);
   p2.panel.append(p2CapEl);
@@ -1103,7 +1106,7 @@ export function mountControlTrain(
     const curveData = extractCurvesAndRivals(run);
     const legNodes = [
       ['ctr-sw-sim', 'works in simulation'],
-      ['ctr-sw-sure', 'sure by the check'],
+      ['ctr-sw-sure', 'holds in the quick check'],
       ...curveData.rivals.map((r) => [r.swClass, `${r.label} (${r.pct.toFixed(1)}%)`]),
     ].map(([swCls, text]) => {
       const item = el('span', 'ctr-leg-item');

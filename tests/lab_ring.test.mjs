@@ -134,8 +134,13 @@ test('#lab/ring: static rules, zero Wasm core, CSP, zero green, and zero forbidd
   const css = text('lab_ring.css');
   const feedJs = text('watch_feed.js');
 
+  // One clock calls a silent run silent. It asks nobody: the page itself never fetches, and the reader has no clock.
+  assert.equal(pageJs.split('setInterval(').length - 1, 1, 'lab_ring.js has exactly one clock');
+  assert.ok(!/\bfetch\(|WebSocket\(/.test(pageJs), 'lab_ring.js asks no server');
+  assert.ok(!/setInterval/.test(tipsJs + feedJs), 'no polling');
+
   for (const [name, src] of [['lab_ring.js', pageJs], ['lab_ring_tips.js', tipsJs], ['watch_feed.js', feedJs]]) {
-    assert.ok(!/\.style\b|innerHTML|outerHTML|\beval\(|setInterval/.test(src), `${name}: strict CSP and zero polling`);
+    assert.ok(!/\.style\b|innerHTML|outerHTML|\beval\(/.test(src), `${name}: strict CSP`);
     assert.ok(!/^import /m.test(src), `${name}: no static top-level import`);
   }
   assert.ok(css.includes('@layer views') && css.includes('#000000'), 'lab_ring.css uses @layer views and OLED #000000');
@@ -209,6 +214,16 @@ test('#lab/ring: fixed 27-merger order, flags, fixed pass marks, and max state p
   assert.equal(sum.echo.tMs, 89.6);
   assert.equal(sum.echo.r95, 0.059);
   assert.equal(sum.runRows.length, 3);
+
+  // Numbers made under another plan stay out of the panels; their run stays in the list with its own plan.
+  const mixed = createRuns();
+  mixed.add(parseWatch(eventState.replace('"1a2b3c4"', '"0dd91a0"').replace(`"t":${now - 15}`, `"t":${now - 5000}`)));
+  mixed.add(parseWatch(mkLine('tick', { run: 'ring-event-09', n: 1, t: now - 5, plan: '1a2b3c4', part: 'first box', done: 0, of: 27 })));
+  const apart = summarizeRingRuns(mixed, now);
+  assert.equal(apart.runRows.length, 2);
+  assert.equal(apart.plan, '1a2b3c4');
+  assert.equal(apart.openedCount, 0, 'boxes opened under an older plan must not look opened under the new one');
+  assert.equal(apart.combined.all, null);
 });
 
 test('#lab/ring in Chrome: all 4 live states (no run, running, 10-min silence, run ended) at desktop and phone', { timeout: 120_000 }, async (t) => {
@@ -560,12 +575,26 @@ test('#lab/ring in Chrome: all 4 live states (no run, running, 10-min silence, r
       const afterResume = [starts, stops];
       ctrl.destroy();
       const afterDestroy = [starts, stops];
+      // A run that falls silent is called silent although no new line comes.
+      let clock = 1_798_902_000;
+      const quiet = wf.createRuns();
+      quiet.add(wf.parseWatch('[WATCH|ring|tick] ' + JSON.stringify({ v: 1, run: 'ring-quiet-01', n: 1, t: clock - 5, plan: '1a2b3c4', part: 'boxes', done: 1, of: 27 })));
+      const host2 = document.createElement('div');
+      document.body.append(host2);
+      const ctrl2 = await mod.mountLabPanel(host2, { runs: quiet, autoConnect: false, now: () => clock, clockEveryMs: 20 });
+      const said = [host2.querySelector('#rg-standing').textContent];
+      clock += 700;
+      await new Promise((r) => setTimeout(r, 200));
+      said.push(host2.querySelector('#rg-standing').textContent);
+      ctrl2.destroy();
+      host2.remove();
       host.remove();
-      return { afterPause, afterResume, afterDestroy };
+      return { afterPause, afterResume, afterDestroy, said };
     })()`);
     assert.deepEqual(life.afterPause, [1, 1]);
     assert.deepEqual(life.afterResume, [2, 1]);
     assert.deepEqual(life.afterDestroy, [2, 2]);
+    assert.deepEqual(life.said, ['RUNNING · UNFINISHED', 'NO SIGNAL FOR 10 MINUTES']);
   } finally {
     await cdpLife.close();
   }

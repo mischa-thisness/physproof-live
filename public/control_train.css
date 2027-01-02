@@ -11,6 +11,7 @@
 .ctr-plan-pill strong{color:var(--ink-0);font-weight:600;margin-left:4px}
 .ctr-guard{padding:6px var(--pad);border:1px dashed var(--sorry);border-radius:var(--radius-ctrl);background:var(--s1);color:var(--sorry);font-size:var(--fs-s);line-height:var(--lh);overflow-wrap:anywhere}
 .ctr-marks{display:flex;flex-direction:column;gap:3px;padding:6px var(--pad);border:1px solid var(--rule-lo);border-radius:var(--radius-ctrl);background:var(--s1);font-size:var(--fs-s);line-height:var(--lh)}
+.ctr-marks-head{color:var(--ink-2);letter-spacing:.04em}
 .ctr-mark-item{display:flex;gap:6px;align-items:baseline;min-width:0;color:var(--ink-2);overflow-wrap:anywhere}
 .ctr-mark-k{flex:0 0 8.5ch;color:var(--ink-0);font-weight:600;white-space:nowrap}
 .ctr-limits{font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-2);overflow-wrap:anywhere}

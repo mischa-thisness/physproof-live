@@ -140,21 +140,6 @@ export function summarizeRingRuns(runs, nowSec = Date.now() / 1000) {
     };
   }
 
-  // Collect candidate lines from newest to oldest across runs (checking last, state, and newest ticks).
-  const allLines = [];
-  for (const r of list) {
-    const seen = new Set();
-    const pushLine = (ln) => {
-      if (!ln || seen.has(ln.n)) return;
-      seen.add(ln.n);
-      allLines.push(ln);
-    };
-    pushLine(r.last);
-    pushLine(r.state);
-    for (let i = r.ticks.length - 1; i >= 0; i -= 1) pushLine(r.ticks[i]);
-  }
-  allLines.sort((a, b) => (b.t - a.t) || (b.n - a.n));
-
   const runRows = list.map((r) => {
     const st = standing(r, nowSec);
     const localLines = [r.last, r.state, r.ticks.at(-1)].filter(Boolean);
@@ -183,6 +168,23 @@ export function summarizeRingRuns(runs, nowSec = Date.now() / 1000) {
     : (primary.standingText === 'NO SIGNAL FOR 10 MINUTES' || primary.standingText === 'RUN FAILED' || primary.standingText === 'RUN STOPPED')
       ? 'is-warn'
       : '';
+
+  // Collect candidate lines from newest to oldest across the runs of the plan shown above (checking last, state, and newest ticks).
+  const allLines = [];
+  // Numbers made under another plan are never mixed in. Their runs stay in the list of runs, with their own plan.
+  for (const r of list) {
+    if (r.plan !== primary.plan) continue;
+    const seen = new Set();
+    const pushLine = (ln) => {
+      if (!ln || seen.has(ln.n)) return;
+      seen.add(ln.n);
+      allLines.push(ln);
+    };
+    pushLine(r.last);
+    pushLine(r.state);
+    for (let i = r.ticks.length - 1; i >= 0; i -= 1) pushLine(r.ticks[i]);
+  }
+  allLines.sort((a, b) => (b.t - a.t) || (b.n - a.n));
 
   // Merge per-event rows across all state lines (newest line wins for each merger idx).
   const events = new Map();
@@ -1086,6 +1088,14 @@ export async function mountLabPanel(container, opts = {}) {
     fn();
   }
 
+  // A run that falls silent sends nothing that would redraw the page, so a clock looks every half minute.
+  const silenceTimer = setInterval(() => {
+    if (paused || !latestSummary?.hasRuns) return;
+    render(clock());
+    const at = latestSummary.latestLineAt;
+    if (at !== null) put(machineFacts.values.last, `${formatUtcTime(at)} (${formatRelativeAge(at, clock())})`);
+  }, opts.clockEveryMs || 30_000);
+
   render(clock(), true);
   if (autoConnect) startFeed();
 
@@ -1117,6 +1127,7 @@ export async function mountLabPanel(container, opts = {}) {
     },
     destroy() {
       destroyed = true;
+      clearInterval(silenceTimer);
       stopFeed();
       observer?.disconnect?.();
       observer = null;
