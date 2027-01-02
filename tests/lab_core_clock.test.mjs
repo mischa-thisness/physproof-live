@@ -578,6 +578,9 @@ test('numbers belong to a kernel only if the run names it, and the page names th
     makeWatchLine('end', 2, { status: 'done', done: 1, of: 1, part: 'end' }, 'turn-test-07')
   );
   assert.equal(ended.newKernel.text, '412 of 1,000 pairs, largest difference 0 cycles', 'the last line need not name the kernel again');
+  // The run counts every turn, the picture has one point for each pair.
+  const more = snapOf(makeWatchLine('state', 1, { done: 28, of: 28, num: { kernel: 'old', max_diff_cycles: 24927 }, series: { old_kernel: [[1, 0, 0], [8, 0, -8009]] } }, 'turn-test-01'));
+  assert.equal(more.oldKernel.text, '28 of 28 pairs, largest difference 24,927 cycles (in the picture 8,009)');
 });
 
 test('only a committed result object can set landed status or mark verdicts', (t) => {

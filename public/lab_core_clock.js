@@ -154,9 +154,10 @@ export function computeMaxDiff(rows) {
   return best;
 }
 
-/** Formats live or committed pair progress without inventing numbers when data are absent. */
-export function formatPairCounter({ done = null, of = null, maxDiff = null, includePairs = true } = {}) {
-  const unit = maxDiff === 1 ? 'cycle' : 'cycles';
+/** Formats live or committed pair progress without inventing numbers when data are absent.
+ *  `drawn`: the largest difference among the points of the picture, which may hold only some of the turns. */
+export function formatPairCounter({ done = null, of = null, maxDiff = null, drawn = null, includePairs = true } = {}) {
+  const unit = `${maxDiff === 1 ? 'cycle' : 'cycles'}${isNonNeg(drawn) && drawn < maxDiff ? ` (in the picture ${fmtInt(drawn)})` : ''}`;
   if (includePairs && isNonNeg(done) && isFin(of) && of > 0) {
     if (isNonNeg(maxDiff)) return `${fmtInt(done)} of ${fmtInt(of)} pairs, largest difference ${fmtInt(maxDiff)} ${unit}`;
     return `${fmtInt(done)} of ${fmtInt(of)} pairs`;
@@ -259,9 +260,9 @@ export function extractTurnSnapshot(runsList = [], committed = COMMITTED_TURN_DA
     }
 
     if (oldReportedMax === null) {
-      const m = pickNum(num, ['old_max_diff', 'old_largest_diff', 'old_diff', 'old_delta_max']);
+      const m = pickNum(num, ['old_max_diff', 'old_max_diff_cycles', 'old_largest_diff', 'old_diff', 'old_delta_max']);
       if (m !== null) oldReportedMax = m;
-      else if (oldOnly) oldReportedMax = pickNum(num, ['max_diff', 'largest_diff', 'diff', 'delta_max']);
+      else if (oldOnly) oldReportedMax = pickNum(num, ['max_diff', 'max_diff_cycles', 'largest_diff', 'diff', 'delta_max']);
     }
     if (oldDone === null && oldOf === null) {
       const od = pickNum(num, ['old_done', 'old_pairs']);
@@ -276,9 +277,9 @@ export function extractTurnSnapshot(runsList = [], committed = COMMITTED_TURN_DA
     }
 
     if (newReportedMax === null) {
-      const m = pickNum(num, ['new_max_diff', 'new_largest_diff', 'new_diff', 'new_delta_max']);
+      const m = pickNum(num, ['new_max_diff', 'new_max_diff_cycles', 'new_largest_diff', 'new_diff', 'new_delta_max']);
       if (m !== null) newReportedMax = m;
-      else if (newOnly) newReportedMax = pickNum(num, ['max_diff', 'largest_diff', 'diff', 'delta_max']);
+      else if (newOnly) newReportedMax = pickNum(num, ['max_diff', 'max_diff_cycles', 'largest_diff', 'diff', 'delta_max']);
     }
     if (newDone === null && newOf === null) {
       const nd = pickNum(num, ['new_done', 'new_pairs']);
@@ -352,14 +353,14 @@ export function extractTurnSnapshot(runsList = [], committed = COMMITTED_TURN_DA
       done: oldDone,
       of: oldOf,
       maxDiff: oldMaxDiff,
-      text: formatPairCounter({ done: oldDone, of: oldOf, maxDiff: oldMaxDiff, includePairs: oldDone !== null && oldOf !== null }),
+      text: formatPairCounter({ done: oldDone, of: oldOf, maxDiff: oldMaxDiff, drawn: computeMaxDiff(oldRows), includePairs: oldDone !== null && oldOf !== null }),
     },
     newKernel: {
       rows: newRows,
       done: newDone,
       of: newOf,
       maxDiff: newMaxDiff,
-      text: formatPairCounter({ done: newDone, of: newOf, maxDiff: newMaxDiff, includePairs: true }),
+      text: formatPairCounter({ done: newDone, of: newOf, maxDiff: newMaxDiff, drawn: computeMaxDiff(newRows), includePairs: true }),
     },
     stepStatuses,
     markVerdicts,

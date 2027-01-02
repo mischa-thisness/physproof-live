@@ -6,11 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.179] - 2027-01-01
 ### Added
 - **Library Audit Preprint (`public/papers/library-audit-paper.{pdf,zip}`, `docs/papers/library-audit.md`, `public/papers.js`, `public/docs_data.js`, `docs/shared/papers.md`):** *What a proof checker does not check: an audit of our own Lean library* (8 pages, CC BY 4.0, Zenodo DOI `10.5281/zenodo.25883744`, not peer reviewed) with all 338 findings as open data. The Docs section `PAPERS & PREPRINTS`, the README, the page's metadata and the shared text for all four repositories list it as the third paper, and say that AI systems did the audit and no person has checked it.
 - **Docs Archive — Sixty Short Texts Check by Gemini (`public/docs_data.js`):** indexed `physproof:docs/research/DR-20270101-6AF8_sixty_texts_checked_by_gemini.md` (`checked by Gemini` on `Gemini Carbon (High)`, no human check and not peer review; compared with [doi:10.5281/zenodo.25883744](https://doi.org/10.5281/zenodo.25883744): `58/60` dual-reader agreement and `44/50` audit findings flagged by both readers before seeing the Part B explanations, `59/60` agreement and `49/50` audit findings after the explanations alongside `10` controls, `16` Part B quote mismatches, and full 60-item JSON dataset) across `#index` and `#journal`.
 - **Packed Page Data (`scripts/metadata_v2.py`):** the summaries of the detailed and the short pages are stored as a row, as those of ordinary pages already were. That saves 38 KB of the 5 MB that all page data may take, and no text changes.
+- **4 Proof Pages (`dossiers/`, `plain/`):** entropy by surface for weights and springs in any dimension (`PP-0598`), a test with four random points (`PP-0599`), free particles whose entropy outgrows the surface (`PP-0600`, `PP-0601`), and flat or curved from the order of events alone, with one dimension of space (`PP-0602`, `PP-0603`).
+- **Pictures `409` to `411`:** entropy at the surface and beyond, four events that tell flat from curved, and a number that is zero only without a link.
+- **3 Journal Entries (`chronicle/milestones.json`):** order alone and curvature in a toy world, entropy and the surface, and the audit of our own texts with its open data.
+
 ### Fixed
+- **Live Numbers Read Right (`public/engine_rounds.js`, `public/lab_core_clock.js`):** the table on `#engine` also takes counts that a job sends under a longer name, and the newest ones win. On `#lab/core` the largest difference over all turns is shown beside the one in the picture.
 - **Touch Test on Busy Machines (`tests/tip_touch.test.mjs`):** the test waits until the page stands still before it taps, since the page ignores a finger that stops a gliding page.
 
 ## [0.19.178] - 2027-01-01

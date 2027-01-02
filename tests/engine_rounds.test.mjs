@@ -153,6 +153,15 @@ test('summarizeRound9Runs tracks RING, SWING, TURN counts, silence, and end with
   }
 });
 
+test('a job may count under a longer name, and the newest line has the counts that hold', () => {
+  const runs = createRuns();
+  runs.add(parseWatch(engineLine('state', 'r9-turn', 1798858591, { t: T0 - 800, done: 7, of: 37, num: { drafted: 37, fixed: 7 } })));
+  runs.add(parseWatch(engineLine('state', 'r9-turn-counts', 2, { t: T0, done: 20, of: 35, num: { drafted: 35, stopped_by_critic: 3, fixed: 20 } })));
+  runs.add(parseWatch(engineLine('state', 'r9-turning', 1, { t: T0 + 9, num: { drafted: 99 } })));
+  const turn = summarizeRound9Runs(runs, T0 + 20).jobs.find((j) => j.run === 'r9-turn');
+  assert.deepEqual([turn.status, turn.progress, turn.counts.drafted, turn.counts.stopped_by_critic, turn.counts.fixed], ['RUNNING · UNFINISHED', '20/35', 35, 3, 20]);
+});
+
 test('mountEngineRounds renders empty state, live updates, plain words, required notice, and stops cleanly', () => {
   const prevDoc = globalThis.document;
   globalThis.document = makeMiniDoc();

@@ -88,9 +88,10 @@ const fmtCount = (v) => (isCount(v) ? Math.round(v).toLocaleString('en-US') : 'â
 
 /** Summarizes `watch:engine` runs for RING, SWING, and TURN without rendering any verdict. */
 export function summarizeRound9Runs(runs, now = Date.now() / 1000) {
-  const byRun = new Map((runs?.list?.() || []).map((r) => [r.run, r]));
+  const all = runs?.list?.() || [];
   const jobs = ROUND9_JOBS.map((spec) => {
-    const r = byRun.get(spec.run);
+    // A job may count under a longer name too, such as r9-turn-counts. The newest one comes first and holds the counts of now.
+    const r = all.find((x) => x.run === spec.run || x.run.startsWith(`${spec.run}-`));
     if (!r) {
       return {
         ...spec,

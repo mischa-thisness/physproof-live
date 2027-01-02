@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2027-01-02T01:14:47Z",
+  "generated_at_utc": "2027-01-02T02:08:12Z",
   "sources": {
-    "references_bib_sha256": "b590bf64630f22631d564bb6d84c2a13a106412a04afe79c9590749a653f600c",
-    "tag_registry_sha256": "7f031e245c020bbf47cf5c9d7cb1c6b27daffad6748e7b16f05eab9da6f9af36",
+    "references_bib_sha256": "02dd6462915eac39766ea4bead00309249631e725f4e35f2ccca5865b14fb5c3",
+    "tag_registry_sha256": "122f7054da3dbdcf15f18c5b6522ac1a1642e262c2e666b1f2d09317f43f803a",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 572,
-    "total_canonical_entries": 822
+    "references_bib_count": 579,
+    "total_canonical_entries": 833
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -68,6 +68,8 @@
     "BenincasaDowkerSchmitzer2011": "doi:10.1088/0264-9381/28/10/105018",
     "Bennett1973": "doi:10.1147/rd.176.0525",
     "BennettHarrowLeungSmolin2003": "doi:10.1109/tit.2003.814935",
+    "BergsmaDassios2014": "doi:10.3150/13-bej514",
+    "BergsmaDassios2026": "arxiv:2609.06529",
     "BernsteinVazirani1997": "doi:10.1137/s0097539796300921",
     "BerryKeating1999": "doi:10.1137/s0036144598347497",
     "Bertotti2003": "doi:10.1038/nature01997",
@@ -122,6 +124,7 @@
     "Chaitin1975": "doi:10.1145/321892.321894",
     "Chalmers1995": "manual:Chalmers1995",
     "Champernowne1933": "doi:10.1112/jlms/s1-8.4.254",
+    "ChanKralNoelPehovaSharifzadehVolec2020": "doi:10.1002/rsa.20956",
     "Chandra2024StochYM3D": "doi:10.1007/s00222-024-01264-2",
     "Chandrasekaran2023DeSitter": "doi:10.1007/jhep02(2023)082",
     "Chandrasekaran2023LargeN": "doi:10.1007/jhep04(2023)009",
@@ -151,6 +154,7 @@
     "CramerEisertPlenioDreissig2006": "doi:10.1103/physreva.73.012309",
     "Creutz1983": "doi:10.1017/9781009290395",
     "Crouzeix2004": "doi:10.1007/s00020-002-1188-6",
+    "CrudeleDukesNoel2024": "arxiv:2303.04776",
     "Cubitt2022SpectralGapForumPi": "doi:10.1017/fmp.2021.15",
     "CubittPerezGarciaWolf2015": "doi:10.1038/nature16059",
     "CveticEtAl1999": "arxiv:hep-th/9903214",
@@ -222,6 +226,7 @@
     "GelfandVilenkin1964": "manual:GelfandVilenkin1964",
     "GeorgiGlashow1974": "doi:10.1103/physrevlett.32.438",
     "GibbonsHawking1977": "doi:10.1103/physrevd.15.2738",
+    "GioevKlich2006": "doi:10.1103/physrevlett.96.100503",
     "GiovannettiFazio2005": "doi:10.1103/physreva.71.032314",
     "Giustina2015": "doi:10.1103/physrevlett.115.250401",
     "Givens1954": "manual:Givens1954",
@@ -317,6 +322,7 @@
     "Koski2014": "doi:10.1103/physrevlett.113.030601",
     "Kottler1918": "doi:10.1002/andp.19183611402",
     "Kraft1949": "manual:Kraft1949",
+    "KralPikhurko2013": "doi:10.1007/s00039-013-0216-9",
     "Kramida2010": "doi:10.1016/j.adt.2010.05.001",
     "Krippendorf2026SU5Lean": "arxiv:2603.28406",
     "Krisnanda2017": "doi:10.1103/physrevlett.119.120402",
@@ -562,6 +568,7 @@
     "WoottersZurek1982": "doi:10.1038/299802a0",
     "Xu2021AlphaCROWN": "arxiv:2011.13824",
     "Yan2018": "doi:10.1103/physrevlett.120.210601",
+    "Yanagimoto1970": "doi:10.1007/bf02506323",
     "Yang2024LyapunovStable": "arxiv:2404.07956",
     "YangMills1954": "doi:10.1103/physrev.96.191",
     "Yarotsky2017": "doi:10.1016/j.neunet.2017.07.002",
@@ -962,6 +969,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1007.4259": {
+      "canonical_key": "arxiv:1007.4259",
+      "kind": "arxiv",
+      "identifier": "1007.4259",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BergsmaDassios2014"
+      ],
+      "files": [],
+      "source_sha256": "5a19bdd7ad35af11f49690e67555c8e984efbf08d182c4d6559e84212832fffc",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-02T02:08:12Z",
+      "resolved": {
+        "title": "A consistent test of independence based on a sign covariance related to Kendall's tau",
+        "authors": [
+          "Wicher Bergsma",
+          "Angelos Dassios"
+        ],
+        "year": 2010,
+        "container": "arXiv"
+      },
+      "semantic_match": false,
+      "notes": "year_delta(2014 vs 2010)"
+    },
     "arxiv:1011.5191": {
       "canonical_key": "arxiv:1011.5191",
       "kind": "arxiv",
@@ -1073,6 +1108,34 @@
           "Christopher Ferrie",
           "David Gross",
           "Joseph Emerson"
+        ],
+        "year": 2012,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1205.3074": {
+      "canonical_key": "arxiv:1205.3074",
+      "kind": "arxiv",
+      "identifier": "1205.3074",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "KralPikhurko2013"
+      ],
+      "files": [],
+      "source_sha256": "2ecd2c481dde7d35a214ad89f83e5c6ef06bae574827b478c26c64a99b233e7b",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-02T02:08:12Z",
+      "resolved": {
+        "title": "Quasirandom permutations are characterized by 4-point densities",
+        "authors": [
+          "Daniel Král'",
+          "Oleg Pikhurko"
         ],
         "year": 2012,
         "container": "arXiv"
@@ -2366,6 +2429,38 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:1909.11027": {
+      "canonical_key": "arxiv:1909.11027",
+      "kind": "arxiv",
+      "identifier": "1909.11027",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "ChanKralNoelPehovaSharifzadehVolec2020"
+      ],
+      "files": [],
+      "source_sha256": "919792d91a4096e19b62daaf57d26459de57b9661028e28f66681c67157b0407",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-02T02:08:12Z",
+      "resolved": {
+        "title": "Characterization of quasirandom permutations by a pattern sum",
+        "authors": [
+          "Timothy F. N. Chan",
+          "Daniel Kral",
+          "Jonathan A. Noel",
+          "Yanitsa Pehova",
+          "Maryam Sharifzadeh",
+          "Jan Volec"
+        ],
+        "year": 2019,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:1912.02067": {
       "canonical_key": "arxiv:1912.02067",
       "kind": "arxiv",
@@ -2939,6 +3034,36 @@
         "authors": [
           "Ilya Chevyrev",
           "Hao Shen"
+        ],
+        "year": 2023,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2303.04776": {
+      "canonical_key": "arxiv:2303.04776",
+      "kind": "arxiv",
+      "identifier": "2303.04776",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CrudeleDukesNoel2024"
+      ],
+      "files": [],
+      "source_sha256": "ca007333b6e07e8078715e15858628bc5e39a9ea727abc85c803dfec66b24ff9",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-02T02:08:12Z",
+      "resolved": {
+        "title": "Six Permutation Patterns Force Quasirandomness",
+        "authors": [
+          "Gabriel Crudele",
+          "Peter Dukes",
+          "Jonathan A. Noel"
         ],
         "year": 2023,
         "container": "arXiv"
@@ -3985,6 +4110,35 @@
         "title": "Metric completion of the Bender--Brody--Müller Hamiltonian: dilation spectrum and missing eigenstates",
         "authors": [
           "Kejun Liu"
+        ],
+        "year": 2026,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:2609.06529": {
+      "canonical_key": "arxiv:2609.06529",
+      "kind": "arxiv",
+      "identifier": "2609.06529",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BergsmaDassios2026"
+      ],
+      "files": [],
+      "source_sha256": "0f6425a52ca94a987e9b33d5dd4cfec3bf444b8efc8fa251454058dd9d5423b5",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-02T02:08:12Z",
+      "resolved": {
+        "title": "Bergsma--Dassios sign covariance with ties: a nonnegative decomposition and sharp bounds",
+        "authors": [
+          "Wicher Bergsma",
+          "Angelos Dassios"
         ],
         "year": 2026,
         "container": "arXiv"
@@ -5227,6 +5381,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "arxiv:quant-ph/0504151": {
+      "canonical_key": "arxiv:quant-ph/0504151",
+      "kind": "arxiv",
+      "identifier": "quant-ph/0504151",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "GioevKlich2006"
+      ],
+      "files": [],
+      "source_sha256": "a1c805af2cc8e3ee9b037701b01d752717d86d8d11985f13068fe28fc2392898",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-02T02:08:12Z",
+      "resolved": {
+        "title": "Entanglement entropy of fermions in any dimension and the Widom conjecture",
+        "authors": [
+          "Dimitri Gioev",
+          "Israel Klich"
+        ],
+        "year": 2005,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "arxiv:quant-ph/0602001": {
       "canonical_key": "arxiv:quant-ph/0602001",
       "kind": "arxiv",
@@ -5752,6 +5934,39 @@
         ],
         "year": 1962,
         "container": "Bell System Technical Journal"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1002/rsa.20956": {
+      "canonical_key": "doi:10.1002/rsa.20956",
+      "kind": "doi",
+      "identifier": "10.1002/rsa.20956",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "ChanKralNoelPehovaSharifzadehVolec2020"
+      ],
+      "files": [],
+      "source_sha256": "701f42c2f37af99829465f34c40d8a535cf764cd2f760593c3df717261241ef3",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T02:07:18Z",
+      "resolved": {
+        "title": "Characterization of quasirandom permutations by a pattern sum",
+        "authors": [
+          "Chan, Timothy F. N.",
+          "Král', Daniel",
+          "Noel, Jonathan A.",
+          "Pehova, Yanitsa",
+          "Sharifzadeh, Maryam",
+          "Volec, Jan"
+        ],
+        "year": 2020,
+        "container": "Random Structures &amp; Algorithms"
       },
       "semantic_match": true,
       "notes": ""
@@ -7343,6 +7558,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1007/bf02506323": {
+      "canonical_key": "doi:10.1007/bf02506323",
+      "kind": "doi",
+      "identifier": "10.1007/bf02506323",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Yanagimoto1970"
+      ],
+      "files": [],
+      "source_sha256": "c133ae3dc2c12a2f2b98d3c59711594e040a05701d794fc48712a3fd1e42c355",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T02:07:18Z",
+      "resolved": {
+        "title": "On measures of association and a related problem",
+        "authors": [
+          "Yanagimoto, Takemi"
+        ],
+        "year": 1970,
+        "container": "Annals of the Institute of Statistical Mathematics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1007/bf02551274": {
       "canonical_key": "doi:10.1007/bf02551274",
       "kind": "doi",
@@ -8100,6 +8343,35 @@
         ],
         "year": 1999,
         "container": "Selecta Mathematica"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1007/s00039-013-0216-9": {
+      "canonical_key": "doi:10.1007/s00039-013-0216-9",
+      "kind": "doi",
+      "identifier": "10.1007/s00039-013-0216-9",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "KralPikhurko2013"
+      ],
+      "files": [],
+      "source_sha256": "c37affc512eb83bb592fcdf6ef92f84ab24312a66c81d25f1989a1701322c3ae",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T02:07:18Z",
+      "resolved": {
+        "title": "Quasirandom permutations are characterized by 4-point densities",
+        "authors": [
+          "Král’, Daniel",
+          "Pikhurko, Oleg"
+        ],
+        "year": 2013,
+        "container": "Geometric and Functional Analysis"
       },
       "semantic_match": true,
       "notes": ""
@@ -18977,6 +19249,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1103/physrevlett.96.100503": {
+      "canonical_key": "doi:10.1103/physrevlett.96.100503",
+      "kind": "doi",
+      "identifier": "10.1103/physrevlett.96.100503",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "GioevKlich2006"
+      ],
+      "files": [],
+      "source_sha256": "185011311e0a9bd8088fc7befa112bb12b12331bcd48ea1a53e0d3bfc0a9b227",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T02:07:18Z",
+      "resolved": {
+        "title": "Entanglement Entropy of Fermions in Any Dimension and the Widom Conjecture",
+        "authors": [
+          "Gioev, Dimitri",
+          "Klich, Israel"
+        ],
+        "year": 2006,
+        "container": "Physical Review Letters"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1103/physrevlett.96.121301": {
       "canonical_key": "doi:10.1103/physrevlett.96.121301",
       "kind": "doi",
@@ -22104,6 +22405,35 @@
         ],
         "year": 1975,
         "container": "Publications of the Research Institute for Mathematical Sciences"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.3150/13-bej514": {
+      "canonical_key": "doi:10.3150/13-bej514",
+      "kind": "doi",
+      "identifier": "10.3150/13-bej514",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "BergsmaDassios2014"
+      ],
+      "files": [],
+      "source_sha256": "5f845515aa6fc179e9cfff2be0a8f6e03b9f445d0cc8f727afdc2f8e4eca9dfa",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T02:07:18Z",
+      "resolved": {
+        "title": "A consistent test of independence based on a sign covariance related to Kendall’s tau",
+        "authors": [
+          "Bergsma, Wicher",
+          "Dassios, Angelos"
+        ],
+        "year": 2014,
+        "container": "Bernoulli"
       },
       "semantic_match": true,
       "notes": ""

@@ -25,6 +25,276 @@
   },
   "milestones": [
     {
+      "id": "flat-or-curved-from-order-alone",
+      "short_label": "Order knows",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T03:10:43Z",
+      "title": "No clock, no ruler: in a toy world, order alone tells flat from curved",
+      "summary": "Suppose somebody throws random events into a world and tells you only which ones could have influenced each other. No clock, no ruler, not even which of two came first. Can you find out whether that world is curved? Some physicists believe that spacetime is nothing but such an order, so the answer had better be yes. For a toy world with one dimension of space it is, and now there’s a checked proof. Take four random events and go around them. Write +1 for a pair that could be linked by cause and effect and −1 for a pair that couldn’t, and multiply. Repeat it often. If the world is flat, the average tends to 1/9. If it’s curved anywhere, the average is larger. You can try the flat case with dots on paper. There are two catches. The events must come from a rectangle of light rays: a flat triangle also gives more than 1/9, because its shape leaves a trace. And our own world has three dimensions of space, where this proof says nothing. The sum over patterns behind this comes from mathematics about permutations, from 2020. New here is the step to curvature, with every condition spelled out.",
+      "commits": {
+        "physproof": "30d0b7147a97d1f1a7c05e1ad0d47834225ae984",
+        "physproof_system": "cea2a17641ac038dfb891cdeace0e478db946c00",
+        "physproof_live": "720281982349596ce5cd78bc00ca34529a9102f5"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.179",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 94,677 declarations plus 83,976 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2364,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.FourEventDiamondTest",
+          "PhysProof.Foundations.Pregeometry.FourEventOrderOnlyTest"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0599",
+        "PP-0602",
+        "PP-0603"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R8-ORDER-01",
+          "title": "Flat, and still not zero",
+          "module": "PhysProof.Foundations.Pregeometry.FourEventDiamondTest",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A draft of our texts mixed up two sentences: zero means flat, and flat gives zero. A flat triangle gives a number above zero, so the second one is false there.",
+          "kernel_fix": "Page, picture and journal now say that the test needs a rectangle of light rays. The triangle stands in the file as a worked example."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Throw random events into a diamond (#lab/sprinkle)",
+          "target": "sprinkle"
+        }
+      ],
+      "feed": {
+        "tag": "AHA",
+        "title": "Is a world flat or curved? In one dimension of space, the order of random events is enough to tell.",
+        "text": "Take four random events, note which pairs could be cause and effect, and average one number. In a rectangle of light rays it is 1/9 exactly if the world is flat. Proved in Lean. Not for three dimensions of space."
+      }
+    },
+    {
+      "id": "entropy-and-the-surface",
+      "short_label": "At the surface, or beyond",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T03:09:43Z",
+      "title": "Springs keep their entropy at the surface. Free particles don’t",
+      "summary": "Cut a piece out of something that is at rest, and ask how strongly the piece is linked to what remains. Entropy measures that. For black holes it goes with area, and people like to say that nature stores its information on surfaces. So we asked plain matter. First a block of weights and springs, in a plane, in space or in any number of dimensions. If the springs don’t reach far and every vibration costs some smallest energy, the entropy stays below a fixed number times the surface. We had this for a line, and now we have it everywhere. Then the opposite: particles that run freely along chains, with no smallest energy. Cut a cube out of them, and each cut chain adds more entropy the longer it is. It grows slowly and never stops, so no multiple of the surface is enough. Both facts have been known since 2006. What’s new is that a computer has checked them, with the numbers in the bounds written out. What does it say about gravity? Only a warning: entropy at the surface isn’t a law for all matter. Something has to cause it, and here it’s the smallest energy.",
+      "commits": {
+        "physproof": "30d0b7147a97d1f1a7c05e1ad0d47834225ae984",
+        "physproof_system": "cea2a17641ac038dfb891cdeace0e478db946c00",
+        "physproof_live": "720281982349596ce5cd78bc00ca34529a9102f5"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.179",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 94,677 declarations plus 83,976 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2362,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND",
+          "PhysProof.Physics.CondensedMatter.GaplessBundle3DAreaViolation"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0598",
+        "PP-0600",
+        "PP-0601"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R8-AREA-01",
+          "title": "A theorem that doesn’t exist",
+          "module": "PhysProof.Physics.Quantum.HarmonicLatticeAreaLawND",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The note that handed over the finished file named a main theorem that isn’t in it.",
+          "kernel_fix": "The name now comes from the file, and a script compares every name in our lists with the library."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Entropy by surface isn’t a law for all matter. Springs obey it, freely running particles break it.",
+        "text": "Springs with a gap: entropy is at most a constant times the edge, in any dimension. Free fermions on chains without a gap: for a cube, no multiple of the surface is enough. Known since 2006, now checked in Lean. Lattices, not spacetime."
+      }
+    },
+    {
+      "id": "we-counted-our-own-mistakes",
+      "short_label": "Our own mistakes",
+      "class": "FIX",
+      "date_utc": "2027-01-02T03:08:42Z",
+      "title": "Lean checks the proof, not the sentence about it: 338 mistakes in our own texts, now as open data",
+      "summary": "Lean makes sure that a proof proves its formal statement. Nobody makes sure that our sentence about the theorem says the same. On 27 December AI readers compared 275 of our headline theorems with what our library and this website said about them. They recorded 338 mistakes, and in 209 of them the text promised more than was proved. Not one proof had to be withdrawn. Most texts were corrected that day, and now the whole list is public, with a paper about it. We asked another AI system, Gemini, to judge a random sample of 50. Before it saw our explanations, both of its readers agreed on 44. It also found a wrong credit that we had missed, and errors in 16 of our 60 explanations. The 15 serious mistakes were not in that sample, and no person has checked any of this. So it is what AI readers reported, not an error rate. If you read Lean, you can find our next mistake: the data are free.",
+      "commits": {
+        "physproof": "30d0b7147a97d1f1a7c05e1ad0d47834225ae984",
+        "physproof_system": "cea2a17641ac038dfb891cdeace0e478db946c00",
+        "physproof_live": "720281982349596ce5cd78bc00ca34529a9102f5"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.179",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 94,677 declarations plus 83,976 generated ones. This entry adds a paper and its data, and no theorem.",
+        "escape_hatches": 0,
+        "print_axioms": "No theorem changes with this entry."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2360,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "AUDIT-PAPER-01",
+          "title": "A wrong credit that our own audit had missed",
+          "module": "PhysProof.Validation.HeadlineScopeLedger",
+          "severity": "medium",
+          "caught_before_merge": false,
+          "rejected_shortcut": "The audit had passed the ledger's source for a criterion for normal numbers, a paper from 2002. The criterion isn't in that paper. Our citation is the fault, not the paper.",
+          "kernel_fix": "None needed: the proof is right. The ledger now names Pyateckii-Shapiro 1951 and, for the textbook form, Kuipers and Niederreiter 1974."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "The paper, with all data",
+          "repo": "live",
+          "target": "docs/papers/library-audit.md"
+        }
+      ],
+      "feed": {
+        "tag": "DISPATCH",
+        "title": "Lean checks our proofs. Who checks our sentences? We found 338 mistakes in them.",
+        "text": "In 209 cases the text promised more than was proved. No proof had to go. AI systems did the reading, and no person has checked it yet. The full list is open data, so you can."
+      }
+    },
+    {
       "id": "cosmic-censorship-fails-in-empty-space",
       "short_label": "Curvature in plain sight",
       "class": "PROOF",
