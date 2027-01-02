@@ -279,7 +279,10 @@ test('empty state: shows UNFINISHED, verbatim guard sentence, S1-S5 marks, model
   for (const mark of PASS_MARKS) {
     assert.ok(fullText.includes(`${mark.id}:`), `missing ${mark.id}`);
     assert.ok(fullText.includes(mark.text), `missing text for ${mark.id}`);
+    assert.match(mark.text, /^[A-Z].*\.$/, `${mark.id} must be one plain sentence`);
+    assert.doesNotMatch(mark.text, /\b(Q4\.11|ZOH|decide \+kernel)\b|<=|>=|\+-/, `${mark.id} must stay free of shorthand jargon`);
   }
+  assert.doesNotMatch(MODEL_LIMITS, /\bZOH\b/, 'model limits must stay in plain English');
 
   assert.equal(sec.querySelector('#ctrl-train-empty').hidden, false);
   assert.equal(sec.querySelector('#ctrl-train-run-bar').hidden, true);

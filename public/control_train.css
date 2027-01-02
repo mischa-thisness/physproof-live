@@ -10,9 +10,9 @@
 .ctr-link-pill{display:inline-flex;align-items:center;min-height:var(--pill-h);padding:1px 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:var(--s1);color:var(--ink-2);font-size:var(--fs-s);font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
 .ctr-plan-pill strong{color:var(--ink-0);font-weight:600;margin-left:4px}
 .ctr-guard{padding:6px var(--pad);border:1px dashed var(--sorry);border-radius:var(--radius-ctrl);background:var(--s1);color:var(--sorry);font-size:var(--fs-s);line-height:var(--lh);overflow-wrap:anywhere}
-.ctr-marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px var(--sec);padding:6px var(--pad);border:1px solid var(--rule-lo);border-radius:var(--radius-ctrl);background:var(--s1);font-size:var(--fs-s);line-height:var(--lh)}
+.ctr-marks{display:flex;flex-direction:column;gap:3px;padding:6px var(--pad);border:1px solid var(--rule-lo);border-radius:var(--radius-ctrl);background:var(--s1);font-size:var(--fs-s);line-height:var(--lh)}
 .ctr-mark-item{display:flex;gap:6px;align-items:baseline;min-width:0;color:var(--ink-2);overflow-wrap:anywhere}
-.ctr-mark-k{flex:0 0 auto;color:var(--ink-0);font-weight:600;white-space:nowrap}
+.ctr-mark-k{flex:0 0 8.5ch;color:var(--ink-0);font-weight:600;white-space:nowrap}
 .ctr-limits{font-size:var(--fs-s);line-height:var(--lh);color:var(--ink-2);overflow-wrap:anywhere}
 .ctr-empty{padding:var(--gap) var(--pad);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:var(--s1);color:var(--ink-1);font-size:var(--fs-s);line-height:var(--lh);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px var(--pad)}
 .ctr-empty-sub{color:var(--ink-2)}
@@ -67,7 +67,7 @@
 @layer responsive{
 @container (max-width:767px){
   .ctrl-train-sec{padding:var(--gap) var(--pad);gap:6px}
-  .ctr-marks{grid-template-columns:minmax(0,1fr);padding:6px var(--gap)}
+  .ctr-marks{padding:6px var(--gap)}
   .ctr-run-bar{padding:6px var(--gap)}
   .ctr-run-select{width:100%;min-width:0}
   .ctr-canvas-wrap{height:210px}
