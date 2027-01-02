@@ -25,6 +25,93 @@
   },
   "milestones": [
     {
+      "id": "echoes-and-doubling-horizons",
+      "short_label": "Before the data speak",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T05:05:35Z",
+      "title": "What an echo from a black hole would tell, and how far a horizon can grow",
+      "summary": "We want to look for two things in the recordings of merging black holes, and before looking we proved what the answers could mean. First, echoes. There is an idea that a horizon can change only in whole steps. Then it would take in and give out waves only at evenly spaced frequencies, and a merger would leave an echo that fades. We proved that evenly spaced lines and fading echoes are the same thing written twice, so the strength of the first echo fixes how wide the lines are. Suppose somebody shows that each echo has at most a tenth of the strength before it. Then the lines must be at least 73 percent as wide as the gaps between them, and hardly deserve the name. That is textbook mathematics, and nobody has seen such an echo. Second, areas. Take the known area formula for spinning black holes and let no mass be gained. Then the horizons can at most double their area without spin, and grow fourfold with spin. And if the area doesn’t shrink, at most half of the mass can leave as waves, which Hawking showed in 1971. Both files contain no measured number. The search in the data comes next.",
+      "commits": {
+        "physproof": "90de6405601c5717e3fb417d909177d0f6cf4fde",
+        "physproof_system": "538d94a0a5c17918f70d268dfc74a068ca8af59d",
+        "physproof_live": "8b9c2431a90a4902e7d54ad47cea05f01c89a541"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.182",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 94,703 declarations plus 84,006 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2366,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Holography.EchoLineWidthBound",
+          "PhysProof.Foundations.Holography.KerrAreaGrowthRatio"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0604",
+        "PP-0605"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R9-RING-01",
+          "title": "Half of the mass, always?",
+          "module": "PhysProof.Foundations.Holography.KerrAreaGrowthRatio",
+          "severity": "low",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A short text could read as if at most half of the mass can ever be lost.",
+          "kernel_fix": "That holds only if the area doesn’t shrink, and every text says so. The area rule is a condition here; Hawking proved it from Einstein’s equations."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Before we look for echoes of black holes, we proved what an echo would say about the horizon.",
+        "text": "Evenly spaced lines and fading echoes are one and the same sum, so a weak echo means wide lines. And when two black holes merge, the area formula lets the horizons grow fourfold at most. Proved in Lean, no data yet."
+      }
+    },
+    {
       "id": "flat-or-curved-from-order-alone",
       "short_label": "Order knows",
       "class": "PROOF",

@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2027-01-02T02:08:12Z",
+  "generated_at_utc": "2027-01-02T04:46:01Z",
   "sources": {
-    "references_bib_sha256": "02dd6462915eac39766ea4bead00309249631e725f4e35f2ccca5865b14fb5c3",
-    "tag_registry_sha256": "122f7054da3dbdcf15f18c5b6522ac1a1642e262c2e666b1f2d09317f43f803a",
+    "references_bib_sha256": "feb59b836bbaa4317641964060fe0ad620df9f87d0e29d4ba99223b529df80af",
+    "tag_registry_sha256": "7414132e4c0783522012aca0b8b4456a3c3164c92d4ca27643836021775cf8f8",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 579,
-    "total_canonical_entries": 833
+    "references_bib_count": 581,
+    "total_canonical_entries": 836
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -111,6 +111,7 @@
     "CODATA2022": "doi:10.1103/revmodphys.97.025002",
     "Cabello1996Eighteen": "doi:10.1016/0375-9601(96)00134-x",
     "CardonaMirandaPeraltaSalasPresas2021": "doi:10.1073/pnas.2026818118",
+    "CardosoFoitKleban2019": "doi:10.1088/1475-7516/2019/08/006",
     "CarlipCarlipSurya2023": "doi:10.1088/1361-6382/acc50c",
     "Carneiro2024": "arxiv:2403.14064",
     "CarpiKawahigashiLongoWeiner2018": "doi:10.1090/memo/1213",
@@ -284,6 +285,7 @@
     "ImpagliazzoLevinLuby1989": "doi:10.1145/73007.73009",
     "Ioannidis2005": "doi:10.1371/journal.pmed.0020124",
     "Ionescu2022VlasovLandau": "arxiv:2205.04540",
+    "IsmailKoresGeskusPollnau2016": "doi:10.1364/oe.24.016366",
     "JacobPiran2008": "doi:10.1088/1475-7516/2008/01/031",
     "Jacobson1994Induced": "arxiv:gr-qc/9404039",
     "Jacobson1995": "doi:10.1103/physrevlett.75.1260",
@@ -2333,6 +2335,35 @@
         "title": "Entropy of Coherent Excitations",
         "authors": [
           "Roberto Longo"
+        ],
+        "year": 2019,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1902.10164": {
+      "canonical_key": "arxiv:1902.10164",
+      "kind": "arxiv",
+      "identifier": "1902.10164",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CardosoFoitKleban2019"
+      ],
+      "files": [],
+      "source_sha256": "dd946ee52ce5eafbc07d5fcab2e5c6c973326037eaa05d226cfb32a5f0fd41f8",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-02T04:46:01Z",
+      "resolved": {
+        "title": "Gravitational wave echoes from black hole area quantization",
+        "authors": [
+          "Vitor Cardoso",
+          "Valentino F. Foit",
+          "Matthew Kleban"
         ],
         "year": 2019,
         "container": "arXiv"
@@ -13542,6 +13573,36 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1088/1475-7516/2019/08/006": {
+      "canonical_key": "doi:10.1088/1475-7516/2019/08/006",
+      "kind": "doi",
+      "identifier": "10.1088/1475-7516/2019/08/006",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "CardosoFoitKleban2019"
+      ],
+      "files": [],
+      "source_sha256": "cbd6dd939cfdaaa95ac7a41e8a861af3c0f5caf1d1dbed9dcac01e4884282314",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T04:46:01Z",
+      "resolved": {
+        "title": "Gravitational wave echoes from black hole area quantization",
+        "authors": [
+          "Cardoso, Vitor",
+          "Foit, Valentino F.",
+          "Kleban, Matthew"
+        ],
+        "year": 2019,
+        "container": "Journal of Cosmology and Astroparticle Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1088/1475-7516/2021/03/027": {
       "canonical_key": "doi:10.1088/1475-7516/2021/03/027",
       "kind": "doi",
@@ -21788,6 +21849,37 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1364/oe.24.016366": {
+      "canonical_key": "doi:10.1364/oe.24.016366",
+      "kind": "doi",
+      "identifier": "10.1364/oe.24.016366",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "IsmailKoresGeskusPollnau2016"
+      ],
+      "files": [],
+      "source_sha256": "7529eb80f7b624ed4bad87fba8461f9ef4bf4d9b179e90adc67c10f5e354d406",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T04:46:01Z",
+      "resolved": {
+        "title": "Fabry-Pérot resonator: spectral line shapes, generic and related Airy distributions, linewidths, finesses, and performance at low or frequency-dependent reflectivity",
+        "authors": [
+          "Ismail, Nur",
+          "Kores, Cristine Calil",
+          "Geskus, Dimitri",
+          "Pollnau, Markus"
+        ],
+        "year": 2016,
+        "container": "Optics Express"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1371/journal.pbio.1002168": {
       "canonical_key": "doi:10.1371/journal.pbio.1002168",

@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.182] - 2027-01-01
+### Added
+- **2 Proof Pages (`dossiers/`, `plain/`):** evenly spaced lines and fading echoes as one and the same sum (`PP-0604`), and how far the area of two horizons can grow in a merger (`PP-0605`).
+- **Pictures `412` and `413`:** a row of lines beside its echoes, and the cap on the growth of a horizon.
+- **1 Journal Entry (`chronicle/milestones.json`):** what an echo from a black hole would tell, before anybody looks at the data.
+
 ### Changed
 - **The Receipt of a Journal Entry Is a Picture You Can See (`public/journal.js`, `public/receipt_card.js`):** `COPY SVG` put the source text of a drawing on the clipboard that the page never showed. `SHOW RECEIPT` now shows the card under the buttons of the entry, `COPY PICTURE` puts it on the clipboard as a PNG, and `DOWNLOAD PNG` saves it. If a browser doesn't let the page copy pictures, the page says so, and the download still works.
 - **Nothing on That Card Is Cut Off:** the whole title (160 of 190 were shortened), the whole label and the whole link. The two commits have a field each, and `COPY MD` has them too. The receipts of `VERIFY KERNEL`, `STACK` and the Stage-0 gate are as before.
