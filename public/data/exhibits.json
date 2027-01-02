@@ -120,8 +120,8 @@
           "repo": "physproof",
           "path": "CHANGELOG.md",
           "label": "PhysProof CHANGELOG.md (C4)",
-          "url": "/?src=CHANGELOG.md&repo=physproof&line=1070",
-          "line": 1070,
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=1079",
+          "line": 1079,
           "kind": "md"
         }
       ],
@@ -640,8 +640,8 @@
           "repo": "live",
           "path": "public/lab.js",
           "label": "public/lab.js (Landauer panel)",
-          "url": "/?src=public/lab.js&repo=live&line=1770",
-          "line": 1770
+          "url": "/?src=public/lab.js&repo=live&line=1774",
+          "line": 1774
         },
         {
           "repo": "live",

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.185] - 2027-01-01
+### Added
+- **LAB Page `#lab/real` (`public/lab_real.js`, `lab_real.wasm`):** the order puzzle with real data of our exam. Six pairs of networks of events, one real and one forged each, with the scores of the trained models that were fooled. It says that an order in two separate pieces is not a forgery, and that we first counted it as one.
+- **2 Proof Pages (`dossiers/`, `plain/`):** the share of ordered pairs in an expanding space (`PP-0606`, `PP-0607`), and one checked step of an ideal pendulum (`PP-0609`).
+- **Pictures `414` and `415`:** the share of ordered pairs in flat and in expanding space, with a simulation, and the box around every motion that starts in a cell.
+- **3 Journal Entries (`chronicle/milestones.json`):** whether the order of events can tell that space expands, how whole numbers can stand for endlessly many motions, and how neural networks failed an exam about order.
+- **Newest Forge State:** the causal-order results of round eight (computed, not proved), with their reports and raw data.
+
+### Fixed
+- **A Test That Looked Too Early (`tests/control_pages.test.mjs`):** it took a page that had not loaded yet for a page that is shown, and failed once on GitHub. It now waits for the page.
+- **Order of Four Mergers (`#lab/ring`):** boxes 11 to 14 follow the public catalog now. `GW190521_074359` has a signal strength of 25.9 there, not 24.0.
+
 ## [0.19.184] - 2027-01-01
 ### Changed
 - **The Training Has Its Own Page (`#control/training`, `public/control_pages.js`):** the live pendulum and cart training stood between the formulas and the pictures of the controllers. `CONTROL` now has two pages, `CONTROLLERS` (`#control`, without the training) and `TRAINING`, with larger pictures. A link to the training loads nothing of the controllers. Behind the controllers the training keeps listening, and its tab says when something is running. `ENGINE` links straight to it, and the tab `CONTROL` leads back to the page that was open.

@@ -25,6 +25,272 @@
   },
   "milestones": [
     {
+      "id": "does-space-expand-ask-the-order",
+      "short_label": "Order in expanding space",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T07:12:48Z",
+      "title": "Can the order of events alone tell whether space expands?",
+      "summary": "Scatter events at random in a region of space and time. Forget places, clocks and distances, and keep only one list: which event could have caused which. Is anything about the shape of space left in that list? We proved that for two worlds the answer is yes. In flat space with four dimensions, one pair in ten is in order, which has been known since 1978. In a space that expands at a constant rate, more pairs are in order, and we now have the exact share for every region between two events. For a region that lasts one Hubble time it is 11.3 percent instead of 10. That sounds like little, but 33,200 events are enough to tell the two worlds apart and be wrong at most once in twenty. For a tenth of a Hubble time the same rule asks for almost 700 million events. The limits matter here. Only these two worlds are compared, so a high share doesn’t say which curved space you are in. The number of events is fixed, not random. And nobody can count the events of our universe. A simulation that we wrote separately gives the same share as the formula.",
+      "commits": {
+        "physproof": "ae4ccf17b4a39126a3a3c502230b73b4683d82c3",
+        "physproof_system": "538d94a0a5c17918f70d268dfc74a068ca8af59d",
+        "physproof_live": "3be66cacfb4934a4a572677f74c82e3d394d6d69"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.185",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 95,044 declarations plus 84,527 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2368,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Pregeometry.FourDimDeSitterOrderingFractionGap"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0606",
+        "PP-0607"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R8-ORDER-06",
+          "title": "Curved, or this one space?",
+          "module": "PhysProof.Foundations.Pregeometry.FourDimDeSitterOrderingFractionGap",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "A short text said that the order of events tells curved from flat.",
+          "kernel_fix": "It tells one family of expanding spaces from flat space. Every public text now names the two worlds that are compared."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "Does space expand? The order of random events alone can tell, if there are 33,200 of them.",
+        "text": "In flat space, one pair of events in ten is in order. In a space that expands for one Hubble time, it is 11.3 percent. Proved in Lean for exactly these two worlds in four dimensions. Other curved spaces are open."
+      }
+    },
+    {
+      "id": "a-pendulum-in-whole-numbers",
+      "short_label": "A pendulum step, checked",
+      "class": "PROOF",
+      "date_utc": "2027-01-02T07:11:48Z",
+      "title": "How to check endlessly many motions of a pendulum with whole numbers",
+      "summary": "We want to prove that a tiny neural network swings up a pendulum from every start, not only from the starts we tried. Nobody can test endlessly many motions. So we cut the plane of angle and speed into cells and calculate, with whole numbers only, a box that should hold every motion that starts in a cell. Is that box right? For one decision of 0.2 time units it is now proved in Lean: if the calculation is marked ok, every motion of the ideal pendulum that starts in the cell ends in the cells it names, with a small disturbance too. It also stays in the box between two samples. That part is easy to forget. The same file contains an arc that is inside the limit at both samples and outside between them. A second theorem says what follows if a whole certificate passes: the pendulum gets upright and stays there. But no network has passed in Lean yet, and we don’t count that second theorem as a main result until one does. Friction, slow motors and real pendulums are left out. You can watch the training on its own page under CONTROL.",
+      "commits": {
+        "physproof": "ae4ccf17b4a39126a3a3c502230b73b4683d82c3",
+        "physproof_system": "538d94a0a5c17918f70d268dfc74a068ca8af59d",
+        "physproof_live": "3be66cacfb4934a4a572677f74c82e3d394d6d69"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.185",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "The library, its root gates and the fourteen check groups build on stock Lean v4.37.0: 95,044 declarations plus 84,527 generated ones. Gemini sessions wrote the proofs. A Claude session that had not written them read every public statement, built the files and checked them again with a second pass of the kernel. No person outside the project has reviewed them.",
+        "escape_hatches": 0,
+        "print_axioms": "The headlines use propext, Classical.choice and Quot.sound, and no axiom of the project."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2367,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Targets.NeuralControl.PendulumCellSoundness"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0609"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R9-SWING-03",
+          "title": "A theorem without an example",
+          "module": "PhysProof.Targets.NeuralControl.PendulumCellSoundness",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The theorem about a whole certificate was to enter the list of main results.",
+          "kernel_fix": "No certificate that passes stands in Lean yet, so nothing in the library shows that a network can meet its conditions. It stays in the file and waits for the first network that passes."
+        }
+      ],
+      "links": [],
+      "feed": {
+        "tag": "PHYSICS",
+        "title": "A calculation in whole numbers now stands for every motion of an ideal pendulum, for one step.",
+        "text": "Cut angles and speeds into cells, compute one box per cell, and every motion that starts there stays inside, also between two samples. Proved in Lean. No trained network has passed the whole check in Lean yet."
+      }
+    },
+    {
+      "id": "networks-and-the-order-exam",
+      "short_label": "An exam for networks",
+      "class": "TOOL",
+      "date_utc": "2027-01-02T07:10:48Z",
+      "title": "Can a network recognise spacetime from the order of events alone? It failed our exam",
+      "summary": "Take a thousand events and keep only one list: which came before which. Does that list come from a region of space and time, or from something that only looks like one? We trained three types of neural networks, chose simple counting rules to compare them with, and wrote down the pass marks. Only then did we open an exam with 31 kinds of lists that were not in the training. The networks failed. They err in 39 to 44 percent of cases, and each type takes at least one kind of fake for spacetime every single time. To tell a curved four-dimensional space from a flat one, counting small patterns is better: right in 91 percent of cases, against 88 for the best networks. One test they passed. One type of network estimates the number of dimensions of regions it has never seen, and is off by 0.17 on average, where counting is off by 0.18. Then we built fakes on purpose. Every rule we tested accepted between 44 and 71 percent of the lists made against it. One kind of our own fakes had to go: it was two distant pieces of ordinary flat space, so the networks that called it spacetime were right. All of this is computed, not proved. You can try it yourself: the new LAB page shows six pairs, one real and one fake.",
+      "commits": {
+        "physproof": "ae4ccf17b4a39126a3a3c502230b73b4683d82c3",
+        "physproof_system": "538d94a0a5c17918f70d268dfc74a068ca8af59d",
+        "physproof_live": "3be66cacfb4934a4a572677f74c82e3d394d6d69"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.185",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Calculated, not proved. Gemini sessions wrote the plan, trained the networks and ran the exam once. A Claude session that had not written them compared the numbers in the reports with the stored data, worked out the main scores again from the tables, and showed that one kind of fake was none. It did not train the networks again. No person outside the project has reviewed it.",
+        "escape_hatches": 0,
+        "print_axioms": "No theorem belongs to the exam. What is proved about order alone stands in two other entries: in two dimensions, and for one expanding space."
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 19,
+        "e3_modules": 33,
+        "e3_witnesses": 659,
+        "whole_headlines": 143,
+        "deep_dossiers": 2366,
+        "live_axioms": 17,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 152
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "R8-ORDER-04",
+          "title": "A fake that was real",
+          "module": "PhysProof",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Lists that fall into two separate parts counted as certified fakes, and they fooled the networks almost every time.",
+          "kernel_fix": "All five stored examples fit into one flat spacetime as two distant regions, with no entry different. That kind is withdrawn, and every total was counted again without it."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Real or fake? Six pairs to judge (#lab/real)",
+          "target": "real"
+        },
+        {
+          "kind": "article",
+          "label": "The exam with all its scores",
+          "repo": "forge",
+          "target": "docs/research/2027-01-01_r8_order_exam_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "The search for fakes and short rules",
+          "repo": "forge",
+          "target": "docs/research/2027-01-01_r8_order_4_results.md"
+        }
+      ],
+      "feed": {
+        "tag": "MEASURED",
+        "title": "We gave neural networks an exam: spacetime or fake, from the order of events alone. They failed.",
+        "text": "On 31 unseen kinds of orders they err in 39 to 44 percent of cases. Counting small patterns beats them at telling curved from flat space. They won only at guessing the number of dimensions. Computed, not proved."
+      }
+    },
+    {
       "id": "echoes-and-doubling-horizons",
       "short_label": "Before the data speak",
       "class": "PROOF",

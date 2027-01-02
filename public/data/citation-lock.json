@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2027-01-02T04:46:01Z",
+  "generated_at_utc": "2027-01-02T06:44:29Z",
   "sources": {
-    "references_bib_sha256": "feb59b836bbaa4317641964060fe0ad620df9f87d0e29d4ba99223b529df80af",
-    "tag_registry_sha256": "7414132e4c0783522012aca0b8b4456a3c3164c92d4ca27643836021775cf8f8",
+    "references_bib_sha256": "dd7f169d2870fb88bfdd5912474e3e7cbadbfe266edff3118ceb54566ca60bcf",
+    "tag_registry_sha256": "09ee4460abc05ea217120e03fd7b34eb2e0db528da99cc2fd7fed23f52bda011",
     "validation_dois_sha256": "dc6624807775f7861fd656a5f178d99d55b8e71ade4e0ce293720c4c9e83d2b5",
     "validation_doi_count": 196,
-    "references_bib_count": 581,
-    "total_canonical_entries": 836
+    "references_bib_count": 583,
+    "total_canonical_entries": 839
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -268,6 +268,7 @@
     "HintonVanCamp1993": "doi:10.1145/168304.168306",
     "HintonZemel1993": "manual:HintonZemel1993",
     "Hochman2014": "doi:10.4007/annals.2014.180.2.7",
+    "Hoeffding1963": "doi:10.1080/01621459.1963.10500830",
     "HollandsIshibashi2019": "doi:10.1088/1361-6382/ab3c1e",
     "HollandsSanders2018": "doi:10.1007/978-3-319-94902-4",
     "HomsakVeroni2024": "doi:10.1103/physrevd.110.026015",
@@ -470,6 +471,7 @@
     "Rokhlin1949": "manual:Rokhlin1949",
     "Rosengren2025": "doi:10.1007/s11139-025-01080-z",
     "RovelliSmolin1995": "doi:10.1016/0550-3213(95)00150-q",
+    "RoySinhaSurya2013": "doi:10.1103/physrevd.87.044046",
     "SahaSinha2024": "doi:10.1103/physrevlett.132.221601",
     "Schmidhuber2009": "arxiv:0812.4360",
     "Schmudgen2012": "doi:10.1007/978-94-007-4753-1",
@@ -1165,6 +1167,35 @@
         "title": "Constructor Theory",
         "authors": [
           "David Deutsch"
+        ],
+        "year": 2012,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1212.0631": {
+      "canonical_key": "arxiv:1212.0631",
+      "kind": "arxiv",
+      "identifier": "1212.0631",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "RoySinhaSurya2013"
+      ],
+      "files": [],
+      "source_sha256": "0993c5048d2a3cab4a02fc687d0eaeda068cf056f48c971dfbdf6dd8a18f3dbe",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2027-01-02T06:44:29Z",
+      "resolved": {
+        "title": "The Discrete Geometry of a Small Causal Diamond",
+        "authors": [
+          "Mriganko Roy",
+          "Debdeep Sinha",
+          "Sumati Surya"
         ],
         "year": 2012,
         "container": "arXiv"
@@ -12478,6 +12509,34 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1080/01621459.1963.10500830": {
+      "canonical_key": "doi:10.1080/01621459.1963.10500830",
+      "kind": "doi",
+      "identifier": "10.1080/01621459.1963.10500830",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Hoeffding1963"
+      ],
+      "files": [],
+      "source_sha256": "ef727d94f44d4335773ade96339c5cc01deb322f5766d4c4d9b150190f553494",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T06:44:29Z",
+      "resolved": {
+        "title": "Probability Inequalities for Sums of Bounded Random Variables",
+        "authors": [
+          "Hoeffding, Wassily"
+        ],
+        "year": 1963,
+        "container": "Journal of the American Statistical Association"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1080/09500349414552221": {
       "canonical_key": "doi:10.1080/09500349414552221",
       "kind": "doi",
@@ -16269,6 +16328,36 @@
           "Swingle, Brian"
         ],
         "year": 2012,
+        "container": "Physical Review D"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1103/physrevd.87.044046": {
+      "canonical_key": "doi:10.1103/physrevd.87.044046",
+      "kind": "doi",
+      "identifier": "10.1103/physrevd.87.044046",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "RoySinhaSurya2013"
+      ],
+      "files": [],
+      "source_sha256": "cb94b5ab86c7fcf22ebf34dd378e69b7cb57586e3f0543d924a840ae7a31db4d",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2027-01-02T06:44:29Z",
+      "resolved": {
+        "title": "Discrete geometry of a small causal diamond",
+        "authors": [
+          "Roy, Mriganko",
+          "Sinha, Debdeep",
+          "Surya, Sumati"
+        ],
+        "year": 2013,
         "container": "Physical Review D"
       },
       "semantic_match": true,

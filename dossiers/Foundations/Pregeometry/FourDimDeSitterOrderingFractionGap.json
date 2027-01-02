@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.FourDimDeSitterOrderingFractionGap",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "207d15331f74dd326b2cfd51b0707e7a6815cacc56ff8718b880c9e7c86e161d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a6187d476020713ae10371899dbac03a48fd7bf1f052e036133e659dc632f2c0"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "In an expanding space, two random events in a diamond are in order more often than in flat space. The exact chance is proved for de Sitter space in four dimensions, with a number of events that is enough to tell the two apart.",
     "formal_envelope": "De Sitter space in flat slices with H > 0, three space dimensions and one of time, and every diamond between two events in order. Events are drawn independently and evenly by volume, a fixed number N of them.",
-    "proof_engine": "Shifts, stretchings and an inversion are symmetries of de Sitter space: they keep volumes and the pairs that are in order. With them, the chance becomes one integral over volumes, and it has a closed form with a dilogarithm. For N events, the share is an average over ways to form independent pairs, and Hoeffding’s bound does the rest."
+    "proof_engine": "Shifts, stretchings and an inversion keep volumes and the pairs that are in order. So the chance becomes one integral, solved with a dilogarithm. For N events, Hoeffding’s bound limits how far the share strays."
   },
   "epistemic_audit": {
     "headline_scope_grade": "special_case",

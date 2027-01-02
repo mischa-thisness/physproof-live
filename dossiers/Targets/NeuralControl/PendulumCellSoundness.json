@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Targets.NeuralControl.PendulumCellSoundness",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "89d1db2f01b5404781a930cb5609ca258327b0f66762b861103cd6ea4ce3a388",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "A computer check on whole numbers that is proved to hold for the real equation of an ideal pendulum: every motion that starts in a small cell ends in the cells it computes, and stays in the computed range between the samples.",
     "formal_envelope": "The pendulum without friction, θ″ = sin θ + push, with one of nine fixed pushes for 0.2 time units and a disturbance of bounded size. Cells of angle and speed; whole numbers with 30 binary places. The motion itself is assumed to exist.",
-    "proof_engine": "Each step is cut into four parts. A reference motion is computed in whole numbers with rounding bounds. How far a real motion can drift from it is bounded by Gronwall’s inequality, with cosh and sinh for the growth near upright."
+    "proof_engine": "Each step has four parts. A reference motion is computed in whole numbers with rounding bounds. Gronwall’s inequality bounds how far a real motion can drift from it."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
