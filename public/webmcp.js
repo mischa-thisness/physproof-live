@@ -599,7 +599,7 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_lab_query',
-    description: 'Inspect and filter all 13 PhysProof Lab JSON manifests (bell, pi, omnibus, zeta, silicon, quest, sweep, campaigns, v2, magic, ym, chain, exhibits) plus the complete 42-card #lab/all catalog ("catalog") and rollup ("summary").',
+    description: 'Inspect and filter the PhysProof Lab JSON manifests (bell, pi, omnibus, zeta, silicon, quest, sweep, campaigns, v2, magic, ym, chain, exhibits) plus the complete #lab/all card catalog ("catalog") and rollup ("summary").',
     inputSchema: {
       type: 'object',
       properties: {
@@ -793,7 +793,7 @@ export const READONLY_TOOLS = [
         include_network_audit: { type: 'boolean', default: true },
         include_tours: { type: 'boolean', default: false },
         tour: { type: 'string' },
-        simulate_clear: { type: 'array', items: { type: 'string' } },
+        simulate_clear: { type: 'array', items: { type: 'string' }, maxItems: 32 },
         debt_mode: { type: 'string', enum: ['all', 'sorry', 'axiom'], default: 'all' },
         rank_whatif: { type: 'boolean', default: false },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
@@ -804,6 +804,7 @@ export const READONLY_TOOLS = [
     async execute(args = {}) {
       const mod = typeof args.module === 'string' ? args.module.trim() : '';
       const simClear = Array.isArray(args.simulate_clear) ? args.simulate_clear.filter((s) => typeof s === 'string' && s.trim()) : [];
+      if (simClear.length > 32) throw new Error(`too_many_whatif_modules:${simClear.length}; at most 32 module names per request`);
       const rankWhatif = Boolean(args.rank_whatif);
       const lim = Math.max(1, Math.min(100, Number(args.limit) || 20));
       const tourFilter = typeof args.tour === 'string' ? args.tour.trim().toLowerCase() : '';

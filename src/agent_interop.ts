@@ -257,11 +257,19 @@ export const LAB_SUITE_CONFIG = {
     assetPath: '/data/exhibits.json',
     publicPath: '/exhibits.json',
     hashRoute: '/#lab/all',
-    title: 'Curated Observatory Exhibits (13 Interactive Exhibits)',
+    title: 'Curated Observatory Exhibits',
   },
 } as const;
 
 export type LabSuiteKey = keyof typeof LAB_SUITE_CONFIG;
+
+// Texts for agents name these sizes; they follow the lists, so a new card or suite needs no edit here.
+const LAB_SUITE_COUNT = Object.keys(LAB_SUITE_CONFIG).length;
+const LAB_CARD_COUNT = Object.keys(LAB_CARDS).length;
+const LAB_THEME_COUNT = LAB_CARD_THEMES.length;
+
+/** Most module names one What-If request may clear. The tool schemas and /openapi.json state the same number. */
+export const WHATIF_MAX_CLEAR = 32;
 
 export const DATASET_RESOURCE_NAMES = [
   'tours',
@@ -1730,7 +1738,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
   return [
     `---`,
     `name: physproof-inspector`,
-    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 co-anchor records, formally modelled RISC-V OS, formally modelled Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 lab JSON suites incl. magic, ym, chain, exhibits & live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
+    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 co-anchor records, formally modelled RISC-V OS, formally modelled Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, ${LAB_CARD_COUNT} #lab cards & exhibits across ${LAB_SUITE_COUNT} lab JSON suites incl. magic, ym, chain, exhibits & live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
     `---`,
     ``,
     `# PhysProof Live Inspector Skill`,
@@ -1752,7 +1760,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `- **Formally Modelled RISC-V OS**: \`GET ${origin}/lean-os.json\``,
     `- **Layer 6.5 Forge & Autonomous Synthesis Engine**: \`GET ${origin}/forge-status.json\`, \`GET ${origin}/engine.json\``,
     `- **Track 5B, Phase-2 & Split-K Control Certificates**: \`GET ${origin}/control-cert.json\`, \`GET ${origin}/phase2-controllers.json\`, \`GET ${origin}/splitk-empirical.json\`, \`GET ${origin}/tours.json\``,
-    `- **Experimental & Mathematical Physics Labs (13 JSON suites + ${Object.keys(LAB_CARDS).length} #lab cards)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (GPU sweep results), \`GET ${origin}/lab-magic.json\` (Quantum Magic & Farkas), \`GET ${origin}/lab-ym.json\` (Yang-Mills & Gribov), \`GET ${origin}/lab-chain.json\` (Information → Einstein equation map), \`GET ${origin}/exhibits.json\` (13 curated exhibits), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
+    `- **Experimental & Mathematical Physics Labs (${LAB_SUITE_COUNT} JSON suites + ${LAB_CARD_COUNT} #lab cards)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (GPU sweep results), \`GET ${origin}/lab-magic.json\` (Quantum Magic & Farkas), \`GET ${origin}/lab-ym.json\` (Yang-Mills & Gribov), \`GET ${origin}/lab-chain.json\` (Information → Einstein equation map), \`GET ${origin}/exhibits.json\` (curated exhibits), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
     `- **Kernel Proofs (\`nanoda_lib\` + \`con-ron\` + \`con-leche\`)**: \`GET ${origin}/proofs.json\`, \`GET ${origin}/proof-checks.json\`, and \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle, History, Stories, Papers & Syndication**: \`GET ${origin}/chronicle.json\`, \`GET ${origin}/history.json\`, \`GET ${origin}/changes.json\`, \`GET ${origin}/live-stories.json\`, \`GET ${origin}/live-journal.json\`, \`GET ${origin}/live-pictures.json\`, \`GET ${origin}/papers/two-programs-kept-apart.pdf\`, \`GET ${origin}/papers/dark-energy.pdf\`, \`GET ${origin}/feed.xml\``,
     `- **Datasets, Citation & AI Training Opt-In**: \`GET ${origin}/datasets.json\`, \`GET ${origin}/CITATION.cff\`, \`GET ${origin}/formalization.yaml\`, \`GET ${origin}/ai.txt\`, \`GET ${origin}/.well-known/tdmrep.json\`, \`GET ${origin}/robots.txt\`, \`GET ${origin}/sitemap.xml\``,
@@ -1987,7 +1995,7 @@ export const MCP_TOOLS = [
     name: 'physproof_search',
     title: 'Unified Live Search Across All PhysProof Layers',
     description:
-      `Search across Lean modules, PP-XXXX tags & scope ledger, ${COUNTS.proofs_total} kernel proofs, all 13 Lab suites, 42 #lab cards & 13 exhibits, guided tours, preprints, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, indexed docs, recent live feeds, and optionally 9,054 vendored Mathlib/TauCeti/OAI modules (/vendor.bin).`,
+      `Search across Lean modules, PP-XXXX tags & scope ledger, ${COUNTS.proofs_total} kernel proofs, all ${LAB_SUITE_COUNT} Lab suites, ${LAB_CARD_COUNT} #lab cards, exhibits, guided tours, preprints, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, indexed docs, recent live feeds, and optionally the vendored Mathlib/TauCeti/OAI modules (/vendor.bin).`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -2056,7 +2064,7 @@ export const MCP_TOOLS = [
     name: 'physproof_lab_query',
     title: 'Query Experimental & Mathematical Physics Labs, Exhibits & Card Catalog',
     description:
-      `Inspect and filter all 13 PhysProof Lab JSON manifests plus the complete 42-card #lab/all catalog (incl. interactive Wasm result labs): summary dashboard, catalog (42 cards across 6 themes), Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab, Zeta & Quantum Chaos Lab, Silicon Lab, Quest, GPU Sweep (#lab/sweep), Track 3 E4 Bell Test, Campaigns, Lab v2, Quantum Magic & Farkas (#lab/magic), Constructive Yang-Mills & Gribov (#lab/ym), Information→Gravity Chain (#lab/chain), and 13 Exhibits (/exhibits.json).`,
+      `Inspect and filter all ${LAB_SUITE_COUNT} PhysProof Lab JSON manifests plus the complete ${LAB_CARD_COUNT}-card #lab/all catalog (incl. interactive Wasm result labs): summary dashboard, catalog (${LAB_CARD_COUNT} cards across ${LAB_THEME_COUNT} themes), Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab, Zeta & Quantum Chaos Lab, Silicon Lab, Quest, GPU Sweep (#lab/sweep), Track 3 E4 Bell Test, Campaigns, Lab v2, Quantum Magic & Farkas (#lab/magic), Constructive Yang-Mills & Gribov (#lab/ym), Information→Gravity Chain (#lab/chain), and the curated Exhibits (/exhibits.json).`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -2064,7 +2072,7 @@ export const MCP_TOOLS = [
           type: 'string',
           enum: ['summary', 'catalog', 'omnibus', 'pi', 'zeta', 'silicon', 'quest', 'sweep', 'bell', 'campaigns', 'v2', 'magic', 'ym', 'chain', 'exhibits'],
           default: 'summary',
-          description: 'Lab suite to inspect ("summary" returns a rollup of all 13 JSON suites + 42-card catalog; "catalog" lists all 42 #lab/all cards across 6 themes).',
+          description: `Lab suite to inspect ("summary" returns a rollup of all ${LAB_SUITE_COUNT} JSON suites + the card catalog; "catalog" lists all ${LAB_CARD_COUNT} #lab/all cards across ${LAB_THEME_COUNT} themes).`,
         },
         section: {
           type: 'string',
@@ -2187,7 +2195,8 @@ export const MCP_TOOLS = [
         simulate_clear: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Optional list of debt-root module names to hypothetically discharge in the What-If Transitive Purity Simulator.',
+          maxItems: WHATIF_MAX_CLEAR,
+          description: `Optional list of debt-root module names (at most ${WHATIF_MAX_CLEAR}) to hypothetically discharge in the What-If Transitive Purity Simulator.`,
         },
         debt_mode: {
           type: 'string',
@@ -2544,7 +2553,7 @@ export const MCP_RESOURCE_TEMPLATES = [
     uriTemplate: 'physproof://dataset/{name}',
     name: 'Direct Observatory Dataset Resource',
     mimeType: 'application/json',
-    description: `Direct JSON resource for name ∈ {${DATASET_RESOURCE_NAMES.join(', ')}} covering guided tours, exhibits, Information→Gravity chain, preprints, per-checker proof verdicts, 9-pillar summary, 4 Vertical Proof Rays, Split-K benchmarks, curated live stories/journal/pictures, all 42 #lab cards, counts, and compiler build profile.`,
+    description: `Direct JSON resource for name ∈ {${DATASET_RESOURCE_NAMES.join(', ')}} covering guided tours, exhibits, Information→Gravity chain, preprints, per-checker proof verdicts, 9-pillar summary, 4 Vertical Proof Rays, Split-K benchmarks, curated live stories/journal/pictures, all ${LAB_CARD_COUNT} #lab cards, counts, and compiler build profile.`,
   },
 ] as const;
 
@@ -3209,6 +3218,10 @@ export async function runWhatIfPuritySimulation(
     limit?: number;
   } = {}
 ): Promise<Record<string, unknown>> {
+  const wanted = (opts.clear_modules || []).filter((m) => typeof m === 'string' && m.trim().length > 0);
+  if (wanted.length > WHATIF_MAX_CLEAR) {
+    throw new Error(`too_many_whatif_modules:${wanted.length}; at most ${WHATIF_MAX_CLEAR} module names per request`);
+  }
   const [ppl3, pplg] = await Promise.all([
     readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
     readBinaryR2OrAsset(env, request, 'head/graph.bin', '/data/graph.bin'),
@@ -3230,29 +3243,41 @@ export async function runWhatIfPuritySimulation(
 
   let projTotal = 0;
   let totalDebtRoots = 0;
-  const idxByName = new Map<string, number>();
   for (let i = 0; i < v; i++) {
-    idxByName.set(modules[i], i);
     if ((flags[i] & 8) === 0) projTotal += 1;
     if ((flags[i] & mask) !== 0) totalDebtRoots += 1;
   }
 
+  // One pass over the library answers every requested name: the exact name, then the name in another case,
+  // then the first module that ends with ".name".
+  const wantedLow = new Map<string, { anyCase: number; suffix: number }>();
+  for (const raw of wanted) wantedLow.set(raw.trim().toLowerCase(), { anyCase: -1, suffix: -1 });
+  const wantedExact = new Map<string, number>(wanted.map((raw) => [raw.trim(), -1]));
+  if (wanted.length > 0) {
+    for (let i = 0; i < v; i++) {
+      if (wantedExact.has(modules[i])) wantedExact.set(modules[i], i);
+      const low = modules[i].toLowerCase();
+      for (const [name, hit] of wantedLow) {
+        if (low === name) {
+          if (hit.anyCase === -1) hit.anyCase = i;
+        } else if (hit.suffix === -1 && low.endsWith(`.${name}`)) {
+          hit.suffix = i;
+        }
+      }
+    }
+  }
   const resolveIdx = (raw: string): number => {
     const q = raw.trim();
-    if (!q) return -1;
-    const exact = idxByName.get(q);
-    if (exact !== undefined) return exact;
-    const low = q.toLowerCase();
-    for (let i = 0; i < v; i++) if (modules[i].toLowerCase() === low) return i;
-    for (let i = 0; i < v; i++) if (modules[i].toLowerCase().endsWith(`.${low}`)) return i;
-    return -1;
+    const exact = wantedExact.get(q) ?? -1;
+    if (exact !== -1) return exact;
+    const hit = wantedLow.get(q.toLowerCase());
+    return hit ? (hit.anyCase !== -1 ? hit.anyCase : hit.suffix) : -1;
   };
 
   const cleared = new Uint8Array(v);
   const clearedModules: string[] = [];
   const unresolvedModules: string[] = [];
-  for (const raw of opts.clear_modules || []) {
-    if (typeof raw !== 'string' || !raw.trim()) continue;
+  for (const raw of wanted) {
     const idx = resolveIdx(raw);
     if (idx === -1) {
       unresolvedModules.push(raw.trim());
@@ -6719,7 +6744,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
-            `Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Expose ${COUNTS.mcp_tools} read-only tools, ${COUNTS.mcp_resources} static resources, ${MCP_RESOURCE_TEMPLATES.length} dynamic URI templates, 5 guided audit prompts, and MCP 2025-11-25 completions/complete across Lean 4 corpus, plain-English texts, module pictures & 9-pillar summary, semantic edge graph traversal, guided tours, What-If purity simulator & zero-external frontier, 17-repo raw source proxy, ${COUNTS.glossary_terms}-term glossary, 4-repo docs catalog (${COUNTS.docs_indexed} docs) & preprints, prover-independent quorum & per-proof 3-checker attestations, consolidated bare-metal workbench (metal-status.json), Layer 6.5 Forge guards & mutations (forge-status.json), decoded PPLE v1 Engine & Autophysis OED (engine.json), ${COUNTS.citations} locked citations, CC0-1.0 RLVR dataset sampling, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 lab JSON suites (incl. magic, ym, chain, exhibits & live GPU sweep), Track 5B, Phase-2 & Split-K control certificates, Silicon RTL, RISC-V OS, ${COUNTS.proofs_total} nanoda_lib/con-ron closures, Epistemic Chronicle & longitudinal deltas, all 6 Live Feed rooms + curated TOP stories, Colab build profiles, and Cloudflare edge telemetry.`,
+            `Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Expose ${COUNTS.mcp_tools} read-only tools, ${COUNTS.mcp_resources} static resources, ${MCP_RESOURCE_TEMPLATES.length} dynamic URI templates, 5 guided audit prompts, and MCP 2025-11-25 completions/complete across Lean 4 corpus, plain-English texts, module pictures & 9-pillar summary, semantic edge graph traversal, guided tours, What-If purity simulator & zero-external frontier, 17-repo raw source proxy, ${COUNTS.glossary_terms}-term glossary, 4-repo docs catalog (${COUNTS.docs_indexed} docs) & preprints, prover-independent quorum & per-proof 3-checker attestations, consolidated bare-metal workbench (metal-status.json), Layer 6.5 Forge guards & mutations (forge-status.json), decoded PPLE v1 Engine & Autophysis OED (engine.json), ${COUNTS.citations} locked citations, CC0-1.0 RLVR dataset sampling, ${LAB_CARD_COUNT} #lab cards & exhibits across ${LAB_SUITE_COUNT} lab JSON suites (incl. magic, ym, chain, exhibits & live GPU sweep), Track 5B, Phase-2 & Split-K control certificates, Silicon RTL, RISC-V OS, ${COUNTS.proofs_total} nanoda_lib/con-ron closures, Epistemic Chronicle & longitudinal deltas, all 6 Live Feed rooms + curated TOP stories, Colab build profiles, and Cloudflare edge telemetry.`,
         },
       };
     }
@@ -7094,7 +7119,7 @@ export async function handleDiscoveryRoute(
         name: 'io.github.mischa-thisness/physproof-live',
         title: 'PhysProof Live Observatory (Read-Only MCP)',
         description:
-          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
+          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, ${LAB_CARD_COUNT} #lab cards & exhibits across ${LAB_SUITE_COUNT} JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         websiteUrl: 'https://physproof.thisness.us/',
         repository: {
           url: 'https://github.com/mischa-thisness/physproof-live',
@@ -7122,7 +7147,7 @@ export async function handleDiscoveryRoute(
           title: 'PhysProof Live Observatory (Read-Only MCP)',
           version: '0.19.182',
           description:
-            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
+            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records (per-closure co_anchors currently [] pending attachment), formally modelled Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, ${LAB_CARD_COUNT} #lab cards & exhibits across ${LAB_SUITE_COUNT} JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
         },
         transport: {
@@ -7249,7 +7274,7 @@ export async function handleDiscoveryRoute(
             name: 'physproof-inspector',
             type: 'skill-md',
             description:
-              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
+              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, ${LAB_CARD_COUNT} #lab cards & exhibits across ${LAB_SUITE_COUNT} JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
             url: `${origin}/.well-known/agent-skills/physproof-inspector/SKILL.md`,
             digest: `sha256:${digest}`,
           },
@@ -7271,7 +7296,7 @@ export async function handleDiscoveryRoute(
       {
         name: 'PhysProof Live Observatory',
         description:
-          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, ${Object.keys(LAB_CARDS).length} #lab cards & exhibits across 13 JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
+          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal & What-If purity simulator, prover-independent quorum & Plane-1 Noetheron co-anchor records, formally modelled Silicon RTL & bare-metal metal/, formally modelled RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, ${LAB_CARD_COUNT} #lab cards & exhibits across ${LAB_SUITE_COUNT} JSON lab suites (incl. sweep, gap, magic, ym & chain), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
         version: '0.19.182',
         documentationUrl: `${origin}/llms-full.txt`,
@@ -7313,6 +7338,13 @@ export async function handleDiscoveryRoute(
     const debtMode = (debtModeRaw === 'sorry' || debtModeRaw === 'axiom' ? debtModeRaw : 'all') as 'all' | 'sorry' | 'axiom';
     if (!mod && (whatifClearRaw || rankWhatif)) {
       const clearMods = whatifClearRaw ? whatifClearRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
+      if (clearMods.length > WHATIF_MAX_CLEAR) {
+        return agentJsonResponse(
+          { error: 'too_many_whatif_modules', given: clearMods.length, max: WHATIF_MAX_CLEAR },
+          400,
+          { 'Cache-Control': 'no-store' }
+        );
+      }
       const sim = await runWhatIfPuritySimulation(request, env, {
         clear_modules: clearMods,
         debt_mode: debtMode,
@@ -7612,6 +7644,7 @@ export async function handleDiscoveryRoute(
           },
           '/control-cert.json': { get: { summary: 'Track 5B Q4.11 Neural ZOH Duffing control certificate (592 cells, SHA-256 verified)', responses: { '200': { description: 'JSON control certificate' } } } },
           '/phase2-controllers.json': { get: { summary: 'Phase-2 5-system RV64IM .pcbm/VMP1 controller bundle (quadrotor6d, symplectic4d, lindblad2q4d, acrobot_hybrid4d, toffoli3q6d)', responses: { '200': { description: 'JSON Phase-2 controllers bundle' } } } },
+          '/engine-r7.json': { get: { summary: 'ENGINE round 7: statements sent back and why, and the blind paired test of looking things up (computed, not proved)', responses: { '200': { description: 'JSON round 7 receipt' } } } },
           '/splitk-empirical.json': { get: { summary: 'Split-K empirical hardware verification benchmarks (Class-C diagnostic)', responses: { '200': { description: 'JSON Split-K empirical benchmarks' } } } },
           '/tours.json': { get: { summary: 'Guided unification curriculum tours', responses: { '200': { description: 'JSON curriculum tours' } } } },
           '/exhibits.json': { get: { summary: 'Curated observatory exhibits', responses: { '200': { description: 'JSON observatory exhibits' } } } },
@@ -7630,8 +7663,12 @@ export async function handleDiscoveryRoute(
           '/live-stories.json': { get: { summary: 'Curated TOP live feed stories in plain language', responses: { '200': { description: 'JSON live stories' } } } },
           '/live-journal.json': { get: { summary: 'Plain-language live feed cards derived from chronicle milestones', responses: { '200': { description: 'JSON live journal cards' } } } },
           '/live-pictures.json': { get: { summary: 'Module picture descriptions displayed in the live feed', responses: { '200': { description: 'JSON module pictures' } } } },
-          '/papers/two-programs-kept-apart.pdf': { get: { summary: 'Preprint PDF: Two programs kept apart, proved down to the processor’s Verilog text (CC BY 4.0, Zenodo DOI)', responses: { '200': { description: 'PDF preprint' } } } },
-          '/papers/dark-energy.pdf': { get: { summary: 'Preprint PDF: Is dark energy nothing but counting noise? (CC BY 4.0, Zenodo DOI)', responses: { '200': { description: 'PDF preprint' } } } },
+          ...Object.fromEntries(
+            ALL_PAPERS.map((p) => [
+              p.pdf,
+              { get: { summary: `Preprint PDF: ${p.title} (CC BY 4.0, Zenodo DOI ${p.doi})`, responses: { '200': { description: 'PDF preprint' } } } },
+            ])
+          ),
           '/chronicle.json': { get: { summary: 'Compiler-verified Epistemic Chronicle & 4x5 E×B Verification Frontier', responses: { '200': { description: 'JSON chronicle' } } } },
           '/history.json': { get: { summary: 'Longitudinal Trust Debt Burn-Down & Physical Grounding history curves', responses: { '200': { description: 'JSON history' } } } },
           '/changes.json': {
@@ -7667,12 +7704,15 @@ export async function handleDiscoveryRoute(
                 { name: 'direction', in: 'query', schema: { type: 'string', enum: ['upstream', 'downstream', 'both'], default: 'both' } },
                 { name: 'depth', in: 'query', schema: { type: 'integer', enum: [1, 2], default: 1 } },
                 { name: 'path_to', in: 'query', schema: { type: 'string' } },
-                { name: 'whatif_clear', in: 'query', schema: { type: 'string' }, description: 'Comma-separated debt-root modules to hypothetically discharge in What-If purity simulation' },
+                { name: 'whatif_clear', in: 'query', schema: { type: 'string' }, description: `Comma-separated debt-root modules (at most ${WHATIF_MAX_CLEAR}) to hypothetically discharge in What-If purity simulation` },
                 { name: 'debt_mode', in: 'query', schema: { type: 'string', enum: ['all', 'sorry', 'axiom'], default: 'all' } },
                 { name: 'rank_whatif', in: 'query', schema: { type: 'integer', enum: [0, 1] } },
                 { name: 'limit', in: 'query', schema: { type: 'integer', default: 50 } },
               ],
-              responses: { '200': { description: 'JSON neighborhood, shortest path, or What-If purity simulation' } },
+              responses: {
+                '200': { description: 'JSON neighborhood, shortest path, or What-If purity simulation' },
+                '400': { description: `More than ${WHATIF_MAX_CLEAR} modules in whatif_clear` },
+              },
             },
           },
           '/.well-known/mcp/server.json': { get: { summary: 'Official MCP Registry 2025-12-11 server.json descriptor', responses: { '200': { description: 'MCP Registry server.json' } } } },
@@ -7731,6 +7771,7 @@ export async function handleDiscoveryRoute(
       `${origin}/control-cert.json`,
       `${origin}/phase2-controllers.json`,
       `${origin}/splitk-empirical.json`,
+      `${origin}/engine-r7.json`,
       `${origin}/tours.json`,
       `${origin}/exhibits.json`,
       `${origin}/lab.json`,

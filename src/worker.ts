@@ -469,6 +469,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/control-cert.json',
   '/phase2-controllers.json',
   '/splitk-empirical.json',
+  '/engine-r7.json',
   '/tours.json',
   '/exhibits.json',
   '/lab.json',
@@ -3974,6 +3975,10 @@ async function dispatchFetch(
 
   if (pathname === '/phase2-controllers.json') {
     return handleLabShardJson(request, env, ctx, '/phase2-controllers.json', 'control/phase2-controllers.json', '/data/phase2-controllers.json');
+  }
+
+  if (pathname === '/engine-r7.json') {
+    return handleLabShardJson(request, env, ctx, '/engine-r7.json', null, '/data/engine-r7.json');
   }
 
   if (pathname === '/splitk-empirical.json') {

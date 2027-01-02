@@ -11,6 +11,7 @@ import {
   MCP_RESOURCE_TEMPLATES,
   MCP_TOOLS,
   VERTICAL_PROOF_RAYS_DATA,
+  WHATIF_MAX_CLEAR,
   handleDiscoveryRoute,
   handleMcpRequest,
   runUnifiedAgentSearch,
@@ -304,6 +305,61 @@ test('What-If Transitive Purity simulation matches compiled public/ui.wasm bit-f
   assert.equal(httpRes.status, 200);
   const httpJson = await httpRes.json();
   assert.equal(httpJson.unlocked_count, simClear.whatif.unlocked_count);
+});
+
+test('the What-If list takes 32 module names and refuses 33, in the tool, over HTTP and in both schemas', async () => {
+  const { env } = makeEnv();
+  const names = (n) => Array.from({ length: n }, (_, i) => `PhysProof.NoSuchModule${i}`);
+  const http = (list) =>
+    handleDiscoveryRoute('/.well-known/graph', new Request(`${ORIGIN}/.well-known/graph?whatif_clear=${list.join(',')}`), env);
+
+  const ok = await http(names(WHATIF_MAX_CLEAR));
+  assert.equal(ok.status, 200);
+  assert.equal((await ok.json()).unresolved_modules.length, WHATIF_MAX_CLEAR);
+  const refused = await http(names(WHATIF_MAX_CLEAR + 1));
+  assert.equal(refused.status, 400);
+  assert.deepEqual(await refused.json(), { error: 'too_many_whatif_modules', given: 33, max: 32 });
+
+  await assert.rejects(
+    runWhatIfPuritySimulation(new Request(ORIGIN), env, { clear_modules: names(WHATIF_MAX_CLEAR + 1) }),
+    /too_many_whatif_modules:33/
+  );
+  const tool = MCP_TOOLS.find((t) => t.name === 'physproof_graph_query');
+  assert.equal(tool.inputSchema.properties.simulate_clear.maxItems, WHATIF_MAX_CLEAR);
+  const webmcp = fs.readFileSync(path.join(ROOT, 'public/webmcp.js'), 'utf8');
+  assert.match(webmcp, new RegExp(`simulate_clear: \\{[^\\n]*maxItems: ${WHATIF_MAX_CLEAR} \\}`));
+});
+
+test('a What-If name is found exactly, in another case, or by its last part', async () => {
+  const { env } = makeEnv();
+  const rank = await runWhatIfPuritySimulation(new Request(ORIGIN), env, { rank_marginal: true, limit: 1 });
+  const full = rank.top_marginal_roots[0].module;
+  const sim = (name) => runWhatIfPuritySimulation(new Request(ORIGIN), env, { clear_modules: [name] });
+  const exact = await sim(full);
+  assert.deepEqual(exact.cleared_modules, [full]);
+  assert.deepEqual((await sim(` ${full.toUpperCase()} `)).cleared_modules, [full]);
+  const tail = full.split('.').slice(-2).join('.').toLowerCase();
+  const byTail = await sim(tail);
+  assert.equal(byTail.cleared_modules.length, 1);
+  assert.ok(byTail.cleared_modules[0].toLowerCase().endsWith(`.${tail}`));
+  // The same module named twice is cleared once.
+  const twice = await runWhatIfPuritySimulation(new Request(ORIGIN), env, { clear_modules: [full, full.toLowerCase()] });
+  assert.deepEqual(twice.cleared_modules, [full]);
+});
+
+test('texts for agents take the sizes of the labs and the list of papers from the lists themselves', async () => {
+  const { env } = makeEnv();
+  const cards = Object.keys(LAB_CARDS).length;
+  const suites = Object.keys(LAB_SUITE_CONFIG).length;
+  const lab = MCP_TOOLS.find((t) => t.name === 'physproof_lab_query');
+  assert.ok(lab.description.includes(`${cards}-card`) && lab.description.includes(`all ${suites} PhysProof Lab JSON manifests`));
+  for (const file of ['public/webmcp.js', 'public/llms.txt', 'public/agent-prompt.txt']) {
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.doesNotMatch(text, /\b\d+[- ](?:card\b|#lab cards|JSON lab suites|lab JSON suites|suites \+)/, `${file} has a typed-in size`);
+  }
+  const api = await (await handleDiscoveryRoute('/openapi.json', new Request(`${ORIGIN}/openapi.json`), env)).json();
+  for (const p of ALL_PAPERS) assert.ok(api.paths[p.pdf]?.get?.summary.includes(p.title), `openapi.json misses ${p.pdf}`);
+  assert.equal(Object.keys(api.paths).filter((k) => k.startsWith('/papers/')).length, ALL_PAPERS.length);
 });
 
 test('all 8 MCP resource templates, 14 dataset URIs, and completions/complete resolve cleanly', async () => {
