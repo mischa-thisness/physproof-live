@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.AlgorithmicInfo.NewtonianGravityHaltingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "aae53edf699963441c51fd29aa4d15c883b57bbefde27982101829ba77330ade",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Six or more equal point masses start at random. Their chance to survive until time one is exactly the chance that a universal machine, fed with coin tosses, stops.",
-    "formal_envelope": "At least six equal masses in two or three dimensions with total mass one. Every position and velocity follows a bell curve, each independent of the others. Survive means: no collision and no blow-up up to time one.",
-    "proof_engine": "Restates a theorem of OpenAI. It gives one machine for each coordinate that is read, and one fixed way to read a whole number from it."
+    "formal_envelope": "At least six equal masses in two or three dimensions, total mass one. Positions and velocities follow independent bell curves. Survive means: no collision and no blow-up up to time one.",
+    "proof_engine": "Restates a theorem of OpenAI, with one machine for each coordinate that is read and one fixed way to read a whole number from it."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",

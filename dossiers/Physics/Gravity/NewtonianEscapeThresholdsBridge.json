@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.Gravity.NewtonianEscapeThresholdsBridge",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "bffa477c9b3ea7f4f38395c7ebd685dcb8909ad2e94ac24d0ecd54c28fa8ddc6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Up to five point masses under Newton’s attraction move forever from almost all starts. From six on, a set of starts with positive volume flies apart without limit in finite time.",
-    "formal_envelope": "Two or three dimensions, any positive masses, G = 1. “Almost all” and “positive volume” are meant in the space of all positions and velocities. The blow-up time can be asked for in any interval after the start.",
-    "proof_engine": "Restates four theorems of OpenAI in one: global motion for up to five bodies, blow-up from six on, a steady mean velocity for up to four, and, from five on, growth faster than any steady speed."
+    "plain_thesis": "Up to five point masses under Newton’s attraction move forever from almost all starts. From six on, starts of positive volume fly apart without limit in finite time.",
+    "formal_envelope": "Two or three dimensions, any positive masses, G = 1, volume in the space of positions and velocities. Blow-up can fall in any interval after the start.",
+    "proof_engine": "Restates four theorems of OpenAI. The other two: up to four bodies almost always have a steady mean velocity; from five on some grow faster than any steady speed."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",

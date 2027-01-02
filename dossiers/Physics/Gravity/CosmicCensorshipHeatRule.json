@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.Gravity.CosmicCensorshipHeatRule",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "f72f00c920482e437051117f45abe2f34c112110073f80cd4174fc13f671cdc5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -20,7 +20,9 @@
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [],
+    "adversarial_guards": [
+      "PhysProof.CosmicCensorshipHeatRule.not_singular_of_kretsch_eq_zero"
+    ],
     "audit_notes": "No sorry and no project axiom. The theorem it rests on is OpenAI’s, recompiled by us on Lean 4.37 (4,295 files)."
   },
   "literature": {

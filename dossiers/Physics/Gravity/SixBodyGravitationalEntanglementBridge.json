@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Physics.Gravity.SixBodyGravitationalEntanglementBridge",
   "fingerprints": {
-    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    "decl_sig_sha256": "1a33a0de91e9b50ca29169a1ca7b66c515dc97a6eb1d8f872b1a08b4e4b30861",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Six equal masses under Newton’s attraction, treated by quantum mechanics, can start without entanglement. At every other time it grows beyond every bound as Planck’s constant goes to zero.",
+    "plain_thesis": "Six equal masses under Newton’s attraction, treated by quantum mechanics, can start without entanglement. At every other time it grows without bound as Planck’s constant goes to zero.",
     "formal_envelope": "Entanglement: six masses of 1/6 in three dimensions, pure states whose picture in positions and velocities tends to a bell curve. Detection: two or more bodies in two or three dimensions, pure or mixed states.",
-    "proof_engine": "Restates two theorems of OpenAI on Schrödinger’s equation with Newton’s potential. Both compare the quantum motion with the classical one as Planck’s constant goes to zero."
+    "proof_engine": "Restates two OpenAI theorems on Schrödinger’s equation with Newton’s potential. Both compare quantum with classical motion as Planck’s constant goes to zero."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
