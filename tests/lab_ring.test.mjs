@@ -177,6 +177,10 @@ test('#lab/ring: fixed 27-merger order, flags, fixed pass marks, and max state p
   }
   const byName = new Map(MERGERS.map((m) => [m.name, m]));
   assert.equal(byName.get('GW230814').oneDetector, true);
+  assert.equal(byName.get('GW250701_231746').oneDetector, true);
+  assert.equal(byName.get('GW250701_231746').idx, 12);
+  assert.equal(byName.get('GW190521_074359').idx, 14);
+  assert.equal(byName.get('GW190521_074359').snr, 25.9);
   assert.equal(byName.get('GW250207').calNote, true);
   assert.equal(byName.get('GW150914').lookedAtBefore, true);
   assert.equal(byName.get('GW250114').lookedAtBefore, true);
