@@ -275,8 +275,8 @@ function hydrateTagsManifest(doc) {
   return true;
 }
 
-const fetchJsonFb = (p) =>
-  fetch(p).then((r) => (r.ok ? r : fetch('/data' + p))).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const fetchJsonFb = (p, init) =>
+  fetch(p, init).then((r) => (r.ok ? r : fetch('/data' + p))).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 const setProofMap = (arr) => { proofMap = new Map((arr || []).map((p) => [p.module, p])); proofMap.all = arr || []; };
 let proofsManifestPromise = null;
@@ -327,7 +327,9 @@ function ensureSocManifestLoaded() {
   }));
 }
 
-const ensureChronicleLoaded = () => (chronicleManifestPromise ||= fetchJsonFb('/chronicle.json').then((d) => (d || ((chronicleManifestPromise = null), d))));
+// `no-cache` asks the server whether the browser's copy is still good: a link to a new entry has to find it on the first click.
+const fetchChronicle = () => fetchJsonFb('/chronicle.json', { cache: 'no-cache' });
+const ensureChronicleLoaded = () => (chronicleManifestPromise ||= fetchChronicle().then((d) => (d || ((chronicleManifestPromise = null), d))));
 const ensureHistoryLoaded = () => (historyManifestPromise ||= fetchJsonFb('/history.json').then((d) => (d || ((historyManifestPromise = null), d))));
 
 function setCustomModuleFilter(paths, label) {
@@ -369,7 +371,16 @@ async function openJournalFocus(opts = {}) {
   if (currentMode !== 'journal' || !journalController) return;
   if (opts.sectionId) journalController.focusSection(opts.sectionId);
   else if (opts.latestMilestone) journalController.focusMilestone();
-  else if (opts.milestoneId) journalController.focusMilestone(opts.milestoneId);
+  else if (opts.milestoneId && !journalController.focusMilestone(opts.milestoneId)) await openNewEntry(opts.milestoneId);
+}
+/** An entry that is newer than this tab: the page starts again with the new data. Once for each entry, and if the server doesn't know it either, the journal says so. */
+async function openNewEntry(id) {
+  const known = (await fetchChronicle())?.milestones?.some((m) => m.id === id);
+  let first = false;
+  try { first = sessionStorage.getItem('ppl_new_entry') !== id; sessionStorage.setItem('ppl_new_entry', id); } catch {}
+  if (currentMode !== 'journal') return;
+  if (known && first) { history.replaceState(null, '', `#journal/${encodeURIComponent(id)}`); location.reload(); }
+  else journalController.sayMissing(id);
 }
 
 // Leaving INDEX for GRAPH remembers the open dossier, so the way back restores it.
@@ -1643,14 +1654,14 @@ function switchView(mode, subTab = null) {
   else if (isGraph) { doneR(ensureGraphMounted(), 'graph'); setHash('#graph'); }
   else if (isRiscv) { doneR(ensureRiscvMounted(), 'riscv'); if (location.hash !== '#os') history.replaceState(null, '', '#os'); }
   else if (isSoc) { doneR(ensureSocMounted(), 'soc'); setHash('#soc'); }
-  else if (mode === 'journal') { doneR(ensureJournalMounted(), 'journal'); setHash('#journal'); }
+  else if (mode === 'journal') { doneR(ensureJournalMounted(), 'journal'); if (!location.hash.startsWith('#journal/')) setHash('#journal'); }
   else if (isControl) { doneR(ensureControlMounted(), 'control'); setHash('#control'); }
   else if (mode === 'lab') { doneR(ensureLabMounted(subTab), 'lab'); const effTab = subTab || labController?.getActiveLab?.() || null; setHash(effTab && effTab !== 'list' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab')); }
   else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); if (!location.hash.startsWith('#engine/')) setHash('#engine'); }
   else {
     window.__pplRouteReady?.('index');
     const h = location.hash, keepVerify = h === '#verify' && !kernelDrawerEl.hidden;
-    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine(?:\/[a-z]+)?|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
+    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal(?:\/.*)?|control|lab(?:\/[a-z0-9_-]+)?|engine(?:\/[a-z]+)?|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
     renderPool(false);
   }
   syncLiveConnections(); syncNavState();
@@ -1927,6 +1938,8 @@ function wireEvents() {
   onClick(graphResetBtn, () => graphController?.resetView());
 
   window.addEventListener('hashchange', () => routeHash(true));
+  // A second click on the link of the entry in the address changes no address, so it has no hashchange.
+  document.addEventListener('click', (e) => { if (location.hash.startsWith('#journal/') && e.target.closest?.('a[href]')?.getAttribute('href') === location.hash) routeHash(); });
 
   // Standard WAI-ARIA Escape dismissal for open overlays, popovers, drawers, and maximized frames (zero shortcut keys).
   window.addEventListener('keydown', (e) => {

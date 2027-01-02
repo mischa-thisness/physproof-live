@@ -1,6 +1,12 @@
 // Pure RFC 9842 Compression Dictionary Transport helpers for /physproof.bin.
 // Imported by src/worker.ts and directly unit-tested in Node without Workers runtime shims.
 
+/**
+ * The library's data change with every release. A browser may use its copy for a minute and then has to ask, which costs a 304.
+ * There is no stale-while-revalidate here: with it, the first visit after a release showed the data of the visit before, without the new entries and pages.
+ */
+export const CORPUS_CACHE_CONTROL = 'public, max-age=60, s-maxage=300';
+
 export function parseAvailableDictionaryHex(header: string | null): string | null {
   if (!header) return null;
   const trimmed = header.trim();
@@ -80,7 +86,7 @@ export async function produceBinaryCorpusResponse(args: {
               'Content-Type': 'application/x-protobuf',
               'Content-Encoding': deltaEnc,
               Vary: 'Accept-Encoding, Available-Dictionary',
-              'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+              'Cache-Control': CORPUS_CACHE_CONTROL,
               'Use-As-Dictionary': 'match="/physproof.bin"',
               // httpEtag already has its quotes.
               ETag: deltaObj.httpEtag.replace(/"$/, `-${deltaEnc}"`),
@@ -102,7 +108,7 @@ export async function produceBinaryCorpusResponse(args: {
         headers: {
           'Content-Type': 'application/x-protobuf',
           Vary: 'Accept-Encoding, Available-Dictionary',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          'Cache-Control': CORPUS_CACHE_CONTROL,
           'Use-As-Dictionary': 'match="/physproof.bin"',
           ETag: fullObj.httpEtag,
           'X-Corpus-Source': 'r2',
@@ -119,7 +125,7 @@ export async function produceBinaryCorpusResponse(args: {
   return withReadonlyAgentHeaders(assetRes, {
     'Content-Type': 'application/x-protobuf',
     Vary: 'Accept-Encoding, Available-Dictionary',
-    'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+    'Cache-Control': CORPUS_CACHE_CONTROL,
     'Use-As-Dictionary': 'match="/physproof.bin"',
     'X-Corpus-Source': 'assets',
   });

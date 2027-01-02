@@ -44,7 +44,7 @@ import {
   readEngineDecodedData,
 } from './agent_interop';
 import { isScannerProbePath } from './actor_classify';
-import { produceBinaryCorpusResponse, resolveCorpusDeltaRequest } from './corpus_delta';
+import { CORPUS_CACHE_CONTROL, produceBinaryCorpusResponse, resolveCorpusDeltaRequest } from './corpus_delta';
 import {
   processLabPiManifestPut,
   processLabSiliconManifestPut,
@@ -89,8 +89,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.180';
-const ROOT_CACHE_PATH = '/__edge_root_v314';
+const ASSET_REV = '0.19.181';
+const ROOT_CACHE_PATH = '/__edge_root_v315';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v61';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v61';
 
@@ -1760,7 +1760,7 @@ async function handleVendorBinary(
           status: 200,
           headers: {
             'Content-Type': 'application/x-protobuf',
-            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            'Cache-Control': CORPUS_CACHE_CONTROL,
             'Use-As-Dictionary': 'match="/vendor.bin"',
             ETag: obj.httpEtag,
             'X-Corpus-Source': 'r2',
@@ -1776,7 +1776,7 @@ async function handleVendorBinary(
     const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/vendor.bin', request.url)));
     return withReadonlyAgentHeaders(assetRes, {
       'Content-Type': 'application/x-protobuf',
-      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+      'Cache-Control': CORPUS_CACHE_CONTROL,
       'Use-As-Dictionary': 'match="/vendor.bin"',
       'X-Corpus-Source': 'assets',
     });
@@ -1797,7 +1797,7 @@ async function handleGraphBinary(
           status: 200,
           headers: {
             'Content-Type': 'application/x-protobuf',
-            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            'Cache-Control': CORPUS_CACHE_CONTROL,
             ETag: obj.httpEtag,
             'X-Corpus-Source': 'r2',
             ...SECURITY_HEADERS,
@@ -1809,7 +1809,7 @@ async function handleGraphBinary(
     const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/graph.bin', request.url)));
     return withReadonlyAgentHeaders(assetRes, {
       'Content-Type': 'application/x-protobuf',
-      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+      'Cache-Control': CORPUS_CACHE_CONTROL,
       'X-Corpus-Source': 'assets',
     });
   });
@@ -1829,7 +1829,7 @@ async function handleTagsManifest(
           status: 200,
           headers: {
             'Content-Type': 'application/json; charset=utf-8',
-            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            'Cache-Control': CORPUS_CACHE_CONTROL,
             ETag: obj.httpEtag,
             'X-Corpus-Source': 'r2',
             ...SECURITY_HEADERS,
@@ -1842,7 +1842,7 @@ async function handleTagsManifest(
       await env.ASSETS.fetch(new Request(new URL('/data/tags.json', request.url))),
       {
         'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+        'Cache-Control': CORPUS_CACHE_CONTROL,
         'X-Corpus-Source': 'assets',
       }
     );
@@ -1863,7 +1863,7 @@ async function handleEnvManifest(
           status: 200,
           headers: {
             'Content-Type': 'application/json; charset=utf-8',
-            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            'Cache-Control': CORPUS_CACHE_CONTROL,
             ETag: obj.httpEtag,
             'X-Corpus-Source': 'r2',
             ...SECURITY_HEADERS,
@@ -1876,7 +1876,7 @@ async function handleEnvManifest(
     if (assetRes.status !== 404) {
       return withReadonlyAgentHeaders(assetRes, {
         'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+        'Cache-Control': CORPUS_CACHE_CONTROL,
         'X-Corpus-Source': 'assets',
       });
     }
@@ -1903,7 +1903,7 @@ async function handleChronicleManifest(
             status: 200,
             headers: {
               'Content-Type': 'application/json; charset=utf-8',
-              'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+              'Cache-Control': CORPUS_CACHE_CONTROL,
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
@@ -1916,7 +1916,7 @@ async function handleChronicleManifest(
       if (assetRes.status !== 404) {
         return withReadonlyAgentHeaders(assetRes, {
           'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          'Cache-Control': CORPUS_CACHE_CONTROL,
           'X-Corpus-Source': 'assets',
         });
       }
@@ -1945,7 +1945,7 @@ async function handleHistoryManifest(
             status: 200,
             headers: {
               'Content-Type': 'application/json; charset=utf-8',
-              'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+              'Cache-Control': CORPUS_CACHE_CONTROL,
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
@@ -1958,7 +1958,7 @@ async function handleHistoryManifest(
       if (assetRes.status !== 404) {
         return withReadonlyAgentHeaders(assetRes, {
           'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          'Cache-Control': CORPUS_CACHE_CONTROL,
           'X-Corpus-Source': 'assets',
         });
       }
@@ -1992,7 +1992,7 @@ async function handleDossierShard(
             status: 200,
             headers: {
               'Content-Type': 'application/json; charset=utf-8',
-              'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+              'Cache-Control': CORPUS_CACHE_CONTROL,
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
@@ -2005,7 +2005,7 @@ async function handleDossierShard(
       if (assetRes.status !== 404) {
         return withReadonlyAgentHeaders(assetRes, {
           'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          'Cache-Control': CORPUS_CACHE_CONTROL,
           'X-Corpus-Source': 'assets',
         });
       }
@@ -4222,6 +4222,8 @@ async function dispatchFetch(
   }
 
   // Explicit legacy aliases only; all other unknown subpaths return strict 404 (Pure Single-URL `/` architecture, zero soft-404s)
+  // Some programs write the # of a link as %23. The address after it is the same page.
+  if (pathname.startsWith('/%23')) return Response.redirect(new URL(`/#${pathname.slice(4).replace(/%2F/gi, '/')}`, request.url), 302);
   if (pathname === '/live') return Response.redirect(new URL('/#live', request.url), 302);
   if (pathname === '/analytics') return Response.redirect(new URL('/#telemetry', request.url), 302);
   return readonlyJsonResponse(

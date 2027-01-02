@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.181] - 2027-01-01
+### Fixed
+- **Journal Links Open on the First Click (`public/app.js`, `public/journal.js`, `src/worker.ts`, `src/corpus_delta.ts`):** a browser that had been here in the last day showed its old copy of the journal once more, so a link to a new entry opened the journal without the entry and said nothing. The journal now asks the server whether its copy is still good. The library's data keep for one minute in a browser instead of one day, which also repairs new proof pages that came with half of their text.
+- **The Address Keeps the Entry:** `#journal/<entry>` stays in the address until the journal is left, so a reload, a bookmark and a copied address lead back to it. A tab from before a release starts again when it gets a link to a newer entry, and a link to an entry that does not exist says so.
+- **Links With `%23`:** an address whose `#` was written as `%23` leads to the same page instead of an error.
+- **Buttons of an Entry on Phones (`public/journal.css`):** long labels wrap instead of being cut off.
+### Added
+- **Test of Every Journal Link (`tests/journal_links.test.mjs`):** opens all entries by their link, and replays a visit before a release with the click after it.
+
 ## [0.19.180] - 2027-01-01
 ### Added
 - **Where the Area Rule Breaks (`#lab/break`, `public/lab_break.js`, `public/break_data.js`, `crates/physproof-break`):** twelve lattice systems, four that stay flat and eight that climb. A slider grows the box, and the page shows which assumption of the surface theorem each system fails. Runs that failed the plan fixed before stay visible beside the ones chosen afterwards. Two more parts show how much entropy springs and free fermions with an energy gap can hold, and whether two slabs share less as they move apart. All curves are computed, not proved; five related theorems are linked separately.

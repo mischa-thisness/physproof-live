@@ -178,7 +178,8 @@
 .jh-cause > :first-child{text-align:right}
 .jh-cause > .j-mod-chip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.j-acts > .btn{max-width:100%;height:auto;min-height:var(--ctrl-h);white-space:normal;text-align:left}
+/* !important because this file is a layer: the plain rule for .btn in app.css wins otherwise, and a long text is cut. */
+.j-acts > .btn{max-width:100%;height:auto!important;min-height:var(--ctrl-h)!important;padding-block:4px!important;white-space:normal!important;text-align:left}
 .j-mx{display:grid;grid-auto-flow:column;grid-template-rows:auto repeat(7,auto) auto;grid-template-columns:max-content;grid-auto-columns:minmax(0,1fr);gap:2px;font-size:var(--fs-s);line-height:var(--lh)}
 .j-mx-l{display:flex;flex-direction:column;padding:var(--gap) var(--pad) var(--gap) 0}
 .j-mx-h{display:flex;flex-wrap:wrap;align-content:flex-end;gap:0 var(--gap);padding:0 var(--gap) var(--gap)}

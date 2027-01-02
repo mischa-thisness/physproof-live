@@ -1571,7 +1571,8 @@ export async function mountJournalView(rootEl, opts = {}) {
   }
 
   function openEntry(msId) {
-    if (!milestones.some((m) => m.id === msId)) return;
+    if (!milestones.some((m) => m.id === msId)) return false;
+    $('missing')?.remove();
     showPart('journal-milestones');
     if (!logRows.has(msId)) {
       logFilter = 'ENTRIES';
@@ -1583,6 +1584,10 @@ export async function mountJournalView(rootEl, opts = {}) {
     const entry = logRows.get(msId);
     entry.set(true);
     entry.row.scrollIntoView({ block: 'start' });
+    // The address names the entry, so that a reload, a bookmark and a copied address lead back to it.
+    const address = `#journal/${encodeURIComponent(msId)}`;
+    if (globalThis.location?.hash !== address) globalThis.history?.replaceState(null, '', address);
+    return true;
   }
 
   // ── Audit ────────────────────────────────────────────────────────────────────────────────
@@ -2050,8 +2055,18 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   return {
     chronicleDoc,
+    /** Opens an entry. False if this journal doesn't have it. */
     focusMilestone(msId = milestones[0]?.id) {
-      if (msId) openEntry(msId);
+      return Boolean(msId) && openEntry(msId);
+    },
+    sayMissing(msId) {
+      $('missing')?.remove();
+      const note = domEl('div', 'j-empty', `There is no entry “${String(msId).slice(0, 80)}” here. A new entry can take five minutes to arrive.`);
+      note.id = 'journal-missing';
+      note.setAttribute('role', 'status');
+      showPart('journal-milestones');
+      logHostEl?.before(note);
+      note.scrollIntoView({ block: 'center' });
     },
     focusSection(sectionId) {
       jumpToSection(sectionId);
