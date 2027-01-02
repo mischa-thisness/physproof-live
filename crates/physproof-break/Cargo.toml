@@ -1,0 +1,16 @@
+[package]
+name = "physproof-break"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Bare-metal Rust no_std WebAssembly core of #lab/break: lattice boundary scaling interpolation, OLS growth-basis fits, gapped range-3 cap-vs-gap log-slope regression, and 3-spacing 3D slab sharing-decay convergence analytics."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

@@ -45,7 +45,7 @@ const FACT = Object.freeze({
 /** The order of the list. */
 export const THEMES = Object.freeze([
   ['SPACETIME & COSMOS', ['chain', 'cone', 'influence', 'order', 'sprinkle', 'which', 'doors', 'sixj', 'foam', 'exhibits/holographic-qutrit-wedge', 'bits', 'ring', 'exhibits/kerr-spin-paradox', 'cliff', 'exhibits/gravity-halting', 'noise', 'exhibits/dark-energy']],
-  ['QUANTUM & FIELDS', ['bell', 'tent', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
+  ['QUANTUM & FIELDS', ['bell', 'tent', 'break', 'antiparticles', 'magic', 'exhibits/magic-and-contextuality', 'gap', 'spectral', 'regime', 'ym', 'exhibits/three-ym-traps']],
   ['HEAT & INFORMATION', ['landauer', 'law', 'exhibits/price-of-forgetting', 'exhibits/memory-heat-wall', 'crypto']],
   ['MATHEMATICS', ['posets', 'pi', 'zeta', 'exhibits/folklore-shattered']],
   ['MACHINES & SILICON', ['core', 'silicon', 'exhibits/broken-chips', 'exhibits/signed-byte-fix', 'exhibits/neural-to-cmos-envelope']],
@@ -154,6 +154,11 @@ export const CARDS = Object.freeze({
     SCOPE: 'E0 math theorem · finite bipartite pure states under a unitary-invariant probability measure',
     'NOT COVERED': 'gravity, black-hole dynamics, single-draw concentration, exact Page formula; browser draws are computed in Wasm',
     INTERACT: 'total qubits 6 to 10, cut slider k, 1 to 24 seeded draws, Haar random vs product-state control, purity & spectrum',
+  }],
+  break: ['Where the area rule breaks', 'S / wallArea: flat control  vs  ln L,  √n,  L', '4 flat · 8 climb up to L', 'c-sorry', 'none', '', {
+    SCOPE: '12 lattice systems, frustrated range-3 springs, and 3D slab fading computed outside Lean (recomputed with 50 digits); links to five separate Lean theorems',
+    'NOT COVERED': 'no Lean proof covers the computed curves; a lattice of springs or fermions is not spacetime; finite runs show growth seen up to size L only',
+    INTERACT: 'pick from 4 controls and 8 lattice families, drag box size L, see which rule fails, compare range-3 springs and 3D slab fading',
   }],
   antiparticles: ['Antiparticles & the speed limit', 'no signal faster than light ∧ E ≥ E₀ ∧ charge delivered ⇒ charge −1 exists', 'only with 2 conditions', 'c-pure', 'proved', 'clauses', {
     LEAN: 'oppositeCharge_of_noSignal_lowestEnergy_delivers · 3 standard axioms',

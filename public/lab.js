@@ -662,6 +662,10 @@ const RESULT_PAGES = Object.freeze([
     tip: ['Black hole mergers: did they grow, and did any echo?', 'LIVE UNFINISHED RUNS · NO LEAN PROOF',
       'Live watcher for 27 loud public GWOSC mergers (SNR >= 20, both masses >= 5 solar masses): disjoint before/after horizon area growth g, planted-signal mistake checks, and 1-bit horizon echo searches. Computed off-kernel; no Lean proof covers it.',
       'Watch 27 black hole mergers open one by one from quietest to loudest, alongside planted signals that test whether our program catches mistakes and a search for echoes. Numbers from a running job are unfinished.'] },
+  { key: 'break', label: '32 WHERE THE AREA RULE BREAKS', badge: 'COMPUTED · LATTICE ENTROPY', title: 'Where the Area Rule Breaks',
+    tip: ['Where does the area rule break on a lattice?', 'COMPUTED · NO LEAN PROOF FOR CURVES',
+      'Compares four flat lattice controls against eight climbing lattice families, frustrated gapped range-3 springs, and 3D thick-slab sharing decay across finer grid spacings. The curves and checks are computed off-kernel (recomputed with 50 digits) and in Wasm; no Lean proof covers them (five related Lean theorems are linked separately on the page). A lattice is not spacetime.',
+      'Pick a lattice system, grow the box with a slider, and watch entropy per wall cell flatten out or climb, beside which assumption of the surface-factor theorem that system fails.'] },
 ]);
 
 export async function mountLabCockpit(rootEl, hooks = {}) {

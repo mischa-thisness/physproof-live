@@ -218,6 +218,11 @@ export const OBS_ICON_SPECS = Object.freeze({
     ['path', { d: 'M4.6 12V3.6L9.4 2.4V10.8L4.6 12' }],
     ['circle', { cx: 8.1, cy: 7.2, r: 0.75, fill: 'currentColor', stroke: 'none' }],
   ],
+  'lab-break': [
+    ['path', { d: 'M2 11.6h10M2 2.4v9.2' }],
+    ['path', { d: 'M2.2 9.2H11.8', 'stroke-dasharray': '1.8 1.2' }],
+    ['path', { d: 'M2.2 9.2C5.2 8.2 8.4 5.8 11.8 2.6' }],
+  ],
   goal: [
     ['circle', { cx: 7, cy: 7, r: 5.1 }],
     ['circle', { cx: 7, cy: 7, r: 2.6 }],
