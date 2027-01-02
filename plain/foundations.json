@@ -1618,5 +1618,13 @@
   "PhysProof.Foundations.Pregeometry.FourEventOrderOnlyTest": {
     "plain": "Could spacetime be nothing but events, and the order in which one can cause another? Then curvature would have to be hidden in that order. For a toy world with one dimension of space, this file proves that it is. Look at four random events at a time, note only which pairs are linked by cause and effect, and take an average. In a rectangle of light rays it has one fixed value exactly if the world is flat.",
     "goal": "Shows for two dimensions that order alone knows whether spacetime is curved."
+  },
+  "PhysProof.Foundations.Holography.EchoLineWidthBound": {
+    "plain": "An echo is a sound that comes back again and again, a little weaker each time. A spectrum with evenly spaced lines is the same thing seen from the other side. This file proves that both are equal, and how the strength of the echo fixes the width of the lines. One idea about black holes needs it: if a horizon could only change in whole steps, it would have such lines, and a merger would leave an echo. The file is pure mathematics and contains no data.",
+    "goal": "Gives the search for echoes of black holes its exact link between echo and line width."
+  },
+  "PhysProof.Foundations.Holography.KerrAreaGrowthRatio": {
+    "plain": "When two black holes merge, the area of their horizons is supposed to grow. By how much at most? This file takes the known formula for the area and works it out. Without spin the area can double at most, and with spin it can grow fourfold at most. It also shows how much mass can leave as waves if the area doesn’t shrink: never more than half. The formula and the rule that no mass is gained are put in, and there are no measured data.",
+    "goal": "Says which answers are possible before the areas of real mergers are measured."
   }
 }

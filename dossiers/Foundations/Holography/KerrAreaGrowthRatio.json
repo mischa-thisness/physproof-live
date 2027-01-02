@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Holography.KerrAreaGrowthRatio",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "How much can the area of the horizons grow when two black holes merge? If the formula for their area holds and no mass is gained, it can double at most without spin, and grow fourfold at most with spin.",
+    "formal_envelope": "The area formula for spinning black holes is put in. Masses above zero, a final mass not above the sum, and for the spin results spins within the allowed range.",
+    "proof_engine": "The area grows with the square of the mass and shrinks with the spin. So the largest final area belongs to a merger without loss and without final spin. The rest is the algebra of two squares."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Holography.KerrAreaGrowthRatio.kerr_area_growth_witnesses_and_controls",
+      "PhysProof.Holography.KerrAreaGrowthRatio.hawking_radiative_efficiency_ceilings"
+    ],
+    "audit_notes": "Standard axioms only. Worked examples reach both caps exactly: twofold for equal masses without spin, fourfold for equal masses with full spin. Control: if the prediction lies below the start, the number g changes its meaning, and the file shows such a case."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hawking1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hawking1971",
+        "ref": "Gravitational Radiation from Colliding Black Holes, Phys. Rev. Lett. 26, 1344",
+        "role": "Areas don’t shrink, and what that says about lost mass"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "KerrAreaGrowthRatio",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The limits on lost mass are Hawking’s, from 1971. Added here: limits for the growth of the area, and for the number g that compares it with the prediction.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has no black holes.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The area formula for one black hole at rest, long before and long after the merger.",
+      "where_idealization_breaks": [
+        "That areas never shrink. Hawking proved it from Einstein’s equations; here it is a condition.",
+        "Anything during the merger.",
+        "The fit that gives the prediction, and every measured merger."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two black holes meet and become one. The area of a horizon goes with the square of the mass, so one big hole has more area than two small ones with the same mass together. Waves carry some mass away, and spin makes the area smaller. Without both, you get the largest possible area.",
+    "paper_vs_kernel_trap": "The number g says how much the area grew compared with what was predicted: 1 means as predicted, 0 means no growth, below 0 means it shrank. It is a good question for data, but this file holds no data. It only says which answers are possible under the formula.",
+    "key_equation_ascii": "A_after / A_before <= 2 (no spin),  <= 4 (any spin);  if the area does not shrink: lost mass <= 1/2",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take two equal black holes without spin and call each mass 1. Area goes with mass squared: 1 + 1 = 2 before. If nothing is lost, the new mass is 2 and the area 4, twice as much. For the area not to shrink, the new mass must be at least 1.414. So at most 0.586 of 2, or 29 percent, can leave as waves."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No mass is gained",
+      "formal_binder": "Mf ≤ m₁ + m₂",
+      "what_breaks_if_dropped": "With more mass at the end than at the start, the area could be as large as you like.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    },
+    {
+      "hypothesis_label": "The prediction lies above the start",
+      "formal_binder": "kerrBinaryInitialArea G c m₁ χ₁ m₂ χ₂ < aPred",
+      "what_breaks_if_dropped": "If it lies below, g is negative for an area that grew.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Holography.KerrAreaGrowthRatio.kerr_area_growth_witnesses_and_controls",
+      "witness_module": "PhysProof.Foundations.Holography.KerrAreaGrowthRatio"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.0,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Holography.KerrAreaGrowthRatio.kerr_merger_areaGrowthRatio_upper_bound",
+    "informal_claim": "For nonzero G and c, 0 < Mf ≤ m₁ + m₂ and an initial area below the predicted one, the growth of the Kerr area divided by the predicted growth is at most its value for Mf = m₁ + m₂ and χf = 0, with equality exactly in that case.",
+    "key_tactic_idioms": [
+      "nlinarith",
+      "positivity",
+      "field_simp"
+    ],
+    "anti_goodhart_lesson": "A cap is worth more with the cases that reach it: here each one is named and proved.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare the areas before and after for every loud public merger."
+}

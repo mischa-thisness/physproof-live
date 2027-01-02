@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Holography.EchoLineWidthBound",
+  "fingerprints": {
+    "decl_sig_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "empirical_links_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Evenly spaced lines of one shape in a spectrum, and echoes that fade by a fixed factor, are the same thing written twice. So a limit on the first echo sets a smallest width for the lines.",
+    "formal_envelope": "Lines with spacing D > 0 and the Lorentzian shape with full width G > 0, one for every whole number, and every real frequency. Pure mathematics, without any data.",
+    "proof_engine": "The echoes are two geometric series. The lines are summed with Poisson’s formula, which turns a sum over frequencies into a sum over times. Both sums equal one closed expression with hyperbolic functions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Holography.EchoLineWidthBound.echo_line_width_witness_and_divergence_controls",
+      "PhysProof.Holography.EchoLineWidthBound.echo_amplitude_le_iff_width_ge"
+    ],
+    "audit_notes": "Standard axioms only. Controls: for the widths 0 and −1 the sum of echoes has no finite value. If each echo keeps half the strength, the width is exactly (D/π)·ln 2, about 22 percent of the spacing."
+  },
+  "literature": {
+    "bib_keys": [
+      "IsmailKoresGeskusPollnau2016",
+      "CardosoFoitKleban2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "IsmailKoresGeskusPollnau2016",
+        "ref": "Fabry-Pérot resonator: spectral line shapes, generic and related Airy distributions, linewidths, finesses, Opt. Express 24, 16366",
+        "role": "The same sum for light between two mirrors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "EchoLineWidthBound",
+        "role": "The statement and its proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Textbook mathematics. Added here: the bound from an echo to the width of the lines, with the exact case of equality.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Has Poisson’s formula and the sums, not this pair.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Endless evenly spaced lines of one Lorentzian shape.",
+      "where_idealization_breaks": [
+        "Lines of another shape, uneven spacing, or a finite number of lines.",
+        "That a black hole has such lines. Nobody has seen them.",
+        "Any measured echo or limit. The search in the data is a separate job."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Clap your hands between two walls. You hear the clap again and again, each time weaker by the same factor. Written as a spectrum, the same sound is a row of lines at even spacing. Strong echoes mean sharp lines, weak echoes mean blurred ones. This file proves that both descriptions are equal, at every frequency.",
+    "paper_vs_kernel_trap": "This doesn’t say that black holes echo. It says: if their horizon had such a row of lines, there would be echoes, and how strong the first one is fixes how wide the lines are. Whether there is an echo at all, only the data can tell.",
+    "key_equation_ascii": "sum over lines = sum over echoes, and echo <= r < 1  <=>  G >= (D/pi) * ln(1/r)",
+    "glossary_anchors": [
+      "mathlib4"
+    ],
+    "try_it": "Take a calculator. Let each echo have half the strength of the one before. Then the lines have the width 0.2206 times their spacing, because ln 2 divided by π is 0.2206. Let the echoes fade to a tenth each time, and the width is 0.733 times the spacing: the lines run together into one blur."
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "A width above zero",
+      "formal_binder": "0 < G",
+      "what_breaks_if_dropped": "With width zero, every echo is as strong as the first, and the sum has no finite value.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Holography.EchoLineWidthBound.echo_line_width_witness_and_divergence_controls",
+      "witness_module": "PhysProof.Foundations.Holography.EchoLineWidthBound"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.05,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Holography.EchoLineWidthBound.lorentzian_comb_tsum_eq_echo_cosine_tsum",
+    "informal_claim": "For D > 0, G > 0 and every real w, the Lorentzian comb with spacing D and full width G, scaled by D, and the cosine series with coefficients exp(-πG/D)^|k| are both summable over the integers and have the same sum.",
+    "key_tactic_idioms": [
+      "simp",
+      "ring",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Put the limits of a formula to the test too: at width zero this one stops making sense, and the file proves it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use the bound in the search for echoes in recorded mergers."
+}

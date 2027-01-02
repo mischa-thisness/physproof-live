@@ -3316,6 +3316,22 @@ export const DOSSIER_VISUALS = [
     modules: ["PhysProof.Foundations.Pregeometry.FourEventDiamondTest"],
     relPaths: ["PhysProof/Foundations/Pregeometry/FourEventDiamondTest.lean"],
   },
+  {
+    id: "lines-and-echoes",
+    src: "/visuals/412_lines_and_echoes.svg",
+    title: "Lines at even spacing and echoes that fade are the same thing",
+    caption: "Calculated from the formulas in the Lean file (standard axioms only). Blue: single lines. Yellow: their sum.",
+    modules: ["PhysProof.Foundations.Holography.EchoLineWidthBound"],
+    relPaths: ["PhysProof/Foundations/Holography/EchoLineWidthBound.lean"],
+  },
+  {
+    id: "horizon-growth-cap",
+    src: "/visuals/413_horizon_growth_cap.svg",
+    title: "How much can the horizon area grow in a merger? At most twofold without spin, fourfold with it",
+    caption: "Calculated from the bounds in the Lean file (standard axioms only). The area formula for spinning black holes is put in.",
+    modules: ["PhysProof.Foundations.Holography.KerrAreaGrowthRatio"],
+    relPaths: ["PhysProof/Foundations/Holography/KerrAreaGrowthRatio.lean"],
+  },
 ];
 
 const BY_MODULE = new Map();
