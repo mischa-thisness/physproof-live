@@ -626,8 +626,7 @@ export async function mountLabPanel(container, { onOpenSource } = {}) {
   const proofPanel = kit.proved(
     'Only these four landed Lean 4 files (all grade E0, 3 standard axioms [propext, Classical.choice, Quot.sound]) carry a formal proof. Every riddle pair, neural score, blind-exam table, and Wasm quadrature on this page is computed, not proved.',
     THEOREMS,
-    kit.sources(
-      [
+    kit.sources([
         ['2D DIRECTED 4-EVENT TEST', MOD_4D_DIR, 'fourEventStat_conformal_rect_zero_iff_product_and_flat: directed 2D four-event flatness characterization with Hoeffding bounds.', 'Open the Lean file proving the directed 2D four-event flatness test.'],
         ['2D ORDER-ONLY 4-EVENT TEST', MOD_4D_ORD, 'orderOnly_conformal_rect_zero_iff_product_and_zero_gauss_curvature: order-only 2D four-event flatness test and 6-pattern corollary.', 'Open the Lean file proving the order-only 2D four-event curvature test.'],
         ['4D PAIR-COUNT DIMENSION', MOD_MM4, 'ae_dimension_consistency_4D: uniform dots in a 4D Minkowski diamond converge to 1/10 linked pairs.', 'Open the Lean file proving the 4D Myrheim-Meyer pair-count limit.'],
