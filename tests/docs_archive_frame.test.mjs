@@ -219,5 +219,10 @@ test('Docs Archive Frame: strict CSP, +0 B cold boot, 0 Hz CSS, SVG iconography 
   assert.equal(verilogPaper.paper?.doi, '10.5281/zenodo.25858984');
   assert.equal(verilogPaper.paper?.pdf, '/papers/two-programs-kept-apart.pdf');
   assert.equal(verilogPaper.paper?.zip, '/papers/two-programs-kept-apart.zip');
-  assert.equal(PANEL_DOCS.papers.groups[0].items.length, 2, 'PANEL_DOCS.papers must list both preprints');
+  const auditPaper = ALL_DOCS.find((d) => d.repo === 'live' && d.path === 'docs/papers/library-audit.md');
+  assert.ok(auditPaper && auditPaper.kind === 'PAPER', 'Library audit preprint must be indexed in ALL_DOCS');
+  assert.equal(auditPaper.paper?.doi, '10.5281/zenodo.25883744');
+  assert.equal(auditPaper.paper?.pdf, '/papers/library-audit-paper.pdf');
+  assert.equal(auditPaper.paper?.zip, '/papers/library-audit-paper.zip');
+  assert.equal(PANEL_DOCS.papers.groups[0].items.length, 3, 'PANEL_DOCS.papers must list all three preprints');
 });

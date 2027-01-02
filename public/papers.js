@@ -24,6 +24,17 @@ const TWO_PROGRAMS = {
   state: 'Preprint of 1 January 2027 (Zenodo 10.5281/zenodo.25858984, 10 pages, licence CC BY 4.0). Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. Covers a Lean semantics of our Verilog text; no hardware has been built.',
 };
 
+const LIBRARY_AUDIT = {
+  title: 'What a proof checker does not check: an audit of our own Lean library',
+  pdf: '/papers/library-audit-paper.pdf',
+  zip: '/papers/library-audit-paper.zip',
+  doi: '10.5281/zenodo.25883744',
+  doiUrl: 'https://doi.org/10.5281/zenodo.25883744',
+  conceptDoi: '10.5281/zenodo.25883743',
+  docPath: 'docs/papers/library-audit.md',
+  state: 'Preprint of 1 January 2027 (Zenodo 10.5281/zenodo.25883744, 8 pages, licence CC BY 4.0). Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. AI systems did the audit and checked a sample; no person has checked the texts.',
+};
+
 const GRAVITY_HALTING = {
   title: 'How a softened core tames uncomputable gravity',
   pdf: '/papers/gravity-halting.pdf',
@@ -31,7 +42,7 @@ const GRAVITY_HALTING = {
   state: 'Draft of 1 January 2027, 4 pages, licence CC BY 4.0. Not submitted to a journal, not peer reviewed, and not checked by anybody outside the project. The theorems about point masses and about discrete curvature are OpenAI’s (31 December 2026); the four that build on them are ours. Newton’s inverse-square pull is assumed, not derived from information; nothing changes #lab/chain.',
 };
 
-export const ALL_PAPERS = Object.freeze([TWO_PROGRAMS, DARK_ENERGY]);
+export const ALL_PAPERS = Object.freeze([TWO_PROGRAMS, LIBRARY_AUDIT, DARK_ENERGY]);
 export const DRAFT_PAPERS = Object.freeze([GRAVITY_HALTING]);
 
 const NO_PROOF = 'The paper is a test against data, not a proof, and nothing in this file decides its result.';

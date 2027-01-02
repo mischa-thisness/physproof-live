@@ -11,6 +11,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 | Date | DOI / Status | Document |
 | :--- | :--- | :--- |
 | 2027-01-01 | [doi:10.5281/zenodo.25858984](https://doi.org/10.5281/zenodo.25858984) · Preprint (CC BY 4.0, not peer reviewed) | [Two programs kept apart, proved down to the processor's Verilog text](papers/two-programs-kept-apart.md) · [PDF](https://physproof.thisness.us/papers/two-programs-kept-apart.pdf) · [Source & simulation (ZIP)](https://physproof.thisness.us/papers/two-programs-kept-apart.zip) |
+| 2027-01-01 | [doi:10.5281/zenodo.25883744](https://doi.org/10.5281/zenodo.25883744) · Preprint (CC BY 4.0, not peer reviewed) | [What a proof checker does not check: an audit of our own Lean library](papers/library-audit.md) · [PDF](https://physproof.thisness.us/papers/library-audit-paper.pdf) · [Data & scripts (ZIP)](https://physproof.thisness.us/papers/library-audit-paper.zip) |
 | 2027-01-01 | [doi:10.5281/zenodo.25858954](https://doi.org/10.5281/zenodo.25858954) · Preprint (CC BY 4.0, not peer reviewed) | [Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae](papers/dark-energy-counting-noise.md) · [PDF](https://physproof.thisness.us/papers/dark-energy.pdf) · [Data & code (ZIP)](https://physproof.thisness.us/papers/dark-energy.zip) |
 
 ---

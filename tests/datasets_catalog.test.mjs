@@ -12,6 +12,7 @@ import {
   MCP_TOOLS,
 } from '../src/agent_interop.ts';
 import { ASSETS } from './helpers/worker.mjs';
+import { ALL_PAPERS } from '../public/papers.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://physproof.thisness.us';
@@ -77,9 +78,13 @@ test('/datasets.json: Schema.org DataCatalog & Dataset completeness, live parity
   assert.equal(doc.creator?.name, 'Mischa');
   assert.equal(doc.creator?.identifier, 'https://orcid.org/0009-0007-6862-8864');
   assert.equal(doc.publisher?.name, 'PhysProof');
-  assert.equal(doc.sameAs?.length, 11);
+  assert.equal(doc.sameAs?.length, 12);
   assert.ok(doc.sameAs.includes('https://zenodo.org/communities/physproof/'));
-  assert.equal(doc.citation?.length, 2);
+  assert.equal(doc.citation?.length, 3);
+  for (const { doiUrl } of ALL_PAPERS) {
+    assert.ok(doc.sameAs.includes(doiUrl), doiUrl);
+    assert.ok(doc.citation.some((paper) => paper.identifier === doiUrl), doiUrl);
+  }
   assert.equal(doc.datasetCount, doc.dataset.length);
   assert.equal(doc.dataset.length, 15);
   assert.ok(typeof doc.dateModified === 'string' && !Number.isNaN(Date.parse(doc.dateModified)));

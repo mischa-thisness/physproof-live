@@ -922,6 +922,18 @@ export const DOC_META = Object.freeze({
       license: 'CC BY 4.0',
     },
   },
+  'live:docs/papers/library-audit.md': {
+    date: '2027-01-01', docType: 'research', signal: 'PREPRINT · ZENODO DOI', words: 637,
+    summary: 'Archived CC BY 4.0 preprint (Zenodo 10.5281/zenodo.25883744): AI readers recorded 338 places where a text about a headline theorem did not fit its Lean statement. A second AI system checked a sample, no person has.',
+    paper: {
+      pdf: '/papers/library-audit-paper.pdf',
+      zip: '/papers/library-audit-paper.zip',
+      doi: '10.5281/zenodo.25883744',
+      doiUrl: 'https://doi.org/10.5281/zenodo.25883744',
+      conceptDoi: '10.5281/zenodo.25883743',
+      license: 'CC BY 4.0',
+    },
+  },
   'live:docs/papers/dark-energy-counting-noise.md': {
     date: '2026-12-31', docType: 'research', signal: 'PREPRINT · ZENODO DOI', words: 824,
     summary: 'Archived CC BY 4.0 preprint (Zenodo 10.5281/zenodo.25858954) testing Everpresent Lambda Model 1 counting noise against DESI DR2 BAO and three supernova samples via tempered SMC.',
@@ -949,6 +961,7 @@ export const PANEL_DOCS = {
         label: 'PAPERS & PREPRINTS',
         items: [
           { kind: 'PAPER', tag: '10.5281/zenodo.25858984', title: 'Two programs kept apart, proved down to the processor\'s Verilog text', repo: 'live', path: 'docs/papers/two-programs-kept-apart.md' },
+          { kind: 'PAPER', tag: '10.5281/zenodo.25883744', title: 'What a proof checker does not check: an audit of our own Lean library', repo: 'live', path: 'docs/papers/library-audit.md' },
           { kind: 'PAPER', tag: '10.5281/zenodo.25858954', title: 'Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae', repo: 'live', path: 'docs/papers/dark-energy-counting-noise.md' },
         ],
       },
@@ -962,6 +975,7 @@ export const PANEL_DOCS = {
         label: 'PAPERS & PREPRINTS',
         items: [
           { kind: 'PAPER', tag: '10.5281/zenodo.25858984', title: 'Two programs kept apart, proved down to the processor\'s Verilog text', repo: 'live', path: 'docs/papers/two-programs-kept-apart.md' },
+          { kind: 'PAPER', tag: '10.5281/zenodo.25883744', title: 'What a proof checker does not check: an audit of our own Lean library', repo: 'live', path: 'docs/papers/library-audit.md' },
           { kind: 'PAPER', tag: '10.5281/zenodo.25858954', title: 'Is dark energy nothing but counting noise? A converged Bayesian test of Everpresent Λ (Model 1) with DESI DR2 and supernovae', repo: 'live', path: 'docs/papers/dark-energy-counting-noise.md' },
         ],
       },

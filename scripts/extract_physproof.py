@@ -2906,6 +2906,7 @@ def main() -> None:
                         "https://doi.org/10.5281/zenodo.25855667",
                         "https://doi.org/10.5281/zenodo.25628749",
                         "https://doi.org/10.5281/zenodo.25858984",
+                        "https://doi.org/10.5281/zenodo.25883744",
                         "https://doi.org/10.5281/zenodo.25858954",
                     ],
                     "hasPart": [{"@id": f"urn:sha256:{s['digest']['sha256']}"} for s in subjects],
