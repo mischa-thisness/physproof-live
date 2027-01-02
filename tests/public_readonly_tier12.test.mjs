@@ -141,7 +141,7 @@ test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges gr
 
   assert.equal(MCP_TOOLS.length, 23);
   assert.equal(MCP_RESOURCES.length, 20);
-  assert.equal(MCP_RESOURCE_TEMPLATES.length, 6);
+  assert.equal(MCP_RESOURCE_TEMPLATES.length, 8);
   assert.equal(MCP_PROMPTS.length, 5);
   assert.ok(Object.prototype.hasOwnProperty.call(LAB_SUITE_CONFIG, 'sweep'));
   assert.ok(DOSSIER_AREAS.includes('quantuminfo') && DOSSIER_AREAS.includes('vendor-ellipticpdes'));

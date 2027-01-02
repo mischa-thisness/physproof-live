@@ -139,8 +139,12 @@ test('/datasets.json: Schema.org DataCatalog & Dataset completeness, live parity
   assert.equal(byId['physproof:chronicle-and-history'].count, chronicle.milestones.length);
   assert.equal(byId['physproof:physproof-bench'].summary.wave_id, bench.wave_id);
   assert.equal(byId['physproof:physproof-bench'].summary.kernel_authority, 0);
-  assert.equal(byId['physproof:empirical-labs'].distribution.length, 11);
+  assert.equal(byId['physproof:empirical-labs'].distribution.length, 12);
   assert.equal(byId['physproof:empirical-labs'].summary.magic_certificates, magic.certificates.length);
+  assert.ok(
+    byId['physproof:empirical-labs'].distribution.some((d) => d.contentUrl === `${ORIGIN}/lab-chain.json`),
+    'empirical-labs must include /lab-chain.json'
+  );
   assert.ok(
     byId['physproof:empirical-labs'].distribution.some((d) => d.contentUrl === `${ORIGIN}/lab-magic.json`),
     'empirical-labs must include /lab-magic.json'
