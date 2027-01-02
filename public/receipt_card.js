@@ -1,4 +1,4 @@
-// PhysProof Live — Strictly Lazy Cryptographic Receipt Card Generator (SVG + Markdown)
+// PhysProof Live — Strictly Lazy Cryptographic Receipt Card Generator (SVG, PNG + Markdown)
 // Pure client-side strict-CSP OLED #000000 badge/receipt renderer (+0 B cold boot on /).
 // Zero external dependencies, zero inline DOM style attributes, zero PII.
 
@@ -24,8 +24,21 @@ function trunc(val, maxLen) {
   return `${s.slice(0, Math.max(1, maxLen - 1))}…`;
 }
 
+/** Lines of at most `max` characters, broken at spaces. A longer word is cut into pieces. */
+function wrap(val, max) {
+  const lines = [''];
+  for (const word of String(val).replace(/\s+/g, ' ').trim().split(' ').flatMap((w) => w.match(new RegExp(`.{1,${max}}`, 'gu')) || [])) {
+    const longer = `${lines.at(-1)} ${word}`.trim();
+    if (longer.length <= max) lines[lines.length - 1] = longer;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+const FONT = "'Google Sans Code','JuliaMono-Lean',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
+
 /**
- * Build a crisp self-contained 760x340 OLED #000000 Cryptographic Receipt SVG.
+ * The shapes of a 760 px wide receipt on OLED #000000, for the SVG and for the picture.
  * @param {object} spec
  * @param {string} [spec.tier='class_a'] - 'class_a' | 'class_c' | 'milestone' | 'cic0'
  * @param {string} [spec.badge] - Top-right pill label
@@ -34,54 +47,87 @@ function trunc(val, maxLen) {
  * @param {Array<[string, string]>} [spec.rows] - Up to 6 key-value proof/telemetry fields
  * @param {string} [spec.footer] - Bottom-left attribution/checksum line
  * @param {string} [spec.url='https://physproof.thisness.us/'] - Canonical verification URL
- * @returns {string}
+ * @param {boolean} [spec.whole] - Keep the whole title, badge and URL: the card grows with the title
  */
-export function buildReceiptSvg(spec = {}) {
+function receiptShapes(spec = {}) {
   const theme = TIER_COLORS[spec.tier] || TIER_COLORS.class_a;
-  const badge = trunc(spec.badge || theme.label, 38);
-  const title = trunc(spec.title || 'PhysProof Verification Receipt', 62);
-  const subtitle = trunc(spec.subtitle || 'Independently verifiable at https://physproof.thisness.us/', 88);
-  const rows = Array.isArray(spec.rows) ? spec.rows.slice(0, 6) : [];
-  const url = trunc(spec.url || 'https://physproof.thisness.us/', 64);
-  const footer = trunc(spec.footer || 'Zero-Trust Browser Wasm & Bare-Metal Proof Observatory', 62);
+  const title = spec.title || 'PhysProof Verification Receipt';
+  const url = spec.url || 'https://physproof.thisness.us/';
+  const badge = trunc(spec.badge || theme.label, spec.whole ? 62 : 38);
+  const titleLines = spec.whole ? wrap(title, 68) : [trunc(title, 62)];
+  const pillW = Math.min(spec.whole ? 432 : 310, Math.max(132, badge.length * 6.8 + 24));
+  const down = (titleLines.length - 1) * 22;
+  const height = 340 + down;
 
-  const cellW = 344;
-  const cellH = 44;
-  const gridCells = rows.map((pair, idx) => {
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    const x = 28 + col * (cellW + 16);
-    const y = 122 + row * (cellH + 10);
-    const k = trunc(pair?.[0] ?? '', 26);
-    const v = trunc(pair?.[1] ?? '', 38);
-    return (
-      `  <g transform="translate(${x},${y})">\n` +
-      `    <rect width="${cellW}" height="${cellH}" rx="4" fill="#090c10" stroke="#1e293b" stroke-width="1"/>\n` +
-      `    <text x="12" y="16" fill="#94a3b8" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="0.8">${escXml(k)}</text>\n` +
-      `    <text x="12" y="34" fill="#f8fafc" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600">${escXml(v)}</text>\n` +
-      `  </g>`
+  const rects = [
+    { x: 0, y: 0, w: 760, h: height, r: 8, fill: '#000000', stroke: theme.border, line: 1.5 },
+    { x: 0, y: 0, w: 760, h: 4, r: 2, fill: theme.accent },
+    { x: Math.round(732 - pillW), y: 18, w: Math.round(pillW), h: 22, r: 11, fill: theme.accentBg, stroke: theme.border, line: 1 },
+    { x: 28, y: 107.5 + down, w: 704, h: 1, r: 0, fill: '#1e293b' },
+    { x: 28, y: 291.5 + down, w: 704, h: 1, r: 0, fill: '#1e293b' },
+  ];
+  const texts = [
+    { x: 28, y: 34, size: 11, weight: 700, gap: 1.4, fill: theme.accent, text: 'PHYSPROOF · VERIFICATION RECEIPT' },
+    { x: Math.round(732 - pillW / 2), y: 32.5, size: 10, weight: 700, gap: 0.6, anchor: 'middle', fill: theme.pillText, text: badge },
+    ...titleLines.map((text, i) => ({ x: 28, y: 70 + i * 22, size: 17, weight: 700, fill: '#ffffff', text })),
+    { x: 28, y: 94 + down, size: 11.5, fill: '#94a3b8', text: trunc(spec.subtitle || 'Independently verifiable at https://physproof.thisness.us/', 88) },
+    { x: 28, y: 317 + down, size: 10, fill: '#64748b', text: trunc(spec.footer || 'Zero-Trust Browser Wasm & Bare-Metal Proof Observatory', 62) },
+    { x: 732, y: 317 + down, size: 10, weight: 600, anchor: 'end', fill: theme.accent, text: spec.whole ? url : trunc(url, 64) },
+  ];
+  for (const [i, pair] of (Array.isArray(spec.rows) ? spec.rows.slice(0, 6) : []).entries()) {
+    const x = 28 + (i % 2) * 360;
+    const y = 122 + down + Math.floor(i / 2) * 54;
+    rects.push({ x, y, w: 344, h: 44, r: 4, fill: '#090c10', stroke: '#1e293b', line: 1 });
+    texts.push(
+      { x: x + 12, y: y + 16, size: 9.5, gap: 0.8, fill: '#94a3b8', text: trunc(pair?.[0] ?? '', 26) },
+      { x: x + 12, y: y + 34, size: 12, weight: 600, fill: '#f8fafc', text: trunc(pair?.[1] ?? '', 38) }
     );
-  }).join('\n');
+  }
+  return { height, title: titleLines.join(' '), rects, texts };
+}
 
-  const pillW = Math.min(310, Math.max(132, badge.length * 6.8 + 24));
-  const pillX = 732 - pillW;
+/** A self-contained SVG of the receipt. `spec` is described at `receiptShapes`. */
+export function buildReceiptSvg(spec = {}) {
+  const { height, title, rects, texts } = receiptShapes(spec);
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="${height}" viewBox="0 0 760 ${height}" role="img" aria-label="${escXml(title)}">`,
+    ...rects.map((s) => `  <rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="${s.r}" fill="${s.fill}"${s.stroke ? ` stroke="${s.stroke}" stroke-width="${s.line}"` : ''}/>`),
+    ...texts.map((t) => `  <text x="${t.x}" y="${t.y}"${t.anchor ? ` text-anchor="${t.anchor}"` : ''} fill="${t.fill}" font-family="${FONT}" font-size="${t.size}"${t.weight ? ` font-weight="${t.weight}"` : ''}${t.gap ? ` letter-spacing="${t.gap}"` : ''}>${escXml(t.text)}</text>`),
+    '</svg>\n',
+  ].join('\n');
+}
 
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="${escXml(title)}">\n` +
-    `  <rect width="760" height="340" rx="8" fill="#000000" stroke="${theme.border}" stroke-width="1.5"/>\n` +
-    `  <rect x="0" y="0" width="760" height="4" rx="2" fill="${theme.accent}"/>\n` +
-    `  <text x="28" y="34" fill="${theme.accent}" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.4">PHYSPROOF · VERIFICATION RECEIPT</text>\n` +
-    `  <rect x="${pillX.toFixed(0)}" y="18" width="${pillW.toFixed(0)}" height="22" rx="11" fill="${theme.accentBg}" stroke="${theme.border}" stroke-width="1"/>\n` +
-    `  <text x="${(pillX + pillW / 2).toFixed(0)}" y="32.5" text-anchor="middle" fill="${theme.pillText}" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.6">${escXml(badge)}</text>\n` +
-    `  <text x="28" y="70" fill="#ffffff" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" font-weight="700">${escXml(title)}</text>\n` +
-    `  <text x="28" y="94" fill="#94a3b8" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5">${escXml(subtitle)}</text>\n` +
-    `  <line x1="28" y1="108" x2="732" y2="108" stroke="#1e293b" stroke-width="1"/>\n` +
-    `${gridCells}\n` +
-    `  <line x1="28" y1="292" x2="732" y2="292" stroke="#1e293b" stroke-width="1"/>\n` +
-    `  <text x="28" y="317" fill="#64748b" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">${escXml(footer)}</text>\n` +
-    `  <text x="732" y="317" text-anchor="end" fill="${theme.accent}" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="600">${escXml(url)}</text>\n` +
-    `</svg>\n`
-  );
+/**
+ * Draws the receipt on a canvas, in twice its size. The page shows this canvas, and its pixels are the picture that is
+ * copied or saved. An SVG can't be turned into one here: that needs an image from a blob, which the CSP forbids.
+ */
+export async function drawReceipt(canvas, spec) {
+  const { height, title, rects, texts } = receiptShapes(spec);
+  canvas.width = 1520;
+  canvas.height = 2 * height;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', title);
+  const font = (t) => `${t.weight || 400} ${t.size}px ${FONT}`;
+  await Promise.allSettled(texts.map((t) => document.fonts.load(font(t), t.text)));
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  for (const s of rects) {
+    ctx.beginPath();
+    ctx.roundRect(s.x, s.y, s.w, s.h, s.r);
+    ctx.fillStyle = s.fill;
+    ctx.fill();
+    if (!s.stroke) continue;
+    ctx.strokeStyle = s.stroke;
+    ctx.lineWidth = s.line;
+    ctx.stroke();
+  }
+  for (const t of texts) {
+    ctx.font = font(t);
+    ctx.letterSpacing = `${t.gap || 0}px`;
+    ctx.textAlign = { middle: 'center', end: 'right' }[t.anchor] || 'left';
+    ctx.fillStyle = t.fill;
+    ctx.fillText(t.text, t.x, t.y);
+  }
 }
 
 /**
@@ -142,10 +188,29 @@ export async function copyReceiptMarkdown(spec, btnEl = null) {
   return { ok: false, md };
 }
 
+const pngOf = (canvas) => new Promise((done, fail) => {
+  canvas.toBlob((blob) => (blob ? done(blob) : fail(new Error('The browser made no picture'))), 'image/png');
+});
+
+/** Puts the picture on the clipboard. Fails if the browser can't do that or the visitor didn't allow it. */
+export async function copyReceiptPicture(canvas, btnEl = null) {
+  // Safari wants the promise, not the finished picture: once we have waited, it no longer counts the visitor's click.
+  await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngOf(canvas) })]);
+  flashBtn(btnEl, 'COPIED ✓');
+}
+
+export async function downloadReceiptPicture(canvas, filename, btnEl = null) {
+  saveBlob(await pngOf(canvas), `${filename}.png`);
+  flashBtn(btnEl, 'SAVED ✓');
+}
+
 export function downloadReceiptSvg(spec, filename = 'physproof-receipt.svg') {
   if (typeof document === 'undefined' || typeof Blob === 'undefined') return false;
-  const svg = buildReceiptSvg(spec);
-  const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+  saveBlob(new Blob([buildReceiptSvg(spec)], { type: 'image/svg+xml;charset=utf-8' }), filename);
+  return true;
+}
+
+function saveBlob(blob, filename) {
   const href = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = href;
@@ -154,5 +219,4 @@ export function downloadReceiptSvg(spec, filename = 'physproof-receipt.svg') {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(href), 1500);
-  return true;
 }
