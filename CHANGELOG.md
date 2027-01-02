@@ -6,8 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.19.176] - 2027-01-01
 ### Added
 - **Zenodo Community Routing, Preprint CFF References & `llms.txt` Academic Block (`docs/shared/papers.md`, `README.md`, `scripts/docs_gate.py`, `.zenodo.json`, `CITATION.cff`, `public/llms.txt`, `public/index.html`, `src/agent_interop.ts`):** added validated optional `communities` support to `docs_gate.py`, routed future Zenodo releases into `physproof` via `.zenodo.json`, added both unreviewed CC BY 4.0 Zenodo preprints (`10.5281/zenodo.25858984`, `10.5281/zenodo.25858954`) under `CITATION.cff` `references:`, added the Zenodo Community link to `docs/shared/papers.md`, added ORCID/Zenodo/preprint metadata to `public/llms.txt` and `FALLBACK_CITATION_CFF_BY_REPO`, and added `rel="me"` links for GitHub and the Zenodo Community in `public/index.html`.
+- **19 Proof Pages (`dossiers/`, `plain/`):** pages and plain texts for the modules behind `PP-0551` to `PP-0556`, `PP-0575` to `PP-0578` and `PP-0591` to `PP-0597`, for the change of coordinates and for the four new check groups.
+- **Pictures `402` to `408`:** six bodies that run out of time, curvature without limit in plain sight, one random set with enough dots, a pull that is a third stronger at short range, a limit that misses Newton's value, a number no program can calculate, and a surface with five or ten triangles at each corner.
+- **9 Journal Entries (`chronicle/milestones.json`):** OpenAI's results on point masses under Newton's gravity and its proof that cosmic censorship fails in empty space, softened gravity that never reaches Newton's odds for six points, surfaces made of triangles that have to close, how much one random set of dots must be smeared, the short-range pull of an entropy with curvature, 25 extra assumptions and five questions, a five-neuron controller, and a blind test of our AI provers.
+- **23 More Named Exceptions for Vendored Proofs (`scripts/check_lean_hygiene.py`, `scripts/vendor_exceptions/`):** 23 files of OpenAI's proofs on Newton's gravity define proof commands of their own. They pass the check by name, checksum and number of places, after Lean's kernel accepted all 1,429 files a second time (`tests/vendor_exceptions.test.mjs`).
+- **Round 7 in the Engine View (`#engine/refute`, `#engine/prove`, `public/data/engine-r7.json`):** how many statements were sent back and by whom, and the blind test on 20 unseen goals with its undecided result. Nothing there is proved; it is counted.
+- **Lab Page on Six Bodies (`#lab/cliff`):** run two to six point masses with a pull that is softened a lot, a little or almost not, and watch close passes kick bodies away. The orbits are calculated live in the browser; the page says which curves are only drawn to show a shape. With an exhibit and a draft note of four pages (`public/papers/gravity-halting.pdf`), which no outside expert has reviewed.
+- **One More Proof That Runs in Your Browser (`#verify/discrete_curvature_orbit`):** OpenAI's theorem that such a surface closes up, checked by the small kernel on the page.
+
+### Changed
+- **Map from Information to Gravity (`#lab/chain`):** the texts say what the new theorems mean for the heat rule, for Newton's attraction (put in, not derived), for a single random set of dots, and for an entropy that depends on curvature. No step changes its status.
+- **Seven Doors (`#lab/doors`):** the door of the curvature term names the new theorem on the strength of the extra pull, and its conditions.
+- **Cloud First for Computing (`docs/shared/cloud-compute.md`, `AGENTS.md`):** heavy builds and numerical runs use the included Colab units first, then prepaid Google Cloud credits, and this project's own computers last. Anything that costs money beyond that still needs Mischa's yes. The text is shared by the four repositories.
+
+### Fixed
+- The reader of the headline register takes both orders of its fields, and stops if its number differs from the one Lean checks.
 
 ## [0.19.175] - 2027-01-01
 ### Changed
