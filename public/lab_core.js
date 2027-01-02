@@ -3,11 +3,12 @@
 
 const VERSION = new URL(import.meta.url).search;
 const assetUrl = (path) => `${path}${VERSION}`;
-const [{ assemble, REGISTERS, ORIGIN }, { createMachine, csrName, reachOf, translatedPages, CAUSES, CSRS, MODES, PHASES, protectedRanges }, { PROGRAMS }, { MISSING }] = await Promise.all([
+const [{ assemble, REGISTERS, ORIGIN }, { createMachine, csrName, reachOf, translatedPages, CAUSES, CSRS, MODES, PHASES, protectedRanges }, { PROGRAMS }, { MISSING }, { mountCoreClockSection }] = await Promise.all([
   import(assetUrl('./rv64_asm.js')),
   import(assetUrl('./core64.js')),
   import(assetUrl('./core64_programs.js')),
   import(assetUrl('./figures.js')),
+  import(assetUrl('./lab_core_clock.js')),
 ]);
 
 const REPOSITORY = 'https://github.com/mischa-thisness/physproof-system/blob/main/';
@@ -1254,8 +1255,9 @@ export async function mountCoreLabPanel(container) {
     node.append(...sections.map(({ section }) => section));
     return node;
   };
+  const turnClock = mountCoreClockSection();
   const root = el('div', 'cr-root');
-  root.append(intro.section, resCard.section, pair(program, run), boot.section, pair(circuit, traps), pair(registers, instructions), wires, claims.section);
+  root.append(intro.section, turnClock.section, resCard.section, pair(program, run), boot.section, pair(circuit, traps), pair(registers, instructions), wires, claims.section);
   container.replaceChildren(root);
 
   /* Actions */
@@ -1931,7 +1933,11 @@ export async function mountCoreLabPanel(container) {
       if (paused === Boolean(next)) return;
       paused = Boolean(next);
       schedule();
+      turnClock.setPaused(paused);
     },
-    destroy: stop,
+    destroy() {
+      stop();
+      turnClock.destroy();
+    },
   };
 }
