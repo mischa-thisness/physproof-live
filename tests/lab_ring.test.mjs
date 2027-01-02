@@ -130,7 +130,7 @@ test('#lab/ring: static rules, zero Wasm core, CSP, zero green, and zero forbidd
   assert.match(labRow, /no Lean proof covers it/);
 
   const pageJs = text('lab_ring.js');
-  const tipsJs = text('lab_ring_tips.js');
+  const tipsJs = text('ring_tips.js');
   const css = text('lab_ring.css');
   const feedJs = text('watch_feed.js');
 
@@ -139,7 +139,7 @@ test('#lab/ring: static rules, zero Wasm core, CSP, zero green, and zero forbidd
   assert.ok(!/\bfetch\(|WebSocket\(/.test(pageJs), 'lab_ring.js asks no server');
   assert.ok(!/setInterval/.test(tipsJs + feedJs), 'no polling');
 
-  for (const [name, src] of [['lab_ring.js', pageJs], ['lab_ring_tips.js', tipsJs], ['watch_feed.js', feedJs]]) {
+  for (const [name, src] of [['lab_ring.js', pageJs], ['ring_tips.js', tipsJs], ['watch_feed.js', feedJs]]) {
     assert.ok(!/\.style\b|innerHTML|outerHTML|\beval\(/.test(src), `${name}: strict CSP`);
     assert.ok(!/^import /m.test(src), `${name}: no static top-level import`);
   }
@@ -154,7 +154,7 @@ test('#lab/ring: static rules, zero Wasm core, CSP, zero green, and zero forbidd
   const forbidden = /\b(first|passed|proved|proves|confirms|confirmed|refuted|ruled out|novel|breakthrough|revolutionary|new physics|verdict)\b|proves the area theorem|confirms Hawking|black holes are made of bits|no echoes exist|quantum gravity ruled out|✓|✔|✅|—|PP-\d/i;
   for (const [label, src] of [
     ['lab_ring.js', pageJs],
-    ['lab_ring_tips.js', tipsJs],
+    ['ring_tips.js', tipsJs],
     ['lab_ring.css', css],
     ['lab.js ring row', labRow],
     ['lab_cards.js ring', ringCardSlice],
@@ -420,7 +420,8 @@ test('#lab/ring in Chrome: all 4 live states (no run, running, 10-min silence, r
       const ready = await cdp.evalJs(`(async () => {
         for (let i = 0; i < 400; i++) {
           const css = document.getElementById('lab_ring-css-link');
-          if (document.getElementById('rg-banner') && css?.sheet && document.fonts.status === 'loaded') {
+          // There is no socket here, so the page says "connecting again" once; that change is not the one this test counts.
+          if (document.getElementById('rg-plan')?.parentNode?.textContent.includes('connecting again') && css?.sheet && document.fonts.status === 'loaded') {
             await new Promise((r) => setTimeout(r, 120));
             return true;
           }

@@ -3,7 +3,7 @@
 // Every number shown here comes from an unfinished off-kernel run; no pass mark is decided on this page.
 
 const kit = await import(`./lab_kit.js${new URL(import.meta.url).search}`);
-const tipsMod = await import(`./lab_ring_tips.js${new URL(import.meta.url).search}`);
+const tipsMod = await import(`./ring_tips.js${new URL(import.meta.url).search}`);
 const watchMod = await import(`./watch_feed.js${new URL(import.meta.url).search}`);
 
 const { el, svg, tip, put, set, card, row, choice } = kit;
@@ -888,6 +888,8 @@ export async function mountLabPanel(container, opts = {}) {
     'Data credit: public gravitational-wave strain and event lists from the Gravitational Wave Open Science Center (GWOSC), a service of the LIGO Scientific, Virgo, and KAGRA Collaborations.',
   ]);
 
+  scopeCard.append(kit.sources([['KerrAreaSpinBridge', 'PhysProof.Foundations.Holography.KerrAreaSpinBridge', 'Lean file with the area of a spinning horizon, A = 8π (GM/c²)² (1 + √(1 − χ²)). For positive mass and spin between 0 and 1 the area shrinks with more spin and grows with more mass, and two time windows that don’t overlap share no sample. It covers none of the numbers on this page.', 'The formula for the surface of a spinning black hole that this page uses, with its basic properties checked by Lean.']], [], opts.onOpenSource));
+
   const root = el('div', 'lk-root rg-root');
   root.append(banner, growCard, mistakeCard, echoCard, machineCard, scopeCard);
   container.replaceChildren(root);
@@ -906,8 +908,10 @@ export async function mountLabPanel(container, opts = {}) {
   function render(nowSec = clock(), force = false) {
     if (destroyed) return;
     const summary = summarizeRingRuns(runs, nowSec);
-    const key = `${summary.revision}||${filterMode}||${linkStatus}`;
-    if (!force && key === lastRenderKey) return;
+    put(linkBadge, `Feed: ${linkStatus}`);
+    put(machineFacts.values.link, linkStatus);
+    const key = `${summary.revision}||${filterMode}`;
+    if (!force && key === lastRenderKey) return; // a connection that comes and goes redraws no picture
     lastRenderKey = key;
     latestSummary = summary;
 
@@ -917,7 +921,6 @@ export async function mountLabPanel(container, opts = {}) {
     put(standingBadge, summary.standingText);
     standingBadge.className = `rg-standing ${summary.standingTone}`.trim();
     put(planBadge, summary.hasRuns ? `Plan commit: ${summary.plan}` : 'Plan commit: No run yet.');
-    put(linkBadge, `Feed: ${linkStatus}`);
 
     // Panel 1: 27 merger rows
     put(openedPill, `Opened boxes: ${summary.openedCount} of ${MERGERS.length}`);
@@ -1019,7 +1022,6 @@ export async function mountLabPanel(container, opts = {}) {
 
     // Panel 4: Machine right now
     put(machineFacts.values.standing, summary.standingText);
-    put(machineFacts.values.link, linkStatus);
     put(machineFacts.values.runs, summary.hasRuns ? `${summary.activeCount} active / ${summary.totalRuns} seen` : '0');
     put(
       machineFacts.values.last,
